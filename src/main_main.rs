@@ -4871,6 +4871,20 @@ pub unsafe extern "C" fn php_harness_module_startup_done() {
     module_initialized = true;
     module_startup = false;
 }
+
+/// Round 17 (harness): the re-arm half of the pair above. C applies
+/// `-d` values during module startup (php_init_config), so ini errors
+/// raised while applying them are attributed to "PHP Startup"
+/// (php_during_module_startup reads `module_startup` above). The
+/// harness applies `-d` after request_startup — which already called
+/// the `_done` half — so without this the same errors are attributed
+/// to "Unknown" (e.g. the assert.* deprecation origin). Wrap the `-d`
+/// loop in run_script_inner with begin/done.
+#[no_mangle]
+pub unsafe extern "C" fn php_harness_module_startup_begin() {
+    module_startup = true;
+    module_initialized = false;
+}
 #[no_mangle]
 pub unsafe extern "C" fn php_log_err_with_severity(
     mut log_message: *const ::core::ffi::c_char,

@@ -19357,7 +19357,8 @@ pub unsafe extern "C" fn register_class_AssertionError(
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
     return class_entry;
 }
-unsafe extern "C" fn register_class_RoundingMode() -> *mut zend_class_entry {
+#[no_mangle]
+pub unsafe extern "C" fn register_class_RoundingMode() -> *mut zend_class_entry {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"RoundingMode\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,

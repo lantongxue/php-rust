@@ -6,7 +6,7 @@
 //! gen-shim.py after each round lands new modules: stubs for
 //! newly translated symbols disappear automatically.
 
-use ::core::ffi::{c_char, c_double, c_int, c_uint, c_void};
+use ::core::ffi::{c_char, c_int, c_uint, c_void};
 use crate::ext_uri_uri_parser_rfc3986::UriBool;
 use crate::ext_uri_uri_parser_rfc3986::UriMemoryManager;
 use crate::ext_uri_uri_parser_rfc3986::UriResolutionOptions;
@@ -21,9 +21,7 @@ use crate::ext_uri_uri_parser_whatwg::lxb_unicode_idna_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_host_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_parser_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_t;
-use crate::ext_standard_basic_functions::opt_struct;
-use crate::main_streams::php_stream;
-use crate::main_streams::php_stream_mmap_access_t;
+use crate::ext_spl_directory::php_stream;
 use crate::ext_spl_directory::php_stream_ops;
 use crate::ext_standard_basic_functions::php_stream_wrapper;
 use crate::ext_opcache_zend_accelerator::sapi_globals_struct;
@@ -32,18 +30,16 @@ use crate::main_content_types::sapi_post_entry;
 use crate::ext_opcache_zend_accelerator::size_t;
 use crate::ext_uri_uri_parser_whatwg::uint16_t;
 use crate::ext_uri_uri_parser_whatwg::uint32_t;
-use crate::ext_standard_basic_functions::zend_execute_data;
 use crate::ext_standard_basic_functions::zend_file_handle;
 use crate::sccp::zend_function;
 use crate::ext_standard_basic_functions::zend_ini_parser_cb_t;
 use crate::zend::zend_ini_scanner_globals;
 use crate::ext_opcache_shared_alloc_mmap::zend_jit_globals;
-use crate::main_streams::zend_off_t;
 use crate::ext_opcache_zend_persist::zend_op_array;
 use crate::zend::zend_php_scanner_globals;
 use crate::ext_standard_basic_functions::zend_result;
 use crate::ext_opcache_zend_persist::zend_script;
-use crate::ext_standard_basic_functions::zval;
+use crate::ext_opcache_zend_accelerator_module::zval;
 
 #[no_mangle]
 pub unsafe extern "C" fn __msan_unpoison(a: *const ::core::ffi::c_void, size: size_t) {
@@ -66,24 +62,6 @@ pub unsafe extern "C" fn _php_glob_stream_get_count(stream: *mut php_stream, pfl
 #[no_mangle]
 pub unsafe extern "C" fn _php_glob_stream_get_path(stream: *mut php_stream, plen: *mut size_t,) -> *mut ::core::ffi::c_char {
     eprintln!("php-c2rust shim: _php_glob_stream_get_path called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn _php_stream_mmap_range(stream: *mut php_stream, offset: size_t, length: size_t, mode: php_stream_mmap_access_t, mapped_len: *mut size_t,) -> *mut ::core::ffi::c_char {
-    eprintln!("php-c2rust shim: _php_stream_mmap_range called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn _php_stream_mmap_unmap(stream: *mut php_stream) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: _php_stream_mmap_unmap called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn _php_stream_mmap_unmap_ex(stream: *mut php_stream, readden: zend_off_t,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: _php_stream_mmap_unmap_ex called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
 }
 
@@ -256,29 +234,14 @@ pub unsafe extern "C" fn lxb_url_serialize_idna(idna: *mut lxb_unicode_idna_t, u
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn php_getopt(argc: ::core::ffi::c_int, argv: *const *mut ::core::ffi::c_char, opts: *const opt_struct, optarg: *mut *mut ::core::ffi::c_char, optind: *mut ::core::ffi::c_int, show_err: ::core::ffi::c_int, arg_start: ::core::ffi::c_int,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: php_getopt called but main/getopt.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub static mut php_glob_stream_ops: php_stream_ops = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
 pub static mut php_glob_stream_wrapper: php_stream_wrapper = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
-pub static mut php_optidx: ::core::ffi::c_int = unsafe { ::core::mem::zeroed() };
-
-#[no_mangle]
 pub unsafe extern "C" fn php_register_internal_extensions() -> ::core::ffi::c_int {
     eprintln!("php-c2rust shim: php_register_internal_extensions called but main/internal_functions_cli.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_activate() {
-    eprintln!("php-c2rust shim: sapi_activate called but main/SAPI.c is not translated yet");
     ::std::process::abort();
 }
 
@@ -307,12 +270,6 @@ pub unsafe extern "C" fn sapi_deactivate_module() {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
-    eprintln!("php-c2rust shim: sapi_get_request_time called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub static mut sapi_globals: sapi_globals_struct = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
@@ -337,38 +294,20 @@ pub unsafe extern "C" fn sapi_read_post_block(buffer: *mut ::core::ffi::c_char, 
 }
 
 #[no_mangle]
+pub unsafe extern "C" fn sapi_read_post_data() {
+    eprintln!("php-c2rust shim: sapi_read_post_data called but main/SAPI.c is not translated yet");
+    ::std::process::abort();
+}
+
+#[no_mangle]
 pub unsafe extern "C" fn sapi_read_standard_form_data() {
     eprintln!("php-c2rust shim: sapi_read_standard_form_data called but main/SAPI.c is not translated yet");
     ::std::process::abort();
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_register_default_post_reader(default_post_reader: Option<unsafe extern "C" fn() -> ()>,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: sapi_register_default_post_reader called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_register_input_filter(input_filter: Option< unsafe extern "C" fn( ::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ) -> ::core::ffi::c_uint, >, input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: sapi_register_input_filter called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int {
     eprintln!("php-c2rust shim: sapi_register_post_entries called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_register_treat_data(treat_data: Option< unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval) -> (), >,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: sapi_register_treat_data called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: sapi_send_headers called but main/SAPI.c is not translated yet");
     ::std::process::abort();
 }
 
@@ -576,35 +515,5 @@ pub unsafe extern "C" fn zend_parse_ini_file(fh: *mut zend_file_handle, unbuffer
 #[no_mangle]
 pub unsafe extern "C" fn zend_parse_ini_string(str: *const ::core::ffi::c_char, unbuffered_errors: bool, scanner_mode: ::core::ffi::c_int, ini_parser_cb: zend_ini_parser_cb_t, arg: *mut ::core::ffi::c_void,) -> zend_result {
     eprintln!("php-c2rust shim: zend_parse_ini_string called but Zend/zend_ini_parser.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval) {
-    eprintln!("php-c2rust shim: zif_header_register_callback called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_http_build_query(execute_data: *mut zend_execute_data, return_value: *mut zval) {
-    eprintln!("php-c2rust shim: zif_http_build_query called but ext/standard/http.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_http_clear_last_response_headers(execute_data: *mut zend_execute_data, return_value: *mut zval,) {
-    eprintln!("php-c2rust shim: zif_http_clear_last_response_headers called but ext/standard/http.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_http_get_last_response_headers(execute_data: *mut zend_execute_data, return_value: *mut zval,) {
-    eprintln!("php-c2rust shim: zif_http_get_last_response_headers called but ext/standard/http.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zif_request_parse_body(execute_data: *mut zend_execute_data, return_value: *mut zval) {
-    eprintln!("php-c2rust shim: zif_request_parse_body called but ext/standard/http.c is not translated yet");
     ::std::process::abort();
 }

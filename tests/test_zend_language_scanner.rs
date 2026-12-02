@@ -4,7 +4,7 @@
 //! The request harness (`request_startup` / `run_script`) lives in
 //! `src/harness.rs` since round 16; this file keeps only the tests.
 
-use php_c2rust::harness::{activate_interned_strings, request_startup, run_script};
+use php_c2rust::harness::{activate_interned_strings, request_startup, run_script, run_script_named};
 use php_c2rust::init_mm_for_tests;
 use php_c2rust::zend_language_scanner as s;
 use php_c2rust::zend_string::{zend_string_init, zend_string_release};
@@ -1335,20 +1335,19 @@ fn end_to_end_syslog_dl() {
 #[test]
 fn end_to_end_headers_sent_harness() {
     // Round 13: head.c (header/header_remove/setcookie/
-    // headers_sent/headers_list/http_response_code). HARNESS
-    // DIVERGENCE, documented: the harness hardwires
-    // sapi_globals.headers_sent = 1 (OUTPUT_INIT — the capture
-    // is the output), so headers_sent() is true and every
-    // header-setting call warns + fails, and headers_list()
-    // stays empty. In real CLI with no prior output the oracle
-    // says setcookie() is true, http_response_code(404) is true
-    // and headers_sent() is false — that is the SAPI
-    // difference, not a translation gap. The warnings are
-    // suppressed with @ — the return values are under test.
-    // http_response_code() with no code set is false in both.
+    // headers_sent/headers_list/http_response_code). Round 17: the
+    // round-13 HARNESS DIVERGENCE is gone — the headers_sent=1
+    // hardwire is removed and sapi_activate() runs per request, so
+    // headers_sent() is false before output, exactly like the oracle
+    // CLI (verified: the oracle prints the same six lines for this
+    // script). The leading echo starts the output, so the setcookie
+    // and http_response_code(404) after it warn (suppressed with @)
+    // and fail; headers_list() stays empty (the CLI handler drops
+    // every header). http_response_code() with no code set is false
+    // in both.
     unsafe {
         let out = run_script("<?php echo headers_sent() ? \"sent\\n\" : \"not-sent\\n\"; echo @setcookie(\"c1\", \"v1\") ? \"cookie-ok\\n\" : \"cookie-no\\n\"; echo count(headers_list()), \"\\n\"; echo @http_response_code(404) ? \"code-ok\\n\" : \"code-no\\n\"; echo http_response_code() === false ? \"code-false\\n\" : \"code-set\\n\"; @header(\"X-Test: 1\"); echo count(headers_list()), \"\\n\";");
-        assert_eq!(out, b"sent\ncookie-no\n0\ncode-no\ncode-false\n0\n");
+        assert_eq!(out, b"not-sent\ncookie-no\n0\ncode-no\ncode-false\n0\n");
     }
 }
 
@@ -1675,5 +1674,243 @@ fn end_to_end_lazy_objects_ghost() {
     unsafe {
         let out = run_script("<?php class Foo { public $x = 1; public function getX() { return $this->x; } } $ref = new ReflectionClass(Foo::class); $obj = $ref->newLazyGhost(function($o) { $o->x = 42; }); echo \"uninit-before:\", $ref->isUninitializedLazyObject($obj) ? 1 : 0, \"\\n\"; echo \"lazy:\", $obj->x, \"\\n\"; echo \"getX:\", $obj->getX(), \"\\n\"; echo \"uninit-after:\", $ref->isUninitializedLazyObject($obj) ? 1 : 0, \"\\n\";");
         assert_eq!(out, b"uninit-before:1\nlazy:42\ngetX:42\nuninit-after:0\n");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Round 17: $argv/$_SERVER, exit()/die(), display_errors/log_errors,
+// STDIN/STDOUT/STDERR, phpinfo text mode, CLI headers, RoundingMode,
+// the -d ACTIVATE-stage heap fix and the -d startup origin.
+// Expected outputs are from the C oracle (tmp/probes/p*.php).
+// ---------------------------------------------------------------------------
+
+#[test]
+fn end_to_end_argv_server() {
+    unsafe {
+        let (out, code) = run_script_named(
+            "<?php var_dump($argv); var_dump($argc); var_dump($_SERVER['argv']); var_dump($_SERVER['argc']); var_dump($_SERVER['PHP_SELF']); var_dump($_SERVER['SCRIPT_NAME']); var_dump($_SERVER['SCRIPT_FILENAME']); var_dump(is_int($_SERVER['REQUEST_TIME'])); var_dump(is_float($_SERVER['REQUEST_TIME_FLOAT'])); var_dump($_SERVER['DOCUMENT_ROOT']);",
+            "test.php",
+            &[],
+            &["test.php".to_string(), "a".to_string(), "b c".to_string()],
+        );
+        assert_eq!(code, 0);
+        assert_eq!(
+            out,
+            b"array(3) {\n  [0]=>\n  string(8) \"test.php\"\n  [1]=>\n  string(1) \"a\"\n  [2]=>\n  string(3) \"b c\"\n}\nint(3)\narray(3) {\n  [0]=>\n  string(8) \"test.php\"\n  [1]=>\n  string(1) \"a\"\n  [2]=>\n  string(3) \"b c\"\n}\nint(3)\nstring(8) \"test.php\"\nstring(8) \"test.php\"\nstring(8) \"test.php\"\nbool(true)\nbool(true)\nstring(0) \"\"\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_exit_codes() {
+    unsafe {
+        let (out, code) = run_script_named(
+            "<?php echo \"before\\n\"; exit(3); echo \"after\\n\";",
+            "test.php",
+            &[],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"before\n");
+        assert_eq!(code, 3);
+        let (out, code) = run_script_named(
+            "<?php die(\"dying\\n\");",
+            "test.php",
+            &[],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"dying\n");
+        assert_eq!(code, 0);
+        let (out, code) = run_script_named(
+            "<?php exit(\"bye\");",
+            "test.php",
+            &[],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"bye");
+        assert_eq!(code, 0);
+        let (out, code) = run_script_named(
+            "<?php exit;",
+            "test.php",
+            &[],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"");
+        assert_eq!(code, 0);
+        // Uncaught exception still exits 255 with the fatal.
+        let (out, code) = run_script_named(
+            "<?php throw new Exception(\"x\");",
+            "test.php",
+            &[],
+            &["test.php".to_string()],
+        );
+        assert_eq!(code, 255);
+        assert!(out.starts_with(b"\nFatal error: Uncaught Exception: x in test.php"));
+    }
+}
+
+#[test]
+fn end_to_end_display_errors_gate() {
+    unsafe {
+        // display_errors=0: the warning is suppressed entirely.
+        let (out, _) = run_script_named(
+            "<?php trigger_error(\"gated\", E_USER_WARNING); echo \"done\\n\";",
+            "test.php",
+            &[("display_errors", "0")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"done\n");
+        // display_errors=stderr: the warning goes to real stderr,
+        // not the capture.
+        let (out, _) = run_script_named(
+            "<?php trigger_error(\"gated\", E_USER_WARNING); echo \"done\\n\";",
+            "test.php",
+            &[("display_errors", "stderr")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"done\n");
+        // log_errors=1 + display_errors=0: nothing in the capture
+        // (the log line goes to real stderr via the SAPI log).
+        let (out, _) = run_script_named(
+            "<?php trigger_error(\"gated\", E_USER_WARNING); echo \"done\\n\";",
+            "test.php",
+            &[("display_errors", "0"), ("log_errors", "1")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"done\n");
+        // Default (display_errors=1): the warning is in the capture.
+        // Set explicitly: case 3 above left display_errors=0 in the
+        // shared test process, and -d values persist across requests
+        // (like C, where -d applies process-wide).
+        let (out, _) = run_script_named(
+            "<?php trigger_error(\"gated\", E_USER_WARNING); echo \"done\\n\";",
+            "test.php",
+            &[("display_errors", "1")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"\nWarning: gated in test.php on line 1\ndone\n");
+        // Reset the -d values so they don't leak into other tests in
+        // this process (display_errors=0 would suppress their
+        // warnings; log_errors=1 would log them to stderr).
+        let _ = run_script_named(
+            "<?php echo \"reset\\n\";",
+            "test.php",
+            &[("display_errors", "1"), ("log_errors", "0")],
+            &["test.php".to_string()],
+        );
+    }
+}
+
+#[test]
+fn end_to_end_stdin_stdout_stderr() {
+    unsafe {
+        let out = run_script("<?php var_dump(defined(\"STDIN\"), defined(\"STDOUT\"), defined(\"STDERR\")); var_dump(is_resource(STDIN), is_resource(STDOUT), is_resource(STDERR)); var_dump(get_resource_type(STDIN), get_resource_type(STDOUT), get_resource_type(STDERR)); var_dump(STDIN === STDIN);");
+        assert_eq!(
+            out,
+            b"bool(true)\nbool(true)\nbool(true)\nbool(true)\nbool(true)\nbool(true)\nstring(6) \"stream\"\nstring(6) \"stream\"\nstring(6) \"stream\"\nbool(true)\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_phpinfo_text_mode() {
+    unsafe {
+        let out = run_script("<?php phpinfo(INFO_GENERAL);");
+        assert!(out.starts_with(b"phpinfo()\nPHP Version => 8.5.14-dev\n"));
+        // CLI text mode: no HTML at all (the harness sets
+        // sapi_module.phpinfo_as_text = 1, like the CLI SAPI).
+        assert!(!out.contains(&b'<'));
+    }
+}
+
+#[test]
+fn end_to_end_headers_cli() {
+    unsafe {
+        // Round 17: the first var_dump already starts the output,
+        // so the header() after it warns (like the oracle — see the
+        // p10 probe). The warning is in the capture; headers_list()
+        // stays empty (the CLI handler drops every header).
+        let out = run_script("<?php var_dump(headers_sent()); header(\"X-Foo: bar\"); var_dump(headers_list()); var_dump(headers_sent()); echo \"body\\n\"; var_dump(headers_sent()); var_dump(http_response_code()); var_dump(headers_sent($f, $l)); var_dump($f, $l);");
+        assert_eq!(
+            out,
+            b"bool(false)\n\nWarning: Cannot modify header information - headers already sent by (output started at test.php:1) in test.php on line 1\narray(0) {\n}\nbool(true)\nbody\nbool(true)\nbool(false)\nbool(true)\nstring(8) \"test.php\"\nint(1)\n"
+        );
+        // After output, header() warns "Cannot modify header
+        // information - headers already sent by (output started at
+        // test.php:1)".
+        let out = run_script("<?php echo \"x\"; header(\"X-Foo: bar\");");
+        assert_eq!(
+            out,
+            b"x\nWarning: Cannot modify header information - headers already sent by (output started at test.php:1) in test.php on line 1\n"
+        );
+        // After output, http_response_code(500) warns and returns false.
+        let out = run_script("<?php echo \"x\"; var_dump(http_response_code(500));");
+        assert_eq!(
+            out,
+            b"x\nWarning: http_response_code(): Cannot set response code - headers already sent (output started at test.php:1) in test.php on line 1\nbool(false)\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_rounding_mode_and_class_not_found() {
+    unsafe {
+        let out = run_script("<?php var_dump(RoundingMode::HalfAwayFromZero); var_dump(enum_exists(\"RoundingMode\")); try { new NoSuchClassXYZ(); } catch (Error $e) { echo $e->getMessage(), \"\\n\"; }");
+        assert_eq!(
+            out,
+            b"enum(RoundingMode::HalfAwayFromZero)\nbool(true)\nClass \"NoSuchClassXYZ\" not found\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_error_reporting_d_and_runtime() {
+    unsafe {
+        // Round 17: -d values are stored non-persistent (ACTIVATE
+        // stage) — changing error_reporting at runtime after a -d
+        // must not corrupt the mm heap (the 5 "zend_mm_heap
+        // corrupted" .phpt failures).
+        let (out, _) = run_script_named(
+            "<?php echo error_reporting(), \"\\n\"; error_reporting(E_ALL ^ E_NOTICE); echo error_reporting(), \"\\n\"; echo \"ok\\n\";",
+            "test.php",
+            &[("error_reporting", "E_ALL")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"30719\n30711\nok\n");
+    }
+}
+
+#[test]
+fn end_to_end_d_startup_origin() {
+    unsafe {
+        // Round 17: -d values are applied with the module-startup
+        // flags re-armed, so ini errors raised here are attributed
+        // to "PHP Startup" (assert.active=0 differs from its
+        // default 1, so OnUpdateActiveBool fires the deprecation).
+        // Reset to 1 first: the round-13 assert_options test leaves
+        // assert.active=0 in this process, and a 0->0 set fires no
+        // on_modify at all. Reset to 1 again afterwards so the 0
+        // doesn't leak into that test's ini_get expectations.
+        let _ = run_script_named(
+            "<?php echo \"reset\\n\";",
+            "test.php",
+            &[("assert.active", "1")],
+            &["test.php".to_string()],
+        );
+        let (out, _) = run_script_named(
+            "<?php echo \"ok\\n\";",
+            "test.php",
+            &[("assert.active", "0")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(
+            out,
+            b"\nDeprecated: PHP Startup: assert.active INI setting is deprecated in Unknown on line 0\nok\n"
+        );
+        let _ = run_script_named(
+            "<?php echo \"reset\\n\";",
+            "test.php",
+            &[("assert.active", "1")],
+            &["test.php".to_string()],
+        );
     }
 }

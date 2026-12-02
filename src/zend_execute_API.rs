@@ -3020,13 +3020,32 @@ unsafe extern "C" fn zend_throw_or_error(
     mut fetch_type: ::core::ffi::c_int,
     mut exception_ce: *mut zend_class_entry,
     mut format: *const ::core::ffi::c_char,
-    mut _args: ...
+    mut args: ...
 ) {
+    // NOTE (round 17): lifted like zend_throw_exception_ex in round 14.
+    // The c2rust version forwarded only (exception_ce, format) to
+    // zend_throw_error / zend_error_noreturn, dropping the variadic
+    // arguments. The callee then read the caller's leftover registers
+    // as its first va_arg, so every class-fetch error rendered as
+    // `Class "Class "%s" not found" not found`. C formats the message
+    // first with zend_vspprintf, then throws "%s" (zend_execute_API.c).
+    let mut va = crate::zend_API::VaListImpl::from_va_list(args.clone());
+    let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+    crate::zend::zend_vspprintf(&raw mut message, 0, format, va.as_va_list());
     if fetch_type & ZEND_FETCH_CLASS_EXCEPTION != 0 {
-        zend_throw_error(exception_ce as *mut zend_class_entry, format);
+        zend_throw_error(
+            exception_ce as *mut zend_class_entry,
+            b"%s\0" as *const u8 as *const ::core::ffi::c_char,
+            message,
+        );
     } else {
-        zend_error_noreturn(E_ERROR, format);
+        zend_error_noreturn(
+            E_ERROR,
+            b"%s\0" as *const u8 as *const ::core::ffi::c_char,
+            message,
+        );
     }
+    crate::zend_alloc::_efree(message as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
 pub unsafe extern "C" fn shutdown_destructors() {

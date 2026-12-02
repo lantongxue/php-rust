@@ -62,6 +62,11 @@ use crate::ext_standard_dl as dlm;
 use crate::ext_standard_proc_open as po;
 use crate::ext_standard_file as ef;
 use crate::main_streams as ms;
+use crate::main_streams_plain_wrapper as mpw;
+use crate::main_streams_memory as msm;
+use crate::ext_standard_math as em;
+use crate::main_content_types as mct;
+use crate::main_variables as mv;
 use crate::zend_list as zl;
 use crate::ext_standard_string as ss;
 use crate::ext_hash_hash as hh;
@@ -185,6 +190,169 @@ unsafe fn set_current_module(module: *mut c::_zend_module_entry) {
 /// parts that live in not-yet-translated TUs (see the module docs).
 /// Each test is one "request": the compiler/executor state is reset
 /// per test, the VM handler table is built once per process.
+/// Round 17: apply one ini name=value pair via
+/// zend_alter_ini_entry_chars_ex at ACTIVATE stage with
+/// force_change, returning the zend_result. The stage matters:
+/// chars_ex builds the stored value with
+/// `zend_string_init(value, len, !(stage & IN_REQUEST))` — at
+/// STARTUP stage the value is a PERSISTENT (malloc'd) string, and
+/// zif_error_reporting releases a changed error_reporting value
+/// with zend_string_release_ex(value, 0) — i.e. efree — which
+/// corrupts the MM heap ("zend_mm_heap corrupted" after `-d
+/// error_reporting=E_ALL` + a runtime error_reporting() call, 5
+/// .phpt tests). At ACTIVATE stage the value is a normal
+/// request string and the release matches. C avoids the hazard
+/// differently: -d values land in configuration_hash at startup
+/// and php_ini_activate_config dups them non-persistent into the
+/// entry at request start — ACTIVATE stage here is the same
+/// outcome. Used by the CLI HARDCODED_INI below and the -d loop
+/// in run_script_inner.
+unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
+    let n = CString::new(name).unwrap();
+    let v = CString::new(value).unwrap();
+    let name_zstr = zend_string_init(n.as_ptr(), name.len(), false);
+    let rc = zi::zend_alter_ini_entry_chars_ex(
+        std::mem::transmute(name_zstr),
+        v.as_ptr(),
+        value.len(),
+        // Round 17 fix: ZEND_INI_USER, not ZEND_INI_SYSTEM. The
+        // translated zend_alter_ini_entry_ex (faithful to
+        // Zend/zend_ini.c:377) clobbers the entry's modifiable to
+        // SYSTEM when stage == ACTIVATE && modify_type == SYSTEM,
+        // which made every runtime ini_set() / ignore_user_abort()
+        // on a -d or HARDCODED entry fail for the rest of the
+        // request (bug72300, ini_set_types, default_charset all
+        // regressed). C never hits that clobber for -d values: they
+        // are applied once at STARTUP stage (php_init_config), and
+        // the ACTIVATE+SYSTEM path is only php_ini_activate_config
+        // for per-dir/per-host config, which the CLI has none of.
+        // force_change=1 already bypasses the modifiable permission
+        // check, so USER vs SYSTEM only gates the clobber here.
+        // Stage stays ACTIVATE so the value is non-persistent
+        // (the zend_mm_heap fix: STARTUP-stage values are
+        // persistent and zif_error_reporting efrees them).
+        zi::ZEND_INI_USER,
+        zi::ZEND_INI_STAGE_ACTIVATE,
+        1,
+    );
+    zend_string_release(name_zstr);
+    rc
+}
+
+/// Round 17: `cli_register_file_handles` (sapi/cli/php_cli.c:530) —
+/// hand-written, mirrors the C: open php://stdin/stdout/stderr via
+/// php_stream_open_wrapper_ex, set PHP_STREAM_FLAG_NO_RSCR_DTOR_CLOSE
+/// on each, convert to zvals with the php_stream_to_zval macro
+/// (ZVAL_RES + __exposed = 1), and register the STDIN/STDOUT/STDERR
+/// constants (flags 0, module 0). Per request, after the constants
+/// table is rebuilt — this is what closes the round-16 constants
+/// gap (oracle 547 vs Rust 544). C's version runs in do_cli after
+/// request_startup; the harness runs it at the end of
+/// request_startup for the same effect. One deviation: if an open
+/// fails, C closes the other two streams (php_stream_close) and
+/// registers nothing; php_stream_close is not translated, so this
+/// returns without registering and leaks the opened streams — the
+/// path is unreachable in practice (fds 0/1/2 always exist).
+unsafe fn cli_register_file_handles() {
+    let s_in = ms::_php_stream_open_wrapper_ex(
+        b"php://stdin\0".as_ptr() as *const c_char,
+        b"rb\0".as_ptr() as *const c_char,
+        0,
+        ::core::ptr::null_mut(),
+        ::core::ptr::null_mut(),
+    );
+    let s_out = ms::_php_stream_open_wrapper_ex(
+        b"php://stdout\0".as_ptr() as *const c_char,
+        b"wb\0".as_ptr() as *const c_char,
+        0,
+        ::core::ptr::null_mut(),
+        ::core::ptr::null_mut(),
+    );
+    let s_err = ms::_php_stream_open_wrapper_ex(
+        b"php://stderr\0".as_ptr() as *const c_char,
+        b"wb\0".as_ptr() as *const c_char,
+        0,
+        ::core::ptr::null_mut(),
+        ::core::ptr::null_mut(),
+    );
+    // Release stream resources, but don't free the underlying
+    // handles (NO_RSCR_DTOR_CLOSE = 0x200).
+    if !s_in.is_null() {
+        (*s_in).flags |= ms::PHP_STREAM_FLAG_NO_RSCR_DTOR_CLOSE as u32;
+    }
+    if !s_out.is_null() {
+        (*s_out).flags |= ms::PHP_STREAM_FLAG_NO_RSCR_DTOR_CLOSE as u32;
+    }
+    if !s_err.is_null() {
+        (*s_err).flags |= ms::PHP_STREAM_FLAG_NO_RSCR_DTOR_CLOSE as u32;
+    }
+    if s_in.is_null() || s_out.is_null() || s_err.is_null() {
+        return;
+    }
+    // php_stream_to_zval + zend_register_constant, one per handle.
+    // The zval/resource/string types are each module's own
+    // layout-identical copies — transmute across (established
+    // pattern). Z_CONSTANT_FLAGS(value) = 0: the flags live in the
+    // value zval's u2.constant_flags.
+    for (stream, name, name_len) in [
+        (
+            s_in,
+            b"STDIN\0".as_ptr() as *const c_char,
+            5usize,
+        ),
+        (
+            s_out,
+            b"STDOUT\0".as_ptr() as *const c_char,
+            6usize,
+        ),
+        (
+            s_err,
+            b"STDERR\0".as_ptr() as *const c_char,
+            6usize,
+        ),
+    ] {
+        let mut zv: zc::zval = unsafe { ::core::mem::zeroed() };
+        zv.u1.type_info = dr::IS_RESOURCE as u32;
+        zv.value.res = std::mem::transmute::<
+            *mut ms::zend_resource,
+            *mut zc::zend_resource,
+        >((*stream).res);
+        zv.u2.constant_flags = 0;
+        (*stream).set___exposed(1);
+        let name_zstr = crate::zend_string::zend_string_init_interned_request(
+            name, name_len, false,
+        );
+        let mut constant = zc::zend_constant {
+            value: zv,
+            name: std::mem::transmute::<
+                *mut crate::zend_string::zend_string,
+                *mut zc::zend_string,
+            >(name_zstr),
+            filename: ::core::ptr::null_mut(),
+            attributes: ::core::ptr::null_mut(),
+        };
+        zc::zend_register_constant(&raw mut constant);
+    }
+}
+
+/// Round 17: set the executable path for PHP_BINARY (sapi/cli/php.c
+/// do_cli sets sapi_module.executable_location = argv[0], and
+/// php_module_startup's php_binary_init resolves it into
+/// core_globals.php_binary, from which register_main_symbols builds
+/// the PHP_BINARY constant per request). The harness never calls
+/// php_module_startup, so the CLI sets both directly here; the
+/// CString is leaked. Deviation: php_binary_init resolves a bare
+/// argv[0] against $PATH and realpath()s it; the harness stores the
+/// raw argv[0] — the .phpt runner always invokes the CLI by absolute
+/// path, so this only differs for a bare `php` invocation. For the
+/// e2e tests (run_script) it is never called, so PHP_BINARY stays ""
+/// as in round 16.
+pub unsafe fn set_executable_location(path: &str) {
+    let c = CString::new(path).unwrap().into_raw();
+    shim::sapi_module.executable_location = c;
+    mm::core_globals.php_binary = c;
+}
+
 pub unsafe fn request_startup() {
     // Round 16: the harness IS the CLI SAPI (the C oracle is
     // sapi/cli/php) — set sapi_module.name up front, before anything
@@ -193,6 +361,30 @@ pub unsafe fn request_startup() {
     // later (it used to live in OUTPUT_INIT, after the constant
     // registrations). Idempotent; the zeroed static starts NULL.
     shim::sapi_module.name = b"cli\0".as_ptr() as *mut c_char;
+    // Round 17: the rest of the CLI SAPI wiring (sapi/cli/php_cli.c).
+    // phpinfo_as_text = 1 makes phpinfo() plain text like the oracle
+    // CLI (php_cli.c:1336 — without it phpinfo() prints HTML); the
+    // header_handler / send_headers are the CLI's own (the handler
+    // discards every header, so headers_list() stays empty, like the
+    // oracle); log_message gives the log_errors path somewhere to go
+    // (php_log_err_with_severity calls it when set); and
+    // register_server_variables fills $_SERVER (php_cli.c:317).
+    // Idempotent assignments; the zeroed static starts NULL.
+    shim::sapi_module.phpinfo_as_text = 1;
+    shim::sapi_module.header_handler =
+        Some(crate::zend_alloc_shim::sapi_cli_header_handler);
+    shim::sapi_module.send_headers =
+        Some(crate::zend_alloc_shim::sapi_cli_send_headers);
+    shim::sapi_module.log_message = Some(crate::zend_alloc_shim::sapi_cli_log_message);
+    shim::sapi_module.register_server_variables =
+        Some(crate::zend_alloc_shim::sapi_cli_register_variables);
+    // Round 17: reset EG(exit_status) per request. C zeroes the
+    // executor globals at request start (init_executor); the
+    // harness's translated init_executor doesn't touch it, so an
+    // exit(3) in one request leaked its status into the next
+    // request's die()/exit() (which never sets it — it stays 0
+    // unless exit(N) sets it).
+    ea::executor_globals.exit_status = 0;
     // Round 14 (rest): truncate CG(map_ptr_last) to the saved
     // post-startup value (see MAP_PTR_LAST_BASE below) — this is
     // C's zend_deactivate restoring the zend_activate-saved value,
@@ -347,6 +539,71 @@ pub unsafe fn request_startup() {
         );
         assert_eq!(result, zi::SUCCESS);
     });
+    // Round 17: the CLI's HARDCODED_INI (sapi/cli/php_cli.c:116,
+    // applied at :1346): html_errors=0, implicit_flush=1,
+    // output_buffering=0, max_execution_time=0, max_input_time=-1.
+    // The core defaults differ only for html_errors (1),
+    // implicit_flush (0) and max_execution_time (30); the other
+    // two are no-ops but applied for fidelity. Per request: C
+    // restores ini entries to their module-startup values at
+    // request end, and the harness never restores, so re-applying
+    // is the equivalent (a previous request's ini_set must not
+    // leak). -d values applied later in run_script_inner still
+    // win. html_errors=0 is the visible one: with the core default
+    // 1, php_verror HTML-escapes error text (the .phpt baseline's
+    // `&quot;file&quot;` wrappers), while the oracle CLI prints
+    // it raw.
+    for (name, value) in [
+        ("html_errors", "0"),
+        ("implicit_flush", "1"),
+        ("output_buffering", "0"),
+        ("max_execution_time", "0"),
+        ("max_input_time", "-1"),
+    ] {
+        apply_ini_entry(name, value);
+    }
+    // Round 17: reset EG(error_reporting) per request from the ini
+    // entry — mirror OnUpdateErrorReporting (Zend/zend.c:111): NULL
+    // value -> E_ALL, else atoi(value). C restores it via the ini
+    // activate/deactivate cycle; the harness never runs that, so a
+    // runtime error_reporting() call in one request leaked into the
+    // next (it masked E_DEPRECATED and killed the d_startup_origin
+    // test after the assert_options test, which calls
+    // error_reporting(E_ALL & ~E_DEPRECATED)). The -d loop in
+    // run_script_inner re-applies -d values afterwards, so a -d
+    // error_reporting still wins for its request. -d values from a
+    // previous request persist in the entry (like C, where -d is
+    // process-wide), so EG follows them too. Note the harness
+    // stores the entry's NULL default as an empty string (the
+    // oracle's ini_get("error_reporting") is "" too, with
+    // error_reporting() = E_ALL), so "" counts as "no value" here.
+    let er = zi::zend_ini_string(
+        b"error_reporting\0".as_ptr() as *const c_char,
+        15,
+        0,
+    );
+    ea::executor_globals.error_reporting =
+        if er.is_null() || *er == 0 { z::E_ALL } else { libc::atoi(er) };
+    // Round 17: php_startup_sapi_content_types (main/main.c:2368,
+    // php_module_startup) — registers the SAPI content types and
+    // installs php_default_treat_data / php_default_input_filter /
+    // the default post reader via the (now hand-written)
+    // sapi_register_* shims. Once: re-running would re-register
+    // the post entries. Without it the first $_GET access panics:
+    // php_auto_globals_create_get calls sapi_module.treat_data,
+    // which is None in the zeroed sapi_module.
+    static SAPI_CONTENT_TYPES_INIT: Once = Once::new();
+    SAPI_CONTENT_TYPES_INIT.call_once(|| unsafe {
+        mct::php_startup_sapi_content_types();
+    });
+    // Round 17: php_startup_auto_globals (main/main.c:2366) —
+    // registers the $_GET/$_POST/$_COOKIE/$_SERVER/$_ENV/$_REQUEST/
+    // $_FILES auto-global handlers. Per request, not Once:
+    // request_startup mallocs a fresh CG(auto_globals) table at the
+    // top (like C's zend_activate, which copies the global table
+    // into a fresh one), so a Once registration would be lost on
+    // the next request.
+    mv::php_startup_auto_globals();
     // Round 12: the 19 math constants (M_E/M_PI/.../INF/NAN) are
     // now registered by `bf::register_basic_functions_symbols(0)`
     // below (the standard extension's generated constants
@@ -472,6 +729,27 @@ pub unsafe fn request_startup() {
     let result = ms::php_register_url_stream_wrapper(
         b"ftp\0".as_ptr() as *const c_char,
         std::mem::transmute(&raw const ffw::php_stream_ftp_wrapper),
+    );
+    assert_eq!(result, ms::SUCCESS);
+    // Round 17: same for "file" and "data" (ext/standard/
+    // basic_functions.c `zm_startup_basic` :345/:347). The "file"
+    // (plain) wrapper is what plain-path fopen() falls back on —
+    // and, once ANY userspace wrapper is registered
+    // (FG(stream_wrappers) set), php_stream_locate_url_wrapper
+    // looks it up in the hash and warns "file:// wrapper is
+    // disabled in the server configuration" when it is missing
+    // (that is what broke every userspace-wrapper test in the
+    // .phpt baseline, e.g. bug27508, and stream_wrapper_unregister
+    // ("file")). The "data" wrapper is php_stream_rfc2397_wrapper
+    // (main/streams/memory.c). Per request like php/http/ftp above.
+    let result = ms::php_register_url_stream_wrapper(
+        b"file\0".as_ptr() as *const c_char,
+        std::mem::transmute(&raw const mpw::php_plain_files_wrapper),
+    );
+    assert_eq!(result, ms::SUCCESS);
+    let result = ms::php_register_url_stream_wrapper(
+        b"data\0".as_ptr() as *const c_char,
+        std::mem::transmute(&raw const msm::php_stream_rfc2397_wrapper),
     );
     assert_eq!(result, ms::SUCCESS);
     // Mirror `file_globals_ctor` (ext/standard/file.c): the file
@@ -652,6 +930,19 @@ pub unsafe fn request_startup() {
     // handlers, reading its properties fails.
     ic::php_ce_incomplete_class = std::mem::transmute(bf::register_class___PHP_Incomplete_Class());
     ic::php_register_incomplete_class_handlers();
+    // Round 17: RoundingMode enum (`register_class_RoundingMode`,
+    // ext/standard/basic_functions.c `zm_startup_basic`) — same
+    // spot as AssertionError above: the full basic MINIT cannot
+    // run, so the class is registered directly here. The result is
+    // stored in the math module's own `rounding_mode_ce` static
+    // (math.c defines it for real; basic_functions.c only declares
+    // it extern) — zif_round reads it to validate the mode
+    // argument, and `RoundingMode::PositiveInfinity` is how
+    // round() spells its modes since PHP 8.4. Without it every
+    // use is a class-not-found Error.
+    // (register_class_RoundingMode made pub in
+    // ext_standard_basic_functions.rs, round 17.)
+    em::rounding_mode_ce = std::mem::transmute(bf::register_class_RoundingMode());
     // Round 9: ext/date (php_date.c) — `date_register_classes()`
     // (php_date_arginfo.h) registers DateTime/DateTimeImmutable/
     // DateTimeZone/DateInterval/DatePeriod and the Date* exception
@@ -1222,6 +1513,16 @@ pub unsafe fn request_startup() {
     z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
     let execute_ex_fn: unsafe extern "C" fn(*mut e::zend_execute_data) = e::execute_ex;
     ea::zend_execute_ex = Some(std::mem::transmute(execute_ex_fn));
+    // Round 17: `gc_collect_cycles` (Zend/zend.c:1006, in
+    // zend_startup) — the harness never calls zend_startup, so the
+    // pointer stayed None and gc_possible_root_when_full panicked
+    // ("non-null function pointer") whenever the GC threshold was
+    // hit (the zend_gc.rs:1904 panics in the .phpt baseline, e.g.
+    // count_recursive_stack_limit). With GC actually running, cycle
+    // collection now happens — destructor ordering on cycles may
+    // shift e2e outputs; the full suite will tell.
+    crate::zend_gc::gc_collect_cycles =
+        Some(crate::zend_gc::zend_gc_collect_cycles);
     // Round 14 (rest): mirror main/main.c `php_module_startup` for
     // ticks — `php_startup_ticks` (llist_init of PG(tick_functions),
     // Once: re-init would leak) and wire the executor's
@@ -1283,16 +1584,12 @@ pub unsafe fn request_startup() {
     // Round 9: output buffering (main/output.c). Mirror
     // php_module_startup (main/main.c:2255, 2275): php_output_startup()
     // once, then route echo through php_output_write. The SAPI write
-    // (sapi_module.ub_write) is the harness capture, and headers_sent
-    // is set: the CLI SAPI has no real headers, and php_header is
-    // still a gen-shim abort stub — php_output_header() calls it
-    // whenever headers have not been sent yet, so without this the
-    // first echo would abort. php_output_direct is pointed at the
-    // capture too (it is the fallback for unbuffered/disabled writes).
+    // (sapi_module.ub_write) is the harness capture.
+    // php_output_direct is pointed at the capture too (it is the
+    // fallback for unbuffered/disabled writes).
     static OUTPUT_INIT: Once = Once::new();
     OUTPUT_INIT.call_once(|| unsafe {
         mo::php_output_startup();
-        shim::sapi_globals.headers_sent = 1;
         shim::sapi_module.ub_write = Some(capture_write);
         // (sapi_module.name is set at the top of request_startup —
         // register_main_symbols needs it before this Once runs.)
@@ -1302,6 +1599,15 @@ pub unsafe fn request_startup() {
     // reset the output globals and the handler stack.
     mo::php_output_activate();
     zend_write = Some(mo::php_output_write);
+    // Round 17: sapi_activate (main/SAPI.c:436) — init the headers
+    // llist, send_default_content_type=1, http_status_line/mimetype
+    // NULL, headers_sent=0, proto_num=1000. Per request, like C.
+    // (Round 13 hardwired headers_sent=1 in OUTPUT_INIT above
+    // because php_header called the sapi_send_headers abort stub
+    // on first output; the stub is now a faithful implementation,
+    // so the hardwire is gone and header() works before output —
+    // see zend_alloc_shim.rs.)
+    crate::zend_alloc_shim::sapi_activate();
     // Round 14 (rest): save CG(map_ptr_last) after all the MINITs
     // above (the zend_activate side of the save/restore pair — see
     // the restore at the top of this function). Everything allocated
@@ -1314,6 +1620,10 @@ pub unsafe fn request_startup() {
     // attributes runtime errors to the active function name instead
     // of "PHP Startup". Idempotent; runs every request_startup.
     mm::php_harness_module_startup_done();
+    // Round 17: cli_register_file_handles (sapi/cli/php_cli.c:530,
+    // do_cli) — STDIN/STDOUT/STDERR constants from the stdio
+    // streams. Per request, after the constants table is rebuilt.
+    cli_register_file_handles();
 }
 
 // Round 14 (rest): the ce-cache (ZSTR_VALID_CE_CACHE) lives in
@@ -1334,8 +1644,10 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// Compile `code` and run it, returning everything it `echo`ed.
 /// Test entry point: the filename is `test.php` and a parse failure
 /// panics, exactly like the old `run_script` in the test file.
+/// Round 17: argv is just the script name (no trailing args).
 pub unsafe fn run_script(code: &str) -> Vec<u8> {
-    let (out, _exit_code) = run_script_inner(code, "test.php", &[], false);
+    let (out, _exit_code) =
+        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()]);
     out
 }
 
@@ -1345,15 +1657,19 @@ pub unsafe fn run_script(code: &str) -> Vec<u8> {
 /// go into the returned output (via `cli_error_cb`, interleaved in
 /// execution order like the oracle's stdout), not to stderr.
 /// `ini` applies `-d name=value` overrides after request
-/// startup (via `zend_alter_ini_entry_chars_ex` at startup stage with
-/// force, mirroring how the CLI applies -d in php_init_config); unknown
-/// or unchangeable names are reported on stderr and ignored.
+/// startup (via `apply_ini_entry` at ACTIVATE stage with force,
+/// mirroring how the CLI applies -d in php_init_config). A failed
+/// -d is silent, like the C CLI: unknown names are accepted and
+/// invalid values fail inside their own on_modify (which warns).
+/// Round 17: `argv` is the full request argv ([script path, args...]);
+/// when empty it defaults to `[filename]`.
 pub unsafe fn run_script_named(
     code: &str,
     filename: &str,
     ini: &[(&str, &str)],
+    argv: &[String],
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true)
+    run_script_inner(code, filename, ini, true, argv)
 }
 
 /// CLI error callback: mirror main/main.c php_error_cb's plain-text
@@ -1378,6 +1694,25 @@ unsafe extern "C" fn cli_error_cb(
     {
         return;
     }
+    // Round 17: the other half of php_error_cb's gate (main/main.c
+    // 1366-1545): display only when display_errors is on, and log to
+    // the SAPI log when log_errors is on. display_errors is a uint8
+    // mode (php_get_display_errors_mode): 0 off, 1 stdout, 2 stderr
+    // (PHP_DISPLAY_ERRORS_STDERR). The log line ("PHP {label}:  {msg}
+    // in {file} on line {n}") goes through php_log_err_with_severity,
+    // which calls sapi_module.log_message (the CLI's eprintln) when
+    // error_log is unset — straight to real stderr, at error time,
+    // NOT the capture: in the oracle the log line precedes the
+    // script's stdout. (Only 1 test in the 8 .phpt extensions sets
+    // log_errors=1, and none set display_errors=0/stderr, so the
+    // ordering divergence is negligible.) The syslog type is only
+    // used by the syslog() path, which the harness never takes
+    // (error_log is unset); the mapping below is C's anyway.
+    let display_errors = mm::core_globals.display_errors;
+    let log_errors = mm::core_globals.log_errors;
+    if display_errors == 0 && !log_errors {
+        return;
+    }
     let label = z::zend_error_type_label(type_0);
     let msg = if message.is_null() {
         String::new()
@@ -1393,6 +1728,41 @@ unsafe extern "C" fn cli_error_cb(
             .to_string_lossy()
             .into_owned()
     };
+    if log_errors {
+        let syslog_type = match type_ & z::E_ALL {
+            t if t == z::E_ERROR
+                || t == z::E_CORE_ERROR
+                || t == z::E_COMPILE_ERROR
+                || t == z::E_USER_ERROR
+                || t == z::E_RECOVERABLE_ERROR => 3, // LOG_ERR
+            t if t == z::E_WARNING
+                || t == z::E_CORE_WARNING
+                || t == z::E_COMPILE_WARNING
+                || t == z::E_USER_WARNING => 4, // LOG_WARNING
+            t if t == z::E_NOTICE || t == z::E_USER_NOTICE => 5, // LOG_NOTICE
+            _ => 6, // LOG_INFO (deprecated, strict, parse)
+        };
+        let log = format!("PHP {label}:  {msg} in {file} on line {error_lineno}");
+        let log_c = CString::new(log).unwrap();
+        mm::php_log_err_with_severity(log_c.as_ptr(), syslog_type);
+    }
+    // Round 17 fix: log and display are independent in C (main/main.c
+    // 1366-1545) — with log_errors=1 and display_errors=0 the error
+    // is logged and NOT displayed. The capture write below must be
+    // gated on display_errors, not just reached past the log block.
+    if display_errors == 0 {
+        return;
+    }
+    if display_errors == 2 {
+        // PHP_DISPLAY_ERRORS_STDERR: real stderr, not the capture.
+        // C writes the same message to stderr via fprintf, WITHOUT
+        // the leading "\n" the stdout path uses (main/main.c:141-147;
+        // verified against the oracle: the stderr line starts
+        // directly with "Warning:").
+        eprintln!("{label}: {msg} in {file} on line {error_lineno}");
+        return;
+    }
+    // display_errors == 1 (stdout): the existing capture write below.
     let text = format!("\n{label}: {msg} in {file} on line {error_lineno}\n");
     OUTPUT.lock().unwrap().extend_from_slice(text.as_bytes());
 }
@@ -1629,6 +1999,7 @@ unsafe fn run_script_inner(
     filename: &str,
     ini: &[(&str, &str)],
     cli_mode: bool,
+    argv: &[String],
 ) -> (Vec<u8>, i32) {
     let _mm = crate::init_mm_for_tests();
     if cli_mode {
@@ -1638,28 +2009,63 @@ unsafe fn run_script_inner(
     activate_interned_strings();
     request_startup();
     OUTPUT.lock().unwrap().clear();
+    // Round 17: thread the CLI argv into the request (sapi/cli/php.c
+    // do_cli): SG(request_info).argc/argv = [php_self, args...] with
+    // argv[0] the script path as given, and CLI_PHP_SELF /
+    // CLI_SCRIPT_FILENAME for sapi_cli_register_variables. The
+    // CStrings are leaked (per request, a few KB at most — the
+    // harness already leaks per call elsewhere). Must be set before
+    // php_hash_environment below, which registers $argv/$argc and
+    // activates the auto-globals ($_SERVER comes from
+    // register_server_variables).
+    let script_path = argv.first().map(|s| s.as_str()).unwrap_or(filename);
+    let mut argv_ptrs: Vec<*mut c_char> = Vec::with_capacity(argv.len().max(1));
+    if argv.is_empty() {
+        argv_ptrs.push(CString::new(script_path).unwrap().into_raw());
+    } else {
+        for a in argv {
+            argv_ptrs.push(CString::new(a.as_str()).unwrap().into_raw());
+        }
+    }
+    let argc = argv_ptrs.len() as ::core::ffi::c_int;
+    let argv_ptr = argv_ptrs.leak().as_mut_ptr();
+    shim::sapi_globals.request_info.argc = argc;
+    shim::sapi_globals.request_info.argv = argv_ptr;
+    crate::zend_alloc_shim::CLI_PHP_SELF =
+        CString::new(script_path).unwrap().into_raw();
+    crate::zend_alloc_shim::CLI_SCRIPT_FILENAME =
+        CString::new(script_path).unwrap().into_raw();
     // CLI `-d` overrides (see `run_script_named`). Values pass through
     // eval_ini_expr first: the C CLI parses -d pairs as ini syntax, so
     // `error_reporting=E_ALL` arrives as "30719", not "E_ALL".
+    // Round 17: re-arm the module-startup flags around the loop (see
+    // php_harness_module_startup_begin): C applies -d during module
+    // startup, so ini errors raised here are attributed to "PHP
+    // Startup", not "Unknown" (the assert.* deprecation origin).
+    // Also via apply_ini_entry (ACTIVATE stage — see its note on the
+    // persistent-string heap corruption at STARTUP stage).
+    mm::php_harness_module_startup_begin();
     for (name, value) in ini {
         let value = eval_ini_expr(value).unwrap_or_else(|| value.to_string());
         let value = value.as_str();
-        let n = CString::new(*name).unwrap();
-        let v = CString::new(value).unwrap();
-        let name_zstr = zend_string_init(n.as_ptr(), name.len(), false);
-        let rc = zi::zend_alter_ini_entry_chars_ex(
-            std::mem::transmute(name_zstr),
-            v.as_ptr(),
-            value.len(),
-            zi::ZEND_INI_SYSTEM,
-            zi::ZEND_INI_STAGE_STARTUP,
-            1,
-        );
-        zend_string_release(name_zstr);
-        if cli_mode && rc != zi::SUCCESS {
-            eprintln!("php: cannot set ini '{name}' to '{value}'");
-        }
+        // Round 17: a failed -d is SILENT in the C CLI — no
+        // "cannot set ini" message. Unknown names are accepted into
+        // configuration_hash, and known names with invalid values
+        // fail inside their own on_modify (which already warned, e.g.
+        // the date.timezone "Invalid ... value" warning); the CLI
+        // prints nothing extra for either. The harness used to
+        // eprintln here, which broke the date.timezone and session
+        // .phpt tests that pass -d values C rejects.
+        let _rc = apply_ini_entry(name, value);
     }
+    mm::php_harness_module_startup_done();
+    // Round 17: php_hash_environment (main/php_variables.c, called
+    // from php_request_startup): registers $argv/$argc into
+    // EG(symbol_table) from SG(request_info).argc/argv and activates
+    // the auto-globals (php_auto_globals_create_server copies
+    // $argc/$argv into $_SERVER['argc'/'argv'], and
+    // sapi_cli_register_variables fills the rest of $_SERVER).
+    let _ = mv::php_hash_environment();
 
     let cstr = CString::new(code).unwrap();
     let src = zend_string_init(cstr.as_ptr(), code.len(), false);
@@ -1720,6 +2126,19 @@ unsafe fn run_script_inner(
     e::zend_execute(op_array as *mut e::zend_op_array, &mut retval);
     zend_string_release(src);
     if cli_mode && !ea::executor_globals.exception.is_null() {
+        // Round 17: exit()/die() throws an unwind-exit exception
+        // (zend_ce_unwind_exit, via zend_throw_unwind_exit from
+        // zif_exit). C's php_execute_simple_script returns
+        // EG(exit_status) for it — 0 by default, or the exit()/die()
+        // argument — instead of printing a fatal and exiting 255.
+        let ex_obj = ea::executor_globals.exception;
+        if ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
+            request_tail();
+            return (
+                OUTPUT.lock().unwrap().clone(),
+                ea::executor_globals.exit_status,
+            );
+        }
         // Uncaught exception: mirror php_execute_script, which calls
         // zend_exception_error and exits 255. Print it before the
         // request tail (C prints the fatal before RSHUTDOWN flushes
@@ -1736,6 +2155,21 @@ unsafe fn run_script_inner(
 /// The end-of-request tail (mirrors RSHUTDOWN pieces): flush output
 /// buffers, run the pcre RSHUTDOWN, clear the tick-function list.
 unsafe fn request_tail() {
+    // Round 17: zend_ini_deactivate (Zend/zend_ini.c, called from
+    // zend_deactivate at request end) — restores every ini entry
+    // modified during the request to its pre-request value, calling
+    // each entry's on_modify with the orig value (so EG(error_reporting)
+    // is restored by OnUpdateErrorReporting, assert.active by
+    // OnUpdateActiveBool, ...). Without it a runtime error_reporting()
+    // or assert_options() call leaked into the next request in the
+    // shared test process (the d_startup_origin failure: the
+    // assert_options test's error_reporting(E_ALL & ~E_DEPRECATED)
+    // masked E_DEPRECATED for every later test). The restore does
+    // NOT re-fire the assert deprecation: php_must_emit_ini_deprecation
+    // is false at DEACTIVATE stage. -d / HARDCODED_INI values applied
+    // at ACTIVATE stage are restored too, and re-applied by the next
+    // request_startup / -d loop, so nothing observable changes.
+    zi::zend_ini_deactivate();
     // Round 9: end output buffering for this request (mirrors
     // RSHUTDOWN's php_output_end_all, main/main.c:2018): flush any
     // buffers the script left open, so the next test starts at ob

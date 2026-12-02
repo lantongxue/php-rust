@@ -66,104 +66,1067 @@ pub unsafe extern "C" fn sapi_flush() -> ::core::ffi::c_int {
 
 
 // ---------------------------------------------------------------------------
-// `sapi_header_op` (main/SAPI.c:682, round 13) — FAITHFUL, hand-written.
+// SAPI header machinery (main/SAPI.c, round 17) — FAITHFUL, hand-written.
 //
-// The whole SAPI.c TU (1,182 lines) is not translated; this one
-// function is all the header path needs. The C is:
+// The whole SAPI.c TU (1,182 lines) is not translated. Round 13 wrote a
+// partial `sapi_header_op` (headers-sent branch + SET_STATUS only) and
+// the harness hardwired SG(headers_sent) = 1 because `php_header` (the
+// SAPI send, ext/standard/head.c:70, translated) calls the gen-shim
+// abort stub `sapi_send_headers` on first output. Round 17 finishes
+// the job: `sapi_send_headers` and the full `sapi_header_op` are
+// implemented here, the hardwire is gone (headers_sent starts 0 per
+// request, like C's sapi_activate), and the CLI SAPI's own handlers
+// (`sapi_cli_header_handler`, `sapi_cli_send_headers`) are wired in
+// request_startup.
 //
-//   if (SG(headers_sent) && !SG(request_info).no_headers) {
-//       filename = php_output_get_start_filename();
-//       lineno = php_output_get_start_lineno();
-//       if (filename) sapi_error(E_WARNING, "Cannot modify header
-//           information - headers already sent by (output started
-//           at %s:%d)", filename, lineno);
-//       else sapi_error(E_WARNING, "Cannot modify header
-//           information - headers already sent");
-//       return FAILURE;
-//   }
-//   switch (op) {
-//       case SAPI_HEADER_SET_STATUS:
-//           sapi_update_response_code((int)(intptr_t) arg);
-//           return SUCCESS;
-//       case SAPI_HEADER_ADD / REPLACE / DELETE_PREFIX / DELETE:
-//           ... estrndup + trim + header_handler + llist ...
-//       case SAPI_HEADER_DELETE_ALL:
-//           ... header_handler + zend_llist_clean ...
-//       default: return FAILURE;
-//   }
-//
-// The harness hardwires SG(headers_sent) = 1 (the capture is the
-// output — see request_startup), so in the harness EVERY call
-// takes the first branch: header()/setcookie()/http_response_code()
-// warn and fail, exactly like real CLI after output has started.
-// That branch is implemented fully below. SAPI_HEADER_SET_STATUS
-// is also implemented (6 lines, via the C `sapi_update_response_code`
-// static, inlined here) — unreachable in the harness today, but
-// honest for a future harness that doesn't hardwire headers_sent.
-// The ADD/REPLACE/DELETE branches are NOT implemented: they need
-// the SAPI.c header-list machinery (sapi_remove_header,
-// sapi_extract_response_code, estrndup'd list entries) that is
-// still untranslated, so they keep the abort-stub behaviour with
-// a message naming the op. If SAPI.c is ever translated,
-// gen-shim.py removes this automatically (it deletes hand-written
-// items whose symbol becomes really defined).
-//
-// Warning delivery: the C calls `sapi_module.sapi_error`, which
-// the harness never sets (zeroed sapi_module) — the CLI SAPI's
-// handler ultimately calls zend_error, so this calls the
-// translated `zend_error` directly (same visible Warning, same
-// @ suppression via EG(error_reporting)). NOTE: the translated
-// zend_error is the round-3 lossy one (it uses the raw format
-// string as the message and cannot forward variadics), so the
-// message is fully formatted here in Rust first and passed as a
-// complete string with no % directives.
+// Observable CLI semantics this reproduces (all verified against the
+// oracle CLI):
+// - header() before any output succeeds silently and stores nothing:
+//   the CLI header handler returns 0, so sapi_header_add_op frees the
+//   header instead of adding it — headers_list() is always empty.
+// - header() with \n, \r or NUL warns ("Header may not contain more
+//   than a single header, new line detected" / "... NUL bytes") and
+//   returns FAILURE; header() after output warns "Cannot modify header
+//   information - headers already sent by (output started at file:line)"
+//   (the file:line comes from the translated php_output_header, which
+//   records it at first output).
+// - header("HTTP/...") and header("Location: ...") update the response
+//   code (302 for Location); http_response_code() reads it.
+// - setcookie() goes through the same sapi_header_op ADD path.
+// Warning delivery uses the translated `zend_error` (real variadic
+// since round 14), so format + args are passed through directly.
+// If SAPI.c is ever translated, gen-shim.py removes these
+// automatically (it deletes hand-written items whose symbol becomes
+// really defined).
 // ---------------------------------------------------------------------------
+
+/// `sapi_free_header` (main/SAPI.c:105): efree the header string.
+unsafe fn sapi_free_header(
+    h: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
+) {
+    if !(*h).header.is_null() {
+        crate::zend_alloc::_efree((*h).header as *mut ::core::ffi::c_void);
+    }
+}
+
+/// llist dtor wrapper for the headers list (zend_llist_init takes
+/// `fn(*mut c_void)`; the element data is a sapi_header_struct).
+unsafe extern "C" fn sapi_free_header_llist(data: *mut ::core::ffi::c_void) {
+    sapi_free_header(data as *mut crate::ext_opcache_zend_accelerator::sapi_header_struct);
+}
+
+/// `sapi_update_response_code` (main/SAPI.c:590): no-op if the code did
+/// not change; else free the status line and set the new code.
+unsafe fn sapi_update_response_code(ncode: ::core::ffi::c_int) {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).sapi_headers.http_response_code == ncode {
+        return;
+    }
+    if !(*sg).sapi_headers.http_status_line.is_null() {
+        crate::zend_alloc::_efree(
+            (*sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
+        );
+        (*sg).sapi_headers.http_status_line = ::core::ptr::null_mut();
+    }
+    (*sg).sapi_headers.http_response_code = ncode;
+}
+
+/// `sapi_extract_response_code` (main/SAPI.c:574): the code after the
+/// first non-doubled space in a status line, or 200.
+unsafe fn sapi_extract_response_code(
+    header_line: *const ::core::ffi::c_char,
+) -> ::core::ffi::c_int {
+    let mut ptr = header_line;
+    while *ptr != 0 {
+        if *ptr == b' ' as ::core::ffi::c_char
+            && *ptr.offset(1) != b' ' as ::core::ffi::c_char
+        {
+            return libc::atoi(ptr.offset(1));
+        }
+        ptr = ptr.offset(1);
+    }
+    200
+}
+
+/// `sapi_apply_default_charset` (main/SAPI.c:369): if the mimetype is
+/// text/* without a charset, append ";charset=<default_charset>" (from
+/// SG(default_charset), or "UTF-8") and return the new length; else 0.
+unsafe fn sapi_apply_default_charset(
+    mimetype: *mut *mut ::core::ffi::c_char,
+    len: usize,
+) -> usize {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let charset: *const ::core::ffi::c_char = if !(*sg).default_charset.is_null() {
+        (*sg).default_charset
+    } else {
+        b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
+    };
+    if !(*mimetype).is_null()
+        && *charset != 0
+        && libc::strncmp(
+            *mimetype,
+            b"text/\0" as *const u8 as *const ::core::ffi::c_char,
+            5,
+        ) == 0
+        && libc::strstr(
+            *mimetype,
+            b"charset=\0" as *const u8 as *const ::core::ffi::c_char,
+        )
+        .is_null()
+    {
+        let charset_len = libc::strlen(charset);
+        // ";charset=" is 9 bytes.
+        let newlen = len + 9 + charset_len;
+        let newtype =
+            crate::zend_alloc::_emalloc(newlen + 1) as *mut ::core::ffi::c_char;
+        std::ptr::copy_nonoverlapping(*mimetype, newtype, len);
+        std::ptr::copy_nonoverlapping(
+            b";charset=\0" as *const u8 as *const ::core::ffi::c_char,
+            newtype.add(len),
+            9,
+        );
+        std::ptr::copy_nonoverlapping(charset, newtype.add(len + 9), charset_len);
+        *newtype.add(newlen) = 0;
+        crate::zend_alloc::_efree(*mimetype as *mut ::core::ffi::c_void);
+        *mimetype = newtype;
+        return newlen;
+    }
+    0
+}
+
+/// `get_default_content_type` (main/SAPI.c:303): "<mimetype>[; charset=
+/// <charset>]", from SG(default_mimetype)/SG(default_charset) or the
+/// SAPI defaults ("text/html" / "UTF-8"). Only the prefix_len=0 form
+/// is used here (sapi_send_headers calls it with 0).
+unsafe fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::c_char {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let mimetype: *const ::core::ffi::c_char = if !(*sg).default_mimetype.is_null() {
+        (*sg).default_mimetype
+    } else {
+        b"text/html\0" as *const u8 as *const ::core::ffi::c_char
+    };
+    let charset: *const ::core::ffi::c_char = if !(*sg).default_charset.is_null() {
+        (*sg).default_charset
+    } else {
+        b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
+    };
+    let mimetype_len = libc::strlen(mimetype) as u32;
+    let charset_len = libc::strlen(charset) as u32;
+    let content_type: *mut ::core::ffi::c_char;
+    if *charset != 0
+        && libc::strncasecmp(
+            mimetype,
+            b"text/\0" as *const u8 as *const ::core::ffi::c_char,
+            5,
+        ) == 0
+    {
+        // "; charset=" is 10 bytes; len counts the string without NUL.
+        *len_out = mimetype_len + 10 + charset_len;
+        content_type =
+            crate::zend_alloc::_emalloc((*len_out as usize) + 1) as *mut ::core::ffi::c_char;
+        std::ptr::copy_nonoverlapping(mimetype, content_type, mimetype_len as usize);
+        std::ptr::copy_nonoverlapping(
+            b"; charset=\0" as *const u8 as *const ::core::ffi::c_char,
+            content_type.add(mimetype_len as usize),
+            10,
+        );
+        std::ptr::copy_nonoverlapping(
+            charset,
+            content_type.add(mimetype_len as usize + 10),
+            charset_len as usize,
+        );
+        *content_type.add(*len_out as usize) = 0;
+    } else {
+        *len_out = mimetype_len;
+        content_type =
+            crate::zend_alloc::_emalloc((*len_out as usize) + 1) as *mut ::core::ffi::c_char;
+        std::ptr::copy_nonoverlapping(mimetype, content_type, mimetype_len as usize + 1);
+    }
+    content_type
+}
+
+/// `sapi_remove_header` (main/SAPI.c:609): remove every list entry
+/// whose header starts with `name` (len bytes) followed by ':' (or,
+/// for DELETE_PREFIX, anything past prefix_len). Walks the llist by
+/// hand like the C does; the SG list is the ext_opcache module's
+/// layout-identical copy, transmuted once to the zend_llist.rs type.
+unsafe fn sapi_remove_header(
+    l: *mut crate::zend_llist::zend_llist,
+    name: *const ::core::ffi::c_char,
+    len: usize,
+    prefix_len: usize,
+) {
+    let mut current = (*l).head;
+    while !current.is_null() {
+        let header = (*current).data.as_mut_ptr()
+            as *mut crate::ext_opcache_zend_accelerator::sapi_header_struct;
+        let next = (*current).next;
+        if (*header).header_len > len
+            && (*(*header).header.add(len) == b':' as ::core::ffi::c_char
+                || (prefix_len != 0 && len > prefix_len))
+            && libc::strncasecmp((*header).header, name, len) == 0
+        {
+            if !(*current).prev.is_null() {
+                (*(*current).prev).next = next;
+            } else {
+                (*l).head = next;
+            }
+            if !next.is_null() {
+                (*next).prev = (*current).prev;
+            } else {
+                (*l).tail = (*current).prev;
+            }
+            sapi_free_header(header);
+            crate::zend_alloc::_efree(current as *mut ::core::ffi::c_void);
+            (*l).count -= 1;
+        }
+        current = next;
+    }
+}
+
+/// The SG headers list as the zend_llist.rs type (the SG copy lives in
+/// the ext_opcache module; the two structs are layout-identical).
+unsafe fn sg_headers_llist() -> *mut crate::zend_llist::zend_llist {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    std::mem::transmute::<
+        *mut crate::ext_opcache_zend_accelerator::zend_llist,
+        *mut crate::zend_llist::zend_llist,
+    >(&raw mut (*sg).sapi_headers.headers)
+}
+
+/// `sapi_header_add_op` (main/SAPI.c:661): hand the header to the SAPI
+/// header handler; if there is none, or it returns SAPI_HEADER_ADD,
+/// store the header in the list (REPLACE removes a same-name entry
+/// first); else free it.
+unsafe fn sapi_header_add_op(
+    op: crate::ext_standard_head::sapi_header_op_enum,
+    sapi_header: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
+) {
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let store = match (*module).header_handler {
+        None => true,
+        Some(handler) => {
+            let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+            (crate::ext_standard_head::SAPI_HEADER_ADD as ::core::ffi::c_int
+                & handler(sapi_header, op, &raw mut (*sg).sapi_headers))
+                != 0
+        }
+    };
+    if store {
+        if op == crate::ext_standard_head::SAPI_HEADER_REPLACE {
+            let colon_offset =
+                libc::strchr((*sapi_header).header, b':' as ::core::ffi::c_int);
+            if !colon_offset.is_null() {
+                let sav = *colon_offset;
+                *colon_offset = 0;
+                sapi_remove_header(
+                    sg_headers_llist(),
+                    (*sapi_header).header,
+                    libc::strlen((*sapi_header).header),
+                    0,
+                );
+                *colon_offset = sav;
+            }
+        }
+        crate::zend_llist::zend_llist_add_element(
+            sg_headers_llist(),
+            sapi_header as *const ::core::ffi::c_void,
+        );
+    } else {
+        sapi_free_header(sapi_header);
+    }
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn sapi_header_op(
     op: crate::ext_standard_head::sapi_header_op_enum,
     arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     // SUCCESS = 0, FAILURE = -1 (Zend/zend_types.h ZEND_RESULT_CODE).
+    // Faithful port of main/SAPI.c sapi_header_op (SAPI.c:682-863).
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).headers_sent != 0 && !(*sg).request_info.no_headers {
         let filename = crate::main_output::php_output_get_start_filename();
-        let msg = if filename.is_null() {
-            std::ffi::CString::new(
-                "Cannot modify header information - headers already sent",
-            )
-            .unwrap()
+        if filename.is_null() {
+            crate::zend::zend_error(
+                crate::zend::E_WARNING,
+                b"Cannot modify header information - headers already sent\0"
+                    as *const u8 as *const ::core::ffi::c_char,
+            );
         } else {
-            let name = std::ffi::CStr::from_ptr(filename).to_string_lossy();
             let lineno = crate::main_output::php_output_get_start_lineno();
-            std::ffi::CString::new(format!(
-                "Cannot modify header information - headers already sent by (output started at {name}:{lineno})"
-            ))
-            .unwrap()
-        };
-        crate::zend::zend_error(crate::zend::E_WARNING, msg.as_ptr());
+            crate::zend::zend_error(
+                crate::zend::E_WARNING,
+                b"Cannot modify header information - headers already sent by (output started at %s:%d)\0"
+                    as *const u8 as *const ::core::ffi::c_char,
+                filename,
+                lineno,
+            );
+        }
         return -1;
     }
+
     if op == crate::ext_standard_head::SAPI_HEADER_SET_STATUS {
-        // sapi_update_response_code (SAPI.c, static): no-op if the
-        // code did not change; else free the status line and set
-        // the new code.
-        let ncode = arg as usize as ::core::ffi::c_int;
-        if (*sg).sapi_headers.http_response_code != ncode {
-            if !(*sg).sapi_headers.http_status_line.is_null() {
-                crate::zend_alloc::_efree(
-                    (*sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
-                );
-                (*sg).sapi_headers.http_status_line =
-                    ::core::ptr::null_mut::<::core::ffi::c_char>();
-            }
-            (*sg).sapi_headers.http_response_code = ncode;
-        }
+        sapi_update_response_code(arg as usize as ::core::ffi::c_int);
         return 0;
     }
-    eprintln!(
-        "php-c2rust shim: sapi_header_op(op={op}) called but the SAPI.c header-list branches are not translated yet"
+
+    // ADD / REPLACE / DELETE_PREFIX / DELETE take a sapi_header_line*;
+    // DELETE_ALL takes void. Anything else fails.
+    let mut header_line: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+    let mut header_line_len: usize = 0;
+    let mut header_len: usize = 0;
+    let mut http_response_code: ::core::ffi::c_int = 0;
+    if op == crate::ext_standard_head::SAPI_HEADER_ADD
+        || op == crate::ext_standard_head::SAPI_HEADER_REPLACE
+        || op == crate::ext_standard_head::SAPI_HEADER_DELETE_PREFIX
+        || op == crate::ext_standard_head::SAPI_HEADER_DELETE
+    {
+        let p = arg as *mut crate::ext_standard_head::sapi_header_line;
+        if (*p).line.is_null() || (*p).line_len == 0 {
+            return -1;
+        }
+        header_line_len = (*p).line_len;
+        header_line =
+            crate::zend_alloc::_emalloc(header_line_len + 1) as *mut ::core::ffi::c_char;
+        std::ptr::copy_nonoverlapping((*p).line, header_line, header_line_len);
+        *header_line.add(header_line_len) = 0;
+        if op == crate::ext_standard_head::SAPI_HEADER_DELETE_PREFIX {
+            header_len = (*p).c2rust_unnamed.header_len;
+            http_response_code = 0;
+        } else {
+            header_len = 0;
+            http_response_code = (*p).c2rust_unnamed.response_code as ::core::ffi::c_int;
+        }
+    } else if op == crate::ext_standard_head::SAPI_HEADER_DELETE_ALL {
+        let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+        if let Some(handler) = (*module).header_handler {
+            let mut sapi_header =
+                crate::ext_opcache_zend_accelerator::sapi_header_struct {
+                    header: ::core::ptr::null_mut(),
+                    header_len: 0,
+                };
+            handler(
+                &raw mut sapi_header,
+                op,
+                &raw mut (*sg).sapi_headers,
+            );
+        }
+        crate::zend_llist::zend_llist_clean(sg_headers_llist());
+        return 0;
+    } else {
+        return -1;
+    }
+
+    // Cut off trailing spaces, linefeeds and carriage-returns.
+    if header_line_len != 0
+        && libc::isspace(
+            *header_line.add(header_line_len - 1) as u8 as ::core::ffi::c_int,
+        ) != 0
+    {
+        loop {
+            header_line_len -= 1;
+            if header_line_len == 0
+                || libc::isspace(
+                    *header_line.add(header_line_len - 1) as u8 as ::core::ffi::c_int,
+                ) == 0
+            {
+                break;
+            }
+        }
+        *header_line.add(header_line_len) = 0;
+    }
+
+    if op == crate::ext_standard_head::SAPI_HEADER_DELETE
+        || op == crate::ext_standard_head::SAPI_HEADER_DELETE_PREFIX
+    {
+        if op == crate::ext_standard_head::SAPI_HEADER_DELETE
+            && !libc::strchr(header_line, b':' as ::core::ffi::c_int).is_null()
+        {
+            crate::zend_alloc::_efree(header_line as *mut ::core::ffi::c_void);
+            crate::zend::zend_error(
+                crate::zend::E_WARNING,
+                b"Header to delete may not contain colon.\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            return -1;
+        }
+        let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+        if let Some(handler) = (*module).header_handler {
+            let mut sapi_header =
+                crate::ext_opcache_zend_accelerator::sapi_header_struct {
+                    header: header_line,
+                    header_len: header_line_len,
+                };
+            handler(
+                &raw mut sapi_header,
+                op,
+                &raw mut (*sg).sapi_headers,
+            );
+        }
+        sapi_remove_header(
+            sg_headers_llist(),
+            header_line,
+            header_line_len,
+            header_len,
+        );
+        crate::zend_alloc::_efree(header_line as *mut ::core::ffi::c_void);
+        return 0;
+    }
+
+    // New line / NUL character safety check.
+    let mut i: usize = 0;
+    while i < header_line_len {
+        let c = *header_line.add(i);
+        if c == b'\n' as ::core::ffi::c_char || c == b'\r' as ::core::ffi::c_char {
+            crate::zend_alloc::_efree(header_line as *mut ::core::ffi::c_void);
+            crate::zend::zend_error(
+                crate::zend::E_WARNING,
+                b"Header may not contain more than a single header, new line detected\0"
+                    as *const u8 as *const ::core::ffi::c_char,
+            );
+            return -1;
+        }
+        if c == 0 {
+            crate::zend_alloc::_efree(header_line as *mut ::core::ffi::c_void);
+            crate::zend::zend_error(
+                crate::zend::E_WARNING,
+                b"Header may not contain NUL bytes\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            return -1;
+        }
+        i += 1;
+    }
+
+    let mut sapi_header = crate::ext_opcache_zend_accelerator::sapi_header_struct {
+        header: header_line,
+        header_len: header_line_len,
+    };
+
+    // Check the header for a few cases that we have special support for.
+    if header_line_len >= 5
+        && libc::strncasecmp(
+            header_line,
+            b"HTTP/\0" as *const u8 as *const ::core::ffi::c_char,
+            5,
+        ) == 0
+    {
+        sapi_update_response_code(sapi_extract_response_code(header_line));
+        if !(*sg).sapi_headers.http_status_line.is_null() {
+            crate::zend_alloc::_efree(
+                (*sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
+            );
+        }
+        (*sg).sapi_headers.http_status_line = header_line;
+        return 0;
+    } else {
+        let colon_offset = libc::strchr(header_line, b':' as ::core::ffi::c_int);
+        if !colon_offset.is_null() {
+            *colon_offset = 0;
+            if libc::strcasecmp(
+                header_line,
+                b"Content-Type\0" as *const u8 as *const ::core::ffi::c_char,
+            ) == 0
+            {
+                let mut ptr = colon_offset.offset(1);
+                let mut mimetype: *mut ::core::ffi::c_char =
+                    ::core::ptr::null_mut();
+                let mut len = header_line_len - (ptr as usize - header_line as usize);
+                while *ptr == b' ' as ::core::ffi::c_char {
+                    ptr = ptr.offset(1);
+                    len -= 1;
+                }
+                mimetype =
+                    crate::zend_alloc::_emalloc(len + 1) as *mut ::core::ffi::c_char;
+                std::ptr::copy_nonoverlapping(ptr, mimetype, len);
+                *mimetype.add(len) = 0;
+                let newlen = sapi_apply_default_charset(&raw mut mimetype, len);
+                if (*sg).sapi_headers.mimetype.is_null() {
+                    (*sg).sapi_headers.mimetype =
+                        crate::zend_alloc::_emalloc(libc::strlen(mimetype) + 1)
+                            as *mut ::core::ffi::c_char;
+                    std::ptr::copy_nonoverlapping(
+                        mimetype,
+                        (*sg).sapi_headers.mimetype,
+                        libc::strlen(mimetype) + 1,
+                    );
+                }
+                if newlen != 0 {
+                    // "Content-type: " is 14 bytes; the new header is
+                    // 14 + newlen chars, plus the NUL.
+                    let new_header_len = newlen + 14;
+                    let newheader = crate::zend_alloc::_emalloc(new_header_len + 1)
+                        as *mut ::core::ffi::c_char;
+                    std::ptr::copy_nonoverlapping(
+                        b"Content-type: \0" as *const u8 as *const ::core::ffi::c_char,
+                        newheader,
+                        14,
+                    );
+                    std::ptr::copy_nonoverlapping(
+                        mimetype,
+                        newheader.add(14),
+                        libc::strlen(mimetype) + 1,
+                    );
+                    sapi_header.header = newheader;
+                    sapi_header.header_len = new_header_len as usize;
+                    crate::zend_alloc::_efree(header_line as *mut ::core::ffi::c_void);
+                }
+                crate::zend_alloc::_efree(mimetype as *mut ::core::ffi::c_void);
+                (*sg).sapi_headers.send_default_content_type = 0;
+            } else if libc::strcasecmp(
+                header_line,
+                b"Content-Length\0" as *const u8 as *const ::core::ffi::c_char,
+            ) == 0
+            {
+                // The script cannot reasonably know the size of the
+                // message body after compression, so disable
+                // compression altogether (req #44164). The zlib ini
+                // entry does not exist in the harness (no ext/zlib),
+                // so this is a no-op there — the call is still made
+                // so the behaviour matches if it ever does.
+                let key = crate::zend_string::zend_string_init(
+                    b"zlib.output_compression\0" as *const u8 as *const ::core::ffi::c_char,
+                    23,
+                    false,
+                );
+                crate::zend_ini::zend_alter_ini_entry_chars(
+                    std::mem::transmute(key),
+                    b"0\0" as *const u8 as *const ::core::ffi::c_char,
+                    1,
+                    crate::zend_ini::ZEND_INI_USER,
+                    crate::zend_ini::ZEND_INI_STAGE_RUNTIME,
+                );
+                crate::zend_string::zend_string_release(key);
+            } else if libc::strcasecmp(
+                header_line,
+                b"Location\0" as *const u8 as *const ::core::ffi::c_char,
+            ) == 0
+            {
+                if ((*sg).sapi_headers.http_response_code < 300
+                    || (*sg).sapi_headers.http_response_code > 399)
+                    && (*sg).sapi_headers.http_response_code != 201
+                {
+                    if http_response_code != 0 {
+                        sapi_update_response_code(http_response_code);
+                    } else if (*sg).request_info.proto_num > 1000
+                        && !(*sg).request_info.request_method.is_null()
+                        && libc::strcmp(
+                            (*sg).request_info.request_method,
+                            b"HEAD\0" as *const u8 as *const ::core::ffi::c_char,
+                        ) != 0
+                        && libc::strcmp(
+                            (*sg).request_info.request_method,
+                            b"GET\0" as *const u8 as *const ::core::ffi::c_char,
+                        ) != 0
+                    {
+                        sapi_update_response_code(303);
+                    } else {
+                        sapi_update_response_code(302);
+                    }
+                }
+            } else if libc::strcasecmp(
+                header_line,
+                b"WWW-Authenticate\0" as *const u8 as *const ::core::ffi::c_char,
+            ) == 0
+            {
+                sapi_update_response_code(401);
+            }
+            if sapi_header.header == header_line {
+                *colon_offset = b':' as ::core::ffi::c_char;
+            }
+        }
+    }
+    if http_response_code != 0 {
+        sapi_update_response_code(http_response_code);
+    }
+    sapi_header_add_op(op, &raw mut sapi_header);
+    0
+}
+
+
+// ---------------------------------------------------------------------------
+// `sapi_send_headers` (main/SAPI.c:866, round 17) — FAITHFUL, hand-written.
+// See the section header above for why this exists. One deliberate
+// deviation: the SAPI_HEADER_DO_SEND fallback branch (sending the status
+// line + each header via sapi_module.send_header) is an abort — the
+// harness always sets send_headers to the CLI no-op (which returns
+// SAPI_HEADER_SENT_SUCCESSFULLY), so C never reaches it here either.
+// The header-callback branch is likewise an abort: sapi_run_header_callback
+// (SAPI.c, static) is not translated, and the only .phpt test that
+// registers a callback expects no output, so headers are never sent
+// while one is registered.
+// ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
+    // SUCCESS = 0, FAILURE = -1.
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    if (*sg).headers_sent != 0 || (*sg).request_info.no_headers {
+        return 0;
+    }
+
+    // Success-oriented: set headers_sent here to avoid an infinite
+    // loop in case of an error situation — but the C sets it only
+    // after the default-content-type + callback steps, so this block
+    // mirrors that order exactly.
+    if (*sg).sapi_headers.send_default_content_type != 0
+        && (*module).send_headers.is_some()
+    {
+        let mut len: u32 = 0;
+        let default_mimetype = sapi_get_default_content_type(&raw mut len);
+        if !default_mimetype.is_null() && len != 0 {
+            (*sg).sapi_headers.mimetype = default_mimetype;
+            let mut default_header =
+                crate::ext_opcache_zend_accelerator::sapi_header_struct {
+                    header: ::core::ptr::null_mut(),
+                    header_len: 0,
+                };
+            // "Content-type: " is 14 bytes; len counts the NUL.
+            default_header.header_len = (14 + len as usize) as usize;
+            default_header.header = crate::zend_alloc::_emalloc(
+                default_header.header_len + 1,
+            ) as *mut ::core::ffi::c_char;
+            std::ptr::copy_nonoverlapping(
+                b"Content-type: \0" as *const u8 as *const ::core::ffi::c_char,
+                default_header.header,
+                14,
+            );
+            std::ptr::copy_nonoverlapping(
+                (*sg).sapi_headers.mimetype,
+                default_header.header.add(14),
+                len as usize + 1,
+            );
+            sapi_header_add_op(
+                crate::ext_standard_head::SAPI_HEADER_ADD,
+                &raw mut default_header,
+            );
+        } else {
+            crate::zend_alloc::_efree(default_mimetype as *mut ::core::ffi::c_void);
+        }
+        (*sg).sapi_headers.send_default_content_type = 0;
+    }
+
+    if (*sg).callback_func.u1.type_info != crate::zend::IS_UNDEF as u32 {
+        eprintln!(
+            "php-c2rust shim: header callback set but sapi_run_header_callback (SAPI.c) is not translated yet"
+        );
+        ::std::process::abort();
+    }
+
+    (*sg).headers_sent = 1;
+
+    let retval: ::core::ffi::c_int = match (*module).send_headers {
+        Some(send_headers) => send_headers(&raw mut (*sg).sapi_headers),
+        // SAPI_HEADER_DO_SEND (2).
+        None => 2,
+    };
+
+    let mut ret: ::core::ffi::c_int;
+    match retval {
+        // SAPI_HEADER_SENT_SUCCESSFULLY (1).
+        1 => {
+            ret = 0;
+        }
+        // SAPI_HEADER_DO_SEND (2): unreachable in the harness (see
+        // the section header) — abort rather than call a NULL
+        // send_header.
+        2 => {
+            eprintln!(
+                "php-c2rust shim: sapi_send_headers DO_SEND branch needs sapi_module.send_header"
+            );
+            ::std::process::abort();
+        }
+        // SAPI_HEADER_SEND_FAILED (3).
+        3 => {
+            (*sg).headers_sent = 0;
+            ret = -1;
+        }
+        _ => {
+            ret = -1;
+        }
+    }
+
+    // sapi_send_headers_free (SAPI.c:494): free the status line.
+    if !(*sg).sapi_headers.http_status_line.is_null() {
+        crate::zend_alloc::_efree(
+            (*sg).sapi_headers.http_status_line as *mut ::core::ffi::c_void,
+        );
+        (*sg).sapi_headers.http_status_line = ::core::ptr::null_mut();
+    }
+    ret
+}
+
+
+// ---------------------------------------------------------------------------
+// `sapi_get_request_time` (main/SAPI.c:1111, round 17) — FAITHFUL,
+// hand-written. Was a gen-shim abort stub; `php_register_server_variables`
+// calls it for REQUEST_TIME_FLOAT, so the first $_SERVER access
+// aborted the process (found while wiring $argv/$_SERVER). Caches the
+// value in SG(global_request_time) — sapi_activate resets it to 0
+// per request, so the time is taken once per request. Falls back to
+// gettimeofday, then time(0), when the SAPI provides no
+// get_request_time hook (the CLI SAPI doesn't).
+// ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).global_request_time != 0.0 {
+        return (*sg).global_request_time;
+    }
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let hook = (*module).get_request_time;
+    if hook.is_none()
+        || hook.expect("non-null function pointer")(
+            &raw mut (*sg).global_request_time,
+        ) != 0
+    {
+        // No hook (or it failed): gettimeofday, else time(0).
+        let mut tp: libc::timeval = std::mem::zeroed();
+        if libc::gettimeofday(&mut tp, std::ptr::null_mut()) == 0 {
+            (*sg).global_request_time =
+                tp.tv_sec as f64 + tp.tv_usec as f64 / 1_000_000.0;
+        } else {
+            (*sg).global_request_time = libc::time(std::ptr::null_mut()) as f64;
+        }
+    }
+    (*sg).global_request_time
+}
+
+// ---------------------------------------------------------------------------
+// `sapi_activate` (main/SAPI.c:436, round 17) — FAITHFUL, hand-written.
+// Called from php_request_startup() for every request; the harness
+// calls it per request from request_startup. Inits the headers llist
+// (with the real sapi_free_header dtor), resets the response state
+// (send_default_content_type=1, status line/mimetype NULL,
+// headers_sent=0, proto_num=1000 = HTTP/1.0) and clears any
+// previously registered header callback (dtor'd, like C's
+// ZVAL_UNDEF after the previous request's cleanup — the harness
+// never runs sapi_deactivate, so the dtor here is what releases
+// it). The trailing `sapi_module.activate` hook is not invoked:
+// the harness never sets it.
+// ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn sapi_activate() {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    crate::zend_llist::zend_llist_init(
+        sg_headers_llist(),
+        ::core::mem::size_of::<crate::ext_opcache_zend_accelerator::sapi_header_struct>(),
+        Some(sapi_free_header_llist),
+        0,
     );
-    ::std::process::abort();
+    (*sg).sapi_headers.send_default_content_type = 1;
+    (*sg).sapi_headers.http_status_line = ::core::ptr::null_mut();
+    (*sg).sapi_headers.mimetype = ::core::ptr::null_mut();
+    (*sg).headers_sent = 0;
+    if (*sg).callback_func.u1.type_info != crate::zend::IS_UNDEF as u32 {
+        crate::zend_variables::zval_ptr_dtor(std::mem::transmute::<
+            *mut crate::ext_opcache_zend_accelerator::zval,
+            *mut crate::zend_variables::zval,
+        >(&raw mut (*sg).callback_func));
+        (*sg).callback_func.u1.type_info = crate::zend::IS_UNDEF as u32;
+    }
+    (*sg).read_post_bytes = 0;
+    (*sg).request_info.request_body = ::core::ptr::null_mut();
+    (*sg).request_info.current_user = ::core::ptr::null_mut();
+    (*sg).request_info.current_user_length = 0;
+    (*sg).request_info.no_headers = false;
+    (*sg).request_info.post_entry = ::core::ptr::null_mut();
+    (*sg).request_info.proto_num = 1000;
+    (*sg).global_request_time = 0.0;
+    (*sg).post_read = 0;
+}
+
+
+// ---------------------------------------------------------------------------
+// CLI SAPI handlers (sapi/cli/php_cli.c, round 17) — FAITHFUL, hand-written.
+// Wired into sapi_module by request_startup.
+// ---------------------------------------------------------------------------
+
+/// `sapi_cli_header_handler` (php_cli.c:385): the CLI discards every
+/// header — returns 0, so sapi_header_add_op frees it instead of
+/// storing it. This is why the oracle CLI's headers_list() is always
+/// empty.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_cli_header_handler(
+    _h: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
+    _op: crate::ext_standard_head::sapi_header_op_enum,
+    _s: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
+) -> ::core::ffi::c_int {
+    0
+}
+
+/// `sapi_cli_send_headers` (php_cli.c:391): a no-op returning
+/// SAPI_HEADER_SENT_SUCCESSFULLY (1), preventing the fallback header
+/// handling from running.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_cli_send_headers(
+    _sapi_headers: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
+) -> ::core::ffi::c_int {
+    1
+}
+
+/// `sapi_cli_log_message` (sapi/cli/php_cli.c): fprintf(stderr,
+/// "%s\n", message). Set as sapi_module.log_message so the log_errors
+/// path (php_log_err_with_severity) has somewhere to go.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_cli_log_message(
+    message: *const ::core::ffi::c_char,
+    _syslog_type: ::core::ffi::c_int,
+) {
+    if !message.is_null() {
+        eprintln!(
+            "{}",
+            std::ffi::CStr::from_ptr(message).to_string_lossy()
+        );
+    }
+}
+
+/// The script path for sapi_cli_register_variables, set by the harness
+/// (run_script_inner / the CLI binary) before php_hash_environment
+/// runs. Leaked CStrings, like the argv threading below.
+pub static mut CLI_PHP_SELF: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+pub static mut CLI_SCRIPT_FILENAME: *mut ::core::ffi::c_char =
+    ::core::ptr::null_mut();
+
+/// `sapi_cli_register_variables` (sapi/cli/php_cli.c:317): the CLI's
+/// register_server_variables — imports the process environment and
+/// registers PHP_SELF, SCRIPT_NAME, SCRIPT_FILENAME, PATH_TRANSLATED
+/// (= the script path) and DOCUMENT_ROOT (""). PARSE_SERVER is 5
+/// (main/php_variables.h:29); the translated module only defines the
+/// POST/GET/COOKIE/STRING consts, so it is spelled out here.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_cli_register_variables(
+    track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
+) {
+    // php_import_environment_variables(track_vars_array) — via the
+    // function-pointer static in main_variables.rs. The SG zval type
+    // is the ext_opcache module's copy; transmute to the
+    // main_variables copy the callee expects (layout-identical).
+    if let Some(import_env) = crate::main_variables::php_import_environment_variables {
+        import_env(std::mem::transmute::<
+            *mut crate::ext_opcache_zend_accelerator::zval,
+            *mut crate::main_variables::zval,
+        >(track_vars_array));
+    }
+    // PARSE_SERVER is 5 (main/php_variables.h:29); the translated
+    // module only defines the POST/GET/COOKIE/STRING consts, so the
+    // helper below spells it out.
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let input_filter = (*module).input_filter;
+
+    // Helper: run the input filter for one name/value pair and, if it
+    // passes, register the variable. The default filter never rewrites
+    // the value, it only validates; a NULL filter means "no filtering"
+    // only in the sense that C would crash — the harness always sets
+    // one via php_startup_sapi_content_types, so None skips silently.
+    unsafe fn register_one(
+        input_filter: Option<
+            unsafe extern "C" fn(
+                ::core::ffi::c_int,
+                *const ::core::ffi::c_char,
+                *mut *mut ::core::ffi::c_char,
+                usize,
+                *mut usize,
+            ) -> ::core::ffi::c_uint,
+        >,
+        name: *const ::core::ffi::c_char,
+        mut value: *mut ::core::ffi::c_char,
+        track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
+    ) {
+        if value.is_null() {
+            value = b"\0" as *const u8 as *mut ::core::ffi::c_char;
+        }
+        let mut len = libc::strlen(value);
+        // PARSE_SERVER (main/php_variables.h:29) = 5.
+        let pass = match input_filter {
+            Some(f) => f(5, name, &raw mut value, len, &raw mut len) != 0,
+            None => false,
+        };
+        if pass {
+            crate::main_variables::php_register_variable(
+                name,
+                value,
+                std::mem::transmute::<
+                    *mut crate::ext_opcache_zend_accelerator::zval,
+                    *mut crate::main_variables::zval,
+                >(track_vars_array),
+            );
+        }
+    }
+
+    register_one(
+        input_filter,
+        b"PHP_SELF\0" as *const u8 as *const ::core::ffi::c_char,
+        CLI_PHP_SELF,
+        track_vars_array,
+    );
+    register_one(
+        input_filter,
+        b"SCRIPT_NAME\0" as *const u8 as *const ::core::ffi::c_char,
+        CLI_PHP_SELF,
+        track_vars_array,
+    );
+    register_one(
+        input_filter,
+        b"SCRIPT_FILENAME\0" as *const u8 as *const ::core::ffi::c_char,
+        CLI_SCRIPT_FILENAME,
+        track_vars_array,
+    );
+    register_one(
+        input_filter,
+        b"PATH_TRANSLATED\0" as *const u8 as *const ::core::ffi::c_char,
+        CLI_SCRIPT_FILENAME,
+        track_vars_array,
+    );
+    register_one(
+        input_filter,
+        b"DOCUMENT_ROOT\0" as *const u8 as *const ::core::ffi::c_char,
+        b"\0" as *const u8 as *mut ::core::ffi::c_char,
+        track_vars_array,
+    );
+}
+
+
+// ---------------------------------------------------------------------------
+// `sapi_register_*` (main/SAPI.c:995-1023, round 17) — FAITHFUL,
+// hand-written. The translated php_startup_sapi_content_types calls
+// these to install php_default_treat_data / php_default_input_filter /
+// the default post reader; without them the SAPI registration calls
+// are gen-shim abort stubs and the first $_GET access panics (the
+// harness's sapi_module is a zeroed static, so treat_data is None).
+// Each stores the passed function pointer, refusing only when a
+// request is already running (SG(sapi_started) &&
+// EG(current_execute_data)) — the harness never starts the SAPI, so
+// the guard never fires here.
+// ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn sapi_register_default_post_reader(
+    default_post_reader: Option<unsafe extern "C" fn() -> ()>,
+) -> ::core::ffi::c_int {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).sapi_started
+        && !crate::zend_execute_API::executor_globals
+            .current_execute_data
+            .is_null()
+    {
+        return -1;
+    }
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    (*module).default_post_reader = default_post_reader;
+    0
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn sapi_register_treat_data(
+    treat_data: Option<
+        unsafe extern "C" fn(
+            ::core::ffi::c_int,
+            *mut ::core::ffi::c_char,
+            *mut crate::ext_opcache_zend_accelerator::zval,
+        ) -> (),
+    >,
+) -> ::core::ffi::c_int {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).sapi_started
+        && !crate::zend_execute_API::executor_globals
+            .current_execute_data
+            .is_null()
+    {
+        return -1;
+    }
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    (*module).treat_data = treat_data;
+    0
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn sapi_register_input_filter(
+    input_filter: Option<
+        unsafe extern "C" fn(
+            ::core::ffi::c_int,
+            *const ::core::ffi::c_char,
+            *mut *mut ::core::ffi::c_char,
+            usize,
+            *mut usize,
+        ) -> ::core::ffi::c_uint,
+    >,
+    input_filter_init: Option<unsafe extern "C" fn() -> ::core::ffi::c_uint>,
+) -> ::core::ffi::c_int {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).sapi_started
+        && !crate::zend_execute_API::executor_globals
+            .current_execute_data
+            .is_null()
+    {
+        return -1;
+    }
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    (*module).input_filter = input_filter;
+    (*module).input_filter_init = input_filter_init;
+    0
+}
+
+
+// ---------------------------------------------------------------------------
+// `zif_header_register_callback` (main/SAPI.c:111, round 17) — FAITHFUL,
+// hand-written. Parses one callable ("f"), drops any previously
+// registered callback, and stores the new one in SG(callback_func)
+// (with its fcall cache reset) unless headers were already sent — in
+// which case it is dropped immediately, since it can never run.
+// Invoking the callback is sapi_run_header_callback's job (SAPI.c,
+// static, not translated); sapi_send_headers aborts if one is ever
+// set when headers are sent. The only .phpt test using this expects
+// no output, so the callback is stored and never fired.
+// ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn zif_header_register_callback(
+    execute_data: *mut crate::zend_execute::zend_execute_data,
+    return_value: *mut crate::zend::zval,
+) {
+    let mut fci: crate::zend_API::zend_fcall_info =
+        unsafe { ::core::mem::zeroed() };
+    let mut fcc: crate::zend_API::zend_fcall_info_cache =
+        unsafe { ::core::mem::zeroed() };
+    let num_args = (*execute_data).This.u2.num_args as u32;
+    if crate::zend_API::zend_parse_parameters(
+        num_args,
+        b"f\0" as *const u8 as *const ::core::ffi::c_char,
+        &raw mut fci,
+        &raw mut fcc,
+    ) == crate::zend::FAILURE {
+        // RETURN_THROWS: the parse already threw; return NULL.
+        (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
+        return;
+    }
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).callback_func.u1.type_info != crate::zend::IS_UNDEF as u32 {
+        crate::zend_variables::zval_ptr_dtor(std::mem::transmute::<
+            *mut crate::ext_opcache_zend_accelerator::zval,
+            *mut crate::zend_variables::zval,
+        >(&raw mut (*sg).callback_func));
+        (*sg).fci_cache = std::mem::transmute::<
+            crate::ext_pcre::zend_fcall_info_cache,
+            crate::ext_opcache_zend_accelerator::zend_fcall_info_cache,
+        >(crate::ext_pcre::empty_fcall_info_cache);
+    }
+    // Don't store the callback if headers have already been sent: it
+    // won't get used and we won't have a chance to release it.
+    if (*sg).headers_sent == 0 {
+        // ZVAL_COPY: copy the value, then addref the counted payload.
+        // The fci holds the zend_API copy of the zval; the SG slot
+        // holds the ext_opcache copy — transmute the value across.
+        (*sg).callback_func = std::mem::transmute::<
+            crate::zend_API::zval,
+            crate::ext_opcache_zend_accelerator::zval,
+        >(fci.function_name);
+        crate::zend_hash::zval_addref_p(std::mem::transmute::<
+            *mut crate::ext_opcache_zend_accelerator::zval,
+            *mut crate::zend_hash::zval,
+        >(&raw mut (*sg).callback_func));
+    }
+    (*return_value).u1.type_info = crate::zend_constants::IS_TRUE as u32;
+    (*return_value).value.lval = 1;
 }
 
 

@@ -24,6 +24,8 @@ import argparse
 import json
 import os
 import re
+import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -139,7 +141,17 @@ def match_expect(sections, output):
 
 
 def run_php(cmd, code_path, ini, env_extra):
-    """Run one PHP file; returns (exit_code, merged stdout+stderr)."""
+    """Run one PHP file; returns (exit_code, merged stdout+stderr).
+
+    A timeout kills the child and returns (-1, partial output +
+    a marker) instead of raising: a hanging test must not kill
+    the whole run (round 17: the oracle itself hung 60s on
+    streams/proc_open_bug60120, which crashed the first full run
+    and lost all progress). TEST_PHP_EXECUTABLE(_ESCAPED) is set
+    per side, like run-tests.php does: 36 tests in these suites
+    spawn the executable under test (proc_open etc.), and without
+    it they build an empty command and hang.
+    """
     args = cmd + ["-d", "display_errors=1", "-d", "error_reporting=E_ALL",
                   "-d", "log_errors=0"]
     for k, v in ini.items():
@@ -147,9 +159,15 @@ def run_php(cmd, code_path, ini, env_extra):
     args.append(code_path)
     env = dict(os.environ)
     env.update(env_extra)
-    p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                       env=env, timeout=60)
-    return p.returncode, p.stdout.decode("utf-8", errors="replace")
+    env["TEST_PHP_EXECUTABLE"] = cmd[0]
+    env["TEST_PHP_EXECUTABLE_ESCAPED"] = shlex.quote(cmd[0])
+    try:
+        p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           env=env, timeout=60)
+        return p.returncode, p.stdout.decode("utf-8", errors="replace")
+    except subprocess.TimeoutExpired as e:
+        out = (e.output or b"").decode("utf-8", errors="replace")
+        return -1, out + "\n[TIMEOUT after 60s]"
 
 
 def parse_ini(body):
@@ -178,6 +196,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=20,
                     help="max .phpt files per extension (default 20)")
+    ap.add_argument("--offset", type=int, default=0,
+                    help="skip this many .phpt files per extension "
+                         "(with --limit, runs a slice: chunking a big "
+                         "suite across parallel runner processes)")
     ap.add_argument("--ext", default=",".join(EXT_DIRS),
                     help="comma-separated extensions to trial")
     ap.add_argument("--oracle", default=DEFAULT_ORACLE)
@@ -211,7 +233,7 @@ def main():
             for dp, _, fs in os.walk(d)
             for f in fs
             if f.endswith(".phpt")
-        )[: args.limit]
+        )[args.offset: args.offset + args.limit]
         stats = {"total": 0, "oracle_pass": 0, "oracle_fail": 0, "skip": 0,
                  "rust_pass": 0, "rust_fail": 0, "rust_notrun": 0}
         for path in files:
@@ -258,6 +280,37 @@ def main():
                 test_dir, f".run-phpt-{os.getpid()}-{stem}.skip.php")
             with open(code_path, "w") as tf:
                 tf.write(sections["FILE"])
+            # Round 17: snapshot the test dir so test-created files
+            # (e.g. a mkdir'd directory) can be removed before the
+            # Rust run and after it — otherwise the oracle run leaves
+            # them behind and the Rust run warns "File exists" (8x in
+            # the round-17 baseline: spl DirectoryIterator tests and
+            # standard file tests). run-tests.php runs each test in a
+            # fresh copy; in-place execution has to clean up itself.
+            try:
+                dir_before = set(os.listdir(test_dir))
+            except OSError:
+                dir_before = set()
+
+            def clean_created():
+                try:
+                    for name in os.listdir(test_dir):
+                        if name in dir_before:
+                            continue
+                        if name in (os.path.basename(code_path),
+                                    os.path.basename(skip_path)):
+                            continue
+                        target = os.path.join(test_dir, name)
+                        if os.path.isdir(target) and not os.path.islink(target):
+                            shutil.rmtree(target, ignore_errors=True)
+                        else:
+                            try:
+                                os.unlink(target)
+                            except OSError:
+                                pass
+                except OSError:
+                    pass
+
             try:
                 # --SKIPIF--: run through the oracle; "skip ..." skips.
                 if "SKIPIF" in sections:
@@ -271,44 +324,95 @@ def main():
                             print(f"SKIP {rel} ({out.strip().splitlines()[0][:80]})")
                         continue
                 rc, out = run_php([args.oracle], code_path, ini, env_extra)
-                ok, kind = match_expect(sections, out)
-                if ok:
-                    stats["oracle_pass"] += 1
-                    grand["oracle_pass"] += 1
-                else:
+                if rc == -1:
                     stats["oracle_fail"] += 1
                     grand["oracle_fail"] += 1
-                    failures.append((rel, f"oracle-{kind}",
+                    failures.append((rel, "oracle-timeout",
                                      out[:300].replace("\n", "\\n")))
                     if args.verbose:
-                        print(f"ORACLE-FAIL {rel} ({kind})")
+                        print(f"ORACLE-TIMEOUT {rel}")
+                else:
+                    ok, kind = match_expect(sections, out)
+                    if ok:
+                        stats["oracle_pass"] += 1
+                        grand["oracle_pass"] += 1
+                    else:
+                        stats["oracle_fail"] += 1
+                        grand["oracle_fail"] += 1
+                        failures.append((rel, f"oracle-{kind}",
+                                         out[:300].replace("\n", "\\n")))
+                        if args.verbose:
+                            print(f"ORACLE-FAIL {rel} ({kind})")
+                # Round 17: clean what the oracle run created before
+                # the Rust run, so the two runs see the same dir.
+                clean_created()
                 # Rust side (when a CLI exists).
                 if args.rust_cmd:
                     rrc, rout = run_php(args.rust_cmd.split(), code_path,
                                         ini, env_extra)
-                    rok, _ = match_expect(sections, rout)
-                    if rok:
-                        stats["rust_pass"] += 1
-                        grand["rust_pass"] += 1
-                    else:
+                    if rrc == -1:
                         stats["rust_fail"] += 1
                         grand["rust_fail"] += 1
-                        failures.append((rel, "rust",
+                        failures.append((rel, "rust-timeout",
                                          rout[:300].replace("\n", "\\n")))
+                    else:
+                        rok, _ = match_expect(sections, rout)
+                        if rok:
+                            stats["rust_pass"] += 1
+                            grand["rust_pass"] += 1
+                        else:
+                            stats["rust_fail"] += 1
+                            grand["rust_fail"] += 1
+                            failures.append((rel, "rust",
+                                             rout[:300].replace("\n", "\\n")))
                 else:
                     stats["rust_notrun"] += 1
                     grand["rust_notrun"] += 1
             finally:
+                # Round 17: also remove what the Rust run created
+                # (same reason as the clean before it).
+                clean_created()
+                # Remove the transient files AND anything the test
+                # itself created under the same stem (e.g. a test
+                # writing <stem>.io.php or <stem>.php.hard via
+                # __FILE__): without this the php-src tree
+                # accumulates junk, and a crashed run leaves it
+                # behind (round 17: 10 stray files from the first
+                # full run).
+                prefix = f".run-phpt-{os.getpid()}-{stem}"
                 for p in (code_path, skip_path):
                     try:
                         os.unlink(p)
                     except OSError:
                         pass
+                try:
+                    for name in os.listdir(test_dir):
+                        if name.startswith(prefix) and name not in (
+                                os.path.basename(code_path),
+                                os.path.basename(skip_path)):
+                            target = os.path.join(test_dir, name)
+                            if os.path.isdir(target) and not os.path.islink(target):
+                                shutil.rmtree(target, ignore_errors=True)
+                            else:
+                                try:
+                                    os.unlink(target)
+                                except OSError:
+                                    pass
+                except OSError:
+                    pass
         report[ext] = stats
         print(f"{ext}: total={stats['total']} oracle_pass={stats['oracle_pass']} "
               f"oracle_fail={stats['oracle_fail']} skip={stats['skip']} "
               f"rust_pass={stats['rust_pass']} rust_fail={stats['rust_fail']} "
-              f"rust_notrun={stats['rust_notrun']}")
+              f"rust_notrun={stats['rust_notrun']}", flush=True)
+        # Dump partial results after each extension, so a crash or
+        # timeout later in the run does not lose earlier extensions
+        # (round 17: the first full run died in standard with no
+        # JSON at all).
+        if args.json_out:
+            with open(args.json_out, "w") as f:
+                json.dump({"per_ext": report, "total": grand,
+                           "failures": failures}, f, indent=2)
 
     print(f"TOTAL: {grand}")
     if failures:

@@ -3191,3 +3191,135 @@ Scanner e2e 92 → 100. Baseline 181/181.
   standard (3,937 tests) + spl (803) + date (708); (3) CLI gaps:
   `$argv`/`$_SERVER` population (`php_build_argv` exists in
   main_variables.rs), `exit()`/`die()` check, display_errors gate.
+
+## Round 17 — 2026-12-02 (full .phpt suites: 6,420 tests; CLI gaps closed)
+
+- Verified **205/205 tests, 0 failures** by `cargo test --release --workspace -j1`,
+  personally summed per-binary (17 named `--test` targets, log
+  `tmp/test-r17i.log`; scanner e2e suite 107 -> 116, 9 new e2e tests).
+  NOTE: the lib test target has ZERO `#[test]` unit tests and its
+  codegen OOM-kills rustc on this 6 GiB cell — verification runs now
+  name the 17 integration targets explicitly and skip the lib target.
+  (Round 16's "20 test binaries" count included it.)
+- **Full .phpt baseline (6,420 tests, 8 extensions, final binary
+  7,888,248 bytes): oracle 5,392 pass / 367 fail / 661 skip; Rust
+  5,172 pass / 587 fail; rust-only failures 462 -> 203.** Per-extension
+  Rust pass (baseline -> final): standard 2,625/3,937 -> **2,896/3,937**
+  (a 925/1000, b 567/1000, c 685/1000, d 719/937); spl 730 -> **749/803**;
+  date 673 -> **676/708**; hash 75 -> **76/86**; pcre 153 -> **155/175**;
+  random 69/70 (unchanged); reflection 465 -> **466/544**; json 85/97
+  (unchanged). Baseline files `phpt-r17.json` (+ per-chunk
+  `phpt-r17-std-{a,b,c,d}.json`, `phpt-r17-rest.json`); pass-1 files
+  kept as `phpt-r17-*-pass1.json`; round-16 binary baseline for
+  std-b/c/d kept as `phpt-r17-std-{b,c,d}-baseline.json` (std-a/rest
+  round-16 per-test lists were overwritten by pass 1 — only their
+  aggregates survive in this file's round-17 triage notes).
+  Runner fixes in `tools/run-phpt.py`: TimeoutExpired -> (-1, partial
+  output + marker) instead of crashing and losing the run; sets
+  TEST_PHP_EXECUTABLE per side; `--offset` chunking; JSON dumped after
+  each extension; `clean_created()` snapshots the test dir and removes
+  newly created entries after the oracle run and in `finally` (kills
+  the mkdir "File exists" cross-side contamination). Known runner gap:
+  tests that create files by relative path drop them in the RUNNER's
+  CWD (the project root) — clean_created only covers the test dir, so
+  ~35 junk files (SplFileObject_*.csv, vfprintf_*.txt, ...) had to be
+  removed by hand after the final run; the runner should chdir to a
+  scratch dir per test. Lesson: `--ext`
+  takes ONE comma-separated value (repeated flags keep only the last);
+  `--limit` defaults to 20 and slices PER extension (full runs need
+  `--limit 10000`); launching the 5 chunks with `&` inside ONE exec
+  call silently failed 4/5 (exit 2) — use separate backgrounded exec
+  calls per chunk. Oracle counts are slightly nondeterministic between
+  runs (std-b oracle_pass 553 -> 594 across baseline/pass-1/final,
+  mostly the clean_created fix changing oracle results too).
+- **New modules (3, 650 C -> 5,844 Rust lines)**: `main/streams/mmap.c`
+  (56 -> 1,327; defines _php_stream_mmap_range/unmap/unmap_ex; fixed
+  33 copy()/file rust-only failures); `ext/standard/http.c` (396 ->
+  4,179; zif_http_build_query, zif_request_parse_body, http_get/clear_
+  last_response_headers; `zend_call_stack_position` hand-written per
+  the C header's own fallback — __builtin_frame_address is
+  c2rust-unsupported; fixed 18 http_build_query + 4 request_parse_body
+  failures); `main/getopt.c` (198 -> 338, 0 failed functions,
+  `fixup-main_getopt.py`; php_getopt; fixed getopt_009, exposed by the
+  $argv work). DB stays 336 entries (all three were already in it).
+- **CLI gaps closed (all with e2e tests vs the oracle)**:
+  `$argv`/`$_SERVER` (php_hash_environment + sapi_cli_register_variables
+  + REQUEST_TIME(_FLOAT) via hand-written sapi_get_request_time;
+  `$_SERVER` content verified: PHP_SELF/SCRIPT_NAME/SCRIPT_FILENAME =
+  script path as given, DOCUMENT_ROOT = "", PHP_BINARY is a constant,
+  NOT in $_SERVER); `exit()`/`die()` (unwind-exit exception returns
+  EG(exit_status), 0/255/3 verified; exit_status reset per request);
+  display_errors/log_errors gate (full php_error_cb logic: log line
+  `PHP {label}: ...` to real stderr, display 1 -> capture with leading
+  "\n", 2 -> real stderr without it, 0 -> suppressed); **STDIN/STDOUT/
+  STDERR constants** (cli_register_file_handles: php://stdin/out/err,
+  NO_RSCR_DTOR_CLOSE, __exposed=1); phpinfo_as_text=1 (text phpinfo);
+  full SAPI header machinery (sapi_activate, faithful sapi_header_op +
+  sapi_send_headers, CLI header_handler returns 0 so headers_list() is
+  always empty like the oracle, send_headers no-op returns 1; the
+  round-13 headers_sent=1 hardwire is gone); RoundingMode class
+  registered; `gc_collect_cycles` wired to zend_gc_collect_cycles
+  (was None — the zend_gc.rs:1904 panics); "file" + "data" wrappers
+  registered per request (plain-path fopen fallback, data:// tests);
+  PHP_BINARY from argv[0] (set_executable_location); CLI flags `-n`
+  (no-op), `-f`, `-r` (`<?php ` prefix unless code starts with `<?`,
+  $argv[0] = "Standard input code", compile errors say "Command line
+  code"), `-i` (phpinfo), combined short flags (`-nf`), trailing args
+  after the file -> $argv.
+- **Real engine bugs fixed**: (1) `zend_throw_or_error` dropped its
+  variadic args (c2rust forwarded only format; the callee read the
+  caller's leftover registers, so every "Class not found" error
+  rendered doubled) — hand-written with VaListImpl + zend_vspprintf.
+  (2) `-d` values stored as persistent strings -> `zend_mm_heap
+  corrupted` (zif_error_reporting efrees a changed value): new
+  `apply_ini_entry` helper uses ZEND_INI_STAGE_ACTIVATE (in-request,
+  non-persistent value). (3) `-d` startup-origin attribution:
+  `php_harness_module_startup_begin()` wraps the -d loop so -d
+  deprecations say "PHP Startup:" like C. (4) **Regression found by
+  the .phpt re-run**: apply_ini_entry used ACTIVATE+SYSTEM, which the
+  faithful zend_alter_ini_entry_ex (Zend/zend_ini.c:377) turns into a
+  modifiable=SYSTEM clobber lasting the whole request — runtime
+  ini_set()/ignore_user_abort() then failed (bug72300, ini_set_types,
+  default_charset all regressed vs the round-16 binary). C never hits
+  it for -d: -d is applied once at STARTUP stage, and ACTIVATE+SYSTEM
+  is only php_ini_activate_config for per-dir/per-host config (CLI has
+  none); oracle-verified `-d html_errors=0` + ini_set still works.
+  Fix: modify_type ZEND_INI_USER (force_change=1 already bypasses the
+  permission check; USER vs SYSTEM only gates the clobber). All 4
+  regressions verified fixed with tmp/diff-one.py. (5) `-d` failure
+  eprintln removed (oracle-verified: failed -d is silent). (6)
+  EG(error_reporting) reset per request from the ini entry ("" counts
+  as no value -> E_ALL); `zend_ini_deactivate()` in request_tail()
+  restores runtime-modified ini entries (assert_options test leaked
+  E_DEPRECATED masking across requests otherwise).
+- **Stubs 87 fn + 14 statics -> 73 fn + 13 statics** (gen-shim 255
+  modules, 4,438 defined, 2,904 needed, 86 missing); stub-vs-`nm -D`
+  audit (8 system libs incl. libpcre2-8, `@@GLIBC_...` stripped):
+  **0 stubbed system symbols**. LIBC gained nothing this round.
+- **Remaining rust-only failures: 203** (top buckets): 30x empty Rust
+  output (unexamined — likely crashes/timeouts, e.g.
+  count_recursive_stack_limit); 32x zend_ini_parser.c stubs
+  (zend_parse_ini_file 17x + zend_parse_ini_string 15x — bison-generated,
+  biggest single bucket); 7x `-t` unknown CLI option (built-in web
+  server tests, e.g. bug64433 — no -S/-t support); 7x class/function
+  not-found message; 6x ArrayObject var_dump order; 5x "Done"
+  (truncated output); 3x glob:// wrapper unregistered; 2x
+  __msan_unpoison_string shim stub; 2x date.timezone `-d` ("Invalid
+  date.timezone value 'UTC;'"); 2x ReflectionEnum format; 2x mkdir
+  "File exists" (runner cleanup misses non-empty dirs);
+  phpcredits2/phpinfo2 are --POST-- CGI tests — the oracle CLI fails
+  them too (both-fail, not regressions). Date bug-gh20503 still stack
+  overflows (pre-existing date parsing recursion).
+- Still blocked / gaps: ext/uri lexbor+uriparser, JIT TUs (15, 14
+  zend_jit_* stubs), date_create_from_format/sunrise/sunset e2e,
+  getExtensionName() says "standard" for Core classes, constants/ini
+  module_number attribution all 0. The 4 stale test binaries
+  (test_bisect/probe/probe2/scratch_ce, built 2026-12-01) still in
+  target/release/deps; not run by cargo test.
+- Next round (18) priority, in order: (1) zend_ini_parser.c — 32
+  rust-only failures, the biggest remaining bucket (bison-generated;
+  needs a hand-written parser or a translation attempt); (2) triage
+  the 30x empty-Rust-output failures; (3) mysqli/pdo reconfigure
+  (needs Leon's go-ahead — open since round 16; reconfigure php-src +
+  rebuild oracle + ~38 TUs); (4) glob:// wrapper, -t/-S flags,
+  ArrayObject ordering, __msan stubs.
