@@ -212,3 +212,165 @@ pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_funct
         &raw mut (*sg).global_stat as *mut crate::ext_standard_basic_functions::stat
     }
 }
+
+// ---------------------------------------------------------------------------
+// `zend_jit_config` / `zend_jit_debug_config` (ext/opcache/jit/zend_jit.c,
+// round 15) — FAITHFUL, hand-written.
+//
+// The opcache `opcache.jit` / `opcache.jit_debug` ini entries' on_modify
+// handlers (OnUpdateJit / OnUpdateJitDebug in zend_accelerator_module.c)
+// call these at ini registration (ZEND_INI_STAGE_STARTUP), so the
+// harness's opcache ini table cannot be registered while they are
+// gen-shim abort stubs. Both functions are small and self-contained:
+// they only parse the setting and write `jit_globals` fields (enabled,
+// on, opt_level, trigger, opt_flags) — no JIT compilation runs. The
+// numeric branch of zend_jit_config needs the C-static
+// zend_jit_parse_config_num (zend_jit.c:3659), also hand-written here
+// as a private helper. The rest of the JIT (zend_jit_init, the
+// compiler, the trace machinery) stays untranslated stubs.
+// ---------------------------------------------------------------------------
+
+// ZEND_JIT_LEVEL_OPT_FUNCS = 4, ZEND_JIT_LEVEL_OPT_SCRIPT = 5,
+// ZEND_JIT_ON_SCRIPT_LOAD = 0, ZEND_JIT_ON_HOT_TRACE = 5,
+// ZEND_JIT_REG_ALLOC_GLOBAL = (1<<1), ZEND_JIT_CPU_AVX = (1<<2)
+// (ext/opcache/jit/zend_jit.h:36-48).
+// ZEND_JIT_DEBUG_PERSISTENT = 0x1f0 (zend_jit.h:87).
+
+unsafe fn jit_str_equals_literal_ci(
+    s: *mut crate::zend::zend_string,
+    lit: &[u8],
+) -> bool {
+    // zend_string_equals_literal_ci (Zend/zend_string.h:468): length
+    // check + zend_binary_strcasecmp against the literal (no NUL).
+    (*s).len == lit.len()
+        && crate::zend_operators::zend_binary_strcasecmp(
+            (*s).val.as_ptr(),
+            (*s).len,
+            lit.as_ptr() as *const ::core::ffi::c_char,
+            lit.len(),
+        ) == 0
+}
+
+unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi::c_int {
+    // zend_jit.c:3659, C-static. Decodes a 4-digit number into
+    // opt_level / trigger / opt_flags / on; FAILURE on any bad digit.
+    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
+    if jit == 0 {
+        (*jg).on = false;
+        return 0; // SUCCESS
+    }
+    if jit < 0 {
+        return -1; // FAILURE
+    }
+    if jit % 10 == 0 || jit % 10 > 5 {
+        return -1;
+    }
+    (*jg).opt_level = (jit % 10) as u8;
+    jit /= 10;
+    if jit % 10 > 5 || jit % 10 == 4 {
+        return -1;
+    }
+    (*jg).trigger = (jit % 10) as u8;
+    jit /= 10;
+    if jit % 10 > 2 {
+        return -1;
+    }
+    (*jg).opt_flags = (jit % 10) as u32;
+    jit /= 10;
+    if jit % 10 > 1 {
+        return -1;
+    }
+    (*jg).opt_flags |= if jit % 10 != 0 { 1 << 2 } else { 0 }; // ZEND_JIT_CPU_AVX
+    if jit / 10 != 0 {
+        return -1;
+    }
+    (*jg).on = true;
+    0
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_config(
+    mut jit: *mut crate::zend::zend_string,
+    mut stage: ::core::ffi::c_int,
+) -> ::core::ffi::c_int {
+    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
+    if stage != crate::zend_ini::ZEND_INI_STAGE_STARTUP && !(*jg).enabled {
+        if stage == crate::zend_ini::ZEND_INI_STAGE_RUNTIME {
+            crate::zend::zend_error(
+                crate::zend::E_WARNING,
+                b"Cannot change opcache.jit setting at run-time (JIT is disabled)\0" as *const u8 as *const ::core::ffi::c_char,
+            );
+        }
+        return -1; // FAILURE
+    }
+    if jit_str_equals_literal_ci(jit, b"disable") {
+        (*jg).enabled = false;
+        (*jg).on = false;
+        return 0; // SUCCESS
+    } else if (*jit).len == 0
+        || jit_str_equals_literal_ci(jit, b"0")
+        || jit_str_equals_literal_ci(jit, b"off")
+        || jit_str_equals_literal_ci(jit, b"no")
+        || jit_str_equals_literal_ci(jit, b"false")
+    {
+        (*jg).enabled = true;
+        (*jg).on = false;
+        return 0;
+    } else if jit_str_equals_literal_ci(jit, b"1")
+        || jit_str_equals_literal_ci(jit, b"on")
+        || jit_str_equals_literal_ci(jit, b"yes")
+        || jit_str_equals_literal_ci(jit, b"true")
+        || jit_str_equals_literal_ci(jit, b"tracing")
+    {
+        (*jg).enabled = true;
+        (*jg).on = true;
+        (*jg).opt_level = 4; // ZEND_JIT_LEVEL_OPT_FUNCS
+        (*jg).trigger = 5; // ZEND_JIT_ON_HOT_TRACE
+        (*jg).opt_flags = (1 << 1) | (1 << 2); // REG_ALLOC_GLOBAL | CPU_AVX
+        return 0;
+    } else if jit_str_equals_literal_ci(jit, b"function") {
+        (*jg).enabled = true;
+        (*jg).on = true;
+        (*jg).opt_level = 5; // ZEND_JIT_LEVEL_OPT_SCRIPT
+        (*jg).trigger = 0; // ZEND_JIT_ON_SCRIPT_LOAD
+        (*jg).opt_flags = (1 << 1) | (1 << 2);
+        return 0;
+    } else {
+        let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+        let num: ::core::ffi::c_long = libc::strtol((*jit).val.as_ptr(), &mut end, 10);
+        if end as *const ::core::ffi::c_char != (*jit).val.as_ptr().offset((*jit).len as isize)
+            || zend_jit_parse_config_num(num) != 0
+        {
+            crate::zend::zend_error(
+                crate::zend::E_WARNING,
+                b"Invalid \"opcache.jit\" setting. Should be \"disable\", \"on\", \"off\", \"tracing\", \"function\" or 4-digit number\0" as *const u8 as *const ::core::ffi::c_char,
+            );
+            (*jg).enabled = false;
+            (*jg).on = false;
+            return -1;
+        }
+        (*jg).enabled = true;
+        return 0;
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_debug_config(
+    mut old_val: ::core::ffi::c_long,
+    mut new_val: ::core::ffi::c_long,
+    mut stage: ::core::ffi::c_int,
+) -> ::core::ffi::c_int {
+    if stage != crate::zend_ini::ZEND_INI_STAGE_STARTUP {
+        if ((old_val ^ new_val) & 0x1f0) != 0 {
+            // ZEND_JIT_DEBUG_PERSISTENT
+            if stage == crate::zend_ini::ZEND_INI_STAGE_RUNTIME {
+                crate::zend::zend_error(
+                    crate::zend::E_WARNING,
+                    b"Some opcache.jit_debug bits cannot be changed after startup\0" as *const u8 as *const ::core::ffi::c_char,
+                );
+            }
+            return -1; // FAILURE
+        }
+    }
+    0 // SUCCESS
+}

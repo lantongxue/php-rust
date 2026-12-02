@@ -12,7 +12,6 @@ use crate::ext_uri_uri_parser_rfc3986::UriBool;
 use crate::ext_uri_uri_parser_rfc3986::UriMemoryManager;
 use crate::ext_uri_uri_parser_rfc3986::UriResolutionOptions;
 use crate::ext_uri_uri_parser_rfc3986::UriUriA;
-use crate::zend_fibers::boost_context_data;
 use crate::ext_uri_uri_parser_whatwg::lexbor_array_obj_t;
 use crate::ext_uri_uri_parser_whatwg::lexbor_mraw_t;
 use crate::ext_uri_uri_parser_whatwg::lexbor_serialize_cb_f;
@@ -36,19 +35,17 @@ use crate::ext_opcache_zend_accelerator::size_t;
 use crate::ext_uri_uri_parser_whatwg::uint16_t;
 use crate::ext_uri_uri_parser_whatwg::uint32_t;
 use crate::ext_standard_basic_functions::zend_execute_data;
-use crate::zend_fibers::zend_fiber_transfer;
 use crate::ext_standard_basic_functions::zend_file_handle;
 use crate::sccp::zend_function;
 use crate::ext_standard_basic_functions::zend_ini_parser_cb_t;
 use crate::zend::zend_ini_scanner_globals;
 use crate::ext_opcache_shared_alloc_mmap::zend_jit_globals;
-use crate::ext_opcache_zend_accelerator_module::zend_long;
 use crate::main_streams::zend_off_t;
 use crate::ext_opcache_zend_persist::zend_op_array;
 use crate::zend::zend_php_scanner_globals;
 use crate::ext_standard_basic_functions::zend_result;
 use crate::ext_opcache_zend_persist::zend_script;
-use crate::ext_opcache_zend_accelerator_module::zend_string;
+use crate::main_main::zend_string;
 use crate::ext_standard_basic_functions::zval;
 
 #[no_mangle]
@@ -119,12 +116,6 @@ pub static mut ini_scanner_globals_0: zend_ini_scanner_globals = unsafe { ::core
 
 #[no_mangle]
 pub static mut jit_globals: zend_jit_globals = unsafe { ::core::mem::zeroed() };
-
-#[no_mangle]
-pub unsafe extern "C" fn jump_fcontext(to: *mut ::core::ffi::c_void, transfer: *mut zend_fiber_transfer,) -> boost_context_data {
-    eprintln!("php-c2rust shim: jump_fcontext called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
 
 #[no_mangle]
 pub static mut language_scanner_globals_0: zend_php_scanner_globals = unsafe { ::core::mem::zeroed() };
@@ -282,12 +273,6 @@ pub unsafe extern "C" fn lxb_url_serialize_host_unicode(idna: *mut lxb_unicode_i
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_serialize_idna(idna: *mut lxb_unicode_idna_t, url: *const lxb_url_t, cb: lexbor_serialize_cb_f, ctx: *mut ::core::ffi::c_void, exclude_fragment: bool,) -> lxb_status_t {
     eprintln!("php-c2rust shim: lxb_url_serialize_idna called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn make_fcontext(sp: *mut ::core::ffi::c_void, size: size_t, fn_0: Option<unsafe extern "C" fn(boost_context_data) -> ()>,) -> *mut ::core::ffi::c_void {
-    eprintln!("php-c2rust shim: make_fcontext called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
 }
 
@@ -547,20 +532,8 @@ pub unsafe extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_config(jit_options: *mut zend_string, stage: ::core::ffi::c_int,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: zend_jit_config called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_deactivate() {
     eprintln!("php-c2rust shim: zend_jit_deactivate called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_debug_config(old_val: zend_long, new_val: zend_long, stage: ::core::ffi::c_int,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: zend_jit_debug_config called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
 }
 

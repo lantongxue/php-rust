@@ -2876,3 +2876,148 @@ Scanner e2e 92 → 100. Baseline 181/181.
   confirmed result) — the fresh test binary was verified present
   afterwards (it listed end_to_end_reflection) and the build was
   re-confirmed with a clean BUILD_EXIT=0 before running tests.
+
+## Round 15 — 2026-12-02 (opcache non-JIT, fibers, lazy objects, .phpt scaffold)
+
+- Verified **196/196 tests, 0 failures** by `cargo test --release --workspace -j1`,
+  personally summed per-binary; scanner e2e suite 100 -> 107.
+- Inventory (compile_commands.json, 336 entries): ext/ = ctype 1, date 11,
+  hash 23, json 4, lexbor 1, opcache 29, pcre 29, random 10, reflection 1,
+  spl 10, standard 68, uri 5. Already translated: everything except opcache
+  (29 TUs), pcre's bundled pcre2lib (28, skipped by design — system
+  libpcre2-8), lexbor (1, blocked), sapi/cli + sapi/phpdbg (21) + sapi/cgi,
+  TSRM/TSRM.c. **mysqli/pdo are NOT in the DB** (configure was
+  `--disable-all --enable-cli`); translating them needs a reconfigure with
+  mysqli/pdo-mysql enabled (mysqlnd is bundled, no external lib) + DB
+  regeneration with all augmented entries re-added — deferred to a later round.
+- **ext/opcache, all 14 non-JIT TUs landed** (~14,769 C lines):
+  ZendAccelerator.c, zend_file_cache.c, zend_persist.c,
+  zend_accelerator_module.c, zend_shared_alloc.c, zend_persist_calc.c,
+  zend_accelerator_util_funcs.c, zend_accelerator_blacklist.c,
+  ZendAccelerator.h (header), shared_alloc_mmap.c, zend_accelerator_hash.c,
+  shared_alloc_shm.c, shared_alloc_posix.c, zend_accelerator_debug.c,
+  zend_accelerator_api.c. Fixup: `fixup-ext_opcache.py` (drop_preamble,
+  strip_bitfields, debug VaList via crate VaListImpl, extern types ->
+  empty repr(C) structs [94, block_pass.rs precedent], atomic_load_acquire
+  -> AtomicU32::from_ptr [3, zend.rs precedent], __m128i_u alias
+  [2 modules, xxhash precedent], pcre2 #[link_name] on the blacklist
+  module's php_pcre2_* decls [5, fixup-ext_pcre.py precedent],
+  ext_functions + ini_entries made pub on the module). 7 functions
+  hand-written (c2rust failures, all in the fixup with marker guards):
+  accel_interned_strings_restore_state, accel_new_interned_string,
+  zend_accel_inheritance_cache_get/add (ZendAccelerator.c,
+  __c11_atomic_thread_fence -> std fence, round-9 precedent),
+  zend_accel_pending_ce_cache_commit (zend_persist.c, same),
+  adler32_do16_loop (scalar #else branch, crc32_x86 precedent),
+  zif_opcache_jit_blacklist (zend_ce_closure importer quirk, reflection
+  precedent; calls zend_jit_blacklist_function only when the op_array
+  carries a JIT trace extension — the callee's own early-return guard,
+  zend_jit_trace.c:7787 — so it returns NULL like the oracle while JIT
+  is untranslated). Lesson: **scanning the .rs files misses failed
+  functions — the failures are only in the transpile logs**.
+- Harness wiring (tests/test_zend_language_scanner.rs): the opcache
+  `ext_functions` table (8 fns) + the 54-entry ini table are registered
+  (INI_INIT + function-table registration, same pattern as json/ctype);
+  the extension itself is NOT started (no zm_startup_opcache:
+  accel_startup would call zend_jit_init, an abort stub, and hook
+  zend_compile_file). accel_startup_ok stays false, so the API matches
+  the C oracle with opcache.enable_cli=0. 3 new e2e tests, all vs the
+  oracle: dormant API (get_status/reset/is_script_cached/invalidate ->
+  false, jit_blacklist -> NULL), get_configuration (enable-1, cli-0,
+  memory_consumption 134217728, jit "disable", version 8.5.14-dev,
+  product "Zend OPcache", blacklist 0, 54 directives), compile_file
+  (E_NOTICE "Zend OPcache has not been properly started, can't compile
+  file" captured via set_error_handler + bool(false)).
+- **zend_jit_config / zend_jit_debug_config hand-written in the shim**
+  (src/zend_alloc_shim.rs, faithful, zend_jit.c:3659-3740): the opcache.jit
+  / opcache.jit_debug ini entries' on_modify handlers call them at ini
+  registration, so the ini table could not be registered while they were
+  abort stubs. Only parse the setting and write jit_globals fields
+  (enabled/on/opt_level/trigger/opt_flags); the numeric branch uses the
+  hand-written C-static zend_jit_parse_config_num. The rest of the JIT
+  (15 TUs: ext/opcache/jit/ir/* + zend_jit.c + zend_jit_vm_helpers.c)
+  is still untranslated: 14 zend_jit_* fn stubs remain.
+- **Fibers UNBLOCKED**: build.rs now assembles php-src's own
+  Zend/asm/make_x86_64_sysv_elf_gas.S + jump_x86_64_sysv_elf_gas.S
+  (Boost.Context, 344 lines) with system cc and links the objects;
+  gen-shim.py has an ASM set {make_fcontext, jump_fcontext} (same
+  mechanism as LIBC/PCRE2). Verified against the C oracle's disassembly:
+  the caller passes (RDI=to, RSI=transfer) and reads the 16-byte
+  boost_context_data from RAX:RDX — exactly Rust's SysV struct-return
+  ABI, so no makecontext/swapcontext wrapper is needed and no hand-written
+  asm is needed. (GCC 13 does define __has_attribute(__indirect_return__),
+  but on x86_64 it does not change the argument/return registers here —
+  confirmed by objdump on the oracle's zend_fibers.o.) 3 new e2e tests:
+  suspend/resume, values+return (s1:1 s2:11 ret:21), exception
+  (caught:boom-fiber, g-term:1). x86_64 SysV ELF only.
+- **Lazy objects UNBLOCKED (first e2e proof)**: Zend/zend_lazy_objects.c
+  (860 lines) was already translated and ReflectionClass::newLazyGhost /
+  newLazyProxy came with ext/reflection (round 14). 1 new e2e test:
+  newLazyGhost initializer runs on first access (uninit-before:1,
+  lazy:42, getX:42, uninit-after:0). Note: my first version called
+  ReflectionClass::isInitialized(), which does NOT exist in PHP 8.5
+  (oracle fatals too); the correct API is isUninitializedLazyObject().
+  Harness divergence noted: on a fatal Error the harness silently
+  truncates output instead of printing the fatal like the CLI does.
+- **.phpt runner scaffolded**: tools/run-phpt.py — parses .phpt
+  (--TEST--/--SKIPIF--/--FILE--/--EXPECT--/--EXPECTF--/--EXPECTREGEX--/
+  --INI--/--EXTENSIONS--/--ENV--), runs the C oracle, compares with
+  run-tests.php's rules (trim both sides, EXPECTF -> regex ^...$,
+  DOTALL), runs the test in place as <stem>.php (expectations embed the
+  stem; relative requires resolve), per-extension report + --json-out,
+  --rust-cmd hook for the future Rust CLI. Trial batch (20/extension,
+  160 files): **oracle 152 pass / 0 fail / 8 skip** (skips are
+  --SKIPIF--/--EXTENSIONS--). Runner bugs fixed during the trial:
+  EXPECTF trailing-newline vs \Z anchor, temp-file naming (stem, not
+  random tmp name), trim-both-sides, in-place execution for relative
+  requires. Rust side not run yet: needs a Rust CLI (round-16 job:
+  extract request_startup/run_script from
+  tests/test_zend_language_scanner.rs into src/harness.rs + src/bin/php.rs;
+  the runner already speaks the interface: `rust-cmd <file.php>`).
+- gen-shim LIBC set gained (round 15, all verified in libc.so.6 with
+  `nm -D`): asctime, localtime, vfprintf, shmget, shmat, shmdt, shmctl,
+  shm_open, shm_unlink, fork, geteuid, setgid, setuid, initgroups,
+  dl_iterate_phdr, fchmod, memfd_create, writev. Stubs 80 fn + 12 statics
+  (round 14) -> **92 fn + 14 statics** (new opcache needs); stub-vs-`nm -D`
+  audit 0 stubbed system symbols. Hand-written shim now defines 5 symbols
+  (sapi_flush, sapi_header_op, sapi_get_stat, zend_jit_config,
+  zend_jit_debug_config).
+- Build pitfalls hit this round (recorded for later rounds):
+  (a) `re.sub` replacement strings interpret backslash escapes — a raw
+  `r"\1\n#[cfg...\"x86_64\")]"` replacement wrote literal `\"` into the
+  source and broke the lexer; use a lambda replacement instead.
+  (b) Tool-output JSON escaping (`\"` for `"`, `\\0` for `\0`) can make
+  a clean file look corrupted — verify bytes with python, don't trust
+  eyeballing escaped output.
+  (c) gen-shim resolves shared statics (sapi_module/sapi_globals) to the
+  first module defining them — the opcache modules made it the
+  accelerator flavour, so the shim's sapi_get_stat needed pointer casts
+  to the ext_standard flavour (layout-identical, same per-TU
+  duplicate-type situation as elsewhere).
+- compile_commands.json still 336 entries (no new TUs added to the DB
+  this round — opcache TUs were already in it; JIT TUs also in it).
+
+### Still blocked / not chased
+- ext/uri lexbor + uriparser (Uri\Rfc3986 / Uri\WhatWg classes abort —
+  do NOT chase), date_create_from_format / date_sunrise / date_sunset e2e.
+- iptcembed e2e (needs a real JPEG), cli_set_process_title /
+  cli_get_process_title (CLI SAPI TU untranslated), `dl()` of a REAL
+  extension (would load arbitrary .so code — not attempted).
+- `zend_ini_parser.c` / `zend_ini_scanner.c` (bison/re2c) NOT translated
+  and NOT needed (no php.ini in the harness).
+- `fixup-zend.py` no longer re-runs cleanly (step-7 VaList assert fails
+  on the current transpile source — pre-existing drift, not caused this
+  round); the zend_version_info `pub` change is kept in sync by hand
+  (fixup-zend.py step 9 note).
+- The 4 stale test binaries (test_bisect/probe/probe2/scratch_ce,
+  built 2026-12-01) still in target/release/deps; not run by cargo test.
+- JIT TUs (15: ext/opcache/jit/ir/* + zend_jit.c + zend_jit_vm_helpers.c)
+  untranslated; 14 zend_jit_* fn stubs + jit_globals + zend_jit_startup_ok
+  statics remain. opcache with enable_cli=1 (real SHM caching, file
+  cache, preload) is untested — the harness only exercises the dormant
+  API; enabling the accelerator needs accel_startup (SHM init) + the JIT
+  decision.
+- mysqli/pdo not in the DB (needs reconfigure + DB regeneration with all
+  augmented entries re-added).
+- .phpt Rust side: no Rust CLI yet (round-16 job, see above); the 152/160
+  oracle baseline is recorded in /tmp/phpt-r15d.json (trial batch only).

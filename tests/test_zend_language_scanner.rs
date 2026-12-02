@@ -59,6 +59,7 @@ use php_c2rust::ext_standard_ftp_fopen_wrapper as ffw;
 use php_c2rust::ext_uri_php_uri as uri;
 use php_c2rust::ext_ctype as ct;
 use php_c2rust::ext_json as js;
+use php_c2rust::ext_opcache_zend_accelerator_module as oc;
 use php_c2rust::ext_date as dt;
 use php_c2rust::main_php_ini as ini;
 use php_c2rust::zend_ini as zi;
@@ -253,6 +254,22 @@ unsafe fn request_startup() {
         let file = &raw const ef::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
             file,
+            0,
+            php_c2rust::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 15: opcache table (ext/opcache/zend_accelerator_module.c)
+        // — registers the 54 opcache.* directives into
+        // ZCG(accel_directives) so opcache_get_configuration() reports
+        // the C defaults. The extension itself is NOT started (no
+        // zm_startup_opcache): accel_startup would call zend_jit_init
+        // (an abort stub while the JIT TUs are untranslated) and hook
+        // zend_compile_file, which would break run_script.
+        // accel_startup_ok stays false, so the API functions return
+        // false exactly like the C oracle with opcache.enable_cli=0.
+        let oc_ini = &raw const oc::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            oc_ini,
             0,
             php_c2rust::zend::MODULE_PERSISTENT,
         );
@@ -644,6 +661,17 @@ unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(jtable),
+        std::ptr::null_mut(),
+        php_c2rust::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    // Round 15: opcache function table (ext/opcache/zend_accelerator_module.c)
+    // — opcache_get_status/reset/compile_file/is_script_cached/
+    // get_configuration/invalidate/jit_blacklist. No MINIT: see INI_INIT above.
+    let octable = &raw const oc::ext_functions as *const oc::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(octable),
         std::ptr::null_mut(),
         php_c2rust::zend::MODULE_PERSISTENT,
     );
@@ -2737,5 +2765,83 @@ fn end_to_end_property_hooks() {
     unsafe {
         let out = run_script("<?php\nclass C {\n    public string $name = 'a';\n    public string $upper {\n        get { return strtoupper($this->name); }\n        set (string $v) { $this->name = strtolower($v); }\n    }\n}\n$c = new C();\necho $c->upper, \"\\n\";\n$c->upper = 'HELLO';\necho $c->name, \"\\n\";\necho $c->upper, \"\\n\";\n$rp = new ReflectionProperty('C', 'upper');\necho $rp->hasHooks() ? 1 : 0, ' ', $rp->getHooks()['get'] ? 'get' : 'noget', ' ', $rp->getHooks()['set'] ? 'set' : 'noset', \"\\n\";\necho $rp->isVirtual() ? 1 : 0, \"\\n\";\n");
         assert_eq!(out, b"A\nhello\nHELLO\n1 get set\n1\n");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Round 15: opcache e2e — the 14 non-JIT opcache TUs landed this round;
+// the harness registers the extension's function table + ini table
+// but does NOT start the accelerator (no zm_startup_opcache: it would
+// call zend_jit_init, an abort stub while the JIT TUs are untranslated,
+// and hook zend_compile_file). Expected outputs are from the C oracle
+// with default settings (opcache.enable_cli=0): the API functions all
+// report the dormant accelerator.
+// ---------------------------------------------------------------------------
+
+#[test]
+fn end_to_end_opcache_dormant_api() {
+    unsafe {
+        let out = run_script("<?php var_dump(opcache_get_status()); var_dump(opcache_reset()); var_dump(opcache_is_script_cached(\"/tmp/nonexistent.php\")); var_dump(opcache_invalidate(\"/tmp/nonexistent.php\")); var_dump(opcache_jit_blacklist(function() {}));");
+        assert_eq!(out, b"bool(false)\nbool(false)\nbool(false)\nbool(false)\nNULL\n");
+    }
+}
+
+#[test]
+fn end_to_end_opcache_get_configuration() {
+    unsafe {
+        let out = run_script("<?php $c = opcache_get_configuration(); echo $c[\"directives\"][\"opcache.enable\"] ? \"enable-1\" : \"enable-0\", \"\\n\"; echo $c[\"directives\"][\"opcache.enable_cli\"] ? \"cli-1\" : \"cli-0\", \"\\n\"; echo $c[\"directives\"][\"opcache.memory_consumption\"], \"\\n\"; echo $c[\"directives\"][\"opcache.jit\"], \"\\n\"; echo $c[\"version\"][\"version\"], \" \", $c[\"version\"][\"opcache_product_name\"], \"\\n\"; echo count($c[\"blacklist\"]), \"\\n\"; echo count($c[\"directives\"]), \"\\n\";");
+        assert_eq!(out, b"enable-1\ncli-0\n134217728\ndisable\n8.5.14-dev Zend OPcache\n0\n54\n");
+    }
+}
+
+#[test]
+fn end_to_end_opcache_compile_file_not_started() {
+    unsafe {
+        let out = run_script("<?php $msgs = []; set_error_handler(function($no, $str) use (&$msgs) { $msgs[] = $str; return true; }); var_dump(opcache_compile_file(\"/tmp/nonexistent.php\")); echo $msgs[0], \"\\n\";");
+        assert_eq!(out, b"bool(false)\nZend OPcache has not been properly started, can't compile file\n");
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Round 15: fiber e2e — make_fcontext/jump_fcontext are no longer abort
+// stubs: build.rs assembles php-src's own Zend/asm/*.S files and links
+// them (the C build compiles exactly these files), and gen-shim.py
+// excludes both symbols (ASM set). Expected outputs are from the C
+// oracle (tmp/fiber_probe.php).
+// ---------------------------------------------------------------------------
+
+#[test]
+fn end_to_end_fiber_suspend_resume() {
+    unsafe {
+        let out = run_script("<?php $f = new Fiber(function(): void { echo \"in fiber\\n\"; $v = Fiber::suspend(\"susp\"); echo \"resumed:$v\\n\"; }); echo \"start:\", $f->start(), \"\\n\"; echo \"resume:\", $f->resume(\"back\"), \"\\n\"; echo \"done:\", $f->isTerminated() ? \"yes\" : \"no\", \"\\n\";");
+        assert_eq!(out, b"start:in fiber\nsusp\nresume:resumed:back\n\ndone:yes\n");
+    }
+}
+
+#[test]
+fn end_to_end_fiber_values_and_return() {
+    unsafe {
+        let out = run_script("<?php $f = new Fiber(function(): int { $v = Fiber::suspend(1); $w = Fiber::suspend($v + 1); return $w + 1; }); echo \"s1:\", $f->start(), \"\\n\"; echo \"s2:\", $f->resume(10), \"\\n\"; echo \"s3:\", $f->resume(20), \"\\n\"; echo \"ret:\", $f->getReturn(), \" term:\", $f->isTerminated() ? 1 : 0, \"\\n\";");
+        assert_eq!(out, b"s1:1\ns2:11\ns3:\nret:21 term:1\n");
+    }
+}
+
+#[test]
+fn end_to_end_fiber_exception() {
+    unsafe {
+        let out = run_script("<?php $g = new Fiber(function(): void { throw new Exception(\"boom-fiber\"); }); try { $g->start(); echo \"no-throw\\n\"; } catch (Exception $e) { echo \"caught:\", $e->getMessage(), \"\\n\"; } echo \"g-term:\", $g->isTerminated() ? 1 : 0, \"\\n\"; $h = new Fiber(function(): string { return \"hi\"; }); echo \"h-start:\", $h->start(), \" ret:\", $h->getReturn(), \"\\n\";");
+        assert_eq!(out, b"caught:boom-fiber\ng-term:1\nh-start: ret:hi\n");
+    }
+}
+
+#[test]
+fn end_to_end_lazy_objects_ghost() {
+    // Round 15: Zend/zend_lazy_objects.c (860 lines) landed in an
+    // earlier round and ReflectionClass::newLazyGhost/newLazyProxy
+    // came with ext/reflection (round 14); this is the first e2e
+    // proof they work. Expected output from the C oracle.
+    unsafe {
+        let out = run_script("<?php class Foo { public $x = 1; public function getX() { return $this->x; } } $ref = new ReflectionClass(Foo::class); $obj = $ref->newLazyGhost(function($o) { $o->x = 42; }); echo \"uninit-before:\", $ref->isUninitializedLazyObject($obj) ? 1 : 0, \"\\n\"; echo \"lazy:\", $obj->x, \"\\n\"; echo \"getX:\", $obj->getX(), \"\\n\"; echo \"uninit-after:\", $ref->isUninitializedLazyObject($obj) ? 1 : 0, \"\\n\";");
+        assert_eq!(out, b"uninit-before:1\nlazy:42\ngetX:42\nuninit-after:0\n");
     }
 }

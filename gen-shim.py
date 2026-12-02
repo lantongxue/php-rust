@@ -315,6 +315,16 @@ LIBC = {
 # fixup-ext_pcre.py. All 27 verified present in
 # libpcre2-8.so.0.11.2 with `nm -D`. The link itself comes from
 # build.rs (cargo:rustc-link-lib=pcre2-8).
+# Round 15: the two Boost.Context fcontext primitives. They are defined
+# in assembler files shipped by php-src (Zend/asm/make_x86_64_sysv_elf_gas.S
+# + jump_x86_64_sysv_elf_gas.S), assembled and linked by build.rs — c2rust
+# cannot translate asm, and the C build compiles the same files. The
+# symbols are verified present in the assembled objects with `nm`
+# (T make_fcontext, T jump_fcontext). x86_64 SysV ELF only.
+ASM = {
+    "make_fcontext", "jump_fcontext",
+}
+
 PCRE2 = {
     "php_pcre2_code_free", "php_pcre2_compile",
     "php_pcre2_compile_context_create", "php_pcre2_compile_context_free",
@@ -527,7 +537,7 @@ sym2c = c_symbol_map()
 # Compute the stub list
 # ---------------------------------------------------------------------------
 
-missing = sorted(set(needed) - defined_all - LIBC - PCRE2)
+missing = sorted(set(needed) - defined_all - LIBC - PCRE2 - ASM)
 print(f"modules: {len(modules)}  defined: {len(defined_all)}  "
       f"needed: {len(needed)}  missing (non-libc): {len(missing)}")
 

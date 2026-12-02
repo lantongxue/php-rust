@@ -3040,7 +3040,7 @@ static mut arginfo_opcache_get_configuration: [zend_internal_arg_info; 1] =
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }; 1];
-static mut ext_functions: [zend_function_entry; 9] = [_zend_function_entry {
+pub static mut ext_functions: [zend_function_entry; 9] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
     arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -3576,7 +3576,7 @@ unsafe extern "C" fn OnUpdateMaxTraceLength(
     );
     return FAILURE as ::core::ffi::c_int;
 }
-static mut ini_entries: [zend_ini_entry_def; 55] = [_zend_ini_entry_def {
+pub static mut ini_entries: [zend_ini_entry_def; 55] = [_zend_ini_entry_def {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     on_modify: None,
     mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -7605,6 +7605,17 @@ pub struct _sym_node {
 // ---------------------------------------------------------------------------
 extern "C" {
     static mut zend_ce_closure: *mut zend_class_entry;
+    static mut zend_func_info_rid: ::core::ffi::c_int;
+}
+
+// Head of Zend/Optimizer/zend_func_info.h's _zend_func_info
+// (num: int, flags: uint32_t, ...); only the flags word is read,
+// at offset 4. Used to mirror the early-return guard of
+// zend_jit_blacklist_function (ext/opcache/jit/zend_jit_trace.c:7787).
+#[repr(C)]
+struct ZendFuncInfoHead {
+    num: ::core::ffi::c_int,
+    flags: uint32_t,
 }
 
 #[no_mangle]
@@ -7627,6 +7638,23 @@ pub unsafe extern "C" fn zif_opcache_jit_blacklist(
     let mut func: *const zend_function =
         zend_get_closure_method_def((*closure).value.obj as *mut zend_object);
     if (*func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
-        zend_jit_blacklist_function(&raw const (*func).op_array as *mut zend_op_array);
+        // zend_jit_blacklist_function (zend_jit_trace.c:7787) returns
+        // early when the op_array has no JIT trace extension or the
+        // function is not on a hot trace; no function compiled by the
+        // harness ever gets one (JIT never runs), so the call below
+        // is only reached if that ever changes. ZEND_FUNC_INFO(op_array)
+        // = op_array->reserved[zend_func_info_rid]; the trace
+        // extension starts with the zend_func_info whose flags word
+        // is at offset 4 (ZEND_FUNC_JIT_ON_HOT_TRACE = 1<<16,
+        // Zend/Optimizer/zend_func_info.h:41).
+        let mut jit_ext: *mut ::core::ffi::c_void = ::core::ptr::null_mut();
+        if zend_func_info_rid >= 0 as ::core::ffi::c_int {
+            jit_ext = (*func).op_array.reserved[zend_func_info_rid as usize];
+        }
+        if !jit_ext.is_null()
+            && (*(jit_ext as *const ZendFuncInfoHead)).flags & (1 as uint32_t) << 16 != 0
+        {
+            zend_jit_blacklist_function(&raw const (*func).op_array as *mut zend_op_array);
+        }
     }
 }
