@@ -3846,7 +3846,7 @@ pub static mut php_date_global_timezone_db: *mut timelib_tzdb =
     ::core::ptr::null::<timelib_tzdb>() as *mut timelib_tzdb;
 #[no_mangle]
 pub static mut php_date_global_timezone_db_enabled: ::core::ffi::c_int = 0;
-static mut ini_entries: [zend_ini_entry_def; 6] = [_zend_ini_entry_def {
+pub static mut ini_entries: [zend_ini_entry_def; 6] = [_zend_ini_entry_def {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     on_modify: None,
     mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),

@@ -16,6 +16,11 @@ generated php_date_arginfo.h which holds the `ext_functions` table,
    `zm_startup_date` also calls REGISTER_INI_ENTRIES(), which needs
    the ini hash the harness does not set up; the two pieces the
    harness needs are the class registration and the DATE_* constants).
+4. Round 16: make the 6-entry `ini_entries` table pub so the harness
+   can register it in INI_INIT (the ini hash HAS been set up since
+   round 12, so the round-9 caveat in step 3 no longer applies).
+   Without it `-d date.timezone=...` fails ("cannot set ini") and
+   .phpt --INI-- date.timezone lines are dropped.
 
 c2rust names its output after the C file, so this fixup loads
 transpile/ext_date/src/php_date.rs and writes src/ext_date.rs.
@@ -65,6 +70,12 @@ old = "unsafe extern \"C\" fn register_php_date_symbols(mut module_number: ::cor
 assert text.count(old) == 1, text.count(old)
 text = text.replace(old, "pub " + old, 1)
 print("made date_register_classes + register_php_date_symbols pub")
+
+# 4. Round 16: make the `ini_entries` table pub (see docstring).
+old = "static mut ini_entries: [zend_ini_entry_def; 6]"
+assert text.count(old) == 1, text.count(old)
+text = text.replace(old, "pub " + old, 1)
+print("made ini_entries table pub (round 16)")
 
 print("clean transpile: preamble + opaque types + 3 pubs (as expected)")
 

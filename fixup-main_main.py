@@ -38,6 +38,27 @@ loads that path and writes src/main_main.rs.
    `zend_register_ini_entries_ex` (mirroring php_module_startup,
    which the harness does not call — it would run php_init_config /
    zend_parse_ini_file, a gen-shim abort stub).
+9. Round 16: `php_harness_module_startup_done()` flips the module
+   startup flags (module_initialized = true, module_startup =
+   false), mirroring the end of php_module_startup, which the
+   harness never calls — without it `php_verror` attributes every
+   runtime error to "PHP Startup" instead of the active function
+   name (e.g. "ArrayObject::__construct()").
+10. Round 16: `register_main_symbols` is made `pub` so the harness
+   can register the 73 main constants (PHP_VERSION / PHP_EOL /
+   PHP_INT_MAX / PHP_OS / PHP_OUTPUT_HANDLER_* / UPLOAD_ERR_* ...)
+   per request — the constants table is rebuilt per request.
+11. Round 16: `php_fopen_wrapper_for_zend` is made `pub` so the
+   harness can wire it into `zend_fopen` (Zend/zend.c's stream
+   opener, set by php_module_startup, which the harness never
+   calls) — without it the first include/require panics on the
+   None expect in zend_stream_open.
+12. Round 16: `php_resolve_path_for_zend` is made `pub` so the
+   harness can wire it into `zend_resolve_path` (set by
+   zend_startup from the utility functions, main/main.c:2285;
+   the harness never calls zend_startup) — without it the first
+   include/require panics on the None expect in
+   _php_stream_open_wrapper_ex (USE_PATH branch).
 
 2880-line TU; defines the SAPI/core layer: `php_error_docref` /
 `php_verror` (the warning/error path — landing this fixes the
@@ -257,5 +278,47 @@ old = "static mut ini_entries: [zend_ini_entry_def; 86] = [_zend_ini_entry_def {
 assert text.count(old) == 1
 text = text.replace(old, "pub " + old, 1)
 print("made core ini_entries table pub (round 12)")
+
+# 9. Round 16: harness helper to flip the module-startup flags (see
+# docstring). Anchored on the transpile text of
+# php_get_module_initialized.
+old = """pub unsafe extern "C" fn php_get_module_initialized() -> bool {
+    return module_initialized;
+}"""
+assert text.count(old) == 1
+text = text.replace(
+    old,
+    old + """
+
+/// Round 16 (harness): mirror the end of php_module_startup, which the
+/// harness never calls — flip the startup flags so php_verror reports
+/// runtime errors under the active function name instead of
+/// "PHP Startup".
+#[no_mangle]
+pub unsafe extern "C" fn php_harness_module_startup_done() {
+    module_initialized = true;
+    module_startup = false;
+}""",
+    1,
+)
+print("added php_harness_module_startup_done() (round 16)")
+
+# 10. Round 16: make `register_main_symbols` pub (see docstring).
+old = "unsafe extern \"C\" fn register_main_symbols(mut module_number: ::core::ffi::c_int) {"
+assert text.count(old) == 1
+text = text.replace(old, "pub " + old, 1)
+print("made register_main_symbols pub (round 16)")
+
+# 11. Round 16: make `php_fopen_wrapper_for_zend` pub (see docstring).
+old = "unsafe extern \"C\" fn php_fopen_wrapper_for_zend("
+assert text.count(old) == 1
+text = text.replace(old, "pub " + old, 1)
+print("made php_fopen_wrapper_for_zend pub (round 16)")
+
+# 12. Round 16: make `php_resolve_path_for_zend` pub (see docstring).
+old = "unsafe extern \"C\" fn php_resolve_path_for_zend(mut filename: *mut zend_string) -> *mut zend_string {"
+assert text.count(old) == 1
+text = text.replace(old, "pub " + old, 1)
+print("made php_resolve_path_for_zend pub (round 16)")
 
 save(MODULE, text)

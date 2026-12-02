@@ -4861,6 +4861,16 @@ pub unsafe extern "C" fn php_during_module_shutdown() -> bool {
 pub unsafe extern "C" fn php_get_module_initialized() -> bool {
     return module_initialized;
 }
+
+/// Round 16 (harness): mirror the end of php_module_startup, which the
+/// harness never calls — flip the startup flags so php_verror reports
+/// runtime errors under the active function name instead of
+/// "PHP Startup".
+#[no_mangle]
+pub unsafe extern "C" fn php_harness_module_startup_done() {
+    module_initialized = true;
+    module_startup = false;
+}
 #[no_mangle]
 pub unsafe extern "C" fn php_log_err_with_severity(
     mut log_message: *const ::core::ffi::c_char,
@@ -5718,7 +5728,7 @@ pub unsafe extern "C" fn zif_set_time_limit(
     zend_string_release_ex(key as *mut zend_string, false_0 != 0);
     zend_string_release_ex(time_0 as *mut zend_string, false_0 != 0);
 }
-unsafe extern "C" fn php_fopen_wrapper_for_zend(
+pub unsafe extern "C" fn php_fopen_wrapper_for_zend(
     mut filename: *mut zend_string,
     mut opened_path: *mut *mut zend_string,
 ) -> *mut FILE {
@@ -5835,7 +5845,7 @@ pub unsafe extern "C" fn php_stream_open_for_zend_ex(
     }
     return FAILURE;
 }
-unsafe extern "C" fn php_resolve_path_for_zend(mut filename: *mut zend_string) -> *mut zend_string {
+pub unsafe extern "C" fn php_resolve_path_for_zend(mut filename: *mut zend_string) -> *mut zend_string {
     return php_resolve_path(
         &raw mut (*filename).val as *mut ::core::ffi::c_char,
         (*filename).len,
@@ -7266,7 +7276,7 @@ unsafe extern "C" fn smart_string_appendl_ex(
     );
     (*dest).len = new_len;
 }
-unsafe extern "C" fn register_main_symbols(mut module_number: ::core::ffi::c_int) {
+pub unsafe extern "C" fn register_main_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"PHP_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),

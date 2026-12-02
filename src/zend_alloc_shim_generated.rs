@@ -7,7 +7,6 @@
 //! newly translated symbols disappear automatically.
 
 use ::core::ffi::{c_char, c_double, c_int, c_uint, c_void};
-use crate::main_main::FILE;
 use crate::ext_uri_uri_parser_rfc3986::UriBool;
 use crate::ext_uri_uri_parser_rfc3986::UriMemoryManager;
 use crate::ext_uri_uri_parser_rfc3986::UriResolutionOptions;
@@ -23,8 +22,7 @@ use crate::ext_uri_uri_parser_whatwg::lxb_url_host_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_parser_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_t;
 use crate::ext_standard_basic_functions::opt_struct;
-use crate::main_streams_plain_wrapper::php_stream;
-use crate::main_streams::php_stream_make_seekable_status;
+use crate::main_streams::php_stream;
 use crate::main_streams::php_stream_mmap_access_t;
 use crate::ext_spl_directory::php_stream_ops;
 use crate::ext_standard_basic_functions::php_stream_wrapper;
@@ -45,7 +43,6 @@ use crate::ext_opcache_zend_persist::zend_op_array;
 use crate::zend::zend_php_scanner_globals;
 use crate::ext_standard_basic_functions::zend_result;
 use crate::ext_opcache_zend_persist::zend_script;
-use crate::main_main::zend_string;
 use crate::ext_standard_basic_functions::zval;
 
 #[no_mangle]
@@ -73,18 +70,6 @@ pub unsafe extern "C" fn _php_glob_stream_get_path(stream: *mut php_stream, plen
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_cast(stream: *mut php_stream, castas: ::core::ffi::c_int, ret: *mut *mut ::core::ffi::c_void, show_err: ::core::ffi::c_int,) -> zend_result {
-    eprintln!("php-c2rust shim: _php_stream_cast called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn _php_stream_make_seekable(origstream: *mut php_stream, newstream: *mut *mut php_stream, flags: ::core::ffi::c_int,) -> php_stream_make_seekable_status {
-    eprintln!("php-c2rust shim: _php_stream_make_seekable called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_mmap_range(stream: *mut php_stream, offset: size_t, length: size_t, mode: php_stream_mmap_access_t, mapped_len: *mut size_t,) -> *mut ::core::ffi::c_char {
     eprintln!("php-c2rust shim: _php_stream_mmap_range called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
@@ -99,12 +84,6 @@ pub unsafe extern "C" fn _php_stream_mmap_unmap(stream: *mut php_stream) -> ::co
 #[no_mangle]
 pub unsafe extern "C" fn _php_stream_mmap_unmap_ex(stream: *mut php_stream, readden: zend_off_t,) -> ::core::ffi::c_int {
     eprintln!("php-c2rust shim: _php_stream_mmap_unmap_ex called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn _php_stream_open_wrapper_as_file(path: *mut ::core::ffi::c_char, mode: *mut ::core::ffi::c_char, options: ::core::ffi::c_int, opened_path: *mut *mut zend_string,) -> *mut FILE {
-    eprintln!("php-c2rust shim: _php_stream_open_wrapper_as_file called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
 }
 
@@ -298,12 +277,6 @@ pub unsafe extern "C" fn php_register_internal_extensions() -> ::core::ffi::c_in
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn php_stream_mode_sanitize_fdopen_fopencookie(stream: *mut php_stream, result: *mut ::core::ffi::c_char,) {
-    eprintln!("php-c2rust shim: php_stream_mode_sanitize_fdopen_fopencookie called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn sapi_activate() {
     eprintln!("php-c2rust shim: sapi_activate called but main/SAPI.c is not translated yet");
     ::std::process::abort();
@@ -336,12 +309,6 @@ pub unsafe extern "C" fn sapi_deactivate_module() {
 #[no_mangle]
 pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
     eprintln!("php-c2rust shim: sapi_get_request_time called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_getenv(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut ::core::ffi::c_char {
-    eprintln!("php-c2rust shim: sapi_getenv called but main/SAPI.c is not translated yet");
     ::std::process::abort();
 }
 

@@ -235,6 +235,15 @@ LIBC = {
     # verified in libc.so.6 with `nm -D`). Live landmine: every
     # php_random_bytes call goes through it.
     "syscall",
+    # Round 16: `fopencookie` and `rewind` (main/streams/cast.c
+    # calls both, libc, verified in libc.so.6 with `nm -D`). Live
+    # landmines: the first include/require (php_fopen_wrapper_for_
+    # zend -> _php_stream_open_wrapper_as_file -> php_stream_cast
+    # -> fopencookie) would have aborted on the stub. Caught by
+    # the stub-vs-nm -D audit — note the audit must strip the
+    # `@@GLIBC_...` version suffix from nm output, or every
+    # versioned libc symbol is missed.
+    "fopencookie", "rewind",
     # Round 12: `pipe` (ext/standard/proc_open.c builds the
     # parent-side pipes with pipe(2), libc @@GLIBC_2.2.5, verified
     # in libc.so.6 with `nm -D`). Live landmine: every proc_open

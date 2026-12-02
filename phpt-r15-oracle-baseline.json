@@ -1,0 +1,86 @@
+{
+  "per_ext": {
+    "hash": {
+      "total": 20,
+      "oracle_pass": 17,
+      "oracle_fail": 0,
+      "skip": 3,
+      "rust_pass": 0,
+      "rust_fail": 0,
+      "rust_notrun": 17
+    },
+    "pcre": {
+      "total": 20,
+      "oracle_pass": 20,
+      "oracle_fail": 0,
+      "skip": 0,
+      "rust_pass": 0,
+      "rust_fail": 0,
+      "rust_notrun": 20
+    },
+    "random": {
+      "total": 20,
+      "oracle_pass": 20,
+      "oracle_fail": 0,
+      "skip": 0,
+      "rust_pass": 0,
+      "rust_fail": 0,
+      "rust_notrun": 20
+    },
+    "spl": {
+      "total": 20,
+      "oracle_pass": 20,
+      "oracle_fail": 0,
+      "skip": 0,
+      "rust_pass": 0,
+      "rust_fail": 0,
+      "rust_notrun": 20
+    },
+    "reflection": {
+      "total": 20,
+      "oracle_pass": 19,
+      "oracle_fail": 0,
+      "skip": 1,
+      "rust_pass": 0,
+      "rust_fail": 0,
+      "rust_notrun": 19
+    },
+    "standard": {
+      "total": 20,
+      "oracle_pass": 19,
+      "oracle_fail": 0,
+      "skip": 1,
+      "rust_pass": 0,
+      "rust_fail": 0,
+      "rust_notrun": 19
+    },
+    "date": {
+      "total": 20,
+      "oracle_pass": 19,
+      "oracle_fail": 0,
+      "skip": 1,
+      "rust_pass": 0,
+      "rust_fail": 0,
+      "rust_notrun": 19
+    },
+    "json": {
+      "total": 20,
+      "oracle_pass": 18,
+      "oracle_fail": 0,
+      "skip": 2,
+      "rust_pass": 0,
+      "rust_fail": 0,
+      "rust_notrun": 18
+    }
+  },
+  "total": {
+    "total": 160,
+    "oracle_pass": 152,
+    "oracle_fail": 0,
+    "skip": 8,
+    "rust_pass": 0,
+    "rust_fail": 0,
+    "rust_notrun": 152
+  },
+  "failures": []
+}

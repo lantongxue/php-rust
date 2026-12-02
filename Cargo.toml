@@ -9,5 +9,9 @@ license = "PHP-3.01"
 name = "php_c2rust"
 path = "src/lib.rs"
 
+[[bin]]
+name = "php"
+path = "src/bin/php.rs"
+
 [dependencies]
 libc = "0.2"

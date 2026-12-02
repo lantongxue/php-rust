@@ -374,3 +374,66 @@ pub unsafe extern "C" fn zend_jit_debug_config(
     }
     0 // SUCCESS
 }
+
+// ---------------------------------------------------------------------------
+// `sapi_getenv` (main/SAPI.c:1046, round 16) — FAITHFUL, hand-written.
+//
+// The C:
+//
+//   if (!sapi_module.getenv) return NULL;
+//   if (!strncasecmp(name, "HTTP_PROXY", name_len)) return NULL;  // bug #72573
+//   tmp = sapi_module.getenv(name, name_len);
+//   if (!tmp) return NULL;
+//   value = estrdup(tmp);
+//   if (sapi_module.input_filter)
+//       sapi_module.input_filter(PARSE_STRING, name, &value, strlen(value), NULL);
+//   return value;
+//
+// (The WIN32 cgi-fcgi free(tmp) branch is skipped: not Windows.)
+// The whole SAPI.c TU (1,182 lines) is not translated; this one function
+// is all the getenv() path needs (ext/standard/basic_functions.c
+// zif_getenv calls it first, then falls back to php_getenv / libc
+// getenv). The CLI SAPI never sets sapi_module.getenv (php_cli.c:
+// NULL), so in the harness this returns NULL and getenv() falls
+// through to php_getenv — exactly the oracle's CLI behaviour
+// (SKIP_SLOW_TESTS is read from the process environment).
+// estrdup (Zend MM) is used, not libc strdup: zif_getenv frees the
+// result with efree. If SAPI.c is ever translated, gen-shim.py
+// removes this automatically (it deletes hand-written items whose
+// symbol becomes really defined).
+// ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn sapi_getenv(
+    name: *const ::core::ffi::c_char,
+    name_len: usize,
+) -> *mut ::core::ffi::c_char {
+    let sm = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let Some(getenv_fn) = (*sm).getenv else {
+        return ::core::ptr::null_mut();
+    };
+    // HTTP_PROXY special case (bug #72573): strncasecmp over name_len.
+    if libc::strncasecmp(
+        name,
+        b"HTTP_PROXY\0".as_ptr() as *const ::core::ffi::c_char,
+        name_len,
+    ) == 0
+    {
+        return ::core::ptr::null_mut();
+    }
+    let tmp = getenv_fn(name, name_len);
+    if tmp.is_null() {
+        return ::core::ptr::null_mut();
+    }
+    let mut value = crate::zend_alloc::_estrdup(tmp);
+    if let Some(filter) = (*sm).input_filter {
+        let len = libc::strlen(value);
+        filter(
+            crate::ext_standard_string::PARSE_STRING,
+            name,
+            &mut value,
+            len,
+            ::core::ptr::null_mut(),
+        );
+    }
+    value
+}

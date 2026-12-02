@@ -3021,3 +3021,173 @@ Scanner e2e 92 → 100. Baseline 181/181.
   augmented entries re-added).
 - .phpt Rust side: no Rust CLI yet (round-16 job, see above); the 152/160
   oracle baseline is recorded in /tmp/phpt-r15d.json (trial batch only).
+
+## Round 16 — 2026-12-02 (Rust CLI for .phpt, per-extension .phpt parity, include/require, module registry)
+
+- Verified **196/196 tests, 0 failures** by `cargo test --release --workspace -j1`,
+  personally summed per-binary (20 binaries — the new `php` bin adds a
+  0-test binary); scanner e2e suite 107 (unchanged count, no new e2e
+  tests added this round — the work went into the CLI + .phpt instead).
+- **.phpt trial batch (160 files, 20/extension: hash, pcre, random, spl,
+  reflection, standard, date, json): Rust 152/152, oracle 152/152, 8 skip —
+  full parity.** Progression during the round: 116/152 -> 139/152 ->
+  150/152 -> 152/152 (baseline `phpt-r16.json` / `phpt-r16.log` in the
+  project root; oracle baseline from round 15 unchanged).
+- **Rust CLI** (`src/bin/php.rs`, `[[bin]] name = "php"`, 7.7 MB):
+  `php [-d name=value]... <file.php>`; exit 0 success, 255 parse failure /
+  uncaught exception, 1 usage error. Harness extracted from
+  `tests/test_zend_language_scanner.rs` (2,847 -> 1,680 lines) into
+  `src/harness.rs` by `extract-harness.py` (kept in project root):
+  `run_script(code) -> Vec<u8>` (test entry, unchanged behaviour) and
+  `run_script_named(code, filename, ini) -> (Vec<u8>, i32)` (CLI entry)
+  share `run_script_inner`; end-of-request code in `request_tail()`.
+  Smoke tests 6/6 byte-identical to the oracle (echo, arithmetic,
+  undefined-variable warning, uncaught exception, parse error,
+  `-d precision=3`). Gaps recorded: `$argv`/`$_SERVER` NOT populated;
+  `exit()`/`die()` behaviour not yet checked against the oracle.
+- **New module: `main/streams/cast.c`** (413 C -> 1,776 Rust lines,
+  `fixup-main_streams_cast.py`: preamble + 5 opaque extern types +
+  _php_stream bitfields (1 `fclose_stdiocast()` call site) + cookie
+  reader/writer retyped `ssize_t` -> `__ssize_t` to match the
+  `_IO_cookie_io_functions_t` fields (c_long = i64 vs isize);
+  fixup bug found by the build: the impl block must be inserted BEFORE
+  the next struct's derive attributes, not before its `pub struct` line).
+  DB stays 336 entries (cast.c was already in it, just never translated).
+- **include/require now works** (was: panic on `zend_compile_file`
+  None expect). Harness wires `zend_compile_file` (compile_file),
+  `zend_fopen` (php_fopen_wrapper_for_zend, fixup-main_main.py step 11)
+  and `zend_resolve_path` (php_resolve_path_for_zend, step 12 — both
+  set by php_module_startup/zend_startup, which the harness never
+  calls). Verified: `require` prints included output, include with
+  shared `$a` gives `sum=6`, matching the oracle.
+- **Constants: oracle 547 vs Rust 447 -> now 544 vs 547.** Harness
+  registers per request: `register_main_symbols` (73: PHP_VERSION/
+  PHP_EOL/PHP_INT_MAX/PHP_OS/PHP_OUTPUT_HANDLER_*/UPLOAD_ERR_*...,
+  fixup-main_main.py step 10), `zm_startup_dir` (GLOB_*/SCANDIR_* +
+  Directory class), `zm_startup_user_streams` (STREAM_*), plus
+  hand-registered `PHP_CLI_PROCESS_TITLE` (bool true, from the CLI
+  SAPI's `is_ps_title_available() == PS_TITLE_SUCCESS`). Only
+  STDIN/STDOUT/STDERR still missing (need `php_stream_to_zval` /
+  `php_stream_fopen_from_fd`; `le_stream` is a private static in
+  main_streams.rs). Real bug found on the way: `register_main_symbols`
+  segfaulted in `strlen(NULL)` — `PHP_SAPI` reads `sapi_module.name`,
+  which was only set later in OUTPUT_INIT; the assignment moved to the
+  top of `request_startup` (diagnosed with the round-9 LD_PRELOAD
+  SIGSEGV handler + addr2line, reused from `tmp/segv.c`).
+- **Error reporting now honours `error_reporting` / `@`.** Root cause:
+  the harness's two error callbacks (`zend_error_cb_default` in
+  zend.rs, `cli_error_cb` in harness.rs) printed unconditionally, but
+  C gates display in `php_error_cb` (main/main.c) on
+  `(EG(error_reporting) & type) || (type & E_CORE)`. Both callbacks
+  now apply that gate. This fixed random/lcg_value_basic (200
+  deprecations the oracle suppresses via `@`) and reflection/002.
+  Note: the display_errors/log_errors half of the php_error_cb gate
+  is NOT implemented yet (the runner always passes display_errors=1).
+- **`-d` values are now ini-parsed.** Root cause: the C CLI accumulates
+  `-d` pairs into an ini buffer parsed by zend_parse_ini_file, which
+  evaluates constants/expressions (`E_ALL` -> 30719, `E_ALL &
+  ~E_DEPRECATED` -> 22527) before the on_modify handler; the harness
+  passed the raw string to `zend_alter_ini_entry_chars_ex`, so `-d
+  error_reporting=E_ALL` reached OnUpdateErrorReporting as "E_ALL" and
+  atoi() made it 0 — every .phpt run (the runner always passes
+  error_reporting=E_ALL) ran with error_reporting=0. New
+  `eval_ini_expr` in harness.rs evaluates the numeric-expression
+  subset (decimal/hex, identifiers resolved via
+  `zend_get_constant_str`, unary `~ - +`, `* / % + - << >> & ^ |`,
+  parens, C precedence); anything else passes through verbatim.
+  Verified: `-d error_reporting=E_ALL` -> 30719, `E_ALL &
+  ~E_DEPRECATED` -> 22527, `=0` -> 0, `precision=3` still works.
+- **Module registry + per-module attribution.** `new
+  ReflectionExtension(..)` segfaulted in `zend_hash_str_find` on the
+  zero-initialised `module_registry` (never init'd — the harness
+  never calls zend_startup). Harness now inits the registry once
+  (`_zend_hash_init`, 32 buckets, mirror Zend/zend.c:1024) and adds
+  the real translated entries (standard [hand-built: name "standard",
+  module_number 0 — basic_functions_module_entry was never
+  translated], reflection, spl, date, json, hash, pcre, random,
+  ctype, opcache, uri), and sets EG(current_module) to the matching
+  entry before each module's function/class registrations, so the
+  `.module` pointers match the registry (getFunctions compares by
+  pointer, getClasses by name). This fixed reflection 011/013/014/
+  015/019 (getClasses/getFunctions/getConstants/getINIEntries/
+  getExtensionName). Known gaps: Core/Zend classes (default classes,
+  stdClass) still carry the standard entry, so getExtensionName()
+  says "standard" instead of "Core"; all constants/ini entries are
+  registered with module_number 0, so getConstants/getINIEntries
+  attribution is by that shared number, not per-module.
+- **ReflectionMethod::__construct scalar coercion.** The round-14
+  hand-written `instantiate_reflection_method` rejected every
+  non-object/non-string with a TypeError, but C uses
+  `Z_PARAM_OBJ_OR_STR` -> `zend_parse_arg_str`: weak-mode scalars
+  coerce (int 1 -> "1" -> Class "1" does not exist; 1.5/true likewise;
+  NULL also emits the "Passing null ... is deprecated" notice).
+  Fixed in ext_reflection.rs (coerce types < IS_STRING via
+  `zval_get_string_func`, strict-types check off the caller's frame
+  per ZEND_ARG_USES_STRICT_TYPES, NULL deprecation reproduced with
+  the literal text for this method). Fixed reflection/008. (The
+  coerced string is a fresh `zval_get_string_func()` result, never
+  released — one small leak per coerced call.)
+- **Hand-written faithful `sapi_getenv`** (main/SAPI.c:1046) in
+  zend_alloc_shim.rs: NULL when `sapi_module.getenv` is unset (the
+  CLI SAPI never sets it), HTTP_PROXY special case (bug #72573),
+  estrdup (Zend MM — zif_getenv frees with efree) + input_filter.
+  Fixed random/all_serialize_user (`getenv("SKIP_SLOW_TESTS")`).
+- **Date ini entries registered.** The date table (5 entries:
+  date.timezone/date.default_latitude/date.default_longitude/
+  date.sunset_zenith/date.sunrise_zenith; `ini_entries` made pub by
+  fixup-ext_date.py step 4) is now registered in INI_INIT — the full
+  MINIT is still not called (it would re-run date_register_classes +
+  register_php_date_symbols). Fixed date/DateInterval_construct_
+  exceptions (`-d date.timezone=Europe/London` no longer fails).
+- **"PHP Startup:" origin prefix fixed.** `php_verror` attributes
+  runtime errors to "PHP Startup" while `module_startup` is true;
+  the harness never calls php_module_startup, so it stayed true
+  forever. New `php_harness_module_startup_done()` (fixup-main_main.py
+  step 9) flips the flags at the end of request_startup. Fixed the
+  SPL ArrayObject deprecation origin + date/random deprecation
+  origins.
+- **Stub audit: 92 fn + 14 statics -> 87 fn + 14 statics, 0 stubbed
+  system symbols.** Real: 4 cast.c functions
+  (`_php_stream_open_wrapper_as_file`, `_php_stream_cast`,
+  `_php_stream_make_seekable`, `php_stream_mode_sanitize_fdopen_
+  fopencookie`) + `sapi_getenv` (hand-written). LIBC gained
+  `fopencookie`, `rewind` — both were live landmines (the first
+  include would have aborted on the stubbed `fopencookie`).
+  **Audit lesson: `nm -D` names carry `@@GLIBC_...` version
+  suffixes — the audit must strip them, or every versioned libc
+  symbol is missed** (the first audit this round reported NONE
+  while both landmines were present).
+- Triage helper: `tmp/diff-one.py` (runs one .phpt under oracle +
+  Rust CLI, unified diff of expected vs Rust) — used for all 13
+  failure triages this round.
+- **Round-17 evaluation (one of JIT / mysqli-pdo, conclusion only,
+  not started): mysqli/pdo is the tractable one.** Oracle `php -m`
+  shows no mysqli/pdo (configure was `--disable-all --enable-cli`,
+  no --with-mysqli/--with-pdo-mysql); sources exist (mysqli 9 TUs,
+  pdo+pdo_mysql 7 TUs, 11,917 C lines) but they need mysqlnd
+  (bundled, 22 TUs, 17,282 C lines — no external lib needed).
+  Cost: reconfigure php-src + rebuild oracle + regenerate the
+  compile DB (re-adding all augmented entries) + translate ~38 TUs
+  (~29k C lines) — a 2–3 round job. JIT is harder: 5 files,
+  36,266 C lines (zend_jit.c + helpers + ir + trace + vm_helpers,
+  plus the ir/ subdir), executable-memory codegen — a project of its
+  own; the 14 zend_jit_* stubs + jit_globals remain. Recommendation:
+  round 17 = mysqli/pdo reconfigure + mysqlnd first batch.
+- Still blocked / gaps: ext/uri lexbor+uriparser (Uri\Rfc3986 /
+  Uri\WhatWg classes abort), JIT TUs (15, 14 zend_jit_* stubs),
+  STDIN/STDOUT/STDERR constants, `$argv`/`$_SERVER` not populated
+  by the CLI, `exit()`/`die()` behaviour unchecked, display_errors/
+  log_errors half of the php_error_cb gate not implemented,
+  getExtensionName() says "standard" for Core classes, constants/
+  ini module_number attribution all 0, date_create_from_format /
+  date_sunrise / date_sunset e2e. The 4 stale test binaries
+  (test_bisect/probe/probe2/scratch_ce, built 2026-12-01) still in
+  target/release/deps; not run by cargo test.
+- Next round (17) priority, in order: (1) mysqli/pdo reconfigure
+  (see evaluation above — needs Leon's go-ahead for the php-src
+  reconfigure + oracle rebuild; it changes the reference build);
+  (2) widen the .phpt net: run the full per-extension suites (not
+  just 20/extension) for the 8 extensions at parity, starting with
+  standard (3,937 tests) + spl (803) + date (708); (3) CLI gaps:
+  `$argv`/`$_SERVER` population (`php_build_argv` exists in
+  main_variables.rs), `exit()`/`die()` check, display_errors gate.

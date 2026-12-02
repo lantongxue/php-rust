@@ -41369,6 +41369,57 @@ unsafe extern "C" fn instantiate_reflection_method(
             arg1_obj = (*arg1).value.obj as *mut zend_object;
         } else if zval_get_type(arg1) as ::core::ffi::c_int == IS_STRING {
             arg1_str = (*arg1).value.str_0 as *mut zend_string;
+        } else if (zval_get_type(arg1) as ::core::ffi::c_int) < IS_STRING {
+            // Round 16: mirror Z_PARAM_OBJ_OR_STR (Zend/zend_API.h) —
+            // it does NOT reject scalars. Non-object args go through
+            // zend_parse_arg_str: in weak mode, types below IS_STRING
+            // (null/false/true/long/double) are coerced to string
+            // (zend_parse_arg_str_weak calls convert_to_string); only
+            // array/resource fail with the "must be of type
+            // object|string" argument error, and in strict-types mode
+            // (ZEND_ARG_USES_STRICT_TYPES, read off the caller's
+            // frame) the coercion fails the same way. The round-14
+            // hand-write rejected every non-object/non-string, so
+            // `new ReflectionMethod(1)` threw a TypeError where the
+            // oracle coerces to "1" and reports Class "1" does not
+            // exist (reflection 008). NULL additionally emits the
+            // "Passing null ... is deprecated" notice
+            // (zend_null_arg_deprecated inside zend_parse_arg_str_weak)
+            // — reproduced here with the literal text for this method,
+            // since that helper is a static in zend_API.c with no
+            // cross-module copy. (The coerced string is a fresh
+            // zval_get_string_func() result, never released — one
+            // small leak per coerced call; convert_to_string in place
+            // is not available in this module.)
+            let strict = {
+                let prev = (*execute_data).prev_execute_data;
+                !prev.is_null()
+                    && !(*prev).func.is_null()
+                    && ((*(*prev).func).common.fn_flags
+                        & crate::zend_compile::ZEND_ACC_STRICT_TYPES)
+                        != 0
+            };
+            if strict {
+                zend_argument_error(
+                    reflection_exception_ptr,
+                    1 as uint32_t,
+                    b"must be of type object|string, %s given\0" as *const u8
+                        as *const ::core::ffi::c_char,
+                    zend_zval_value_name(arg1),
+                );
+                return;
+            }
+            if zval_get_type(arg1) as ::core::ffi::c_int == IS_NULL {
+                zend_error(
+                    E_DEPRECATED,
+                    b"ReflectionMethod::__construct(): Passing null to parameter #1 ($objectOrMethod) of type object|string is deprecated\0"
+                        as *const u8 as *const ::core::ffi::c_char,
+                );
+                if !executor_globals.exception.is_null() {
+                    return;
+                }
+            }
+            arg1_str = zval_get_string_func(arg1);
         } else {
             zend_argument_error(
                 reflection_exception_ptr,

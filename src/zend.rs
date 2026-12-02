@@ -6703,6 +6703,23 @@ unsafe extern "C" fn zend_random_bytes_insecure_impl(
     ::std::io::Read::read_exact(&mut f, buf).expect("php-c2rust: cannot read /dev/urandom");
 }
 
+// Error-type label, mirroring main/main.c php_error_cb's switch. The
+// callback receives the original type, which may carry E_DONT_BAIL —
+// mask it off first, or E_ERROR|E_DONT_BAIL falls through to the wrong
+// label (round 16: uncaught exceptions printed "Warning: Uncaught ..."
+// instead of "Fatal error: ...").
+pub fn zend_error_type_label(type_0: ::core::ffi::c_int) -> &'static str {
+    match type_0 & E_ALL {
+        E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR => "Fatal error",
+        E_RECOVERABLE_ERROR => "Recoverable fatal error",
+        E_WARNING | E_USER_WARNING | E_CORE_WARNING | E_COMPILE_WARNING => "Warning",
+        E_PARSE => "Parse error",
+        E_NOTICE | E_USER_NOTICE => "Notice",
+        E_DEPRECATED | E_USER_DEPRECATED => "Deprecated",
+        _ => "Unknown error",
+    }
+}
+
 // Default error callback (see step 10 above): print the PHP-style
 // message to stderr and return, like the CLI SAPI's php_error_cb.
 unsafe extern "C" fn zend_error_cb_default(
@@ -6711,13 +6728,17 @@ unsafe extern "C" fn zend_error_cb_default(
     error_lineno: uint32_t,
     message: *mut zend_string,
 ) {
-    let label: &[u8] = match type_0 {
-        E_DEPRECATED | E_USER_DEPRECATED => b"Deprecated\0",
-        E_WARNING | E_USER_WARNING | E_CORE_WARNING | E_COMPILE_WARNING => b"Warning\0",
-        E_NOTICE | E_USER_NOTICE => b"Notice\0",
-        E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR | E_PARSE => b"Fatal error\0",
-        _ => b"Warning\0",
-    };
+    // Round 16: mirror php_error_cb (main/main.c) — only display when
+    // the type is in EG(error_reporting) (or is a core error). Without
+    // this, `@` and error_reporting(0) suppress nothing: lcg_value()
+    // printed 200 deprecations the oracle suppresses.
+    let type_ = type_0 & E_ALL;
+    if (executor_globals.error_reporting & type_) == 0
+        && (type_ & (E_CORE_ERROR | E_CORE_WARNING)) == 0
+    {
+        return;
+    }
+    let label = zend_error_type_label(type_0);
     let msg = if message.is_null() {
         String::new()
     } else {
@@ -6732,11 +6753,5 @@ unsafe extern "C" fn zend_error_cb_default(
             .to_string_lossy()
             .into_owned()
     };
-    eprintln!(
-        "{}: {} in {} on line {}",
-        ::std::str::from_utf8(&label[..label.len() - 1]).unwrap_or("Warning"),
-        msg,
-        file,
-        error_lineno
-    );
+    eprintln!("{label}: {msg} in {file} on line {error_lineno}");
 }
