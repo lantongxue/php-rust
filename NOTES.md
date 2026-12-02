@@ -1,0 +1,2878 @@
+# php-c2rust — mechanical translation of php-src into Rust
+
+## Source
+- php-src: branch `PHP-8.5`, version 8.5.14-dev, commit `fc925de6`
+  ("Merge branch 'PHP-8.4' into PHP-8.5"), 27,507 files, 251 MB, at
+  `~/workspace/php-src`.
+- This crate translates the C sources mechanically (c2rust + hand fixups),
+  in dependency order, with the goal of eventually passing php-src's own
+  bundled `.phpt` tests.
+
+## Scale (measured 2026-12-01)
+- C/H files: 1,077 `.c` + 1,076 `.h` = 2,153 files, **1,909,560 lines**
+  - Zend/: 268,999 lines
+  - ext/: 1,546,191 lines
+  - sapi/: 50,353 lines
+  - main/: 34,238 lines
+- Bundled `.phpt` tests: **22,737** total
+  - Zend/: 5,438 · ext/: 16,021 · sapi/: 383 · tests/: 895 · main/: 0
+
+## Build environment
+- Rust 1.99.0 via rustup; VM 1.5 shared CPUs, 6 GiB RAM.
+- apt is slow (~100 kB/s via proxy) and apt-installed packages do NOT
+  survive runtime restarts — everything installed is recorded here.
+
+## Installed packages (apt) — installed 2026-12-01, do NOT survive restarts
+- autoconf 2.71, automake 1.16.5, libtool 2.4.7, bison 3.8.2, re2c 3.1,
+  bear 3.1.3 (for the C build and compile_commands.json).
+- libclang-18-dev 1:18.1.3, llvm-18 (for c2rust's AST exporter; set
+  `LLVM_CONFIG_PATH=/usr/lib/llvm-18/bin/llvm-config`).
+- rustfmt added via `rustup component add rustfmt` (survives restarts).
+- `TMPDIR=~/workspace/php-c2rust/tmp` must be set for builds: /tmp is a
+  512M tmpfs and filled to 99% during the first build attempts.
+
+## C build — DONE, working
+- `./buildconf --force` OK; `./configure --disable-all --enable-cli
+  --without-pear` OK (exit 0).
+- `bear -- make -j2` OK (exit 0) after clearing stale cargo-install dirs
+  from /tmp and setting TMPDIR on the overlay.
+- Binary: `~/workspace/php-src/sapi/cli/php` (46,669,360 bytes);
+  `PHP 8.5.14-dev (cli) (built: Dec 1 2026 12:06:07) (NTS)`,
+  `Zend Engine v4.5.14-dev`, `with Zend OPcache v8.5.14-dev`;
+  `./sapi/cli/php -r 'echo "hi\n";'` prints `hi`.
+- `compile_commands.json` present at php-src root: **268 entries**
+  (including 4 mentioning zend_string). Log: `build.log`.
+
+## c2rust — 0.22.1 via `cargo install c2rust` (exit 0; binaries in
+`~/.cargo/bin`). No prebuilt release binaries exist on GitHub (checked
+all recent releases, assets empty), so source build was the only route.
+Two install failures on the way: missing LLVM (fixed with
+libclang-18-dev/llvm-18) and /tmp filling up (fixed with TMPDIR).
+Install log: `c2rust-install.log`.
+- Key workaround: c2rust 0.22.1 does not implement `__builtin_assume`
+  (used pervasively by PHP via `ZEND_ASSUME`). Pass an extra clang arg
+  `-D__builtin_assume(x)=` through `c2rust transpile ... -- "-D__builtin_assume(x)="`
+  to neutralize it at the preprocessor level. With it, zend_string.c
+  transpiles with 0 failed functions (was 5) and zend_hash.c with 1
+  failure (`zend_call_stack_position`, `__builtin_frame_address` —
+  hand-written stub instead).
+- **Patched c2rust 0.22.1** (round 2, 2026-12-01): the translator panics
+  on x86-64 inline asm using `"%0"` matching constraints (pervasive via
+  `zend_safe_address` in `Zend/zend_multiply.h`): `parse_constraints`
+  does not recognize the leading `%` (GCC commutative modifier), so the
+  input is never paired with its output operand and the tied-operand
+  rename lookup panics (`assembly.rs:937`, `Option::unwrap()` on `None`).
+  Fix: `c2rust-patch/c2rust-transpile-0.22.1` strips a leading `%` in
+  `parse_constraints`; `c2rust-patch/c2rust-0.22.1` is the driver crate
+  with `[patch.crates-io] c2rust-transpile = { path =
+  "../c2rust-transpile-0.22.1" }` (the `c2rust-transpile` binary is built
+  from the driver crate's `src/bin/c2rust-transpile.rs`, so installing
+  the transpile crate alone fails). Rebuild with:
+  `cargo install --path c2rust-patch/c2rust-0.22.1 --offline --force`
+  (from `~/workspace/php-c2rust`; avoids the crates'
+  `rust-toolchain.toml` pinning `nightly-2022-08-08`; build ~6 min).
+  Binaries land in `~/.cargo/bin`. The `%0` pattern recurs in every TU
+  that calls `zend_safe_address`, so the patch is load-bearing for the
+  whole project.
+- **asm goto is unsupported** (round 2): c2rust 0.22.1 has no handling
+  for `__asm__ goto` at all. The `fast_long_add/sub/mul` functions in
+  `Zend/zend_operators.h` use it (with `"n"` immediate operands and a
+  `%l5` label operand); the translator panics with "no operand had
+  index 5 in asm str" (`assembly.rs:846`) because label operands are
+  never added to the operand list. Workaround, used for
+  `zend_operators.c` (and needed for any TU that instantiates those
+  inline functions, e.g. the VM): pass `-fsanitize=memory` as an extra
+  clang arg. That makes `__has_feature(memory_sanitizer)` true, so
+  `ZEND_USE_ASM_ARITHMETIC` (zend_operators.h:547) becomes 0 and the
+  portable C fallback (checked add/sub/mul with double fallback) is
+  transpiled instead — semantically identical. Side effects of the flag
+  in this TU are nil: it also `#undef`s `HAVE_FUNC_ATTRIBUTE_IFUNC`
+  (ifunc resolvers unused here) and defines `MSAN_UNPOISON` as a real
+  call, but `MSAN_UNPOISON` is never used in Zend/*.c/*.h. A shadow
+  `php_config.h` with `HAVE_ASM_GOTO 0` was tried first and does NOT
+  work: `Zend/zend_config.h` includes `<../main/php_config.h>` by
+  relative path, so no `-I` flag can intercept it. The shadow files
+  remain at `transpile/shadow/` + `transpile/compile_commands_shadow.json`
+  for the record; do not use them.
+
+## Modules
+| Module | Source | Status |
+| ------ | ------ | ------ |
+| zend_string | Zend/zend_string.c (+.h) | **compiles, 7/7 tests pass** |
+| zend_hash | Zend/zend_hash.c (+.h) | **compiles, 4/4 tests pass** |
+| zend_alloc | Zend/zend_alloc.c (+.h) | **compiles, 8/8 tests pass** (round 2) |
+| zend_variables | Zend/zend_variables.c (+.h) | **compiles, 6/6 tests pass** (round 2) |
+| zend_operators | Zend/zend_operators.c (+.h) | **compiles, 17/17 tests pass** (round 2) |
+| zend_strtod | Zend/zend_strtod.c (+.h) | **compiles, 5/5 tests pass** (round 2, supporting module for zend_operators: `zend_strtod`, `zend_dtoa`, `zend_gcvt`) |
+| zend_execute_API | Zend/zend_execute_API.c (+.h) | **compiles, 1/1 tests pass** (round 3; 6,453 lines) |
+| zend_gc | Zend/zend_gc.c (+.h) | **compiles, 1/1 tests pass** (round 3; 4,280 lines; cycle-collection test collects a self-referencing array) |
+| zend | Zend/zend.c (+.h) | **compiles, 6/6 tests pass** (round 3; 6,724 lines) |
+| zend_exceptions | Zend/zend_exceptions.c (+.h) | **compiles, 2/2 tests pass** (round 3; 8,564 lines) |
+| zend_objects | Zend/zend_objects.c (+.h) | **compiles, 2/2 tests pass** (round 3; 2,461 lines; object lifecycle + store init/destroy in `tests/test_zend_objects.rs`) |
+| zend_object_handlers | Zend/zend_object_handlers.c (+.h) | **compiles, 1/1 tests pass** (round 3; 8,410 lines; dynamic-property roundtrip in `tests/test_zend_object_handlers.rs`) |
+| zend_objects_API | Zend/zend_objects_API.c (+.h) | **compiles, tests in `test_zend_objects.rs` / `test_zend_object_handlers.rs`** (round 3; 1,670 lines; store init/destroy, `zend_objects_store_put/del`) |
+| zend_API | Zend/zend_API.c (+.h) | **compiles, 14/14 tests pass** (round 4; 5,410 lines → 14,811 fixed-up; real `object_init`/`object_init_ex`, type-name helpers, `zend_parse_parameters` with a hand-written SysV `VaListImpl`) |
+| zend_compile | Zend/zend_compile.c (+.h) | **compiles, 5/5 tests pass** (round 4; 12,394 lines → 26,663 fixed-up; real `executor_globals`/`compiler_globals`, compile-state helpers, `zend_create_member_string`; `zend_alloc_ce_cache` now testable) |
+| zend_language_parser | Zend/zend_language_parser.c (bison-generated from .y) | **compiles, no tests yet** (round 4; 517 KB → 36,309 fixed-up; only exported fn is `zendparse()`; needs the scanner to run) |
+| zend_execute | Zend/zend_execute.c (+ zend_vm_def.h) | **compiles, 3/3 tests pass** (round 4; 5,981 lines + 10,596-line `zend_vm_def.h` → 198,609 fixed-up; CALL-kind VM only — see round-4 notes; `zend_vm_kind() == 1`, handler table builds, `zend_vm_set_opcode_handler` resolves) |
+| zend_alloc_shim | hand-written | shims for not-yet-translated TUs (shrinking as modules land; now only `zend_list_free` / `zend_ast_ref_destroy`) |
+| zend_alloc_shim_generated | generated by `gen-shim.py` | abort-stubs + zeroed statics for every extern symbol whose TU is not translated yet (214 symbols after round 4: 191 fns, 23 statics) |
+
+## Crate layout (`~/workspace/php-c2rust`, package `php-c2rust` 0.1.0)
+- `Cargo.toml` — edition 2021, only dep `libc = "0.2"`.
+- `src/lib.rs` — modules `zend_string`, `zend_hash`, `zend_alloc`,
+  `zend_variables`, `zend_operators`, `zend_strtod`, `zend_execute_API`,
+  `zend_gc`, `zend`, `zend_exceptions`, `zend_objects`,
+  `zend_object_handlers`, `zend_API`, `zend_compile`,
+  `zend_language_parser`, `zend_execute`, `zend_alloc_shim`,
+  `zend_alloc_shim_generated`;
+  test helper `init_mm_for_tests()` (see below).
+- `src/zend_string.rs` — c2rust output (2,636 lines) + hand fixups:
+  `zend_string_copy`/`zend_string_dup` (faithful to Zend/zend_string.h),
+  41 pub fns, `zend_string_equal_val` asm replaced with the generic C
+  `memcmp(...) == 0` branch, 6 extern-type decls replaced with opaque
+  `#[repr(C)]` structs (extern types are unstable on stable Rust).
+- `src/zend_hash.rs` — c2rust output (13,449 lines) + hand fixups:
+  `zend_call_stack_position()` stub, 174 pub fns, 8 extern-type decls
+  replaced, `pub type __m128i_u = __m128i;`, one E0308 cast, VaList fix
+  (pass the `VaList` through directly).
+- `src/zend_alloc.rs` — c2rust output (7,469 lines, round 2) + fixups
+  (`fixup-zend_alloc.py`): `zend_safe_address` asm replaced with checked
+  arithmetic (`checked_mul`/`checked_add`, exactly the mul/adc
+  carry-chain overflow semantics), `::f128::f128` → `u128` in
+  `max_align_t`, `core::intrinsics::atomic_store_seqcst` →
+  `AtomicBool::from_ptr(...).store(..., SeqCst)`, VaList rework
+  (`zend_mm_delayed_verror` passes its `VaList` straight to
+  `vsnprintf`; `zend_mm_delayed_error` calls new helper
+  `zend_mm_record_delayed_oom` — same delayed-OOM bookkeeping with the
+  raw format string as the message, filename null, because resolving it
+  needs `zend_is_executing()` from untranslated zend_execute_API.c;
+  `zend_mm_delayed_error_or_panic` records or calls `zend_mm_panic`
+  with the raw format string, OOM path only). 9 extern types → opaque
+  structs. `start_memory_manager()` must run before any allocation
+  (see `init_mm_for_tests`).
+- `src/zend_variables.rs` — c2rust output (1,691 lines, round 2) +
+  fixups (`fixup-zend_variables.py`): 3 extern types → opaque structs.
+  No asm/VaList/f128 in this TU. Provides the real `zval_ptr_dtor`,
+  `zval_ptr_safe_dtor`, `zval_internal_ptr_dtor`, `zval_add_ref`,
+  `zval_copy_ctor_func`, `rc_dtor_func` + dispatch table.
+- `src/zend_operators.rs` — c2rust output (10,914 lines, round 2) +
+  fixups (`fixup-zend_operators.py`): 8 extern types → opaque structs,
+  `pub type __m128i_u = __m128i;` (same fix as zend_hash.rs; the SSE2
+  `zend_str_tolower_impl` block-conversion is stable on x86_64),
+  `executor_globals`/`compiler_globals` extern statics made `pub` so
+  tests can set `EG(precision)`. Transpiled with `-fsanitize=memory`
+  (see the asm-goto workaround above). 92 pub fns. `zend_long_to_str`,
+  `zend_double_to_str`, `zend_str_tolower_copy`,
+  `zend_str_tolower_dup`, `zend_str_tolower`, `zend_string_tolower_ex`
+  and friends are the real implementations here — the shim's copies
+  were deleted (duplicate-symbol link errors if kept).
+- `src/zend_strtod.rs` — c2rust output (4,636 lines, round 2) + fixups
+  (`fixup-zend_strtod.py`): 7 extern types → opaque structs. Provides
+  `zend_strtod`, `zend_dtoa`, `zend_gcvt` (all correctly-rounded).
+  Transpiled with `-fsanitize=memory` as well (harmless here; the TU
+  has no asm, but it keeps the transpile command uniform).
+- `src/zend_alloc_shim.rs` — allocator family backed by libc
+  malloc/free/realloc (`_emalloc` + `_emalloc_N` for 30 sizes 8–3072,
+  `_efree` + `_efree_N`, `_erealloc`, `_safe_emalloc`, …), GC stubs
+  (`gc_possible_root`, `gc_remove_from_buffer` — no-ops), `zval_ptr_dtor`
+  / `rc_dtor_func` faithful for strings and arrays only, `zend_throw_error`
+  / `zend_mm_delayed_error_or_panic` variadic stubs (print + abort),
+  `zend_long_to_str`, `zend_str_tolower_copy`, `zend_string_tolower_ex`
+  faithful; zeroed storage blocks for the `executor_globals` and
+  `compiler_globals` symbols (real defs live in zend_execute_API.c /
+  zend_compile.c). Every shim is marked faithful or stub in its header.
+  Round 2 changes: the whole allocator family and
+  `zend_mm_delayed_error_or_panic` were deleted (real `zend_alloc.rs`
+  now provides them); the `zval_ptr_dtor`/`rc_dtor_func` section was
+  deleted (real `zend_variables.rs`); `zend_long_to_str`,
+  `zend_str_tolower_copy`, `zend_string_tolower_ex` were deleted (real
+  `zend_operators.rs`); execution-state shims added
+  (`zend_is_executing`/`zend_is_compiling` → false,
+  `zend_get_executed_filename_ex`/`zend_get_compiled_filename` →
+  null, `zend_get_executed_lineno`/`zend_get_compiled_lineno` → 0 —
+  faithful for the no-request test state, referenced by the MM's OOM
+  paths); `zend_random_bytes_insecure` function-pointer static
+  (fills from `/dev/urandom`; the C version uses a ChaCha20 PRNG seeded
+  with OS entropy — equivalent for the MM heap key, its only caller in
+  the translated slices); dtor-helper stubs for the real variables
+  dispatch table (`zend_objects_store_del`, `zend_list_free`,
+  `zend_ast_ref_destroy` — print + abort; objects/resources/ASTs are
+  not constructible yet); error/object stubs for the operators module
+  (`zend_error`/`zend_error_unchecked` print + return,
+  `zend_type_error`/`zend_throw_exception_ex` print + abort,
+  `zend_strpprintf` print + abort — only reachable from the
+  IS_RESOURCE arms, `zend_objects_new`, `object_init`,
+  `zend_std_get_properties`, `zend_std_cast_object_tostring`,
+  `zend_std_build_object_properties_array`, `zend_get_properties_for`
+  — print + abort); null statics `zend_ce_arithmetic_error`,
+  `zend_ce_division_by_zero_error`, `zend_standard_class_def`
+  (never dereferenced: the throw stubs ignore/abort first); faithful
+  type-name helpers `zend_get_type_by_const`, `zend_zval_type_name`,
+  `zend_zval_value_name` (mirror Zend/zend_API.c; the object case
+  returns "object" instead of the class name).
+- `tests/test_zend_string.rs` — 7 tests (init/alloc, copy refcounting,
+  dup independence, equality, concat2/concat3, hash determinism,
+  tolower + long_to_str — the last now calls the real
+  `zend_operators` implementations via raw-pointer casts).
+- `tests/test_zend_hash.rs` — 4 tests (string keys add/find/count,
+  index keys + delete, `zend_hash_str_add_new` + `zend_hash_del`,
+  `_zend_new_array`).
+- `tests/test_zend_alloc.rs` — 8 tests (round 2): emalloc/efree
+  round-trip, sized `_emalloc_N`/`_efree_N` variants, `_safe_emalloc`
+  arithmetic, `_erealloc` content preservation, `_estrdup`/`_estrndup`
+  (MM pointers must be freed with `_efree`, never libc `free` — the
+  first version used `CString::from_raw` and aborted with
+  `munmap_chunk(): invalid pointer`), `_ecalloc` zeroing, large
+  (>3072 B) and huge (>2 MiB) allocations, heap switching
+  (`zend_mm_startup`/`zend_mm_set_heap`/`zend_mm_get_heap`/
+  `zend_mm_shutdown`) + usage/peak counters + `is_zend_mm`/`is_zend_ptr`.
+  The `_safe_emalloc` overflow path is deliberately untested: it ends
+  in `zend_mm_panic` (process abort) when the heap is not fallible.
+- `tests/test_zend_variables.rs` — 6 tests (round 2): string/array
+  dtor refcount transitions (observed via refcounts while refs remain
+  and via `zend_memory_usage` dropping once the last ref is gone),
+  copy-ctor duplication (the copy ctor replaces the zval in place —
+  the *original* becomes the orphan), safe-dtor nulling the zval,
+  persistent-string internal dtor, direct `rc_dtor_func` drive.
+- `tests/test_zend_operators.rs` — 17 tests (round 2): long add/sub/
+  mul incl. overflow-to-double, double arithmetic + pow, mod/long-div
+  (PHP's `/` returns int only when exact, else float), bitwise/shifts,
+  boolean ops, concat, string/numeric compare, loose vs strict
+  equality, ordering, number conversions (incl. the "42abc" warning
+  path), `_convert_to_string`, `zend_long_to_str`/`zend_double_to_str`,
+  increment/decrement incl. string increment ("a"++ → "b", "z"++ →
+  "aa"), `zend_is_true`, zval getters. Division/modulo by zero is NOT
+  tested: it throws DivisionByZeroError (longs *and* doubles alike —
+  PHP 8 made float division by zero throw), and without an executor
+  the throw path aborts.
+- `tests/test_zend_strtod.rs` — 5 tests (round 2): correctly-rounded
+  decimals (bit-for-bit vs Rust's parser), endptr/whitespace, the
+  inf/nan/hex rejections (see below), `zend_gcvt` formats,
+  `zend_dtoa` modes.
+- `src/zend_API.rs` — c2rust output (14,644 lines, round 4) + fixups
+  (`fixup-zend_API.py`): 214 pub fns; the hand-written SysV `VaListImpl`
+  (see round-4 notes) replacing `core::ffi::VaListImpl`; 13
+  `args.clone()` sites rewritten to `VaListImpl::from_va_list`; 3
+  alloca branches cast to `*mut c_void`; `zend_safe_address` asm →
+  checked arithmetic; `atomic_load_acquire` → stable `AtomicU32`;
+  hand-written `zend_get_callable_name_ex` (failed: `zend_ce_closure`
+  undeclared; `"::__invoke"` length is 10, not 9); the faithful
+  `zend_create_member_string` copy that lived here was deleted when
+  zend_compile.c landed (real translation now in zend_compile.rs —
+  the fixup keeps the extern decl, it no longer drops it).
+- `src/zend_compile.rs` — c2rust output (26,284 lines, round 4) +
+  fixups (`fixup-zend_compile.py`): 53 pub fns; 10 extern types →
+  opaque structs; hand-written zeroed `executor_globals` struct
+  literal (recursive zero-literal generator over the 106 structs /
+  17 unions / 156 aliases in the TU — c2rust cannot emit a default
+  initializer for the two `_Atomic` fields); private
+  `zend_call_stack_position` stub; 1 i32-as-bool cast (`!= 0`), 1
+  alloca branch cast. No VaList/asm/intrinsics/f128 in this TU.
+- `src/zend_language_parser.rs` — c2rust output (36,262 lines,
+  round 4) + fixups (`fixup-zend_language_parser.py`): 8 extern types
+  → opaque structs; only exported fn is `zendparse()`. No
+  VaList/asm/intrinsics/f128; clean transpile.
+- `src/zend_execute.rs` — c2rust output (198,545 lines, round 4) +
+  fixups (`fixup-zend_execute.py`): 88 pub fns; 8 extern types →
+  opaque structs; 3 atomic intrinsics → stable `AtomicBool` /
+  `AtomicU32` (the bool-load one needs a `*const` → `*mut` cast
+  first, E0596); private `zend_call_stack_position` stub. Transpiled
+  only with `EXTRA_CLANG_ARGS='-U__GNUC__'` (CALL kind; see round-4
+  notes). No VaList/asm/f128 in this TU.
+- Transpile outputs kept under `transpile/` (per-module src dirs) with
+  logs `transpile-*.log`; fixup scripts `fixup-zend_*.py` at the crate
+  root; patched c2rust under `c2rust-patch/`; the shadow config attempt
+  under `transpile/shadow/` + `transpile/compile_commands_shadow.json`.
+
+## Test harness: MM init, serialization, interned strings
+- `php_c2rust::init_mm_for_tests()` (src/lib.rs) returns a
+  `MutexGuard` and must be bound (`let _mm = ...;`) at the top of
+  every test. It does three things, once per process: starts the real
+  MM (`zend_alloc::start_memory_manager()`), runs
+  `zend_string::zend_interned_strings_init()` (builds
+  `zend_empty_string`, the 256 one-char strings and the known-strings
+  table — without it `zend_long_to_str(0)` returns a null pointer and
+  the test segfaults), and holds a process-wide `Mutex` for the
+  duration of the test.
+- The mutex is required: Rust runs a test binary's tests on parallel
+  threads while the NTS Zend MM is single-threaded global state
+  (`AG(mm_heap)`). Verified 2026-12-01: `index_keys_and_delete`
+  segfaulted/failing under default parallel `cargo test`, passed
+  alone and with `--test-threads=1`. The guard is recovered from
+  poisoning (`unwrap_or_else(|e| e.into_inner())`) so one panicking
+  test does not wedge the rest.
+- **zval type_info lesson (caught by 3 failing tests, round 2):** a
+  string/array zval must carry the *extended* type —
+  `IS_STRING_EX = 6 | (1 << 8)` / `IS_ARRAY_EX = 7 | (1 << 8) | (2 << 8)`
+  (refcounted/collectable flags in the upper byte, `Z_TYPE_FLAGS_SHIFT`
+  == 8, Zend/zend_types.h). A plain `IS_STRING` zval looks
+  non-refcounted to `zval_add_ref`/`zval_ptr_dtor`, which then silently
+  do nothing. This is what `ZVAL_STR`/`ZVAL_ARR` set; tests must use
+  the `_EX` values. The low byte is still the plain type, so
+  `type_info & 0xff` checks keep working.
+
+## Cross-module linking model (verified by the build)
+- The two generated modules share 13 identically-named inline functions
+  (zend_gc_delref, zend_gc_refcount, zend_gc_set_refcount,
+  zend_inline_hash_func, zend_string_alloc, zend_string_delref,
+  zend_string_equal_content, zend_string_equals_cstr,
+  zend_string_falloc, zend_string_hash_val, zend_string_init,
+  zend_string_release, zval_gc_flags) — all `#[inline(always)]`
+  private (no `#[no_mangle]`), so no duplicate-symbol conflict; all
+  `pub` API functions carry `#[no_mangle]` and resolve across modules
+  by C symbol name; duplicated primitive type aliases per module are
+  layout-identical `#[repr(C)]`, so raw-pointer calls across modules
+  are ABI-compatible. The tests bridge the two modules' separate
+  `_zend_string` types with a raw-pointer cast (same layout).
+- Build: `cargo build` passes (2,169 warnings, expected from mechanical
+  translation); `cargo build --release` passes; `cargo test --release
+  --workspace` **47/47 pass** (verified 2026-12-01: 8 alloc + 4 hash +
+  17 operators + 7 string + 5 strtod + 6 variables). One known warning
+  class to ignore: `zend_throw_error` is redeclared with different
+  signatures across modules (the shim's variadic stub vs the generated
+  modules' decls) — harmless, resolves to the same symbol.
+
+## Two real PHP semantics the tests caught (both in the tests, not the code)
+- `zend_hash_add_new` in a release build (ZEND_DEBUG == 0) skips the
+  duplicate check entirely — it is a fast path whose caller guarantees
+  the key is new (debug builds assert it). A duplicate insert returns a
+  slot and creates a second bucket; `zend_hash_str_add` is the variant
+  that rejects duplicates (returns NULL).
+- New buckets become the head of the hash chain, so a lookup after a
+  duplicate insert finds the newest value.
+
+## More PHP semantics caught in round 2
+- PHP 8 division by zero throws for **doubles too**: `div_function_base`
+  returns `DIV_BY_ZERO` when either operand is 0, long or double, and
+  `div_function` throws `DivisionByZeroError`. `1.0 / 0.0` is *not* INF
+  in PHP 8 (that was PHP 7 behavior).
+- PHP's `/` returns int only when the quotient is exact (`6/2` → int
+  3), otherwise float (`7/2` → float 3.5).
+- `zend_strtod` does NOT parse "inf"/"NaN" (returns 0.0, consumes
+  nothing) and does NOT parse hex floats (there is a separate
+  `zend_hex_strtod`). It *is* correctly rounded for decimals, including
+  the extremes (DBL_MAX, 5e-324 → bits 0x1).
+- `zend_gcvt(1e20, 14)` is `"1.0E+20"` (the E form keeps the `.0`).
+
+## Continuation plan (dependency order)
+Round 4 landed `zend_API.c`, `zend_compile.c`,
+`zend_language_parser.c`, and `zend_execute.c` — 4 modules, **82 tests
+total: 60 old + 22 new** (14 zend_API + 5 zend_compile + 3
+zend_execute; the parser has no tests yet), all passing
+(`cargo test --release --workspace`). `check-symbols.py`: 20 modules,
+1,191 defined, 707 needed, **48 missing — all 48 libc** (resolved at
+link time). `gen-shim.py`: 214 missing (non-libc) → 191 fn stubs + 23
+statics; the hand-written shim is down to `zend_list_free` /
+`zend_ast_ref_destroy`.
+Next modules: `zend_closures.c` (940 lines — defines
+`zend_ce_closure`; landing it may let zend_inheritance.c and
+zend_builtin_functions.c re-transpile cleanly and drop both
+hand-written functions), `zend_generators.c` (1,263),
+`zend_iterators.c`, `zend_enum.c` (these four complete
+`zend_register_default_classes()`), then `zend_cpuinfo.c` (153),
+`zend_hrtime.c` (70), `zend_virtual_cwd.c` (1,768), `zend_ini.c`
+(for full `zend_startup`), and then ext/ modules once the Zend core
+links. Round 5 landed the scanner plus the whole startup path:
+`zend_compile_string("<?php echo 42;")` + `zend_execute` runs
+end-to-end (see Round 5 notes), and a `.phpt` through the Rust
+binary is the next milestone after the Zend core links (start with
+Zend/tests string/hash tests).
+Notes for the next round:
+- The executor is CALL-kind only (see round-4 notes). Any TU that
+  includes `Zend/zend_operators.h` and instantiates the `fast_long_*`
+  inline functions needs the `-fsanitize=memory` transpile flag
+  (asm-goto workaround above).
+- `zend_known_strings` is defined in **Zend/zend_string.c:53**, NOT in
+  zend_compile.c (a round-3 note in this file said otherwise — wrong;
+  the translated `src/zend_string.rs` already defines it and
+  `zend_interned_strings_init()` initializes it). `zend_alloc_ce_cache`
+  is now testable and tested (`tests/test_zend_compile.rs`).
+- `init_mm_for_tests` runs the startup-time
+  `zend_interned_strings_init()` but NOT the request-time
+  `zend_interned_strings_activate()`: any test that creates a NEW
+  interned request string must activate first (see round-4 notes),
+  or it segfaults adding to the never-initialized
+  `CG(interned_strings)` table. When the executor / request startup
+  lands, move activation into the harness.
+- Rough scale: Zend/ is 268,999 lines in ~100 TUs; the engine core is
+  now ~half translated by line count (the executor was the biggest
+  single piece). The remaining blocker is not any single module — it
+  is the long tail of cross-TU shims plus the startup sequence and the
+  ext/ standard library before a `.phpt` can run.
+
+## Round 3 notes (2026-12-01)
+- **c2rust invocation**: pass php-src's own `compile_commands.json`
+  (must be named exactly that — the AST exporter's `-p` loader only
+  finds that name) with a `-f` filter. A filtered copy under another
+  name fails ("Could not auto-detect compilation database") and c2rust
+  silently parses with NO flags yet still emits plausible-looking
+  output. `-f` is a regex on the file path: use an anchored
+  `/Zend/<name>\.c$` (a bare `zend` filter matched 9 files).
+  `transpile-one.sh` is the reproducible helper.
+- **apt packages vanish on restart**: `libclang-18-dev`/`llvm-18`
+  were gone when round 3 tried to transpile `zend_objects_API.c`
+  (`libLLVM.so.18.1: cannot open shared object file`). Reinstall with
+  `apt-get update && apt-get install -y libclang-18-dev llvm-18` —
+  note an `apt-get update` (pid 827) was already running and holding
+  the lock for 10+ minutes (slow mirror, still making progress), so
+  waiting beats killing it.
+- **VaList on stable Rust 1.99** (verified empirically): `VaListImpl`
+  does not exist (E0425); `VaList::as_va_list()` does not exist
+  (E0599); passing a received `VaList` straight through to another fn
+  taking `VaList` compiles. Consequence: `zend_vspprintf` /
+  `zend_vstrpprintf` / `zend_error_va_list` pass `ap`/`args` through
+  (full fidelity); all variadic (`...`) functions that forward their
+  args were rewritten to use the raw format string as the message
+  (documented compromise). Callers passing literal messages with no
+  args stay fully faithful; callers passing `%s` substitutions will
+  report the literal format string. Error type, callback invocation,
+  and throw-vs-fatal flow are preserved.
+- **Where things really live**: `zend_error`, `zend_error_noreturn`,
+  `zend_throw_error`, `zend_strpprintf`, `zend_vspprintf` are defined
+  in **Zend/zend.c**; `zend_throw_exception_ex` in
+  **Zend/zend_exceptions.c**; `object_init` in **Zend/zend_API.c** (not
+  this round); `zend_get_properties_for` in
+  **Zend/zend_object_handlers.c**; `zend_is_compiling` /
+  `zend_get_compiled_filename` / `zend_get_compiled_lineno` in
+  **Zend/zend_compile.c** (not this round); **`executor_globals` is
+  defined in Zend/zend_compile.c:92**, not zend_execute_API.c — so the
+  shim's zeroed globals storage stays until the compiler lands.
+  `zend_standard_class_def` is defined in zend.c; exception class
+  entries (`zend_ce_error`, `zend_ce_type_error`, `zend_ce_value_error`,
+  `zend_ce_arithmetic_error`, `zend_ce_division_by_zero_error`, etc.)
+  are defined in zend_exceptions.c.
+- **Failed functions and their fixes**: `zend_alloc_ce_cache`
+  (zend.c) failed on `__c11_atomic_thread_fence` — hand-written
+  faithful version in `fixup-zend.py` (uses this module's own
+  `zstr_has_ce_cache`, `zend_gc_set_refcount`, `zval_gc_flags`,
+  `zend_map_ptr_new`, `startup_done` static, a hand-written
+  `zend_string_equals_ci`, `std::sync::atomic::fence(Release)`).
+  `zend_call_stack_position` (zend_object_handlers.c) failed on
+  `__builtin_frame_address` — private stub (round 1 already defines
+  the `#[no_mangle] pub` version in zend_hash.rs; a second exported
+  one would be a duplicate symbol).
+- **SAPI function-pointer globals need wiring** (no SAPI is linked):
+  `zend_random_bytes_insecure` (zend.rs, was `None` — the MM panics
+  on `.expect("non-null function pointer")` in `zend_mm_init_key`)
+  is wired to a `/dev/urandom` impl appended by `fixup-zend.py`;
+  `zend_error_cb` (zend.rs, was `None` — the translated
+  `zend_error_zstr_at` panics on `.expect()` for any non-fatal error;
+  this broke the old `increment_decrement` operators test because
+  PHP 8.5 `increment_string()` raises E_DEPRECATED) is wired to a
+  default that prints `"<Label>: <msg> in <file> on line <n>"` to
+  stderr and returns, mirroring the CLI SAPI's `php_error_cb`.
+  `zend_startup` overwrites both from `utility_functions`, so a real
+  SAPI startup will replace these stand-ins.
+- **check-symbols.py** (fixed this round): the `#[no_mangle]` regex
+  now allows intervening attributes (`#[inline(always)]` /
+  `#[inline(never)]`) — it previously missed `zend_string_equal_val`.
+  Two `#[inline(always)]` fns in zend_string.rs needed `#[no_mangle]`
+  added for cross-module linking: `zend_string_init` (had none) and
+  `zend_string_equal_val` (already had it).
+- **gen-shim.py** (new): regenerates
+  `src/zend_alloc_shim_generated.rs` — abort-stubs + zeroed statics
+  for every extern symbol whose TU is not translated yet (156 after
+  round 3: 139 fns, 17 statics), with signatures copied verbatim from
+  the callers' extern decls and types resolved to their defining
+  module. It also deletes hand-written shim items whose symbols are
+  now real (brace-balanced removal — the first version used a
+  `^}`-anchored regex that swallowed `zend_objects_store_del` along
+  with the one-line `gc_possible_root`/`gc_remove_from_buffer` bodies;
+  the generated stub replaced it, but the regex is fixed now). The
+  hand-written shim keeps only: globals storage, compile-state stubs,
+  `zend_list_free`/`zend_ast_ref_destroy`, faithful type-name helpers,
+  `object_init`. Re-run after every round; it is idempotent.
+- **Hash ownership rule the GC test caught**: `zend_hash_index_add`
+  (and siblings) use `ZVAL_COPY_VALUE`, NOT `ZVAL_COPY` — they do
+  **not** addref; the bucket takes over the caller's reference. The
+  round-1 hash tests only inserted longs, so this never showed. The
+  GC test now documents it (`tests/test_zend_gc.rs`).
+- **zend_alloc_ce_cache is testable now (round 4)**: zend_compile.c
+  landed, and `zend_known_strings` was never the blocker it was
+  thought to be — it lives in zend_string.c:53 (see correction in the
+  continuation plan) and is initialized by `init_mm_for_tests`.
+  Tested in `tests/test_zend_compile.rs`: an interned request string
+  gets a map_ptr + flag; `"self"` is skipped.
+- **Throw path**: `zend_throw_exception` / `zend_throw_exception_ex`
+  no longer abort on `object_init_ex` (zend_API.c landed, round 4) —
+  but a real throw still needs `zend_startup` to register the
+  exception class entries (still NULL in tests), so real throw tests
+  wait for the startup sequence.
+- **`cache_slot` is a 3-element array, not one pointer**: the
+  `cache_slot` argument of `zend_std_read_property` /
+  `zend_std_write_property` is a `void*[3]` property-cache slot —
+  `zend_get_property_offset()` writes `cache_slot[0]` (ce),
+  `cache_slot[1]` (offset, -1 for dynamic) and `cache_slot[2]`
+  (prop_info). The handlers test first passed `&mut` a single
+  `*mut c_void`, so `cache_slot[2] = NULL` zeroed the adjacent stack
+  slot — which happened to be `val.value.lval`, making the written
+  slot read back 0 with the right type. It looked like a translation
+  bug (and like flakiness: probes with different stack layout passed)
+  but was a fixture bug; library instrumentation (temporary `eprintln!`
+  probes in `zend_std_write_property`, since removed — the library
+  file was restored byte-for-byte from a backup) showed the value was
+  already 0 right after `zend_get_property_offset` returned, which
+  pointed at the cache write. Tests now pass a
+  `[*mut c_void; 3]` array. Same rule applies to any other
+  `cache_slot` parameter in the engine.
+- **Object-test fixture rules** (`tests/test_zend_objects.rs`,
+  `tests/test_zend_object_handlers.rs`): the minimal class entry is
+  heap-allocated (`Box`) and returned with the object — the object
+  stores a pointer to the entry, so returning the entry by value
+  leaves the object pointing at the dead helper frame. The entry has
+  only `default_object_handlers = std_object_handlers` set; `name` is
+  NULL, so the deprecation message in `zend_deprecated_dynamic_property`
+  prints the literal format string (`%s::$%s`, VaList compromise) and
+  `ce->name` is only ever address-computed, never read. The objects
+  store is (re-)initialized per object via `zend_objects_store_init`
+  on the process-wide `executor_globals.objects_store`.
+
+## Round 4 notes (2026-12-01)
+- **Modules landed**: `zend_API.c` (14/14 tests), `zend_compile.c`
+  (5/5), `zend_language_parser.c` (no tests yet), `zend_execute.c`
+  (3/3). **82 tests total, all passing** (`cargo build`,
+  `cargo build --release`, `cargo test --release --workspace`).
+  `check-symbols.py`: 20 modules, 1,191 defined, 707 needed, 48
+  missing — all libc. `gen-shim.py`: 214 missing → 191 fn stubs +
+  23 statics. Hand-written shim down to `zend_list_free` /
+  `zend_ast_ref_destroy`.
+- **VaList breakthrough (zend_API.c)**: `zend_parse_parameters` READS
+  variadic args, so the round-3 compromise doesn't apply. Verified
+  empirically in `/tmp/vatest`: stable Rust 1.99 has no `VaListImpl`
+  (E0425) and no `VaList::arg` (E0599), BUT `std::ffi::VaList` on
+  x86_64 SysV IS exactly the 24-byte `va_list` struct (`sizeof == 24`;
+  gp_offset/fp_offset/overflow/reg_save_area at offsets 0/4/8/16;
+  varargs found in the register save area at SysV-predicted offsets;
+  gp_offset=8 after one named GP arg). `fixup-zend_API.py` defines a
+  hand-written `#[repr(C)] pub struct VaListImpl` with `from_va_list`
+  (transmute from `VaList`), `as_va_list` (transmute_copy back), and
+  `arg<T: 'static>` implementing SysV va_arg (GP class from register
+  save area while gp_offset < 48, FP class f32/f64 from 16-byte xmm
+  slots while fp_offset < 48+16*16, overflow area after; `TypeId::of`
+  needs the `T: 'static` bound — E0310 without it; types > 8 bytes
+  panic). All 13 `args.clone()` sites rewritten to
+  `VaListImpl::from_va_list`. All va_args in this TU are pointers (GP
+  class). `zend_argument_error_variadic` passes its received `VaList`
+  straight through to `zend_vspprintf`. 7 `zend_parse_parameters`
+  tests prove it (`"ls"`, `"l|s"`, quiet wrong-count, quiet
+  type-mismatch, `"l*"` varargs, `"db"`, `"l!"` null-allowed).
+- **`zend_get_callable_name_ex` hand-written** (failed: `zend_ce_closure`
+  undeclared — `Zend/zend_closures.c` not translated yet). Uses this
+  module's `zend_string_copy`, `zend_string_concat2`,
+  `zend_hash_num_elements`, `zend_hash_index_find_deref`,
+  `zval_get_string_func`, `zend_create_member_string`,
+  `zend_known_strings` extern static. **Length bug found in testing:
+  `"::__invoke"` is 10 chars, not 9.** The `ZSTR_KNOWN(...)` path for
+  malformed array callables is still untested (needs
+  `zend_known_strings` — now real, but the test wasn't added).
+- **`zend_create_member_string` migrated**: the faithful copy that
+  lived in zend_API.rs was deleted when zend_compile.c landed; the
+  real translation is in zend_compile.rs. The fixup keeps the extern
+  decl in zend_API.rs (an earlier version dropped it, which broke the
+  build with E0425 once the local copy was gone).
+- **`executor_globals` zero-literal generator (zend_compile.c)**:
+  c2rust failed the TU's tentative definition ("Unsupported default
+  initializer: Atomic(...)") — the two `_Atomic` fields
+  (`vm_interrupt`, `timed_out`). `fixup-zend_compile.py` has a
+  recursive `zero_expr` over the TU's 106 structs / 17 unions / 156
+  aliases (pointers → null, ints → 0, bools → false, arrays →
+  `[zero; N]`, unions → first-field literal) producing the real
+  `#[no_mangle] pub static mut executor_globals` definition (87
+  fields). The shim's byte-array globals storage and the
+  `zend_is_compiling` / `zend_get_compiled_filename` /
+  `zend_get_compiled_lineno` stubs were deleted with it. Also fixed
+  here: an i32-as-bool cast (`!= 0`, E0054) and 1 alloca branch cast
+  (E0308, same as rounds 1/3/4).
+- **gen-shim.py LIBC bug — `memmove`**: the generated abort-stub for
+  `memmove` SHADOWED libc's real `memmove` for the whole binary, and
+  Rust's own test harness calls `memmove` at startup — every test
+  binary aborted (SIGABRT) the moment zend_compile.c (which calls
+  `memmove`) landed. Root cause: `memmove` was missing from the LIBC
+  set (it lists `memchr`/`memcmp`/`memcpy`/`memset` but not
+  `memmove`). Fixed by adding `memmove` plus a batch of other standard
+  libc names c2rust may emit (`strcpy`, `strncpy`, `strcat`,
+  `strncmp`, `strchr`, `strrchr`, `strcasecmp`, `strncasecmp`,
+  `atoi`, `atol`, `atof`, `abs`, `qsort`, `calloc`, `printf`, `puts`,
+  `fputs`, `fwrite`, `fread`, `fseek`, `ftell`, `fclose`, `fflush`,
+  `perror`, `getpid`, `strtod`, `strtoul`, `isdigit`, `isalpha`,
+  `isspace`, `toupper`, `tolower`, `time`, `rand`, `srand`). Lesson:
+  a generated stub for a libc name is never harmless — it shadows the
+  real symbol. The 3 newly libc-resolved symbols after the fix were
+  `memmove` (zend_compile), `strcasecmp` and `strchr` (zend_API).
+- **Interned-strings activation lesson**: `init_mm_for_tests` runs
+  the startup-time `zend_interned_strings_init()` but NOT the
+  request-time `zend_interned_strings_activate()`. Creating a NEW
+  interned request string segfaults adding to the never-initialized
+  `CG(interned_strings)` table — and the `"self"` ce_cache test
+  PASSED without activation only because `"self"` is found in the
+  permanent table first, never reaching the add path. The compile
+  tests activate once via `std::sync::Once`
+  (`tests/test_zend_compile.rs`). When request startup lands, move
+  activation into the harness.
+- **Executor: `-U__GNUC__` and the CALL kind (zend_execute.c)**:
+  without it, clang pretends to be GCC 4.2, so `ZEND_GCC_VERSION` is
+  4002 < 4008 and the global-register VM path (`ZEND_VM_FP_GLOBAL_REG`
+  / `ZEND_VM_IP_GLOBAL_REG`, zend_execute.c:53-56) is disabled — but
+  `ZEND_VM_KIND` still selects HYBRID (via `HAVE_GCC_GLOBAL_REGS`
+  from php_config.h, `Zend/zend_vm_opcodes.h:44-52`), an inconsistent
+  configuration clang rejects: `zend_vm_opcode_handler_func_t` is
+  `void (*)(void)` (HYBRID typedef) while `ZEND_VM_DISPATCH` is the
+  CALL form calling it with 2 args, and `ZEND_VM_LEAVE()` returns a
+  value from a void function. With `-U__GNUC__`,
+  `ZEND_GCC_VERSION` is 0 and the kind falls through to CALL — the
+  only VM kind c2rust can translate (HYBRID needs computed goto,
+  which Rust has no equivalent for; the CALL dispatch is semantically
+  identical). `transpile-one.sh` takes `EXTRA_CLANG_ARGS` env for
+  this: `EXTRA_CLANG_ARGS='-U__GNUC__' ./transpile-one.sh
+  zend_execute Zend/zend_execute.c`. The transpile then produced
+  198,545 lines / 88 pub fns with only `zend_call_stack_position`
+  failed (private stub, same as rounds 3–4) and 3 atomic intrinsics
+  to rewrite. `zend_vm_kind()` returns 1 (`ZEND_VM_KIND_CALL`),
+  confirmed by `tests/test_zend_execute.rs`, which also proves
+  `zend_vm_init()` builds the 3,494-entry handler table
+  (`zend_vm_set_opcode_handler` resolves NOP and ADD) and that
+  `zend_get_halt_op` / `zend_get_interrupt_op` are NULL in CALL kind
+  (C: non-HYBRID / non-TAILCALL return NULL).
+- **Parser**: `zend_language_parser.c` (bison-generated, 517 KB)
+  transpiled cleanly (36,262 lines, 0 failed, 0 VaList/asm/intrinsics/
+  f128); only exported fn is `zendparse()`. It calls `zendlex()` (the
+  scanner, not translated — gen-shim abort stub), so
+  `zend_compile_string` / `zend_compile_file` still cannot run
+  end-to-end. The scanner (`Zend/zend_language_scanner.c`) is the
+  next module.
+
+## Round 5 notes (2026-12-01)
+Round 5 landed **19 modules** and the first real end-to-end runs.
+**88/88 tests** (`cargo test --release --workspace`, 18 test binaries,
+0 failures; `cargo build` and `cargo build --release` both pass).
+`check-symbols.py`: **39 modules, 1,479 defined, 868 needed, 66
+missing — all 66 verified libc** (`nm -D` audit of libc.so.6/libm.so.6).
+`gen-shim.py`: **63 fn stubs + 15 statics = 78** (down from 214 after
+round 4).
+
+Modules landed (in order): `zend_language_scanner.c` (13,137 lines
+re2c-generated → 98,787 lines Rust, 17 pub fns), `zend_ast.c`
+(3,059 → 8,922, 34 pub fns), `zend_list.c` (372 → 2,275, 23),
+`zend_stream.c` (288 → 2,127, 8), `zend_float.c` (56 → 1,021, 3),
+`zend_stack.c` (160 → 219, 12), `zend_ptr_stack.c` (117 → 243, 9),
+`zend_llist.c` (310 → 1,192, 18), `zend_lazy_objects.c` (860 → 3,074,
+17), `zend_fibers.c` (1,189 → 4,477, 27), `zend_weakrefs.c` (823 →
+4,882, 21), `zend_constants.c` (580 → 3,461, 19),
+`zend_attributes.c` (620 → 7,340, 26), `zend_opcode.c` (1,318 →
+4,076, 15), `zend_observer.c` (436 → 2,246, 26),
+`zend_interfaces.c` (680 → 6,676, 20), `zend_inheritance.c` (4,051
+→ 13,694, 13), `zend_extensions.c` (428 → 2,098, 19),
+`zend_builtin_functions.c` (2,351 → 16,356, 64). Every fixup follows
+the established pattern (`fixup-zend_*.py` + `fixup_common.py`):
+preamble drop, extern types → opaque structs, alloca casts (E0308),
+atomic-intrinsic fix, E0054 `!= 0` bool casts, VaListImpl reuse
+(zend_ast, zend_ptr_stack, zend_llist, zend_extensions).
+
+**End-to-end proof** (`tests/test_zend_language_scanner.rs`, 6 tests):
+`lex_scan` returns T_OPEN_TAG then T_ECHO; `zend_compile_string_to_ast`
+gives a ZEND_AST_STMT_LIST; and three script runs plus a throw/catch:
+`<?php echo 42;` → `42`; `$a = 6 * 7; echo $a;` → `42`;
+`"foo"."bar"` → `foobar`; `try { throw new Exception('boom'); }
+catch (Exception $e) { echo $e->getMessage(); }` → `boom`. The
+harness (`request_startup`) is the minimal faithful slice of
+`zend_activate` + `zend_startup`/`php_module_startup`: `gc_reset`,
+`init_compiler`, malloc + `_zend_hash_init` of the global
+function/class/auto-globals tables (1024/64/8, NULL dtors),
+`zend_observer_startup()`, `zend_startup_constants()` +
+`zend_register_standard_constants()`, `zend_register_interfaces()` +
+`zend_register_default_exception()` (the `zend_register_default_classes`
+slice whose registrars are translated), `init_executor()`,
+`startup_scanner()`, `zend_vm_init()` once, `zend_init_exception_op()`
+after `zend_vm_init` (mirrors `zend_activate`, Zend/zend.c:1070),
+`zend_compile_string`/`zend_execute_ex` wiring via transmute, and a
+capturing `zend_write`.
+
+- **Hand-written `zend_is_class_subtype_of_type`** (fixup-zend_inheritance.py):
+  c2rust dropped it ("name not declared: 'zend_ce_closure'" — the
+  symbol IS declared in Zend/zend_closures.h:36; a c2rust importer
+  quirk, same quirk hit `zif_method_exists` below). First tried as a
+  private abort stub, but it is on the critical path: registering
+  Exception calls it via the `getPrevious(): ?Throwable` covariant
+  check, so it is a faithful manual translation of
+  Zend/zend_inheritance.c:474-595, following the idioms of the
+  neighboring translated `zend_is_intersection_subtype_of_type`.
+  `zend_ce_closure` is declared extern in the appended code; gen-shim
+  stubs it NULL until zend_closures.c lands (the Closure branch then
+  never fires, correct while Closure is unregistered).
+  `zend_string_equals_ci` (a header macro) is inlined as equal
+  lengths + `zend_binary_strcasecmp == 0`.
+- **Hand-written `zif_method_exists`** (fixup-zend_builtin_functions.py):
+  same `zend_ce_closure` quirk, `ZEND_FUNCTION(method_exists)` at
+  Zend/zend_builtin_functions.c:972-1042. Faithful manual translation
+  using this TU's own idioms (`zend_parse_parameters` "zS",
+  RETURN_BOOL as a type_info store, the `zend_free_trampoline` macro
+  from Zend/zend_object_handlers.h:345 inlined with the
+  `executor_globals.trampoline` comparison, `zend_string_equals_literal_ci`
+  inlined).
+- **`zend_init_exception_op` made pub** (fixup-zend.py item 8, verified
+  idempotent re-run — the only diff is the visibility change):
+  `zend_throw_exception_internal` ends with `EG(current_execute_data)->opline
+  = EG(exception_op)`; `zend_init_exception_op` (Zend/zend.c:676,
+  static) fills `EG(exception_op)[0..2]` with ZEND_HANDLE_EXCEPTION
+  ops whose handlers `ZEND_VM_SET_OPCODE_HANDLER` sets. The harness
+  never calls `zend_startup`/`zend_activate`, so the throw path set
+  EX(opline) to zeros (opcode 0, NULL handler) and the VM panicked
+  dispatching it. The dispatch-loop trace proved THROW returned the
+  zeroed `EG(exception_op)` address, not the CATCH op.
+- **LIBC set: `dlopen`/`dlerror`/`dlsym`** (gen-shim.py): the dlsym stub
+  aborted the test binary even though the harness never loads an
+  extension — Rust's std itself calls `dlsym` when spawning threads
+  (`Thread::new`), so the stub shadowed libc for the whole binary.
+  All three verified present in libc.so.6 with `nm -D` before adding.
+  Fourth instance of the LIBC-shadow lesson (memmove, isatty,
+  mprotect before it).
+- **VaList in zend_extensions**: `zend_extension_message_dispatcher`
+  takes a `VaList` by value and calls `args.arg::<T>()` twice —
+  `VaList::arg` does not exist on stable 1.99; the fixup rebinds the
+  parameter to `VaListImpl::from_va_list(args)`. The `VaList` in the
+  callback fn-pointer type and in `zend_extension_dispatch_message`'s
+  transmute is left as-is.
+- **Startup blockers, each fixed by landing a TU** (the `init_compiler`
+  / `init_executor` abort chain): `zend_stack_init` → `zend_llist_init`
+  → `zend_lazy_objects_init` → `mprotect` libc-shadow → `zend_add_attribute`
+  → `init_op_array` → `zend_observer_fcall_begin`; `init_executor`
+  SIGSEGV #1 on `EG(zend_constants)` NULL (fixed by translating
+  zend_constants.c + calling `zend_startup_constants()` /
+  `zend_register_standard_constants()`); SIGSEGV #2 on
+  `EG(function_table)`/`EG(class_table)` NULL (malloc + `_zend_hash_init`,
+  the real fn behind the `zend_hash_init` macro); the observer-path
+  garbage handler (fixed by calling `zend_observer_startup()` — C
+  zero-inits `zend_observer_fcall_op_array_extension` to 0, only set
+  to -1 by startup); the exception-registrar segfault on
+  `EG(current_module)->type` (NULL+0x8c — fixed by a leaked zeroed
+  `_zend_module_entry` with `type_0 = MODULE_PERSISTENT`, mirroring
+  `ZEND_MINIT_FUNCTION(core)`); the run-time-cache abort
+  (`zend_internal_run_time_cache_reserved_size`, fixed by translating
+  zend_extensions.c); the backtrace abort (`zend_fetch_debug_backtrace`,
+  fixed by translating zend_builtin_functions.c).
+- **Test bugs, not translation bugs**: `zend_prepare_string_for_scanning`
+  extends the string in place (realloc), so releasing the original
+  `src` pointer after `lex_scan` is a double-free — surfaced as
+  `zend_mm_heap corrupted` only under parallel test threads; fixed by
+  releasing `zv.value.str_0` instead. `lex_scan` needs the lexer in
+  INITIAL state (`language_scanner_globals.yy_state = yycINITIAL`) or
+  `<` lexes as an operator, and a non-null parser elem makes
+  `RETURN_OR_SKIP_TOKEN(T_OPEN_TAG)` skip the open tag (the test
+  passes NULL elem, like `lex_scan(&zv, NULL)` at
+  zend_language_scanner.l:2772).
+- **Stale-binary trap (again)**: early silent SIGABRTs were gen-shim
+  stubs, and several runs used a stale binary (MARK eprintln!s did not
+  appear until a rebuild) — always re-check the binary mtime/`strings`
+  output when markers vanish. No gdb is installed; a temporary
+  SIGSEGV handler (sigaction + SA_SIGINFO, async-signal-safe writes)
+  was used and then removed.
+- **Struct layouts verified identical across modules** (probe test,
+  since deleted): zend_op 32B, handler offset 0, opcode offset 28;
+  zend_op_array 256B; zval 16; execute_data 80 — the observer-path
+  crash was NOT a layout mismatch.
+
+Next modules: the Zend core is now complete except
+`zend_default_classes.c` (a 9-line TU whose registrars all landed
+individually — no translation needed), `zend_call_stack.c`
+(`zend_call_stack_init`/`zend_call_stack_get` — the stack-limit
+setup `zend_startup` calls; `zend_call_stack_overflowed` and the
+hand-written `zend_call_stack_position` already live in
+ext_standard_array.rs), `zend_smart_str.c` (`smart_str_*`),
+`zend_multibyte.c` (`zend_multibyte_*`), `zend_highlight.c`,
+`zend_signal.c`, `zend_sort.c`, `zend_optimizer.c`, and the
+main/ TUs (`main/snprintf.c` for `ap_php_snprintf`,
+`main/php_ini.c` for the ini-scanner globals). The next big step
+is ext/standard: `basic_functions.c` (2,623 lines — MINIT +
+`basic_functions_module` whose generated `ext_functions[]` table
+registers every standard function) so `count()` etc. become
+callable from PHP; then `string.c` (6,474), `file.c`, and the
+rest of the 68 ext/standard TUs one by one. ext/ctype (184 lines)
+is NOT in compile_commands.json (the C build was --disable-all),
+so it cannot be transpiled until the C build is reconfigured;
+ext/date (6,128, 1 file) and ext/json (4,473, 4 files) ARE also
+absent from the DB except json (2 files) — check the DB before
+picking a TU. `zend_ce_closure` / `zend_ce_iterator` /
+`zend_ce_generator` / `zend_ce_enum` are all real now; the two
+round-5 hand-written functions stay (see Round 6 notes).
+
+## Round 6 notes (2026-12-01)
+Round 6 landed **9 modules** and completed `zend_register_default_classes()`
+plus full `zend_startup` coverage plus the first ext/ module.
+**107/107 tests** (`cargo test --release --workspace`, 0 failures;
+`cargo build` and `cargo build --release` both pass — 0 errors).
+`check-symbols.py`: **48 modules, 1,684 defined, 940 needed, 85
+missing — all 85 verified libc** (the "unknown" list is all libc
+names; the new ones this round — `__ctype_b_loc`, `access`,
+`chmod`, `chown`, `creat`, `lchown`, `lstat`, `mempcpy`, `mkdir`,
+`open`, `opendir`, `popen`, `readlink`, `rename`, `rmdir`, `stat`,
+`unlink`, `utime`, `time` — were each verified in libc.so.6 with
+`nm -D` before being trusted). `gen-shim.py`: **34 fn stubs + 15
+statics = 49** (up from 27+13=40: array.c added 7 fn stubs +
+2 statics from untranslated ext/standard + main/ + ext/random TUs).
+
+Modules landed (in order): `zend_closures.c` (940 → 5,351 lines
+Rust), `zend_generators.c` (1,263 → 5,006), `zend_iterators.c`
+(106 → 1,090), `zend_enum.c` (637 → 5,094), `zend_cpuinfo.c`
+(153 → 164), `zend_hrtime.c` (70 → 2, a single empty fn),
+`zend_virtual_cwd.c` (1,768 → 4,170), `zend_ini.c` (1,040 →
+3,587), `ext/standard/array.c` (7,261 → 27,779). Every fixup
+follows the established pattern (`fixup-*.py` + `fixup_common.py`)
+and is verified idempotent (re-run is byte-identical).
+
+- **Closures (7 hand-written functions)**: c2rust failed all 7
+  functions referencing `zend_ce_closure` with "name not declared:
+  'zend_ce_closure'" — the same importer quirk as round 5's two
+  functions, and it ALSO fails `zend_closures.c` itself (the TU
+  that defines the symbol). Hand-written faithfully following
+  this TU's own translated idioms: `zend_register_closure_ce`,
+  `zend_create_closure_ex`, `zend_get_closure_invoke_method`,
+  `zim_Closure_fromCallable`, `zend_create_closure_from_callable`,
+  `zim_Closure_bind`, `zend_closure_from_frame`. Two fixups inside
+  the fixup: c2rust double-emitted `zend_ce_closure` (a
+  `zend_ce_closure_0` copy from the header extern decl plus the
+  real one — the `_0` copy was deleted, duplicate-symbol link
+  error otherwise) and `(*zend_ce_closure).create_object` had to
+  become `(*zend_ce_closure).c2rust_unnamed_0.create_object`
+  (anonymous-union field, same as zend_exceptions.rs:4150).
+- **Re-transpile experiment (round-5 hand-written functions stay)**:
+  re-transpiled `zend_inheritance.c` and `zend_builtin_functions.c`
+  now that `zend_ce_closure` is real — output is byte-identical
+  to round 5's and BOTH functions still fail with the exact same
+  "name not declared: 'zend_ce_closure'" error. The importer quirk
+  is not about symbol availability (the declaration is identical
+  in form to `zend_ce_exception`, which imports fine); root cause
+  unidentified. Keep `zend_is_class_subtype_of_type` and
+  `zif_method_exists` hand-written.
+- **Full `zend_register_default_classes` in the harness**: the
+  e2e `request_startup` now calls all 9 registrars in C order
+  (interfaces, exception, iterator wrapper, closure, generator,
+  weakref, attribute, enum, fiber) — the weakref/attribute/fiber
+  registrars were translated in round 5 but never called before.
+- **End-to-end proof** (tests/test_zend_language_scanner.rs, now
+  19 tests): 6 new closure runs — `function($x){return $x*2;}`
+  → `42`, arrow fn → `42`, `use ($a)` capture → `42`,
+  `Closure::fromCallable('double')` → `42`,
+  `Closure::bind($f, new A)` with `$this->v` → `42`,
+  first-class callable `double(...)` → `42`; 3 generator runs —
+  `foreach (gen() as $v)` → `123`, `send(42)` → `1042`,
+  `getReturn()` → `7`; 4 enum runs — pure `->name` → `Hearts`,
+  backed `->value` → `H`, `cases()`/`from()`/`tryFrom()` →
+  `ABBnull`, `match` on enum → `a`. One test needed rework:
+  the first `cases/from/tryFrom` version used `count()`, which
+  is an ext/standard function (not translated yet) — the script
+  died silently before the first echo (undefined-function fatal);
+  the test now enumerates cases with `foreach` instead.
+- **cpuinfo**: the CPUID/XGETBV inline asm was replaced with
+  stable `core::arch::x86_64::__cpuid_count` / `_xgetbv`
+  intrinsics (both verified to compile and run on Rust 1.99
+  before writing the fixup: cpuid eax=0xb10f10, xcr0=0x2e7).
+- **enum `zend_safe_address`**: same 3-block mul/adc asm as
+  round 2's zend_alloc — replaced with the same checked
+  arithmetic.
+- **virtual_cwd**: local `VaListImpl` copy (6th TU to need one)
+  for variadic `virtual_open`; the `c2rust-bitfields` derive on
+  `_realpath_cache_bucket` was replaced with a plain `u8`
+  `is_dir` field (identical layout: offset 44, size 48; C only
+  ever writes 0/1 and reads against 0) plus rewriting the 3
+  generated accessor calls; 2 alloca branches missed the
+  `as *mut c_void` cast (E0308) — same fix as array.c below.
+- **LIBC-set landmine (fixed this round)**: gen-shim had
+  stubbed 18 real libc functions that zend_virtual_cwd.c needs
+  (`open`, `stat`, `chmod`, `creat`, `mkdir`, `rename`, `unlink`,
+  `rmdir`, `utime`, `readlink`, `opendir`, `lchown`, `lstat`, `chown`,
+  `access`, `popen`, `mempcpy`, `__ctype_b_loc`) — a
+  generated stub shadows the real libc symbol for the whole
+  binary, so any file operation through virtual_cwd would have
+  aborted (same class of bug as round 4's `memmove` and round 5's
+  `isatty`/`dlsym`). All 18 were verified in libc.so.6 with
+  `nm -D` and added to gen-shim.py's LIBC set; stubs dropped
+  45 → 27 fn at that point. **Rule: never let gen-shim stub a
+  symbol that `nm -D` shows in libc.so.6/libm.so.6.**
+- **First ext/ module — `ext/standard/array.c`**: c2rust names
+  its output after the C file
+  (`transpile/ext_standard_array/src/array.rs`), so
+  fixup-ext_standard_array.py loads that path and writes
+  `src/ext_standard_array.rs`. One failed function:
+  `zend_call_stack_position` ("Unimplemented builtin
+  __builtin_frame_address") — hand-written as the header's own
+  fallback branch (address of a stack local; the only caller
+  compares it against the stack limit). Plus the alloca-cast
+  fix (1 site) and a `ZEND_BITSET_ELM_SIZE` c_ulong cast (E0308).
+  `zend_call_stack_size_error` is real (zend_execute.rs:7891);
+  `zend_call_stack_init` is still a stub (zend_call_stack.c
+  untranslated). Registration is NOT done here: the standard
+  module entry (`basic_functions_module`,
+  ext/standard/basic_functions.c) carries the generated
+  `ext_functions[]` table — landing basic_functions.c and calling
+  its MINIT is the round-7 step that makes `count()` callable
+  from PHP. Unit-tested by calling `zif_count` directly via a
+  FakeFrame (pattern copied from test_zend_API.rs, but with
+  ext_standard_array's types) and `php_array_merge` directly:
+  `count([1,2,3]) == 3`, `count([]) == 0`, merge `[1,2]+[3]`
+  → 3 elements with index 2 == 3. (Test-expectation fix:
+  `php_array_merge` returns 1 on success, 0 on failure — a
+  plain C bool, not SUCCESS/FAILURE.)
+- **New unit tests** (tests/test_zend_round6.rs, 6 tests):
+  cpuinfo SSE2 detection, hrtime no-op, virtual_cwd getcwd ==
+  process cwd, ini startup + register 2 entries + string/long
+  lookup (missing directive reads NULL/0), zif_count,
+  php_array_merge.
+- **Known gaps carried forward**: `jump_fcontext` /
+  `make_fcontext` (Boost.Context asm in zend_fibers.c) are still
+  abort-stubs — fibers cannot actually switch contexts until
+  those are implemented (the existing fiber tests never switch);
+  `zend_call_stack_init`/`zend_call_stack_get` await
+  zend_call_stack.c; `zend_register_default_classes` itself
+  (the 9-line TU) is still a stub — the harness calls the
+  registrars individually instead; `count()` and all other
+  ext/standard functions are not yet callable from PHP scripts
+  (need basic_functions.c + `ext_functions` registration).
+
+## Round 7 notes (2026-12-01)
+Round 7 landed **9 modules** — the whole ext/standard file/string
+core plus the streams stack underneath it — and made `count()` and
+the file/string builtins callable from PHP scripts end-to-end.
+**115/115 tests** (`cargo test --release --workspace`, 0 failures;
+`cargo build` and `cargo build --release` both pass — 0 errors).
+`check-symbols.py`: **57 modules, 2,412 defined, 1,697 needed, 130
+missing**. `gen-shim.py`: **358 fn stubs + 30 statics = 388**
+(the fn-stub count moved 508 → 408 → 426 → 406 → 401 → 372 →
+364 → 358 across the round as modules landed, the
+immutable-statics fix added 8 static stubs, and the LIBC audit
+below un-stubbed 26 real libc names; statics ended at 30).
+Every fixup follows the established pattern
+(`fixup-*.py` + `fixup_common.py`) and is verified idempotent
+(re-run is byte-identical).
+
+Modules landed (in order): `ext/standard/basic_functions.c`
+(2,623 → 67,095 lines Rust), `ext/standard/string.c` (6,474 →
+22,705), `ext/standard/file.c` (2,293 → 12,859),
+`main/streams/streams.c` (2,629 → 7,118),
+`main/streams/plain_wrapper.c` (1,810 → 4,920),
+`main/fopen_wrappers.c` (870 → 3,965),
+`ext/standard/filestat.c` (1,143 → 5,901),
+`main/streams/transports.c` (525 → 2,832),
+`main/streams/filter.c` (524 → 2,815). The last three were not
+in the round's original plan — each was pulled in by a stub abort
+on the e2e path (see below). c2rust names its output after the C
+file, so the streams TUs live at
+`transpile/main_streams/src/streams.rs`,
+`transpile/main_streams_plain_wrapper/src/plain_wrapper.rs`,
+`transpile/main_fopen_wrappers/src/fopen_wrappers.rs`,
+`transpile/main_streams_transports/src/transports.rs`,
+`transpile/main_streams_filter/src/filter.rs`, and the filestat
+TU at `transpile/ext_standard_filestat/src/filestat.rs`; each
+fixup loads that path and writes `src/<module>.rs`.
+
+- **Headline — `count()` and friends callable from PHP**: the
+  generated `ext_functions[]` table (543 entries, made `pub` by
+  a fixup step in basic_functions.c) is registered directly in
+  the e2e harness `request_startup` via
+  `zend_register_functions(NULL, ext_functions, NULL,
+  MODULE_PERSISTENT)` — mirrors `zend_register_module_ex`
+  (Zend/zend_API.c:2695). The full MINIT (`zm_startup_basic`) is
+  NOT callable: it runs submodule MINITs (`zm_startup_var`,
+  `zm_startup_file`, …) in still-untranslated TUs (gen-shim
+  abort stubs). The Zend builtin table (63 entries,
+  `zend_builtin_functions.c`, round 5) is registered the same way
+  — `strlen` lives there, not in the standard table. Do NOT call
+  `zend_startup_builtin_functions()`: it would call
+  `zm_startup_core` → `zend_register_default_classes` (still a
+  stub) and touch the uninitialized `module_registry`.
+- **string.c**: `zend_cpu_supports_sse42` failed
+  (`__builtin_cpu_init` untranslatable; hand-written in fixup via
+  stable `__cpuid_count(1,0)`, CPUID.1:ECX bit 20) and the
+  `__m128i_u` typedef was skipped (unsupported Vector type;
+  aliased to `__m128i`, layout-identical). `php_addslashes_sse42`
+  got `#[target_feature(enable = "sse4.2")]` (only user of
+  `_mm_cmpestrm`; other `_mm_*` uses are SSE2 baseline). 2 alloca
+  sites needed the `as *mut c_void` cast (E0308). 70 zif_
+  functions. The harness calls `zm_startup_string_intrin(0, 0)`
+  in `request_startup` (real translated submodule MINIT, no
+  untranslated deps; needed because `php_addslashes_ptr` defaults
+  to `None`).
+- **file.c**: unlike the other two TUs, file.c calls `_php_stream`
+  bitfield accessors (`set___exposed` ×3, `is_persistent()` ×1)
+  — fixup hand-writes exactly those two accessors in an
+  `impl _php_stream` block (is_persistent = bit 0, __exposed =
+  bit 4 of the little-endian u16 in the `[u8; 2]` storage field).
+- **streams.c (`main_streams`)**: reuses round 4's hand-written
+  `VaListImpl` via `use crate::zend_API::VaListImpl;` instead of
+  a 7th local copy (2 sites: `php_stream_wrapper_log_error`,
+  `_php_stream_printf`). `_php_stream` accessors: 14 called in
+  this TU (6 getters + 8 setters); all 16 hand-written from the
+  layout table. Defines `_php_stream_open_wrapper_ex`,
+  `php_stream_locate_url_wrapper`, `_php_stream_mkdir/_rmdir`,
+  the stream contexts, `_php_stream_printf`,
+  `php_stream_read_to_str`, `php_stream_get_record`.
+- **plain_wrapper.c**: `_php_stream` accessors eof/is_persistent/
+  set_eof (3 sites) + `php_stdio_stream_data` accessors (4 getters
+  + 6 setters, 10 sites; u32 storage in `[u8; 4]`). Defines the
+  `file://` wrapper (`php_plain_files_wrapper` +
+  `php_plain_files_wrapper_ops`) and `php_stream_stdio_ops`, plus
+  `_php_stream_fopen*`. `php_stream_locate_url_wrapper` falls
+  back to the plain wrapper for scheme-less paths, so no explicit
+  wrapper registration is needed for plain files. (Fixup-assert
+  lesson: bare `"alloca" not in text` false-positives on the string
+  `"Unable to allocate stream"` — assert on
+  `alloca_allocations` instead.)
+- **fopen_wrappers.c**: `_php_stream` derive dropped, no accessor
+  called. Defines `php_check_open_basedir(_ex)` (called from 8
+  sites in plain_wrapper.c), `php_resolve_path`,
+  `php_fopen_with_path`, `expand_filepath`,
+  `php_fopen_primary_script`.
+- **filestat.c**: 7 extern types (no `_zend_strtod_bigint` /
+  `_zend_fiber` / `_zend_fiber_context` in this TU — do not copy
+  the streams list blindly; the fixup asserts each one exists).
+  `_realpath_cache_bucket.is_dir()` getter called once
+  (hand-written, bit 0 of the `[u8; 1]` field); `_php_stream`
+  accessors none. Defines `php_clear_stat_cache` and the
+  file-status builtins (`file_exists`, `is_dir`, `is_file`,
+  `is_readable`, `filesize`, `filemtime`, `stat`, `touch`,
+  `clearstatcache`, `realpath`, `readlink`, `disk_free_space`…).
+- **transports.c**: `_php_stream_xport_param` setters called (12
+  sites), no getters; all 8 accessors hand-written. Defines
+  `php_stream_xport_register` (called by
+  `php_init_stream_wrappers` for tcp/udp/unix/udg).
+  `php_stream_generic_socket_factory` lives in xp_socket.c (still
+  untranslated) — only passed as a function *pointer*, never
+  called on plain-file paths.
+- **filter.c**: `_php_stream.is_persistent()` called 3×; all 16
+  accessors hand-written. Defines
+  `php_get_stream_filters_hash_global` (called by
+  `php_init_stream_wrappers`).
+- **Harness: stream init (the two segfault/abort bugs)**. The
+  e2e `request_startup` now also calls, in C order,
+  `zend_init_rsrc_list_dtors()` (mirror `zend_startup`,
+  Zend/zend.c:1025) and `php_init_stream_wrappers(0)` (mirror
+  `php_module_startup`, main/main.c:2360), plus sets
+  `file_globals.def_chunk_size = 8192` (mirror
+  `file_globals_ctor`, ext/standard/file.c:
+  `PHP_SOCK_CHUNK_SIZE`). Without them:
+  - `fopen` segfaulted in `ZEND_TYPE_CHECK_SPEC_CV_HANDLER`
+    (`is_resource($h)` compiles to ZEND_TYPE_CHECK):
+    `zend_rsrc_list_get_rsrc_type` does
+    `zend_hash_index_find_ptr(&list_destructors, …)` on the
+    never-initialized table (NULL arData; fault address −4).
+    Diagnosed with an LD_PRELOAD SIGSEGV handler
+    (`/tmp/segv.c`, `backtrace()` + `addr2line` — no gdb on the
+    VM) pointing at the inlined hash lookup.
+  - `fread`/`fgets` returned empty + EOF: `_php_stream_alloc`
+    copies `FG(def_chunk_size)` into `chunk_size`, and the
+    buffered read path (`_php_stream_fill_read_buffer`) reads at
+    most `chunk_size` bytes per fill — with the ctor never run it
+    was 0, so `read(fd, buf, 0)` returned 0 and set EOF.
+    `file_get_contents` still worked because it sets NO_BUFFER
+    and reads directly (file.c:413 comment). The translated
+    `file_globals_ctor` exists in file.c but is private (static
+    in C) and never called; the harness assigns the field
+    directly (the Rust static is already zero-initialized, so
+    the assignment reaches exactly the ctor's end state).
+  Both inits run on every `request_startup` (as do the other
+  once-only inits here): the dtors table is re-init'd and the
+  stream types re-registered with the same ids (1/2/3), so state
+  stays consistent across tests.
+- **gen-shim fix: immutable extern statics**. The test binary
+  failed to link with 4 undefined symbols
+  (`php_stream_userspace_ops`, `php_stream_memory_ops`,
+  `php_stream_temp_ops` in streams.c, `php_glob_stream_wrapper`
+  in plain_wrapper.c): they are declared `static X: T;` (no
+  `mut`) and gen-shim only collected `static mut`. Both the
+  "needed" parser (`_parse_extern_block`) and the "defined"
+  scanner (`rust_defined`) now match `static (?:mut )?`. New
+  stubs from this: the 4 above plus the `php_stream_*_wrapper`
+  statics (php/php://, http, ftp, rfc2397 — real wrappers in
+  still-untranslated TUs).
+- **LIBC audit, second landmine (the `read` stub)**. Landing
+  the streams TUs aborted EVERY test binary at load: the lexer
+  test died in a shim stub for `read` (a libc function the
+  plain-wrapper stdio paths call). Root cause: the round-7 audit
+  only covered the then-current stub list, and new TUs bring new
+  libc names. `check-symbols.py` CANNOT catch this — it counts
+  generated stubs as definitions, so a stubbed libc symbol is
+  invisible to it. The correct audit is the stub list itself
+  vs `nm -D` of libc.so.6/libm.so.6/libdl/libpthread/librt/
+  libutil: it found **20** (`close`, `closedir`,
+  `copy_file_range`, `fcntl`, `fdatasync`, `fdopen`, `feof`,
+  `flock`, `fnmatch`, `fsync`, `ftruncate`, `localeconv`,
+  `lseek`, `mblen`, `pclose`, `read`, `readdir`, `rewinddir`,
+  `setvbuf`, `strlcpy`) and, after filestat.c, **6 more**
+  (`getgid`, `getgrnam`, `getgroups`, `getpwnam`, `getuid`,
+  `statvfs`) — all verified with `nm -D` and added to
+  gen-shim.py's LIBC set. Final audit: **0 stubbed symbols in
+  any system lib**. **Rule (strengthened): after every round,
+  audit the generated stub list itself against `nm -D`; never
+  trust check-symbols.py's missing list for this.**
+- **End-to-end proof** (tests/test_zend_language_scanner.rs, now
+  27 tests; +8 this round): `count([1,2,3])` → 3, `count([])` →
+  0, `count(array_merge([1,2],[3]))` → 3, `ip2long('127.0.0.1')`
+  → 2130706433, `long2ip(2130706433)` → '127.0.0.1', string
+  builtins (strlen/strtoupper/strtolower/substr/strpos/trim/
+  str_repeat/implode/explode+count/strrev), `addslashes("a'b\"c\\d")`
+  → `a\'b\"c\\d` (SSE4.2 path), and the file trio —
+  `file_put_contents` (13 bytes) + `file_get_contents` roundtrip
+  → `hello streams`, `fopen`/`fwrite`/`fgets`/`fclose` →
+  `line1\nline2`, `mkdir` + `file_put_contents` + `rename` +
+  `file_get_contents` + `unlink` + `rmdir` → `x` then `done`.
+  (Debug probe tests were added temporarily during the
+  fopen/fgets diagnosis and removed before the final run.)
+- **Known gaps carried forward**: `jump_fcontext` /
+  `make_fcontext` (fibers cannot switch contexts);
+  `zend_call_stack_init`/`get` await zend_call_stack.c;
+  `zend_register_default_classes` itself is still a stub (the
+  harness calls the 9 registrars individually);
+  `php_stream_userspace_ops` / `php_stream_memory_ops` /
+  `php_stream_temp_ops` are zeroed stubs (userspace.c,
+  memory.c untranslated) — `php://memory` / `php://temp` /
+  userspace filters abort if used; the `php://` wrapper itself
+  (`php_stream_php_wrapper`, main.c) and http/ftp/rfc2397/glob
+  wrappers are still stubs; `php_stream_generic_socket_factory`
+  (xp_socket.c) is a stub, so real socket connects abort;
+  `var_dump` is not callable from PHP yet (ext/standard/var.c
+  untranslated — the fopen probe hit its stub); `fopen` on a
+  `php://` URL or remote URL aborts on the wrapper stub.
+  Next: remaining ext/standard TUs (var.c, dir.c, math.c,
+  array.c done, …) and Zend TUs (`zend_call_stack.c`,
+  `zend_smart_str.c`, `zend_multibyte.c`, `zend_highlight.c`,
+  `zend_signal.c`, `zend_sort.c`, `zend_optimizer.c`), main/
+  (`snprintf.c`, `php_ini.c`). ext/ctype, ext/date, ext/json are
+  mostly NOT in the compile DB (C build was `--disable-all`), so
+  they cannot be transpiled until the C build is reconfigured.
+
+## Round 8 notes (2026-12-02)
+
+`cargo test --release --workspace`: **131/131, 0 failures** (was 115/115).
+Scanner e2e suite 27 -> 42 tests; test_zend 6 -> 7. `cargo build
+--release` clean (warnings only). `check-symbols.py`: **84 modules,
+2,647 defined, 2,024 needed, 229 missing — all 229 "unknown (not in
+any C.o — libc or C-macro/inline artifact)"**. `gen-shim.py`: **266 fn
+stubs + 17 statics**; stub-list-vs-`nm -D` audit (libc/libm/libdl/
+libpthread/librt/libutil/libgcc_s, IFUNC types included): **0 stubbed
+system symbols**.
+
+### Modules landed (26 new transpiled modules + 1 hand-written;
+  check-symbols counts 84 modules, was 57)
+
+Round-8 targets, in order:
+1. **ext/standard**: var.c (7,334 lines; var_dump/var_export/
+   serialize/unserialize/debug_zval_dump/memory_get_usage), dir.c
+   (4,636; opendir/readdir/scandir/glob/chdir/getcwd), math.c (6,700;
+   43 zif fns), var_unserializer.c (6,906; unserialize engine),
+   php_fopen_wrapper.c (2,569; the `php://` wrapper struct),
+   streamsfuncs.c (9,942; stream_socket_*, stream_get_contents,
+   stream_select, stream_context_*).
+2. **Zend**: zend_sort.c (368), zend_call_stack.c (1,319),
+   zend_smart_str.c (2,631), zend_multibyte.c (1,693),
+   zend_highlight.c (1,421), zend_signal.c (830).
+3. **main/**: snprintf.c (3,188; the printf engine), spprintf.c
+   (3,012; php_printf_to_smart_str/ing), php_ini.c (3,643),
+   main.c (9,937; php_error_docref, php_write, request/module
+   startup/shutdown, php_execute_script*), php_glob.c (1,650).
+4. **Streams follow-through**: userspace.c (5,183),
+   memory.c (3,280; php://memory/temp), xp_socket.c (4,166;
+   php_stream_generic_socket_factory), network.c (3,701;
+   php_network_connect_socket et al.).
+5. **Stretch** (C build reconfigured, see below): ext/ctype/ctype.c
+   (2,371; 11 ctype_* fns), ext/json/json.c (4,354; json_encode/
+   decode/validate/last_error), json_encoder.c (2,881),
+   json_parser.tab.c (2,943; bison-generated), json_scanner.c
+   (4,877; re2c-generated).
+
+Not landed: ext/date (php_date.c is 6,128 lines + 10 lib/ TUs — a
+whole round by itself; the DB now has all 11 files, so it is
+unblocked for round 9). `zend_optimizer.c` is in the compile DB and
+still untranslated. main/output.c (php_output_write) is translated in
+neither form: the hand-written routing in main_printf.rs covers the
+harness's needs (see below).
+
+### The 4 failing math tests — root causes (all fixed)
+
+The round started with 4 failing math e2e tests + aborts, all
+misdiagnosed at first as argument-parsing bugs. Real causes:
+- **EG(precision) == 0**: echo of a double goes through
+  `zend_gcvt(num, EG(precision) ? EG(precision) : 1, ...)`; with the
+  ini system never started the field stays 0, so every double
+  printed with 1 significant digit (log(100) -> "5", round(2.567, 2)
+  -> "3", fmod(5.5, 2) -> "2"). Fix: harness sets
+  `executor_globals.precision = 14` (main/main.c:893 default).
+- **`zend_strpprintf` was a round-3 lossy stub** (raw format string
+  as the message): number_format printed the literal "%.*F". Fix:
+  lifted for the whole printf family — see "printf engine" below.
+- **NAN/INF/M_PI constants missing**: they are registered by the
+  generated `register_standard_constants` (basic_functions_arginfo.h,
+  from basic_functions.stub.php), which runs in `zm_startup_basic`
+  — never called by the harness. Fix: harness registers all 19 math
+  constants directly (M_E..M_SQRT3, INF, NAN) with
+  `zend_register_double_constant(..., CONST_PERSISTENT, 0)`.
+- **PG(serialize_precision) == 0**: var_dump formats doubles with
+  "%.*H" and PG(serialize_precision); zend_gcvt treats ndigit < 0 as
+  shortest-round-trip but ndigit == 0 as 0 significant digits, so
+  1.5 printed as "float(2)". Fix: harness sets
+  `core_globals.serialize_precision = -1` (main/main.c:847 default).
+  Note the static moved: since main.c landed, `core_globals` is the
+  real definition in main_main.rs, not the gen-shim zeroed static.
+
+### printf engine (snprintf.c + spprintf.c + the round-3 lift)
+
+- `zend_vstrpprintf` / `zend_vspprintf` (zend.c) were already real —
+  they call the `zend_printf_to_smart_str(ing)` function pointers —
+  but the pointers were never wired (None) and the variadic wrappers
+  (`zend_strpprintf`, `zend_spprintf` + `_unchecked`) were lossy
+  stubs. This round: translated main/snprintf.c + main/spprintf.c,
+  wired both pointers in the harness (transmute, mirroring
+  main/main.c:2282-2283), and lifted the four stubs in fixup-zend.py
+  to real variadic forwarding via `VaListImpl::from_va_list` +
+  `as_va_list` (the shape c2rust originally emitted). The error
+  functions (zend_error et al.) stay lossy — liftable the same way
+  via `zend_error_va_list`, not done yet (no failing test needs it).
+- snprintf.c's `format_converter` reads 159 va_args; spprintf.c's
+  `xbuf_format_converter` reads 160. Both needed the same VaList
+  treatment as main_streams.rs (shadow the received `VaList` with
+  `VaListImpl` at function entry). Both also have 4 `%Lf` (long
+  double) sites emitting `ap.arg::<::f128::f128>()` — no f128 crate
+  and arg<T> asserts size <= 8. New shared helper (fixup-zend_API.py):
+  `VaListImpl::arg_long_double()` — reads the x87 80-bit value from
+  the overflow area (SysV MEMORY class, 16-byte aligned) and converts
+  to f64, matching the C `(double) va_arg(ap, long double)`.
+- `VaListImpl` gained `#[derive(Copy, Clone)]` (round 8, in
+  fixup-zend_API.py): a va_list is a 24-byte value type in C and
+  `ap_php_vasprintf` va_copies it.
+- test_zend.rs was updated: it tested the lossy behavior and did not
+  wire the pointers, so `spprintf_plain` aborted with "fatal runtime
+  error: failed to initiate panic, error 3" — a panic inside an
+  `extern "C"` (nounwind) function aborts instead of failing the
+  test. It now wires the pointers (Once) and tests real substitution
+  (`strpprintf_substitutes_format_args`,
+  `spprintf_substitutes_format_args`); 7/7.
+- Hand-written `src/main_printf.rs` (new module): `php_printf` /
+  `php_printf_unchecked` (format via translated `zend_vspprintf`,
+  write via the harness's capturing `zend_write`) and
+  `php_output_write` / `php_output_write_unchecked` (same routing).
+  Needed because the real output layer (`php_output_stdout`) writes
+  to the process's real stdout, which the harness cannot capture.
+  main.c's own c2rust `php_printf` pair is DELETED by
+  fixup-main_main.py (duplicate symbol otherwise); main.c's internal
+  callers use the hand-written ones via added extern decls. DELETE
+  main_printf.rs when output.c is translated AND wired so PHPWRITE
+  reaches `zend_write`.
+
+### php_error_docref landmine — fixed
+
+`php_error_docref` (main.c) is now real: the `@mkdir`-on-existing-dir
+warning in the scandir test no longer aborts the binary. Verified
+with a stale pre-existing `/tmp/php-c2rust-e2e-scandir` directory:
+scandir_glob passes. (The earlier "var_dump/dir/sort tests passed"
+reading from the round-8 start was wrong — the suite had aborted
+mid-run; the real state then was 4 math failures + aborts on
+var_dump (php_printf stub) and scandir_glob (php_error_docref /
+php_glob stubs).)
+
+### Streams: php://memory/temp + sockets
+
+- `php://memory` / `php://temp` need the "php" wrapper registered:
+  `php_stream_php_wrapper` lives in ext/standard/php_fopen_wrapper.c
+  and is registered in `zm_startup_basic` (never called). The
+  harness registers it directly in request_startup (mirroring
+  basic_functions.c:344), like the ext_functions tables. The
+  memory/temp ops themselves are in main/streams/memory.c.
+- Sockets work end-to-end: `stream_socket_server('tcp://127.0.0.1:0')`
+  + `stream_socket_client` + `stream_socket_accept` + fwrite/fgets
+  over loopback returns "ping\n" (e2e test
+  `end_to_end_tcp_loopback_socket`). Path: streamsfuncs.c ->
+  xp_socket.c's `php_stream_generic_socket_factory` -> network.c's
+  `php_network_connect_socket` -> libc socket/connect. (The oracle
+  script initially hung: fgets() blocks until a newline — the client
+  must write "ping\n", noted in the test comment.)
+- `stream_socket_client` needs no extra harness registration: its
+  zif is in the standard ext_functions table (basic_functions.c).
+
+### C build reconfiguration (stretch)
+
+- Discovery: the old compile_commands.json (268 entries) covered
+  only ~half the built tree — the Makefile's PHP_GLOBAL_OBJS has 525
+  .lo files. date and json were ALREADY built in C (the oracle runs
+  date() and json_encode()); only ctype was genuinely disabled
+  (`--disable-all`). The DB was just a stale partial snapshot.
+- Reconfigured: `./buildconf --force`, `./configure --disable-all
+  --enable-cli --without-pear --enable-ctype`, `bear -- make -j2`
+  (~15 min, exit 0). Backups kept at /tmp/compile_commands.json.round7.bak
+  and /tmp/php-cli.round7.bak (both pre-rebuild). New binary works:
+  date() / json_encode() still fine, `ctype_digit` now exists.
+- New DB: **327 entries** (was 268): ctype.c (1), date (11 files),
+  json (json.c, json_encoder.c + the 2 generated), plus
+  Zend/Optimizer/zend_optimizer.c, ext/standard/streamsfuncs.c,
+  ftp/http fopen wrappers, and more. 327 < 525 because bear only
+  records compilations that run; a `make clean` rebuild would
+  capture the rest, if a future round needs it.
+- Transpiled from the new DB this round: ctype.c, json.c,
+  json_encoder.c, json_parser.tab.c, json_scanner.c,
+  streamsfuncs.c. The harness registers the ctype + json
+  `ext_functions` tables directly (their tables were made `pub` by
+  their fixups). json MINIT's classes/constants (JsonSerializable,
+  JsonException, JSON_*) are NOT registered yet — json_encode/decode
+  work, the classes/constants are still missing.
+
+### LIBC audit (third + fourth landmines)
+
+- The 78-module audit found **27 stubbed system symbols** newly
+  introduced by main.c/network.c/php_ini.c/php_glob.c/
+  php_fopen_wrapper.c/call_stack/signal (ctype family, scandir,
+  getpwuid/getpwnam, signal-set ops, sscanf/strtok_r, dup,
+  getdtablesize, kill, localtime_r/asctime_r, alphasort,
+  gethostbyname_r, plus DATA objects stdout/in6addr_any). All added
+  to gen-shim.py's LIBC set.
+- The 83-module audit found 1 more: `socketpair`
+  (streamsfuncs.c's stream_socket_pair). Final audit: **0 stubbed
+  system symbols**.
+- LIBC additions this round (all verified with `nm -D` first):
+  libm trig/log/exp family (25, incl. 10 IFUNCs) + chdir/chroot/
+  copysign/strpbrk; pthread_self/attr_destroy/attr_getstack/
+  getattr_np/getrlimit/gettid; sigaction/sigprocmask/sigemptyset/
+  sigaddset; vasprintf; strlcpy (was already there); strlcat;
+  reallocarray; socket/bind/send/recv/sendto/recvfrom/listen/
+  shutdown/poll; getsockname/connect/getpeername/getsockopt/
+  setsockopt/accept/getaddrinfo/freeaddrinfo/gai_strerror/
+  gethostbyname; the 27 audit names; select; socketpair.
+
+### New e2e tests (scanner suite 27 -> 42)
+
+- math_basic, math_trig_log, math_base_convert,
+  math_is_finite_nan_inf (all now pass; NAN/INF/M_PI constants
+  registered in the harness).
+- var_dump_scalars, var_dump_array,
+  var_export_serialize_unserialize (unserialize needed
+  var_unserializer.c, landed this round).
+- scandir_glob (needs php_glob.c + the php_error_docref fix),
+  opendir_readdir, sort_rsort.
+- php_memory_wrapper, php_temp_wrapper, ctype_functions,
+  json_encode_decode, tcp_loopback_socket.
+- All expected outputs verified against the C oracle
+  (`~/workspace/php-src/sapi/cli/php`) before asserting.
+
+### Still blocked / next round
+
+- ext/date (php_date.c 6,128 lines + 10 lib/ TUs) — unblocked by the
+  new DB, the largest remaining stretch item.
+- json MINIT classes/constants (JsonSerializable, JsonException,
+  JSON_*); the `register_json_symbols` generator lives in
+  json_arginfo.h.
+- main/output.c (output buffering: ob_start etc.) — the hand-written
+  php_output_write in main_printf.rs is the interim routing; landing
+  output.c must preserve the harness's zend_write capture.
+- zend_optimizer.c (in the compile DB now), Zend/zend_ini.c
+  (zend_ini_startup — would let the harness drop the hand-set
+  EG(precision)/serialize_precision mirrors), ext/standard
+  http/ftp fopen wrappers (now in the DB), remaining ext/standard
+  TUs (proc_open, exec, dns, ...).
+- fibers (`jump_fcontext`/`make_fcontext` abort-stubs) and lazy
+  objects still deferred, as before.
+
+## Round 9 notes (2026-12-02)
+
+`cargo test --release --workspace -j1`: **140/140, 0 failures** (was
+131/131). Scanner e2e suite 42 -> 51 tests (7 date + 1 json MINIT + 1
+output buffering). `check-symbols.py`: **99 modules, 2,936 defined,
+2,144 needed, 236 missing — all "unknown (not in any C.o — libc or
+C-macro/inline artifact)"**. `gen-shim.py`: **258 fn stubs + 17
+statics** (was 266 + 17; output.c satisfied 26 stubs, zend_optimizer.c
+added ~18 new pass stubs — see below); stub-list-vs-`nm -D` audit
+(libc/libm/libdl/libpthread/librt/libutil/libgcc_s, IFUNC types
+included): **0 stubbed system symbols**. LIBC set gained 4 names
+(`__ctype_toupper_loc`, `llabs`, `strftime`, `round`).
+
+### Modules landed
+
+1. **ext/date** (the main course): php_date.c (6,128 lines) + 10
+   lib/ TUs — dow, astro, interval, timelib, unixtime2tm,
+   tm2unixtime, parse_posix, parse_tz (19.8 MB compiled-in tzdb
+   table), parse_iso_intervals, and parse_date.c (25,641 lines,
+   re2c-generated) split into three files, see below. Harness:
+   `date_register_classes()` + date `ext_functions` (49 entries) +
+   `register_php_date_symbols(0)`. E2E (all vs C oracle):
+   gmdate/strtotime/mktime, relative dates (`next Thursday`),
+   DateTime/DateTimeZone/DateTimeImmutable, tzdb (`America/New_York`
+   -> `-05:00`), idate/checkdate/DATE_ATOM, DateInterval, time().
+2. **json MINIT**: `zm_startup_json` made pub (fixup-ext_json.py) and
+   called from the harness — JsonSerializable/JsonException classes +
+   JSON_* constants. E2E: JSON_PRETTY_PRINT, JsonSerializable
+   implementation, JsonException via JSON_THROW_ON_ERROR.
+3. **main/output.c** (1,629 lines): output buffering. Harness now
+   routes `zend_write` through `php_output_write`, with
+   `sapi_module.ub_write` = the capture and `headers_sent = 1` (CLI
+   SAPI has no real headers; `php_header` is still a gen-shim abort
+   stub and `php_output_header()` calls it whenever headers have not
+   been sent). `php_output_activate()` per request,
+   `php_output_end_all()` after each script. E2E: ob_start /
+   ob_get_contents / ob_end_clean / ob_get_level / ob_get_length /
+   ob_end_flush / ob_get_clean. The hand-written `php_output_write` /
+   `php_output_write_unbuffered` in main_printf.rs were deleted (the
+   module docstring anticipated exactly this); `php_printf` /
+   `php_printf_unchecked` stay hand-written (main_main.rs only
+   declares them extern).
+4. **Zend/Optimizer/zend_optimizer.c** (1,791 lines, entry TU only):
+   `zend_optimize_script` and 25 more pub functions are real now,
+   but the passes it calls (pass1, compact_literals/vars, DFA/SSA,
+   ...) live in the other 21 files of Zend/Optimizer/ and are still
+   gen-shim stubs, so it cannot run end-to-end yet; the harness also
+   never invokes the optimizer (its function pointer is unset). The
+   next round should take the Optimizer directory as a unit.
+
+### parse_date.c split (the DFA split)
+
+`parse_date.c` (25,641 lines) OOMs the translator: the c2rust
+process grows past ~5.4 GB against the 6 GiB cell limit (two
+attempts, default flags and `--disable-rustfmt --disable-refactoring`;
+a 4 GB swapfile is impossible — `swapon` returns "Operation not
+permitted"). Split mechanically in `transpile-src/` (all three pass
+`cc -fsyntax-only`):
+- `parse_date_scan.c` -> split again at the DFA level (the giant
+  `scan()` itself is the memory hog): `parse_date_scan_a.c`
+  (13,514 lines) + `parse_date_scan_b.c` (13,783 lines) + the
+  regenerated `parse_date_core.c` (1,750 lines).
+- Split point: label `yy522` (line 12979); 510 labels before, 865
+  after. Cross-part `goto yyN` becomes "sync locals to Scanner +
+  `return -(N+2)`" (state 0 = `std` entry -> `return -2`); token
+  returns are all >= 257 so a negative return is unambiguous. The
+  trampoline `timelib_scan` loops calling part A (state < 522) or
+  part B (state >= 522) until the return is >= -1.
+- Live-across-boundary locals are exactly five (`cursor`, `yych`,
+  `yyaccept`, `str`, `ptr`) — synced through 5 new fields on the
+  `Scanner` struct, shared by all three split files. CRITICAL: all
+  three files must define byte-identical `Scanner` layouts (the core
+  file's stack `Scanner in;` is passed to the trampoline).
+- `timelib_parse_zone` (line 964) is the only non-static definition
+  in the prefix and is called from both scan and the tail, so it
+  stays global in the scan files and is deleted from the core file's
+  prefix copy (extern decl from `timelib.h:609` resolves it).
+- `transpile-one.sh` gained `${C2RUST_FLAGS:-}` support; the three
+  split files were transpiled with the memory-saving flags
+  (`--disable-rustfmt --disable-refactoring
+  --no-simplify-structures --ignore-c-loop-info
+  --ignore-c-multiple-info`).
+- The compile DB was extended with the split-file entries (330) and
+  RESTORED afterwards from `compile_commands.json.bak` (327 entries);
+  the 330-entry DB is kept at
+  `compile_commands.json.split330.bak` for reference.
+
+### Two real bugs found and fixed this round
+
+1. **Uninitialized `configuration_hash` segfault** (fixed before the
+   date e2e tests): `guess_timezone()` falls through to
+   `cfg_get_entry("date.timezone")` when no default timezone was set,
+   and `cfg_get_entry` does `zend_hash_str_find` on the
+   never-initialized, zeroed static in main/php_ini.c (nTableMask 0,
+   arData NULL) -> reads `((uint32_t*)NULL)[hash]` at a constant
+   address `0xd2974ff0` (= hash("date.timezone") * 4). Diagnosed with
+   the LD_PRELOAD SIGSEGV handler (`tmp/segv.c` + `segv.so`) +
+   addr2line + objdump (no gdb on the VM). Fix: harness
+   `request_startup` initializes the hash once (mirroring
+   `php_init_config`'s `zend_hash_init(&configuration_hash, 8, NULL,
+   config_zval_dtor, true)`); `configuration_hash` made pub in
+   fixup-main_php_ini.py.
+2. **Stale ce-cache slot breaks re-registered classes** (fixed
+   during the timezone_db test): `end_to_end_date_timezone_db`
+   failed ONLY when run after `end_to_end_date_datetime_classes`
+   (bisected by pairwise runs). Root cause: the harness re-registers
+   internal classes on every request_startup, but the ce cache slot
+   stored in the interned class-name string survives across requests:
+   the first `new DateTimeZone` fills it with the first entry, and
+   `zend_alloc_ce_cache` returns early on re-registration
+   (`zstr_has_ce_cache` already true), so the slot keeps pointing at
+   the stale first entry while the class table and the
+   `date_ce_timezone` global move on. `new DateTimeZone` then returns
+   the stale entry and DateTime::__construct's ZPP check fails with
+   "must be of type ?DateTimeZone, DateTimeZone given". Fix:
+   `do_register_internal_class` (zend_API.rs, fixup-zend_API.py
+   step 7) now refreshes the slot (ZSTR_SET_CE_CACHE, validated as
+   in zend_types.h) after `zend_alloc_ce_cache`. This covers every
+   internal class, not just date. Debugging aid: `zend_throw_error`
+   was still the round-3 lossy version (raw format string as the
+   message); lifted in round 9 to forward via VaListImpl into
+   `zend_vstrpprintf` like round 8's zend_spprintf (fixup-zend.py
+   step 5e) — without it the TypeError message was the unreadable
+   literal "%s(): Argument #%d%s%s%s %s".
+   - Sidebar: `head -10` truncating a `cargo test | grep | head`
+     pipeline SIGPIPE-kills cargo mid-build, leaving a STALE test
+     binary that still runs — always build with `--no-run` to a log
+     file first, then run the binary directly.
+
+### Harness gap fixed: stdClass was never registered
+
+Object-mode `json_decode('{}')` segfaulted in `zend_objects_fnew`
+(NULL ce + 0x20): `zend_standard_class_def` is set by
+`zm_startup_core` -> `register_class_stdClass()`, and the harness
+never called either (it avoids `zm_startup_core` because
+`zend_register_default_classes` is still a stub). Fix:
+`register_class_stdClass` made pub (fixup-zend_builtin_functions.py
+step 6); the harness calls it and assigns the result to
+`z::zend_standard_class_def` (the assignment lives in
+`zm_startup_core`, not in the registrar itself; the two modules'
+`_zend_class_entry` types are layout-identical, so the pointer is
+transmuted). Any `(object)` cast / `object_init` path needed this.
+
+### New build constraint
+
+`cargo test --release --workspace` with default parallelism now
+OOM-kills the lib-test rustc (SIGKILL) on this 6 GiB cell — the
+crate is too big (parse_tz 364k lines + scan files). **Always use
+`cargo test --release --workspace -j1`** (full run ~4m). Also:
+`cargo` is not on the default PATH in fresh shells — need
+`export PATH="$HOME/.cargo/bin:$PATH"`.
+
+### Still blocked / next round
+
+- Zend/Optimizer/ passes (pass1.c, dce.c, DFA/SSA, compact_*, ...)
+  — take the directory as a unit; then wire `zend_optimizer` into
+  the harness compile path.
+- Zend/zend_ini.c (zend_ini_startup — would let the harness drop the
+  hand-set EG(precision)/serialize_precision mirrors),
+  ext/standard http/ftp fopen wrappers (now in the DB), remaining
+  ext/standard TUs (proc_open, exec, dns, ...).
+- ext/date: `date_create_from_format` / `DateTime::createFromFormat`
+  paths and the `timelib_parse_from_format` DFA are translated but
+  have no e2e test yet; `date_sunrise`/`date_sunset` need the astro
+  tables (translated, untested).
+- fibers (`jump_fcontext`/`make_fcontext` abort-stubs) and lazy
+  objects still deferred, as before.
+
+## Round 10 notes (2026-12-02)
+
+`cargo test --release --workspace -j1`: **148/148, 0 failures** (was
+140/140). Scanner e2e suite 51 -> 59 tests (8 new optimizer tests).
+`check-symbols.py`: **119 modules, 2,991 defined, 2,211 needed, 236
+missing — all "unknown (not in any C.o — libc or C-macro/inline
+artifact)"**. `gen-shim.py`: **239 fn stubs + 17 statics** (was 258 +
+17; optimizer passes satisfied 17 stubs, `putc` + the hand-written
+`zend_add_system_entropy` removed 2 more); stub-list-vs-`nm -D`
+audit (libc/libm/libdl/libpthread/librt/libutil/libgcc_s, IFUNC
+types included): **0 stubbed system symbols**. LIBC set gained 1
+name (`putc`).
+
+### Compile DB: 21 files, 20 TUs
+
+The DB already had all 21 optimizer entries (327 total) — no
+reconfigure needed. The 22nd `.c` file, **`ssa_integrity.c` (425
+lines), is NOT a standalone TU**: it is textually `#include`d into
+`dfa_pass.c` under `#if ZEND_DEBUG_DFA` (defaults to `ZEND_DEBUG`,
+off in the release build) and does not compile standalone
+(`MAY_BE_ARRAY_KEY_ANY`/`MAY_BE_REF`/`zend_dump_op_array`/
+`ZEND_DUMP_SSA` undeclared; it relies on `zend_inference.h`/
+`zend_dump.h` included by `dfa_pass.c`). A synthetic DB entry was
+tried (328 entries) and reverted; DB restored to **327 entries**
+(backup at `compile_commands.json.bak`). Correct treatment: no Rust
+module for it, matching the C release binary. Do not force a
+transpile.
+
+### Modules landed (20)
+
+All in `src/lib.rs`. C -> Rust line counts (post-fixup):
+
+- `nop_removal` (94 -> 1,195), `zend_call_graph` (293 -> 2,051),
+  `zend_dfg` (332 -> 1,785), `pass1` (362 -> 2,323),
+  `optimize_func_calls` (370 -> 1,857), `compact_vars` (124 ->
+  1,524), `optimize_temp_vars_5` (178 -> 1,351), `pass3` (238 ->
+  1,482), `scdf` (275 -> 1,720), `compact_literals` (782 -> 2,778),
+  `zend_cfg` (906 -> 4,246), `escape_analysis` (566 -> 2,359),
+  `zend_func_info` (238 -> 7,795), `dce` (669 -> 2,606),
+  `zend_dump` (1,288 -> 3,955), `dfa_pass` (1,681 -> 9,022),
+  `zend_ssa` (1,772 -> 8,082), `block_pass` (1,859 -> 6,207),
+  `sccp` (2,549 -> 6,878), `zend_inference` (5,369 -> 46,126).
+  `zend_optimizer.c` itself (entry TU) landed in round 9; its 26
+  public functions are now all real — **no optimizer pass is a stub
+  any more**.
+
+Recurring fixups (same as rounds 3-9, see `fixup-*.py`): replace
+the 3 inline-asm blocks in `zend_safe_address`
+(`Zend/zend_multiply.h`) with checked arithmetic; do_alloca sites
+become `alloca_allocations: Vec<Vec<u8>>` with the stack branch cast
+`as *mut ::core::ffi::c_void` (E0308); `ZEND_BITSET_ELM_SIZE` const
+needs `as ::core::ffi::c_ulong`; `as bool` on i32 is E0054 — rewrite
+as `!= 0` / `&&`. **Bitfield rule**: c2rust emits
+`#[derive(Copy, Clone, BitfieldStruct)]` but the crate has no
+`c2rust-bitfields` dep — drop the derive; if the TU calls no
+accessors, strip the `#[bitfield]` attrs too, else hand-write
+exactly the called accessors as `impl` blocks (bit positions from
+the C header). New accessors this round: `_zend_ssa_var::alias` /
+`escape_state` / `no_val` / `scc_entry`, `_zend_ssa_var_info::
+has_range` / `is_instanceof` / `use_as_double` / `recursive`,
+`context::reorder_dtor_effects` (its bitfield attribute is
+multi-line in c2rust output — needs explicit string replacement,
+not the regex stripper). `zend_inference` (46k lines, 431 accessor
+call sites) was transpiled with the memory-saving flags
+`--disable-rustfmt --disable-refactoring --no-simplify-structures
+--ignore-c-loop-info --ignore-c-multiple-info` (~10 s); all 12 of
+its C global symbols verified present as `#[no_mangle]` via `nm`
+on the C `.o` (no zend_closures-style drop — `zend_ce_closure` is
+only an extern-static decl + 2 use sites, defined in
+`src/zend_closures.rs`).
+
+### Harness wiring (the point of the round)
+
+PHP 8.5 has **no compiler hook** for the optimizer:
+`zend_optimize_script` is only called by OPcache
+(`ext/opcache/ZendAccelerator.c`). `tests/test_zend_language_scanner.rs`
+now mirrors that:
+
+- `request_startup`: once-only `opt::zend_optimizer_startup()`
+  (it runs `zend_func_info_startup`, which builds the
+  function-signature database the DFA/SCCP passes read; the
+  translated `zend.c` startup already calls it, but the harness
+  hand-rolls request_startup and never calls translated
+  zend_startup).
+- `run_script`: after `zend_compile_string` returns the op_array,
+  build a stack `zend_optimizer::zend_script` (copy op_array in,
+  init function/class tables with `_zend_hash_init` — a zeroed
+  table would segfault `zend_hash_find_ptr`, round 9's
+  configuration_hash lesson; `filename` stays NULL, no pass reads
+  it at debug_level 0), call `zend_optimize_script(script, -1, 0)`
+  (level -1 = OPcache default, all passes incl. the call-graph
+  path for pass 6+7), then copy the op_array struct back (passes
+  may reallocate the opcode array). Cross-module types are
+  layout-identical, so the struct is moved with `ptr::read` /
+  `ptr::write` and the tables via `transmute`, same pattern as the
+  existing fn-pointer transmutes.
+
+### zend_add_system_entropy — hand-written no-op
+
+First run aborted on a gen-shim stub: `zend_optimizer_startup` ->
+`zend_func_info_startup` -> `zend_get_resource_handle`
+(`zend_extensions.rs`) -> `zend_add_system_entropy`
+(`Zend/zend_system_id.c`, untranslated). The C function only feeds
+its arguments into an MD5 context used to compute `zend_system_id`
+(opcache's binary fingerprint); nothing in this crate reads it,
+and every caller ignores the return value except the `< 0` check
+in `zend_func_info_startup`. `zend_startup_system_id` is never
+called here, so `finalized` is always 0 and C always returns
+SUCCESS. Hand-written faithful stand-in in
+`src/zend_alloc_shim.rs` returning 0 (signature uses the underlying
+C types directly, `usize` / `c_int`, so no new type aliases);
+gen-shim dropped the generated stub (239 fn stubs after).
+Deleted when `zend_system_id.c` is translated — its MD5 calls live
+in ext/hash, also untranslated, so a mechanical transpile would
+just move the stub.
+
+### Optimizer e2e (all vs C oracle, opcache level -1)
+
+New tests in `tests/test_zend_language_scanner.rs`, expected
+outputs verified against `php -d opcache.enable_cli=1 -d
+opcache.optimization_level=-1`:
+
+- `optimizer_constant_folding`: `1+2`, `2*3+4` -> `310` (pass1).
+- `optimizer_strlen_const`: `strlen("abc")` -> `3` (pass1 +
+  func_info table).
+- `optimizer_dead_branch`: `if (false)` -> `yes` (pass1).
+- `optimizer_if_true_elimination`: `if (true)` -> `ac` (pass1).
+- `optimizer_while_false`: `while (false)` -> `done` (pass1).
+- `optimizer_ssa_variable_flow`: `$a=5; $b=$a+1` -> `6` (DFA/SSA
+  renaming + DCE must not break a plain variable flow).
+- `optimizer_loop_induction`: `for` loop with induction variable
+  -> `3` (DFA/SCCP over a loop).
+- `optimizer_function_call_graph`: `function f($x){return $x*2;}
+  f(21)` -> `42` (level -1 sets both PASS_6 and PASS_7, so the
+  call-graph path `zend_build_call_graph` +
+  `zend_analyze_call_graph` runs over the script's op_arrays).
+  Note the script's function/class tables are empty in the
+  harness — `f` is declared when main executes, so the call-graph
+  analysis at optimize time sees only main_op_array.
+
+All 51 pre-existing e2e tests also now run through the optimizer
+(incl. closures, generators, enums, dates, sockets) and pass.
+
+### Stale test binaries (do not chase)
+
+`target/release/deps/` still holds 4 binaries whose sources were
+deleted in earlier rounds (`test_bisect`, `test_probe`,
+`test_probe2`, `test_scratch_ce` — all built 2026-12-01). They are
+NOT run by `cargo test` (cargo only runs manifest targets). The
+live suite is 148 = 140 + 8; the 4 stale binaries' counts (1+2+1
+passing, plus `test_scratch_ce` segfaulting) are not part of it.
+`test_scratch_ce` reproduces the round-9 stale-ce-cache bug and
+was built BEFORE that fix landed, so its segfault is the pre-fix
+behavior frozen in a stale binary, not a regression — the live
+`end_to_end_date_timezone_db` / `end_to_end_date_datetime_classes`
+tests pass. Delete the stale binaries if they confuse a future
+count (`rm target/release/deps/test_{bisect,probe,probe2,scratch_ce}-*`).
+
+### Build hygiene
+
+Removed 3 stale `use ::core::arch::asm;` imports left over from
+earlier rounds' `zend_safe_address` replacements
+(`src/zend_API.rs`, `src/zend_enum.rs`,
+`src/ext_standard_math.rs` — 0 `asm!` uses each) and the unused
+`use ::core::ffi::c_void;` in `src/zend_alloc_shim.rs`.
+`cargo check --release --workspace -j1 --tests` EXIT=0 afterwards.
+(The 37k `warning:` lines in a check log are the pre-existing
+c2rust noise — unnecessary parentheses etc. — not new.) The
+generated shim's own unused-import warnings are gen-shim.py's
+standard header; leave them to gen-shim.
+
+### Still blocked / next round (round 11)
+
+Leon authorized standing continuation on 2026-12-02: after round
+10, keep doing all remaining translation work round by round
+without asking him to confirm each round; verify each round's test
+counts personally and report, then start the next.
+
+Priority for round 11, in order:
+
+1. **ext/standard http/ftp fopen wrappers** —
+   `ext/standard/http_fopen_wrapper.c` + `ftp_fopen_wrapper.c`
+   (both in the DB). Finishes the stream-wrapper set started in
+   rounds 7-8; unblocks `http://` / `ftp://` URLs through the
+   translated stream stack. Small TUs.
+2. **ext/standard high-value small TUs** — `md5.c`, `sha1.c`,
+   `crc32.c`, `pack.c`, `url.c`, `base64.c`, `versioning.c`,
+   `uniqid.c`, `microtime.c` (all in the DB). `md5` first: it
+   unblocks a real translation of `Zend/zend_system_id.c` (111
+   lines, whose MD5 calls are the only obstacle), which would
+   delete the hand-written `zend_add_system_entropy` no-op.
+3. **Wire `zend_ini_startup` into the harness** — the module
+   `src/zend_ini.rs` is already translated (158 fns, landed
+   2026-12-01) but the harness never calls it; wiring it would let
+   the harness drop the hand-set EG(precision) /
+   serialize_precision mirrors. Check first what it needs:
+   `zend_ini_scanner.c` / `zend_ini_parser.c` are untranslated.
+4. Then the bigger ext/standard TUs: `exec.c`, `proc_open.c`,
+   `dns.c`, `info.c`, `html.c`, `crypt.c` (+ Blowfish/SHA), `scanf.c`.
+   Zend files still without a module: `zend_atomic.c`,
+   `zend_default_classes.c`, `zend_dtrace.c`,
+   `zend_frameless_function.c`, `zend_gdb.c`,
+   `zend_ini_parser.c`, `zend_ini_scanner.c`,
+   `zend_max_execution_timer.c`, `zend_property_hooks.c`,
+   `zend_system_id.c`, `zend_vm_opcodes.c`. main/* still missing:
+   `php_variables.c`, `rfc1867.c`, `php_ticks.c`,
+   `php_open_temporary_file.c`, `php_content_types.c`, plus small
+   ones (`explicit_bzero`, `reentrancy`, `safe_bcmp`, `strlcat`,
+   `strlcpy`).
+5. Still deferred, as before: fibers (`jump_fcontext` /
+   `make_fcontext` abort-stubs — asm context switching), lazy
+   objects, `date_create_from_format` /
+   `DateTime::createFromFormat` e2e (translated, untested),
+   `date_sunrise`/`date_sunset` (astro tables translated,
+   untested).
+
+## Round 11 notes (2026-12-02)
+
+Verified 154/154, 0 failures (`cargo test --release --workspace -j1`,
+personally summed per-binary: 7+14+8+5+2+3+1+1+4+65+1+2+17+6+7+5+6;
+scanner e2e suite 59 -> 65). 26 modules landed (15,080 C lines ->
+83,064 Rust lines); check-symbols: 145 modules, 3,189 defined,
+2,326 needed, 244 missing; gen-shim: 227 fn stubs + 16 statics
+(round 10: 239 + 17). LIBC set gained 7 names this round:
+explicit_bzero, gmtime_r, mktime, getrusage, strspn, strcspn,
+syscall. Hand-written shim symbols now 0 (the round-10
+zend_add_system_entropy no-op is deleted).
+
+### Step 1: http/ftp fopen wrappers (+ ext/uri dependency)
+- `ext/standard/http_fopen_wrapper.c` (1,328 -> 5,236 lines) and
+  `ftp_fopen_wrapper.c` (1,227 -> 4,378). Harness registers the
+  "http"/"ftp" wrappers in request_startup (same transmute pattern
+  as the "php" wrapper, mirroring zm_startup_basic).
+- e2e: fake servers on 127.0.0.1 ephemeral ports; HTTP serves
+  `hello-http\n`, FTP does anonymous login + EPSV + RETR serving
+  `hello-ftp\n`. Both pass 5/5 after the timeout fix below.
+- Harness fix: file_get_contents('http://...') first failed with
+  "wrapper is disabled ... by allow_url_fopen=0" — the ini system
+  never starts, so PG(allow_url_fopen) stays false (C default "1",
+  main/main.c:901). Hand-set `allow_url_fopen = allow_url_include
+  = true` in request_startup next to the precision mirrors.
+- **Real bug found by the ftp test: `FG(default_socket_timeout)`
+  is 0 in the harness (C default "60", file.c:154), and
+  `php_sockop_read` (xp_socket.c:172) treats a {0,0} timeout as
+  "don't wait": a single MSG_DONTWAIT recv instead of polling.
+  The ftp wrapper's first GET_FTP_RESULT (the 220 greeting) then
+  races the server thread and usually loses — the ftp test failed
+  5/5 alone with "Failed to open stream" (it had passed once only
+  because the server thread won that race). The same race also
+  caused the earlier "FTP server error 0" warning at close: the
+  close-path GET_FTP_RESULT (mode "r+" contains '+', so the write
+  branch runs for socket streams) read before the server sent
+  226. Fixed by hand-setting `file_globals.default_socket_timeout
+  = 60` in request_startup; the warning is gone too. Both mirrors
+  go away when zend_ini_startup is wired (see step 3).
+- The ftp test aborted first on the gen-shim stub
+  `php_uri_get_parser` — the real impl is in ext/uri/php_uri.c,
+  untranslated. Translated the whole ext/uri directory as a
+  dependency (5 files): php_uri_common.c (1,886),
+  uri_parser_php_parse_url.c (1,731), uri_parser_rfc3986.c
+  (3,701), uri_parser_whatwg.c (3,825), php_uri.c (10,953).
+  Harness calls `zm_startup_uri(0, 0)` after zm_startup_json
+  (MINIT registers the Uri classes + 3 parsers). The whatwg RINIT
+  is deliberately NOT wired (per-request whatwg state only; the
+  stream stack uses the php_parse_url parser).
+- NOT chased: the whatwg parser calls lexbor (`lxb_*`,
+  `lexbor_*`) and the rfc3986 parser calls uriparser
+  (`uri*MmA`) — bundled third-party libs, now gen-shim stubs.
+  `new Uri\Rfc3986\Uri(...)` / `new Uri\WhatWg\Url(...)` would
+  abort at runtime; http/ftp are unaffected (php_parse_url only).
+  Translating lexbor + uriparser is out of scope.
+- convert_to_array hand-written in src/zend_operators.rs (round
+  11): c2rust dropped exactly that one function from
+  zend_operators.c (same single-function-drop quirk as round 6's
+  zend_closures); call sites in url.rs, basic_functions.rs,
+  zend_compile.rs, ext_standard_array.rs.
+
+### Step 2: small ext/standard modules (+ zend_system_id)
+- md5.c (383 -> 3,322), sha1.c (392 -> 3,891), crc32.c (167 ->
+  1,866), url.c (755 -> 4,439), pack.c (1,176 -> 5,668),
+  base64.c (1,267 -> 3,799), versioning.c (269 -> 2,314),
+  uniqid.c (89 -> 1,550), microtime.c (152 -> 2,002),
+  zend_system_id.c (111 -> 1,630). The bf::ext_functions
+  543-entry table already referenced the zifs as extern fns, so
+  no harness table change was needed.
+- crc32_x86.c (349 -> 272): c2rust FAILED on both PCLMUL batch
+  functions (`__builtin_ia32_pclmulqdq128` unimplemented) and
+  dropped them; `crc32_sse42_pclmul_update` is a deliberate scalar
+  fallback returning 0 ("0 bytes processed by SIMD"), so
+  `php_crc32_bulk_update` runs its scalar table loop — identical
+  CRC results, no SIMD acceleration. Harness calls
+  `zm_startup_crc32_x86_intrin(0, 0)`.
+- `zend_cpu_supports_sse42` (dropped: `__builtin_cpu_init`) is
+  hand-written pub #[no_mangle] in src/zend_cpuinfo.rs (CPUID.1:
+  ECX bit 20); crc32_x86.rs declares it extern. Same for base64's
+  four header-inline helpers `zend_cpu_supports_ssse3/avx2/avx512/
+  avx512_vbmi`, hand-written with
+  `std::arch::is_x86_feature_detected!` (the faithful stable
+  equivalent of the header's `__builtin_cpu_supports`).
+- base64.c: the AVX512 encode/decode entry points (+VBMI pair)
+  were dropped ("Unsupported vector default initializer") but the
+  MINIT dispatch references them — and this VM's CPU *has*
+  AVX512F/VBMI, so the dispatch selects them at runtime. Added as
+  thin scalar fallbacks delegating to the `_default`
+  implementations (identical output). Also: `__m128i_u` /
+  `__m256i_u` / `__m512i_u` typedefs added (c2rust skipped the
+  emmintrin.h typedefs, same as url.c), and
+  `#[target_feature(enable = "ssse3"/"avx2")]` added to the 10
+  SIMD functions — c2rust dropped the C `target()` attributes,
+  and the build fails at codegen without them (note: `cargo
+  check` does NOT catch target_feature errors; only a full build
+  does). Harness calls `zm_startup_base64_intrin(0, 0)`.
+  `php_base64_encode_ptr`/`decode_ex_ptr` start as None, so the
+  MINIT call is mandatory.
+- zend_system_id.c landed with real PHP_MD5* calls (md5.c is
+  translated), so the round-10 hand-written
+  `zend_add_system_entropy` no-op in src/zend_alloc_shim.rs is
+  DELETED, and the harness calls `zend_startup_system_id()` once
+  (before zend_optimizer_startup — func_info_startup calls the
+  entropy fn via zend_get_op_array_extension_handle).
+- Dependencies pulled in: ext/random/csprng.c (275 -> 1,431;
+  uniqid's more_entropy path calls php_random_bytes_silent ->
+  php_random_bytes; Linux path is getrandom(2) + /dev/urandom
+  fallback) and ext/standard/type.c (467 -> 5,368; the uniqid
+  e2e uses is_numeric -> zflf_is_numeric_1; also lands gettype/
+  intval/floatval/is_* family at once).
+  - csprng fixups: `__msan_unpoison` call + decl dropped (MSan
+    annotation, semantically a no-op; no MSan runtime here —
+    it aborted uniqid); the zend_atomic.h `__atomic` builtins
+    were emitted as `::core::intrinsics::atomic_*`, which do not
+    exist on stable Rust — rewritten to the stable
+    `AtomicI32::from_ptr` pattern used in zend.rs, and the
+    dropped `zend_atomic_int_exchange` hand-written the same way.
+    `random_ce_Random_RandomException` stays a gen-shim static
+    stub (only dereferenced on the failure+throw path; uniqid
+    uses the silent call).
+- e2e (all vs C oracle): md5/sha1/crc32 (+ raw md5 via
+  bin2hex, crc32 of the fox sentence), url/base64/pack/
+  versioning (urlencode/rawurlencode/urldecode, base64 round
+  trip, pack H*/N incl. 0x12345678 bytes, parse_url components,
+  version_compare), uniqid/microtime/getrusage (structure
+  asserts; uniqid 13 / 27 chars, microtime float+string forms,
+  getrusage ru_utime.tv_sec + ru_maxrss), all pass.
+
+### Step 3: zend_ini_startup — ASSESSED, not wired (do not force)
+- `zend_ini_startup` (zend_ini.c:99) is 7 lines: malloc a
+  HashTable, set EG(ini_directives), init it. It does NOT call
+  the scanner/parser — those are only used by
+  `zend_parse_ini_file` / `php_init_config` (main/php_ini.c) when
+  parsing php.ini files. The harness has no php.ini, so
+  translating zend_ini_scanner.c (4,264 lines, re2c) +
+  zend_ini_parser.c (2,472 lines, bison) is NOT needed for ini
+  startup; recommend not translating them.
+- Wiring startup alone would NOT replace the hand-set mirrors:
+  the values only flow into the globals via per-module
+  `zend_register_ini_entries` calls. The machinery is all
+  translated and present: `ini_entries: [zend_ini_entry_def; 86]`
+  in main_main.rs:4837 (incl. precision "14" / serialize_
+  precision "-1" with OnSetPrecision/OnSetSerializePrecision),
+  file.c's table (default_socket_timeout "60"), and
+  zend_register_ini_entries_ex in zend_ini.rs. Round 12 job:
+  Once-guarded `zend_ini_startup()` in request_startup, then
+  register the core + file ini entries, verify precision /
+  serialize_precision / allow_url_fopen / allow_url_include /
+  default_socket_timeout all land on their C defaults, then drop
+  the four hand-set mirrors one by one with e2e proof (precision
+  output, socket timeout behaviour, http/ftp).
+
+### Step 4: crypt (step-4 head start)
+- crypt.c (232 -> 2,483) + crypt_sha256.c (751 -> 2,070) +
+  crypt_sha512.c (825 -> 2,368) + php_crypt_r.c (204 -> 1,301,
+  incl. php_md5_crypt_r) + crypt_blowfish.c (866 -> 3,733) +
+  crypt_freesec.c (800 -> 1,822). e2e crypt_all_salts passes:
+  $2y$ Blowfish, $6$ SHA512 (rounds=5000), $5$ SHA256, DES
+  ("ab"), ext-DES ("_J9..rasm") — all byte-identical to the C
+  oracle.
+- crypt_blowfish.c / crypt_freesec.c are NOT in php-src's
+  327-entry compile_commands.json (bear missed them, although
+  the C build compiles them). They were transpiled with an
+  augmented 329-entry DB kept at
+  ~/workspace/php-c2rust/compile_commands.json (the two entries
+  cloned from crypt.c's flags); php-src itself was not touched.
+  If the php-src DB is ever regenerated, re-add them or the
+  blowfish/freesec transpiles cannot be reproduced.
+- sha256/sha512 fixup: c2rust's VLA emulation left the
+  if/else branches as `*mut c_void` vs `*mut u8` (E0308, 8
+  sites); added `as *mut c_void` to the else branches
+  (block_pass.rs got the cast from c2rust, these two did not).
+- No MINIT wiring: zm_startup_crypt only calls
+  php_init_crypt_r, which is empty in C; DES init is lazy via
+  _crypt_extended_init_r's guard.
+- NOT asserted: CRYPT_BLOWFISH/SHA256/SHA512/EXT_DES constants
+  (oracle prints 1111) — they are registered by the standard
+  extension's full MINIT, which the harness does not run; the
+  test would die on an undefined-constant Error. Harness MINIT
+  gap, not a crypt gap.
+
+### LIBC audit (full paths, exit code checked)
+- New landmines caught this round (all verified in libc.so.6
+  with `nm -D` before adding): explicit_bzero (md5/sha1 wipe
+  the context on every call — live landmine), gmtime_r +
+  mktime (ftp module), getrusage (microtime.c: zif_getrusage —
+  live landmine), strspn (versioning.c), strcspn (crypt.c salt
+  parsing), syscall (csprng.c: syscall(SYS_getrandom, ...) —
+  live landmine, every php_random_bytes call goes through it).
+  Final audit: 0 stubbed system symbols (227 fn + 16 statics).
+- Audit lesson re-learned: `cargo check` passes builds that a
+  full `cargo test --no-run` fails (target_feature codegen
+  errors); never trust check alone after landing SIMD modules.
+- Also: a stale test binary will happily run and pass/fail while
+  the real build is broken — always check BUILD_EXIT before
+  reading test output (round-9 lesson, bitten twice this round).
+
+### Still blocked / not done
+- ext/uri lexbor + uriparser (bundled third-party libs behind
+  the whatwg/rfc3986 parsers) — Uri\Rfc3986 / Uri\WhatWg
+  classes abort at runtime; stream stack unaffected.
+- zend_ini_startup wiring (see step 3 — round 12).
+- Bigger ext/standard TUs still untranslated: exec.c,
+  proc_open.c, dns.c, info.c, html.c, scanf.c (all in DB);
+  password.c (in DB; needs crypt + random_bytes, both now
+  translated — good next candidate).
+- fibers (jump_fcontext/make_fcontext), lazy objects,
+  date_create_from_format / date_sunrise / date_sunset e2e.
+- 4 stale test binaries (test_bisect/probe/probe2/scratch_ce,
+  built 2026-12-01) still in target/release/deps; not run by
+  cargo test.
+
+## Round 12 notes (2026-12-02)
+
+Verified `cargo test --release --workspace -j1`: **162/162, 0 failures**
+(per-binary sum: 0+7+14+8+5+2+3+1+1+4+73+1+2+17+6+7+5+6+0;
+scanner e2e 65 → 73). Log: `tmp/round12-final-full2.log`.
+gen-shim stubs 227 fn + 16 statics (end of round 11) → **175 fn +
+16 statics**; stub-vs-`nm -D` audit (libc/libm/libdl/libpthread/
+librt/libutil/libgcc_s, full paths, exit code checked): **0 stubbed
+system symbols**.
+
+### Step 1 — zend_ini_startup wiring + the four hand-set mirrors: DONE
+- `zend_ini.c` was already translated (round 6); this step was
+  wiring only. fixup-main_main.py step 8 + fixup-ext_standard_file.py
+  step 4 made the `ini_entries` tables `pub` (core 86 entries in
+  main_main.rs:4837, file 5 entries in ext_standard_file.rs:3409).
+- Harness (`tests/test_zend_language_scanner.rs`): Once-guarded
+  `INI_INIT` block in `request_startup()` (right after the
+  CONFIG_HASH_INIT block): `zi::zend_ini_startup()`, then
+  `zend_register_ini_entries_ex` with the core table (module_number
+  0, MODULE_PERSISTENT), `z::zend_register_standard_ini_entries()`
+  (Zend's 14-entry table, zend.rs:3729), then the file table.
+  `zend_register_ini_entries_ex` calls each entry's on_modify
+  handler with its default value (ZEND_INI_STAGE_STARTUP), so the
+  globals land on C defaults; `zend_get_configuration_directive`
+  reads the (empty) configuration_hash, so no php.ini override
+  applies. Once-only is mandatory: re-registering fails
+  (zend_hash_add_ptr rejects the duplicate name and unregisters
+  the module's entries). Full `php_module_startup` is NOT called
+  (it runs php_init_config / zend_parse_ini_file, a gen-shim abort
+  stub; no php.ini here anyway).
+- Key discovery — c2rust static initializers: the `ini_entries`
+  tables are NOT compile-time initialized; c2rust emits
+  `run_static_initializers()` populating them, registered in
+  `#[used] #[link_section = ".init_array"]` `INIT_ARRAY` — so they
+  populate at process startup, before main.
+- Blocker found and fixed: the first registration aborted on
+  `OnChangeBrowscap` (gen-shim abort stub, ext/standard/browscap.c
+  untranslated). Enumerated all on_modify handlers in the three
+  tables (main 27, file 3, Zend 9): **OnChangeBrowscap was the ONLY
+  stub handler**. Translated **ext/standard/browscap.c** (807 C lines
+  → 4,488 Rust lines; fixup-ext_standard_browscap.py; 5 extern types;
+  alloca cast at 2 sites) as a dependency. At STARTUP stage the real
+  handler just returns SUCCESS ("value handled in browscap.c's
+  MINIT"). Harness does NOT call zm_startup_browscap (it would parse
+  a browscap.ini via zend_parse_ini_file, a stub; no browscap file
+  configured).
+- Debugging note: the first abort printed nothing because libtest
+  captures test stderr — always run with `--nocapture` when
+  debugging aborts. Temporary `eprintln!("INI DBG:...")`
+  checkpoints were used to bisect, then fully removed (verified 0
+  remaining).
+- Correction recorded: `allow_url_include`'s C default is **"0"**
+  (main/main.c:902), not "1" — the round-11 note was wrong; the
+  harness had hand-set it to true. After wiring it is false, the
+  correct C default.
+- New e2e test `end_to_end_ini_defaults`: `ini_get` for all five
+  values + behavioral lines; expected output
+  `14|-1|1|0|60\n4.6051701859881\nfloat(1.5)\n`, verified against
+  the C oracle. Note: `ini_get` reads the entry's stored string,
+  not the global — so it proves registration; behavior is proven
+  by the log/var_dump/http/ftp tests.
+- All four hand-set mirrors removed one by one, each proven by a
+  full scanner-suite run (66/66): (1) `precision = 14` → proven by
+  ini test log(100) line + end_to_end_math_trig_log; (2)
+  `serialize_precision = -1` → proven by ini test var_dump(1.5)
+  line + end_to_end_var_dump_scalars; (3) `allow_url_fopen/include
+  = true` → proven by http + ftp wrapper tests + ini test
+  (ini_get shows 1|0); (4) `default_socket_timeout = 60` → proven
+  by the ftp test (the round-11 race) run 3× + ini test. The
+  `def_chunk_size = 8192` mirror (round 7, set by
+  file_globals_ctor) was NOT removed — it is not one of the four
+  ini mirrors.
+
+### Step 2 — password.c: DONE
+- Translated **ext/standard/password.c** (683 C lines → 3,210 Rust
+  lines; fixup-ext_standard_password.py; 5 extern types: _zend_
+  unserialize_data, _zend_serialize_data, _zend_strtod_bigint,
+  _zend_fiber, _zend_fiber_context; 0 hazards). **Argon2 is
+  compiled out** of this C build (no `--with-password-argon2`):
+  argon2 branches only go through
+  `php_password_algo_find("argon2i"/"argon2id")`, which returns
+  NULL when unregistered; no argon2 library symbols referenced.
+- Dependency landed: **main/safe_bcmp.c** (44 C lines → 48 Rust
+  lines; fixup-main_safe_bcmp.py; preamble drop only) —
+  `password_verify` calls `php_safe_bcmp` (constant-time compare),
+  found as a gen-shim abort stub by the e2e test. Volatile note:
+  c2rust drops the C `volatile` qualifier on the read pointers,
+  but the loop still accumulates `r |= ua[i] ^ ub[i]` over the full
+  length with no data-dependent branch or early exit, so the
+  constant-time property is preserved.
+- Harness: `pw::zm_startup_password(0, 0)` Once-guarded in
+  request_startup (re-registering "2y" would fail the duplicate
+  hash add); inits the algo table + PASSWORD_* constants.
+- Oracle facts (verified 2026-12-02): default bcrypt cost is **12**
+  in PHP 8.5 (not 10); hash is 60 chars starting `$2y$12$`;
+  `password_algos()` returns `["2y"]`; `PASSWORD_BCRYPT ==
+  PASSWORD_DEFAULT == "2y"`; `password_needs_rehash` with cost 10
+  → true, same cost → false; the **"salt" option is ignored with a
+  Warning** since PHP 8.0, so no fixed-salt determinism — verify
+  round-trip only.
+- New e2e test `end_to_end_password_hash_verify` passes (1.31s):
+  asserts `$2y$12$` prefix, length 60, verify true/false, get_info
+  `2y bcrypt 12`, needs_rehash false then true at cost 10, algos
+  `2y`, constants `2y 2y`.
+- Build incident: first build failed with duplicate-symbol
+  `zif_password_algos` because gen-shim.py had not been re-run
+  after adding the module — fixed by re-running gen-shim (lesson
+  restated: re-run gen-shim after every module landing, before
+  building).
+- **Post-round fix (same day, found by the final full-suite run):
+  the password e2e passed alone but failed with EMPTY output in
+  the full suite.** Root cause: the harness rebuilds the constants
+  table on every request (`zend_startup_constants` per request),
+  but `zm_startup_password` is Once-guarded, so the PASSWORD_*
+  constants it registered vanished after the first request and
+  `PASSWORD_BCRYPT` was undefined from the second request on.
+  Fix (same pattern as the date/basic symbols): the fixup removes
+  the `register_password_symbols(module_number);` call from
+  `zm_startup_password` (documented divergence — in C the constants
+  table is persistent across requests, so the MINIT's registration
+  is correct there; the split is harness-caused), makes
+  `register_password_symbols` pub, and the harness calls
+  `pw::register_password_symbols(0)` on every request_startup.
+  After the fix the full suite is 162/162 with 0 "already
+  defined" warnings. Lesson: **any Once-guarded MINIT that
+  registers constants is broken by the per-request constants
+  table — constants must be registered per request** (the
+  date/basic symbols already were; password was the last one).
+
+### Step 3 — big ext/standard modules: DONE (exec, proc_open, dns, info, html, scanf)
+- **exec.c** (560 C → 3,495 Rust lines; fixup-ext_standard_exec.py;
+  5 extern types; `_php_stream` BitfieldStruct step, no accessors
+  called). Harness: `exc::zm_startup_exec(0, 0)` Once-guarded
+  (sets cmd_max_len via sysconf(_SC_ARG_MAX)). New e2e test
+  `end_to_end_exec_system_shell`. Oracle values (verified
+  2026-12-02): exec("echo hello") → `hello 0`; shell_exec("echo
+  hi") → `hi\n`; system("echo sys") → `sys\n`; passthru("echo pt")
+  → `pt\n`; escapeshellarg("a'b") → `'a'\''b'`;
+  escapeshellcmd("a;b|c") → `a\;b\|c`.
+  - Blocker: the test aborted on **`sapi_flush`** (gen-shim abort
+    stub, main/SAPI.c:1024, called from exec.c's handle_line when
+    output is unbuffered). Resolved by hand-writing a FAITHFUL
+    `sapi_flush` in src/zend_alloc_shim.rs (8 lines, mirrors the C
+    exactly: if `sapi_module.flush` is set, call it with
+    SG(server_context) and return SUCCESS (0), else FAILURE (-1 —
+    ZEND_RESULT_CODE, not 1); reads the real zeroed
+    `sapi_module`/`sapi_globals` statics from the generated shim,
+    so for the harness state (flush unset) it returns FAILURE,
+    which the exec.c caller ignores). The whole SAPI.c TU (1,182
+    lines) was NOT translated for one 8-line function; gen-shim.py
+    removes the hand-written version automatically if SAPI.c is
+    ever translated (it deletes hand-written items whose symbol
+    becomes really defined). gen-shim stubs 207 fn + 16 statics
+    after this.
+- **proc_open.c** (1,606 C → 4,595 Rust lines;
+  fixup-ext_standard_proc_open.py; 6 extern types incl.
+  `__spawn_action` — the first build failed on it: `extern types
+  are experimental`; `_php_stream` BitfieldStruct step +
+  hand-written `set___exposed` accessor, 1 site). Harness:
+  `po::zm_startup_proc_open(0, 0)` PER REQUEST (not Once): it
+  registers the "process" resource destructor, and the harness
+  re-inits the destructors table per request via
+  `zend_init_rsrc_list_dtors()` — same pattern as
+  `php_init_stream_wrappers` re-registering the stream types with
+  stable ids. New e2e test `end_to_end_proc_open_cat_terminate`:
+  `cat` round-trip (`hello-proc`, stopped, close → 0); `sleep 30`
+  running with a live pid, SIGTERM via proc_terminate (signaled=1,
+  termsig=15), proc_close → -1. Oracle-verified.
+  - LIBC landmines (all verified in libc.so.6 with `nm -D` before
+    adding; the audit caught them): `pipe` (every proc_open call
+    aborted on the stub first), then the audit found 10 more:
+    `posix_spawn`, `posix_spawnp`,
+    `posix_spawn_file_actions_init/destroy/addclose/adddup2/
+    addchdir_np`, `waitpid`, `nice` (exec.c), `openpty`
+    (proc_open.c's pty branch; in glibc 2.34+ it lives in libc,
+    not libutil). gen-shim stubs 201 fn + 16 statics after this.
+- **dns.c** (1,152 C → 7,011 Rust lines; fixup-ext_standard_dns.py;
+  2 extern types). Two bitfield structs: `HEADER` (DNS header,
+  12 bytes) — drop derive + 15 attributes, hand-write all 15
+  setters + the 4 getters this TU reads (qdcount/ancount/nscount/
+  arcount; storage as little-endian u128); `__res_state` — drop
+  derive + 4 attributes, no accessor called. The TU calls the
+  glibc resolver directly (`__res_ninit` / `res_nsearch` /
+  `__res_nclose`, dn_skipname/dn_expand/inet_ntop). No MINIT.
+  New e2e test `end_to_end_dns_localhost`: gethostname non-empty,
+  gethostbyname("localhost") → 127.0.0.1,
+  gethostbyaddr("127.0.0.1") → localhost,
+  gethostbynamel("localhost") → 2 × 127.0.0.1,
+  dns_check_record("localhost", "A") → true, dns_get_record
+  ("localhost", DNS_A) → 1 record (host localhost, type A, class
+  IN, ip valid IPv4), dns_get_mx("localhost") → false, $mx empty.
+  The resolver's ip/ttl for localhost are sandbox-dependent, so
+  the test asserts stable projections, not the literal ip/ttl.
+  - Two harness gaps found by this module: (1) **DNS_* constants
+    were never registered** — `register_basic_functions_symbols`
+    (basic_functions.rs:16599, the standard extension's generated
+    constants registration, 269 constants incl. DNS_* and CRYPT_*)
+    was never called; `DNS_A` threw an undefined-constant Error
+    and the request bailed out with EMPTY output (diagnosed via a
+    debug test: `var_dump(dns_get_record(...))` printed nothing).
+    Fix: make it pub (fixup-ext_standard_basic_functions.py step
+    5) and call `bf::register_basic_functions_symbols(0)` on every
+    request_startup (same pattern as the date symbols; the
+    constants table is rebuilt per request). This also closes the
+    round-11 CRYPT_* MINIT gap. (2) The harness's hand-registered
+    19 math constants (M_E/M_PI/.../INF/NAN) duplicated exactly
+    the 19 names the full registration now covers — 19 "Constant
+    already defined" warnings per request; the hand-registered loop
+    was removed. Also: the e2e's `filter_var` check had to go —
+    ext/filter is untranslated; replaced with explode/is_numeric
+    IPv4 validation.
+  - LIBC landmines (audit, all verified in libc.so.6 with `nm -D`):
+    `__res_ninit`, `res_nsearch`, `__res_nclose`, `dn_expand`,
+    `dn_skipname`, `gethostname`, `getnameinfo`. gen-shim stubs
+    194 fn + 16 statics after this.
+- **info.c** (1,359 C → 3,934 Rust lines; fixup-ext_standard_info.py;
+  6 extern types). VaList: 4 `VaListImpl` locals (php_info_printf's
+  `argv`, three table-row helpers' `row_elements`) + the
+  `php_info_print_table_row_internal` RECEIVED-VaList parameter
+  (convert at function entry — the first build failed on it:
+  E0599 `arg` not found for `VaList`). Same fix as round 8's
+  fixup-main_snprintf.py: import round 4's hand-written SysV
+  `VaListImpl`, rename the type, `from_va_list(args.clone())`.
+  Harness: `shim::sapi_module.name = "cli"` in OUTPUT_INIT
+  (php_sapi_name() reads it; the zeroed static gave null). No
+  MINIT. New e2e test `end_to_end_info_version_uname_sapi`:
+  phpversion() → "8.5.14-dev", php_uname("s")/"m" →
+  "Linux"/"x86_64", php_sapi_name() → "cli", phpinfo() contains
+  "PHP Version" and "8.5.14-dev" (full HTML not asserted).
+  - Dependencies landed for phpinfo(): **ext/standard/css.c**
+    (56 C → 85 Rust lines; php_info_print_css), **ext/standard/
+    html.c** (see below), **ext/standard/credits.c** (128 C → 1,666
+    Rust lines; php_print_credits). Each found as a gen-shim abort
+    stub by the info e2e, in that order.
+  - Segfault hunt (INFO_GENERAL): bisected phpinfo() by section
+    (GENERAL segfaulted, CREDITS aborted on the credits stub,
+    MODULES/CONFIGURATION/ENVIRONMENT/VARIABLES/LICENSE all ok),
+    then with temporary `eprintln!("INFODBG...")` markers in
+    `php_print_info` / `php_info_print_table_row_internal` (27
+    lines, all removed afterwards, verified 0 remaining; 9 debug_*
+    tests added during the hunt, all removed). The table-row
+    VaList path was exonerated (24 GENERAL rows + the whole
+    ENVIRONMENT section + the CREDITS module lists all print
+    correctly; a direct 4× `php_info_print_table_row` repro also
+    passes). Root cause: **`get_zend_version()` returns NULL** —
+    `zend_version_info` is only set inside `zend_startup()`
+    (zend.rs:3651, `strdup(ZEND_CORE_VERSION_INFO)`), which the
+    harness never calls — so phpinfo()'s Zend Engine section
+    segfaulted on `strlen(zend_version)` inside
+    `zend_html_puts`. Fix: make `zend_version_info` +
+    `zend_version_info_length` pub (direct edit to src/zend.rs;
+    recorded as fixup-zend.py step 9 — the fixup itself no longer
+    re-runs cleanly, its step-7 VaList assert fails on the current
+    transpile source, a pre-existing drift, so the two lines are
+    kept in sync by hand) and set them Once-guarded in
+    request_startup (`ZEND_CORE_VERSION_INFO.as_ptr()`, length 57;
+    nothing frees it in tests).
+- **html.c** (1,594 C → 90,644 Rust lines, 3.4 MB — the HTML4
+  entity tables are giant static arrays;
+  fixup-ext_standard_html.py; 5 extern types). `zend_safe_address`
+  (3 inline-asm blocks, x86-64 mul/adc) → checked arithmetic
+  (same replacement as round 3's fixup-zend_API.py, copied from
+  fixup-ext_standard_math.py); `_php_stream` BitfieldStruct step,
+  no accessors called. New e2e test `end_to_end_html_entities`:
+  htmlspecialchars(`<a href="x">&"y"</a>`) →
+  `&lt;a href=&quot;x&quot;&gt;&amp;&quot;y&quot;&lt;/a&gt;`;
+  htmlentities(`<p>café & "quoted"</p>`) →
+  `&lt;p&gt;caf&eacute; &amp; &quot;quoted&quot;&lt;/p&gt;`;
+  htmlspecialchars_decode(`&lt;b&gt; &amp; &quot;q&quot;`) →
+  `<b> & "q"`; html_entity_decode(`&eacute;&copy;`) → `é©`;
+  get_html_translation_table gives `<`→`&lt;` etc.;
+  htmlspecialchars("café", ENT_QUOTES, "UTF-8") → `café`
+  (valid UTF-8 é is NOT escaped by htmlspecialchars — the
+  htmlspecialchars/htmlentities split). Oracle-verified.
+  gen-shim stubs 177 fn + 16 statics after this.
+- **scanf.c** (1,193 C → 2,982 Rust lines;
+  fixup-ext_standard_scanf.py; 2 extern types; 0 hazards). Only
+  defines `ValidateFormat` + `php_sscanf_internal` — `zif_sscanf`
+  lives in string.c and `zif_fscanf` in file.c (both round 7);
+  they call `php_sscanf_internal`, which was a gen-shim abort stub
+  until now. New e2e test `end_to_end_sscanf_fscanf`:
+  sscanf("42 hello 3.14", "%d %s %f") → [42, "hello", 3.14];
+  sscanf("2026-12-02", "%d-%d-%d") → [2026, 12, 2];
+  sscanf("hello", "%d") → [NULL]; sscanf("", "%d") → NULL;
+  fscanf(php://memory "10 twenty 2.5") → [10, "twenty", 2.5].
+  Oracle-verified. Final gen-shim stubs **175 fn + 16 statics**.
+
+### LIBC audit (full paths, exit code checked)
+- New landmines caught this round (all verified in libc.so.6 with
+  `nm -D` before adding): `pipe`, `posix_spawn`, `posix_spawnp`,
+  `posix_spawn_file_actions_init/destroy/addclose/adddup2/
+  addchdir_np`, `waitpid`, `nice`, `openpty` (proc_open/exec);
+  `__res_ninit`, `res_nsearch`, `__res_nclose`, `dn_expand`,
+  `dn_skipname`, `gethostname`, `getnameinfo` (dns); `uname`
+  (info). Final audit: 0 stubbed system symbols (175 fn + 16
+  statics).
+- Audit lesson re-learned: a test that passes alone can fail in
+  the full suite (the password constants bug above) — always run
+  the FULL suite before reporting a round done, and never trust a
+  single-test run for modules whose wiring is Once-guarded.
+
+### Harness changes this round (tests/test_zend_language_scanner.rs)
+- Once-guarded `zend_ini_startup()` + core/Zend/file ini tables
+  (INI_INIT); `sapi_module.name = "cli"` (OUTPUT_INIT);
+  `zend_version_info` + length set (ZEND_VERSION_INIT);
+  `register_basic_functions_symbols(0)` per request (DNS_*/CRYPT_*
+  constants); `register_password_symbols(0)` per request
+  (PASSWORD_* constants); per-request `zm_startup_proc_open(0, 0)`
+  (process resource dtor); Once-guarded `zm_startup_exec(0, 0)` and
+  `zm_startup_password(0, 0)` (algo table only now).
+- Removed the hand-registered 19 math constants loop (duplicated
+  by register_basic_functions_symbols) and the four hand-set ini
+  mirrors (precision, serialize_precision, allow_url_fopen/include,
+  default_socket_timeout).
+- Hand-written `sapi_flush` in src/zend_alloc_shim.rs (faithful,
+  harness-scoped; auto-removed if SAPI.c is ever translated).
+
+### Still blocked / not chased
+- ext/uri lexbor + uriparser (Uri\Rfc3986 / Uri\WhatWg classes
+  abort — do NOT chase), fibers (jump_fcontext/make_fcontext),
+  lazy objects, date_create_from_format / date_sunrise /
+  date_sunset e2e.
+- `zend_ini_parser.c` / `zend_ini_scanner.c` (bison/re2c) NOT
+  translated and NOT needed (no php.ini in the harness).
+- `fixup-zend.py` no longer re-runs cleanly (step-7 VaList assert
+  fails on the current transpile source — pre-existing drift, not
+  caused this round); the zend_version_info `pub` change is kept
+  in sync by hand (fixup-zend.py step 9 note).
+- The 4 stale test binaries (test_bisect/probe/probe2/scratch_ce,
+  built 2026-12-01) still in target/release/deps; not run by
+  cargo test.
+
+- A runtime restart interrupted one background build+test run
+  mid-build (no BUILD_EXIT recorded); the run was re-executed
+  from scratch and completed (BUILD_EXIT=0, info test ok).
+
+## Round 13 notes (2026-12-02)
+
+Verified `cargo test --release --workspace -j1`: **181/181, 0 failures**
+(per-binary sum: 0+7+14+8+5+2+3+1+1+4+92+1+2+17+6+7+5+6+0;
+scanner e2e 73 → 92). Log: `tmp/round13-final-full7.log`.
+gen-shim stubs 175 fn + 16 statics (end of round 12) → **91 fn +
+14 statics**; stub-vs-`nm -D` audit (libc/libm/libdl/libpthread/
+librt/libutil/libgcc_s, full paths, exit code checked): **0 stubbed
+system symbols** (audit caught 13 new LIBC names this round — see
+below — before any test ran).
+
+### Step 1 — formatted_print.c: DONE
+- ext/standard/formatted_print.c (920 C lines → 4,285 Rust lines):
+  printf/sprintf/vprintf family. Fixup drops the preamble, 8 extern
+  types opaque, `_php_stream` bitfield derive + attrs dropped (no
+  accessors called in this TU).
+- e2e `end_to_end_formatted_print` (sprintf/printf/vsprintf/vprintf/
+  fprintf/vfprintf, oracle-verified).
+
+### Step 2 — fsock.c + net.c: DONE
+- fsock.c (180 → 2,232 Rust lines; `set___exposed` hand-written, 1
+  call site), net.c (310 → 1,776 Rust lines).
+- e2e `end_to_end_fsockopen` (fake TcpListener greeting server;
+  fsockopen + pfsockopen), `end_to_end_net_get_interfaces` (lo up,
+  IPv4 127.0.0.1 found among unicast entries — entry [0] is the
+  AF_PACKET entry with no address).
+- **Real bug found: pfsockopen segfault.** `php_stream_xport_create`
+  with a non-NULL hashkey does `zend_hash_str_find_ptr` on
+  `EG(persistent_list)`, which the harness never initialized
+  (`zend_init_rsrc_plist()` runs once in C `zend_startup`;
+  `init_compiler` only calls `zend_init_rsrc_list()` for
+  regular_list). Bisected: connect alone ok, +fgets+fclose ok,
+  +pfsockopen segfaults. Fixed with Once-guarded
+  `zl::zend_init_rsrc_plist()` in request_startup (process-lifetime
+  by design, unlike the per-request dtors table).
+
+### Step 3 — small batch (10 modules): DONE
+- assert (364 C lines; MINIT registers 5 ini entries), datetime (67;
+  zif_strptime), ftok (64), link (218; bitfield dropped, no
+  accessors), quot_print (272), uuencode (233), soundex (97),
+  metaphone (482), levenshtein (107), strnatcmp (172; only
+  `strnatcmp_ex` — zif_strnatcmp/zif_strnatcasecmp live in string.c
+  round 7 and called the stub until now).
+- Harness: Once-guarded `ASSERT_INIT` calling
+  `ast::zm_startup_assert(0, 0)` (inits globals + 5 ini entries;
+  ASSERT_* constants already come from
+  `register_basic_functions_symbols` per request; `EG(assertions)`
+  from the Zend ini table `zend.assertions`, zend.c:264).
+  AssertionError class: `register_class_AssertionError` made pub
+  via fixup-ext_standard_basic_functions.py step 6 (hand edit);
+  harness calls it in request_startup after the default-classes
+  sequence and stores the result in `ast::assertion_error_ce` (the
+  definition lives in the assert module, already pub; the
+  basic_functions.rs copy is only an extern decl) with transmuted
+  parent `ex::zend_ce_error` — **the assignment is load-bearing**:
+  the first attempt without it printed nothing after `bool(true)`
+  because zif_assert throws with a NULL ce.
+- **Real bug found: AssertionError class never registered.**
+  The harness never runs full `zm_startup_basic` (it would also
+  re-register the basic constants — the harness already calls
+  `register_basic_functions_symbols` per request, so a second call
+  would duplicate every constant), so `catch (AssertionError $e)`
+  never matched and assert(false) was an uncaught fatal; fixed as
+  above.
+- e2e (10 new): `end_to_end_assert_options` (ini defaults 1|1|0|1,
+  assert(true), try/catch AssertionError message "assert(false)",
+  assert_options returns old value, toggle off/on;
+  `error_reporting(E_ALL & ~E_DEPRECATED)` because assert_options
+  and its constants are deprecated since 8.3),
+  `end_to_end_strptime` (tm fields for 2026-12-02 15:30:45, unparsed
+  " trailing"; strptime deprecated since 8.2, same suppression),
+  `end_to_end_ftok` (temp file; positive int, different proj ids
+  differ, missing file -1 via `@ftok`), `end_to_end_link_functions`
+  (symlink/readlink/linkinfo/link in a temp dir; `@readlink` on
+  non-link/missing is false), `end_to_end_quoted_printable_uuencode`
+  (uuencode oracle output is `%:&5L;&\`` + `\n` + `` ` `` + `\n` —
+  the `\` before the first backtick is a literal uuencode output
+  byte; the first expectation transcription missed it, test-side
+  error, not code), `end_to_end_soundex_metaphone_levenshtein`
+  (E460/E460, metaphone N/PRKRMNK, levenshtein 3/5/0),
+  `end_to_end_strnatcmp` (1/-1/1/0).
+- **Double-escaping lesson:** a big test-append edit doubled
+  backslash escapes in 6 test functions' PHP code literals (`\\\"`
+  and `\\\\n` in the file instead of `\"` and `\\n`), making
+  `compile_string` return NULL. Fixed with a Python replace over
+  the affected functions only; verify new test code with `php -l`
+  on extracted PHP before running. Unaffected: fsockopen,
+  assert_options (fixed via bisect edits), ftok, link_functions.
+- LIBC landmines caught by the audit this step: ftok, strptime,
+  link, symlink, getifaddrs, freeifaddrs (all `@@GLIBC_2.2.5`
+  except get/freeifaddrs `@@GLIBC_2.3`, verified in libc.so.6).
+
+### Step 4 — big batch (13 modules): DONE
+- syslog (115 C lines), dl (300), head (427), pageinfo (167),
+  flock_compat (150), hrtime (70), incomplete_class (148), iptc
+  (398), filters (1,938), user_filters (606), mail (723), image
+  (1,713), url_scanner_ex (1,443). All transpiled clean (only
+  `_php_stream` BitfieldStruct hazards): filters
+  `is_persistent()` ×2; user_filters `set___exposed` ×1 +
+  `is_persistent()` ×2; head/mail/image/url_scanner_ex none.
+- Fixup-generator bugs found and fixed in the round (both in the
+  generator, not the transpiles): (1) double commas in EXTERN_TYPES
+  (`"_zend_serialize_data",,`) — fixed by sed in 8 files (syslog,
+  dl, pageinfo, incomplete_class, user_filters, mail, image,
+  url_scanner_ex); (2) filters/user_filters accessor-count asserts
+  ran BEFORE the impl-insert step, so they failed — fix: move the
+  asserts after the impl insert (counts then 3 and 2), and count
+  `is_persistent(` (no leading dot) since the def is
+  `fn is_persistent(` (the `.is_persistent(` count stays 2).
+- Harness wiring (request_startup): per-request
+  `zm_startup_standard_filters(0, 0)` and
+  `zm_startup_user_filters(0, 0)` AFTER the `current_module`
+  assignment (see the uf segfault below); incomplete_class:
+  `register_class___PHP_Incomplete_Class` made pub via
+  fixup-ext_standard_basic_functions.py step 7 (hand edit),
+  result stored in the module's own `php_ce_incomplete_class`
+  static (incomplete_class.c defines it for real; var.c and
+  basic_functions.c only declare it extern — the first attempt
+  wrote to the gen-shim static, which gen-shim had already
+  removed once the module defined it, so the build failed with
+  E0425), plus `php_register_incomplete_class_handlers()` per
+  request (idempotent handlers fill).
+- **Real bug found: `zm_startup_user_filters` segfault — harness
+  ordering, not the translation.** Bisected with eprintln markers
+  (UF-MARK → UF2 → DOREG → REGFN, all removed afterwards):
+  crash inside `register_class_php_user_filter` →
+  `do_register_internal_class` → `zend_register_functions` →
+  before the first method entry. Root cause: the two MINIT calls
+  were placed BEFORE the `EG(current_module)` assignment in
+  request_startup, and `do_register_internal_class` derefs
+  `EG(current_module)->type` (to decide whether the lowercase
+  name is persistent) — NULL+0x8c segfault. `zm_startup_standard_filters`
+  did not crash because it registers no classes. Fixed by moving
+  both MINIT calls to after the current_module assignment. The
+  same comment in request_startup already warned about this
+  failure mode for the class registrars; the MINITs just predated
+  it. **Rule: any harness wiring that registers a class must run
+  after EG(current_module) is set.**
+- Dead end recorded (do NOT retry): the first hypothesis was a
+  NULL `zend_empty_string` (the harness only calls
+  `zend_interned_strings_activate`, not `..._init`) — wrong:
+  `init_mm_for_tests()` in lib.rs already calls
+  `zend_interned_strings_init()` Once, so the empty string and
+  the interning handlers were fine all along. A redundant
+  INIT_INTERNED call was added and then removed (it would have
+  run the init a SECOND time).
+- LIBC landmines caught by the audit this step: difftime (head.c:
+  php_setcookie expiry diff), fgetc/getc (iptc.c: JPEG marker
+  scanning), strsignal (mail.c: sendmail exit-status reporting),
+  openlog/closelog/syslog (main/php_syslog.c, see below) — all
+  `@@GLIBC_2.2.5`, verified in libc.so.6. (Attribution check:
+  the first draft blamed difftime on datetime.c and fgetc/getc
+  on head.c — wrong; verified against the call sites before
+  writing the gen-shim.py comment.)
+
+### Step 4b — three abort-stubs the big batch exposed (all fixed)
+- **`sapi_header_op` (SAPI.c, untranslated): hand-written
+  faithful version in src/zend_alloc_shim.rs** (same pattern as
+  round-12 `sapi_flush`; gen-shim auto-removes it if SAPI.c is
+  ever translated). The C (SAPI.c:682) checks headers_sent first:
+  warn "Cannot modify header information - headers already sent
+  by (output started at %s:%d)" (or the short form) + FAILURE.
+  The harness hardwires headers_sent=1, so EVERY header call
+  takes that branch. SAPI_HEADER_SET_STATUS is also implemented
+  (inlined `sapi_update_response_code`); the ADD/REPLACE/DELETE
+  branches keep the abort-stub (they need the SAPI.c header-list
+  machinery, still untranslated). Warning delivery: the C calls
+  `sapi_module.sapi_error`, which the harness never sets — the
+  CLI handler ultimately calls zend_error, so this calls the
+  translated `zend_error` directly (same visible Warning, same
+  @ suppression). NOTE: the translated zend_error is the round-3
+  lossy one (raw format string used as the message), so the
+  message is fully formatted in Rust first (no % directives).
+  The filename/lineno come from the real translated
+  `php_output_get_start_filename/lineno` (main/output.c).
+- **`php_openlog`/`php_closelog`/`php_syslog_str` (main/php_syslog.c,
+  129 lines, in the DB): transpiled for real** as
+  `main_php_syslog` (fixup-main_php_syslog.py; VaList handled via
+  the hand-written VaListImpl, same as main_main.rs:
+  `args_0 = VaListImpl::from_va_list(args.clone())`).
+- **`sapi_get_stat` (SAPI.c:1034): hand-written faithful version
+  in the shim** (10 C lines: get_stat hook if set, else stat
+  path_translated into SG(global_stat), NULL if no path or stat
+  fails). The harness never sets either, so it always returns
+  NULL — which is why getlastmod() is false (same as the oracle
+  run with `-r`). Return type is the shim's own
+  `ext_standard_basic_functions::stat` (per-TU duplicate-type
+  situation; main_main.rs has its own layout-identical `stat`).
+- **libavifinfo (ext/standard/libavifinfo/avifinfo.c, 928 lines):
+  transpiled for real** as `ext_standard_libavifinfo_avifinfo`.
+  It is NOT in php-src's 327-entry compile_commands.json (bear
+  missed it), so an entry was added to the augmented DB at
+  ~/workspace/php-c2rust/compile_commands.json (330 entries now;
+  cloned from image.c's flags), and c2rust was invoked directly
+  with that DB (transpile-one.sh passes php-src's DB — same
+  caveat as the round-11 blowfish/freesec entries: re-add if the
+  DB is ever regenerated). Defines AvifInfoIdentify,
+  AvifInfoIdentifyStream, AvifInfoGetFeaturesStream.
+- **Harness gap found: `dl()` is not in the standard
+  `ext_functions` table — it is registered by the CLI SAPI**
+  (sapi/cli/php_cli.c `additional_functions[]`, alongside
+  cli_set_process_title/cli_get_process_title, which live in the
+  untranslated CLI SAPI TU and stay unregistered). The script
+  bailed out with no output and no marker at all (zif_dl never
+  entered) because the call threw "Call to undefined function
+  dl()". Fixed by registering a one-entry table in request_startup
+  (hand-built arginfo_dl — c2rust dropped it from the dl.c
+  transpile since nothing in that TU references it: return bool
+  mask (1<<2)|(1<<3), required 1, one string param
+  `extension_filename` mask (1<<6)); Box::leak'd like the core
+  module entry.
+- **Harness gap found: LOCK_* constants missing.** `flock($f,
+  LOCK_EX)` threw an undefined-constant Error and bailed out
+  (the flock code itself was fine — bisected with probe tests,
+  removed afterwards). `register_file_symbols` (file.c) registers
+  SEEK_*/LOCK_*/STREAM_NOTIFY_* (19 constants, zero overlap with
+  the 269 from register_basic_functions_symbols); made pub via
+  fixup-ext_standard_file.py step 5 (hand edit) and called per
+  request. The full zm_startup_file cannot run (it would
+  re-register the file ini entries, already wired via
+  zend_ini_startup in round 12, and file_globals_ctor would reset
+  def_chunk_size, which the harness sets to 8192).
+- **Harness gap found: RINIT basic page_* reset missing.**
+  getmyinode()/getlastmod() returned 0 instead of false: the
+  harness never runs RINIT basic (basic_functions.c:404-407),
+  which resets page_uid/page_gid/page_inode/page_mtime to -1 per
+  request, so the zero-initialized statics made php_statpage()
+  a no-op. Fixed by setting all four to -1 in request_startup
+  (mirrors RINIT basic). With sapi_get_stat() returning NULL,
+  statpage fills only uid/gid from getuid()/getgid(), and
+  inode/mtime stay -1 → both functions return false.
+- **Test-side fixes (not code):** `getmyinode()` takes NO
+  arguments (returns the current script's inode; oracle with a
+  real file: getmyinode() === fileinode(__FILE__), getlastmod()
+  === filemtime(__FILE__)) — the first test passed a path and
+  died on the arg-count error. `end_to_end_proc_open_cat_terminate`
+  (round 12) flaked once in the full run (first status read
+  "running" under parallel load — cat had not exited yet);
+  changed to poll proc_get_status up to 200ms for the exit.
+  Passed 5/5 alone before the change.
+- e2e (9 new): `end_to_end_syslog_dl` (openlog/syslog/closelog
+  true; @dl("nonexistent-xyz.so") false),
+  `end_to_end_headers_sent_harness` (**harness divergence,
+  documented in the test**: headers_sent() is true and every
+  header-setting call warns + fails, headers_list() stays empty;
+  in real CLI with no prior output setcookie() is true,
+  http_response_code(404) is true, headers_sent() is false —
+  that is the SAPI difference, not a translation gap),
+  `end_to_end_pageinfo_flock_hrtime` (uid/gid >= 0, pid > 0,
+  getmyinode()/getlastmod() false, flock LOCK_EX/LOCK_UN true,
+  hrtime(true) > 0, hrtime()[1] < 1e9),
+  `end_to_end_incomplete_class` (unserialize unknown class →
+  __PHP_Incomplete_Class, get_object_vars shows
+  __PHP_Incomplete_Class_Name "Foo"; direct property access
+  warns instead — the oracle shows the same warning),
+  `end_to_end_iptcparse` (2#005 → "test"; iptcembed NOT covered
+  — needs a real JPEG file), `end_to_end_stream_filters`
+  (string.rot13 hello → uryyb, string.toupper, stream_get_filters
+  lists string.rot13), `end_to_end_user_filter` (php_user_filter
+  subclass uppercasing buckets → HELLO, test.upper listed),
+  `end_to_end_mail_no_sendmail` (@mail false — no sendmail on
+  this VM; the shell "not found" goes to stderr, not OUTPUT),
+  `end_to_end_image_info` (1x1 PNG → [1,1,3], mime image/png;
+  image_type_to_extension(IMAGETYPE_JPEG) is ".jpeg", not ".jpg").
+- url_scanner_ex: module links; its MINIT only registers ini
+  entries (not wired); no e2e beyond the link (smoke only).
+
+### Harness state after round 13
+- request_startup now also runs, per request: `sf::zm_startup_standard_filters`
+  + `uf::zm_startup_user_filters` (after EG(current_module) is set),
+  `ef::register_file_symbols(0)`, `bf::basic_globals.page_* = -1`
+  (×4), the dl one-entry table, `ic::php_ce_incomplete_class` +
+  `ic::php_register_incomplete_class_handlers()`.
+- Hand-written shim now defines 3 symbols: `sapi_flush`,
+  `sapi_header_op`, `sapi_get_stat` (gen-shim auto-removes each if
+  its TU is ever translated).
+- compile_commands.json: 330 entries (329 + libavifinfo/avifinfo.c).
+  If the DB is ever regenerated, re-add the blowfish/freesec
+  entries (round 11) AND the avifinfo entry.
+
+### Still blocked / not chased
+- ext/uri lexbor + uriparser (Uri\Rfc3986 / Uri\WhatWg classes
+  abort — do NOT chase), fibers (jump_fcontext/make_fcontext),
+  lazy objects, date_create_from_format / date_sunrise /
+  date_sunset e2e.
+- iptcembed e2e (needs a real JPEG), cli_set_process_title /
+  cli_get_process_title (CLI SAPI TU untranslated), `dl()` of a
+  REAL extension (would load arbitrary .so code — not attempted).
+- `zend_ini_parser.c` / `zend_ini_scanner.c` (bison/re2c) NOT
+  translated and NOT needed (no php.ini in the harness).
+- `fixup-zend.py` no longer re-runs cleanly (step-7 VaList assert
+  fails on the current transpile source — pre-existing drift, not
+  caused this round); the zend_version_info `pub` change is kept
+  in sync by hand (fixup-zend.py step 9 note).
+- The 4 stale test binaries (test_bisect/probe/probe2/scratch_ce,
+  built 2026-12-01) still in target/release/deps; not run by
+  cargo test.
+
+## Round 14 notes (2026-12-02)
+
+Verified: **189/189, 0 failed** (`cargo test --release --workspace -j1`,
+log `tmp/round14-verify7-full.log`, 19 "test result: ok" lines,
+personally summed per-binary: 0+7+14+8+5+2+3+1+1+4+100+1+2+17+6+7+5+6+0).
+Scanner e2e 92 → 100. Baseline 181/181.
+
+### Step 1 — ext/hash: DONE (18 TUs + 5 bundled TUs)
+- All 18 TUs: hash.c (1,733 C → 10,117 Rust lines), adler32, crc32,
+  fnv, gost, haval, joaat, md, murmur, ripemd, sha, sha3, sha_ni,
+  sha_sse2, snefru, tiger, whirlpool, xxhash. Fixups:
+  `fixup-ext_hash_hash.py`, generic `fixup-ext_hash_algo.py <suffix>`,
+  `fixup-ext_hash_sha_ni.py`, `fixup-ext_hash_sha_sse2.py`.
+- Bundled TUs NOT in php-src's 327-entry DB (same swap procedure as
+  rounds 7/11/13 — backup php-src DB to /tmp/php-src-ccdb.orig.json,
+  swap in the augmented DB, transpile, restore, verify md5
+  `bf30d1ed2d8a2c8a56ed91550246bc15` + 327 entries):
+  Keccak sponge (sha3/generic64lc/KeccakHash.c, KeccakSponge.c,
+  KeccakP-1600-opt64.c) and PMurHash (murmur/PMurHash.c,
+  PMurHash128.c). xxhash needs no TU (header-only, XXH_INLINE_ALL).
+  DB 330 → 335 entries in `~/workspace/php-c2rust/compile_commands.json`.
+- SIMD findings: Rust 1.99 SHA intrinsics are stable; `__m128i_u` is
+  NOT exported → `pub type __m128i_u = __m128i;`. Directly calling a
+  `#[target_feature]` fn from a plain fn compiles; `#[inline(always)]`
+  + `#[target_feature]` is a hard error. c2rust drops
+  `SHA256_Transform_shani` / `s1_128_low` (`__builtin_ia32_psrldqi128_byteshift`)
+  — both hand-written faithfully (+ `#[no_mangle]`, else gen-shim
+  keeps stubbing them — gen-shim only counts `#[no_mangle]` fns as defined).
+- Ops-table bitfield: `_php_hash_ops.is_crypto` is set in
+  `run_static_initializers`, so every algo TU's fixup hand-writes
+  `is_crypto()`/`set_is_crypto()`; Tiger also needs `passes()`/
+  `set_passes()`. xxhash's one asm! site (empty compiler barrier)
+  → `core::hint::black_box`.
+- Hash MINIT split (round-12 password pattern): `register_hash_symbols`
+  is pub and called per request (HASH_HMAC constant +
+  SensitiveParameter attributes); `zm_startup_hash` (Once) keeps the
+  hashtable init + algo registration; `hash_register_classes()` is
+  per-request (HashContext class).
+- e2e `end_to_end_hash`: 60 algos + HMAC/PBKDF2/HKDF/equals/context/
+  file/stream, all vs the C oracle.
+
+### Step 2 — ext/pcre: DONE (php_pcre.c, 3,215 lines)
+- The bundled pcre2lib (~29 files) is NOT translated — system
+  **libpcre2-8 10.42 + libpcre2-dev** is used instead (PHP's own
+  configure supports `--with-pcre-regex` system PCRE2). Fixup
+  `fixup-ext_pcre.py` puts `#[link_name = "pcre2_*_8"]` on all 27
+  `php_pcre2_*` extern decls; `build.rs` links `pcre2-8`; gen-shim
+  has a PCRE2 exclusion set (27 names) alongside LIBC.
+  Caveat: libpcre2-dev is apt-installed and may vanish on a runtime
+  restart (the runtime libpcre2-8-0 survives, the `.so` symlink does
+  not) — reinstall libpcre2-dev if linking fails after a restart.
+- Fixup also replaces the broken c2rust asm! translation of
+  `zend_safe_address` with checked arithmetic, drops
+  `#![feature(asm, extern_types, raw_ref_op)]` + the
+  `c2rust_asm_casts` import, and replaces 13 extern types with
+  zero-sized structs.
+- Harness: register pcre `ext_functions` (11 preg functions), Once
+  `zm_globals_ctor_pcre` then Once `zm_startup_pcre` (GINIT before
+  MINIT — MINIT reads pcre_globals.jit), per-request
+  `register_php_pcre_symbols`, per-request `zm_activate_pcre`
+  (RINIT creates gctx_zmm), `zm_deactivate_pcre` at end of run_script.
+  e2e `end_to_end_preg` + `end_to_end_preg_errors` (JIT on by default).
+
+### Step 3 — ext/random: DONE (9 TUs, 23,510 Rust lines)
+- engine_mt19937, engine_pcgoneseq128xslrr64, engine_secure,
+  engine_user, engine_xoshiro256starstar, gammasection, random,
+  randomizer, zend_utils (csprng.c was round 11). Fixups:
+  `fixup-ext_random.py` (pub ext_functions + per-request
+  `random_register_classes` split out of zm_startup_random +
+  `register_random_symbols` split),
+  `fixup-ext_random_common.py` (extern types → zero-sized structs;
+  `#[no_mangle] pub` for `php_random_mt19937_seed32` and
+  `php_random_xoshiro256starstar_seed256` — without it gen-shim kept
+  abort-stubs shadowing the real definitions and the first mt_srand()
+  aborted; `max_align_t...f128::f128` → `u128` in zend_utils).
+- New LIBC landmines: `getppid` (random.c seed fallback),
+  `nextafter` (gammasection.c) — both verified with `nm -D`.
+- Harness: register random ext_functions (9), per-request
+  `random_register_classes` + `register_random_symbols` +
+  `zm_activate_random` (RINIT). Full `zm_startup_random` NOT called.
+- e2e `end_to_end_random` (mt19937/pcg/xoshiro/secure engines,
+  Randomizer, serialize/unserialize, ValueError path). MT_RAND_PHP
+  and lcg_value() deliberately not exercised (deprecated 8.3/8.4).
+  Oracle note: `MT_RAND_MAX` does not exist in PHP 8.5.
+
+### Step 4 — ext/spl: DONE (10 TUs, 85,291 Rust lines)
+- php_spl, spl_array, spl_directory, spl_dllist, spl_exceptions,
+  spl_fixedarray, spl_functions, spl_heap, spl_iterators, spl_observer.
+  Fixup `fixup-ext_spl.py`: pub ext_functions (15 functions);
+  extern types → zero-sized structs (58 E0658 errors); `_php_stream`
+  bitfield → hand-written accessors copied from main_streams.rs
+  (c2rust-bitfields derive, crate not a dependency);
+  `zend_atomic_load_acquire_32` nightly intrinsic → stable
+  `AtomicU32::from_ptr(...).load(Acquire)`; `#[link_name =
+  "pcre2_match_8"]` on `php_pcre2_match` in spl_iterators.rs
+  (RegexIterator calls it directly — the link error only showed at
+  link time because gen-shim never stubs PCRE2 names).
+- Harness: register spl ext_functions, call the 8 sub-MINITs per
+  request in C order (exceptions, iterators, array, directory,
+  dllist, heap, fixedarray, observer); top-level zm_startup_spl NOT
+  called; `zend_autoload` = transmuted `spl_perform_autoload`
+  (fn item is zero-sized — coerce to a fn pointer first, then transmute).
+- e2e `end_to_end_spl` (ArrayObject/Iterator, SplFixedArray,
+  DoublyLinkedList/Stack/Queue, Min/MaxHeap + subclass, ObjectStorage
+  via offsetSet/offsetExists/offsetUnset — attach/contains/detach are
+  deprecated in 8.5, SplFileInfo/Object, Directory/FilesystemIterator,
+  FilterIterator, RecursiveIteratorIterator, RegexIterator, SPL
+  exceptions, spl_object_id/hash, class_implements/parents/uses, real
+  autoload dispatch). SplFileObject foreach yields a trailing empty
+  line at EOF.
+
+### Step 5 — ext/reflection: DONE (php_reflection.c, 8,232 lines)
+- Transpiled exit 0 (41,290 lines). Fixup `fixup-ext_reflection.py`
+  (steps 1–4, re-runnable): 5 extern types → module-level
+  zero-sized structs (structs CANNOT live inside an `extern` block —
+  first attempt put them there and the build failed with 5 "struct is
+  not supported in extern blocks" errors); 3 E0308 alloca casts
+  (`as *mut c_void` on the else branches); 6 hand-written functions
+  c2rust dropped with "name not declared: 'zend_ce_closure'" (same
+  importer quirk as the 7 closure functions in zend_closures,
+  rounds 5/6): `is_closure_invoke`, `instantiate_reflection_method`,
+  `zim_ReflectionClass_getMethods`, `zim_ReflectionFunction___construct`,
+  `zim_ReflectionMethod_getClosure`, `zim_ReflectionParameter___construct`
+  (the Method `__construct`/`createFromMethodName` fns DID transpile —
+  they call `instantiate_reflection_method` — do NOT redefine them).
+  Deviations noted in the fixup header: ZPP START macros →
+  format-string `zend_parse_parameters` ("z" + manual dispatch where
+  the macro form has no format-string equivalent); ZSTR_ALLOCA_INIT →
+  heap zend_string; `goto failure` in the Parameter ctor → a `failed`
+  flag; `zend_free_trampoline` inlined from
+  Zend/zend_object_handlers.h:345 (same as zend_builtin_functions.rs:16328
+  — note `executor_globals` is a static struct value, NOT a pointer:
+  `executor_globals.trampoline.common...`, no `*()`); `zend_string_init`
+  takes `persistent: bool` (use `false`, not `0 as c_int`);
+  `zend_throw_exception` code arg is `0 as zend_long`;
+  `_emalloc`/`_efree` (not `emalloc`/`efree`) in this module.
+- Harness: per-request `zm_startup_reflection(0, 0)` (pure class
+  registration + idempotent handler setup; no ext_functions table,
+  no constants). e2e `end_to_end_reflection` (ReflectionClass/
+  Method/Function/Parameter/Property/ClassConstant/Enum/Attribute,
+  union/nullable types, createFromMethodName, getClosure/invoke,
+  ReflectionException error paths). Not exercised: getFileName/
+  getStartLine/getEndLine (harness compiles as test.php, oracle ran a
+  real file), ReflectionProperty::setAccessible (deprecated in 8.5),
+  ReflectionExtension (harness registers no extension modules).
+
+### Step 6–7 — remaining Zend + main/*: DONE (9 TUs)
+- Landed: Zend/zend_default_classes.c (43), zend_gdb.c (158),
+  zend_property_hooks.c (394), zend_vm_opcodes.c (474),
+  main/php_ticks.c (69), main/php_content_types.c (60),
+  main/php_open_temporary_file.c (380), main/php_variables.c (1,008),
+  main/rfc1867.c (1,468). Fixup `fixup-round14-rest.py` (extern types
+  → zero-sized structs with a pointer-only-use assert, incl. the
+  `_IO_*` libc FILE internals; `_php_stream` bitfield → hand-written
+  accessors in content_types/variables/rfc1867, impl text taken
+  verbatim from the already-fixed ext_spl_directory.rs; E0308 alloca
+  cast in main_variables.rs).
+- `zend_max_execution_timer.c` (140, NOT in the DB): DB entry cloned
+  from zend_atomic.c added (php-c2rust DB 335 → 336; php-src DB
+  temporarily swapped and restored, md5 verified) — but the TU is
+  empty in this build (`ZEND_MAX_EXECUTION_TIMERS` is `#undef` in
+  php_config.h), so it was NOT registered as a module.
+- Skipped with reasons (all recorded, none are regressions):
+  zend_ini_parser.c (2,472, bison) + zend_ini_scanner.c (4,264, re2c)
+  — no php.ini in the harness (per the round-14 brief);
+  zend_dtrace.c — entirely `#ifdef HAVE_DTRACE` (not in this build);
+  zend_frameless_function.c — its 4 globals already live in the shim
+  (`zend_flf_count` etc. in zend_alloc_shim_generated.rs);
+  zend_atomic.c — the 10 wrappers are thin FFI conveniences around
+  `_ex` inlines already hand-written across modules (and
+  `zend_atomic_int_exchange` already exists hand-written in
+  ext_random_csprng.rs — transpiling would duplicate it); zero
+  PHP-visible behavior; main/explicit_bzero.c — `#ifndef
+  HAVE_EXPLICIT_BZERO` (glibc has it); main/reentrancy.c — empty
+  (glibc provides the reentrant functions); main/strlcat.c /
+  strlcpy.c — `#ifdef USE_STRLCPY_PHP_IMPL` (glibc 2.39 has them).
+- Harness: the 9 individual default-class registrar calls replaced
+  by the real `dc::zend_register_default_classes()`; ticks wired
+  (`php_startup_ticks` Once + `zend_ticks_function = php_run_ticks` +
+  `php_deactivate_ticks` at end of run_script — without the hook,
+  `declare(ticks=1)` silently never fired, ticks:0 vs oracle 7/8);
+  `zend_get_opcode_name/flags/id`, `zend_gdb_*`,
+  `zend_hooked_object_*`, `php_default_post_reader`,
+  `php_register_variable*`, `rfc1867_post_handler` land with no
+  harness wiring (no PHP-visible path in the harness / SAPI-only).
+- New LIBC landmine: `mkstemp` (main/php_open_temporary_file.c) —
+  caught by the stub-vs-`nm -D` audit, added to the LIBC set.
+  Stubs 89 fn + 14 statics → **80 fn + 12 statics**; audit 0 stubbed
+  system symbols (libc/libm/libdl/libpthread/librt/libutil/libgcc_s
+  + libpcre2-8).
+- e2e `end_to_end_ticks_tmpfile` (declare(ticks=1) +
+  register_tick_function, tmpfile/tempnam — tempnam name is random,
+  only prefix/length asserted) and `end_to_end_property_hooks`
+  (PHP 8.4 get/set hooks + ReflectionProperty hasHooks/getHooks/
+  isVirtual).
+- Runtime restart during this step wiped the apt-installed LLVM 18
+  (libclang-18-dev half-installed, `iHR`/`iU` dpkg states);
+  `sudo ldconfig` restored the loader cache (libLLVM.so.18.1 was
+  present but unregistered) — c2rust works again without reinstall.
+  If c2rust fails with a missing libLLVM after a restart, run
+  `ldconfig` first, reinstall libclang-18-dev only if that fails.
+
+### Real bugs fixed this round (harness / engine, not just new modules)
+1. **`zend_throw_exception_ex` was still the round-3 lossy version**
+   (raw format string as the message): the reflection e2e failed on
+   all three `%S` messages (`Class "%S" does not exist`). Lifted like
+   `zend_throw_error` in round 9 — VaListImpl + `zend_vstrpprintf`
+   (zend_exceptions.rs). Same lift applied to `zend_error_va`.
+2. **`zend_error` / `zend_error_at` / `zend_error_unchecked` /
+   `zend_error_at_noreturn` / `zend_error_noreturn` /
+   `zend_error_noreturn_unchecked` (zend.rs) and `zend_type_error` /
+   `zend_argument_count_error` / `zend_value_error` were ALSO still
+   round-3 lossy** (`zend_raw_format_string` / `_estrndup(format)`):
+   warnings showed literal `%s` (e.g. `Undefined property: %s::$%s`).
+   All 9 lifted the same way; `zend_strerror_noreturn`'s snprintf
+   pre-format (an adaptation to the lossy behavior) reverted to the C
+   form `zend_error_noreturn(type, "%s: %s (%d)", message, buf, errn)`.
+   `zend_vstrpprintf` gained a fallback: if the printf hook was never
+   wired (minimal unit tests that never call request_startup — e.g.
+   test_zend_object_handlers' dynamic-property deprecation), it returns
+   the raw format string instead of panicking on the None expect
+   (the object_handlers test aborted with SIGABRT before this).
+3. **Stale ce-cache across requests (the round's deepest bug)**:
+   `end_to_end_property_hooks` passed alone but failed in the full
+   suite (99/100, then 100/100 after the fix). Bisected with
+   `--skip` (a–f → g–m → #45–55 → #45–50 → #45–47 → json tests):
+   the poison was `end_to_end_json_minit_classes_constants`, which
+   declares `class C` — and the hooks test also declares `class C`.
+   Root cause: the harness never calls `zend_activate`/
+   `zend_deactivate`, so `CG(map_ptr_last)` grew forever and the
+   interned-string ce-cache (`ZSTR_VALID_CE_CACHE` checks the index
+   against map_ptr_last) stayed valid across requests — `new C()` in
+   a later request returned the stale json-test class (no hooks,
+   "Undefined property" + dynamic-property creation). Fix (harness
+   only, mirrors C exactly): `MAP_PTR_LAST_BASE` static in the test
+   file — restore `CG(map_ptr_last)` at the start of request_startup,
+   save it at the end (after the MINITs). The hooks test's class is
+   deliberately still named `C` as the regression test for this.
+   Lesson (extends the round-12 one): test class/function names must
+   be unique across the suite OR the harness must reset all
+   per-request state — the map_ptr_last case is the second instance
+   (after the per-request constants table) of shared-process state
+   leaking between tests.
+
+### Harness state after round 14
+- request_startup now also runs, per request: `rf::zm_startup_reflection(0, 0)`,
+  `dc::zend_register_default_classes()` (replaces the 9 individual
+  registrar calls), the ticks wiring above, and the MAP_PTR_LAST_BASE
+  save/restore pair. `run_script` ends with `pc::zm_deactivate_pcre(0, 0)`
+  + `mt::php_deactivate_ticks()`.
+- compile_commands.json: **336 entries** (335 + zend_max_execution_timer).
+  If the DB is ever regenerated, re-add the blowfish/freesec entries
+  (round 11), the avifinfo entry (round 13), the Keccak (3) + Murmur (2)
+  entries (round 14) AND the max_execution_timer entry (round 14).
+- gen-shim LIBC set gained `mkstemp` (round 14); PCRE2 set unchanged (27).
+
+### Still blocked / not chased
+- ext/uri lexbor + uriparser (Uri\Rfc3986 / Uri\WhatWg classes
+  abort — do NOT chase), fibers (jump_fcontext/make_fcontext),
+  lazy objects, date_create_from_format / date_sunrise /
+  date_sunset e2e.
+- iptcembed e2e (needs a real JPEG), cli_set_process_title /
+  cli_get_process_title (CLI SAPI TU untranslated), `dl()` of a
+  REAL extension (would load arbitrary .so code — not attempted).
+- `zend_ini_parser.c` / `zend_ini_scanner.c` (bison/re2c) NOT
+  translated and NOT needed (no php.ini in the harness).
+- `fixup-zend.py` no longer re-runs cleanly (step-7 VaList assert
+  fails on the current transpile source — pre-existing drift, not
+  caused this round); the zend_version_info `pub` change is kept
+  in sync by hand (fixup-zend.py step 9 note).
+- The 4 stale test binaries (test_bisect/probe/probe2/scratch_ce,
+  built 2026-12-01) still in target/release/deps; not run by
+  cargo test.
+- The runtime restart during round 14 also interrupted a
+  `cargo test --no-run` build (session proc_abfa7a394ed4, no
+  confirmed result) — the fresh test binary was verified present
+  afterwards (it listed end_to_end_reflection) and the build was
+  re-confirmed with a clean BUILD_EXIT=0 before running tests.

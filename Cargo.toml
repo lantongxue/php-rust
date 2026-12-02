@@ -1,0 +1,13 @@
+[package]
+name = "php-c2rust"
+version = "0.1.0"
+edition = "2021"
+description = "Mechanical C-to-Rust translation of php-src (PHP 8.5.14-dev), module by module"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust"
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2"

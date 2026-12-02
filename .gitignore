@@ -1,0 +1,7 @@
+# 构建产物与中间文件（可再生，不进仓库）
+target/
+tmp/
+transpile/
+__pycache__/
+*.log
+*.d
