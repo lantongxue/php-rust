@@ -20,6 +20,21 @@
 //! `zend_compile.c` landed.
 
 
+// Round 18: zend_call_function declared with zend_API's fcall_info
+// types (each module's struct copies are distinct types — same
+// pattern as main_main.rs declaring externs with its own copies).
+// The definition lives in zend_execute_API.rs; this decl just
+// imports the same linker symbol with the types this file uses
+// (sapi_run_header_callback builds its fci with zend_API types
+// because zend_fcall_info_init lives there).
+extern "C" {
+    fn zend_call_function(
+        fci: *mut crate::zend_API::zend_fcall_info,
+        fci_cache: *mut crate::zend_API::zend_fcall_info_cache,
+    ) -> ::core::ffi::c_int;
+}
+
+
 // ---------------------------------------------------------------------------
 // Destructors for not-yet-translated types (Zend/zend_list.c,
 // Zend/zend_ast.c) — stubs. The real `rc_dtor_func` dispatch table in
@@ -652,11 +667,63 @@ pub unsafe extern "C" fn sapi_header_op(
 // line + each header via sapi_module.send_header) is an abort — the
 // harness always sets send_headers to the CLI no-op (which returns
 // SAPI_HEADER_SENT_SUCCESSFULLY), so C never reaches it here either.
-// The header-callback branch is likewise an abort: sapi_run_header_callback
-// (SAPI.c, static) is not translated, and the only .phpt test that
-// registers a callback expects no output, so headers are never sent
-// while one is registered.
+// Round 18: the header-callback branch is now faithful too
+// (sapi_run_header_callback above, bug71891).
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// `sapi_run_header_callback` (main/SAPI.c:135, static) — FAITHFUL,
+// hand-written (round 18). Was an abort in sapi_send_headers;
+// bug71891 needs it: the header callback echoes 'header' when
+// headers are sent at request end. Same shape as C: init the call
+// info (SG(fci_cache) is the ext_opcache copy — transmute the
+// pointer, layout-identical), call it, dtor the retval; any failure
+// warns "Could not call the sapi_header_callback".
+// ---------------------------------------------------------------------------
+unsafe fn sapi_run_header_callback(
+    callback: *mut crate::ext_opcache_zend_accelerator::zval,
+) {
+    let mut fci: crate::zend_API::zend_fcall_info = unsafe { ::core::mem::zeroed() };
+    let mut callback_error: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let fcc_ptr = std::mem::transmute::<
+        *mut crate::ext_opcache_zend_accelerator::zend_fcall_info_cache,
+        *mut crate::zend_API::zend_fcall_info_cache,
+    >(&raw mut (*sg).fci_cache);
+    if crate::zend_API::zend_fcall_info_init(
+        std::mem::transmute(callback),
+        0,
+        &raw mut fci,
+        fcc_ptr,
+        ::core::ptr::null_mut(),
+        &raw mut callback_error,
+    ) == crate::zend::SUCCESS
+    {
+        let mut retval: crate::zend_API::zval = unsafe { ::core::mem::zeroed() };
+        fci.retval = &raw mut retval;
+        let error = zend_call_function(&raw mut fci, fcc_ptr);
+        if error == crate::zend::FAILURE {
+            crate::main_main::php_error_docref(
+                ::core::ptr::null(),
+                crate::zend::E_WARNING,
+                b"Could not call the sapi_header_callback\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+        } else {
+            crate::zend_variables::zval_ptr_dtor(std::mem::transmute(&raw mut retval));
+        }
+    } else {
+        crate::main_main::php_error_docref(
+            ::core::ptr::null(),
+            crate::zend::E_WARNING,
+            b"Could not call the sapi_header_callback\0" as *const u8
+                as *const ::core::ffi::c_char,
+        );
+    }
+    if !callback_error.is_null() {
+        crate::zend_alloc::_efree(callback_error as *mut ::core::ffi::c_void);
+    }
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
     // SUCCESS = 0, FAILURE = -1.
@@ -708,10 +775,16 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
     }
 
     if (*sg).callback_func.u1.type_info != crate::zend::IS_UNDEF as u32 {
-        eprintln!(
-            "php-c2rust shim: header callback set but sapi_run_header_callback (SAPI.c) is not translated yet"
-        );
-        ::std::process::abort();
+        // Round 18: C (SAPI.c:900-905) copies the callback out,
+        // UNDEFs the stored slot, runs it via
+        // sapi_run_header_callback, then dtors the copy.
+        let mut cb = (*sg).callback_func;
+        (*sg).callback_func.u1.type_info = crate::zend::IS_UNDEF as u32;
+        sapi_run_header_callback(&raw mut cb);
+        crate::zend_variables::zval_ptr_dtor(std::mem::transmute::<
+            *mut crate::ext_opcache_zend_accelerator::zval,
+            *mut crate::zend_variables::zval,
+        >(&raw mut cb));
     }
 
     (*sg).headers_sent = 1;
@@ -1075,9 +1148,8 @@ pub unsafe extern "C" fn sapi_register_input_filter(
 // (with its fcall cache reset) unless headers were already sent — in
 // which case it is dropped immediately, since it can never run.
 // Invoking the callback is sapi_run_header_callback's job (SAPI.c,
-// static, not translated); sapi_send_headers aborts if one is ever
-// set when headers are sent. The only .phpt test using this expects
-// no output, so the callback is stored and never fired.
+// static; hand-written faithfully above, round 18); sapi_send_headers
+// runs it when headers are sent (at request end, from the tail).
 // ---------------------------------------------------------------------------
 #[no_mangle]
 pub unsafe extern "C" fn zif_header_register_callback(

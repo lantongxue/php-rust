@@ -2718,7 +2718,11 @@ pub static mut zend_random_bytes_insecure: Option<
 > = Some(zend_random_bytes_insecure_impl);
 #[no_mangle]
 pub static mut zend_on_timeout: Option<unsafe extern "C" fn(::core::ffi::c_int) -> ()> = None;
-static mut zend_message_dispatcher_p: Option<
+// Round 18: made pub — the harness wires this to
+// php_message_handler_for_zend (the zend_startup equivalent,
+// Zend/zend.c:968), so ZMSG_FAILED_HIGHLIGHT_FOPEN /
+// ZMSG_FAILED_INCLUDE_FOPEN produce their warnings.
+pub static mut zend_message_dispatcher_p: Option<
     unsafe extern "C" fn(zend_long, *const ::core::ffi::c_void) -> (),
 > = None;
 static mut zend_get_configuration_directive_p: Option<
@@ -2874,7 +2878,13 @@ unsafe extern "C" fn OnUpdateReservedStackSize(
     let mut min: zend_ulong = (ZEND_ALLOCA_MAX_SIZE
         + 16 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int)
         as zend_ulong;
-    min = min.wrapping_mul(10 as zend_ulong);
+    // Round 18: c2rust baked in the `min *= 10` branch, which C only
+    // takes under __SANITIZE_ADDRESS__/__has_feature(memory_sanitizer)
+    // — the transpile ran with -fsanitize=memory, so the feature test
+    // was true at transpile time. The Rust build is not MSAN/ASAN
+    // instrumented, so the production value applies: min = 48 KiB,
+    // matching the oracle's 8339456-byte stack limit (8 MiB - 48 KiB).
+    // With the *10 the limit would be 7897088 instead.
     if size == 0 as zend_ulong {
         size = min;
     } else if size < min {
@@ -3550,7 +3560,7 @@ pub unsafe extern "C" fn zend_init_exception_op() {
             .offset(2 as ::core::ffi::c_int as isize),
     );
 }
-unsafe extern "C" fn zend_init_call_trampoline_op() {
+pub unsafe extern "C" fn zend_init_call_trampoline_op() {
     memset(
         &raw mut executor_globals.call_trampoline_op as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,

@@ -27,8 +27,49 @@ use std::process::ExitCode;
 
 /// Parse one `-d name=value` pair; `None` on a missing `=`.
 fn parse_d(kv: &str) -> Option<(String, String)> {
-    kv.split_once('=')
-        .map(|(k, v)| (k.to_string(), v.to_string()))
+    kv.split_once('=').map(|(k, v)| {
+        // Round 18: C's php_ini_builder_define parses -d pairs as
+        // ini syntax, so a quoted value loses one layer of quotes
+        // (sendmail_path="exit 1" -> exit 1); the runner passes
+        // --INI-- values verbatim, quotes included, and popen() got
+        // the quotes (sh: "exit 1: not found", 6 mail tests).
+        // Strip one pair of matching outer quotes. Inside double
+        // quotes the ini scanner also drops the backslash of \",
+        // \\ and \$ (only those three) — the .phpt writes
+        // sendmail_path="kill \$\$" and C ends up with `kill $$`,
+        // which the shell expands to its own pid; without the
+        // unescape popen got `kill \$\$` ("Illegal number: $$").
+        // Single-quoted values are not escape-processed.
+        if let Some(inner) = v
+            .strip_prefix('"')
+            .and_then(|v| v.strip_suffix('"'))
+        {
+            let mut out = String::with_capacity(inner.len());
+            let mut chars = inner.chars();
+            while let Some(c) = chars.next() {
+                if c == '\\' {
+                    match chars.next() {
+                        Some('"') => out.push('"'),
+                        Some('\\') => out.push('\\'),
+                        Some('$') => out.push('$'),
+                        Some(other) => {
+                            out.push('\\');
+                            out.push(other);
+                        }
+                        None => out.push('\\'),
+                    }
+                } else {
+                    out.push(c);
+                }
+            }
+            return (k.to_string(), out);
+        }
+        let v = v
+            .strip_prefix('\'')
+            .and_then(|v| v.strip_suffix('\''))
+            .unwrap_or(v);
+        (k.to_string(), v.to_string())
+    })
 }
 
 fn usage_error(msg: &str) -> ExitCode {
@@ -91,6 +132,23 @@ fn main() -> ExitCode {
             i += 1;
             continue;
         }
+        if arg == "-c" {
+            // php.ini path (C: do_cli sets it for php_init_config).
+            // The harness never reads a php.ini yet (round 19:
+            // php_init_config wiring), so this is accepted and
+            // ignored for now — but the option must exist: tests
+            // spawn the CLI with -c (php_ini_scanned_files) and
+            // "unknown option" fails them before the script starts.
+            if raw.get(i + 1).is_none() {
+                return usage_error("php: -c expects an argument");
+            }
+            i += 2;
+            continue;
+        }
+        if arg.strip_prefix("-c").is_some() {
+            i += 1;
+            continue;
+        }
         if arg == "-f" {
             match raw.get(i + 1) {
                 Some(f) => file = Some(f.clone()),
@@ -136,7 +194,7 @@ fn main() -> ExitCode {
                         info = true;
                         j += 1;
                     }
-                    b'f' | b'r' | b'd' => {
+                    b'f' | b'r' | b'd' | b'c' => {
                         let v = if j + 1 < bytes.len() {
                             arg[j + 1..].to_string()
                         } else {
@@ -155,6 +213,9 @@ fn main() -> ExitCode {
                         match bytes[j] {
                             b'f' => file = Some(v),
                             b'r' => code = Some(v),
+                            // -c: php.ini path, accepted and ignored
+                            // (see the -c branch above).
+                            b'c' => {}
                             _ => match parse_d(&v) {
                                 Some(pair) => ini.push(pair),
                                 None => {

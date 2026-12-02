@@ -3323,3 +3323,162 @@ Scanner e2e 92 → 100. Baseline 181/181.
   (needs Leon's go-ahead — open since round 16; reconfigure php-src +
   rebuild oracle + ~38 TUs); (4) glob:// wrapper, -t/-S flags,
   ArrayObject ordering, __msan stubs.
+
+## Round 18 — 2026-12-03 (zend_ini_parser, empty-output triage, harness/CLI batch, shutdown exceptions)
+
+- Verified **205/205 tests, 0 failures** by `cargo test --release -j1`
+  over the 17 named integration targets (log
+  `tmp/test-r18-final2-run.log`, per-binary [7, 14, 8, 5, 2, 3, 1, 1,
+  4, 116, 1, 2, 17, 6, 7, 5, 6]; scanner e2e suite 116, unchanged
+  count but now exercises the new tail/stack-limit paths). Lib target
+  still skipped (codegen OOM, round-17 method).
+- **Full .phpt re-run (6,420 tests, 8 extensions; baseline
+  `phpt-r18.json` + per-chunk files): oracle 5,391 pass / 368 fail /
+  661 skip; Rust 5,319 pass / 440 fail; rust-only failures 220 -> 80**
+  (same measure both rounds — the r17 report's "203" used a slightly
+  narrower count; fixed 141, new 1). Per-extension Rust pass (r17 ->
+  r18): standard 2,896/3,937 -> **2,991/3,937** (a 930/1000, b 587/1000,
+  c 742/1000, d 732/937); spl 749 -> **776/803**; date 676 -> **693/708**;
+  hash 76/86 (unchanged); pcre 155 -> **159/175**; random 69/70
+  (unchanged); reflection 466 -> **469/544**; json 85 -> **86/97**.
+  The one "new" failure (streams/bug46024) passes on re-run — flaky
+  socket/timing, not a regression. bug51068 is runner
+  cross-contamination (the oracle run leaves `bug.51068.dir` behind,
+  the Rust run then warns "mkdir(): File exists"; passes alone on a
+  clean dir — the oracle fails it too in the re-run). Runner note: a
+  backgrounded runner gets /dev/null stdin, which makes
+  file_get_contents_error001 fail on BOTH sides (seekable stdin);
+  run it in the foreground or with pipe stdin for a clean count.
+- **zend_ini_parser.c + zend_ini_scanner.c landed** (the 32-test
+  bucket, biggest in r17): transpiled with c2rust following the
+  round-4/5 language parser/scanner precedent (assessment
+  `tmp/r18-ini-assessment.md`); parser 4,512 lines, scanner 46,215
+  lines; fixups `fixup-zend_ini_parser.py` / `fixup-zend_ini_scanner.py`
+  (6/8 extern types); gen-shim removed the
+  `zend_parse_ini_file`/`zend_parse_ini_string` abort stubs and the
+  `ini_scanner_globals` zeroed placeholder (the real `#[no_mangle]`
+  static in the scanner replaces it). Verified 32/32 via run-list.
+- **glob:// wrapper landed**: `main/streams/glob_wrapper.c` (2,105
+  lines) transpiled; fixup strips the `_php_stream` BitfieldStruct
+  (c2rust-bitfields is not a dep; no accessor is called in the
+  module); harness registers `"glob"` next to php/http/ftp/file/data.
+  Bucket 6/7 (bug55701 fixed by the EH_THROW fix below).
+- **Empty-output triage** (`tmp/r18-empty-triage.md`, 30 tests: 21
+  SIGSEGV, 9 silent exit 0; 0 timeout): five systemic root causes,
+  all harness-missing MINIT/RINIT init — fixed in this round:
+  (1) `putenv_ht` never init (15x): per-request `_zend_hash_init`
+  in request_startup + destroy in request_tail; (2) `zm_startup_image`
+  never called (4x): Once-guarded call before `zend_optimize_script`
+  (SCCP evaluates `@compile-time-eval` at optimise time);
+  (3) `url_scanner_ex` ini table never registered (2x + bug44394):
+  Once-guarded `zm_startup_url_scanner_ex` + per-request
+  `php_url_scanner_early_rinit` + re-apply of url_rewriter.tags /
+  session.trans_sid_tags; plus the `url_adapt_*_hosts_ht` tables
+  (bug76643: `check_host_whitelist` segfaulted on `<form>` with an
+  absolute action URL); (4) `EG(stack_limit)` always NULL (5x):
+  `zend_call_stack_init()` per request after the -d loop (see the
+  stack-limit item below); (5) request-tail missing (3x, see below);
+  (6) `zend_stream_open_function` never set (1x fopencookie include):
+  wired `php_stream_open_for_zend` + `php_message_handler_for_zend`
+  (both made pub in main_main.rs) — also fixed highlight_file's
+  data: URL case and the failed-open message.
+- **Small gaps** (`tmp/r18-small-gaps.md`): disable_functions never
+  called (ArrayObject 6/6 + ReflectionFunction_isDisabled_basic):
+  `zend_disable_functions(zend_ini_string("disable_functions"))`
+  after the -d loop; `-d` outer quotes not stripped (mail 6x):
+  `parse_d` strips one pair of outer quotes + unescapes `\"`/`\\`/`\$`
+  inside double quotes (ini-scanner rule); `-c` option accepted and
+  ignored (php.ini reading still unimplemented); `__msan_unpoison[_string]`
+  added to gen-shim.py's NOOP set (the calls exist only under
+  `__has_feature(memory_sanitizer)`; the oracle build has none — do
+  NOT widen the set); `sprintf` added to LIBC in gen-shim.py
+  (zend_ini_scanner.c calls it; a stub would shadow libc's).
+- **Fatal-error bailout**: fatal E_ERROR did not stop execution in
+  Rust (trigger_error E_USER_ERROR printed "Fatal error" then "AFTER",
+  exit 0). `cli_error_cb` now mirrors php_error_cb's tail
+  (exit_status=255, memory-limit restore, mark objects destructed,
+  compiler reset for compile errors, `_zend_bailout` unless
+  E_DONT_BAIL) and run_script_inner installs a sigsetjmp bailout
+  over the whole request (pattern from zend.rs/opcache; the catch
+  branch explicitly drops the MM guard, and TAIL_ENTERED guards
+  request_tail() to at most once per request). Verified: fatal.php
+  exits 255 with no "AFTER"; ob_hl.php shows only the fatal.
+- **Stack limit**: `zend_call_stack_init()` was never called, so
+  deep recursion stack-overflowed the native stack (SIGABRT) instead
+  of the oracle's "Maximum call stack size of 8339456 bytes" Error.
+  Called per request after the -d loop (C applies -d at module
+  startup before zend_activate computes the limit). Also removed the
+  transpile artifact in `OnUpdateReservedStackSize` that did
+  `min *= 10` unconditionally — C only takes that branch under
+  `__SANITIZE_ADDRESS__`/MSan (transpile ran with
+  `-fsanitize=memory`); production min is 48 KiB, matching the
+  oracle's 8339456. Verified byte-identical (destr-recur).
+  gh20906_2/3 still hang — pathological destructor/ob/exception
+  interaction; the v5 repro hangs in the oracle too.
+- **highlight_file**: (a) allow_url_include deprecation never emitted
+  (the check lives in php_module_startup, which the harness never
+  calls): the 19-entry deprecated/removed-directive table is now
+  checked after the -d loop using `zend_ini_long` (not cfg_get_long,
+  which reads configuration_hash — never filled without php.ini
+  parsing); (b)+(c) fixed by the stream-open/message-dispatcher
+  wiring above. Test now passes.
+- **Request-tail shutdown** (C2, 3 tests: bug71891, bug79710,
+  gh15205_2): request_tail() now runs, in C order: shutdown
+  functions, `zend_call_destructors` (before the flush — destructors
+  may echo), `php_output_end_all`, `sapi_send_headers` (hand-written
+  `sapi_run_header_callback` in zend_alloc_shim.rs, main/SAPI.c:135,
+  via SG(fci_cache) + zend_call_function), `php_free_shutdown_functions`,
+  then `zend_close_rsrc_list` + `zend_destroy_rsrc_list` on
+  EG(regular_list). Two regressions found and fixed: (1) MM heap
+  corruption — destroy without close ran user stream_close with the
+  symbol table already destroyed; close MUST come first (C's
+  comment on zend_close_rsrc_list). (2) SIGSEGV in
+  tcp_loopback_socket — the rsrc destroy frees FG(default_context),
+  which C resets to NULL every RINIT (basic_functions.c:421); now
+  reset in request_startup. Verified: bug71891, bug79710, gh15205_2
+  all pass; scanner binary 116/116 sequential.
+- **EH_THROW fix** (found via bug55701): the SplFileObject
+  constructor wraps its open in zend_replace_error_handling(EH_THROW);
+  C's php_error_cb converts warnings to exceptions and returns
+  without displaying, but cli_error_cb lacked the branch. Added at
+  the top of cli_error_cb (before the error_reporting gate, as in C):
+  warnings in EH_THROW mode throw via zend_throw_error_exception.
+  Verified: sfo repro byte-identical; bug55701 passes.
+- **Shutdown-exception reporting** (found via bug77751, the last
+  "new" .phpt failure): three cases, three different oracle
+  behaviors, all now matched. (1) Shutdown-function throw: the
+  oracle prints the fatal, exit 255 — Rust printed it but exited 0;
+  fixed by reporting it after php_call_shutdown_functions (print +
+  clear + exit_status=255) and by returning EG(exit_status) from
+  run_script_inner's normal path instead of 0. (2) __destruct throw:
+  the oracle prints it, exit 255 — already worked. (3) ob-callback
+  throw: the oracle prints NOTHING, exit 255 — the fatal is written
+  into the handler's buffer in C and discarded when the handler
+  fails; fixed by suppressing the capture write in cli_error_cb for
+  an "Uncaught ..." fatal raised while OG(running) != NULL (the
+  suppression is deliberately narrow — other fatals raised during
+  the flush, e.g. the output-buffering lock fatal in ob_hl.php, are
+  still shown, as is the "Producing output..." deprecation).
+  Verified against the oracle: b77751/b77751g "No crash." exit 255,
+  b77751d/destr-throw fatal printed exit 255, fatal.php/ob_hl.php
+  unchanged.
+- **Stubs 73 fn + 13 statics -> 69 fn + 10 statics** (gen-shim 258
+  modules, 4,455 defined, 2,913 needed, 79 missing); stub-vs-`nm -D`
+  audit (8 system libs incl. libpcre2-8, `@@GLIBC_...` stripped):
+  **0 stubbed system symbols**.
+- Still blocked / gaps: -t/-S built-in server (7 tests; needs
+  sapi/cli/php_cli_server.c 2,941 lines or a hand-written minimal
+  server); proc_open_redirect + proc_open_sockets1 (implicit-flush +
+  streaming ub_write for CLI); php_ini_scanned_files (needs full
+  php.ini scan machinery — php_init_config wiring); gh20906_2/3 hang;
+  the OTHER bucket's remaining ~109 tests (untriaged); ext/uri
+  lexbor+uriparser; JIT TUs (15, 14 zend_jit_* stubs);
+  date_create_from_format/sunrise/sunset e2e; getExtensionName()
+  "standard" for Core classes. mysqli/pdo reconfigure still awaiting
+  Leon's go-ahead (open since round 16 — DO NOT reconfigure php-src
+  without it).
+- Next round (19) priority, in order: (1) triage the OTHER bucket
+  (~109 tests, biggest remaining); (2) php.ini scan machinery
+  (php_ini_scanned_files + -c actually reading a php.ini);
+  (3) -t/-S built-in server or proc_open streaming (whichever is
+  smaller); (4) mysqli/pdo reconfigure if Leon approves.

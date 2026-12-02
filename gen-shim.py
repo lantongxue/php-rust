@@ -64,6 +64,11 @@ LIBC = {
     "dl_iterate_phdr", "fchmod", "memfd_create", "writev",
     "strcat", "strchr", "strcpy", "strncasecmp", "strncmp", "strncpy",
     "strrchr", "strtod", "strtoul", "time", "tolower", "toupper",
+    # Round 18: `sprintf` (Zend/zend_ini_scanner.c calls it) — libc
+    # @@GLIBC_2.2.5, verified with `nm -D`. The ini_scanner module
+    # landing surfaced it as a new abort stub; a stub would shadow
+    # libc's sprintf for the whole binary.
+    "sprintf",
     # Round 5: zend_stream.c / zend_ast.c / zend_list.c pull in more
     # unistd/stdio/string names. A generated stub for ANY of these
     # shadows the real libc symbol for the whole binary — the `isatty`
@@ -313,6 +318,23 @@ LIBC = {
     # Caught by the stub-list-vs-nm -D audit before any test
     # ran (0 stubbed system symbols after adding).
     "getppid", "nextafter",
+}
+
+# Symbols that are no-ops in a non-MSan build (never abort-stubbed).
+# Round 18: __msan_unpoison / __msan_unpoison_string only exist under
+# __has_feature(memory_sanitizer) — every call site in C is inside
+# `#if __has_feature(memory_sanitizer)` (Zend/zend_string.c,
+# ext/standard/basic_functions.c getservbyport, ext/opcache file
+# cache), and the oracle build is not MSan, so the calls compile away
+# there. c2rust transpiled the calls out (the transpile runs with
+# -fsanitize=memory, so the feature test was true at transpile time)
+# but the symbols have no definition — the abort stub killed any
+# getservbyport() call (exit 134). These two get empty bodies
+# instead. Do NOT widen this set: the other ~60 "libc/macro
+# artifact" stubs are real untranslated-TU symbols, and a no-op
+# would silently turn "not implemented" into wrong behavior.
+NOOP = {
+    "__msan_unpoison", "__msan_unpoison_string",
 }
 
 # Symbols provided by the system libpcre2-8 at link time (never
@@ -655,9 +677,17 @@ for sym in missing:
         lines.append("#[no_mangle]")
         lines.append(
             f"pub unsafe extern \"C\" fn {sym}({args}){ret_s} {{")
-        lines.append(
-            f"    eprintln!(\"php-c2rust shim: {sym} called but {tu} is not translated yet\");")
-        lines.append("    ::std::process::abort();")
+        if sym in NOOP:
+            # No-op (see NOOP above): the symbol is semantically
+            # empty in a non-MSan build. Return a zero value if the
+            # decl has one, else an empty body.
+            if ret:
+                lines.append(f"    {zero_init(re.sub(r'\\s+', ' ', ret).strip())}")
+            # else: empty body
+        else:
+            lines.append(
+                f"    eprintln!(\"php-c2rust shim: {sym} called but {tu} is not translated yet\");")
+            lines.append("    ::std::process::abort();")
         lines.append("}")
         lines.append("")
         n_fn += 1

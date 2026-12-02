@@ -1,0 +1,1034 @@
+{
+  "per_ext": {
+    "standard": {
+      "total": 1000,
+      "oracle_pass": 788,
+      "oracle_fail": 78,
+      "skip": 134,
+      "rust_pass": 742,
+      "rust_fail": 124,
+      "rust_notrun": 0
+    }
+  },
+  "total": {
+    "total": 1000,
+    "oracle_pass": 788,
+    "oracle_fail": 78,
+    "skip": 134,
+    "rust_pass": 742,
+    "rust_fail": 124,
+    "rust_notrun": 0
+  },
+  "failures": [
+    [
+      "ext/standard/tests/general_functions/bug41518.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: touch(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/general_functions/bug41518//bug41418.tmp) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-bug41518.php on line 7\\n\\nW"
+    ],
+    [
+      "ext/standard/tests/general_functions/bug41518.phpt",
+      "rust",
+      "\\nWarning: touch(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/general_functions/bug41518//bug41418.tmp) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-bug41518.php on line 7\\n\\nW"
+    ],
+    [
+      "ext/standard/tests/general_functions/bug43293_3.phpt",
+      "oracle-EXPECT",
+      "array(0) {\\n}\\narray(3) {\\n  [0]=>\\n  bool(true)\\n  [1]=>\\n  bool(false)\\n  [2]=>\\n  string(1) \"f\"\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/bug43293_3.phpt",
+      "rust",
+      "array(0) {\\n}\\narray(3) {\\n  [0]=>\\n  bool(true)\\n  [1]=>\\n  bool(false)\\n  [2]=>\\n  string(1) \"f\"\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/bug60723.phpt",
+      "rust",
+      "\\nWarning: Undefined variable $aa in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-bug60723.php on line 5\\n[02-Dec-2026 19:27:40 UTC] PHP Warning:  Undefined variable $aa in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-bug60723.p"
+    ],
+    [
+      "ext/standard/tests/general_functions/debug_zval_dump_b.phpt",
+      "oracle-EXPECTF",
+      "*** Testing debug_zval_dump() on scalar and non-scalar variables ***\\n-- Iteration 1 --\\nint(0)\\n-- Iteration 2 --\\nint(83)\\n-- Iteration 3 --\\nint(123000000)\\n-- Iteration 4 --\\nint(-83)\\n-- Iteration 5 --\\nint(-12300000)\\n-- Iteration 6 --\\nint(16777215)\\n-- Iteration 7 --\\nint(123456789)\\n-- Iteration 8 --\\nint("
+    ],
+    [
+      "ext/standard/tests/general_functions/debug_zval_dump_b.phpt",
+      "rust",
+      "*** Testing debug_zval_dump() on scalar and non-scalar variables ***\\n-- Iteration 1 --\\nint(0)\\n-- Iteration 2 --\\nint(83)\\n-- Iteration 3 --\\nint(123000000)\\n-- Iteration 4 --\\nint(-83)\\n-- Iteration 5 --\\nint(-12300000)\\n-- Iteration 6 --\\nint(16777215)\\n-- Iteration 7 --\\nint(123456789)\\n-- Iteration 8 --\\nint("
+    ],
+    [
+      "ext/standard/tests/general_functions/debug_zval_dump_b_64bit.phpt",
+      "oracle-EXPECTF",
+      "*** Testing debug_zval_dump() on scalar and non-scalar variables ***\\n-- Iteration 1 --\\nint(0)\\n-- Iteration 2 --\\nint(83)\\n-- Iteration 3 --\\nint(123000000)\\n-- Iteration 4 --\\nint(-83)\\n-- Iteration 5 --\\nint(-12300000)\\n-- Iteration 6 --\\nint(16777215)\\n-- Iteration 7 --\\nint(123456789)\\n-- Iteration 8 --\\nint("
+    ],
+    [
+      "ext/standard/tests/general_functions/debug_zval_dump_b_64bit.phpt",
+      "rust",
+      "*** Testing debug_zval_dump() on scalar and non-scalar variables ***\\n-- Iteration 1 --\\nint(0)\\n-- Iteration 2 --\\nint(83)\\n-- Iteration 3 --\\nint(123000000)\\n-- Iteration 4 --\\nint(-83)\\n-- Iteration 5 --\\nint(-12300000)\\n-- Iteration 6 --\\nint(16777215)\\n-- Iteration 7 --\\nint(123456789)\\n-- Iteration 8 --\\nint("
+    ],
+    [
+      "ext/standard/tests/general_functions/error_clear_last.phpt",
+      "rust",
+      "NULL\\nNULL\\nNULL\\nNULL\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/error_get_last.phpt",
+      "rust",
+      "NULL\\nerror_get_last() expects exactly 0 arguments, 1 given\\nNULL\\n\\nWarning: Undefined variable $b in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-error_get_last.php on line 11\\nNULL\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/error_get_last_002.phpt",
+      "rust",
+      "\\nFatal error: Cannot redeclare class Foo (previously declared in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-error_get_last_002.php(4) : eval()'d code:1) in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-error_get_last_002.php("
+    ],
+    [
+      "ext/standard/tests/general_functions/get_cfg_var_array.phpt",
+      "rust",
+      "bool(false)\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/get_cfg_var_basic.phpt",
+      "rust",
+      "*** Test by calling method or function with its expected arguments ***\\nbool(false)\\nbool(false)\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/get_cfg_var_variation8.phpt",
+      "rust",
+      "*** Test by calling method or function with deprecated option ***\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/get_cfg_var_variation9.phpt",
+      "rust",
+      "*** Test substituting argument with array of valid parameters ***\\nbool(false)\\nbool(false)\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/get_included_files.phpt",
+      "rust",
+      "*** Testing get_included_files()\\n\\n-- List included files at start --\\narray(0) {\\n}\\n\\n-- List included files atfter including inc1 -\\narray(1) {\\n  [0]=>\\n  string(94) \"/home/hatch/workspace/php-src/ext/standard/tests/general_functions/get_included_files_inc1.inc\"\\n}\\n\\n-- List included files atfter includin"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt.phpt",
+      "oracle-EXPECT",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt.phpt",
+      "rust",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_002.phpt",
+      "oracle-EXPECT",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_002.phpt",
+      "rust",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_003.phpt",
+      "oracle-EXPECT",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_003.phpt",
+      "rust",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_004.phpt",
+      "oracle-EXPECT",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_004.phpt",
+      "rust",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_005.phpt",
+      "oracle-EXPECT",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_005.phpt",
+      "rust",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_006.phpt",
+      "oracle-EXPECT",
+      "int(1)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_006.phpt",
+      "rust",
+      "int(1)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_007.phpt",
+      "oracle-EXPECT",
+      "int(1)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_007.phpt",
+      "rust",
+      "int(1)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_008.phpt",
+      "oracle-EXPECT",
+      "int(1)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/getopt_008.phpt",
+      "rust",
+      "int(1)\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/gh21018.phpt",
+      "oracle-EXPECTF",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/gh21018.phpt",
+      "rust",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/include_path.phpt",
+      "rust",
+      "string(1) \".\"\\nNULL\\nstring(2) \".:\"\\nstring(3) \"var\"\\nNULL\\nstring(2) \".:\"\\nstring(2) \".:\"\\nstring(14) \".:/path/to/dir\"\\nNULL\\nstring(2) \".:\"\\nbool(false)\\nstring(2) \".:\"\\nNULL\\nstring(2) \".:\"\\nNULL\\nstring(2) \".:\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/ini_get_all.phpt",
+      "rust",
+      "string(5) \"array\"\\n\\nWarning: ini_get_all(): Extension \"\" cannot be found in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-ini_get_all.php on line 4\\nbool(false)\\n\\nWarning: ini_get_all(): Extension \"nosuchextension\" cannot be found in /home/hatch/workspace/php-src/ext"
+    ],
+    [
+      "ext/standard/tests/general_functions/parse_ini_basic.phpt",
+      "oracle-EXPECT",
+      "array(29) {\\n  [\"basic\"]=>\\n  array(15) {\\n    [\"basicval\"]=>\\n    string(3) \"bar\"\\n    [\"longval\"]=>\\n    string(5) \"12345\"\\n    [\"with.dot\"]=>\\n    string(7) \"fooobar\"\\n    [\"boolon\"]=>\\n    string(1) \"1\"\\n    [\"booltrue\"]=>\\n    string(1) \"1\"\\n    [\"boolyes\"]=>\\n    string(1) \"1\"\\n    [\"booloff\"]=>\\n    string(0"
+    ],
+    [
+      "ext/standard/tests/general_functions/parse_ini_basic.phpt",
+      "rust",
+      "\\nthread 'main' (2684) panicked at src/zend_ini_parser.rs:2252:30:\\nnon-null function pointer\\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\\n\\nthread 'main' (2684) panicked at /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/core/src/panicking.rs:225:5:\\npanic in a "
+    ],
+    [
+      "ext/standard/tests/general_functions/phpcredits2.phpt",
+      "oracle-EXPECTF",
+      "PHP Credits\\n\\nPHP Group\\nThies C. Arntzen, Stig Bakken, Shane Caraveo, Andi Gutmans, Rasmus Lerdorf, Sam Ruby, Sascha Schumann, Zeev Suraski, Jim Winstead, Andrei Zmievski\\n\\nLanguage Design & Concept\\nAndi Gutmans, Rasmus Lerdorf, Zeev Suraski, Marcus Boerger\\n\\n                               PHP Authors "
+    ],
+    [
+      "ext/standard/tests/general_functions/phpcredits2.phpt",
+      "rust",
+      "PHP Credits\\n\\nPHP Group\\nThies C. Arntzen, Stig Bakken, Shane Caraveo, Andi Gutmans, Rasmus Lerdorf, Sam Ruby, Sascha Schumann, Zeev Suraski, Jim Winstead, Andrei Zmievski\\n\\nLanguage Design & Concept\\nAndi Gutmans, Rasmus Lerdorf, Zeev Suraski, Marcus Boerger\\n\\n                               PHP Authors "
+    ],
+    [
+      "ext/standard/tests/general_functions/phpinfo-header-anchors.phpt",
+      "oracle-EXPECTF",
+      "phpinfo()\\nPHP Version => 8.5.14-dev\\n\\nSystem => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov  6 01:23:31 UTC 2026 x86_64\\nBuild Date => Dec  1 2026 19:00:46\\nBuild System => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64"
+    ],
+    [
+      "ext/standard/tests/general_functions/phpinfo-header-anchors.phpt",
+      "rust",
+      "phpinfo()\\nPHP Version => 8.5.14-dev\\n\\nSystem => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov  6 01:23:31 UTC 2026 x86_64\\nBuild Date => Dec  1 2026 18:30:25\\nBuild System => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64"
+    ],
+    [
+      "ext/standard/tests/general_functions/phpinfo.phpt",
+      "rust",
+      "phpinfo()\\nPHP Version => 8.5.14-dev\\n\\nSystem => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov  6 01:23:31 UTC 2026 x86_64\\nBuild Date => Dec  1 2026 18:30:25\\nBuild System => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64"
+    ],
+    [
+      "ext/standard/tests/general_functions/phpinfo2.phpt",
+      "oracle-EXPECTF",
+      "phpinfo()\\nPHP Version => 8.5.14-dev\\n\\nSystem => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov  6 01:23:31 UTC 2026 x86_64\\nBuild Date => Dec  1 2026 19:00:46\\nBuild System => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64"
+    ],
+    [
+      "ext/standard/tests/general_functions/phpinfo2.phpt",
+      "rust",
+      "phpinfo()\\nPHP Version => 8.5.14-dev\\n\\nSystem => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov  6 01:23:31 UTC 2026 x86_64\\nBuild Date => Dec  1 2026 18:30:25\\nBuild System => Linux htch-runtime 7.0.0-44-generic #1 SMP PREEMPT_DYNAMIC Fri Nov 6 01:23:31 UTC 2026 x86_64 x86_64 x86_64"
+    ],
+    [
+      "ext/standard/tests/general_functions/proc_open_redirect.phpt",
+      "rust",
+      "ErrorTest\\nMissing redirection target\\nRedirection target must be of type int, string given\\n\\nWarning: proc_open(): Redirection target 42 not found in /home/hatch/workspace/php-src/ext/standard/tests/general_functions/.run-phpt-2205-proc_open_redirect.php on line 20\\n\\nWith pipe:\\narray(1) {\\n  [1]=>\\n  res"
+    ],
+    [
+      "ext/standard/tests/general_functions/proc_open_sockets1.phpt",
+      "rust",
+      "bool(true)\\nbool(true)\\nPIPE 2 << SOME ERROR\\nPIPE 1 << helloworld\\n"
+    ],
+    [
+      "ext/standard/tests/general_functions/proc_open_sockets2.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/general_functions/proc_open_sockets3.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/gh10885.phpt",
+      "rust",
+      "resource(4) of type (Unknown) refcount(2)\\nresource(4) of type (Unknown) refcount(3)\\nresource(4) of type (Unknown) refcount(2)\\n"
+    ],
+    [
+      "ext/standard/tests/gh14643_longname.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/.run-phpt-2205-gh14643_longname.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/.run-phpt-2205-gh14643_longname.php(4): "
+    ],
+    [
+      "ext/standard/tests/gh14643_longname.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of %zu bytes exhausted (tried to allocate %zu bytes) in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/ghsa-wpj3-hf5j-x4v4.phpt",
+      "oracle-EXPECT",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/ghsa-wpj3-hf5j-x4v4.phpt",
+      "rust",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/gh11274.phpt",
+      "rust",
+      "\\nWarning: proc_open(): posix_spawn() failed: No such file or directory in /home/hatch/workspace/php-src/sapi/cli/tests/php_cli_server.inc on line 46\\n\\nFatal error: Uncaught TypeError: proc_get_status(): Argument #1 ($process) must be of type resource, false given in /home/hatch/workspace/php-src/sapi"
+    ],
+    [
+      "ext/standard/tests/http/gh16810.phpt",
+      "rust",
+      "\\nWarning: proc_open(): posix_spawn() failed: No such file or directory in /home/hatch/workspace/php-src/sapi/cli/tests/php_cli_server.inc on line 46\\n\\nFatal error: Uncaught TypeError: proc_get_status(): Argument #1 ($process) must be of type resource, false given in /home/hatch/workspace/php-src/sapi"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-52jp-hrpf-2jff-001.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-52jp-hrpf-2jff-002.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-c5f2-jwm7-mmq2.phpt",
+      "rust",
+      "\\nWarning: proc_open(): posix_spawn() failed: No such file or directory in /home/hatch/workspace/php-src/sapi/cli/tests/php_cli_server.inc on line 46\\n\\nFatal error: Uncaught TypeError: proc_get_status(): Argument #1 ($process) must be of type resource, false given in /home/hatch/workspace/php-src/sapi"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-hgf5-96fm-v528-001.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-hgf5-96fm-v528-002.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-hgf5-96fm-v528-003.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-pcmh-g36c-qc44-001.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-pcmh-g36c-qc44-002.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-001.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-002.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-003.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-004.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-005.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/http/http_empty_location_redirect.phpt",
+      "rust",
+      "\\n"
+    ],
+    [
+      "ext/standard/tests/http/http_redirect_userinfo_whatwg_decode.phpt",
+      "rust",
+      "php-c2rust shim: lxb_url_parser_clean called but not in the C build (libc/macro artifact) is not translated yet\\n"
+    ],
+    [
+      "ext/standard/tests/http/http_single_char_location_redirect.phpt",
+      "rust",
+      "\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/invalid_boundary.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/invalid_boundary.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Uncaught RequestParseBodyException: Request does not provide a content type in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205-multipart.php:3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart.phpt",
+      "rust",
+      "\\nFatal error: Uncaught RequestParseBodyException: Request does not provide a content type in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205-multipart.php:3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_after_startup_parse.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Undefined array key \"file_name\" in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205-multipart_after_startup_parse.php on line 3\\n\\nWarning: Trying to access array offset on null in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_after_startup_parse.phpt",
+      "rust",
+      "\\nWarning: Undefined array key \"file_name\" in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205-multipart_after_startup_parse.php on line 3\\n\\nWarning: Trying to access array offset on null in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_garbled.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_garbled.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_max_files.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_max_files.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_max_input_vars.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_max_input_vars.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_max_parts.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_max_parts.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_missing_boundary.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_missing_boundary.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_max_files.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_max_files.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_max_input_vars.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_max_input_vars.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_max_parts.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_max_parts.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_post_max_size.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_post_max_size.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_upload_max_filesize.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_options_upload_max_filesize.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_twice.phpt",
+      "oracle-EXPECT",
+      "\\nFatal error: Uncaught RequestParseBodyException: Request does not provide a content type in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205-multipart_twice.php:3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-php"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/multipart_twice.phpt",
+      "rust",
+      "\\nFatal error: Uncaught RequestParseBodyException: Request does not provide a content type in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205-multipart_twice.php:3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-php"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/unsupported_content_type.phpt",
+      "oracle-EXPECT",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/unsupported_content_type.phpt",
+      "rust",
+      "RequestParseBodyException: Request does not provide a content type\\narray(0) {\\n}\\narray(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/urlencoded.phpt",
+      "oracle-EXPECT",
+      "\\nFatal error: Uncaught RequestParseBodyException: Request does not provide a content type in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205-urlencoded.php:3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-220"
+    ],
+    [
+      "ext/standard/tests/http/request_parse_body/urlencoded.phpt",
+      "rust",
+      "\\nFatal error: Uncaught RequestParseBodyException: Request does not provide a content type in /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-2205-urlencoded.php:3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/http/request_parse_body/.run-phpt-220"
+    ],
+    [
+      "ext/standard/tests/image/bug13213.phpt",
+      "oracle-EXPECTF",
+      "\\nWarning: getimagesize(): Corrupt JPEG data: 2 extraneous bytes before marker in /home/hatch/workspace/php-src/ext/standard/tests/image/.run-phpt-2205-bug13213.php on line 2\\narray(9) {\\n  [0]=>\\n  int(1)\\n  [1]=>\\n  int(1)\\n  [2]=>\\n  int(2)\\n  [3]=>\\n  string(20) \"width=\"1\" height=\"1\"\"\\n  [\"bits\"]=>\\n  int(8"
+    ],
+    [
+      "ext/standard/tests/image/bug13213.phpt",
+      "rust",
+      "\\nWarning: getimagesize(): Corrupt JPEG data: 2 extraneous bytes before marker in /home/hatch/workspace/php-src/ext/standard/tests/image/.run-phpt-2205-bug13213.php on line 2\\narray(9) {\\n  [0]=>\\n  int(1)\\n  [1]=>\\n  int(1)\\n  [2]=>\\n  int(2)\\n  [3]=>\\n  string(20) \"width=\"1\" height=\"1\"\"\\n  [\"bits\"]=>\\n  int(8"
+    ],
+    [
+      "ext/standard/tests/image/bug72278.phpt",
+      "oracle-EXPECTF",
+      "\\nWarning: getimagesize(): Corrupt JPEG data: 3 extraneous bytes before marker in /home/hatch/workspace/php-src/ext/standard/tests/image/.run-phpt-2205-bug72278.php on line 4\\narray(9) {\\n  [0]=>\\n  int(300)\\n  [1]=>\\n  int(300)\\n  [2]=>\\n  int(2)\\n  [3]=>\\n  string(24) \"width=\"300\" height=\"300\"\"\\n  [\"bits\"]=>"
+    ],
+    [
+      "ext/standard/tests/image/bug72278.phpt",
+      "rust",
+      "\\nWarning: getimagesize(): Corrupt JPEG data: 3 extraneous bytes before marker in /home/hatch/workspace/php-src/ext/standard/tests/image/.run-phpt-2205-bug72278.php on line 4\\narray(9) {\\n  [0]=>\\n  int(300)\\n  [1]=>\\n  int(300)\\n  [2]=>\\n  int(2)\\n  [3]=>\\n  string(24) \"width=\"300\" height=\"300\"\"\\n  [\"bits\"]=>"
+    ],
+    [
+      "ext/standard/tests/image/oom_getimagesize_xbm.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/image/.run-phpt-2205-oom_getimagesize_xbm.php on line 7\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/image/.run-phpt-2205-oom_getimag"
+    ],
+    [
+      "ext/standard/tests/image/oom_getimagesize_xbm.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of %zu bytes exhausted (tried to allocate %zu bytes) in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/ini_info/php_ini_loaded_file.phpt",
+      "rust",
+      "bool(false)\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/ini_info/php_ini_scanned_files.phpt",
+      "rust",
+      "bool(false)\\nbool(false)\\nstring(3) \"UTC\"\\n"
+    ],
+    [
+      "ext/standard/tests/mail/bug47983.phpt",
+      "oracle-EXPECT",
+      "sh: 1: {MAIL:bug47983.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug47983.php on line 2\\nbool(false)\\n\\nWarning: file_get_contents(bug47983.out): Failed to open stream: No such file or directory i"
+    ],
+    [
+      "ext/standard/tests/mail/bug47983.phpt",
+      "rust",
+      "sh: 1: {MAIL:bug47983.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug47983.php on line 2\\nbool(false)\\n\\nWarning: file_get_contents(bug47983.out): Failed to open stream: No such file or directory i"
+    ],
+    [
+      "ext/standard/tests/mail/bug51604.phpt",
+      "oracle-EXPECT",
+      "sh: 1: {MAIL:mail_bug51604.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug51604.php on line 11\\nbool(false)\\n\\nWarning: file_get_contents(mail_bug51604.out): Failed to open stream: No such file or "
+    ],
+    [
+      "ext/standard/tests/mail/bug51604.phpt",
+      "rust",
+      "sh: 1: {MAIL:mail_bug51604.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug51604.php on line 11\\nbool(false)\\n\\nWarning: file_get_contents(mail_bug51604.out): Failed to open stream: No such file or "
+    ],
+    [
+      "ext/standard/tests/mail/bug66535.phpt",
+      "oracle-EXPECTF",
+      "*** Testing mail() : send email without additional headers ***\\nsh: 1: {MAIL:mailBug66535.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug66535.php on line 12\\nbool(false)\\n\\nWarning: file_get_conten"
+    ],
+    [
+      "ext/standard/tests/mail/bug66535.phpt",
+      "rust",
+      "sh: 1: {MAIL:mailBug66535.out}: not found\\n*** Testing mail() : send email without additional headers ***\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug66535.php on line 12\\nbool(false)\\n\\nWarning: file_get_conten"
+    ],
+    [
+      "ext/standard/tests/mail/bug69874.phpt",
+      "oracle-EXPECT",
+      "*** Testing mail() : send email without additional headers ***\\nsh: 1: {MAIL:mailBug69874.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug69874.php on line 12\\nbool(false)\\n\\nWarning: file_get_conten"
+    ],
+    [
+      "ext/standard/tests/mail/bug69874.phpt",
+      "rust",
+      "sh: 1: {MAIL:mailBug69874.out}: not found\\n*** Testing mail() : send email without additional headers ***\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug69874.php on line 12\\nbool(false)\\n\\nWarning: file_get_conten"
+    ],
+    [
+      "ext/standard/tests/mail/bug69874_2.phpt",
+      "oracle-EXPECTF",
+      "*** Testing mail() : send email without additional headers ***\\nsh: 1: {MAIL:mailBug69874_2.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug69874_2.php on line 12\\nbool(false)\\n\\nWarning: file_get_co"
+    ],
+    [
+      "ext/standard/tests/mail/bug69874_2.phpt",
+      "rust",
+      "sh: 1: {MAIL:mailBug69874_2.out}: not found\\n*** Testing mail() : send email without additional headers ***\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug69874_2.php on line 12\\nbool(false)\\n\\nWarning: file_get_co"
+    ],
+    [
+      "ext/standard/tests/mail/bug73203.phpt",
+      "oracle-EXPECT",
+      "sh: 1: {MAIL:bug73203.eml}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug73203.php on line 3\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/mail/bug73203.phpt",
+      "rust",
+      "sh: 1: {MAIL:bug73203.eml}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-bug73203.php on line 3\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/mail/gh19188_cr_lf_mode.phpt",
+      "oracle-EXPECT",
+      "sh: 1: {MAIL:gh19188_cr_lf_mode.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh19188_cr_lf_mode.php on line 3\\nbool(false)\\n\\nWarning: file_get_contents(gh19188_cr_lf_mode.out): Failed to open strea"
+    ],
+    [
+      "ext/standard/tests/mail/gh19188_cr_lf_mode.phpt",
+      "rust",
+      "sh: 1: {MAIL:gh19188_cr_lf_mode.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh19188_cr_lf_mode.php on line 3\\nbool(false)\\n\\nWarning: file_get_contents(gh19188_cr_lf_mode.out): Failed to open strea"
+    ],
+    [
+      "ext/standard/tests/mail/gh19188_lf_mode.phpt",
+      "oracle-EXPECT",
+      "sh: 1: {MAIL:gh19188_lf_mode.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh19188_lf_mode.php on line 3\\nbool(false)\\n\\nWarning: file_get_contents(gh19188_lf_mode.out): Failed to open stream: No suc"
+    ],
+    [
+      "ext/standard/tests/mail/gh19188_lf_mode.phpt",
+      "rust",
+      "sh: 1: {MAIL:gh19188_lf_mode.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh19188_lf_mode.php on line 3\\nbool(false)\\n\\nWarning: file_get_contents(gh19188_lf_mode.out): Failed to open stream: No suc"
+    ],
+    [
+      "ext/standard/tests/mail/gh19188_mixed_mode.phpt",
+      "oracle-EXPECT",
+      "sh: 1: {MAIL:gh19188_mixed_mode.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh19188_mixed_mode.php on line 2\\nbool(false)\\n\\nWarning: file_get_contents(gh19188_mixed_mode.out): Failed to open strea"
+    ],
+    [
+      "ext/standard/tests/mail/gh19188_mixed_mode.phpt",
+      "rust",
+      "sh: 1: {MAIL:gh19188_mixed_mode.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh19188_mixed_mode.php on line 2\\nbool(false)\\n\\nWarning: file_get_contents(gh19188_mixed_mode.out): Failed to open strea"
+    ],
+    [
+      "ext/standard/tests/mail/gh19188_os_mode_unix.phpt",
+      "oracle-EXPECT",
+      "sh: 1: {MAIL:gh19188_os_mode.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh19188_os_mode_unix.php on line 2\\nbool(false)\\n\\nWarning: file_get_contents(gh19188_os_mode.out): Failed to open stream: N"
+    ],
+    [
+      "ext/standard/tests/mail/gh19188_os_mode_unix.phpt",
+      "rust",
+      "sh: 1: {MAIL:gh19188_os_mode.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh19188_os_mode_unix.php on line 2\\nbool(false)\\n\\nWarning: file_get_contents(gh19188_os_mode.out): Failed to open stream: N"
+    ],
+    [
+      "ext/standard/tests/mail/gh8086.phpt",
+      "oracle-EXPECT",
+      "sh: 1: {MAIL:gh8086.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh8086.php on line 2\\nbool(false)\\n\\nWarning: file_get_contents(gh8086.out): Failed to open stream: No such file or directory in /hom"
+    ],
+    [
+      "ext/standard/tests/mail/gh8086.phpt",
+      "rust",
+      "sh: 1: {MAIL:gh8086.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-gh8086.php on line 2\\nbool(false)\\n\\nWarning: file_get_contents(gh8086.out): Failed to open stream: No such file or directory in /hom"
+    ],
+    [
+      "ext/standard/tests/mail/mail_basic.phpt",
+      "oracle-EXPECT",
+      "*** Testing mail() : basic functionality ***\\n-- All Mail Content Parameters --\\nsh: 1: {MAIL:mailBasic.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-mail_basic.php on line 15\\nbool(false)\\n\\nWarning: "
+    ],
+    [
+      "ext/standard/tests/mail/mail_basic.phpt",
+      "rust",
+      "sh: 1: {MAIL:mailBasic.out}: not found\\nsh: 1: {MAIL:mailBasic.out}: not found\\n*** Testing mail() : basic functionality ***\\n-- All Mail Content Parameters --\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-mail_basi"
+    ],
+    [
+      "ext/standard/tests/mail/mail_basic6.phpt",
+      "oracle-EXPECTF",
+      "*** Testing mail() : basic functionality ***\\n-- Valid Header --\\nbool(true)\\nTo: user@example.com\r\\nSubject: Test Subject\r\\nHEAD1: a\r\\nHEAD2: b\r\\n\r\\nA Message\r\\n-- Valid Header --\\nbool(true)\\nTo: user@example.com\r\\nSubject: Test Subject\r\\nHEAD1: a\\nHEAD2: b\r\\n\r\\nA Message\r\\n-- Valid Header --\\nbool(true)\\nTo: user@e"
+    ],
+    [
+      "ext/standard/tests/mail/mail_basic6.phpt",
+      "rust",
+      "*** Testing mail() : basic functionality ***\\n-- Valid Header --\\nbool(true)\\nTo: user@example.com\r\\nSubject: Test Subject\r\\nHEAD1: a\r\\nHEAD2: b\r\\n\r\\nA Message\r\\n-- Valid Header --\\nbool(true)\\nTo: user@example.com\r\\nSubject: Test Subject\r\\nHEAD1: a\\nHEAD2: b\r\\n\r\\nA Message\r\\n-- Valid Header --\\nbool(true)\\nTo: user@e"
+    ],
+    [
+      "ext/standard/tests/mail/mail_basic7.phpt",
+      "oracle-EXPECT",
+      "*** Testing mail() : basic functionality ***\\n\\n\\n************* TEST ******************\\n-- All Mail Content Parameters --\\nsh: 1: {MAIL:mailBasic7.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-mail_ba"
+    ],
+    [
+      "ext/standard/tests/mail/mail_basic7.phpt",
+      "rust",
+      "sh: 1: {MAIL:mailBasic7.out}: not found\\nsh: 1: {MAIL:mailBasic7.out}: not found\\nsh: 1: {MAIL:mailBasic7.out}: not found\\nsh: 1: {MAIL:mailBasic7.out}: not found\\nsh: 1: {MAIL:mailBasic7.out}: not found\\nsh: 1: {MAIL:mailBasic7.out}: not found\\n*** Testing mail() : basic functionality ***\\n\\n\\n*************"
+    ],
+    [
+      "ext/standard/tests/mail/mail_log.phpt",
+      "oracle-EXPECTF",
+      "bool(true)\\nsh: 1: {MAIL:mail.out}: not found\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-mail_log.php on line 19\\nbool(false)\\nbool(true)\\n[02-Dec-2026 19:42:41 UTC] mail() on [/home/hatch/workspace/php-src/ext/st"
+    ],
+    [
+      "ext/standard/tests/mail/mail_log.phpt",
+      "rust",
+      "sh: 1: {MAIL:mail.out}: not found\\nbool(true)\\n\\nWarning: mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/standard/tests/mail/.run-phpt-2205-mail_log.php on line 19\\nbool(false)\\nbool(true)\\n[02-Dec-2026 19:42:41 UTC] mail() on [/home/hatch/workspace/php-src/ext/st"
+    ],
+    [
+      "ext/standard/tests/math/bug62112.phpt",
+      "oracle-EXPECTF",
+      "string(4) \"2\u000050\"\\n"
+    ],
+    [
+      "ext/standard/tests/math/bug62112.phpt",
+      "rust",
+      "string(4) \"2\u000050\"\\n"
+    ],
+    [
+      "ext/standard/tests/misc/bug65550.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Cannot open \"{PWD}/browscap.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/bug65550.phpt",
+      "rust",
+      "\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-bug65550.php on line 3\\n\\nWarning: Trying to access array offset on false in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-bug65550.php on line 4\\n\\nWarn"
+    ],
+    [
+      "ext/standard/tests/misc/bug69983.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Cannot open \"{PWD}/browscap.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/bug69983.phpt",
+      "rust",
+      "\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-bug69983.php on line 2\\n"
+    ],
+    [
+      "ext/standard/tests/misc/bug77338.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Cannot open \"{PWD}/browscap.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/bug77338.phpt",
+      "rust",
+      "\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-bug77338.php on line 3\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_basic.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Cannot open \"{PWD}/browscap.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_basic.phpt",
+      "rust",
+      "*** Testing get_browser() : basic functionality ***\\n\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-get_browser_basic.php on line 7\\nbool(false)\\n\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/works"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_error.phpt",
+      "oracle-EXPECTF",
+      "\\nWarning: Cannot open \"{PWD}/browscap.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_error.phpt",
+      "rust",
+      "*** Testing get_browser() : error functionality ***\\n\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-get_browser_error.php on line 7\\nbool(false)\\n\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/works"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_no_default.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Cannot open \"{PWD}/browscap_no_default.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_no_default.phpt",
+      "rust",
+      "\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-get_browser_no_default.php on line 3\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_variation1.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Cannot open \"{PWD}/browscap.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_variation1.phpt",
+      "rust",
+      "*** Testing get_browser() : variation functionality: extra browser names ***\\n\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-get_browser_variation1.php on line 8\\nbool(false)\\n\\nWarning: get_browser(): browscap ini directiv"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_variation2.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Cannot open \"{PWD}/browscap.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_variation2.phpt",
+      "rust",
+      "\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-get_browser_variation2.php on line 4\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_variation3.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: Cannot open \"{PWD}/browscap_lite_2016_12_06.ini\" for reading in Unknown on line 0\\n\\nFatal error: Unable to start standard module in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/misc/get_browser_variation3.phpt",
+      "rust",
+      "\\nWarning: get_browser(): browscap ini directive not set in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-get_browser_variation3.php on line 5\\n\\nWarning: Trying to access array offset on false in /home/hatch/workspace/php-src/ext/standard/tests/misc/.run-phpt-2205-get_browser_va"
+    ],
+    [
+      "ext/standard/tests/network/bug68925.phpt",
+      "oracle-EXPECTF",
+      "\\nWarning: gethostbyname(): Host name cannot be longer than 255 characters in /home/hatch/workspace/php-src/ext/standard/tests/network/.run-phpt-2205-bug68925.php on line 2\\nstring(2501) \"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+      "ext/standard/tests/network/bug68925.phpt",
+      "rust",
+      "\\nWarning: gethostbyname(): Host name cannot be longer than 255 characters in /home/hatch/workspace/php-src/ext/standard/tests/network/.run-phpt-2205-bug68925.php on line 2\\nstring(2501) \"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+      "ext/standard/tests/network/bug81618.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: dns_get_record(): A temporary server error occurred. in /home/hatch/workspace/php-src/ext/standard/tests/network/.run-phpt-2205-bug81618.php on line 2\\n"
+    ],
+    [
+      "ext/standard/tests/network/bug81618.phpt",
+      "rust",
+      "\\nWarning: dns_get_record(): A temporary server error occurred. in /home/hatch/workspace/php-src/ext/standard/tests/network/.run-phpt-2205-bug81618.php on line 2\\n"
+    ],
+    [
+      "ext/standard/tests/network/gethostbyaddr_basic1.phpt",
+      "oracle-EXPECTF",
+      "*** Testing gethostbyaddr() : basic functionality ***\\nlocalhost\\n"
+    ],
+    [
+      "ext/standard/tests/network/gethostbyaddr_basic1.phpt",
+      "rust",
+      "*** Testing gethostbyaddr() : basic functionality ***\\nlocalhost\\n"
+    ],
+    [
+      "ext/standard/tests/network/getmxrr.phpt",
+      "oracle-EXPECT",
+      "Result: false, hosts: 0, weights: 0\\nResult: false, hosts: 0, weights: 0\\nResult: false, hosts: 0, weights: 0\\n"
+    ],
+    [
+      "ext/standard/tests/network/getmxrr.phpt",
+      "rust",
+      "Result: false, hosts: 0, weights: 0\\nResult: false, hosts: 0, weights: 0\\nResult: false, hosts: 0, weights: 0\\n"
+    ],
+    [
+      "ext/standard/tests/network/gh24308.phpt",
+      "rust",
+      "\\nWarning: proc_open(): posix_spawn() failed: No such file or directory in /home/hatch/workspace/php-src/sapi/cli/tests/php_cli_server.inc on line 46\\n\\nFatal error: Uncaught TypeError: proc_get_status(): Argument #1 ($process) must be of type resource, false given in /home/hatch/workspace/php-src/sapi"
+    ],
+    [
+      "ext/standard/tests/network/setcookie.phpt",
+      "oracle-EXPECT",
+      "Fewer headers are being sent than expected - aborting"
+    ],
+    [
+      "ext/standard/tests/network/setcookie.phpt",
+      "rust",
+      "Fewer headers are being sent than expected - aborting"
+    ],
+    [
+      "ext/standard/tests/network/setcookie_array_option_error.phpt",
+      "oracle-EXPECTF",
+      "setcookie(): option \"unknown_key\" is invalid\\nsetcookie(): option array cannot have numeric keys\\nsetcookie(): option \"foo\" is invalid\\nsetcookie(): \"path\" option cannot contain \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetcookie(): \"domain\" option cannot contain \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n"
+    ],
+    [
+      "ext/standard/tests/network/setcookie_array_option_error.phpt",
+      "rust",
+      "setcookie(): option \"unknown_key\" is invalid\\nsetcookie(): option array cannot have numeric keys\\nsetcookie(): option \"foo\" is invalid\\nsetcookie(): \"path\" option cannot contain \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetcookie(): \"domain\" option cannot contain \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n"
+    ],
+    [
+      "ext/standard/tests/network/setcookie_error.phpt",
+      "oracle-EXPECTF",
+      "setcookie(): Argument #1 ($name) must not be empty\\nsetcookie(): Argument #1 ($name) cannot contain \"=\", \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetcookie(): \"path\" option cannot contain \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetcookie(): \"domain\" option cannot contain \",\", \";\""
+    ],
+    [
+      "ext/standard/tests/network/setcookie_error.phpt",
+      "rust",
+      "setcookie(): Argument #1 ($name) must not be empty\\nsetcookie(): Argument #1 ($name) cannot contain \"=\", \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetcookie(): \"path\" option cannot contain \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetcookie(): \"domain\" option cannot contain \",\", \";\""
+    ],
+    [
+      "ext/standard/tests/network/setrawcookie_error.phpt",
+      "oracle-EXPECTF",
+      "setrawcookie(): Argument #1 ($name) must not be empty\\nsetrawcookie(): Argument #1 ($name) cannot contain \"=\", \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetrawcookie(): Argument #2 ($value) cannot contain \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetrawcookie(): \"path\" option cannot"
+    ],
+    [
+      "ext/standard/tests/network/setrawcookie_error.phpt",
+      "rust",
+      "setrawcookie(): Argument #1 ($name) must not be empty\\nsetrawcookie(): Argument #1 ($name) cannot contain \"=\", \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetrawcookie(): Argument #2 ($value) cannot contain \",\", \";\", \" \", \"\\t\", \"\\r\", \"\\n\", \"\\013\", or \"\\014\"\\nsetrawcookie(): \"path\" option cannot"
+    ],
+    [
+      "ext/standard/tests/serialize/006.phpt",
+      "oracle-EXPECT",
+      "string(94) \"O:21:\"\ufffdberK\ufffd\ufffdli\ufffd\ufffd\":1:{s:27:\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdber\";s:18:\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\";}\"\\nobject(\ufffdberK\ufffd\ufffdli\ufffd\ufffd)#2 (1) {\\n  [\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdber\"]=>\\n  string(18) \"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\"\\n}\\nstring(58) \"a:1:{s:18:\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\";s:18:\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\";}\"\\narray(1) {\\n  [\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\"]=>\\n  string(18) \"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\"\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/serialize/006.phpt",
+      "rust",
+      "string(94) \"O:21:\"\ufffdberK\ufffd\ufffdli\ufffd\ufffd\":1:{s:27:\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdber\";s:18:\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\";}\"\\nobject(\ufffdberK\ufffd\ufffdli\ufffd\ufffd)#2 (1) {\\n  [\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdber\"]=>\\n  string(18) \"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\"\\n}\\nstring(58) \"a:1:{s:18:\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\";s:18:\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\";}\"\\narray(1) {\\n  [\"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\"]=>\\n  string(18) \"\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\"\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/serialize/bug68044.phpt",
+      "oracle-EXPECTF",
+      "\\nWarning: unserialize(): Numerical result out of range in /home/hatch/workspace/php-src/ext/standard/tests/serialize/.run-phpt-2205-bug68044.php on line 2\\n\\nWarning: Insufficient data for unserializing - 9223372036854775807 required, 1 present in /home/hatch/workspace/php-src/ext/standard/tests/seria"
+    ],
+    [
+      "ext/standard/tests/serialize/bug68044.phpt",
+      "rust",
+      "\\nWarning: unserialize(): Numerical result out of range in /home/hatch/workspace/php-src/ext/standard/tests/serialize/.run-phpt-2205-bug68044.php on line 2\\n\\nWarning: Insufficient data for unserializing - 9223372036854775807 required, 1 present in /home/hatch/workspace/php-src/ext/standard/tests/seria"
+    ],
+    [
+      "ext/standard/tests/serialize/bug71311.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Uncaught UnexpectedValueException: Error at offset 10 of 11 bytes in /home/hatch/workspace/php-src/ext/standard/tests/serialize/.run-phpt-2205-bug71311.php:2\\nStack trace:\\n#0 [internal function]: ArrayObject->unserialize('x:i:0;r:3;X')\\n#1 /home/hatch/workspace/php-src/ext/standard/tests"
+    ],
+    [
+      "ext/standard/tests/serialize/bug71311.phpt",
+      "rust",
+      "\\nFatal error: Uncaught UnexpectedValueException: Error at offset 10 of 11 bytes in /home/hatch/workspace/php-src/ext/standard/tests/serialize/.run-phpt-2205-bug71311.php:2\\nStack trace:\\n#0 [internal function]: ArrayObject->unserialize('x:i:0;r:3;X')\\n#1 /home/hatch/workspace/php-src/ext/standard/tests"
+    ],
+    [
+      "ext/standard/tests/serialize/bug71313.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Uncaught UnexpectedValueException: Error at offset 82 of 113 bytes in /home/hatch/workspace/php-src/ext/standard/tests/serialize/.run-phpt-2205-bug71313.php:2\\nStack trace:\\n#0 [internal function]: SplObjectStorage->unserialize('x:i:2;O:8:\"stdC...')\\n#1 /home/hatch/workspace/php-src/ext/s"
+    ],
+    [
+      "ext/standard/tests/serialize/bug71313.phpt",
+      "rust",
+      "\\nFatal error: Uncaught UnexpectedValueException: Error at offset 82 of 113 bytes in /home/hatch/workspace/php-src/ext/standard/tests/serialize/.run-phpt-2205-bug71313.php:2\\nStack trace:\\n#0 [internal function]: SplObjectStorage->unserialize('x:i:2;O:8:\"stdC...')\\n#1 /home/hatch/workspace/php-src/ext/s"
+    ],
+    [
+      "ext/standard/tests/serialize/incomplete_class.phpt",
+      "rust",
+      "object(__PHP_Incomplete_Class)#1 (0) {\\n}\\nThe script tried to modify a property on an incomplete object. Please ensure that the class definition \"unknown\" of the object you are trying to operate on was loaded _before_ unserialize() gets called or provide an autoloader to load the class definition\\n\\nWa"
+    ],
+    [
+      "ext/standard/tests/serialize/max_depth.phpt",
+      "rust",
+      "Invalid max_depth:\\nunserialize(): Option \"max_depth\" must be of type int, string given\\nunserialize(): Option \"max_depth\" must be greater than or equal to 0\\nArray:\\nbool(true)\\n\\nWarning: unserialize(): Maximum depth of 128 exceeded. The depth limit can be changed using the max_depth unserialize() optio"
+    ],
+    [
+      "ext/standard/tests/serialize/serialization_objects_001.phpt",
+      "oracle-EXPECTF",
+      "\\n--- Testing objects ---\\nobject(members)#1 (3) {\\n  [\"var_private\":\"members\":private]=>\\n  int(10)\\n  [\"var_protected\":protected]=>\\n  string(6) \"string\"\\n  [\"var_public\"]=>\\n  array(3) {\\n    [0]=>\\n    float(-100.1230000000000046611603465862572193145751953125)\\n    [1]=>\\n    string(6) \"string\"\\n    [2]=>\\n  "
+    ],
+    [
+      "ext/standard/tests/serialize/serialization_objects_001.phpt",
+      "rust",
+      "\\n--- Testing objects ---\\nobject(members)#1 (3) {\\n  [\"var_private\":\"members\":private]=>\\n  int(10)\\n  [\"var_protected\":protected]=>\\n  string(6) \"string\"\\n  [\"var_public\"]=>\\n  array(3) {\\n    [0]=>\\n    float(-100.1230000000000046611603465862572193145751953125)\\n    [1]=>\\n    string(6) \"string\"\\n    [2]=>\\n  "
+    ],
+    [
+      "ext/standard/tests/serialize/serialization_objects_002.phpt",
+      "oracle-EXPECTF",
+      "\\n--- Testing Variations in objects ---\\n\\nWarning: Undefined variable $file_handle in /home/hatch/workspace/php-src/ext/standard/tests/serialize/.run-phpt-2205-serialization_objects_002.php on line 45\\n\\nWarning: Undefined variable $file_handle in /home/hatch/workspace/php-src/ext/standard/tests/seriali"
+    ],
+    [
+      "ext/standard/tests/serialize/serialization_objects_002.phpt",
+      "rust",
+      "\\n--- Testing Variations in objects ---\\n\\nWarning: Undefined variable $file_handle in /home/hatch/workspace/php-src/ext/standard/tests/serialize/.run-phpt-2205-serialization_objects_002.php on line 45\\n\\nWarning: Undefined variable $file_handle in /home/hatch/workspace/php-src/ext/standard/tests/seriali"
+    ],
+    [
+      "ext/standard/tests/serialize/serialization_objects_005.phpt",
+      "rust",
+      "\\n\\n---> Various types of access on complete class:\\nobject(C)#2 (1) {\\n  [\"p\"]=>\\n  int(1)\\n}\\nbool(true)\\nint(1)\\nstring(13) \"ref1.original\"\\nstring(12) \"ref1.changed\"\\nstring(9) \"p.changed\"\\nbool(false)\\nbool(true)\\n\\nWarning: Undefined property: C::$x in /home/hatch/workspace/php-src/ext/standard/tests/seriali"
+    ],
+    [
+      "ext/standard/tests/serialize/serialization_objects_006.phpt",
+      "rust",
+      "object(__PHP_Incomplete_Class)#1 (0) {\\n}\\n\\nWarning: Unknown: The script tried to access a property on an incomplete object. Please ensure that the class definition \"unknown\" of the object you are trying to operate on was loaded _before_ unserialize() gets called or provide an autoloader to load the c"
+    ],
+    [
+      "ext/standard/tests/streams/bug46024.phpt",
+      "rust",
+      "sh: 1: ./target/release/php: not found\\nresource(6) of type (process)\\nbool(true)\\nbool(true)\\n"
+    ],
+    [
+      "ext/standard/tests/streams/bug48309.phpt",
+      "rust",
+      "te-- stream_copy_to_stream() --\\n\\nstring(2) \"st\"\\n-- fpassthru() --\\ntest\\nstring(0) \"\"\\n"
+    ],
+    [
+      "ext/standard/tests/streams/bug51056.phpt",
+      "rust-timeout",
+      "\\n[TIMEOUT after 60s]"
+    ],
+    [
+      "ext/standard/tests/streams/bug61115-1.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 9223372036854779904 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-2205-bug61115-1.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-2205-bug"
+    ],
+    [
+      "ext/standard/tests/streams/bug61115-1.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of %zu bytes exhausted (tried to allocate %zu bytes) in Unknown on line 0\\n"
+    ],
+    [
+      "ext/standard/tests/streams/bug64433.phpt",
+      "rust",
+      "\\nWarning: proc_open(): posix_spawn() failed: No such file or directory in /home/hatch/workspace/php-src/sapi/cli/tests/php_cli_server.inc on line 46\\n\\nFatal error: Uncaught TypeError: proc_get_status(): Argument #1 ($process) must be of type resource, false given in /home/hatch/workspace/php-src/sapi"
+    ]
+  ]
+}

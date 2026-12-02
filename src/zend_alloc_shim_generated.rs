@@ -21,52 +21,27 @@ use crate::ext_uri_uri_parser_whatwg::lxb_unicode_idna_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_host_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_parser_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_t;
-use crate::ext_spl_directory::php_stream;
-use crate::ext_spl_directory::php_stream_ops;
-use crate::ext_standard_basic_functions::php_stream_wrapper;
 use crate::ext_opcache_zend_accelerator::sapi_globals_struct;
 use crate::ext_opcache_zend_accelerator::sapi_module_struct;
 use crate::main_content_types::sapi_post_entry;
 use crate::ext_opcache_zend_accelerator::size_t;
 use crate::ext_uri_uri_parser_whatwg::uint16_t;
 use crate::ext_uri_uri_parser_whatwg::uint32_t;
-use crate::ext_standard_basic_functions::zend_file_handle;
 use crate::sccp::zend_function;
-use crate::ext_standard_basic_functions::zend_ini_parser_cb_t;
 use crate::zend::zend_ini_scanner_globals;
 use crate::ext_opcache_shared_alloc_mmap::zend_jit_globals;
 use crate::ext_opcache_zend_persist::zend_op_array;
 use crate::zend::zend_php_scanner_globals;
-use crate::ext_standard_basic_functions::zend_result;
 use crate::ext_opcache_zend_persist::zend_script;
 use crate::ext_opcache_zend_accelerator_module::zval;
 
 #[no_mangle]
 pub unsafe extern "C" fn __msan_unpoison(a: *const ::core::ffi::c_void, size: size_t) {
-    eprintln!("php-c2rust shim: __msan_unpoison called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn __msan_unpoison_string(a: *const ::core::ffi::c_char) {
-    eprintln!("php-c2rust shim: __msan_unpoison_string called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
 }
-
-#[no_mangle]
-pub unsafe extern "C" fn _php_glob_stream_get_count(stream: *mut php_stream, pflags: *mut ::core::ffi::c_int,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: _php_glob_stream_get_count called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn _php_glob_stream_get_path(stream: *mut php_stream, plen: *mut size_t,) -> *mut ::core::ffi::c_char {
-    eprintln!("php-c2rust shim: _php_glob_stream_get_path called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub static mut ini_scanner_globals: zend_ini_scanner_globals = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
 pub static mut ini_scanner_globals_0: zend_ini_scanner_globals = unsafe { ::core::mem::zeroed() };
@@ -232,12 +207,6 @@ pub unsafe extern "C" fn lxb_url_serialize_idna(idna: *mut lxb_unicode_idna_t, u
     eprintln!("php-c2rust shim: lxb_url_serialize_idna called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
 }
-
-#[no_mangle]
-pub static mut php_glob_stream_ops: php_stream_ops = unsafe { ::core::mem::zeroed() };
-
-#[no_mangle]
-pub static mut php_glob_stream_wrapper: php_stream_wrapper = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
 pub unsafe extern "C" fn php_register_internal_extensions() -> ::core::ffi::c_int {
@@ -503,17 +472,5 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_unprotect() {
     eprintln!("php-c2rust shim: zend_jit_unprotect called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zend_parse_ini_file(fh: *mut zend_file_handle, unbuffered_errors: bool, scanner_mode: ::core::ffi::c_int, ini_parser_cb: zend_ini_parser_cb_t, arg: *mut ::core::ffi::c_void,) -> zend_result {
-    eprintln!("php-c2rust shim: zend_parse_ini_file called but Zend/zend_ini_parser.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zend_parse_ini_string(str: *const ::core::ffi::c_char, unbuffered_errors: bool, scanner_mode: ::core::ffi::c_int, ini_parser_cb: zend_ini_parser_cb_t, arg: *mut ::core::ffi::c_void,) -> zend_result {
-    eprintln!("php-c2rust shim: zend_parse_ini_string called but Zend/zend_ini_parser.c is not translated yet");
     ::std::process::abort();
 }

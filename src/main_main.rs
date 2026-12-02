@@ -5798,7 +5798,14 @@ unsafe extern "C" fn php_zend_stream_fsizer(mut handle: *mut ::core::ffi::c_void
     }
     return 0 as size_t;
 }
-unsafe extern "C" fn php_stream_open_for_zend(mut handle: *mut zend_file_handle) -> zend_result {
+// Round 18: made pub — the harness wires this to
+// zend_stream_open_function (the zend_startup equivalent,
+// Zend/zend.c:967), so include/require and highlight_file open
+// streams through the SAPI path instead of the zend_fopen
+// fallback (which fails for fopencookie streams: fstat on a
+// fileno of -1 makes zend_stream_fixup fail silently).
+#[no_mangle]
+pub unsafe extern "C" fn php_stream_open_for_zend(mut handle: *mut zend_file_handle) -> zend_result {
     return php_stream_open_for_zend_ex(handle, USE_PATH | REPORT_ERRORS | STREAM_OPEN_FOR_INCLUDE);
 }
 #[no_mangle]
@@ -5880,7 +5887,11 @@ unsafe extern "C" fn php_free_request_globals() {
     executor_globals.filename_override = ::core::ptr::null_mut::<zend_string>();
     executor_globals.lineno_override = -(1 as ::core::ffi::c_int) as zend_long;
 }
-unsafe extern "C" fn php_message_handler_for_zend(
+// Round 18: made pub — the harness wires this to
+// zend_message_dispatcher_p (the zend_startup equivalent,
+// Zend/zend.c:968).
+#[no_mangle]
+pub unsafe extern "C" fn php_message_handler_for_zend(
     mut message: zend_long,
     mut data: *const ::core::ffi::c_void,
 ) {

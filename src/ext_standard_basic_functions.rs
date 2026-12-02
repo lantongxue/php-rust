@@ -6168,7 +6168,11 @@ pub static mut basic_functions_module: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn php_putenv_destructor(mut zv: *mut zval) {
+// Round 18: made pub — the harness inits basic_globals.putenv_ht
+// per request (the RINIT equivalent, PHP_RINIT_FUNCTION(basic))
+// and passes this destructor to _zend_hash_init.
+#[no_mangle]
+pub unsafe extern "C" fn php_putenv_destructor(mut zv: *mut zval) {
     let mut pe: *mut putenv_entry = (*zv).value.ptr as *mut putenv_entry;
     if !(*pe).previous_value.is_null() {
         putenv((*pe).previous_value);

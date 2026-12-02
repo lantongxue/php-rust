@@ -38,6 +38,45 @@ use crate::main_spprintf as sp;
 use crate::main_ticks as mt;
 use crate::main_main as mm;
 use crate::ext_standard_php_fopen_wrapper as fw;
+
+// Round 18: the fatal-error bailout. Each module declares the libc
+// setjmp entry itself (same pattern as the opcache translation);
+// the buf types are zend_execute_API's copies (the module that owns
+// executor_globals — each module's struct copies are distinct
+// types, so the bailout buf and the objects-store pointer must use
+// ea:: types, not zend.rs's). zend_objects_store_mark_destructed is
+// likewise declared here with ea::_zend_objects_store, the way
+// main_main.rs declares it with its own copy.
+extern "C" {
+    fn __sigsetjmp(__env: *mut ea::__jmp_buf_tag, __savemask: ::core::ffi::c_int)
+        -> ::core::ffi::c_int;
+    fn zend_objects_store_mark_destructed(objects: *mut ea::_zend_objects_store);
+    // Round 18: _zend_hash_init / zend_hash_destroy with
+    // basic_functions' HashTable type (each module's struct copies
+    // are distinct types — same pattern as main_main.rs declaring
+    // zend_objects_store_mark_destructed with its own copy). Used
+    // for the putenv_ht RINIT/RSHUTDOWN pair below.
+    fn _zend_hash_init(
+        ht: *mut bf::HashTable,
+        nSize: u32,
+        pDestructor: Option<unsafe extern "C" fn(*mut bf::zval)>,
+        persistent: bool,
+    );
+    fn zend_hash_destroy(ht: *mut bf::HashTable);
+    // Round 18: zend_destroy_rsrc_list / zend_close_rsrc_list with
+    // zend_execute_API's HashTable type (see the _zend_hash_init
+    // note above).
+    fn zend_destroy_rsrc_list(ht: *mut ea::HashTable);
+    fn zend_close_rsrc_list(ht: *mut ea::HashTable);
+}
+
+// Round 18: request_tail() runs at most once per request. The
+// fatal-error catch in run_script_inner calls request_tail() after a
+// bailout; if the fatal happened inside the tail itself (the gh20906
+// ob-handler lock error), a second run would re-invoke user ob
+// callbacks and re-run pcre deactivation — so the tail is guarded.
+static TAIL_ENTERED: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
 use crate::ext_standard_http_fopen_wrapper as hfw;
 use crate::ext_standard_ftp_fopen_wrapper as ffw;
 use crate::ext_uri_php_uri as uri;
@@ -69,6 +108,9 @@ use crate::main_content_types as mct;
 use crate::main_variables as mv;
 use crate::zend_list as zl;
 use crate::ext_standard_string as ss;
+use crate::ext_standard_image as ei;
+use crate::ext_standard_url_scanner_ex as us;
+use crate::main_streams_glob_wrapper as mgw;
 use crate::ext_hash_hash as hh;
 use crate::ext_pcre as pc;
 use crate::ext_random_random as rr;
@@ -538,6 +580,16 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 18: url_scanner_ex table (ext/standard/
+        // url_scanner_ex.c, zm_startup_url_scanner_ex) — registers
+        // url_rewriter.tags/host + session.trans_sid_tags/hosts.
+        // Without it ctx->tags stays NULL and the URL rewriter
+        // segfaults on the first tag during output flush (bug44394,
+        // bug76643). The MINIT is called directly (same pattern as
+        // the dir/user_streams MINITs below) with the same
+        // (module_number 0, MODULE_PERSISTENT) the other tables use.
+        let result = us::zm_startup_url_scanner_ex(crate::zend::MODULE_PERSISTENT, 0);
+        assert_eq!(result, us::SUCCESS);
     });
     // Round 17: the CLI's HARDCODED_INI (sapi/cli/php_cli.c:116,
     // applied at :1346): html_errors=0, implicit_flush=1,
@@ -584,6 +636,28 @@ pub unsafe fn request_startup() {
     );
     ea::executor_globals.error_reporting =
         if er.is_null() || *er == 0 { z::E_ALL } else { libc::atoi(er) };
+    // Round 18: url_rewriter RINIT (basic_functions.c:501,
+    // zm_activate_basic calls zm_activate_url_scanner_ex, which
+    // calls php_url_scanner_early_rinit) — zeroes both adapt
+    // contexts per request. The tags must then be re-applied: the
+    // ini on_modify (php_ini_on_update_tags) is what parses the
+    // tag strings into ctx->tags, and the memset above wipes them
+    // (without the re-apply the first output_add_rewrite_var
+    // flush segfaults on NULL tags, bug44394/bug76643). The -d
+    // loop in run_script_inner re-applies -d tag values the same
+    // way afterwards, so a -d url_rewriter.tags still wins.
+    us::php_url_scanner_early_rinit();
+    for name in ["url_rewriter.tags", "session.trans_sid_tags"] {
+        let v = zi::zend_ini_string(name.as_ptr() as *const c_char, name.len(), 0);
+        if !v.is_null() {
+            let s = unsafe { std::ffi::CStr::from_ptr(v) }.to_str().unwrap_or("");
+            apply_ini_entry(name, s);
+        }
+    }
+    // Round 18: zend_call_stack_init() lives in run_script_inner,
+    // after the -d loop (see there) — C applies -d at module startup,
+    // before zend_activate computes the limit, and the harness
+    // applies -d after request_startup.
     // Round 17: php_startup_sapi_content_types (main/main.c:2368,
     // php_module_startup) — registers the SAPI content types and
     // installs php_default_treat_data / php_default_input_filter /
@@ -683,6 +757,12 @@ pub unsafe fn request_startup() {
     // stream types re-registered with the same ids (1/2/3), so the
     // state stays consistent across tests.
     zl::zend_init_rsrc_list_dtors();
+    // Round 18 note: EG(regular_list) is re-init'd per request by
+    // init_compiler above (Zend/zend_compile.c:460 calls
+    // zend_init_rsrc_list) — that is what makes the tail's
+    // close+destroy safe: the next request starts with a fresh
+    // table instead of registering resources into the destroyed
+    // one (which corrupted the MM heap before this was understood).
     ms::php_init_stream_wrappers(0);
     // Round 13: `zend_init_rsrc_plist()` — inits EG(persistent_list).
     // In C it runs once in zend_startup (Zend/zend.c:1153 area);
@@ -697,6 +777,45 @@ pub unsafe fn request_startup() {
     PLIST_INIT.call_once(|| unsafe {
         zl::zend_init_rsrc_plist();
     });
+    // Round 18: image MINIT (ext/standard/image.c,
+    // PHP_MINIT_FUNCTION(image)) — inits the php_image_handlers
+    // table (persistent, MSHUTDOWN-destroyed in C, so Once here).
+    // Without it image_type_to_mime_type/extension segfault on the
+    // default branch's zend_hash_index_find_ptr for types with no
+    // switch case (11/12/999/0) — the table is empty (no handler
+    // is ever registered by the harness) but must be initialized.
+    // Note: must run before zend_optimize_script (run_script_inner):
+    // SCCP evaluates @compile-time-eval calls like
+    // image_type_to_extension(1000000, false) at optimize time.
+    static IMAGE_INIT: Once = Once::new();
+    IMAGE_INIT.call_once(|| unsafe {
+        let result = ei::zm_startup_image(0, 0);
+        assert_eq!(result, ei::SUCCESS);
+    });
+    // Round 18: url_adapt hosts tables (ext/standard/
+    // basic_functions.c:228-229, basic_globals_ctor = GINIT) —
+    // url_adapt_session_hosts_ht / url_adapt_output_hosts_ht,
+    // init once, persistent. check_host_whitelist (url_scanner_ex.c,
+    // called for every <form> with an absolute action URL) does
+    // zend_hash_num_elements on them; never-initialized tables
+    // segfault there (bug76643: <form action="http://...">). The
+    // url_rewriter.hosts / session.trans_sid_hosts on_modify
+    // handlers (in the table registered above) populate them.
+    static URL_HOSTS_INIT: Once = Once::new();
+    URL_HOSTS_INIT.call_once(|| unsafe {
+        _zend_hash_init(
+            &raw mut bf::basic_globals.url_adapt_session_hosts_ht,
+            0,
+            None,
+            true,
+        );
+        _zend_hash_init(
+            &raw mut bf::basic_globals.url_adapt_output_hosts_ht,
+            0,
+            None,
+            true,
+        );
+    });
     // Round 12: proc_open MINIT (ext/standard/proc_open.c) —
     // registers the "process" resource destructor. Per request,
     // not Once: the harness re-inits the destructors table above,
@@ -704,6 +823,21 @@ pub unsafe fn request_startup() {
     // php_init_stream_wrappers re-registering the stream types
     // with stable ids (1/2/3 for streams, then "process").
     po::zm_startup_proc_open(0, 0);
+    // Round 18: putenv_ht RINIT (ext/standard/basic_functions.c,
+    // PHP_RINIT_FUNCTION(basic): zend_hash_init(&BG(putenv_ht), 1,
+    // php_putenv_destructor)). The harness never runs
+    // zm_startup_basic, so the table stayed zeroed and the first
+    // putenv() segfaulted in zend_hash_del on NULL arHash (15
+    // tests). Per request, matching C's RINIT/RSHUTDOWN pair — the
+    // destroy in request_tail runs the destructors, restoring each
+    // var's previous value (so a test's putenv('TZ=...') does not
+    // leak into the next test in the same process).
+    _zend_hash_init(
+        &raw mut bf::basic_globals.putenv_ht,
+        1,
+        Some(bf::php_putenv_destructor as unsafe extern "C" fn(*mut bf::zval)),
+        false,
+    );
     // Mirror `zm_startup_basic` (ext/standard/basic_functions.c:344):
     // register the "php" URL wrapper. The full MINIT is not called,
     // so the harness registers it directly — same pattern as the
@@ -752,6 +886,17 @@ pub unsafe fn request_startup() {
         std::mem::transmute(&raw const msm::php_stream_rfc2397_wrapper),
     );
     assert_eq!(result, ms::SUCCESS);
+    // Round 18: same for "glob" (ext/standard/basic_functions.c
+    // `zm_startup_basic` :346 — the harness registers the wrappers
+    // by hand and glob was the one left out). The implementation TU
+    // (main/streams/glob_wrapper.c) landed this round; the wrapper
+    // struct is transmuted like the others. Without it every
+    // glob:// use warns "Unable to find the wrapper".
+    let result = ms::php_register_url_stream_wrapper(
+        b"glob\0".as_ptr() as *const c_char,
+        std::mem::transmute(&raw const mgw::php_glob_stream_wrapper),
+    );
+    assert_eq!(result, ms::SUCCESS);
     // Mirror `file_globals_ctor` (ext/standard/file.c): the file
     // module's globals ctor sets `def_chunk_size =
     // PHP_SOCK_CHUNK_SIZE` (8192). `_php_stream_alloc` copies it
@@ -763,6 +908,16 @@ pub unsafe fn request_startup() {
     // directly. (The ctor also memsets the struct, which is a no-op
     // here: the Rust static is already zero-initialized.)
     ef::file_globals.def_chunk_size = 8192;
+    // Round 18: RINIT reset (ext/standard/basic_functions.c:421,
+    // zm_activate_basic: FG(default_context) = NULL). The default
+    // context is allocated lazily by php_stream_context_alloc —
+    // which REGISTERS it as a resource — so the tail's rsrc destroy
+    // frees it at request end. Without this reset FG keeps
+    // dangling at the freed context and the next request's
+    // stream_socket_server segfaults in php_stream_context_get_option
+    // (the tcp_loopback_socket scanner test). C resets it every
+    // RINIT for exactly this reason.
+    ef::file_globals.default_context = ::core::ptr::null_mut();
     // Mirror ZEND_MINIT_FUNCTION(core) (main/main.c:2402): class
     // registration runs with EG(current_module) = the core module
     // entry. do_register_internal_class derefs it (->type, to decide
@@ -1476,6 +1631,16 @@ pub unsafe fn request_startup() {
     // EX(opline) = EG(exception_op) = zeros and the VM panics
     // dispatching opcode 0 with a NULL handler.
     crate::zend::zend_init_exception_op();
+    // Round 18: `zend_activate` (Zend/zend.c:1070-1071) also calls
+    // zend_init_call_trampoline_op() right after the exception op
+    // (the #ifndef ZTS block). The harness wired the exception op
+    // but missed this one, so EG(call_trampoline_op) stayed zeros
+    // and the VM panicked dispatching the ZEND_CALL_TRAMPOLINE op
+    // with a NULL handler — every __call trampoline test (8 .phpt:
+    // preg_replace_callback_*_trampoline, spl trampoline tests,
+    // tick_function_with_trampoline). Same per-request site as the
+    // exception op above.
+    crate::zend::zend_init_call_trampoline_op();
     // `zend_startup`'s function-pointer wiring (Zend/zend.c:992-1002).
     // Cross-module fn pointers need a transmute: each module has its
     // own layout-identical `zend_string` / `zend_execute_data` types.
@@ -1557,6 +1722,32 @@ pub unsafe fn request_startup() {
         ::core::ffi::VaList,
     ) = sp::php_printf_to_smart_string;
     z::zend_printf_to_smart_string = Some(std::mem::transmute(printf_to_smart_string_fn));
+    // Round 18: `zend_startup` (Zend/zend.c:961) also sets `zend_printf`
+    // itself from the utility table (`zuf.printf_function = php_printf`,
+    // main/main.c:2274). The harness wired zend_printf_to_smart_str
+    // (round 8) but never zend_printf, so highlight_string() /
+    // show_source() panicked on the None expect in zend_highlight
+    // (8 .phpt). Same signature, no transmute needed.
+    z::zend_printf = Some(crate::main_printf::php_printf);
+    // Round 18: `zend_startup` (Zend/zend.c:967-968) also wires
+    // `zend_stream_open_function` (zuf.stream_open_function =
+    // php_stream_open_for_zend, main/main.c:2281) and
+    // `zend_message_dispatcher_p` (zuf.message_handler =
+    // php_message_handler_for_zend, main/main.c:2283). The harness
+    // wired neither, so include/require and highlight_file opened
+    // streams through the zend_fopen fallback — which fails for
+    // fopencookie streams (fstat on fileno -1 makes
+    // zend_stream_fixup fail silently: fopencookie include read
+    // nothing) and for data: URLs in highlight_file — and the
+    // "Failed opening '%s' for highlighting / for inclusion"
+    // warnings never fired (zend_message_dispatcher no-ops when
+    // the pointer is NULL). The stream_open fn needs a transmute
+    // (per-module zend_file_handle copies); the message handler
+    // takes plain (zend_long, *const c_void), so it does not.
+    let stream_open_fn: unsafe extern "C" fn(*mut mm::zend_file_handle) -> mm::zend_result =
+        mm::php_stream_open_for_zend;
+    z::zend_stream_open_function = Some(std::mem::transmute(stream_open_fn));
+    z::zend_message_dispatcher_p = Some(mm::php_message_handler_for_zend);
     // Round 11: mirror `zend_startup` (Zend/zend.c) calling
     // `zend_startup_system_id()` — it inits the MD5 context that
     // the real `zend_add_system_entropy` (zend_system_id.c, landed
@@ -1684,11 +1875,45 @@ unsafe extern "C" fn cli_error_cb(
     error_lineno: u32,
     message: *mut z::zend_string,
 ) {
+    // Round 18: mirror php_error_cb (main/main.c:1389) — in
+    // EH_THROW mode (set by zend_replace_error_handling, e.g. the
+    // SplFileObject constructor around its stream open), warnings
+    // become exceptions instead of being displayed: the warning
+    // text (already prefixed with the function context by
+    // php_error_docref) is thrown as EG(exception_class). Fatal
+    // errors stay fatal, and notices/deprecations are untouched.
+    // This runs BEFORE the error_reporting gate below: C throws
+    // regardless of display. Without it `new SplFileObject` on a
+    // missing file printed the warning AND threw "Cannot open
+    // file", while the oracle only throws the RuntimeException
+    // whose message IS the warning text (bug55701).
+    let type_ = type_0 & z::E_ALL;
+    if ea::executor_globals.error_handling == z::EH_THROW {
+        match type_ {
+            t if t == z::E_WARNING
+                || t == z::E_CORE_WARNING
+                || t == z::E_COMPILE_WARNING
+                || t == z::E_USER_WARNING =>
+            {
+                if ea::executor_globals.exception.is_null() {
+                    // Per-module struct copies: the pointers need a
+                    // transmute (same pattern as the printf wiring).
+                    ex::zend_throw_error_exception(
+                        std::mem::transmute(ea::executor_globals.exception_class),
+                        std::mem::transmute(message),
+                        0,
+                        type_,
+                    );
+                }
+                return;
+            }
+            _ => {}
+        }
+    }
     // Round 16: mirror php_error_cb (main/main.c) — only display when
     // the type is in EG(error_reporting) (or is a core error). Without
     // this, `@` and error_reporting(0) suppress nothing: lcg_value()
     // printed 200 deprecations the oracle suppresses.
-    let type_ = type_0 & z::E_ALL;
     if (ea::executor_globals.error_reporting & type_) == 0
         && (type_ & (z::E_CORE_ERROR | z::E_CORE_WARNING)) == 0
     {
@@ -1763,8 +1988,73 @@ unsafe extern "C" fn cli_error_cb(
         return;
     }
     // display_errors == 1 (stdout): the existing capture write below.
-    let text = format!("\n{label}: {msg} in {file} on line {error_lineno}\n");
-    OUTPUT.lock().unwrap().extend_from_slice(text.as_bytes());
+    // Round 18: C's php_error_cb (main/main.c) bails out on fatal
+    // errors — ...
+    let fatal = matches!(
+        type_,
+        t if t == z::E_ERROR
+            || t == z::E_CORE_ERROR
+            || t == z::E_COMPILE_ERROR
+            || t == z::E_PARSE
+            || t == z::E_USER_ERROR
+            || t == z::E_RECOVERABLE_ERROR
+    );
+    // Round 18: an "Uncaught ..." fatal raised while an output
+    // handler is running (inside php_output_end_all's callback,
+    // OG(running) != NULL) is written into the handler's buffer in
+    // C and discarded when the handler fails (the callback threw),
+    // so the oracle never shows it — bug77751: the ob callback's
+    // "Object not initialized" fatal is invisible in the oracle, but
+    // the harness printed it straight to the capture. Skip the
+    // capture write for such a fatal; the fatal tail below still
+    // sets exit_status=255 and bails out. The suppression is
+    // deliberately narrow (only the zend_exception_error "Uncaught"
+    // report, only while a handler runs): other fatals raised
+    // during the flush are shown — e.g. the output-buffering lock
+    // fatal in ob_hl.php, which the oracle prints. Non-fatal errors
+    // during the flush (e.g. the "Producing output..." deprecation)
+    // are still shown: their handler succeeds and the buffer is
+    // flushed.
+    if !(fatal
+        && msg.starts_with("Uncaught ")
+        && !mo::output_globals.running.is_null())
+    {
+        let text = format!("\n{label}: {msg} in {file} on line {error_lineno}\n");
+        OUTPUT.lock().unwrap().extend_from_slice(text.as_bytes());
+    }
+    // Round 18: C's php_error_cb (main/main.c) bails out on fatal
+    // errors — this mirror only did the display/log half, so
+    // `trigger_error(..., E_USER_ERROR)` printed "Fatal error" and
+    // kept running (the AFTER line printed, exit 0), and the
+    // ob-handler lock fatal never stopped the gh20906 destructor
+    // recursion (60s hang). Mirror php_error_cb's tail:
+    // exit_status=255, restore the memory limit, mark objects
+    // destructed, reset the compiler if compiling a fatal, then
+    // zend_bailout() (unless E_DONT_BAIL). module_initialized is
+    // always true by the time this runs; the !display_errors 500
+    // header branch is skipped (no HTTP response code in the CLI).
+    // The bailout is guarded on EG(bailout) being installed (it is,
+    // by run_script_inner): a fatal outside a request would
+    // otherwise exit(-1) with the capture unflushed.
+    if fatal {
+        ea::executor_globals.exit_status = 255;
+        if type_0 & z::E_DONT_BAIL == 0 && !ea::executor_globals.bailout.is_null() {
+            crate::zend_alloc::zend_set_memory_limit(mm::core_globals.memory_limit as usize);
+            zend_objects_store_mark_destructed(
+                &raw mut ea::executor_globals.objects_store,
+            );
+            if c::compiler_globals.in_compilation
+                && (type_ == z::E_COMPILE_ERROR || type_ == z::E_PARSE)
+            {
+                c::shutdown_compiler();
+                c::zend_init_compiler_data_structures();
+            }
+            z::_zend_bailout(
+                b"src/harness.rs\0" as *const u8 as *const c_char,
+                line!() as u32,
+            );
+        }
+    }
 }
 
 /// Evaluate an ini `-d` value the way the ini parser does (round 16).
@@ -2006,6 +2296,35 @@ unsafe fn run_script_inner(
         // Route engine errors into the output capture (see cli_error_cb).
         z::zend_error_cb = Some(cli_error_cb);
     }
+    // Round 18: the fatal-error bailout. C's CLI wraps execute in
+    // zend_first_try/zend_catch (sapi/cli/php.c do_cli); php_error_cb
+    // longjmps there on fatal errors (see the cli_error_cb tail).
+    // The harness never installed one, so fatals fell through and
+    // execution continued (or the gh20906 destructor/ob recursion
+    // ran until the 60s timeout). Install EG(bailout) over the whole
+    // request (startup, compile, execute, tail); the catch branch
+    // below runs the tail once (guarded by TAIL_ENTERED) and returns
+    // the capture with EG(exit_status) (255, set before bailing).
+    // The catch branch must explicitly drop(_mm): the MM MutexGuard
+    // held across the request would otherwise leak and deadlock the
+    // next request. No fatal can occur inside request_startup's
+    // Once closures in practice (no user code runs there), so the
+    // longjmp-out-of-Once hazard is accepted; see NOTES.md round 18.
+    let mut __bailout: ea::sigjmp_buf = [ea::__jmp_buf_tag {
+        __jmpbuf: [0; 8],
+        __mask_was_saved: 0,
+        __saved_mask: ea::__sigset_t { __val: [0; 16] },
+    }; 1];
+    let __orig_bailout = ea::executor_globals.bailout;
+    ea::executor_globals.bailout = &raw mut __bailout;
+    TAIL_ENTERED.store(false, std::sync::atomic::Ordering::SeqCst);
+    if __sigsetjmp(&raw mut __bailout as *mut ea::__jmp_buf_tag, 0) != 0 {
+        // Bailed out from a fatal error.
+        ea::executor_globals.bailout = __orig_bailout;
+        request_tail();
+        drop(_mm);
+        return (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status);
+    }
     activate_interned_strings();
     request_startup();
     OUTPUT.lock().unwrap().clear();
@@ -2059,6 +2378,184 @@ unsafe fn run_script_inner(
         let _rc = apply_ini_entry(name, value);
     }
     mm::php_harness_module_startup_done();
+    // Round 18: zend_disable_functions (main/main.c:2409,
+    // php_module_startup) — deletes the disable_functions list
+    // from CG(function_table). The harness never calls
+    // php_module_startup, so -d disable_functions was silently
+    // ignored (ArrayObject asort/ksort/... kept working, 6 tests,
+    // plus ReflectionFunction_isDisabled_basic). Must run after
+    // the -d loop (the value is only visible then) and per
+    // request (the function table is rebuilt per request). The
+    // translated fn is a no-op for a NULL/empty list.
+    let df = zi::zend_ini_string(
+        b"disable_functions\0".as_ptr() as *const c_char,
+        17,
+        0,
+    );
+    api::zend_disable_functions(df);
+    // Round 18: deprecated/removed-directive check (main/main.c,
+    // php_module_startup, "Check for deprecated directives").
+    // The harness never calls php_module_startup, so -d
+    // allow_url_include=1 was silent (highlight_file.phpt expects
+    // "Deprecated: Directive 'allow_url_include' is deprecated in
+    // Unknown on line 0" first). Runs after the -d loop: C applies
+    // -d at module startup, before this check. An E_CORE_ERROR
+    // here bails out via the installed EG(bailout), like C's
+    // zend_try/zend_catch around the loop. The "Unknown on line 0"
+    // origin comes free: no script is executing yet, and
+    // php_harness_module_startup_done already ran, so it is not
+    // attributed to "PHP Startup".
+    let directive_checks: [(::core::ffi::c_int, *const c_char, *const c_char); 19] = [
+        (
+            z::E_DEPRECATED,
+            b"Directive '%s' is deprecated\0" as *const u8 as *const c_char,
+            b"allow_url_include\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"allow_call_time_pass_reference\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"asp_tags\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"define_syslog_variables\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"highlight.bg\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"magic_quotes_gpc\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"magic_quotes_runtime\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"magic_quotes_sybase\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"register_globals\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"register_long_arrays\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_gid\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_include_dir\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_exec_dir\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_allowed_env_vars\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_protected_env_vars\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"zend.ze1_compatibility_mode\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"track_errors\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"disable_classes\0" as *const u8 as *const c_char,
+        ),
+    ];
+    for (level, phrase, name) in directive_checks {
+        // Round 18 note: C uses cfg_get_long() here, but that reads
+        // configuration_hash, which is only filled by php_init_config
+        // parsing a php.ini file — the harness never runs it, so
+        // cfg_get_long always fails here. The harness equivalent is
+        // zend_ini_long() on the ini table, where the -d values
+        // actually land (same values C's check sees).
+        let mut value: z::zend_long = 0;
+        if !name.is_null() {
+            value = zi::zend_ini_long(name, libc::strlen(name), 0);
+        }
+        if value != 0 {
+            z::zend_error(level, phrase, name);
+        }
+    }
+    // Round 18: zend_call_stack_init() (Zend/zend_call_stack.c,
+    // called from zend_activate after the ini refresh) — computes
+    // EG(stack_base)/EG(stack_limit) from the detected stack (or the
+    // zend.max_allowed_stack_size / zend.reserved_stack_size ini
+    // values, defaults 0/49152 from the Zend table). The module was
+    // translated long ago and the VM loop already checks
+    // zend_call_stack_overflowed(stack_limit) on every iteration,
+    // but the harness never called the init, so stack_limit stayed
+    // NULL and the check never fired: infinite recursion (gh20906's
+    // __destruct/ob cycle, or plain `new A` in __destruct) ran until
+    // the native Rust stack overflowed (SIGABRT) or the 60s .phpt
+    // timeout. With the init wired, the VM throws "Maximum call
+    // stack size of 8339456 bytes ... reached" exactly like C.
+    // It MUST run after the -d loop above, not in request_startup:
+    // C applies -d at module startup, before zend_activate computes
+    // the limit; the harness applies -d after request_startup, and
+    // the on_modify handlers only update the size numbers — a
+    // `-d zend.max_allowed_stack_size=256K` test would otherwise
+    // still run with the 8 MiB default limit. Cheap (one
+    // /proc/self/maps scan) and idempotent, so per request is fine.
+    crate::zend_call_stack::zend_call_stack_init();
     // Round 17: php_hash_environment (main/php_variables.c, called
     // from php_request_startup): registers $argv/$argc into
     // EG(symbol_table) from SG(request_info).argc/argv and activates
@@ -2089,6 +2586,10 @@ unsafe fn run_script_inner(
                 ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
             }
             request_tail();
+            // Round 18: restore EG(bailout) before returning — the
+            // installed __bailout is a stack slot that dies with this
+            // frame; a later fatal must not longjmp into it.
+            ea::executor_globals.bailout = __orig_bailout;
             return (OUTPUT.lock().unwrap().clone(), 255);
         }
         assert!(!op_array.is_null(), "compile_string returned NULL for {code:?}");
@@ -2134,6 +2635,8 @@ unsafe fn run_script_inner(
         let ex_obj = ea::executor_globals.exception;
         if ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
             request_tail();
+            // Round 18: restore EG(bailout) (stack slot, see above).
+            ea::executor_globals.bailout = __orig_bailout;
             return (
                 OUTPUT.lock().unwrap().clone(),
                 ea::executor_globals.exit_status,
@@ -2146,15 +2649,66 @@ unsafe fn run_script_inner(
         let ex_obj = ea::executor_globals.exception;
         ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
         request_tail();
+        // Round 18: restore EG(bailout) (stack slot, see above).
+        ea::executor_globals.bailout = __orig_bailout;
         return (OUTPUT.lock().unwrap().clone(), 255);
     }
     request_tail();
-    (OUTPUT.lock().unwrap().clone(), 0)
+    // Round 18: restore EG(bailout) (stack slot, see above).
+    ea::executor_globals.bailout = __orig_bailout;
+    // Round 18: return EG(exit_status), not 0 — the tail may have
+    // set it to 255 for a swallowed shutdown exception (bug77751),
+    // and C's do_cli returns EG(exit_status) too. It is 0 by default
+    // (reset per request), so the normal path is unchanged.
+    (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status)
 }
 
 /// The end-of-request tail (mirrors RSHUTDOWN pieces): flush output
 /// buffers, run the pcre RSHUTDOWN, clear the tick-function list.
 unsafe fn request_tail() {
+    // Round 18: at most once per request (see TAIL_ENTERED) — the
+    // fatal-error catch calls the tail again after a bailout, and a
+    // second run would re-invoke user ob callbacks / re-deactivate.
+    if TAIL_ENTERED.swap(true, std::sync::atomic::Ordering::SeqCst) {
+        return;
+    }
+    // Round 18: putenv_ht RSHUTDOWN (ext/standard/
+    // basic_functions.c, PHP_RSHUTDOWN_FUNCTION(basic):
+    // zend_hash_destroy(&BG(putenv_ht))) — the pair of the RINIT
+    // init in request_startup. The destructors restore each var's
+    // previous value, so a test's putenv() does not leak into the
+    // next test in the same process.
+    zend_hash_destroy(&raw mut bf::basic_globals.putenv_ht);
+    // Round 18: php_request_shutdown steps 1-2 (main/main.c:2006,
+    // 2014) — call user shutdown functions, then __destruct().
+    // The harness never ran either: register_shutdown_function
+    // callbacks never fired and __destruct never ran at request
+    // end (bug71891, bug79710). Both are translated and pub
+    // (basic_functions.rs, zend.rs). They run before the output
+    // flush below, like C (destructors may echo). Each installs
+    // its own bailout; a fatal inside one lands in
+    // run_script_inner's catch, which re-calls this tail — the
+    // TAIL_ENTERED guard above makes that a no-op.
+    bf::php_call_shutdown_functions();
+    // Round 18: a shutdown function that throws (php_request_shutdown
+    // step 1, main/main.c:2006) is NOT wrapped in a zend_try in C, so
+    // the exception propagates and the CLI reports it as an uncaught
+    // fatal with exit 255 (b77751d: the oracle prints it). Report it
+    // here and clear it — otherwise a later throw during the
+    // destructors/flush would print it again via
+    // zend_throw_exception_internal's already-pending branch. An
+    // unwind-exit (exit()/die() inside a shutdown function) is not
+    // printed: it only carries the exit code, which is already in
+    // EG(exit_status).
+    if !ea::executor_globals.exception.is_null() {
+        let ex_obj = ea::executor_globals.exception;
+        if !ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
+            ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
+            ea::executor_globals.exit_status = 255;
+        }
+        ea::executor_globals.exception = std::ptr::null_mut();
+    }
+    z::zend_call_destructors();
     // Round 17: zend_ini_deactivate (Zend/zend_ini.c, called from
     // zend_deactivate at request end) — restores every ini entry
     // modified during the request to its pre-request value, calling
@@ -2179,6 +2733,54 @@ unsafe fn request_tail() {
     // handler stack, which php_output_activate rebuilds per request
     // anyway.)
     mo::php_output_end_all();
+    // Round 18: exceptions from __destruct (step 2) and from the
+    // output flush (step 3) are swallowed in C — both steps run
+    // inside zend_try in php_request_shutdown (main/main.c:2014,
+    // 2018) — so they must NOT be printed (bug77751: the oracle
+    // prints nothing for an ob callback that throws, it just exits
+    // 255). Clear any pending exception silently, but record the
+    // failure in the exit code. Clearing here, right after the
+    // flush, also stops a later throw during the resource destroy
+    // from printing this exception via zend_throw_exception_internal's
+    // already-pending branch.
+    if !ea::executor_globals.exception.is_null() {
+        ea::executor_globals.exception = std::ptr::null_mut();
+        ea::executor_globals.exit_status = 255;
+    }
+    // Round 18: send headers at request end (php_request_shutdown
+    // step 6, main/main.c:2032: php_output_deactivate sends them).
+    // The harness never calls php_output_deactivate (it would call
+    // php_header, still a stub), so sapi_send_headers is called
+    // directly — it is a no-op when headers were already sent, and
+    // it runs a registered header callback (bug71891: the callback
+    // echoes 'header'; a shutdown function it registers never
+    // runs, because php_call_shutdown_functions already ran above
+    // and php_free_shutdown_functions below only frees the list).
+    crate::zend_alloc_shim::sapi_send_headers();
+    // Round 18: php_request_shutdown step 7 + zend_deactivate
+    // (main/main.c:2040, Zend/zend.c:1393) — free the shutdown
+    // function list, then destroy the regular resource list.
+    // The rsrc destroy runs each resource's dtor, so streams
+    // left open at request end get their close callbacks
+    // (gh15205_2: a user stream wrapper's stream_close must fire
+    // even without an explicit fclose()). After the flush above:
+    // destructors may have written to streams.
+    bf::php_free_shutdown_functions();
+    // Round 18: close the regular resource list, then destroy it
+    // (zend_deactivate: shutdown_executor's zend_close_rsrc_list,
+    // then zend_destroy_rsrc_list). The close MUST come first: it
+    // runs each resource's dtor (e.g. a user stream wrapper's
+    // stream_close, gh15205_2) while the executor is still up —
+    // C's comment on zend_close_rsrc_list says user handlers must
+    // be called here, not in the destroy, "at that point the
+    // executor has already shut down and the process would crash".
+    // The first version of this tail called destroy without close
+    // and corrupted the MM heap (spl+stream_filters in the shared
+    // test process): the user close callbacks ran with the symbol
+    // table already destroyed. After the close every entry is
+    // marked type=-1, so the destroy only frees the structs.
+    zend_close_rsrc_list(&raw mut ea::executor_globals.regular_list);
+    zend_destroy_rsrc_list(&raw mut ea::executor_globals.regular_list);
     // Round 14: mirror PHP_RSHUTDOWN_FUNCTION(pcre) — frees the
     // per-request gctx_zmm + the cached subpats tables.
     pc::zm_deactivate_pcre(0, 0);
@@ -2186,4 +2788,13 @@ unsafe fn request_tail() {
     // clears the tick-function list so one test's registered tick
     // functions don't leak into the next request.
     mt::php_deactivate_ticks();
+    // Round 18: catch-all for exceptions raised by the remaining
+    // shutdown steps (header callback, resource dtors): C swallows
+    // them in zend_try and clears the pending exception in
+    // shutdown_executor, exiting 255. Never let a pending exception
+    // escape the tail — the next request would trip over it.
+    if !ea::executor_globals.exception.is_null() {
+        ea::executor_globals.exception = std::ptr::null_mut();
+        ea::executor_globals.exit_status = 255;
+    }
 }
