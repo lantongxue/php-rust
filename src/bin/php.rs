@@ -30,10 +30,9 @@
 // optchr to 0 first (`-n --rf` -> char 1).
 //
 // Known gaps (documented in NOTES.md, round 31):
-//   - -B/-R/-F/-E/--repeat (PROCESS_STDIN / repeat) are not
-//     implemented: the bin prints a clear error instead of silently
-//     doing the wrong thing. They need a harness entry that runs
-//     several code fragments in one request.
+//   - C's `--repeat 0` / negative-count infinite loop is deliberately
+//     NOT reproduced: atoi<=0 runs once (same precedent as the
+//     `php -l -- <arg>` loop below).
 //   - C's `php -l -- <arg>` infinite loop (linting stdin forever) is
 //     deliberately NOT reproduced: the bin lints stdin once.
 //   - execute-path parse errors print the as-given relative path
@@ -131,6 +130,30 @@ fn c_str(bytes: &[::core::ffi::c_char]) -> &str {
         .unwrap_or("?")
 }
 
+/// C's atoi (stdlib.h) for --repeat's count: skip leading
+/// whitespace, an optional sign, then digits, stopping at the
+/// first non-digit; 0 when there are no digits. Overflow is
+/// undefined in C; saturate here.
+fn atoi(s: &str) -> i32 {
+    let b = s.as_bytes();
+    let mut i = 0;
+    while i < b.len() && (b[i] == b' ' || b[i] == b'\t' || b[i] == b'\n' || b[i] == 0x0b || b[i] == 0x0c || b[i] == b'\r') {
+        i += 1;
+    }
+    let mut neg = false;
+    if i < b.len() && (b[i] == b'-' || b[i] == b'+') {
+        neg = b[i] == b'-';
+        i += 1;
+    }
+    let mut v: i64 = 0;
+    while i < b.len() && b[i].is_ascii_digit() {
+        v = v.saturating_mul(10).saturating_add((b[i] - b'0') as i64);
+        i += 1;
+    }
+    if neg { v = -v; }
+    v.clamp(i32::MIN as i64, i32::MAX as i64) as i32
+}
+
 fn print_version() {
     // C's php_get_version banner (main/main.c:126):
     //   PHP <version> (<sapi>) (built: <date>) (NTS)
@@ -149,6 +172,17 @@ fn print_version() {
     println!("Copyright (c) The PHP Group");
     println!("Zend Engine v{zend_version}, Copyright (c) Zend Technologies");
     println!("    with Zend OPcache v{version}, Copyright (c), by Zend Technologies");
+}
+
+/// Wrap bare code in `<?php ` (the -r arm does the same): the
+/// harness compiles with ZEND_COMPILE_POSITION_AT_OPEN_TAG, so
+/// code without an open tag would run as inline HTML.
+fn wrap_code(code: &str) -> String {
+    if code.trim_start().starts_with("<?") {
+        code.to_string()
+    } else {
+        format!("<?php {code}")
+    }
 }
 
 /// Escape a string for embedding in a single-quoted PHP literal.
@@ -910,6 +944,8 @@ enum Mode {
     Highlight,
     Strip,
     CliDirect,
+    /// Round 32: -B/-R/-F/-E (PROCESS_STDIN, php_cli.c:997).
+    ProcessStdin,
     Reflection(ReflKind, String),
     ShowIniConfig,
     ShowIniDiff,
@@ -920,7 +956,16 @@ struct ScanC {
     script_file: Option<String>,
     exec_direct: Option<String>,
     param_error: Option<String>,
-    unsupported: Option<String>,
+    /// Round 32: -B/-R/-F/-E (PROCESS_STDIN, php_cli.c:754-793).
+    /// exec_run and process_file share the run slot (C's
+    /// `exec_run || script_file` check); -B/-E each have their own.
+    exec_begin: Option<String>,
+    exec_run: Option<String>,
+    exec_end: Option<String>,
+    process_file: Option<String>,
+    /// Round 32: --repeat count (php_cli.c:846-847, atoi). 1 by
+    /// default; C repeats the whole dispatch num_repeats times.
+    num_repeats: i32,
     positionals: Vec<String>,
     ended_by_dashdash: bool,
     /// -H: C zeroes argv after request startup but before the mode
@@ -1003,15 +1048,22 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
         script_file: None,
         exec_direct: None,
         param_error: None,
-        unsupported: None,
+        exec_begin: None,
+        exec_run: None,
+        exec_end: None,
+        process_file: None,
+        num_repeats: 1,
         positionals: vec![],
         ended_by_dashdash: false,
         hide_argv: false,
     };
-    // -B/-R/-F/-E set the PROCESS_STDIN mode in C. The mode is
-    // not implemented here, but the flag is tracked so the -f/-r/
-    // -s/-w conflict checks still fire the way C's do.
-    let mut process_stdin = false;
+    // Round 32: -B/-R/-F/-E set the PROCESS_STDIN mode in C
+    // (php_cli.c:754-793), with the exact conflict rules: -B/-E
+    // each may appear once (else "You can use -B/-E only once."),
+    // -R/-F share the run slot (else "You can use -R or -F only
+    // once."), and any of them against another non-STANDARD mode
+    // is the mode conflict. -H zeroes these argv strings before
+    // the dispatch (like -r), handled at the dispatch site.
     loop {
         match g.next(argv) {
             NextOpt::Opt(OptCode::Short(b'a'), _) => {
@@ -1036,26 +1088,74 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
                 // strings before the mode dispatch (see ScanC).
                 out.hide_argv = true;
             }
-            NextOpt::Opt(OptCode::Short(b'B'), _)
-            | NextOpt::Opt(OptCode::Short(b'R'), _)
-            | NextOpt::Opt(OptCode::Short(b'F'), _)
-            | NextOpt::Opt(OptCode::Short(b'E'), _) => {
-                process_stdin = true;
-                if out.unsupported.is_none() {
-                    out.unsupported = Some(
-                        "php: -B/-R/-F/-E (process stdin) is not implemented in this build"
-                            .to_string(),
-                    );
+            NextOpt::Opt(OptCode::Short(b'B'), Some(v)) => {
+                if out.mode == Mode::ProcessStdin {
+                    if out.exec_begin.is_some() {
+                        out.param_error =
+                            Some("You can use -B only once.\n".to_string());
+                    } else {
+                        out.exec_begin = Some(v);
+                    }
+                } else if out.mode != Mode::Standard {
+                    out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
+                } else {
+                    out.mode = Mode::ProcessStdin;
+                    out.exec_begin = Some(v);
                 }
             }
-            NextOpt::Opt(OptCode::Repeat, _) => {
-                if out.unsupported.is_none() {
-                    out.unsupported =
-                        Some("php: --repeat is not implemented in this build".to_string());
+            NextOpt::Opt(OptCode::Short(b'R'), Some(v)) => {
+                if out.mode == Mode::ProcessStdin {
+                    if out.exec_run.is_some() || out.process_file.is_some() {
+                        out.param_error =
+                            Some("You can use -R or -F only once.\n".to_string());
+                    } else {
+                        out.exec_run = Some(v);
+                    }
+                } else if out.mode != Mode::Standard {
+                    out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
+                } else {
+                    out.mode = Mode::ProcessStdin;
+                    out.exec_run = Some(v);
                 }
+            }
+            NextOpt::Opt(OptCode::Short(b'F'), Some(v)) => {
+                if out.mode == Mode::ProcessStdin {
+                    if out.exec_run.is_some() || out.process_file.is_some() {
+                        out.param_error =
+                            Some("You can use -R or -F only once.\n".to_string());
+                    } else {
+                        out.process_file = Some(v);
+                    }
+                } else if out.mode != Mode::Standard {
+                    out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
+                } else {
+                    out.mode = Mode::ProcessStdin;
+                    out.process_file = Some(v);
+                }
+            }
+            NextOpt::Opt(OptCode::Short(b'E'), Some(v)) => {
+                if out.mode == Mode::ProcessStdin {
+                    if out.exec_end.is_some() {
+                        out.param_error =
+                            Some("You can use -E only once.\n".to_string());
+                    } else {
+                        out.exec_end = Some(v);
+                    }
+                } else if out.mode != Mode::Standard {
+                    out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
+                } else {
+                    out.mode = Mode::ProcessStdin;
+                    out.exec_end = Some(v);
+                }
+            }
+            NextOpt::Opt(OptCode::Repeat, Some(v)) => {
+                // C's `case 16: num_repeats = atoi(php_optarg)`
+                // (php_cli.c:846-847): no conflict check, last
+                // one wins.
+                out.num_repeats = atoi(&v);
             }
             NextOpt::Opt(OptCode::Short(b'f'), Some(v)) => {
-                if out.mode == Mode::CliDirect || process_stdin {
+                if out.mode == Mode::CliDirect || out.mode == Mode::ProcessStdin {
                     out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
                 } else if out.script_file.is_some() {
                     out.param_error = Some("You can use -f only once.\n".to_string());
@@ -1066,7 +1166,7 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
             NextOpt::Opt(OptCode::Short(b'r'), Some(v)) => {
                 if out.mode == Mode::CliDirect {
                     out.param_error = Some("You can use -r only once.\n".to_string());
-                } else if out.mode != Mode::Standard || process_stdin {
+                } else if out.mode != Mode::Standard {
                     out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
                 } else {
                     out.mode = Mode::CliDirect;
@@ -1077,19 +1177,19 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
                 // Lint is ignored unless the mode is still
                 // STANDARD (php_cli.c:581-583): `-s -l` highlights,
                 // `-r code --rf` reflects, `-l -r` conflicts.
-                if out.mode == Mode::Standard && !process_stdin {
+                if out.mode == Mode::Standard {
                     out.mode = Mode::Lint;
                 }
             }
             NextOpt::Opt(OptCode::Short(b's'), _) => {
-                if out.mode == Mode::CliDirect || process_stdin {
+                if out.mode == Mode::CliDirect || out.mode == Mode::ProcessStdin {
                     out.param_error = Some(PARAM_HIGHLIGHT.to_string());
                 } else {
                     out.mode = Mode::Highlight;
                 }
             }
             NextOpt::Opt(OptCode::Short(b'w'), _) => {
-                if out.mode == Mode::CliDirect || process_stdin {
+                if out.mode == Mode::CliDirect || out.mode == Mode::ProcessStdin {
                     out.param_error = Some(PARAM_STRIP.to_string());
                 } else {
                     out.mode = Mode::Strip;
@@ -1201,15 +1301,11 @@ fn main() -> ExitCode {
         Err(rc) => return rc,
     };
 
-    // param_error (C's PUTS + exit 1) wins over the unsupported
-    // error: `-R x -a` prints the readline message on the oracle.
+    // param_error (C's PUTS + exit 1) wins over everything else:
+    // `-R x -a` prints the readline message on the oracle.
     if let Some(msg) = &c.param_error {
         print!("{msg}");
         let _ = std::io::stdout().flush();
-        return ExitCode::from(1);
-    }
-    if let Some(msg) = &c.unsupported {
-        eprintln!("{msg}");
         return ExitCode::from(1);
     }
 
@@ -1242,7 +1338,18 @@ fn main() -> ExitCode {
     }
 
     // --- pass-2 mode dispatch ---
-    match c.mode {
+    // Round 32: --repeat re-runs the whole dispatch with a fresh
+    // request per iteration (C's do_repeat, php_cli.c:884/1193):
+    // "Executing for the first time...\n" once before the first
+    // run (num_repeats > 1), "Finished execution, repeating...\n"
+    // before each later run. The immediates (-i/-v/-m) and -S
+    // already returned above, so they never repeat — like C, where
+    // main's pass-1 handles -i/-v/-m before do_cli and the server
+    // blocks. atoi<=0 runs once: C loops forever there (num_repeats
+    // goes negative and never hits 0), deliberately not reproduced
+    // (same precedent as `php -l -- <arg>`).
+    let run_once = || -> ExitCode {
+        match c.mode.clone() {
         Mode::CliDirect => {
             // -H zeroes the -r code (a pointer into argv) before
             // the dispatch: the code runs empty (no output, rc 0).
@@ -1259,6 +1366,52 @@ fn main() -> ExitCode {
                 format!("<?php {code}")
             };
             run_snippet(&code, &ini, &argv, "Standard input code")
+        }
+        Mode::ProcessStdin => {
+            // Round 32: -B/-R/-F/-E. -H zeroes the -B/-R/-E code
+            // strings (pointers into argv) before the dispatch, so
+            // they run empty — like -r (php_cli.c:945). The -F file
+            // is NOT zeroed (opened before the zeroing); C opens it
+            // at startup (cli_seek_file_begin, php_cli.c:897), so a
+            // missing file is "Could not open input file" even with
+            // empty stdin, while a parse error only surfaces per
+            // line (both probed). The harness reads stdin line by
+            // line inside one request. The -B/-R/-E code is wrapped
+            // in `<?php ` like -r (the harness compiles at open
+            // tag); the -F file is not (C executes it as a file,
+            // so a file without `<?php` is inline HTML there too).
+            let begin = c
+                .exec_begin
+                .as_deref()
+                .map(|s| wrap_code(if c.hide_argv { "" } else { s }));
+            let run = c
+                .exec_run
+                .as_deref()
+                .map(|s| wrap_code(if c.hide_argv { "" } else { s }));
+            let end = c
+                .exec_end
+                .as_deref()
+                .map(|s| wrap_code(if c.hide_argv { "" } else { s }));
+            let file_code = match &c.process_file {
+                Some(f) => match std::fs::read(f) {
+                    Ok(bytes) => Some((f.clone(), String::from_utf8_lossy(&bytes).into_owned())),
+                    Err(_) => return open_failed(f),
+                },
+                None => None,
+            };
+            let mut argv = vec!["Standard input code".to_string()];
+            argv.extend_from_slice(&c.positionals);
+            let (_out, rc) = unsafe {
+                harness::process_stdin(
+                    begin.as_deref(),
+                    run.as_deref(),
+                    file_code.as_ref().map(|(p, s)| (p.as_str(), s.as_str())),
+                    end.as_deref(),
+                    &ini_refs(&ini),
+                    &argv,
+                )
+            };
+            ExitCode::from(rc as u8)
         }
         Mode::Lint => {
             let sources = lint_sources(
@@ -1398,5 +1551,20 @@ fn main() -> ExitCode {
                 }
             }
         }
+        }
+    };
+    let repeats = c.num_repeats.max(1);
+    if repeats > 1 {
+        print!("Executing for the first time...\n");
+        let _ = std::io::stdout().flush();
     }
+    let mut rc = ExitCode::SUCCESS;
+    for i in 0..repeats {
+        if i > 0 {
+            print!("Finished execution, repeating...\n");
+            let _ = std::io::stdout().flush();
+        }
+        rc = run_once();
+    }
+    rc
 }

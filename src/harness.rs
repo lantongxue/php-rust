@@ -2719,6 +2719,20 @@ enum CliRunMode<'a> {
     Lint { sources: &'a [LintSource<'a>] },
     IniDiff,
     DisplayIniMain,
+    /// Round 32: `php -B/-R/-F/-E` (PROCESS_STDIN, php_cli.c:997):
+    /// begin code once, then per stdin line set $argn/$argi and
+    /// eval the run code (or execute the -F file per line), then
+    /// end code once. Owned Strings: the pieces come from scan C
+    /// (argv strings / a file read by the bin), not from borrowed
+    /// sources. `file` is (path, contents) — the bin already
+    /// checked the file opens (C opens it at startup,
+    /// php_cli.c:897).
+    ProcessStdin {
+        begin: Option<String>,
+        run: Option<String>,
+        file: Option<(String, String)>,
+        end: Option<String>,
+    },
 }
 
 /// Round 31: `php -l` — lint each source in ONE request (C's
@@ -2759,6 +2773,31 @@ pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (
         true,
         argv,
         CliRunMode::DisplayIniMain,
+    )
+}
+
+/// Round 32: `php -B/-R/-F/-E` — process stdin line by line in ONE
+/// request (C's do_cli PROCESS_STDIN case, php_cli.c:997-1052).
+pub unsafe fn process_stdin(
+    begin: Option<&str>,
+    run: Option<&str>,
+    file: Option<(&str, &str)>,
+    end: Option<&str>,
+    ini: &[(&str, &str)],
+    argv: &[String],
+) -> (Vec<u8>, i32) {
+    run_script_inner(
+        "",
+        "Standard input code",
+        ini,
+        true,
+        argv,
+        CliRunMode::ProcessStdin {
+            begin: begin.map(str::to_string),
+            run: run.map(str::to_string),
+            file: file.map(|(p, c)| (p.to_string(), c.to_string())),
+            end: end.map(str::to_string),
+        },
     )
 }
 
@@ -4325,6 +4364,219 @@ fn normalize_ini_value_fallback(raw_value: &str) -> Option<String> {
     }
 }
 
+/// Round 32: compile + optimize + execute ONE code string inside
+/// the current request, mirroring zend_eval_string_ex(code, NULL,
+/// filename, 1) — the unit C's PROCESS_STDIN loop evaluates per
+/// line (and the unit the Execute path runs once). Returns
+/// Some(255) when a compile error or uncaught exception was
+/// printed (the caller then sets EG(exit_status)=255, which is
+/// what stops C's `while (EG(exit_status) == SUCCESS)` loop —
+/// probed: after a throw in -R code the next line never runs, but
+/// -E still does), and None when the unit completed normally
+/// (including unwind-exit and a handler-swallowed exception) — the
+/// caller then reads EG(exit_status) AFTER request_tail, which may
+/// itself set 255 for a swallowed shutdown exception (bug77751,
+/// round 18). Does NOT run request_tail and does NOT restore
+/// EG(bailout): the caller runs both once at the end, so the loop
+/// can eval many units in one request. A true fatal (E_ERROR
+/// longjmp) bypasses this entirely via the sigsetjmp catch in
+/// run_script_inner — like C's do_cli try, which also skips -E on
+/// a real fatal.
+unsafe fn eval_code_unit(code: &str, filename: &str, cli_mode: bool) -> Option<i32> {
+    let cstr = CString::new(code).unwrap();
+    let src = zend_string_init(cstr.as_ptr(), code.len(), false);
+    // Call through the `zend_compile_string` pointer, the real engine
+    // dispatch path (set by request_startup above).
+    let compile = c::zend_compile_string.expect("zend_compile_string wired");
+    let fname = CString::new(filename).unwrap();
+    let op_array = compile(
+        src as *mut c::zend_string,
+        fname.as_ptr(),
+        s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position,
+    );
+    if op_array.is_null() {
+        if cli_mode {
+            // C's zenderror throws a ParseError exception instead of
+            // printing; the caller prints it via zend_exception_error
+            // (like zend_eval_stringl does). Without this the CLI
+            // exits 255 with no message at all.
+            if !ea::executor_globals.exception.is_null() {
+                let ex_obj = ea::executor_globals.exception;
+                ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
+            }
+            return Some(255);
+        }
+        assert!(!op_array.is_null(), "compile_string returned NULL for {code:?}");
+    }
+    // Round 19: the main script is compiled via zend_compile_string,
+    // so its op_array type is ZEND_EVAL_CODE — but a file-compiled
+    // primary script is ZEND_USER_FUNCTION, and
+    // get_active_function_name returns "main" only for
+    // ZEND_USER_FUNCTION (it prints "Unknown" for eval code). Without
+    // this, warnings raised in the main script read "Warning:
+    // Unknown:" instead of "Warning: main():" (4 serialization
+    // tests). Set it right after compile, before the optimizer
+    // copies the struct (the optimizer preserves the type).
+    unsafe { (*op_array).type_0 = c::ZEND_USER_FUNCTION as u8; }
+    // Round 19: mirror php_execute_script (main/main.c:2656) —
+    // register the primary script's real path in EG(included_files),
+    // so get_included_files() lists it first (the include machinery
+    // already adds included files; only the main script was missing).
+    // C only does this when the file was opened from a path (not
+    // stdin: filename is "Standard input code", and not -r: "Command
+    // line code" fails expand_filepath) and uses the expanded real
+    // path. Resolve with the translated expand_filepath (not
+    // std::fs::canonicalize): like C it resolves the real path AND
+    // populates the realpath cache, so realpath_cache_get() sees the
+    // script's directory (realpath_cache). A NULL return
+    // (unresolvable) adds nothing, like C.
+    if filename != "Standard input code"
+        && filename != "Command line code"
+        && filename != "Command line begin code"
+        && filename != "Command line run code"
+        && filename != "Command line end code"
+    {
+        let cname = CString::new(filename).unwrap();
+        let mut realbuf = vec![0 as c_char; 4096];
+        let real = mfw::expand_filepath(cname.as_ptr(), realbuf.as_mut_ptr());
+        if !real.is_null() {
+            let path = unsafe { ::std::ffi::CStr::from_ptr(real) }
+                .to_string_lossy()
+                .into_owned();
+            let zstr = zend_string_init(path.as_ptr() as *const c_char, path.len(), false);
+            let added = h::zend_hash_add_empty_element(
+                std::mem::transmute(&raw mut ea::executor_globals.included_files),
+                std::mem::transmute(zstr),
+            );
+            if added.is_null() {
+                // Duplicate key: the hash did not take ownership.
+                zend_string_release(std::mem::transmute(zstr));
+            }
+        }
+    }
+    // Round 10: run the optimizer over the compiled op_array, the
+    // way OPcache calls `zend_optimize_script()` on a compiled
+    // script (PHP 8.5 has no compiler hook for it — the optimizer
+    // only runs from ext/opcache). Build a `zend_script` around the
+    // op_array: the optimizer works on `script.main_op_array` in
+    // place and the passes may reallocate the opcode array, so copy
+    // the struct in and back out. The function/class tables are
+    // initialized empty — a zeroed table would segfault
+    // `zend_hash_find_ptr` (round 9's configuration_hash lesson) —
+    // and the foreach loops then just visit main_op_array.
+    // `filename` stays NULL: no pass reads it at debug_level 0.
+    // Level -1 is OPcache's default (all passes, including the
+    // call-graph path for pass 6+7).
+    let mut script: opt::zend_script = std::mem::zeroed();
+    script.main_op_array = std::ptr::read(op_array as *mut opt::zend_op_array);
+    h::_zend_hash_init(
+        std::mem::transmute(&mut script.function_table),
+        8,
+        None,
+        true,
+    );
+    h::_zend_hash_init(
+        std::mem::transmute(&mut script.class_table),
+        8,
+        None,
+        true,
+    );
+    opt::zend_optimize_script(&mut script, -1, 0);
+    std::ptr::write(op_array as *mut opt::zend_op_array, script.main_op_array);
+    let mut retval: e::zval = std::mem::zeroed();
+    e::zend_execute(op_array as *mut e::zend_op_array, &mut retval);
+    zend_string_release(src);
+    if cli_mode && !ea::executor_globals.exception.is_null() {
+        // Round 17: exit()/die() throws an unwind-exit exception
+        // (zend_ce_unwind_exit, via zend_throw_unwind_exit from
+        // zif_exit). C's php_execute_simple_script returns
+        // EG(exit_status) for it — 0 by default, or the exit()/die()
+        // argument — instead of printing a fatal and exiting 255.
+        // Round 32: clear the exception slot (C's
+        // zend_eval_stringl_ex clears it via zend_exception_error,
+        // which just NULLs it for unwind-exit, no print): the loop
+        // evals the next unit with a clean slot, or the VM unwinds
+        // immediately and the -E code never runs (probed: exit(3)
+        // in -R still runs -E, while the throw path — which clears
+        // via zend_exception_error — already did).
+        let ex_obj = ea::executor_globals.exception;
+        if ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
+            ea::executor_globals.exception = std::ptr::null_mut();
+            return None;
+        }
+        // Uncaught exception: mirror php_execute_script, which calls
+        // zend_exception_error and exits 255. Print it before the
+        // request tail (C prints the fatal before RSHUTDOWN flushes
+        // the output buffers), then return the full capture.
+        // Round 19: mirror zend_execute_script (Zend/zend.c:2004)
+        // first — an uncaught exception goes to the user exception
+        // handler, if one is set, before the fatal is printed. The
+        // handler runs with the exception as its argument; if it
+        // throws, the NEW exception is what gets printed (bug76536:
+        // the handler re-throws, so the fatal is the second
+        // ErrorException, "thrown in" the handler, with the
+        // handler-invocation frame in its trace); if it returns
+        // normally the exception is swallowed and the request ends
+        // with EG(exit_status) instead of a fatal (a handler that
+        // only logs lets the script "succeed" with exit 0). The
+        // translated zend_user_exception_handler is faithful to C
+        // (including the early return for unwind-exit, already
+        // handled above) and the bailout inside it longjmps to the
+        // catch above when the handler's throw is printed via
+        // zend_throw_exception_internal, so the code after it only
+        // runs when no fatal was printed.
+        if ea::executor_globals.user_exception_handler.u1.type_info
+            != z::IS_UNDEF as u32
+        {
+            z::zend_user_exception_handler();
+        }
+        if !ea::executor_globals.exception.is_null() {
+            let ex_obj = ea::executor_globals.exception;
+            ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
+            return Some(255);
+        }
+        // The handler swallowed the exception: fall through to the
+        // normal return below; the exit code is EG(exit_status).
+    }
+    None
+}
+
+/// Round 32: set $argn (the line, trailing \n/\r stripped) and
+/// $argi (the 1-based line index) in EG(symbol_table) for one
+/// PROCESS_STDIN line (php_cli.c:1015-1018: ZVAL_STRINGL/ZVAL_LONG
+/// + zend_hash_str_update). The update copies the zvals (addrefing
+/// the string), so the stack zvals are left to leak like the
+/// harness's other per-request CStrings — the CLI is short-lived.
+unsafe fn set_argn_argi(line: &[u8], index: i64) {
+    let mut argn = h::_zval_struct {
+        value: h::_zend_value { lval: 0 },
+        u1: h::C2RustUnnamed_0 { type_info: 0 },
+        u2: h::C2RustUnnamed { next: 0 },
+    };
+    let zstr = zend_string_init(line.as_ptr() as *const c_char, line.len(), false);
+    argn.value.str_0 = std::mem::transmute(zstr);
+    argn.u1.type_info = z::IS_STRING_EX as u32;
+    h::zend_hash_str_update(
+        std::mem::transmute(&raw mut ea::executor_globals.symbol_table),
+        b"argn\0".as_ptr() as *const c_char,
+        4,
+        &raw mut argn,
+    );
+    let mut argi = h::_zval_struct {
+        value: h::_zend_value { lval: 0 },
+        u1: h::C2RustUnnamed_0 { type_info: 0 },
+        u2: h::C2RustUnnamed { next: 0 },
+    };
+    argi.value.lval = index;
+    argi.u1.type_info = z::IS_LONG as u32;
+    h::zend_hash_str_update(
+        std::mem::transmute(&raw mut ea::executor_globals.symbol_table),
+        b"argi\0".as_ptr() as *const c_char,
+        4,
+        &raw mut argi,
+    );
+}
+
 unsafe fn run_script_inner(
     code: &str,
     filename: &str,
@@ -4762,173 +5014,91 @@ unsafe fn run_script_inner(
             ea::executor_globals.bailout = __orig_bailout;
             return (OUTPUT.lock().unwrap().clone(), 0);
         }
+        CliRunMode::ProcessStdin { begin, run, file, end } => {
+            // Round 32: C's do_cli PROCESS_STDIN case
+            // (php_cli.c:997-1052). Begin code once, then per stdin
+            // line set $argn/$argi and eval the run code (or execute
+            // the -F file per line), then end code once. The loop
+            // runs while EG(exit_status)==SUCCESS: exit()/die() in
+            // any unit stops the loop but -E still runs (probed:
+            // exit(3) in -R, exit(5) in -B); a printed fatal
+            // (uncaught exception / parse error) sets
+            // EG(exit_status)=255 the same way (probed: the line
+            // after a throw never runs). A true fatal (E_ERROR
+            // longjmp) bypasses this arm via the sigsetjmp catch
+            // above, like C's do_cli try — -E is skipped then too.
+            // Stdin is read with read_until(b'\n') + manual
+            // \n/\r stripping (C's php_stream_gets + the strip
+            // loop at php_cli.c:1012-1014 strips ALL trailing
+            // \n/\r; Rust's lines() would strip only one \r\n).
+            // The -F file is executed via eval_code_unit with its
+            // path as the filename (C re-opens + re-compiles it per
+            // line via cli_seek_file_begin + php_execute_script;
+            // the contents are read once by the bin, which already
+            // verified the file opens).
+            if let Some(b) = &begin {
+                if let Some(forced) = eval_code_unit(b, "Command line begin code", true) {
+                    ea::executor_globals.exit_status = forced;
+                }
+            }
+            if ea::executor_globals.exit_status == 0 {
+                use std::io::BufRead;
+                let stdin = std::io::stdin();
+                let mut lines = stdin.lock();
+                let mut index: i64 = 0;
+                let mut buf: Vec<u8> = Vec::new();
+                loop {
+                    if ea::executor_globals.exit_status != 0 {
+                        break;
+                    }
+                    buf.clear();
+                    match lines.read_until(b'\n', &mut buf) {
+                        Ok(0) => break,
+                        Ok(_) => {}
+                        Err(_) => break,
+                    }
+                    while matches!(buf.last(), Some(b'\n') | Some(b'\r')) {
+                        buf.pop();
+                    }
+                    index += 1;
+                    set_argn_argi(&buf, index);
+                    if let Some(r) = &run {
+                        if let Some(forced) =
+                            eval_code_unit(r, "Command line run code", true)
+                        {
+                            ea::executor_globals.exit_status = forced;
+                        }
+                    } else if let Some((path, contents)) = &file {
+                        if let Some(forced) = eval_code_unit(contents, path, true) {
+                            ea::executor_globals.exit_status = forced;
+                        }
+                    }
+                }
+            }
+            if let Some(e) = &end {
+                if let Some(forced) = eval_code_unit(e, "Command line end code", true) {
+                    ea::executor_globals.exit_status = forced;
+                }
+            }
+            request_tail();
+            ea::executor_globals.bailout = __orig_bailout;
+            return (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status);
+        }
         CliRunMode::Execute => {}
     }
 
-    let cstr = CString::new(code).unwrap();
-    let src = zend_string_init(cstr.as_ptr(), code.len(), false);
-    // Call through the `zend_compile_string` pointer, the real engine
-    // dispatch path (set by request_startup above).
-    let compile = c::zend_compile_string.expect("zend_compile_string wired");
-    let fname = CString::new(filename).unwrap();
-    let op_array = compile(
-        src as *mut c::zend_string,
-        fname.as_ptr(),
-        s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position,
-    );
-    if op_array.is_null() {
-        if cli_mode {
-            // C's zenderror throws a ParseError exception instead of
-            // printing; the caller prints it via zend_exception_error
-            // (like zend_eval_stringl does). Without this the CLI
-            // exits 255 with no message at all.
-            if !ea::executor_globals.exception.is_null() {
-                let ex_obj = ea::executor_globals.exception;
-                ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
-            }
-            request_tail();
-            // Round 18: restore EG(bailout) before returning — the
-            // installed __bailout is a stack slot that dies with this
-            // frame; a later fatal must not longjmp into it.
-            ea::executor_globals.bailout = __orig_bailout;
-            return (OUTPUT.lock().unwrap().clone(), 255);
-        }
-        assert!(!op_array.is_null(), "compile_string returned NULL for {code:?}");
-    }
-    // Round 19: the main script is compiled via zend_compile_string,
-    // so its op_array type is ZEND_EVAL_CODE — but a file-compiled
-    // primary script is ZEND_USER_FUNCTION, and
-    // get_active_function_name returns "main" only for
-    // ZEND_USER_FUNCTION (it prints "Unknown" for eval code). Without
-    // this, warnings raised in the main script read "Warning:
-    // Unknown:" instead of "Warning: main():" (4 serialization
-    // tests). Set it right after compile, before the optimizer
-    // copies the struct (the optimizer preserves the type).
-    unsafe { (*op_array).type_0 = c::ZEND_USER_FUNCTION as u8; }
-    // Round 19: mirror php_execute_script (main/main.c:2656) —
-    // register the primary script's real path in EG(included_files),
-    // so get_included_files() lists it first (the include machinery
-    // already adds included files; only the main script was missing).
-    // C only does this when the file was opened from a path (not
-    // stdin: filename is "Standard input code", and not -r: "Command
-    // line code" fails expand_filepath) and uses the expanded real
-    // path. Resolve with the translated expand_filepath (not
-    // std::fs::canonicalize): like C it resolves the real path AND
-    // populates the realpath cache, so realpath_cache_get() sees the
-    // script's directory (realpath_cache). A NULL return
-    // (unresolvable) adds nothing, like C.
-    if filename != "Standard input code" && filename != "Command line code" {
-        let cname = CString::new(filename).unwrap();
-        let mut realbuf = vec![0 as c_char; 4096];
-        let real = mfw::expand_filepath(cname.as_ptr(), realbuf.as_mut_ptr());
-        if !real.is_null() {
-            let path = unsafe { ::std::ffi::CStr::from_ptr(real) }
-                .to_string_lossy()
-                .into_owned();
-            let zstr = zend_string_init(path.as_ptr() as *const c_char, path.len(), false);
-            let added = h::zend_hash_add_empty_element(
-                std::mem::transmute(&raw mut ea::executor_globals.included_files),
-                std::mem::transmute(zstr),
-            );
-            if added.is_null() {
-                // Duplicate key: the hash did not take ownership.
-                zend_string_release(std::mem::transmute(zstr));
-            }
-        }
-    }
-    // Round 10: run the optimizer over the compiled op_array, the
-    // way OPcache calls `zend_optimize_script()` on a compiled
-    // script (PHP 8.5 has no compiler hook for it — the optimizer
-    // only runs from ext/opcache). Build a `zend_script` around the
-    // op_array: the optimizer works on `script.main_op_array` in
-    // place and the passes may reallocate the opcode array, so copy
-    // the struct in and back out. The function/class tables are
-    // initialized empty — a zeroed table would segfault
-    // `zend_hash_find_ptr` (round 9's configuration_hash lesson) —
-    // and the foreach loops then just visit main_op_array.
-    // `filename` stays NULL: no pass reads it at debug_level 0.
-    // Level -1 is OPcache's default (all passes, including the
-    // call-graph path for pass 6+7).
-    let mut script: opt::zend_script = std::mem::zeroed();
-    script.main_op_array = std::ptr::read(op_array as *mut opt::zend_op_array);
-    h::_zend_hash_init(
-        std::mem::transmute(&mut script.function_table),
-        8,
-        None,
-        true,
-    );
-    h::_zend_hash_init(
-        std::mem::transmute(&mut script.class_table),
-        8,
-        None,
-        true,
-    );
-    opt::zend_optimize_script(&mut script, -1, 0);
-    std::ptr::write(op_array as *mut opt::zend_op_array, script.main_op_array);
-    let mut retval: e::zval = std::mem::zeroed();
-    e::zend_execute(op_array as *mut e::zend_op_array, &mut retval);
-    zend_string_release(src);
-    if cli_mode && !ea::executor_globals.exception.is_null() {
-        // Round 17: exit()/die() throws an unwind-exit exception
-        // (zend_ce_unwind_exit, via zend_throw_unwind_exit from
-        // zif_exit). C's php_execute_simple_script returns
-        // EG(exit_status) for it — 0 by default, or the exit()/die()
-        // argument — instead of printing a fatal and exiting 255.
-        let ex_obj = ea::executor_globals.exception;
-        if ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
-            request_tail();
-            // Round 18: restore EG(bailout) (stack slot, see above).
-            ea::executor_globals.bailout = __orig_bailout;
-            return (
-                OUTPUT.lock().unwrap().clone(),
-                ea::executor_globals.exit_status,
-            );
-        }
-        // Uncaught exception: mirror php_execute_script, which calls
-        // zend_exception_error and exits 255. Print it before the
-        // request tail (C prints the fatal before RSHUTDOWN flushes
-        // the output buffers), then return the full capture.
-        // Round 19: mirror zend_execute_script (Zend/zend.c:2004)
-        // first — an uncaught exception goes to the user exception
-        // handler, if one is set, before the fatal is printed. The
-        // handler runs with the exception as its argument; if it
-        // throws, the NEW exception is what gets printed (bug76536:
-        // the handler re-throws, so the fatal is the second
-        // ErrorException, "thrown in" the handler, with the
-        // handler-invocation frame in its trace); if it returns
-        // normally the exception is swallowed and the request ends
-        // with EG(exit_status) instead of a fatal (a handler that
-        // only logs lets the script "succeed" with exit 0). The
-        // translated zend_user_exception_handler is faithful to C
-        // (including the early return for unwind-exit, already
-        // handled above) and the bailout inside it longjmps to the
-        // catch above when the handler's throw is printed via
-        // zend_throw_exception_internal, so the code after it only
-        // runs when no fatal was printed.
-        if ea::executor_globals.user_exception_handler.u1.type_info
-            != z::IS_UNDEF as u32
-        {
-            z::zend_user_exception_handler();
-        }
-        if !ea::executor_globals.exception.is_null() {
-            let ex_obj = ea::executor_globals.exception;
-            ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
-            request_tail();
-            // Round 18: restore EG(bailout) (stack slot, see above).
-            ea::executor_globals.bailout = __orig_bailout;
-            return (OUTPUT.lock().unwrap().clone(), 255);
-        }
-        // The handler swallowed the exception: fall through to the
-        // normal tail below; the exit code is EG(exit_status).
-    }
+    // Round 32: the compile + optimize + execute unit lives in
+    // eval_code_unit now (shared with the PROCESS_STDIN loop, which
+    // evals one unit per line). A printed fatal comes back as
+    // Some(255) and forces the exit code; anything else reads
+    // EG(exit_status) AFTER the tail (round 18: the tail may set it
+    // to 255 for a swallowed shutdown exception, bug77751).
+    let forced = eval_code_unit(code, filename, cli_mode);
     request_tail();
     // Round 18: restore EG(bailout) (stack slot, see above).
     ea::executor_globals.bailout = __orig_bailout;
-    // Round 18: return EG(exit_status), not 0 — the tail may have
-    // set it to 255 for a swallowed shutdown exception (bug77751),
-    // and C's do_cli returns EG(exit_status) too. It is 0 by default
-    // (reset per request), so the normal path is unchanged.
-    (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status)
+    let rc = forced.unwrap_or_else(|| ea::executor_globals.exit_status);
+    (OUTPUT.lock().unwrap().clone(), rc)
 }
 
 /// The end-of-request tail (mirrors RSHUTDOWN pieces): flush output

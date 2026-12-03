@@ -2822,11 +2822,11 @@ fn end_to_end_cli_options_round31() {
     );
     assert_eq!(c, 0);
     assert_eq!(o, "array(2) {\n  [0]=>\n  string(19) \"Standard input code\"\n  [1]=>\n  string(2) \"-l\"\n}\n");
-    // -B/-R/-F/-E/--repeat are not implemented (clear error,
-    // stderr, rc 1) instead of silently doing the wrong thing.
+    // -B/-R/-F/-E/--repeat were not implemented in round 31 (clear
+    // error, stderr, rc 1); round 32 implements them — -R runs
+    // here (full coverage in end_to_end_cli_process_stdin_round32).
     let (o, e, c) = cli_run(&["-R", "echo $argn;"], Some("x\n"));
-    assert_eq!((c, o.as_str()), (1, ""));
-    assert!(e.contains("not implemented in this build"), "{e}");
+    assert_eq!((c, o.as_str(), e.as_str()), (0, "x", ""));
 }
 
 /// Round 31: the CLI modes — -l/-s/-w/-m/--ini/--ini=diff/
@@ -3095,4 +3095,232 @@ fn end_to_end_cli_modes_round31() {
     assert!(o.starts_with("object(ReflectionZendExtension)#"));
 
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Round 32: -B/-R/-F/-E (PROCESS_STDIN) and --repeat. Every
+/// expected value was probed on the oracle first (tmp/probe-r32):
+/// begin code once, per-line $argn/$argi + run code (or the -F
+/// file), end code once; exit()/throw in any unit stops the loop
+/// but -E still runs; conflicts and the -a precedence; --repeat
+/// re-runs the whole dispatch with a fresh request per iteration
+/// (stdin is consumed by the first run).
+#[test]
+fn end_to_end_cli_process_stdin_round32() {
+    // -R: $argn is the line (no trailing newline), $argi 1-based.
+    let (out, err, code) = cli_run(&["-R", "echo $argn, \":\", $argi, \"\\n\";"], Some("a\nb\nc\n"));
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "a:1\nb:2\nc:3\n");
+
+    // -B/-R/-E together; variables persist across lines.
+    let (out, err, code) = cli_run(
+        &["-B", "$x=10;", "-R", "echo $argn, $x++, \"\\n\";", "-E", "echo \"end x=$x\\n\";"],
+        Some("a\nb\n"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "a10\nb11\nend x=12\n");
+
+    // Empty stdin still runs -B and -E; -B/-E see no $argn.
+    let (out, err, code) = cli_run(&["-B", "echo \"B\\n\";", "-E", "echo \"E\\n\";"], Some(""));
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "B\nE\n");
+
+    // Empty line runs with argn=""; last line without a trailing
+    // newline still runs; CRLF is stripped.
+    let (out, _, code) = cli_run(&["-R", "echo \"[$argn]\\n\";"], Some("\n"));
+    assert_eq!(code, 0);
+    assert_eq!(out, "[]\n");
+    let (out, _, code) = cli_run(&["-R", "echo $argn, \":\", $argi, \"\\n\";"], Some("a"));
+    assert_eq!(code, 0);
+    assert_eq!(out, "a:1\n");
+    let (out, _, code) = cli_run(&["-R", "echo $argn, \":\", $argi, \"\\n\";"], Some("a\r\nb\r\n"));
+    assert_eq!(code, 0);
+    assert_eq!(out, "a:1\nb:2\n");
+
+    // $argn/$argi persist into -E (last line's values); the -R
+    // code prints "1" per line first.
+    let (out, _, code) = cli_run(
+        &["-R", "echo 1;", "-E", "echo \"end:$argn:$argi\\n\";"],
+        Some("a\nb\n"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "11end:b:2\n");
+
+    // exit(3) in -R stops the loop but -E still runs, rc 3.
+    let (out, err, code) = cli_run(
+        &["-R", "echo \"ran:$argn\\n\"; if ($argn==\"a\") exit(3);", "-E", "echo \"E\\n\";"],
+        Some("a\nb\n"),
+    );
+    assert_eq!(code, 3);
+    assert_eq!(err, "");
+    assert_eq!(out, "ran:a\nE\n");
+
+    // exit(5) in -B skips the loop but -E still runs, rc 5.
+    let (out, err, code) = cli_run(&["-B", "exit(5);", "-E", "echo \"E\\n\";"], Some("a\n"));
+    assert_eq!(code, 5);
+    assert_eq!(err, "");
+    assert_eq!(out, "E\n");
+
+    // Uncaught exception in -R: fatal to stdout, next line never
+    // runs, -E still runs, rc 255.
+    let (out, err, code) = cli_run(
+        &["-R", "echo \"ran:$argn\\n\"; if ($argn==\"a\") throw new Exception(\"boom\");", "-E", "echo \"E\\n\";"],
+        Some("a\nb\n"),
+    );
+    assert_eq!(code, 255);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        "ran:a\n\nFatal error: Uncaught Exception: boom in Command line run code:1\nStack trace:\n#0 {main}\n  thrown in Command line run code on line 1\nE\n"
+    );
+
+    // Parse errors in -B/-R: fatal to stdout, -E still runs, 255.
+    let (out, err, code) = cli_run(&["-B", "echo (;", "-E", "echo \"E\\n\";"], Some("x\n"));
+    assert_eq!(code, 255);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        "\nParse error: syntax error, unexpected token \";\" in Command line begin code on line 1\nE\n"
+    );
+    let (out, err, code) = cli_run(&["-R", "echo (;", "-E", "echo \"E\\n\";"], Some("x\n"));
+    assert_eq!(code, 255);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        "\nParse error: syntax error, unexpected token \";\" in Command line run code on line 1\nE\n"
+    );
+
+    // -F: the file runs per line with $argn/$argi.
+    let dir = std::env::temp_dir().join(format!("php-c2rust-r32-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let fpath = dir.join("f.php");
+    std::fs::write(&fpath, "<?php echo \"FILE:$argn:$argi\\n\";").unwrap();
+    let fpath = fpath.to_string_lossy().into_owned();
+    let (out, err, code) = cli_run(&["-F", &fpath], Some("p\nq\n"));
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "FILE:p:1\nFILE:q:2\n");
+    let (out, err, code) = cli_run(
+        &["-B", "echo \"B\\n\";", "-F", &fpath, "-E", "echo \"E\\n\";"],
+        Some("p\nq\n"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "B\nFILE:p:1\nFILE:q:2\nE\n");
+
+    // -F with a parse error: fatal names the file, loop stops
+    // after the first line, -E runs, rc 255; with empty stdin the
+    // file is never compiled (rc 0, no output).
+    let bad = dir.join("bad.php");
+    std::fs::write(&bad, "<?php echo (;").unwrap();
+    let bad = bad.to_string_lossy().into_owned();
+    let (out, err, code) = cli_run(&["-F", &bad, "-E", "echo \"E\\n\";"], Some("x\ny\n"));
+    assert_eq!(code, 255);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        format!("\nParse error: syntax error, unexpected token \";\" in {bad} on line 1\nE\n")
+    );
+    let (out, err, code) = cli_run(&["-F", &bad], Some(""));
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "");
+
+    // -F missing file: "Could not open input file" on stderr,
+    // rc 1, even with empty stdin.
+    let (out, err, code) = cli_run(&["-F", "/nonexistent-r32.php"], Some(""));
+    assert_eq!(code, 1);
+    assert_eq!(out, "");
+    assert_eq!(err, "Could not open input file: /nonexistent-r32.php\n");
+    let (out, err, code) = cli_run(&["-F", "/nonexistent-r32.php"], Some("x\n"));
+    assert_eq!(code, 1);
+    assert_eq!(out, "");
+    assert_eq!(err, "Could not open input file: /nonexistent-r32.php\n");
+    let _ = std::fs::remove_dir_all(&dir);
+
+    // Conflicts (all rc 1, message on stdout).
+    for (args, msg) in [
+        (&["-B", "echo 1;", "-B", "echo 2;"][..], "You can use -B only once.\n"),
+        (&["-R", "echo 1;", "-F", "f.php"][..], "You can use -R or -F only once.\n"),
+        (&["-F", "f.php", "-R", "echo 1;"][..], "You can use -R or -F only once.\n"),
+        (&["-E", "echo 1;", "-E", "echo 2;"][..], "You can use -E only once.\n"),
+        (&["-R", "echo 1;", "-r", "echo 2;"][..], "Either execute direct code, process stdin or use a file.\n"),
+        (&["-s", "-R", "echo 1;"][..], "Either execute direct code, process stdin or use a file.\n"),
+        (&["-l", "-R", "echo 1;"][..], "Either execute direct code, process stdin or use a file.\n"),
+        (&["-R", "echo 1;", "-f", "f.php"][..], "Either execute direct code, process stdin or use a file.\n"),
+        (&["-R", "echo 1;", "-s"][..], "Source highlighting only works for files.\n"),
+        (&["-R", "echo 1;", "-w"][..], "Source stripping only works for files.\n"),
+    ] {
+        let (out, err, code) = cli_run(args, Some(""));
+        assert_eq!(code, 1, "{args:?}");
+        assert_eq!(err, "", "{args:?}");
+        assert_eq!(out, msg, "{args:?}");
+    }
+    // -l after -B/-R is silently ignored (mode stays PROCESS_STDIN).
+    let (out, err, code) = cli_run(&["-B", "echo 1;", "-l"], Some(""));
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "1");
+    // -a wins over -B/-F/-E regardless of order.
+    for args in [&["-a", "-B", "echo 1;"][..], &["-B", "echo 1;", "-a"][..], &["-a", "-F", "f.php"][..]] {
+        let (out, err, code) = cli_run(args, Some(""));
+        assert_eq!(code, 1, "{args:?}");
+        assert_eq!(err, "", "{args:?}");
+        assert_eq!(out, "Interactive shell (-a) requires the readline extension.\n", "{args:?}");
+    }
+    // -H zeroes the -R code (empty run, rc 0).
+    let (out, err, code) = cli_run(&["-H", "-R", "echo \"hi\\n\";"], Some("a\n"));
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "");
+
+    // --repeat: the whole dispatch re-runs with a fresh request.
+    let (out, err, code) = cli_run(&["--repeat", "2", "-r", "echo \"hi\\n\";"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "Executing for the first time...\nhi\nFinished execution, repeating...\nhi\n");
+    // --repeat=2 and atoi("2x")=2 behave the same.
+    for args in [&["--repeat=2", "-r", "echo \"hi\\n\";"][..], &["--repeat", "2x", "-r", "echo \"hi\\n\";"][..]] {
+        let (out, err, code) = cli_run(args, None);
+        assert_eq!(code, 0, "{args:?}");
+        assert_eq!(err, "", "{args:?}");
+        assert_eq!(out, "Executing for the first time...\nhi\nFinished execution, repeating...\nhi\n", "{args:?}");
+    }
+    // --repeat 0 / 1: one run, no messages (C loops forever on
+    // 0 — deliberately not reproduced).
+    for args in [&["--repeat", "0", "-r", "echo \"hi\\n\";"][..], &["--repeat", "1", "-r", "echo \"hi\\n\";"][..]] {
+        let (out, err, code) = cli_run(args, None);
+        assert_eq!(code, 0, "{args:?}");
+        assert_eq!(err, "", "{args:?}");
+        assert_eq!(out, "hi\n", "{args:?}");
+    }
+    // --repeat does not repeat -v / -m (main's pass-1 immediates).
+    let (out, err, code) = cli_run(&["--repeat", "2", "-v"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out.lines().count(), 4, "version banner once");
+    let (single, _, _) = cli_run(&["-m"], None);
+    let (out, err, code) = cli_run(&["--repeat", "2", "-m"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, single, "modules once, not repeated");
+    // --repeat 2 with -R: stdin is consumed by the first run.
+    let (out, err, code) = cli_run(
+        &["--repeat", "2", "-R", "echo \"R:$argn\\n\";"],
+        Some("x\n"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "Executing for the first time...\nR:x\nFinished execution, repeating...\n");
+    // --repeat 2 with -B/-R: begin runs on both passes.
+    let (out, err, code) = cli_run(
+        &["-B", "echo \"B\";", "-R", "echo \"R:$argn\\n\";", "--repeat", "2"],
+        Some("x\ny\n"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "Executing for the first time...\nBR:x\nR:y\nFinished execution, repeating...\nB");
 }
