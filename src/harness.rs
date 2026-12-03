@@ -963,6 +963,21 @@ pub unsafe fn request_startup() {
     };
     shim::sapi_module.send_headers =
         Some(crate::zend_alloc_shim::sapi_cli_send_headers);
+    // Round 44: the SAPI flush fn, server mode only (see
+    // sapi_server_flush in zend_alloc_shim.rs) — C's cli-server
+    // SAPI flushes headers on flush() (sapi_cli_server_flush,
+    // sapi/cli/php_cli_server.c:527), while the plain CLI SAPI
+    // has no flush fn, so CLI flush() is a no-op there. The
+    // harness never set one, so a served script's flush() never
+    // sent its headers — observable when a router flush()es and
+    // then declines to a static file (the oracle sends the
+    // router's header block first, probed).
+    shim::sapi_module.flush = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        Some(crate::zend_alloc_shim::sapi_server_flush)
+    } else {
+        None
+    };
     shim::sapi_module.log_message = Some(crate::zend_alloc_shim::sapi_cli_log_message);
     // Round 35: in server mode the register function is the
     // cli-server one (sapi_cli_server_register_variables,
@@ -5776,6 +5791,12 @@ unsafe fn run_script_inner(
     // (see STARTUP_PHASE): a fatal bailing out before the mode
     // dispatch is a startup failure (rc 1), not a request fatal.
     STARTUP_PHASE.store(true, std::sync::atomic::Ordering::SeqCst);
+    // Round 44: reset the execute-phase headers-sent flag (see
+    // ROUTER_HEADERS_SENT) — the Execute arm sets it after the
+    // primary dispatch; a request that never executes (lint,
+    // strip, --ini) must not see a stale true from an earlier
+    // request.
+    ROUTER_HEADERS_SENT.store(false, std::sync::atomic::Ordering::SeqCst);
     // Round 18: the fatal-error bailout. C's CLI wraps execute in
     // zend_first_try/zend_catch (sapi/cli/php.c do_cli); php_error_cb
     // longjmps there on fatal errors (see the cli_error_cb tail).
@@ -6480,6 +6501,17 @@ unsafe fn run_script_inner(
         )
     };
     ROUTER_DECLINED.store(is_router && declined, std::sync::atomic::Ordering::SeqCst);
+    // Round 44: sample SG(headers_sent) at the end of the
+    // execute phase (see ROUTER_HEADERS_SENT) — before
+    // request_tail() below flushes any ob_start() buffers, whose
+    // flush would set it too late (C discards the headers in
+    // that case). The sample covers the whole router chain
+    // (prepend + router + append): any of them writing through
+    // the SAPI — echo, a warning, flush() — sends the headers.
+    ROUTER_HEADERS_SENT.store(
+        shim::sapi_globals.headers_sent != 0,
+        std::sync::atomic::Ordering::SeqCst,
+    );
     let forced = if declined {
         match decline {
             Some(DeclineTarget::Script(code2, filename2)) => {
@@ -6772,6 +6804,35 @@ pub static ROUTER_DECLINED: std::sync::atomic::AtomicBool =
 /// router dispatch.
 pub fn router_declined() -> bool {
     ROUTER_DECLINED.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+/// Round 44: whether the SAPI headers were already sent during
+/// the execute phase of the last Execute-arm run — i.e. whether
+/// SG(headers_sent) was set before request_tail ran. C's
+/// cli-server SAPI sends the router's header block on the first
+/// SAPI write of the router dispatch (php_output_header →
+/// php_header → sapi_send_headers, main/output.c:1132), so a
+/// router that echoes / warns / flush()es has its headers on the
+/// wire before the static dispatch, while a silent router — or
+/// one whose output stayed in an ob_start() buffer until the
+/// request tail — has them discarded by C's decline path
+/// (php_cli_server.c:2358-2370 swaps send_headers to the discard
+/// fn for php_request_shutdown). The -S server reads this after
+/// a router decline to a static file to decide whether the
+/// response starts with the router's header block (sent) or with
+/// the router's raw output (not sent — the ob content precedes
+/// the static header block on the oracle, probed). Sampled right
+/// after the primary dispatch in the Execute arm, next to
+/// ROUTER_DECLINED; reset at the top of run_script_inner so a
+/// stale true cannot leak into a later request.
+pub static ROUTER_HEADERS_SENT: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Returns true when the last Execute-arm run sent its SAPI
+/// headers during execution (see ROUTER_HEADERS_SENT). Only the
+/// -S server reads it, right after a router dispatch.
+pub fn router_headers_sent() -> bool {
+    ROUTER_HEADERS_SENT.load(std::sync::atomic::Ordering::SeqCst)
 }
 
 /// Round 35: the server variables for the current request, in C's

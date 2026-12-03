@@ -586,15 +586,20 @@ fn error_body(status: i32, request_uri: &str, head_only: bool) -> Vec<u8> {
     .into_bytes()
 }
 
-/// Write one full response: status line + Host/Date/Connection +
-/// extra headers + blank line + body.
-fn send_response(
+/// Write one response header block: status line + Host/Date/
+/// Connection + extra headers + blank line (no body). C's
+/// cli-server SAPI sends the header block separately from the
+/// body (sapi_cli_server_send_headers appends the block to the
+/// content buffer; the body chunks follow) — a router that
+/// declines to a static file after its headers were sent needs
+/// its own block written before the static dispatch's block
+/// (round 44; see the decline handling below).
+fn send_header_block(
     stream: &mut TcpStream,
     version: &str,
     status: i32,
     host: Option<&str>,
     extra_headers: &[(String, String)],
-    body: &[u8],
 ) {
     let mut out = Vec::new();
     out.extend_from_slice(
@@ -609,8 +614,22 @@ fn send_response(
         out.extend_from_slice(format!("{name}: {value}\r\n").as_bytes());
     }
     out.extend_from_slice(b"\r\n");
-    out.extend_from_slice(body);
     let _ = stream.write_all(&out);
+    let _ = stream.flush();
+}
+
+/// Write one full response: status line + Host/Date/Connection +
+/// extra headers + blank line + body.
+fn send_response(
+    stream: &mut TcpStream,
+    version: &str,
+    status: i32,
+    host: Option<&str>,
+    extra_headers: &[(String, String)],
+    body: &[u8],
+) {
+    send_header_block(stream, version, status, host, extra_headers);
+    let _ = stream.write_all(body);
     let _ = stream.flush();
 }
 
@@ -801,7 +820,23 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
     // the router's output into the static dispatch below when
     // the target is a static file (decline-to-script is handled
     // inside the harness request — see DeclineTarget).
+    // Round 44: `declined_status` / `declined_headers` /
+    // `declined_headers_sent` carry the router's response
+    // headers too — the oracle's static dispatch after a
+    // decline emits the router's header block first when the
+    // router's headers were already sent during execution
+    // (echo / warning / flush()), and the static dispatch's own
+    // header block after the router output (probed — the
+    // oracle duplicates its response headers into the body
+    // only in the sense that the static block lands after the
+    // router output; when the headers were never sent — silent
+    // router, or ob_start() output flushed only at the request
+    // tail — the router body precedes the static block raw,
+    // with no router header block at all).
     let mut declined_body: Vec<u8> = Vec::new();
+    let mut declined_status: i32 = 200;
+    let mut declined_headers: Vec<(String, String)> = Vec::new();
+    let mut declined_headers_sent = false;
     let mut declined_to_static = false;
 
     if ctx.router.is_some() || !is_static {
@@ -927,11 +962,17 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
         if ctx.router.is_some() && decline_to_static && crate::harness::router_declined() {
             // Round 43: the router declined to a static file —
             // fall through to the static dispatch below with the
-            // router's output prepended to the file content. (The
-            // oracle's static dispatch after a decline duplicates
-            // its response headers into the body — probed — which
-            // this server does not reproduce; the file content
-            // itself matches.)
+            // router's output kept for the response. Round 44:
+            // keep the router's response headers and the
+            // execute-phase headers-sent flag too — the static
+            // dispatch below emits them first when the router's
+            // headers were sent during execution (see the
+            // prefix write there).
+            let (status, headers) =
+                unsafe { crate::harness::server_response_headers() };
+            declined_status = status;
+            declined_headers = headers;
+            declined_headers_sent = crate::harness::router_headers_sent();
             declined_body = body;
             declined_to_static = true;
         } else {
@@ -952,6 +993,37 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
     }
 
     // Static file dispatch (C's begin_send_static).
+    // Round 44: when a router declined to this target, the
+    // router's output — and, if its headers were sent during
+    // execution, its header block — precede whatever the static
+    // dispatch sends (C appends everything to the same content
+    // buffer in order: the router's bytes first, then the
+    // static file's header block + file, or the error page).
+    // The prefix is written before every send below (200 file,
+    // 404/405 error pages alike): on the oracle a declining
+    // echo router's output also precedes the 404 page, probed.
+    // When the router's headers were never sent (silent router,
+    // or ob_start() output flushed only at the request tail),
+    // there is no router header block — the raw router output
+    // still precedes the static block (probed: the ob content
+    // sits before the static headers, and the static
+    // Content-Length covers the file only).
+    if declined_to_static {
+        if declined_headers_sent {
+            send_header_block(
+                &mut stream,
+                &req.version,
+                declined_status,
+                header(&req.headers, "host"),
+                &declined_headers,
+            );
+        }
+        let prefix = std::mem::take(&mut declined_body);
+        if !prefix.is_empty() {
+            let _ = stream.write_all(&prefix);
+            let _ = stream.flush();
+        }
+    }
     if matches!(
         req.method.to_ascii_uppercase().as_str(),
         "DELETE" | "PUT" | "PATCH"
@@ -990,12 +1062,12 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
         };
         extra.push(("Content-Type".to_string(), ct));
     }
-    // Round 43: when a router declined to this static file, the
-    // router's output precedes the file content in the response
-    // body (probed: the oracle concatenates them), so the
-    // Content-Length covers both.
-    let mut full = std::mem::take(&mut declined_body);
-    full.extend_from_slice(&bytes);
+    // Round 44: the Content-Length covers the file only — the
+    // router's output (if any) was already written above, ahead
+    // of this block (probed: the oracle's static block after a
+    // decline says Content-Length: <file size>, with the router
+    // output sitting before the block).
+    let full = bytes;
     extra.push(("Content-Length".to_string(), full.len().to_string()));
     let body: &[u8] = if head_only { &[] } else { &full };
     send_response(

@@ -963,6 +963,31 @@ pub unsafe extern "C" fn sapi_cli_send_headers(
     1
 }
 
+/// `sapi_cli_server_flush` (sapi/cli/php_cli_server.c:527, round
+/// 44) — the cli-server SAPI's flush function, wired as
+/// sapi_module.flush in server mode only (the plain CLI SAPI has
+/// no flush fn, so CLI flush() is a no-op there). C sends the
+/// response headers on the first flush if they have not been sent
+/// yet; the socket-validity/abort branch has no harness
+/// equivalent (the server_context here is a sentinel, never a
+/// client — the socket lives in cli_server.rs). The observable
+/// effect is SG(headers_sent): a served script that calls
+/// flush() marks its headers sent, exactly like an echo does —
+/// which is what makes a flushing router's header block precede
+/// the static dispatch when it declines to a static file
+/// (probed on the oracle; the harness previously left flush()
+/// a no-op, so the block was missing).
+#[no_mangle]
+pub unsafe extern "C" fn sapi_server_flush(
+    _server_context: *mut ::core::ffi::c_void,
+) {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).headers_sent == 0 {
+        sapi_send_headers();
+        (*sg).headers_sent = 1;
+    }
+}
+
 /// `sapi_cli_log_message` (sapi/cli/php_cli.c): fprintf(stderr,
 /// "%s\n", message). Set as sapi_module.log_message so the log_errors
 /// path (php_log_err_with_severity) has somewhere to go.

@@ -5111,6 +5111,224 @@ fn end_to_end_cli_server_router_decline_round43() {
 }
 
 #[test]
+fn end_to_end_cli_server_router_decline_static_headers_round44() {
+    // Round 44: a router that declines to a static file — the
+    // oracle's response is NOT one clean static response. C
+    // appends everything to the same content buffer in order
+    // (sapi/cli/php_cli_server.c): the router dispatch's header
+    // block and output first (the SAPI sends headers on the
+    // first write of the router dispatch), then the static
+    // dispatch's own header block + file. When the router's
+    // headers were never sent during execution — silent router,
+    // or ob_start() output flushed only at the request tail —
+    // C discards the queued headers for php_request_shutdown
+    // and the router output precedes the static block raw, with
+    // the static Content-Length covering the file only. The
+    // Rust server used to send a single static block with
+    // Content-Length covering router output + file, dropping
+    // the router header block entirely (and dropping the router
+    // output on 404/405). Expected outputs from the C oracle
+    // (tmp/probe-r44/); Date lines vary, so assertions are
+    // structural (block counts / ordering), not byte equality.
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r44decline-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("router2.php"),
+        "<?php echo \"ROUTER2\\n\"; return false;\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("router.php"), "<?php return false;\n").unwrap();
+    std::fs::write(
+        dir.join("router_ob.php"),
+        "<?php ob_start(); echo \"OB-BUF\\n\"; return false;\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("router_status.php"),
+        "<?php header(\"HTTP/1.0 404 Not Found\"); echo \"NOT-FOUND-BODY\\n\"; return false;\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("router_ct.php"),
+        "<?php header(\"Content-Type: application/json\"); echo \"JSON-BODY\\n\"; return false;\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("router4.php"),
+        "<?php header(\"X-Test: abc\"); return false;\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("router5.php"),
+        "<?php flush(); return false;\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("file.txt"), "STATIC-CONTENT\n").unwrap();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let fetch = |port: u16, method: &str, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("{method} {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+    let php = env!("CARGO_BIN_EXE_php");
+    let spawn = |router: &str| -> (std::process::Child, u16) {
+        let port = free_port();
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        cmd.arg(dir.join(router))
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null());
+        (cmd.spawn().unwrap(), port)
+    };
+    let count_blocks = |body: &str, needle: &str| body.matches(needle).count();
+
+    // Echo router: [router block 200 + X-Powered-By + text/html]
+    // [ROUTER2] [static block 200 + text/plain + CL 15] [file].
+    let (mut child, port) = spawn("router2.php");
+    let body = fetch(port, "GET", "/file.txt");
+    assert_eq!(count_blocks(&body, "HTTP/1.0 200 OK"), 2, "echo: {body}");
+    assert!(
+        body.contains("ROUTER2\nHTTP/1.0 200 OK\r\n"),
+        "echo order: {body}"
+    );
+    assert!(
+        body.contains("Content-Type: text/plain; charset=UTF-8\r\nContent-Length: 15\r\n\r\nSTATIC-CONTENT\n"),
+        "echo static block: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Silent router: a single static block, no router block.
+    let (mut child, port) = spawn("router.php");
+    let body = fetch(port, "GET", "/file.txt");
+    assert_eq!(count_blocks(&body, "HTTP/1.0 200 OK"), 1, "silent: {body}");
+    assert!(
+        body.contains("Content-Length: 15\r\n\r\nSTATIC-CONTENT\n"),
+        "silent static: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // ob_start() router: the buffered output precedes the static
+    // block raw — no router header block at all.
+    let (mut child, port) = spawn("router_ob.php");
+    let body = fetch(port, "GET", "/file.txt");
+    assert!(body.starts_with("OB-BUF\nHTTP/1.0 200 OK\r\n"), "ob: {body}");
+    assert_eq!(count_blocks(&body, "HTTP/1.0 200 OK"), 1, "ob blocks: {body}");
+    assert!(
+        body.contains("Content-Length: 15\r\n\r\nSTATIC-CONTENT\n"),
+        "ob static: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Router status line: the first block carries the 404.
+    let (mut child, port) = spawn("router_status.php");
+    let body = fetch(port, "GET", "/file.txt");
+    assert!(
+        body.starts_with("HTTP/1.0 404 Not Found\r\n"),
+        "status: {body}"
+    );
+    assert!(
+        body.contains("NOT-FOUND-BODY\nHTTP/1.0 200 OK\r\n"),
+        "status order: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Router Content-Type replaces the default text/html in the
+    // first block.
+    let (mut child, port) = spawn("router_ct.php");
+    let body = fetch(port, "GET", "/file.txt");
+    assert_eq!(count_blocks(&body, "HTTP/1.0 200 OK"), 2, "ct: {body}");
+    assert!(
+        body.contains("Content-Type: application/json\r\n\r\nJSON-BODY\nHTTP/1.0 200 OK\r\n"),
+        "ct first block: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // header() with no output: headers never sent, no leak into
+    // the static block.
+    let (mut child, port) = spawn("router4.php");
+    let body = fetch(port, "GET", "/file.txt");
+    assert_eq!(count_blocks(&body, "HTTP/1.0 200 OK"), 1, "hdronly: {body}");
+    assert!(!body.contains("X-Test"), "hdronly leak: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // flush() with no output still sends the router header block.
+    let (mut child, port) = spawn("router5.php");
+    let body = fetch(port, "GET", "/file.txt");
+    assert_eq!(count_blocks(&body, "HTTP/1.0 200 OK"), 2, "flush: {body}");
+    assert!(
+        body.contains("Content-type: text/html; charset=UTF-8\r\n\r\nHTTP/1.0 200 OK\r\n"),
+        "flush blocks: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // HEAD with an echo router: two header blocks, no router body.
+    let (mut child, port) = spawn("router2.php");
+    let body = fetch(port, "HEAD", "/file.txt");
+    assert_eq!(count_blocks(&body, "HTTP/1.0 200 OK"), 2, "head: {body}");
+    assert!(!body.contains("ROUTER2"), "head body: {body}");
+    assert!(!body.contains("STATIC-CONTENT"), "head static body: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Decline to a missing file: router block + output precede
+    // the 404 page (previously the router output was dropped).
+    let (mut child, port) = spawn("router2.php");
+    let body = fetch(port, "GET", "/nonexistent.txt");
+    assert!(
+        body.contains("ROUTER2\nHTTP/1.0 404 Not Found\r\n"),
+        "404 order: {body}"
+    );
+    assert!(body.contains("<h1>Not Found</h1>"), "404 body: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Decline to a static file with a disallowed method: the
+    // router output precedes the 405 page too.
+    let (mut child, port) = spawn("router2.php");
+    let body = fetch(port, "DELETE", "/file.txt");
+    assert!(
+        body.contains("ROUTER2\nHTTP/1.0 405 Method Not Allowed\r\n"),
+        "405 order: {body}"
+    );
+    assert!(body.contains("Allow: GET, HEAD, POST"), "405 allow: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn end_to_end_cli_removed_directive_rc_round43() {
     // Round 43: removed directives (magic_quotes_gpc, safe_mode,
     // register_globals, asp_tags, allow_call_time_pass_reference)
