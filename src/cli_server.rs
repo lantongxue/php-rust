@@ -634,31 +634,49 @@ fn send_error(
 /// CLI registrations (PHP_SELF / SCRIPT_NAME / SCRIPT_FILENAME /
 /// PATH_TRANSLATED / DOCUMENT_ROOT="") still overwrite their five
 /// keys afterwards, as in the CLI harness — see the NOTES draft.
-fn set_server_env(ctx: &Ctx, req: &Request, vpath: &str, path_info: &Option<String>, peer: &str) {
-    // Clear everything the previous request set, so a missing
-    // header/query in this request does not leak the old value.
-    static mut PREV: Vec<String> = Vec::new();
-    let prev = unsafe { std::mem::take(&mut *(&raw mut PREV)) };
-    for name in prev {
-        std::env::remove_var(&name);
-    }
-    let mut set: Vec<String> = Vec::new();
-    let mut put = |name: &str, value: &str, set: &mut Vec<String>| {
+fn build_server_vars(
+    ctx: &Ctx,
+    req: &Request,
+    vpath: &str,
+    path_info: &Option<String>,
+    script_path: &str,
+    peer: &str,
+) -> Vec<(String, String)> {
+    // Round 35: the server variables for one request, in C's
+    // registration order (sapi_cli_server_register_variables,
+    // sapi/cli/php_cli_server.c:687-769): DOCUMENT_ROOT,
+    // REMOTE_ADDR, REMOTE_PORT, SERVER_SOFTWARE, SERVER_PROTOCOL,
+    // SERVER_NAME, SERVER_PORT, REQUEST_URI, REQUEST_METHOD,
+    // SCRIPT_NAME, SCRIPT_FILENAME, [PATH_INFO], PHP_SELF,
+    // [QUERY_STRING], then the request headers in arrival order
+    // (Content-Type / Content-Length register BOTH the bare key
+    // and the HTTP_ key; every other header registers only the
+    // HTTP_ key — C's register_entry_cb). The old set_server_env
+    // put these into the PROCESS ENVIRONMENT (std::env::set_var),
+    // so they leaked into $_ENV, phpinfo's Environment table and
+    // getenv() — and the register function then had to be the
+    // CLI's (which imports the whole env into $_SERVER, registers
+    // DOCUMENT_ROOT as "" and SCRIPT_NAME/PHP_SELF from the
+    // filesystem path). The vars now travel in this Vec to the
+    // harness (set_server_vars), which registers exactly them
+    // into $_SERVER. A fresh Vec per request replaces the old
+    // PREV-clearing logic: a missing header/query in this request
+    // cannot leak the previous request's value.
+    let mut vars: Vec<(String, String)> = Vec::new();
+    let mut put = |name: &str, value: &str| {
         let clean: String = value.chars().filter(|c| *c != '\0').collect();
-        std::env::set_var(name, &clean);
-        set.push(name.to_string());
+        vars.push((name.to_string(), clean));
     };
-    put("DOCUMENT_ROOT", &ctx.doc_root_str, &mut set);
+    put("DOCUMENT_ROOT", &ctx.doc_root_str);
     let (remote_addr, remote_port) = match peer.rsplit_once(':') {
         Some((a, p)) => (a.to_string(), p.to_string()),
         None => (peer.to_string(), String::new()),
     };
-    put("REMOTE_ADDR", &remote_addr, &mut set);
-    put("REMOTE_PORT", &remote_port, &mut set);
+    put("REMOTE_ADDR", &remote_addr);
+    put("REMOTE_PORT", &remote_port);
     put(
         "SERVER_SOFTWARE",
         &format!("PHP/{PHP_VERSION} (Development Server)"),
-        &mut set,
     );
     put(
         "SERVER_PROTOCOL",
@@ -667,40 +685,34 @@ fn set_server_env(ctx: &Ctx, req: &Request, vpath: &str, path_info: &Option<Stri
             req.proto_num / 100,
             req.proto_num % 100
         ),
-        &mut set,
     );
-    put("SERVER_NAME", &ctx.host, &mut set);
-    put("SERVER_PORT", &ctx.port.to_string(), &mut set);
-    put("REQUEST_URI", &req.target, &mut set);
-    put("REQUEST_METHOD", &req.method, &mut set);
-    put("SCRIPT_NAME", vpath, &mut set);
+    put("SERVER_NAME", &ctx.host);
+    put("SERVER_PORT", &ctx.port.to_string());
+    put("REQUEST_URI", &req.target);
+    put("REQUEST_METHOD", &req.method);
+    put("SCRIPT_NAME", vpath);
+    put("SCRIPT_FILENAME", script_path);
     if let Some(pi) = path_info {
-        put("PATH_INFO", pi, &mut set);
-        put("PHP_SELF", &format!("{vpath}{pi}"), &mut set);
+        put("PATH_INFO", pi);
+        put("PHP_SELF", &format!("{vpath}{pi}"));
     } else {
-        put("PHP_SELF", vpath, &mut set);
+        put("PHP_SELF", vpath);
     }
-    let (path, query) = match req.target.split_once('?') {
-        Some((p, q)) => (p.to_string(), Some(q.to_string())),
-        None => (req.target.clone(), None),
+    let query = match req.target.split_once('?') {
+        Some((_, q)) => Some(q.to_string()),
+        None => None,
     };
-    let _ = path;
     if let Some(q) = query {
-        put("QUERY_STRING", &q, &mut set);
-    }
-    if let Some(ct) = header(&req.headers, "content-type") {
-        put("CONTENT_TYPE", ct, &mut set);
-    }
-    if let Some(cl) = header(&req.headers, "content-length") {
-        put("CONTENT_LENGTH", cl, &mut set);
+        put("QUERY_STRING", &q);
     }
     for (name, value) in &req.headers {
-        let http_name = format!("HTTP_{}", name.to_ascii_uppercase().replace('-', "_"));
-        put(&http_name, value, &mut set);
+        let key = name.to_ascii_uppercase().replace('-', "_");
+        if key == "CONTENT_TYPE" || key == "CONTENT_LENGTH" {
+            put(&key, value);
+        }
+        put(&format!("HTTP_{key}"), value);
     }
-    unsafe {
-        *(&raw mut PREV) = set;
-    }
+    vars
 }
 
 fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
@@ -765,8 +777,24 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
         };
         let script_str = script_path.to_string_lossy().into_owned();
         let request_uri = req.target.clone();
-        set_server_env(ctx, &req, &vpath_final, &path_info, &peer);
+        // Round 35: the server variables travel to the harness as a
+        // Vec (set_server_vars), not via the process environment.
+        // C's server SAPI never sets argc/argv, so the script runs
+        // with an empty argv: no $argv/$argc and no $_SERVER['argv']
+        // / $_SERVER['argc'] (the old code passed [script_path],
+        // which also made CLI_PHP_SELF the filesystem path — now it
+        // comes from `filename` instead, the same value, so
+        // CLI_SCRIPT_FILENAME for getlastmod() is unchanged).
+        let vars = build_server_vars(
+            ctx,
+            &req,
+            &vpath_final,
+            &path_info,
+            &script_str,
+            &peer,
+        );
         unsafe {
+            crate::harness::set_server_vars(vars);
             crate::harness::set_server_request(
                 &req.method,
                 &request_uri,
@@ -785,12 +813,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
             .map(|(k, v)| (k.as_str(), v.as_str()))
             .collect();
         let (body, _exit_code) = unsafe {
-            crate::harness::run_script_named(
-                &code,
-                &script_str,
-                &ini_refs,
-                &[script_str.clone()],
-            )
+            crate::harness::run_script_named(&code, &script_str, &ini_refs, &[])
         };
         let (status, headers) =
             unsafe { crate::harness::server_response_headers() };

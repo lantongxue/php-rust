@@ -3559,3 +3559,173 @@ fn end_to_end_cli_server_html_errors_round34() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_vars_round35() {
+    // Round 35: the cli-server SAPI identity + $_SERVER fidelity.
+    // C's cli_server_sapi_module (sapi/cli/php_cli_server.c:807)
+    // has name "cli-server" / pretty name "Built-in HTTP server"
+    // and phpinfo_as_text = 0 (php_cli_server.c:2914), so PHP_SAPI
+    // and php_sapi_name() are "cli-server" and a served phpinfo()
+    // is HTML. And sapi_cli_server_register_variables
+    // (php_cli_server.c:687-769) registers exactly the server
+    // variables into $_SERVER — DOCUMENT_ROOT is the docroot,
+    // SCRIPT_NAME/PHP_SELF are the URI path, SCRIPT_FILENAME the
+    // filesystem path, no argv/argc (the server SAPI never sets
+    // them), no PATH_TRANSLATED, no process-environment vars
+    // (getenv('DOCUMENT_ROOT') is false on the oracle, $_ENV has
+    // none of them). Expected outputs from the C oracle
+    // (tmp/probe-r35/).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r35srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("vars.php"),
+        "<?php\n\
+         echo \"sapi=\", PHP_SAPI, \"|\", php_sapi_name(), \"\\n\";\n\
+         echo \"docroot=\", $_SERVER['DOCUMENT_ROOT'], \"\\n\";\n\
+         echo \"script_name=\", $_SERVER['SCRIPT_NAME'], \"\\n\";\n\
+         echo \"php_self=\", $_SERVER['PHP_SELF'], \"\\n\";\n\
+         echo \"script_filename=\", $_SERVER['SCRIPT_FILENAME'], \"\\n\";\n\
+         echo \"argv=\", isset($_SERVER['argv']) ? \"yes\" : \"no\", \"\\n\";\n\
+         echo \"argc=\", isset($_SERVER['argc']) ? \"yes\" : \"no\", \"\\n\";\n\
+         echo \"dollar_argv=\", isset($argv) ? \"yes\" : \"no\", \"\\n\";\n\
+         echo \"path_translated=\", isset($_SERVER['PATH_TRANSLATED']) ? \"yes\" : \"no\", \"\\n\";\n\
+         echo \"home=\", isset($_SERVER['HOME']) ? \"yes\" : \"no\", \"\\n\";\n\
+         echo \"getenv_docroot=\", var_export(getenv('DOCUMENT_ROOT'), true), \"\\n\";\n\
+         echo \"env_docroot=\", isset($_ENV['DOCUMENT_ROOT']) ? \"yes\" : \"no\", \"\\n\";\n\
+         echo \"color=\", ini_get('cli_server.color'), \"\\n\";\n\
+         echo \"has_cli_server=\", in_array('cli_server', get_loaded_extensions()) ? \"yes\" : \"no\", \"\\n\";\n\
+         echo \"query=\", $_SERVER['QUERY_STRING'] ?? \"none\", \"\\n\";\n\
+         echo \"path_info=\", $_SERVER['PATH_INFO'] ?? \"none\", \"\\n\";\n\
+         echo \"ctype=\", $_SERVER['CONTENT_TYPE'] ?? \"none\", \"\\n\";\n\
+         echo \"clen=\", $_SERVER['CONTENT_LENGTH'] ?? \"none\", \"\\n\";\n\
+         echo \"http_ctype=\", $_SERVER['HTTP_CONTENT_TYPE'] ?? \"none\", \"\\n\";\n\
+         echo \"http_x=\", $_SERVER['HTTP_X_TEST'] ?? \"none\", \"\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("sub.php"), "<?php echo \"pi=\", $_SERVER['PATH_INFO'] ?? \"none\", \"|self=\", $_SERVER['PHP_SELF'], \"\\n\";\n").unwrap();
+    std::fs::write(dir.join("info.php"), "<?php phpinfo();\n").unwrap();
+
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let req = |head: &str, body: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream.write_all(head.as_bytes()).unwrap();
+        stream.write_all(body.as_bytes()).unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+    let get = |path: &str| -> String {
+        req(
+            &format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n"),
+            "",
+        )
+    };
+
+    let body = get("/vars.php?a=b&c=d");
+    assert!(body.contains("sapi=cli-server|cli-server\n"), "SAPI name: {body}");
+    assert!(body.contains(&format!("docroot={abs}\n")), "DOCUMENT_ROOT: {body}");
+    assert!(body.contains("script_name=/vars.php\n"), "SCRIPT_NAME: {body}");
+    assert!(body.contains("php_self=/vars.php\n"), "PHP_SELF: {body}");
+    assert!(
+        body.contains(&format!("script_filename={abs}/vars.php\n")),
+        "SCRIPT_FILENAME: {body}"
+    );
+    assert!(body.contains("argv=no\n"), "no argv in _SERVER: {body}");
+    assert!(body.contains("argc=no\n"), "no argc in _SERVER: {body}");
+    assert!(body.contains("dollar_argv=no\n"), "no $argv: {body}");
+    assert!(
+        body.contains("path_translated=no\n"),
+        "no PATH_TRANSLATED: {body}"
+    );
+    assert!(body.contains("home=no\n"), "no env in _SERVER: {body}");
+    assert!(
+        body.contains("getenv_docroot=false\n"),
+        "getenv not leaked: {body}"
+    );
+    assert!(
+        body.contains("env_docroot=no\n"),
+        "no server var in _ENV: {body}"
+    );
+    assert!(body.contains("color=0\n"), "cli_server.color: {body}");
+    assert!(
+        body.contains("has_cli_server=yes\n"),
+        "cli_server loaded: {body}"
+    );
+    assert!(body.contains("query=a=b&c=d\n"), "QUERY_STRING: {body}");
+    assert!(body.contains("path_info=none\n"), "no PATH_INFO: {body}");
+    assert!(body.contains("ctype=none\n"), "no CONTENT_TYPE on GET: {body}");
+
+    let body = get("/sub.php/extra/path");
+    assert!(
+        body.contains("pi=/extra/path|self=/sub.php/extra/path\n"),
+        "PATH_INFO/PHP_SELF: {body}"
+    );
+
+    let body = req(
+        "POST /vars.php HTTP/1.0\r\nHost: x\r\nX-Test: hello\r\nContent-Type: text/plain\r\nContent-Length: 8\r\n\r\n",
+        "bodydata",
+    );
+    assert!(body.contains("ctype=text/plain\n"), "CONTENT_TYPE: {body}");
+    assert!(body.contains("clen=8\n"), "CONTENT_LENGTH: {body}");
+    assert!(
+        body.contains("http_ctype=text/plain\n"),
+        "HTTP_CONTENT_TYPE: {body}"
+    );
+    assert!(body.contains("http_x=hello\n"), "HTTP_X_TEST: {body}");
+
+    let body = get("/info.php");
+    assert!(
+        body.contains("Built-in HTTP server"),
+        "Server API row in served phpinfo: {}",
+        &body[..body.len().min(2000)]
+    );
+    assert!(
+        !body.contains("Command Line Interface"),
+        "no CLI pretty name in served phpinfo"
+    );
+    assert!(
+        body.contains("cli_server.color"),
+        "cli_server section in served phpinfo"
+    );
+
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // -S -i still runs as the plain CLI (R34): text phpinfo,
+    // "Command Line Interface", HARDCODED_INI applied.
+    let out = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-i"])
+        .output()
+        .unwrap();
+    let out = String::from_utf8_lossy(&out.stdout).into_owned();
+    assert!(out.contains("Server API => Command Line Interface"));
+    assert!(out.contains("html_errors => Off => Off"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

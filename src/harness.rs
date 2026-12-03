@@ -274,6 +274,14 @@ const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 9;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 12;
 const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 14;
+// Round 35: the cli_server module number. C's own number for it is
+// unobservable under -S (no --re there; ReflectionExtension never
+// prints it), so this takes the next free number after the round-31
+// renumbering (0-17 used, 6 is lexbor's). It only has to be
+// consistent within the harness: the same number is passed when
+// registering the cli_server ini entries, so
+// getINIEntries("cli_server") and the phpinfo section find them.
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 18;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -358,6 +366,87 @@ fn core_module_entry() -> *mut c::_zend_module_entry {
         CORE_ENTRY = module as *mut c::_zend_module_entry;
     });
     unsafe { CORE_ENTRY }
+}
+
+// Round 35: the "cli_server" module entry (sapi/cli/php_cli_server.c:491).
+// C registers it at SAPI startup for the server SAPI only
+// (sapi_cli_server_startup → php_module_startup(sapi,
+// &cli_server_module_entry)); the plain CLI never has it (no
+// cli_server section in `php -i`, ini_get('cli_server.color')
+// fails, get_loaded_extensions() lacks it). Its only content is
+// the cli_server.color ini entry (php_cli_server.c:469-471) and a
+// MINFO that just displays the ini entries (DISPLAY_INI_ENTRIES).
+// Registered last in the registry below when SERVER_MODE is on,
+// matching the oracle's get_loaded_extensions() order (cli_server
+// last). The entry is created once (Box::leak) so its address is
+// stable.
+static CLI_SERVER_ENTRY_INIT: Once = Once::new();
+static mut CLI_SERVER_ENTRY: *mut c::_zend_module_entry = std::ptr::null_mut();
+
+/// Round 35: cli_server module globals (sapi/cli/php_cli_server.h:26-28):
+/// a single `short color` field. OnUpdateBool writes one bool byte
+/// at mh_arg1 (offset 0) into this struct, like C's
+/// STD_PHP_INI_BOOLEAN.
+#[repr(C)]
+struct CliServerGlobals {
+    color: bool,
+}
+
+static mut CLI_SERVER_GLOBALS: CliServerGlobals = CliServerGlobals { color: false };
+
+/// Round 35: the cli_server ini table (sapi/cli/php_cli_server.c:469-471):
+/// one boolean entry, cli_server.color, default "0" (Off),
+/// PHP_INI_ALL, OnUpdateBool into CLI_SERVER_GLOBALS.color, boolean
+/// displayer. The trailing all-zero entry is the terminator, like
+/// every translated table.
+static mut CLI_SERVER_INI_ENTRIES: [zi::zend_ini_entry_def; 2] = [
+    zi::zend_ini_entry_def {
+        name: b"cli_server.color\0" as *const u8 as *const c_char,
+        on_modify: Some(zi::OnUpdateBool),
+        mh_arg1: 0 as *mut ::core::ffi::c_void,
+        mh_arg2: &raw mut CLI_SERVER_GLOBALS as *mut ::core::ffi::c_void,
+        mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+        value: b"0\0" as *const u8 as *const c_char,
+        displayer: Some(zi::zend_ini_boolean_displayer_cb),
+        value_length: 1,
+        name_length: 16,
+        modifiable: 7,
+    },
+    zi::zend_ini_entry_def {
+        name: ::core::ptr::null::<::core::ffi::c_char>(),
+        on_modify: None,
+        mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+        mh_arg2: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+        mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
+        value: ::core::ptr::null::<::core::ffi::c_char>(),
+        displayer: None,
+        value_length: 0,
+        name_length: 0,
+        modifiable: 0,
+    },
+];
+
+/// Round 35: MINFO for cli_server — C's PHP_MINFO_FUNCTION(cli_server)
+/// is just DISPLAY_INI_ENTRIES (php_cli_server.c:483-486). Cross-module
+/// fn pointer, so it needs the usual transmute (via a typed binding —
+/// transmuting the zero-sized fn item directly is rejected).
+unsafe extern "C" fn zm_info_cli_server(module: *mut c::_zend_module_entry) {
+    ini::display_ini_entries(std::mem::transmute(module));
+}
+
+fn cli_server_module_entry() -> *mut c::_zend_module_entry {
+    CLI_SERVER_ENTRY_INIT.call_once(|| unsafe {
+        let module = Box::leak(Box::new(std::mem::zeroed::<c::_zend_module_entry>()));
+        module.type_0 = crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        module.name = b"cli_server\0".as_ptr() as *mut c_char;
+        module.version = mm::PHP_VERSION.as_ptr();
+        let info_func: unsafe extern "C" fn(*mut c::_zend_module_entry) =
+            zm_info_cli_server;
+        module.info_func = Some(std::mem::transmute(info_func));
+        module.module_number = CLI_SERVER_MODULE_NUMBER;
+        CLI_SERVER_ENTRY = module as *mut c::_zend_module_entry;
+    });
+    unsafe { CLI_SERVER_ENTRY }
 }
 
 unsafe fn registry_add(name: &str, module: *mut c::_zend_module_entry) {
@@ -720,20 +809,38 @@ pub unsafe fn request_startup() {
     // from sapi_module.name and strlen(NULL) segfaults if this runs
     // later (it used to live in OUTPUT_INIT, after the constant
     // registrations). Idempotent; the zeroed static starts NULL.
-    shim::sapi_module.name = b"cli\0".as_ptr() as *mut c_char;
-    // Round 19: the CLI's pretty name (sapi/cli/php_cli.c) — phpinfo()
-    // prints it as the "Server API" row; with it NULL the row is missing.
-    shim::sapi_module.pretty_name = b"Command Line Interface\0".as_ptr() as *mut c_char;
+    // Round 35: under -S the SAPI is the cli-server one, not the
+    // plain CLI — C's cli_server_sapi_module
+    // (sapi/cli/php_cli_server.c:807) has name "cli-server" and
+    // pretty name "Built-in HTTP server", and the server sets
+    // phpinfo_as_text = 0 (php_cli_server.c:2914) while the plain
+    // CLI sets it to 1 (php_cli.c:1336). The harness served every
+    // request as SAPI "cli" with text phpinfo() — probed: PHP_SAPI
+    // and php_sapi_name() were "cli" (oracle: "cli-server") and a
+    // served phpinfo() was plain text (oracle: HTML). SERVER_MODE
+    // is set before the first served request and never set for the
+    // -S -i/-v/-m immediates (they run as the plain CLI), so the
+    // branch is exact on both paths.
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        shim::sapi_module.name = b"cli-server\0".as_ptr() as *mut c_char;
+        shim::sapi_module.pretty_name = b"Built-in HTTP server\0".as_ptr() as *mut c_char;
+        shim::sapi_module.phpinfo_as_text = 0;
+    } else {
+        shim::sapi_module.name = b"cli\0".as_ptr() as *mut c_char;
+        // Round 19: the CLI's pretty name (sapi/cli/php_cli.c) — phpinfo()
+        // prints it as the "Server API" row; with it NULL the row is missing.
+        shim::sapi_module.pretty_name = b"Command Line Interface\0".as_ptr() as *mut c_char;
+        // Round 17: phpinfo_as_text = 1 makes phpinfo() plain text like
+        // the oracle CLI (php_cli.c:1336 — without it phpinfo() prints HTML).
+        shim::sapi_module.phpinfo_as_text = 1;
+    }
     // Round 17: the rest of the CLI SAPI wiring (sapi/cli/php_cli.c).
-    // phpinfo_as_text = 1 makes phpinfo() plain text like the oracle
-    // CLI (php_cli.c:1336 — without it phpinfo() prints HTML); the
-    // header_handler / send_headers are the CLI's own (the handler
+    // The header_handler / send_headers are the CLI's own (the handler
     // discards every header, so headers_list() stays empty, like the
     // oracle); log_message gives the log_errors path somewhere to go
     // (php_log_err_with_severity calls it when set); and
     // register_server_variables fills $_SERVER (php_cli.c:317).
     // Idempotent assignments; the zeroed static starts NULL.
-    shim::sapi_module.phpinfo_as_text = 1;
     // Round 19: in server mode there is no header handler (see
     // SERVER_MODE below) — C's cli-server SAPI has none, so
     // sapi_header_add_op stores every header in SG(sapi_headers)
@@ -751,8 +858,24 @@ pub unsafe fn request_startup() {
     shim::sapi_module.send_headers =
         Some(crate::zend_alloc_shim::sapi_cli_send_headers);
     shim::sapi_module.log_message = Some(crate::zend_alloc_shim::sapi_cli_log_message);
-    shim::sapi_module.register_server_variables =
-        Some(crate::zend_alloc_shim::sapi_cli_register_variables);
+    // Round 35: in server mode the register function is the
+    // cli-server one (sapi_cli_server_register_variables,
+    // sapi/cli/php_cli_server.c:687) — C registers exactly the
+    // server variables into $_SERVER, no environment import, no
+    // argv/argc, no PATH_TRANSLATED. The CLI function is wrong
+    // for the server: it imports the whole process environment
+    // into $_SERVER, registers DOCUMENT_ROOT as "" and
+    // SCRIPT_NAME/PHP_SELF from the filesystem path. SERVER_MODE
+    // is set before the first served request and never set for
+    // the -S -i/-v/-m immediates (plain CLI), so the branch is
+    // exact on both paths.
+    shim::sapi_module.register_server_variables = if SERVER_MODE
+        .load(std::sync::atomic::Ordering::SeqCst)
+    {
+        Some(crate::zend_alloc_shim::sapi_cli_server_register_variables)
+    } else {
+        Some(crate::zend_alloc_shim::sapi_cli_register_variables)
+    };
     // Round 17: reset EG(exit_status) per request. C zeroes the
     // executor globals at request start (init_executor); the
     // harness's translated init_executor doesn't touch it, so an
@@ -1175,6 +1298,23 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 35: cli_server table (sapi/cli/php_cli_server.c:469-471) —
+        // one boolean entry, cli_server.color, default "0" (Off).
+        // C registers it in PHP_MINIT_FUNCTION(cli_server), which
+        // runs at SAPI startup for the server SAPI only; the plain
+        // CLI never has the entry (its phpinfo has no cli_server
+        // section and ini_get('cli_server.color') fails there).
+        // SERVER_MODE is set before the first served request, so
+        // the gate is exact; the Once runs once per process, and a
+        // process never serves after running a CLI mode.
+        if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+            let result = zi::zend_register_ini_entries_ex(
+                &raw const CLI_SERVER_INI_ENTRIES as *const zi::zend_ini_entry_def,
+                CLI_SERVER_MODULE_NUMBER,
+                crate::zend::MODULE_PERSISTENT,
+            );
+            assert_eq!(result, zi::SUCCESS);
+        }
         // Round 22: url_scanner_ex moved out of this block —
         // C runs it at basic_functions.c:336, after assert (:335),
         // so its ini entries register after the assert table;
@@ -1720,6 +1860,17 @@ pub unsafe fn request_startup() {
             "pdo_sqlite",
             std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry),
         );
+        // Round 35: the cli_server module, registered LAST and
+        // only in server mode — C registers it at SAPI startup
+        // for the server SAPI only, and the oracle's
+        // get_loaded_extensions() lists it last. SERVER_MODE is
+        // set before the first served request; the Once runs once
+        // per process, and a process never serves after running a
+        // CLI mode, so the gate is exact. The key is the
+        // lowercased name (see the "zend opcache" note above).
+        if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+            registry_add("cli_server", cli_server_module_entry());
+        }
     });
     set_current_module(standard_module_entry());
     // Round 13: standard-filters + user-filters MINITs
@@ -5404,6 +5555,35 @@ pub static SERVER_MODE: std::sync::atomic::AtomicBool =
 
 pub fn set_server_mode(on: bool) {
     SERVER_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Round 35: the server variables for the current request, in C's
+/// registration order (sapi_cli_server_register_variables,
+/// sapi/cli/php_cli_server.c:687-769 — DOCUMENT_ROOT, REMOTE_ADDR,
+/// REMOTE_PORT, SERVER_SOFTWARE, SERVER_PROTOCOL, SERVER_NAME,
+/// SERVER_PORT, REQUEST_URI, REQUEST_METHOD, SCRIPT_NAME,
+/// SCRIPT_FILENAME, [PATH_INFO], PHP_SELF, [QUERY_STRING], then the
+/// request headers). Built by build_server_vars in cli_server.rs
+/// and set before run_script_named on every script dispatch; the
+/// server register function (zend_alloc_shim.rs) reads them. This
+/// replaces the old set_server_env transport, which put the vars
+/// into the PROCESS ENVIRONMENT (std::env::set_var): they leaked
+/// into $_ENV, phpinfo's Environment table and getenv() — C's
+/// server registers them directly into $_SERVER and never touches
+/// the environment (probed: getenv('DOCUMENT_ROOT') is false on
+/// the oracle). One request at a time — the server is
+/// single-threaded and sequential — so a plain Mutex<Vec> is
+/// enough, like SERVER_BODY above. A static-file request never
+/// reads it; a script dispatch overwrites the whole vec, so no
+/// previous request's value can leak.
+static SERVER_VARS: Mutex<Vec<(String, String)>> = Mutex::new(Vec::new());
+
+pub fn set_server_vars(vars: Vec<(String, String)>) {
+    *SERVER_VARS.lock().unwrap() = vars;
+}
+
+pub(crate) fn server_vars_snapshot() -> Vec<(String, String)> {
+    SERVER_VARS.lock().unwrap().clone()
 }
 
 /// Round 19: the request body for the server's

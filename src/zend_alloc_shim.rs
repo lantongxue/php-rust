@@ -986,6 +986,81 @@ pub static mut CLI_PHP_SELF: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
 pub static mut CLI_SCRIPT_FILENAME: *mut ::core::ffi::c_char =
     ::core::ptr::null_mut();
 
+// Helper: run the input filter for one name/value pair and, if it
+// passes, register the variable. The default filter never rewrites
+// the value, it only validates; a NULL filter means "no filtering"
+// only in the sense that C would crash — the harness always sets
+// one via php_startup_sapi_content_types, so None skips silently.
+// Round 35: extracted from sapi_cli_register_variables (it was a
+// nested fn) so the server register function below can share it.
+unsafe fn register_one(
+    input_filter: Option<
+        unsafe extern "C" fn(
+            ::core::ffi::c_int,
+            *const ::core::ffi::c_char,
+            *mut *mut ::core::ffi::c_char,
+            usize,
+            *mut usize,
+        ) -> ::core::ffi::c_uint,
+    >,
+    name: *const ::core::ffi::c_char,
+    mut value: *mut ::core::ffi::c_char,
+    track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
+) {
+    if value.is_null() {
+        value = b"\0" as *const u8 as *mut ::core::ffi::c_char;
+    }
+    let mut len = libc::strlen(value);
+    // PARSE_SERVER (main/php_variables.h:29) = 5.
+    let pass = match input_filter {
+        Some(f) => f(5, name, &raw mut value, len, &raw mut len) != 0,
+        None => false,
+    };
+    if pass {
+        crate::main_variables::php_register_variable(
+            name,
+            value,
+            std::mem::transmute::<
+                *mut crate::ext_opcache_zend_accelerator::zval,
+                *mut crate::main_variables::zval,
+            >(track_vars_array),
+        );
+    }
+}
+
+/// Round 35: `sapi_cli_server_register_variables`
+/// (sapi/cli/php_cli_server.c:687): the cli-server SAPI's
+/// register_server_variables. C registers exactly the server
+/// variables — in the order build_server_vars (cli_server.rs)
+/// produced them — and NOTHING else: no environment import (the
+/// process env is not in $_SERVER under -S; the old code reused
+/// the CLI register function, so every env var landed in $_SERVER,
+/// DOCUMENT_ROOT was "", SCRIPT_NAME / PHP_SELF were the filesystem
+/// path, and PATH_TRANSLATED + argv/argc were present, all wrong),
+/// no argv/argc (the server SAPI never sets argc/argv), no
+/// PATH_TRANSLATED (C does not register it). The values come from
+/// the harness's SERVER_VARS static, set per request by the server
+/// before run_script_named. The CStrings are per-pair temporaries:
+/// php_register_variable copies the value, so they only need to
+/// live for the call.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_cli_server_register_variables(
+    track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
+) {
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let input_filter = (*module).input_filter;
+    for (name, value) in crate::harness::server_vars_snapshot() {
+        let name_c = std::ffi::CString::new(name).unwrap();
+        let value_c = std::ffi::CString::new(value).unwrap();
+        register_one(
+            input_filter,
+            name_c.as_ptr(),
+            value_c.as_ptr() as *mut ::core::ffi::c_char,
+            track_vars_array,
+        );
+    }
+}
+
 /// `sapi_cli_register_variables` (sapi/cli/php_cli.c:317): the CLI's
 /// register_server_variables — imports the process environment and
 /// registers PHP_SELF, SCRIPT_NAME, SCRIPT_FILENAME, PATH_TRANSLATED
@@ -1011,46 +1086,6 @@ pub unsafe extern "C" fn sapi_cli_register_variables(
     // helper below spells it out.
     let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
     let input_filter = (*module).input_filter;
-
-    // Helper: run the input filter for one name/value pair and, if it
-    // passes, register the variable. The default filter never rewrites
-    // the value, it only validates; a NULL filter means "no filtering"
-    // only in the sense that C would crash — the harness always sets
-    // one via php_startup_sapi_content_types, so None skips silently.
-    unsafe fn register_one(
-        input_filter: Option<
-            unsafe extern "C" fn(
-                ::core::ffi::c_int,
-                *const ::core::ffi::c_char,
-                *mut *mut ::core::ffi::c_char,
-                usize,
-                *mut usize,
-            ) -> ::core::ffi::c_uint,
-        >,
-        name: *const ::core::ffi::c_char,
-        mut value: *mut ::core::ffi::c_char,
-        track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
-    ) {
-        if value.is_null() {
-            value = b"\0" as *const u8 as *mut ::core::ffi::c_char;
-        }
-        let mut len = libc::strlen(value);
-        // PARSE_SERVER (main/php_variables.h:29) = 5.
-        let pass = match input_filter {
-            Some(f) => f(5, name, &raw mut value, len, &raw mut len) != 0,
-            None => false,
-        };
-        if pass {
-            crate::main_variables::php_register_variable(
-                name,
-                value,
-                std::mem::transmute::<
-                    *mut crate::ext_opcache_zend_accelerator::zval,
-                    *mut crate::main_variables::zval,
-                >(track_vars_array),
-            );
-        }
-    }
 
     register_one(
         input_filter,
