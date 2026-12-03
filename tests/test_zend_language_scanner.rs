@@ -2025,7 +2025,47 @@ fn end_to_end_pdo_available_drivers() {
     unsafe {
         // Round 20: only pdo_mysql is registered (the oracle build
         // has no pdo_sqlite either, so this matches it exactly).
+        // Round 21: pdo_sqlite landed, so the list is now
+        // ["mysql", "sqlite"] on both sides.
         let out = run_script("<?php var_dump(PDO::getAvailableDrivers());");
-        assert_eq!(out, b"array(1) {\n  [0]=>\n  string(5) \"mysql\"\n}\n");
+        assert_eq!(out, b"array(2) {\n  [0]=>\n  string(5) \"mysql\"\n  [1]=>\n  string(6) \"sqlite\"\n}\n");
+    }
+}
+
+#[test]
+fn end_to_end_locale_ctype_utf8() {
+    // Round 21: the harness must mirror php_module_startup
+    // (main/main.c:2289-2290) and call zend_reset_lc_ctype_locale()
+    // + zend_update_current_locale() once: without them the process
+    // stays in the "C" locale and php_escape_shell_arg (via libc
+    // mblen) drops every non-ASCII byte, so escapeshellarg() mangles
+    // UTF-8 paths (bug74589_utf8). Expected values from the C oracle
+    // (~/workspace/php-src/sapi/cli/php).
+    unsafe {
+        let out = run_script("<?php echo setlocale(LC_CTYPE, \"0\"), \"\\n\"; echo escapeshellarg(\"bug74589_新建文件夹/test.php\"), \"\\n\";");
+        assert_eq!(
+            out,
+            "C.UTF-8\n'bug74589_新建文件夹/test.php'\n".as_bytes()
+        );
+    }
+}
+
+#[test]
+fn end_to_end_pdo_sqlite_memory() {
+    // Round 21: pdo_sqlite wired (module 16) — the first live PDO
+    // driver in this build. sqlite::memory: round-trip, quote(),
+    // prepared statements, and the error path, all oracle-verified
+    // byte-for-byte via the Rust `php` binary first.
+    unsafe {
+        let out = run_script("<?php var_dump(PDO::getAvailableDrivers()); $db = new PDO(\"sqlite::memory:\"); $db->exec(\"CREATE TABLE t(a INTEGER, b TEXT)\"); $db->exec(\"INSERT INTO t VALUES (42, 'hello')\"); var_dump($db->query(\"SELECT a, b FROM t\")->fetchAll()); var_dump($db->quote(\"a'b\")); var_dump($db->query(\"SELECT 1+1\")->fetchColumn());");
+        assert_eq!(
+            out,
+            b"array(2) {\n  [0]=>\n  string(5) \"mysql\"\n  [1]=>\n  string(6) \"sqlite\"\n}\narray(1) {\n  [0]=>\n  array(4) {\n    [\"a\"]=>\n    int(42)\n    [0]=>\n    int(42)\n    [\"b\"]=>\n    string(5) \"hello\"\n    [1]=>\n    string(5) \"hello\"\n  }\n}\nstring(6) \"'a''b'\"\nint(2)\n"
+        );
+        let out = run_script("<?php $db = new PDO(\"sqlite::memory:\"); $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); $db->exec(\"CREATE TABLE u(x)\"); $s = $db->prepare(\"INSERT INTO u VALUES (?)\"); $s->execute([7]); var_dump($db->query(\"SELECT x FROM u\")->fetchAll(PDO::FETCH_ASSOC)); try { $db->query(\"SELECT * FROM nope\"); } catch (PDOException $e) { echo \"EX: \", $e->getMessage(), \"\\n\"; }");
+        assert_eq!(
+            out,
+            b"array(1) {\n  [0]=>\n  array(1) {\n    [\"x\"]=>\n    string(1) \"7\"\n  }\n}\nEX: SQLSTATE[HY000]: General error: 1 no such table: nope\n"
+        );
     }
 }

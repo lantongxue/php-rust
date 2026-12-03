@@ -48,6 +48,9 @@ EXT_DIRS = {
     # their tests need a live MySQL server and skip via --SKIPIF--).
     "mysqli": "ext/mysqli/tests",
     "pdo_mysql": "ext/pdo_mysql/tests",
+    # Round 21: pdo_sqlite (oracle rebuilt with --with-pdo-sqlite;
+    # sqlite3 3.45.1 system lib; most tests run against :memory:).
+    "pdo_sqlite": "ext/pdo_sqlite/tests",
 }
 
 
@@ -332,6 +335,51 @@ def main():
                 except OSError:
                     pass
 
+            clean_path = os.path.join(
+                test_dir, f".run-phpt-{os.getpid()}-{stem}.clean.php")
+
+            def run_clean(cmd):
+                # Round 21: run the test's --CLEAN-- section, like
+                # run-tests.php does. Without it the oracle run's
+                # mkdir'd dirs survive and the Rust run warns
+                # "File exists" (9 rust-only failures in the
+                # round-21 baseline: standard file tests + spl
+                # DirectoryIterator/bug51068). Output is discarded;
+                # a failing CLEAN must not fail the run.
+                if "CLEAN" not in sections:
+                    return
+                try:
+                    with open(clean_path, "w") as cf:
+                        cf.write(sections["CLEAN"])
+                    run_php(cmd, clean_path, ini, env_extra)
+                except OSError:
+                    pass
+
+            # Round 21: the test runs with the runner's CWD, so
+            # relative-path files (mkdir, fopen) land there, not in
+            # test_dir — clean_created() never sees them. Snapshot
+            # the CWD too and clean what the test created there.
+            try:
+                cwd_before = set(os.listdir(os.getcwd()))
+            except OSError:
+                cwd_before = set()
+
+            def clean_cwd():
+                try:
+                    for name in os.listdir(os.getcwd()):
+                        if name in cwd_before:
+                            continue
+                        target = os.path.join(os.getcwd(), name)
+                        if os.path.isdir(target) and not os.path.islink(target):
+                            shutil.rmtree(target, ignore_errors=True)
+                        else:
+                            try:
+                                os.unlink(target)
+                            except OSError:
+                                pass
+                except OSError:
+                    pass
+
             try:
                 # --SKIPIF--: run through the oracle; "skip ..." skips.
                 if "SKIPIF" in sections:
@@ -344,6 +392,17 @@ def main():
                         if args.verbose:
                             print(f"SKIP {rel} ({out.strip().splitlines()[0][:80]})")
                         continue
+                # Round 21: pre-clean too. Stale artifacts from
+                # earlier rounds survive in test_dir forever because
+                # clean_created() snapshots them into dir_before
+                # (immortal junk): the oracle run then trips over
+                # them ("File exists" on its first fopen/mkdir) while
+                # the Rust run passes only because the post-oracle
+                # CLEAN removed them (43 oracle-only failures in the
+                # first b2 run). Running CLEAN before the oracle run
+                # restores run-tests.php's invariant that every test
+                # starts clean.
+                run_clean([args.oracle])
                 rc, out = run_php([args.oracle], code_path, ini, env_extra)
                 if rc == -1:
                     stats["oracle_fail"] += 1
@@ -366,7 +425,11 @@ def main():
                             print(f"ORACLE-FAIL {rel} ({kind})")
                 # Round 17: clean what the oracle run created before
                 # the Rust run, so the two runs see the same dir.
+                # Round 21: run --CLEAN-- first (it removes the
+                # mkdir'd dirs in the CWD), then sweep both dirs.
+                run_clean([args.oracle])
                 clean_created()
+                clean_cwd()
                 # Rust side (when a CLI exists).
                 if args.rust_cmd:
                     rrc, rout = run_php(args.rust_cmd.split(), code_path,
@@ -392,7 +455,12 @@ def main():
             finally:
                 # Round 17: also remove what the Rust run created
                 # (same reason as the clean before it).
+                # Round 21: run --CLEAN-- for the Rust side too,
+                # then sweep both dirs.
+                if args.rust_cmd:
+                    run_clean(args.rust_cmd.split())
                 clean_created()
+                clean_cwd()
                 # Remove the transient files AND anything the test
                 # itself created under the same stem (e.g. a test
                 # writing <stem>.io.php or <stem>.php.hard via

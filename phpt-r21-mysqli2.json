@@ -1,0 +1,78 @@
+{
+  "per_ext": {
+    "mysqli": {
+      "total": 492,
+      "oracle_pass": 69,
+      "oracle_fail": 4,
+      "skip": 419,
+      "rust_pass": 69,
+      "rust_fail": 4,
+      "rust_notrun": 0
+    },
+    "pdo_mysql": {
+      "total": 170,
+      "oracle_pass": 5,
+      "oracle_fail": 0,
+      "skip": 165,
+      "rust_pass": 5,
+      "rust_fail": 0,
+      "rust_notrun": 0
+    }
+  },
+  "total": {
+    "total": 662,
+    "oracle_pass": 74,
+    "oracle_fail": 4,
+    "skip": 584,
+    "rust_pass": 74,
+    "rust_fail": 4,
+    "rust_notrun": 0
+  },
+  "failures": [
+    [
+      "ext/mysqli/tests/mysqli_allow_local_infile_overrides_local_infile_directory.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/mysqli/tests/connect.inc) is not within the allowed path(s): ({PWD}) in /home/hatch/workspace/php-src/ext/mysqli/tests/.run-phpt-567334-mysqli_allow_local_infile_overrides_local_infile_directory.php "
+    ],
+    [
+      "ext/mysqli/tests/mysqli_allow_local_infile_overrides_local_infile_directory.phpt",
+      "rust",
+      "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/mysqli/tests/connect.inc) is not within the allowed path(s): ({PWD}) in /home/hatch/workspace/php-src/ext/mysqli/tests/.run-phpt-567334-mysqli_allow_local_infile_overrides_local_infile_directory.php "
+    ],
+    [
+      "ext/mysqli/tests/mysqli_local_infile_directory_access_allowed.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/mysqli/tests/connect.inc) is not within the allowed path(s): ({PWD}) in /home/hatch/workspace/php-src/ext/mysqli/tests/.run-phpt-567334-mysqli_local_infile_directory_access_allowed.php on line 2\\n\\nWar"
+    ],
+    [
+      "ext/mysqli/tests/mysqli_local_infile_directory_access_allowed.phpt",
+      "rust",
+      "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/mysqli/tests/connect.inc) is not within the allowed path(s): ({PWD}) in /home/hatch/workspace/php-src/ext/mysqli/tests/.run-phpt-567334-mysqli_local_infile_directory_access_allowed.php on line 2\\n\\nWar"
+    ],
+    [
+      "ext/mysqli/tests/mysqli_local_infile_directory_access_denied.phpt",
+      "oracle-EXPECTF",
+      "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/mysqli/tests/connect.inc) is not within the allowed path(s): ({PWD}) in /home/hatch/workspace/php-src/ext/mysqli/tests/.run-phpt-567334-mysqli_local_infile_directory_access_denied.php on line 2\\n\\nWarn"
+    ],
+    [
+      "ext/mysqli/tests/mysqli_local_infile_directory_access_denied.phpt",
+      "rust",
+      "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/mysqli/tests/connect.inc) is not within the allowed path(s): ({PWD}) in /home/hatch/workspace/php-src/ext/mysqli/tests/.run-phpt-567334-mysqli_local_infile_directory_access_denied.php on line 2\\n\\nWarn"
+    ],
+    [
+      "ext/mysqli/tests/mysqli_local_infile_directory_vs_open_basedir.phpt",
+      "oracle-EXPECTF",
+      "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/mysqli/tests/connect.inc) is not within the allowed path(s): ({PWD}) in /home/hatch/workspace/php-src/ext/mysqli/tests/.run-phpt-567334-mysqli_local_infile_directory_vs_open_basedir.php on line 2\\n\\nWa"
+    ],
+    [
+      "ext/mysqli/tests/mysqli_local_infile_directory_vs_open_basedir.phpt",
+      "rust",
+      "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/mysqli/tests/connect.inc) is not within the allowed path(s): ({PWD}) in /home/hatch/workspace/php-src/ext/mysqli/tests/.run-phpt-567334-mysqli_local_infile_directory_vs_open_basedir.php on line 2\\n\\nWa"
+    ],
+    [
+      "ext/pdo_mysql/tests/common.phpt",
+      "skip",
+      "no --FILE--"
+    ]
+  ]
+}

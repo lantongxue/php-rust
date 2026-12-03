@@ -84,6 +84,7 @@ use php_c2rust_ext::ext_mysqli_mysqli as mi;
 use php_c2rust_ext::ext_mysqlnd_php_mysqlnd as mn;
 use php_c2rust_ext::ext_pdo_pdo as pd;
 use php_c2rust_ext::ext_pdo_mysql_pdo_mysql as pm;
+use php_c2rust_ext::ext_pdo_sqlite_pdo_sqlite as ps;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -147,6 +148,7 @@ use crate::zend_exceptions as ex;
 use crate::zend_hash as h;
 use crate::zend_interfaces as iface;
 use crate::zend_observer as ob;
+use crate::zend_operators as zo;
 use crate::zend_optimizer as opt;
 use crate::zend_execute_API as ea;
 use crate::zend_gc::gc_reset;
@@ -253,6 +255,7 @@ const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 12;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 14;
 const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 16;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -686,6 +689,19 @@ pub unsafe fn request_startup() {
     // this, init_executor() segfaults on EG(zend_constants)->nNumUsed.
     zc::zend_startup_constants();
     zc::zend_register_standard_constants();
+    // Round 21: mirror php_module_startup (main/main.c:2289-2290):
+    // right after zend_startup, C calls zend_reset_lc_ctype_locale()
+    // (LC_CTYPE -> "C.UTF-8", so mblen/mbrlen understand UTF-8) and
+    // zend_update_current_locale(). The harness never ran either, so
+    // the process stayed in the "C" locale and php_escape_shell_arg
+    // (via libc mblen) dropped every non-ASCII byte — escapeshellarg
+    // mangled UTF-8 paths and bug74589_utf8 failed. Once-guarded:
+    // C runs it once at module startup, not per request.
+    static LOCALE_INIT: std::sync::Once = std::sync::Once::new();
+    LOCALE_INIT.call_once(|| unsafe {
+        zo::zend_reset_lc_ctype_locale();
+        zo::zend_update_current_locale();
+    });
     // Round 12: mirror zend_startup (Zend/zend.c:3651):
     // `zend_version_info = strdup(ZEND_CORE_VERSION_INFO)`.
     // The harness never calls zend_startup, so get_zend_version()
@@ -1345,6 +1361,9 @@ pub unsafe fn request_startup() {
         pm::pdo_mysql_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         pm::pdo_mysql_module_entry.module_number = PDO_MYSQL_MODULE_NUMBER;
+        ps::pdo_sqlite_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        ps::pdo_sqlite_module_entry.module_number = PDO_SQLITE_MODULE_NUMBER;
         registry_add("standard", standard_module_entry());
         registry_add("core", core_module_entry());
         registry_add(
@@ -1402,6 +1421,10 @@ pub unsafe fn request_startup() {
         registry_add(
             "pdo_mysql",
             std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
+        );
+        registry_add(
+            "pdo_sqlite",
+            std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry),
         );
     });
     set_current_module(standard_module_entry());
@@ -2043,6 +2066,15 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
     let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
     assert_eq!(result, pm::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 21: pdo_sqlite MINIT, per request, AFTER the pdo MINIT
+    // (it registers the sqlite driver into pdo_driver_hash, the
+    // Pdo\Sqlite class + the deprecated PDO::SQLITE_* constants).
+    // The module has no function table and no ini entries.
+    // current_module is the pdo_sqlite entry.
+    set_current_module(std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry));
+    let result = ps::zm_startup_pdo_sqlite(0, PDO_SQLITE_MODULE_NUMBER);
+    assert_eq!(result, ps::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 12: the standard extension's constants
     // (`register_basic_functions_symbols`, basic_functions.c

@@ -56,3 +56,7 @@ pub mod ext_pdo_mysql_mysql_driver;
 pub mod ext_pdo_mysql_mysql_sql_parser;
 pub mod ext_pdo_mysql_mysql_statement;
 pub mod ext_pdo_mysql_pdo_mysql;
+pub mod ext_pdo_sqlite_pdo_sqlite;
+pub mod ext_pdo_sqlite_sqlite_driver;
+pub mod ext_pdo_sqlite_sqlite_sql_parser;
+pub mod ext_pdo_sqlite_sqlite_statement;

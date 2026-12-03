@@ -386,6 +386,43 @@ ZLIB = {
     "compress", "uncompress",
 }
 
+# Symbols provided by the system libsqlite3 at link time (never
+# stubbed — a generated abort-stub would SHADOW the real library
+# symbol for the whole binary, same landmine as the LIBC set).
+# Round 21: ext/pdo_sqlite calls 59 sqlite3_* functions (open_v2,
+# prepare_v2, step, column_*, bind_*, exec, ...); all 59 verified
+# present in libsqlite3.so.0.8.6 with `nm -D` (system sqlite3
+# 3.45.1, /usr/include/sqlite3.h). The link itself comes from
+# crates/ext/build.rs (cargo:rustc-link-lib=sqlite3).
+SQLITE3 = {
+    "sqlite3_aggregate_context", "sqlite3_bind_blob",
+    "sqlite3_bind_int64", "sqlite3_bind_null",
+    "sqlite3_bind_parameter_index", "sqlite3_bind_text",
+    "sqlite3_blob_bytes", "sqlite3_blob_close", "sqlite3_blob_open",
+    "sqlite3_blob_read", "sqlite3_blob_write", "sqlite3_busy_timeout",
+    "sqlite3_changes", "sqlite3_close_v2", "sqlite3_column_blob",
+    "sqlite3_column_bytes", "sqlite3_column_count",
+    "sqlite3_column_decltype", "sqlite3_column_double",
+    "sqlite3_column_int64", "sqlite3_column_name",
+    "sqlite3_column_table_name", "sqlite3_column_text",
+    "sqlite3_column_type", "sqlite3_create_collation",
+    "sqlite3_create_function", "sqlite3_data_count",
+    "sqlite3_db_config", "sqlite3_errcode", "sqlite3_errmsg",
+    "sqlite3_exec", "sqlite3_extended_result_codes",
+    "sqlite3_finalize", "sqlite3_free", "sqlite3_get_autocommit",
+    "sqlite3_last_insert_rowid", "sqlite3_libversion",
+    "sqlite3_load_extension", "sqlite3_open_v2",
+    "sqlite3_prepare_v2", "sqlite3_reset", "sqlite3_result_double",
+    "sqlite3_result_error", "sqlite3_result_int64",
+    "sqlite3_result_null", "sqlite3_result_text",
+    "sqlite3_set_authorizer", "sqlite3_snprintf", "sqlite3_step",
+    "sqlite3_stmt_busy", "sqlite3_stmt_explain",
+    "sqlite3_stmt_isexplain", "sqlite3_stmt_readonly",
+    "sqlite3_user_data", "sqlite3_value_bytes",
+    "sqlite3_value_double", "sqlite3_value_int64",
+    "sqlite3_value_text", "sqlite3_value_type",
+}
+
 PRIMITIVES = {
     "bool", "u8", "u16", "u32", "u64", "u128", "i8", "i16", "i32", "i64",
     "i128", "usize", "isize", "f32", "f64", "char", "str",
@@ -598,7 +635,7 @@ sym2c = c_symbol_map()
 # Compute the stub list
 # ---------------------------------------------------------------------------
 
-missing = sorted(set(needed) - defined_all - LIBC - PCRE2 - ASM - ZLIB)
+missing = sorted(set(needed) - defined_all - LIBC - PCRE2 - ASM - ZLIB - SQLITE3)
 print(f"modules: {len(modules)}  defined: {len(defined_all)}  "
       f"needed: {len(needed)}  missing (non-libc): {len(missing)}")
 

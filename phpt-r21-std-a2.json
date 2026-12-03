@@ -1,0 +1,274 @@
+{
+  "per_ext": {
+    "standard": {
+      "total": 1000,
+      "oracle_pass": 929,
+      "oracle_fail": 25,
+      "skip": 46,
+      "rust_pass": 929,
+      "rust_fail": 25,
+      "rust_notrun": 0
+    }
+  },
+  "total": {
+    "total": 1000,
+    "oracle_pass": 929,
+    "oracle_fail": 25,
+    "skip": 46,
+    "rust_pass": 929,
+    "rust_fail": 25,
+    "rust_notrun": 0
+  },
+  "failures": [
+    [
+      "ext/standard/tests/array/array_fill_error2.phpt",
+      "oracle-EXPECTF",
+      "array_fill(): Argument #2 ($count) is too large\\n\\nFatal error: Possible integer overflow in memory allocation (2147483647 * 32 + 32) in /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-array_fill_error2.php on line 12\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/te"
+    ],
+    [
+      "ext/standard/tests/array/array_fill_error2.phpt",
+      "rust",
+      "array_fill(): Argument #2 ($count) is too large\\n\\nFatal error: Possible integer overflow in memory allocation (2147483647 * 32 + 32) in /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-array_fill_error2.php on line 12\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/te"
+    ],
+    [
+      "ext/standard/tests/array/array_flip_variation2.phpt",
+      "oracle-EXPECTF",
+      "*** Testing array_flip() : different keys for 'input' array argument ***\\narray(11) {\\n  [\"bool_key2\"]=>\\n  int(0)\\n  [\"bool_key1\"]=>\\n  int(1)\\n  [\"negative_key\"]=>\\n  int(-2)\\n  [\"octal_key\"]=>\\n  int(10)\\n  [\"hex_key\"]=>\\n  int(52)\\n  [\"string_key1\"]=>\\n  string(3) \"key\"\\n  [\"string_key2\"]=>\\n  string(3) \"two\"\\n"
+    ],
+    [
+      "ext/standard/tests/array/array_flip_variation2.phpt",
+      "rust",
+      "*** Testing array_flip() : different keys for 'input' array argument ***\\narray(11) {\\n  [\"bool_key2\"]=>\\n  int(0)\\n  [\"bool_key1\"]=>\\n  int(1)\\n  [\"negative_key\"]=>\\n  int(-2)\\n  [\"octal_key\"]=>\\n  int(10)\\n  [\"hex_key\"]=>\\n  int(52)\\n  [\"string_key1\"]=>\\n  string(3) \"key\"\\n  [\"string_key2\"]=>\\n  string(3) \"two\"\\n"
+    ],
+    [
+      "ext/standard/tests/array/array_flip_variation3.phpt",
+      "oracle-EXPECTF",
+      "*** Testing array_flip() : different valid values in 'input' array argument ***\\narray(24) {\\n  [1]=>\\n  string(9) \"int_value\"\\n  [-2]=>\\n  string(14) \"negative_value\"\\n  [0]=>\\n  string(10) \"zero_value\"\\n  [10]=>\\n  string(11) \"octal_value\"\\n  [35]=>\\n  string(9) \"hex_value\"\\n  [\"\"]=>\\n  string(13) \"empty_hered"
+    ],
+    [
+      "ext/standard/tests/array/array_flip_variation3.phpt",
+      "rust",
+      "*** Testing array_flip() : different valid values in 'input' array argument ***\\narray(24) {\\n  [1]=>\\n  string(9) \"int_value\"\\n  [-2]=>\\n  string(14) \"negative_value\"\\n  [0]=>\\n  string(10) \"zero_value\"\\n  [10]=>\\n  string(11) \"octal_value\"\\n  [35]=>\\n  string(9) \"hex_value\"\\n  [\"\"]=>\\n  string(13) \"empty_hered"
+    ],
+    [
+      "ext/standard/tests/array/array_pad_variation3.phpt",
+      "oracle-EXPECTF",
+      "*** Testing array_pad() : possible values for $pad_value argument ***\\n-- Iteration 1 --\\narray(4) {\\n  [0]=>\\n  int(1)\\n  [1]=>\\n  int(2)\\n  [2]=>\\n  int(0)\\n  [3]=>\\n  int(0)\\n}\\narray(4) {\\n  [0]=>\\n  int(0)\\n  [1]=>\\n  int(0)\\n  [2]=>\\n  int(1)\\n  [3]=>\\n  int(2)\\n}\\n-- Iteration 2 --\\narray(4) {\\n  [0]=>\\n  int(1)\\n  [1"
+    ],
+    [
+      "ext/standard/tests/array/array_pad_variation3.phpt",
+      "rust",
+      "*** Testing array_pad() : possible values for $pad_value argument ***\\n-- Iteration 1 --\\narray(4) {\\n  [0]=>\\n  int(1)\\n  [1]=>\\n  int(2)\\n  [2]=>\\n  int(0)\\n  [3]=>\\n  int(0)\\n}\\narray(4) {\\n  [0]=>\\n  int(0)\\n  [1]=>\\n  int(0)\\n  [2]=>\\n  int(1)\\n  [3]=>\\n  int(2)\\n}\\n-- Iteration 2 --\\narray(4) {\\n  [0]=>\\n  int(1)\\n  [1"
+    ],
+    [
+      "ext/standard/tests/array/array_search.phpt",
+      "oracle-EXPECTF",
+      "bool(false)\\nbool(false)\\nbool(false)\\nbool(true)\\nint(0)\\nstring(3) \"a\u0000b\"\\nstring(3) \"key\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/array/array_search.phpt",
+      "rust",
+      "bool(false)\\nbool(false)\\nbool(false)\\nbool(true)\\nint(0)\\nstring(3) \"a\u0000b\"\\nstring(3) \"key\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/array/array_unshift_variation7.phpt",
+      "oracle-EXPECT",
+      "*** Testing array_unshift() : double quoted strings for $var argument ***\\n-- Iteration 1 --\\nint(5)\\narray(5) {\\n  [0]=>\\n  string(53) \"$ -> This represents the dollar sign. hello dollar!!!\"\\n  [\"f\"]=>\\n  string(5) \"first\"\\n  [\"s\"]=>\\n  string(6) \"second\"\\n  [1]=>\\n  int(1)\\n  [2]=>\\n  float(2.222)\\n}\\nint(7)\\narr"
+    ],
+    [
+      "ext/standard/tests/array/array_unshift_variation7.phpt",
+      "rust",
+      "*** Testing array_unshift() : double quoted strings for $var argument ***\\n-- Iteration 1 --\\nint(5)\\narray(5) {\\n  [0]=>\\n  string(53) \"$ -> This represents the dollar sign. hello dollar!!!\"\\n  [\"f\"]=>\\n  string(5) \"first\"\\n  [\"s\"]=>\\n  string(6) \"second\"\\n  [1]=>\\n  int(1)\\n  [2]=>\\n  float(2.222)\\n}\\nint(7)\\narr"
+    ],
+    [
+      "ext/standard/tests/array/array_unshift_variation9.phpt",
+      "oracle-EXPECT",
+      "*** Testing array_unshift() : heredoc strings for $var argument ***\\n-- Iteration 1 --\\nint(5)\\narray(5) {\\n  [0]=>\\n  string(0) \"\"\\n  [\"f\"]=>\\n  string(5) \"first\"\\n  [\"s\"]=>\\n  string(6) \"second\"\\n  [1]=>\\n  int(1)\\n  [2]=>\\n  float(2.222)\\n}\\nint(7)\\narray(7) {\\n  [0]=>\\n  string(0) \"\"\\n  [1]=>\\n  string(5) \"hello\"\\n "
+    ],
+    [
+      "ext/standard/tests/array/array_unshift_variation9.phpt",
+      "rust",
+      "*** Testing array_unshift() : heredoc strings for $var argument ***\\n-- Iteration 1 --\\nint(5)\\narray(5) {\\n  [0]=>\\n  string(0) \"\"\\n  [\"f\"]=>\\n  string(5) \"first\"\\n  [\"s\"]=>\\n  string(6) \"second\"\\n  [1]=>\\n  int(1)\\n  [2]=>\\n  float(2.222)\\n}\\nint(7)\\narray(7) {\\n  [0]=>\\n  string(0) \"\"\\n  [1]=>\\n  string(5) \"hello\"\\n "
+    ],
+    [
+      "ext/standard/tests/array/array_values.phpt",
+      "oracle-EXPECTF",
+      "*** Testing array_values() on basic array ***\\narray(5) {\\n  [0]=>\\n  int(1)\\n  [1]=>\\n  int(2)\\n  [2]=>\\n  float(2)\\n  [3]=>\\n  string(6) \"asdasd\"\\n  [4]=>\\n  array(3) {\\n    [0]=>\\n    int(1)\\n    [1]=>\\n    int(2)\\n    [2]=>\\n    int(3)\\n  }\\n}\\n\\n*** Testing array_values() on various arrays ***\\n-- Iteration 0 --\\narr"
+    ],
+    [
+      "ext/standard/tests/array/array_values.phpt",
+      "rust",
+      "*** Testing array_values() on basic array ***\\narray(5) {\\n  [0]=>\\n  int(1)\\n  [1]=>\\n  int(2)\\n  [2]=>\\n  float(2)\\n  [3]=>\\n  string(6) \"asdasd\"\\n  [4]=>\\n  array(3) {\\n    [0]=>\\n    int(1)\\n    [1]=>\\n    int(2)\\n    [2]=>\\n    int(3)\\n  }\\n}\\n\\n*** Testing array_values() on various arrays ***\\n-- Iteration 0 --\\narr"
+    ],
+    [
+      "ext/standard/tests/array/array_walk/array_walk_rec_objects.phpt",
+      "oracle-EXPECTF",
+      "string(3) \"foo\"\\nstring(3) \"foo\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(13) \"\u0000test\u0000var_pri\"\\nstring(12) \"test_private\"\\nstring(10) \"\u0000*\u0000var_pro\"\\nstring(14) \"test_protected\"\\nstring(7) \"var_pub\"\\nstring(11) \"test_public\"\\narray_walk_recursive(): Argument #1 ($array) must be of type array, string given\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/array/array_walk/array_walk_rec_objects.phpt",
+      "rust",
+      "string(3) \"foo\"\\nstring(3) \"foo\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(13) \"\u0000test\u0000var_pri\"\\nstring(12) \"test_private\"\\nstring(10) \"\u0000*\u0000var_pro\"\\nstring(14) \"test_protected\"\\nstring(7) \"var_pub\"\\nstring(11) \"test_public\"\\narray_walk_recursive(): Argument #1 ($array) must be of type array, string given\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/array/bug26458.phpt",
+      "oracle-EXPECTF",
+      "array(1) {\\n  [\"A\u0000B\"]=>\\n  string(11) \"Hello world\"\\n}\\narray (\\n  'A' . \"\\0\" . 'B' => 'Hello world',\\n)array(1) refcount(3){\\n  [\"A\u0000B\"]=>\\n  string(11) \"Hello world\" refcount(1)\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/array/bug26458.phpt",
+      "rust",
+      "array(1) {\\n  [\"A\u0000B\"]=>\\n  string(11) \"Hello world\"\\n}\\narray (\\n  'A' . \"\\0\" . 'B' => 'Hello world',\\n)array(1) refcount(3){\\n  [\"A\u0000B\"]=>\\n  string(11) \"Hello world\" refcount(1)\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/array/gh25311.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 5242880 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-gh25311.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-gh25311.php(5): array"
+    ],
+    [
+      "ext/standard/tests/array/gh25311.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 5242880 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-gh25311.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-gh25311.php(5): array"
+    ],
+    [
+      "ext/standard/tests/array/oom_array_chunk.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4198400 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-oom_array_chunk.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-oom_array_chun"
+    ],
+    [
+      "ext/standard/tests/array/oom_array_chunk.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4198400 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-oom_array_chunk.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-oom_array_chun"
+    ],
+    [
+      "ext/standard/tests/array/oom_array_map_zip.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4198400 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-oom_array_map_zip.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-oom_array_ma"
+    ],
+    [
+      "ext/standard/tests/array/oom_array_map_zip.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4198400 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-oom_array_map_zip.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/array/.run-phpt-37715-oom_array_ma"
+    ],
+    [
+      "ext/standard/tests/array/sort/arsort_variation11.phpt",
+      "oracle-EXPECTF",
+      "*** Testing arsort() : usage variations ***\\n\\n-- Testing arsort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(13) {\\n  [\"array2\"]=>\\n  array(4) {\\n    [\"sub_array[2,1]\"]=>\\n    array(3) {\\n      [0]=>\\n      int(33)\\n      [1]=>\\n      int(-5)\\n      [2]=>\\n      int(6)\\n    }\\n  "
+    ],
+    [
+      "ext/standard/tests/array/sort/arsort_variation11.phpt",
+      "rust",
+      "*** Testing arsort() : usage variations ***\\n\\n-- Testing arsort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(13) {\\n  [\"array2\"]=>\\n  array(4) {\\n    [\"sub_array[2,1]\"]=>\\n    array(3) {\\n      [0]=>\\n      int(33)\\n      [1]=>\\n      int(-5)\\n      [2]=>\\n      int(6)\\n    }\\n  "
+    ],
+    [
+      "ext/standard/tests/array/sort/asort_variation11.phpt",
+      "oracle-EXPECTF",
+      "*** Testing asort() : usage variations ***\\n\\n-- Testing asort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(13) {\\n  [\"\"]=>\\n  string(0) \"\"\\n  [-2]=>\\n  float(-2.98989)\\n  [\"-.9\"]=>\\n  string(3) \"-.9\"\\n  [0]=>\\n  float(0.001)\\n  [4]=>\\n  float(4.01)\\n  [5]=>\\n  string(1) \"5\"\\n  [\"T"
+    ],
+    [
+      "ext/standard/tests/array/sort/asort_variation11.phpt",
+      "rust",
+      "*** Testing asort() : usage variations ***\\n\\n-- Testing asort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(13) {\\n  [\"\"]=>\\n  string(0) \"\"\\n  [-2]=>\\n  float(-2.98989)\\n  [\"-.9\"]=>\\n  string(3) \"-.9\"\\n  [0]=>\\n  float(0.001)\\n  [4]=>\\n  float(4.01)\\n  [5]=>\\n  string(1) \"5\"\\n  [\"T"
+    ],
+    [
+      "ext/standard/tests/array/sort/krsort_variation8.phpt",
+      "oracle-EXPECTF",
+      "*** Testing krsort() : usage variations ***\\n\\n-- Testing krsort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(13) {\\n  [\"b\"]=>\\n  string(1) \"b\"\\n  [\"array2\"]=>\\n  array(4) {\\n    [\"sub_array[2,1]\"]=>\\n    array(3) {\\n      [0]=>\\n      int(33)\\n      [1]=>\\n      int(-5)\\n      ["
+    ],
+    [
+      "ext/standard/tests/array/sort/krsort_variation8.phpt",
+      "rust",
+      "*** Testing krsort() : usage variations ***\\n\\n-- Testing krsort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(13) {\\n  [\"b\"]=>\\n  string(1) \"b\"\\n  [\"array2\"]=>\\n  array(4) {\\n    [\"sub_array[2,1]\"]=>\\n    array(3) {\\n      [0]=>\\n      int(33)\\n      [1]=>\\n      int(-5)\\n      ["
+    ],
+    [
+      "ext/standard/tests/array/sort/ksort_variation8.phpt",
+      "oracle-EXPECTF",
+      "*** Testing ksort() : usage variations ***\\n\\n-- Testing ksort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(13) {\\n  [\"\"]=>\\n  string(0) \"\"\\n  [-2]=>\\n  float(-2.98989)\\n  [\"-.9\"]=>\\n  string(3) \"-.9\"\\n  [0]=>\\n  float(0.001)\\n  [4]=>\\n  float(4.01)\\n  [5]=>\\n  string(1) \"5\"\\n  [\"T"
+    ],
+    [
+      "ext/standard/tests/array/sort/ksort_variation8.phpt",
+      "rust",
+      "*** Testing ksort() : usage variations ***\\n\\n-- Testing ksort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(13) {\\n  [\"\"]=>\\n  string(0) \"\"\\n  [-2]=>\\n  float(-2.98989)\\n  [\"-.9\"]=>\\n  string(3) \"-.9\"\\n  [0]=>\\n  float(0.001)\\n  [4]=>\\n  float(4.01)\\n  [5]=>\\n  string(1) \"5\"\\n  [\"T"
+    ],
+    [
+      "ext/standard/tests/array/sort/natcasesort_variation9.phpt",
+      "oracle-EXPECTF",
+      "*** Testing natcasesort() : usage variation ***\\nbool(true)\\narray(22) {\\n  [12]=>\\n  string(0) \"\"\\n  [13]=>\\n  NULL\\n  [19]=>\\n  string(0) \"\"\\n  [21]=>\\n  bool(false)\\n  [10]=>\\n  string(3) \"-.9\"\\n  [7]=>\\n  int(-2)\\n  [8]=>\\n  float(-2)\\n  [9]=>\\n  float(-2.98989)\\n  [2]=>\\n  int(-4)\\n  [16]=>\\n  float(0)\\n  [17]=>\\n  in"
+    ],
+    [
+      "ext/standard/tests/array/sort/natcasesort_variation9.phpt",
+      "rust",
+      "*** Testing natcasesort() : usage variation ***\\nbool(true)\\narray(22) {\\n  [12]=>\\n  string(0) \"\"\\n  [13]=>\\n  NULL\\n  [19]=>\\n  string(0) \"\"\\n  [21]=>\\n  bool(false)\\n  [10]=>\\n  string(3) \"-.9\"\\n  [7]=>\\n  int(-2)\\n  [8]=>\\n  float(-2)\\n  [9]=>\\n  float(-2.98989)\\n  [2]=>\\n  int(-4)\\n  [16]=>\\n  float(0)\\n  [17]=>\\n  in"
+    ],
+    [
+      "ext/standard/tests/array/sort/rsort_variation11.phpt",
+      "oracle-EXPECTF",
+      "*** Testing rsort() : variation ***\\n\\n-- Sort flag = default --\\nbool(true)\\narray(22) {\\n  [0]=>\\n  array(4) {\\n    [0]=>\\n    array(3) {\\n      [0]=>\\n      int(33)\\n      [1]=>\\n      int(-5)\\n      [2]=>\\n      int(6)\\n    }\\n    [1]=>\\n    array(1) {\\n      [0]=>\\n      int(11)\\n    }\\n    [2]=>\\n    array(2) {\\n   "
+    ],
+    [
+      "ext/standard/tests/array/sort/rsort_variation11.phpt",
+      "rust",
+      "*** Testing rsort() : variation ***\\n\\n-- Sort flag = default --\\nbool(true)\\narray(22) {\\n  [0]=>\\n  array(4) {\\n    [0]=>\\n    array(3) {\\n      [0]=>\\n      int(33)\\n      [1]=>\\n      int(-5)\\n      [2]=>\\n      int(6)\\n    }\\n    [1]=>\\n    array(1) {\\n      [0]=>\\n      int(11)\\n    }\\n    [2]=>\\n    array(2) {\\n   "
+    ],
+    [
+      "ext/standard/tests/array/sort/sort_variation11.phpt",
+      "oracle-EXPECTF",
+      "*** Testing sort() : usage variations ***\\n\\n-- Testing sort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(22) {\\n  [0]=>\\n  string(0) \"\"\\n  [1]=>\\n  NULL\\n  [2]=>\\n  string(0) \"\"\\n  [3]=>\\n  float(0)\\n  [4]=>\\n  bool(false)\\n  [5]=>\\n  int(-4)\\n  [6]=>\\n  float(-2.98989)\\n  [7]=>\\n  i"
+    ],
+    [
+      "ext/standard/tests/array/sort/sort_variation11.phpt",
+      "rust",
+      "*** Testing sort() : usage variations ***\\n\\n-- Testing sort() by supplying mixed value array, 'flag' value is default --\\nbool(true)\\narray(22) {\\n  [0]=>\\n  string(0) \"\"\\n  [1]=>\\n  NULL\\n  [2]=>\\n  string(0) \"\"\\n  [3]=>\\n  float(0)\\n  [4]=>\\n  bool(false)\\n  [5]=>\\n  int(-4)\\n  [6]=>\\n  float(-2.98989)\\n  [7]=>\\n  i"
+    ],
+    [
+      "ext/standard/tests/array/sort/uasort_variation3.phpt",
+      "oracle-EXPECTF",
+      "*** Testing uasort() : Sorting array with all possible keys ***\\nbool(true)\\n-- Sorted array after uasort() function call --\\narray(13) {\\n  [\"multiline heredoc with 123\\nand speci@! ch@r..\\ncheck\talso\"]=>\\n  int(200)\\n  [1]=>\\n  int(100)\\n  [\"\"]=>\\n  int(90)\\n  [\"simple\"]=>\\n  int(75)\\n  [\"a\u0000b\"]=>\\n  int(45)\\n  [\""
+    ],
+    [
+      "ext/standard/tests/array/sort/uasort_variation3.phpt",
+      "rust",
+      "*** Testing uasort() : Sorting array with all possible keys ***\\nbool(true)\\n-- Sorted array after uasort() function call --\\narray(13) {\\n  [\"multiline heredoc with 123\\nand speci@! ch@r..\\ncheck\talso\"]=>\\n  int(200)\\n  [1]=>\\n  int(100)\\n  [\"\"]=>\\n  int(90)\\n  [\"simple\"]=>\\n  int(75)\\n  [\"a\u0000b\"]=>\\n  int(45)\\n  [\""
+    ],
+    [
+      "ext/standard/tests/bug81727.phpt",
+      "oracle-EXPECT",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/bug81727.phpt",
+      "rust",
+      "array(0) {\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/class_object/bug78638.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Class __PHP_Incomplete_Class@anonymous cannot extend final class __PHP_Incomplete_Class in /home/hatch/workspace/php-src/ext/standard/tests/class_object/.run-phpt-37715-bug78638.php on line 2\\nStack trace:\\n#0 {main}\\n"
+    ],
+    [
+      "ext/standard/tests/class_object/bug78638.phpt",
+      "rust",
+      "\\nFatal error: Class __PHP_Incomplete_Class@anonymous cannot extend final class __PHP_Incomplete_Class in /home/hatch/workspace/php-src/ext/standard/tests/class_object/.run-phpt-37715-bug78638.php on line 2\\nStack trace:\\n#0 {main}\\n"
+    ],
+    [
+      "ext/standard/tests/class_object/get_object_vars_variation_004.phpt",
+      "oracle-EXPECTF",
+      "array(4) {\\n  [\"\u0000A\u0000b\"]=>\\n  int(42)\\n  [\"\u0000*\u0000c\"]=>\\n  int(24)\\n  [12]=>\\n  int(6)\\n  [\"test\"]=>\\n  object(JsonSerializable@anonymous)#2 (0) {\\n  }\\n}\\narray(4) {\\n  [\"\u0000A\u0000b\"]=>\\n  int(42)\\n  [\"\u0000*\u0000c\"]=>\\n  int(24)\\n  [12]=>\\n  int(6)\\n  [\"test\"]=>\\n  object(JsonSerializable@anonymous)#2 (0) {\\n  }\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/class_object/get_object_vars_variation_004.phpt",
+      "rust",
+      "array(4) {\\n  [\"\u0000A\u0000b\"]=>\\n  int(42)\\n  [\"\u0000*\u0000c\"]=>\\n  int(24)\\n  [12]=>\\n  int(6)\\n  [\"test\"]=>\\n  object(JsonSerializable@anonymous)#2 (0) {\\n  }\\n}\\narray(4) {\\n  [\"\u0000A\u0000b\"]=>\\n  int(42)\\n  [\"\u0000*\u0000c\"]=>\\n  int(24)\\n  [12]=>\\n  int(6)\\n  [\"test\"]=>\\n  object(JsonSerializable@anonymous)#2 (0) {\\n  }\\n}\\n"
+    ],
+    [
+      "ext/standard/tests/class_object/get_object_vars_variation_005.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: ArrayObject::__construct(): Using an object as a backing array for ArrayObject is deprecated, as it allows violating class constraints and invariants in /home/hatch/workspace/php-src/ext/standard/tests/class_object/.run-phpt-37715-get_object_vars_variation_005.php on line 10\\narray(3) {\\n"
+    ],
+    [
+      "ext/standard/tests/class_object/get_object_vars_variation_005.phpt",
+      "rust",
+      "\\nDeprecated: ArrayObject::__construct(): Using an object as a backing array for ArrayObject is deprecated, as it allows violating class constraints and invariants in /home/hatch/workspace/php-src/ext/standard/tests/class_object/.run-phpt-37715-get_object_vars_variation_005.php on line 10\\narray(3) {\\n"
+    ]
+  ]
+}
