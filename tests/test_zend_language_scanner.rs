@@ -3918,3 +3918,160 @@ fn end_to_end_cli_server_functions_round36() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_compile_file_round38() {
+    // Round 38: served scripts compile through zend_compile_file
+    // (C's php_cli_server_dispatch_script: zend_stream_init_filename
+    // + primary_script + php_execute_script), not compile_string.
+    // That matters for zend.multibyte — open_file_for_scanning
+    // detects the script encoding from the file and converts the
+    // whole buffer to the internal encoding before scanning — and
+    // for EG(included_files), which php_execute_script fills with
+    // the primary script. Also covers the NUL-byte panic fixed in
+    // the same round: eval_code_unit built the compile_string
+    // zend_string up front via CString::new().unwrap(), so any file
+    // with an embedded NUL killed -f / -S / -l outright; the oracle
+    // serves `A\0garbageB` for it (the NUL is inline HTML).
+    // Expected outputs from the C oracle (tmp/probe-r38/).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r38srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("mb02.php"),
+        "<?php var_dump(bin2hex(\"テスト\"));\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("mb03.php"),
+        "<?php var_dump(bin2hex(\"テスト\"));\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("file.php"),
+        "<?php var_dump(__FILE__); var_dump(get_included_files());\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("nul.php"),
+        b"<?php echo \"A\"; ?>\x00garbage<?php echo \"B\"; ?>\n",
+    )
+    .unwrap();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    // CP932 internal encoding: the UTF-8 script converts to CP932.
+    let php = env!("CARGO_BIN_EXE_php");
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args([
+            "-S",
+            &format!("127.0.0.1:{port}"),
+            "-d",
+            "zend.multibyte=On",
+            "-d",
+            "zend.script_encoding=UTF-8",
+            "-d",
+            "internal_encoding=CP932",
+            "-t",
+            &abs,
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let body = get(port, "/mb02.php");
+    assert!(
+        body.contains("string(12) \"836583588367\"\n"),
+        "served UTF-8 script under CP932: {body}"
+    );
+    let body = get(port, "/file.php");
+    let file_abs = format!("{abs}/file.php");
+    assert!(
+        body.contains(&format!(
+            "string({}) \"{file_abs}\"\narray(1) {{\n  [0]=>\n  string({}) \"{file_abs}\"\n}}",
+            file_abs.len(),
+            file_abs.len()
+        )),
+        "served __FILE__/included_files: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // NUL-byte file on a plain server (no multibyte conversion):
+    // the oracle serves `A\0garbageB` — the NUL is inline HTML.
+    // (On the CP932 server above the same file converts to
+    // `?g??\xe2\x88\x81?` on BOTH sides — the multibyte filter
+    // mangles the NUL — probed, byte-identical, so the NUL case
+    // needs its own unconverted server here.)
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let body = get(port, "/nul.php");
+    assert!(
+        body.contains("A\0garbageB"),
+        "served NUL-byte file: {body:?}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // EUC-JP internal encoding: the same UTF-8 script converts.
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args([
+            "-S",
+            &format!("127.0.0.1:{port}"),
+            "-d",
+            "zend.multibyte=On",
+            "-d",
+            "zend.script_encoding=UTF-8",
+            "-d",
+            "internal_encoding=EUC-JP",
+            "-t",
+            &abs,
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let body = get(port, "/mb03.php");
+    assert!(
+        body.contains("string(12) \"a5c6a5b9a5c8\"\n"),
+        "served UTF-8 script under EUC-JP: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}

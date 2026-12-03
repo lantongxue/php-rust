@@ -3189,10 +3189,17 @@ pub unsafe fn run_script_named(
 
 /// Round 33: like `run_script_named`, but the code was read from a
 /// real file (the CLI's `-f` path): the compile filename is the
-/// file's real path (see `eval_code_unit`'s `resolve_filename`).
-/// The `-s`/`-w`/reflection/`--ini` snippet paths and the `-S`
-/// server keep `run_script_named` (unprobed there; the snippet's
-/// own filename is unobservable and the server path is unchanged).
+/// file's real path (see `eval_code_unit`'s `resolve_filename`),
+/// and the file compiles through the translated `zend_compile_file`
+/// (round 37: `open_file_for_scanning` detects the script encoding
+/// and converts to the internal encoding before scanning).
+/// Round 38: the `-S` server also uses this entry — C's
+/// `php_cli_server_dispatch_script` / `dispatch_router` both run
+/// `php_execute_script` on a filename handle with
+/// `primary_script=1`, so served scripts (and the router) compile
+/// the same way. The `-s`/`-w`/reflection/`--ini` snippet paths
+/// keep `run_script_named` (unprobed there; the snippet's own
+/// filename is unobservable).
 pub unsafe fn run_script_file(
     code: &str,
     filename: &str,
@@ -5007,8 +5014,18 @@ unsafe fn eval_code_unit(
         None
     };
     let compile_filename: &str = resolved.as_deref().unwrap_or(filename);
-    let cstr = CString::new(code).unwrap();
-    let src = zend_string_init(cstr.as_ptr(), code.len(), false);
+    // Round 38: the zend_string for the compile_string path is built
+    // lazily, only when that path is actually taken — the compile_file
+    // path never needs it, and building it up front panicked
+    // (CString::new().unwrap() -> NulError) on any file containing an
+    // embedded NUL byte. Probed: the oracle serves `A\0garbageB` for
+    // such a file (the scanner treats the NUL as inline HTML); the
+    // CLI -f and the -S server both died with the panic instead.
+    // Built from the raw pointer, not a CString: the buffer is
+    // length-delimited (zend_string_init copies len bytes), so an
+    // embedded NUL is fine here too — this also covers NUL bytes in
+    // stdin code, which CString::new would likewise reject.
+    let mut src: *mut crate::zend_string::zend_string = std::ptr::null_mut();
     // Round 37: file-backed scripts (CLI `-f` via run_script_file, the
     // `-F` file in the PROCESS_STDIN arm) compile through the translated
     // `zend_compile_file` (Zend/zend_language_scanner.l:
@@ -5031,9 +5048,13 @@ unsafe fn eval_code_unit(
             Some(op) => op,
             // Unreachable in practice (the bin already read the file),
             // but keep today's behavior instead of failing outright.
-            None => compile_string_path(src, compile_filename),
+            None => {
+                src = zend_string_init(code.as_ptr() as *const c_char, code.len(), false);
+                compile_string_path(src, compile_filename)
+            }
         }
     } else {
+        src = zend_string_init(code.as_ptr() as *const c_char, code.len(), false);
         compile_string_path(src, compile_filename)
     };
     if op_array.is_null() {
@@ -5119,7 +5140,9 @@ unsafe fn eval_code_unit(
     std::ptr::write(op_array as *mut opt::zend_op_array, script.main_op_array);
     let mut retval: e::zval = std::mem::zeroed();
     e::zend_execute(op_array as *mut e::zend_op_array, &mut retval);
-    zend_string_release(src);
+    if !src.is_null() {
+        zend_string_release(src);
+    }
     if cli_mode && !ea::executor_globals.exception.is_null() {
         // Round 17: exit()/die() throws an unwind-exit exception
         // (zend_ce_unwind_exit, via zend_throw_unwind_exit from
@@ -5689,8 +5712,18 @@ unsafe fn run_script_inner(
                         lint_rc = 1;
                     }
                     LintSource::Source { code, compile_filename, display } => {
-                        let cstr = CString::new(*code).unwrap();
-                        let src = zend_string_init(cstr.as_ptr(), code.len(), false);
+                        // Round 38: build the zend_string from the
+                        // raw pointer, not a CString — the buffer is
+                        // length-delimited, so a file with an embedded
+                        // NUL byte lints instead of panicking
+                        // (CString::new().unwrap() -> NulError); the
+                        // oracle lints such a file via
+                        // zend_compile_file on the raw bytes.
+                        let src = zend_string_init(
+                            code.as_ptr() as *const c_char,
+                            code.len(),
+                            false,
+                        );
                         let fname = CString::new(*compile_filename).unwrap();
                         let op_array = compile(
                             src as *mut c::zend_string,

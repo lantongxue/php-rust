@@ -849,7 +849,25 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
             .map(|(k, v)| (k.as_str(), v.as_str()))
             .collect();
         let (body, _exit_code) = unsafe {
-            crate::harness::run_script_named(&code, &script_str, &ini_refs, &[])
+            // Round 38: the served script is a real file on disk, so
+            // it compiles through zend_compile_file (like C's
+            // php_cli_server_dispatch_script: zend_stream_init_filename
+            // + primary_script + php_execute_script) — NOT the
+            // compile_string path run_script_named uses. That matters
+            // for zend.multibyte: open_file_for_scanning detects the
+            // script encoding from the file and converts the whole
+            // buffer to the internal encoding before scanning, while
+            // compile_string forces the internal encoding (probed:
+            // served UTF-8 scripts under a CP932 internal encoding
+            // parse-errored, EUC-JP/ISO-8859-1 conversions were
+            // skipped). The router script takes the same path in C
+            // (php_cli_server_dispatch_router, also php_execute_script
+            // with primary_script=1), so it gets the same treatment.
+            // Bonus: resolve_filename=true also registers the script
+            // in EG(included_files) (probed: oracle's
+            // get_included_files() lists the served script, Rust's
+            // was empty).
+            crate::harness::run_script_file(&code, &script_str, &ini_refs, &[])
         };
         let (status, headers) =
             unsafe { crate::harness::server_response_headers() };
