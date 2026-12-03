@@ -202,6 +202,19 @@ def run_php(cmd, code_path, ini, env_extra, stdin_data=None):
     env.update(env_extra)
     env["TEST_PHP_EXECUTABLE"] = cmd[0]
     env["TEST_PHP_EXECUTABLE_ESCAPED"] = shlex.quote(cmd[0])
+    # Round 27: drop empty-valued env vars, mirroring run-tests.php.
+    # Every test runs through proc_open there, and PHP's
+    # php_array_to_envp (ext/standard/proc_open.c:188-194) SKIPS
+    # environment entries whose value is an empty string
+    # (run-tests.php:2761: "proc_open does not pass empty env
+    # vars"), so a --ENV-- line like `emptyval=` never reaches
+    # the child. subprocess.run passes empty values through, so
+    # parse_ini_basic saw emptyval="" (set-but-empty) and
+    # `${emptyval:-foo}` resolved to "" instead of the fallback
+    # "foo" — the only difference between the two binaries' output
+    # and EXPECT. Only one test in the 11 extensions assigns an
+    # empty --ENV-- value, so the blast radius is exactly it.
+    env = {k: v for k, v in env.items() if v != ""}
     try:
         # Round 26: feed the test's --STDIN-- section verbatim
         # (run-tests.php:2471,2720-2722). subprocess.run(input=...)

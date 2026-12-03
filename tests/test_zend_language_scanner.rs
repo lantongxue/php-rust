@@ -1927,6 +1927,137 @@ fn end_to_end_ini_bool_words_lib_path() {
 }
 
 #[test]
+fn end_to_end_ini_value_forms_lib_path() {
+    // Round 27: the round-26 fallback only normalized bool words and
+    // evaluated a wrong expression subset (arithmetic, hex, shifts)
+    // that C's ini grammar does not have. The fallback is now a
+    // grammar-faithful parser (see IniValueParser in harness.rs).
+    // Every expectation below was verified against the C oracle
+    // (`-d default_charset=<value> -r 'var_dump(ini_get(...));'`).
+    // default_charset is a plain string entry (no deprecation, no
+    // on_modify normalization), so the capture is just the var_dump.
+    unsafe {
+        let cases: &[(&str, &str)] = &[
+            // No arithmetic in the ini grammar: these are literals.
+            ("1e3", "string(3) \"1e3\"\n"),
+            ("1+2", "string(3) \"1+2\"\n"),
+            ("2*3", "string(3) \"2*3\"\n"),
+            ("1<<4", "string(4) \"1<<4\"\n"),
+            ("0x10", "string(4) \"0x10\"\n"),
+            ("0755", "string(4) \"0755\"\n"),
+            ("1.5", "string(3) \"1.5\"\n"),
+            ("128M", "string(4) \"128M\"\n"),
+            ("0b101", "string(5) \"0b101\"\n"),
+            ("1_000", "string(5) \"1_000\"\n"),
+            // Bitwise-only expressions (one precedence level, left-assoc).
+            ("E_ALL|E_WARNING", "string(5) \"30719\"\n"),
+            ("E_ALL&3", "string(1) \"3\"\n"),
+            ("E_ALL^E_WARNING", "string(5) \"30717\"\n"),
+            ("1|2", "string(1) \"3\"\n"),
+            ("E_ALL|~E_WARNING", "string(2) \"-1\"\n"),
+            ("E_ALL|!E_WARNING", "string(5) \"30719\"\n"),
+            ("E_ALL|PHP_VERSION", "string(5) \"30719\"\n"),
+            (
+                "PHP_MAJOR_VERSION|PHP_MINOR_VERSION",
+                "string(2) \"13\"\n",
+            ),
+            ("PHP_INT_MAX|1", "string(2) \"-1\"\n"),
+            ("1.5|2", "string(1) \"3\"\n"),
+            // A TC_STRING literal is itself an expr operand.
+            ("1+2|4", "string(1) \"5\"\n"),
+            ("E_ALL|E_WARNING:foo", "string(5) \"30719\"\n"),
+            ("E_ALL:foo|E_WARNING", "string(1) \"2\"\n"),
+            ("foo+bar|1", "string(1) \"1\"\n"),
+            // Concatenation preserves the gap (except after "quotes").
+            ("E_ALL E_WARNING", "string(7) \"30719 2\"\n"),
+            ("foo bar", "string(7) \"foo bar\"\n"),
+            // Quotes.
+            ("\"quoted\"", "string(6) \"quoted\"\n"),
+            ("'single'", "string(6) \"single\"\n"),
+            ("\"a\" \"b\"", "string(2) \"ab\"\n"),
+            ("'a' 'b'", "string(3) \"a b\"\n"),
+            ("\"a\\nb\"", "string(4) \"a\\nb\"\n"),
+            // php_ini_builder's quote rule: a non-alnum first char
+            // is parsed as double-quoted content.
+            ("~E_ALL", "string(6) \"~E_ALL\"\n"),
+            ("!E_ALL", "string(6) \"!E_ALL\"\n"),
+            ("(E_ALL)", "string(7) \"(E_ALL)\"\n"),
+            (" on", "string(3) \" on\"\n"),
+            ("E_ALL ", "string(5) \"30719\"\n"),
+            // Var expansion (chain: config -> env -> :- fallback).
+            ("${UNDEFINED_VAR_XYZ:-fallback}", "string(8) \"fallback\"\n"),
+            ("${UNDEFINED_VAR_XYZ}", "string(0) \"\"\n"),
+            (
+                "foo${UNDEFINED_VAR_XYZ:-bar}baz",
+                "string(9) \"foobarbaz\"\n",
+            ),
+            (
+                "${UNDEFINED_VAR_XYZ:-${HOME}}",
+                "string(11) \"/home/hatch\"\n",
+            ),
+            ("${HOME:-fallback}", "string(11) \"/home/hatch\"\n"),
+            ("\"${HOME}\"", "string(11) \"/home/hatch\"\n"),
+            ("'${HOME}'", "string(7) \"${HOME}\"\n"),
+            ("foo${HOME}bar", "string(17) \"foo/home/hatchbar\"\n"),
+            ("${HOME}/bin", "string(15) \"/home/hatch/bin\"\n"),
+            // A double-quoted part inside a fallback also eats the
+            // following spaces (`"a" "b"` -> "ab", `"a" x` -> "ax").
+            (
+                "${UNDEFINED_VAR_XYZ:-\"a\" \"b\"}",
+                "string(2) \"ab\"\n",
+            ),
+            (
+                "${UNDEFINED_VAR_XYZ:-\"a\" x}",
+                "string(2) \"ax\"\n",
+            ),
+            // String constant (registered before php_init_config).
+            ("PHP_VERSION", "string(10) \"8.5.14-dev\"\n"),
+            // A BOOL word is a complete statement: TRUE|E_ALL stores
+            // "1" (the oracle also prints a syntax error to stderr,
+            // which the fallback deliberately does not reproduce).
+            ("TRUE|E_ALL", "string(1) \"1\"\n"),
+            // Prefix rule: a complete expr followed by junk stores
+            // the prefix (again without C's stderr line).
+            ("foo!=bar", "string(3) \"foo\"\n"),
+            ("E_ALL|E_WARNING=x", "string(5) \"30719\"\n"),
+            ("E_ALL on", "string(6) \"30719 \"\n"),
+            ("E_ALL;foo", "string(5) \"30719\"\n"),
+            ("E_ALL on|1", "string(6) \"30719 \"\n"),
+        ];
+        for (value, want) in cases {
+            let (out, _) = run_script_named(
+                "<?php var_dump(ini_get(\"default_charset\"));",
+                "test.php",
+                &[("default_charset", value)],
+                &["test.php".to_string()],
+            );
+            assert_eq!(out, want.as_bytes(), "value {value}");
+        }
+        // Drop rule: a trailing operator / unclosed paren / bare `$`
+        // stores nothing, so the entry keeps its previous value.
+        // (Two pairs in one request: the first sets "X", the second
+        // must not overwrite it.)
+        for value in ["E_ALL&", "E_ALL|", "foo$", "E_ALL|(E_WARNING", "E_ALL|~"] {
+            let (out, _) = run_script_named(
+                "<?php var_dump(ini_get(\"default_charset\"));",
+                "test.php",
+                &[("default_charset", "X"), ("default_charset", value)],
+                &["test.php".to_string()],
+            );
+            assert_eq!(out, b"string(1) \"X\"\n", "value {value}");
+        }
+        // Reset default_charset so it doesn't leak into other tests
+        // in this process.
+        let _ = run_script_named(
+            "<?php echo \"reset\\n\";",
+            "test.php",
+            &[("default_charset", "UTF-8")],
+            &["test.php".to_string()],
+        );
+    }
+}
+
+#[test]
 fn end_to_end_stdin_stdout_stderr() {
     unsafe {
         let out = run_script("<?php var_dump(defined(\"STDIN\"), defined(\"STDOUT\"), defined(\"STDERR\")); var_dump(is_resource(STDIN), is_resource(STDOUT), is_resource(STDERR)); var_dump(get_resource_type(STDIN), get_resource_type(STDOUT), get_resource_type(STDERR)); var_dump(STDIN === STDIN);");

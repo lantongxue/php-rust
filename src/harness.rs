@@ -444,8 +444,13 @@ unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
 /// already applied at registration, so the loop must not re-apply
 /// them — only the lib-test path, where run_script is called with ini
 /// pairs but php_init_config ran with NULL entries, falls back to the
-/// raw value (eval_ini_expr'd)).
-fn resolve_ini_value(name: &str, raw_value: &str) -> (String, bool) {
+/// parser-equivalent path (normalize_ini_value_fallback)).
+/// The value is None when the pair must NOT be applied at all: C's
+/// ini parser failed on it (a trailing binary operator, an unclosed
+/// quote or paren — e.g. `E_ALL&`) and prints a syntax error instead
+/// of storing anything, leaving the entry at its compiled-in (or
+/// previously set) value.
+fn resolve_ini_value(name: &str, raw_value: &str) -> (Option<String>, bool) {
     unsafe {
         let n = CString::new(name).unwrap();
         let name_zstr = zend_string_init(n.as_ptr(), name.len(), false);
@@ -461,7 +466,7 @@ fn resolve_ini_value(name: &str, raw_value: &str) -> (String, bool) {
                     let bytes =
                         std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len);
                     return (
-                        String::from_utf8_lossy(bytes).into_owned(),
+                        Some(String::from_utf8_lossy(bytes).into_owned()),
                         true,
                     );
                 }
@@ -469,19 +474,13 @@ fn resolve_ini_value(name: &str, raw_value: &str) -> (String, bool) {
         }
     }
     (
-        // Round 26: the lib-test path never saw the startup buffer,
-        // so a bare bool word used to arrive raw ("on") while C's ini
-        // scanner tokenizes it to BOOL_TRUE "1" / BOOL_FALSE "" at
-        // parse time (Zend/zend_ini_scanner.l:490-499). Normalize the
-        // whole value here — the parser-equivalent path — before the
-        // expression evaluator (which would otherwise resolve the
-        // FALSE constant to 0 for "false", while the scanner says
-        // ""). This must NOT move into apply_ini_entry: ini_set()
-        // stores the raw string (auto_detect_line_endings_2 expects
-        // string(2) "on"); only the parser normalizes.
-        normalize_ini_bool_word(raw_value)
-            .or_else(|| eval_ini_expr(raw_value))
-            .unwrap_or_else(|| raw_value.to_string()),
+        // Round 27: the lib-test path never saw the startup buffer,
+        // so the raw pair is normalized by the grammar-faithful
+        // fallback (normalize_ini_value_fallback) — the bool-word
+        // rule, php_ini_builder's quote rule, and the ini grammar's
+        // bitwise-only expressions with ${VAR} expansion. See its
+        // doc comment for what C does and what the fallback covers.
+        normalize_ini_value_fallback(raw_value),
         false,
     )
 }
@@ -901,6 +900,27 @@ pub unsafe fn request_startup() {
         std::mem::transmute(ini::cfg_get_entry_ex(std::mem::transmute(name)))
     }
     z::zend_get_configuration_directive_p = Some(get_configuration_directive_for_zend);
+    // Round 27 (moved up from below, where round 25 put it):
+    // `zend_startup` (Zend/zend.c:974) sets `zend_getenv` from the
+    // utility table (`zuf.getenv_function = sapi_getenv`,
+    // main/main.c:2284) — before php_module_startup runs
+    // php_init_config. The round-25 placement was AFTER the
+    // php_init_config Once below, so a `-d` pair (or a php.ini
+    // line) containing `${VAR}` aborted the process at startup:
+    // php_init_config parses -d pairs through the real ini
+    // parser, which expands `${VAR}` via `zend_ini_get_var` ->
+    // `zend_getenv.expect("non-null function pointer")` while the
+    // pointer was still NULL (e.g. `-d
+    // default_charset=${HOME}` -> exit 134, panic in a function
+    // that cannot unwind). Same class as the round-19
+    // zend_printf_to_smart_str move: php_init_config needs the
+    // pointer wired first. Faithful as-is: the CLI SAPI never
+    // sets sapi_module.getenv (php_cli.c:438), so the hand-written
+    // sapi_getenv returns NULL and the libc `getenv` fallback in
+    // zend_ini_get_var resolves the variable — exactly like the
+    // oracle. Same signature, no transmute needed. Idempotent
+    // assignment, safe to run on every request_startup.
+    z::zend_getenv = Some(crate::zend_alloc_shim::sapi_getenv);
     // Round 19: run the translated `php_init_config` (main/php_ini.c)
     // — the round-9 hash-only init above is subsumed by it: it does
     // the same `zend_hash_init(&configuration_hash, 8, NULL,
@@ -2460,6 +2480,10 @@ pub unsafe fn request_startup() {
     // zend_printf_to_smart_string wiring that used to live here
     // moved up above the php_init_config Once — php_init_config
     // needs zend_printf_to_smart_string wired first.)
+    // (Round 27: the zend_getenv wiring that used to live here
+    // moved up above the php_init_config Once for the same
+    // reason — a ${VAR} in a -d pair or php.ini line aborted
+    // startup on the None expect; see the note up there.)
     // Round 18: `zend_startup` (Zend/zend.c:961) also sets `zend_printf`
     // itself from the utility table (`zuf.printf_function = php_printf`,
     // main/main.c:2274). The harness wired zend_printf_to_smart_str
@@ -2486,19 +2510,6 @@ pub unsafe fn request_startup() {
         mm::php_stream_open_for_zend;
     z::zend_stream_open_function = Some(std::mem::transmute(stream_open_fn));
     z::zend_message_dispatcher_p = Some(mm::php_message_handler_for_zend);
-    // Round 25: `zend_startup` (Zend/zend.c:974) also sets
-    // `zend_getenv` from the utility table (`zuf.getenv_function =
-    // sapi_getenv`, main/main.c:2284). The harness never wired it,
-    // so any `${VAR}` reference in an ini file panicked on the
-    // `.expect("non-null function pointer")` in the translated
-    // `zend_ini_get_var` (Zend/zend_ini_parser.y:182) — e.g.
-    // parse_ini_basic, whose .data file has `var1 = ${basicval}`.
-    // Faithful as-is: the CLI SAPI never sets sapi_module.getenv
-    // (php_cli.c:438), so the hand-written sapi_getenv returns NULL
-    // and the libc `getenv` fallback in zend_ini_get_var resolves
-    // the variable — exactly like the oracle. Same signature, no
-    // transmute needed.
-    z::zend_getenv = Some(crate::zend_alloc_shim::sapi_getenv);
     // Round 11: mirror `zend_startup` (Zend/zend.c) calling
     // `zend_startup_system_id()` — it inits the MD5 context that
     // the real `zend_add_system_entropy` (zend_system_id.c, landed
@@ -3072,225 +3083,966 @@ unsafe extern "C" fn cli_error_cb(
 /// zend_parse_ini_file (main/php_ini_builder.c), which evaluates bare
 /// constants (`E_ALL`) and bitwise expressions (`E_ALL & ~E_DEPRECATED`)
 /// before the on_modify handler sees the value. The harness used to
-/// pass the raw string to zend_alter_ini_entry_chars_ex, so `-d
-/// error_reporting=E_ALL` reached OnUpdateErrorReporting as "E_ALL"
-/// and atoi() made it 0 — every .phpt run (the runner always passes
-/// error_reporting=E_ALL) ran with error_reporting=0, which the
-/// error_reporting gate (also round 16) then turned into total error
-/// silence. This evaluates the numeric-expression subset the ini
-/// parser supports (decimal/hex numbers, identifiers resolved against
-/// the registered constants, unary `~ - +`, `* / % + - << >> & ^ |`,
-/// parentheses, C precedence); anything else (plain strings,
-/// quantities like "3G", quoted values, unresolvable identifiers)
-/// returns None and the caller passes the value through verbatim.
-fn eval_ini_expr(value: &str) -> Option<String> {
-    // Only attempt on values that look like expressions: no quotes,
-    // and at least one identifier character or operator. Plain
-    // numbers pass through the evaluator too (harmless: "14" -> "14").
-    if value.contains('"') || value.contains('\'') || value.is_empty() {
-        return None;
+/// C's `atoi`, which zend_ini_do_op's get_int_val applies to string
+/// operands (Zend/zend_ini_parser.y:163): skip leading whitespace, an
+/// optional sign, then digits; stop at the first non-digit; a string
+/// with no leading digits is 0. Wrapping i32, matching C's `int`.
+fn ini_atoi(s: &str) -> i32 {
+    let b = s.as_bytes();
+    let mut i = 0;
+    while i < b.len() && (b[i] == b' ' || b[i] == b'\t') {
+        i += 1;
     }
-    if !value
-        .chars()
-        .all(|c| c.is_ascii_alphanumeric() || "_&|^~<>()+-*/% ".contains(c))
-    {
-        return None;
+    let mut neg = false;
+    if i < b.len() && (b[i] == b'-' || b[i] == b'+') {
+        neg = b[i] == b'-';
+        i += 1;
     }
-    let mut p = IniExprParser {
-        chars: value.as_bytes(),
-        pos: 0,
-    };
-    let v = p.parse_or().ok()?;
-    p.skip_ws();
-    if p.pos != p.chars.len() {
-        return None;
+    let mut v: i32 = 0;
+    let mut any = false;
+    while i < b.len() && b[i].is_ascii_digit() {
+        any = true;
+        v = v.wrapping_mul(10).wrapping_add((b[i] - b'0') as i32);
+        i += 1;
     }
-    Some(v.to_string())
+    if !any {
+        return 0;
+    }
+    if neg {
+        v.wrapping_neg()
+    } else {
+        v
+    }
 }
 
-struct IniExprParser<'a> {
+/// Format a double the way C's convert_to_string does: `%.14G` with
+/// PG(precision) = 14 (the default; a -d precision=... override is
+/// not consulted — no test does that). Used for double constants in
+/// ini values (e.g. M_PI -> "3.1415926535898").
+fn format_ini_double(d: f64) -> String {
+    if d == 0.0 {
+        return if d.is_sign_negative() {
+            "-0".to_string()
+        } else {
+            "0".to_string()
+        };
+    }
+    if d.is_nan() {
+        return "NAN".to_string();
+    }
+    if d.is_infinite() {
+        return if d < 0.0 {
+            "-INF".to_string()
+        } else {
+            "INF".to_string()
+        };
+    }
+    let prec = 14usize;
+    // Scientific form with `prec` significant digits.
+    let sci = format!("{:.*e}", prec - 1, d.abs());
+    let (mant, exp) = sci.split_once('e').unwrap();
+    let exp: i32 = exp.parse().unwrap();
+    let digits: String = mant.chars().filter(|c| *c != '.').collect();
+    let mut out = String::new();
+    if d < 0.0 {
+        out.push('-');
+    }
+    if exp < -4 || exp >= prec as i32 {
+        // Scientific: d.dddde+XX (exponent at least two digits).
+        let mut m = digits;
+        while m.len() > 1 && m.ends_with('0') {
+            m.pop();
+        }
+        out.push(m.chars().next().unwrap());
+        if m.len() > 1 {
+            out.push('.');
+            out.push_str(&m[1..]);
+        }
+        out.push('e');
+        out.push(if exp < 0 { '-' } else { '+' });
+        out.push_str(&format!("{:02}", exp.abs()));
+    } else if exp >= 0 {
+        // Fixed: the point goes after exp+1 digits.
+        let int_len = (exp + 1) as usize;
+        if digits.len() > int_len {
+            out.push_str(&digits[..int_len]);
+            let frac = digits[int_len..].trim_end_matches('0');
+            if !frac.is_empty() {
+                out.push('.');
+                out.push_str(frac);
+            }
+        } else {
+            out.push_str(&digits);
+            for _ in 0..(int_len - digits.len()) {
+                out.push('0');
+            }
+        }
+    } else {
+        // 0.000ddd
+        out.push_str("0.");
+        for _ in 0..(-exp - 1) {
+            out.push('0');
+        }
+        out.push_str(digits.trim_end_matches('0'));
+    }
+    out
+}
+
+/// Resolve one ini constant name to its string value, the way C's
+/// zend_ini_get_constant does (Zend/zend_ini_parser.y:141): a name
+/// containing ':' is never a constant (bug #26893); an unknown name
+/// stays literal; anything else is converted to a string (longs as
+/// decimal, strings verbatim, TRUE/FALSE as "1"/"", doubles as
+/// %.14G).
+fn ini_constant_string(name: &str) -> String {
+    if name.contains(':') {
+        return name.to_string();
+    }
+    let zv = match CString::new(name) {
+        Ok(cname) => unsafe { zc::zend_get_constant_str(cname.as_ptr(), name.len()) },
+        Err(_) => std::ptr::null_mut(),
+    };
+    if zv.is_null() {
+        return name.to_string();
+    }
+    let (type_info, lval, dval, str_0) =
+        unsafe { ((*zv).u1.type_info, (*zv).value.lval, (*zv).value.dval, (*zv).value.str_0) };
+    // IS_TRUE is 3 (zend_types.h); crate::zend happens not to export
+    // it (it has IS_FALSE=2, IS_LONG=4, ...).
+    const IS_TRUE: i32 = 3;
+    match (type_info & 0xFF) as i32 {
+        x if x == z::IS_LONG => lval.to_string(),
+        x if x == z::IS_STRING => {
+            if str_0.is_null() {
+                name.to_string()
+            } else {
+                let s = unsafe { &*str_0 };
+                let bytes =
+                    unsafe { std::slice::from_raw_parts(s.val.as_ptr() as *const u8, s.len) };
+                String::from_utf8_lossy(bytes).into_owned()
+            }
+        }
+        x if x == IS_TRUE => "1".to_string(),
+        x if x == z::IS_FALSE => String::new(),
+        x if x == z::IS_DOUBLE => format_ini_double(dval),
+        _ => name.to_string(),
+    }
+}
+
+/// Look up one `${VAR}` name the way C's zend_ini_get_var does
+/// (Zend/zend_ini_parser.y:176): a configuration directive first,
+/// then the process environment (via zend_getenv, then libc getenv),
+/// then the `:-` fallback, else "". In the harness zend_getenv is
+/// sapi_getenv, which returns NULL for the CLI SAPI (sapi_module.
+/// getenv is never set — see its note), so the environment step goes
+/// straight to libc getenv, exactly like the oracle.
+fn ini_var_lookup(name: &str, fallback: Option<&str>) -> String {
+    unsafe {
+        if let Ok(n) = CString::new(name) {
+            let name_zstr = zend_string_init(n.as_ptr(), name.len(), false);
+            let found = ini::cfg_get_entry_ex(std::mem::transmute(name_zstr));
+            zend_string_release(name_zstr);
+            if !found.is_null() {
+                let zv: *mut z::zval = std::mem::transmute(found);
+                if ((*zv).u1.type_info & 0xFF) as i32 == z::IS_STRING {
+                    let s: *mut z::zend_string = (*zv).value.str_0;
+                    if !s.is_null() {
+                        let bytes =
+                            std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len);
+                        return String::from_utf8_lossy(bytes).into_owned();
+                    }
+                }
+            }
+        }
+        if let Ok(n) = CString::new(name) {
+            let p = libc::getenv(n.as_ptr());
+            if !p.is_null() {
+                let bytes = std::ffi::CStr::from_ptr(p).to_bytes();
+                return String::from_utf8_lossy(bytes).into_owned();
+            }
+        }
+    }
+    fallback.unwrap_or("").to_string()
+}
+
+/// Why the ini-value fallback gave up, and what the caller does.
+enum IniParseFail {
+    /// The value is a plain literal string in C (the scanner
+    /// tokenizes the whole thing as TC_STRING/TC_RAW) — store it raw.
+    Raw,
+    /// The parser consumed operator tokens and then hit end-of-input
+    /// with an operator pending (a trailing `&`/`|`/`^`, an unclosed
+    /// quote or paren, a lone `~`/`!`, a bare `$` at end-of-input) —
+    /// C prints a syntax error and stores NOTHING, so the caller
+    /// must not apply the pair.
+    Drop,
+}
+
+/// What kind of atom a parsed piece is: only a double-quoted atom
+/// swallows the following gap (Zend/zend_ini_scanner.l:615: the
+/// double-quote closing rule consumes trailing spaces/tabs).
+#[derive(PartialEq, Clone, Copy)]
+enum IniAtomKind {
+    Normal,
+    DoubleQuoted,
+}
+
+/// A grammar-faithful parser for one ini value, mirroring
+/// Zend/zend_ini_scanner.l + zend_ini_parser.y (round 27, every rule
+/// below oracle-probed). The ini grammar is much smaller than the old
+/// eval_ini_expr assumed:
+///
+/// * the only operators are bitwise `| & ^` (one precedence level,
+///   left-associative) and unary `~ !` prefixes
+///   (zend_ini_parser.y:353-354; zend_ini_do_op uses atoi() on string
+///   operands and formats the C `int` result with "%d");
+/// * there is NO arithmetic: `1+2`, `2*3`, `1<<4` are literal
+///   strings (VALUE_CHARS longest-match -> TC_STRING), as are `1e3`,
+///   `0x10`, `0755`, `1.5`, `128M`, `0b101`, `1_000`;
+/// * atoms concatenate with the gap preserved (`E_ALL E_WARNING` ->
+///   "30719 2"), except after a double-quoted atom (`"a" "b"` ->
+///   "ab", while `'a' 'b'` -> "a b");
+/// * a TC_STRING literal is itself an expr operand (`1+2|4` -> "5",
+///   `E_ALL:foo|E_WARNING` -> "2");
+/// * a BOOL word mid-value ends the statement: the value so far,
+///   INCLUDING the preceding gap, is stored (`E_ALL on` -> "30719 "
+///   with a syntax error on stderr);
+/// * after a complete expr, an unexpected operator char stores the
+///   parsed-so-far prefix (bison's default reduction completes the
+///   statement, then the leftover errors — e.g. `E_ALL!` -> "30719");
+/// * `;` ends the value (comment rule; the gap before it is eaten,
+///   `E_ALL ;foo` -> "30719"), `=` likewise;
+/// * a trailing binary operator stores nothing (parse fails, entry
+///   keeps its previous value — e.g. `E_ALL&`);
+/// * `$` followed by any char except `{` is a literal dollar
+///   (LITERAL_DOLLAR, two chars: `foo$;x` -> "foo$;x"), but a bare
+///   `$` at end-of-input silently drops the whole pair (`foo$`).
+///
+/// Documented limitations (all pathological, no test covers them):
+/// the fallback does not reproduce C's stderr "syntax error" line for
+/// the prefix case; a var value containing operator chars inside a
+/// bitwise expr is re-tokenized after expansion (C treats it as one
+/// atom); a value whose first char is non-alnum AND which contains a
+/// `"` is returned raw (C's builder would re-tokenize the quoted
+/// tail); a `${...}` fallback default containing a single quote or a
+/// `;` drops the pair (matching C), but a default containing an
+/// unbalanced `"` inside a nested var is handled by the balanced scan
+/// only approximately. Registration order: the fallback resolves any
+/// constant the harness has registered by request time, while C's
+/// -d parser only sees constants registered before php_init_config
+/// (core ones: E_*, PHP_VERSION, PHP_INT_MAX...); late ones from
+/// standard MINIT (M_PI, DIRECTORY_SEPARATOR, PHP_EOL) stay literal
+/// in the oracle but resolve here — unobservable in tests, since no
+/// ini value uses a late constant.
+struct IniValueParser<'a> {
     chars: &'a [u8],
     pos: usize,
+    stopped_at_bool: bool,
 }
 
-impl<'a> IniExprParser<'a> {
+impl<'a> IniValueParser<'a> {
+    fn new(s: &'a str) -> Self {
+        IniValueParser {
+            chars: s.as_bytes(),
+            pos: 0,
+            stopped_at_bool: false,
+        }
+    }
+
     fn skip_ws(&mut self) {
-        while self.pos < self.chars.len() && self.chars[self.pos] == b' ' {
+        while self.pos < self.chars.len()
+            && (self.chars[self.pos] == b' ' || self.chars[self.pos] == b'\t')
+        {
             self.pos += 1;
         }
     }
 
-    fn peek(&mut self) -> Option<u8> {
-        self.skip_ws();
-        self.chars.get(self.pos).copied()
+    /// Is this byte a VALUE_CHAR (Zend/zend_ini_scanner.l:373)?
+    /// Everything except `$ = space tab newline ; & | ^ ~ ( ) ! " '`
+    /// and NUL — `$` is handled separately (LITERAL_DOLLAR).
+    fn is_value_char(c: u8) -> bool {
+        !matches!(
+            c,
+            b'$' | b'=' | b' ' | b'\t' | b'\n' | b'\r' | b';' | b'&' | b'|' | b'^' | b'~'
+                | b'(' | b')' | b'!' | b'"' | b'\'' | 0
+        )
     }
 
-    fn eat(&mut self, b: u8) -> bool {
-        if self.peek() == Some(b) {
-            self.pos += 1;
-            true
-        } else {
-            false
-        }
-    }
-
-    fn eat_str(&mut self, s: &str) -> bool {
-        self.skip_ws();
-        if self.chars[self.pos..].starts_with(s.as_bytes()) {
-            self.pos += s.len();
-            true
-        } else {
-            false
-        }
-    }
-
-    fn parse_or(&mut self) -> Result<i64, ()> {
-        let mut v = self.parse_xor()?;
-        while self.eat(b'|') {
-            let rhs = self.parse_xor()?;
-            v |= rhs;
-        }
-        Ok(v)
-    }
-
-    fn parse_xor(&mut self) -> Result<i64, ()> {
-        let mut v = self.parse_and()?;
-        while self.eat(b'^') {
-            let rhs = self.parse_and()?;
-            v ^= rhs;
-        }
-        Ok(v)
-    }
-
-    fn parse_and(&mut self) -> Result<i64, ()> {
-        let mut v = self.parse_shift()?;
-        while self.eat(b'&') {
-            let rhs = self.parse_shift()?;
-            v &= rhs;
-        }
-        Ok(v)
-    }
-
-    fn parse_shift(&mut self) -> Result<i64, ()> {
-        let mut v = self.parse_add()?;
-        loop {
-            if self.eat_str("<<") {
-                let rhs = self.parse_add()?;
-                v = v.wrapping_shl(rhs as u32);
-            } else if self.eat_str(">>") {
-                let rhs = self.parse_add()?;
-                v = v.wrapping_shr(rhs as u32);
-            } else {
-                break;
-            }
-        }
-        Ok(v)
-    }
-
-    fn parse_add(&mut self) -> Result<i64, ()> {
-        let mut v = self.parse_mul()?;
-        loop {
-            if self.eat(b'+') {
-                let rhs = self.parse_mul()?;
-                v = v.wrapping_add(rhs);
-            } else if self.eat(b'-') {
-                let rhs = self.parse_mul()?;
-                v = v.wrapping_sub(rhs);
-            } else {
-                break;
-            }
-        }
-        Ok(v)
-    }
-
-    fn parse_mul(&mut self) -> Result<i64, ()> {
-        let mut v = self.parse_unary()?;
-        loop {
-            if self.eat(b'*') {
-                let rhs = self.parse_unary()?;
-                v = v.wrapping_mul(rhs);
-            } else if self.eat(b'/') {
-                let rhs = self.parse_unary()?;
-                if rhs == 0 {
-                    return Err(());
+    /// Scan the VALUE_CHARS+ run starting at `from`, returning its
+    /// length in bytes. A `$` followed by any char except `{` is a
+    /// LITERAL_DOLLAR and consumes two bytes (`foo$;x` is one run);
+    /// a `$` followed by `{` ends the run (a var ref starts there),
+    /// and a bare `$` at end-of-input ends the run too (it drops the
+    /// whole pair in C — see parse_value).
+    fn value_char_run_len(&self, from: usize) -> usize {
+        let mut i = from;
+        while i < self.chars.len() {
+            let c = self.chars[i];
+            if c == b'$' {
+                if i + 1 >= self.chars.len() {
+                    break;
                 }
-                v = v.wrapping_div(rhs);
-            } else if self.eat(b'%') {
-                let rhs = self.parse_unary()?;
-                if rhs == 0 {
-                    return Err(());
+                if self.chars[i + 1] == b'{' {
+                    break;
                 }
-                v = v.wrapping_rem(rhs);
+                i += 2;
+            } else if Self::is_value_char(c) {
+                i += 1;
             } else {
                 break;
             }
         }
-        Ok(v)
+        i - from
     }
 
-    fn parse_unary(&mut self) -> Result<i64, ()> {
-        if self.eat(b'~') {
-            return Ok(!self.parse_unary()?);
-        }
-        if self.eat(b'-') {
-            return Ok(self.parse_unary()?.wrapping_neg());
-        }
-        if self.eat(b'+') {
-            return self.parse_unary();
-        }
-        self.parse_primary()
-    }
-
-    fn parse_primary(&mut self) -> Result<i64, ()> {
-        if self.eat(b'(') {
-            let v = self.parse_or()?;
-            if !self.eat(b')') {
-                return Err(());
+    /// Is there a BOOL_TRUE/BOOL_FALSE/NULL_NULL token at the cursor?
+    /// The BOOL rule (zend_ini_scanner.l:491-499) matches the word
+    /// plus trailing spaces and wins ties against CONSTANT (it comes
+    /// first in the file) — so it is a BOOL token exactly when its
+    /// length (word + trailing spaces) is >= the VALUE_CHARS+ run
+    /// length from here. Returns the stored value ("1" or "").
+    fn bool_token_here(&self) -> Option<String> {
+        let start = self.pos;
+        let word_end = {
+            let mut i = start;
+            while i < self.chars.len()
+                && (self.chars[i].is_ascii_alphanumeric() || self.chars[i] == b'_')
+            {
+                i += 1;
             }
+            i
+        };
+        if word_end == start {
+            return None;
+        }
+        let word = std::str::from_utf8(&self.chars[start..word_end]).ok()?;
+        let is_true = matches!(
+            word.to_ascii_lowercase().as_str(),
+            "true" | "on" | "yes"
+        );
+        let is_false = matches!(
+            word.to_ascii_lowercase().as_str(),
+            "false" | "off" | "no" | "none" | "null"
+        );
+        if !is_true && !is_false {
+            return None;
+        }
+        let mut j = word_end;
+        while j < self.chars.len() && (self.chars[j] == b' ' || self.chars[j] == b'\t') {
+            j += 1;
+        }
+        let bool_len = j - start;
+        let run_len = self.value_char_run_len(start);
+        if bool_len >= run_len {
+            Some(if is_true { "1".to_string() } else { String::new() })
+        } else {
+            None
+        }
+    }
+
+    /// Is there an atom (or a parenthesized expr) at the cursor?
+    /// Identifiers, numbers, quotes, `${...}`, `(` and VALUE_CHAR
+    /// runs all start one. Operators (`& | ^ ~ !`), `)`, `=`, `;`,
+    /// a BOOL token, a newline, and a bare `$` at end-of-input do
+    /// not. (A bare `$` at end-of-input must NOT count as an atom:
+    /// its VALUE_CHAR run is empty, so parse_atom would consume
+    /// zero bytes and parse_concat would spin forever.)
+    fn atom_starts_here(&self) -> bool {
+        // (bool_token_here does its own whitespace handling; the
+        // caller is expected to have skipped whitespace already —
+        // parse_concat does skip_ws before calling this.)
+        if self.pos >= self.chars.len() {
+            return false;
+        }
+        if self.bool_token_here().is_some() {
+            return false;
+        }
+        // A bare `$` at end-of-input starts no token (the
+        // LITERAL_DOLLAR needs a following char).
+        if self.chars[self.pos] == b'$' && self.pos + 1 >= self.chars.len() {
+            return false;
+        }
+        !matches!(
+            self.chars[self.pos],
+            b';' | b'=' | b'&' | b'|' | b'^' | b'~' | b'!' | b')' | b'\n' | b'\r'
+        )
+    }
+
+    /// Parse a whole value: an optional leading BOOL token (a bare
+    /// bool word is a complete statement — `on x` -> "1"), then an
+    /// expr, then the remainder rule (prefix on an unexpected
+    /// operator/`=`/`;`, Drop on a bare `$` at end, Raw otherwise).
+    fn parse_value(&mut self) -> Result<String, IniParseFail> {
+        self.skip_ws();
+        if let Some(b) = self.bool_token_here() {
+            return Ok(b);
+        }
+        if !self.atom_starts_here() {
+            return Err(IniParseFail::Raw);
+        }
+        let v = self.parse_expr()?;
+        if self.stopped_at_bool {
             return Ok(v);
         }
         self.skip_ws();
-        let start = self.pos;
-        // Number: decimal or 0x hex.
-        if self.peek().is_some_and(|c| c.is_ascii_digit()) {
-            if self.chars[self.pos..].starts_with(b"0x") || self.chars[self.pos..].starts_with(b"0X") {
-                self.pos += 2;
-                let hstart = self.pos;
-                while self.pos < self.chars.len() && self.chars[self.pos].is_ascii_hexdigit() {
+        if self.pos >= self.chars.len() {
+            return Ok(v);
+        }
+        match self.chars[self.pos] {
+            // Operator chars / '=' / ';' after a complete expr: C
+            // stores the prefix (then errors on the leftover). The
+            // fallback stores the prefix without the stderr line
+            // (documented limitation).
+            b'!' | b'=' | b'~' | b'(' | b')' | b'&' | b'|' | b'^' | b';' => Ok(v),
+            // A bare `$` at end-of-input silently drops the pair.
+            b'$' if self.pos + 1 >= self.chars.len() => Err(IniParseFail::Drop),
+            _ => Err(IniParseFail::Raw),
+        }
+    }
+
+    /// expr := unary (('|'|'&'|'^') unary)* — all three at one
+    /// precedence level, left-associative (zend_ini_parser.y:353).
+    fn parse_expr(&mut self) -> Result<String, IniParseFail> {
+        let mut v = self.parse_unary()?;
+        loop {
+            if self.stopped_at_bool {
+                break;
+            }
+            self.skip_ws();
+            let op = match self.chars.get(self.pos) {
+                Some(b'|') => b'|',
+                Some(b'&') => b'&',
+                Some(b'^') => b'^',
+                _ => break,
+            };
+            self.pos += 1;
+            let rhs = self.parse_unary()?;
+            let (a, b) = (ini_atoi(&v), ini_atoi(&rhs));
+            let r = match op {
+                b'|' => a | b,
+                b'&' => a & b,
+                _ => a ^ b,
+            };
+            v = r.to_string();
+        }
+        Ok(v)
+    }
+
+    /// unary := ('~' | '!') unary | concat. `~`/`!` bind tighter
+    /// than the binary ops (zend_ini_parser.y:354).
+    fn parse_unary(&mut self) -> Result<String, IniParseFail> {
+        self.skip_ws();
+        if self.pos < self.chars.len() && self.chars[self.pos] == b'~' {
+            self.pos += 1;
+            let v = self.parse_unary()?;
+            return Ok((!ini_atoi(&v)).to_string());
+        }
+        if self.pos < self.chars.len() && self.chars[self.pos] == b'!' {
+            self.pos += 1;
+            let v = self.parse_unary()?;
+            return Ok(if ini_atoi(&v) == 0 {
+                "1".to_string()
+            } else {
+                "0".to_string()
+            });
+        }
+        self.parse_concat()
+    }
+
+    /// var_string_list: atoms concatenated with the gap preserved,
+    /// except after a double-quoted atom (its closing rule eats the
+    /// trailing spaces). A BOOL token ahead ends the list with the
+    /// gap INCLUDED (`E_ALL on` -> "30719 "); any other non-atom
+    /// rewinds the gap (it belongs to the end-of-value/comment rule).
+    fn parse_concat(&mut self) -> Result<String, IniParseFail> {
+        self.skip_ws();
+        if !self.atom_starts_here() {
+            return Err(IniParseFail::Drop);
+        }
+        let mut out = String::new();
+        let (first, mut prev_kind) = self.parse_atom()?;
+        out.push_str(&first);
+        loop {
+            let gap_start = self.pos;
+            self.skip_ws();
+            if self.bool_token_here().is_some() {
+                if prev_kind != IniAtomKind::DoubleQuoted {
+                    out.push_str(
+                        std::str::from_utf8(&self.chars[gap_start..self.pos]).unwrap_or(""),
+                    );
+                }
+                self.stopped_at_bool = true;
+                return Ok(out);
+            }
+            if !self.atom_starts_here() {
+                self.pos = gap_start;
+                return Ok(out);
+            }
+            if prev_kind != IniAtomKind::DoubleQuoted {
+                out.push_str(
+                    std::str::from_utf8(&self.chars[gap_start..self.pos]).unwrap_or(""),
+                );
+            }
+            let (text, kind) = self.parse_atom()?;
+            out.push_str(&text);
+            prev_kind = kind;
+        }
+    }
+
+    /// One atom. Called only when atom_starts_here() is true.
+    fn parse_atom(&mut self) -> Result<(String, IniAtomKind), IniParseFail> {
+        self.skip_ws();
+        let c = self.chars[self.pos];
+        // Parenthesized expr.
+        if c == b'(' {
+            self.pos += 1;
+            let v = self.parse_expr()?;
+            self.skip_ws();
+            if self.pos < self.chars.len() && self.chars[self.pos] == b')' {
+                self.pos += 1;
+                return Ok((v, IniAtomKind::Normal));
+            }
+            return Err(IniParseFail::Drop);
+        }
+        // Double-quoted string.
+        if c == b'"' {
+            self.pos += 1;
+            return match self.scan_double_quoted(true) {
+                Some(s) => Ok((s, IniAtomKind::DoubleQuoted)),
+                None => Err(IniParseFail::Drop),
+            };
+        }
+        // Single-quoted string: raw content, no escapes, no var
+        // expansion (zend_ini_scanner.l:389).
+        if c == b'\'' {
+            self.pos += 1;
+            let start = self.pos;
+            while self.pos < self.chars.len() && self.chars[self.pos] != b'\'' {
+                self.pos += 1;
+            }
+            if self.pos >= self.chars.len() {
+                return Err(IniParseFail::Drop);
+            }
+            let s = String::from_utf8_lossy(&self.chars[start..self.pos]).into_owned();
+            self.pos += 1;
+            return Ok((s, IniAtomKind::Normal));
+        }
+        // Variable reference.
+        if c == b'$' && self.chars.get(self.pos + 1) == Some(&b'{') {
+            return match self.parse_var_ref() {
+                Some(s) => Ok((s, IniAtomKind::Normal)),
+                None => Err(IniParseFail::Drop),
+            };
+        }
+        // Identifier / number / VALUE_CHAR run. The scanner takes the
+        // longest match, ties broken by rule order (CONSTANT/NUMBER
+        // before VALUE_CHARS): if the VALUE_CHARS+ run is longer
+        // than the structured token, the atom is the literal run
+        // (`E_ALL:foo`, `1+2`, `128M`); if they tie, the structured
+        // token wins (`E_ALL` -> constant, `1.5` -> "1.5").
+        let run_len = self.value_char_run_len(self.pos);
+        if c.is_ascii_alphabetic() || c == b'_' {
+            let mut i = self.pos;
+            while i < self.chars.len()
+                && (self.chars[i].is_ascii_alphanumeric() || self.chars[i] == b'_')
+            {
+                i += 1;
+            }
+            let ident_len = i - self.pos;
+            if run_len > ident_len {
+                let s =
+                    String::from_utf8_lossy(&self.chars[self.pos..self.pos + run_len]).into_owned();
+                self.pos += run_len;
+                return Ok((s, IniAtomKind::Normal));
+            }
+            let name = std::str::from_utf8(&self.chars[self.pos..i])
+                .map_err(|_| IniParseFail::Drop)?;
+            let s = ini_constant_string(name);
+            self.pos = i;
+            return Ok((s, IniAtomKind::Normal));
+        }
+        if c.is_ascii_digit() || (c == b'.' && self.chars.get(self.pos + 1).is_some_and(|d| d.is_ascii_digit()))
+            || (c == b'-' && self.chars.get(self.pos + 1).is_some_and(|d| d.is_ascii_digit()))
+        {
+            let num_len = self.scan_number_len();
+            if run_len > num_len {
+                let s =
+                    String::from_utf8_lossy(&self.chars[self.pos..self.pos + run_len]).into_owned();
+                self.pos += run_len;
+                return Ok((s, IniAtomKind::Normal));
+            }
+            let s = String::from_utf8_lossy(&self.chars[self.pos..self.pos + num_len])
+                .into_owned();
+            self.pos += num_len;
+            return Ok((s, IniAtomKind::Normal));
+        }
+        // Any other VALUE_CHAR start (`,`, `:`, `#`, `[`, `+`, ...):
+        // the whole run is one literal TC_STRING. (A zero-length
+        // run here would consume nothing and spin parse_concat
+        // forever — atom_starts_here already excludes those
+        // positions, but fail closed anyway.)
+        if run_len == 0 {
+            return Err(IniParseFail::Drop);
+        }
+        let s = String::from_utf8_lossy(&self.chars[self.pos..self.pos + run_len]).into_owned();
+        self.pos += run_len;
+        Ok((s, IniAtomKind::Normal))
+    }
+
+    /// Length of the NUMBER token at the cursor
+    /// (NUMBER = [-]?LNUM | DNUM, zend_ini_scanner.l:363-367).
+    /// Returns 0 when no number starts here.
+    fn scan_number_len(&self) -> usize {
+        let mut i = self.pos;
+        if self.chars.get(i) == Some(&b'-') {
+            i += 1;
+        }
+        let int_start = i;
+        while i < self.chars.len() && self.chars[i].is_ascii_digit() {
+            i += 1;
+        }
+        let int_len = i - int_start;
+        if int_len > 0 {
+            // LNUM, optionally followed by . + digits (DNUM).
+            if self.chars.get(i) == Some(&b'.') {
+                i += 1;
+                while i < self.chars.len() && self.chars[i].is_ascii_digit() {
+                    i += 1;
+                }
+            }
+            return i - self.pos;
+        }
+        // DNUM starting with '.': .digits
+        if self.chars.get(self.pos) == Some(&b'.') {
+            let mut j = self.pos + 1;
+            while j < self.chars.len() && self.chars[j].is_ascii_digit() {
+                j += 1;
+            }
+            if j > self.pos + 1 {
+                return j - self.pos;
+            }
+        }
+        0
+    }
+
+    /// Scan double-quoted content starting at the cursor (just after
+    /// the opening quote, or at the start of a builder-quoted value).
+    /// Escapes per zend_ini_escape_string (Zend/zend_ini_scanner.c:
+    /// 287): `\"` -> `"`, `\\` -> `\`, `\$` -> `$`, anything else
+    /// keeps the backslash; `${...}` splices in expanded. A closing
+    /// `"` ends the scan. With require_close=true, reaching
+    /// end-of-input without a quote fails (None); with false, the
+    /// content so far is returned. The `C:\path\` special case
+    /// (scanner.l: ST_DOUBLE_QUOTES): a `\"` at end-of-input or
+    /// before a newline closes the string instead of escaping.
+    fn scan_double_quoted(&mut self, require_close: bool) -> Option<String> {
+        // Byte buffer: the content is arbitrary bytes (a var value or
+        // a quoted literal can hold non-ASCII UTF-8, which must pass
+        // through unchanged — pushing bytes as chars would corrupt
+        // multi-byte sequences).
+        let mut out: Vec<u8> = Vec::new();
+        while self.pos < self.chars.len() {
+            let c = self.chars[self.pos];
+            match c {
+                b'"' => {
+                    self.pos += 1;
+                    return Some(String::from_utf8_lossy(&out).into_owned());
+                }
+                b'\\' => {
+                    if self.pos + 1 >= self.chars.len() {
+                        out.push(b'\\');
+                        self.pos += 1;
+                        continue;
+                    }
+                    let e = self.chars[self.pos + 1];
+                    // `\"` at end-of-input or before a newline is a
+                    // closing quote (Windows-path special case).
+                    if e == b'"'
+                        && (self.pos + 2 >= self.chars.len()
+                            || self.chars[self.pos + 2] == b'\n'
+                            || self.chars[self.pos + 2] == b'\r')
+                    {
+                        out.push(b'\\');
+                        self.pos += 2;
+                        return Some(String::from_utf8_lossy(&out).into_owned());
+                    }
+                    match e {
+                        b'"' | b'\\' | b'$' => out.push(e),
+                        _ => {
+                            out.push(b'\\');
+                            out.push(e);
+                        }
+                    }
+                    self.pos += 2;
+                }
+                b'$' if self.chars.get(self.pos + 1) == Some(&b'{') => {
+                    let v = self.parse_var_ref()?;
+                    out.extend_from_slice(v.as_bytes());
+                }
+                _ => {
+                    out.push(c);
                     self.pos += 1;
                 }
-                let s = std::str::from_utf8(&self.chars[hstart..self.pos]).map_err(|_| ())?;
-                return i64::from_str_radix(s, 16).map_err(|_| ());
             }
-            while self.pos < self.chars.len() && self.chars[self.pos].is_ascii_digit() {
-                self.pos += 1;
-            }
-            let s = std::str::from_utf8(&self.chars[start..self.pos]).map_err(|_| ())?;
-            return s.parse::<i64>().map_err(|_| ());
         }
-        // Identifier: resolve against the registered constants.
-        if self.peek().is_some_and(|c| c.is_ascii_alphabetic() || c == b'_') {
-            while self.pos < self.chars.len()
-                && (self.chars[self.pos].is_ascii_alphanumeric() || self.chars[self.pos] == b'_')
-            {
-                self.pos += 1;
-            }
-            let name = std::str::from_utf8(&self.chars[start..self.pos]).map_err(|_| ())?;
-            let cname = CString::new(name).map_err(|_| ())?;
-            let zv = unsafe { zc::zend_get_constant_str(cname.as_ptr(), name.len()) };
-            if zv.is_null() {
-                return Err(());
-            }
-            let zv = unsafe { &*zv };
-            // Z_TYPE is the low byte of type_info (flags live above).
-            // (u1/value are unions — the field reads need unsafe.)
-            let (type_info, lval) = unsafe { (zv.u1.type_info, zv.value.lval) };
-            if (type_info & 0xFF) as i32 != z::IS_LONG {
-                return Err(());
-            }
-            return Ok(lval);
+        if require_close {
+            None
+        } else {
+            Some(String::from_utf8_lossy(&out).into_owned())
         }
-        Err(())
+    }
+
+    /// Parse `${NAME}` or `${NAME:-default}` at the cursor (which
+    /// must be at `$`, next `{`). The name follows the ST_VARNAME
+    /// rules (zend_ini_scanner.l:434): LABEL_CHARs, `:` allowed
+    /// unless followed by `-`, leading/trailing whitespace eaten.
+    /// Returns None when the reference is malformed (unclosed, bad
+    /// name, or a malformed default).
+    fn parse_var_ref(&mut self) -> Option<String> {
+        // Consume `${`.
+        self.pos += 2;
+        let name_start = self.pos;
+        while self.pos < self.chars.len() {
+            let c = self.chars[self.pos];
+            // LABEL_CHAR excludes = \n \r \t ; & | ^ $ ~ ( ) { } ! " [ ] NUL.
+            if matches!(
+                c,
+                b'=' | b'\n' | b'\r' | b'\t' | b';' | b'&' | b'|' | b'^' | b'$' | b'~' | b'('
+                    | b')' | b'{' | b'}' | b'!' | b'"' | b'[' | b']' | 0
+            ) {
+                break;
+            }
+            // `:` ends the name only when followed by `-`.
+            if c == b':' && self.chars.get(self.pos + 1) == Some(&b'-') {
+                break;
+            }
+            self.pos += 1;
+        }
+        let name_raw = std::str::from_utf8(&self.chars[name_start..self.pos]).ok()?;
+        let name = name_raw.trim_matches(|c| c == ' ' || c == '\t');
+        if name.is_empty() {
+            return None;
+        }
+        if self.pos < self.chars.len() && self.chars[self.pos] == b'}' {
+            self.pos += 1;
+            return Some(ini_var_lookup(name, None));
+        }
+        if self.chars.get(self.pos) == Some(&b':')
+            && self.chars.get(self.pos + 1) == Some(&b'-')
+        {
+            self.pos += 2;
+            let default = self.scan_default_text()?;
+            // The cursor is at the closing `}`.
+            if self.pos >= self.chars.len() || self.chars[self.pos] != b'}' {
+                return None;
+            }
+            self.pos += 1;
+            let fallback = parse_var_string_list_text(&default)?;
+            return Some(ini_var_lookup(name, Some(&fallback)));
+        }
+        None
+    }
+
+    /// Scan a `${...:-default}` body starting at the cursor, up to
+    /// (not consuming) its closing `}`. Returns the raw default text,
+    /// or None when it is malformed: end-of-input without a close,
+    /// a `;` or a single quote (neither is allowed in a fallback),
+    /// or an unbalanced quote. Nested `${...}` nest (depth-tracked);
+    /// `$` + any char is a LITERAL_DOLLAR consuming two bytes — so
+    /// `$}` eats the closing brace and the var never closes.
+    fn scan_default_text(&mut self) -> Option<String> {
+        let start = self.pos;
+        let mut depth = 0usize;
+        while self.pos < self.chars.len() {
+            let c = self.chars[self.pos];
+            match c {
+                b'}' => {
+                    if depth == 0 {
+                        return Some(
+                            String::from_utf8_lossy(&self.chars[start..self.pos]).into_owned(),
+                        );
+                    }
+                    depth -= 1;
+                    self.pos += 1;
+                }
+                b'$' => {
+                    if self.chars.get(self.pos + 1) == Some(&b'{') {
+                        depth += 1;
+                        self.pos += 2;
+                    } else if self.pos + 1 < self.chars.len() {
+                        // LITERAL_DOLLAR: consumes the next char too.
+                        self.pos += 2;
+                    } else {
+                        return None;
+                    }
+                }
+                b'"' => {
+                    // Skip a double-quoted span (escapes respected).
+                    self.pos += 1;
+                    let mut closed = false;
+                    while self.pos < self.chars.len() {
+                        match self.chars[self.pos] {
+                            b'\\' => {
+                                self.pos += 2.min(self.chars.len() - self.pos);
+                            }
+                            b'"' => {
+                                self.pos += 1;
+                                closed = true;
+                                break;
+                            }
+                            _ => self.pos += 1,
+                        }
+                    }
+                    if !closed {
+                        return None;
+                    }
+                }
+                b'\'' | b';' => return None,
+                b'\\' => {
+                    // `\` + any char is one FALLBACK_CHAR pair.
+                    self.pos += 2.min(self.chars.len() - self.pos);
+                }
+                _ => self.pos += 1,
+            }
+        }
+        None
+    }
+}
+
+/// Process a `${...:-default}` body: a var_string_list, not an expr
+/// (Zend/zend_ini_parser.y:457). Its pieces are FALLBACK_CHAR runs
+/// (which include spaces and `|` — `${X:-E_ALL|E_WARNING}` stays
+/// literal), nested `${...}` refs, and `"..."` quoted parts. A run
+/// that is exactly one identifier resolves as a constant
+/// (`${X:-E_ALL}` -> "30719"); anything else stays literal. Returns
+/// None when the default is malformed (single quote, `;`, unclosed
+/// quote or var).
+fn parse_var_string_list_text(text: &str) -> Option<String> {
+    let mut p = IniValueParser::new(text);
+    let mut out = String::new();
+    let mut prev_double_quoted = false;
+    loop {
+        // A double-quoted part's closing rule eats the following
+        // spaces (like at the top level), so skip them here before
+        // deciding what comes next (`"a" "b"` -> "ab" in a fallback
+        // too; `"a" x` -> "ax", while `x "b"` -> "x b").
+        if prev_double_quoted {
+            p.skip_ws();
+        }
+        if p.pos >= p.chars.len() {
+            return Some(out);
+        }
+        let c = p.chars[p.pos];
+        if c == b'"' {
+            p.pos += 1;
+            let s = p.scan_double_quoted(true)?;
+            out.push_str(&s);
+            prev_double_quoted = true;
+            continue;
+        }
+        if c == b'\'' || c == b';' {
+            return None;
+        }
+        if c == b'$' && p.chars.get(p.pos + 1) == Some(&b'{') {
+            let v = p.parse_var_ref()?;
+            out.push_str(&v);
+            prev_double_quoted = false;
+            continue;
+        }
+        // A FALLBACK_CHAR run: everything except `$` (unless a
+        // LITERAL_DOLLAR pair), `;`, `"`, `'`, `}`, `\` (unless a
+        // backslash pair), newline. Note: unlike the top level,
+        // spaces are part of the run.
+        let start = p.pos;
+        while p.pos < p.chars.len() {
+            let d = p.chars[p.pos];
+            if d == b'$' {
+                if p.chars.get(p.pos + 1) == Some(&b'{') {
+                    break;
+                }
+                if p.pos + 1 < p.chars.len() {
+                    p.pos += 2;
+                } else {
+                    return None;
+                }
+            } else if matches!(d, b';' | b'"' | b'\'' | b'}' | b'\n' | b'\r') {
+                break;
+            } else if d == b'\\' {
+                p.pos += 2.min(p.chars.len() - p.pos);
+            } else {
+                p.pos += 1;
+            }
+        }
+        if p.pos == start {
+            return None;
+        }
+        let run = &p.chars[start..p.pos];
+        let run_str = String::from_utf8_lossy(run).into_owned();
+        // A run that is exactly one identifier is a constant.
+        let is_ident = !run_str.is_empty()
+            && (run_str.as_bytes()[0].is_ascii_alphabetic() || run_str.as_bytes()[0] == b'_')
+            && run_str
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b == b'_');
+        if is_ident {
+            out.push_str(&ini_constant_string(&run_str));
+        } else {
+            out.push_str(&run_str);
+        }
+        prev_double_quoted = false;
+    }
+}
+
+/// Normalize one raw -d value the way C's ini parser would, for the
+/// lib-test path (which never saw the startup buffer — see
+/// resolve_ini_value). Returns None when C would store nothing (a
+/// parse failure with an operator pending).
+///
+/// Pipeline (each step oracle-probed, see IniValueParser):
+/// 1. php_ini_builder's quote rule (main/php_ini_builder.c:63-81):
+///    a value whose first char is not alnum and not a quote is
+///    parsed as double-quoted content (leading spaces kept verbatim,
+///    `${VAR}` expanded, `~E_ALL` stays literal).
+/// 2. Whole-value bool word (round 26): `true|on|yes` -> "1",
+///    `false|off|no|none|null` -> "".
+/// 3. The grammar-faithful parser (bitwise-only exprs, quoted
+///    atoms, var refs, concatenation, prefix/drop rules).
+/// This must NOT move into apply_ini_entry: ini_set() stores the
+/// raw string (auto_detect_line_endings_2 expects string(2) "on");
+/// only the parser normalizes.
+fn normalize_ini_value_fallback(raw_value: &str) -> Option<String> {
+    if raw_value.is_empty() {
+        return Some(String::new());
+    }
+    let first = raw_value.as_bytes()[0];
+    if !first.is_ascii_alphanumeric() && first != b'"' && first != b'\'' {
+        let mut p = IniValueParser::new(raw_value);
+        if let Some(content) = p.scan_double_quoted(false) {
+            // A `"` hit mid-value means the builder's quoted string
+            // ended early and C re-tokenizes the tail — pathological;
+            // fall through to the raw parser instead.
+            if p.pos >= p.chars.len() {
+                return Some(content);
+            }
+        }
+    }
+    if let Some(b) = normalize_ini_bool_word(raw_value) {
+        return Some(b);
+    }
+    let mut p = IniValueParser::new(raw_value);
+    match p.parse_value() {
+        Ok(v) => Some(v),
+        Err(IniParseFail::Drop) => None,
+        Err(IniParseFail::Raw) => {
+            // A literal string in C: the scanner eats the whitespace
+            // around it (the `=` rule eats leading spaces, the
+            // end-of-value rule eats trailing ones).
+            Some(
+                raw_value
+                    .trim_matches(|c| c == ' ' || c == '\t')
+                    .to_string(),
+            )
+        }
     }
 }
 
@@ -3383,9 +4135,10 @@ unsafe fn run_script_inner(
         CString::new(script_path).unwrap().into_raw();
     crate::zend_alloc_shim::CLI_SCRIPT_FILENAME =
         CString::new(script_path).unwrap().into_raw();
-    // CLI `-d` overrides (see `run_script_named`). Values pass through
-    // eval_ini_expr first: the C CLI parses -d pairs as ini syntax, so
-    // `error_reporting=E_ALL` arrives as "30719", not "E_ALL".
+    // CLI `-d` overrides (see `run_script_named`). Values pass
+    // through normalize_ini_value_fallback first: the C CLI parses
+    // -d pairs as ini syntax, so `error_reporting=E_ALL` arrives
+    // as "30719", not "E_ALL".
     // Round 17: re-arm the module-startup flags around the loop (see
     // php_harness_module_startup_begin): C applies -d during module
     // startup, so ini errors raised here are attributed to "PHP
@@ -3412,7 +4165,6 @@ unsafe fn run_script_inner(
         // re-applying fired the "Invalid date.timezone value"
         // warning a second time (4 date_default_timezone tests).
         let (value, in_config) = resolve_ini_value(name, value);
-        let value = value.as_str();
         if in_config
             && !matches!(
                 *name,
@@ -3425,6 +4177,12 @@ unsafe fn run_script_inner(
         {
             continue;
         }
+        // Round 27: resolve_ini_value returns None when C's ini
+        // parser stores nothing for the pair (a trailing binary
+        // operator, an unclosed quote/paren — e.g. `E_ALL&`): the
+        // entry keeps its previous value, so skip the pair.
+        let Some(value) = value else { continue };
+        let value = value.as_str();
         let n = CString::new(*name).unwrap();
         let cur = zi::zend_ini_string(n.as_ptr(), name.len(), 0);
         if !cur.is_null() {
