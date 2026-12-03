@@ -5473,3 +5473,40 @@ fn end_to_end_get_constants_class_order_round46() {
         assert!(w[0] < w[1], "class order must increase: {idx:?}");
     }
 }
+
+#[test]
+fn end_to_end_get_defined_functions_order_round47() {
+    // Round 47: get_defined_functions order must follow C's
+    // php_modules[] insertion order for the function tables —
+    // zend_startup_modules (Zend/zend_API.c:2624) sorts the module
+    // registry before running the MINITs, so constants/classes
+    // follow sorted order (round 46), but each module's
+    // `ext_functions` table registers in `zend_register_module_ex`
+    // at first registration, in php_builtin_extensions[] order
+    // (main/internal_functions.c: date, pcre, sqlite3, ctype,
+    // hash, json, lexbor, mbstring, standard, spl, mysqlnd,
+    // mysqli, opcache, pdo, pdo_mysql, pdo_sqlite, random,
+    // reflection, uri), with Core first and the SAPI
+    // additional_functions (dl, cli_set_process_title,
+    // cli_get_process_title) last. The harness used to register
+    // each table next to its MINIT (sorted order), so standard
+    // came first and the dl trio sat inside it. Sentinels are the
+    // first/last function of each oracle block (tmp/probe-r47/).
+    let code = r#"$fs = get_defined_functions()['internal']; $s = ['clone','gc_status','strtotime','date_sun_info','preg_match','preg_last_error_msg','ctype_alnum','ctype_xdigit','hash','hash_hkdf','json_encode','json_last_error_msg','mb_language','mb_regex_set_options','set_time_limit','version_compare','class_implements','iterator_to_array','mysqli_affected_rows','mysqli_refresh','opcache_reset','opcache_is_script_cached_in_file_cache','pdo_drivers','lcg_value','random_int','dl','cli_get_process_title']; echo count($fs), "\n"; echo implode(',', array_map(fn($f) => array_search($f, $fs), $s));"#;
+    let (out, err, rc) = cli_run(&["-r", code], None);
+    assert_eq!(rc, 0);
+    assert_eq!(err, "");
+    let mut lines = out.lines();
+    assert_eq!(lines.next().unwrap_or(""), "901", "function count");
+    let idx: Vec<i64> = lines
+        .next()
+        .unwrap_or("")
+        .split(',')
+        .map(|s| s.parse().unwrap_or(-1))
+        .collect();
+    assert_eq!(idx.len(), 27, "function sentinel indices: {idx:?}");
+    assert!(idx.iter().all(|&i| i >= 0), "all sentinels must exist: {idx:?}");
+    for w in idx.windows(2) {
+        assert!(w[0] < w[1], "function order must increase: {idx:?}");
+    }
+}

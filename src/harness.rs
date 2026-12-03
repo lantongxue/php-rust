@@ -2144,7 +2144,8 @@ pub unsafe fn request_startup() {
     // (see the Core note above).
     set_current_module(standard_module_entry());
     // Round 46: the date/pcre symbols, the sqlite3 MINIT and the
-    // hash classes now run right after the date table below, in
+    // hash classes now run in the early region of phase 2 below,
+    // right after the date table (phase 1 above), in
     // C's sorted MINIT order — date, pcre, sqlite3, hash. They
     // cannot run here: the date symbols add #[Deprecated]
     // attributes to strftime/gmstrftime/date_sunrise/date_sunset,
@@ -2162,6 +2163,123 @@ pub unsafe fn request_startup() {
     dt::date_register_classes();
     set_current_module(standard_module_entry());
     ea::init_executor();
+    // Round 47: PHASE 1 — function tables, in C's php_modules[]
+    // insertion order. C registers each module's `ext_functions`
+    // table in `zend_register_module_ex` when the module is first
+    // registered (php_register_extensions over
+    // php_builtin_extensions[], main/internal_functions.c: date,
+    // pcre, sqlite3, ctype, hash, json, lexbor, mbstring, standard,
+    // spl, mysqlnd, mysqli, opcache, pdo, pdo_mysql, pdo_sqlite,
+    // random, reflection, uri), while MINITs run later in sorted
+    // order (zend_startup_modules, Zend/zend_API.c:2624) — so
+    // function order follows insertion while constants/classes
+    // follow sorted order (round 46). The oracle's
+    // get_defined_functions blocks are exactly this order: Core
+    // (zend builtins, registered by zend_startup before the modules),
+    // date, pcre, ctype, hash, json, mbstring, standard, SPL,
+    // mysqli, Zend OPcache, PDO, random, then the SAPI
+    // additional_functions (dl, cli_set_process_title,
+    // cli_get_process_title — main/main.c:2400, after
+    // zend_startup_modules, under the standard entry) last.
+    // Modules with no function table (sqlite3, lexbor, mysqlnd,
+    // pdo_mysql, pdo_sqlite, reflection, uri) contribute nothing
+    // here. All MINITs/symbols/classes stay in phase 2 below, in
+    // the round-46 sorted order — every table is registered here
+    // first, so the round-46 symbols dependencies (attribute
+    // lookups need the table; PCRE_VERSION/MB_ONIGURUMA_VERSION
+    // need their MINITs, which still run before the symbols in
+    // phase 2) keep holding.
+    // Same for the Zend builtin functions (zend_builtin_functions.c,
+    // round 5): `strlen`, `strcmp`, `func_get_args` and friends live
+    // in this TU's own `ext_functions` table (63 entries), NOT in the
+    // standard table. Registering it mirrors
+    // `zend_register_module_ex` for the Core module — but NOT
+    // `zend_startup_builtin_functions()` itself, which would also
+    // call `zm_startup_core` -> `zend_register_default_classes`
+    // (the harness calls the real one directly above instead).
+    // Round 19: registered under the Core
+    // entry (they are Zend builtins — strlen's extension is "Core"),
+    // restored to standard afterwards.
+    set_current_module(core_module_entry());
+    let btable = &raw const zbf::ext_functions as *const zbf::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(btable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // date table (49 entries) — insertion order #2.
+    set_current_module(std::mem::transmute(&raw mut dt::date_module_entry));
+    let dtable = &raw const dt::ext_functions as *const dt::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(dtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // pcre table (11 entries) — insertion order #3.
+    set_current_module(std::mem::transmute(&raw mut pc::pcre_module_entry));
+    let ptable = &raw const pc::ext_functions as *const pc::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(ptable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // ctype table (11 entries) — insertion order #4; the table IS the registration (no MINIT).
+    set_current_module(std::mem::transmute(&raw mut ct::ctype_module_entry));
+    let ctable = &raw const ct::ext_functions as *const ct::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(ctable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // hash table (15 entries) — insertion order #5.
+    set_current_module(std::mem::transmute(&raw mut hh::hash_module_entry));
+    let htable = &raw const hh::ext_functions as *const hh::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(htable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // json table (5 entries) — insertion order #6 (the MINIT runs in phase 2 below, sorted order).
+    set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
+    let jtable = &raw const js::ext_functions as *const js::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(jtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // mbstring table (66 entries) — insertion order #7 (the MINIT + symbols run in phase 2 below).
+    set_current_module(std::mem::transmute(&raw mut mb::mbstring_module_entry));
+    let mbtable = &raw const mb::ext_functions as *const mb::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(mbtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
     // Mirror `zend_register_module_ex` (Zend/zend_API.c:2695) for the
     // standard module: register the generated `ext_functions[]` table
     // (ext/standard/basic_functions.c, round 7) in the global
@@ -2182,6 +2300,65 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+
+    // SPL table (15 entries) — insertion order #9 (the 8 sub-MINITs run in phase 2 below).
+    set_current_module(std::mem::transmute(&raw mut spl::spl_module_entry));
+    let stable = &raw const spl::ext_functions as *const spl::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(stable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // mysqli table (107 entries) — insertion order #10 (the MINIT + RINIT run last in phase 2).
+    set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
+    let mitable = &raw const mi::ext_functions as *const mi::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(mitable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // Round 15: opcache function table (ext/opcache/zend_accelerator_module.c)
+    // — opcache_get_status/reset/compile_file/is_script_cached/
+    // get_configuration/invalidate/jit_blacklist. No MINIT: see INI_INIT above.
+    set_current_module(std::mem::transmute(&raw mut oc::opcache_module_entry));
+    let octable = &raw const oc::ext_functions as *const oc::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(octable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // PDO table (pdo_drivers, 1 entry) — insertion order #12 (the MINIT runs in phase 2 below).
+    set_current_module(std::mem::transmute(&raw mut pd::pdo_module_entry));
+    let pdtable = &raw const pd::ext_functions as *const pd::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(pdtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // random table (9 entries) — insertion order #13 (classes/symbols/RINIT run in phase 2 below).
+    set_current_module(std::mem::transmute(&raw mut rr::random_module_entry));
+    let rtable = &raw const rr::ext_functions as *const rr::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(rtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    set_current_module(standard_module_entry());
     // Round 13: `dl()` is NOT in the standard `ext_functions`
     // table — it is registered by the CLI SAPI itself
     // (sapi/cli/php_cli.c `additional_functions[]`, alongside
@@ -2251,6 +2428,7 @@ pub unsafe fn request_startup() {
     );
     assert_eq!(result, api::SUCCESS);
     } // end if !server_mode (dl is CLI-only)
+
     // Round 36: the CLI SAPI's `additional_functions`
     // (main/main.c:2400, registered under the standard module by
     // php_module_startup — the harness never calls the translated
@@ -2395,67 +2573,13 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
-    // Same for the Zend builtin functions (zend_builtin_functions.c,
-    // round 5): `strlen`, `strcmp`, `func_get_args` and friends live
-    // in this TU's own `ext_functions` table (63 entries), NOT in the
-    // standard table above. Registering it mirrors
-    // `zend_register_module_ex` for the Core module — but NOT
-    // `zend_startup_builtin_functions()` itself, which would also
-    // call `zm_startup_core` -> `zend_register_default_classes`,
-    // still a gen-shim stub (the harness calls the 9 registrars
-    // individually instead). Round 19: registered under the Core
-    // entry (they are Zend builtins — strlen's extension is "Core"),
-    // restored to standard afterwards.
-    set_current_module(core_module_entry());
-    let btable = &raw const zbf::ext_functions as *const zbf::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(btable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
-    set_current_module(standard_module_entry());
-    // Same for the ctype (ext/ctype/ctype.c, round-8 stretch) and json
-    // (ext/json/json.c, round-8 stretch) `ext_functions` tables.
-    // ctype has no MINIT — the table IS the registration. The json
-    // MINIT (`zm_startup_json`, round 9) also registers the
-    // JsonSerializable/JsonException classes and the JSON_* constants
-    // — called here directly after the function table, the same
-    // pattern as round 9's date registrars above. Round 16:
-    // current_module is each module's own entry for its table, so
-    // the functions carry the right `.module` (getFunctions/
-    // getExtensionName); restored to standard afterwards.
-    set_current_module(std::mem::transmute(&raw mut ct::ctype_module_entry));
-    let ctable = &raw const ct::ext_functions as *const ct::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(ctable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
-    set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
-    let jtable = &raw const js::ext_functions as *const js::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(jtable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
-    // Round 15: opcache function table (ext/opcache/zend_accelerator_module.c)
-    // — opcache_get_status/reset/compile_file/is_script_cached/
-    // get_configuration/invalidate/jit_blacklist. No MINIT: see INI_INIT above.
-    set_current_module(std::mem::transmute(&raw mut oc::opcache_module_entry));
-    let octable = &raw const oc::ext_functions as *const oc::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(octable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
+
+    // Round 47: the ctype and json tables now run in phase 1 above
+    // (insertion order). ctype has no MINIT — the table IS the
+    // registration. The json MINIT (`zm_startup_json`, round 9)
+    // also registers the JsonSerializable/JsonException classes
+    // and the JSON_* constants — it runs in the sorted-order
+    // region below (round 46), not here.
     // Round 12: exec MINIT (ext/standard/exec.c) — sets cmd_max_len
     // via sysconf(_SC_ARG_MAX). Once-only (it only writes a static).
     static EXEC_INIT: Once = Once::new();
@@ -2518,22 +2642,12 @@ pub unsafe fn request_startup() {
     // are plain functions here; the class methods are registered via
     // date_register_classes above). The DATE_* constants
     // (`register_php_date_symbols`, php_date_arginfo.h) run right
-    // after the table below in round 46 (C's sorted order has date
+    // after the table (phase 1 above) in round 46 (C's sorted order has date
     // first after Core) — they must run after the table: the
     // symbols function adds #[Deprecated] attributes to
     // strftime/gmstrftime/date_sunrise/date_sunset, which looks
     // the functions up in the table just registered.
-    // Round 16: current_module is the date entry for the table.
-    set_current_module(std::mem::transmute(&raw mut dt::date_module_entry));
-    let dtable = &raw const dt::ext_functions as *const dt::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(dtable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
-    set_current_module(standard_module_entry());
+    // Round 16: current_module is the date entry for the table (phase 1 above).
     // Round 46: date symbols run here, right AFTER the date
     // table above — they MUST: register_php_date_symbols adds
     // #[Deprecated] attributes to strftime/gmstrftime/
@@ -2601,18 +2715,14 @@ pub unsafe fn request_startup() {
     // is rebuilt per request). `register_hash_symbols` also adds
     // SensitiveParameter attributes to hash_hmac/hash_hmac_file/
     // hash_init/hash_pbkdf2/hash_equals/hash_hkdf, so it must run
-    // AFTER the table registration above (the lookups would find
+    // AFTER the table registration (phase 1 above) (the lookups would find
     // NULL and the attribute call would segfault). Round 16:
-    // current_module is the hash entry for the table + symbols.
+    // current_module is the hash entry for the table (phase 1 above) + symbols.
+    // Round 47: set the hash entry before the MINIT — zm_startup_hash
+    // calls hash_register_classes() again internally (Once), and the
+    // class attributes to EG(current_module); in round 46 the table
+    // block just above set it, now the table is in phase 1.
     set_current_module(std::mem::transmute(&raw mut hh::hash_module_entry));
-    let htable = &raw const hh::ext_functions as *const hh::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(htable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
     static HASH_INIT: Once = Once::new();
     HASH_INIT.call_once(|| unsafe {
         let result = hh::zm_startup_hash(0, HASH_MODULE_NUMBER);
@@ -2680,7 +2790,7 @@ pub unsafe fn request_startup() {
     // preg_last_error_msg) + the pcre MINIT + the per-request
     // RINIT. The PREG_* constants moved up to the early region in
     // round 46 (C's sorted order has pcre after date); only the
-    // table + MINIT + RINIT run here. The GINIT (`zm_globals_ctor_pcre`)
+    // MINIT + RINIT run here (the table is in phase 1 above). The GINIT (`zm_globals_ctor_pcre`)
     // inits the persistent pattern cache + the pcre2 contexts
     // (gctx/cctx/mctx/jit_stack/mdata) — Once-only, and it must
     // run BEFORE the MINIT (the MINIT reads pcre_globals.jit).
@@ -2693,17 +2803,7 @@ pub unsafe fn request_startup() {
     // matching `zm_deactivate_pcre` runs at the end of run_script
     // (it frees gctx_zmm + the cached subpats tables, which are
     // rebuilt lazily on next use). Round 16: current_module is the
-    // pcre entry for the table.
-    set_current_module(std::mem::transmute(&raw mut pc::pcre_module_entry));
-    let ptable = &raw const pc::ext_functions as *const pc::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(ptable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
-    set_current_module(standard_module_entry());
+    // pcre entry for the table (phase 1 above).
     let result = pc::zm_activate_pcre(0, 0);
     assert_eq!(result, pc::SUCCESS);
     // Round 14: ext/random (random.c) `ext_functions` table (9
@@ -2721,30 +2821,17 @@ pub unsafe fn request_startup() {
     // zend_ce_exception/zend_ce_error (registered above). The
     // classes + MT_RAND_MT19937/MT_RAND_PHP constants + RINIT
     // moved to after pdo_sqlite in round 46 (C's sorted order
-    // has random after pdo_sqlite); only the table runs here.
+    // has random after pdo_sqlite); the table runs in phase 1 above
+    // (insertion order).
     // `zm_activate_random` (RINIT) resets combined_lcg_seeded /
     // mt19937_seeded — per request. No GINIT call is needed: it
     // only clears fallback_seed_state.initialized, which the
     // zero-initialized Rust static already has. The full
     // zm_startup_random is NOT called (it would only re-run the
     // class registration above). Round 16: current_module is the
-    // random entry for the table + classes.
-    set_current_module(std::mem::transmute(&raw mut rr::random_module_entry));
-    let rtable = &raw const rr::ext_functions as *const rr::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(rtable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
-    // Round 14: ext/spl (php_spl.c) `ext_functions` table (15
-    // entries: spl_autoload_call/spl_autoload_extensions/
-    // spl_autoload_functions/spl_autoload_register/
-    // spl_autoload_unregister/spl_autoload/class_implements/
-    // class_parents/class_uses/iterator_to_array/iterator_count/
-    // iterator_apply/spl_object_hash/spl_object_id) + the 8
-    // sub-MINITs, each registering its classes — per request like
+    // random entry for the table (phase 1 above) + classes.
+    // Round 14: ext/spl (php_spl.c) — the 8 sub-MINITs (the table
+    // runs in phase 1 above), each registering its classes — per request like
     // the date/hash/random classes (the class table is rebuilt
     // per request; the handler-struct memcpy/offset/free_obj
     // setup inside each MINIT is idempotent). C order from
@@ -2762,17 +2849,10 @@ pub unsafe fn request_startup() {
     // UndefinedClass` dispatches to the SPL autoloader (the two
     // `zend_string`/`zend_class_entry` types are layout-identical
     // but distinct per TU, so the fn pointer is transmuted).
-    // Round 16: current_module is the spl entry for the table +
-    // sub-MINITs.
+    // Round 16: current_module is the spl entry for the
+    // sub-MINITs — set explicitly below (round 47: the table
+    // that used to set it moved to phase 1 above).
     set_current_module(std::mem::transmute(&raw mut spl::spl_module_entry));
-    let stable = &raw const spl::ext_functions as *const spl::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(stable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
     let result = se::zm_startup_spl_exceptions(0, SPL_MODULE_NUMBER);
     assert_eq!(result, se::SUCCESS);
     let result = si::zm_startup_spl_iterators(0, SPL_MODULE_NUMBER);
@@ -2994,34 +3074,19 @@ pub unsafe fn request_startup() {
     // the handler-struct memcpy/offset/free_obj setup inside the
     // MINIT is idempotent). The MINIT + RINIT moved to the end of
     // the registrations in round 46 (C's sorted order has mysqli
-    // last); only the table runs here. The MINIT registers the
+    // last); the table runs in phase 1 above (insertion order). The MINIT registers the
     // mysqli/mysqli_result/mysqli_stmt/mysqli_driver/mysqli_warning
     // classes + the mysqli_sql_exception class, the MYSQLI_*
     // constants and the mysqlnd reverse API; the RINIT resets
     // error_msg/error_no/report_mode. current_module is the mysqli
     // entry: class registration attributes the classes to mysqli.
-    set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
-    let mitable = &raw const mi::ext_functions as *const mi::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(mitable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
-    // PDO function table (pdo_drivers) + MINIT, per request: the
+    // PDO MINIT (the pdo_drivers table runs in phase 1 above), per request: the
     // MINIT inits the sqlstate error table + the driver hash,
     // registers PDOException/PDO/PDOStatement/PDORow + the PDO_*
-    // class constants. current_module is the pdo entry.
+    // class constants. current_module is the pdo entry — set
+    // explicitly below (round 47: the table that used to set it
+    // moved to phase 1 above).
     set_current_module(std::mem::transmute(&raw mut pd::pdo_module_entry));
-    let pdtable = &raw const pd::ext_functions as *const pd::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(pdtable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
     let result = pd::zm_startup_pdo(0, PDO_MODULE_NUMBER);
     assert_eq!(result, pd::SUCCESS);
     set_current_module(standard_module_entry());
@@ -3046,10 +3111,10 @@ pub unsafe fn request_startup() {
     // Round 46: moved here (after pdo_sqlite, before the
     // reflection MINIT) — C's sorted order has random after
     // pdo_sqlite; it used to run right after the pcre RINIT.
-    // The random function table stays up there (function order
-    // is a separate, still-open gap). current_module is the
-    // random entry here (the classes/symbols attribute to it) —
-    // it used to be set by the table block above.
+    // The random function table now runs in phase 1 above
+    // (round 47 closed the function-order gap). current_module
+    // is the random entry here (the classes/symbols attribute
+    // to it) — set explicitly below.
     set_current_module(std::mem::transmute(&raw mut rr::random_module_entry));
     rr::random_register_classes();
     rr::register_random_symbols(RANDOM_MODULE_NUMBER);
@@ -3083,20 +3148,21 @@ pub unsafe fn request_startup() {
     set_current_module(standard_module_entry());
     // Round 46: moved here (last) — C's sorted order has mysqli
     // last; it used to run right after the mysqlnd Once, before
-    // PDO. The mysqli function table stays up there (function
-    // order is a separate, still-open gap). current_module is the
+    // PDO. The mysqli function table now runs in phase 1 above
+    // (round 47 closed the function-order gap). current_module is the
     // mysqli entry here (the classes/constants attribute to it) —
-    // it used to be set by the table block above.
+    // set explicitly below (it used to be set by the table block
+    // above, before the round-47 move to phase 1).
     set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
     let result = mi::zm_startup_mysqli(0, MYSQLI_MODULE_NUMBER);
     assert_eq!(result, mi::SUCCESS);
     let result = mi::zm_activate_mysqli(0, 0);
     assert_eq!(result, mi::SUCCESS);
     set_current_module(standard_module_entry());
-    // Round 36: mbstring function table (66 entries) + RINIT.
+    // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the
-    // symbols need it; see there.) Pcre pattern: the function
-    // table registers per request, the MINIT runs Once (it does
+    // symbols need it; see there.) The function table registers per
+    // request in phase 1; the MINIT runs Once (it does
     // Once-only work — onig_init(),
     // sapi_register_treat_data/post_entries, zend_multibyte_set_functions,
     // the rfc1867 multibyte callbacks, the AVX2 function-pointer
@@ -3107,17 +3173,7 @@ pub unsafe fn request_startup() {
     // (RINIT) runs per request (copies the ini-driven encodings into
     // the current_* globals, populates the detect-order list, runs
     // the mb_regex RINIT, sets the multibyte internal encoding).
-    // current_module is the mbstring entry for the table.
-    set_current_module(std::mem::transmute(&raw mut mb::mbstring_module_entry));
-    let mbtable = &raw const mb::ext_functions as *const mb::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(mbtable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
-    set_current_module(standard_module_entry());
+    // current_module is the mbstring entry for the table (phase 1 above).
     let result = mb::zm_activate_mbstring(0, 0);
     assert_eq!(result, mb::SUCCESS);
     // The string-intrin submodule MINIT (`zm_startup_string_intrin`,
