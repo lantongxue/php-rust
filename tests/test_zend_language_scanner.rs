@@ -2060,6 +2060,15 @@ fn end_to_end_ini_value_forms_lib_path() {
             ("PHP_SAPI", "\nWarning: PHP Startup: Unknown encoding \"cli\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"cli\" in Unknown on line 0\nstring(3) \"cli\"\n"),
             ("PHP_INT_MAX", "\nWarning: PHP Startup: Unknown encoding \"9223372036854775807\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"9223372036854775807\" in Unknown on line 0\nstring(19) \"9223372036854775807\"\n"),
             ("DIRECTORY_SEPARATOR", "\nWarning: PHP Startup: Unknown encoding \"DIRECTORY_SEPARATOR\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"DIRECTORY_SEPARATOR\" in Unknown on line 0\nstring(19) \"DIRECTORY_SEPARATOR\"\n"),
+            // Round 39: PHP_CLI_PROCESS_TITLE is a module-0
+            // constant, but C registers it in do_cli AFTER
+            // php_request_startup (sapi/cli/php_cli.c:939), so -d
+            // parsing never sees it — the oracle keeps it literal
+            // in -d values. The harness used to register it in
+            // request_startup, so the lib-path fallback resolved
+            // it to "1"; it is now registered in run_script_inner
+            // after the -d loop.
+            ("PHP_CLI_PROCESS_TITLE", "\nWarning: PHP Startup: Unknown encoding \"PHP_CLI_PROCESS_TITLE\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"PHP_CLI_PROCESS_TITLE\" in Unknown on line 0\nstring(21) \"PHP_CLI_PROCESS_TITLE\"\n"),
             // A BOOL word is a complete statement: TRUE|E_ALL stores
             // "1" (the oracle also prints a syntax error to stderr,
             // which the fallback deliberately does not reproduce).
@@ -4070,6 +4079,110 @@ fn end_to_end_cli_server_compile_file_round38() {
     assert!(
         body.contains("string(12) \"a5c6a5b9a5c8\"\n"),
         "served UTF-8 script under EUC-JP: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_get_loaded_extensions_order_round39() {
+    // Round 39: get_loaded_extensions() iterates EG(module_registry)
+    // in hash (insertion) order, and the harness registered modules
+    // in an arbitrary order (standard first), while C registers in
+    // the php_modules[] order probed on the rebuilt oracle:
+    // Core, date, pcre, sqlite3, ctype, hash, json, lexbor,
+    // mbstring, uri, SPL, standard, mysqlnd, Zend OPcache, PDO,
+    // pdo_mysql, pdo_sqlite, random, Reflection, mysqli. lexbor
+    // has no Rust module (the bundled library is untranslated),
+    // so it is the one entry that cannot match; everything else
+    // is in the oracle's order now. phpinfo is unaffected — it
+    // sorts modules by name (probed: identical section order).
+    unsafe {
+        let out = run_script(
+            "<?php foreach (get_loaded_extensions() as $i => $m) echo \"$i $m\\n\";",
+        );
+        assert_eq!(
+            out,
+            b"0 Core\n1 date\n2 pcre\n3 sqlite3\n4 ctype\n5 hash\n6 json\n7 mbstring\n8 uri\n9 SPL\n10 standard\n11 mysqlnd\n12 Zend OPcache\n13 PDO\n14 pdo_mysql\n15 pdo_sqlite\n16 random\n17 Reflection\n18 mysqli\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_cli_process_title_server_round39() {
+    // Round 39: PHP_CLI_PROCESS_TITLE is registered by do_cli only
+    // (sapi/cli/php_cli.c:939, after php_request_startup) — the -S
+    // server never registers it, so the oracle under -S reports
+    // defined() = false (and referencing it is an undefined-constant
+    // Error), while the harness used to register it in
+    // request_startup on every path. The constant is now
+    // registered in run_script_inner after the -d loop, gated on
+    // !SERVER_MODE. Expected outputs from the C oracle
+    // (tmp/probe-r39/).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r39srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("title.php"),
+        "<?php var_dump(defined(\"PHP_CLI_PROCESS_TITLE\"));\n",
+    )
+    .unwrap();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let php = env!("CARGO_BIN_EXE_php");
+    // CLI: the constant exists (registered after request startup).
+    let out = std::process::Command::new(php)
+        .args([
+            "-r",
+            "var_dump(defined(\"PHP_CLI_PROCESS_TITLE\"), PHP_CLI_PROCESS_TITLE);",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(out.stdout, b"bool(true)\nbool(true)\n");
+    assert!(out.status.success());
+
+    // -S server: the constant does not exist.
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let body = get(port, "/title.php");
+    assert!(
+        body.contains("bool(false)\n"),
+        "served defined(PHP_CLI_PROCESS_TITLE): {body}"
     );
     let _ = child.kill();
     let _ = child.wait();

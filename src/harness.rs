@@ -1860,39 +1860,61 @@ pub unsafe fn request_startup() {
         mb::mbstring_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         mb::mbstring_module_entry.module_number = MBSTRING_MODULE_NUMBER;
-        registry_add("standard", standard_module_entry());
+        // Round 39: registry insertion order is observable through
+        // get_loaded_extensions() (the translated zif iterates
+        // EG(module_registry) in hash order). C registers in the
+        // php_modules[] order, probed on the rebuilt oracle
+        // (2026-12-03): Core, date, pcre, sqlite3, ctype, hash,
+        // json, lexbor, mbstring, uri, SPL, standard, mysqlnd,
+        // Zend OPcache, PDO, pdo_mysql, pdo_sqlite, random,
+        // Reflection, mysqli, cli_server (last, -S only). lexbor
+        // has no Rust module (the bundled library is untranslated),
+        // so it is the one entry that cannot match; everything
+        // else is in this order now. phpinfo is unaffected — it
+        // sorts modules by name (probed: identical section order
+        // before and after). Module NUMBERS are stamped above and
+        // do not come from this order.
         registry_add("core", core_module_entry());
-        registry_add(
-            "reflection",
-            std::mem::transmute(&raw mut rf::reflection_module_entry),
-        );
-        registry_add(
-            "spl",
-            std::mem::transmute(&raw mut spl::spl_module_entry),
-        );
         registry_add(
             "date",
             std::mem::transmute(&raw mut dt::date_module_entry),
-        );
-        registry_add(
-            "json",
-            std::mem::transmute(&raw mut js::json_module_entry),
-        );
-        registry_add(
-            "hash",
-            std::mem::transmute(&raw mut hh::hash_module_entry),
         );
         registry_add(
             "pcre",
             std::mem::transmute(&raw mut pc::pcre_module_entry),
         );
         registry_add(
-            "random",
-            std::mem::transmute(&raw mut rr::random_module_entry),
+            "sqlite3",
+            std::mem::transmute(&raw mut sq::sqlite3_module_entry),
         );
         registry_add(
             "ctype",
             std::mem::transmute(&raw mut ct::ctype_module_entry),
+        );
+        registry_add(
+            "hash",
+            std::mem::transmute(&raw mut hh::hash_module_entry),
+        );
+        registry_add(
+            "json",
+            std::mem::transmute(&raw mut js::json_module_entry),
+        );
+        registry_add(
+            "mbstring",
+            std::mem::transmute(&raw mut mb::mbstring_module_entry),
+        );
+        registry_add(
+            "uri",
+            std::mem::transmute(&raw mut uri::uri_module_entry),
+        );
+        registry_add(
+            "spl",
+            std::mem::transmute(&raw mut spl::spl_module_entry),
+        );
+        registry_add("standard", standard_module_entry());
+        registry_add(
+            "mysqlnd",
+            std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
         );
         // Round 22: the key is the lowercased name, not "opcache":
         // zend_register_module_ex (Zend/zend_API.c) lowercases
@@ -1907,18 +1929,6 @@ pub unsafe fn request_startup() {
             std::mem::transmute(&raw mut oc::opcache_module_entry),
         );
         registry_add(
-            "uri",
-            std::mem::transmute(&raw mut uri::uri_module_entry),
-        );
-        registry_add(
-            "mysqlnd",
-            std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
-        );
-        registry_add(
-            "mysqli",
-            std::mem::transmute(&raw mut mi::mysqli_module_entry),
-        );
-        registry_add(
             "pdo",
             std::mem::transmute(&raw mut pd::pdo_module_entry),
         );
@@ -1931,12 +1941,16 @@ pub unsafe fn request_startup() {
             std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry),
         );
         registry_add(
-            "sqlite3",
-            std::mem::transmute(&raw mut sq::sqlite3_module_entry),
+            "random",
+            std::mem::transmute(&raw mut rr::random_module_entry),
         );
         registry_add(
-            "mbstring",
-            std::mem::transmute(&raw mut mb::mbstring_module_entry),
+            "reflection",
+            std::mem::transmute(&raw mut rf::reflection_module_entry),
+        );
+        registry_add(
+            "mysqli",
+            std::mem::transmute(&raw mut mi::mysqli_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -2825,19 +2839,11 @@ pub unsafe fn request_startup() {
     // symbols (the constants table is rebuilt per request).
     // (The main constants moved up before PHP_INIT_CONFIG in round
     // 30 — C registers them before php_init_config, so -d pairs see
-    // them; see there.)
-    // Round 16: PHP_CLI_PROCESS_TITLE is registered by the CLI SAPI
-    // itself (sapi/cli/php_cli.c, per request, flags 0) with the
-    // value `is_ps_title_available() == PS_TITLE_SUCCESS` — true on
-    // Linux (prctl). Hand-registered here like the other CLI-SAPI
-    // bits (sapi_module.name, zend_version_info).
-    zc::zend_register_bool_constant(
-        b"PHP_CLI_PROCESS_TITLE\0".as_ptr() as *const c_char,
-        21,
-        true,
-        0,
-        CORE_MODULE_NUMBER,
-    );
+    // them; see there. PHP_CLI_PROCESS_TITLE is NOT registered here
+    // anymore — round 39 moved it to run_script_inner, after the
+    // -d loop: C registers it in do_cli AFTER php_request_startup
+    // (sapi/cli/php_cli.c:939), so -d parsing must not see it, and
+    // the -S server never registers it at all.)
     let result = dr::zm_startup_dir(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, dr::SUCCESS);
     let result = mus::zm_startup_user_streams(0, STANDARD_MODULE_NUMBER);
@@ -3984,11 +3990,13 @@ fn ini_constant_string(name: &str) -> String {
     // bare extension constant (M_PI, DATE_ATOM, ...) would wrongly
     // resolve here while the oracle keeps it literal. The module
     // number rides in value.u2.constant_flags >> 8
-    // (ZEND_CONSTANT_SET_FLAGS). Documented exception: the harness
-    // registers PHP_CLI_PROCESS_TITLE with module 0 too, but C
-    // registers it in the CLI SAPI after php_init_config — the
-    // oracle keeps it literal while the fallback resolves it to
-    // "1". No test passes it as a -d value.
+    // (ZEND_CONSTANT_SET_FLAGS). Round 39 closed the old
+    // documented exception: PHP_CLI_PROCESS_TITLE used to be
+    // registered here with module 0 too (in request_startup),
+    // while C registers it in do_cli after php_init_config — the
+    // oracle keeps it literal while the fallback resolved it to
+    // "1". It is now registered in run_script_inner, after the
+    // -d loop, so it is invisible to this fallback on every path.
     let module_number = unsafe { (*zv).u2.constant_flags >> 8 };
     if module_number != 0 {
         return name.to_string();
@@ -5436,6 +5444,28 @@ unsafe fn run_script_inner(
         let _rc = apply_ini_entry(name, value);
     }
     mm::php_harness_module_startup_done();
+    // Round 39: PHP_CLI_PROCESS_TITLE is registered by the CLI SAPI
+    // itself (sapi/cli/php_cli.c:939, per request, flags 0, value
+    // `is_ps_title_available() == PS_TITLE_SUCCESS` — true on
+    // Linux (prctl)) in do_cli AFTER php_request_startup(), so it
+    // must be registered AFTER the -d loop above — the round-30
+    // fallback (ini_constant_string) resolves module-0 constants,
+    // and C's -d parsing runs before the constant exists, so the
+    // oracle keeps it literal in -d values while the old
+    // request_startup registration resolved it to "1" on the
+    // lib-test path. It is also CLI-only: the -S server never
+    // registers it (do_cli never runs there), so the oracle under
+    // -S reports defined() = false — gate on !SERVER_MODE, like
+    // the `dl` gating from round 36.
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        zc::zend_register_bool_constant(
+            b"PHP_CLI_PROCESS_TITLE\0".as_ptr() as *const c_char,
+            21,
+            true,
+            0,
+            CORE_MODULE_NUMBER,
+        );
+    }
     // Round 18: zend_disable_functions (main/main.c:2409,
     // php_module_startup) — deletes the disable_functions list
     // from CG(function_table). The harness never calls

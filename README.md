@@ -4,13 +4,13 @@
 
 > **署名**：本仓库的全部工作由 **Muse**（Meta 的个人 AI 助手）完成——翻译、测试、修 bug、写文档，从第一行到最新一轮，没有一行是手写的 PHP 解释器，全是 c2rust 机械翻译 + 人工修正的产物。
 
-## 当前状态（2026-12-03，第 38 轮）
+## 当前状态（2026-12-03，第 39 轮）
 
-- 第 38 轮完成并亲自验证：**240/240 测试通过，0 失败**（`cargo test --release -j1`，17 个具名 integration target，逐条 test binary 加总；scanner e2e 150 → 151，新增 1 个）
-- 已落地的部分：Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、ext/standard 全部、ext/date、ext/json、ext/ctype、ext/hash、ext/pcre、ext/random、ext/spl、ext/reflection、ext/uri（除 lexbor/uriparser）、ext/opcache（除 JIT）、mysqli/mysqlnd/PDO/pdo_mysql/pdo_sqlite、**ext/sqlite3、ext/mbstring（40 个文件，oniguruma 系统库）**、Rust CLI（`-h`/`-l`/`-m`/`--rf`/`--rc`/`--re`/`--rz`/`--ri`/`-B`/`-R`/`-F`/`-E`/`--repeat`/`-S` 内置服务器/`-H`/`-v` 等，含 getopt 报错细节与 `-S` 的 cli-server 身份；`-S` 下的服务器专属函数 cli_set_process_title/cli_get_process_title/apache_request_headers/apache_response_headers/getallheaders、X-Powered-By、真实 argv 标题改写）、**文件脚本走 `zend_compile_file`（zend.multibyte 编译期转换）、ini `output_handler` 启动缓冲、-S 服务器走 `zend_compile_file`（被服务脚本的 multibyte 转换 + get_included_files）、含 NUL 字节的文件不再 panic（-f/-S/-l/stdin 全路径）**
-- .phpt 全量：13 个扩展 **7,735 个测试**，Rust 6,288 通过，**独有失败 = 2**（只剩 ext/uri 的 lexbor/uriparser 老问题），both-fail 201（与第 37 轮 0 出 / 0 入 / 0 种类变化，集合完全相同）
-- 桩函数：62 fn + 10 statics（与第 37 轮持平）；stub 列表 vs `nm -D` 审计：0 个被桩遮住的系统符号（6,439 个唯一系统符号，审计集含 libonig）
-- 进行中：第 39 轮优先继续收 NOTES.md 里剩下的小 harness 缺口；getConstants 顺序只有出现便宜方案时才做
+- 第 39 轮完成并亲自验证：**242/242 测试通过，0 失败**（`cargo test --release -j1`，17 个具名 integration target，逐条 test binary 加总；scanner e2e 151 → 153，新增 2 个）
+- 已落地的部分：Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、ext/standard 全部、ext/date、ext/json、ext/ctype、ext/hash、ext/pcre、ext/random、ext/spl、ext/reflection、ext/uri（除 lexbor/uriparser）、ext/opcache（除 JIT）、mysqli/mysqlnd/PDO/pdo_mysql/pdo_sqlite、**ext/sqlite3、ext/mbstring（40 个文件，oniguruma 系统库）**、Rust CLI（`-h`/`-l`/`-m`/`--rf`/`--rc`/`--re`/`--rz`/`--ri`/`-B`/`-R`/`-F`/`-E`/`--repeat`/`-S` 内置服务器/`-H`/`-v` 等，含 getopt 报错细节与 `-S` 的 cli-server 身份；`-S` 下的服务器专属函数 cli_set_process_title/cli_get_process_title/apache_request_headers/apache_response_headers/getallheaders、X-Powered-By、真实 argv 标题改写）、**文件脚本走 `zend_compile_file`（zend.multibyte 编译期转换）、ini `output_handler` 启动缓冲、-S 服务器走 `zend_compile_file`（被服务脚本的 multibyte 转换 + get_included_files）、含 NUL 字节的文件不再 panic（-f/-S/-l/stdin 全路径）、`get_loaded_extensions()` 顺序与 oracle 一致（除缺失的 lexbor 项）、`PHP_CLI_PROCESS_TITLE` 只在普通 CLI 下注册（-S 下未定义，-d 值里保持字面量）**
+- .phpt 全量：13 个扩展 **7,735 个测试**，Rust 6,287 通过，**独有失败 = 2**（只剩 ext/uri 的 lexbor/uriparser 老问题），both-fail 201（与第 38 轮 0 出 / 0 入 / 0 种类变化，集合完全相同；原始跑分里 proc_open02 单侧入榜已证实是定时 flake，直接重跑 3/3 两边都过）
+- 桩函数：62 fn + 10 statics（与第 38 轮持平）；stub 列表 vs `nm -D` 审计：0 个被桩遮住的系统符号（6,439 个唯一系统符号，审计集含 libonig）
+- 进行中：第 40 轮优先继续收 NOTES.md 里剩下的小 harness 缺口；getConstants 顺序只有出现便宜方案时才做
 - 仍阻塞：ext/uri 的 lexbor + uriparser、JIT TUs（15 个）、getConstants 顺序、live MySQL（mysqli/pdo_mysql 成功路径）；intl 仍搁置（34 个 .cpp 文件，c2rust 没有 C++ 路径）
 
 上游参考：[php/php-src](https://github.com/php/php-src)（PHP-8.5 分支，8.5.14-dev），本仓库不包含 php-src 源码，只以它为翻译输入和测试 oracle。
