@@ -509,6 +509,10 @@ extern "C" {
     ) -> uint32_t;
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
+    // Round 19: TypeError ce — ZPP type failures (and
+    // zend_argument_type_error) throw it, not ReflectionException;
+    // the hand-written ctors below passed reflection_exception_ptr.
+    static mut zend_ce_type_error: *mut zend_class_entry;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -41387,10 +41391,7 @@ unsafe extern "C" fn instantiate_reflection_method(
             // (zend_null_arg_deprecated inside zend_parse_arg_str_weak)
             // — reproduced here with the literal text for this method,
             // since that helper is a static in zend_API.c with no
-            // cross-module copy. (The coerced string is a fresh
-            // zval_get_string_func() result, never released — one
-            // small leak per coerced call; convert_to_string in place
-            // is not available in this module.)
+            // cross-module copy.
             let strict = {
                 let prev = (*execute_data).prev_execute_data;
                 !prev.is_null()
@@ -41400,8 +41401,11 @@ unsafe extern "C" fn instantiate_reflection_method(
                         != 0
             };
             if strict {
+                // Round 19: a ZPP type failure is a TypeError, not a
+                // ReflectionException (same for the array/resource
+                // branch below).
                 zend_argument_error(
-                    reflection_exception_ptr,
+                    zend_ce_type_error,
                     1 as uint32_t,
                     b"must be of type object|string, %s given\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -41419,10 +41423,37 @@ unsafe extern "C" fn instantiate_reflection_method(
                     return;
                 }
             }
+            // Round 19: coerce IN PLACE on the call frame's argument
+            // slot, as zend_parse_arg_str does (convert_to_string on
+            // the arg zval itself) — the stack trace prints the
+            // coerced string ('1', '3'), not the raw scalar. The
+            // round-16 version kept the coerced string in a fresh
+            // zval (never released — a leak per call) and left the
+            // frame slot unconverted, so the trace showed `true` /
+            // `3`. Scalars carry no refcounted payload, so the dtor
+            // is a no-op; the frame now owns the string and frees
+            // it with the frame. The string's type must follow its
+            // storage: zval_get_string_func returns INTERNED strings
+            // for bool/null ("1", "") — those take
+            // IS_INTERNED_STRING_EX (no addref); a fresh string
+            // (long/double) arrives with refcount 1 and is owned by
+            // the frame as-is (no addref — convert_to_string's
+            // ZVAL_STR takes ownership the same way). Marking an
+            // interned string IS_STRING_EX corrupts it: the frame
+            // dtor decrefs the immortal string, and the next
+            // coercion segfaults (bisected: `new ReflectionMethod(3)`
+            // alone passed, but crashed after `new ReflectionMethod(true)`).
             arg1_str = zval_get_string_func(arg1);
+            zval_ptr_dtor(arg1);
+            (*arg1).value.str_0 = arg1_str;
+            if zval_gc_flags((*arg1_str).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                (*arg1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
+            } else {
+                (*arg1).u1.type_info = IS_STRING_EX as uint32_t;
+            }
         } else {
             zend_argument_error(
-                reflection_exception_ptr,
+                zend_ce_type_error,
                 1 as uint32_t,
                 b"must be of type object|string, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -41612,8 +41643,11 @@ pub unsafe extern "C" fn zim_ReflectionFunction___construct(
     if zval_get_type(arg1) as ::core::ffi::c_int == IS_OBJECT {
         closure_obj = (*arg1).value.obj as *mut zend_object;
         if (*closure_obj).ce != zend_ce_closure {
+            // Round 19: C parses this with Z_PARAM_OBJ_OF_CLASS_OR_STR
+            // (ZPP), whose type failure is a TypeError — not the
+            // ReflectionException the hand-write threw. Same below.
             zend_argument_error(
-                reflection_exception_ptr,
+                zend_ce_type_error,
                 1 as uint32_t,
                 b"must be of type Closure|string, %s given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -41625,7 +41659,7 @@ pub unsafe extern "C" fn zim_ReflectionFunction___construct(
         fname = (*arg1).value.str_0 as *mut zend_string;
     } else {
         zend_argument_error(
-            reflection_exception_ptr,
+            zend_ce_type_error,
             1 as uint32_t,
             b"must be of type Closure|string, %s given\0" as *const u8
                 as *const ::core::ffi::c_char,

@@ -12,7 +12,15 @@
 //!                   is prefixed with `<?php ` unless it already
 //!                   starts with `<?`)
 //!   -i             print phpinfo() and exit
+//!   -S <addr>      run the built-in web server on addr (host:port,
+//!                  port 0 = pick one; the banner prints the real
+//!                  port) — round 19, see php_c2rust::cli_server
+//!   -t <docroot>   document root for -S (default: cwd)
 //!   --             end of options; the next arg is the file
+//!
+//! With -S, the positional arg (if any) is the router script, not a
+//! file to run once: every request runs the router first (or the
+//! translated .php file when there is no router).
 //!
 //! Combined short flags are supported (e.g. `-nf <file>`, as the
 //! .phpt suites use). Trailing args after the file become
@@ -22,7 +30,6 @@
 //! success, the exit()/die() status when one is called, 255 on a
 //! parse failure or an uncaught exception, 1 on a CLI usage error.
 
-use std::io::Write;
 use std::process::ExitCode;
 
 /// Parse one `-d name=value` pair; `None` on a missing `=`.
@@ -64,11 +71,37 @@ fn parse_d(kv: &str) -> Option<(String, String)> {
             }
             return (k.to_string(), out);
         }
-        let v = v
+        // Round 19: ini-syntax `;` comment. C parses -d pairs as ini
+        // syntax (php_ini_builder_define + zend_parse_ini_string), so
+        // `-d date.timezone=UTC;` is "UTC" — the runner passes --INI--
+        // values verbatim, `;` included, and the oracle strips it
+        // (date_timestamp_set.phpt). The strip applies only when the
+        // value starts with an alphanumeric: php_ini_builder_define
+        // quotes any other leading character (e.g. `;bar`, `/path`),
+        // so a leading `;` is literal inside the quotes, and a
+        // quoted value (`"..."` / `'...'`, handled above) keeps its
+        // `;` too. A `;` inside double quotes later in an unquoted
+        // value (e.g. `ab"cd;ef"`) is also literal in C but is cut
+        // here — no .phpt value does that. Trailing whitespace left
+        // by the cut is trimmed, like the scanner does.
+        match v
             .strip_prefix('\'')
             .and_then(|v| v.strip_suffix('\''))
-            .unwrap_or(v);
-        (k.to_string(), v.to_string())
+        {
+            Some(inner) => (k.to_string(), inner.to_string()),
+            None => {
+                let v = if v
+                    .chars()
+                    .next()
+                    .is_some_and(|c| c.is_ascii_alphanumeric())
+                {
+                    v.split(';').next().unwrap_or(v).trim_end()
+                } else {
+                    v
+                };
+                (k.to_string(), v.to_string())
+            }
+        }
     })
 }
 
@@ -78,13 +111,28 @@ fn usage_error(msg: &str) -> ExitCode {
     ExitCode::from(1)
 }
 
+/// C's HARDCODED_INI (sapi/cli/php_cli.c:116), prepended to the -d
+/// pairs in `sapi_module.ini_entries` (round 19).
+const HARDCODED_INI: &str = "html_errors=0\nimplicit_flush=1\noutput_buffering=0\nmax_execution_time=0\nmax_input_time=-1\n";
+
 fn main() -> ExitCode {
     let argv0 = std::env::args().next().unwrap_or_else(|| "php".to_string());
     let raw: Vec<String> = std::env::args().skip(1).collect();
     let mut ini: Vec<(String, String)> = Vec::new();
+    // Round 19: the raw `-d` args alongside `ini` — build_ini_entries
+    // needs them verbatim (see there): C's php_ini_builder_define
+    // works on the raw `name=value`, keeping a quoted value quoted
+    // in the ini-entries buffer, while the per-request -d loop uses
+    // the parse_d pairs (quotes stripped, as the parser would).
+    let mut ini_raw: Vec<String> = Vec::new();
     let mut file: Option<String> = None;
     let mut code: Option<String> = None;
     let mut info = false;
+    // Round 19: built-in server (-S addr, -t docroot). The
+    // positional arg after -S is the router script (C's do_cli
+    // takes argv[php_optind] as the router), not a file to run.
+    let mut server_addr: Option<String> = None;
+    let mut doc_root: Option<String> = None;
     let mut trailing: Vec<String> = Vec::new();
     let mut i = 0;
     while i < raw.len() {
@@ -109,7 +157,10 @@ fn main() -> ExitCode {
                 None => return usage_error("php: -d expects an argument"),
             };
             match parse_d(&kv) {
-                Some(pair) => ini.push(pair),
+                Some(pair) => {
+                    ini.push(pair);
+                    ini_raw.push(kv);
+                }
                 None => {
                     return usage_error(&format!("php: -d expects name=value, got '{kv}'"))
                 }
@@ -119,7 +170,10 @@ fn main() -> ExitCode {
         }
         if let Some(kv) = arg.strip_prefix("-d") {
             match parse_d(kv) {
-                Some(pair) => ini.push(pair),
+                Some(pair) => {
+                    ini.push(pair);
+                    ini_raw.push(kv.to_string());
+                }
                 None => {
                     return usage_error(&format!("php: -d expects name=value, got '{kv}'"))
                 }
@@ -128,24 +182,25 @@ fn main() -> ExitCode {
             continue;
         }
         if arg == "-n" {
-            // No php.ini: the harness never reads one, so this is a no-op.
+            // No php.ini: -n sets sapi_module.php_ini_ignore, so
+            // php_init_config loads no php.ini and scans no dir
+            // (round 19) — php_ini_loaded_file() is false.
+            unsafe { php_c2rust::harness::set_no_ini() };
             i += 1;
             continue;
         }
         if arg == "-c" {
             // php.ini path (C: do_cli sets it for php_init_config).
-            // The harness never reads a php.ini yet (round 19:
-            // php_init_config wiring), so this is accepted and
-            // ignored for now — but the option must exist: tests
-            // spawn the CLI with -c (php_ini_scanned_files) and
-            // "unknown option" fails them before the script starts.
-            if raw.get(i + 1).is_none() {
-                return usage_error("php: -c expects an argument");
+            // May be a file or a directory to look for php.ini in.
+            match raw.get(i + 1) {
+                Some(v) => unsafe { php_c2rust::harness::set_ini_file(v) },
+                None => return usage_error("php: -c expects an argument"),
             }
             i += 2;
             continue;
         }
-        if arg.strip_prefix("-c").is_some() {
+        if let Some(v) = arg.strip_prefix("-c") {
+            unsafe { php_c2rust::harness::set_ini_file(v) };
             i += 1;
             continue;
         }
@@ -180,6 +235,32 @@ fn main() -> ExitCode {
             i += 1;
             continue;
         }
+        if arg == "-S" {
+            match raw.get(i + 1) {
+                Some(a) => server_addr = Some(a.clone()),
+                None => return usage_error("php: -S expects an argument"),
+            }
+            i += 2;
+            continue;
+        }
+        if let Some(a) = arg.strip_prefix("-S") {
+            server_addr = Some(a.to_string());
+            i += 1;
+            continue;
+        }
+        if arg == "-t" {
+            match raw.get(i + 1) {
+                Some(d) => doc_root = Some(d.clone()),
+                None => return usage_error("php: -t expects an argument"),
+            }
+            i += 2;
+            continue;
+        }
+        if let Some(d) = arg.strip_prefix("-t") {
+            doc_root = Some(d.to_string());
+            i += 1;
+            continue;
+        }
         if arg.starts_with('-') && arg.len() > 2 && !arg.starts_with("--") {
             // Combined short flags, e.g. `-nf <file>` (seen in the
             // .phpt suites): walk the chars; f/r/d take the rest of
@@ -189,12 +270,16 @@ fn main() -> ExitCode {
             let mut bad: Option<String> = None;
             while j < bytes.len() {
                 match bytes[j] {
-                    b'n' => j += 1,
+                    b'n' => {
+                        // Round 19: -n in combined flags too.
+                        unsafe { php_c2rust::harness::set_no_ini() };
+                        j += 1;
+                    }
                     b'i' => {
                         info = true;
                         j += 1;
                     }
-                    b'f' | b'r' | b'd' | b'c' => {
+                    b'f' | b'r' | b'd' | b'c' | b'S' | b't' => {
                         let v = if j + 1 < bytes.len() {
                             arg[j + 1..].to_string()
                         } else {
@@ -213,11 +298,17 @@ fn main() -> ExitCode {
                         match bytes[j] {
                             b'f' => file = Some(v),
                             b'r' => code = Some(v),
-                            // -c: php.ini path, accepted and ignored
-                            // (see the -c branch above).
-                            b'c' => {}
+                            // -c: php.ini path (round 19, see the
+                            // -c branch above).
+                            b'c' => unsafe { php_c2rust::harness::set_ini_file(&v) },
+                            // -S/-t: built-in server (round 19).
+                            b'S' => server_addr = Some(v),
+                            b't' => doc_root = Some(v),
                             _ => match parse_d(&v) {
-                                Some(pair) => ini.push(pair),
+                                Some(pair) => {
+                                    ini.push(pair);
+                                    ini_raw.push(v);
+                                }
                                 None => {
                                     bad = Some(format!(
                                         "php: -d expects name=value, got '{v}'"
@@ -256,8 +347,47 @@ fn main() -> ExitCode {
         break;
     }
 
+    // Round 19: build sapi_module.ini_entries (HARDCODED_INI + -d
+    // pairs, like C's do_cli with php_ini_builder) before the first
+    // request: php_init_config parses it into configuration_hash at
+    // startup, so -d values become the ini entries' global values
+    // and get_cfg_var() sees them. Placed before both the server and
+    // the one-shot paths below (the -S server applies the same -d
+    // pairs per request through run_script_named; the entries buffer
+    // only matters for the process-startup parse). The buffer is
+    // built from the RAW -d args (ini_raw), not the parse_d pairs —
+    // see build_ini_entries.
+    let ini_entries = {
+        let refs: Vec<&str> = ini_raw.iter().map(|s| s.as_str()).collect();
+        format!("{HARDCODED_INI}{}", php_c2rust::harness::build_ini_entries(&refs))
+    };
+    unsafe { php_c2rust::harness::set_ini_entries(&ini_entries) };
+
     // Round 17: PHP_BINARY from argv[0] (sapi_module.executable_location).
     unsafe { php_c2rust::harness::set_executable_location(&argv0) };
+
+    // Round 19: built-in server. With -S the positional arg is the
+    // router script (C's do_cli takes argv[php_optind] as the
+    // router); -r/-i/-f do not apply. The server runs until killed
+    // (proc_terminate from php_cli_server.inc).
+    if let Some(addr) = server_addr {
+        if code.is_some() || info {
+            return usage_error("php: -S cannot be combined with -r/-i");
+        }
+        let root = doc_root.unwrap_or_else(|| {
+            std::env::current_dir()
+                .map(|p| p.to_string_lossy().into_owned())
+                .unwrap_or_else(|_| ".".to_string())
+        });
+        let ini_owned: Vec<(String, String)> = ini;
+        let rc = php_c2rust::cli_server::run_server(php_c2rust::cli_server::ServerConfig {
+            doc_root: root,
+            bind_addr: addr,
+            router: file,
+            ini: ini_owned,
+        });
+        return ExitCode::from(rc as u8);
+    }
 
     // -r and -i take precedence over a file, like the C CLI.
     // Round 17: for -r the oracle's $argv[0] is "Standard input code"
@@ -288,7 +418,31 @@ fn main() -> ExitCode {
                 }
             },
             None => {
-                return usage_error("php: no input file given");
+                // Round 19: no file, no -r, no -i — C's do_cli reads
+                // the script from stdin (sapi/cli/php_cli.c:912-918):
+                // php_self = "Standard input code", the file handle
+                // is stdin itself, and content without `<?php` is
+                // inline HTML echoed verbatim. proc_open01 spawns
+                // `$php -n` with no file, writes "yay!\n" to its
+                // stdin and expects it back — the old code failed
+                // here with "php: no input file given". Read stdin
+                // to EOF, then execute it like any other script.
+                // (Deviation, same as -r: the harness sets
+                // CLI_SCRIPT_FILENAME from argv[0], so it is
+                // "Standard input code" here while C leaves
+                // script_filename "" for stdin; no test checks it.)
+                use std::io::Read as _;
+                let mut code = String::new();
+                match std::io::stdin().read_to_string(&mut code) {
+                    Ok(_) => (
+                        code,
+                        "Standard input code".to_string(),
+                        "Standard input code".to_string(),
+                    ),
+                    Err(e) => {
+                        return usage_error(&format!("Could not read input: {e}"));
+                    }
+                }
             }
         }
     };
@@ -300,13 +454,12 @@ fn main() -> ExitCode {
     let mut argv: Vec<String> = Vec::with_capacity(trailing.len() + 1);
     argv.push(argv0_name);
     argv.extend(trailing);
-    let (out, exit_code) = unsafe {
+    let (_out, exit_code) = unsafe {
         php_c2rust::harness::run_script_named(&code, &filename, &ini_refs, &argv)
     };
-    if !out.is_empty() {
-        let mut stdout = std::io::stdout().lock();
-        let _ = stdout.write_all(&out);
-        let _ = stdout.flush();
-    }
+    // Round 19: the output is already streamed live to stdout by the
+    // harness (output_write in streaming mode, enabled for cli_mode),
+    // so nothing is written here — writing `_out` again would
+    // duplicate every byte.
     ExitCode::from(exit_code as u8)
 }

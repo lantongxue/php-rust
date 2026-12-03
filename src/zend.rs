@@ -2725,7 +2725,7 @@ pub static mut zend_on_timeout: Option<unsafe extern "C" fn(::core::ffi::c_int) 
 pub static mut zend_message_dispatcher_p: Option<
     unsafe extern "C" fn(zend_long, *const ::core::ffi::c_void) -> (),
 > = None;
-static mut zend_get_configuration_directive_p: Option<
+pub static mut zend_get_configuration_directive_p: Option<
     unsafe extern "C" fn(*mut zend_string) -> *mut zval,
 > = None;
 unsafe extern "C" fn OnUpdateErrorReporting(

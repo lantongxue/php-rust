@@ -9924,7 +9924,13 @@ pub unsafe extern "C" fn register_php_pcre_symbols(mut module_number: ::core::ff
     zend_register_long_constant(
         b"PCRE_VERSION_MINOR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
-        44 as zend_long,
+        // Round 19: was hardcoded 44 from the bundled pcre2lib 10.44
+        // headers at transpile time, but the binary links the system
+        // libpcre2-8 10.42 at runtime (PCRE_VERSION reports "10.42").
+        // Report the real minor so version-gated tests (e.g. the
+        // caseless-restrict test, which needs >= 10.43) skip correctly
+        // instead of running against a library that rejects the option.
+        42 as zend_long,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );

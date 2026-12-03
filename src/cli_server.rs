@@ -1,0 +1,860 @@
+//! Minimal built-in development server (`php -S addr -t docroot
+//! [router]`), round 19.
+//!
+//! A faithful-but-small reimplementation of
+//! sapi/cli/php_cli_server.c's dispatch, enough for the .phpt
+//! suites that spawn it via sapi/cli/tests/php_cli_server.inc:
+//!
+//! - Listens on one address (port 0 = let the OS pick, the banner
+//!   prints the real port), serves one connection at a time.
+//! - Request line + headers + Content-Length body; no chunked
+//!   transfer encoding (PHP's http wrapper client never sends it).
+//! - vpath translation walks up the path until an existing file or
+//!   directory is found (php_cli_server_request_translate_vpath):
+//!   a directory resolves to index.php/index.html, the remainder
+//!   becomes PATH_INFO, and a missing path falls back to the
+//!   docroot index with the whole path as PATH_INFO — so `/test`
+//!   runs index.php with PATH_INFO=/test.
+//! - With a router, every request runs the router script first
+//!   (a `return false` fall-through is NOT supported: the harness
+//!   does not expose a script's return value — none of the .phpt
+//!   routers return false).
+//! - Without a router, a `.php` (case-insensitive) path runs as a
+//!   script; anything else is served as a static file (404 when
+//!   missing, 405 for DELETE/PUT/PATCH on statics, HEAD sends
+//!   headers only).
+//! - Script responses are assembled AFTER the request completes:
+//!   the harness streams output live to stdout AND captures it, so
+//!   the body comes from the capture while the status code and
+//!   headers come from SG(sapi_headers) (see
+//!   harness::server_response_headers). C sends headers lazily on
+//!   first output; the observable bytes are the same.
+//! - `$_SERVER` is filled per request through the process
+//!   environment (the harness imports environ into $_SERVER) plus
+//!   SG(request_info) via harness::set_server_request.
+//! - The connection is closed after every response (C sends
+//!   `Connection: close`).
+
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::path::{Path, PathBuf};
+
+const PHP_VERSION: &str = "8.5.14-dev";
+
+/// Reason phrases (php_cli_server.c's http_status_map; unknown
+/// codes fall back to C's "Unknown Status Code").
+fn reason_phrase(code: i32) -> &'static str {
+    match code {
+        200 => "OK",
+        201 => "Created",
+        202 => "Accepted",
+        204 => "No Content",
+        301 => "Moved Permanently",
+        302 => "Found",
+        303 => "See Other",
+        304 => "Not Modified",
+        305 => "Use Proxy",
+        307 => "Temporary Redirect",
+        308 => "Permanent Redirect",
+        400 => "Bad Request",
+        401 => "Unauthorized",
+        403 => "Forbidden",
+        404 => "Not Found",
+        405 => "Method Not Allowed",
+        500 => "Internal Server Error",
+        501 => "Not Implemented",
+        _ => "Unknown Status Code",
+    }
+}
+
+/// Common extensions from sapi/cli/mime_type_map.h (the full table
+/// has ~1000 entries; these cover what the suites serve). Unknown
+/// extensions get no Content-Type, like C.
+fn mime_type(ext: &str) -> Option<&'static str> {
+    Some(match ext {
+        "css" => "text/css",
+        "html" | "htm" | "shtml" => "text/html",
+        "txt" | "text" | "log" => "text/plain",
+        "xml" => "text/xml",
+        "js" | "mjs" => "text/javascript",
+        "json" => "application/json",
+        "pdf" => "application/pdf",
+        "zip" => "application/zip",
+        "gz" => "application/gzip",
+        "png" => "image/png",
+        "jpg" | "jpeg" => "image/jpeg",
+        "gif" => "image/gif",
+        "svg" => "image/svg+xml",
+        "webp" => "image/webp",
+        "ico" => "image/x-icon",
+        "bmp" => "image/bmp",
+        "avif" => "image/avif",
+        "mp3" => "audio/mpeg",
+        "wav" => "audio/x-wav",
+        "ogg" => "audio/ogg",
+        "mp4" => "video/mp4",
+        "webm" => "video/webm",
+        "woff" => "font/woff",
+        "woff2" => "font/woff2",
+        "ttf" => "font/ttf",
+        "otf" => "font/otf",
+        "csv" => "text/csv",
+        "md" => "text/markdown",
+        "php" => "text/html",
+        _ => return None,
+    })
+}
+
+pub struct ServerConfig {
+    pub doc_root: String,
+    pub bind_addr: String,
+    pub router: Option<String>,
+    pub ini: Vec<(String, String)>,
+}
+
+struct Ctx {
+    doc_root: PathBuf,
+    doc_root_str: String,
+    router: Option<PathBuf>,
+    router_str: Option<String>,
+    ini: Vec<(String, String)>,
+    host: String,
+    port: u16,
+}
+
+/// "Thu, 03 Dec 2026 07:30:00 GMT" via libc gmtime (C's
+/// php_format_date("D, d M Y H:i:s") + " GMT").
+fn http_date() -> String {
+    const DAYS: [&str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const MONTHS: [&str; 12] = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ];
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as libc::time_t)
+        .unwrap_or(0);
+    unsafe {
+        let mut tm: libc::tm = std::mem::zeroed();
+        if libc::gmtime_r(&now, &mut tm).is_null() {
+            return "Thu, 01 Jan 1970 00:00:00 GMT".to_string();
+        }
+        format!(
+            "{}, {:02} {} {} {:02}:{:02}:{:02} GMT",
+            DAYS[(tm.tm_wday as usize).min(6)],
+            tm.tm_mday,
+            MONTHS[(tm.tm_mon as usize).min(11)],
+            tm.tm_year + 1900,
+            tm.tm_hour,
+            tm.tm_min,
+            tm.tm_sec
+        )
+    }
+}
+
+/// The startup banner the .inc polls for:
+/// `PHP <version> Development Server (http://host:port) started`.
+fn print_banner(host: &str, port: u16) {
+    eprintln!("PHP {PHP_VERSION} Development Server (http://{host}:{port}) started");
+    use std::io::Write as _;
+    let _ = std::io::stderr().flush();
+}
+
+/// One request line per connection, like C's
+/// php_cli_server_log_response (stderr; lands in the .inc output
+/// file, only shown if the server exits non-zero).
+fn log_response(method: &str, uri: &str, version: &str, status: i32, peer: &str) {
+    eprintln!("[{peer}] \"{method} {uri} {version}\" {status}");
+}
+
+pub fn run_server(cfg: ServerConfig) -> i32 {
+    // -t docroot: must exist and be a directory (C: "Directory %s
+    // does not exist." / "%s is not a directory."); canonicalised
+    // like C's realpath so SCRIPT_FILENAME matches the oracle.
+    let doc_root = match std::fs::canonicalize(&cfg.doc_root) {
+        Ok(p) => p,
+        Err(_) => {
+            eprintln!("Directory {} does not exist.", cfg.doc_root);
+            return 1;
+        }
+    };
+    if !doc_root.is_dir() {
+        eprintln!("{} is not a directory.", cfg.doc_root);
+        return 1;
+    }
+    let doc_root_str = doc_root.to_string_lossy().into_owned();
+
+    // -S host:port: split host and port (port 0 lets the OS pick
+    // — the banner prints the real port, which the .inc reads).
+    let (host, port_s) = match cfg.bind_addr.rsplit_once(':') {
+        Some((h, p)) => (h.to_string(), p.to_string()),
+        None => {
+            eprintln!("Invalid address: {}", cfg.bind_addr);
+            return 1;
+        }
+    };
+    let port: u16 = match port_s.parse() {
+        Ok(p) => p,
+        Err(_) => {
+            eprintln!("Invalid address: {}", cfg.bind_addr);
+            return 1;
+        }
+    };
+    // Bind the FIRST address getaddrinfo returns for the host —
+    // exactly what C's php_network_listen_socket does. For
+    // "localhost" that is ::1 on this system (verified with ss:
+    // the oracle listens on [::1]:port), and the http-wrapper
+    // client tries ::1 first: binding only 127.0.0.1 made the
+    // first connect fail with ECONNREFUSED, which the client only
+    // recovers from when the timeout leaves room to try the next
+    // address — a timeout of 0 / negative (gh16810) aborts after
+    // the first failure. Port 0 lets the OS pick; the banner
+    // prints the real port, which the .inc reads.
+    use std::net::ToSocketAddrs;
+    let bind_addr = match format!("{host}:{port}").to_socket_addrs() {
+        Ok(mut it) => match it.next() {
+            Some(a) => a,
+            None => {
+                eprintln!("Invalid address: {}", cfg.bind_addr);
+                return 1;
+            }
+        },
+        Err(_) => {
+            eprintln!("Invalid address: {}", cfg.bind_addr);
+            return 1;
+        }
+    };
+    let listener = match TcpListener::bind(bind_addr) {
+        Ok(l) => l,
+        Err(e) => {
+            eprintln!("Failed to listen on {}: {e}", cfg.bind_addr);
+            return 1;
+        }
+    };
+    let actual_port = match listener.local_addr() {
+        Ok(a) => a.port(),
+        Err(_) => port,
+    };
+
+    // The router is opened relative to the process cwd (the .inc
+    // spawns the server with cwd = docroot, so a bare "index.php"
+    // resolves there); fall back to docroot/<router>.
+    let (router, router_str) = match &cfg.router {
+        Some(r) => {
+            let p = PathBuf::from(r);
+            let resolved = if p.exists() {
+                p
+            } else {
+                doc_root.join(r)
+            };
+            let s = resolved.to_string_lossy().into_owned();
+            (Some(resolved), Some(s))
+        }
+        None => (None, None),
+    };
+
+    let ctx = Ctx {
+        doc_root,
+        doc_root_str,
+        router,
+        router_str,
+        ini: cfg.ini,
+        host: host.clone(),
+        port: actual_port,
+    };
+
+    // Round 19: the harness serves as the cli-server SAPI for this
+    // process (no header handler — headers are stored for us to
+    // send; see harness::SERVER_MODE).
+    unsafe { crate::harness::set_server_mode(true) };
+    print_banner(&ctx.host, ctx.port);
+
+    // Sequential accept loop (C's default single process). A
+    // connection that closes without a request (the .inc readiness
+    // probe's fsockopen) is dropped silently.
+    for stream in listener.incoming() {
+        match stream {
+            Ok(s) => {
+                let _ = s.set_nodelay(true);
+                handle_connection(s, &ctx);
+            }
+            Err(_) => continue,
+        }
+    }
+    0
+}
+
+struct Request {
+    method: String,
+    target: String,
+    version: String, // "HTTP/1.1"
+    proto_num: i32,  // 101 for HTTP/1.1 (C: major*100+minor)
+    headers: Vec<(String, String)>, // (lowercased name, value)
+    body: Vec<u8>,
+}
+
+fn header<'a>(headers: &'a [(String, String)], name: &str) -> Option<&'a str> {
+    headers
+        .iter()
+        .find(|(n, _)| n == name)
+        .map(|(_, v)| v.as_str())
+}
+
+/// Read one request: headers up to \r\n\r\n, then exactly
+/// Content-Length bytes of body. Returns None on EOF before any
+/// byte (readiness probe) or on a malformed/oversized request.
+fn read_request(stream: &mut TcpStream) -> Option<Request> {
+    let mut buf: Vec<u8> = Vec::new();
+    let mut chunk = [0u8; 4096];
+    let head_end;
+    loop {
+        if buf.len() > 65536 {
+            return None;
+        }
+        match stream.read(&mut chunk) {
+            Ok(0) => return None,
+            Ok(n) => buf.extend_from_slice(&chunk[..n]),
+            Err(_) => return None,
+        }
+        if let Some(pos) = find_subslice(&buf, b"\r\n\r\n") {
+            head_end = pos + 4;
+            break;
+        }
+        if let Some(pos) = find_subslice(&buf, b"\n\n") {
+            head_end = pos + 2;
+            break;
+        }
+    }
+    let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
+    let mut lines = head.lines();
+    let request_line = lines.next()?;
+    let mut parts = request_line.splitn(3, ' ');
+    let method = parts.next()?.to_string();
+    let target = parts.next()?.to_string();
+    let version = parts.next().unwrap_or("HTTP/1.0").to_string();
+    if method.is_empty() || target.is_empty() || !version.starts_with("HTTP/") {
+        return None;
+    }
+    // C's convention (php_http_parser): major*100+minor, so 101
+    // for HTTP/1.1, 100 for HTTP/1.0. (The harness's sapi_activate
+    // separately defaults SG proto_num to 1000; that only feeds
+    // sapi_header_op's Location->303 check, where C's cli server
+    // also lands below 1000 with 101 — same outcome.)
+    let proto_num = match version.as_str() {
+        "HTTP/1.0" => 100,
+        "HTTP/1.1" => 101,
+        _ => 101,
+    };
+    let mut headers: Vec<(String, String)> = Vec::new();
+    for line in lines {
+        if line.is_empty() {
+            continue;
+        }
+        if let Some((name, value)) = line.split_once(':') {
+            headers.push((name.trim().to_ascii_lowercase(), value.trim().to_string()));
+        }
+    }
+    let content_length: usize = header(&headers, "content-length")
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(0);
+    // The body may already be partly in `buf`; read the rest.
+    let mut body: Vec<u8> = buf[head_end..].to_vec();
+    while body.len() < content_length {
+        match stream.read(&mut chunk) {
+            Ok(0) => break,
+            Ok(n) => body.extend_from_slice(&chunk[..n]),
+            Err(_) => break,
+        }
+    }
+    body.truncate(content_length);
+    Some(Request {
+        method,
+        target,
+        version,
+        proto_num,
+        headers,
+        body,
+    })
+}
+
+fn find_subslice(hay: &[u8], needle: &[u8]) -> Option<usize> {
+    hay.windows(needle.len()).position(|w| w == needle)
+}
+
+/// Percent-decode a path (%XX -> byte; '+' stays '+'), like C's
+/// php_raw_url_decode in normalize_vpath.
+fn url_decode(s: &str) -> Vec<u8> {
+    let bytes = s.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len());
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' && i + 2 < bytes.len() {
+            let h = hex_val(bytes[i + 1]);
+            let l = hex_val(bytes[i + 2]);
+            if let (Some(h), Some(l)) = (h, l) {
+                out.push((h << 4) | l);
+                i += 3;
+                continue;
+            }
+        }
+        out.push(bytes[i]);
+        i += 1;
+    }
+    out
+}
+
+fn hex_val(b: u8) -> Option<u8> {
+    match b {
+        b'0'..=b'9' => Some(b - b'0'),
+        b'a'..=b'f' => Some(b - b'a' + 10),
+        b'A'..=b'F' => Some(b - b'A' + 10),
+        _ => None,
+    }
+}
+
+/// Resolve "." and ".." segments and collapse duplicate slashes
+/// (C's normalize_vpath). Input/output are absolute paths starting
+/// with '/'; the result never escapes the root.
+fn normalize_vpath(decoded: &[u8]) -> String {
+    let s = String::from_utf8_lossy(decoded);
+    let mut out: Vec<&str> = Vec::new();
+    for seg in s.split('/') {
+        match seg {
+            "" | "." => {}
+            ".." => {
+                out.pop();
+            }
+            _ => out.push(seg),
+        }
+    }
+    let mut r = String::from("/");
+    r.push_str(&out.join("/"));
+    r
+}
+
+/// Translate a vpath to (path_translated, path_info, vpath):
+/// mirror php_cli_server_request_translate_vpath. Walks up the path
+/// until an existing file or directory is found; a directory
+/// resolves to index.php/index.html, the remainder becomes
+/// PATH_INFO. Returns path_translated=None when the docroot has no
+/// index file (vpath then stays as requested).
+fn translate_vpath(doc_root: &Path, vpath: &str) -> (Option<PathBuf>, Option<String>, String) {
+    let mut candidate = doc_root.join(vpath.trim_start_matches('/'));
+    let mut popped: Vec<String> = Vec::new();
+    loop {
+        match std::fs::metadata(&candidate) {
+            Ok(md) => {
+                if md.is_dir() {
+                    for index in ["index.php", "index.html"] {
+                        let idx = candidate.join(index);
+                        if let Ok(imd) = std::fs::metadata(&idx) {
+                            if imd.is_file() {
+                                let v = format!(
+                                    "/{}",
+                                    idx.strip_prefix(doc_root)
+                                        .unwrap_or(&idx)
+                                        .to_string_lossy()
+                                );
+                                let path_info = if popped.is_empty() {
+                                    None
+                                } else {
+                                    Some(format!("/{}", popped.join("/")))
+                                };
+                                return (Some(idx), path_info, v);
+                            }
+                        }
+                    }
+                    // Directory without an index file: C returns
+                    // with path_translated NULL and vpath unchanged.
+                    return (None, None, vpath.to_string());
+                }
+                // Regular file.
+                let v = if popped.is_empty() {
+                    vpath.to_string()
+                } else {
+                    format!(
+                        "/{}",
+                        candidate
+                            .strip_prefix(doc_root)
+                            .unwrap_or(&candidate)
+                            .to_string_lossy()
+                    )
+                };
+                let path_info = if popped.is_empty() {
+                    None
+                } else {
+                    Some(format!("/{}", popped.join("/")))
+                };
+                return (Some(candidate), path_info, v);
+            }
+            Err(_) => {
+                // Pop the last segment and try the parent.
+                let last = match candidate.file_name() {
+                    Some(f) => f.to_string_lossy().into_owned(),
+                    None => return (None, None, vpath.to_string()),
+                };
+                popped.insert(0, last);
+                match candidate.parent() {
+                    Some(p) => candidate = p.to_path_buf(),
+                    None => return (None, None, vpath.to_string()),
+                }
+                if candidate == *doc_root {
+                    // Next loop iteration stats the docroot itself.
+                    continue;
+                }
+            }
+        }
+    }
+}
+
+/// HTML-escape a URI for the 404 page (C escapes the request URI).
+fn escape_html(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#039;"),
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
+const ERROR_CSS: &str = "<style>\nbody { background-color: #fcfcfc; color: #333333; margin: 0; padding:0; }\nh1 { font-size: 1.5em; font-weight: normal; background-color: #9999cc; min-height:2em; line-height:2em; border-bottom: 1px inset black; margin: 0; }\nh1, p { padding-left: 10px; }\ncode.url { background-color: #eeeeee; font-family:monospace; padding:0 2px;}\n</style>\n";
+
+/// C's error-page body (php_cli_server_send_error_page): prologue +
+/// css + template. The template takes the reason phrase (and the
+/// escaped URI for 404).
+fn error_body(status: i32, request_uri: &str, head_only: bool) -> Vec<u8> {
+    if head_only {
+        return Vec::new();
+    }
+    let reason = reason_phrase(status);
+    let template = match status {
+        400 => format!(
+            "<h1>{reason}</h1><p>Your browser sent a request that this server could not understand.</p>"
+        ),
+        404 => format!(
+            "<h1>{reason}</h1><p>The requested resource <code class=\"url\">{}</code> was not found on this server.</p>",
+            escape_html(request_uri)
+        ),
+        405 => format!("<h1>{reason}</h1><p>Requested method not allowed.</p>"),
+        500 => format!(
+            "<h1>{reason}</h1><p>The server is temporarily unavailable.</p>"
+        ),
+        501 => format!("<h1>{reason}</h1><p>Request method not supported.</p>"),
+        _ => format!("<h1>{reason}</h1>"),
+    };
+    format!(
+        "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>{status} {reason}</title>{ERROR_CSS}</head><body>{template}</body></html>"
+    )
+    .into_bytes()
+}
+
+/// Write one full response: status line + Host/Date/Connection +
+/// extra headers + blank line + body.
+fn send_response(
+    stream: &mut TcpStream,
+    version: &str,
+    status: i32,
+    host: Option<&str>,
+    extra_headers: &[(String, String)],
+    body: &[u8],
+) {
+    let mut out = Vec::new();
+    out.extend_from_slice(
+        format!("{version} {status} {}\r\n", reason_phrase(status)).as_bytes(),
+    );
+    if let Some(h) = host {
+        out.extend_from_slice(format!("Host: {h}\r\n").as_bytes());
+    }
+    out.extend_from_slice(format!("Date: {}\r\n", http_date()).as_bytes());
+    out.extend_from_slice(b"Connection: close\r\n");
+    for (name, value) in extra_headers {
+        out.extend_from_slice(format!("{name}: {value}\r\n").as_bytes());
+    }
+    out.extend_from_slice(b"\r\n");
+    out.extend_from_slice(body);
+    let _ = stream.write_all(&out);
+    let _ = stream.flush();
+}
+
+/// C's error page (send_error_page): status line, essential
+/// headers, X-Powered-By, Content-Type, Content-Length (0 for
+/// HEAD), Allow for 405.
+fn send_error(
+    stream: &mut TcpStream,
+    req: &Request,
+    status: i32,
+    head_only: bool,
+) {
+    let body = error_body(status, &req.target, head_only);
+    let mut extra: Vec<(String, String)> = vec![
+        (
+            "X-Powered-By".to_string(),
+            format!("PHP/{PHP_VERSION}"),
+        ),
+        (
+            "Content-Type".to_string(),
+            "text/html; charset=UTF-8".to_string(),
+        ),
+        ("Content-Length".to_string(), body.len().to_string()),
+    ];
+    if status == 405 {
+        extra.push(("Allow".to_string(), "GET, HEAD, POST".to_string()));
+    }
+    send_response(
+        stream,
+        &req.version,
+        status,
+        header(&req.headers, "host"),
+        &extra,
+        &body,
+    );
+    log_response(
+        &req.method,
+        &req.target,
+        &req.version,
+        status,
+        &stream
+            .peer_addr()
+            .map(|a| a.to_string())
+            .unwrap_or_default(),
+    );
+}
+
+/// Set (and clear stale) $_SERVER variables for one request via the
+/// process environment — the harness imports environ into $_SERVER
+/// (sapi_cli_register_variables). Mirrors
+/// sapi_cli_server_register_variables: DOCUMENT_ROOT, REMOTE_*,
+/// SERVER_*, REQUEST_URI/METHOD, SCRIPT_NAME, PATH_INFO,
+/// QUERY_STRING, CONTENT_*, HTTP_* for every request header. The
+/// CLI registrations (PHP_SELF / SCRIPT_NAME / SCRIPT_FILENAME /
+/// PATH_TRANSLATED / DOCUMENT_ROOT="") still overwrite their five
+/// keys afterwards, as in the CLI harness — see the NOTES draft.
+fn set_server_env(ctx: &Ctx, req: &Request, vpath: &str, path_info: &Option<String>, peer: &str) {
+    // Clear everything the previous request set, so a missing
+    // header/query in this request does not leak the old value.
+    static mut PREV: Vec<String> = Vec::new();
+    let prev = unsafe { std::mem::take(&mut *(&raw mut PREV)) };
+    for name in prev {
+        std::env::remove_var(&name);
+    }
+    let mut set: Vec<String> = Vec::new();
+    let mut put = |name: &str, value: &str, set: &mut Vec<String>| {
+        let clean: String = value.chars().filter(|c| *c != '\0').collect();
+        std::env::set_var(name, &clean);
+        set.push(name.to_string());
+    };
+    put("DOCUMENT_ROOT", &ctx.doc_root_str, &mut set);
+    let (remote_addr, remote_port) = match peer.rsplit_once(':') {
+        Some((a, p)) => (a.to_string(), p.to_string()),
+        None => (peer.to_string(), String::new()),
+    };
+    put("REMOTE_ADDR", &remote_addr, &mut set);
+    put("REMOTE_PORT", &remote_port, &mut set);
+    put(
+        "SERVER_SOFTWARE",
+        &format!("PHP/{PHP_VERSION} (Development Server)"),
+        &mut set,
+    );
+    put(
+        "SERVER_PROTOCOL",
+        &format!(
+            "HTTP/{}.{}",
+            req.proto_num / 100,
+            req.proto_num % 100
+        ),
+        &mut set,
+    );
+    put("SERVER_NAME", &ctx.host, &mut set);
+    put("SERVER_PORT", &ctx.port.to_string(), &mut set);
+    put("REQUEST_URI", &req.target, &mut set);
+    put("REQUEST_METHOD", &req.method, &mut set);
+    put("SCRIPT_NAME", vpath, &mut set);
+    if let Some(pi) = path_info {
+        put("PATH_INFO", pi, &mut set);
+        put("PHP_SELF", &format!("{vpath}{pi}"), &mut set);
+    } else {
+        put("PHP_SELF", vpath, &mut set);
+    }
+    let (path, query) = match req.target.split_once('?') {
+        Some((p, q)) => (p.to_string(), Some(q.to_string())),
+        None => (req.target.clone(), None),
+    };
+    let _ = path;
+    if let Some(q) = query {
+        put("QUERY_STRING", &q, &mut set);
+    }
+    if let Some(ct) = header(&req.headers, "content-type") {
+        put("CONTENT_TYPE", ct, &mut set);
+    }
+    if let Some(cl) = header(&req.headers, "content-length") {
+        put("CONTENT_LENGTH", cl, &mut set);
+    }
+    for (name, value) in &req.headers {
+        let http_name = format!("HTTP_{}", name.to_ascii_uppercase().replace('-', "_"));
+        put(&http_name, value, &mut set);
+    }
+    unsafe {
+        *(&raw mut PREV) = set;
+    }
+}
+
+fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
+    let peer = stream
+        .peer_addr()
+        .map(|a| a.to_string())
+        .unwrap_or_default();
+    let req = match read_request(&mut stream) {
+        Some(r) => r,
+        None => return, // EOF / probe / malformed: just close.
+    };
+
+    // Absolute-form targets (proxies) reduce to origin-form.
+    let mut target = req.target.clone();
+    if let Some(rest) = target
+        .strip_prefix("http://")
+        .or_else(|| target.strip_prefix("https://"))
+    {
+        match rest.find('/') {
+            Some(i) => target = rest[i..].to_string(),
+            None => target = "/".to_string(),
+        }
+    }
+    if let Some((base, _)) = target.split_once('#') {
+        target = base.to_string();
+    }
+    if !target.starts_with('/') {
+        send_error(&mut stream, &req, 400, false);
+        return;
+    }
+    let (raw_path, query) = match target.split_once('?') {
+        Some((p, q)) => (p.to_string(), Some(q.to_string())),
+        None => (target.clone(), None),
+    };
+    let decoded = url_decode(&raw_path);
+    let vpath = normalize_vpath(&decoded);
+    let (path_translated, path_info, vpath_final) = translate_vpath(&ctx.doc_root, &vpath);
+
+    // Extension from the translated vpath (C scans back from the
+    // end to the first '.').
+    let ext: String = {
+        let mut e = String::new();
+        if let Some(dot) = vpath_final.rfind('.') {
+            e = vpath_final[dot + 1..].to_string();
+        }
+        e
+    };
+    let is_static = path_translated.is_none() || !ext.eq_ignore_ascii_case("php");
+
+    if ctx.router.is_some() || !is_static {
+        // Script dispatch (router first, else the translated .php).
+        let script_path: PathBuf = match &ctx.router {
+            Some(r) => r.clone(),
+            None => path_translated.clone().unwrap(),
+        };
+        let code = match std::fs::read(&script_path) {
+            Ok(b) => String::from_utf8_lossy(&b).into_owned(),
+            Err(_) => {
+                send_error(&mut stream, &req, 500, false);
+                return;
+            }
+        };
+        let script_str = script_path.to_string_lossy().into_owned();
+        let request_uri = req.target.clone();
+        set_server_env(ctx, &req, &vpath_final, &path_info, &peer);
+        unsafe {
+            crate::harness::set_server_request(
+                &req.method,
+                &request_uri,
+                &script_str,
+                query.as_deref(),
+                header(&req.headers, "content-type"),
+                header(&req.headers, "cookie"),
+                req.body.len() as i64,
+                req.method.eq_ignore_ascii_case("HEAD"),
+                &req.body,
+            );
+        }
+        let ini_refs: Vec<(&str, &str)> = ctx
+            .ini
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect();
+        let (body, _exit_code) = unsafe {
+            crate::harness::run_script_named(
+                &code,
+                &script_str,
+                &ini_refs,
+                &[script_str.clone()],
+            )
+        };
+        let (status, headers) =
+            unsafe { crate::harness::server_response_headers() };
+        send_response(
+            &mut stream,
+            &req.version,
+            status,
+            header(&req.headers, "host"),
+            &headers,
+            &body,
+        );
+        log_response(&req.method, &req.target, &req.version, status, &peer);
+        unsafe { crate::harness::server_after_request() };
+        return;
+    }
+
+    // Static file dispatch (C's begin_send_static).
+    if matches!(
+        req.method.to_ascii_uppercase().as_str(),
+        "DELETE" | "PUT" | "PATCH"
+    ) {
+        send_error(&mut stream, &req, 405, false);
+        return;
+    }
+    let head_only = req.method.eq_ignore_ascii_case("HEAD");
+    let file = match path_translated {
+        Some(p) => p,
+        None => {
+            send_error(&mut stream, &req, 404, head_only);
+            return;
+        }
+    };
+    let meta = match std::fs::metadata(&file) {
+        Ok(m) if m.is_file() => m,
+        _ => {
+            send_error(&mut stream, &req, 404, head_only);
+            return;
+        }
+    };
+    let bytes = match std::fs::read(&file) {
+        Ok(b) => b,
+        Err(_) => {
+            send_error(&mut stream, &req, 404, head_only);
+            return;
+        }
+    };
+    let mut extra: Vec<(String, String)> = Vec::new();
+    if let Some(mime) = mime_type(&ext.to_ascii_lowercase()) {
+        let ct = if mime.starts_with("text/") {
+            format!("{mime}; charset=UTF-8")
+        } else {
+            mime.to_string()
+        };
+        extra.push(("Content-Type".to_string(), ct));
+    }
+    extra.push(("Content-Length".to_string(), meta.len().to_string()));
+    let body: &[u8] = if head_only { &[] } else { &bytes };
+    send_response(
+        &mut stream,
+        &req.version,
+        200,
+        header(&req.headers, "host"),
+        &extra,
+        body,
+    );
+    log_response(&req.method, &req.target, &req.version, 200, &peer);
+}

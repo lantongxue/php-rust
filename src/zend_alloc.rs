@@ -1997,52 +1997,97 @@ unsafe extern "C" fn zend_mm_delayed_verror(
     executor_globals.delayed_oom.state = ZEND_OOM_STATE_PENDING;
     zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
 }
-unsafe extern "C" fn zend_mm_delayed_error(
-    mut format: *const ::core::ffi::c_char,
-    mut args: ...
-) {
-    // Stable-Rust limitation: a C-variadic function's arguments cannot be
-    // forwarded without the nightly `c_variadic` feature, so the delayed
-    // OOM message is the raw format string rather than the formatted text.
-    // This path only runs when the memory limit is hit.
-    zend_mm_record_delayed_oom(format);
+// SysV AMD64 va_list layout (System V ABI 3.5.7): gp_offset and fp_offset
+// are byte offsets into the register save area, followed by the overflow
+// and register-save pointers. Same layout as VaListImpl (zend_API.rs),
+// which reads such lists back; here we construct one, because stable Rust
+// cannot forward a C variadic `...` to zend_mm_delayed_verror.
+#[repr(C)]
+struct SysvVaList {
+    gp_offset: u32,
+    fp_offset: u32,
+    overflow_arg_area: *mut ::core::ffi::c_void,
+    reg_save_area: *mut ::core::ffi::c_void,
 }
 
-unsafe extern "C" fn zend_mm_record_delayed_oom(mut format: *const ::core::ffi::c_char) {
-    // Same state bookkeeping as zend_mm_delayed_verror(), but with the raw
-    // format string as the message (see zend_mm_delayed_error). The script
-    // filename is left null: resolving it needs zend_is_executing() from
-    // Zend/zend_execute_API.c, which is not translated yet.
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        return;
+// Shared core for zend_mm_delayed_error / zend_mm_delayed_error_or_panic
+// (round 19): format `format` with the caller's integer arguments through
+// the real C vsnprintf path in zend_mm_delayed_verror, then either record
+// the formatted text as the delayed OOM (delay) or print it and abort
+// (panic). Every in-tree delayed-OOM message takes only integer arguments
+// (%zu, %u), so a 6-slot register save area covers all call sites: %u
+// reads the low half of its 8-byte slot, %zu reads the whole slot.
+// gp_offset starts at 0, fp_offset at 48 (no FP arguments saved).
+unsafe fn zend_mm_delayed_error_impl(
+    mut delay: bool,
+    mut format: *const ::core::ffi::c_char,
+    mut args: *const u64,
+    mut nargs: ::core::ffi::c_int,
+) {
+    let mut slots: [u64; 6] = [0; 6];
+    let n = if nargs < 0 {
+        0
+    } else if nargs as usize > 6 {
+        6
+    } else {
+        nargs as usize
+    };
+    if !args.is_null() && n > 0 {
+        ::core::ptr::copy_nonoverlapping(args, slots.as_mut_ptr(), n);
     }
-    executor_globals.delayed_oom.message = zend_string_init(
-        format,
-        strlen(format),
-        true_0 != 0,
-    );
-    executor_globals.delayed_oom.filename = ::core::ptr::null_mut::<zend_string>();
-    executor_globals.delayed_oom.lineno = 0 as uint32_t;
-    executor_globals.delayed_oom.state = ZEND_OOM_STATE_PENDING;
-    zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
+    if delay {
+        let va = SysvVaList {
+            gp_offset: 0,
+            fp_offset: 48,
+            overflow_arg_area: slots.as_mut_ptr().add(6) as *mut ::core::ffi::c_void,
+            reg_save_area: slots.as_mut_ptr() as *mut ::core::ffi::c_void,
+        };
+        let va_list: ::core::ffi::VaList = ::std::mem::transmute(va);
+        zend_mm_delayed_verror(format, va_list);
+    } else {
+        let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
+        let va = SysvVaList {
+            gp_offset: 0,
+            fp_offset: 48,
+            overflow_arg_area: slots.as_mut_ptr().add(6) as *mut ::core::ffi::c_void,
+            reg_save_area: slots.as_mut_ptr() as *mut ::core::ffi::c_void,
+        };
+        let va_list: ::core::ffi::VaList = ::std::mem::transmute(va);
+        vsnprintf(
+            &raw mut buf as *mut ::core::ffi::c_char,
+            ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t,
+            format,
+            va_list,
+        );
+        zend_mm_panic(&raw mut buf as *mut ::core::ffi::c_char);
+    }
+}
+
+unsafe extern "C" fn zend_mm_delayed_error(
+    mut format: *const ::core::ffi::c_char,
+    mut args: *const u64,
+    mut nargs: ::core::ffi::c_int,
+) {
+    // Round 19: the in-tree call sites pass their (integer) arguments
+    // explicitly — a C-variadic `...` cannot be forwarded on stable Rust,
+    // so the old signature stored the raw format string verbatim and the
+    // OOM fatal printed literal "%zu" (and "Unknown on line 0", since the
+    // old recorder never resolved the script position). Routing through
+    // zend_mm_delayed_verror formats the numbers and records the real
+    // filename/lineno, exactly like C.
+    zend_mm_delayed_error_impl(true_0 != 0, format, args, nargs);
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_mm_delayed_error_or_panic(
     mut delay: bool,
     mut format: *const ::core::ffi::c_char,
-    mut args: ...
+    mut args: *const u64,
+    mut nargs: ::core::ffi::c_int,
 ) {
-    // Stable-Rust limitation: see zend_mm_delayed_error — the message is
-    // the raw format string, not the formatted text.
-    if delay {
-        zend_mm_record_delayed_oom(format);
-    } else {
-        zend_mm_panic(format);
-    }
+    // Round 19: same explicit-args change as zend_mm_delayed_error
+    // above (see its note); the extern decl in zend_hash.rs matches.
+    zend_mm_delayed_error_impl(delay, format, args, nargs);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_mm_oom_info_dtor(mut info: *mut zend_oom_info) {
@@ -2114,11 +2159,13 @@ unsafe extern "C" fn zend_mm_check_limit(
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 as ::core::ffi::c_int as ::core::ffi::c_long == 0
             {
+                // Round 19: explicit integer args (see zend_mm_delayed_error).
+                let oom_args: [u64; 2] = [(*heap).limit as u64, add_size as u64];
                 zend_mm_delayed_error(
                     b"Allowed memory size of %zu bytes exhausted (tried to allocate %zu bytes)\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    (*heap).limit,
-                    add_size,
+                    oom_args.as_ptr(),
+                    2,
                 );
             }
             return (if (*heap).fallible as ::core::ffi::c_int != 0 {
@@ -3540,12 +3587,14 @@ unsafe extern "C" fn zend_mm_alloc_huge(
         ::core::ffi::c_void,
     >();
     if (new_size < size) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 2] = [size as u64, alignment as u64];
         zend_mm_delayed_error_or_panic(
             (*heap).fallible,
             b"Possible integer overflow in memory allocation (%zu + %zu)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            size,
-            alignment,
+            overflow_args.as_ptr(),
+            2,
         );
         return NULL_0;
     }
@@ -5629,13 +5678,14 @@ pub unsafe extern "C" fn _safe_emalloc(
     let mut overflow: bool = false;
     actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
     if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            __nmemb,
-            __size,
-            __offset,
+            overflow_args.as_ptr(),
+            3,
         );
         return NULL_0;
     }
@@ -5654,13 +5704,14 @@ pub unsafe extern "C" fn _safe_malloc(
     let mut overflow: bool = false;
     actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
     if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            __nmemb,
-            __size,
-            __offset,
+            overflow_args.as_ptr(),
+            3,
         );
         return NULL_0;
     }
@@ -5684,13 +5735,14 @@ pub unsafe extern "C" fn _safe_erealloc(
     let mut overflow: bool = false;
     actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
     if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            __nmemb,
-            __size,
-            __offset,
+            overflow_args.as_ptr(),
+            3,
         );
         return NULL_0;
     }
@@ -5710,13 +5762,14 @@ pub unsafe extern "C" fn _safe_realloc(
     let mut overflow: bool = false;
     actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
     if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            __nmemb,
-            __size,
-            __offset,
+            overflow_args.as_ptr(),
+            3,
         );
         return NULL_0;
     }
@@ -5739,13 +5792,14 @@ pub unsafe extern "C" fn _ecalloc(
     let mut overflow: bool = false;
     actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
     if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            __nmemb,
-            __size,
-            __offset,
+            overflow_args.as_ptr(),
+            3,
         );
         return NULL_0;
     }
@@ -5763,11 +5817,14 @@ pub unsafe extern "C" fn _estrdup(
     if (length.wrapping_add(1 as size_t) == 0 as size_t) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 1] = [length as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (1 * %zu + 1)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            length,
+            overflow_args.as_ptr(),
+            1,
         );
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -5788,11 +5845,14 @@ pub unsafe extern "C" fn _estrndup(
     if (length.wrapping_add(1 as size_t) == 0 as size_t) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 1] = [length as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (1 * %zu + 1)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            length,
+            overflow_args.as_ptr(),
+            1,
         );
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -5810,11 +5870,14 @@ pub unsafe extern "C" fn zend_strndup(
     if (length.wrapping_add(1 as size_t) == 0 as size_t) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 1] = [length as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (1 * %zu + 1)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            length,
+            overflow_args.as_ptr(),
+            1,
         );
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -6107,11 +6170,13 @@ unsafe extern "C" fn tracked_max_allocs_error(
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         as ::core::ffi::c_int as ::core::ffi::c_long == 0
     {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let oom_args: [u64; 2] = [(*heap).limit as u64, add_size as u64];
         zend_mm_delayed_error(
             b"Allowed memory size of %zu bytes exhausted (tried to allocate %zu bytes)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            (*heap).limit,
-            add_size,
+            oom_args.as_ptr(),
+            2,
         );
     }
     return (if (*heap).fallible as ::core::ffi::c_int != 0 {
@@ -6958,13 +7023,14 @@ pub unsafe extern "C" fn __zend_calloc(
     let mut overflow: bool = false;
     actual_size = zend_safe_address(__nmemb, __size, __offset, &raw mut overflow);
     if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        // Round 19: explicit integer args (see zend_mm_delayed_error).
+        let overflow_args: [u64; 3] = [__nmemb as u64, __size as u64, __offset as u64];
         zend_mm_delayed_error_or_panic(
             (*alloc_globals.mm_heap).fallible,
             b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            __nmemb,
-            __size,
-            __offset,
+            overflow_args.as_ptr(),
+            3,
         );
         return NULL_0;
     }

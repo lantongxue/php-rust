@@ -23,7 +23,6 @@ use crate::ext_uri_uri_parser_whatwg::lxb_url_parser_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_url_t;
 use crate::ext_opcache_zend_accelerator::sapi_globals_struct;
 use crate::ext_opcache_zend_accelerator::sapi_module_struct;
-use crate::main_content_types::sapi_post_entry;
 use crate::ext_opcache_zend_accelerator::size_t;
 use crate::ext_uri_uri_parser_whatwg::uint16_t;
 use crate::ext_uri_uri_parser_whatwg::uint32_t;
@@ -242,12 +241,6 @@ pub unsafe extern "C" fn sapi_deactivate_module() {
 pub static mut sapi_globals: sapi_globals_struct = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
-    eprintln!("php-c2rust shim: sapi_handle_post called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn sapi_initialize_empty_request() {
     eprintln!("php-c2rust shim: sapi_initialize_empty_request called but main/SAPI.c is not translated yet");
     ::std::process::abort();
@@ -255,30 +248,6 @@ pub unsafe extern "C" fn sapi_initialize_empty_request() {
 
 #[no_mangle]
 pub static mut sapi_module: sapi_module_struct = unsafe { ::core::mem::zeroed() };
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_read_post_block(buffer: *mut ::core::ffi::c_char, buflen: size_t) -> size_t {
-    eprintln!("php-c2rust shim: sapi_read_post_block called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_read_post_data() {
-    eprintln!("php-c2rust shim: sapi_read_post_data called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_read_standard_form_data() {
-    eprintln!("php-c2rust shim: sapi_read_standard_form_data called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: sapi_register_post_entries called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn uriAddBaseUriExMmA(absoluteDest: *mut UriUriA, relativeSource: *const UriUriA, absoluteBase: *const UriUriA, options: UriResolutionOptions, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {

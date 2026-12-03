@@ -908,6 +908,30 @@ pub unsafe extern "C" fn sapi_activate() {
     (*sg).request_info.proto_num = 1000;
     (*sg).global_request_time = 0.0;
     (*sg).post_read = 0;
+    // Round 19: C's sapi_activate resets the request-parse-body
+    // context (SAPI.c:468) and handles POST (SAPI.c:471): for a POST
+    // with a content type and enable_post_data_reading, read the
+    // post data (picks the handler + buffers the body); otherwise
+    // content_type_dup stays NULL. server_context is only set by the
+    // server (set_server_request); the plain CLI leaves it NULL, so
+    // this block is skipped there. read_cookies is never set by the
+    // harness (set_server_request fills cookie_data directly), so
+    // the C read_cookies() call is skipped.
+    std::ptr::write_bytes(&raw mut (*sg).request_parse_body_context, 0, 1);
+    if !(*sg).server_context.is_null() {
+        let method = (*sg).request_info.request_method;
+        let content_type = (*sg).request_info.content_type;
+        let is_post = !method.is_null()
+            && unsafe { ::std::ffi::CStr::from_ptr(method) }.to_bytes() == b"POST";
+        if crate::main_main::core_globals.enable_post_data_reading
+            && !content_type.is_null()
+            && is_post
+        {
+            sapi_read_post_data();
+        } else {
+            (*sg).request_info.content_type_dup = ::core::ptr::null_mut();
+        }
+    }
 }
 
 
@@ -1140,6 +1164,245 @@ pub unsafe extern "C" fn sapi_register_input_filter(
     0
 }
 
+// ---------------------------------------------------------------------------
+// POST body handling (main/SAPI.c, round 19) — FAITHFUL, hand-written.
+//
+// The whole SAPI.c TU (1,182 lines) is not translated; these five
+// functions are what the built-in server (gh11274) and $_POST need.
+// The translated content-types module already owns the post entries
+// (php_post_entries: urlencoded + multipart) and php_std_post_handler
+// / rfc1867_post_handler; the harness registers them once via
+// php_setup_sapi_content_types (next to SAPI_CONTENT_TYPES_INIT).
+// gen-shim.py drops the generated abort stubs for these symbols
+// automatically once they are defined here.
+// ---------------------------------------------------------------------------
+
+/// `sapi_handle_post` (main/SAPI.c:161): run the registered post
+/// handler for the request's content type (found by
+/// sapi_read_post_data during sapi_activate), then free the dup'd
+/// content type. Called by php_default_treat_data(PARSE_POST) when
+/// $_POST is first built.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if !(*sg).request_info.post_entry.is_null()
+        && !(*sg).request_info.content_type_dup.is_null()
+    {
+        let entry = (*sg).request_info.post_entry;
+        if let Some(handler) = (*entry).post_handler {
+            handler((*sg).request_info.content_type_dup, arg);
+        }
+        crate::zend_alloc::_efree(
+            (*sg).request_info.content_type_dup as *mut ::core::ffi::c_void,
+        );
+        (*sg).request_info.content_type_dup = ::core::ptr::null_mut();
+        if crate::zend_execute_API::executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            != crate::zend_alloc::ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
+        {
+            crate::zend_alloc::zend_handle_delayed_oom();
+        }
+    }
+}
+
+/// `sapi_read_post_block` (main/SAPI.c:236): read the next chunk of
+/// the request body through sapi_module.read_post (the server's
+/// SERVER_BODY reader; NULL for the plain CLI), tracking
+/// SG(read_post_bytes) and SG(post_read).
+#[no_mangle]
+pub unsafe extern "C" fn sapi_read_post_block(
+    buffer: *mut ::core::ffi::c_char,
+    buflen: usize,
+) -> usize {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let Some(read_post) = (*module).read_post else {
+        return 0;
+    };
+    let read_bytes = read_post(buffer, buflen);
+    if read_bytes > 0 {
+        (*sg).read_post_bytes += read_bytes as i64;
+    }
+    if read_bytes < buflen {
+        (*sg).post_read = 1;
+    }
+    read_bytes
+}
+
+/// `sapi_register_post_entry` (main/SAPI.c:970): add one entry to
+/// SG(known_post_content_types), keyed by its content type.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_register_post_entry(
+    post_entry: *const crate::main_content_types::sapi_post_entry,
+) -> ::core::ffi::c_int {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    // zend_hash_str_add_ptr does not exist in the translated hash
+    // (only zend_hash_str_add): build the IS_PTR zval by hand, like
+    // C's _zend_hash_str_add_ptr does.
+    let mut tmp: crate::zend_hash::zval = ::core::mem::zeroed();
+    tmp.value.ptr = post_entry as *mut ::core::ffi::c_void;
+    tmp.u1.type_info = crate::zend_compile::IS_PTR as u32;
+    let added = crate::zend_hash::zend_hash_str_add(
+        std::mem::transmute(&raw mut (*sg).known_post_content_types),
+        (*post_entry).content_type,
+        (*post_entry).content_type_len as usize,
+        &raw mut tmp,
+    );
+    if added.is_null() {
+        -1
+    } else {
+        0
+    }
+}
+
+/// `sapi_register_post_entries` (main/SAPI.c:956): register a
+/// NULL-terminated array of post entries.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_register_post_entries(
+    post_entries: *const crate::main_content_types::sapi_post_entry,
+) -> ::core::ffi::c_int {
+    let mut p = post_entries;
+    while !(*p).content_type.is_null() {
+        if sapi_register_post_entry(p) == -1 {
+            return -1;
+        }
+        p = p.add(1);
+    }
+    0
+}
+
+/// `sapi_read_post_data` (main/SAPI.c:174): pick the post entry for
+/// the request's Content-Type (lowercased, cut at the first ';', ','
+/// or ' ') from SG(known_post_content_types); run its reader, then
+/// the SAPI default post reader. Unknown types fall back to the
+/// default reader alone (or warn when there is none).
+#[no_mangle]
+pub unsafe extern "C" fn sapi_read_post_data() {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    let content_type = (*sg).request_info.content_type;
+    if content_type.is_null() {
+        return;
+    }
+    let full = unsafe { ::std::ffi::CStr::from_ptr(content_type) }.to_bytes();
+    let mut cut = full.len();
+    for (i, &b) in full.iter().enumerate() {
+        if b == b';' || b == b',' || b == b' ' {
+            cut = i;
+            break;
+        }
+    }
+    let mut lowered: Vec<u8> = full[..cut].to_vec();
+    lowered.iter_mut().for_each(|b| *b = b.to_ascii_lowercase());
+    // The lookup key is the lowered, cut type; content_type_dup
+    // keeps the FULL original string (C restores the cut char).
+    let found = crate::zend_hash::zend_hash_str_find_ptr(
+        std::mem::transmute(&raw const (*sg).known_post_content_types),
+        lowered.as_ptr() as *const ::core::ffi::c_char,
+        cut,
+    );
+    let mut post_reader_func: Option<unsafe extern "C" fn() -> ()> = None;
+    if !found.is_null() {
+        // The stored pointer is a php_post_entries element (the
+        // content-types module's copy); the opcache copy is
+        // layout-identical, so read it through the sapi_globals
+        // type to call the reader without further transmutes.
+        let entry = found as *mut crate::ext_opcache_zend_accelerator::sapi_post_entry;
+        (*sg).request_info.post_entry = entry;
+        post_reader_func = (*entry).post_reader;
+    } else {
+        (*sg).request_info.post_entry = ::core::ptr::null_mut();
+        if (*module).default_post_reader.is_none() {
+            // C calls sapi_module.sapi_error (unset in the harness);
+            // the CLI equivalent is a plain warning.
+            crate::zend::zend_error(
+                crate::zend::E_WARNING,
+                b"Unsupported content type:  '%s'\0".as_ptr() as *const ::core::ffi::c_char,
+                content_type,
+            );
+            return;
+        }
+    }
+    (*sg).request_info.content_type_dup =
+        crate::zend_alloc::_estrndup(content_type, full.len());
+    if let Some(reader) = post_reader_func {
+        reader();
+    }
+    if let Some(default) = (*module).default_post_reader {
+        default();
+    }
+}
+
+/// `sapi_read_standard_form_data` (main/SAPI.c:258): the
+/// application/x-www-form-urlencoded post reader — buffer the whole
+/// body into a temp stream (SG(request_info).request_body) via
+/// read_post, so php_std_post_handler and php://input can read it.
+/// Enforces post_max_size (SG(post_max_size), from the post_max_size
+/// ini) with the C warnings.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_read_standard_form_data() {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    // REQUEST_PARSE_BODY_OPTION_GET(post_max_size, SG(post_max_size)):
+    // the options cache is zeroed by sapi_activate, so the default
+    // (the post_max_size ini, in SG(post_max_size)) applies.
+    let post_max_size = (*sg).post_max_size;
+    if post_max_size > 0 && (*sg).request_info.content_length > post_max_size {
+        crate::zend::zend_error(
+            crate::zend::E_WARNING,
+            b"POST Content-Length of %ld bytes exceeds the limit of %ld bytes\0".as_ptr()
+                as *const ::core::ffi::c_char,
+            (*sg).request_info.content_length,
+            post_max_size,
+        );
+        return;
+    }
+    let tmpdir = crate::main_main::core_globals.upload_tmp_dir;
+    let body = crate::main_streams_memory::_php_stream_temp_create_ex(
+        crate::main_streams_memory::TEMP_STREAM_DEFAULT,
+        0x4000,
+        tmpdir,
+    );
+    (*sg).request_info.request_body = std::mem::transmute(body);
+    if (*module).read_post.is_some() {
+        loop {
+            let mut buffer = [0 as ::core::ffi::c_char; 0x4000];
+            let read_bytes = sapi_read_post_block(buffer.as_mut_ptr(), 0x4000);
+            if read_bytes > 0 {
+                let written = crate::main_streams::_php_stream_write(
+                    std::mem::transmute(body),
+                    buffer.as_ptr(),
+                    read_bytes,
+                );
+                if written as usize != read_bytes {
+                    crate::main_streams::_php_stream_truncate_set_size(
+                        std::mem::transmute(body),
+                        0,
+                    );
+                    crate::zend::zend_error(
+                        crate::zend::E_WARNING,
+                        b"POST data can't be buffered; all data discarded\0".as_ptr()
+                            as *const ::core::ffi::c_char,
+                    );
+                    break;
+                }
+            }
+            if post_max_size > 0 && (*sg).read_post_bytes > post_max_size {
+                crate::zend::zend_error(
+                    crate::zend::E_WARNING,
+                    b"Actual POST length does not match Content-Length, and exceeds %ld bytes\0"
+                        .as_ptr() as *const ::core::ffi::c_char,
+                    post_max_size,
+                );
+                break;
+            }
+            if read_bytes < 0x4000 {
+                break;
+            }
+        }
+        crate::main_streams::_php_stream_seek(std::mem::transmute(body), 0, 0);
+    }
+}
+
 
 // ---------------------------------------------------------------------------
 // `zif_header_register_callback` (main/SAPI.c:111, round 17) — FAITHFUL,
@@ -1211,9 +1474,8 @@ pub unsafe extern "C" fn zif_header_register_callback(
 // return its address, or NULL if there is no path or the stat
 // fails. The harness never sets get_stat and never sets
 // path_translated (scripts are compiled from a string, there is
-// no script file), so in the harness this always returns NULL —
-// which is exactly why `getlastmod()` is false in the harness
-// (and in the C oracle run with `-r`, which also has no file).
+// no script file), so the path falls back to CLI_SCRIPT_FILENAME
+// (round 19) — the script path the harness sets for every request.
 // If SAPI.c is ever translated, gen-shim.py removes this
 // automatically.
 // ---------------------------------------------------------------------------
@@ -1233,12 +1495,23 @@ pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_funct
         return get_stat() as *mut crate::ext_standard_basic_functions::stat;
     }
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    if (*sg).request_info.path_translated.is_null() {
+    // Round 19: fall back to CLI_SCRIPT_FILENAME (set by the harness in
+    // run_script_inner for every request) when path_translated is NULL —
+    // the harness compiles the main script from a string and never sets
+    // path_translated, so without this getlastmod()/getmyinode() are
+    // always false and getmyuid()/getmygid() return the process ids.
+    // For `php -r` the path does not exist, so stat fails and this still
+    // returns NULL, exactly like C.
+    let mut path = (*sg).request_info.path_translated;
+    if path.is_null() {
+        path = CLI_SCRIPT_FILENAME;
+    }
+    if path.is_null() {
         return ::core::ptr::null_mut();
     }
-    // VCWD_STAT(SG(request_info).path_translated, &SG(global_stat)).
+    // VCWD_STAT(path, &SG(global_stat)).
     let ret = libc::stat(
-        (*sg).request_info.path_translated as *const ::core::ffi::c_char,
+        path as *const ::core::ffi::c_char,
         &raw mut (*sg).global_stat as *mut libc::stat,
     );
     if ret == -1 {

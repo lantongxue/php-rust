@@ -3438,6 +3438,23 @@ pub unsafe extern "C" fn zm_startup_file(
     register_file_symbols(module_number);
     return SUCCESS;
 }
+
+/// Round 19: register the stream-context resource type (the
+/// `zend_register_list_destructors_ex` half of `zm_startup_file`,
+/// split out so the harness can call it per request without
+/// re-running the ini-entries half). The harness re-inits the
+/// list_destructors table every request_startup
+/// (`zend_init_rsrc_list_dtors`), so a Once registration would be
+/// wiped; per-request is what keeps `stream_context_create()`
+/// resources typed "stream-context".
+pub unsafe extern "C" fn php_register_stream_context_dtor() {
+    le_stream_context = zend_register_list_destructors_ex(
+        Some(file_context_dtor as unsafe extern "C" fn(*mut zend_resource) -> ()),
+        None,
+        b"stream-context\0" as *const u8 as *const ::core::ffi::c_char,
+        0,
+    );
+}
 #[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_file(
     mut type_0: ::core::ffi::c_int,

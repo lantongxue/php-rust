@@ -163,6 +163,12 @@ def run_php(cmd, code_path, ini, env_extra):
     env["TEST_PHP_EXECUTABLE_ESCAPED"] = shlex.quote(cmd[0])
     try:
         p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           # Round 19: a pipe stdin, not the inherited one:
+                           # a backgrounded runner hands the child
+                           # /dev/null (seekable), which makes
+                           # file_get_contents_error001 fail on BOTH
+                           # sides; a pipe matches a foreground run.
+                           stdin=subprocess.PIPE,
                            env=env, timeout=60)
         return p.returncode, p.stdout.decode("utf-8", errors="replace")
     except subprocess.TimeoutExpired as e:
@@ -213,6 +219,17 @@ def main():
     if not os.path.exists(args.oracle):
         print(f"oracle not found: {args.oracle}", file=sys.stderr)
         return 2
+    # Round 19: resolve both executables to absolute paths. A relative
+    # --rust-cmd leaks into TEST_PHP_EXECUTABLE(_ESCAPED) and PHP_BINARY,
+    # and tests that spawn the executable from another directory
+    # (bug46024: proc_open from the test dir; php_cli_server.inc from
+    # its docroot) fail with "not found" / posix_spawn ENOENT — the
+    # oracle side is always absolute, so the Rust side must be too.
+    args.oracle = os.path.abspath(args.oracle)
+    if args.rust_cmd:
+        parts = args.rust_cmd.split()
+        parts[0] = os.path.abspath(parts[0])
+        args.rust_cmd = " ".join(shlex.quote(p) for p in parts)
 
     # Which extensions are available in the oracle (for --EXTENSIONS--).
     p = subprocess.run([args.oracle, "-m"], capture_output=True, text=True)

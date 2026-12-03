@@ -140,7 +140,7 @@ extern "C" {
         size: size_t,
         copy_size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_mm_delayed_error_or_panic(delay: bool, format: *const ::core::ffi::c_char, ...);
+    fn zend_mm_delayed_error_or_panic(delay: bool, format: *const ::core::ffi::c_char, args: *const u64, nargs: ::core::ffi::c_int);
     fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
@@ -2067,13 +2067,18 @@ pub unsafe extern "C" fn zend_hash_check_size(mut nSize: uint32_t, mut fallible:
     if nSize <= HT_MIN_SIZE as uint32_t {
         return HT_MIN_SIZE as uint32_t;
     } else if (nSize > 0x40000000 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        // Round 19: explicit integer args (see zend_mm_delayed_error in zend_alloc.rs).
+        let overflow_args: [u64; 3] = [
+            nSize as u64,
+            ::core::mem::size_of::<Bucket>() as u64,
+            ::core::mem::size_of::<Bucket>() as u64,
+        ];
         zend_mm_delayed_error_or_panic(
             fallible,
             b"Possible integer overflow in memory allocation (%u * %zu + %zu)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            nSize,
-            ::core::mem::size_of::<Bucket>(),
-            ::core::mem::size_of::<Bucket>(),
+            overflow_args.as_ptr(),
+            3,
         );
         return 0 as uint32_t;
     }
@@ -4744,13 +4749,18 @@ pub unsafe extern "C" fn zend_hash_packed_fgrow(
     mut fallible: bool,
 ) -> zend_result {
     if (*ht).nTableSize >= HT_MAX_SIZE as uint32_t {
+        // Round 19: explicit integer args (see zend_mm_delayed_error in zend_alloc.rs).
+        let overflow_args: [u64; 3] = [
+            (*ht).nTableSize.wrapping_mul(2 as uint32_t) as u64,
+            ::core::mem::size_of::<Bucket>() as u64,
+            ::core::mem::size_of::<Bucket>() as u64,
+        ];
         zend_mm_delayed_error_or_panic(
             fallible,
             b"Possible integer overflow in memory allocation (%u * %zu + %zu)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            (*ht).nTableSize.wrapping_mul(2 as uint32_t),
-            ::core::mem::size_of::<Bucket>(),
-            ::core::mem::size_of::<Bucket>(),
+            overflow_args.as_ptr(),
+            3,
         );
         return FAILURE;
     }
@@ -8183,14 +8193,19 @@ pub unsafe extern "C" fn zend_hash_do_fresize(
         };
         zend_hash_rehash(ht);
     } else {
+        // Round 19: explicit integer args (see zend_mm_delayed_error in zend_alloc.rs).
+        let overflow_args: [u64; 3] = [
+            (*ht).nTableSize.wrapping_mul(2 as uint32_t) as u64,
+            (::core::mem::size_of::<Bucket>() as usize)
+                .wrapping_add(::core::mem::size_of::<uint32_t>() as usize) as u64,
+            ::core::mem::size_of::<Bucket>() as u64,
+        ];
         zend_mm_delayed_error_or_panic(
             fallible,
             b"Possible integer overflow in memory allocation (%u * %zu + %zu)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            (*ht).nTableSize.wrapping_mul(2 as uint32_t),
-            (::core::mem::size_of::<Bucket>() as usize)
-                .wrapping_add(::core::mem::size_of::<uint32_t>() as usize),
-            ::core::mem::size_of::<Bucket>(),
+            overflow_args.as_ptr(),
+            3,
         );
         return FAILURE;
     }

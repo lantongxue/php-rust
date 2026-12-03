@@ -139,6 +139,10 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
+    // Round 19: used by php_call_shutdown_functions to recognise a
+    // pending control-flow exception (see there).
+    fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
+    fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn open_file_for_scanning(file_handle: *mut zend_file_handle) -> zend_result;
     fn zend_make_compiled_string_description(
@@ -9710,6 +9714,37 @@ unsafe extern "C" fn user_tick_function_compare(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_call_shutdown_functions() {
+    // Round 19: C resets the delayed-OOM state to NONE at the top of
+    // php_request_shutdown (main/main.c:1992), before step 1 (shutdown
+    // functions), so a fatal OOM no longer suppresses the calls inside
+    // shutdown functions (ZEND_HAS_OOM() stays true while the state is
+    // HANDLED, and the VM's DO_FCALL handlers skip all calls). The
+    // harness's request_tail mirrors php_request_shutdown piecemeal and
+    // never calls it, so the reset belongs here, at the first user-code
+    // step of the shutdown sequence. This is the same reset the translated
+    // php_request_shutdown does at the top of its own shutdown path.
+    executor_globals.delayed_oom.state = ZEND_OOM_STATE_NONE;
+    // Round 19: also drop a pending unwind/graceful exit. C's
+    // zend_execute_script always runs a pending exception through
+    // zend_exception_error (which clears EG(exception) at entry and
+    // does nothing more for these two control-flow classes) before
+    // php_request_shutdown, so shutdown functions run with a clear
+    // EG(exception) — and zend_call_function refuses to call anything
+    // while one is pending. The harness's unwind-exit shortcut (it
+    // returns EG(exit_status) after exit()/die() and after an OOM
+    // fatal, whose handler throws UnwindExit) skips that clearing,
+    // so without this no shutdown function runs after exit() or an
+    // OOM fatal. Only these two classes are cleared: a real pending
+    // Error/Exception must keep blocking calls, exactly as C does.
+    // The object is released, as zend_exception_error does.
+    if !executor_globals.exception.is_null()
+        && (zend_is_unwind_exit(executor_globals.exception)
+            || zend_is_graceful_exit(executor_globals.exception))
+    {
+        let ex = executor_globals.exception;
+        executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+        zend_object_release(ex);
+    }
     if !basic_globals.user_shutdown_function_names.is_null() {
         let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
