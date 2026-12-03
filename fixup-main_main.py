@@ -59,6 +59,13 @@ loads that path and writes src/main_main.rs.
    the harness never calls zend_startup) — without it the first
    include/require panics on the None expect in
    _php_stream_open_wrapper_ex (USE_PATH branch).
+13. Round 29: `php_build_date` is `__DATE__ " " __TIME__` in C
+   (main/main.c:105), but the transpile freezes the transpile-time
+   date, so phpinfo() and the PHP_BUILD_DATE constant reported a
+   stale date. Replace the frozen literal with a `build_date_bytes()`
+   const fn reading the build.rs-emitted PHP_C2RUST_BUILD_DATE env
+   (exactly the __DATE__/__TIME__ shape, 20 chars), so the binary
+   reports its own build time like the oracle does.
 
 2880-line TU; defines the SAPI/core layer: `php_error_docref` /
 `php_verror` (the warning/error path — landing this fixes the
@@ -320,5 +327,39 @@ old = "unsafe extern \"C\" fn php_resolve_path_for_zend(mut filename: *mut zend_
 assert text.count(old) == 1
 text = text.replace(old, "pub " + old, 1)
 print("made php_resolve_path_for_zend pub (round 16)")
+
+# 13. Round 29: `php_build_date` from the build time, not the
+# transpile-time frozen literal (see docstring). The transpiled
+# initializer is `transmute(...(*b"<frozen date>\0"))` — match it
+# with a regex since the frozen date varies by transpile.
+pattern = re.compile(
+    r"pub static mut php_build_date: \[::core::ffi::c_char; 21\] = unsafe \{\s*"
+    r"::core::mem::transmute::<\[u8; 21\], \[::core::ffi::c_char; 21\]>\(\*b\"[^\"]*\"\)\s*\};"
+)
+new = """pub static mut php_build_date: [::core::ffi::c_char; 21] = unsafe {
+    ::core::mem::transmute::<[u8; 21], [::core::ffi::c_char; 21]>(build_date_bytes())
+};
+
+/// Round 29: C's `php_build_date` is `__DATE__ " " __TIME__` — the
+/// date/time main.c was compiled (main/main.c:105). The c2rust
+/// transpile froze the transpile-time date, so phpinfo() and the
+/// PHP_BUILD_DATE constant reported a stale date. build.rs emits the
+/// current build time as PHP_C2RUST_BUILD_DATE in exactly the
+/// __DATE__/__TIME__ shape ("Mmm dd yyyy HH:MM:SS", always 20 chars,
+/// day space-padded), so this binary reports its own build time like
+/// the oracle does.
+const fn build_date_bytes() -> [u8; 21] {
+    let s = env!("PHP_C2RUST_BUILD_DATE").as_bytes();
+    let mut out = [0u8; 21];
+    let mut i = 0;
+    while i < 20 {
+        out[i] = s[i];
+        i += 1;
+    }
+    out
+}"""
+assert len(pattern.findall(text)) == 1, "php_build_date initializer not found (exactly 1 expected)"
+text = pattern.sub(new, text, count=1)
+print("php_build_date now from PHP_C2RUST_BUILD_DATE (round 29)")
 
 save(MODULE, text)

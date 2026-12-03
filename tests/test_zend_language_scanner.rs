@@ -2054,6 +2054,16 @@ fn end_to_end_ini_value_forms_lib_path() {
             // (prefix stored; oracle -d probes).
             ("E_ALL\nfoo", "string(5) \"30719\"\n"),
             ("foo\nbar", "string(3) \"foo\"\n"),
+            // Round 29: a one-char varname WITHOUT a fallback parses
+            // fine (`${X}` -> "" when unset), and a `:-` fallback
+            // works when the raw name text is 2+ chars (`${XY}`,
+            // `${ X}` with a leading space, `${X }` with a trailing
+            // space — the scanner's `:-` check only fires on the
+            // chars right after the FIRST matched char).
+            ("${X}", "string(0) \"\"\n"),
+            ("${XY:-E_ALL}", "string(5) \"30719\"\n"),
+            ("${ X:-E_ALL}", "string(5) \"30719\"\n"),
+            ("${X :-E_ALL}", "string(5) \"30719\"\n"),
         ];
         for (value, want) in cases {
             let (out, _) = run_script_named(
@@ -2068,7 +2078,14 @@ fn end_to_end_ini_value_forms_lib_path() {
         // stores nothing, so the entry keeps its previous value.
         // (Two pairs in one request: the first sets "X", the second
         // must not overwrite it.)
-        for value in ["E_ALL&", "E_ALL|", "foo$", "E_ALL|(E_WARNING", "E_ALL|~", "~a\"b", "~\"a\"\nb"] {
+        // Round 29: a one-char varname WITH a `:-` fallback is a
+        // syntax error in C (zend_ini_scanner.l:434 — the <ST_VARNAME>
+        // LABEL_CHAR rule matches one char, then the `:-` check fires
+        // and TC_FALLBACK is returned without TC_VARNAME), so the
+        // pair must not overwrite either — including when the
+        // one-char name is nested inside another fallback, and when
+        // the "name" is a lone `:` (`${::-default}`).
+        for value in ["E_ALL&", "E_ALL|", "foo$", "E_ALL|(E_WARNING", "E_ALL|~", "~a\"b", "~\"a\"\nb", "${X:-E_ALL}", "${X:-}", "foo${X:-bar}baz", "${::-default}", "${UNDEFINED_VAR_XYZ:-${X:-E_ALL}}"] {
             let (out, _) = run_script_named(
                 "<?php var_dump(ini_get(\"default_charset\"));",
                 "test.php",
@@ -2107,6 +2124,35 @@ fn end_to_end_phpinfo_text_mode() {
         // CLI text mode: no HTML at all (the harness sets
         // sapi_module.phpinfo_as_text = 1, like the CLI SAPI).
         assert!(!out.contains(&b'<'));
+    }
+}
+
+#[test]
+fn end_to_end_php_build_date() {
+    unsafe {
+        // Round 29: C's php_build_date is `__DATE__ " " __TIME__`
+        // (main/main.c:105) — the date/time main.c was compiled.
+        // The c2rust transpile froze the transpile-time date
+        // ("Dec  1 2026 18:30:25"), so phpinfo() and the
+        // PHP_BUILD_DATE constant reported a stale date; build.rs now
+        // emits the build time as PHP_C2RUST_BUILD_DATE. The value
+        // must be the 20-char __DATE__/__TIME__ shape and must match
+        // between the constant and the phpinfo() Build Date row.
+        let out = run_script("<?php var_dump(PHP_BUILD_DATE);");
+        assert!(out.starts_with(b"string(20) \""));
+        assert!(out.ends_with(b"\"\n"));
+        let date = &out[12..32];
+        assert_eq!(date.len(), 20);
+        // "Mmm dd yyyy HH:MM:SS" (day space-padded).
+        assert_eq!(date[3], b' ');
+        assert_eq!(date[6], b' ');
+        assert_eq!(date[11], b' ');
+        assert_eq!(date[14], b':');
+        assert_eq!(date[17], b':');
+        // Not the frozen transpile-time date.
+        assert_ne!(date, b"Dec  1 2026 18:30:25");
+        let info = run_script("<?php phpinfo(INFO_GENERAL);");
+        assert!(info.windows(20).any(|w| w == date));
     }
 }
 

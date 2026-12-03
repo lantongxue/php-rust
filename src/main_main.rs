@@ -3569,8 +3569,29 @@ pub static mut core_globals: php_core_globals = _php_core_globals {
 };
 #[no_mangle]
 pub static mut php_build_date: [::core::ffi::c_char; 21] = unsafe {
-    ::core::mem::transmute::<[u8; 21], [::core::ffi::c_char; 21]>(*b"Dec  1 2026 18:30:25\0")
+    ::core::mem::transmute::<[u8; 21], [::core::ffi::c_char; 21]>(build_date_bytes())
 };
+
+/// Round 29: C's `php_build_date` is `__DATE__ " " __TIME__` — the
+/// date/time main.c was compiled (main/main.c:105). The c2rust
+/// transpile froze the transpile-time date ("Dec  1 2026 18:30:25"),
+/// so phpinfo() and the PHP_BUILD_DATE constant reported a stale
+/// date. build.rs emits the current build time as
+/// PHP_C2RUST_BUILD_DATE in exactly the __DATE__/__TIME__ shape
+/// ("Mmm dd yyyy HH:MM:SS", always 20 chars, day space-padded),
+/// so this binary reports its own build time like the oracle does.
+/// This replaces the transpiled literal; keep it in sync via
+/// fixup-main_main.py (item 13) if main.c is ever re-transpiled.
+const fn build_date_bytes() -> [u8; 21] {
+    let s = env!("PHP_C2RUST_BUILD_DATE").as_bytes();
+    let mut out = [0u8; 21];
+    let mut i = 0;
+    while i < 20 {
+        out[i] = s[i];
+        i += 1;
+    }
+    out
+}
 #[no_mangle]
 pub unsafe extern "C" fn php_version() -> *const ::core::ffi::c_char {
     return PHP_VERSION.as_ptr();

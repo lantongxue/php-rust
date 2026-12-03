@@ -3843,6 +3843,23 @@ impl<'a> IniValueParser<'a> {
         if self.chars.get(self.pos) == Some(&b':')
             && self.chars.get(self.pos + 1) == Some(&b'-')
         {
+            // Round 29: C's scanner quirk for one-char varnames with a
+            // `:-` fallback (zend_ini_scanner.l:434): the <ST_VARNAME>
+            // LABEL_CHAR rule matches a single char, then checks
+            // whether the next two chars are `:-`; when the scanned
+            // name is exactly one char the check fires and the scanner
+            // returns TC_FALLBACK without ever returning TC_VARNAME,
+            // so the parse errors and the entry keeps its previous
+            // value (`${X:-E_ALL}` errors on the oracle, while
+            // `${XY:-E_ALL}`, `${ X:-E_ALL}` and `${X :-E_ALL}` all
+            // resolve — the raw name text is 2+ chars there). A
+            // one-char name WITHOUT a fallback (`${X}`) parses fine,
+            // so only this branch is affected; the `}` branch above
+            // is untouched. Nested fallbacks inherit this through
+            // parse_var_string_list_text -> parse_var_ref.
+            if name_raw.len() == 1 {
+                return None;
+            }
             self.pos += 2;
             let default = self.scan_default_text()?;
             // The cursor is at the closing `}`.
