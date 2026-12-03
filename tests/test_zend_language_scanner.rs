@@ -2039,6 +2039,19 @@ fn end_to_end_ini_value_forms_lib_path() {
             ),
             // String constant (registered before php_init_config).
             ("PHP_VERSION", "string(10) \"8.5.14-dev\"\n"),
+            // Round 30: only module-0 constants (Zend + main
+            // symbols) exist at php_init_config time in C — a bare
+            // extension constant stays literal in the oracle, so
+            // the fallback must not resolve it either (M_PI is
+            // standard-MINIT, DATE_ATOM is date-MINIT,
+            // DIRECTORY_SEPARATOR is basic-MINIT; PHP_SAPI /
+            // PHP_INT_MAX are main symbols and do resolve).
+            ("M_PI", "string(4) \"M_PI\"\n"),
+            ("DATE_ATOM", "string(9) \"DATE_ATOM\"\n"),
+            ("M_PI|4", "string(1) \"4\"\n"),
+            ("PHP_SAPI", "string(3) \"cli\"\n"),
+            ("PHP_INT_MAX", "string(19) \"9223372036854775807\"\n"),
+            ("DIRECTORY_SEPARATOR", "string(19) \"DIRECTORY_SEPARATOR\"\n"),
             // A BOOL word is a complete statement: TRUE|E_ALL stores
             // "1" (the oracle also prints a syntax error to stderr,
             // which the fallback deliberately does not reproduce).
@@ -2153,6 +2166,68 @@ fn end_to_end_php_build_date() {
         assert_ne!(date, b"Dec  1 2026 18:30:25");
         let info = run_script("<?php phpinfo(INFO_GENERAL);");
         assert!(info.windows(20).any(|w| w == date));
+    }
+}
+
+/// Round 30: the CLI binary itself — `php -v` / `--version` print
+/// C's php_get_version banner (main/main.c:126) and exit 0, and
+/// bare main constants in -d pairs resolve at startup (Fix 1:
+/// register_main_symbols runs before php_init_config, like C).
+/// Spawns the release CLI via CARGO_BIN_EXE_php (cargo builds the
+/// bin when running `cargo test --test ...`, verified round 30).
+#[test]
+fn end_to_end_cli_version_and_startup_constants() {
+    let php = env!("CARGO_BIN_EXE_php");
+    let run = |args: &[&str]| -> (String, String, i32) {
+        let out = std::process::Command::new(php)
+            .args(args)
+            .output()
+            .unwrap_or_else(|e| panic!("failed to run {php}: {e}"));
+        (
+            String::from_utf8_lossy(&out.stdout).into_owned(),
+            String::from_utf8_lossy(&out.stderr).into_owned(),
+            out.status.code().unwrap_or(-1),
+        )
+    };
+    // -v: 4 lines; the build date is this binary's own build time,
+    // so only its shape is asserted (20 chars, "Mmm dd yyyy
+    // HH:MM:SS"), like the php_build_date test.
+    let (stdout, stderr, code) = run(&["-v"]);
+    assert_eq!(code, 0);
+    assert_eq!(stderr, "");
+    let lines: Vec<&str> = stdout.lines().collect();
+    assert_eq!(lines.len(), 4);
+    assert!(lines[0].starts_with("PHP 8.5.14-dev (cli) (built: "), "{}", lines[0]);
+    assert!(lines[0].ends_with(") (NTS)"), "{}", lines[0]);
+    let date = &lines[0]["PHP 8.5.14-dev (cli) (built: ".len()..lines[0].len() - ") (NTS)".len()];
+    assert_eq!(date.len(), 20, "build date {date:?}");
+    assert_eq!(lines[1], "Copyright (c) The PHP Group");
+    assert_eq!(lines[2], "Zend Engine v4.5.14-dev, Copyright (c) Zend Technologies");
+    assert_eq!(lines[3], "    with Zend OPcache v8.5.14-dev, Copyright (c), by Zend Technologies");
+    // --version is the same banner; -v wins over -r/a file.
+    let (stdout2, _, code2) = run(&["--version"]);
+    assert_eq!(code2, 0);
+    assert_eq!(stdout2, stdout);
+    let (stdout3, _, code3) = run(&["-v", "-r", "echo 'nope';"]);
+    assert_eq!(code3, 0);
+    assert_eq!(stdout3, stdout);
+    // Bare main constants resolve at startup (oracle-verified);
+    // bare extension constants stay literal.
+    for (value, want) in [
+        ("PHP_VERSION", "8.5.14-dev"),
+        ("PHP_SAPI", "cli"),
+        ("PHP_INT_MAX", "9223372036854775807"),
+        ("M_PI", "M_PI"),
+        ("DIRECTORY_SEPARATOR", "DIRECTORY_SEPARATOR"),
+    ] {
+        let (out, _, c) = run(&[
+            "-d",
+            &format!("error_reporting={value}"),
+            "-r",
+            "echo ini_get(\"error_reporting\");",
+        ]);
+        assert_eq!(c, 0);
+        assert_eq!(out, want, "value {value}");
     }
 }
 

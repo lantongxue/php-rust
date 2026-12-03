@@ -3,7 +3,7 @@
 //! .phpt runner (tools/run-phpt.py --rust-cmd) can compare the Rust
 //! side against the C oracle.
 //!
-//! Usage: `php [-d name=value]... [-n] [-f <file>] [-r <code>] [-i] <file.php> [args...]`
+//! Usage: `php [-d name=value]... [-n] [-f <file>] [-r <code>] [-i] [-v] <file.php> [args...]`
 //!   -d name=value  set an ini entry (may repeat; `-dname=value` too)
 //!   -n             no php.ini (no-op: the harness never reads one)
 //!   -f <file>      parse and execute a file (same as a positional file)
@@ -12,6 +12,9 @@
 //!                   is prefixed with `<?php ` unless it already
 //!                   starts with `<?`)
 //!   -i             print phpinfo() and exit
+//!   -v, --version  print the version banner (C's php_get_version)
+//!                   and exit 0 — no engine startup, and it wins
+//!                   over -r/a file, like the C CLI
 //!   -S <addr>      run the built-in web server on addr (host:port,
 //!                  port 0 = pick one; the banner prints the real
 //!                  port) — round 19, see php_c2rust::cli_server
@@ -107,8 +110,33 @@ fn parse_d(kv: &str) -> Option<(String, String)> {
 
 fn usage_error(msg: &str) -> ExitCode {
     eprintln!("{msg}");
-    eprintln!("Usage: php [-d name=value]... [-n] [-f <file>] [-r <code>] [-i] <file.php> [args...]");
+    eprintln!("Usage: php [-d name=value]... [-n] [-f <file>] [-r <code>] [-i] [-v] <file.php> [args...]");
     ExitCode::from(1)
+}
+
+/// Read a NUL-terminated c_char version constant as &str.
+fn c_str(bytes: &[::core::ffi::c_char]) -> &str {
+    unsafe { std::ffi::CStr::from_ptr(bytes.as_ptr()) }
+        .to_str()
+        .unwrap_or("?")
+}
+
+/// Round 30: `php -v` / `--version` — C's php_get_version
+/// (main/main.c:126): `PHP %s (cli) (built: %s) (NTS)`, the
+/// copyright line, then get_zend_version() (`Zend Engine v...`
+/// plus one `    with ...` line per loaded Zend extension — the
+/// oracle build has Zend OPcache, and the Rust binary registers
+/// the same hand-built extension in the harness). The build date
+/// is the binary's own build time (R29's PHP_C2RUST_BUILD_DATE),
+/// so it differs from the oracle's by construction, like the
+/// phpinfo() Build Date row.
+fn print_version() {
+    let php_version = c_str(&php_c2rust::main_main::PHP_VERSION);
+    let zend_version = c_str(&php_c2rust::zend_builtin_functions::ZEND_VERSION);
+    println!("PHP {php_version} (cli) (built: {}) (NTS)", env!("PHP_C2RUST_BUILD_DATE"));
+    println!("Copyright (c) The PHP Group");
+    println!("Zend Engine v{zend_version}, Copyright (c) Zend Technologies");
+    println!("    with Zend OPcache v{php_version}, Copyright (c), by Zend Technologies");
 }
 
 /// C's HARDCODED_INI (sapi/cli/php_cli.c:116), prepended to the -d
@@ -128,6 +156,8 @@ fn main() -> ExitCode {
     let mut file: Option<String> = None;
     let mut code: Option<String> = None;
     let mut info = false;
+    // Round 30: `-v` / `--version` (see print_version below).
+    let mut version = false;
     // Round 19: built-in server (-S addr, -t docroot). The
     // positional arg after -S is the router script (C's do_cli
     // takes argv[php_optind] as the router), not a file to run.
@@ -235,6 +265,11 @@ fn main() -> ExitCode {
             i += 1;
             continue;
         }
+        if arg == "-v" || arg == "--version" {
+            version = true;
+            i += 1;
+            continue;
+        }
         if arg == "-S" {
             match raw.get(i + 1) {
                 Some(a) => server_addr = Some(a.clone()),
@@ -277,6 +312,10 @@ fn main() -> ExitCode {
                     }
                     b'i' => {
                         info = true;
+                        j += 1;
+                    }
+                    b'v' => {
+                        version = true;
                         j += 1;
                     }
                     b'f' | b'r' | b'd' | b'c' | b'S' | b't' => {
@@ -345,6 +384,14 @@ fn main() -> ExitCode {
             trailing = raw[i + 1..].to_vec();
         }
         break;
+    }
+
+    // Round 30: `-v` / `--version` wins over everything and exits
+    // without starting the engine, like C's do_cli — a file or -r
+    // after it is never run, and no -d pair is applied.
+    if version {
+        print_version();
+        return ExitCode::SUCCESS;
     }
 
     // Round 19: build sapi_module.ini_entries (HARDCODED_INI + -d

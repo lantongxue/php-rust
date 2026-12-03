@@ -921,6 +921,25 @@ pub unsafe fn request_startup() {
     // oracle. Same signature, no transmute needed. Idempotent
     // assignment, safe to run on every request_startup.
     z::zend_getenv = Some(crate::zend_alloc_shim::sapi_getenv);
+    // Round 30: the main constants (`register_main_symbols`,
+    // main/main_arginfo.h — PHP_VERSION/PHP_EOL/PHP_INT_MAX/PHP_OS/
+    // PHP_OUTPUT_HANDLER_*/UPLOAD_ERR_* and 73 in all, plus PHP_SAPI
+    // / PHP_BINARY from sapi_module.name / core_globals.php_binary).
+    // Moved up from the MINIT block below: in C, php_module_startup
+    // calls register_main_symbols (main/main.c:2321) BEFORE
+    // php_init_config (main/main.c:2327), so a bare main constant in
+    // a -d pair resolves at startup (`-d error_reporting=PHP_VERSION`
+    // -> "8.5.14-dev", `-d error_reporting=PHP_SAPI` -> "cli")
+    // instead of staying literal. Per request like the basic/file
+    // symbols (the constants table is rebuilt per request); the call
+    // needs only EG(zend_constants) (init'd above) + sapi_module.name
+    // (set to "cli" at the top of this function) + php_binary (set by
+    // the CLI bin before the first request, NULL in lib tests — same
+    // as before the move).
+    // (STDIN/STDOUT/STDERR are NOT here: the CLI SAPI builds them
+    // from the stdio streams with php_stream_to_zval, which is not
+    // translated — recorded gap.)
+    mm::register_main_symbols(CORE_MODULE_NUMBER);
     // Round 19: run the translated `php_init_config` (main/php_ini.c)
     // — the round-9 hash-only init above is subsumed by it: it does
     // the same `zend_hash_init(&configuration_hash, 8, NULL,
@@ -2307,20 +2326,16 @@ pub unsafe fn request_startup() {
     // the round-11 CRYPT_* MINIT gap (those constants were
     // translated but never registered).
     bf::register_basic_functions_symbols(STANDARD_MODULE_NUMBER);
-    // Round 16: the main constants (`register_main_symbols`,
-    // main/main_arginfo.h — PHP_VERSION/PHP_EOL/PHP_INT_MAX/PHP_OS/
-    // PHP_OUTPUT_HANDLER_*/UPLOAD_ERR_* and 73 in all) + the dir
-    // symbols (GLOB_*/SCANDIR_* via zm_startup_dir, which also
-    // registers the Directory class — per request like the date
-    // classes) + the userspace stream symbols (STREAM_* via
+    // Round 16: the dir symbols (GLOB_*/SCANDIR_* via zm_startup_dir,
+    // which also registers the Directory class — per request like the
+    // date classes) + the userspace stream symbols (STREAM_* via
     // zm_startup_user_streams). The harness never ran any of these,
     // so .phpt tests using PHP_EOL/PHP_INT_MAX/PHP_VERSION failed
     // with "Undefined constant". Per request like the basic/file
     // symbols (the constants table is rebuilt per request).
-    // (STDIN/STDOUT/STDERR are NOT here: the CLI SAPI builds them
-    // from the stdio streams with php_stream_to_zval, which is not
-    // translated — recorded gap.)
-    mm::register_main_symbols(CORE_MODULE_NUMBER);
+    // (The main constants moved up before PHP_INIT_CONFIG in round
+    // 30 — C registers them before php_init_config, so -d pairs see
+    // them; see there.)
     // Round 16: PHP_CLI_PROCESS_TITLE is registered by the CLI SAPI
     // itself (sapi/cli/php_cli.c, per request, flags 0) with the
     // value `is_ps_title_available() == PS_TITLE_SUCCESS` — true on
@@ -3203,6 +3218,25 @@ fn ini_constant_string(name: &str) -> String {
         Err(_) => std::ptr::null_mut(),
     };
     if zv.is_null() {
+        return name.to_string();
+    }
+    // Round 30: C parses -d at php_init_config time, when only
+    // module-0 constants exist (Zend constants via
+    // register_zend_constants_symbols(0) + main symbols via
+    // register_main_symbols(0) — main/main.c:2321 before
+    // php_init_config at :2327; extension MINITs run later in
+    // zend_startup_modules). The fallback runs in run_script_inner's
+    // -d loop, after request_startup registered everything, so a
+    // bare extension constant (M_PI, DATE_ATOM, ...) would wrongly
+    // resolve here while the oracle keeps it literal. The module
+    // number rides in value.u2.constant_flags >> 8
+    // (ZEND_CONSTANT_SET_FLAGS). Documented exception: the harness
+    // registers PHP_CLI_PROCESS_TITLE with module 0 too, but C
+    // registers it in the CLI SAPI after php_init_config — the
+    // oracle keeps it literal while the fallback resolves it to
+    // "1". No test passes it as a -d value.
+    let module_number = unsafe { (*zv).u2.constant_flags >> 8 };
+    if module_number != 0 {
         return name.to_string();
     }
     let (type_info, lval, dval, str_0) =
