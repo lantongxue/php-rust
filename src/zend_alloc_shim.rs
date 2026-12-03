@@ -1684,6 +1684,105 @@ pub unsafe extern "C" fn zend_jit_debug_config(
 }
 
 // ---------------------------------------------------------------------------
+// `zend_jit_check_support` / `zend_jit_status`
+// (ext/opcache/jit/zend_jit.c:3772, :835, round 23) — FAITHFUL no-ops,
+// hand-written.
+//
+// The round-22 assessment proved the whole JIT is untranslatable
+// (DynASM Lua DSL + fixed-register ABI) and that all 14 zend_jit_*
+// stubs are unreachable today (the harness never calls
+// zm_startup_opcache; persist paths are guarded by jit_globals.on).
+// These two were still gen-shim abort stubs, so any path that reached
+// them died with exit 134 instead of behaving like a build without
+// JIT support. Downgrade them to what C does on a platform where JIT
+// cannot run:
+//
+// - zend_jit_check_support: C returns FAILURE (and zeroes
+//   JIT_G(enabled)/JIT_G(on)) whenever JIT is incompatible with the
+//   environment. The harness has no JIT, so FAILURE is the faithful
+//   answer; both callers (shared_alloc_mmap.c, ZendAccelerator.c) only
+//   use it as a gate before JIT init, which then stays dormant. Silent:
+//   C's warnings are for specific incompatibilities (DTrace,
+//   execute_ex override, user opcode handlers), none of which is the
+//   diagnosis here.
+// - zend_jit_status: C fills ret["jit"] with enabled/on/kind/
+//   opt_level/opt_flags read from JIT_G plus buffer_size/buffer_free
+//   (0 when dasm_buf is NULL, i.e. JIT never started). The harness
+//   never starts JIT, so the faithful result is the same array read
+//   from the live jit_globals with buffer 0/0. Unreachable today too
+//   (zif_opcache_get_status returns false early while
+//   !accel_startup_ok); this only removes the abort if the accelerator
+//   ever starts.
+// ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
+    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
+    (*jg).enabled = false;
+    (*jg).on = false;
+    -1 // FAILURE: no JIT in this build
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
+    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
+    // array_init(&stats) == _array_init(&stats, 0): a fresh empty array.
+    let mut stats: crate::zend_API::zval = ::core::mem::zeroed();
+    let stats_ptr: *mut crate::zend_API::zval = &raw mut stats;
+    (*stats_ptr).value.arr =
+        crate::zend_hash::_zend_new_array(0) as *mut crate::zend_API::zend_array;
+    (*stats_ptr).u1.type_info = crate::zend_API::IS_ARRAY_EX as u32;
+    // zend_jit.c:839-849, with dasm_buf NULL (JIT never started).
+    crate::zend_API::add_assoc_bool_ex(
+        stats_ptr,
+        b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
+        7,
+        (*jg).enabled,
+    );
+    crate::zend_API::add_assoc_bool_ex(
+        stats_ptr,
+        b"on\0" as *const u8 as *const ::core::ffi::c_char,
+        2,
+        (*jg).on,
+    );
+    crate::zend_API::add_assoc_long_ex(
+        stats_ptr,
+        b"kind\0" as *const u8 as *const ::core::ffi::c_char,
+        4,
+        (*jg).trigger as crate::zend_API::zend_long,
+    );
+    crate::zend_API::add_assoc_long_ex(
+        stats_ptr,
+        b"opt_level\0" as *const u8 as *const ::core::ffi::c_char,
+        9,
+        (*jg).opt_level as crate::zend_API::zend_long,
+    );
+    crate::zend_API::add_assoc_long_ex(
+        stats_ptr,
+        b"opt_flags\0" as *const u8 as *const ::core::ffi::c_char,
+        9,
+        (*jg).opt_flags as crate::zend_API::zend_long,
+    );
+    crate::zend_API::add_assoc_long_ex(
+        stats_ptr,
+        b"buffer_size\0" as *const u8 as *const ::core::ffi::c_char,
+        11,
+        0,
+    );
+    crate::zend_API::add_assoc_long_ex(
+        stats_ptr,
+        b"buffer_free\0" as *const u8 as *const ::core::ffi::c_char,
+        11,
+        0,
+    );
+    crate::zend_API::add_assoc_zval_ex(
+        ret,
+        b"jit\0" as *const u8 as *const ::core::ffi::c_char,
+        3,
+        stats_ptr,
+    );
+}
+
+// ---------------------------------------------------------------------------
 // `sapi_getenv` (main/SAPI.c:1046, round 16) — FAITHFUL, hand-written.
 //
 // The C:

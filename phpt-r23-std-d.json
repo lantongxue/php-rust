@@ -1,0 +1,1064 @@
+{
+  "per_ext": {
+    "standard": {
+      "total": 937,
+      "oracle_pass": 737,
+      "oracle_fail": 104,
+      "skip": 96,
+      "rust_pass": 737,
+      "rust_fail": 104,
+      "rust_notrun": 0
+    }
+  },
+  "total": {
+    "total": 937,
+    "oracle_pass": 737,
+    "oracle_fail": 104,
+    "skip": 96,
+    "rust_pass": 737,
+    "rust_fail": 104,
+    "rust_notrun": 0
+  },
+  "failures": [
+    [
+      "ext/standard/tests/streams/bug70362.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: copy(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/streams/bug70362.txt) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-bug70362.php on line 5\\n\\nWarning: copy(/home/hatch/work"
+    ],
+    [
+      "ext/standard/tests/streams/bug70362.phpt",
+      "rust",
+      "\\nWarning: copy(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/streams/bug70362.txt) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-bug70362.php on line 5\\n\\nWarning: copy(/home/hatch/work"
+    ],
+    [
+      "ext/standard/tests/streams/bug74090.phpt",
+      "oracle-EXPECT",
+      "\\nWarning: stream_socket_sendto(): Operation not permitted\\n in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-bug74090.php on line 21\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/streams/bug74090.phpt",
+      "rust",
+      "\\nWarning: stream_socket_sendto(): Operation not permitted\\n in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-bug74090.php on line 21\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/streams/bug74951.phpt",
+      "oracle-EXPECTF",
+      "\\nWarning: fopen(e0ploit://): Failed to open stream: operation failed in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-bug74951.php on line 7\\n"
+    ],
+    [
+      "ext/standard/tests/streams/bug74951.phpt",
+      "rust",
+      "\\nWarning: fopen(e0ploit://): Failed to open stream: operation failed in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-bug74951.php on line 7\\n"
+    ],
+    [
+      "ext/standard/tests/streams/gh20286.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Cannot redeclare function a() (previously declared in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-gh20286.php:14) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-gh20286.php on line 14\\nStack trace:\\n#0 /home/hatch/workspace/php-"
+    ],
+    [
+      "ext/standard/tests/streams/gh20286.phpt",
+      "rust",
+      "\\nFatal error: Cannot redeclare function a() (previously declared in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-gh20286.php:14) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-gh20286.php on line 14\\nStack trace:\\n#0 /home/hatch/workspace/php-"
+    ],
+    [
+      "ext/standard/tests/streams/gh8409.phpt",
+      "oracle-EXPECTF",
+      "ERROR: this should not be visible\\nOK: persistent stream closed\\n"
+    ],
+    [
+      "ext/standard/tests/streams/gh8409.phpt",
+      "rust",
+      "ERROR: this should not be visible\\nOK: persistent stream closed\\n"
+    ],
+    [
+      "ext/standard/tests/streams/glob-wrapper.phpt",
+      "oracle-EXPECTF",
+      "** Opening /home/hatch/workspace/php-src/ext/standard/tests/streams\\n\\nWarning: opendir(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/streams) is not within the allowed path(s): (/does_not_exist) in /home/hatch/workspace/php-src/ext/standard/tests/streams"
+    ],
+    [
+      "ext/standard/tests/streams/glob-wrapper.phpt",
+      "rust",
+      "** Opening /home/hatch/workspace/php-src/ext/standard/tests/streams\\n\\nWarning: opendir(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/streams) is not within the allowed path(s): (/does_not_exist) in /home/hatch/workspace/php-src/ext/standard/tests/streams"
+    ],
+    [
+      "ext/standard/tests/streams/oom_stream_copy_to_stream_memory.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12587008 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-oom_stream_copy_to_stream_memory.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-ph"
+    ],
+    [
+      "ext/standard/tests/streams/oom_stream_copy_to_stream_memory.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12587008 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-oom_stream_copy_to_stream_memory.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-ph"
+    ],
+    [
+      "ext/standard/tests/streams/oom_stream_get_contents.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12595200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-oom_stream_get_contents.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888"
+    ],
+    [
+      "ext/standard/tests/streams/oom_stream_get_contents.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12595200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-oom_stream_get_contents.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888"
+    ],
+    [
+      "ext/standard/tests/streams/stream_get_line_oom_chunk_size.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104857600 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-stream_get_line_oom_chunk_size.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-php"
+    ],
+    [
+      "ext/standard/tests/streams/stream_get_line_oom_chunk_size.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104857600 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-585888-stream_get_line_oom_chunk_size.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-php"
+    ],
+    [
+      "ext/standard/tests/streams/stream_get_meta_data_file_variation4.phpt",
+      "oracle-EXPECTF",
+      "Create a file:\\narray(9) {\\n  [\"timed_out\"]=>\\n  bool(false)\\n  [\"blocked\"]=>\\n  bool(true)\\n  [\"eof\"]=>\\n  bool(false)\\n  [\"wrapper_type\"]=>\\n  string(9) \"plainfile\"\\n  [\"stream_type\"]=>\\n  string(5) \"STDIO\"\\n  [\"mode\"]=>\\n  string(2) \"w+\"\\n  [\"unread_bytes\"]=>\\n  int(0)\\n  [\"seekable\"]=>\\n  bool(true)\\n  [\"uri\"]=>\\n"
+    ],
+    [
+      "ext/standard/tests/streams/stream_get_meta_data_file_variation4.phpt",
+      "rust",
+      "Create a file:\\narray(9) {\\n  [\"timed_out\"]=>\\n  bool(false)\\n  [\"blocked\"]=>\\n  bool(true)\\n  [\"eof\"]=>\\n  bool(false)\\n  [\"wrapper_type\"]=>\\n  string(9) \"plainfile\"\\n  [\"stream_type\"]=>\\n  string(5) \"STDIO\"\\n  [\"mode\"]=>\\n  string(2) \"w+\"\\n  [\"unread_bytes\"]=>\\n  int(0)\\n  [\"seekable\"]=>\\n  bool(true)\\n  [\"uri\"]=>\\n"
+    ],
+    [
+      "ext/standard/tests/strings/addcslashes_001.phpt",
+      "oracle-EXPECTF",
+      "*** Testing addcslashes() for basic operations ***\\n-- Iteration 1 --\\nstring(37) \"goodyear1\\2345NULL\u0000truefalse\\a\u000b\f\\b\\n\r\t\"\\n-- Iteration 2 --\\naddcslashes(): Argument #2 ($characters) must be of type string, array given\\n-- Iteration 3 --\\nstring(39) \"goodye\\ar12345NULL\u0000truef\\alse\\\\a\u000b\f\\b\\n\r\t\"\\n-- Iteration 4"
+    ],
+    [
+      "ext/standard/tests/strings/addcslashes_001.phpt",
+      "rust",
+      "*** Testing addcslashes() for basic operations ***\\n-- Iteration 1 --\\nstring(37) \"goodyear1\\2345NULL\u0000truefalse\\a\u000b\f\\b\\n\r\t\"\\n-- Iteration 2 --\\naddcslashes(): Argument #2 ($characters) must be of type string, array given\\n-- Iteration 3 --\\nstring(39) \"goodye\\ar12345NULL\u0000truef\\alse\\\\a\u000b\f\\b\\n\r\t\"\\n-- Iteration 4"
+    ],
+    [
+      "ext/standard/tests/strings/addcslashes_003.phpt",
+      "oracle-EXPECTF",
+      "\\n*** Testing addcslashes() with miscellaneous input arguments ***\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(11) \"kaboemkara!\"\\nstring(14) \"foo\\b\\a\\r\\b\\az\"\\nstring(11) \"\\f\\o\\o\\[ \\]\"\\nstring(10) \"\\zoo['\\.']\"\\nstring(40) \"\\abcd\\e\\f\\g\\h\\i\\j\\k\\l\\m\\n\\o\\pqrstuvwxy\\z\"\\nstring(6) \"\\1\\2\\3\"\\nstring(2) \"\\0\"\\nstring(1) \"\u0000\"\\nstri"
+    ],
+    [
+      "ext/standard/tests/strings/addcslashes_003.phpt",
+      "rust",
+      "\\n*** Testing addcslashes() with miscellaneous input arguments ***\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(11) \"kaboemkara!\"\\nstring(14) \"foo\\b\\a\\r\\b\\az\"\\nstring(11) \"\\f\\o\\o\\[ \\]\"\\nstring(10) \"\\zoo['\\.']\"\\nstring(40) \"\\abcd\\e\\f\\g\\h\\i\\j\\k\\l\\m\\n\\o\\pqrstuvwxy\\z\"\\nstring(6) \"\\1\\2\\3\"\\nstring(2) \"\\0\"\\nstring(1) \"\u0000\"\\nstri"
+    ],
+    [
+      "ext/standard/tests/strings/basename.phpt",
+      "oracle-EXPECTF",
+      "string(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \".gz\"\\nstring(3) \".gz\"\\nstring(3) \".gz\"\\nstring(7) \"foo\u0000bar\"\\nstring(7) \"foo\u0000bar\"\\n"
+    ],
+    [
+      "ext/standard/tests/strings/basename.phpt",
+      "rust",
+      "string(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \"bar\"\\nstring(3) \".gz\"\\nstring(3) \".gz\"\\nstring(3) \".gz\"\\nstring(7) \"foo\u0000bar\"\\nstring(7) \"foo\u0000bar\"\\n"
+    ],
+    [
+      "ext/standard/tests/strings/basename_basic.phpt",
+      "oracle-EXPECTF",
+      "*** Testing basic operations ***\\n\\n--Iteration 1--\\nstring(3) \"bar\"\\n\\n--Iteration 2--\\nstring(3) \"bar\"\\n\\n--Iteration 3--\\nstring(3) \"bar\"\\n\\n--Iteration 4--\\nstring(3) \"bar\"\\n\\n--Iteration 5--\\nstring(3) \"bar\"\\n\\n--Iteration 6--\\nstring(3) \"bar\"\\n\\n--Iteration 7--\\nstring(3) \"bar\"\\n\\n--Iteration 8--\\nstring(3) \"bar\"\\n\\n--"
+    ],
+    [
+      "ext/standard/tests/strings/basename_basic.phpt",
+      "rust",
+      "*** Testing basic operations ***\\n\\n--Iteration 1--\\nstring(3) \"bar\"\\n\\n--Iteration 2--\\nstring(3) \"bar\"\\n\\n--Iteration 3--\\nstring(3) \"bar\"\\n\\n--Iteration 4--\\nstring(3) \"bar\"\\n\\n--Iteration 5--\\nstring(3) \"bar\"\\n\\n--Iteration 6--\\nstring(3) \"bar\"\\n\\n--Iteration 7--\\nstring(3) \"bar\"\\n\\n--Iteration 8--\\nstring(3) \"bar\"\\n\\n--"
+    ],
+    [
+      "ext/standard/tests/strings/bug39621.phpt",
+      "oracle-EXPECTF",
+      "string(13) \"qxxx\u0000xxxxxxxx\"\\nstring(13) \"qxxx\u0000xxxxxxxx\"\\nstring(8) \"any text\"\\nstring(8) \"any text\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/strings/bug39621.phpt",
+      "rust",
+      "string(13) \"qxxx\u0000xxxxxxxx\"\\nstring(13) \"qxxx\u0000xxxxxxxx\"\\nstring(8) \"any text\"\\nstring(8) \"any text\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/strings/bug40915.phpt",
+      "oracle-EXPECTF",
+      "string(4) \"a\\0z\"\\nstring(3) \"a\u0000z\"\\nstring(7) \"a\\000\\z\"\\nstring(4) \"a\u0000\\z\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/strings/bug40915.phpt",
+      "rust",
+      "string(4) \"a\\0z\"\\nstring(3) \"a\u0000z\"\\nstring(7) \"a\\000\\z\"\\nstring(4) \"a\u0000\\z\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/strings/bug60801.phpt",
+      "oracle-EXPECTF",
+      "string(2) \"ar\"\\nstring(3) \"\u0000ar\"\\nstring(4) \"b\u0000ar\"\\nstring(3) \"bar\"\\nstring(1) \"\u0000\"\\nbool(false)\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/strings/bug60801.phpt",
+      "rust",
+      "string(2) \"ar\"\\nstring(3) \"\u0000ar\"\\nstring(4) \"b\u0000ar\"\\nstring(3) \"bar\"\\nstring(1) \"\u0000\"\\nbool(false)\\nbool(false)\\n"
+    ],
+    [
+      "ext/standard/tests/strings/chop_basic.phpt",
+      "oracle-EXPECTF",
+      "*** Testing chop() : basic functionality ***\\nstring(11) \"hello world\"\\nstring(16) \"hello world\t\\n\r\u0000\u000b\"\\nstring(18) \"hello world\t\\n\r\u0000\u000b  \"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/strings/chop_basic.phpt",
+      "rust",
+      "*** Testing chop() : basic functionality ***\\nstring(11) \"hello world\"\\nstring(16) \"hello world\t\\n\r\u0000\u000b\"\\nstring(18) \"hello world\t\\n\r\u0000\u000b  \"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/strings/chop_variation3.phpt",
+      "oracle-EXPECTF",
+      "*** Testing chop() : with heredoc strings ***\\n\\n--- Iteration 1 ---\\nstring(0) \"\"\\nstring(0) \"\"\\n\\n--- Iteration 2 ---\\nstring(0) \"\"\\nstring(0) \"\"\\n\\n--- Iteration 3 ---\\nstring(86) \"first line of heredoc string\\nsecond line of heredoc string\\nthird line of heredocstring\"\\nstring(86) \"first line of heredoc strin"
+    ],
+    [
+      "ext/standard/tests/strings/chop_variation3.phpt",
+      "rust",
+      "*** Testing chop() : with heredoc strings ***\\n\\n--- Iteration 1 ---\\nstring(0) \"\"\\nstring(0) \"\"\\n\\n--- Iteration 2 ---\\nstring(0) \"\"\\nstring(0) \"\"\\n\\n--- Iteration 3 ---\\nstring(86) \"first line of heredoc string\\nsecond line of heredoc string\\nthird line of heredocstring\"\\nstring(86) \"first line of heredoc strin"
+    ],
+    [
+      "ext/standard/tests/strings/chop_variation4.phpt",
+      "oracle-EXPECTF",
+      "*** Testing chop() : string with embedded nulls ***\\n\\n--- Iteration 1 ---\\nstring(11) \"hello\u0000world\"\\nstring(11) \"hello\u0000world\"\\nstring(11) \"hello\u0000world\"\\n\\n--- Iteration 2 ---\\nstring(6) \"\u0000hello\"\\nstring(6) \"\u0000hello\"\\nstring(6) \"\u0000hello\"\\n\\n--- Iteration 3 ---\\nstring(5) \"hello\"\\nstring(5) \"hello\"\\nstring(6) \"hello\u0000"
+    ],
+    [
+      "ext/standard/tests/strings/chop_variation4.phpt",
+      "rust",
+      "*** Testing chop() : string with embedded nulls ***\\n\\n--- Iteration 1 ---\\nstring(11) \"hello\u0000world\"\\nstring(11) \"hello\u0000world\"\\nstring(11) \"hello\u0000world\"\\n\\n--- Iteration 2 ---\\nstring(6) \"\u0000hello\"\\nstring(6) \"\u0000hello\"\\nstring(6) \"\u0000hello\"\\n\\n--- Iteration 3 ---\\nstring(5) \"hello\"\\nstring(5) \"hello\"\\nstring(6) \"hello\u0000"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation3.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 209719296 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-chunk_split_variation3.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-5858"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation3.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 209719296 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-chunk_split_variation3.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-5858"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation4.phpt",
+      "oracle-EXPECT",
+      "*** Testing chunk_split() : heredoc strings as 'str' argument ***\\n-- Iteration 1 --\\nstring(2) \"\r\\n\"\\n-- Iteration 2 --\\nstring(2) \"\r\\n\"\\n-- Iteration 3 --\\nstring(3) \"a\r\\n\"\\n-- Iteration 4 --\\nstring(45) \"This\r\\n is \r\\nsimp\r\\nle h\r\\nered\r\\noc s\r\\ntrin\r\\ng\r\\n\"\\n-- Iteration 5 --\\nstring(90) \"This\r\\n is \r\\nto c\r\\nheck\r\\n ch"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation4.phpt",
+      "rust",
+      "*** Testing chunk_split() : heredoc strings as 'str' argument ***\\n-- Iteration 1 --\\nstring(2) \"\r\\n\"\\n-- Iteration 2 --\\nstring(2) \"\r\\n\"\\n-- Iteration 3 --\\nstring(3) \"a\r\\n\"\\n-- Iteration 4 --\\nstring(45) \"This\r\\n is \r\\nsimp\r\\nle h\r\\nered\r\\noc s\r\\ntrin\r\\ng\r\\n\"\\n-- Iteration 5 --\\nstring(90) \"This\r\\n is \r\\nto c\r\\nheck\r\\n ch"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation5.phpt",
+      "oracle-EXPECTF",
+      "*** Testing chunk_split() : different integer values for 'chunklen' ***\\n-- Iteration 0 --\\nchunk_split(): Argument #2 ($length) must be greater than 0\\n-- Iteration 1 --\\nstring(213) \"T||h||i||s|| ||c||o||n||t||a||i||n||s||\t||a||n||d|| ||s||p||e||c||i||a||l|| ||c||h||a||r|| ||&|| ||n||u||m||b||e||r||s|"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation5.phpt",
+      "rust",
+      "*** Testing chunk_split() : different integer values for 'chunklen' ***\\n-- Iteration 0 --\\nchunk_split(): Argument #2 ($length) must be greater than 0\\n-- Iteration 1 --\\nstring(213) \"T||h||i||s|| ||c||o||n||t||a||i||n||s||\t||a||n||d|| ||s||p||e||c||i||a||l|| ||c||h||a||r|| ||&|| ||n||u||m||b||e||r||s|"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation7.phpt",
+      "oracle-EXPECTF",
+      "*** Testing chunk_split() : with different double quoted values for 'str' argument ***\\n-- Iteration 1 --\\nstring(4) \"????\"\\n-- Iteration 2 --\\nstring(5) \" ????\"\\n-- Iteration 3 --\\nstring(41) \"This ????is si????mple ????strin????g????\"\\n-- Iteration 4 --\\nstring(43) \"It's ????strin????g wit????h quo????tes"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation7.phpt",
+      "rust",
+      "*** Testing chunk_split() : with different double quoted values for 'str' argument ***\\n-- Iteration 1 --\\nstring(4) \"????\"\\n-- Iteration 2 --\\nstring(5) \" ????\"\\n-- Iteration 3 --\\nstring(41) \"This ????is si????mple ????strin????g????\"\\n-- Iteration 4 --\\nstring(43) \"It's ????strin????g wit????h quo????tes"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation9.phpt",
+      "oracle-EXPECTF",
+      "*** Testing chunk_split() : different strings for 'ending' ***\\n-- Iteration 0 --\\nstring(56) \"This is to test chunk_split() with various ending string\"\\n-- Iteration 1 --\\nstring(66) \"This i s to t est ch unk_sp lit()  with v arious  endin g stri ng \"\\n-- Iteration 2 --\\nstring(66) \"This ias to taest cha"
+    ],
+    [
+      "ext/standard/tests/strings/chunk_split_variation9.phpt",
+      "rust",
+      "*** Testing chunk_split() : different strings for 'ending' ***\\n-- Iteration 0 --\\nstring(56) \"This is to test chunk_split() with various ending string\"\\n-- Iteration 1 --\\nstring(66) \"This i s to t est ch unk_sp lit()  with v arious  endin g stri ng \"\\n-- Iteration 2 --\\nstring(66) \"This ias to taest cha"
+    ],
+    [
+      "ext/standard/tests/strings/fprintf_variation_004.phpt",
+      "oracle-EXPECTF",
+      "\\n*** Testing fprintf() for chars ***\\n\\n\u0000\\n\u0000\\nC\\n\ufffd\\nc\\nDone"
+    ],
+    [
+      "ext/standard/tests/strings/fprintf_variation_004.phpt",
+      "rust",
+      "\\n*** Testing fprintf() for chars ***\\n\\n\u0000\\n\u0000\\nC\\n\ufffd\\nc\\nDone"
+    ],
+    [
+      "ext/standard/tests/strings/htmlentities.phpt",
+      "oracle-EXPECT",
+      "&lt;&gt;&quot;&amp;\ufffd\ufffd\\n&lt;&gt;&quot;&amp;&iuml;&iquest;&frac12;&iuml;&iquest;&frac12;\\n<>\"&\ufffd\ufffd\\n<>\"&\ufffd\ufffd\\n"
+    ],
+    [
+      "ext/standard/tests/strings/htmlentities.phpt",
+      "rust",
+      "&lt;&gt;&quot;&amp;\ufffd\ufffd\\n&lt;&gt;&quot;&amp;&iuml;&iquest;&frac12;&iuml;&iquest;&frac12;\\n<>\"&\ufffd\ufffd\\n<>\"&\ufffd\ufffd\\n"
+    ],
+    [
+      "ext/standard/tests/strings/htmlspecialchars_decode_variation3.phpt",
+      "oracle-EXPECT",
+      "*** Testing htmlspecialchars_decode() : usage variations ***\\n-- Iteration 1 --\\nstring(0) \"\"\\n-- Iteration 2 --\\nstring(0) \"\"\\n-- Iteration 3 --\\nstring(93) \"<html>Roy's height > Sam's height\\n13 < 25\\n1111 & 0000 = 0000\\n\"This is a double quoted string\"\"\\n-- Iteration 4 --\\nstring(120) \"<html>Roy's height\r >"
+    ],
+    [
+      "ext/standard/tests/strings/htmlspecialchars_decode_variation3.phpt",
+      "rust",
+      "*** Testing htmlspecialchars_decode() : usage variations ***\\n-- Iteration 1 --\\nstring(0) \"\"\\n-- Iteration 2 --\\nstring(0) \"\"\\n-- Iteration 3 --\\nstring(93) \"<html>Roy's height > Sam's height\\n13 < 25\\n1111 & 0000 = 0000\\n\"This is a double quoted string\"\"\\n-- Iteration 4 --\\nstring(120) \"<html>Roy's height\r >"
+    ],
+    [
+      "ext/standard/tests/strings/htmlspecialchars_decode_variation5.phpt",
+      "oracle-EXPECT",
+      "*** Testing htmlspecialchars_decode() : usage variations ***\\n-- Iteration 1 --\\nstring(84) \"Roy&#039s height > Sam's $height... 1111 &ap; 0000 = 0000... \" double quote string \"\"\\nstring(89) \"Roy&#039s height > Sam&#039;s $height... 1111 &ap; 0000 = 0000... \" double quote string \"\"\\nstring(99) \"Roy&#039"
+    ],
+    [
+      "ext/standard/tests/strings/htmlspecialchars_decode_variation5.phpt",
+      "rust",
+      "*** Testing htmlspecialchars_decode() : usage variations ***\\n-- Iteration 1 --\\nstring(84) \"Roy&#039s height > Sam's $height... 1111 &ap; 0000 = 0000... \" double quote string \"\"\\nstring(89) \"Roy&#039s height > Sam&#039;s $height... 1111 &ap; 0000 = 0000... \" double quote string \"\"\\nstring(99) \"Roy&#039"
+    ],
+    [
+      "ext/standard/tests/strings/htmlspecialchars_decode_variation6.phpt",
+      "oracle-EXPECTF",
+      "*** Testing htmlspecialchars_decode() : usage variations ***\\n-- Iteration 1 --\\nstring(65) \"\tHello $world \u0000\\&!)The big brown fox jumped over the\t\f lazy dog\u000b\\n\"\\n-- Iteration 2 --\\nstring(42) \"\tHello \"world\"\t\u000b \u0000 This is a valid\t string\"\\n-- Iteration 3 --\\nstring(51) \"This converts\t decimal to $string10000"
+    ],
+    [
+      "ext/standard/tests/strings/htmlspecialchars_decode_variation6.phpt",
+      "rust",
+      "*** Testing htmlspecialchars_decode() : usage variations ***\\n-- Iteration 1 --\\nstring(65) \"\tHello $world \u0000\\&!)The big brown fox jumped over the\t\f lazy dog\u000b\\n\"\\n-- Iteration 2 --\\nstring(42) \"\tHello \"world\"\t\u000b \u0000 This is a valid\t string\"\\n-- Iteration 3 --\\nstring(51) \"This converts\t decimal to $string10000"
+    ],
+    [
+      "ext/standard/tests/strings/implode_variation.phpt",
+      "oracle-EXPECTF",
+      "*** Testing implode() for basic operations ***\\nstring(4) \"1, 2\"\\narray(2) {\\n  [0]=>\\n  int(1)\\n  [1]=>\\n  int(2)\\n}\\nstring(8) \"1.1, 2.2\"\\narray(2) {\\n  [0]=>\\n  float(1.1)\\n  [1]=>\\n  float(2.2)\\n}\\n\\nWarning: Array to string conversion in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888"
+    ],
+    [
+      "ext/standard/tests/strings/implode_variation.phpt",
+      "rust",
+      "*** Testing implode() for basic operations ***\\nstring(4) \"1, 2\"\\narray(2) {\\n  [0]=>\\n  int(1)\\n  [1]=>\\n  int(2)\\n}\\nstring(8) \"1.1, 2.2\"\\narray(2) {\\n  [0]=>\\n  float(1.1)\\n  [1]=>\\n  float(2.2)\\n}\\n\\nWarning: Array to string conversion in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888"
+    ],
+    [
+      "ext/standard/tests/strings/join_variation4.phpt",
+      "oracle-EXPECTF",
+      "*** Testing join() : usage variations ***\\n-- Iteration 1 --\\nstring(87) \"2TRUE0TRUE-639TRUE-1.3444TRUE1TRUEPHPTRUETRUETRUE TRUE6999.99999999TRUEstring\u0000with\u0000...\u0000\"\\n-- Iteration 2 --\\nstring(57) \"2101-6391-1.3444111PHP111 16999.999999991string\u0000with\u0000...\u0000\"\\n-- Iteration 3 --\\nstring(47) \"20-639-1.34441PHP 69"
+    ],
+    [
+      "ext/standard/tests/strings/join_variation4.phpt",
+      "rust",
+      "*** Testing join() : usage variations ***\\n-- Iteration 1 --\\nstring(87) \"2TRUE0TRUE-639TRUE-1.3444TRUE1TRUEPHPTRUETRUETRUE TRUE6999.99999999TRUEstring\u0000with\u0000...\u0000\"\\n-- Iteration 2 --\\nstring(57) \"2101-6391-1.3444111PHP111 16999.999999991string\u0000with\u0000...\u0000\"\\n-- Iteration 3 --\\nstring(47) \"20-639-1.34441PHP 69"
+    ],
+    [
+      "ext/standard/tests/strings/join_variation6.phpt",
+      "oracle-EXPECTF",
+      "*** Testing join() : usage variationsi - binary safe ***\\nstring(23) \"Red,\u0000 Green,\u0000 White,\u0000 1\"\\nstring(20) \"Red, Green, White, 1\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/strings/join_variation6.phpt",
+      "rust",
+      "*** Testing join() : usage variationsi - binary safe ***\\nstring(23) \"Red,\u0000 Green,\u0000 White,\u0000 1\"\\nstring(20) \"Red, Green, White, 1\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/strings/lcfirst.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-lcfirst.php on line 119\\n#### Basic and Various operations ####\\nstring(16) \"tesTing lcfirst.\"\\nstring(17) \"1.testing lcfirst\"\\nstring(11) \"hELLO wORLD\"\\nstr"
+    ],
+    [
+      "ext/standard/tests/strings/lcfirst.phpt",
+      "rust",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-lcfirst.php on line 119\\n#### Basic and Various operations ####\\nstring(16) \"tesTing lcfirst.\"\\nstring(17) \"1.testing lcfirst\"\\nstring(11) \"hELLO wORLD\"\\nstr"
+    ],
+    [
+      "ext/standard/tests/strings/md5_file.phpt",
+      "oracle-EXPECTF",
+      "\\n*** Testing for error conditions ***\\nPath must not be empty\\n\\nWarning: md5_file(aZrq16u): Failed to open stream: No such file or directory in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-md5_file.php on line 35\\nbool(false)\\n\\nWarning: md5_file(12): Failed to open stream: N"
+    ],
+    [
+      "ext/standard/tests/strings/md5_file.phpt",
+      "rust",
+      "\\n*** Testing for error conditions ***\\nPath must not be empty\\n\\nWarning: md5_file(aZrq16u): Failed to open stream: No such file or directory in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-md5_file.php on line 35\\nbool(false)\\n\\nWarning: md5_file(12): Failed to open stream: N"
+    ],
+    [
+      "ext/standard/tests/strings/nl2br.phpt",
+      "oracle-EXPECT",
+      "string(4) \"test\"\\nstring(0) \"\"\\nstring(8) \"<br />\r\\n\"\\nstring(7) \"<br />\\n\"\\nstring(7) \"<br />\r\"\\nstring(8) \"<br />\\n\r\"\\nstring(44) \"<br />\\n\r<br />\r\\n<br />\r<br />\r<br />\r<br />\r\"\\nstring(47) \"<br />\\n\r<br />\\n<br />\\n\r<br />\\n\r<br />\r\\n<br />\r\\n\"\\nstring(66) \"<br />\\n\r<br />\\n<br />\\n<br />\\n<br />\\n\r<br />\r<br />\r<br />"
+    ],
+    [
+      "ext/standard/tests/strings/nl2br.phpt",
+      "rust",
+      "string(4) \"test\"\\nstring(0) \"\"\\nstring(8) \"<br />\r\\n\"\\nstring(7) \"<br />\\n\"\\nstring(7) \"<br />\r\"\\nstring(8) \"<br />\\n\r\"\\nstring(44) \"<br />\\n\r<br />\r\\n<br />\r<br />\r<br />\r<br />\r\"\\nstring(47) \"<br />\\n\r<br />\\n<br />\\n\r<br />\\n\r<br />\r\\n<br />\r\\n\"\\nstring(66) \"<br />\\n\r<br />\\n<br />\\n<br />\\n<br />\\n\r<br />\r<br />\r<br />"
+    ],
+    [
+      "ext/standard/tests/strings/nl2br_variation1.phpt",
+      "oracle-EXPECT",
+      "*** Testing nl2br() : usage variations ***\\n-- Iteration 1 --\\nstring(17) \"Hello<br />\\nWorld\"\\n-- Iteration 2 --\\nstring(31) \"<br />\\nHello<br />\\nWorld<br />\\n\"\\n-- Iteration 3 --\\nstring(17) \"Hello<br />\rWorld\"\\n-- Iteration 4 --\\nstring(31) \"<br />\rHello<br />\rWorld<br />\r\"\\n-- Iteration 5 --\\nstring(18) \"Hel"
+    ],
+    [
+      "ext/standard/tests/strings/nl2br_variation1.phpt",
+      "rust",
+      "*** Testing nl2br() : usage variations ***\\n-- Iteration 1 --\\nstring(17) \"Hello<br />\\nWorld\"\\n-- Iteration 2 --\\nstring(31) \"<br />\\nHello<br />\\nWorld<br />\\n\"\\n-- Iteration 3 --\\nstring(17) \"Hello<br />\rWorld\"\\n-- Iteration 4 --\\nstring(31) \"<br />\rHello<br />\rWorld<br />\r\"\\n-- Iteration 5 --\\nstring(18) \"Hel"
+    ],
+    [
+      "ext/standard/tests/strings/nl2br_variation3.phpt",
+      "oracle-EXPECT",
+      "*** Testing nl2br() : usage variations ***\\nstring(147) \"<br />\\n<br />\\n\r<br />\\n\r<br />\\n<br />\\n<br />\\nnn<br />\\n<br />\\n<br />\\nn<br />\\n\rrr<br />\r<br />\r<br />\rr<br />\\n<br />\\n\r<br />\\n\r<br />\r\\n<br />\\nr<br />\rn\"\\nstring(118) \"Hello<br />\\nWorld<br />\r\\nThis is \tes\t for <br />\\n <br />\\new lines<br />\\nlike <br /"
+    ],
+    [
+      "ext/standard/tests/strings/nl2br_variation3.phpt",
+      "rust",
+      "*** Testing nl2br() : usage variations ***\\nstring(147) \"<br />\\n<br />\\n\r<br />\\n\r<br />\\n<br />\\n<br />\\nnn<br />\\n<br />\\n<br />\\nn<br />\\n\rrr<br />\r<br />\r<br />\rr<br />\\n<br />\\n\r<br />\\n\r<br />\r\\n<br />\\nr<br />\rn\"\\nstring(118) \"Hello<br />\\nWorld<br />\r\\nThis is \tes\t for <br />\\n <br />\\new lines<br />\\nlike <br /"
+    ],
+    [
+      "ext/standard/tests/strings/nl2br_variation4.phpt",
+      "oracle-EXPECT",
+      "*** Testing nl2br() : usage variations ***\\nstring(29) \"<html>Hello<br />world</html>\"\\nstring(19) \"<html><br /></html>\"\\nstring(45) \"<html><br />\\nHello<br />\r\\nworld<br />\r</html>\"\\nstring(37) \"<html><br />\\n <br />\r\\n <br />\r</html>\"\\nDone"
+    ],
+    [
+      "ext/standard/tests/strings/nl2br_variation4.phpt",
+      "rust",
+      "*** Testing nl2br() : usage variations ***\\nstring(29) \"<html>Hello<br />world</html>\"\\nstring(19) \"<html><br /></html>\"\\nstring(45) \"<html><br />\\nHello<br />\r\\nworld<br />\r</html>\"\\nstring(37) \"<html><br />\\n <br />\r\\n <br />\r</html>\"\\nDone"
+    ],
+    [
+      "ext/standard/tests/strings/oom_explode.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_explode.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_explode."
+    ],
+    [
+      "ext/standard/tests/strings/oom_explode.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_explode.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_explode."
+    ],
+    [
+      "ext/standard/tests/strings/oom_implode.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 32509952 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_implode.php on line 3\\nStack trace:\\n#0 {main}\\n"
+    ],
+    [
+      "ext/standard/tests/strings/oom_implode.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 32509952 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_implode.php on line 3\\nStack trace:\\n#0 {main}\\n"
+    ],
+    [
+      "ext/standard/tests/strings/oom_levenshtein.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 8392704 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_levenshtein.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_leve"
+    ],
+    [
+      "ext/standard/tests/strings/oom_levenshtein.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 8392704 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_levenshtein.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_leve"
+    ],
+    [
+      "ext/standard/tests/strings/oom_nl2br.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 14684160 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_nl2br.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_nl2br.php"
+    ],
+    [
+      "ext/standard/tests/strings/oom_nl2br.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 14684160 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_nl2br.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_nl2br.php"
+    ],
+    [
+      "ext/standard/tests/strings/oom_setcookie_value.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_setcookie_value.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_"
+    ],
+    [
+      "ext/standard/tests/strings/oom_setcookie_value.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_setcookie_value.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_"
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_getcsv.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: str_getcsv(): the $escape parameter must be provided as its default value will change in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_getcsv.php on line 3\\n\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) "
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_getcsv.phpt",
+      "rust",
+      "\\nDeprecated: str_getcsv(): the $escape parameter must be provided as its default value will change in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_getcsv.php on line 3\\n\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) "
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_ireplace.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_ireplace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_st"
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_ireplace.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_ireplace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_st"
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_replace.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_replace.php on line 3\\nStack trace:\\n#0 {main}\\n"
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_replace.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_replace.php on line 3\\nStack trace:\\n#0 {main}\\n"
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_split.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_split.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_s"
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_split.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_split.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_s"
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_word_count.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_word_count.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_s"
+    ],
+    [
+      "ext/standard/tests/strings/oom_str_word_count.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_str_word_count.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_s"
+    ],
+    [
+      "ext/standard/tests/strings/oom_strtr.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_strtr.php on line 3\\nStack trace:\\n#0 {main}\\n"
+    ],
+    [
+      "ext/standard/tests/strings/oom_strtr.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_strtr.php on line 3\\nStack trace:\\n#0 {main}\\n"
+    ],
+    [
+      "ext/standard/tests/strings/oom_substr_replace.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_substr_replace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_s"
+    ],
+    [
+      "ext/standard/tests/strings/oom_substr_replace.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_substr_replace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_s"
+    ],
+    [
+      "ext/standard/tests/strings/oom_unpack.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_unpack.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_unpack.ph"
+    ],
+    [
+      "ext/standard/tests/strings/oom_unpack.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_unpack.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-oom_unpack.ph"
+    ],
+    [
+      "ext/standard/tests/strings/parse_str_basic3.phpt",
+      "oracle-EXPECTF",
+      "*** Testing parse_str() : basic functionality ***\\n\\nTest string with array values and results array\\nNULL\\narray(4) {\\n  [\"first\"]=>\\n  string(3) \"abc\"\\n  [\"a\"]=>\\n  array(3) {\\n    [0]=>\\n    string(3) \"123\"\\n    [1]=>\\n    string(5) \"false\"\\n    [2]=>\\n    string(4) \"last\"\\n  }\\n  [\"b\"]=>\\n  array(1) {\\n    [0]=>\\n"
+    ],
+    [
+      "ext/standard/tests/strings/parse_str_basic3.phpt",
+      "rust",
+      "*** Testing parse_str() : basic functionality ***\\n\\nTest string with array values and results array\\nNULL\\narray(4) {\\n  [\"first\"]=>\\n  string(3) \"abc\"\\n  [\"a\"]=>\\n  array(3) {\\n    [0]=>\\n    string(3) \"123\"\\n    [1]=>\\n    string(5) \"false\"\\n    [2]=>\\n    string(4) \"last\"\\n  }\\n  [\"b\"]=>\\n  array(1) {\\n    [0]=>\\n"
+    ],
+    [
+      "ext/standard/tests/strings/pathinfo.phpt",
+      "oracle-EXPECTF",
+      "array(2) {\\n  [\"basename\"]=>\\n  string(0) \"\"\\n  [\"filename\"]=>\\n  string(0) \"\"\\n}\\narray(4) {\\n  [\"dirname\"]=>\\n  string(1) \".\"\\n  [\"basename\"]=>\\n  string(1) \".\"\\n  [\"extension\"]=>\\n  string(0) \"\"\\n  [\"filename\"]=>\\n  string(0) \"\"\\n}\\narray(4) {\\n  [\"dirname\"]=>\\n  string(1) \".\"\\n  [\"basename\"]=>\\n  string(2) \"..\"\\n  ["
+    ],
+    [
+      "ext/standard/tests/strings/pathinfo.phpt",
+      "rust",
+      "array(2) {\\n  [\"basename\"]=>\\n  string(0) \"\"\\n  [\"filename\"]=>\\n  string(0) \"\"\\n}\\narray(4) {\\n  [\"dirname\"]=>\\n  string(1) \".\"\\n  [\"basename\"]=>\\n  string(1) \".\"\\n  [\"extension\"]=>\\n  string(0) \"\"\\n  [\"filename\"]=>\\n  string(0) \"\"\\n}\\narray(4) {\\n  [\"dirname\"]=>\\n  string(1) \".\"\\n  [\"basename\"]=>\\n  string(2) \"..\"\\n  ["
+    ],
+    [
+      "ext/standard/tests/strings/printf_64bit.phpt",
+      "oracle-EXPECTF",
+      "\\n*** Output for zero argument ***\\nprintf() expects at least 1 argument, 0 given\\n\\n*** Output for insufficient number of arguments ***\\nError found: 5 arguments are required, 3 given\\n*** Output for scalar argument ***\\n3\\n\\n*** Output for float type ***\\n\\n Input Float numbers variation array is:\\nArray\\n(\\n  "
+    ],
+    [
+      "ext/standard/tests/strings/printf_64bit.phpt",
+      "rust",
+      "\\n*** Output for zero argument ***\\nprintf() expects at least 1 argument, 0 given\\n\\n*** Output for insufficient number of arguments ***\\nError found: 5 arguments are required, 3 given\\n*** Output for scalar argument ***\\n3\\n\\n*** Output for float type ***\\n\\n Input Float numbers variation array is:\\nArray\\n(\\n  "
+    ],
+    [
+      "ext/standard/tests/strings/quoted_printable_encode_002.phpt",
+      "oracle-EXPECTF",
+      "string(621) \"=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=\r\\n=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=\r\\n=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=\r\\n=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=0"
+    ],
+    [
+      "ext/standard/tests/strings/quoted_printable_encode_002.phpt",
+      "rust",
+      "string(621) \"=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=\r\\n=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=\r\\n=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=\r\\n=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=00=0"
+    ],
+    [
+      "ext/standard/tests/strings/rtrim.phpt",
+      "oracle-EXPECTF",
+      "\\n *** Output for Normal Behaviour ***\\nstring(10) \"rtrim test\"\\nstring(13) \"rtrim test   \"\\nstring(18) \"rtrim test        \"\\nstring(10) \"rtrim test\"\\nstring(11) \"rtrim test \"\\nstring(10) \"rtrim test\"\\nstring(10) \"rtrim test\"\\nstring(10) \"rtrim test\"\\n\\n*** Checking with OBJECTS ***\\nstring(4) \"Obje\"\\n\\n*** Strin"
+    ],
+    [
+      "ext/standard/tests/strings/rtrim.phpt",
+      "rust",
+      "\\n *** Output for Normal Behaviour ***\\nstring(10) \"rtrim test\"\\nstring(13) \"rtrim test   \"\\nstring(18) \"rtrim test        \"\\nstring(10) \"rtrim test\"\\nstring(11) \"rtrim test \"\\nstring(10) \"rtrim test\"\\nstring(10) \"rtrim test\"\\nstring(10) \"rtrim test\"\\n\\n*** Checking with OBJECTS ***\\nstring(4) \"Obje\"\\n\\n*** Strin"
+    ],
+    [
+      "ext/standard/tests/strings/sprintf_variation15.phpt",
+      "oracle-EXPECTF",
+      "*** Testing sprintf() : string formats with string values ***\\n\\n-- Iteration 1 --\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(1) \" \"\\nstring(1) \" \"\\nstring(1) \"\t\"\\nstring(1) \"\\n\"\\nstring(4) \"    \"\\nstring(30) \"                              \"\\n\\n-- Iteration 2 --\\nstring(1) \" \"\\nstring(1) \" \"\\nstring(2) \"  \"\\nstring(2) \"  \""
+    ],
+    [
+      "ext/standard/tests/strings/sprintf_variation15.phpt",
+      "rust",
+      "*** Testing sprintf() : string formats with string values ***\\n\\n-- Iteration 1 --\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(1) \" \"\\nstring(1) \" \"\\nstring(1) \"\t\"\\nstring(1) \"\\n\"\\nstring(4) \"    \"\\nstring(30) \"                              \"\\n\\n-- Iteration 2 --\\nstring(1) \" \"\\nstring(1) \" \"\\nstring(2) \"  \"\\nstring(2) \"  \""
+    ],
+    [
+      "ext/standard/tests/strings/sprintf_variation27.phpt",
+      "oracle-EXPECTF",
+      "*** Testing sprintf() : char formats with char values ***\\n\\n-- Iteration 1 --\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(2) \" \u0000\"\\nstring(2) \"\u0000 \"\\nstring(2) \"\t\u0000\"\\nstring(2) \"\\n\u0000\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\n\\n-- Iteration 2 --\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(2) \" \u0000\"\\nstring(2) \"\u0000 \"\\nstring(2) \"\t\u0000\"\\nstring(2) \"\\n\u0000\"\\n"
+    ],
+    [
+      "ext/standard/tests/strings/sprintf_variation27.phpt",
+      "rust",
+      "*** Testing sprintf() : char formats with char values ***\\n\\n-- Iteration 1 --\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(2) \" \u0000\"\\nstring(2) \"\u0000 \"\\nstring(2) \"\t\u0000\"\\nstring(2) \"\\n\u0000\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\n\\n-- Iteration 2 --\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(2) \" \u0000\"\\nstring(2) \"\u0000 \"\\nstring(2) \"\t\u0000\"\\nstring(2) \"\\n\u0000\"\\n"
+    ],
+    [
+      "ext/standard/tests/strings/sprintf_variation52.phpt",
+      "oracle-EXPECTF",
+      "*** Testing sprintf() : with  typical format strings ***\\n\\n-- Testing for '%%%.2f' as the format parameter --\\nstring(15) \"%12345678900.00\"\\n\\n-- Testing for '%%' as the format parameter --\\nstring(1) \"%\"\\n\\n-- Testing for precision value more than maximum --\\n\\nNotice: sprintf(): Requested precision of 988 "
+    ],
+    [
+      "ext/standard/tests/strings/sprintf_variation52.phpt",
+      "rust",
+      "*** Testing sprintf() : with  typical format strings ***\\n\\n-- Testing for '%%%.2f' as the format parameter --\\nstring(15) \"%12345678900.00\"\\n\\n-- Testing for '%%' as the format parameter --\\nstring(1) \"%\"\\n\\n-- Testing for precision value more than maximum --\\n\\nNotice: sprintf(): Requested precision of 988 "
+    ],
+    [
+      "ext/standard/tests/strings/sprintf_variation54.phpt",
+      "oracle-EXPECTF",
+      "s with null:\\n\\n\\ns with false:\\n\\n\\ns with true:\\n1\\n\\ns with 2:\\n2\\n\\ns with 3.5:\\n3.5\\n\\ns with \"foo\":\\nfoo\\n\\ns with []:\\n\\nWarning: Array to string conversion in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-sprintf_variation54.php on line 10\\nArray\\n\\ns with [1]:\\n\\nWarning: Array to string"
+    ],
+    [
+      "ext/standard/tests/strings/sprintf_variation54.phpt",
+      "rust",
+      "s with null:\\n\\n\\ns with false:\\n\\n\\ns with true:\\n1\\n\\ns with 2:\\n2\\n\\ns with 3.5:\\n3.5\\n\\ns with \"foo\":\\nfoo\\n\\ns with []:\\n\\nWarning: Array to string conversion in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-sprintf_variation54.php on line 10\\nArray\\n\\ns with [1]:\\n\\nWarning: Array to string"
+    ],
+    [
+      "ext/standard/tests/strings/str_ireplace_oom.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-str_ireplace_oom.php on line 8\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-str_ire"
+    ],
+    [
+      "ext/standard/tests/strings/str_ireplace_oom.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-str_ireplace_oom.php on line 8\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-str_ire"
+    ],
+    [
+      "ext/standard/tests/strings/str_pad_variation1.phpt",
+      "oracle-EXPECTF",
+      "*** Testing str_pad() function: with large value for for 'pad_length' argument ***\\nstr_pad(): Argument #2 ($length) must be of type int, float given\\n\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 9223372036854779904 bytes) in /home/hatch/workspace/php-src/ext/stand"
+    ],
+    [
+      "ext/standard/tests/strings/str_pad_variation1.phpt",
+      "rust",
+      "*** Testing str_pad() function: with large value for for 'pad_length' argument ***\\nstr_pad(): Argument #2 ($length) must be of type int, float given\\n\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 9223372036854779904 bytes) in /home/hatch/workspace/php-src/ext/stand"
+    ],
+    [
+      "ext/standard/tests/strings/str_repeat.phpt",
+      "oracle-EXPECTF",
+      "*** Testing str_repeat() with possible strings ***\\n--- str_repeat() of 'a' ---\\n-- after repeating 0 times is => \\n-- after repeating 1 times is => a\\n-- after repeating 2 times is => aa\\n-- after repeating 3 times is => aaa\\n\\n--- str_repeat() of 'foo' ---\\n-- after repeating 0 times is => \\n-- after repea"
+    ],
+    [
+      "ext/standard/tests/strings/str_repeat.phpt",
+      "rust",
+      "*** Testing str_repeat() with possible strings ***\\n--- str_repeat() of 'a' ---\\n-- after repeating 0 times is => \\n-- after repeating 1 times is => a\\n-- after repeating 2 times is => aa\\n-- after repeating 3 times is => aaa\\n\\n--- str_repeat() of 'foo' ---\\n-- after repeating 0 times is => \\n-- after repea"
+    ],
+    [
+      "ext/standard/tests/strings/str_replace_variation2.phpt",
+      "oracle-EXPECTF",
+      "\\n*** Testing str_replace() with various subjects ***\\n--- Iteration 0 ---\\n-- String after replacing the search value is => --\\nstring(179) \"Hello, world,0120333.3445-1.234567          NULL TRUE FALSE\u0000\\n        \u00000ZCD\u0000abcd \\xXYZ\tabcd $$@#%^&*!~,.:;?: !!FOUND\\n        ?FOUND chr(0).chr(128).chr(234).chr(65"
+    ],
+    [
+      "ext/standard/tests/strings/str_replace_variation2.phpt",
+      "rust",
+      "\\n*** Testing str_replace() with various subjects ***\\n--- Iteration 0 ---\\n-- String after replacing the search value is => --\\nstring(179) \"Hello, world,0120333.3445-1.234567          NULL TRUE FALSE\u0000\\n        \u00000ZCD\u0000abcd \\xXYZ\tabcd $$@#%^&*!~,.:;?: !!FOUND\\n        ?FOUND chr(0).chr(128).chr(234).chr(65"
+    ],
+    [
+      "ext/standard/tests/strings/str_split_variation3.phpt",
+      "oracle-EXPECTF",
+      "*** Testing str_split() : double quoted strings for 'str' ***\\n-- Iteration 1 --\\narray(0) {\\n}\\n-- Iteration 2 --\\narray(1) {\\n  [0]=>\\n  string(1) \" \"\\n}\\n-- Iteration 3 --\\narray(1) {\\n  [0]=>\\n  string(4) \"1234\"\\n}\\n-- Iteration 4 --\\narray(2) {\\n  [0]=>\\n  string(7) \"simple \"\\n  [1]=>\\n  string(6) \"string\"\\n}\\n-- I"
+    ],
+    [
+      "ext/standard/tests/strings/str_split_variation3.phpt",
+      "rust",
+      "*** Testing str_split() : double quoted strings for 'str' ***\\n-- Iteration 1 --\\narray(0) {\\n}\\n-- Iteration 2 --\\narray(1) {\\n  [0]=>\\n  string(1) \" \"\\n}\\n-- Iteration 3 --\\narray(1) {\\n  [0]=>\\n  string(4) \"1234\"\\n}\\n-- Iteration 4 --\\narray(2) {\\n  [0]=>\\n  string(7) \"simple \"\\n  [1]=>\\n  string(6) \"string\"\\n}\\n-- I"
+    ],
+    [
+      "ext/standard/tests/strings/str_split_variation5.phpt",
+      "oracle-EXPECT",
+      "*** Testing str_split() : heredoc strings as 'str' argument ***\\n-- Iteration 1 --\\narray(0) {\\n}\\n-- Iteration 2 --\\narray(0) {\\n}\\n-- Iteration 3 --\\narray(1) {\\n  [0]=>\\n  string(1) \"a\"\\n}\\n-- Iteration 4 --\\narray(3) {\\n  [0]=>\\n  string(10) \"This is si\"\\n  [1]=>\\n  string(10) \"mple hered\"\\n  [2]=>\\n  string(9) \"o"
+    ],
+    [
+      "ext/standard/tests/strings/str_split_variation5.phpt",
+      "rust",
+      "*** Testing str_split() : heredoc strings as 'str' argument ***\\n-- Iteration 1 --\\narray(0) {\\n}\\n-- Iteration 2 --\\narray(0) {\\n}\\n-- Iteration 3 --\\narray(1) {\\n  [0]=>\\n  string(1) \"a\"\\n}\\n-- Iteration 4 --\\narray(3) {\\n  [0]=>\\n  string(10) \"This is si\"\\n  [1]=>\\n  string(10) \"mple hered\"\\n  [2]=>\\n  string(9) \"o"
+    ],
+    [
+      "ext/standard/tests/strings/strcasecmp.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strcasecmp.php on line 91\\n#### Basic and Possible operations ####\\n*** comparing the strings in an \\nArray\\n(\\n    [0] => a\\n    [1] => A\\n    [2] => \ufffd\\n    [3"
+    ],
+    [
+      "ext/standard/tests/strings/strcasecmp.phpt",
+      "rust",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strcasecmp.php on line 91\\n#### Basic and Possible operations ####\\n*** comparing the strings in an \\nArray\\n(\\n    [0] => a\\n    [1] => A\\n    [2] => \ufffd\\n    [3"
+    ],
+    [
+      "ext/standard/tests/strings/strcmp.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strcmp.php on line 91\\n#### Basic and Possible operations ####\\n*** comparing the strings in an \\nArray\\n(\\n    [0] => a\\n    [1] => A\\n    [2] => a\\n    [3] =>"
+    ],
+    [
+      "ext/standard/tests/strings/strcmp.phpt",
+      "rust",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strcmp.php on line 91\\n#### Basic and Possible operations ####\\n*** comparing the strings in an \\nArray\\n(\\n    [0] => a\\n    [1] => A\\n    [2] => a\\n    [3] =>"
+    ],
+    [
+      "ext/standard/tests/strings/strcspn_variation5.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strcspn() : with heredoc strings ***\\n\\n-- Iteration with str value as \"\" --\\nint(0)\\n\\n-- Iteration with str value as \"\\n\\n\" --\\nint(0)\\n\\n-- Iteration with str value as \"first line of heredoc string\\nsecond line of heredoc string\\nthird line of heredocstring\" --\\nint(0)\\n\\n-- Iteration with str value"
+    ],
+    [
+      "ext/standard/tests/strings/strcspn_variation5.phpt",
+      "rust",
+      "*** Testing strcspn() : with heredoc strings ***\\n\\n-- Iteration with str value as \"\" --\\nint(0)\\n\\n-- Iteration with str value as \"\\n\\n\" --\\nint(0)\\n\\n-- Iteration with str value as \"first line of heredoc string\\nsecond line of heredoc string\\nthird line of heredocstring\" --\\nint(0)\\n\\n-- Iteration with str value"
+    ],
+    [
+      "ext/standard/tests/strings/strcspn_variation9.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strcspn() : with different str and default start and len args ***\\n\\n-- Iteration with str value \"\" --\\nint(0)\\n\\n-- Iteration with str value \"\" --\\nint(0)\\n\\n-- Iteration with str value \"\\n\" --\\nint(0)\\n\\n-- Iteration with str value \"\\n\" --\\nint(2)\\n\\n-- Iteration with str value \"hello\tworld\\nhello\\nwor"
+    ],
+    [
+      "ext/standard/tests/strings/strcspn_variation9.phpt",
+      "rust",
+      "*** Testing strcspn() : with different str and default start and len args ***\\n\\n-- Iteration with str value \"\" --\\nint(0)\\n\\n-- Iteration with str value \"\" --\\nint(0)\\n\\n-- Iteration with str value \"\\n\" --\\nint(0)\\n\\n-- Iteration with str value \"\\n\" --\\nint(2)\\n\\n-- Iteration with str value \"hello\tworld\\nhello\\nwor"
+    ],
+    [
+      "ext/standard/tests/strings/strip_tags_variation5.phpt",
+      "oracle-EXPECT",
+      "*** Testing strip_tags() : usage variations ***\\n-- Iteration 1 --\\nstring(0) \"\"\\n-- Iteration 2 --\\nstring(0) \"\"\\n-- Iteration 3 --\\nstring(67) \"<html>hello world</html>\\n13 &lt; 25\\n\\nThis is a double quoted string\"\\n-- Iteration 4 --\\nstring(44) \"<html>hello\r world\t\\n1111\t\t != 2222\u000b\u000b</html>\\n\"\\n-- Iteration 5 "
+    ],
+    [
+      "ext/standard/tests/strings/strip_tags_variation5.phpt",
+      "rust",
+      "*** Testing strip_tags() : usage variations ***\\n-- Iteration 1 --\\nstring(0) \"\"\\n-- Iteration 2 --\\nstring(0) \"\"\\n-- Iteration 3 --\\nstring(67) \"<html>hello world</html>\\n13 &lt; 25\\n\\nThis is a double quoted string\"\\n-- Iteration 4 --\\nstring(44) \"<html>hello\r world\t\\n1111\t\t != 2222\u000b\u000b</html>\\n\"\\n-- Iteration 5 "
+    ],
+    [
+      "ext/standard/tests/strings/strip_tags_variation9.phpt",
+      "oracle-EXPECT",
+      "*** Testing strip_tags() : usage variations ***\\n-- Iteration 1 --\\nstring(50) \"<html> $ -> This represents the dollar sign</html>\"\\n-- Iteration 2 --\\nstring(59) \"<html>\t\r\u000b The quick brown fo\fx jumped over the lazy dog</p>\"\\n-- Iteration 3 --\\nstring(31) \"<a>This is a hyper text tag</a>\"\\n-- Iteration 4 -"
+    ],
+    [
+      "ext/standard/tests/strings/strip_tags_variation9.phpt",
+      "rust",
+      "*** Testing strip_tags() : usage variations ***\\n-- Iteration 1 --\\nstring(50) \"<html> $ -> This represents the dollar sign</html>\"\\n-- Iteration 2 --\\nstring(59) \"<html>\t\r\u000b The quick brown fo\fx jumped over the lazy dog</p>\"\\n-- Iteration 3 --\\nstring(31) \"<a>This is a hyper text tag</a>\"\\n-- Iteration 4 -"
+    ],
+    [
+      "ext/standard/tests/strings/stripslashes_basic.phpt",
+      "oracle-EXPECTF",
+      "*** Testing stripslashes() : basic functionality ***\\nstring(31) \"The string after addslashes is:\"\\nstring(16) \"How\\'s everybody\"\\nstring(33) \"The string after stripslashes is:\"\\nstring(15) \"How's everybody\"\\nstring(31) \"The string after addslashes is:\"\\nstring(17) \"Are you \\\"JOHN\\\"?\"\\nstring(33) \"The stri"
+    ],
+    [
+      "ext/standard/tests/strings/stripslashes_basic.phpt",
+      "rust",
+      "*** Testing stripslashes() : basic functionality ***\\nstring(31) \"The string after addslashes is:\"\\nstring(16) \"How\\'s everybody\"\\nstring(33) \"The string after stripslashes is:\"\\nstring(15) \"How's everybody\"\\nstring(31) \"The string after addslashes is:\"\\nstring(17) \"Are you \\\"JOHN\\\"?\"\\nstring(33) \"The stri"
+    ],
+    [
+      "ext/standard/tests/strings/stripslashes_variation2.phpt",
+      "oracle-EXPECTF",
+      "*** Testing stripslashes() : with various strings containing backslashed characters ***\\n\\n-- Iteration 1 --\\nstring(31) \"The string after addslashes is:\"\\nstring(11) \"Hello world\"\\nstring(33) \"The string after stripslashes is:\"\\nstring(11) \"Hello world\"\\n\\n-- Iteration 2 --\\nstring(31) \"The string after add"
+    ],
+    [
+      "ext/standard/tests/strings/stripslashes_variation2.phpt",
+      "rust",
+      "*** Testing stripslashes() : with various strings containing backslashed characters ***\\n\\n-- Iteration 1 --\\nstring(31) \"The string after addslashes is:\"\\nstring(11) \"Hello world\"\\nstring(33) \"The string after stripslashes is:\"\\nstring(11) \"Hello world\"\\n\\n-- Iteration 2 --\\nstring(31) \"The string after add"
+    ],
+    [
+      "ext/standard/tests/strings/strlen.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strlen.php on line 105\\n#### Basic operations and  variations ####\\nString length of 'Hello, World' is => int(12)\\nString length of 'Hello, World' is => in"
+    ],
+    [
+      "ext/standard/tests/strings/strlen.phpt",
+      "rust",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strlen.php on line 105\\n#### Basic operations and  variations ####\\nString length of 'Hello, World' is => int(12)\\nString length of 'Hello, World' is => in"
+    ],
+    [
+      "ext/standard/tests/strings/strpos.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strpos.php on line 152\\n*** Testing basic functionality of strpos() ***\\nint(0)\\nint(5)\\nint(5)\\nint(3)\\nint(10)\\nint(2)\\nbool(false)\\nbool(false)\\nint(0)\\nint(0)\\n"
+    ],
+    [
+      "ext/standard/tests/strings/strpos.phpt",
+      "rust",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strpos.php on line 152\\n*** Testing basic functionality of strpos() ***\\nint(0)\\nint(5)\\nint(5)\\nint(3)\\nint(10)\\nint(2)\\nbool(false)\\nbool(false)\\nint(0)\\nint(0)\\n"
+    ],
+    [
+      "ext/standard/tests/strings/strrchr_variation1.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strrchr() function: with various double quoted strings ***\\n-- Iteration 1 --\\nstring(16) \"lo123456he #4 A \"\\n\\n-- Iteration 2 --\\nbool(false)\\n\\n-- Iteration 3 --\\nstring(53) \"Hello,\t\\n\u0000\\n  $&!#%\\o,()*+-./:;<=>?@hello123456he #4 A \"\\n\\n-- Iteration 4 --\\nstring(8) \"he #4 A \"\\n\\n-- Iteration 5 --\\nstrin"
+    ],
+    [
+      "ext/standard/tests/strings/strrchr_variation1.phpt",
+      "rust",
+      "*** Testing strrchr() function: with various double quoted strings ***\\n-- Iteration 1 --\\nstring(16) \"lo123456he #4 A \"\\n\\n-- Iteration 2 --\\nbool(false)\\n\\n-- Iteration 3 --\\nstring(53) \"Hello,\t\\n\u0000\\n  $&!#%\\o,()*+-./:;<=>?@hello123456he #4 A \"\\n\\n-- Iteration 4 --\\nstring(8) \"he #4 A \"\\n\\n-- Iteration 5 --\\nstrin"
+    ],
+    [
+      "ext/standard/tests/strings/strrchr_variation12.phpt",
+      "oracle-EXPECTF",
+      "*** Test strrchr() function: binary safe ***\\nstring(6) \"\u0000World\"\\nstring(6) \"\u0000World\"\\nstring(12) \"\u0000Hello World\"\\nstring(12) \"\u0000Hello World\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(6) \"\u0000world\"\\nstring(6) \"\u0000world\"\\nstring(6) \"\u0000Hello\"\\nstring(6) \"\u0000Hello\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\n*** D"
+    ],
+    [
+      "ext/standard/tests/strings/strrchr_variation12.phpt",
+      "rust",
+      "*** Test strrchr() function: binary safe ***\\nstring(6) \"\u0000World\"\\nstring(6) \"\u0000World\"\\nstring(12) \"\u0000Hello World\"\\nstring(12) \"\u0000Hello World\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\nstring(6) \"\u0000world\"\\nstring(6) \"\u0000world\"\\nstring(6) \"\u0000Hello\"\\nstring(6) \"\u0000Hello\"\\nstring(1) \"\u0000\"\\nstring(1) \"\u0000\"\\n*** D"
+    ],
+    [
+      "ext/standard/tests/strings/strrchr_variation5.phpt",
+      "oracle-EXPECT",
+      "*** Testing strrchr() function: with heredoc strings ***\\nstring(32) \"\t st\r\rch\r using\\n\u001bscape \\seque\\nce\"\\nstring(9) \"\\seque\\nce\"\\nstring(24) \"\r using\\n\u001bscape \\seque\\nce\"\\nstring(9) \"\\seque\\nce\"\\nstring(32) \"\t st\r\rch\r using\\n\u001bscape \\seque\\nce\"\\n*** Done ***"
+    ],
+    [
+      "ext/standard/tests/strings/strrchr_variation5.phpt",
+      "rust",
+      "*** Testing strrchr() function: with heredoc strings ***\\nstring(32) \"\t st\r\rch\r using\\n\u001bscape \\seque\\nce\"\\nstring(9) \"\\seque\\nce\"\\nstring(24) \"\r using\\n\u001bscape \\seque\\nce\"\\nstring(9) \"\\seque\\nce\"\\nstring(32) \"\t st\r\rch\r using\\n\u001bscape \\seque\\nce\"\\n*** Done ***"
+    ],
+    [
+      "ext/standard/tests/strings/strrev_variation1.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strrev() : with various double quoted strings ***\\n\\n-- Iteration 1 --\\nstring(11) \"dlrow\\olleh\"\\n\\n-- Iteration 2 --\\nstring(11) \"dlrow$olleh\"\\n\\n-- Iteration 3 --\\nstring(23) \"verrts\tgnitset\tgnitset\t\"\\n\\n-- Iteration 4 --\\nstring(29) \"verrts gnitset verrts\rgnitset\"\\n\\n-- Iteration 5 --\\nstring(32) \"v"
+    ],
+    [
+      "ext/standard/tests/strings/strrev_variation1.phpt",
+      "rust",
+      "*** Testing strrev() : with various double quoted strings ***\\n\\n-- Iteration 1 --\\nstring(11) \"dlrow\\olleh\"\\n\\n-- Iteration 2 --\\nstring(11) \"dlrow$olleh\"\\n\\n-- Iteration 3 --\\nstring(23) \"verrts\tgnitset\tgnitset\t\"\\n\\n-- Iteration 4 --\\nstring(29) \"verrts gnitset verrts\rgnitset\"\\n\\n-- Iteration 5 --\\nstring(32) \"v"
+    ],
+    [
+      "ext/standard/tests/strings/strrev_variation2.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strrev() : with various single quoted strings ***\\n\\n-- Iteration 1 --\\nstring(11) \"dlrow\\olleh\"\\n\\n-- Iteration 2 --\\nstring(12) \"dlrow$\\olleh\"\\n\\n-- Iteration 3 --\\nstring(26) \"verrtst\\gnitsett\\gnitsett\\\"\\n\\n-- Iteration 4 --\\nstring(30) \"verrts gnitset verrtsr\\gnitset\"\\n\\n-- Iteration 5 --\\nstring(3"
+    ],
+    [
+      "ext/standard/tests/strings/strrev_variation2.phpt",
+      "rust",
+      "*** Testing strrev() : with various single quoted strings ***\\n\\n-- Iteration 1 --\\nstring(11) \"dlrow\\olleh\"\\n\\n-- Iteration 2 --\\nstring(12) \"dlrow$\\olleh\"\\n\\n-- Iteration 3 --\\nstring(26) \"verrtst\\gnitsett\\gnitsett\\\"\\n\\n-- Iteration 4 --\\nstring(30) \"verrts gnitset verrtsr\\gnitset\"\\n\\n-- Iteration 5 --\\nstring(3"
+    ],
+    [
+      "ext/standard/tests/strings/strrev_variation3.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strrev() function: with heredoc strings ***\\n\\n-- Iteration 1 --\\nstring(63) \".xatnys codereh gnisu\\nsenil elpitlum gninnaps\\ngnirts fo elpmaxE\"\\n\\n-- Iteration 2 --\\nstring(72) \".srahc\\n)laiceps(*&^^$#$!@@#!)\"_\"(_*&*^%#$\\nsniatnoc ,g'ts cod'h fo elp'xE\"\\n\\n-- Iteration 3 --\\nstring(25) \"dlroW\u0000olleH\\n"
+    ],
+    [
+      "ext/standard/tests/strings/strrev_variation3.phpt",
+      "rust",
+      "*** Testing strrev() function: with heredoc strings ***\\n\\n-- Iteration 1 --\\nstring(63) \".xatnys codereh gnisu\\nsenil elpitlum gninnaps\\ngnirts fo elpmaxE\"\\n\\n-- Iteration 2 --\\nstring(72) \".srahc\\n)laiceps(*&^^$#$!@@#!)\"_\"(_*&*^%#$\\nsniatnoc ,g'ts cod'h fo elp'xE\"\\n\\n-- Iteration 3 --\\nstring(25) \"dlroW\u0000olleH\\n"
+    ],
+    [
+      "ext/standard/tests/strings/strspn_variation5.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strspn() : with heredoc strings ***\\n\\n-- Iteration with str value as \"\" --\\nint(0)\\n\\n-- Iteration with str value as \"\\n\\n\" --\\nint(2)\\n\\n-- Iteration with str value as \"first line of heredoc string\\nsecond line of heredoc string\\nthird line of heredocstring\" --\\nint(1)\\n\\n-- Iteration with str value "
+    ],
+    [
+      "ext/standard/tests/strings/strspn_variation5.phpt",
+      "rust",
+      "*** Testing strspn() : with heredoc strings ***\\n\\n-- Iteration with str value as \"\" --\\nint(0)\\n\\n-- Iteration with str value as \"\\n\\n\" --\\nint(2)\\n\\n-- Iteration with str value as \"first line of heredoc string\\nsecond line of heredoc string\\nthird line of heredocstring\" --\\nint(1)\\n\\n-- Iteration with str value "
+    ],
+    [
+      "ext/standard/tests/strings/strspn_variation9.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strspn() : with different str and default start and len args ***\\n\\n-- Iteration with str value \"\" --\\nint(0)\\n\\n-- Iteration with str value \"\" --\\nint(0)\\n\\n-- Iteration with str value \"\\n\" --\\nint(1)\\n\\n-- Iteration with str value \"\\n\" --\\nint(0)\\n\\n-- Iteration with str value \"hello\tworld\\nhello\\nworl"
+    ],
+    [
+      "ext/standard/tests/strings/strspn_variation9.phpt",
+      "rust",
+      "*** Testing strspn() : with different str and default start and len args ***\\n\\n-- Iteration with str value \"\" --\\nint(0)\\n\\n-- Iteration with str value \"\" --\\nint(0)\\n\\n-- Iteration with str value \"\\n\" --\\nint(1)\\n\\n-- Iteration with str value \"\\n\" --\\nint(0)\\n\\n-- Iteration with str value \"hello\tworld\\nhello\\nworl"
+    ],
+    [
+      "ext/standard/tests/strings/strstr.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strstr.php on line 125\\n*** Testing basic functionality of strstr() ***\\nstring(11) \"test string\"\\nstring(6) \"string\"\\nstring(6) \"string\"\\nstring(8) \"t strin"
+    ],
+    [
+      "ext/standard/tests/strings/strstr.phpt",
+      "rust",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-strstr.php on line 125\\n*** Testing basic functionality of strstr() ***\\nstring(11) \"test string\"\\nstring(6) \"string\"\\nstring(6) \"string\"\\nstring(8) \"t strin"
+    ],
+    [
+      "ext/standard/tests/strings/strtolower.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strtolower() with 256 chars ***\\n00 => 00\\n01 => 01\\n02 => 02\\n03 => 03\\n04 => 04\\n05 => 05\\n06 => 06\\n07 => 07\\n08 => 08\\n09 => 09\\n0a => 0a\\n0b => 0b\\n0c => 0c\\n0d => 0d\\n0e => 0e\\n0f => 0f\\n10 => 10\\n11 => 11\\n12 => 12\\n13 => 13\\n14 => 14\\n15 => 15\\n16 => 16\\n17 => 17\\n18 => 18\\n19 => 19\\n1a => 1a\\n1b => 1b\\n1c ="
+    ],
+    [
+      "ext/standard/tests/strings/strtolower.phpt",
+      "rust",
+      "*** Testing strtolower() with 256 chars ***\\n00 => 00\\n01 => 01\\n02 => 02\\n03 => 03\\n04 => 04\\n05 => 05\\n06 => 06\\n07 => 07\\n08 => 08\\n09 => 09\\n0a => 0a\\n0b => 0b\\n0c => 0c\\n0d => 0d\\n0e => 0e\\n0f => 0f\\n10 => 10\\n11 => 11\\n12 => 12\\n13 => 13\\n14 => 14\\n15 => 15\\n16 => 16\\n17 => 17\\n18 => 18\\n19 => 19\\n1a => 1a\\n1b => 1b\\n1c ="
+    ],
+    [
+      "ext/standard/tests/strings/strtoupper1.phpt",
+      "oracle-EXPECTF",
+      "*** Testing strtoupper() with 256 chars ***\\n00 => 00\\n01 => 01\\n02 => 02\\n03 => 03\\n04 => 04\\n05 => 05\\n06 => 06\\n07 => 07\\n08 => 08\\n09 => 09\\n0a => 0a\\n0b => 0b\\n0c => 0c\\n0d => 0d\\n0e => 0e\\n0f => 0f\\n10 => 10\\n11 => 11\\n12 => 12\\n13 => 13\\n14 => 14\\n15 => 15\\n16 => 16\\n17 => 17\\n18 => 18\\n19 => 19\\n1a => 1a\\n1b => 1b\\n1c ="
+    ],
+    [
+      "ext/standard/tests/strings/strtoupper1.phpt",
+      "rust",
+      "*** Testing strtoupper() with 256 chars ***\\n00 => 00\\n01 => 01\\n02 => 02\\n03 => 03\\n04 => 04\\n05 => 05\\n06 => 06\\n07 => 07\\n08 => 08\\n09 => 09\\n0a => 0a\\n0b => 0b\\n0c => 0c\\n0d => 0d\\n0e => 0e\\n0f => 0f\\n10 => 10\\n11 => 11\\n12 => 12\\n13 => 13\\n14 => 14\\n15 => 15\\n16 => 16\\n17 => 17\\n18 => 18\\n19 => 19\\n1a => 1a\\n1b => 1b\\n1c ="
+    ],
+    [
+      "ext/standard/tests/strings/strtr_variation3.phpt",
+      "oracle-EXPECT",
+      "*** Testing strtr() : string containing escape sequences for 'str' arg ***\\n-- Iteration 1 --\\nstring(9) \"SesSTsttE\"\\nstring(9) \"\tes\t\\stt\r\"\\n-- Iteration 2 --\\nstring(12) \"TtestTTstrtr\"\\nstring(12) \"\\test\\\\strtr\"\\n-- Iteration 3 --\\nstring(12) \"TtestETstrtr\"\\nstring(11) \"ttestTstrtr\"\\n-- Iteration 4 --\\nstring"
+    ],
+    [
+      "ext/standard/tests/strings/strtr_variation3.phpt",
+      "rust",
+      "*** Testing strtr() : string containing escape sequences for 'str' arg ***\\n-- Iteration 1 --\\nstring(9) \"SesSTsttE\"\\nstring(9) \"\tes\t\\stt\r\"\\n-- Iteration 2 --\\nstring(12) \"TtestTTstrtr\"\\nstring(12) \"\\test\\\\strtr\"\\n-- Iteration 3 --\\nstring(12) \"TtestETstrtr\"\\nstring(11) \"ttestTstrtr\"\\n-- Iteration 4 --\\nstring"
+    ],
+    [
+      "ext/standard/tests/strings/substr.phpt",
+      "oracle-EXPECTF",
+      "\\n--- Iteration 1 ---\\n\\n-- Variations for two arguments --\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\n\\n-- Variations for three arguments --\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\n\\n--- Iteration 2 ---\\n\\n-- Variations for two argum"
+    ],
+    [
+      "ext/standard/tests/strings/substr.phpt",
+      "rust",
+      "\\n--- Iteration 1 ---\\n\\n-- Variations for two arguments --\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\n\\n-- Variations for three arguments --\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(0) \"\"\\n\\n--- Iteration 2 ---\\n\\n-- Variations for two argum"
+    ],
+    [
+      "ext/standard/tests/strings/trim1.phpt",
+      "oracle-EXPECTF",
+      "\\nstring(0) \"\"\\nstring(1) \"0\"\\nstring(1) \"0\"\\nstring(13) \"\ttesting trim\"\\nstring(15) \"\ttesting trim  \"\\n\\n*** Testing with OBJECTS ***\\nstring(4) \"bjec\"\\n\\n*** Testing with String with embedded NULL ***\\nstring(22) \"234\u000005678\u000000efgh\\xijkl\"\\n\\n*** Testing with heredoc string ***\\nstring(12) \" heredoc str\"\\n\\nDone"
+    ],
+    [
+      "ext/standard/tests/strings/trim1.phpt",
+      "rust",
+      "\\nstring(0) \"\"\\nstring(1) \"0\"\\nstring(1) \"0\"\\nstring(13) \"\ttesting trim\"\\nstring(15) \"\ttesting trim  \"\\n\\n*** Testing with OBJECTS ***\\nstring(4) \"bjec\"\\n\\n*** Testing with String with embedded NULL ***\\nstring(22) \"234\u000005678\u000000efgh\\xijkl\"\\n\\n*** Testing with heredoc string ***\\nstring(12) \" heredoc str\"\\n\\nDone"
+    ],
+    [
+      "ext/standard/tests/strings/ucfirst.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-ucfirst.php on line 90\\n#### Basic and Various operations ####\\nstring(16) \"Testing ucfirst.\"\\nstring(17) \"1.testing ucfirst\"\\nstring(11) \"HELLO wORLD\"\\nstri"
+    ],
+    [
+      "ext/standard/tests/strings/ucfirst.phpt",
+      "rust",
+      "\\nDeprecated: Using ${var} in strings is deprecated, use {$var} instead in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-ucfirst.php on line 90\\n#### Basic and Various operations ####\\nstring(16) \"Testing ucfirst.\"\\nstring(17) \"1.testing ucfirst\"\\nstring(11) \"HELLO wORLD\"\\nstri"
+    ],
+    [
+      "ext/standard/tests/strings/ucwords_basic.phpt",
+      "oracle-EXPECT",
+      "*** Testing ucwords() : basic functionality ***\\n-- Iteration 1 --\\nstring(15) \"Testing Ucwords\"\\n-- Iteration 2 --\\nstring(15) \"Testing Ucwords\"\\n-- Iteration 3 --\\nstring(16) \"Testing\\tucwords\"\\n-- Iteration 4 --\\nstring(15) \"Testing\tUcwords\"\\n-- Iteration 5 --\\nstring(15) \"Testing\\nUcwords\"\\n-- Iteration 6 -"
+    ],
+    [
+      "ext/standard/tests/strings/ucwords_basic.phpt",
+      "rust",
+      "*** Testing ucwords() : basic functionality ***\\n-- Iteration 1 --\\nstring(15) \"Testing Ucwords\"\\n-- Iteration 2 --\\nstring(15) \"Testing Ucwords\"\\n-- Iteration 3 --\\nstring(16) \"Testing\\tucwords\"\\n-- Iteration 4 --\\nstring(15) \"Testing\tUcwords\"\\n-- Iteration 5 --\\nstring(15) \"Testing\\nUcwords\"\\n-- Iteration 6 -"
+    ],
+    [
+      "ext/standard/tests/strings/ucwords_variation2.phpt",
+      "oracle-EXPECT",
+      "*** Testing ucwords() : usage variations ***\\n-- Iteration 1 --\\nstring(0) \"\"\\n-- Iteration 2 --\\nstring(0) \"\"\\n-- Iteration 3 --\\nstring(52) \"Testing Ucword() With\\nMultiline String Using\\nHeredoc\"\\n-- Iteration 4 --\\nstring(93) \"Testing\rUcword(str)\tWith\\nMultiline   String\t\tUsing\\nHeredoc\\nString.with\u000bDifferen"
+    ],
+    [
+      "ext/standard/tests/strings/ucwords_variation2.phpt",
+      "rust",
+      "*** Testing ucwords() : usage variations ***\\n-- Iteration 1 --\\nstring(0) \"\"\\n-- Iteration 2 --\\nstring(0) \"\"\\n-- Iteration 3 --\\nstring(52) \"Testing Ucword() With\\nMultiline String Using\\nHeredoc\"\\n-- Iteration 4 --\\nstring(93) \"Testing\rUcword(str)\tWith\\nMultiline   String\t\tUsing\\nHeredoc\\nString.with\u000bDifferen"
+    ],
+    [
+      "ext/standard/tests/strings/ucwords_variation4.phpt",
+      "oracle-EXPECT",
+      "*** Testing ucwords() : usage variations ***\\n-- Iteration 1 --\\nstring(18) \"Testing    Ucwords\"\\n-- Iteration 2 --\\nstring(30) \"T E S T I N G   U C W O R D S \"\\n-- Iteration 3 --\\nstring(25) \"Testing Function(ucwords)\"\\n-- Iteration 4 --\\nstring(38) \"(testing ( Function (ucwords) )a )test\"\\n-- Iteration 5 -"
+    ],
+    [
+      "ext/standard/tests/strings/ucwords_variation4.phpt",
+      "rust",
+      "*** Testing ucwords() : usage variations ***\\n-- Iteration 1 --\\nstring(18) \"Testing    Ucwords\"\\n-- Iteration 2 --\\nstring(30) \"T E S T I N G   U C W O R D S \"\\n-- Iteration 3 --\\nstring(25) \"Testing Function(ucwords)\"\\n-- Iteration 4 --\\nstring(38) \"(testing ( Function (ucwords) )a )test\"\\n-- Iteration 5 -"
+    ],
+    [
+      "ext/standard/tests/strings/utf8.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: Function utf8_encode() is deprecated since 8.2, visit the php.net documentation for various alternatives in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-utf8.php on line 2\\n%EF%BF%BD -> %C3%AF%C2%BF%C2%BD\\n\\nDeprecated: Function utf8_decode() is deprecated sinc"
+    ],
+    [
+      "ext/standard/tests/strings/utf8.phpt",
+      "rust",
+      "\\nDeprecated: Function utf8_encode() is deprecated since 8.2, visit the php.net documentation for various alternatives in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-utf8.php on line 2\\n%EF%BF%BD -> %C3%AF%C2%BF%C2%BD\\n\\nDeprecated: Function utf8_decode() is deprecated sinc"
+    ],
+    [
+      "ext/standard/tests/strings/vprintf_variation10.phpt",
+      "oracle-EXPECTF",
+      "*** Testing vprintf() : char formats and non-char values ***\\n\\n-- Iteration 1 --\\nA \ufffd B\\n   ] ~ \ufffd\\n   # \ufffd   \ufffd\\n   \ufffd = 2 \ufffd\\n   B ] A \ufffd\\nint(47)\\n\\n-- Iteration 2 --\\nA \ufffd B\\n   \ufffd ~ \ufffd\\n   # \ufffd   \ufffd\\n   \ufffd = 2 \ufffd\\n   B \ufffd A \ufffd\\nint(47)\\n\\n-- Iteration 3 --\\n\u0000 \u0000 \u0000\\n   { \ufffd {\\n   \u0000 \u0000 @ \u0000\\n   \ufffd \u0000 \u0000 \u0000\\n   \u0000 { \u0000 \u0000\\nint(47)\\n\\n-- Iteration "
+    ],
+    [
+      "ext/standard/tests/strings/vprintf_variation10.phpt",
+      "rust",
+      "*** Testing vprintf() : char formats and non-char values ***\\n\\n-- Iteration 1 --\\nA \ufffd B\\n   ] ~ \ufffd\\n   # \ufffd   \ufffd\\n   \ufffd = 2 \ufffd\\n   B ] A \ufffd\\nint(47)\\n\\n-- Iteration 2 --\\nA \ufffd B\\n   \ufffd ~ \ufffd\\n   # \ufffd   \ufffd\\n   \ufffd = 2 \ufffd\\n   B \ufffd A \ufffd\\nint(47)\\n\\n-- Iteration 3 --\\n\u0000 \u0000 \u0000\\n   { \ufffd {\\n   \u0000 \u0000 @ \u0000\\n   \ufffd \u0000 \u0000 \u0000\\n   \u0000 { \u0000 \u0000\\nint(47)\\n\\n-- Iteration "
+    ],
+    [
+      "ext/standard/tests/strings/vprintf_variation7.phpt",
+      "oracle-EXPECTF",
+      "*** Testing vprintf() : string formats with strings ***\\n\\n-- Iteration 1 --\\n \\nint(1)\\n\\n-- Iteration 2 --\\nhello\u0000world hello\u0000\\nint(18)\\n\\n-- Iteration 3 --\\n@#$%&*   UF \u0001   \\nint(16)\\n\\n-- Iteration 4 --\\n      sund mond       tuesday wedn\\nint(34)\\n\\n-- Iteration 5 --\\nThis is string defined\\nusing heredoc. abcdef "
+    ],
+    [
+      "ext/standard/tests/strings/vprintf_variation7.phpt",
+      "rust",
+      "*** Testing vprintf() : string formats with strings ***\\n\\n-- Iteration 1 --\\n \\nint(1)\\n\\n-- Iteration 2 --\\nhello\u0000world hello\u0000\\nint(18)\\n\\n-- Iteration 3 --\\n@#$%&*   UF \u0001   \\nint(16)\\n\\n-- Iteration 4 --\\n      sund mond       tuesday wedn\\nint(34)\\n\\n-- Iteration 5 --\\nThis is string defined\\nusing heredoc. abcdef "
+    ],
+    [
+      "ext/standard/tests/strings/vprintf_variation9.phpt",
+      "oracle-EXPECTF",
+      "*** Testing vprintf() : char formats with char values ***\\n\\n-- Iteration 1 --\\n\u0000\\nint(1)\\n\\n-- Iteration 2 --\\n\u0000 C\\nint(3)\\n\\n-- Iteration 3 --\\n\u0000 \ufffd C\\nint(5)\\n\\n-- Iteration 4 --\\na \ufffd b b\\nint(7)\\n\\n-- Iteration 5 --\\na \ufffd b b\\nint(7)\\n\\n-- Iteration 6 --\\n; \ufffd S \\n\\nint(7)\\n\\n-- Iteration 7 --\\n%.\\nint(2)\\n\\n-- Iteration 8 --\\nA "
+    ],
+    [
+      "ext/standard/tests/strings/vprintf_variation9.phpt",
+      "rust",
+      "*** Testing vprintf() : char formats with char values ***\\n\\n-- Iteration 1 --\\n\u0000\\nint(1)\\n\\n-- Iteration 2 --\\n\u0000 C\\nint(3)\\n\\n-- Iteration 3 --\\n\u0000 \ufffd C\\nint(5)\\n\\n-- Iteration 4 --\\na \ufffd b b\\nint(7)\\n\\n-- Iteration 5 --\\na \ufffd b b\\nint(7)\\n\\n-- Iteration 6 --\\n; \ufffd S \\n\\nint(7)\\n\\n-- Iteration 7 --\\n%.\\nint(2)\\n\\n-- Iteration 8 --\\nA "
+    ],
+    [
+      "ext/standard/tests/strings/wordwrap_memory_limit.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 4294905856 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-wordwrap_memory_limit.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-5858"
+    ],
+    [
+      "ext/standard/tests/strings/wordwrap_memory_limit.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 4294905856 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-wordwrap_memory_limit.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-5858"
+    ],
+    [
+      "ext/standard/tests/strings/wordwrap_memory_limit_002.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-wordwrap_memory_limit_002.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-5858"
+    ],
+    [
+      "ext/standard/tests/strings/wordwrap_memory_limit_002.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-wordwrap_memory_limit_002.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-5858"
+    ],
+    [
+      "ext/standard/tests/strings/wordwrap_memory_limit_003.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 6451200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-wordwrap_memory_limit_003.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-5858"
+    ],
+    [
+      "ext/standard/tests/strings/wordwrap_memory_limit_003.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 6451200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-wordwrap_memory_limit_003.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-5858"
+    ],
+    [
+      "ext/standard/tests/strings/wordwrap_memory_limit_004.phpt",
+      "oracle-EXPECTF",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4198400 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-wordwrap_memory_limit_004.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-58588"
+    ],
+    [
+      "ext/standard/tests/strings/wordwrap_memory_limit_004.phpt",
+      "rust",
+      "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4198400 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-585888-wordwrap_memory_limit_004.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-58588"
+    ],
+    [
+      "ext/standard/tests/versioning/php_sapi_name_variation001.phpt",
+      "oracle-EXPECT",
+      "cli"
+    ],
+    [
+      "ext/standard/tests/versioning/php_sapi_name_variation001.phpt",
+      "rust",
+      "cli"
+    ]
+  ]
+}

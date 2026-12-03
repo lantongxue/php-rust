@@ -32,7 +32,6 @@ use crate::ext_opcache_shared_alloc_mmap::zend_jit_globals;
 use crate::ext_opcache_zend_persist::zend_op_array;
 use crate::zend::zend_php_scanner_globals;
 use crate::ext_opcache_zend_persist::zend_script;
-use crate::ext_opcache_zend_accelerator_module::zval;
 
 #[no_mangle]
 pub unsafe extern "C" fn __msan_unpoison(a: *const ::core::ffi::c_void, size: size_t) {
@@ -370,12 +369,6 @@ pub unsafe extern "C" fn zend_jit_blacklist_function(op_array: *mut zend_op_arra
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_check_support() -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: zend_jit_check_support called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_deactivate() {
     eprintln!("php-c2rust shim: zend_jit_deactivate called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
@@ -431,12 +424,6 @@ pub unsafe extern "C" fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, 
 
 #[no_mangle]
 pub static mut zend_jit_startup_ok: bool = false;
-
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_status(ret: *mut zval) {
-    eprintln!("php-c2rust shim: zend_jit_status called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_unprotect() {

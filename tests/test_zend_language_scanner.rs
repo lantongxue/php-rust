@@ -2150,3 +2150,108 @@ fn end_to_end_opcache_version_info() {
         assert_eq!(out, b"version-line:found\nstartup-failed:found\n");
     }
 }
+
+// ---------------------------------------------------------------------------
+// Round 23: JIT stub downgrade — zend_jit_check_support / zend_jit_status
+// are faithful no-ops now (round-22 assessment: the JIT is
+// untranslatable and unreachable; both used to abort with exit 134).
+// check_support returns FAILURE like C on a platform without JIT;
+// status fills ret["jit"] with the live jit_globals values and buffer
+// 0/0 (dasm_buf NULL — JIT never started). Called directly: no
+// PHP-level API reaches either function (opcache_get_status returns
+// false before zend_jit_status while the accelerator is dormant).
+// ---------------------------------------------------------------------------
+
+#[test]
+fn end_to_end_jit_check_support_fails_gracefully() {
+    unsafe {
+        let _mm = php_c2rust::init_mm_for_tests();
+        activate_interned_strings();
+        request_startup();
+        let rc = php_c2rust::zend_alloc_shim::zend_jit_check_support();
+        assert_eq!(rc, -1); // FAILURE
+        assert!(!php_c2rust::zend_alloc_shim_generated::jit_globals.enabled);
+        assert!(!php_c2rust::zend_alloc_shim_generated::jit_globals.on);
+    }
+}
+
+#[test]
+fn end_to_end_jit_status_fills_jit_array() {
+    unsafe {
+        let _mm = php_c2rust::init_mm_for_tests();
+        activate_interned_strings();
+        request_startup();
+        // Normalise the globals to the dormant state first (this is
+        // what check_support does); the status array must then mirror
+        // the live globals, buffer 0/0.
+        assert_eq!(
+            php_c2rust::zend_alloc_shim::zend_jit_check_support(),
+            -1
+        );
+        let mut ret: php_c2rust::zend_API::zval = std::mem::zeroed();
+        // Like C's caller (zif_opcache_get_status), ret must already
+        // be an initialized array: zend_jit_status only adds the
+        // "jit" key to it (a zeroed zval would segfault inside
+        // add_assoc_zval_ex on the NULL array pointer).
+        ret.value.arr = php_c2rust::zend_hash::_zend_new_array(0)
+            as *mut php_c2rust::zend_API::zend_array;
+        ret.u1.type_info = php_c2rust::zend_API::IS_ARRAY_EX as u32;
+        php_c2rust::zend_alloc_shim::zend_jit_status(&mut ret);
+        assert_eq!(
+            ret.u1.type_info,
+            php_c2rust::zend_API::IS_ARRAY_EX as u32
+        );
+        let ht = ret.value.arr as *const php_c2rust::zend_hash::HashTable;
+        let jit = php_c2rust::zend_hash::zend_hash_str_find(
+            ht,
+            b"jit\0" as *const u8 as *const c_char,
+            3,
+        );
+        assert!(!jit.is_null());
+        assert_eq!(
+            (*jit).u1.type_info,
+            php_c2rust::zend_API::IS_ARRAY_EX as u32
+        );
+        let jht = (*jit).value.arr as *const php_c2rust::zend_hash::HashTable;
+        let find = |key: &[u8], len: usize| {
+            php_c2rust::zend_hash::zend_hash_str_find(
+                jht,
+                key.as_ptr() as *const c_char,
+                len,
+            )
+        };
+        let enabled = find(b"enabled\0", 7);
+        assert!(!enabled.is_null());
+        assert_eq!(
+            (*enabled).u1.type_info,
+            php_c2rust::zend_API::IS_FALSE as u32
+        );
+        let on = find(b"on\0", 2);
+        assert!(!on.is_null());
+        assert_eq!((*on).u1.type_info, php_c2rust::zend_API::IS_FALSE as u32);
+        let kind = find(b"kind\0", 4);
+        assert!(!kind.is_null());
+        assert_eq!(
+            (*kind).value.lval,
+            php_c2rust::zend_alloc_shim_generated::jit_globals.trigger as i64
+        );
+        let opt_level = find(b"opt_level\0", 9);
+        assert!(!opt_level.is_null());
+        assert_eq!(
+            (*opt_level).value.lval,
+            php_c2rust::zend_alloc_shim_generated::jit_globals.opt_level as i64
+        );
+        let opt_flags = find(b"opt_flags\0", 9);
+        assert!(!opt_flags.is_null());
+        assert_eq!(
+            (*opt_flags).value.lval,
+            php_c2rust::zend_alloc_shim_generated::jit_globals.opt_flags as i64
+        );
+        let buffer_size = find(b"buffer_size\0", 11);
+        assert!(!buffer_size.is_null());
+        assert_eq!((*buffer_size).value.lval, 0);
+        let buffer_free = find(b"buffer_free\0", 11);
+        assert!(!buffer_free.is_null());
+        assert_eq!((*buffer_free).value.lval, 0);
+    }
+}
