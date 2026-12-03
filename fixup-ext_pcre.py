@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
 """Fixups for src/ext_pcre.rs (ext/pcre/php_pcre.c, round 14).
 
-1. Link against the SYSTEM libpcre2-8 (10.42) instead of the bundled
-   pcre2lib: php-src's bundled pcre2lib compiles with renamed symbols
+1. Link against PCRE2 10.44 from ~/.local/pcre2 (round 22; built
+   from the official pcre2-10.44 tarball — the system libpcre2-8 is
+   10.42 and Ubuntu noble has no newer apt version, while the oracle
+   links the bundled pcre2lib 10.44 and the caseless-restrict test
+   needs the PCRE2_EXTRA_CASELESS_RESTRICT option added in 10.43):
+   php-src's bundled pcre2lib compiles with renamed symbols
    (php_pcre2_compile, php_pcre2_match, ... — see pcre2lib/pcre2.h
    PCRE2_SUFFIX renames and the `T php_pcre2_match` symbols in the
    C build's .o files). The transpile therefore declares extern fns
-   named php_pcre2_*. Every one of them exists in system
-   libpcre2-8.so.0.11.2 as pcre2_*_8 (verified with nm -D), so each
+   named php_pcre2_*. Every one of them exists in the 10.44
+   libpcre2-8.so.0.13.0 as pcre2_*_8 (verified with nm -D), so each
    extern decl gets #[link_name = "pcre2_*_8"]. The link itself
-   comes from build.rs (cargo:rustc-link-lib=pcre2-8). This is the
+   comes from build.rs (cargo:rustc-link-lib=pcre2-8 plus the
+   ~/.local/pcre2/lib link-search path and rpath). This is the
    same configuration PHP's own configure offers (--with-pcre-regex
    for system PCRE2).
-   NOTE: libpcre2-dev is apt-installed and may vanish on a runtime
-   restart; the runtime libpcre2-8-0 is a core system library, but
-   the .so symlink (libpcre2-8.so) comes from -dev — reinstall
-   libpcre2-dev if linking fails after a restart.
+   NOTE: ~/.local/pcre2 is in the persistent home dir (survives
+   restarts); rebuild from ~/.local/src/pcre2-10.44 if it is deleted.
 2. Make the harness entry points pub: zm_startup_pcre,
    zm_activate_pcre, zm_globals_ctor_pcre, register_php_pcre_symbols,
    ext_functions.
@@ -46,12 +49,12 @@ text, n = re.subn(
     r"    fn (php_pcre2_\w+)\(", add_link_name, text
 )
 assert n == 27, f"expected 27 php_pcre2 extern fns, got {n}"
-# Every mapped name must exist in the system library (checked at
+# Every mapped name must exist in the 10.44 library (checked at
 # fixup time in the round-14 notes; re-verify here cheaply).
-import subprocess
+import os, subprocess
 out = subprocess.run(
     ["nm", "-D", "--defined-only",
-     "/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0"],
+     os.path.expanduser("~/.local/pcre2/lib/libpcre2-8.so.0")],
     capture_output=True, text=True,
 ).stdout
 have = set()

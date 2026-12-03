@@ -1,14 +1,21 @@
 //! Build script for php-c2rust.
 //!
-//! Links the system libpcre2-8 (round 14: ext/pcre links the system
-//! PCRE2 instead of php-src's bundled pcre2lib — PHP's own configure
-//! offers the same choice via --with-pcre-regex). The transpile
-//! declares the bundled renames (php_pcre2_*), each mapped with
-//! #[link_name] to pcre2_*_8 in fixup-ext_pcre.py; this directive
-//! makes the linker resolve them from -lpcre2-8.
-//! NOTE: libpcre2-dev is apt-installed and may vanish on a runtime
-//! restart (the .so symlink lives in -dev); reinstall it if linking
-//! fails after a restart.
+//! Links PCRE2 10.44 from ~/.local/pcre2 (round 22: built from the
+//! official pcre2-10.44 tarball — the system libpcre2-8 is 10.42 and
+//! Ubuntu noble has no newer apt version, but the oracle links the
+//! bundled pcre2lib 10.44 and the caseless-restrict test needs the
+//! PCRE2_EXTRA_CASELESS_RESTRICT option added in 10.43). The
+//! transpile declares the bundled renames (php_pcre2_*), each mapped
+//! with #[link_name] to pcre2_*_8 in fixup-ext_pcre.py; this
+//! directive makes the linker resolve them from -lpcre2-8. The
+//! link-search path puts ~/.local/pcre2/lib ahead of the system
+//! library dirs, and the rpath bakes the same directory into every
+//! final binary so it finds the 10.44 .so at runtime with no
+//! LD_LIBRARY_PATH needed.
+//! NOTE: ~/.local/pcre2 survives runtime restarts (home dir is
+//! persistent); if the directory is ever deleted, rebuild PCRE2
+//! 10.44 from ~/.local/src/pcre2-10.44 (see build-r22-pcre2*.log)
+//! and re-run cargo build.
 //!
 //! (Round 20: the zlib link for mysqlnd's compress/uncompress moved
 //! to crates/ext/build.rs with the mysqlnd modules.)
@@ -27,7 +34,23 @@ use std::path::PathBuf;
 use std::process::Command;
 
 fn main() {
+    // Round 22: PCRE2 10.44 from ~/.local/pcre2 (see header comment).
+    // The .so symlink must exist or -lpcre2-8 fails to resolve.
+    let home = std::env::var("HOME").expect("HOME must be set to find ~/.local/pcre2");
+    let pcre2_lib = PathBuf::from(&home).join(".local").join("pcre2").join("lib");
+    let pcre2_so = pcre2_lib.join("libpcre2-8.so");
+    assert!(
+        pcre2_so.exists(),
+        "PCRE2 10.44 not found at {} — rebuild it from ~/.local/src/pcre2-10.44 (see build-r22-pcre2*.log)",
+        pcre2_so.display()
+    );
+    println!("cargo:rustc-link-search=native={}", pcre2_lib.display());
     println!("cargo:rustc-link-lib=pcre2-8");
+    // Bake the library dir into the binary so it runs without
+    // LD_LIBRARY_PATH (propagates to every final binary/test binary
+    // that depends on this crate, like the fcontext objects below).
+    println!("cargo:rustc-link-arg=-Wl,-rpath,{}", pcre2_lib.display());
+    println!("cargo:rerun-if-changed={}", pcre2_so.display());
 
     let manifest_dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
     let php_src = manifest_dir.join("..").join("php-src");

@@ -2069,3 +2069,84 @@ fn end_to_end_pdo_sqlite_memory() {
         );
     }
 }
+
+#[test]
+fn end_to_end_core_zend_ini_attribution() {
+    // Round 22: the 13 Zend ini entries must attribute to Core,
+    // not standard. Root cause: C registers them with module_number
+    // 0 (zend_register_standard_ini_entries, Zend/zend.c:1090) and
+    // Core is module 0 (zend_next_free_module counts the registry;
+    // zend_startup_builtin_functions asserts it) — but the harness
+    // had Core 1 / standard 0, so they landed on "standard".
+    // array_key_exists, not isset: getINIEntries() returns NULL
+    // for valueless entries (error_reporting under -n). Expected
+    // output verified byte-for-byte against the C oracle
+    // (tmp/e2e-ini-attrib.php, oracle vs Rust CLI identical).
+    unsafe {
+        let out = run_script("<?php $c = (new ReflectionExtension('Core'))->getINIEntries(); $s = (new ReflectionExtension('standard'))->getINIEntries(); foreach (['error_reporting','fatal_error_backtraces','fiber.stack_size','zend.assertions','zend.detect_unicode','zend.enable_gc','zend.exception_ignore_args','zend.exception_string_param_max_len','zend.max_allowed_stack_size','zend.multibyte','zend.reserved_stack_size','zend.script_encoding','zend.signal_check'] as $k) { echo array_key_exists($k, $c) ? \"C:$k\\n\" : \"MISSING-CORE:$k\\n\"; if (array_key_exists($k, $s)) echo \"WRONG-STD:$k\\n\"; } echo array_key_exists(\"unserialize_max_depth\", $s) ? \"S:unserialize_max_depth\\n\" : \"MISSING-STD:unserialize_max_depth\\n\"; echo array_key_exists(\"allow_url_fopen\", $c) ? \"C:allow_url_fopen\\n\" : \"MISSING-CORE:allow_url_fopen\\n\"; if (array_key_exists(\"allow_url_fopen\", $s)) echo \"WRONG-STD:allow_url_fopen\\n\";");
+        assert_eq!(
+            out,
+            b"C:error_reporting\nC:fatal_error_backtraces\nC:fiber.stack_size\nC:zend.assertions\nC:zend.detect_unicode\nC:zend.enable_gc\nC:zend.exception_ignore_args\nC:zend.exception_string_param_max_len\nC:zend.max_allowed_stack_size\nC:zend.multibyte\nC:zend.reserved_stack_size\nC:zend.script_encoding\nC:zend.signal_check\nS:unserialize_max_depth\nC:allow_url_fopen\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_core_constants_attribution() {
+    // Round 22: the 24 E_* / TRUE / FALSE / NULL / DEBUG_BACKTRACE_*
+    // / ZEND_* constants must attribute to Core, not standard.
+    // Same root cause as the ini entries: C registers them with
+    // module_number 0 (register_zend_constants_symbols(0),
+    // Zend/zend_constants.c:130) and Core is module 0. array_key_
+    // exists, not isset: the NULL constant's value is null.
+    // Expected output verified byte-for-byte against the C oracle
+    // (tmp/e2e-const-attrib.php, oracle vs Rust CLI identical).
+    unsafe {
+        let out = run_script("<?php $c = (new ReflectionExtension('Core'))->getConstants(); $s = (new ReflectionExtension('standard'))->getConstants(); foreach (['E_ERROR','E_WARNING','E_PARSE','E_NOTICE','E_CORE_ERROR','E_CORE_WARNING','E_COMPILE_ERROR','E_COMPILE_WARNING','E_USER_ERROR','E_USER_WARNING','E_USER_NOTICE','E_STRICT','E_RECOVERABLE_ERROR','E_DEPRECATED','E_USER_DEPRECATED','E_ALL','TRUE','FALSE','NULL','DEBUG_BACKTRACE_PROVIDE_OBJECT','DEBUG_BACKTRACE_IGNORE_ARGS','ZEND_THREAD_SAFE','ZEND_DEBUG_BUILD','ZEND_VM_KIND'] as $k) { echo array_key_exists($k, $c) ? \"C:$k\\n\" : \"MISSING-CORE:$k\\n\"; if (array_key_exists($k, $s)) echo \"WRONG-STD:$k\\n\"; } echo array_key_exists(\"DIRECTORY_SEPARATOR\", $s) ? \"S:DIRECTORY_SEPARATOR\\n\" : \"MISSING-STD:DIRECTORY_SEPARATOR\\n\"; echo array_key_exists(\"PHP_VERSION\", $c) ? \"C:PHP_VERSION\\n\" : \"MISSING-CORE:PHP_VERSION\\n\"; echo array_key_exists(\"STDIN\", $c) ? \"C:STDIN\\n\" : \"MISSING-CORE:STDIN\\n\";");
+        assert_eq!(
+            out,
+            b"C:E_ERROR\nC:E_WARNING\nC:E_PARSE\nC:E_NOTICE\nC:E_CORE_ERROR\nC:E_CORE_WARNING\nC:E_COMPILE_ERROR\nC:E_COMPILE_WARNING\nC:E_USER_ERROR\nC:E_USER_WARNING\nC:E_USER_NOTICE\nC:E_STRICT\nC:E_RECOVERABLE_ERROR\nC:E_DEPRECATED\nC:E_USER_DEPRECATED\nC:E_ALL\nC:TRUE\nC:FALSE\nC:NULL\nC:DEBUG_BACKTRACE_PROVIDE_OBJECT\nC:DEBUG_BACKTRACE_IGNORE_ARGS\nC:ZEND_THREAD_SAFE\nC:ZEND_DEBUG_BUILD\nC:ZEND_VM_KIND\nS:DIRECTORY_SEPARATOR\nC:PHP_VERSION\nC:STDIN\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_opcache_extension_name() {
+    // Round 22: the oracle has no "opcache" extension — OPcache
+    // registers as the Zend extension "Zend OPcache"
+    // (ACCELERATOR_PRODUCT_NAME), and the module-registry key is
+    // the lowercased name (zend_register_module_ex lowercases
+    // module->name; the ReflectionExtension ctor lowercases its
+    // argument). The harness registered the key "opcache", so
+    // extension_loaded('opcache') was true and
+    // ReflectionExtension('Zend OPcache') failed — both backwards
+    // from the oracle. Expected output verified byte-for-byte
+    // against the C oracle (tmp/e2e-opcache-name.php).
+    unsafe {
+        let out = run_script("<?php var_dump(extension_loaded('opcache')); var_dump(extension_loaded('Zend OPcache')); var_dump(extension_loaded('zend opcache')); echo count(get_extension_funcs('Zend OPcache')), \"\\n\"; var_dump(get_extension_funcs('opcache')); echo (new ReflectionExtension('Zend OPcache'))->getName(), \"\\n\"; echo (new ReflectionExtension('zend opcache'))->getName(), \"\\n\"; echo (new ReflectionFunction('opcache_get_status'))->getExtensionName(), \"\\n\"; echo count((new ReflectionExtension('Zend OPcache'))->getINIEntries()), \"\\n\";");
+        assert_eq!(
+            out,
+            b"bool(false)\nbool(true)\nbool(true)\n8\nbool(false)\nZend OPcache\nZend OPcache\nZend OPcache\n54\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_opcache_version_info() {
+    // Round 22: phpinfo must carry the OPcache version-info line
+    // ("    with Zend OPcache v8.5.14-dev, Copyright (c), by Zend
+    // Technologies") and the MINFO "Startup Failed" row. In C the
+    // line is appended by zend_append_version_info when the Zend
+    // extension starts up (zend_startup_extensions, main/main.c:
+    // 2395) — accel_startup returns SUCCESS even when it disables
+    // itself for CLI — and the row comes from zps_startup_failure
+    // ("Opcode Caching is disabled for CLI"). The harness runs
+    // neither (accel_startup would call zend_jit_init, an abort
+    // stub), so both outcomes are set directly at startup.
+    // Expected output verified byte-for-byte against the C oracle
+    // (tmp/e2e-opcache-version.php).
+    unsafe {
+        let out = run_script("<?php ob_start(); phpinfo(INFO_GENERAL); $g = ob_get_clean(); echo strpos($g, \"    with Zend OPcache v8.5.14-dev, Copyright (c), by Zend Technologies\") !== false ? \"version-line:found\\n\" : \"version-line:missing\\n\"; ob_start(); phpinfo(INFO_MODULES); $m = ob_get_clean(); echo strpos($m, \"Startup Failed => Opcode Caching is disabled for CLI\") !== false ? \"startup-failed:found\\n\" : \"startup-failed:missing\\n\";");
+        assert_eq!(out, b"version-line:found\nstartup-failed:found\n");
+    }
+}

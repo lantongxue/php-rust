@@ -211,9 +211,11 @@ pub fn activate_interned_strings() {
 // pointers the engine stores match the registry entries (getFunctions
 // compares by pointer; getClasses by name). The standard entry is
 // hand-built (basic_functions_module_entry was never translated):
-// name "standard", module_number 0 — 0 matches the module_number the
-// harness passes when registering the standard constants/ini entries,
-// so getConstants/getINIEntries("standard") find them. The entry is
+// name "standard", module_number STANDARD_MODULE_NUMBER (17 since
+// round 22 — C's standard is not 0; 0 is Core's, see the
+// round-22 note below). The number matches what the harness passes
+// when registering the standard constants/ini entries, so
+// getConstants/getINIEntries("standard") find them. The entry is
 // created once (OnceLock + Box::leak) so its address is stable across
 // requests; the per-request registrations below store that pointer.
 // (Core/Zend classes — default classes, stdClass — registered
@@ -240,7 +242,26 @@ pub fn activate_interned_strings() {
 // basic_functions.c:144, standard_deps): uri Required, session
 // Optional — ReflectionExtension('standard')->getDependencies().
 // MODULE_DEP_REQUIRED=1, MODULE_DEP_OPTIONAL=3 (Zend/zend_modules.h).
-const CORE_MODULE_NUMBER: ::core::ffi::c_int = 1;
+// Round 22: the round-19 note above has the numbers backwards.
+// C assigns them by zend_register_module_ex in startup order:
+// `zend_next_free_module()` (Zend/zend_API.c:3538) returns the
+// number of modules already in the registry, and the Core entry is
+// registered first by zend_startup_builtin_functions
+// (Zend/zend_builtin_functions.c), which asserts
+// `module->module_number == 0`. So C's Core is 0 — and the
+// translated TUs hardcode 0 in exactly the two Core places:
+// `register_zend_constants_symbols(0)` (the E_* / TRUE / FALSE /
+// NULL constants, Zend/zend_constants.c:130) and
+// `zend_register_standard_ini_entries` (Zend/zend.c:1090,
+// `zend_register_ini_entries_ex(ini_entries, 0, ...)` — the 13
+// Zend ini entries). With Core 1 / standard 0 those attributed to
+// "standard"; the swap below matches C, and every harness call
+// site that registers standard things with a literal 0 now passes
+// STANDARD_MODULE_NUMBER instead. The other numbers stay the
+// harness's own assignment (values internal, only the partition
+// matters).
+const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 17;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 2;
 const JSON_MODULE_NUMBER: ::core::ffi::c_int = 3;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 4;
@@ -268,7 +289,7 @@ fn standard_module_entry() -> *mut c::_zend_module_entry {
         module.type_0 = crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         module.name = b"standard\0".as_ptr() as *mut c_char;
         module.version = mm::PHP_VERSION.as_ptr();
-        module.module_number = 0;
+        module.module_number = STANDARD_MODULE_NUMBER;
         let deps = Box::leak(Box::new([
             c::_zend_module_dep {
                 name: b"uri\0".as_ptr() as *const c_char,
@@ -706,12 +727,42 @@ pub unsafe fn request_startup() {
     // `zend_version_info = strdup(ZEND_CORE_VERSION_INFO)`.
     // The harness never calls zend_startup, so get_zend_version()
     // returns NULL and phpinfo()'s Zend Engine section segfaults
-    // on strlen(zend_version). Point at the const instead of
-    // strdup'ing (nothing frees it in tests); length is 57.
+    // on strlen(zend_version). The base is strdup'd (round 22),
+    // so zend_append_version_info can realloc it; length is 57.
     static ZEND_VERSION_INIT: std::sync::Once = std::sync::Once::new();
     ZEND_VERSION_INIT.call_once(|| unsafe {
-        z::zend_version_info = z::ZEND_CORE_VERSION_INFO.as_ptr() as *mut c_char;
+        // Round 22: strdup the base string (like C) instead of
+        // pointing at the const: zend_append_version_info below
+        // reallocs it, and realloc on the static const would
+        // crash. Nothing frees it in tests (process lifetime).
+        z::zend_version_info = libc::strdup(z::ZEND_CORE_VERSION_INFO.as_ptr());
         z::zend_version_info_length = 57;
+        // Round 22: the OPcache version-info line. In C,
+        // php_module_startup (main/main.c:2395) calls
+        // zend_startup_extensions(), which runs each Zend
+        // extension's startup and then zend_append_version_info
+        // (Zend/zend_extensions.c:199). OPcache's startup
+        // (accel_startup) returns SUCCESS even when it disables
+        // itself for CLI, so the line is appended even though
+        // opcache never starts. The harness never runs
+        // accel_startup (zend_jit_init is an abort stub), so the
+        // append is done directly with a hand-built entry carrying
+        // the translated opcache_extension_entry's fields
+        // (ext/opcache/ZendAccelerator.c:5340): name
+        // "Zend OPcache", version PHP_VERSION, author
+        // "Zend Technologies", copyright "Copyright (c)".
+        // Result: "    with Zend OPcache v8.5.14-dev,
+        // Copyright (c), by Zend Technologies\n" — the line
+        // phpinfo(INFO_GENERAL) prints after the Zend Engine
+        // line. Folded into this Once (order-independent: the
+        // string is only read after startup) rather than after
+        // the MINITs as in C.
+        let mut ext: z::zend_extension = std::mem::zeroed();
+        ext.name = b"Zend OPcache\0".as_ptr() as *const c_char;
+        ext.version = mm::PHP_VERSION.as_ptr();
+        ext.author = b"Zend Technologies\0".as_ptr() as *const c_char;
+        ext.copyright = b"Copyright (c)\0".as_ptr() as *const c_char;
+        z::zend_append_version_info(&raw const ext);
     });
     // Round 19: main/main.c:2365 sets zuv.html_errors = 1
     // unconditionally in php_module_startup (it is never synced
@@ -848,12 +899,27 @@ pub unsafe fn request_startup() {
         assert_eq!(result, zi::SUCCESS);
         // Zend's own table (Zend/zend.c:1090).
         z::zend_register_standard_ini_entries();
+        // Round 22: var table moved up here, before the file
+        // table — C's PHP_MINIT_FUNCTION(basic) runs the
+        // sub-MINITs in order var (:304) then file (:305), and
+        // EG(ini_directives) iterates in insertion order, so
+        // getINIEntries("standard") lists unserialize_max_depth
+        // first. (ext/standard/var.c, zm_startup_var — registers
+        // unserialize_max_depth, default 4096; without it the ini
+        // is unregistered and depth-limited unserialize never
+        // warns. The fn only registers ini entries, so Once is
+        // safe.)
+        let result = ev::zm_startup_var(
+            crate::zend::MODULE_PERSISTENT,
+            STANDARD_MODULE_NUMBER,
+        );
+        assert_eq!(result, ev::SUCCESS);
         // File table: ext_standard_file.rs's `ini_entries` (made
         // pub by fixup-ext_standard_file.py, round 12).
         let file = &raw const ef::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
             file,
-            0,
+            STANDARD_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -873,6 +939,20 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 22: the CLI-disabled outcome of accel_startup
+        // (ext/opcache/ZendAccelerator.c:3409-3413): with
+        // opcache.enable_cli=0 on a CLI SAPI it sets
+        // accel_startup_ok = false and calls
+        // zps_startup_failure("Opcode Caching is disabled for CLI",
+        // ...), which sets zps_api_failure_reason — the string the
+        // MINFO (zend_accel_info) prints as its "Startup Failed"
+        // row. The harness never runs accel_startup (it would call
+        // zend_jit_init, an abort stub), so the outcome is set
+        // directly here, next to the opcache ini table. The string
+        // is a byte literal: zps_api_failure_reason is a
+        // `*const c_char` the MINFO only reads.
+        crate::ext_opcache_zend_accelerator::zps_api_failure_reason =
+            b"Opcode Caching is disabled for CLI\0".as_ptr() as *const c_char;
         // Round 16: date table (ext/date/php_date.c, 5 entries +
         // terminator: date.timezone/date.default_latitude/
         // date.default_longitude/date.sunset_zenith/
@@ -916,24 +996,11 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
-        // Round 18: url_scanner_ex table (ext/standard/
-        // url_scanner_ex.c, zm_startup_url_scanner_ex) — registers
-        // url_rewriter.tags/host + session.trans_sid_tags/hosts.
-        // Without it ctx->tags stays NULL and the URL rewriter
-        // segfaults on the first tag during output flush (bug44394,
-        // bug76643). The MINIT is called directly (same pattern as
-        // the dir/user_streams MINITs below) with the same
-        // (module_number 0, MODULE_PERSISTENT) the other tables use.
-        let result = us::zm_startup_url_scanner_ex(crate::zend::MODULE_PERSISTENT, 0);
-        assert_eq!(result, us::SUCCESS);
-        // Round 19: var table (ext/standard/var.c, zm_startup_var)
-        // — registers unserialize_max_depth (default 4096). Without
-        // it the ini is unregistered (`ini_get` false) and
-        // depth-limited unserialize never warns (max_depth). Same
-        // (MODULE_PERSISTENT, 0) pattern as url_scanner_ex above;
-        // the fn only registers ini entries, so Once is safe.
-        let result = ev::zm_startup_var(crate::zend::MODULE_PERSISTENT, 0);
-        assert_eq!(result, ev::SUCCESS);
+        // Round 22: url_scanner_ex moved out of this block —
+        // C runs it at basic_functions.c:336, after assert (:335),
+        // so its ini entries register after the assert table;
+        // the call now sits right after the ASSERT_INIT block
+        // below.
     });
     // Round 17: the CLI's HARDCODED_INI (sapi/cli/php_cli.c:116,
     // applied at :1346): html_errors=0, implicit_flush=1,
@@ -1036,7 +1103,7 @@ pub unsafe fn request_startup() {
     // the next request.
     mv::php_startup_auto_globals();
     // Round 12: the 19 math constants (M_E/M_PI/.../INF/NAN) are
-    // now registered by `bf::register_basic_functions_symbols(0)`
+    // now registered by `bf::register_basic_functions_symbols(STANDARD_MODULE_NUMBER)` (round 22: was 0, which is Core's)
     // below (the standard extension's generated constants
     // registration); the hand-registered loop that used to live
     // here was removed — it duplicated exactly those 19 names and
@@ -1157,7 +1224,7 @@ pub unsafe fn request_startup() {
     // image_type_to_extension(1000000, false) at optimize time.
     static IMAGE_INIT: Once = Once::new();
     IMAGE_INIT.call_once(|| unsafe {
-        let result = ei::zm_startup_image(0, 0);
+        let result = ei::zm_startup_image(0, STANDARD_MODULE_NUMBER);
         assert_eq!(result, ei::SUCCESS);
     });
     // Round 18: url_adapt hosts tables (ext/standard/
@@ -1190,7 +1257,7 @@ pub unsafe fn request_startup() {
     // so the registration must be redone each request, same as
     // php_init_stream_wrappers re-registering the stream types
     // with stable ids (1/2/3 for streams, then "process").
-    po::zm_startup_proc_open(0, 0);
+    po::zm_startup_proc_open(0, STANDARD_MODULE_NUMBER);
     // Round 18: putenv_ht RINIT (ext/standard/basic_functions.c,
     // PHP_RINIT_FUNCTION(basic): zend_hash_init(&BG(putenv_ht), 1,
     // php_putenv_destructor)). The harness never runs
@@ -1314,8 +1381,8 @@ pub unsafe fn request_startup() {
         // `type = 0, module_number = 0` from their C initializers
         // (zend_register_module_ex, which assigns both, never runs
         // in the harness). Without this, isPersistent() is false
-        // for every translated module, and every constant/ini entry
-        // (all registered with 0) matches every module's number in
+        // for every translated module, and every un-stamped entry
+        // (module_number 0) would match Core's constants/ini in
         // getConstants/getINIEntries/reflection_constant_find_ext.
         // Stamp each entry once, before registering it: persistent
         // + its round-19 number from the constants above.
@@ -1398,8 +1465,16 @@ pub unsafe fn request_startup() {
             "ctype",
             std::mem::transmute(&raw mut ct::ctype_module_entry),
         );
+        // Round 22: the key is the lowercased name, not "opcache":
+        // zend_register_module_ex (Zend/zend_API.c) lowercases
+        // module->name for the registry key, and the
+        // ReflectionExtension ctor lowercases its argument before
+        // lookup — so the oracle has no "opcache" extension at
+        // all (extension_loaded('opcache') is false there) and
+        // "Zend OPcache" resolves. The entry's own `name` field
+        // stays "Zend OPcache" (get_loaded_extensions).
         registry_add(
-            "opcache",
+            "zend opcache",
             std::mem::transmute(&raw mut oc::opcache_module_entry),
         );
         registry_add(
@@ -1449,9 +1524,9 @@ pub unsafe fn request_startup() {
     // and the PSFS_* constants belong per request (the
     // constants table is rebuilt per request — the round-12
     // password lesson).
-    let result = sf::zm_startup_standard_filters(0, 0);
+    let result = sf::zm_startup_standard_filters(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, sf::SUCCESS);
-    let result = uf::zm_startup_user_filters(0, 0);
+    let result = uf::zm_startup_user_filters(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, uf::SUCCESS);
     // Round 13: mirror PHP_RINIT_FUNCTION(basic)
     // (ext/standard/basic_functions.c:404-407) — each request
@@ -1747,14 +1822,14 @@ pub unsafe fn request_startup() {
     // the stream stack uses the php_parse_url parser. Round 16:
     // current_module is the uri entry for this MINIT.
     set_current_module(std::mem::transmute(&raw mut uri::uri_module_entry));
-    let result = uri::zm_startup_uri(0, 0);
+    let result = uri::zm_startup_uri(0, URI_MODULE_NUMBER);
     assert_eq!(result, uri::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 12: exec MINIT (ext/standard/exec.c) — sets cmd_max_len
     // via sysconf(_SC_ARG_MAX). Once-only (it only writes a static).
     static EXEC_INIT: Once = Once::new();
     EXEC_INIT.call_once(|| unsafe {
-        let result = exc::zm_startup_exec(0, 0);
+        let result = exc::zm_startup_exec(0, STANDARD_MODULE_NUMBER);
         assert_eq!(result, exc::SUCCESS);
     });
     // Round 12: password MINIT (ext/standard/password.c) — inits
@@ -1770,7 +1845,7 @@ pub unsafe fn request_startup() {
     // (password_algos() returns ["2y"]).
     static PASSWORD_INIT: Once = Once::new();
     PASSWORD_INIT.call_once(|| unsafe {
-        let result = pw::zm_startup_password(0, 0);
+        let result = pw::zm_startup_password(0, STANDARD_MODULE_NUMBER);
         assert_eq!(result, pw::SUCCESS);
     });
     // Round 13: assert MINIT (ext/standard/assert.c) — inits the
@@ -1785,8 +1860,27 @@ pub unsafe fn request_startup() {
     // INI_INIT). Must run after INI_INIT (zend_ini_startup first).
     static ASSERT_INIT: Once = Once::new();
     ASSERT_INIT.call_once(|| unsafe {
-        let result = ast::zm_startup_assert(0, 0);
+        let result = ast::zm_startup_assert(0, STANDARD_MODULE_NUMBER);
         assert_eq!(result, ast::SUCCESS);
+    });
+    // Round 22: url_scanner_ex table moved here from INI_INIT —
+    // C runs it at basic_functions.c:336, after assert (:335), so
+    // its ini entries register after the assert table and
+    // getINIEntries("standard") lists them last, like the oracle.
+    // (ext/standard/url_scanner_ex.c, zm_startup_url_scanner_ex —
+    // registers url_rewriter.tags/host +
+    // session.trans_sid_tags/hosts. Without it ctx->tags stays NULL
+    // and the URL rewriter segfaults on the first tag during
+    // output flush (bug44394, bug76643). The MINIT is called
+    // directly with the standard module number (round 22: was 0,
+    // which is Core's). Once-only: re-registering would fail.)
+    static URL_SCANNER_INIT: Once = Once::new();
+    URL_SCANNER_INIT.call_once(|| unsafe {
+        let result = us::zm_startup_url_scanner_ex(
+            crate::zend::MODULE_PERSISTENT,
+            STANDARD_MODULE_NUMBER,
+        );
+        assert_eq!(result, us::SUCCESS);
     });
     // Same for the date (ext/date/php_date.c, round 9) `ext_functions`
     // table (49 entries: date/time/strtotime/mktime/DateTime methods
@@ -1829,7 +1923,7 @@ pub unsafe fn request_startup() {
     assert_eq!(result, api::SUCCESS);
     static HASH_INIT: Once = Once::new();
     HASH_INIT.call_once(|| unsafe {
-        let result = hh::zm_startup_hash(0, 0);
+        let result = hh::zm_startup_hash(0, HASH_MODULE_NUMBER);
         assert_eq!(result, hh::SUCCESS);
     });
     hh::register_hash_symbols(HASH_MODULE_NUMBER);
@@ -1944,21 +2038,21 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
-    let result = se::zm_startup_spl_exceptions(0, 0);
+    let result = se::zm_startup_spl_exceptions(0, SPL_MODULE_NUMBER);
     assert_eq!(result, se::SUCCESS);
-    let result = si::zm_startup_spl_iterators(0, 0);
+    let result = si::zm_startup_spl_iterators(0, SPL_MODULE_NUMBER);
     assert_eq!(result, si::SUCCESS);
-    let result = sa::zm_startup_spl_array(0, 0);
+    let result = sa::zm_startup_spl_array(0, SPL_MODULE_NUMBER);
     assert_eq!(result, sa::SUCCESS);
-    let result = sd::zm_startup_spl_directory(0, 0);
+    let result = sd::zm_startup_spl_directory(0, SPL_MODULE_NUMBER);
     assert_eq!(result, sd::SUCCESS);
-    let result = sdl::zm_startup_spl_dllist(0, 0);
+    let result = sdl::zm_startup_spl_dllist(0, SPL_MODULE_NUMBER);
     assert_eq!(result, sdl::SUCCESS);
-    let result = sh::zm_startup_spl_heap(0, 0);
+    let result = sh::zm_startup_spl_heap(0, SPL_MODULE_NUMBER);
     assert_eq!(result, sh::SUCCESS);
-    let result = sfa::zm_startup_spl_fixedarray(0, 0);
+    let result = sfa::zm_startup_spl_fixedarray(0, SPL_MODULE_NUMBER);
     assert_eq!(result, sfa::SUCCESS);
-    let result = so::zm_startup_spl_observer(0, 0);
+    let result = so::zm_startup_spl_observer(0, SPL_MODULE_NUMBER);
     assert_eq!(result, so::SUCCESS);
     set_current_module(standard_module_entry());
     // (fn item is zero-sized — coerce to a fn pointer first.)
@@ -1986,7 +2080,7 @@ pub unsafe fn request_startup() {
     // constants, so there is nothing else to register. Round 16:
     // current_module is the reflection entry for this MINIT.
     set_current_module(std::mem::transmute(&raw mut rf::reflection_module_entry));
-    let result = rf::zm_startup_reflection(0, 0);
+    let result = rf::zm_startup_reflection(0, REFLECTION_MODULE_NUMBER);
     assert_eq!(result, rf::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 20: mysqlnd + mysqli + PDO + pdo_mysql. C startup
@@ -2088,7 +2182,7 @@ pub unsafe fn request_startup() {
     // the request bailed out with empty output). It also closes
     // the round-11 CRYPT_* MINIT gap (those constants were
     // translated but never registered).
-    bf::register_basic_functions_symbols(0);
+    bf::register_basic_functions_symbols(STANDARD_MODULE_NUMBER);
     // Round 16: the main constants (`register_main_symbols`,
     // main/main_arginfo.h — PHP_VERSION/PHP_EOL/PHP_INT_MAX/PHP_OS/
     // PHP_OUTPUT_HANDLER_*/UPLOAD_ERR_* and 73 in all) + the dir
@@ -2115,9 +2209,9 @@ pub unsafe fn request_startup() {
         0,
         CORE_MODULE_NUMBER,
     );
-    let result = dr::zm_startup_dir(0, 0);
+    let result = dr::zm_startup_dir(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, dr::SUCCESS);
-    let result = mus::zm_startup_user_streams(0, 0);
+    let result = mus::zm_startup_user_streams(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, mus::SUCCESS);
     // Round 13: the file symbols (`register_file_symbols`,
     // file.c `zm_startup_file`) — SEEK_SET/SEEK_CUR/SEEK_END,
@@ -2132,7 +2226,7 @@ pub unsafe fn request_startup() {
     // undefined-constant Error and the request bails out with
     // truncated output (bisected 2026-12-02: the flock code
     // itself was fine).
-    ef::register_file_symbols(0);
+    ef::register_file_symbols(STANDARD_MODULE_NUMBER);
     // Round 12 (fix): the PASSWORD_* constants
     // (PASSWORD_BCRYPT/PASSWORD_DEFAULT/...), per request like
     // the date/basic symbols above. They used to be registered
@@ -2140,7 +2234,7 @@ pub unsafe fn request_startup() {
     // vanished after the first request (fresh constants table
     // per request) and the password e2e failed with empty output
     // in the full suite while passing alone.
-    pw::register_password_symbols(0);
+    pw::register_password_symbols(STANDARD_MODULE_NUMBER);
     // The string-intrin submodule MINIT (`zm_startup_string_intrin`,
     // ext/standard/string.c, round 7) picks the SSE4.2 vs default
     // `php_addslashes` implementation by CPUID. It has no
@@ -2149,7 +2243,7 @@ pub unsafe fn request_startup() {
     // basic MINIT it can run here — mirroring what `zm_startup_basic`
     // does via BASIC_MINIT_SUBMODULE(string_intrin). Without it
     // `php_addslashes_ptr` stays None and addslashes() panics.
-    let result = ss::zm_startup_string_intrin(0, 0);
+    let result = ss::zm_startup_string_intrin(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, ss::SUCCESS);
     // Same for the crc32-intrin submodule MINIT
     // (`zm_startup_crc32_x86_intrin`, ext/standard/crc32_x86.c,
@@ -2160,7 +2254,7 @@ pub unsafe fn request_startup() {
     // functions could not be translated — c2rust lacks
     // __builtin_ia32_pclmulqdq128), so crc32() still goes through
     // the scalar table loop with identical results.
-    let result = crate::ext_standard_crc32_x86::zm_startup_crc32_x86_intrin(0, 0);
+    let result = crate::ext_standard_crc32_x86::zm_startup_crc32_x86_intrin(0, STANDARD_MODULE_NUMBER);
     assert_eq!(
         result,
         crate::ext_standard_crc32_x86::SUCCESS
@@ -2174,7 +2268,7 @@ pub unsafe fn request_startup() {
     // functions could not be translated), so results are identical
     // on any CPU. Without it the encode/decode function pointers
     // stay None and base64_encode() panics.
-    let result = crate::ext_standard_base64::zm_startup_base64_intrin(0, 0);
+    let result = crate::ext_standard_base64::zm_startup_base64_intrin(0, STANDARD_MODULE_NUMBER);
     assert_eq!(
         result,
         crate::ext_standard_base64::SUCCESS
