@@ -4378,3 +4378,133 @@ fn end_to_end_cli_stdin_compile_file_round40() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_re_core_no_default_lines_round41() {
+    // Round 41 (1): the five HARDCODED_INI values must NOT show
+    // up as modified ini entries. C applies them as the entries'
+    // base values at registration (zend_register_ini_entries_ex
+    // reads configuration_hash via zend_get_configuration_directive,
+    // modified=0), but the harness re-applied them every request
+    // via zend_alter_ini_entry, which marks modified=1 — and
+    // ReflectionExtension::__toString prints a `Default = ...`
+    // line for every modified entry. Before the fix `--re Core`
+    // showed five spurious Default lines and 88 constants (with
+    // STDIN/STDOUT/STDERR resources); the oracle shows none and
+    // 85. Expected outputs from the C oracle (tmp/probe-r41/).
+    let (out, err, code) = cli_run(&["--re", "Core"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert!(
+        out.contains("  - Constants [85] {"),
+        "--re Core constants count is not 85: {}",
+        out.lines().find(|l| l.contains("Constants [")).unwrap_or("")
+    );
+    assert!(
+        !out.contains("Default = '"),
+        "--re Core still shows a modified-ini Default line"
+    );
+    assert!(
+        !out.contains("STDIN") && !out.contains("STDOUT") && !out.contains("STDERR"),
+        "--re Core still lists the stdio constants"
+    );
+    // The hardcoded values themselves still apply (they come from
+    // registration now, not the deleted re-apply loop).
+    let (out, _, code) = cli_run(
+        &[
+            "-r",
+            "var_dump(ini_get(\"html_errors\"), ini_get(\"implicit_flush\"), ini_get(\"max_execution_time\"));",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(
+        out,
+        "string(1) \"0\"\nstring(1) \"1\"\nstring(1) \"0\"\n"
+    );
+    // --re standard has no Default lines either (the url_rewriter
+    // re-apply loop was already clean — guard against regressing
+    // it while touching the neighbouring loop).
+    let (out, _, code) = cli_run(&["--re", "standard"], None);
+    assert_eq!(code, 0);
+    assert!(
+        !out.contains("Default = '"),
+        "--re standard shows a modified-ini Default line"
+    );
+    // -r (CLI_DIRECT) still defines the stdio constants — C's
+    // do_cli calls cli_register_file_handles() in that arm.
+    let (out, _, code) = cli_run(
+        &[
+            "-r",
+            "var_dump(defined(\"STDIN\"), defined(\"STDOUT\"), defined(\"STDERR\"));",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "bool(true)\nbool(true)\nbool(true)\n");
+}
+
+#[test]
+fn end_to_end_server_no_stdin_constants_round41() {
+    // Round 41 (2): the -S server never calls
+    // cli_register_file_handles (C's do_cli calls it only in the
+    // STANDARD / CLI_DIRECT / PROCESS_STDIN arms), so a served
+    // script sees defined('STDIN') == false — the harness
+    // registered them in every request_startup and said true
+    // (probed oracle -S vs Rust -S, tmp/probe-r41/).
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r41srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("s.php"),
+        "<?php var_dump(defined(\"STDIN\"), defined(\"STDOUT\"), defined(\"STDERR\"));\n",
+    )
+    .unwrap();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let php = env!("CARGO_BIN_EXE_php");
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let body = get(port, "/s.php");
+    assert!(
+        body.contains("bool(false)\nbool(false)\nbool(false)\n"),
+        "served defined(STDIN/OUT/ERR): {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}

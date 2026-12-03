@@ -537,6 +537,101 @@ unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
     rc
 }
 
+/// Round 41: set an ini entry's BASE value without marking it
+/// modified — the registration-time behaviour
+/// (zend_register_ini_entries_ex reads the value from
+/// configuration_hash and installs it with modified=0,
+/// orig_value=NULL). This replaces the per-request HARDCODED_INI
+/// loop that used to live in request_startup and called
+/// apply_ini_entry (zend_alter_ini_entry): the alter marks
+/// modified=1, and ReflectionExtension::__toString prints a
+/// `Default = ...` line for every modified entry, so `--re Core`
+/// showed five spurious Default lines on Rust while the oracle
+/// shows none. Deleting the loop outright fixed --re but broke 8
+/// lib tests: lib-test requests run with an empty
+/// configuration_hash, so registration leaves the five at their
+/// compiled-in defaults (html_errors=1, implicit_flush=0,
+/// max_execution_time=30) and the tests' captured error output
+/// came out HTML-formatted (display_errors_gate,
+/// date_sunrise_sunset, d_startup_origin, exit_codes,
+/// headers_cli, ini_bool_words_lib_path,
+/// ini_value_forms_lib_path, mysqli_connect_report_off).
+///
+/// Mirror registration exactly: look the entry up in
+/// EG(ini_directives); if its current value already equals the
+/// target, do nothing — this is the CLI path, where the startup
+/// buffer already installed the value at registration (and the
+/// -S buffer omits the five, so the server keeps the core
+/// defaults). Otherwise build an interned copy of the target,
+/// fire the entry's on_modify at STARTUP stage (the same call
+/// registration makes, so PG(html_errors) / PG(implicit_flush) /
+/// EG(timeout_seconds) stay in sync — OnUpdateTimeout at STARTUP
+/// stage only sets EG(timeout_seconds), no timer,
+/// main/main.c:491), and — only if the handler left
+/// entry->value untouched — swap the interned string in as the
+/// value, releasing the old one (a no-op for the interned
+/// compiled-in default). modified stays 0 and the entry never
+/// enters modified_ini_directives, so request_tail's deactivate
+/// cannot restore the value away. Guarded to unmodified entries
+/// only: a modified entry belongs to deactivate, which restores
+/// it to orig_value at request end.
+unsafe fn set_ini_base_value(name: &str, value: &str) {
+    // The translated modules each re-declare the same C structs, so
+    // pointers cross module boundaries only via transmute (the
+    // codebase-wide idiom — see print_ini_diff's zstr_bytes calls).
+    let entry = h::zend_hash_str_find_ptr(
+        std::mem::transmute::<*mut ea::HashTable, *const h::HashTable>(
+            ea::executor_globals.ini_directives,
+        ),
+        name.as_ptr() as *const c_char,
+        name.len(),
+    ) as *mut zi::zend_ini_entry;
+    if entry.is_null() || (*entry).modified != 0 {
+        return;
+    }
+    let cur = (*entry).value;
+    if !cur.is_null()
+        && crate::zend_string::zend_string_equals_cstr(
+            std::mem::transmute(cur),
+            value.as_ptr() as *const c_char,
+            value.len(),
+        )
+    {
+        return;
+    }
+    let new_value = crate::zend_string::zend_string_init_interned_request(
+        value.as_ptr() as *const c_char,
+        value.len(),
+        false,
+    );
+    let prev = (*entry).value;
+    let mut ok = true;
+    if let Some(on_modify) = (*entry).on_modify {
+        let rc = on_modify(
+            entry,
+            std::mem::transmute(new_value),
+            (*entry).mh_arg1,
+            (*entry).mh_arg2,
+            (*entry).mh_arg3,
+            zi::ZEND_INI_STAGE_STARTUP,
+        );
+        if rc != zi::SUCCESS as ::core::ffi::c_int {
+            ok = false;
+        }
+    }
+    if ok && (*entry).value == prev {
+        (*entry).value = std::mem::transmute(new_value);
+        if !prev.is_null() {
+            zend_string_release(std::mem::transmute(prev));
+        }
+    } else {
+        // Handler failed (leave the entry alone — its compiled-in
+        // default stands, as in registration's fallback) or the
+        // handler installed its own value; our string is unused.
+        zend_string_release(new_value);
+    }
+}
+
 /// Resolve one `-d name=value` pair to the value C applies (round 25).
 /// The CLI parses -d pairs as ini syntax at startup (php_init_config
 /// -> configuration_hash): bare bool words become "1"/"" (the ini
@@ -1392,26 +1487,34 @@ pub unsafe fn request_startup() {
     // output_buffering=0, max_execution_time=0, max_input_time=-1.
     // The core defaults differ only for html_errors (1),
     // implicit_flush (0) and max_execution_time (30); the other
-    // two are no-ops but applied for fidelity. Per request: C
-    // restores ini entries to their module-startup values at
-    // request end, and the harness never restores, so re-applying
-    // is the equivalent (a previous request's ini_set must not
-    // leak). -d values applied later in run_script_inner still
-    // win. html_errors=0 is the visible one: with the core default
-    // 1, php_verror HTML-escapes error text (the .phpt baseline's
+    // two are no-ops but applied for fidelity. html_errors=0 is
+    // the visible one: with the core default 1, php_verror
+    // HTML-escapes error text (the .phpt baseline's
     // `&quot;file&quot;` wrappers), while the oracle CLI prints
     // it raw.
-    // Round 34: skip the whole HARDCODED_INI loop in server mode.
-    // The list belongs to the plain CLI SAPI only (sapi/cli/
-    // php_cli.c:116-121); the cli-server SAPI has no hardcoded ini
-    // list, so under -S the core defaults stand: html_errors=1
-    // (the oracle server HTML-formats errors — the harness's HTML
-    // branch in cli_error_cb, round 19, never fired because this
-    // loop forced it to 0), implicit_flush=0 and
-    // max_execution_time=30. output_buffering=0 and
-    // max_input_time=-1 already equal their defaults, so skipping
-    // them is a no-op. Probed oracle -S ini_get: html_errors=1,
-    // implicit_flush=0, max_execution_time=30 (vs the CLI's 0/1/0).
+    // Round 34: the list belongs to the plain CLI SAPI only
+    // (sapi/cli/php_cli.c:116-121); the cli-server SAPI has no
+    // hardcoded ini list, so under -S the core defaults stand:
+    // html_errors=1 (the oracle server HTML-formats errors),
+    // implicit_flush=0 and max_execution_time=30. Probed oracle
+    // -S ini_get: html_errors=1, implicit_flush=0,
+    // max_execution_time=30 (vs the CLI's 0/1/0). The bin bakes
+    // the five into the startup buffer only for the plain CLI
+    // (src/bin/php.rs, round 34), and the server's buffer omits
+    // them — that is where the -S difference comes from, not
+    // from this function.
+    // Round 41: re-establish the CLI's HARDCODED_INI base values
+    // per request — but WITHOUT marking the entries modified (see
+    // set_ini_base_value above). The plain loop used to call
+    // apply_ini_entry (zend_alter_ini_entry), which marks
+    // modified=1 and left five spurious `Default = ...` lines in
+    // `--re Core`; deleting it outright broke 8 lib tests (they
+    // run with an empty configuration_hash, so registration
+    // leaves the compiled-in defaults and error output came out
+    // HTML-formatted). The CLI path is a no-op here: the startup
+    // buffer already installed the values at registration. Gated
+    // to the plain CLI only (round 34): under -S the core
+    // defaults stand, as on the oracle.
     if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         for (name, value) in [
             ("html_errors", "0"),
@@ -1420,7 +1523,7 @@ pub unsafe fn request_startup() {
             ("max_execution_time", "0"),
             ("max_input_time", "-1"),
         ] {
-            apply_ini_entry(name, value);
+            set_ini_base_value(name, value);
         }
     }
     // Round 17: reset EG(error_reporting) per request from the ini
@@ -3116,7 +3219,28 @@ pub unsafe fn request_startup() {
     // Round 17: cli_register_file_handles (sapi/cli/php_cli.c:530,
     // do_cli) — STDIN/STDOUT/STDERR constants from the stdio
     // streams. Per request, after the constants table is rebuilt.
-    cli_register_file_handles();
+    // Round 41: gated — C calls it ONLY in the STANDARD,
+    // CLI_DIRECT and PROCESS_STDIN arms of do_cli's mode switch
+    // (php_cli.c:957, 991, 1006), i.e. when a script actually
+    // runs. The reflection arms (--rf/--rc/--re/--rz/--ri,
+    // php_cli.c:1041-1130) and the -S server never call it, so
+    // the oracle's `--re Core` lists 85 constants (no STDIN /
+    // STDOUT / STDERR resources) and a served script sees
+    // defined('STDIN') == false — while the harness registered
+    // them in every request_startup and showed 88 / true
+    // (probed). The bin sets REFLECTION_MODE for its reflection
+    // dispatch; SERVER_MODE is set by the server. Lib tests keep
+    // the old behaviour (flag off): they simulate CLI script
+    // execution, and the round-16 constants gap (oracle 547 vs
+    // Rust 544) closes only with the handles registered. The
+    // lint/strip/highlight/--ini/-i/-m snippet paths still
+    // register them — unobservable there (no constants are ever
+    // printed), so they are left alone.
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !REFLECTION_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        cli_register_file_handles();
+    }
     // Round 19: mark the modules activated (php_module_startup sets
     // core_globals.modules_activated; the harness never calls it).
     // php_log_err_with_severity formats error_log timestamps in the
@@ -6043,9 +6167,11 @@ unsafe fn request_tail() {
     // assert_options test's error_reporting(E_ALL & ~E_DEPRECATED)
     // masked E_DEPRECATED for every later test). The restore does
     // NOT re-fire the assert deprecation: php_must_emit_ini_deprecation
-    // is false at DEACTIVATE stage. -d / HARDCODED_INI values applied
-    // at ACTIVATE stage are restored too, and re-applied by the next
-    // request_startup / -d loop, so nothing observable changes.
+    // is false at DEACTIVATE stage. -d values applied at ACTIVATE
+    // stage are restored too, and re-applied by the next
+    // request_startup / -d loop. The five HARDCODED_INI base values
+    // (round 41) are never modified, so deactivate leaves them
+    // alone and the next request_startup leaves them in place.
     zi::zend_ini_deactivate();
     // Round 9: end output buffering for this request (mirrors
     // RSHUTDOWN's php_output_end_all, main/main.c:2018): flush any
@@ -6154,6 +6280,23 @@ pub static SERVER_MODE: std::sync::atomic::AtomicBool =
 
 pub fn set_server_mode(on: bool) {
     SERVER_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Round 41: reflection mode for the CLI's --rf/--rc/--re/--rz/
+/// --ri dispatch. When on, request_startup skips
+/// cli_register_file_handles (same gating idiom as SERVER_MODE):
+/// C's do_cli calls it only in the STANDARD / CLI_DIRECT /
+/// PROCESS_STDIN arms, never in the reflection arms
+/// (php_cli.c:1041-1130), so the oracle's `--re Core` has no
+/// STDIN/STDOUT/STDERR constants. Only ever set by the CLI
+/// binary's Mode::Reflection arm, before its run_snippet call;
+/// the process then exits (or --repeat repeats the same
+/// reflection), so it is never cleared. Lib tests never set it.
+pub static REFLECTION_MODE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_reflection_mode(on: bool) {
+    REFLECTION_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
 }
 
 /// Round 35: the server variables for the current request, in C's

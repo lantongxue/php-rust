@@ -1571,6 +1571,13 @@ fn main() -> ExitCode {
             }
         }
         Mode::Reflection(kind, what) => {
+            // Round 41: C's do_cli never calls
+            // cli_register_file_handles() in the reflection arms
+            // (php_cli.c:1041-1130), so --re Core must not list
+            // STDIN/STDOUT/STDERR. Set before the --ri main early
+            // return too: it also runs request_startup (via
+            // print_ini_entries_main), and the flag is read there.
+            unsafe { harness::set_reflection_mode(true) };
             // -H zeroes the reflection name (a pointer into argv)
             // before the dispatch: `--rf` becomes "Function ()
             // does not exist", `--ri` becomes "Extension ''
