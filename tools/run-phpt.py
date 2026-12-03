@@ -51,6 +51,10 @@ EXT_DIRS = {
     # Round 21: pdo_sqlite (oracle rebuilt with --with-pdo-sqlite;
     # sqlite3 3.45.1 system lib; most tests run against :memory:).
     "pdo_sqlite": "ext/pdo_sqlite/tests",
+    # Round 36: sqlite3 + mbstring (oracle rebuilt with
+    # --with-sqlite3 --enable-mbstring; oniguruma 6.9.9 system lib).
+    "sqlite3": "ext/sqlite3/tests",
+    "mbstring": "ext/mbstring/tests",
 }
 
 

@@ -1,0 +1,1071 @@
+extern "C" {
+    fn zend_error_noreturn(
+        type_0: ::core::ffi::c_int,
+        format: *const ::core::ffi::c_char,
+        ...
+    ) -> !;
+    fn _safe_erealloc(
+        ptr: *mut ::core::ffi::c_void,
+        nmemb: size_t,
+        size: size_t,
+        offset: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn _safe_ferealloc(
+        ptr: *mut ::core::ffi::c_void,
+        nmemb: size_t,
+        size: size_t,
+        offset: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
+}
+pub type size_t = usize;
+pub type __uint32_t = u32;
+pub type __uint64_t = u64;
+pub type uint32_t = __uint32_t;
+pub type uint64_t = __uint64_t;
+pub type zend_ulong = uint64_t;
+pub type ZEND_RESULT_CODE = ::core::ffi::c_int;
+pub const FAILURE: ZEND_RESULT_CODE = -1;
+pub const SUCCESS: ZEND_RESULT_CODE = 0;
+pub type zend_result = ZEND_RESULT_CODE;
+pub type zend_string = _zend_string;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _zend_string {
+    pub gc: zend_refcounted_h,
+    pub h: zend_ulong,
+    pub len: size_t,
+    pub val: [::core::ffi::c_char; 1],
+}
+pub type zend_refcounted_h = _zend_refcounted_h;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _zend_refcounted_h {
+    pub refcount: uint32_t,
+    pub u: C2RustUnnamed,
+}
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub union C2RustUnnamed {
+    pub type_info: uint32_t,
+}
+pub type mbfl_no_encoding = ::core::ffi::c_int;
+pub const mbfl_no_encoding_charset_max: mbfl_no_encoding = 82;
+pub const mbfl_no_encoding_cp50222: mbfl_no_encoding = 81;
+pub const mbfl_no_encoding_cp50221: mbfl_no_encoding = 80;
+pub const mbfl_no_encoding_cp50220: mbfl_no_encoding = 79;
+pub const mbfl_no_encoding_cp850: mbfl_no_encoding = 78;
+pub const mbfl_no_encoding_armscii8: mbfl_no_encoding = 77;
+pub const mbfl_no_encoding_8859_16: mbfl_no_encoding = 76;
+pub const mbfl_no_encoding_koi8u: mbfl_no_encoding = 75;
+pub const mbfl_no_encoding_koi8r: mbfl_no_encoding = 74;
+pub const mbfl_no_encoding_cp866: mbfl_no_encoding = 73;
+pub const mbfl_no_encoding_cp1251: mbfl_no_encoding = 72;
+pub const mbfl_no_encoding_hz: mbfl_no_encoding = 71;
+pub const mbfl_no_encoding_uhc: mbfl_no_encoding = 70;
+pub const mbfl_no_encoding_2022kr: mbfl_no_encoding = 69;
+pub const mbfl_no_encoding_euc_kr: mbfl_no_encoding = 68;
+pub const mbfl_no_encoding_cp950: mbfl_no_encoding = 67;
+pub const mbfl_no_encoding_big5: mbfl_no_encoding = 66;
+pub const mbfl_no_encoding_euc_tw: mbfl_no_encoding = 65;
+pub const mbfl_no_encoding_cp936: mbfl_no_encoding = 64;
+pub const mbfl_no_encoding_euc_cn: mbfl_no_encoding = 63;
+pub const mbfl_no_encoding_8859_15: mbfl_no_encoding = 62;
+pub const mbfl_no_encoding_8859_14: mbfl_no_encoding = 61;
+pub const mbfl_no_encoding_8859_13: mbfl_no_encoding = 60;
+pub const mbfl_no_encoding_8859_10: mbfl_no_encoding = 59;
+pub const mbfl_no_encoding_8859_9: mbfl_no_encoding = 58;
+pub const mbfl_no_encoding_8859_8: mbfl_no_encoding = 57;
+pub const mbfl_no_encoding_8859_7: mbfl_no_encoding = 56;
+pub const mbfl_no_encoding_8859_6: mbfl_no_encoding = 55;
+pub const mbfl_no_encoding_8859_5: mbfl_no_encoding = 54;
+pub const mbfl_no_encoding_8859_4: mbfl_no_encoding = 53;
+pub const mbfl_no_encoding_8859_3: mbfl_no_encoding = 52;
+pub const mbfl_no_encoding_8859_2: mbfl_no_encoding = 51;
+pub const mbfl_no_encoding_8859_1: mbfl_no_encoding = 50;
+pub const mbfl_no_encoding_cp1254: mbfl_no_encoding = 49;
+pub const mbfl_no_encoding_cp1252: mbfl_no_encoding = 48;
+pub const mbfl_no_encoding_gb18030_2022: mbfl_no_encoding = 47;
+pub const mbfl_no_encoding_gb18030: mbfl_no_encoding = 46;
+pub const mbfl_no_encoding_2022jpms: mbfl_no_encoding = 45;
+pub const mbfl_no_encoding_2022jp_kddi: mbfl_no_encoding = 44;
+pub const mbfl_no_encoding_2022jp_2004: mbfl_no_encoding = 43;
+pub const mbfl_no_encoding_2022jp: mbfl_no_encoding = 42;
+pub const mbfl_no_encoding_jis: mbfl_no_encoding = 41;
+pub const mbfl_no_encoding_cp51932: mbfl_no_encoding = 40;
+pub const mbfl_no_encoding_sjiswin: mbfl_no_encoding = 39;
+pub const mbfl_no_encoding_cp932: mbfl_no_encoding = 38;
+pub const mbfl_no_encoding_sjis2004: mbfl_no_encoding = 37;
+pub const mbfl_no_encoding_sjis_mac: mbfl_no_encoding = 36;
+pub const mbfl_no_encoding_sjis_sb: mbfl_no_encoding = 35;
+pub const mbfl_no_encoding_sjis_kddi: mbfl_no_encoding = 34;
+pub const mbfl_no_encoding_sjis_docomo: mbfl_no_encoding = 33;
+pub const mbfl_no_encoding_eucjp_win: mbfl_no_encoding = 32;
+pub const mbfl_no_encoding_sjis: mbfl_no_encoding = 31;
+pub const mbfl_no_encoding_eucjp2004: mbfl_no_encoding = 30;
+pub const mbfl_no_encoding_euc_jp: mbfl_no_encoding = 29;
+pub const mbfl_no_encoding_ascii: mbfl_no_encoding = 28;
+pub const mbfl_no_encoding_utf7imap: mbfl_no_encoding = 27;
+pub const mbfl_no_encoding_utf7: mbfl_no_encoding = 26;
+pub const mbfl_no_encoding_utf8_sb: mbfl_no_encoding = 25;
+pub const mbfl_no_encoding_utf8_kddi_b: mbfl_no_encoding = 24;
+pub const mbfl_no_encoding_utf8_kddi_a: mbfl_no_encoding = 23;
+pub const mbfl_no_encoding_utf8_docomo: mbfl_no_encoding = 22;
+pub const mbfl_no_encoding_utf8: mbfl_no_encoding = 21;
+pub const mbfl_no_encoding_utf16le: mbfl_no_encoding = 20;
+pub const mbfl_no_encoding_utf16be: mbfl_no_encoding = 19;
+pub const mbfl_no_encoding_utf16: mbfl_no_encoding = 18;
+pub const mbfl_no_encoding_utf32le: mbfl_no_encoding = 17;
+pub const mbfl_no_encoding_utf32be: mbfl_no_encoding = 16;
+pub const mbfl_no_encoding_utf32: mbfl_no_encoding = 15;
+pub const mbfl_no_encoding_ucs2le: mbfl_no_encoding = 14;
+pub const mbfl_no_encoding_ucs2be: mbfl_no_encoding = 13;
+pub const mbfl_no_encoding_ucs2: mbfl_no_encoding = 12;
+pub const mbfl_no_encoding_ucs4le: mbfl_no_encoding = 11;
+pub const mbfl_no_encoding_ucs4be: mbfl_no_encoding = 10;
+pub const mbfl_no_encoding_ucs4: mbfl_no_encoding = 9;
+pub const mbfl_no_encoding_charset_min: mbfl_no_encoding = 8;
+pub const mbfl_no_encoding_8bit: mbfl_no_encoding = 7;
+pub const mbfl_no_encoding_7bit: mbfl_no_encoding = 6;
+pub const mbfl_no_encoding_qprint: mbfl_no_encoding = 5;
+pub const mbfl_no_encoding_html_ent: mbfl_no_encoding = 4;
+pub const mbfl_no_encoding_uuencode: mbfl_no_encoding = 3;
+pub const mbfl_no_encoding_base64: mbfl_no_encoding = 2;
+pub const mbfl_no_encoding_wchar: mbfl_no_encoding = 1;
+pub const mbfl_no_encoding_pass: mbfl_no_encoding = 0;
+pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _mbfl_convert_filter {
+    pub filter_dtor: Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ()>,
+    pub filter_copy:
+        Option<unsafe extern "C" fn(*mut mbfl_convert_filter, *mut mbfl_convert_filter) -> ()>,
+    pub filter_function: Option<
+        unsafe extern "C" fn(::core::ffi::c_int, *mut mbfl_convert_filter) -> ::core::ffi::c_int,
+    >,
+    pub filter_flush: filter_flush_t,
+    pub output_function: output_function_t,
+    pub flush_function: flush_function_t,
+    pub data: *mut ::core::ffi::c_void,
+    pub status: ::core::ffi::c_int,
+    pub cache: ::core::ffi::c_int,
+    pub from: *const mbfl_encoding,
+    pub to: *const mbfl_encoding,
+    pub illegal_mode: ::core::ffi::c_int,
+    pub illegal_substchar: uint32_t,
+    pub num_illegalchar: size_t,
+    pub opaque: *mut ::core::ffi::c_void,
+}
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct mbfl_encoding {
+    pub no_encoding: mbfl_no_encoding,
+    pub name: *const ::core::ffi::c_char,
+    pub mime_name: *const ::core::ffi::c_char,
+    pub aliases: *mut *const ::core::ffi::c_char,
+    pub mblen_table: *const ::core::ffi::c_uchar,
+    pub flag: ::core::ffi::c_uint,
+    pub input_filter: *const mbfl_convert_vtbl,
+    pub output_filter: *const mbfl_convert_vtbl,
+    pub to_wchar: mb_to_wchar_fn,
+    pub from_wchar: mb_from_wchar_fn,
+    pub check: mb_check_fn,
+    pub cut: mb_cut_fn,
+}
+pub type mb_cut_fn = Option<
+    unsafe extern "C" fn(
+        *mut ::core::ffi::c_uchar,
+        size_t,
+        size_t,
+        *mut ::core::ffi::c_uchar,
+    ) -> *mut zend_string,
+>;
+pub type mb_check_fn = Option<unsafe extern "C" fn(*mut ::core::ffi::c_uchar, size_t) -> bool>;
+pub type mb_from_wchar_fn =
+    Option<unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> ()>;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct mb_convert_buf {
+    pub out: *mut ::core::ffi::c_uchar,
+    pub limit: *mut ::core::ffi::c_uchar,
+    pub state: uint32_t,
+    pub errors: uint32_t,
+    pub replacement_char: uint32_t,
+    pub error_mode: ::core::ffi::c_uint,
+    pub str_0: *mut zend_string,
+}
+pub type mb_to_wchar_fn = Option<
+    unsafe extern "C" fn(
+        *mut *mut ::core::ffi::c_uchar,
+        *mut size_t,
+        *mut uint32_t,
+        size_t,
+        *mut ::core::ffi::c_uint,
+    ) -> size_t,
+>;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct mbfl_convert_vtbl {
+    pub from: mbfl_no_encoding,
+    pub to: mbfl_no_encoding,
+    pub filter_ctor: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ()>,
+    pub filter_dtor: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ()>,
+    pub filter_function: Option<
+        unsafe extern "C" fn(::core::ffi::c_int, *mut _mbfl_convert_filter) -> ::core::ffi::c_int,
+    >,
+    pub filter_flush: Option<unsafe extern "C" fn(*mut _mbfl_convert_filter) -> ::core::ffi::c_int>,
+    pub filter_copy:
+        Option<unsafe extern "C" fn(*mut _mbfl_convert_filter, *mut _mbfl_convert_filter) -> ()>,
+}
+pub type flush_function_t =
+    Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ::core::ffi::c_int>;
+pub type output_function_t = Option<
+    unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_void) -> ::core::ffi::c_int,
+>;
+pub type filter_flush_t =
+    Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int>;
+pub type mbfl_convert_filter = _mbfl_convert_filter;
+#[inline(always)]
+#[inline(always)]
+unsafe extern "C" fn zend_safe_address(
+    mut nmemb: size_t,
+    mut size: size_t,
+    mut offset: size_t,
+    mut overflow: *mut bool,
+) -> size_t {
+    match nmemb.checked_mul(size).and_then(|v| v.checked_add(offset)) {
+        Some(v) => {
+            *overflow = false;
+            v
+        }
+        None => {
+            *overflow = true;
+            0
+        }
+    }
+}
+#[inline(always)]
+unsafe extern "C" fn zend_safe_address_guarded(
+    mut nmemb: size_t,
+    mut size: size_t,
+    mut offset: size_t,
+) -> size_t {
+    let mut overflow: bool = false;
+    let mut ret: size_t = zend_safe_address(nmemb, size, offset, &raw mut overflow);
+    if overflow as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        zend_error_noreturn(
+            E_ERROR,
+            b"Possible integer overflow in memory allocation (%zu * %zu + %zu)\0" as *const u8
+                as *const ::core::ffi::c_char,
+            nmemb,
+            size,
+            offset,
+        );
+    }
+    return ret;
+}
+#[inline]
+unsafe extern "C" fn mb_convert_buf_ensure(
+    mut buf: *mut mb_convert_buf,
+    mut out: *mut *mut ::core::ffi::c_uchar,
+    mut limit: *mut *mut ::core::ffi::c_uchar,
+    mut needed: size_t,
+) -> zend_result {
+    if ((*limit).offset_from(*out) as ::core::ffi::c_long as size_t) < needed {
+        let mut oldsize: size_t = (*limit).offset_from(
+            &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
+        ) as ::core::ffi::c_long as size_t;
+        let mut newsize: size_t = oldsize.wrapping_add(
+            (if oldsize >> 1 as ::core::ffi::c_int > needed {
+                oldsize >> 1 as ::core::ffi::c_int
+            } else {
+                needed
+            }),
+        );
+        let mut newstr: *mut zend_string = (if 1 as ::core::ffi::c_int != 0 {
+            _safe_ferealloc(
+                (*buf).str_0 as *mut ::core::ffi::c_void,
+                1 as size_t,
+                newsize,
+                (24 as size_t)
+                    .wrapping_add(0 as size_t)
+                    .wrapping_add(1 as size_t),
+            )
+        } else {
+            _safe_erealloc(
+                (*buf).str_0 as *mut ::core::ffi::c_void,
+                1 as size_t,
+                newsize,
+                (24 as size_t)
+                    .wrapping_add(0 as size_t)
+                    .wrapping_add(1 as size_t),
+            )
+        }) as *mut zend_string;
+        if newstr.is_null() {
+            (*buf).out = *out;
+            (*buf).limit = *limit;
+            return FAILURE;
+        }
+        *out = (&raw mut (*newstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
+            .offset((*out).offset_from(
+                &raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char
+                    as *mut ::core::ffi::c_uchar,
+            ) as ::core::ffi::c_long as isize);
+        *limit = (&raw mut (*newstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
+            .offset(newsize as isize);
+        (*buf).str_0 = newstr;
+    }
+    return SUCCESS;
+}
+#[inline]
+unsafe extern "C" fn mb_convert_buf_add2(
+    mut out: *mut ::core::ffi::c_uchar,
+    mut c1: ::core::ffi::c_char,
+    mut c2: ::core::ffi::c_char,
+) -> *mut ::core::ffi::c_uchar {
+    let fresh6 = out;
+    out = out.offset(1);
+    *fresh6 = c1 as ::core::ffi::c_uchar;
+    let fresh7 = out;
+    out = out.offset(1);
+    *fresh7 = c2 as ::core::ffi::c_uchar;
+    return out;
+}
+#[inline]
+unsafe extern "C" fn mb_convert_buf_add4(
+    mut out: *mut ::core::ffi::c_uchar,
+    mut c1: ::core::ffi::c_char,
+    mut c2: ::core::ffi::c_char,
+    mut c3: ::core::ffi::c_char,
+    mut c4: ::core::ffi::c_char,
+) -> *mut ::core::ffi::c_uchar {
+    let fresh8 = out;
+    out = out.offset(1);
+    *fresh8 = c1 as ::core::ffi::c_uchar;
+    let fresh9 = out;
+    out = out.offset(1);
+    *fresh9 = c2 as ::core::ffi::c_uchar;
+    let fresh10 = out;
+    out = out.offset(1);
+    *fresh10 = c3 as ::core::ffi::c_uchar;
+    let fresh11 = out;
+    out = out.offset(1);
+    *fresh11 = c4 as ::core::ffi::c_uchar;
+    return out;
+}
+#[no_mangle]
+pub static mut mbfl_encoding_base64: mbfl_encoding = unsafe {
+    mbfl_encoding {
+        no_encoding: mbfl_no_encoding_base64,
+        name: b"BASE64\0" as *const u8 as *const ::core::ffi::c_char,
+        mime_name: b"BASE64\0" as *const u8 as *const ::core::ffi::c_char,
+        aliases: ::core::ptr::null::<*const ::core::ffi::c_char>()
+            as *mut *const ::core::ffi::c_char,
+        mblen_table: ::core::ptr::null::<::core::ffi::c_uchar>(),
+        flag: MBFL_ENCTYPE_GL_UNSAFE as ::core::ffi::c_uint,
+        input_filter: ::core::ptr::null::<mbfl_convert_vtbl>(),
+        output_filter: ::core::ptr::null::<mbfl_convert_vtbl>(),
+        to_wchar: Some(
+            mb_base64_to_wchar
+                as unsafe extern "C" fn(
+                    *mut *mut ::core::ffi::c_uchar,
+                    *mut size_t,
+                    *mut uint32_t,
+                    size_t,
+                    *mut ::core::ffi::c_uint,
+                ) -> size_t,
+        ),
+        from_wchar: Some(
+            mb_wchar_to_base64
+                as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
+        ),
+        check: None,
+        cut: None,
+    }
+};
+#[no_mangle]
+pub static mut vtbl_8bit_b64: mbfl_convert_vtbl = unsafe {
+    mbfl_convert_vtbl {
+        from: mbfl_no_encoding_8bit,
+        to: mbfl_no_encoding_base64,
+        filter_ctor: Some(
+            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+        ),
+        filter_dtor: None,
+        filter_function: Some(
+            mbfl_filt_conv_base64enc
+                as unsafe extern "C" fn(
+                    ::core::ffi::c_int,
+                    *mut mbfl_convert_filter,
+                ) -> ::core::ffi::c_int,
+        ),
+        filter_flush: Some(
+            mbfl_filt_conv_base64enc_flush
+                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+        ),
+        filter_copy: None,
+    }
+};
+#[no_mangle]
+pub static mut vtbl_b64_8bit: mbfl_convert_vtbl = unsafe {
+    mbfl_convert_vtbl {
+        from: mbfl_no_encoding_base64,
+        to: mbfl_no_encoding_8bit,
+        filter_ctor: Some(
+            mbfl_filt_conv_common_ctor as unsafe extern "C" fn(*mut mbfl_convert_filter) -> (),
+        ),
+        filter_dtor: None,
+        filter_function: Some(
+            mbfl_filt_conv_base64dec
+                as unsafe extern "C" fn(
+                    ::core::ffi::c_int,
+                    *mut mbfl_convert_filter,
+                ) -> ::core::ffi::c_int,
+        ),
+        filter_flush: Some(
+            mbfl_filt_conv_base64dec_flush
+                as unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int,
+        ),
+        filter_copy: None,
+    }
+};
+static mut mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
+    0x41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x42 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x43 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x44 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x45 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x46 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x47 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x48 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x49 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x4a as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x4b as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x4c as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x4d as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x4e as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x4f as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x50 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x51 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x52 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x53 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x54 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x55 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x56 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x57 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x58 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x59 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x5a as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x61 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x62 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x63 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x65 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x66 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x67 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x68 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x69 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x6a as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x6b as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x6c as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x6d as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x6e as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x6f as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x70 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x71 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x72 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x73 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x74 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x75 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x76 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x77 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x78 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x79 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x7a as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x30 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x31 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x32 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x33 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x34 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x35 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x36 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x37 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x38 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x39 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x2b as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0x2f as ::core::ffi::c_int as ::core::ffi::c_uchar,
+    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
+];
+#[no_mangle]
+pub unsafe extern "C" fn mbfl_filt_conv_base64enc(
+    mut c: ::core::ffi::c_int,
+    mut filter: *mut mbfl_convert_filter,
+) -> ::core::ffi::c_int {
+    let mut n: ::core::ffi::c_int = 0;
+    n = (*filter).status & 0xff as ::core::ffi::c_int;
+    if n == 0 as ::core::ffi::c_int {
+        (*filter).status += 1;
+        (*filter).cache = (c & 0xff as ::core::ffi::c_int) << 16 as ::core::ffi::c_int;
+    } else if n == 1 as ::core::ffi::c_int {
+        (*filter).status += 1;
+        (*filter).cache |= (c & 0xff as ::core::ffi::c_int) << 8 as ::core::ffi::c_int;
+    } else {
+        (*filter).status &= !(0xff as ::core::ffi::c_int);
+        n = ((*filter).status & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int;
+        if n > 72 as ::core::ffi::c_int {
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                0xd as ::core::ffi::c_int, (*filter).data
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                0xa as ::core::ffi::c_int, (*filter).data
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+            (*filter).status &= !(0xff00 as ::core::ffi::c_int);
+        }
+        (*filter).status += 0x400 as ::core::ffi::c_int;
+        n = (*filter).cache | c & 0xff as ::core::ffi::c_int;
+        if Some(
+            (*filter)
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(
+            mbfl_base64_table[(n >> 18 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
+                as ::core::ffi::c_int,
+            (*filter).data,
+        ) < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+        if Some(
+            (*filter)
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(
+            mbfl_base64_table[(n >> 12 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
+                as ::core::ffi::c_int,
+            (*filter).data,
+        ) < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+        if Some(
+            (*filter)
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(
+            mbfl_base64_table[(n >> 6 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
+                as ::core::ffi::c_int,
+            (*filter).data,
+        ) < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+        if Some(
+            (*filter)
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(
+            mbfl_base64_table[(n & 0x3f as ::core::ffi::c_int) as usize] as ::core::ffi::c_int,
+            (*filter).data,
+        ) < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+    }
+    return 0 as ::core::ffi::c_int;
+}
+#[no_mangle]
+pub unsafe extern "C" fn mbfl_filt_conv_base64enc_flush(
+    mut filter: *mut mbfl_convert_filter,
+) -> ::core::ffi::c_int {
+    let mut status: ::core::ffi::c_int = 0;
+    let mut cache: ::core::ffi::c_int = 0;
+    let mut len: ::core::ffi::c_int = 0;
+    status = (*filter).status & 0xff as ::core::ffi::c_int;
+    cache = (*filter).cache;
+    len = ((*filter).status & 0xff00 as ::core::ffi::c_int) >> 8 as ::core::ffi::c_int;
+    (*filter).status &= !(0xffff as ::core::ffi::c_int);
+    (*filter).cache = 0 as ::core::ffi::c_int;
+    if status >= 1 as ::core::ffi::c_int {
+        if len > 72 as ::core::ffi::c_int {
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                0xd as ::core::ffi::c_int, (*filter).data
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                0xa as ::core::ffi::c_int, (*filter).data
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+        }
+        if Some(
+            (*filter)
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(
+            mbfl_base64_table
+                [(cache >> 18 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
+                as ::core::ffi::c_int,
+            (*filter).data,
+        ) < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+        if Some(
+            (*filter)
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(
+            mbfl_base64_table
+                [(cache >> 12 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
+                as ::core::ffi::c_int,
+            (*filter).data,
+        ) < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+        if status == 1 as ::core::ffi::c_int {
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                0x3d as ::core::ffi::c_int, (*filter).data
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                0x3d as ::core::ffi::c_int, (*filter).data
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+        } else {
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                mbfl_base64_table
+                    [(cache >> 6 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
+                    as ::core::ffi::c_int,
+                (*filter).data,
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                0x3d as ::core::ffi::c_int, (*filter).data
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+        }
+    }
+    if (*filter).flush_function.is_some() {
+        Some((*filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")((*filter).data);
+    }
+    return 0 as ::core::ffi::c_int;
+}
+#[no_mangle]
+pub unsafe extern "C" fn mbfl_filt_conv_base64dec(
+    mut c: ::core::ffi::c_int,
+    mut filter: *mut mbfl_convert_filter,
+) -> ::core::ffi::c_int {
+    let mut n: ::core::ffi::c_int = 0;
+    if c == 0xd as ::core::ffi::c_int
+        || c == 0xa as ::core::ffi::c_int
+        || c == 0x20 as ::core::ffi::c_int
+        || c == 0x9 as ::core::ffi::c_int
+        || c == 0x3d as ::core::ffi::c_int
+    {
+        return 0 as ::core::ffi::c_int;
+    }
+    n = 0 as ::core::ffi::c_int;
+    if c >= 0x41 as ::core::ffi::c_int && c <= 0x5a as ::core::ffi::c_int {
+        n = c - 65 as ::core::ffi::c_int;
+    } else if c >= 0x61 as ::core::ffi::c_int && c <= 0x7a as ::core::ffi::c_int {
+        n = c - 71 as ::core::ffi::c_int;
+    } else if c >= 0x30 as ::core::ffi::c_int && c <= 0x39 as ::core::ffi::c_int {
+        n = c + 4 as ::core::ffi::c_int;
+    } else if c == 0x2b as ::core::ffi::c_int {
+        n = 62 as ::core::ffi::c_int;
+    } else if c == 0x2f as ::core::ffi::c_int {
+        n = 63 as ::core::ffi::c_int;
+    } else {
+        if Some(
+            (*filter)
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(-(1 as ::core::ffi::c_int), (*filter).data)
+            < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+        return 0 as ::core::ffi::c_int;
+    }
+    n &= 0x3f as ::core::ffi::c_int;
+    match (*filter).status {
+        0 => {
+            (*filter).status = 1 as ::core::ffi::c_int;
+            (*filter).cache = n << 18 as ::core::ffi::c_int;
+        }
+        1 => {
+            (*filter).status = 2 as ::core::ffi::c_int;
+            (*filter).cache |= n << 12 as ::core::ffi::c_int;
+        }
+        2 => {
+            (*filter).status = 3 as ::core::ffi::c_int;
+            (*filter).cache |= n << 6 as ::core::ffi::c_int;
+        }
+        _ => {
+            (*filter).status = 0 as ::core::ffi::c_int;
+            n |= (*filter).cache;
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                n >> 16 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int,
+                (*filter).data,
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                n >> 8 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int,
+                (*filter).data,
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                n & 0xff as ::core::ffi::c_int, (*filter).data
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+        }
+    }
+    return 0 as ::core::ffi::c_int;
+}
+#[no_mangle]
+pub unsafe extern "C" fn mbfl_filt_conv_base64dec_flush(
+    mut filter: *mut mbfl_convert_filter,
+) -> ::core::ffi::c_int {
+    let mut status: ::core::ffi::c_int = 0;
+    let mut cache: ::core::ffi::c_int = 0;
+    status = (*filter).status;
+    cache = (*filter).cache;
+    (*filter).status = 0 as ::core::ffi::c_int;
+    (*filter).cache = 0 as ::core::ffi::c_int;
+    if status >= 2 as ::core::ffi::c_int {
+        if Some(
+            (*filter)
+                .output_function
+                .expect("non-null function pointer"),
+        )
+        .expect("non-null function pointer")(
+            cache >> 16 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int,
+            (*filter).data,
+        ) < 0 as ::core::ffi::c_int
+        {
+            return -(1 as ::core::ffi::c_int);
+        }
+        if status >= 3 as ::core::ffi::c_int {
+            if Some(
+                (*filter)
+                    .output_function
+                    .expect("non-null function pointer"),
+            )
+            .expect("non-null function pointer")(
+                cache >> 8 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int,
+                (*filter).data,
+            ) < 0 as ::core::ffi::c_int
+            {
+                return -(1 as ::core::ffi::c_int);
+            }
+        }
+    }
+    if (*filter).flush_function.is_some() {
+        Some((*filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")((*filter).data);
+    }
+    return 0 as ::core::ffi::c_int;
+}
+unsafe extern "C" fn decode_base64(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
+    if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
+        return c as ::core::ffi::c_int - 'A' as i32;
+    } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {
+        return c as ::core::ffi::c_int - 'a' as i32 + 26 as ::core::ffi::c_int;
+    } else if c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32 {
+        return c as ::core::ffi::c_int - '0' as i32 + 52 as ::core::ffi::c_int;
+    } else if c as ::core::ffi::c_int == '+' as i32 {
+        return 62 as ::core::ffi::c_int;
+    } else if c as ::core::ffi::c_int == '/' as i32 {
+        return 63 as ::core::ffi::c_int;
+    }
+    return -(1 as ::core::ffi::c_int);
+}
+unsafe extern "C" fn mb_base64_to_wchar(
+    mut in_0: *mut *mut ::core::ffi::c_uchar,
+    mut in_len: *mut size_t,
+    mut buf: *mut uint32_t,
+    mut bufsize: size_t,
+    mut state: *mut ::core::ffi::c_uint,
+) -> size_t {
+    let mut p: *mut ::core::ffi::c_uchar = *in_0;
+    let mut e: *mut ::core::ffi::c_uchar = p.offset(*in_len as isize);
+    let mut out: *mut uint32_t = buf;
+    let mut limit: *mut uint32_t = buf.offset(bufsize as isize);
+    let mut bits: ::core::ffi::c_uint = *state & 0xff as ::core::ffi::c_uint;
+    let mut cache: ::core::ffi::c_uint = *state >> 8 as ::core::ffi::c_int;
+    while p < e && limit.offset_from(out) as ::core::ffi::c_long >= 3 as ::core::ffi::c_long {
+        let fresh14 = p;
+        p = p.offset(1);
+        let mut c: ::core::ffi::c_uchar = *fresh14;
+        if c as ::core::ffi::c_int == '\r' as i32
+            || c as ::core::ffi::c_int == '\n' as i32
+            || c as ::core::ffi::c_int == ' ' as i32
+            || c as ::core::ffi::c_int == '\t' as i32
+            || c as ::core::ffi::c_int == '=' as i32
+        {
+            continue;
+        }
+        let mut value: ::core::ffi::c_int = decode_base64(c as ::core::ffi::c_char);
+        if value == -(1 as ::core::ffi::c_int) {
+            let fresh15 = out;
+            out = out.offset(1);
+            *fresh15 = MBFL_BAD_INPUT as uint32_t;
+        } else {
+            bits = bits.wrapping_add(6 as ::core::ffi::c_uint);
+            cache = cache << 6 as ::core::ffi::c_int
+                | (value & 0x3f as ::core::ffi::c_int) as ::core::ffi::c_uint;
+            if bits == 24 as ::core::ffi::c_uint {
+                let fresh16 = out;
+                out = out.offset(1);
+                *fresh16 =
+                    (cache >> 16 as ::core::ffi::c_int & 0xff as ::core::ffi::c_uint) as uint32_t;
+                let fresh17 = out;
+                out = out.offset(1);
+                *fresh17 =
+                    (cache >> 8 as ::core::ffi::c_int & 0xff as ::core::ffi::c_uint) as uint32_t;
+                let fresh18 = out;
+                out = out.offset(1);
+                *fresh18 = (cache & 0xff as ::core::ffi::c_uint) as uint32_t;
+                cache = 0 as ::core::ffi::c_uint;
+                bits = cache;
+            }
+        }
+    }
+    if p == e {
+        if bits != 0 {
+            if bits == 18 as ::core::ffi::c_uint {
+                let fresh19 = out;
+                out = out.offset(1);
+                *fresh19 =
+                    (cache >> 10 as ::core::ffi::c_int & 0xff as ::core::ffi::c_uint) as uint32_t;
+                let fresh20 = out;
+                out = out.offset(1);
+                *fresh20 =
+                    (cache >> 2 as ::core::ffi::c_int & 0xff as ::core::ffi::c_uint) as uint32_t;
+            } else if bits == 12 as ::core::ffi::c_uint {
+                let fresh21 = out;
+                out = out.offset(1);
+                *fresh21 =
+                    (cache >> 4 as ::core::ffi::c_int & 0xff as ::core::ffi::c_uint) as uint32_t;
+            }
+        }
+    } else {
+        *state = cache << 8 as ::core::ffi::c_int | bits & 0xff as ::core::ffi::c_uint;
+    }
+    *in_len = e.offset_from(p) as ::core::ffi::c_long as size_t;
+    *in_0 = p;
+    return out.offset_from(buf) as ::core::ffi::c_long as size_t;
+}
+unsafe extern "C" fn mb_wchar_to_base64(
+    mut in_0: *mut uint32_t,
+    mut len: size_t,
+    mut buf: *mut mb_convert_buf,
+    mut end: bool,
+) {
+    let mut bits: ::core::ffi::c_uint = ((*buf).state as ::core::ffi::c_uint
+        & 0x3 as ::core::ffi::c_uint)
+        .wrapping_mul(8 as ::core::ffi::c_uint);
+    let mut chars_output: ::core::ffi::c_uint = ((*buf).state as ::core::ffi::c_uint
+        >> 2 as ::core::ffi::c_int
+        & 0x3f as ::core::ffi::c_uint)
+        .wrapping_mul(4 as ::core::ffi::c_uint);
+    let mut cache: ::core::ffi::c_uint =
+        (*buf).state as ::core::ffi::c_uint >> 8 as ::core::ffi::c_int;
+    let mut out: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
+    let mut limit: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
+    out = (*buf).out;
+    limit = (*buf).limit;
+    if (mb_convert_buf_ensure(
+        buf,
+        &raw mut out,
+        &raw mut limit,
+        zend_safe_address_guarded(
+            len.wrapping_add(bits.wrapping_div(8 as ::core::ffi::c_uint) as size_t),
+            26 as size_t,
+            52 as size_t,
+        )
+        .wrapping_div(19 as size_t)
+        .wrapping_add(2 as size_t),
+    ) as ::core::ffi::c_int
+        == SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
+        == 0
+    {
+        return;
+    }
+    loop {
+        let fresh12 = len;
+        len = len.wrapping_sub(1);
+        if !(fresh12 != 0) {
+            break;
+        }
+        let fresh13 = in_0;
+        in_0 = in_0.offset(1);
+        let mut w: uint32_t = *fresh13;
+        cache = ((cache as uint32_t) << 8 as ::core::ffi::c_int | w & 0xff as uint32_t)
+            as ::core::ffi::c_uint;
+        bits = bits.wrapping_add(8 as ::core::ffi::c_uint);
+        if bits == 24 as ::core::ffi::c_uint {
+            if chars_output > 72 as ::core::ffi::c_uint {
+                out = mb_convert_buf_add2(
+                    out,
+                    '\r' as i32 as ::core::ffi::c_char,
+                    '\n' as i32 as ::core::ffi::c_char,
+                );
+                chars_output = 0 as ::core::ffi::c_uint;
+            }
+            out = mb_convert_buf_add4(
+                out,
+                mbfl_base64_table
+                    [(cache >> 18 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint) as usize]
+                    as ::core::ffi::c_char,
+                mbfl_base64_table
+                    [(cache >> 12 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint) as usize]
+                    as ::core::ffi::c_char,
+                mbfl_base64_table
+                    [(cache >> 6 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint) as usize]
+                    as ::core::ffi::c_char,
+                mbfl_base64_table[(cache & 0x3f as ::core::ffi::c_uint) as usize]
+                    as ::core::ffi::c_char,
+            );
+            chars_output = chars_output.wrapping_add(4 as ::core::ffi::c_uint);
+            cache = 0 as ::core::ffi::c_uint;
+            bits = cache;
+        }
+    }
+    if end as ::core::ffi::c_int != 0 && bits != 0 {
+        if chars_output > 72 as ::core::ffi::c_uint {
+            out = mb_convert_buf_add2(
+                out,
+                '\r' as i32 as ::core::ffi::c_char,
+                '\n' as i32 as ::core::ffi::c_char,
+            );
+            chars_output = 0 as ::core::ffi::c_uint;
+        }
+        if bits == 8 as ::core::ffi::c_uint {
+            out = mb_convert_buf_add4(
+                out,
+                mbfl_base64_table
+                    [(cache >> 2 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint) as usize]
+                    as ::core::ffi::c_char,
+                mbfl_base64_table
+                    [((cache & 0x3 as ::core::ffi::c_uint) << 4 as ::core::ffi::c_int) as usize]
+                    as ::core::ffi::c_char,
+                '=' as i32 as ::core::ffi::c_char,
+                '=' as i32 as ::core::ffi::c_char,
+            );
+        } else {
+            out = mb_convert_buf_add4(
+                out,
+                mbfl_base64_table
+                    [(cache >> 10 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint) as usize]
+                    as ::core::ffi::c_char,
+                mbfl_base64_table
+                    [(cache >> 4 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint) as usize]
+                    as ::core::ffi::c_char,
+                mbfl_base64_table
+                    [((cache & 0xf as ::core::ffi::c_uint) << 2 as ::core::ffi::c_int) as usize]
+                    as ::core::ffi::c_char,
+                '=' as i32 as ::core::ffi::c_char,
+            );
+        }
+    } else {
+        (*buf).state = (cache << 8 as ::core::ffi::c_int
+            | (chars_output.wrapping_div(4 as ::core::ffi::c_uint) & 0x3f as ::core::ffi::c_uint)
+                << 2 as ::core::ffi::c_int
+            | bits.wrapping_div(8 as ::core::ffi::c_uint) & 0x3 as ::core::ffi::c_uint)
+            as uint32_t;
+    }
+    (*buf).out = out;
+    (*buf).limit = limit;
+}
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
+pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
+pub const MBFL_ENCTYPE_GL_UNSAFE: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_int;
+pub const MBFL_BAD_INPUT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);

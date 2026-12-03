@@ -126,8 +126,13 @@ text = (
 print("VaListImpl import + 4 type renames + 4 from_va_list conversions")
 
 # 4. CONFIGURE_COMMAND: the oracle's current value (rounds 20/21
-# reconfigure flags included). The transpile-time build-defs.h
-# predates the reconfigure, so the literal is stale.
+# reconfigure flags included, plus rounds 36's --with-sqlite3
+# --enable-mbstring). The transpile-time build-defs.h predates the
+# reconfigure, so the literal is stale. The value is 203 chars + NUL
+# = 204 (verified byte-for-byte against the rebuilt oracle's phpinfo
+# output, round 36); the round-33 value was 166 + NUL = 167. This
+# drifts again on the next php-src reconfigure — update the literal
+# (and the array size) then.
 old_configure = (
     "pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 81] = unsafe {\n"
     "    ::core::mem::transmute::<[u8; 81], [::core::ffi::c_char; 81]>(\n"
@@ -136,14 +141,14 @@ old_configure = (
     "};"
 )
 new_configure = (
-    "pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 167] = unsafe {\n"
-    "    ::core::mem::transmute::<[u8; 167], [::core::ffi::c_char; 167]>(\n"
-    "        *b\" './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype' '--with-mysqli=mysqlnd' '--enable-pdo' '--with-pdo-mysql=mysqlnd' '--with-pdo-sqlite'\\0\",\n"
+    "pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 204] = unsafe {\n"
+    "    ::core::mem::transmute::<[u8; 204], [::core::ffi::c_char; 204]>(\n"
+    "        *b\" './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype' '--with-mysqli=mysqlnd' '--enable-pdo' '--with-pdo-mysql=mysqlnd' '--with-pdo-sqlite' '--with-sqlite3' '--enable-mbstring'\\0\",\n"
     "    )\n"
     "};"
 )
 assert text.count(old_configure) == 1, "CONFIGURE_COMMAND literal not found"
 text = text.replace(old_configure, new_configure)
-print("CONFIGURE_COMMAND updated to the reconfigured value (81 -> 167)")
+print("CONFIGURE_COMMAND updated to the reconfigured value (81 -> 204)")
 
 save(MODULE, text)

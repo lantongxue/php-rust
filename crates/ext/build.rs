@@ -9,8 +9,15 @@
 //! (Round 21: the system libsqlite3 link for ext/pdo_sqlite's 59
 //! sqlite3_* calls; the oracle links -lsqlite3 the same way.
 //! libsqlite3-dev is installed; same reinstall caveat.)
+//!
+//! (Round 36: the system libonig link for ext/mbstring's 21 onig_*
+//! calls (php_mbregex.c); the oracle links -lonig the same way.
+//! libonig-dev 6.9.9 is installed; same reinstall caveat — and the
+//! onig_* symbols are in gen-shim.py's ONIG set, so they are never
+//! stubbed.)
 
 fn main() {
     println!("cargo:rustc-link-lib=z");
     println!("cargo:rustc-link-lib=sqlite3");
+    println!("cargo:rustc-link-lib=onig");
 }

@@ -85,6 +85,8 @@ use php_c2rust_ext::ext_mysqlnd_php_mysqlnd as mn;
 use php_c2rust_ext::ext_pdo_pdo as pd;
 use php_c2rust_ext::ext_pdo_mysql_pdo_mysql as pm;
 use php_c2rust_ext::ext_pdo_sqlite_pdo_sqlite as ps;
+use php_c2rust_ext::ext_sqlite3_sqlite3 as sq;
+use php_c2rust_ext::ext_mbstring_mbstring as mb;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -247,41 +249,49 @@ pub fn activate_interned_strings() {
 // (`--re json` is #5 in C, was #3 here). C assigns them by
 // `zend_next_free_module()` in startup order (Zend/zend_API.c:3538),
 // so the numbers below are C's, probed with oracle `--re <name>`
-// for all 18 modules (2026-12-03): Core 0, date 1, pcre 2,
-// ctype 3, hash 4, json 5, lexbor 6 (not translated — no
-// constant), standard 7, SPL 8, mysqlnd 9, mysqli 10,
-// Zend OPcache 11, PDO 12, pdo_mysql 13, pdo_sqlite 14,
-// random 15, Reflection 16, uri 17. The stamp sites and every
+// Round 36: the oracle's module numbers after the sqlite3+mbstring
+// reconfigure (probed with --re on the rebuilt oracle, 2026-12-03):
+// Core 0, date 1, pcre 2, sqlite3 3, ctype 4, hash 5, json 6,
+// lexbor 7 (not translated — no constant), mbstring 8, standard 9,
+// SPL 10, mysqlnd 11, mysqli 12, Zend OPcache 13, PDO 14,
+// pdo_mysql 15, pdo_sqlite 16, random 17, Reflection 18, uri 19.
+// sqlite3 slotted in at #3 and mbstring at #8, shifting everything
+// after them (round 31's numbers were Core 0, date 1, pcre 2,
+// ctype 3, hash 4, json 5, lexbor 6, standard 7, SPL 8, mysqlnd 9,
+// mysqli 10, OPcache 11, PDO 12, pdo_mysql 13, pdo_sqlite 14,
+// random 15, Reflection 16, uri 17). The stamp sites and every
 // register_*_symbols / ini-table call site below take these
 // constants, so the renumbering propagates to the constant flags
 // (the round-30 module-0 filter only cares 0 vs non-0) and the
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 7;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 9;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 4;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 6;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 5;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 2;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 8;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 11;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 10;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 9;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 12;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 13;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 4;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 10;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 3;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 8;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
-// prints it), so this takes the next free number after the round-31
-// renumbering (0-17 used, 6 is lexbor's). It only has to be
+// prints it), so this takes the next free number after the round-36
+// renumbering (0-19 used; 7 is lexbor's). It only has to be
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 20;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1164,6 +1174,30 @@ pub unsafe fn request_startup() {
     // part of it the harness runs. And allow_url_include's C default is
     // "0", not "1" — the round-11 note said "1" for both; the
     // harness had been hand-setting it to true.
+    // Round 36: init SG(known_post_content_types) BEFORE INI_INIT.
+    // In C, sapi_startup() (main/SAPI.c:55) inits this hash before
+    // php_module_startup() runs php_init_config() (main/main.c:2327),
+    // and ini registration fires mbstring's
+    // OnUpdate_mbstring_encoding_translation, which calls
+    // sapi_unregister_post_entry() on the hash. The harness had the
+    // init inside SAPI_CONTENT_TYPES_INIT below, AFTER INI_INIT —
+    // zend_hash_str_del on the zeroed hash segfaulted at startup
+    // (gdb: OnUpdate -> zend_hash_str_del, before any script
+    // output). Once: request_startup runs per request in lib tests,
+    // and re-initing would wipe the post entries registered by
+    // SAPI_CONTENT_TYPES_INIT (which runs Once). The post-entry
+    // registration itself stays in SAPI_CONTENT_TYPES_INIT (C
+    // registers the entries in php_startup_sapi_content_types,
+    // main.c:2368, after php_init_config).
+    static KNOWN_POST_CONTENT_TYPES_INIT: Once = Once::new();
+    KNOWN_POST_CONTENT_TYPES_INIT.call_once(|| unsafe {
+        h::_zend_hash_init(
+            std::mem::transmute(&raw mut shim::sapi_globals.known_post_content_types),
+            8,
+            None,
+            true,
+        );
+    });
     static INI_INIT: std::sync::Once = std::sync::Once::new();
     INI_INIT.call_once(|| unsafe {
         // Round 33: mysqlnd + mysqli GINITs run FIRST, before any
@@ -1187,6 +1221,15 @@ pub unsafe fn request_startup() {
         // clobber survived — the later calls are removed below.
         mn::zm_globals_ctor_mysqlnd(&raw mut mn::mysqlnd_globals);
         mi::zm_globals_ctor_mysqli(&raw mut mi::mysqli_globals);
+        // Round 36: sqlite3 (memset-zero) + mbstring GINITs, same
+        // round-33 rule — before any ini registration below, since
+        // registration fires each entry's on_modify with its
+        // default. mbstring's GINIT sets the real defaults
+        // (language, internal_encoding NULL, http_output pass,
+        // filter_illegal_mode/substchar) that the on_modify
+        // handlers then refine.
+        sq::zm_globals_ctor_sqlite3(&raw mut sq::sqlite3_globals);
+        mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1295,6 +1338,28 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             pm_ini,
             PDO_MYSQL_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 36: sqlite3 table (2 entries:
+        // sqlite3.extension_dir, sqlite3.defensive) + mbstring
+        // table (11 entries: language, detect_order, http_input,
+        // http_output, internal_encoding, substitute_character,
+        // encoding_translation, http_output_conv_mimetypes,
+        // strict_detection, regex_stack_limit, regex_retry_limit).
+        // The MINITs do NOT register them (stripped by the round-36
+        // fixups, round-20 pattern); the tables register here, Once.
+        let sq_ini = &raw const sq::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            sq_ini,
+            SQLITE3_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        let mb_ini = &raw const mb::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            mb_ini,
+            MBSTRING_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -1412,18 +1477,14 @@ pub unsafe fn request_startup() {
     static SAPI_CONTENT_TYPES_INIT: Once = Once::new();
     SAPI_CONTENT_TYPES_INIT.call_once(|| unsafe {
         mct::php_startup_sapi_content_types();
-        // Round 19: init SG(known_post_content_types) (C's
-        // sapi_startup does this; the harness never calls it) and
-        // register the post entries (urlencoded + multipart) via
-        // php_setup_sapi_content_types. Without it sapi_read_post_data
-        // finds no handler and POST bodies are never parsed
-        // (gh11274). Once: re-registering would fail on duplicates.
-        h::_zend_hash_init(
-            std::mem::transmute(&raw mut shim::sapi_globals.known_post_content_types),
-            8,
-            None,
-            true,
-        );
+        // Round 19: register the post entries (urlencoded +
+        // multipart) via php_setup_sapi_content_types. Without it
+        // sapi_read_post_data finds no handler and POST bodies are
+        // never parsed (gh11274). Once: re-registering would fail
+        // on duplicates. (Round 36: the SG(known_post_content_types)
+        // hash init itself moved before INI_INIT above — C's
+        // sapi_startup inits it before php_init_config, and mbstring's
+        // ini on_modify handler deletes from it during registration.)
         mct::php_setup_sapi_content_types();
     });
     // Round 17: php_startup_auto_globals (main/main.c:2366) —
@@ -1790,6 +1851,14 @@ pub unsafe fn request_startup() {
         ps::pdo_sqlite_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         ps::pdo_sqlite_module_entry.module_number = PDO_SQLITE_MODULE_NUMBER;
+        // Round 36: sqlite3 (#3) + mbstring (#8) entries, stamped
+        // like the others above (see the round-19 note).
+        sq::sqlite3_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sq::sqlite3_module_entry.module_number = SQLITE3_MODULE_NUMBER;
+        mb::mbstring_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        mb::mbstring_module_entry.module_number = MBSTRING_MODULE_NUMBER;
         registry_add("standard", standard_module_entry());
         registry_add("core", core_module_entry());
         registry_add(
@@ -1859,6 +1928,14 @@ pub unsafe fn request_startup() {
         registry_add(
             "pdo_sqlite",
             std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry),
+        );
+        registry_add(
+            "sqlite3",
+            std::mem::transmute(&raw mut sq::sqlite3_module_entry),
+        );
+        registry_add(
+            "mbstring",
+            std::mem::transmute(&raw mut mb::mbstring_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -2049,13 +2126,18 @@ pub unsafe fn request_startup() {
     // Round 13: `dl()` is NOT in the standard `ext_functions`
     // table — it is registered by the CLI SAPI itself
     // (sapi/cli/php_cli.c `additional_functions[]`, alongside
-    // cli_set_process_title/cli_get_process_title, which live in
-    // the untranslated CLI SAPI TU and stay unregistered). The
-    // C oracle's `dl()` works, so the harness registers it the
-    // same way: a one-entry table built here. The arginfo is
-    // hand-built because c2rust dropped `arginfo_dl` from the
-    // dl.c transpile (nothing in that TU references it — the
-    // ZEND_FE entry lives in the SAPI table): return bool
+    // cli_set_process_title/cli_get_process_title — registered
+    // below since round 36). The C oracle's `dl()` works, so
+    // the harness registers it the same way: a one-entry table
+    // built here. Round 36: `dl` is CLI-only — the server's
+    // table (php_cli_server.c:505) has no `dl`, and the oracle
+    // under -S reports function_exists("dl") = 0, so the table
+    // is registered only when SERVER_MODE is off.
+    let server_mode = SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst);
+    if !server_mode {
+    // The arginfo is hand-built because c2rust dropped `arginfo_dl`
+    // from the dl.c transpile (nothing in that TU references it —
+    // the ZEND_FE entry lives in the SAPI table): return bool
     // (type mask (1<<2)|(1<<3), required_num_args 1 encoded in
     // the name field, exactly like `arginfo_set_time_limit`),
     // one string param `extension_filename` (mask (1<<6) =
@@ -2105,6 +2187,151 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(dl_table.as_ptr()),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    } // end if !server_mode (dl is CLI-only)
+    // Round 36: the CLI SAPI's `additional_functions`
+    // (main/main.c:2400, registered under the standard module by
+    // php_module_startup — the harness never calls the translated
+    // php_module_startup, so this mirrors that step here, next to
+    // the `dl` table which is the same table's first entry).
+    // Plain CLI (sapi/cli/php_cli.c:458): dl (above) +
+    // cli_set_process_title / cli_get_process_title.
+    // Built-in server (sapi/cli/php_cli_server.c:505): those two +
+    // apache_request_headers / apache_response_headers / getallheaders
+    // (alias of apache_request_headers). SERVER_MODE is set before
+    // the first served request and never for -S -i/-v/-m immediates,
+    // so the branch is exact, like the SAPI-name branch at the top
+    // of request_startup. Arginfo is hand-built like `dl`'s above
+    // (first entry's name = required_num_args; type masks are
+    // _IS_* bits: bool (1<<2)|(1<<3), ?string (1<<6)|(1<<1),
+    // array 1<<7, string param 1<<6).
+    let set_title_arginfo = Box::leak(Box::new([
+        bf::_zend_internal_arg_info {
+            name: 1 as usize as *const c_char,
+            type_0: bf::zend_type {
+                ptr: ::core::ptr::null_mut(),
+                type_mask: (1 << 2) | (1 << 3),
+            },
+            default_value: ::core::ptr::null(),
+        },
+        bf::_zend_internal_arg_info {
+            name: b"title\0".as_ptr() as *const c_char,
+            type_0: bf::zend_type {
+                ptr: ::core::ptr::null_mut(),
+                type_mask: 1 << 6,
+            },
+            default_value: ::core::ptr::null(),
+        },
+    ]));
+    let get_title_arginfo = Box::leak(Box::new([bf::_zend_internal_arg_info {
+        name: 0 as usize as *const c_char,
+        type_0: bf::zend_type {
+            ptr: ::core::ptr::null_mut(),
+            type_mask: (1 << 6) | (1 << 1),
+        },
+        default_value: ::core::ptr::null(),
+    }]));
+    let headers_arginfo = Box::leak(Box::new([bf::_zend_internal_arg_info {
+        name: 0 as usize as *const c_char,
+        type_0: bf::zend_type {
+            ptr: ::core::ptr::null_mut(),
+            type_mask: 1 << 7,
+        },
+        default_value: ::core::ptr::null(),
+    }]));
+    // The handlers live in zend_alloc_shim.rs; their execute_data /
+    // zval are the zend_execute / zend flavours, transmuted to the
+    // bf flavour like `dl`'s handler above (explicit type params —
+    // a bare transmute sees the zero-sized fn-item type).
+    type Zif = unsafe extern "C" fn(
+        *mut bf::zend_execute_data,
+        *mut bf::zval,
+    );
+    type SrcZif = unsafe extern "C" fn(
+        *mut crate::zend_execute::zend_execute_data,
+        *mut crate::zend::zval,
+    );
+    let set_title_handler: Zif = unsafe {
+        std::mem::transmute::<SrcZif, Zif>(crate::zend_alloc_shim::zif_cli_set_process_title)
+    };
+    let get_title_handler: Zif = unsafe {
+        std::mem::transmute::<SrcZif, Zif>(crate::zend_alloc_shim::zif_cli_get_process_title)
+    };
+    let req_headers_handler: Zif = unsafe {
+        std::mem::transmute::<SrcZif, Zif>(
+            crate::zend_alloc_shim::zif_apache_request_headers,
+        )
+    };
+    let resp_headers_handler: Zif = unsafe {
+        std::mem::transmute::<SrcZif, Zif>(
+            crate::zend_alloc_shim::zif_apache_response_headers,
+        )
+    };
+    let mut entries: Vec<bf::zend_function_entry> = vec![
+        bf::zend_function_entry {
+            fname: b"cli_set_process_title\0".as_ptr() as *const c_char,
+            handler: Some(set_title_handler),
+            arg_info: set_title_arginfo.as_ptr() as *const bf::_zend_internal_arg_info,
+            num_args: 1,
+            flags: 0,
+            frameless_function_infos: ::core::ptr::null(),
+            doc_comment: ::core::ptr::null(),
+        },
+        bf::zend_function_entry {
+            fname: b"cli_get_process_title\0".as_ptr() as *const c_char,
+            handler: Some(get_title_handler),
+            arg_info: get_title_arginfo.as_ptr() as *const bf::_zend_internal_arg_info,
+            num_args: 0,
+            flags: 0,
+            frameless_function_infos: ::core::ptr::null(),
+            doc_comment: ::core::ptr::null(),
+        },
+    ];
+    if server_mode {
+        entries.push(bf::zend_function_entry {
+            fname: b"apache_request_headers\0".as_ptr() as *const c_char,
+            handler: Some(req_headers_handler),
+            arg_info: headers_arginfo.as_ptr() as *const bf::_zend_internal_arg_info,
+            num_args: 0,
+            flags: 0,
+            frameless_function_infos: ::core::ptr::null(),
+            doc_comment: ::core::ptr::null(),
+        });
+        entries.push(bf::zend_function_entry {
+            fname: b"apache_response_headers\0".as_ptr() as *const c_char,
+            handler: Some(resp_headers_handler),
+            arg_info: headers_arginfo.as_ptr() as *const bf::_zend_internal_arg_info,
+            num_args: 0,
+            flags: 0,
+            frameless_function_infos: ::core::ptr::null(),
+            doc_comment: ::core::ptr::null(),
+        });
+        entries.push(bf::zend_function_entry {
+            fname: b"getallheaders\0".as_ptr() as *const c_char,
+            handler: Some(req_headers_handler),
+            arg_info: headers_arginfo.as_ptr() as *const bf::_zend_internal_arg_info,
+            num_args: 0,
+            flags: 0,
+            frameless_function_infos: ::core::ptr::null(),
+            doc_comment: ::core::ptr::null(),
+        });
+    }
+    entries.push(bf::zend_function_entry {
+        fname: ::core::ptr::null(),
+        handler: None,
+        arg_info: ::core::ptr::null(),
+        num_args: 0,
+        flags: 0,
+        frameless_function_infos: ::core::ptr::null(),
+        doc_comment: ::core::ptr::null(),
+    });
+    let additional_table = Box::leak(entries.into_boxed_slice());
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(additional_table.as_ptr()),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -2536,6 +2763,45 @@ pub unsafe fn request_startup() {
     let result = ps::zm_startup_pdo_sqlite(0, PDO_SQLITE_MODULE_NUMBER);
     assert_eq!(result, ps::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 36: sqlite3 MINIT, per request, next to pdo_sqlite (it
+    // registers the SQLite3/SQLite3Stmt/SQLite3Result/SQLite3Exception
+    // classes, the SQLITE3_* constants and the sqlite3.* ini entries).
+    // The module has no function table (methods are class methods).
+    // current_module is the sqlite3 entry.
+    set_current_module(std::mem::transmute(&raw mut sq::sqlite3_module_entry));
+    let result = sq::zm_startup_sqlite3(0, SQLITE3_MODULE_NUMBER);
+    assert_eq!(result, sq::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 36: mbstring function table (66 entries) + MINIT + RINIT.
+    // Pcre pattern: the function table registers per request, the
+    // MINIT runs Once (it does Once-only work — onig_init(),
+    // sapi_register_treat_data/post_entries, zend_multibyte_set_functions,
+    // the rfc1867 multibyte callbacks, the AVX2 function-pointer
+    // init), the symbols register per request
+    // (register_mbstring_symbols — the constants table is rebuilt
+    // per request, round-12 lesson), and `zm_activate_mbstring`
+    // (RINIT) runs per request (copies the ini-driven encodings into
+    // the current_* globals, populates the detect-order list, runs
+    // the mb_regex RINIT, sets the multibyte internal encoding).
+    // current_module is the mbstring entry for the table.
+    set_current_module(std::mem::transmute(&raw mut mb::mbstring_module_entry));
+    let mbtable = &raw const mb::ext_functions as *const mb::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(mbtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+    static MBSTRING_INIT: Once = Once::new();
+    MBSTRING_INIT.call_once(|| unsafe {
+        let result = mb::zm_startup_mbstring(0, MBSTRING_MODULE_NUMBER);
+        assert_eq!(result, mb::SUCCESS);
+    });
+    mb::register_mbstring_symbols(MBSTRING_MODULE_NUMBER);
+    let result = mb::zm_activate_mbstring(0, 0);
+    assert_eq!(result, mb::SUCCESS);
     // Round 12: the standard extension's constants
     // (`register_basic_functions_symbols`, basic_functions.c
     // MINIT's generated registration — 269 constants: DNS_*,
@@ -2799,6 +3065,35 @@ pub unsafe fn request_startup() {
     // so the hardwire is gone and header() works before output —
     // see zend_alloc_shim.rs.)
     crate::zend_alloc_shim::sapi_activate();
+    // Round 36: mirror php_request_startup's X-Powered-By
+    // (main/main.c, translated in main_main.rs:6079): `if
+    // (PG(expose_php) && !SG(headers_sent))
+    // sapi_add_header_ex("X-Powered-By: PHP/" PHP_VERSION, ..., 1, 1)`
+    // — i.e. sapi_header_op(SAPI_HEADER_REPLACE, ...). The harness's
+    // mirror never did this, so served scripts saw no X-Powered-By in
+    // headers_list()/apache_response_headers() and the wire response
+    // lacked it too (probed: oracle sends it, Rust didn't). On the
+    // plain CLI the CLI header handler discards it (sapi_header_add_op
+    // frees instead of storing), so headers_list() stays empty there,
+    // like C. The version comes from mm::PHP_VERSION, not a literal.
+    if mm::core_globals.expose_php && shim::sapi_globals.headers_sent == 0 {
+        let version =
+            unsafe { std::ffi::CStr::from_ptr(mm::PHP_VERSION.as_ptr()) }
+                .to_str()
+                .unwrap_or("8.5.14-dev");
+        let line = format!("X-Powered-By: PHP/{version}");
+        let mut ctr = crate::ext_standard_head::sapi_header_line {
+            line: line.as_ptr() as *const c_char,
+            line_len: line.len(),
+            c2rust_unnamed: crate::ext_standard_head::C2RustUnnamed_16 {
+                response_code: 0,
+            },
+        };
+        crate::zend_alloc_shim::sapi_header_op(
+            crate::ext_standard_head::SAPI_HEADER_REPLACE,
+            &raw mut ctr as *mut ::core::ffi::c_void,
+        );
+    }
     // Round 14 (rest): save CG(map_ptr_last) after all the MINITs
     // above (the zend_activate side of the save/restore pair — see
     // the restore at the top of this function). Everything allocated
@@ -5516,6 +5811,11 @@ unsafe fn request_tail() {
     // Round 20: mirror PHP_RSHUTDOWN_FUNCTION(mysqli) — frees
     // MyG(error_msg) if a connect error set one.
     mi::zm_deactivate_mysqli(0, 0);
+    // Round 36: mirror PHP_RSHUTDOWN_FUNCTION(mbstring) — frees the
+    // per-request detect-order list, clears the http input
+    // identification + last-used encoding, resets
+    // internal_encoding_set.
+    mb::zm_deactivate_mbstring(0, 0);
     // Round 14 (rest): mirror RSHUTDOWN's php_deactivate_ticks —
     // clears the tick-function list so one test's registered tick
     // functions don't leak into the next request.
@@ -5584,6 +5884,25 @@ pub fn set_server_vars(vars: Vec<(String, String)>) {
 
 pub(crate) fn server_vars_snapshot() -> Vec<(String, String)> {
     SERVER_VARS.lock().unwrap().clone()
+}
+
+/// Round 36: the current request's headers in C's
+/// `headers_original_case` form (sapi/cli/php_cli_server.c:1412,
+/// 1718-1721) for `apache_request_headers()` / `getallheaders()`:
+/// original-case names, first spelling kept, duplicate values joined
+/// with ", " (a repeat spelled differently adds a new key carrying
+/// the running joined value — gh16137). Built by the server's request
+/// parser in cli_server.rs and set before run_script_named on every
+/// script dispatch, next to SERVER_VARS. Same single-threaded
+/// sequential-server reasoning as SERVER_VARS.
+static REQUEST_HEADERS_ORIG: Mutex<Vec<(String, String)>> = Mutex::new(Vec::new());
+
+pub fn set_request_headers_orig(headers: Vec<(String, String)>) {
+    *REQUEST_HEADERS_ORIG.lock().unwrap() = headers;
+}
+
+pub(crate) fn request_headers_orig_snapshot() -> Vec<(String, String)> {
+    REQUEST_HEADERS_ORIG.lock().unwrap().clone()
 }
 
 /// Round 19: the request body for the server's
@@ -5721,6 +6040,33 @@ pub unsafe fn server_response_headers() -> (i32, Vec<(String, String)>) {
         el = (*el).next;
     }
     (code, out)
+}
+
+/// Round 36: the same llist walk as `server_response_headers`, but
+/// returning the RAW "Name: value" lines (no splitting/trimming) for
+/// `apache_response_headers()`, whose C loop
+/// (`add_response_header`, sapi/cli/php_cli_server.c:426-448) does its
+/// own splitting: name to the first ':' with trailing spaces/tabs
+/// trimmed, value with leading spaces/tabs skipped (trailing kept).
+pub unsafe fn server_response_header_lines() -> Vec<String> {
+    let sg = &raw mut shim::sapi_globals;
+    let list = std::mem::transmute::<
+        *mut crate::ext_opcache_zend_accelerator::zend_llist,
+        *mut crate::zend_llist::zend_llist,
+    >(&raw mut (*sg).sapi_headers.headers);
+    let mut out: Vec<String> = Vec::new();
+    let mut el = (*list).head;
+    while !el.is_null() {
+        let h = (*el).data.as_ptr()
+            as *const crate::ext_opcache_zend_accelerator::sapi_header_struct;
+        if !(*h).header.is_null() {
+            let bytes =
+                std::slice::from_raw_parts((*h).header as *const u8, (*h).header_len);
+            out.push(String::from_utf8_lossy(bytes).into_owned());
+        }
+        el = (*el).next;
+    }
+    out
 }
 
 /// Round 19: per-request cleanup the server runs after every

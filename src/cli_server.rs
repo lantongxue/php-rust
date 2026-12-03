@@ -289,6 +289,12 @@ struct Request {
     version: String, // "HTTP/1.1"
     proto_num: i32,  // 101 for HTTP/1.1 (C: major*100+minor)
     headers: Vec<(String, String)>, // (lowercased name, value)
+    // Round 36: the same headers in C's `headers_original_case` form
+    // (sapi/cli/php_cli_server.c:1718-1721) for apache_request_headers()
+    // / getallheaders(): original-case name, first spelling kept,
+    // duplicate values joined with ", " (a repeat spelled differently
+    // adds a new key carrying the running joined value — gh16137).
+    headers_orig: Vec<(String, String)>,
     body: Vec<u8>,
 }
 
@@ -345,12 +351,38 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
         _ => 101,
     };
     let mut headers: Vec<(String, String)> = Vec::new();
+    let mut headers_orig: Vec<(String, String)> = Vec::new();
     for line in lines {
         if line.is_empty() {
             continue;
         }
         if let Some((name, value)) = line.split_once(':') {
-            headers.push((name.trim().to_ascii_lowercase(), value.trim().to_string()));
+            // Round 36: C joins duplicate header values with ", "
+            // (php_cli_server.c `finish_header`: the lowercased
+            // `headers` table updates the running value, and
+            // `headers_original_case` keeps the first spelling as
+            // its key with that same running value — a repeat
+            // spelled differently adds a new key, gh16137).
+            // Both vecs are built here so $_SERVER's HTTP_* keys
+            // (which read `headers`) match C too.
+            let name_lc = name.trim().to_ascii_lowercase();
+            let name_orig = name.trim().to_string();
+            let value = value.trim().to_string();
+            let joined = match headers.iter_mut().find(|(n, _)| *n == name_lc) {
+                Some(e) => {
+                    e.1.push_str(", ");
+                    e.1.push_str(&value);
+                    e.1.clone()
+                }
+                None => {
+                    headers.push((name_lc, value.clone()));
+                    value
+                }
+            };
+            match headers_orig.iter_mut().find(|(n, _)| *n == name_orig) {
+                Some(e) => e.1 = joined,
+                None => headers_orig.push((name_orig, joined)),
+            }
         }
     }
     let content_length: usize = header(&headers, "content-length")
@@ -372,6 +404,7 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
         version,
         proto_num,
         headers,
+        headers_orig,
         body,
     })
 }
@@ -795,6 +828,9 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
         );
         unsafe {
             crate::harness::set_server_vars(vars);
+            // Round 36: the original-case headers for
+            // apache_request_headers() / getallheaders().
+            crate::harness::set_request_headers_orig(req.headers_orig.clone());
             crate::harness::set_server_request(
                 &req.method,
                 &request_uri,

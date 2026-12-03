@@ -1305,6 +1305,35 @@ pub unsafe extern "C" fn sapi_register_post_entries(
     0
 }
 
+/// `sapi_unregister_post_entry` (main/SAPI.c:985): remove one entry
+/// from SG(known_post_content_types), keyed by its content type.
+/// Round 36: this is on the STARTUP path, not just MSHUTDOWN —
+/// registering the mbstring ini table fires
+/// `OnUpdate_mbstring_encoding_translation` (mbstring.c:895) with
+/// the default "0", whose else branch unregisters
+/// `mbstr_post_entries` and re-registers `php_post_entries`.
+/// Leaving it a gen-shim abort stub killed the CLI at startup
+/// (exit 134 before any script output). The SAPI-started guard
+/// mirrors C and the sibling register fns above.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_unregister_post_entry(
+    post_entry: *const crate::main_content_types::sapi_post_entry,
+) {
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).sapi_started
+        && !crate::zend_execute_API::executor_globals
+            .current_execute_data
+            .is_null()
+    {
+        return;
+    }
+    crate::zend_hash::zend_hash_str_del(
+        std::mem::transmute(&raw mut (*sg).known_post_content_types),
+        (*post_entry).content_type,
+        (*post_entry).content_type_len as usize,
+    );
+}
+
 /// `sapi_read_post_data` (main/SAPI.c:174): pick the post entry for
 /// the request's Content-Type (lowercased, cut at the first ';', ','
 /// or ' ') from SG(known_post_content_types); run its reader, then
@@ -1497,6 +1526,184 @@ pub unsafe extern "C" fn zif_header_register_callback(
     }
     (*return_value).u1.type_info = crate::zend_constants::IS_TRUE as u32;
     (*return_value).value.lval = 1;
+}
+
+
+// ---------------------------------------------------------------------------
+// The built-in server's additional functions (round 36) — FAITHFUL,
+// hand-written. C registers them via `sapi_module.additional_functions`
+// (main/main.c:2400, under the standard module): the plain CLI gets
+// `dl` (already registered by the harness, round 13) +
+// cli_set/get_process_title (sapi/cli/php_cli.c:458), and the server
+// gets those two + apache_request/response_headers + getallheaders
+// (sapi/cli/php_cli_server.c:505 `server_additional_functions`).
+// The tables themselves are built in harness.rs next to the `dl`
+// table; the handlers live here with the other hand-written SAPI
+// functions.
+// ---------------------------------------------------------------------------
+
+// `zif_cli_set_process_title` (sapi/cli/php_cli_process_title.c:26).
+// Parses one string ("s"), calls the ps_title port, warns on error.
+#[no_mangle]
+pub unsafe extern "C" fn zif_cli_set_process_title(
+    execute_data: *mut crate::zend_execute::zend_execute_data,
+    return_value: *mut crate::zend::zval,
+) {
+    let mut title: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+    let mut title_len: usize = 0;
+    if crate::zend_API::zend_parse_parameters(
+        (*execute_data).This.u2.num_args as u32,
+        b"s\0" as *const u8 as *const ::core::ffi::c_char,
+        &raw mut title,
+        &raw mut title_len,
+    ) == crate::zend::FAILURE
+    {
+        // RETURN_THROWS: the parse already threw; return NULL.
+        (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
+        return;
+    }
+    let bytes = std::slice::from_raw_parts(title as *const u8, title_len);
+    match crate::ps_title::set_ps_title(bytes) {
+        Ok(()) => {
+            (*return_value).u1.type_info = crate::zend_constants::IS_TRUE as u32;
+            (*return_value).value.lval = 1;
+        }
+        Err(msg) => {
+            crate::main_main::php_error_docref(
+                ::core::ptr::null(),
+                crate::zend::E_WARNING,
+                b"cli_set_process_title had an error: %s\0" as *const u8
+                    as *const ::core::ffi::c_char,
+                msg,
+            );
+            (*return_value).u1.type_info = crate::zend::IS_FALSE as u32;
+            (*return_value).value.lval = 0;
+        }
+    }
+}
+
+// `zif_cli_get_process_title` (sapi/cli/php_cli_process_title.c:46).
+// No args; returns the current title string, or NULL with a warning.
+#[no_mangle]
+pub unsafe extern "C" fn zif_cli_get_process_title(
+    execute_data: *mut crate::zend_execute::zend_execute_data,
+    return_value: *mut crate::zend::zval,
+) {
+    if crate::zend_API::zend_parse_parameters(
+        (*execute_data).This.u2.num_args as u32,
+        b"\0" as *const u8 as *const ::core::ffi::c_char,
+    ) == crate::zend::FAILURE
+    {
+        (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
+        return;
+    }
+    match crate::ps_title::get_ps_title() {
+        Ok((ptr, len)) => {
+            let s = crate::zend_string::zend_string_init(
+                ptr as *const ::core::ffi::c_char,
+                len,
+                false,
+            );
+            // The init returns the zend_string flavour; the return
+            // value is the zend flavour — layout-identical, plain
+            // pointer cast (the usual per-TU duplicate-type situation).
+            (*return_value).value.str_0 = s as *mut crate::zend::_zend_string;
+            (*return_value).u1.type_info = crate::zend::IS_STRING_EX as u32;
+        }
+        Err(msg) => {
+            crate::main_main::php_error_docref(
+                ::core::ptr::null(),
+                crate::zend::E_WARNING,
+                b"cli_get_process_title had an error: %s\0" as *const u8
+                    as *const ::core::ffi::c_char,
+                msg,
+            );
+            (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
+        }
+    }
+}
+
+// `zif_apache_request_headers` (sapi/cli/php_cli_server.c:408).
+// No args; returns a copy of the request's headers_original_case
+// table (original-case names, first spelling kept, duplicate values
+// joined with ", " — built by the server's request parser, see
+// cli_server.rs). `getallheaders` is a PHP_FALIAS of this handler.
+#[no_mangle]
+pub unsafe extern "C" fn zif_apache_request_headers(
+    execute_data: *mut crate::zend_execute::zend_execute_data,
+    return_value: *mut crate::zend::zval,
+) {
+    if crate::zend_API::zend_parse_parameters(
+        (*execute_data).This.u2.num_args as u32,
+        b"\0" as *const u8 as *const ::core::ffi::c_char,
+    ) == crate::zend::FAILURE
+    {
+        (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
+        return;
+    }
+    (*return_value).value.arr =
+        crate::zend_hash::_zend_new_array(0) as *mut crate::zend::zend_array;
+    (*return_value).u1.type_info = crate::zend_API::IS_ARRAY_EX as u32;
+    for (name, value) in crate::harness::request_headers_orig_snapshot() {
+        crate::zend_API::add_assoc_stringl_ex(
+            std::mem::transmute::<*mut crate::zend::zval, *mut crate::zend_API::zval>(
+                return_value,
+            ),
+            name.as_ptr() as *const ::core::ffi::c_char,
+            name.len(),
+            value.as_ptr() as *const ::core::ffi::c_char,
+            value.len(),
+        );
+    }
+}
+
+// `zif_apache_response_headers` (sapi/cli/php_cli_server.c:451).
+// No args; returns the SG(sapi_headers) list as name => value, split
+// exactly like C's `add_response_header`: the name runs to the first
+// ':' with trailing spaces/tabs trimmed, the value skips leading
+// spaces/tabs after the ':' (trailing kept); lines without ':' (or
+// with an empty name) are skipped.
+#[no_mangle]
+pub unsafe extern "C" fn zif_apache_response_headers(
+    execute_data: *mut crate::zend_execute::zend_execute_data,
+    return_value: *mut crate::zend::zval,
+) {
+    if crate::zend_API::zend_parse_parameters(
+        (*execute_data).This.u2.num_args as u32,
+        b"\0" as *const u8 as *const ::core::ffi::c_char,
+    ) == crate::zend::FAILURE
+    {
+        (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
+        return;
+    }
+    (*return_value).value.arr =
+        crate::zend_hash::_zend_new_array(0) as *mut crate::zend::zend_array;
+    (*return_value).u1.type_info = crate::zend_API::IS_ARRAY_EX as u32;
+    for line in crate::harness::server_response_header_lines() {
+        let Some(colon) = line.find(':') else {
+            continue;
+        };
+        let mut name = &line[..colon];
+        while name.ends_with(' ') || name.ends_with('\t') {
+            name = &name[..name.len() - 1];
+        }
+        if name.is_empty() {
+            continue;
+        }
+        let mut value = &line[colon + 1..];
+        while value.starts_with(' ') || value.starts_with('\t') {
+            value = &value[1..];
+        }
+        crate::zend_API::add_assoc_stringl_ex(
+            std::mem::transmute::<*mut crate::zend::zval, *mut crate::zend_API::zval>(
+                return_value,
+            ),
+            name.as_ptr() as *const ::core::ffi::c_char,
+            name.len(),
+            value.as_ptr() as *const ::core::ffi::c_char,
+            value.len(),
+        );
+    }
 }
 
 

@@ -4,13 +4,14 @@
 
 > **署名**：本仓库的全部工作由 **Muse**（Meta 的个人 AI 助手）完成——翻译、测试、修 bug、写文档，从第一行到最新一轮，没有一行是手写的 PHP 解释器，全是 c2rust 机械翻译 + 人工修正的产物。
 
-## 当前状态（2026-12-02）
+## 当前状态（2026-12-03，第 36 轮）
 
-- 第 14 轮完成并亲自验证：**189/189 测试通过，0 失败**（`cargo test --release --workspace -j1`，逐条 test binary 加总；scanner e2e 100 个）
-- 已落地的部分：Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、ext/standard 全部、ext/date、ext/json、ext/ctype、ext/hash、ext/pcre、ext/random、ext/spl、ext/reflection、ext/uri（除 lexbor/uriparser）、ext/standard 的 http/ftp/md5/sha1/crypt 等
-- 第 15 轮进行中：ext/opcache 等剩余扩展 + fibers/lazy objects 评估 + .phpt 套件接入
-- 桩函数：80 fn + 12 statics；stub 列表 vs `nm -D` 审计：0 个被桩遮住的系统符号
-- 仍阻塞：ext/uri 的 lexbor + uriparser、fibers、lazy objects
+- 第 36 轮完成并亲自验证：**239/239 测试通过，0 失败**（`cargo test --release -j1`，17 个具名 integration target，逐条 test binary 加总；scanner e2e 150 个）
+- 已落地的部分：Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、ext/standard 全部、ext/date、ext/json、ext/ctype、ext/hash、ext/pcre、ext/random、ext/spl、ext/reflection、ext/uri（除 lexbor/uriparser）、ext/opcache（除 JIT）、mysqli/mysqlnd/PDO/pdo_mysql/pdo_sqlite、**ext/sqlite3、ext/mbstring（40 个文件，oniguruma 系统库）**、Rust CLI（`-h`/`-l`/`-m`/`--rf`/`--rc`/`--re`/`--rz`/`--ri`/`-B`/`-R`/`-F`/`-E`/`--repeat`/`-S` 内置服务器/`-H`/`-v` 等，含 getopt 报错细节与 `-S` 的 cli-server 身份；`-S` 下的服务器专属函数 cli_set_process_title/cli_get_process_title/apache_request_headers/apache_response_headers/getallheaders、X-Powered-By、真实 argv 标题改写）
+- .phpt 全量：13 个扩展 **7,735 个测试**，Rust 6,268 通过，**独有失败 = 8**（2 个是 ext/uri 的 lexbor/uriparser 老问题 + 6 个新 mbstring：zend.multibyte 编译期转换缺失 4 个、HTML-ENTITIES 输出编码 1 个、ini output_handler 不启动缓冲 1 个），both-fail 215（老 150 零移动；新增 65 个里 62 个与 oracle 输出完全一致）
+- 桩函数：62 fn + 10 statics（与第 35 轮持平）；stub 列表 vs `nm -D` 审计：0 个被桩遮住的系统符号（审计集新增 libonig）
+- 进行中：第 37 轮优先处理 mbstring 的 6 个独有失败（zend.multibyte 转换、HTML-ENTITIES 输出、output_handler ini）
+- 仍阻塞：ext/uri 的 lexbor + uriparser、JIT TUs（15 个）、getConstants 顺序、live MySQL（mysqli/pdo_mysql 成功路径）；intl 仍搁置（34 个 .cpp 文件，c2rust 没有 C++ 路径）
 
 上游参考：[php/php-src](https://github.com/php/php-src)（PHP-8.5 分支，8.5.14-dev），本仓库不包含 php-src 源码，只以它为翻译输入和测试 oracle。
 
@@ -21,9 +22,9 @@
 export PATH="$HOME/.cargo/bin:$PATH"
 export TMPDIR=$PWD/tmp          # /tmp 只有 512M 且会清，必须用项目内 tmp
 
-# 只跑 cargo test --release --workspace -j1（默认并行会在 6 GiB 机器上 OOM）
-cargo test --release --workspace -j1 --no-run > tmp/build.log 2>&1   # 先构建到日志
-cargo test --release --workspace -j1 > tmp/full.log 2>&1             # 再跑测试
+# 不要用 cargo test --release --workspace -j1：lib target 的 codegen 会在 6 GiB 机器上 OOM。
+# 只跑下面 17 个具名 integration target，先 --no-run 构建到日志，再跑测试
+cargo test --release -j1 --test test_zend --test test_zend_API --test test_zend_alloc --test test_zend_compile --test test_zend_exceptions --test test_zend_execute --test test_zend_execute_API --test test_zend_gc --test test_zend_hash --test test_zend_language_scanner --test test_zend_object_handlers --test test_zend_objects --test test_zend_operators --test test_zend_round6 --test test_zend_string --test test_zend_strtod --test test_zend_variables > verify-rN.log 2>&1
 ```
 
 注意：`cargo check` 通过不等于构建通过（`#[target_feature]` 错误只在 codegen 出现）；不要用 `cargo test | grep | head` 管道，会 SIGPIPE 杀掉 cargo 而留下旧二进制。
@@ -33,7 +34,7 @@ cargo test --release --workspace -j1 > tmp/full.log 2>&1             # 再跑测
 - `src/`：翻译后的 Rust 模块（每个 C 翻译单元一个文件）
 - `tests/`：e2e 测试，全部对照 C oracle 验证
 - `NOTES.md`：每轮的完整记录（落地模块、修掉的 bug、教训、桩数变化）
-- `compile_commands.json`：php-src 的编译数据库（336 条目，含 blowfish/freesec、avifinfo、hash 等增补项；重生成时必须把增补项加回去）
+- `compile_commands.json`：php-src 的编译数据库（421 条目，含 blowfish/freesec、avifinfo、hash 等增补项；重生成时必须把增补项加回去）
 - `transpile-one.sh`：单模块翻译驱动（c2rust + `-fsanitize=memory` 等 workaround）
 - `gen-shim.py` / `check-symbols.py`：桩表生成与 stub-vs-`nm -D` 审计
 - `fixup-*.py`：各模块的翻译后修正脚本

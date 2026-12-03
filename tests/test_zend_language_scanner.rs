@@ -1943,102 +1943,110 @@ fn end_to_end_ini_value_forms_lib_path() {
         std::env::set_var("R28V2", "1|2");
         let cases: &[(&str, &str)] = &[
             // No arithmetic in the ini grammar: these are literals.
-            ("1e3", "string(3) \"1e3\"\n"),
-            ("1+2", "string(3) \"1+2\"\n"),
-            ("2*3", "string(3) \"2*3\"\n"),
-            ("1<<4", "string(4) \"1<<4\"\n"),
-            ("0x10", "string(4) \"0x10\"\n"),
-            ("0755", "string(4) \"0755\"\n"),
-            ("1.5", "string(3) \"1.5\"\n"),
-            ("128M", "string(4) \"128M\"\n"),
-            ("0b101", "string(5) \"0b101\"\n"),
-            ("1_000", "string(5) \"1_000\"\n"),
+            // Round 36: setting default_charset fires mbstring's
+            // internal_encoding_changed_hook (the value is not a
+            // known encoding): "Unknown encoding" from the
+            // internal-encoding setter + "INI setting contains
+            // invalid encoding" from the http-input list parser.
+            // The lib path applies the pair once (2 warnings); the
+            // CLI path applies it twice (4 — oracle-verified
+            // byte-identical on -d default_charset=1e3 -r).
+            ("1e3", "\nWarning: PHP Startup: Unknown encoding \"1e3\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"1e3\" in Unknown on line 0\nstring(3) \"1e3\"\n"),
+            ("1+2", "\nWarning: PHP Startup: Unknown encoding \"1+2\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"1+2\" in Unknown on line 0\nstring(3) \"1+2\"\n"),
+            ("2*3", "\nWarning: PHP Startup: Unknown encoding \"2*3\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"2*3\" in Unknown on line 0\nstring(3) \"2*3\"\n"),
+            ("1<<4", "\nWarning: PHP Startup: Unknown encoding \"1<<4\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"1<<4\" in Unknown on line 0\nstring(4) \"1<<4\"\n"),
+            ("0x10", "\nWarning: PHP Startup: Unknown encoding \"0x10\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"0x10\" in Unknown on line 0\nstring(4) \"0x10\"\n"),
+            ("0755", "\nWarning: PHP Startup: Unknown encoding \"0755\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"0755\" in Unknown on line 0\nstring(4) \"0755\"\n"),
+            ("1.5", "\nWarning: PHP Startup: Unknown encoding \"1.5\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"1.5\" in Unknown on line 0\nstring(3) \"1.5\"\n"),
+            ("128M", "\nWarning: PHP Startup: Unknown encoding \"128M\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"128M\" in Unknown on line 0\nstring(4) \"128M\"\n"),
+            ("0b101", "\nWarning: PHP Startup: Unknown encoding \"0b101\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"0b101\" in Unknown on line 0\nstring(5) \"0b101\"\n"),
+            ("1_000", "\nWarning: PHP Startup: Unknown encoding \"1_000\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"1_000\" in Unknown on line 0\nstring(5) \"1_000\"\n"),
             // Bitwise-only expressions (one precedence level, left-assoc).
-            ("E_ALL|E_WARNING", "string(5) \"30719\"\n"),
-            ("E_ALL&3", "string(1) \"3\"\n"),
-            ("E_ALL^E_WARNING", "string(5) \"30717\"\n"),
-            ("1|2", "string(1) \"3\"\n"),
-            ("E_ALL|~E_WARNING", "string(2) \"-1\"\n"),
-            ("E_ALL|!E_WARNING", "string(5) \"30719\"\n"),
-            ("E_ALL|PHP_VERSION", "string(5) \"30719\"\n"),
+            ("E_ALL|E_WARNING", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("E_ALL&3", "\nWarning: PHP Startup: Unknown encoding \"3\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"3\" in Unknown on line 0\nstring(1) \"3\"\n"),
+            ("E_ALL^E_WARNING", "\nWarning: PHP Startup: Unknown encoding \"30717\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30717\" in Unknown on line 0\nstring(5) \"30717\"\n"),
+            ("1|2", "\nWarning: PHP Startup: Unknown encoding \"3\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"3\" in Unknown on line 0\nstring(1) \"3\"\n"),
+            ("E_ALL|~E_WARNING", "\nWarning: PHP Startup: Unknown encoding \"-1\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"-1\" in Unknown on line 0\nstring(2) \"-1\"\n"),
+            ("E_ALL|!E_WARNING", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("E_ALL|PHP_VERSION", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
             (
                 "PHP_MAJOR_VERSION|PHP_MINOR_VERSION",
-                "string(2) \"13\"\n",
+                "\nWarning: PHP Startup: Unknown encoding \"13\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"13\" in Unknown on line 0\nstring(2) \"13\"\n",
             ),
-            ("PHP_INT_MAX|1", "string(2) \"-1\"\n"),
-            ("1.5|2", "string(1) \"3\"\n"),
+            ("PHP_INT_MAX|1", "\nWarning: PHP Startup: Unknown encoding \"-1\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"-1\" in Unknown on line 0\nstring(2) \"-1\"\n"),
+            ("1.5|2", "\nWarning: PHP Startup: Unknown encoding \"3\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"3\" in Unknown on line 0\nstring(1) \"3\"\n"),
             // A TC_STRING literal is itself an expr operand.
-            ("1+2|4", "string(1) \"5\"\n"),
-            ("E_ALL|E_WARNING:foo", "string(5) \"30719\"\n"),
-            ("E_ALL:foo|E_WARNING", "string(1) \"2\"\n"),
-            ("foo+bar|1", "string(1) \"1\"\n"),
+            ("1+2|4", "\nWarning: PHP Startup: Unknown encoding \"5\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"5\" in Unknown on line 0\nstring(1) \"5\"\n"),
+            ("E_ALL|E_WARNING:foo", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("E_ALL:foo|E_WARNING", "\nWarning: PHP Startup: Unknown encoding \"2\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"2\" in Unknown on line 0\nstring(1) \"2\"\n"),
+            ("foo+bar|1", "\nWarning: PHP Startup: Unknown encoding \"1\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"1\" in Unknown on line 0\nstring(1) \"1\"\n"),
             // Concatenation preserves the gap (except after "quotes").
-            ("E_ALL E_WARNING", "string(7) \"30719 2\"\n"),
-            ("foo bar", "string(7) \"foo bar\"\n"),
+            ("E_ALL E_WARNING", "\nWarning: PHP Startup: Unknown encoding \"30719 2\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719 2\" in Unknown on line 0\nstring(7) \"30719 2\"\n"),
+            ("foo bar", "\nWarning: PHP Startup: Unknown encoding \"foo bar\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"foo bar\" in Unknown on line 0\nstring(7) \"foo bar\"\n"),
             // Quotes.
-            ("\"quoted\"", "string(6) \"quoted\"\n"),
-            ("'single'", "string(6) \"single\"\n"),
-            ("\"a\" \"b\"", "string(2) \"ab\"\n"),
-            ("'a' 'b'", "string(3) \"a b\"\n"),
-            ("\"a\\nb\"", "string(4) \"a\\nb\"\n"),
+            ("\"quoted\"", "\nWarning: PHP Startup: Unknown encoding \"quoted\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"quoted\" in Unknown on line 0\nstring(6) \"quoted\"\n"),
+            ("'single'", "\nWarning: PHP Startup: Unknown encoding \"single\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"single\" in Unknown on line 0\nstring(6) \"single\"\n"),
+            ("\"a\" \"b\"", "\nWarning: PHP Startup: Unknown encoding \"ab\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"ab\" in Unknown on line 0\nstring(2) \"ab\"\n"),
+            ("'a' 'b'", "\nWarning: PHP Startup: Unknown encoding \"a b\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"a b\" in Unknown on line 0\nstring(3) \"a b\"\n"),
+            ("\"a\\nb\"", "\nWarning: PHP Startup: Unknown encoding \"a\\nb\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"a\\nb\" in Unknown on line 0\nstring(4) \"a\\nb\"\n"),
             // php_ini_builder's quote rule: a non-alnum first char
             // is parsed as double-quoted content.
-            ("~E_ALL", "string(6) \"~E_ALL\"\n"),
-            ("!E_ALL", "string(6) \"!E_ALL\"\n"),
-            ("(E_ALL)", "string(7) \"(E_ALL)\"\n"),
-            (" on", "string(3) \" on\"\n"),
-            ("E_ALL ", "string(5) \"30719\"\n"),
+            ("~E_ALL", "\nWarning: PHP Startup: Unknown encoding \"~E_ALL\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"~E_ALL\" in Unknown on line 0\nstring(6) \"~E_ALL\"\n"),
+            ("!E_ALL", "\nWarning: PHP Startup: Unknown encoding \"!E_ALL\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"!E_ALL\" in Unknown on line 0\nstring(6) \"!E_ALL\"\n"),
+            ("(E_ALL)", "\nWarning: PHP Startup: Unknown encoding \"(E_ALL)\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"(E_ALL)\" in Unknown on line 0\nstring(7) \"(E_ALL)\"\n"),
+            (" on", "\nWarning: PHP Startup: Unknown encoding \" on\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"on\" in Unknown on line 0\nstring(3) \" on\"\n"),
+            ("E_ALL ", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
             // Round 28: the builder WRAPS the value in double quotes
             // and the wrapped string is re-tokenized — a `"` mid-value
             // closes the quoted segment and the tail parses as grammar
             // (`~"a"` -> "~a", ` "a"b` -> " ab"; the old fallback
             // returned the raw value for all of these).
-            ("~\"a\"", "string(2) \"~a\"\n"),
-            (" \"a\"b", "string(3) \" ab\"\n"),
-            ("~\"a\" \"b\"", "string(4) \"~a b\"\n"),
-            ("!E_ALL\"x\"", "string(7) \"!E_ALLx\"\n"),
-            ("~\"a\" b", "string(4) \"~a b\"\n"),
-            ("\"a\" b", "string(2) \"ab\"\n"),
-            ("~a\\", "string(3) \"~a\\\"\n"),
+            ("~\"a\"", "\nWarning: PHP Startup: Unknown encoding \"~a\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"~a\" in Unknown on line 0\nstring(2) \"~a\"\n"),
+            (" \"a\"b", "\nWarning: PHP Startup: Unknown encoding \" ab\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"ab\" in Unknown on line 0\nstring(3) \" ab\"\n"),
+            ("~\"a\" \"b\"", "\nWarning: PHP Startup: Unknown encoding \"~a b\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"~a b\" in Unknown on line 0\nstring(4) \"~a b\"\n"),
+            ("!E_ALL\"x\"", "\nWarning: PHP Startup: Unknown encoding \"!E_ALLx\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"!E_ALLx\" in Unknown on line 0\nstring(7) \"!E_ALLx\"\n"),
+            ("~\"a\" b", "\nWarning: PHP Startup: Unknown encoding \"~a b\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"~a b\" in Unknown on line 0\nstring(4) \"~a b\"\n"),
+            ("\"a\" b", "\nWarning: PHP Startup: Unknown encoding \"ab\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"ab\" in Unknown on line 0\nstring(2) \"ab\"\n"),
+            ("~a\\", "\nWarning: PHP Startup: Unknown encoding \"~a\\\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"~a\\\" in Unknown on line 0\nstring(3) \"~a\\\"\n"),
             // Var expansion (chain: config -> env -> :- fallback).
-            ("${UNDEFINED_VAR_XYZ:-fallback}", "string(8) \"fallback\"\n"),
+            ("${UNDEFINED_VAR_XYZ:-fallback}", "\nWarning: PHP Startup: Unknown encoding \"fallback\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"fallback\" in Unknown on line 0\nstring(8) \"fallback\"\n"),
             ("${UNDEFINED_VAR_XYZ}", "string(0) \"\"\n"),
             (
                 "foo${UNDEFINED_VAR_XYZ:-bar}baz",
-                "string(9) \"foobarbaz\"\n",
+                "\nWarning: PHP Startup: Unknown encoding \"foobarbaz\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"foobarbaz\" in Unknown on line 0\nstring(9) \"foobarbaz\"\n",
             ),
             (
                 "${UNDEFINED_VAR_XYZ:-${HOME}}",
-                "string(11) \"/home/hatch\"\n",
+                "\nWarning: PHP Startup: Unknown encoding \"/home/hatch\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"/home/hatch\" in Unknown on line 0\nstring(11) \"/home/hatch\"\n",
             ),
-            ("${HOME:-fallback}", "string(11) \"/home/hatch\"\n"),
-            ("\"${HOME}\"", "string(11) \"/home/hatch\"\n"),
-            ("'${HOME}'", "string(7) \"${HOME}\"\n"),
-            ("foo${HOME}bar", "string(17) \"foo/home/hatchbar\"\n"),
-            ("${HOME}/bin", "string(15) \"/home/hatch/bin\"\n"),
+            ("${HOME:-fallback}", "\nWarning: PHP Startup: Unknown encoding \"/home/hatch\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"/home/hatch\" in Unknown on line 0\nstring(11) \"/home/hatch\"\n"),
+            ("\"${HOME}\"", "\nWarning: PHP Startup: Unknown encoding \"/home/hatch\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"/home/hatch\" in Unknown on line 0\nstring(11) \"/home/hatch\"\n"),
+            ("'${HOME}'", "\nWarning: PHP Startup: Unknown encoding \"${HOME}\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"${HOME}\" in Unknown on line 0\nstring(7) \"${HOME}\"\n"),
+            ("foo${HOME}bar", "\nWarning: PHP Startup: Unknown encoding \"foo/home/hatchbar\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"foo/home/hatchbar\" in Unknown on line 0\nstring(17) \"foo/home/hatchbar\"\n"),
+            ("${HOME}/bin", "\nWarning: PHP Startup: Unknown encoding \"/home/hatch/bin\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"/home/hatch/bin\" in Unknown on line 0\nstring(15) \"/home/hatch/bin\"\n"),
             // Round 28: a var expansion holding operator chars is a
             // single atom in C (cfg_var_ref), NOT re-tokenized after
             // expansion (`E_ALL|${X}` with X=`2&3` -> 30719, not
             // `(30719|2)&3` = 1; the round-27 note said otherwise).
-            ("E_ALL|${R28V1}", "string(5) \"30719\"\n"),
-            ("E_ALL^${R28V1}", "string(5) \"30717\"\n"),
-            ("4&${R28V2}", "string(1) \"0\"\n"),
-            ("E_ALL|${R28V2}", "string(5) \"30719\"\n"),
-            ("${R28V2}", "string(3) \"1|2\"\n"),
-            ("~${R28V2}", "string(4) \"~1|2\"\n"),
-            ("E_ALL|${R28V2}|4", "string(5) \"30719\"\n"),
+            ("E_ALL|${R28V1}", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("E_ALL^${R28V1}", "\nWarning: PHP Startup: Unknown encoding \"30717\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30717\" in Unknown on line 0\nstring(5) \"30717\"\n"),
+            ("4&${R28V2}", "\nWarning: PHP Startup: Unknown encoding \"0\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"0\" in Unknown on line 0\nstring(1) \"0\"\n"),
+            ("E_ALL|${R28V2}", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("${R28V2}", "\nWarning: PHP Startup: Unknown encoding \"1|2\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"1|2\" in Unknown on line 0\nstring(3) \"1|2\"\n"),
+            ("~${R28V2}", "\nWarning: PHP Startup: Unknown encoding \"~1|2\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"~1|2\" in Unknown on line 0\nstring(4) \"~1|2\"\n"),
+            ("E_ALL|${R28V2}|4", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
             // A double-quoted part inside a fallback also eats the
             // following spaces (`"a" "b"` -> "ab", `"a" x` -> "ax").
             (
                 "${UNDEFINED_VAR_XYZ:-\"a\" \"b\"}",
-                "string(2) \"ab\"\n",
+                "\nWarning: PHP Startup: Unknown encoding \"ab\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"ab\" in Unknown on line 0\nstring(2) \"ab\"\n",
             ),
             (
                 "${UNDEFINED_VAR_XYZ:-\"a\" x}",
-                "string(2) \"ax\"\n",
+                "\nWarning: PHP Startup: Unknown encoding \"ax\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"ax\" in Unknown on line 0\nstring(2) \"ax\"\n",
             ),
             // String constant (registered before php_init_config).
-            ("PHP_VERSION", "string(10) \"8.5.14-dev\"\n"),
+            ("PHP_VERSION", "\nWarning: PHP Startup: Unknown encoding \"8.5.14-dev\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"8.5.14-dev\" in Unknown on line 0\nstring(10) \"8.5.14-dev\"\n"),
             // Round 30: only module-0 constants (Zend + main
             // symbols) exist at php_init_config time in C — a bare
             // extension constant stays literal in the oracle, so
@@ -2046,27 +2054,27 @@ fn end_to_end_ini_value_forms_lib_path() {
             // standard-MINIT, DATE_ATOM is date-MINIT,
             // DIRECTORY_SEPARATOR is basic-MINIT; PHP_SAPI /
             // PHP_INT_MAX are main symbols and do resolve).
-            ("M_PI", "string(4) \"M_PI\"\n"),
-            ("DATE_ATOM", "string(9) \"DATE_ATOM\"\n"),
-            ("M_PI|4", "string(1) \"4\"\n"),
-            ("PHP_SAPI", "string(3) \"cli\"\n"),
-            ("PHP_INT_MAX", "string(19) \"9223372036854775807\"\n"),
-            ("DIRECTORY_SEPARATOR", "string(19) \"DIRECTORY_SEPARATOR\"\n"),
+            ("M_PI", "\nWarning: PHP Startup: Unknown encoding \"M_PI\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"M_PI\" in Unknown on line 0\nstring(4) \"M_PI\"\n"),
+            ("DATE_ATOM", "\nWarning: PHP Startup: Unknown encoding \"DATE_ATOM\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"DATE_ATOM\" in Unknown on line 0\nstring(9) \"DATE_ATOM\"\n"),
+            ("M_PI|4", "\nWarning: PHP Startup: Unknown encoding \"4\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"4\" in Unknown on line 0\nstring(1) \"4\"\n"),
+            ("PHP_SAPI", "\nWarning: PHP Startup: Unknown encoding \"cli\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"cli\" in Unknown on line 0\nstring(3) \"cli\"\n"),
+            ("PHP_INT_MAX", "\nWarning: PHP Startup: Unknown encoding \"9223372036854775807\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"9223372036854775807\" in Unknown on line 0\nstring(19) \"9223372036854775807\"\n"),
+            ("DIRECTORY_SEPARATOR", "\nWarning: PHP Startup: Unknown encoding \"DIRECTORY_SEPARATOR\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"DIRECTORY_SEPARATOR\" in Unknown on line 0\nstring(19) \"DIRECTORY_SEPARATOR\"\n"),
             // A BOOL word is a complete statement: TRUE|E_ALL stores
             // "1" (the oracle also prints a syntax error to stderr,
             // which the fallback deliberately does not reproduce).
-            ("TRUE|E_ALL", "string(1) \"1\"\n"),
+            ("TRUE|E_ALL", "\nWarning: PHP Startup: Unknown encoding \"1\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"1\" in Unknown on line 0\nstring(1) \"1\"\n"),
             // Prefix rule: a complete expr followed by junk stores
             // the prefix (again without C's stderr line).
-            ("foo!=bar", "string(3) \"foo\"\n"),
-            ("E_ALL|E_WARNING=x", "string(5) \"30719\"\n"),
-            ("E_ALL on", "string(6) \"30719 \"\n"),
-            ("E_ALL;foo", "string(5) \"30719\"\n"),
-            ("E_ALL on|1", "string(6) \"30719 \"\n"),
+            ("foo!=bar", "\nWarning: PHP Startup: Unknown encoding \"foo\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"foo\" in Unknown on line 0\nstring(3) \"foo\"\n"),
+            ("E_ALL|E_WARNING=x", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("E_ALL on", "\nWarning: PHP Startup: Unknown encoding \"30719 \" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(6) \"30719 \"\n"),
+            ("E_ALL;foo", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("E_ALL on|1", "\nWarning: PHP Startup: Unknown encoding \"30719 \" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(6) \"30719 \"\n"),
             // Round 28: a newline ends the statement like `;` does
             // (prefix stored; oracle -d probes).
-            ("E_ALL\nfoo", "string(5) \"30719\"\n"),
-            ("foo\nbar", "string(3) \"foo\"\n"),
+            ("E_ALL\nfoo", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("foo\nbar", "\nWarning: PHP Startup: Unknown encoding \"foo\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"foo\" in Unknown on line 0\nstring(3) \"foo\"\n"),
             // Round 29: a one-char varname WITHOUT a fallback parses
             // fine (`${X}` -> "" when unset), and a `:-` fallback
             // works when the raw name text is 2+ chars (`${XY}`,
@@ -2074,9 +2082,9 @@ fn end_to_end_ini_value_forms_lib_path() {
             // space — the scanner's `:-` check only fires on the
             // chars right after the FIRST matched char).
             ("${X}", "string(0) \"\"\n"),
-            ("${XY:-E_ALL}", "string(5) \"30719\"\n"),
-            ("${ X:-E_ALL}", "string(5) \"30719\"\n"),
-            ("${X :-E_ALL}", "string(5) \"30719\"\n"),
+            ("${XY:-E_ALL}", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("${ X:-E_ALL}", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
+            ("${X :-E_ALL}", "\nWarning: PHP Startup: Unknown encoding \"30719\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"30719\" in Unknown on line 0\nstring(5) \"30719\"\n"),
         ];
         for (value, want) in cases {
             let (out, _) = run_script_named(
@@ -2105,7 +2113,7 @@ fn end_to_end_ini_value_forms_lib_path() {
                 &[("default_charset", "X"), ("default_charset", value)],
                 &["test.php".to_string()],
             );
-            assert_eq!(out, b"string(1) \"X\"\n", "value {value}");
+            assert_eq!(out, b"\nWarning: PHP Startup: Unknown encoding \"X\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"X\" in Unknown on line 0\nstring(1) \"X\"\n", "value {value}");
         }
         // Reset default_charset so it doesn't leak into other tests
         // in this process.
@@ -2951,13 +2959,15 @@ fn end_to_end_cli_modes_round31() {
             argv_file.to_string_lossy()
         )
     );
-    // -m: 17 modules (no lexbor), case-insensitive sort, then the
-    // Zend Modules section with the registered Zend OPcache.
+    // -m: 19 modules (no lexbor — ext/uri untranslated), case-insensitive
+    // sort, then the Zend Modules section with the registered Zend
+    // OPcache. Round 36: mbstring + sqlite3 join the list (the
+    // reconfigure); the oracle lists the same 19 plus lexbor.
     let (o, e, c) = cli_run(&["-m"], None);
     assert_eq!((c, e.as_str()), (0, ""));
     assert_eq!(
         o,
-        "[PHP Modules]\nCore\nctype\ndate\nhash\njson\nmysqli\nmysqlnd\npcre\nPDO\npdo_mysql\npdo_sqlite\nrandom\nReflection\nSPL\nstandard\nuri\nZend OPcache\n\n[Zend Modules]\nZend OPcache\n\n"
+        "[PHP Modules]\nCore\nctype\ndate\nhash\njson\nmbstring\nmysqli\nmysqlnd\npcre\nPDO\npdo_mysql\npdo_sqlite\nrandom\nReflection\nSPL\nsqlite3\nstandard\nuri\nZend OPcache\n\n[Zend Modules]\nZend OPcache\n\n"
     );
 
     // --ini: the four lines; --ini with a missing file errors
@@ -3012,10 +3022,11 @@ fn end_to_end_cli_modes_round31() {
     let (o, _, c) = cli_run(&["--rc", "ArrayObject"], None);
     assert_eq!(c, 0);
     assert!(o.starts_with("Class [ <internal:SPL> <iterateable> class ArrayObject implements IteratorAggregate, Traversable, ArrayAccess, Serializable, Countable ] {"));
-    // --re json: extension #5 (the C number, round 31 renumbering).
+    // --re json: extension #6 (the C number — round 31 renumbering
+    // put json at #5; round 36's sqlite3 took #3, shifting json to #6).
     let (o, _, c) = cli_run(&["--re", "json"], None);
     assert_eq!(c, 0);
-    assert!(o.starts_with("Extension [ <persistent> extension #5 json version 8.5.14-dev ] {"));
+    assert!(o.starts_with("Extension [ <persistent> extension #6 json version 8.5.14-dev ] {"));
     assert!(o.contains("Constant [ <persistent> int JSON_HEX_TAG ] { 1 }"));
     // --rz: the Zend extension line (ends "]\n\n").
     let (o, _, c) = cli_run(&["--rz", "Zend OPcache"], None);
@@ -3052,25 +3063,28 @@ fn end_to_end_cli_modes_round31() {
     assert_eq!((c, o.as_str()), (1, ""));
     assert_eq!(e, "Could not open input file: nonexistent.php\n");
 
-    // Module numbers: the C numbers (round 31 renumbering),
-    // visible via --re / ReflectionExtension::__toString.
+    // Module numbers: the C numbers (round 31 renumbering, round 36
+    // re-renumbering: sqlite3 took #3, mbstring #8), visible via
+    // --re / ReflectionExtension::__toString.
     for (name, num) in [
         ("Core", 0),
         ("date", 1),
         ("pcre", 2),
-        ("ctype", 3),
-        ("hash", 4),
-        ("json", 5),
-        ("standard", 7),
-        ("SPL", 8),
-        ("mysqlnd", 9),
-        ("mysqli", 10),
-        ("PDO", 12),
-        ("pdo_mysql", 13),
-        ("pdo_sqlite", 14),
-        ("random", 15),
-        ("Reflection", 16),
-        ("uri", 17),
+        ("sqlite3", 3),
+        ("ctype", 4),
+        ("hash", 5),
+        ("json", 6),
+        ("mbstring", 8),
+        ("standard", 9),
+        ("SPL", 10),
+        ("mysqlnd", 11),
+        ("mysqli", 12),
+        ("PDO", 14),
+        ("pdo_mysql", 15),
+        ("pdo_sqlite", 16),
+        ("random", 17),
+        ("Reflection", 18),
+        ("uri", 19),
     ] {
         let (o, _, c) = cli_run(&["--re", name], None);
         assert_eq!(c, 0, "{name}");
@@ -3727,5 +3741,180 @@ fn end_to_end_cli_server_vars_round35() {
     assert!(out.contains("Server API => Command Line Interface"));
     assert!(out.contains("html_errors => Off => Off"));
 
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_sqlite3_round36() {
+    // Round 36: ext/sqlite3 landed (1 TU). Happy path via
+    // run_script; the error path is covered by the CLI test below
+    // (its warning names the compile filename, which is "test.php"
+    // on the lib path but "Command line code" for -r).
+    // Expected output is the oracle's (-f probe, tmp/probe-r36/),
+    // cut before the BAD SQL warning.
+    unsafe {
+        let out = run_script("<?php $db = new SQLite3(\":memory:\"); var_dump($db->exec(\"CREATE TABLE t (id INTEGER PRIMARY KEY, name TEXT)\")); var_dump($db->exec(\"INSERT INTO t (name) VALUES ('hello'), ('world')\")); $r = $db->query(\"SELECT id, name FROM t ORDER BY id\"); while ($row = $r->fetchArray(SQLITE3_ASSOC)) { var_dump($row); } var_dump($db->querySingle(\"SELECT count(*) FROM t\")); var_dump($db->querySingle(\"SELECT name FROM t WHERE id = 2\")); var_dump(SQLite3::escapeString(\"o'clock\")); var_dump($db->lastInsertRowID()); var_dump($db->changes()); $db->close();");
+        assert_eq!(
+            out,
+            b"bool(true)\nbool(true)\narray(2) {\n  [\"id\"]=>\n  int(1)\n  [\"name\"]=>\n  string(5) \"hello\"\n}\narray(2) {\n  [\"id\"]=>\n  int(2)\n  [\"name\"]=>\n  string(5) \"world\"\n}\nint(2)\nstring(5) \"world\"\nstring(8) \"o''clock\"\nint(2)\nint(2)\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_mbstring_round36() {
+    // Round 36: ext/mbstring landed (40 TUs). Expected output is
+    // the oracle's (-f probe, tmp/probe-r36/), byte-for-byte; the
+    // non-ASCII results are written with \x escapes so the test
+    // source stays ASCII.
+    unsafe {
+        let out = run_script("<?php var_dump(mb_strlen(\"héllo\", \"UTF-8\")); var_dump(mb_strlen(\"héllo\")); var_dump(bin2hex(mb_convert_encoding(\"héllo\", \"ISO-8859-1\", \"UTF-8\"))); var_dump(mb_check_encoding(\"\\xff\\xfe\", \"UTF-8\")); var_dump(mb_check_encoding(\"abc\", \"UTF-8\")); var_dump(mb_internal_encoding()); var_dump(mb_detect_encoding(\"héllo\", \"UTF-8, ISO-8859-1\")); var_dump(mb_ereg(\"l+\", \"hello\")); var_dump(mb_ereg_replace(\"l+\", \"L\", \"hello\")); var_dump(mb_strtoupper(\"héllo\", \"UTF-8\")); var_dump(mb_substr(\"héllo world\", 1, 3, \"UTF-8\")); var_dump(mb_strtolower(\"HÉLLO\", \"UTF-8\")); var_dump(mb_strlen(\"abc\", \"UTF-8\")); var_dump(mb_convert_case(\"héllo\", MB_CASE_TITLE, \"UTF-8\"));");
+        assert_eq!(
+            out,
+            b"int(5)\nint(5)\nstring(10) \"68e96c6c6f\"\nbool(false)\nbool(true)\nstring(5) \"UTF-8\"\nstring(5) \"UTF-8\"\nbool(true)\nstring(4) \"heLo\"\nstring(6) \"H\xc3\x89LLO\"\nstring(4) \"\xc3\xa9ll\"\nstring(6) \"h\xc3\xa9llo\"\nint(3)\nstring(6) \"H\xc3\xa9llo\"\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_cli_sqlite3_error_round36() {
+    // Round 36: the sqlite3 error path via the release CLI (-r, so
+    // the warning names "Command line code" on both sides). The
+    // warning goes to stdout on the CLI SAPI (stderr is empty).
+    // Expected output is the oracle's (-r probe, tmp/probe-r36/).
+    let php = env!("CARGO_BIN_EXE_php");
+    let out = std::process::Command::new(php)
+        .args([
+            "-r",
+            "$db = new SQLite3(\":memory:\"); $db->exec(\"BAD SQL HERE\"); var_dump($db->lastErrorCode()); var_dump($db->lastErrorMsg());",
+        ])
+        .output()
+        .unwrap_or_else(|e| panic!("failed to run {php}: {e}"));
+    assert_eq!(out.status.code().unwrap_or(-1), 0);
+    assert_eq!(
+        String::from_utf8_lossy(&out.stdout).into_owned(),
+        "\nWarning: SQLite3::exec(): near \"BAD\": syntax error in Command line code on line 1\nint(1)\nstring(24) \"near \"BAD\": syntax error\"\n"
+    );
+    assert_eq!(out.stderr, b"");
+}
+
+#[test]
+fn end_to_end_cli_process_title_round36() {
+    // Round 36: cli_set_process_title / cli_get_process_title
+    // (ps_title.rs, the Linux PS_USE_CLOBBER_ARGV port). First
+    // the -r round-trip: initial get is "", set returns true,
+    // get returns the title, a 100,000-char title returns false
+    // with the "Too long" warning (stdout; stderr empty).
+    // Then the real argv clobber: spawn a sleeper, read
+    // /proc/<pid>/cmdline while it sleeps — it must start with
+    // the title, NUL-padded, like the oracle (probe tmp/probe-r36/).
+    let php = env!("CARGO_BIN_EXE_php");
+    let out = std::process::Command::new(php)
+        .args([
+            "-r",
+            "var_dump(cli_get_process_title()); var_dump(cli_set_process_title(\"r36title\")); var_dump(cli_get_process_title()); var_dump(cli_set_process_title(str_repeat(\"y\", 100000)));",
+        ])
+        .output()
+        .unwrap_or_else(|e| panic!("failed to run {php}: {e}"));
+    assert_eq!(out.status.code().unwrap_or(-1), 0);
+    assert_eq!(
+        String::from_utf8_lossy(&out.stdout).into_owned(),
+        "string(0) \"\"\nbool(true)\nstring(8) \"r36title\"\n\nWarning: cli_set_process_title(): cli_set_process_title had an error: Too long in Command line code on line 1\nbool(false)\n"
+    );
+    assert_eq!(out.stderr, b"");
+    let mut child = std::process::Command::new(php)
+        .args(["-r", "cli_set_process_title(\"r36title\"); sleep(10);"])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let pid = child.id();
+    let mut cmdline = Vec::new();
+    for _ in 0..40 {
+        if let Ok(bytes) = std::fs::read(format!("/proc/{pid}/cmdline")) {
+            if bytes.starts_with(b"r36title") {
+                cmdline = bytes;
+                break;
+            }
+            cmdline = bytes;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+    assert!(
+        cmdline.starts_with(b"r36title"),
+        "/proc/{pid}/cmdline was not clobbered: {cmdline:?}"
+    );
+}
+
+#[test]
+fn end_to_end_cli_server_functions_round36() {
+    // Round 36: the server-only functions under -S
+    // (cli_set_process_title / cli_get_process_title /
+    // apache_request_headers / apache_response_headers /
+    // getallheaders) + X-Powered-By on the wire + `dl` NOT
+    // registered under -S. Expected body is the oracle's (raw
+    // HTTP probe, tmp/probe-r36/), with the docroot path
+    // substituted; the Date header differs by run time, so only
+    // the body is compared exactly and the head is checked for
+    // the X-Powered-By line. The script echoes before header(),
+    // so header() warns and Bar-Foo never lands in the response
+    // headers — apache_response_headers() shows only X-Powered-By
+    // + Content-type, and headers_list() the same two lines.
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r36srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("funcs.php"),
+        "<?php\nforeach ([\"cli_set_process_title\",\"cli_get_process_title\",\"apache_request_headers\",\"apache_response_headers\",\"getallheaders\",\"dl\"] as $f) { echo \"$f=\", function_exists($f) ? \"1\" : \"0\", \"\\n\"; }\nheader(\"Bar-Foo: Foo\");\nvar_dump(apache_request_headers());\nvar_dump(apache_response_headers());\nvar_dump(getallheaders() === apache_request_headers());\nvar_dump(headers_list());\n",
+    )
+    .unwrap();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let raw = (|| {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(b"GET /funcs.php HTTP/1.0\r\nHost: localhost\r\nFoo-Bar: Bar\r\nX-Dup: one\r\nX-Dup: two\r\nCookie: Foo\r\ncOOKIE: Bar\r\n\r\n")
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    })();
+    let (head, body) = raw.split_once("\r\n\r\n").expect("no header/body split");
+    assert!(
+        head.contains("X-Powered-By: PHP/8.5.14-dev"),
+        "X-Powered-By missing on the wire: {head}"
+    );
+    assert!(!head.contains("Bar-Foo"), "Bar-Foo leaked to the wire: {head}");
+    let want = format!(
+        "cli_set_process_title=1\ncli_get_process_title=1\napache_request_headers=1\napache_response_headers=1\ngetallheaders=1\ndl=0\n<br />\n<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at {abs}/funcs.php:2) in <b>{abs}/funcs.php</b> on line <b>3</b><br />\narray(5) {{\n  [\"Host\"]=>\n  string(9) \"localhost\"\n  [\"Foo-Bar\"]=>\n  string(3) \"Bar\"\n  [\"X-Dup\"]=>\n  string(8) \"one, two\"\n  [\"Cookie\"]=>\n  string(3) \"Foo\"\n  [\"cOOKIE\"]=>\n  string(8) \"Foo, Bar\"\n}}\narray(2) {{\n  [\"X-Powered-By\"]=>\n  string(14) \"PHP/8.5.14-dev\"\n  [\"Content-type\"]=>\n  string(24) \"text/html; charset=UTF-8\"\n}}\nbool(true)\narray(2) {{\n  [0]=>\n  string(28) \"X-Powered-By: PHP/8.5.14-dev\"\n  [1]=>\n  string(38) \"Content-type: text/html; charset=UTF-8\"\n}}\n"
+    );
+    assert_eq!(body, want, "served funcs.php body differs");
+    let _ = child.kill();
+    let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }

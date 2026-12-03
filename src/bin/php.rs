@@ -1244,7 +1244,12 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
 }
 
 fn main() -> ExitCode {
-    let argv: Vec<String> = std::env::args().collect();
+    // Round 36: `save_ps_args` FIRST, before any arg parsing — C's
+    // main (sapi/cli/php_cli.c:1239) does the same. The original argv
+    // memory becomes the process-title buffer, and std::env::args()
+    // reads that memory live, so the bin must parse the returned
+    // copies (never std::env::args() again).
+    let argv: Vec<String> = php_c2rust::ps_title::save_ps_args();
     let argv0 = argv.first().cloned().unwrap_or_else(|| PROG.to_string());
     let prog = prog_name(&argv0);
 

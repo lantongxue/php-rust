@@ -213,6 +213,7 @@ pub mod zend_float;
 pub mod zend_gc;
 pub mod harness;
 pub mod cli_server;
+pub mod ps_title;
 pub mod zend_object_handlers;
 pub mod zend_objects;
 pub mod zend_objects_API;

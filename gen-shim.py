@@ -318,6 +318,15 @@ LIBC = {
     # Caught by the stub-list-vs-nm -D audit before any test
     # ran (0 stubbed system symbols after adding).
     "getppid", "nextafter",
+    # Round 36: `program_invocation_name` (glibc global variable,
+    # V program_invocation_name@@GLIBC_2.2.5 in libc.so.6) — the
+    # ps_title port (src/ps_title.rs) reads it to locate the argv
+    # array for the CLI process-title clobber. A gen-shim static
+    # stub here would be a zeroed pointer, so save_ps_args would
+    # read NULL and silently fall back to std::env::args() —
+    # the `ps` title would never change (live landmine, caught by
+    # the stub-list diff before any test ran).
+    "program_invocation_name",
 }
 
 # Symbols that are no-ops in a non-MSan build (never abort-stubbed).
@@ -421,6 +430,59 @@ SQLITE3 = {
     "sqlite3_user_data", "sqlite3_value_bytes",
     "sqlite3_value_double", "sqlite3_value_int64",
     "sqlite3_value_text", "sqlite3_value_type",
+    # Round 36: ext/sqlite3's sqlite3.c uses 15 more libsqlite3
+    # functions than pdo_sqlite did (backup API, mprintf, extended
+    # errors, ...). All verified present in libsqlite3.so.0 with
+    # `nm -D` before adding — without them gen-shim emits abort
+    # stubs and SQLite3::backup()/escapeString()/etc. abort at
+    # runtime (the same landmine as the LIBC set).
+    "sqlite3_backup_finish", "sqlite3_backup_init",
+    "sqlite3_backup_step", "sqlite3_bind_double",
+    "sqlite3_bind_parameter_count", "sqlite3_clear_bindings",
+    "sqlite3_close", "sqlite3_db_handle",
+    "sqlite3_enable_load_extension", "sqlite3_errstr",
+    "sqlite3_expanded_sql", "sqlite3_extended_errcode",
+    "sqlite3_libversion_number", "sqlite3_mprintf", "sqlite3_sql",
+}
+
+# Round 36: oniguruma symbols used by ext/mbstring's php_mbregex.c
+# (21 extern fns). All verified present in libonig.so.5 with `nm -D`
+# before adding (209 onig_* symbols there). The ext crate links -lonig
+# (crates/ext/build.rs); without this set gen-shim would emit abort
+# stubs for them and every mb_ereg* call would abort — the same
+# landmine as the LIBC/SQLITE3 sets above.
+ONIG = {
+    "onig_end", "onig_error_code_to_str", "onig_foreach_name",
+    "onig_free", "onig_free_match_param", "onig_get_encoding",
+    "onig_get_options", "onig_get_syntax", "onig_init",
+    "onig_initialize_match_param", "onig_match_with_param",
+    "onig_name_to_backref_number", "onig_new", "onig_new_match_param",
+    "onig_noname_group_capture_is_active", "onig_number_of_names",
+    "onig_region_free", "onig_region_new", "onig_search_with_param",
+    "onig_set_match_stack_limit_size_of_match_param",
+    "onig_set_retry_limit_in_match_of_match_param",
+    # Round 36 (continued): oniguruma's global encoding/syntax
+    # OBJECTS (data symbols, `nm -D` type D in libonig.so.5) used by
+    # php_mbregex.c as the encoding/syntax arguments. All 36 verified
+    # present in libonig.so.5 before adding. A gen-shim static stub
+    # here would be a zeroed pointer — mb_ereg* would pass a NULL
+    # encoding to onig_new and fail every call.
+    "OnigEncodingASCII", "OnigEncodingBIG5", "OnigEncodingEUC_CN",
+    "OnigEncodingEUC_JP", "OnigEncodingEUC_KR", "OnigEncodingEUC_TW",
+    "OnigEncodingISO_8859_1", "OnigEncodingISO_8859_10",
+    "OnigEncodingISO_8859_11", "OnigEncodingISO_8859_13",
+    "OnigEncodingISO_8859_14", "OnigEncodingISO_8859_15",
+    "OnigEncodingISO_8859_16", "OnigEncodingISO_8859_2",
+    "OnigEncodingISO_8859_3", "OnigEncodingISO_8859_4",
+    "OnigEncodingISO_8859_5", "OnigEncodingISO_8859_6",
+    "OnigEncodingISO_8859_7", "OnigEncodingISO_8859_8",
+    "OnigEncodingISO_8859_9", "OnigEncodingKOI8_R",
+    "OnigEncodingSJIS", "OnigEncodingUTF16_BE",
+    "OnigEncodingUTF16_LE", "OnigEncodingUTF32_BE",
+    "OnigEncodingUTF32_LE", "OnigEncodingUTF8",
+    "OnigSyntaxEmacs", "OnigSyntaxGnuRegex", "OnigSyntaxGrep",
+    "OnigSyntaxJava", "OnigSyntaxPerl", "OnigSyntaxPosixBasic",
+    "OnigSyntaxPosixExtended", "OnigSyntaxRuby",
 }
 
 PRIMITIVES = {
@@ -635,7 +697,7 @@ sym2c = c_symbol_map()
 # Compute the stub list
 # ---------------------------------------------------------------------------
 
-missing = sorted(set(needed) - defined_all - LIBC - PCRE2 - ASM - ZLIB - SQLITE3)
+missing = sorted(set(needed) - defined_all - LIBC - PCRE2 - ASM - ZLIB - SQLITE3 - ONIG)
 print(f"modules: {len(modules)}  defined: {len(defined_all)}  "
       f"needed: {len(needed)}  missing (non-libc): {len(missing)}")
 
