@@ -152,6 +152,7 @@ use crate::zend_observer as ob;
 use crate::zend_operators as zo;
 use crate::zend_optimizer as opt;
 use crate::zend_execute_API as ea;
+use crate::zend_extensions as ze;
 use crate::zend_gc::gc_reset;
 use crate::zend_language_scanner as s;
 use crate::zend_string::{
@@ -212,9 +213,9 @@ pub fn activate_interned_strings() {
 // pointers the engine stores match the registry entries (getFunctions
 // compares by pointer; getClasses by name). The standard entry is
 // hand-built (basic_functions_module_entry was never translated):
-// name "standard", module_number STANDARD_MODULE_NUMBER (17 since
-// round 22 — C's standard is not 0; 0 is Core's, see the
-// round-22 note below). The number matches what the harness passes
+// name "standard", module_number STANDARD_MODULE_NUMBER (7 since
+// round 31 — C's standard is 7; 0 is Core's, see the
+// round-31 note below). The number matches what the harness passes
 // when registering the standard constants/ini entries, so
 // getConstants/getINIEntries("standard") find them. The entry is
 // created once (OnceLock + Box::leak) so its address is stable across
@@ -228,56 +229,51 @@ pub fn activate_interned_strings() {
 // entry registered with 0 landed on "standard" — getConstants /
 // getINIEntries returned the whole world for every module, and
 // getExtensionName() said "standard" for Core classes/functions.
-// The numbers below are the harness's own assignment (the values
-// are internal — no PHP API exposes them — only the partition
-// matters): standard keeps 0 (its constants/ini are registered
-// with 0 and must stay put), every other module gets a distinct
-// number, and each register_*_symbols / ini-table / MINIT call
-// site passes its module's number. Known gaps (numbers hardcoded
-// inside translated TUs, not at harness call sites): the E_* /
-// TRUE / FALSE / NULL constants (register_zend_constants_symbols(0)
-// in zend_constants.rs) and the Zend ini entries
-// (zend_register_standard_ini_entries in zend.rs) still register
-// with 0, so they attribute to "standard" instead of "Core".
+// Round 22 corrected the Core/standard swap (C's Core is 0 — the
+// translated TUs hardcode 0 in exactly the two Core places:
+// `register_zend_constants_symbols(0)` for the E_* / TRUE / FALSE /
+// NULL constants and `zend_register_standard_ini_entries` for the
+// 13 Zend ini entries — so both attribute to Core, not
+// "standard"); round 31 renumbered the rest to C's (see below).
+// Each register_*_symbols / ini-table / MINIT call site passes its
+// module's number.
 // Round 19: the standard entry's deps (ext/standard/
 // basic_functions.c:144, standard_deps): uri Required, session
 // Optional — ReflectionExtension('standard')->getDependencies().
 // MODULE_DEP_REQUIRED=1, MODULE_DEP_OPTIONAL=3 (Zend/zend_modules.h).
-// Round 22: the round-19 note above has the numbers backwards.
-// C assigns them by zend_register_module_ex in startup order:
-// `zend_next_free_module()` (Zend/zend_API.c:3538) returns the
-// number of modules already in the registry, and the Core entry is
-// registered first by zend_startup_builtin_functions
-// (Zend/zend_builtin_functions.c), which asserts
-// `module->module_number == 0`. So C's Core is 0 — and the
-// translated TUs hardcode 0 in exactly the two Core places:
-// `register_zend_constants_symbols(0)` (the E_* / TRUE / FALSE /
-// NULL constants, Zend/zend_constants.c:130) and
-// `zend_register_standard_ini_entries` (Zend/zend.c:1090,
-// `zend_register_ini_entries_ex(ini_entries, 0, ...)` — the 13
-// Zend ini entries). With Core 1 / standard 0 those attributed to
-// "standard"; the swap below matches C, and every harness call
-// site that registers standard things with a literal 0 now passes
-// STANDARD_MODULE_NUMBER instead. The other numbers stay the
-// harness's own assignment (values internal, only the partition
-// matters).
+// Round 31: the round-19 note above is wrong a second time —
+// the numbers ARE observable: `ReflectionExtension::__toString`
+// prints `extension #N`, and the C CLI's `--re` exposes it
+// (`--re json` is #5 in C, was #3 here). C assigns them by
+// `zend_next_free_module()` in startup order (Zend/zend_API.c:3538),
+// so the numbers below are C's, probed with oracle `--re <name>`
+// for all 18 modules (2026-12-03): Core 0, date 1, pcre 2,
+// ctype 3, hash 4, json 5, lexbor 6 (not translated — no
+// constant), standard 7, SPL 8, mysqlnd 9, mysqli 10,
+// Zend OPcache 11, PDO 12, pdo_mysql 13, pdo_sqlite 14,
+// random 15, Reflection 16, uri 17. The stamp sites and every
+// register_*_symbols / ini-table call site below take these
+// constants, so the renumbering propagates to the constant flags
+// (the round-30 module-0 filter only cares 0 vs non-0) and the
+// ini attribution (phpinfo resolves numbers to names through the
+// stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const DATE_MODULE_NUMBER: ::core::ffi::c_int = 2;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 3;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 7;
+const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 5;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
+const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 2;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 3;
 const SPL_MODULE_NUMBER: ::core::ffi::c_int = 8;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 9;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 10;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 11;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 12;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 14;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 10;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 9;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 14;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -826,19 +822,53 @@ pub unsafe fn request_startup() {
         // the translated opcache_extension_entry's fields
         // (ext/opcache/ZendAccelerator.c:5340): name
         // "Zend OPcache", version PHP_VERSION, author
-        // "Zend Technologies", copyright "Copyright (c)".
-        // Result: "    with Zend OPcache v8.5.14-dev,
-        // Copyright (c), by Zend Technologies\n" — the line
-        // phpinfo(INFO_GENERAL) prints after the Zend Engine
-        // line. Folded into this Once (order-independent: the
-        // string is only read after startup) rather than after
-        // the MINITs as in C.
+        // "Zend Technologies", copyright "Copyright (c)", URL
+        // "http://www.zend.com/". The URL is what
+        // _zend_extension_string prints as "<...>" (ext/reflection/
+        // php_reflection.c:1411) — without it `--rz "Zend OPcache"`
+        // lost the `<http://www.zend.com/>` tail (round 31).
         let mut ext: z::zend_extension = std::mem::zeroed();
         ext.name = b"Zend OPcache\0".as_ptr() as *const c_char;
         ext.version = mm::PHP_VERSION.as_ptr();
         ext.author = b"Zend Technologies\0".as_ptr() as *const c_char;
+        ext.URL = b"http://www.zend.com/\0".as_ptr() as *const c_char;
         ext.copyright = b"Copyright (c)\0".as_ptr() as *const c_char;
         z::zend_append_version_info(&raw const ext);
+        // Round 31: register the same hand-built entry in
+        // `zend_extensions` (zend_register_extension,
+        // Zend/zend_extensions.c), so `get_loaded_extensions(true)`
+        // returns ["Zend OPcache"], `ReflectionZendExtension("Zend
+        // OPcache")` constructs, and `-m` prints the [Zend Modules]
+        // section — C registers it at module startup
+        // (ext/opcache/ZendAccelerator.c: accel_startup calls
+        // zend_register_extension; zend_startup_extensions() then
+        // runs its startup hook). The mechanism
+        // (`zend_startup_extensions_mechanism`, Zend/zend.c:
+        // zend_startup) inits the llist with the right element size
+        // + persistent flag; the harness never called it, so the
+        // list sat zero-sized (size 0) and
+        // `zend_llist_add_element` would have copied 0 bytes.
+        // `zend_register_extension` copies the struct into the list
+        // (the stack-local `ext` above may die), and its
+        // NEW_EXTENSION dispatch walks the still-empty list (a
+        // no-op). Every hook in the entry is NULL, and every list
+        // walk (executor EXT_STMT/FCALL handlers, activator /
+        // deactivator, add_zendext_info) NULL-checks before
+        // calling, so registration is inert for execution. The
+        // list is never destroyed (the harness never calls
+        // zend_shutdown_extensions), so the entry persists across
+        // requests; the Once keeps registration to one.
+        ze::zend_startup_extensions_mechanism();
+        // Per-module struct copies: the pointer needs a transmute
+        // (same pattern as the printf wiring — zend.rs's and
+        // zend_extensions.rs's `_zend_extension` are distinct Rust
+        // types with identical layout).
+        ze::zend_register_extension(
+            std::mem::transmute::<*mut z::zend_extension, *mut ze::zend_extension>(
+                &raw mut ext,
+            ),
+            std::ptr::null_mut(),
+        );
     });
     // Round 19: main/main.c:2365 sets zuv.html_errors = 1
     // unconditionally in php_module_startup (it is never synced
@@ -2643,7 +2673,7 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// instead (round 24 lesson).
 pub unsafe fn run_script(code: &str) -> Vec<u8> {
     let (out, _exit_code) =
-        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()]);
+        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute);
     out
 }
 
@@ -2665,7 +2695,172 @@ pub unsafe fn run_script_named(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute)
+}
+
+/// Round 31: one `php -l` input: either a file the CLI could not
+/// open (reported in argv order with the sticky rc) or a readable
+/// source with its compile filename (C's cli_seek_file_begin
+/// hands zend_compile_file the realpath, so parse errors name the
+/// absolute path) and its display name (C's php_self — the path as
+/// given, or "Standard input code").
+pub enum LintSource<'a> {
+    OpenFailed { display: &'a str },
+    Source { code: &'a str, compile_filename: &'a str, display: &'a str },
+}
+
+/// Round 31: what run_script_inner does after the shared request
+/// setup (bailout, request_startup, -d loop, directive checks,
+/// $argv). Execute is the normal path (lib tests + the CLI's -r /
+/// file / stdin runs); the other three are CLI-only modes that
+/// share the setup but never compile-and-execute user code.
+enum CliRunMode<'a> {
+    Execute,
+    Lint { sources: &'a [LintSource<'a>] },
+    IniDiff,
+    DisplayIniMain,
+}
+
+/// Round 31: `php -l` — lint each source in ONE request (C's
+/// do_cli lints all files in a single request; the startup
+/// deprecations fire once, not once per file). Returns the
+/// combined output and the sticky exit code: 0 when every source
+/// linted clean, 255 when the last failure was a parse error, 1
+/// when it was an unopenable file (C's do_repeat loop overwrites
+/// the code per failure and never resets it on success).
+pub unsafe fn lint_sources(
+    sources: &[LintSource],
+    ini: &[(&str, &str)],
+    argv: &[String],
+) -> (Vec<u8>, i32) {
+    run_script_inner(
+        "",
+        "Standard input code",
+        ini,
+        true,
+        argv,
+        CliRunMode::Lint { sources },
+    )
+}
+
+/// Round 31: `php --ini=diff` — print the INI entries whose
+/// current value differs from the compiled-in default.
+pub unsafe fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
+    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff)
+}
+
+/// Round 31: `php --ri main` — print the Core (module 0) ini
+/// table via the translated display_ini_entries(NULL).
+pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
+    run_script_inner(
+        "",
+        "Standard input code",
+        ini,
+        true,
+        argv,
+        CliRunMode::DisplayIniMain,
+    )
+}
+
+/// Round 31: `php --ini=diff` body — C (sapi/cli/php_cli.c,
+/// SHOW_INI_DIFF) dups EG(ini_directives), sorts it with
+/// zend_ini_entry_cmp (strcasecmp on the name), and prints each
+/// entry whose current value differs from the compiled-in default
+/// (`def->value`), as `name: "def" -> "cur"` (either side `(none)`
+/// when NULL). The harness's `ini_get_all()` cannot do this: its
+/// global_value is the post--d global, not the compiled-in
+/// default (probed: `-d html_errors=1` leaves global_value "1"
+/// while the diff needs def "1" — and HARDCODED_INI's
+/// implicit_flush=1 would otherwise hide the `"0" -> "1"` line
+/// entirely). Output is built as bytes (values print raw, like C).
+fn print_ini_diff_inner() {
+    let mut entries: Vec<(Vec<u8>, Option<Vec<u8>>, Option<Vec<u8>>)> = Vec::new();
+    unsafe {
+        let ht: *mut ea::HashTable = ea::executor_globals.ini_directives;
+        if !ht.is_null() {
+            let mut p = (*ht).c2rust_unnamed.arData;
+            let end = (*ht).c2rust_unnamed.arData.offset((*ht).nNumUsed as isize);
+            while p != end {
+                let zv = &raw mut (*p).val;
+                // Skip UNDEF buckets (deleted entries leave holes).
+                if (*zv).u1.type_info != z::IS_UNDEF as u32 {
+                    let entry = (*zv).value.ptr as *mut zi::zend_ini_entry;
+                    if !entry.is_null() {
+                        let name = if (*entry).name.is_null() {
+                            Vec::new()
+                        } else {
+                            zstr_bytes(std::mem::transmute((*entry).name)).to_vec()
+                        };
+                        let value = if (*entry).value.is_null() {
+                            None
+                        } else {
+                            Some(zstr_bytes(std::mem::transmute((*entry).value)).to_vec())
+                        };
+                        let def = if (*entry).def.is_null()
+                            || (*(*entry).def).value.is_null()
+                        {
+                            None
+                        } else {
+                            Some(
+                                std::slice::from_raw_parts(
+                                    (*(*entry).def).value as *const u8,
+                                    (*(*entry).def).value_length as usize,
+                                )
+                                .to_vec(),
+                            )
+                        };
+                        entries.push((name, def, value));
+                    }
+                }
+                p = p.offset(1);
+            }
+        }
+    }
+    // strcasecmp on the name (zend_ini_entry_cmp,
+    // sapi/cli/php_cli.c:602): ASCII case-insensitive, then the
+    // shorter name first when one is a prefix of the other.
+    entries.sort_by(|a, b| {
+        let (an, bn) = (&a.0, &b.0);
+        for (x, y) in an.iter().zip(bn.iter()) {
+            let (lx, ly) = (x.to_ascii_lowercase(), y.to_ascii_lowercase());
+            if lx != ly {
+                return lx.cmp(&ly);
+            }
+        }
+        an.len().cmp(&bn.len())
+    });
+    let mut out: Vec<u8> = b"Non-default INI settings:\n".to_vec();
+    for (name, def, value) in &entries {
+        let same = match (def, value) {
+            (None, None) => true,
+            (Some(d), Some(v)) => d == v,
+            _ => false,
+        };
+        if same {
+            continue;
+        }
+        out.extend_from_slice(name);
+        out.extend_from_slice(b": ");
+        match def {
+            Some(d) => {
+                out.push(b'"');
+                out.extend_from_slice(d);
+                out.push(b'"');
+            }
+            None => out.extend_from_slice(b"(none)"),
+        }
+        out.extend_from_slice(b" -> ");
+        match value {
+            Some(v) => {
+                out.push(b'"');
+                out.extend_from_slice(v);
+                out.push(b'"');
+            }
+            None => out.extend_from_slice(b"(none)"),
+        }
+        out.push(b'\n');
+    }
+    output_write(&out);
 }
 
 /// Byte-compare two zend_strings (zend_string_equals) — NULL only
@@ -4136,6 +4331,7 @@ unsafe fn run_script_inner(
     ini: &[(&str, &str)],
     cli_mode: bool,
     argv: &[String],
+    cli_run_mode: CliRunMode<'_>,
 ) -> (Vec<u8>, i32) {
     let _mm = crate::init_mm_for_tests();
     if cli_mode {
@@ -4492,6 +4688,82 @@ unsafe fn run_script_inner(
     // $argc/$argv into $_SERVER['argc'/'argv'], and
     // sapi_cli_register_variables fills the rest of $_SERVER).
     let _ = mv::php_hash_environment();
+
+    // Round 31: non-execute CLI modes (-l lint, --ini=diff,
+    // --ri main) branch here, after the shared request setup
+    // above (bailout, request_startup, -d loop, directive checks,
+    // $argv) and before the compile — they never execute user
+    // code. The tail + bailout restore mirror the Execute path's
+    // returns below.
+    match cli_run_mode {
+        CliRunMode::Lint { sources } => {
+            // C's php_lint_script (main/main.c:2818): compile via
+            // zend_compile_file inside zend_try; on an exception,
+            // zend_exception_error prints it and the caller prints
+            // "Errors parsing %s". The harness compiles each source
+            // via the same zend_compile_string pointer as the
+            // Execute path below (E_PARSE there — byte-identical
+            // output, see the R31 probe). The op_array is destroyed
+            // in C; the harness leaks it per source like the
+            // Execute path leaks its op_array (process-lifetime,
+            // the bin is short-lived). zend_exception_error clears
+            // EG(exception) itself (zend_exceptions.rs), so a later
+            // source compiles cleanly after an earlier failure.
+            // The compile filename is the realpath (C's
+            // open_file_for_scanning resolves it via
+            // expand_filepath, so parse errors name the absolute
+            // path); the display name is php_self (as given).
+            let compile = c::zend_compile_string.expect("zend_compile_string wired");
+            let mut lint_rc: i32 = 0;
+            for item in sources {
+                match item {
+                    LintSource::OpenFailed { display } => {
+                        eprintln!("Could not open input file: {display}");
+                        lint_rc = 1;
+                    }
+                    LintSource::Source { code, compile_filename, display } => {
+                        let cstr = CString::new(*code).unwrap();
+                        let src = zend_string_init(cstr.as_ptr(), code.len(), false);
+                        let fname = CString::new(*compile_filename).unwrap();
+                        let op_array = compile(
+                            src as *mut c::zend_string,
+                            fname.as_ptr(),
+                            s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position,
+                        );
+                        if op_array.is_null() {
+                            if !ea::executor_globals.exception.is_null() {
+                                let ex_obj = ea::executor_globals.exception;
+                                ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
+                            }
+                            output_write(format!("Errors parsing {display}\n").as_bytes());
+                            lint_rc = 255;
+                        } else {
+                            output_write(
+                                format!("No syntax errors detected in {display}\n").as_bytes(),
+                            );
+                        }
+                        zend_string_release(src);
+                    }
+                }
+            }
+            request_tail();
+            ea::executor_globals.bailout = __orig_bailout;
+            return (OUTPUT.lock().unwrap().clone(), lint_rc);
+        }
+        CliRunMode::IniDiff => {
+            print_ini_diff_inner();
+            request_tail();
+            ea::executor_globals.bailout = __orig_bailout;
+            return (OUTPUT.lock().unwrap().clone(), 0);
+        }
+        CliRunMode::DisplayIniMain => {
+            ini::display_ini_entries(std::ptr::null_mut());
+            request_tail();
+            ea::executor_globals.bailout = __orig_bailout;
+            return (OUTPUT.lock().unwrap().clone(), 0);
+        }
+        CliRunMode::Execute => {}
+    }
 
     let cstr = CString::new(code).unwrap();
     let src = zend_string_init(cstr.as_ptr(), code.len(), false);

@@ -2664,3 +2664,435 @@ fn end_to_end_jit_status_fills_jit_array() {
         assert_eq!((*buffer_free).value.lval, 0);
     }
 }
+
+/// Round 31 helper: run the release CLI (CARGO_BIN_EXE_php) with
+/// the given args and optional stdin, returning (stdout, stderr,
+/// exit code). PHP_INI_SCAN_DIR is cleared so `--ini` is
+/// deterministic.
+fn cli_run(args: &[&str], stdin: Option<&str>) -> (String, String, i32) {
+    use std::io::Write;
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut cmd = std::process::Command::new(php);
+    cmd.args(args).env_remove("PHP_INI_SCAN_DIR");
+    if stdin.is_some() {
+        cmd.stdin(std::process::Stdio::piped());
+    }
+    let mut child = cmd
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap_or_else(|e| panic!("failed to run {php}: {e}"));
+    if let Some(input) = stdin {
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(input.as_bytes())
+            .unwrap();
+    }
+    let out = child.wait_with_output().unwrap();
+    (
+        String::from_utf8_lossy(&out.stdout).into_owned(),
+        String::from_utf8_lossy(&out.stderr).into_owned(),
+        out.status.code().unwrap_or(-1),
+    )
+}
+
+/// Round 31: the CLI rewrite — full getopt emulation (main/getopt.c)
+/// with the exact error texts, including the stale-optchr quirk;
+/// -h/--help, -a, the no-op flags, -d without `=`, the -i/-v/-m
+/// order, `--` semantics, and the mode conflicts. Every expected
+/// value was probed on the oracle first.
+#[test]
+fn end_to_end_cli_options_round31() {
+    // -h: the 47-line usage text (oracle's php_cli_usage), prog
+    // name "php" (basename of argv[0]).
+    let (out, err, code) = cli_run(&["-h"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out.lines().count(), 47, "usage lines");
+    assert!(out.starts_with("Usage: php [options] [-f] <file> [--] [args...]\n"));
+    assert!(out.contains("  -a               Run as interactive shell (requires readline extension)\n"));
+    assert!(out.contains("  --rf <name>      Show information about function <name>.\n"));
+    assert!(out.ends_with("  --repeat <count> Repeat script execution <count> times.\n                   For internal purposes only.\n\n"));
+    // --help, -?, --help=x print the same usage.
+    for args in [&["--help"][..], &["-?"][..], &["--help=x"][..]] {
+        let (o, e, c) = cli_run(args, None);
+        assert_eq!((c, o), (0, out.clone()), "{args:?}");
+        assert_eq!(e, "");
+    }
+    // Unknown option errors: exact texts, stderr only + usage on
+    // stdout, rc 1. The char position is the stale optchr (round
+    // 31 probe): `-n --foo` -> char 2, `-nd x=1 --foo` -> char 3
+    // with the char 'f' (argv[3][2] of "--foo").
+    for (args, want_err) in [
+        (&["-x"][..], "Error in argument 1, char 2: option not found x\n"),
+        (&["--foo"][..], "Error in argument 1, char 1: no argument for option -\n"),
+        (&["--versionx"][..], "Error in argument 1, char 1: no argument for option -\n"),
+        (&["-n", "--foo"][..], "Error in argument 2, char 2: no argument for option -\n"),
+        (&["-nd", "x=1", "--foo"][..], "Error in argument 3, char 3: no argument for option f\n"),
+        (&["-nx"][..], "Error in argument 1, char 3: option not found x\n"),
+        (&["-n", "-x"][..], "Error in argument 2, char 2: option not found x\n"),
+        (&["-n", "-d"][..], "Error in argument 2, char 2: no argument for option d\n"),
+        (&["-d"][..], "Error in argument 1, char 2: no argument for option d\n"),
+        (&["-:"][..], "Error in argument 1, char 2: : in flags\n"),
+        (&["-n", "--rf"][..], "Error in argument 2, char 1: no argument for option -\n"),
+        (&["--rf="][..], "Error in argument 1, char 1: no argument for option -\n"),
+        (&["--ini="][..], "Error in argument 1, char 1: no argument for option -\n"),
+        (&["-x", "-v"][..], "Error in argument 1, char 2: option not found x\n"),
+    ] {
+        let (o, e, c) = cli_run(args, None);
+        assert_eq!(c, 1, "{args:?}");
+        assert_eq!(e, want_err, "{args:?}");
+        assert!(o.starts_with("Usage: php [options]"), "{args:?}");
+    }
+    // -a: no readline in this build (stdout, rc 1). The param
+    // error is overwritten by a later one (last wins).
+    let (o, e, c) = cli_run(&["-a"], None);
+    assert_eq!((c, o), (1, "Interactive shell (-a) requires the readline extension.\n".to_string()));
+    assert_eq!(e, "");
+    let (o, _, c) = cli_run(&["-a", "-r", "echo 1;", "-r", "echo 2;"], None);
+    assert_eq!((c, o), (1, "You can use -r only once.\n".to_string()));
+    let (o, _, c) = cli_run(&["-r", "echo 1;", "-r", "echo 2;", "-a"], None);
+    assert_eq!((c, o), (1, "Interactive shell (-a) requires the readline extension.\n".to_string()));
+    // -q/-C/-e are accepted no-ops. (-H is NOT a no-op: it zeroes
+    // the -r code before the dispatch, so `-H -r` prints nothing —
+    // asserted separately below.)
+    for args in [
+        &["-q", "-r", "echo 42;"][..],
+        &["-e", "-r", "echo 42;"][..],
+        &["-C", "-r", "echo 42;"][..],
+    ] {
+        let (o, e, c) = cli_run(args, None);
+        assert_eq!((c, o, e.as_str()), (0, "42".to_string(), ""), "{args:?}");
+    }
+    // -H -r: the code is zeroed (a pointer into argv), so the
+    // empty code runs: no output, rc 0.
+    let (o, e, c) = cli_run(&["-H", "-r", "echo 42;"], None);
+    assert_eq!((c, o, e.as_str()), (0, "".to_string(), ""));
+    // -d without `=`: the value is "1" (C's php_ini_builder_define
+    // appends `name=1`). An unregistered name is invisible to
+    // ini_get but visible to get_cfg_var.
+    let (o, _, c) = cli_run(&["-d", "foo", "-r", "var_dump(get_cfg_var(\"foo\"));"], None);
+    assert_eq!((c, o), (0, "string(1) \"1\"\n".to_string()));
+    let (o, _, c) = cli_run(&["-d", "foo", "-r", "var_dump(ini_get(\"foo\"));"], None);
+    assert_eq!((c, o), (0, "bool(false)\n".to_string()));
+    // -i/-v/-m: the first in argv order wins; -v before an error
+    // wins, an error before -v wins.
+    let (o, _, c) = cli_run(&["-i", "-v"], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("phpinfo()\n"), "{}", &o[..o.len().min(40)]);
+    let (o, _, c) = cli_run(&["-v", "-i"], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("PHP 8.5.14-dev (cli)"));
+    let (o, _, c) = cli_run(&["-m", "-i"], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("[PHP Modules]\n"));
+    let (o, _, c) = cli_run(&["-i", "-m"], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("phpinfo()\n"));
+    let (o, _, c) = cli_run(&["-v", "-x"], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("PHP 8.5.14-dev (cli)"));
+    let (_, e, c) = cli_run(&["-x", "-v"], None);
+    assert_eq!(c, 1);
+    assert_eq!(e, "Error in argument 1, char 2: option not found x\n");
+    // Mode conflicts (stdout, rc 1, no usage).
+    for (args, want) in [
+        (&["-l", "-r", "echo 1;"][..], "Either execute direct code, process stdin or use a file.\n"),
+        (&["-s", "-r", "echo 1;"][..], "Either execute direct code, process stdin or use a file.\n"),
+        (&["-r", "echo 1;", "-s"][..], "Source highlighting only works for files.\n"),
+        (&["-r", "echo 1;", "-r", "echo 2;"][..], "You can use -r only once.\n"),
+        (&["-f", "t.php", "-f", "t.php"][..], "You can use -f only once.\n"),
+        (&["--ini=x"][..], "Unknown argument for --ini\n"),
+    ] {
+        let (o, e, c) = cli_run(args, None);
+        assert_eq!((c, o.as_str(), e.as_str()), (1, want, ""), "{args:?}");
+    }
+    // Lone `-` is a positional (the script file), not an option.
+    let (o, e, c) = cli_run(&["-"], None);
+    assert_eq!((c, o.as_str()), (1, ""));
+    assert_eq!(e, "Could not open input file: -\n");
+    // `--`: the script is read from stdin, the rest is $argv.
+    let (o, e, c) = cli_run(&["--", "t.php"], Some("<?php echo 42;"));
+    assert_eq!((c, o, e.as_str()), (0, "42".to_string(), ""));
+    let (o, _, c) = cli_run(
+        &["-r", "var_dump($argv);", "--", "-l"],
+        None,
+    );
+    assert_eq!(c, 0);
+    assert_eq!(o, "array(2) {\n  [0]=>\n  string(19) \"Standard input code\"\n  [1]=>\n  string(2) \"-l\"\n}\n");
+    // -B/-R/-F/-E/--repeat are not implemented (clear error,
+    // stderr, rc 1) instead of silently doing the wrong thing.
+    let (o, e, c) = cli_run(&["-R", "echo $argn;"], Some("x\n"));
+    assert_eq!((c, o.as_str()), (1, ""));
+    assert!(e.contains("not implemented in this build"), "{e}");
+}
+
+/// Round 31: the CLI modes — -l/-s/-w/-m/--ini/--ini=diff/
+/// --rf/--rc/--re/--rz/--ri, the C module numbers, and the Zend
+/// extension registration (get_loaded_extensions(true),
+/// ReflectionZendExtension). Expected values are the oracle's
+/// outputs, probed first.
+#[test]
+fn end_to_end_cli_modes_round31() {
+    let dir = std::env::temp_dir().join(format!(
+        "php-c2rust-r31-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    let good = dir.join("good.php");
+    let bad = dir.join("bad.php");
+    std::fs::write(&good, "<?php echo 42, \"\\n\";\n").unwrap();
+    std::fs::write(&bad, "<?php echo \"bad\n\" syntax error;\n").unwrap();
+    let good_s = good.to_string_lossy().into_owned();
+    let bad_s = bad.to_string_lossy().into_owned();
+
+    // -l: good file, bad file (parse error names the absolute
+    // path, "Errors parsing" the as-given one), missing file,
+    // sticky rc (last failure wins, success never resets), stdin.
+    let (o, e, c) = cli_run(&["-l", &good_s], None);
+    assert_eq!((c, o, e.as_str()), (0, format!("No syntax errors detected in {good_s}\n"), ""));
+    let (o, e, c) = cli_run(&["-l", &bad_s], None);
+    assert_eq!(c, 255);
+    assert_eq!(e, "");
+    assert_eq!(
+        o,
+        format!(
+            "\nParse error: syntax error, unexpected identifier \"syntax\", expecting \",\" or \";\" in {bad_s} on line 2\nErrors parsing {bad_s}\n"
+        )
+    );
+    let (o, e, c) = cli_run(&["-l", &dir.join("nope.php").to_string_lossy()], None);
+    assert_eq!(c, 1);
+    assert_eq!(o, "");
+    assert_eq!(e, format!("Could not open input file: {}\n", dir.join("nope.php").to_string_lossy()));
+    let (o, _, c) = cli_run(&["-l", &good_s, &bad_s], None);
+    assert_eq!(c, 255);
+    assert!(o.starts_with(&format!("No syntax errors detected in {good_s}\n\nParse error:")));
+    let (o, _, c) = cli_run(&["-l", &bad_s, &good_s], None);
+    assert_eq!(c, 255);
+    assert!(o.ends_with(&format!("No syntax errors detected in {good_s}\n")));
+    let (o, _, c) = cli_run(&["-l", &good_s, &dir.join("nope.php").to_string_lossy()], None);
+    assert_eq!(c, 1);
+    let (o, e, c) = cli_run(&["-l"], Some("<?php echo 1;\n"));
+    assert_eq!((c, o, e.as_str()), (0, "No syntax errors detected in Standard input code\n".to_string(), ""));
+    let (o, _, c) = cli_run(&["-l"], Some("<?php echo syntax error\n"));
+    assert_eq!(c, 255);
+    assert!(o.starts_with("\nParse error:"));
+    assert!(o.ends_with("Errors parsing Standard input code\n"));
+
+    // -s/-w on a file match highlight_file/php_strip_whitespace;
+    // -s on stdin matches highlight_string (byte-identical to the
+    // oracle's `-s` on stdin); -w on stdin strips the code.
+    let (o, _, c) = cli_run(&["-s", &good_s], None);
+    assert_eq!(c, 0);
+    let (o2, _, _) = cli_run(&["-r", &format!("highlight_file({:?});", good_s)], None);
+    assert_eq!(o, o2);
+    let (o, _, c) = cli_run(&["-w", &good_s], None);
+    assert_eq!(c, 0);
+    let (o2, _, _) = cli_run(&["-r", &format!("echo php_strip_whitespace({:?});", good_s)], None);
+    assert_eq!(o, o2);
+    let (o, _, c) = cli_run(&["-s"], Some("<?php echo 42; // hi\n"));
+    assert_eq!(c, 0);
+    let (o2, _, _) = cli_run(&["-r", "highlight_string(\"<?php echo 42; // hi\\n\");"], None);
+    assert_eq!(o, o2);
+    let (o, _, c) = cli_run(&["-w"], Some("<?php echo 42; // hi\n"));
+    assert_eq!((c, o), (0, "<?php echo 42; ".to_string()));
+    // -s/-w on a missing file: C's message, no usage.
+    let (o, e, c) = cli_run(&["-s", &dir.join("nope.php").to_string_lossy()], None);
+    assert_eq!((c, o.as_str()), (1, ""));
+    assert_eq!(e, format!("Could not open input file: {}\n", dir.join("nope.php").to_string_lossy()));
+
+    // -H (hide_argv): C zeroes argv after request startup but
+    // before the mode dispatch. The -r code and the reflection
+    // name are empty at dispatch time; the lint loop reads empty
+    // paths for every file after the first (whose compile filename
+    // is a copy and survives, but whose display is ""). The file
+    // itself still runs ($argv is registered before the zeroing).
+    let (o, e, c) = cli_run(&["-H", "-l", &good_s], None);
+    assert_eq!((c, o, e.as_str()), (0, "No syntax errors detected in \n".to_string(), ""));
+    let (o, e, c) = cli_run(&["-H", "-l", &good_s, &bad_s], None);
+    assert_eq!(c, 1);
+    assert_eq!(o, "No syntax errors detected in \n");
+    assert_eq!(e, "Could not open input file: \n");
+    let (o, e, c) = cli_run(&["-H", "-l", &bad_s, &good_s], None);
+    assert_eq!(c, 1);
+    assert_eq!(
+        o,
+        format!(
+            "\nParse error: syntax error, unexpected identifier \"syntax\", expecting \",\" or \";\" in {bad_s} on line 2\nErrors parsing \n"
+        )
+    );
+    assert_eq!(e, "Could not open input file: \n");
+    let (o, _, c) = cli_run(&["-H", "--rf", "strlen"], None);
+    assert_eq!((c, o), (1, "Exception: Function () does not exist\n".to_string()));
+    let (o, _, c) = cli_run(&["-H", "--ri", "json"], None);
+    assert_eq!((c, o), (1, "Extension '' not present.\n".to_string()));
+    let (o, _, c) = cli_run(&["-H", "-s", &good_s], None);
+    assert_eq!(c, 0);
+    let (o2, _, _) = cli_run(&["-s", &good_s], None);
+    assert_eq!(o, o2);
+    let (o, _, c) = cli_run(&["-H", &good_s, "a", "b"], None);
+    assert_eq!(c, 0);
+    assert_eq!(o, "42\n");
+    // $argv is registered before the zeroing, so it survives -H.
+    let argv_file = dir.join("argv.php");
+    std::fs::write(&argv_file, "<?php var_dump($argv);").unwrap();
+    let (o, _, c) = cli_run(
+        &["-H", &argv_file.to_string_lossy(), "a", "b"],
+        None,
+    );
+    assert_eq!(c, 0);
+    assert_eq!(
+        o,
+        format!(
+            "array(3) {{\n  [0]=>\n  string({}) \"{}\"\n  [1]=>\n  string(1) \"a\"\n  [2]=>\n  string(1) \"b\"\n}}\n",
+            argv_file.to_string_lossy().len(),
+            argv_file.to_string_lossy()
+        )
+    );
+    // -m: 17 modules (no lexbor), case-insensitive sort, then the
+    // Zend Modules section with the registered Zend OPcache.
+    let (o, e, c) = cli_run(&["-m"], None);
+    assert_eq!((c, e.as_str()), (0, ""));
+    assert_eq!(
+        o,
+        "[PHP Modules]\nCore\nctype\ndate\nhash\njson\nmysqli\nmysqlnd\npcre\nPDO\npdo_mysql\npdo_sqlite\nrandom\nReflection\nSPL\nstandard\nuri\nZend OPcache\n\n[Zend Modules]\nZend OPcache\n\n"
+    );
+
+    // --ini: the four lines; --ini with a missing file errors
+    // before the mode runs; --ini with an existing file runs.
+    let (o, e, c) = cli_run(&["--ini"], None);
+    assert_eq!((c, e.as_str()), (0, ""));
+    assert_eq!(
+        o,
+        "Configuration File (php.ini) Path: \"/usr/local/lib\"\nLoaded Configuration File:         (none)\nScan for additional .ini files in: (none)\nAdditional .ini files parsed:      (none)\n"
+    );
+    let (o, e, c) = cli_run(&["--ini", "nonexistent.php"], None);
+    assert_eq!((c, o.as_str()), (1, ""));
+    assert_eq!(e, "Could not open input file: nonexistent.php\n");
+    let (o, _, c) = cli_run(&["--ini", &good_s], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("Configuration File (php.ini) Path:"));
+    // -n: no scan dir / scanned files even with PHP_INI_SCAN_DIR.
+    let (o, _, c) = cli_run(&["-n", "--ini"], None);
+    assert_eq!(c, 0);
+    assert!(o.contains("Scan for additional .ini files in: (none)\n"));
+
+    // --ini=diff: the default three lines, and -d values that
+    // equal the compiled-in defaults drop out of the diff.
+    let (o, e, c) = cli_run(&["--ini=diff"], None);
+    assert_eq!((c, e.as_str()), (0, ""));
+    assert_eq!(
+        o,
+        "Non-default INI settings:\nhtml_errors: \"1\" -> \"0\"\nimplicit_flush: \"0\" -> \"1\"\nmax_execution_time: \"30\" -> \"0\"\n"
+    );
+    let (o, _, c) = cli_run(
+        &["-d", "html_errors=1", "-d", "max_execution_time=30", "-d", "date.timezone=UTC", "--ini=diff"],
+        None,
+    );
+    assert_eq!(c, 0);
+    assert_eq!(o, "Non-default INI settings:\nimplicit_flush: \"0\" -> \"1\"\n");
+    let (o, _, c) = cli_run(&["-d", "error_reporting=E_ALL", "--ini=diff"], None);
+    assert_eq!(c, 0);
+    assert!(o.contains("error_reporting: (none) -> \"30719\"\n"));
+
+    // --rf strlen: byte-identical to the oracle (ends "}\n\n").
+    let (o, e, c) = cli_run(&["--rf", "strlen"], None);
+    assert_eq!((c, e.as_str()), (0, ""));
+    assert_eq!(
+        o,
+        "Function [ <internal:Core> function strlen ] {\n\n  - Parameters [1] {\n    Parameter #0 [ <required> string $string ]\n  }\n  - Return [ int ]\n}\n\n"
+    );
+    // --rf with "::" uses ReflectionMethod::createFromMethodName.
+    let (o, _, c) = cli_run(&["--rf", "ArrayObject::count"], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("Method [ <internal:SPL, prototype Countable> public method count ] {"));
+    // --rc: header of the class dump.
+    let (o, _, c) = cli_run(&["--rc", "ArrayObject"], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("Class [ <internal:SPL> <iterateable> class ArrayObject implements IteratorAggregate, Traversable, ArrayAccess, Serializable, Countable ] {"));
+    // --re json: extension #5 (the C number, round 31 renumbering).
+    let (o, _, c) = cli_run(&["--re", "json"], None);
+    assert_eq!(c, 0);
+    assert!(o.starts_with("Extension [ <persistent> extension #5 json version 8.5.14-dev ] {"));
+    assert!(o.contains("Constant [ <persistent> int JSON_HEX_TAG ] { 1 }"));
+    // --rz: the Zend extension line (ends "]\n\n").
+    let (o, _, c) = cli_run(&["--rz", "Zend OPcache"], None);
+    assert_eq!(c, 0);
+    assert_eq!(
+        o,
+        "Zend Extension [ Zend OPcache 8.5.14-dev Copyright (c) by Zend Technologies <http://www.zend.com/> ]\n\n"
+    );
+    // --ri json: the module info (31 bytes on the oracle).
+    let (o, _, c) = cli_run(&["--ri", "json"], None);
+    assert_eq!(c, 0);
+    assert_eq!(o, "\njson\n\njson support => enabled\n");
+    // --ri main: the module-0 ini table (100 lines on the oracle).
+    let (o, _, c) = cli_run(&["--ri", "main"], None);
+    assert_eq!(c, 0);
+    assert_eq!(o.lines().count(), 100);
+    assert!(o.starts_with("\nDirective => Local Value => Master Value\n"));
+    assert!(o.contains("highlight.comment => <span style=\"color: #FF8000\">#FF8000</span> => <span style=\"color: #FF8000\">#FF8000</span>\n"));
+    assert!(o.contains("display_errors => STDOUT => STDOUT\n"));
+    // Reflection error cases: "Exception: ..." on stdout, rc 1;
+    // --ri's message is different (no "Exception: " prefix).
+    for (args, want) in [
+        (&["--rf", "nosuchfn"][..], "Exception: Function nosuchfn() does not exist\n"),
+        (&["--rc", "nosuchclass"][..], "Exception: Class \"nosuchclass\" does not exist\n"),
+        (&["--re", "nosuchext"][..], "Exception: Extension \"nosuchext\" does not exist\n"),
+        (&["--rz", "nosuchext"][..], "Exception: Zend Extension \"nosuchext\" does not exist\n"),
+        (&["--ri", "nosuchext"][..], "Extension 'nosuchext' not present.\n"),
+    ] {
+        let (o, e, c) = cli_run(args, None);
+        assert_eq!((c, o.as_str(), e.as_str()), (1, want, ""), "{args:?}");
+    }
+    // --rf with a missing file errors before the mode runs.
+    let (o, e, c) = cli_run(&["--rf", "strlen", "nonexistent.php"], None);
+    assert_eq!((c, o.as_str()), (1, ""));
+    assert_eq!(e, "Could not open input file: nonexistent.php\n");
+
+    // Module numbers: the C numbers (round 31 renumbering),
+    // visible via --re / ReflectionExtension::__toString.
+    for (name, num) in [
+        ("Core", 0),
+        ("date", 1),
+        ("pcre", 2),
+        ("ctype", 3),
+        ("hash", 4),
+        ("json", 5),
+        ("standard", 7),
+        ("SPL", 8),
+        ("mysqlnd", 9),
+        ("mysqli", 10),
+        ("PDO", 12),
+        ("pdo_mysql", 13),
+        ("pdo_sqlite", 14),
+        ("random", 15),
+        ("Reflection", 16),
+        ("uri", 17),
+    ] {
+        let (o, _, c) = cli_run(&["--re", name], None);
+        assert_eq!(c, 0, "{name}");
+        assert!(
+            o.starts_with(&format!("Extension [ <persistent> extension #{num} {name} ")),
+            "{name}: {}",
+            o.lines().next().unwrap_or("")
+        );
+    }
+
+    // The Zend extension is registered (round 31): the Zend
+    // Modules section is no longer empty, and
+    // ReflectionZendExtension constructs.
+    let (o, _, c) = cli_run(&["-r", "var_dump(get_loaded_extensions(true));"], None);
+    assert_eq!(c, 0);
+    assert_eq!(o, "array(1) {\n  [0]=>\n  string(12) \"Zend OPcache\"\n}\n");
+    let (o, _, c) = cli_run(
+        &["-r", "var_dump(new ReflectionZendExtension(\"Zend OPcache\"));"],
+        None,
+    );
+    assert_eq!(c, 0);
+    assert!(o.starts_with("object(ReflectionZendExtension)#"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
