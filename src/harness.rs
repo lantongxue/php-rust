@@ -3292,7 +3292,7 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// instead (round 24 lesson).
 pub unsafe fn run_script(code: &str) -> Vec<u8> {
     let (out, _exit_code) =
-        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None);
+        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None, false, None);
     out
 }
 
@@ -3314,7 +3314,7 @@ pub unsafe fn run_script_named(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, false, None)
 }
 
 /// Round 40: like `run_script_named`, but the code is raw stdin
@@ -3341,6 +3341,8 @@ pub unsafe fn run_script_stdin(
         CliRunMode::Execute,
         false,
         Some(bytes),
+        false,
+        None,
     )
 }
 
@@ -3357,13 +3359,22 @@ pub unsafe fn run_script_stdin(
 /// the same way. The `-s`/`-w`/reflection/`--ini` snippet paths
 /// keep `run_script_named` (unprobed there; the snippet's own
 /// filename is unobservable).
+/// Round 43: `chdir_to_script` is true for served scripts only —
+/// C's dispatch_script chdirs to the served script's directory
+/// (php_execute_script_ex, unless SAPI_OPTION_NO_CHDIR) while the
+/// router dispatch sets NO_CHDIR and keeps the launch cwd; the
+/// CLI's `-f` path passes false (do_cli always sets NO_CHDIR).
 pub unsafe fn run_script_file(
     code: &str,
     filename: &str,
     ini: &[(&str, &str)],
     argv: &[String],
+    chdir_to_script: bool,
+    // Round 43: the -S router decline target (see DeclineTarget) —
+    // Some only for a router dispatch; None everywhere else.
+    decline: Option<DeclineTarget<'_>>,
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None, chdir_to_script, decline)
 }
 
 /// Round 31: one `php -l` input: either a file the CLI could not
@@ -3424,13 +3435,15 @@ pub unsafe fn lint_sources(
         CliRunMode::Lint { sources },
         false,
         None,
+        false,
+        None,
     )
 }
 
 /// Round 31: `php --ini=diff` — print the INI entries whose
 /// current value differs from the compiled-in default.
 pub unsafe fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
-    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None)
+    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None, false, None)
 }
 
 /// Round 31: `php --ri main` — print the Core (module 0) ini
@@ -3443,6 +3456,8 @@ pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (
         true,
         argv,
         CliRunMode::DisplayIniMain,
+        false,
+        None,
         false,
         None,
     )
@@ -3476,6 +3491,8 @@ pub unsafe fn process_stdin(
             file: file.map(|(p, c)| (p.to_string(), c.to_string())),
             end: end.map(str::to_string),
         },
+        false,
+        None,
         false,
         None,
     )
@@ -5280,9 +5297,24 @@ unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
 /// skips the main script, exit() in the main skips the append).
 /// The display name is the lossy decode; the compile step uses
 /// the raw bytes.
-unsafe fn execute_auto_file(path: &[u8], cli_mode: bool) -> (Option<i32>, bool) {
+unsafe fn execute_auto_file(path: &[u8], cli_mode: bool) -> (Option<i32>, bool, bool) {
     let name = String::from_utf8_lossy(path);
     eval_code_unit_full("", &name, cli_mode, false, None, Some(path))
+}
+
+/// Round 43: VCWD_CHDIR_FILE(filename) — chdir to the directory
+/// holding `filename`, returning the previous cwd for the restore.
+/// None when there is no directory part (chdir(".") would be a
+/// no-op) or the cwd cannot be saved / the chdir fails (C ignores
+/// the chdir result too, but only restores when it saved a cwd).
+fn chdir_to_script_dir(filename: &str) -> Option<std::path::PathBuf> {
+    let parent = std::path::Path::new(filename).parent()?;
+    if parent.as_os_str().is_empty() {
+        return None;
+    }
+    let old = std::env::current_dir().ok()?;
+    std::env::set_current_dir(parent).ok()?;
+    Some(old)
 }
 
 /// Round 42: mirrors php_execute_script_ex's prepend → primary
@@ -5292,36 +5324,98 @@ unsafe fn execute_auto_file(path: &[u8], cli_mode: bool) -> (Option<i32>, bool) 
 /// for the main script (Execute path or one -F line). Returns
 /// the "forced" exit code of the last step that produced one
 /// (like eval_code_unit), or None — the caller reads
-/// EG(exit_status) after the tail, as usual.
+/// EG(exit_status) after the tail, as usual — plus the decline
+/// signal (round 43): true when the primary completed normally
+/// with return value exactly `false` AND the append (if any)
+/// also completed without aborting, i.e. the whole dispatch
+/// succeeded in C's sense (php_execute_script_ex returned
+/// SUCCESS with retval IS_FALSE). A prepend/primary/append abort
+/// means no decline, even if the primary returned false before
+/// a later step failed — C only tests retval when result is
+/// SUCCESS (sapi/cli/php_cli_server.c:2301-2306).
 unsafe fn execute_with_auto_files(
-    primary: impl FnOnce() -> (Option<i32>, bool),
+    primary: impl FnOnce() -> (Option<i32>, bool, bool),
     cli_mode: bool,
-) -> Option<i32> {
+) -> (Option<i32>, bool) {
     let (pre, app) = auto_prepend_append();
     let mut forced = None;
     if let Some(pre) = &pre {
-        let (f, aborted) = execute_auto_file(pre, cli_mode);
+        let (f, aborted, _) = execute_auto_file(pre, cli_mode);
         if f.is_some() {
             forced = f;
         }
         if aborted {
-            return forced;
+            return (forced, false);
         }
     }
-    let (f, aborted) = primary();
+    let (f, aborted, retval_is_false) = primary();
     if f.is_some() {
         forced = f;
     }
     if aborted {
-        return forced;
+        return (forced, false);
     }
     if let Some(app) = &app {
-        let (f, _aborted) = execute_auto_file(app, cli_mode);
+        let (f, aborted, _) = execute_auto_file(app, cli_mode);
         if f.is_some() {
             forced = f;
         }
+        if aborted {
+            return (forced, false);
+        }
     }
-    forced
+    (forced, retval_is_false)
+}
+
+/// Round 43: one php_execute_script_ex dispatch — the unit the
+/// Execute arm runs for a file-backed primary script: register
+/// the primary in included_files, chdir to its directory (unless
+/// no_chdir), run the prepend → primary → append chain, restore
+/// the cwd. Returns (forced, declined) — the chain's forced exit
+/// code plus its decline signal (see execute_with_auto_files).
+/// C's php_execute_script_ex chdirs to the primary script's
+/// directory before the prepend (main/main.c:2636-2643) unless
+/// SAPI_OPTION_NO_CHDIR is set — the CLI sets it
+/// (php_cli.c:674), so -f/stdin/-F/-r never chdir; the -S server
+/// does not (the router dispatch sets it only for the router,
+/// php_cli_server.c:2296-2299), so served scripts run with cwd =
+/// their own directory and restore it after the append
+/// (main/main.c:2703-2712). The harness chain never did this: a
+/// served script's relative reads resolved against the server's
+/// launch cwd (probed: /sub/index.php read rel.txt from the
+/// launch dir, not from sub/). Gated on chdir_to_script (server
+/// dispatch only, router excluded — probed: the oracle router
+/// runs with the launch cwd). The restore runs on the normal
+/// path only: a fatal longjmps past C's restore too (the
+/// dispatch's zend_try catches it and the server survives —
+/// probed), so the cwd stays at the dead script's dir until the
+/// next dispatch chdirs it elsewhere; the next served script
+/// chdirs first, and the router is the only path that can
+/// observe it.
+unsafe fn execute_file_script(
+    code: &str,
+    filename: &str,
+    cli_mode: bool,
+    resolve_filename: bool,
+    stdin_bytes: Option<&[u8]>,
+    chdir_to_script: bool,
+) -> (Option<i32>, bool) {
+    register_primary_included_file(filename);
+    let chdir_old = if chdir_to_script {
+        chdir_to_script_dir(filename)
+    } else {
+        None
+    };
+    let (forced, declined) = execute_with_auto_files(
+        || unsafe {
+            eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None)
+        },
+        cli_mode,
+    );
+    if let Some(old) = chdir_old {
+        let _ = std::env::set_current_dir(&old);
+    }
+    (forced, declined)
 }
 
 /// Round 32: compile + optimize + execute ONE code string inside
@@ -5351,6 +5445,12 @@ unsafe fn execute_with_auto_files(
 /// auto_prepend/auto_append chain (execute_with_auto_files)
 /// needs it: exit() in the prepend must skip the main script
 /// even though the exit code itself comes out as None.
+/// Round 43: the third return value is whether the unit's return
+/// value is exactly `false` — the -S router-decline test (C's
+/// dispatch_router: decline = Z_TYPE(retval) == IS_FALSE).
+/// It is false on every abort path (a return value only exists
+/// when the unit completed normally) and is only read for the
+/// primary unit of a router dispatch (see execute_with_auto_files).
 /// `via_filename` selects the filename-handle compile path for
 /// auto_prepend/auto_append files (see compile_file_by_name);
 /// None keeps the existing string / fp-file / stdin-bytes
@@ -5362,7 +5462,7 @@ unsafe fn eval_code_unit_full(
     resolve_filename: bool,
     stdin_bytes: Option<&[u8]>,
     via_filename: Option<&[u8]>,
-) -> (Option<i32>, bool) {
+) -> (Option<i32>, bool, bool) {
     // Round 33: C's php_execute_script compiles the primary script
     // via zend_compile_file with the file handle's opened_path —
     // the expanded real path (main/main.c: php_execute_script
@@ -5459,7 +5559,7 @@ unsafe fn eval_code_unit_full(
                 let ex_obj = ea::executor_globals.exception;
                 ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
             }
-            return (Some(255), true);
+            return (Some(255), true, false);
         }
         assert!(!op_array.is_null(), "compile_string returned NULL for {code:?}");
     }
@@ -5532,6 +5632,11 @@ unsafe fn eval_code_unit_full(
     std::ptr::write(op_array as *mut opt::zend_op_array, script.main_op_array);
     let mut retval: e::zval = std::mem::zeroed();
     e::zend_execute(op_array as *mut e::zend_op_array, &mut retval);
+    // Round 43: the script's return value (IS_UNDEF when it never
+    // returned — throw, exit(), or no return statement). Only the
+    // exact `false` matters (the router-decline test); read it now,
+    // before the exception paths below clear the slot.
+    let retval_is_false = retval.u1.type_info == z::IS_FALSE as u32;
     if !src.is_null() {
         zend_string_release(src);
     }
@@ -5551,7 +5656,7 @@ unsafe fn eval_code_unit_full(
         let ex_obj = ea::executor_globals.exception;
         if ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
             ea::executor_globals.exception = std::ptr::null_mut();
-            return (None, true);
+            return (None, true, retval_is_false);
         }
         // Uncaught exception: mirror php_execute_script, which calls
         // zend_exception_error and exits 255. Print it before the
@@ -5582,12 +5687,12 @@ unsafe fn eval_code_unit_full(
         if !ea::executor_globals.exception.is_null() {
             let ex_obj = ea::executor_globals.exception;
             ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
-            return (Some(255), true);
+            return (Some(255), true, retval_is_false);
         }
         // The handler swallowed the exception: fall through to the
         // normal return below; the exit code is EG(exit_status).
     }
-    (None, false)
+    (None, false, retval_is_false)
 }
 
 /// Round 42: thin wrapper over eval_code_unit_full preserving
@@ -5649,6 +5754,14 @@ unsafe fn run_script_inner(
     cli_run_mode: CliRunMode<'_>,
     resolve_filename: bool,
     stdin_bytes: Option<&[u8]>,
+    // Round 43: chdir to the primary script's directory around the
+    // Execute chain (see the Execute arm) — true only for -S served
+    // scripts; the CLI never chdirs (SAPI_OPTION_NO_CHDIR) and the
+    // router dispatch must not either.
+    chdir_to_script: bool,
+    // Round 43: the -S router decline target (see DeclineTarget) —
+    // Some only for a router dispatch; None everywhere else.
+    decline: Option<DeclineTarget<'_>>,
 ) -> (Vec<u8>, i32) {
     let _mm = crate::init_mm_for_tests();
     if cli_mode {
@@ -5659,6 +5772,10 @@ unsafe fn run_script_inner(
     // sequence below (see SUPPRESS_FATAL_BACKTRACE); cleared just
     // before the mode dispatch, so the script phase shows it.
     SUPPRESS_FATAL_BACKTRACE.store(true, std::sync::atomic::Ordering::SeqCst);
+    // Round 43: same boundary for the startup-failure exit code
+    // (see STARTUP_PHASE): a fatal bailing out before the mode
+    // dispatch is a startup failure (rc 1), not a request fatal.
+    STARTUP_PHASE.store(true, std::sync::atomic::Ordering::SeqCst);
     // Round 18: the fatal-error bailout. C's CLI wraps execute in
     // zend_first_try/zend_catch (sapi/cli/php.c do_cli); php_error_cb
     // longjmps there on fatal errors (see the cli_error_cb tail).
@@ -5686,7 +5803,15 @@ unsafe fn run_script_inner(
         ea::executor_globals.bailout = __orig_bailout;
         request_tail();
         drop(_mm);
-        return (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status);
+        // Round 43: a bailout during the startup sequence is a
+        // startup failure (see STARTUP_PHASE) — C exits 1, not
+        // the request-fatal 255 in EG(exit_status).
+        let rc = if STARTUP_PHASE.load(std::sync::atomic::Ordering::SeqCst) {
+            1
+        } else {
+            ea::executor_globals.exit_status
+        };
+        return (OUTPUT.lock().unwrap().clone(), rc);
     }
     activate_interned_strings();
     // Round 25: in cli_mode, enable live output BEFORE request_startup
@@ -6130,6 +6255,9 @@ unsafe fn run_script_inner(
     // script phase below (compile + run, all modes) shows the
     // trace C shows for its fatals.
     SUPPRESS_FATAL_BACKTRACE.store(false, std::sync::atomic::Ordering::SeqCst);
+    // Round 43: same boundary for STARTUP_PHASE — from here on a
+    // fatal is a request fatal (rc 255), not a startup failure.
+    STARTUP_PHASE.store(false, std::sync::atomic::Ordering::SeqCst);
     // Round 31: non-execute CLI modes (-l lint, --ini=diff,
     // --ri main) branch here, after the shared request setup
     // above (bailout, request_startup, -d loop, directive checks,
@@ -6287,7 +6415,9 @@ unsafe fn run_script_inner(
                                 eval_code_unit_full(contents, path, true, true, None, None)
                             },
                             true,
-                        ) {
+                        )
+                        .0
+                        {
                             ea::executor_globals.exit_status = forced;
                         }
                     }
@@ -6319,16 +6449,48 @@ unsafe fn run_script_inner(
     // The -S server dispatches through run_script_file too
     // (resolve_filename=true), so served scripts get the chain
     // as well (probed: PREPEND/SERVED/APPEND).
-    let forced = if resolve_filename || stdin_bytes.is_some() {
-        register_primary_included_file(filename);
-        execute_with_auto_files(
-            || unsafe {
-                eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None)
-            },
+    // Round 43: router dispatch (see `decline`) — the primary
+    // here is the router script; if it declines, the served
+    // script runs in this SAME request (C's dispatch_router
+    // decline → dispatch_script, one request: the router's
+    // variables leak into the served script, probed — the
+    // R42 prepend/append and chdir behavior applies per
+    // dispatch, so the prepend runs twice and the served script
+    // chdirs to its own directory). The router also sets
+    // CG(skip_shebang)=1 for the rest of the request
+    // (php_cli_server.c:2298, never restored), so a declined
+    // router's served script drops its shebang too.
+    let is_router = decline.is_some();
+    if is_router {
+        c::compiler_globals.skip_shebang = true;
+    }
+    let (forced, declined) = if resolve_filename || stdin_bytes.is_some() {
+        execute_file_script(
+            code,
+            filename,
             cli_mode,
+            resolve_filename,
+            stdin_bytes,
+            chdir_to_script,
         )
     } else {
-        eval_code_unit(code, filename, cli_mode, resolve_filename, stdin_bytes)
+        (
+            eval_code_unit(code, filename, cli_mode, resolve_filename, stdin_bytes),
+            false,
+        )
+    };
+    ROUTER_DECLINED.store(is_router && declined, std::sync::atomic::Ordering::SeqCst);
+    let forced = if declined {
+        match decline {
+            Some(DeclineTarget::Script(code2, filename2)) => {
+                let (forced2, _) =
+                    execute_file_script(code2, filename2, cli_mode, true, None, true);
+                forced2.or(forced)
+            }
+            _ => forced,
+        }
+    } else {
+        forced
     };
     request_tail();
     // Round 18: restore EG(bailout) (stack slot, see above).
@@ -6547,12 +6709,70 @@ pub fn set_reflection_mode(on: bool) {
 /// and with no execute frame yet, so the gate swallowed the "#0
 /// {main}" the oracle prints there. A bailout out of the startup
 /// sequence (a directive E_CORE_ERROR) skips the clear, but the
-/// request is exiting (255) and the next run_script_inner call
-/// sets the flag again, so a stale true cannot leak into a later
-/// script phase. Only consulted by cli_error_cb (cli_mode only);
-/// lib tests never install that callback.
+/// request is exiting (rc 1 since round 43, see STARTUP_PHASE)
+/// and the next run_script_inner call sets the flag again, so a
+/// stale true cannot leak into a later script phase. Only
+/// consulted by cli_error_cb (cli_mode only); lib tests never
+/// install that callback.
 pub static SUPPRESS_FATAL_BACKTRACE: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
+
+/// Round 43: true while run_script_inner is still in its startup
+/// sequence (request_startup, -d loop, directive checks, ...),
+/// cleared just before the mode dispatch — the same boundary as
+/// SUPPRESS_FATAL_BACKTRACE. A fatal that bails out during this
+/// phase is a module/request-startup failure in C, not a request
+/// fatal: php_module_startup failing returns FAILURE and main()
+/// exits 1 (sapi/cli/php_cli.c:1354-1359), and do_cli's `err:`
+/// label sets EG(exit_status) = 1 (php_cli.c:1199-1202). The
+/// harness used to return 255 for these (the request-fatal code
+/// the catch branch reads from EG(exit_status)) — probed:
+/// `-d magic_quotes_gpc=1` (and every other removed directive)
+/// exits 1 on the oracle, 255 here, with byte-identical output.
+/// The catch branch returns 1 while this flag is set. A bailout
+/// out of the startup sequence skips the clear, but the request
+/// is exiting and the next run_script_inner call sets the flag
+/// again, so a stale true cannot leak into a later script phase
+/// (same reasoning as SUPPRESS_FATAL_BACKTRACE). The browscap
+/// MINIT failure is unaffected: it exits -2 (254) directly from
+/// cli_error_cb before any bailout (probed: 254 on both sides).
+pub static STARTUP_PHASE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Round 43: what a -S router dispatch does when the router
+/// returns false. `Script(code, filename)` runs the served script
+/// in the SAME harness request (C's dispatch_router decline →
+/// dispatch_script, one request: the router's variables leak
+/// into the served script, probed); `Static` means the
+/// translated target is a static file — the harness only reports
+/// the decline (see ROUTER_DECLINED) and the server falls
+/// through to its static dispatch.
+pub enum DeclineTarget<'a> {
+    Script(&'a str, &'a str),
+    Static,
+}
+
+/// Round 43: set by the Execute arm when the primary file script
+/// of a router dispatch completed normally with return value
+/// exactly `false` — C's dispatch_router decline test
+/// (sapi/cli/php_cli_server.c:2301-2306: decline =
+/// Z_TYPE(retval) == IS_FALSE, only when the dispatch
+/// succeeded). Read by the -S server after a router dispatch
+/// whose target is a static file: a decline there falls through
+/// to the static dispatch. (When the target is a script,
+/// run_script_inner already ran it in the same request — see
+/// `decline` — so the server never consults this flag then.)
+/// Set on every Execute-arm run (false for non-router requests),
+/// so a stale true cannot leak into a later request.
+pub static ROUTER_DECLINED: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Returns true when the last Execute-arm run declined (see
+/// ROUTER_DECLINED). Only the -S server reads it, right after a
+/// router dispatch.
+pub fn router_declined() -> bool {
+    ROUTER_DECLINED.load(std::sync::atomic::Ordering::SeqCst)
+}
 
 /// Round 35: the server variables for the current request, in C's
 /// registration order (sapi_cli_server_register_variables,

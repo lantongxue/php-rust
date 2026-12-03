@@ -795,8 +795,46 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
     };
     let is_static = path_translated.is_none() || !ext.eq_ignore_ascii_case("php");
 
+    // Round 43: a router that returns false declines to the
+    // translated target — its output stays in the response and
+    // the target is dispatched after it. `declined_body` carries
+    // the router's output into the static dispatch below when
+    // the target is a static file (decline-to-script is handled
+    // inside the harness request — see DeclineTarget).
+    let mut declined_body: Vec<u8> = Vec::new();
+    let mut declined_to_static = false;
+
     if ctx.router.is_some() || !is_static {
         // Script dispatch (router first, else the translated .php).
+        // Round 43: with a router, the served script is read up
+        // front too — the router may decline to it, and the
+        // decline runs the served script in the SAME harness
+        // request (see DeclineTarget), so both sources must be
+        // available before the dispatch starts.
+        let served: Option<(String, String)> =
+            if ctx.router.is_some() && !is_static {
+                let p = path_translated.clone().unwrap();
+                match std::fs::read(&p) {
+                    Ok(b) => Some((
+                        String::from_utf8_lossy(&b).into_owned(),
+                        p.to_string_lossy().into_owned(),
+                    )),
+                    Err(_) => {
+                        send_error(&mut stream, &req, 500, false);
+                        return;
+                    }
+                }
+            } else {
+                None
+            };
+        let decline = match (&ctx.router, &served) {
+            (Some(_), Some((code, name))) => {
+                Some(crate::harness::DeclineTarget::Script(code, name))
+            }
+            (Some(_), None) => Some(crate::harness::DeclineTarget::Static),
+            (None, _) => None,
+        };
+        let decline_to_static = matches!(decline, Some(crate::harness::DeclineTarget::Static));
         let script_path: PathBuf = match &ctx.router {
             Some(r) => r.clone(),
             None => path_translated.clone().unwrap(),
@@ -867,21 +905,50 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
             // in EG(included_files) (probed: oracle's
             // get_included_files() lists the served script, Rust's
             // was empty).
-            crate::harness::run_script_file(&code, &script_str, &ini_refs, &[])
+            // Round 43: chdir to the served script's directory
+            // (php_execute_script_ex chdirs unless NO_CHDIR; the
+            // router dispatch sets NO_CHDIR and keeps the launch
+            // cwd — probed on the oracle), so relative reads in
+            // served scripts resolve against the script's own
+            // directory, not the server's launch cwd. The
+            // `decline` target runs the served script in the
+            // same request when the router returns false (see
+            // DeclineTarget); a decline to a static file falls
+            // through to the static dispatch below instead.
+            crate::harness::run_script_file(
+                &code,
+                &script_str,
+                &ini_refs,
+                &[],
+                ctx.router.is_none(),
+                decline,
+            )
         };
-        let (status, headers) =
-            unsafe { crate::harness::server_response_headers() };
-        send_response(
-            &mut stream,
-            &req.version,
-            status,
-            header(&req.headers, "host"),
-            &headers,
-            &body,
-        );
-        log_response(&req.method, &req.target, &req.version, status, &peer);
-        unsafe { crate::harness::server_after_request() };
-        return;
+        if ctx.router.is_some() && decline_to_static && crate::harness::router_declined() {
+            // Round 43: the router declined to a static file —
+            // fall through to the static dispatch below with the
+            // router's output prepended to the file content. (The
+            // oracle's static dispatch after a decline duplicates
+            // its response headers into the body — probed — which
+            // this server does not reproduce; the file content
+            // itself matches.)
+            declined_body = body;
+            declined_to_static = true;
+        } else {
+            let (status, headers) =
+                unsafe { crate::harness::server_response_headers() };
+            send_response(
+                &mut stream,
+                &req.version,
+                status,
+                header(&req.headers, "host"),
+                &headers,
+                &body,
+            );
+            log_response(&req.method, &req.target, &req.version, status, &peer);
+            unsafe { crate::harness::server_after_request() };
+            return;
+        }
     }
 
     // Static file dispatch (C's begin_send_static).
@@ -923,8 +990,14 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
         };
         extra.push(("Content-Type".to_string(), ct));
     }
-    extra.push(("Content-Length".to_string(), meta.len().to_string()));
-    let body: &[u8] = if head_only { &[] } else { &bytes };
+    // Round 43: when a router declined to this static file, the
+    // router's output precedes the file content in the response
+    // body (probed: the oracle concatenates them), so the
+    // Content-Length covers both.
+    let mut full = std::mem::take(&mut declined_body);
+    full.extend_from_slice(&bytes);
+    extra.push(("Content-Length".to_string(), full.len().to_string()));
+    let body: &[u8] = if head_only { &[] } else { &full };
     send_response(
         &mut stream,
         &req.version,
@@ -934,4 +1007,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
         body,
     );
     log_response(&req.method, &req.target, &req.version, 200, &peer);
+    if declined_to_static {
+        unsafe { crate::harness::server_after_request() };
+    }
 }

@@ -4857,3 +4857,304 @@ fn end_to_end_server_no_stdin_constants_round41() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_chdir_round43() {
+    // Round 43: php_execute_script_ex chdirs to the primary
+    // script's directory before the prepend (main/main.c:2636-2643)
+    // unless SAPI_OPTION_NO_CHDIR — the CLI sets it, the -S server
+    // does not (the router dispatch sets it only for the router).
+    // The harness chain never did this: a served script's relative
+    // reads resolved against the server's launch cwd (probed:
+    // /sub/index.php read rel.txt from the launch dir, not sub/).
+    // Expected outputs from the C oracle (tmp/probe-r43/).
+    use std::io::{Read, Write};
+    let base =
+        std::env::temp_dir().join(format!("php-c2rust-r43chdir-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let docroot = base.join("docroot");
+    let sub = docroot.join("sub");
+    let launch = base.join("cwd");
+    std::fs::create_dir_all(&sub).unwrap();
+    std::fs::create_dir_all(&launch).unwrap();
+    std::fs::write(
+        sub.join("index.php"),
+        "<?php echo \"CWD=\", getcwd(), \"\\n\"; echo \"REL=\", file_get_contents(\"rel.txt\"), \"\\n\"; echo \"INC=\", file_get_contents(\"inc.php\"), \"\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(sub.join("rel.txt"), "REL-CONTENT").unwrap();
+    std::fs::write(sub.join("inc.php"), "INC-CONTENT").unwrap();
+    // Same names in the launch dir with different content: the old
+    // behavior read THESE instead of the script's own files.
+    std::fs::write(launch.join("rel.txt"), "CWD-REL").unwrap();
+    std::fs::write(docroot.join("ok.php"), "<?php echo \"OK-CWD=\", getcwd(), \"\\n\";\n").unwrap();
+    std::fs::write(
+        docroot.join("router.php"),
+        "<?php echo \"ROUTER-CWD=\", getcwd(), \"\\n\"; return false;\n",
+    )
+    .unwrap();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let php = env!("CARGO_BIN_EXE_php");
+    let docroot_s = docroot.to_string_lossy().into_owned();
+    let launch_s = launch.to_string_lossy().into_owned();
+    // Served script: cwd is the script's own directory.
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &docroot_s])
+        .current_dir(&launch)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let body = get(port, "/sub/index.php");
+    assert!(
+        body.contains(&format!("CWD={}/sub", docroot_s)),
+        "served /sub/index.php cwd: {body}"
+    );
+    assert!(body.contains("REL=REL-CONTENT"), "relative read: {body}");
+    assert!(body.contains("INC=INC-CONTENT"), "relative include: {body}");
+    assert!(
+        !body.contains("CWD-REL"),
+        "must not read the launch dir's rel.txt: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Router dispatch: the router runs with the launch cwd, and a
+    // declined request serves with the served script's directory.
+    let router_s = docroot.join("router.php").to_string_lossy().into_owned();
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &docroot_s, &router_s])
+        .current_dir(&launch)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let body = get(port, "/ok.php");
+    assert!(
+        body.contains(&format!("ROUTER-CWD={launch_s}")),
+        "router runs with launch cwd: {body}"
+    );
+    assert!(
+        body.contains(&format!("OK-CWD={docroot_s}")),
+        "declined request serves with docroot cwd: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
+fn end_to_end_cli_server_router_decline_round43() {
+    // Round 43: the -S server never honored a router returning
+    // false — it ran the router and returned, dropping the served
+    // content entirely. C's dispatch_router declines (return value
+    // exactly `false`) and dispatches the translated script in the
+    // SAME request (the router's variables leak into the served
+    // script, the prepend runs around BOTH dispatches), or falls
+    // through to the static dispatch for a static target. A router
+    // returning true, or returning nothing, does NOT decline.
+    // Expected outputs from the C oracle (tmp/probe-r43/).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r43decline-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("router2.php"),
+        "<?php $router_var = \"FROM-ROUTER\"; echo \"ROUTER2\\n\"; return false;\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("leak.php"),
+        "<?php echo \"LEAK=\", isset($router_var) ? $router_var : \"UNDEF\", \"\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("router3.php"),
+        "<?php echo \"ROUTER3-TRUE\\n\"; return true;\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("router4.php"),
+        "<?php echo \"ROUTER4-NORET\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("file.txt"), "STATIC-CONTENT").unwrap();
+    std::fs::write(dir.join("ok.php"), "<?php echo \"OK-CWD=\", getcwd(), \"\\n\";\n").unwrap();
+    std::fs::write(dir.join("pre2.php"), "<?php echo \"PRE\\n\";\n").unwrap();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+    let php = env!("CARGO_BIN_EXE_php");
+    let spawn = |router: &str, extra: &[String]| -> (std::process::Child, u16) {
+        let port = free_port();
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        for a in extra {
+            cmd.arg(a);
+        }
+        cmd.arg(router)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null());
+        (cmd.spawn().unwrap(), port)
+    };
+    let r2 = dir.join("router2.php").to_string_lossy().into_owned();
+    let r3 = dir.join("router3.php").to_string_lossy().into_owned();
+    let r4 = dir.join("router4.php").to_string_lossy().into_owned();
+
+    // Decline to a script: same request — the router's variable
+    // leaks into the served script, outputs concatenate.
+    let (mut child, port) = spawn(&r2, &[]);
+    let body = get(port, "/leak.php");
+    assert!(body.contains("ROUTER2\n"), "router output: {body}");
+    assert!(body.contains("LEAK=FROM-ROUTER"), "var leak: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Decline to a static file: router output + file content.
+    // (The oracle additionally duplicates its response headers
+    // into the body here — not reproduced, see NOTES.md.)
+    let (mut child, port) = spawn(&r2, &[]);
+    let body = get(port, "/file.txt");
+    assert!(body.contains("ROUTER2\n"), "router output: {body}");
+    assert!(body.contains("STATIC-CONTENT"), "static content: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Returning true does not decline: only the router output.
+    let (mut child, port) = spawn(&r3, &[]);
+    let body = get(port, "/ok.php");
+    assert!(body.contains("ROUTER3-TRUE"), "router output: {body}");
+    assert!(!body.contains("OK-CWD="), "must not serve on true: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // No return value does not decline either.
+    let (mut child, port) = spawn(&r4, &[]);
+    let body = get(port, "/ok.php");
+    assert!(body.contains("ROUTER4-NORET"), "router output: {body}");
+    assert!(!body.contains("OK-CWD="), "must not serve on no return: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // The prepend runs around BOTH dispatches on a decline.
+    let pre = dir.join("pre2.php").to_string_lossy().into_owned();
+    let (mut child, port) = spawn(
+        &r2,
+        &[
+            "-d".to_string(),
+            format!("auto_prepend_file={pre}"),
+        ],
+    );
+    let body = get(port, "/ok.php");
+    assert!(
+        body.contains("PRE\nROUTER2\nPRE\nOK-CWD="),
+        "prepend runs twice on decline: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_removed_directive_rc_round43() {
+    // Round 43: removed directives (magic_quotes_gpc, safe_mode,
+    // register_globals, asp_tags, allow_call_time_pass_reference)
+    // exited 255 on the Rust CLI but 1 on the oracle — the check
+    // runs inside php_module_startup, BEFORE zend_first_try is
+    // installed, so C's do_cli takes the `startup() == FAILURE`
+    // exit path (exit_status = 1), never the bailout path (255).
+    // The harness check ran inside run_script_inner after the
+    // bailout was installed. The fatal text itself goes to
+    // stdout on both sides (cli_error_cb), stderr stays empty.
+    // browscap (rc 254, exits -2 from cli_error_cb) and the
+    // allow_url_include deprecation (rc 0) already matched.
+    let fatal = |name: &str| {
+        format!("\nFatal error: Directive '{name}' is no longer available in PHP in Unknown on line 0\n")
+    };
+    for name in [
+        "magic_quotes_gpc",
+        "safe_mode",
+        "register_globals",
+        "asp_tags",
+        "allow_call_time_pass_reference",
+    ] {
+        let (out, err, rc) = cli_run(&["-d", &format!("{name}=1"), "-r", "echo 1;"], None);
+        assert_eq!(rc, 1, "-d {name}=1 rc");
+        assert_eq!(out, fatal(name), "-d {name}=1 stdout");
+        assert_eq!(err, "", "-d {name}=1 stderr");
+    }
+    let (out, err, rc) = cli_run(
+        &["-d", "browscap=/nonexistent/browscap.ini", "-r", "echo 1;"],
+        None,
+    );
+    assert_eq!(rc, 254, "browscap rc");
+    assert_eq!(
+        out,
+        "\nWarning: Cannot open \"/nonexistent/browscap.ini\" for reading in Unknown on line 0\n\nFatal error: Unable to start standard module in Unknown on line 0\n",
+        "browscap stdout"
+    );
+    assert_eq!(err, "", "browscap stderr");
+    let (out, err, rc) = cli_run(&["-d", "allow_url_include=1", "-r", "echo 1;"], None);
+    assert_eq!(rc, 0, "allow_url_include rc");
+    assert_eq!(
+        out,
+        "\nDeprecated: Directive 'allow_url_include' is deprecated in Unknown on line 0\n1",
+        "allow_url_include stdout"
+    );
+    assert_eq!(err, "", "allow_url_include stderr");
+}

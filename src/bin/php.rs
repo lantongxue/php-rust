@@ -806,7 +806,7 @@ fn run_snippet(code: &str, ini: &[(String, String)], argv: &[String], filename: 
 fn run_snippet_file(code: &str, ini: &[(String, String)], argv: &[String], filename: &str) -> ExitCode {
     let ini_refs: Vec<(&str, &str)> =
         ini.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
-    let (_out, rc) = unsafe { harness::run_script_file(code, filename, &ini_refs, argv) };
+    let (_out, rc) = unsafe { harness::run_script_file(code, filename, &ini_refs, argv, false, None) };
     ExitCode::from(rc as u8)
 }
 
