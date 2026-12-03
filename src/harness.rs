@@ -3320,14 +3320,20 @@ enum IniAtomKind {
 ///
 /// Documented limitations (all pathological, no test covers them):
 /// the fallback does not reproduce C's stderr "syntax error" line for
-/// the prefix case; a var value containing operator chars inside a
-/// bitwise expr is re-tokenized after expansion (C treats it as one
-/// atom); a value whose first char is non-alnum AND which contains a
-/// `"` is returned raw (C's builder would re-tokenize the quoted
-/// tail); a `${...}` fallback default containing a single quote or a
-/// `;` drops the pair (matching C), but a default containing an
-/// unbalanced `"` inside a nested var is handled by the balanced scan
-/// only approximately. Registration order: the fallback resolves any
+/// the prefix case — unobservable in the lib path (lib tests capture
+/// script output, not process stderr; the CLI path runs the real
+/// translated parser and already emits the line byte-for-byte, e.g.
+/// `foo!=bar` -> "unexpected '!'", `E_ALL&` -> "unexpected
+/// END_OF_LINE"); a `${...}` fallback default containing a single
+/// quote or a `;` drops the pair (matching C), but a default
+/// containing an unbalanced `"` inside a nested var is handled by
+/// the balanced scan only approximately. Round 28 corrected two
+/// notes that were wrong: a var value containing operator chars is
+/// NOT re-tokenized by C — the expansion is a single atom
+/// (cfg_var_ref; probed: `E_ALL|${X}` with X=`2&3` -> 30719 on both
+/// sides), and a value whose first char is non-alnum AND which
+/// contains a `"` is now parsed through the builder-wrapped grammar
+/// (was: returned raw). Registration order: the fallback resolves any
 /// constant the harness has registered by request time, while C's
 /// -d parser only sees constants registered before php_init_config
 /// (core ones: E_*, PHP_VERSION, PHP_INT_MAX...); late ones from
@@ -3494,6 +3500,13 @@ impl<'a> IniValueParser<'a> {
             // fallback stores the prefix without the stderr line
             // (documented limitation).
             b'!' | b'=' | b'~' | b'(' | b')' | b'&' | b'|' | b'^' | b';' => Ok(v),
+            // Round 28: a newline ends the statement like `;` does
+            // (the statement is complete, bison's default reduction
+            // stores the prefix): `E_ALL\nfoo` -> "30719", `foo\nbar`
+            // -> "foo" (oracle -d probes). `~"a"\nb` is NOT this arm
+            // — there the newline sits inside a quoted segment, so
+            // the parse fails and stores nothing (Drop, above).
+            b'\n' | b'\r' => Ok(v),
             // A bare `$` at end-of-input silently drops the pair.
             b'$' if self.pos + 1 >= self.chars.len() => Err(IniParseFail::Drop),
             _ => Err(IniParseFail::Raw),
@@ -4001,8 +4014,12 @@ fn parse_var_string_list_text(text: &str) -> Option<String> {
 /// Pipeline (each step oracle-probed, see IniValueParser):
 /// 1. php_ini_builder's quote rule (main/php_ini_builder.c:63-81):
 ///    a value whose first char is not alnum and not a quote is
-///    parsed as double-quoted content (leading spaces kept verbatim,
-///    `${VAR}` expanded, `~E_ALL` stays literal).
+///    wrapped in double quotes by the builder, and the wrapped
+///    string is parsed through the normal grammar (round 28: a
+///    `"` mid-value closes the quoted segment and the tail is
+///    re-tokenized — `~"a"` -> "~a", ` "a"b` -> " ab", `~a"b` ->
+///    Drop; leading spaces kept verbatim, `${VAR}` expanded,
+///    `~E_ALL` stays literal).
 /// 2. Whole-value bool word (round 26): `true|on|yes` -> "1",
 ///    `false|off|no|none|null` -> "".
 /// 3. The grammar-faithful parser (bitwise-only exprs, quoted
@@ -4016,14 +4033,30 @@ fn normalize_ini_value_fallback(raw_value: &str) -> Option<String> {
     }
     let first = raw_value.as_bytes()[0];
     if !first.is_ascii_alphanumeric() && first != b'"' && first != b'\'' {
-        let mut p = IniValueParser::new(raw_value);
-        if let Some(content) = p.scan_double_quoted(false) {
-            // A `"` hit mid-value means the builder's quoted string
-            // ended early and C re-tokenizes the tail — pathological;
-            // fall through to the raw parser instead.
-            if p.pos >= p.chars.len() {
-                return Some(content);
-            }
+        // Round 28: parse the builder-wrapped value (`"` + raw +
+        // `"`) through the normal grammar instead of scanning the
+        // raw value as one quoted atom. C's php_ini_builder_define
+        // literally wraps the value in double quotes (main/
+        // php_ini_builder.c:63-81), and the ini scanner re-tokenizes
+        // the result: a `"` mid-value closes the quoted segment and
+        // the tail is parsed as grammar (atoms, operators, more
+        // quoted segments). Scanning the whole raw value as one
+        // quoted atom returned the raw string for `~"a"` (oracle:
+        // "~a"), `"a"b` (oracle: " ab"), `~"a" "b"` (oracle: "~a b")
+        // and `~a"b` (oracle: parse error, stores nothing — the
+        // wrapped `"~a"b"` leaves its trailing `"` as an unclosed
+        // string, which swallows the rest of the buffer; the wrapped
+        // parse fails the same way -> Drop, so the pair is skipped
+        // and the entry keeps its previous value, like C).
+        let wrapped = format!("\"{raw_value}\"");
+        let mut p = IniValueParser::new(&wrapped);
+        match p.parse_value() {
+            Ok(v) => return Some(v),
+            Err(IniParseFail::Drop) => return None,
+            // Unreachable: the wrapped value starts with a quote,
+            // so its first atom always parses or Drops. Fall through
+            // to the raw parse rather than inventing a value.
+            Err(IniParseFail::Raw) => {}
         }
     }
     if let Some(b) = normalize_ini_bool_word(raw_value) {
@@ -4175,6 +4208,21 @@ unsafe fn run_script_inner(
                     | "max_input_time"
             )
         {
+            continue;
+        }
+        // Round 28: a pair NOT in configuration_hash in the CLI /
+        // server path (sapi_module.ini_entries is set: set_ini_entries
+        // ran) went through the startup buffer but the parse stored
+        // nothing for it — either its own parse failed, or an earlier
+        // pair's failure swallowed it (an unclosed quote eats the rest
+        // of the buffer: `-d default_charset=~a"b -d
+        // error_reporting=E_ALL` leaves error_reporting "" in the
+        // oracle, while the loop used to apply the fallback "30719").
+        // C's CLI never re-applies -d per request, so the entry keeps
+        // its previous value: skip. Only the lib-test path
+        // (ini_entries NULL — the startup buffer never saw the pair)
+        // uses the fallback.
+        if !in_config && !shim::sapi_module.ini_entries.is_null() {
             continue;
         }
         // Round 27: resolve_ini_value returns None when C's ini

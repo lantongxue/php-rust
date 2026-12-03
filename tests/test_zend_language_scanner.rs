@@ -1937,6 +1937,10 @@ fn end_to_end_ini_value_forms_lib_path() {
     // default_charset is a plain string entry (no deprecation, no
     // on_modify normalization), so the capture is just the var_dump.
     unsafe {
+        // Round 28: var expansions holding operator chars are
+        // single atoms in C (cfg_var_ref), not re-tokenized.
+        std::env::set_var("R28V1", "2&3");
+        std::env::set_var("R28V2", "1|2");
         let cases: &[(&str, &str)] = &[
             // No arithmetic in the ini grammar: these are literals.
             ("1e3", "string(3) \"1e3\"\n"),
@@ -1984,6 +1988,18 @@ fn end_to_end_ini_value_forms_lib_path() {
             ("(E_ALL)", "string(7) \"(E_ALL)\"\n"),
             (" on", "string(3) \" on\"\n"),
             ("E_ALL ", "string(5) \"30719\"\n"),
+            // Round 28: the builder WRAPS the value in double quotes
+            // and the wrapped string is re-tokenized — a `"` mid-value
+            // closes the quoted segment and the tail parses as grammar
+            // (`~"a"` -> "~a", ` "a"b` -> " ab"; the old fallback
+            // returned the raw value for all of these).
+            ("~\"a\"", "string(2) \"~a\"\n"),
+            (" \"a\"b", "string(3) \" ab\"\n"),
+            ("~\"a\" \"b\"", "string(4) \"~a b\"\n"),
+            ("!E_ALL\"x\"", "string(7) \"!E_ALLx\"\n"),
+            ("~\"a\" b", "string(4) \"~a b\"\n"),
+            ("\"a\" b", "string(2) \"ab\"\n"),
+            ("~a\\", "string(3) \"~a\\\"\n"),
             // Var expansion (chain: config -> env -> :- fallback).
             ("${UNDEFINED_VAR_XYZ:-fallback}", "string(8) \"fallback\"\n"),
             ("${UNDEFINED_VAR_XYZ}", "string(0) \"\"\n"),
@@ -2000,6 +2016,17 @@ fn end_to_end_ini_value_forms_lib_path() {
             ("'${HOME}'", "string(7) \"${HOME}\"\n"),
             ("foo${HOME}bar", "string(17) \"foo/home/hatchbar\"\n"),
             ("${HOME}/bin", "string(15) \"/home/hatch/bin\"\n"),
+            // Round 28: a var expansion holding operator chars is a
+            // single atom in C (cfg_var_ref), NOT re-tokenized after
+            // expansion (`E_ALL|${X}` with X=`2&3` -> 30719, not
+            // `(30719|2)&3` = 1; the round-27 note said otherwise).
+            ("E_ALL|${R28V1}", "string(5) \"30719\"\n"),
+            ("E_ALL^${R28V1}", "string(5) \"30717\"\n"),
+            ("4&${R28V2}", "string(1) \"0\"\n"),
+            ("E_ALL|${R28V2}", "string(5) \"30719\"\n"),
+            ("${R28V2}", "string(3) \"1|2\"\n"),
+            ("~${R28V2}", "string(4) \"~1|2\"\n"),
+            ("E_ALL|${R28V2}|4", "string(5) \"30719\"\n"),
             // A double-quoted part inside a fallback also eats the
             // following spaces (`"a" "b"` -> "ab", `"a" x` -> "ax").
             (
@@ -2023,6 +2050,10 @@ fn end_to_end_ini_value_forms_lib_path() {
             ("E_ALL on", "string(6) \"30719 \"\n"),
             ("E_ALL;foo", "string(5) \"30719\"\n"),
             ("E_ALL on|1", "string(6) \"30719 \"\n"),
+            // Round 28: a newline ends the statement like `;` does
+            // (prefix stored; oracle -d probes).
+            ("E_ALL\nfoo", "string(5) \"30719\"\n"),
+            ("foo\nbar", "string(3) \"foo\"\n"),
         ];
         for (value, want) in cases {
             let (out, _) = run_script_named(
@@ -2037,7 +2068,7 @@ fn end_to_end_ini_value_forms_lib_path() {
         // stores nothing, so the entry keeps its previous value.
         // (Two pairs in one request: the first sets "X", the second
         // must not overwrite it.)
-        for value in ["E_ALL&", "E_ALL|", "foo$", "E_ALL|(E_WARNING", "E_ALL|~"] {
+        for value in ["E_ALL&", "E_ALL|", "foo$", "E_ALL|(E_WARNING", "E_ALL|~", "~a\"b", "~\"a\"\nb"] {
             let (out, _) = run_script_named(
                 "<?php var_dump(ini_get(\"default_charset\"));",
                 "test.php",
