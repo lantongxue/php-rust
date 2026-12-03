@@ -55,8 +55,15 @@ EXT_DIRS = {
 
 
 def parse_phpt(path):
-    """Split a .phpt file into {section: body} (bodies keep raw text)."""
-    with open(path, encoding="utf-8", errors="replace") as f:
+    """Split a .phpt file into {section: body} (bodies keep raw text).
+    Round 26: newline='' — the default universal-newlines mode turns
+    lone CR bytes into LF, which corrupts sections that embed real
+    CRs: auto_detect_line_endings_1's --EXPECT-- has a real CR after
+    fooBar1 (var_dump prints the raw string bytes), and its --STDIN--
+    feeds real CRs. splitlines(keepends=True) + join below is still
+    byte-faithful for \\r / \\n / \\r\\n mixes, and match_expect
+    normalizes \\r\\n on both sides."""
+    with open(path, encoding="utf-8", errors="replace", newline="") as f:
         text = f.read()
     sections = {}
     current = None
@@ -106,6 +113,13 @@ def expectf_to_regex(expectf):
                 out.append(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?")
             elif spec == "c":
                 out.append(r".")
+            elif spec == "0":
+                # Round 26: run-tests.php maps %0 to a NUL byte
+                # (run-tests.php:2909: '%0' => '\x00'); the 27 gh22905
+                # tests use it for NUL bytes in Reflection error
+                # messages. The old fall-through escaped it as the
+                # literal "%0", which can never match.
+                out.append(r"\x00")
             elif spec == "%":
                 out.append(r"%")
             elif spec == "r":
@@ -147,7 +161,27 @@ def match_expect(sections, output):
     return (False, "NO-EXPECT")
 
 
-def run_php(cmd, code_path, ini, env_extra):
+def extract_stdin_raw(path):
+    """Raw bytes of the --STDIN-- section, if any (run-tests.php feeds
+    it to the test process verbatim). parse_phpt reads the file in
+    text mode with universal newlines, which would turn the section's
+    real CR bytes into LF (auto_detect_line_endings_1 feeds
+    fooBar1\\rfooBar2\\rfooBar3 and expects fgets to return the \\r
+    lines) — so re-read the file as bytes and slice the section out.
+    Returns None when the test has no --STDIN-- section."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+    except OSError:
+        return None
+    m = re.search(rb"(?ms)^--STDIN--\r?\n(.*?)^--[A-Z_]+--", data)
+    if m:
+        return m.group(1)
+    m = re.search(rb"(?ms)^--STDIN--\r?\n(.*)\Z", data)
+    return m.group(1) if m else None
+
+
+def run_php(cmd, code_path, ini, env_extra, stdin_data=None):
     """Run one PHP file; returns (exit_code, merged stdout+stderr).
 
     A timeout kills the child and returns (-1, partial output +
@@ -169,14 +203,22 @@ def run_php(cmd, code_path, ini, env_extra):
     env["TEST_PHP_EXECUTABLE"] = cmd[0]
     env["TEST_PHP_EXECUTABLE_ESCAPED"] = shlex.quote(cmd[0])
     try:
-        p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           # Round 19: a pipe stdin, not the inherited one:
-                           # a backgrounded runner hands the child
-                           # /dev/null (seekable), which makes
-                           # file_get_contents_error001 fail on BOTH
-                           # sides; a pipe matches a foreground run.
-                           stdin=subprocess.PIPE,
-                           env=env, timeout=60)
+        # Round 26: feed the test's --STDIN-- section verbatim
+        # (run-tests.php:2471,2720-2722). subprocess.run(input=...)
+        # auto-pipes stdin, and passing stdin=PIPE alongside input
+        # raises ValueError — so stdin is only set explicitly for
+        # the empty-pipe case. Round 19: a pipe stdin, not the
+        # inherited one: a backgrounded runner hands the child
+        # /dev/null (seekable), which makes
+        # file_get_contents_error001 fail on BOTH sides; a pipe
+        # matches a foreground run.
+        kwargs = dict(stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                      env=env, timeout=60)
+        if stdin_data is None:
+            kwargs["stdin"] = subprocess.PIPE
+        else:
+            kwargs["input"] = stdin_data
+        p = subprocess.run(args, **kwargs)
         return p.returncode, p.stdout.decode("utf-8", errors="replace")
     except subprocess.TimeoutExpired as e:
         out = (e.output or b"").decode("utf-8", errors="replace")
@@ -286,8 +328,22 @@ def main():
                     if args.verbose:
                         print(f"SKIP {rel} (needs {sorted(need - loaded)})")
                     continue
-            ini = parse_ini(sections.get("INI", ""))
-            env_extra = parse_env(sections.get("ENV", ""))
+            # Round 26: run-tests.php replaces {PWD} with the test
+            # file's directory in --INI-- and --ENV--
+            # (run-tests.php:2015,2091). Without it the oracle fails
+            # the 9 get_browser tests with "Cannot open
+            # {PWD}/browscap.ini" and the mysqli local-infile tests
+            # point at a literal {PWD} dir. {MAIL:...} is NOT expanded
+            # here — that is run-tests.php's mail-capture machinery
+            # (line 2094), out of scope; gh7875 passes either way.
+            ini = parse_ini(sections.get("INI", "").replace(
+                "{PWD}", os.path.dirname(path)))
+            env_extra = parse_env(sections.get("ENV", "").replace(
+                "{PWD}", os.path.dirname(path)))
+            # Round 26: feed the test's --STDIN-- section verbatim
+            # (see extract_stdin_raw); None keeps the empty pipe.
+            stdin_data = extract_stdin_raw(path) \
+                if "STDIN" in sections else None
             # run-tests.php runs the test in place (as <stem>.php next
             # to the .phpt): expectations embed the stem ("%s002.php"),
             # reflection prints it in @@ lines, and relative requires
@@ -403,7 +459,8 @@ def main():
                 # restores run-tests.php's invariant that every test
                 # starts clean.
                 run_clean([args.oracle])
-                rc, out = run_php([args.oracle], code_path, ini, env_extra)
+                rc, out = run_php([args.oracle], code_path, ini, env_extra,
+                                  stdin_data)
                 if rc == -1:
                     stats["oracle_fail"] += 1
                     grand["oracle_fail"] += 1
@@ -433,7 +490,7 @@ def main():
                 # Rust side (when a CLI exists).
                 if args.rust_cmd:
                     rrc, rout = run_php(args.rust_cmd.split(), code_path,
-                                        ini, env_extra)
+                                        ini, env_extra, stdin_data)
                     if rrc == -1:
                         stats["rust_fail"] += 1
                         grand["rust_fail"] += 1

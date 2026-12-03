@@ -1,0 +1,23 @@
+{
+  "per_ext": {
+    "standard": {
+      "total": 2,
+      "oracle_pass": 2,
+      "oracle_fail": 0,
+      "skip": 0,
+      "rust_pass": 2,
+      "rust_fail": 0,
+      "rust_notrun": 0
+    }
+  },
+  "total": {
+    "total": 2,
+    "oracle_pass": 2,
+    "oracle_fail": 0,
+    "skip": 0,
+    "rust_pass": 2,
+    "rust_fail": 0,
+    "rust_notrun": 0
+  },
+  "failures": []
+}

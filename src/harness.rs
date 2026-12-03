@@ -469,9 +469,40 @@ fn resolve_ini_value(name: &str, raw_value: &str) -> (String, bool) {
         }
     }
     (
-        eval_ini_expr(raw_value).unwrap_or_else(|| raw_value.to_string()),
+        // Round 26: the lib-test path never saw the startup buffer,
+        // so a bare bool word used to arrive raw ("on") while C's ini
+        // scanner tokenizes it to BOOL_TRUE "1" / BOOL_FALSE "" at
+        // parse time (Zend/zend_ini_scanner.l:490-499). Normalize the
+        // whole value here — the parser-equivalent path — before the
+        // expression evaluator (which would otherwise resolve the
+        // FALSE constant to 0 for "false", while the scanner says
+        // ""). This must NOT move into apply_ini_entry: ini_set()
+        // stores the raw string (auto_detect_line_endings_2 expects
+        // string(2) "on"); only the parser normalizes.
+        normalize_ini_bool_word(raw_value)
+            .or_else(|| eval_ini_expr(raw_value))
+            .unwrap_or_else(|| raw_value.to_string()),
         false,
     )
+}
+
+/// Normalize a bare ini bool word the way the ini scanner does
+/// (Zend/zend_ini_scanner.l:490-499): `true|on|yes` -> "1",
+/// `false|off|no|none|null` -> "". Case-insensitive (verified
+/// against the oracle: ON/On/YES/True all normalize). Only for a
+/// whole, unquoted value — the scanner only emits BOOL_TRUE /
+/// BOOL_FALSE for a bare word in ST_VALUE state, and leading /
+/// trailing whitespace is eaten by the scanner.
+fn normalize_ini_bool_word(value: &str) -> Option<String> {
+    let v = value.trim();
+    if v.contains('"') || v.contains('\'') {
+        return None;
+    }
+    match v.to_ascii_lowercase().as_str() {
+        "true" | "on" | "yes" => Some("1".to_string()),
+        "false" | "off" | "no" | "none" | "null" => Some(String::new()),
+        _ => None,
+    }
 }
 
 /// Round 17: `cli_register_file_handles` (sapi/cli/php_cli.c:530) —

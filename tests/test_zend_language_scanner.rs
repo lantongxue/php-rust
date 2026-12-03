@@ -1839,6 +1839,94 @@ fn end_to_end_display_errors_gate() {
 }
 
 #[test]
+fn end_to_end_ini_bool_words_lib_path() {
+    // Round 26: run_script_named ini pairs never see the startup
+    // buffer, so a bare bool word used to arrive raw ("on") while
+    // C's ini scanner tokenizes it to BOOL_TRUE "1" / BOOL_FALSE ""
+    // at parse time (Zend/zend_ini_scanner.l:490-499, case-insensitive).
+    // Expected outputs from the C oracle (`-d name=value -r
+    // 'var_dump(ini_get("name"));'`).
+    unsafe {
+        // The round-25 gap itself: auto_detect_line_endings=on -> "1"
+        // (plus the once-per-apply deprecation, captured via cli_mode).
+        let (out, _) = run_script_named(
+            "<?php var_dump(ini_get(\"auto_detect_line_endings\"));",
+            "test.php",
+            &[("auto_detect_line_endings", "on")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(
+            out,
+            b"\nDeprecated: auto_detect_line_endings is deprecated in Unknown on line 0\nstring(1) \"1\"\n"
+        );
+        // All three true words and all five false words, upper- and
+        // lower-case (log_errors is a plain bool entry, no deprecation).
+        // "false" is the trap: the expression evaluator would resolve
+        // the FALSE constant to 0, but the scanner says "".
+        for (word, want) in [
+            ("ON", "string(1) \"1\"\n"),
+            ("yes", "string(1) \"1\"\n"),
+            ("True", "string(1) \"1\"\n"),
+            ("off", "string(0) \"\"\n"),
+            ("OFF", "string(0) \"\"\n"),
+            ("no", "string(0) \"\"\n"),
+            ("none", "string(0) \"\"\n"),
+            ("null", "string(0) \"\"\n"),
+            ("false", "string(0) \"\"\n"),
+        ] {
+            let (out, _) = run_script_named(
+                "<?php var_dump(ini_get(\"log_errors\"));",
+                "test.php",
+                &[("log_errors", word)],
+                &["test.php".to_string()],
+            );
+            assert_eq!(out, want.as_bytes(), "word {word}");
+        }
+        // Controls: a non-bool word is untouched, and an expression
+        // is still evaluated (not mistaken for a bool word).
+        let (out, _) = run_script_named(
+            "<?php var_dump(ini_get(\"display_errors\"));",
+            "test.php",
+            &[("display_errors", "stderr")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"string(6) \"stderr\"\n");
+        let (out, _) = run_script_named(
+            "<?php var_dump(ini_get(\"error_reporting\"));",
+            "test.php",
+            &[("error_reporting", "E_ALL")],
+            &["test.php".to_string()],
+        );
+        assert_eq!(out, b"string(5) \"30719\"\n");
+        // ini_set() does NOT normalize: it stores the raw string
+        // (auto_detect_line_endings_2 expects string(2) "on").
+        let (out, _) = run_script_named(
+            "<?php ini_set(\"auto_detect_line_endings\", \"on\"); var_dump(ini_get(\"auto_detect_line_endings\"));",
+            "test.php",
+            &[],
+            &["test.php".to_string()],
+        );
+        assert_eq!(
+            out,
+            b"\nDeprecated: auto_detect_line_endings is deprecated in test.php on line 1\nstring(2) \"on\"\n"
+        );
+        // Reset the -d values so they don't leak into other tests in
+        // this process.
+        let _ = run_script_named(
+            "<?php echo \"reset\\n\";",
+            "test.php",
+            &[
+                ("log_errors", "0"),
+                ("display_errors", "1"),
+                ("error_reporting", "30719"),
+                ("auto_detect_line_endings", "0"),
+            ],
+            &["test.php".to_string()],
+        );
+    }
+}
+
+#[test]
 fn end_to_end_stdin_stdout_stderr() {
     unsafe {
         let out = run_script("<?php var_dump(defined(\"STDIN\"), defined(\"STDOUT\"), defined(\"STDERR\")); var_dump(is_resource(STDIN), is_resource(STDOUT), is_resource(STDERR)); var_dump(get_resource_type(STDIN), get_resource_type(STDOUT), get_resource_type(STDERR)); var_dump(STDIN === STDIN);");
