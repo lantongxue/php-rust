@@ -3324,3 +3324,150 @@ fn end_to_end_cli_process_stdin_round32() {
     assert_eq!(err, "");
     assert_eq!(out, "Executing for the first time...\nBR:x\nR:y\nFinished execution, repeating...\nB");
 }
+
+/// Like cli_run but with the child CWD set (for relative-path probes).
+fn cli_run_cwd(dir: &std::path::Path, args: &[&str], stdin: Option<&str>) -> (String, String, i32) {
+    use std::io::Write;
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut cmd = std::process::Command::new(php);
+    cmd.args(args).current_dir(dir).env_remove("PHP_INI_SCAN_DIR");
+    if stdin.is_some() {
+        cmd.stdin(std::process::Stdio::piped());
+    }
+    let mut child = cmd
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap_or_else(|e| panic!("failed to run {php}: {e}"));
+    if let Some(input) = stdin {
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(input.as_bytes())
+            .unwrap();
+    }
+    let out = child.wait_with_output().unwrap();
+    (
+        String::from_utf8_lossy(&out.stdout).into_owned(),
+        String::from_utf8_lossy(&out.stderr).into_owned(),
+        out.status.code().unwrap_or(-1),
+    )
+}
+
+#[test]
+fn end_to_end_cli_execute_realpath_round33() {
+    // Round 33: the execute path compiles with the realpath (C's
+    // php_execute_script / opened_path), so parse errors and
+    // __FILE__ name the absolute path while $_SERVER keeps the
+    // path as given; -r/-R/-i keep SCRIPT_FILENAME "".
+    let dir = std::env::temp_dir().join(format!("php-c2rust-r33-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(dir.join("bad.php"), "<?php\n$x = ;\n").unwrap();
+    std::fs::write(
+        dir.join("show.php"),
+        "<?php echo __FILE__, \"\\n\"; echo $_SERVER['SCRIPT_FILENAME'], \"\\n\"; echo $_SERVER['SCRIPT_NAME'], \"\\n\"; echo $_SERVER['PHP_SELF'], \"\\n\";",
+    )
+    .unwrap();
+
+    // -f with a relative path: the parse error names the absolute path.
+    let (out, err, code) = cli_run_cwd(&dir, &["bad.php"], None);
+    assert_eq!(code, 255);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        format!("\nParse error: syntax error, unexpected token \";\" in {abs}/bad.php on line 2\n")
+    );
+    // ./bad.php and sub/../bad.php canonicalize the same way.
+    let (out, _, code) = cli_run_cwd(&dir, &["./bad.php"], None);
+    assert_eq!(code, 255);
+    assert!(out.contains(&format!("in {abs}/bad.php on line 2")));
+    std::fs::create_dir_all(dir.join("sub")).unwrap();
+    let (out, _, code) = cli_run_cwd(&dir, &["sub/../bad.php"], None);
+    assert_eq!(code, 255);
+    assert!(out.contains(&format!("in {abs}/bad.php on line 2")));
+
+    // __FILE__ is absolute; $_SERVER keeps the as-given path.
+    let (out, err, code) = cli_run_cwd(&dir, &["show.php"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, format!("{abs}/show.php\nshow.php\nshow.php\nshow.php\n"));
+
+    // -r: PHP_SELF is "Standard input code", SCRIPT_FILENAME "".
+    let (out, _, code) = cli_run(
+        &["-r", "var_dump($_SERVER['PHP_SELF'], $_SERVER['SCRIPT_FILENAME']);"],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(
+        out,
+        "string(19) \"Standard input code\"\nstring(0) \"\"\n"
+    );
+    // -r: the COMPILE filename is "Command line code" (C's
+    // zend_eval_string call) — __FILE__ and parse errors name
+    // it, even though php_self stays "Standard input code".
+    let (out, _, code) = cli_run(&["-r", "echo __FILE__;"], None);
+    assert_eq!(code, 0);
+    assert_eq!(out, "Command line code");
+    let (out, _, code) = cli_run(&["-r", "syntax error here"], None);
+    assert_eq!(code, 255);
+    assert!(out.contains("in Command line code on line 1"));
+
+    // -R: same split (php_self the literal, no script file).
+    let (out, _, code) = cli_run(
+        &["-R", "var_dump($_SERVER['PHP_SELF'], $_SERVER['SCRIPT_FILENAME']);"],
+        Some("x\n"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(
+        out,
+        "string(19) \"Standard input code\"\nstring(0) \"\"\n"
+    );
+
+    // -F: php_self/script_filename/$argv[0] are the file; a
+    // relative -F path still parse-errors with the absolute one.
+    let fshow = dir.join("fshow.php");
+    std::fs::write(
+        &fshow,
+        "<?php var_dump($_SERVER['PHP_SELF'], $_SERVER['SCRIPT_FILENAME'], $argv[0]);\n",
+    )
+    .unwrap();
+    let fshow_abs = fshow.to_string_lossy().into_owned();
+    let (out, err, code) = cli_run(&["-F", &fshow_abs], Some("x\n"));
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        format!(
+            "string({}) \"{fshow_abs}\"\nstring({}) \"{fshow_abs}\"\nstring({}) \"{fshow_abs}\"\n",
+            fshow_abs.len(),
+            fshow_abs.len(),
+            fshow_abs.len()
+        )
+    );
+    std::fs::write(dir.join("fbad.php"), "<?php echo (;").unwrap();
+    let (out, _, code) = cli_run_cwd(&dir, &["-F", "fbad.php"], Some("x\n"));
+    assert_eq!(code, 255);
+    assert!(out.contains(&format!("in {abs}/fbad.php on line 1")));
+
+    // -i: no credits, empty PHP_SELF/SCRIPT_FILENAME, no
+    // argv/argc, Configure Command + Read timeout match C.
+    let (out, err, code) = cli_run(&["-i"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert!(!out.contains("PHP Credits"));
+    assert!(!out.contains("$_SERVER['argv']"));
+    assert!(!out.contains("$_SERVER['argc']"));
+    assert!(out.contains("$_SERVER['PHP_SELF'] => \n"));
+    assert!(out.contains("$_SERVER['SCRIPT_NAME'] => \n"));
+    assert!(out.contains("$_SERVER['SCRIPT_FILENAME'] => \n"));
+    assert!(out.contains("$_SERVER['PATH_TRANSLATED'] => \n"));
+    assert!(out.contains(
+        "Configure Command =>  './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype' '--with-mysqli=mysqlnd' '--enable-pdo' '--with-pdo-mysql=mysqlnd' '--with-pdo-sqlite'"
+    ));
+    assert!(out.contains("Read timeout => 86400"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

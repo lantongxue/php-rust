@@ -38,6 +38,15 @@ functions, no `zend_call_stack_position`, no bitfields.
 php_get_uname (uname(2)), php_print_info, the php_info_print_table_*
 helpers, zif_phpinfo, zif_phpversion, zif_php_sapi_name,
 zif_php_uname.
+
+4. (Round 33) CONFIGURE_COMMAND is frozen at the pre-reconfigure
+   value (main/build-defs.h at transpile time: only
+   '--disable-all --enable-cli --without-pear --enable-ctype').
+   The oracle was reconfigured in rounds 20/21 (mysqli/pdo/
+   pdo_sqlite), so its Configure Command row is longer. Replace
+   the 81-char array with the current oracle value (167 incl.
+   NUL). This drifts again on the next php-src reconfigure —
+   update the literal then, like the build-date fixup item.
 """
 import sys
 import os
@@ -115,5 +124,26 @@ text = (
     + text
 )
 print("VaListImpl import + 4 type renames + 4 from_va_list conversions")
+
+# 4. CONFIGURE_COMMAND: the oracle's current value (rounds 20/21
+# reconfigure flags included). The transpile-time build-defs.h
+# predates the reconfigure, so the literal is stale.
+old_configure = (
+    "pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 81] = unsafe {\n"
+    "    ::core::mem::transmute::<[u8; 81], [::core::ffi::c_char; 81]>(\n"
+    "        *b\" './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype'\\0\",\n"
+    "    )\n"
+    "};"
+)
+new_configure = (
+    "pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 167] = unsafe {\n"
+    "    ::core::mem::transmute::<[u8; 167], [::core::ffi::c_char; 167]>(\n"
+    "        *b\" './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype' '--with-mysqli=mysqlnd' '--enable-pdo' '--with-pdo-mysql=mysqlnd' '--with-pdo-sqlite'\\0\",\n"
+    "    )\n"
+    "};"
+)
+assert text.count(old_configure) == 1, "CONFIGURE_COMMAND literal not found"
+text = text.replace(old_configure, new_configure)
+print("CONFIGURE_COMMAND updated to the reconfigured value (81 -> 167)")
 
 save(MODULE, text)

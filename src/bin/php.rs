@@ -792,6 +792,19 @@ fn run_snippet(code: &str, ini: &[(String, String)], argv: &[String], filename: 
     ExitCode::from(rc as u8)
 }
 
+/// Like run_snippet, but the code was read from a real file (the
+/// `-f` / positional path): the compile filename is the file's
+/// real path (round 33 — C opens the file, so parse errors and
+/// __FILE__ name the absolute path). Only the Standard file arm
+/// uses this; the -s/-w/reflection/--ini snippet paths keep
+/// run_snippet (their snippet's own filename is unobservable).
+fn run_snippet_file(code: &str, ini: &[(String, String)], argv: &[String], filename: &str) -> ExitCode {
+    let ini_refs: Vec<(&str, &str)> =
+        ini.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+    let (_out, rc) = unsafe { harness::run_script_file(code, filename, &ini_refs, argv) };
+    ExitCode::from(rc as u8)
+}
+
 /// The -d pairs as `&[(&str, &str)]` for the harness's lint /
 /// ini-diff / ini-entries-main entry points.
 fn ini_refs(ini: &[(String, String)]) -> Vec<(&str, &str)> {
@@ -1277,11 +1290,20 @@ fn main() -> ExitCode {
 
     match a.immediate {
         Some(Immediate::Info) => {
+            // Round 33: C's -i (php_cli.c:639) calls
+            // php_print_info(PHP_INFO_ALL & ~PHP_INFO_CREDITS)
+            // after request startup but BEFORE pass 2 sets argv /
+            // php_self — so no credits section, empty PHP_SELF /
+            // SCRIPT_NAME / SCRIPT_FILENAME / PATH_TRANSLATED and
+            // no $argv/$argc. Run phpinfo() with the same flags
+            // (INFO_* are userland constants on both sides) and
+            // pass an empty argv + empty filename so the harness
+            // leaves argc 0 and php_self/script_filename empty.
             return run_snippet(
-                "<?php phpinfo();",
+                "<?php phpinfo(INFO_ALL & ~INFO_CREDITS);",
                 &ini,
-                &["Standard input code".to_string()],
-                "Standard input code",
+                &[],
+                "",
             );
         }
         Some(Immediate::Modules) => {
@@ -1365,7 +1387,15 @@ fn main() -> ExitCode {
             } else {
                 format!("<?php {code}")
             };
-            run_snippet(&code, &ini, &argv, "Standard input code")
+            // Round 33: the -r compile filename is "Command line
+            // code" (C's zend_eval_string call, php_cli.c) while
+            // php_self/argv[0] stay "Standard input code" (probed:
+            // oracle -r __FILE__ is "Command line code", parse
+            // errors name it, but $argv[0]/PHP_SELF are "Standard
+            // input code"). The filename arg only drives the
+            // compile filename (and the magic-literal
+            // SCRIPT_FILENAME rule, which maps it to "").
+            run_snippet(&code, &ini, &argv, "Command line code")
         }
         Mode::ProcessStdin => {
             // Round 32: -B/-R/-F/-E. -H zeroes the -B/-R/-E code
@@ -1399,7 +1429,17 @@ fn main() -> ExitCode {
                 },
                 None => None,
             };
-            let mut argv = vec!["Standard input code".to_string()];
+            // Round 33: C's php_self/script_filename for -F is the
+            // -F file (do_cli opens it via cli_seek_file_begin);
+            // without -F, php_self is the "Standard input code"
+            // literal. Under -H the file path is a pointer into
+            // argv, so it is zeroed like -r code (round 31); the
+            // literal survives.
+            let mut argv = vec![match &c.process_file {
+                Some(f) if !c.hide_argv => f.clone(),
+                Some(_) => String::new(),
+                None => "Standard input code".to_string(),
+            }];
             argv.extend_from_slice(&c.positionals);
             let (_out, rc) = unsafe {
                 harness::process_stdin(
@@ -1541,7 +1581,7 @@ fn main() -> ExitCode {
                         Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
                         Err(_) => return open_failed(&f),
                     };
-                    run_snippet(&code, &ini, &argv, &f)
+                    run_snippet_file(&code, &ini, &argv, &f)
                 }
                 None => {
                     let code = read_stdin();

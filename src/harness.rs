@@ -1031,6 +1031,27 @@ pub unsafe fn request_startup() {
     // harness had been hand-setting it to true.
     static INI_INIT: std::sync::Once = std::sync::Once::new();
     INI_INIT.call_once(|| unsafe {
+        // Round 33: mysqlnd + mysqli GINITs run FIRST, before any
+        // ini registration below. C runs GINITs at module startup,
+        // before MINIT registers the ini entries — and registration
+        // fires each entry's on_modify with its default value
+        // (ZEND_INI_STAGE_STARTUP), so the ini defaults win over
+        // the GINIT values. The harness had it backwards: INI_INIT
+        // registered the tables first, then the GINITs ran later in
+        // request_startup and clobbered the defaults — mysqlnd
+        // net_read_timeout 31536000 (GINIT) over 86400 (ini default;
+        // phpinfo "Read timeout" + real connection timeouts) and
+        // mysqli default_port 0 over 3306 / default_socket NULL over
+        // "" (the ini defaults). The GINITs MUST live in this Once,
+        // not per-request: registration runs Once, so a per-request
+        // GINIT would re-clobber the defaults on every request
+        // after the first. (pcre precedent: its GINIT runs in the
+        // same Once before its MINIT registers the ini entries.)
+        // The first attempt hoisted the GINITs just before this
+        // Once but left the later Once-block calls in place, so the
+        // clobber survived — the later calls are removed below.
+        mn::zm_globals_ctor_mysqlnd(&raw mut mn::mysqlnd_globals);
+        mi::zm_globals_ctor_mysqli(&raw mut mi::mysqli_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -2260,13 +2281,14 @@ pub unsafe fn request_startup() {
     // order is mysqlnd first (mysqli/pdo_mysql depend on it),
     // then mysqli, pdo, pdo_mysql.
     //
-    // mysqlnd MINIT + both GINITs are Once-only (pcre precedent):
+    // mysqlnd MINIT is Once-only (pcre precedent):
     // zm_startup_mysqlnd only registers ini entries (stripped —
     // the table is registered in INI_INIT above) and calls
     // mysqlnd_library_init, which is itself guarded by
     // mysqlnd_library_initted and does process-level setup
     // (method tables, stats, plugins, auth plugins, reverse-API
-    // init). The GINITs set real defaults (mysqli max_links /
+    // init). The GINITs (run in INI_INIT above, before ini
+    // registration) set real defaults (mysqli max_links /
     // max_persistent = -1, allow_persistent = 1, report_mode =
     // STRICT|ERROR; mysqlnd net buffer sizes/timeout, mempool
     // size, collect_statistics) — zero-init differs. The
@@ -2277,13 +2299,8 @@ pub unsafe fn request_startup() {
     // RSHUTDOWN), so there is nothing to call for them.
     static MYSQLND_INIT: Once = Once::new();
     MYSQLND_INIT.call_once(|| unsafe {
-        mn::zm_globals_ctor_mysqlnd(&raw mut mn::mysqlnd_globals);
         let result = mn::zm_startup_mysqlnd(0, MYSQLND_MODULE_NUMBER);
         assert_eq!(result, mn::SUCCESS);
-    });
-    static MYSQLI_GLOBALS_INIT: Once = Once::new();
-    MYSQLI_GLOBALS_INIT.call_once(|| unsafe {
-        mi::zm_globals_ctor_mysqli(&raw mut mi::mysqli_globals);
     });
     // mysqli function table (107 entries) + MINIT + RINIT, per
     // request like the json/random classes (the class table is
@@ -2673,7 +2690,7 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// instead (round 24 lesson).
 pub unsafe fn run_script(code: &str) -> Vec<u8> {
     let (out, _exit_code) =
-        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute);
+        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false);
     out
 }
 
@@ -2695,7 +2712,22 @@ pub unsafe fn run_script_named(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false)
+}
+
+/// Round 33: like `run_script_named`, but the code was read from a
+/// real file (the CLI's `-f` path): the compile filename is the
+/// file's real path (see `eval_code_unit`'s `resolve_filename`).
+/// The `-s`/`-w`/reflection/`--ini` snippet paths and the `-S`
+/// server keep `run_script_named` (unprobed there; the snippet's
+/// own filename is unobservable and the server path is unchanged).
+pub unsafe fn run_script_file(
+    code: &str,
+    filename: &str,
+    ini: &[(&str, &str)],
+    argv: &[String],
+) -> (Vec<u8>, i32) {
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true)
 }
 
 /// Round 31: one `php -l` input: either a file the CLI could not
@@ -2754,13 +2786,14 @@ pub unsafe fn lint_sources(
         true,
         argv,
         CliRunMode::Lint { sources },
+        false,
     )
 }
 
 /// Round 31: `php --ini=diff` — print the INI entries whose
 /// current value differs from the compiled-in default.
 pub unsafe fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
-    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff)
+    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false)
 }
 
 /// Round 31: `php --ri main` — print the Core (module 0) ini
@@ -2773,6 +2806,7 @@ pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (
         true,
         argv,
         CliRunMode::DisplayIniMain,
+        false,
     )
 }
 
@@ -2786,9 +2820,15 @@ pub unsafe fn process_stdin(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
+    // Round 33: the -F file is the script file (C opens it via
+    // cli_seek_file_begin, so php_self/script_filename are the
+    // file path); without -F the filename is the stdin literal
+    // (php_self "Standard input code", script_filename "" — the
+    // magic-literal rule in run_script_inner).
+    let filename = file.map(|(p, _)| p).unwrap_or("Standard input code");
     run_script_inner(
         "",
-        "Standard input code",
+        filename,
         ini,
         true,
         argv,
@@ -2798,6 +2838,7 @@ pub unsafe fn process_stdin(
             file: file.map(|(p, c)| (p.to_string(), c.to_string())),
             end: end.map(str::to_string),
         },
+        false,
     )
 }
 
@@ -4382,13 +4423,61 @@ fn normalize_ini_value_fallback(raw_value: &str) -> Option<String> {
 /// longjmp) bypasses this entirely via the sigsetjmp catch in
 /// run_script_inner — like C's do_cli try, which also skips -E on
 /// a real fatal.
-unsafe fn eval_code_unit(code: &str, filename: &str, cli_mode: bool) -> Option<i32> {
+unsafe fn eval_code_unit(
+    code: &str,
+    filename: &str,
+    cli_mode: bool,
+    resolve_filename: bool,
+) -> Option<i32> {
+    // Round 33: C's php_execute_script compiles the primary script
+    // via zend_compile_file with the file handle's opened_path —
+    // the expanded real path (main/main.c: php_execute_script
+    // fills opened_path via expand_filepath when unset; do_cli's
+    // cli_seek_file_begin likewise). The harness compiled via
+    // zend_compile_string with the path as given, so parse errors
+    // named the relative path and __FILE__ was relative too
+    // (probed: oracle `-f bad.php` names the absolute path,
+    // `./bad.php` and `../probe-r33/bad.php` canonicalize, and
+    // __FILE__ is absolute; the -F file behaves the same).
+    // Resolve ONLY when the caller knows a real file was opened
+    // (the CLI's -f path via run_script_file, the -F file in the
+    // PROCESS_STDIN arm). C resolves because it OPENS the file;
+    // eval'd code (zend_eval_string: -r, -B/-R/-E, and the
+    // lib-test "test.php" stand-in) keeps the name as given.
+    // The first attempt resolved unconditionally here — wrong:
+    // the translated expand_filepath resolves LEXICALLY
+    // (virtual_file_ex with CWD_FILEPATH joins the cwd even for
+    // nonexistent names), so "Command line run code" became
+    // "/.../Command line run code" and lib-test "test.php"
+    // became absolute, breaking 7 tests. Gate on the flag.
+    // The lint path does NOT resolve (probed round 31: oracle `-l
+    // bad.php` names "bad.php") — it never calls this function.
+    // Resolve with the translated expand_filepath (not
+    // std::fs::canonicalize): like C it also populates the
+    // realpath cache (see the included_files block below).
+    let resolved: Option<String> = if resolve_filename {
+        let cname = CString::new(filename).unwrap();
+        let mut realbuf = vec![0 as c_char; 4096];
+        let real = mfw::expand_filepath(cname.as_ptr(), realbuf.as_mut_ptr());
+        if real.is_null() {
+            None
+        } else {
+            Some(
+                unsafe { ::std::ffi::CStr::from_ptr(real) }
+                    .to_string_lossy()
+                    .into_owned(),
+            )
+        }
+    } else {
+        None
+    };
+    let compile_filename: &str = resolved.as_deref().unwrap_or(filename);
     let cstr = CString::new(code).unwrap();
     let src = zend_string_init(cstr.as_ptr(), code.len(), false);
     // Call through the `zend_compile_string` pointer, the real engine
     // dispatch path (set by request_startup above).
     let compile = c::zend_compile_string.expect("zend_compile_string wired");
-    let fname = CString::new(filename).unwrap();
+    let fname = CString::new(compile_filename).unwrap();
     let op_array = compile(
         src as *mut c::zend_string,
         fname.as_ptr(),
@@ -4425,24 +4514,16 @@ unsafe fn eval_code_unit(code: &str, filename: &str, cli_mode: bool) -> Option<i
     // C only does this when the file was opened from a path (not
     // stdin: filename is "Standard input code", and not -r: "Command
     // line code" fails expand_filepath) and uses the expanded real
-    // path. Resolve with the translated expand_filepath (not
-    // std::fs::canonicalize): like C it resolves the real path AND
-    // populates the realpath cache, so realpath_cache_get() sees the
-    // script's directory (realpath_cache). A NULL return
-    // (unresolvable) adds nothing, like C.
+    // path. Round 33: reuse the resolution above (same path,
+    // already canonicalized); a NULL return (unresolvable) adds
+    // nothing, like C.
     if filename != "Standard input code"
         && filename != "Command line code"
         && filename != "Command line begin code"
         && filename != "Command line run code"
         && filename != "Command line end code"
     {
-        let cname = CString::new(filename).unwrap();
-        let mut realbuf = vec![0 as c_char; 4096];
-        let real = mfw::expand_filepath(cname.as_ptr(), realbuf.as_mut_ptr());
-        if !real.is_null() {
-            let path = unsafe { ::std::ffi::CStr::from_ptr(real) }
-                .to_string_lossy()
-                .into_owned();
+        if let Some(path) = &resolved {
             let zstr = zend_string_init(path.as_ptr() as *const c_char, path.len(), false);
             let added = h::zend_hash_add_empty_element(
                 std::mem::transmute(&raw mut ea::executor_globals.included_files),
@@ -4584,6 +4665,7 @@ unsafe fn run_script_inner(
     cli_mode: bool,
     argv: &[String],
     cli_run_mode: CliRunMode<'_>,
+    resolve_filename: bool,
 ) -> (Vec<u8>, i32) {
     let _mm = crate::init_mm_for_tests();
     if cli_mode {
@@ -4651,22 +4733,51 @@ unsafe fn run_script_inner(
     // activates the auto-globals ($_SERVER comes from
     // register_server_variables).
     let script_path = argv.first().map(|s| s.as_str()).unwrap_or(filename);
-    let mut argv_ptrs: Vec<*mut c_char> = Vec::with_capacity(argv.len().max(1));
-    if argv.is_empty() {
-        argv_ptrs.push(CString::new(script_path).unwrap().into_raw());
+    // Round 33: C's do_cli sets SG(request_info).argc/argv in pass
+    // 2 — the immediate modes (-i/-m, php_cli.c:639) print before
+    // pass 2 runs, so argc is 0 and argv NULL there (no $argv/$argc
+    // anywhere: php_build_argv returns early on argc==0 and
+    // php_auto_globals_create_server only copies argv/argc into
+    // $_SERVER when argc!=0). The bin passes an empty argv for -i;
+    // do NOT force a script_path entry here (the old code did,
+    // giving -i $argv=["Standard input code"]).
+    let (argc, argv_ptr) = if argv.is_empty() {
+        (0, std::ptr::null_mut())
     } else {
+        let mut argv_ptrs: Vec<*mut c_char> = Vec::with_capacity(argv.len());
         for a in argv {
             argv_ptrs.push(CString::new(a.as_str()).unwrap().into_raw());
         }
-    }
-    let argc = argv_ptrs.len() as ::core::ffi::c_int;
-    let argv_ptr = argv_ptrs.leak().as_mut_ptr();
+        let argc = argv_ptrs.len() as ::core::ffi::c_int;
+        (argc, argv_ptrs.leak().as_mut_ptr())
+    };
     shim::sapi_globals.request_info.argc = argc;
     shim::sapi_globals.request_info.argv = argv_ptr;
     crate::zend_alloc_shim::CLI_PHP_SELF =
         CString::new(script_path).unwrap().into_raw();
+    // Round 33: CLI_SCRIPT_FILENAME is the script FILE (C's
+    // script_filename, set only when a file was opened via
+    // cli_seek_file_begin; "filenames are empty for stdin",
+    // sapi_cli_register_variables) — NOT php_self. The harness
+    // set both from script_path, so -r/stdin/-R/-i all showed
+    // "Standard input code"/"Command line code" while the oracle
+    // shows "". A real file path (or the lib-test "test.php"
+    // stand-in, which the argv test expects verbatim) passes
+    // through; the magic literals become "".
+    let script_filename = if matches!(
+        filename,
+        "Standard input code"
+            | "Command line code"
+            | "Command line begin code"
+            | "Command line run code"
+            | "Command line end code"
+    ) {
+        ""
+    } else {
+        filename
+    };
     crate::zend_alloc_shim::CLI_SCRIPT_FILENAME =
-        CString::new(script_path).unwrap().into_raw();
+        CString::new(script_filename).unwrap().into_raw();
     // CLI `-d` overrides (see `run_script_named`). Values pass
     // through normalize_ini_value_fallback first: the C CLI parses
     // -d pairs as ini syntax, so `error_reporting=E_ALL` arrives
@@ -5037,7 +5148,9 @@ unsafe fn run_script_inner(
             // the contents are read once by the bin, which already
             // verified the file opens).
             if let Some(b) = &begin {
-                if let Some(forced) = eval_code_unit(b, "Command line begin code", true) {
+                if let Some(forced) =
+                    eval_code_unit(b, "Command line begin code", true, false)
+                {
                     ea::executor_globals.exit_status = forced;
                 }
             }
@@ -5064,19 +5177,21 @@ unsafe fn run_script_inner(
                     set_argn_argi(&buf, index);
                     if let Some(r) = &run {
                         if let Some(forced) =
-                            eval_code_unit(r, "Command line run code", true)
+                            eval_code_unit(r, "Command line run code", true, false)
                         {
                             ea::executor_globals.exit_status = forced;
                         }
                     } else if let Some((path, contents)) = &file {
-                        if let Some(forced) = eval_code_unit(contents, path, true) {
+                        // Round 33: the -F file is a real file C
+                        // re-opens per line — resolve its path.
+                        if let Some(forced) = eval_code_unit(contents, path, true, true) {
                             ea::executor_globals.exit_status = forced;
                         }
                     }
                 }
             }
             if let Some(e) = &end {
-                if let Some(forced) = eval_code_unit(e, "Command line end code", true) {
+                if let Some(forced) = eval_code_unit(e, "Command line end code", true, false) {
                     ea::executor_globals.exit_status = forced;
                 }
             }
@@ -5093,7 +5208,7 @@ unsafe fn run_script_inner(
     // Some(255) and forces the exit code; anything else reads
     // EG(exit_status) AFTER the tail (round 18: the tail may set it
     // to 255 for a swallowed shutdown exception, bug77751).
-    let forced = eval_code_unit(code, filename, cli_mode);
+    let forced = eval_code_unit(code, filename, cli_mode, resolve_filename);
     request_tail();
     // Round 18: restore EG(bailout) (stack slot, see above).
     ea::executor_globals.bailout = __orig_bailout;

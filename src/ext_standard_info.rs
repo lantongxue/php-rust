@@ -3924,9 +3924,9 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 81] = unsafe {
-    ::core::mem::transmute::<[u8; 81], [::core::ffi::c_char; 81]>(
-        *b" './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype'\0",
+pub const CONFIGURE_COMMAND: [::core::ffi::c_char; 167] = unsafe {
+    ::core::mem::transmute::<[u8; 167], [::core::ffi::c_char; 167]>(
+        *b" './configure'  '--disable-all' '--enable-cli' '--without-pear' '--enable-ctype' '--with-mysqli=mysqlnd' '--enable-pdo' '--with-pdo-mysql=mysqlnd' '--with-pdo-sqlite'\0",
     )
 };
 pub const PHP_CONFIG_FILE_PATH: [::core::ffi::c_char; 15] =
