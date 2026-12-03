@@ -160,6 +160,7 @@ use crate::zend_language_scanner as s;
 use crate::zend_string::{
     zend_interned_strings_activate, zend_string_copy, zend_string_init, zend_string_release,
 };
+use crate::zend_stream as zs;
 use std::ffi::{c_char, CString};
 use std::sync::{Mutex, Once};
 
@@ -4876,6 +4877,69 @@ fn normalize_ini_value_fallback(raw_value: &str) -> Option<String> {
     }
 }
 
+/// Round 37: compile a file-backed primary script through the translated
+/// `zend_compile_file` (Zend/zend_language_scanner.l: `open_file_for_scanning`),
+/// the path C's `php_execute_script` takes. Returns None when the file
+/// could not be opened with plain `fopen` (the caller falls back to
+/// `zend_compile_string` on the bytes the bin already read); Some(op_array)
+/// otherwise — including Some(NULL) on a compile error, which must NOT
+/// fall back (the parse error is already recorded in EG(exception)).
+/// The file is opened with plain `fopen`, like C's `cli_seek_file_begin`
+/// (sapi/cli/php_cli.c), NOT the PHP stream wrapper: the wrapper enforces
+/// `open_basedir`, which C's CLI does not apply to the primary script
+/// (bug24313 / bug41655_1 set `open_basedir` outside the test dir and
+/// must still run). `opened_path` is filled from the resolved real path,
+/// like `php_execute_script`'s `expand_filepath` fill, so the compiled
+/// filename stays the real path (round 33). `primary_script` is set like
+/// `cli_seek_file_begin` does. The handle is destroyed right after
+/// compile, like the translated `compile_filename` does for includes.
+unsafe fn compile_file_primary(
+    filename: &str,
+    resolved: Option<&str>,
+) -> Option<*mut c::zend_op_array> {
+    let fname_c = CString::new(filename).ok()?;
+    let fp = libc::fopen(fname_c.as_ptr(), b"rb\0".as_ptr() as *const c_char);
+    if fp.is_null() {
+        return None;
+    }
+    let mut fh: s::zend_file_handle = std::mem::zeroed();
+    zs::zend_stream_init_fp(
+        std::mem::transmute(&mut fh),
+        fp as *mut zs::FILE,
+        fname_c.as_ptr(),
+    );
+    if let Some(path) = resolved {
+        let cpath = CString::new(path).unwrap();
+        fh.opened_path =
+            std::mem::transmute(zend_string_init(cpath.as_ptr(), path.len(), false));
+    }
+    fh.primary_script = true;
+    let op_array = s::compile_file(&mut fh, s::ZEND_REQUIRE);
+    // The scanner module's extern declaration of this fn is private;
+    // call the public definition in zend_stream.rs instead (same
+    // function, same layout — the handle pointer is transmuted).
+    zs::zend_destroy_file_handle(std::mem::transmute(&mut fh));
+    Some(std::mem::transmute(op_array))
+}
+
+/// The `zend_compile_string` path (string sources: `-r`, stdin, eval,
+/// lib tests). Kept as a helper so `eval_code_unit` can fall back to it
+/// when the file open fails.
+unsafe fn compile_string_path(
+    src: *mut crate::zend_string::zend_string,
+    compile_filename: &str,
+) -> *mut c::zend_op_array {
+    // Call through the `zend_compile_string` pointer, the real engine
+    // dispatch path (set by request_startup above).
+    let compile = c::zend_compile_string.expect("zend_compile_string wired");
+    let fname = CString::new(compile_filename).unwrap();
+    compile(
+        src as *mut c::zend_string,
+        fname.as_ptr(),
+        s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position,
+    )
+}
+
 /// Round 32: compile + optimize + execute ONE code string inside
 /// the current request, mirroring zend_eval_string_ex(code, NULL,
 /// filename, 1) — the unit C's PROCESS_STDIN loop evaluates per
@@ -4945,15 +5009,33 @@ unsafe fn eval_code_unit(
     let compile_filename: &str = resolved.as_deref().unwrap_or(filename);
     let cstr = CString::new(code).unwrap();
     let src = zend_string_init(cstr.as_ptr(), code.len(), false);
-    // Call through the `zend_compile_string` pointer, the real engine
-    // dispatch path (set by request_startup above).
-    let compile = c::zend_compile_string.expect("zend_compile_string wired");
-    let fname = CString::new(compile_filename).unwrap();
-    let op_array = compile(
-        src as *mut c::zend_string,
-        fname.as_ptr(),
-        s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position,
-    );
+    // Round 37: file-backed scripts (CLI `-f` via run_script_file, the
+    // `-F` file in the PROCESS_STDIN arm) compile through the translated
+    // `zend_compile_file` (Zend/zend_language_scanner.l:
+    // `open_file_for_scanning`), the path C's `php_execute_script`
+    // takes — NOT `zend_compile_string`. That matters for
+    // `zend.multibyte`: `open_file_for_scanning` runs
+    // `zend_multibyte_set_filter(NULL)`, so the script encoding is
+    // detected from the file (BOM / `zend.script_encoding`) and the
+    // whole buffer is converted to the internal encoding before
+    // scanning, while `zend_prepare_string_for_scanning` (the
+    // compile_string path) forces the internal encoding. Compiling a
+    // UTF-8 file through `compile_string` with a CP932 internal
+    // encoding mangles it into a parse error (zend_multibyte-02) and
+    // skips the conversion entirely for EUC-JP / ISO-8859-1
+    // (zend_multibyte-03/-05/-13). String sources (`-r`, stdin, eval,
+    // lib tests) keep `compile_string` — the oracle treats them the
+    // same way (`zend_prepare_string_for_scanning`).
+    let op_array: *mut c::zend_op_array = if resolve_filename {
+        match compile_file_primary(filename, resolved.as_deref()) {
+            Some(op) => op,
+            // Unreachable in practice (the bin already read the file),
+            // but keep today's behavior instead of failing outright.
+            None => compile_string_path(src, compile_filename),
+        }
+    } else {
+        compile_string_path(src, compile_filename)
+    };
     if op_array.is_null() {
         if cli_mode {
             // C's zenderror throws a ParseError exception instead of
@@ -5522,6 +5604,57 @@ unsafe fn run_script_inner(
     // $argc/$argv into $_SERVER['argc'/'argv'], and
     // sapi_cli_register_variables fills the rest of $_SERVER).
     let _ = mv::php_hash_environment();
+    // Round 37: mirror php_request_startup's output-handler startup
+    // (main/main.c:1953-1963, translated in main_main.rs:6086): if the
+    // `output_handler` ini is set, start it as the request's first
+    // output handler; else if `output_buffering` is set, start a
+    // default buffer; else if `implicit_flush`, enable it. C does this
+    // inside php_request_startup, but the harness applies `-d` AFTER
+    // request_startup, so the block must run after the -d loop above
+    // (PG(output_handler) is only set then). Without it the ini
+    // handler never started: mb_output_handler_pass's first
+    // ob_end_flush() found no buffer, and htmlent's output was never
+    // converted to HTML-ENTITIES (both set
+    // output_handler=mb_output_handler in --INI--). The return value
+    // is ignored, like C (a bad handler name just leaves no buffer).
+    // The oh zval is released after the call, like C's zval_ptr_dtor:
+    // the handler holds its own copy of the name (fcall_info_init).
+    if !mm::core_globals.output_handler.is_null()
+        && unsafe { *mm::core_globals.output_handler } != 0
+    {
+        let handler =
+            unsafe { std::ffi::CStr::from_ptr(mm::core_globals.output_handler) };
+        let mut oh = h::_zval_struct {
+            value: h::_zend_value { lval: 0 },
+            u1: h::C2RustUnnamed_0 { type_info: 0 },
+            u2: h::C2RustUnnamed { next: 0 },
+        };
+        let zstr = zend_string_init(
+            handler.as_ptr(),
+            handler.to_bytes().len(),
+            false,
+        );
+        oh.value.str_0 = std::mem::transmute(zstr);
+        oh.u1.type_info = z::IS_STRING_EX as u32;
+        mo::php_output_start_user(
+            std::mem::transmute(&mut oh),
+            0,
+            mo::PHP_OUTPUT_HANDLER_STDFLAGS,
+        );
+        zend_string_release(zstr);
+    } else if mm::core_globals.output_buffering != 0 {
+        mo::php_output_start_user(
+            std::ptr::null_mut(),
+            if mm::core_globals.output_buffering > 1 {
+                mm::core_globals.output_buffering as usize
+            } else {
+                0
+            },
+            mo::PHP_OUTPUT_HANDLER_STDFLAGS,
+        );
+    } else if mm::core_globals.implicit_flush {
+        mo::php_output_set_implicit_flush(1);
+    }
 
     // Round 31: non-execute CLI modes (-l lint, --ini=diff,
     // --ri main) branch here, after the shared request setup

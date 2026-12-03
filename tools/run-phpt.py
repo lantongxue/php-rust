@@ -185,6 +185,29 @@ def extract_stdin_raw(path):
     return m.group(1) if m else None
 
 
+def extract_file_raw(path):
+    """Raw bytes of the --FILE-- section, if any. parse_phpt reads the
+    file as UTF-8 with errors="replace", so non-UTF-8 bytes in
+    --FILE-- (mbstring zend_multibyte-01/-04/-08, bug26639,
+    casefold, mb_ereg*, mb_output_handler_*, mb_send_mail*,
+    simpletest) become U+FFFD before either binary sees them — the
+    oracle itself then fails zend_multibyte-04 under the runner
+    (its EXPECT is the CP932 conversion of the raw bytes). Re-read
+    the file as bytes and slice the section out, like
+    extract_stdin_raw does for --STDIN--. Returns None when the test
+    has no --FILE-- section."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+    except OSError:
+        return None
+    m = re.search(rb"(?ms)^--FILE--\r?\n(.*?)^--[A-Z_]+--", data)
+    if m:
+        return m.group(1)
+    m = re.search(rb"(?ms)^--FILE--\r?\n(.*)\Z", data)
+    return m.group(1) if m else None
+
+
 def run_php(cmd, code_path, ini, env_extra, stdin_data=None):
     """Run one PHP file; returns (exit_code, merged stdout+stderr).
 
@@ -375,8 +398,14 @@ def main():
                 test_dir, f".run-phpt-{os.getpid()}-{stem}.php")
             skip_path = os.path.join(
                 test_dir, f".run-phpt-{os.getpid()}-{stem}.skip.php")
-            with open(code_path, "w") as tf:
-                tf.write(sections["FILE"])
+            # Round 37: write the test file as raw bytes (see
+            # extract_file_raw) — the text-mode write would mangle
+            # non-UTF-8 --FILE-- bytes into U+FFFD.
+            file_bytes = extract_file_raw(path)
+            if file_bytes is None:
+                file_bytes = sections["FILE"].encode("utf-8")
+            with open(code_path, "wb") as tf:
+                tf.write(file_bytes)
             # Round 17: snapshot the test dir so test-created files
             # (e.g. a mkdir'd directory) can be removed before the
             # Rust run and after it — otherwise the oracle run leaves
