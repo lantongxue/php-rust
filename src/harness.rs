@@ -287,6 +287,18 @@ fn standard_module_entry() -> *mut c::_zend_module_entry {
         module.name = b"standard\0".as_ptr() as *mut c_char;
         module.version = mm::PHP_VERSION.as_ptr();
         module.module_number = STANDARD_MODULE_NUMBER;
+        // Round 34: the standard entry's info function. C's
+        // basic_module_entry has PHP_MINFO_FUNCTION(basic)
+        // (ext/standard/basic_functions.c:504), which prints
+        // "Dynamic Library Support" (dl submodule) + "Path to
+        // sendmail" (mail submodule) + the standard ini entries
+        // (assert submodule). Without it php_info_print_module falls
+        // back to the plain "Version" row (ext/standard/info.c:152)
+        // — the same class of gap round 19 fixed for the Core entry
+        // below (cross-module fn pointer, same transmute idiom).
+        let info_func: unsafe extern "C" fn(*mut bf::zend_module_entry) =
+            bf::zm_info_basic;
+        module.info_func = Some(std::mem::transmute(info_func));
         let deps = Box::leak(Box::new([
             c::_zend_module_dep {
                 name: b"uri\0".as_ptr() as *const c_char,
@@ -1183,14 +1195,27 @@ pub unsafe fn request_startup() {
     // 1, php_verror HTML-escapes error text (the .phpt baseline's
     // `&quot;file&quot;` wrappers), while the oracle CLI prints
     // it raw.
-    for (name, value) in [
-        ("html_errors", "0"),
-        ("implicit_flush", "1"),
-        ("output_buffering", "0"),
-        ("max_execution_time", "0"),
-        ("max_input_time", "-1"),
-    ] {
-        apply_ini_entry(name, value);
+    // Round 34: skip the whole HARDCODED_INI loop in server mode.
+    // The list belongs to the plain CLI SAPI only (sapi/cli/
+    // php_cli.c:116-121); the cli-server SAPI has no hardcoded ini
+    // list, so under -S the core defaults stand: html_errors=1
+    // (the oracle server HTML-formats errors — the harness's HTML
+    // branch in cli_error_cb, round 19, never fired because this
+    // loop forced it to 0), implicit_flush=0 and
+    // max_execution_time=30. output_buffering=0 and
+    // max_input_time=-1 already equal their defaults, so skipping
+    // them is a no-op. Probed oracle -S ini_get: html_errors=1,
+    // implicit_flush=0, max_execution_time=30 (vs the CLI's 0/1/0).
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        for (name, value) in [
+            ("html_errors", "0"),
+            ("implicit_flush", "1"),
+            ("output_buffering", "0"),
+            ("max_execution_time", "0"),
+            ("max_input_time", "-1"),
+        ] {
+            apply_ini_entry(name, value);
+        }
     }
     // Round 17: reset EG(error_reporting) per request from the ini
     // entry — mirror OnUpdateErrorReporting (Zend/zend.c:111): NULL

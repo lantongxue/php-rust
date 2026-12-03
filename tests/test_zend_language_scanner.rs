@@ -3471,3 +3471,91 @@ fn end_to_end_cli_execute_realpath_round33() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_html_errors_round34() {
+    // Round 34: the cli-server SAPI has no HARDCODED_INI list
+    // (sapi/cli/php_cli.c:116-121 belongs to the plain CLI SAPI
+    // only), so under -S the core defaults stand: html_errors=1,
+    // implicit_flush=0, max_execution_time=30. Errors are
+    // HTML-formatted in the response body (main/main.c:1498-1507);
+    // parse errors name the absolute path (opened_path, like -f).
+    // Expected outputs from the C oracle (tmp/probe-r34/).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r34srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("ini.php"),
+        "<?php foreach ([\"html_errors\",\"implicit_flush\",\"max_execution_time\"] as $k) { echo \"$k=\", ini_get($k), \"\\n\"; }\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("bad.php"), "<?php $x = ;\n").unwrap();
+    std::fs::write(
+        dir.join("warn.php"),
+        "<?php echo $undef_var_r34; echo \"after\\n\";\n",
+    )
+    .unwrap();
+
+    // Grab a free port first, then hand it to the server.
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let get = |path: &str| -> String {
+        // One fresh connection per request (HTTP/1.0 closes it);
+        // poll until the server accepts.
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let body = get("/ini.php");
+    assert!(
+        body.contains("html_errors=1\nimplicit_flush=0\nmax_execution_time=30\n"),
+        "ini defaults under -S: {body}"
+    );
+    let body = get("/bad.php");
+    assert!(
+        body.contains(&format!(
+            "<b>Parse error</b>:  syntax error, unexpected token &quot;;&quot; in <b>{abs}/bad.php</b> on line <b>1</b><br />"
+        )),
+        "parse error under -S: {body}"
+    );
+    let body = get("/warn.php");
+    assert!(
+        body.contains(&format!(
+            "<b>Warning</b>:  Undefined variable $undef_var_r34 in <b>{abs}/warn.php</b> on line <b>1</b><br />"
+        )),
+        "warning under -S: {body}"
+    );
+    assert!(body.contains("after\n"), "script continues after warning: {body}");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -1273,9 +1273,22 @@ fn main() -> ExitCode {
     // 19).
     let ini = a.ini.clone();
     let ini_raw = a.ini_raw.clone();
+    // Round 34: C prepends HARDCODED_INI only for the plain CLI
+    // SAPI (sapi/cli/php_cli.c:1344-1346: `if (sapi_module_ptr ==
+    // &cli_sapi_module)`); under -S the SAPI is the cli-server one
+    // and the core defaults stand (html_errors=1, implicit_flush=0,
+    // max_execution_time=30 — probed oracle -S ini_get). An
+    // immediate (-i/-v/-m) always wins over -S and runs as the plain
+    // CLI (C's getopt loop exits on -i/-v/-m, resetting the SAPI
+    // pointer), so the list still applies then.
     let ini_entries = {
         let refs: Vec<&str> = ini_raw.iter().map(|s| s.as_str()).collect();
-        format!("{HARDCODED_INI}{}", harness::build_ini_entries(&refs))
+        let hardcoded = if a.server_addr.is_some() && a.immediate.is_none() {
+            ""
+        } else {
+            HARDCODED_INI
+        };
+        format!("{hardcoded}{}", harness::build_ini_entries(&refs))
     };
     unsafe {
         harness::set_ini_entries(&ini_entries);
