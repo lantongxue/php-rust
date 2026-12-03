@@ -5425,3 +5425,51 @@ fn end_to_end_re_standard_order_round45() {
     assert!(cpos("php_user_filter") < cpos("StreamBucket"), "php_user_filter must precede StreamBucket");
     assert!(cpos("StreamBucket") < cpos("Directory"), "StreamBucket must precede Directory");
 }
+
+#[test]
+fn end_to_end_get_constants_class_order_round46() {
+    // Round 46: getConstants category order and get_declared_classes
+    // order must follow C's sorted MINIT order — zend_startup_modules
+    // (Zend/zend_API.c:2624) sorts the module registry before running
+    // the MINITs, so constants and classes register in sorted order
+    // (Core, date, pcre, sqlite3, hash, json, mbstring, standard,
+    // random, mysqli), while function tables register in
+    // php_modules[] insertion order. The harness used to register
+    // constants/classes in insertion order (standard first, random
+    // before PDO, mysqli before PDO, __PHP_Incomplete_Class before
+    // the date classes, PHP_CLI_PROCESS_TITLE after STDIN/OUT/ERR).
+    // Expected orderings from the C oracle (tmp/probe-r46/).
+    let code = r#"echo implode(',', array_keys(get_defined_constants(true))), "\n"; echo implode(',', array_keys(get_defined_constants(true)['Core'])), "\n"; $cs = get_declared_classes(); $s = ['DateTime','SQLite3','HashContext','JsonException','Uri\Rfc3986\Uri','SplFileObject','__PHP_Incomplete_Class','PDO','Random\Randomizer','ReflectionClass','mysqli']; echo implode(',', array_map(fn($c) => array_search($c, $cs), $s));"#;
+    let (out, err, rc) = cli_run(&["-r", code], None);
+    assert_eq!(rc, 0);
+    assert_eq!(err, "");
+    let mut lines = out.lines();
+    let cats = lines.next().unwrap_or("");
+    assert_eq!(
+        cats,
+        "Core,date,pcre,sqlite3,hash,json,mbstring,standard,random,mysqli",
+        "getConstants category order"
+    );
+    let core = lines.next().unwrap_or("");
+    let cpos = |name: &str| {
+        core.find(name)
+            .unwrap_or_else(|| panic!("Core constants missing {name}"))
+    };
+    // Core ends ...PHP_BINARY, PHP_CLI_PROCESS_TITLE, STDIN, STDOUT,
+    // STDERR on the oracle (the title used to register after STDIN).
+    assert!(cpos("PHP_BINARY") < cpos("PHP_CLI_PROCESS_TITLE"), "PHP_CLI_PROCESS_TITLE must follow PHP_BINARY");
+    assert!(cpos("PHP_CLI_PROCESS_TITLE") < cpos("STDIN"), "STDIN must follow PHP_CLI_PROCESS_TITLE");
+    assert!(cpos("STDIN") < cpos("STDOUT"), "STDOUT must follow STDIN");
+    assert!(cpos("STDOUT") < cpos("STDERR"), "STDERR must follow STDOUT");
+    let idx: Vec<i64> = lines
+        .next()
+        .unwrap_or("")
+        .split(',')
+        .map(|s| s.parse().unwrap_or(-1))
+        .collect();
+    assert_eq!(idx.len(), 11, "class sentinel indices: {idx:?}");
+    assert!(idx.iter().all(|&i| i >= 0), "all sentinels must exist: {idx:?}");
+    for w in idx.windows(2) {
+        assert!(w[0] < w[1], "class order must increase: {idx:?}");
+    }
+}
