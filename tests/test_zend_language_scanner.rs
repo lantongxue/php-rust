@@ -4188,3 +4188,193 @@ fn end_to_end_cli_process_title_server_round39() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Round 40 helper: like cli_run but byte-exact (stdin bytes in,
+/// stdout/stderr bytes out) — the multibyte stdin cases are not
+/// valid UTF-8, so the lossy String form would hide the difference.
+fn cli_run_bytes(args: &[&str], stdin: Option<&[u8]>) -> (Vec<u8>, Vec<u8>, i32) {
+    use std::io::Write;
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut cmd = std::process::Command::new(php);
+    cmd.args(args).env_remove("PHP_INI_SCAN_DIR");
+    if stdin.is_some() {
+        cmd.stdin(std::process::Stdio::piped());
+    }
+    let mut child = cmd
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap_or_else(|e| panic!("failed to run {php}: {e}"));
+    if let Some(input) = stdin {
+        child.stdin.take().unwrap().write_all(input).unwrap();
+    }
+    let out = child.wait_with_output().unwrap();
+    (out.stdout, out.stderr, out.status.code().unwrap_or(-1))
+}
+
+#[test]
+fn end_to_end_cli_stdin_compile_file_round40() {
+    // Round 40: stdin scripts (and lint, and -s/-w stdin) compile
+    // through zend_compile_file on the raw bytes — the path C's
+    // do_cli takes (zend_stream_init_fp + php_execute_script /
+    // php_lint_script / open_file_for_scanning) — not
+    // zend_compile_string on a lossy String. That fixes three
+    // divergences found by probing (tmp/probe-r40/): empty stdin
+    // exited 255 silently (compile_string returns NULL for an
+    // empty source) and `php -l` on an empty file reported
+    // "Errors parsing"; multibyte stdin was never converted
+    // (UTF-8 under CP932) or died outright (EUC-JP: read_to_string
+    // fails on non-UTF-8 bytes); and -s/-w stdin truncated at the
+    // first non-UTF-8 byte. Also covers CG(skip_shebang), which
+    // C's do_cli sets after request startup: CLI scripts (and
+    // their includes) drop a leading #! line, while the -S server
+    // never sets it (probed: served shebang files print the #!
+    // line on both sides). All expected values below were probed
+    // on the oracle first.
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r40stdin-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+
+    // Empty stdin: rc 0, silent (was 255).
+    let (out, err, code) = cli_run_bytes(&[], Some(b""));
+    assert_eq!(code, 0, "empty stdin rc");
+    assert_eq!(out, b"");
+    assert_eq!(err, b"");
+    // Empty stdin after `--`: same.
+    let (out, err, code) = cli_run_bytes(&["--"], Some(b""));
+    assert_eq!(code, 0, "empty stdin after -- rc");
+    assert_eq!(out, b"");
+    assert_eq!(err, b"");
+
+    // Plain stdin script still runs, with __FILE__ / $argv.
+    let (out, _, code) = cli_run_bytes(&[], Some(b"<?php echo \"hi\";"));
+    assert_eq!(code, 0);
+    assert_eq!(out, b"hi");
+    let (out, _, code) = cli_run_bytes(
+        &["--", "foo", "bar"],
+        Some(b"<?php var_dump($argv);"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(
+        out,
+        b"array(3) {\n  [0]=>\n  string(19) \"Standard input code\"\n  [1]=>\n  string(3) \"foo\"\n  [2]=>\n  string(3) \"bar\"\n}\n"
+    );
+
+    // Shebang: dropped for CLI stdin and -f, kept by the server
+    // (server side probed, not spawned here).
+    let (out, _, code) = cli_run_bytes(
+        &[],
+        Some(b"#!/usr/bin/env php\n<?php echo \"shebang-ok\";"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, b"shebang-ok");
+    std::fs::write(
+        dir.join("shebang.php"),
+        b"#!/usr/bin/env php\n<?php echo \"shebang-ok\";",
+    )
+    .unwrap();
+    let (out, _, code) = cli_run_cwd(&dir, &["-f", "shebang.php"], None);
+    assert_eq!(code, 0);
+    assert_eq!(out, "shebang-ok");
+    let (out, _, code) = cli_run_cwd(&dir, &["-s", "shebang.php"], None);
+    assert_eq!(code, 0);
+    assert!(
+        !out.contains("#!/usr/bin/env php"),
+        "-s shows the shebang: {out}"
+    );
+    let (out, _, code) = cli_run_cwd(&dir, &["-w", "shebang.php"], None);
+    assert_eq!(code, 0);
+    assert_eq!(out, "<?php echo \"shebang-ok\";");
+
+    // Parse error in stdin still names "Standard input code".
+    let (out, err, code) = cli_run_bytes(&[], Some(b"<?php echo ( ;"));
+    assert_eq!(code, 255);
+    assert_eq!(
+        out,
+        b"\nParse error: syntax error, unexpected token \";\" in Standard input code on line 1\n"
+    );
+    assert_eq!(err, b"");
+
+    // Lint: empty file and empty stdin lint clean (were 255).
+    std::fs::write(dir.join("empty.php"), b"").unwrap();
+    let (out, _, code) = cli_run_cwd(&dir, &["-l", "empty.php"], None);
+    assert_eq!(code, 0);
+    assert_eq!(out, "No syntax errors detected in empty.php\n");
+    let (out, _, code) = cli_run_bytes(&["-l"], Some(b""));
+    assert_eq!(code, 0);
+    assert_eq!(out, b"No syntax errors detected in Standard input code\n");
+
+    // Multibyte stdin: UTF-8 script converted to the CP932
+    // internal encoding (zend_multibyte-02, via stdin instead
+    // of -f — was raw UTF-8 before, string(18)).
+    let (out, err, code) = cli_run_bytes(
+        &[
+            "-d",
+            "zend.multibyte=1",
+            "-d",
+            "zend.script_encoding=UTF-8",
+            "-d",
+            "internal_encoding=CP932",
+        ],
+        Some("<?php var_dump(bin2hex(\"テスト\"));".as_bytes()),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, b"string(12) \"836583588367\"\n");
+    assert_eq!(err, b"");
+    // EUC-JP stdin script converted to a UTF-8 internal encoding
+    // (was rc 255 before — read_to_string failed outright).
+    let (out, err, code) = cli_run_bytes(
+        &[
+            "-d",
+            "zend.multibyte=1",
+            "-d",
+            "zend.script_encoding=EUC-JP",
+            "-d",
+            "internal_encoding=UTF-8",
+        ],
+        Some(b"<?php $a = \"\xa5\xc6\xa5\xb9\xa5\xc8\"; var_dump(bin2hex($a));"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, b"string(18) \"e38386e382b9e38388\"\n");
+    assert_eq!(err, b"");
+
+    // Lint of a multibyte file under CP932: clean (was a parse
+    // error before — compile_string forced the internal encoding).
+    std::fs::write(
+        dir.join("mb02.php"),
+        "<?php\nvar_dump(bin2hex(\"テスト\"));\n?>\n".as_bytes(),
+    )
+    .unwrap();
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "zend.multibyte=1",
+            "-d",
+            "zend.script_encoding=UTF-8",
+            "-d",
+            "internal_encoding=CP932",
+            "-l",
+            "mb02.php",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "No syntax errors detected in mb02.php\n");
+
+    // -s / -w stdin with EUC-JP bytes: no truncation (before,
+    // -s gave 47 bytes and -w gave nothing).
+    let eucjp = b"<?php $a = \"\xa5\xc6\xa5\xb9\xa5\xc8\"; var_dump(bin2hex($a));";
+    let (out, err, code) = cli_run_bytes(&["-s"], Some(eucjp));
+    assert_eq!(code, 0);
+    assert_eq!(err, b"");
+    assert_eq!(out.len(), 453, "-s EUC-JP stdin truncated");
+    assert!(out.starts_with(b"<pre><code"), "-s output head");
+    let (out, err, code) = cli_run_bytes(&["-w"], Some(eucjp));
+    assert_eq!(code, 0);
+    assert_eq!(err, b"");
+    assert_eq!(out, eucjp);
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

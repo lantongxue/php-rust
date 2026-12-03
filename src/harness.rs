@@ -3168,7 +3168,7 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// instead (round 24 lesson).
 pub unsafe fn run_script(code: &str) -> Vec<u8> {
     let (out, _exit_code) =
-        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false);
+        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None);
     out
 }
 
@@ -3190,7 +3190,34 @@ pub unsafe fn run_script_named(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None)
+}
+
+/// Round 40: like `run_script_named`, but the code is raw stdin
+/// bytes (the CLI's no-file / `--` path): the script compiles
+/// through the translated `zend_compile_file` on an in-memory
+/// stream (see `compile_bytes_via_file`), the path C's do_cli
+/// takes for stdin (`zend_stream_init_fp` + `php_execute_script`),
+/// instead of `zend_compile_string`. The bytes are NOT decoded
+/// as UTF-8 first — the bin passes them straight through, so
+/// non-UTF-8 scripts (EUC-JP, ISO-8859-1) survive and the
+/// multibyte filter converts them, and an empty stdin compiles
+/// to an empty op_array instead of NULL (rc 0, not 255).
+pub unsafe fn run_script_stdin(
+    bytes: &[u8],
+    ini: &[(&str, &str)],
+    argv: &[String],
+) -> (Vec<u8>, i32) {
+    run_script_inner(
+        "",
+        "Standard input code",
+        ini,
+        true,
+        argv,
+        CliRunMode::Execute,
+        false,
+        Some(bytes),
+    )
 }
 
 /// Round 33: like `run_script_named`, but the code was read from a
@@ -3212,7 +3239,7 @@ pub unsafe fn run_script_file(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None)
 }
 
 /// Round 31: one `php -l` input: either a file the CLI could not
@@ -3223,7 +3250,7 @@ pub unsafe fn run_script_file(
 /// given, or "Standard input code").
 pub enum LintSource<'a> {
     OpenFailed { display: &'a str },
-    Source { code: &'a str, compile_filename: &'a str, display: &'a str },
+    Source { code: &'a [u8], compile_filename: &'a str, display: &'a str },
 }
 
 /// Round 31: what run_script_inner does after the shared request
@@ -3272,13 +3299,14 @@ pub unsafe fn lint_sources(
         argv,
         CliRunMode::Lint { sources },
         false,
+        None,
     )
 }
 
 /// Round 31: `php --ini=diff` — print the INI entries whose
 /// current value differs from the compiled-in default.
 pub unsafe fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
-    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false)
+    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None)
 }
 
 /// Round 31: `php --ri main` — print the Core (module 0) ini
@@ -3292,6 +3320,7 @@ pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (
         argv,
         CliRunMode::DisplayIniMain,
         false,
+        None,
     )
 }
 
@@ -3324,6 +3353,7 @@ pub unsafe fn process_stdin(
             end: end.map(str::to_string),
         },
         false,
+        None,
     )
 }
 
@@ -4937,6 +4967,59 @@ unsafe fn compile_file_primary(
     Some(std::mem::transmute(op_array))
 }
 
+/// Round 40: compile bytes through the translated `zend_compile_file`
+/// on an anonymous temp stream (`tmpfile`), the path C takes for stdin
+/// scripts (sapi/cli/php_cli.c: `zend_stream_init_fp(&file_handle,
+/// stdin, "Standard input code")` + `php_execute_script`) and for
+/// lint (main/main.c: `php_lint_script` → `zend_compile_file`) —
+/// NOT `zend_compile_string`. The string path is wrong for both:
+/// `compile_string` returns NULL for an empty source (Zend/
+/// zend_language_scanner.l:805), so empty stdin exited 255 silently
+/// and `php -l` on an empty file reported "Errors parsing"; and it
+/// forces the internal encoding (`zend_prepare_string_for_scanning`),
+/// so a UTF-8 stdin script under a CP932 internal encoding was
+/// never converted and an EUC-JP stdin script died outright (the
+/// bin's `read_to_string` fails on non-UTF-8 bytes). The file path
+/// (`open_file_for_scanning`) runs `zend_multibyte_set_filter(NULL)`
+/// so the encoding is detected and converted, and handles empty
+/// input like an empty file (probed: `-f empty.php` already worked).
+/// The bytes go through `tmpfile`, not `fmemopen`: the translated
+/// stdio fsizer does `fstat(fileno(stream))`, and an fmemopen
+/// stream has no fd (`fileno` returns -1, fstat fails, fixup
+/// fails with "Failed opening required" — probed in C), while a
+/// tmpfile stream has a real fd. `zend_destroy_file_handle`
+/// closes the stream (via the llist dtor / `zend_file_handle_dtor`
+/// → fclose), like `compile_file_primary` above, so no explicit
+/// fclose here. `primary_script` is set like C does for the stdin
+/// handle (php_cli.c:916) and `cli_seek_file_begin` does for files.
+unsafe fn compile_bytes_via_file(bytes: &[u8], filename: &str) -> *mut c::zend_op_array {
+    let fp = libc::tmpfile();
+    if fp.is_null() {
+        return std::ptr::null_mut();
+    }
+    if !bytes.is_empty() {
+        libc::fwrite(
+            bytes.as_ptr() as *const libc::c_void,
+            1,
+            bytes.len(),
+            fp,
+        );
+        libc::rewind(fp);
+    }
+    let fname_c = CString::new(filename).unwrap();
+    let mut fh: s::zend_file_handle = std::mem::zeroed();
+    zs::zend_stream_init_fp(
+        std::mem::transmute(&mut fh),
+        fp as *mut zs::FILE,
+        fname_c.as_ptr(),
+    );
+    fh.primary_script = true;
+    let op_array = s::compile_file(&mut fh, s::ZEND_REQUIRE);
+    // Same private-extern note as compile_file_primary above.
+    zs::zend_destroy_file_handle(std::mem::transmute(&mut fh));
+    std::mem::transmute(op_array)
+}
+
 /// The `zend_compile_string` path (string sources: `-r`, stdin, eval,
 /// lib tests). Kept as a helper so `eval_code_unit` can fall back to it
 /// when the file open fails.
@@ -4978,6 +5061,7 @@ unsafe fn eval_code_unit(
     filename: &str,
     cli_mode: bool,
     resolve_filename: bool,
+    stdin_bytes: Option<&[u8]>,
 ) -> Option<i32> {
     // Round 33: C's php_execute_script compiles the primary script
     // via zend_compile_file with the file handle's opened_path —
@@ -5051,7 +5135,13 @@ unsafe fn eval_code_unit(
     // (zend_multibyte-03/-05/-13). String sources (`-r`, stdin, eval,
     // lib tests) keep `compile_string` — the oracle treats them the
     // same way (`zend_prepare_string_for_scanning`).
-    let op_array: *mut c::zend_op_array = if resolve_filename {
+    let op_array: *mut c::zend_op_array = if let Some(bytes) = stdin_bytes {
+        // Round 40: a stdin script compiles through
+        // `zend_compile_file` on the raw bytes (see
+        // `compile_bytes_via_file`) — the path C's CLI takes for
+        // stdin. `code` is unused on this path (the bin passes "").
+        compile_bytes_via_file(bytes, compile_filename)
+    } else if resolve_filename {
         match compile_file_primary(filename, resolved.as_deref()) {
             Some(op) => op,
             // Unreachable in practice (the bin already read the file),
@@ -5250,6 +5340,7 @@ unsafe fn run_script_inner(
     argv: &[String],
     cli_run_mode: CliRunMode<'_>,
     resolve_filename: bool,
+    stdin_bytes: Option<&[u8]>,
 ) -> (Vec<u8>, i32) {
     let _mm = crate::init_mm_for_tests();
     if cli_mode {
@@ -5301,6 +5392,19 @@ unsafe fn run_script_inner(
         OUTPUT_STREAMING.store(true, std::sync::atomic::Ordering::SeqCst);
     }
     request_startup();
+    // Round 40: C's do_cli sets CG(skip_shebang) = 1 right after
+    // php_request_startup (sapi/cli/php_cli.c:936), so CLI scripts
+    // — and their includes, which compile through the same file
+    // path — drop a leading `#!` line instead of echoing it as
+    // inline HTML. The harness never set it, so both `-f` and
+    // stdin scripts printed the shebang (probed). The `-S`
+    // server never sets it (probed: served shebang files print
+    // the `#!` line on both sides), so this is gated on CLI mode
+    // and NOT server mode. Assigned per request, not just set:
+    // lib tests share one process, and a server-mode request
+    // must see it cleared again.
+    c::compiler_globals.skip_shebang =
+        cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst);
     OUTPUT.lock().unwrap().clear();
     // Round 19: live output for cli_mode (see output_write): the CLI
     // must stream like C's SAPI, or interactive children deadlock
@@ -5720,20 +5824,28 @@ unsafe fn run_script_inner(
             // C's php_lint_script (main/main.c:2818): compile via
             // zend_compile_file inside zend_try; on an exception,
             // zend_exception_error prints it and the caller prints
-            // "Errors parsing %s". The harness compiles each source
-            // via the same zend_compile_string pointer as the
-            // Execute path below (E_PARSE there — byte-identical
-            // output, see the R31 probe). The op_array is destroyed
-            // in C; the harness leaks it per source like the
-            // Execute path leaks its op_array (process-lifetime,
-            // the bin is short-lived). zend_exception_error clears
-            // EG(exception) itself (zend_exceptions.rs), so a later
-            // source compiles cleanly after an earlier failure.
-            // The compile filename is the realpath (C's
-            // open_file_for_scanning resolves it via
-            // expand_filepath, so parse errors name the absolute
-            // path); the display name is php_self (as given).
-            let compile = c::zend_compile_string.expect("zend_compile_string wired");
+            // "Errors parsing %s". The harness used to compile each
+            // source via the same zend_compile_string pointer as
+            // the Execute path — wrong in the same two ways as the
+            // stdin execute path (round 40): compile_string returns
+            // NULL for an empty source, so `php -l` on an empty
+            // file (or empty stdin) reported "Errors parsing" with
+            // rc 255, and it forces the internal encoding, so a
+            // multibyte file under a CP932 internal encoding
+            // failed to parse at all. Each source now compiles
+            // through zend_compile_file on its raw bytes (see
+            // compile_bytes_via_file), exactly like C. The
+            // op_array is destroyed in C; the harness leaks it per
+            // source like the Execute path leaks its op_array
+            // (process-lifetime, the bin is short-lived).
+            // zend_exception_error clears EG(exception) itself
+            // (zend_exceptions.rs), so a later source compiles
+            // cleanly after an earlier failure. The compile
+            // filename is the path AS GIVEN (probed round 31:
+            // oracle `-l bad.php` names "bad.php" — the lint path
+            // does NOT resolve via expand_filepath; only the
+            // execute path does); the display name is php_self
+            // (as given, or "Standard input code").
             let mut lint_rc: i32 = 0;
             for item in sources {
                 match item {
@@ -5742,24 +5854,16 @@ unsafe fn run_script_inner(
                         lint_rc = 1;
                     }
                     LintSource::Source { code, compile_filename, display } => {
-                        // Round 38: build the zend_string from the
-                        // raw pointer, not a CString — the buffer is
-                        // length-delimited, so a file with an embedded
-                        // NUL byte lints instead of panicking
-                        // (CString::new().unwrap() -> NulError); the
-                        // oracle lints such a file via
-                        // zend_compile_file on the raw bytes.
-                        let src = zend_string_init(
-                            code.as_ptr() as *const c_char,
-                            code.len(),
-                            false,
-                        );
-                        let fname = CString::new(*compile_filename).unwrap();
-                        let op_array = compile(
-                            src as *mut c::zend_string,
-                            fname.as_ptr(),
-                            s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position,
-                        );
+                        // Round 40: compile the raw bytes through
+                        // zend_compile_file (see above) — no
+                        // zend_string is built at all, so a file
+                        // with an embedded NUL byte still lints
+                        // (the round-38 fix for the old
+                        // CString::new().unwrap() panic is
+                        // subsumed: the buffer is length-delimited
+                        // through the file path too).
+                        let op_array =
+                            compile_bytes_via_file(code, compile_filename);
                         if op_array.is_null() {
                             if !ea::executor_globals.exception.is_null() {
                                 let ex_obj = ea::executor_globals.exception;
@@ -5772,7 +5876,6 @@ unsafe fn run_script_inner(
                                 format!("No syntax errors detected in {display}\n").as_bytes(),
                             );
                         }
-                        zend_string_release(src);
                     }
                 }
             }
@@ -5816,7 +5919,7 @@ unsafe fn run_script_inner(
             // verified the file opens).
             if let Some(b) = &begin {
                 if let Some(forced) =
-                    eval_code_unit(b, "Command line begin code", true, false)
+                    eval_code_unit(b, "Command line begin code", true, false, None)
                 {
                     ea::executor_globals.exit_status = forced;
                 }
@@ -5844,21 +5947,21 @@ unsafe fn run_script_inner(
                     set_argn_argi(&buf, index);
                     if let Some(r) = &run {
                         if let Some(forced) =
-                            eval_code_unit(r, "Command line run code", true, false)
+                            eval_code_unit(r, "Command line run code", true, false, None)
                         {
                             ea::executor_globals.exit_status = forced;
                         }
                     } else if let Some((path, contents)) = &file {
                         // Round 33: the -F file is a real file C
                         // re-opens per line — resolve its path.
-                        if let Some(forced) = eval_code_unit(contents, path, true, true) {
+                        if let Some(forced) = eval_code_unit(contents, path, true, true, None) {
                             ea::executor_globals.exit_status = forced;
                         }
                     }
                 }
             }
             if let Some(e) = &end {
-                if let Some(forced) = eval_code_unit(e, "Command line end code", true, false) {
+                if let Some(forced) = eval_code_unit(e, "Command line end code", true, false, None) {
                     ea::executor_globals.exit_status = forced;
                 }
             }
@@ -5875,7 +5978,7 @@ unsafe fn run_script_inner(
     // Some(255) and forces the exit code; anything else reads
     // EG(exit_status) AFTER the tail (round 18: the tail may set it
     // to 255 for a swallowed shutdown exception, bug77751).
-    let forced = eval_code_unit(code, filename, cli_mode, resolve_filename);
+    let forced = eval_code_unit(code, filename, cli_mode, resolve_filename, stdin_bytes);
     request_tail();
     // Round 18: restore EG(bailout) (stack slot, see above).
     ea::executor_globals.bailout = __orig_bailout;

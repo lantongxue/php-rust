@@ -764,10 +764,15 @@ fn parse_d(kv: &str) -> (String, String) {
 // Execution helpers
 // ---------------------------------------------------------------------
 
-/// Read all of stdin (the script, for `-` / no-file / lint-stdin).
-fn read_stdin() -> String {
-    let mut buf = String::new();
-    let _ = std::io::stdin().read_to_string(&mut buf);
+/// Read all of stdin as raw bytes (the script, for `-` / no-file /
+/// lint-stdin). Bytes, not a String: stdin scripts can be any
+/// encoding (EUC-JP, ISO-8859-1) or empty, and `read_to_string`
+/// fails on non-UTF-8 input (the EUC-JP stdin script died with
+/// rc 255 before round 40) while `from_utf8_lossy` would mangle
+/// it. The harness compiles the bytes through zend_compile_file.
+fn read_stdin_bytes() -> Vec<u8> {
+    let mut buf = Vec::new();
+    let _ = std::io::stdin().read_to_end(&mut buf);
     buf
 }
 
@@ -873,9 +878,11 @@ fn lint_sources(
             let display = if hide_argv { String::new() } else { p.clone() };
             match std::fs::read(&p) {
                 Ok(bytes) => {
-                    let code = String::from_utf8_lossy(&bytes).into_owned();
+                    // Round 40: raw bytes, not a lossy String —
+                    // the harness compiles them through
+                    // zend_compile_file (multibyte + NUL safe).
                     sources.push(LintSource::Source {
-                        code: Box::leak(code.into_boxed_str()),
+                        code: Box::leak(bytes.into_boxed_slice()),
                         compile_filename: Box::leak(p.into_boxed_str()),
                         display: Box::leak(display.into_boxed_str()),
                     });
@@ -890,9 +897,9 @@ fn lint_sources(
             // once. C loops forever here (`php -l -- <arg>`
             // re-lints stdin thousands of times) — deliberately
             // NOT reproduced.
-            let code = read_stdin();
+            let bytes = read_stdin_bytes();
             sources.push(LintSource::Source {
-                code: Box::leak(code.into_boxed_str()),
+                code: Box::leak(bytes.into_boxed_slice()),
                 compile_filename: "Standard input code",
                 display: "Standard input code",
             });
@@ -911,9 +918,11 @@ fn lint_sources(
             }
             match std::fs::read(p) {
                 Ok(bytes) => {
-                    let code = String::from_utf8_lossy(&bytes).into_owned();
+                    // Round 40: raw bytes, not a lossy String —
+                    // the harness compiles them through
+                    // zend_compile_file (multibyte + NUL safe).
                     sources.push(LintSource::Source {
-                        code: Box::leak(code.into_boxed_str()),
+                        code: Box::leak(bytes.into_boxed_slice()),
                         compile_filename: Box::leak(p.clone().into_boxed_str()),
                         display: Box::leak(p.clone().into_boxed_str()),
                     });
@@ -1500,15 +1509,32 @@ fn main() -> ExitCode {
                     run_snippet(&highlight_snippet(Some(&f), None), &ini, &argv, &f)
                 }
                 None => {
-                    let code = read_stdin();
+                    // Round 40: no string form of highlight_string
+                    // survives non-UTF-8 bytes (read_to_string
+                    // truncates, from_utf8_lossy mangles) — write
+                    // stdin to a temp file and highlight that,
+                    // the same idiom as the Strip arm below. The
+                    // oracle's -s output is identical for stdin
+                    // and file with the same bytes (probed).
+                    let bytes = read_stdin_bytes();
+                    let tmp = std::env::temp_dir().join(format!(
+                        "php-c2rust-highlight-{}.php",
+                        std::process::id()
+                    ));
+                    let path = tmp.to_string_lossy().into_owned();
+                    if std::fs::write(&tmp, &bytes).is_err() {
+                        return open_failed("Standard input code");
+                    }
                     let mut argv = vec!["Standard input code".to_string()];
                     argv.extend_from_slice(&c.positionals);
-                    run_snippet(
-                        &highlight_snippet(None, Some(&code)),
+                    let rc = run_snippet(
+                        &highlight_snippet(Some(&path), None),
                         &ini,
                         &argv,
                         "Standard input code",
-                    )
+                    );
+                    let _ = std::fs::remove_file(&tmp);
+                    rc
                 }
             }
         }
@@ -1525,11 +1551,15 @@ fn main() -> ExitCode {
                 None => {
                     // No string form of php_strip_whitespace:
                     // write stdin to a temp file and strip that.
-                    let code = read_stdin();
+                    // Round 40: raw bytes — the old read_to_string
+                    // truncated non-UTF-8 stdin at the first bad
+                    // byte (an EUC-JP stdin script stripped to
+                    // nothing).
+                    let bytes = read_stdin_bytes();
                     let tmp = std::env::temp_dir()
                         .join(format!("php-c2rust-strip-{}.php", std::process::id()));
                     let path = tmp.to_string_lossy().into_owned();
-                    if std::fs::write(&tmp, &code).is_err() {
+                    if std::fs::write(&tmp, &bytes).is_err() {
                         return open_failed("Standard input code");
                     }
                     let mut argv = vec!["Standard input code".to_string()];
@@ -1602,10 +1632,17 @@ fn main() -> ExitCode {
                     run_snippet_file(&code, &ini, &argv, &f)
                 }
                 None => {
-                    let code = read_stdin();
+                    // Round 40: stdin scripts compile through
+                    // zend_compile_file on the raw bytes (see
+                    // harness::run_script_stdin), the path C's
+                    // do_cli takes — not compile_string.
+                    let bytes = read_stdin_bytes();
                     let mut argv = vec!["Standard input code".to_string()];
                     argv.extend_from_slice(&c.positionals);
-                    run_snippet(&code, &ini, &argv, "Standard input code")
+                    let (_out, rc) = unsafe {
+                        harness::run_script_stdin(&bytes, &ini_refs(&ini), &argv)
+                    };
+                    ExitCode::from(rc as u8)
                 }
             }
         }
