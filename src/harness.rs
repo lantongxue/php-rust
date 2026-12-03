@@ -2083,31 +2083,18 @@ pub unsafe fn request_startup() {
         }
     });
     set_current_module(standard_module_entry());
-    // Round 13: standard-filters + user-filters MINITs
-    // (ext/standard/filters.c, user_filters.c). They MUST run
-    // AFTER the current_module assignment above, not up with
-    // the stream-wrappers init: `zm_startup_user_filters`
-    // registers the php_user_filter / StreamBucket classes, and
-    // `do_register_internal_class` derefs
-    // EG(current_module)->type (to decide whether the lowercase
-    // name is persistent) — with it NULL the first request
-    // segfaults on NULL+0x8c inside `zend_register_functions`
-    // before any method is processed (bisected 2026-12-02:
-    // the crash was in `register_class_php_user_filter`, not
-    // in the property declarations or `zend_empty_string`).
-    // PER REQUEST, not Once: php_init_stream_wrappers re-inits
-    // the filters hash every request, so the standard-filter
-    // factories must be re-registered each time; the dtors
-    // table is likewise re-init'd per request, so the bucket /
-    // brigade destructor ids must be re-registered too. The
-    // class re-registration is tolerated like the date classes,
-    // and the PSFS_* constants belong per request (the
-    // constants table is rebuilt per request — the round-12
-    // password lesson).
-    let result = sf::zm_startup_standard_filters(0, STANDARD_MODULE_NUMBER);
-    assert_eq!(result, sf::SUCCESS);
-    let result = uf::zm_startup_user_filters(0, STANDARD_MODULE_NUMBER);
-    assert_eq!(result, uf::SUCCESS);
+    // Round 45: the standard-filters + user-filters MINITs used
+    // to run here (round 13), but that put the PSFS_* constants
+    // FIRST in `--re standard`, while C registers them after the
+    // file symbols (BASIC_MINIT_SUBMODULE order in
+    // basic_functions.c: var, file, browscap, standard_filters,
+    // user_filters, password, ..., dir, ..., user_streams). They
+    // now run down with the other standard symbols, after
+    // `register_basic_functions_symbols` + `register_file_symbols`
+    // (the R13 constraint still holds there: current_module is
+    // standard, and php_init_stream_wrappers at startup already
+    // re-inited the filters hash, so the per-request factories
+    // still re-register after it).
     // Round 13: mirror PHP_RINIT_FUNCTION(basic)
     // (ext/standard/basic_functions.c:404-407) — each request
     // resets the page-stat globals to -1 so `php_statpage()`
@@ -2156,6 +2143,28 @@ pub unsafe fn request_startup() {
     // Round 19: back to standard — the classes below are standard's
     // (see the Core note above).
     set_current_module(standard_module_entry());
+    // Round 13: __PHP_Incomplete_Class
+    // (`register_class___PHP_Incomplete_Class`,
+    // ext/standard/basic_functions.c `zm_startup_basic`) + its
+    // object handlers (`php_register_incomplete_class_handlers`,
+    // ext/standard/incomplete_class.c). Same zm_startup_basic
+    // reason as AssertionError below: the full basic MINIT
+    // cannot run, so the class is registered directly here.
+    // (register_class___PHP_Incomplete_Class made pub in
+    // fixup-ext_standard_basic_functions.py step 7.) The result
+    // is stored in the module's own `php_ce_incomplete_class`
+    // static (incomplete_class.c defines it for real; var.c and
+    // basic_functions.c only declare it extern) and the handlers
+    // fill is idempotent, so it runs per request like the other
+    // registrars here. Without the class, unserialize() of an
+    // unknown class has nowhere to put the data; without the
+    // handlers, reading its properties fails.
+    // Round 45: this runs BEFORE AssertionError, matching C's
+    // `zm_startup_basic` order (incomplete class, then
+    // AssertionError, then RoundingMode) — it used to run after
+    // AssertionError, which put it second in `--re standard`.
+    ic::php_ce_incomplete_class = std::mem::transmute(bf::register_class___PHP_Incomplete_Class());
+    ic::php_register_incomplete_class_handlers();
     // Round 13: AssertionError (`register_class_AssertionError`,
     // ext/standard/basic_functions.c `zm_startup_basic`) — the
     // harness cannot run the full basic MINIT (it also
@@ -2183,24 +2192,6 @@ pub unsafe fn request_startup() {
     ast::assertion_error_ce = std::mem::transmute(bf::register_class_AssertionError(
         std::mem::transmute(ex::zend_ce_error),
     ));
-    // Round 13: __PHP_Incomplete_Class
-    // (`register_class___PHP_Incomplete_Class`,
-    // ext/standard/basic_functions.c `zm_startup_basic`) + its
-    // object handlers (`php_register_incomplete_class_handlers`,
-    // ext/standard/incomplete_class.c). Same zm_startup_basic
-    // reason as AssertionError above: the full basic MINIT
-    // cannot run, so the class is registered directly here.
-    // (register_class___PHP_Incomplete_Class made pub in
-    // fixup-ext_standard_basic_functions.py step 7.) The result
-    // is stored in the module's own `php_ce_incomplete_class`
-    // static (incomplete_class.c defines it for real; var.c and
-    // basic_functions.c only declare it extern) and the handlers
-    // fill is idempotent, so it runs per request like the other
-    // registrars here. Without the class, unserialize() of an
-    // unknown class has nowhere to put the data; without the
-    // handlers, reading its properties fails.
-    ic::php_ce_incomplete_class = std::mem::transmute(bf::register_class___PHP_Incomplete_Class());
-    ic::php_register_incomplete_class_handlers();
     // Round 17: RoundingMode enum (`register_class_RoundingMode`,
     // ext/standard/basic_functions.c `zm_startup_basic`) — same
     // spot as AssertionError above: the full basic MINIT cannot
@@ -2948,6 +2939,63 @@ pub unsafe fn request_startup() {
     // the round-11 CRYPT_* MINIT gap (those constants were
     // translated but never registered).
     bf::register_basic_functions_symbols(STANDARD_MODULE_NUMBER);
+    // Round 13: the file symbols (`register_file_symbols`,
+    // file.c `zm_startup_file`) — SEEK_SET/SEEK_CUR/SEEK_END,
+    // LOCK_SH/LOCK_EX/LOCK_UN/LOCK_NB, STREAM_NOTIFY_* (19
+    // constants, no overlap with the 269 above). Per request
+    // like the basic symbols. The full zm_startup_file cannot
+    // run (it would re-register the file ini entries, already
+    // wired via zend_ini_startup in round 12, and
+    // file_globals_ctor would reset def_chunk_size, which the
+    // harness sets to 8192), so only the symbols are called
+    // here. Without these, `flock($f, LOCK_EX)` throws an
+    // undefined-constant Error and the request bails out with
+    // truncated output (bisected 2026-12-02: the flock code
+    // itself was fine).
+    // Round 45: this used to run after the dir/user-streams
+    // MINITs below, but C's MINIT order is file before dir
+    // (BASIC_MINIT_SUBMODULE(file) is 2nd, dir is much later),
+    // so it moves up here — otherwise SEEK_*/FILE_* land after
+    // GLOB_*/STREAM_* in `--re standard`.
+    ef::register_file_symbols(STANDARD_MODULE_NUMBER);
+    // Round 13 (moved in round 45): standard-filters +
+    // user-filters MINITs (ext/standard/filters.c,
+    // user_filters.c). They MUST run AFTER a current_module
+    // assignment, not up with the stream-wrappers init:
+    // `zm_startup_user_filters` registers the php_user_filter /
+    // StreamBucket classes, and `do_register_internal_class`
+    // derefs EG(current_module)->type (to decide whether the
+    // lowercase name is persistent) — with it NULL the first
+    // request segfaults on NULL+0x8c inside
+    // `zend_register_functions` before any method is processed
+    // (bisected 2026-12-02: the crash was in
+    // `register_class_php_user_filter`, not in the property
+    // declarations or `zend_empty_string`).
+    // PER REQUEST, not Once: php_init_stream_wrappers re-inits
+    // the filters hash every request, so the standard-filter
+    // factories must be re-registered each time; the dtors
+    // table is likewise re-init'd per request, so the bucket /
+    // brigade destructor ids must be re-registered too. The
+    // class re-registration is tolerated like the date classes,
+    // and the PSFS_* constants belong per request (the
+    // constants table is rebuilt per request — the round-12
+    // password lesson).
+    // Round 45: they used to run at the top of request_startup
+    // (right after the first set_current_module), which put
+    // PSFS_* first in `--re standard`; C runs them after the
+    // file submodule, so they move here.
+    let result = sf::zm_startup_standard_filters(0, STANDARD_MODULE_NUMBER);
+    assert_eq!(result, sf::SUCCESS);
+    let result = uf::zm_startup_user_filters(0, STANDARD_MODULE_NUMBER);
+    assert_eq!(result, uf::SUCCESS);
+    // Round 12 (fix): the PASSWORD_* constants
+    // (PASSWORD_BCRYPT/PASSWORD_DEFAULT/...), per request like
+    // the date/basic symbols above. They used to be registered
+    // only by the Once-guarded zm_startup_password, so they
+    // vanished after the first request (fresh constants table
+    // per request) and the password e2e failed with empty output
+    // in the full suite while passing alone.
+    pw::register_password_symbols(STANDARD_MODULE_NUMBER);
     // Round 16: the dir symbols (GLOB_*/SCANDIR_* via zm_startup_dir,
     // which also registers the Directory class — per request like the
     // date classes) + the userspace stream symbols (STREAM_* via
@@ -2962,32 +3010,15 @@ pub unsafe fn request_startup() {
     // -d loop: C registers it in do_cli AFTER php_request_startup
     // (sapi/cli/php_cli.c:939), so -d parsing must not see it, and
     // the -S server never registers it at all.)
+    // Round 45: these used to run right after
+    // `register_basic_functions_symbols`, which put
+    // DIRECTORY_SEPARATOR/GLOB_*/SCANDIR_*/STREAM_* in the middle
+    // of `--re standard`; C runs the dir submodule after password
+    // and user_streams last, so they move here.
     let result = dr::zm_startup_dir(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, dr::SUCCESS);
     let result = mus::zm_startup_user_streams(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, mus::SUCCESS);
-    // Round 13: the file symbols (`register_file_symbols`,
-    // file.c `zm_startup_file`) — SEEK_SET/SEEK_CUR/SEEK_END,
-    // LOCK_SH/LOCK_EX/LOCK_UN/LOCK_NB, STREAM_NOTIFY_* (19
-    // constants, no overlap with the 269 above). Per request
-    // like the basic symbols. The full zm_startup_file cannot
-    // run (it would re-register the file ini entries, already
-    // wired via zend_ini_startup in round 12, and
-    // file_globals_ctor would reset def_chunk_size, which the
-    // harness sets to 8192), so only the symbols are called
-    // here. Without these, `flock($f, LOCK_EX)` throws an
-    // undefined-constant Error and the request bails out with
-    // truncated output (bisected 2026-12-02: the flock code
-    // itself was fine).
-    ef::register_file_symbols(STANDARD_MODULE_NUMBER);
-    // Round 12 (fix): the PASSWORD_* constants
-    // (PASSWORD_BCRYPT/PASSWORD_DEFAULT/...), per request like
-    // the date/basic symbols above. They used to be registered
-    // only by the Once-guarded zm_startup_password, so they
-    // vanished after the first request (fresh constants table
-    // per request) and the password e2e failed with empty output
-    // in the full suite while passing alone.
-    pw::register_password_symbols(STANDARD_MODULE_NUMBER);
     // The string-intrin submodule MINIT (`zm_startup_string_intrin`,
     // ext/standard/string.c, round 7) picks the SSE4.2 vs default
     // `php_addslashes` implementation by CPUID. It has no

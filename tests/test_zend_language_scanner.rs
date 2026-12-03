@@ -5376,3 +5376,52 @@ fn end_to_end_cli_removed_directive_rc_round43() {
     );
     assert_eq!(err, "", "allow_url_include stderr");
 }
+
+#[test]
+fn end_to_end_re_standard_order_round45() {
+    // Round 45: `--re standard` constant and class order must
+    // follow C's BASIC_MINIT_SUBMODULE order in
+    // basic_functions.c (register_basic_functions_symbols, then
+    // file, browscap, standard_filters, user_filters, password,
+    // ..., dir, ..., user_streams). The harness used to register
+    // the user-filters MINIT first (PSFS_* at the top) and the
+    // dir/user-streams MINITs right after the basic symbols
+    // (DIRECTORY_SEPARATOR/GLOB_*/SCANDIR_*/STREAM_* in the
+    // middle), and AssertionError before __PHP_Incomplete_Class
+    // — the oracle puts PSFS_* after FNM_* and before PASSWORD_*,
+    // DIRECTORY_SEPARATOR/GLOB_*/SCANDIR_*/STREAM_* last, and
+    // __PHP_Incomplete_Class first among the classes. Expected
+    // orderings from the C oracle (tmp/probe-r45/).
+    let (out, err, code) = cli_run(&["--re", "standard"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert!(
+        out.contains("  - Constants [392] {"),
+        "--re standard constants count is not 392: {}",
+        out.lines().find(|l| l.contains("Constants [")).unwrap_or("")
+    );
+    let pos = |name: &str| {
+        out.find(&format!("Constant [ <persistent> int {name} ]"))
+            .or_else(|| out.find(&format!("Constant [ <persistent> string {name} ]")))
+            .unwrap_or_else(|| panic!("--re standard is missing constant {name}"))
+    };
+    // PSFS_* after the file constants (FNM_*) and before PASSWORD_*.
+    assert!(pos("FNM_NOESCAPE") < pos("PSFS_PASS_ON"), "PSFS_* must follow FNM_*");
+    assert!(pos("PSFS_FLAG_FLUSH_CLOSE") < pos("PASSWORD_DEFAULT"), "PSFS_* must precede PASSWORD_*");
+    // DIRECTORY_SEPARATOR/GLOB_*/SCANDIR_*/STREAM_* last, after PASSWORD_*.
+    assert!(pos("PASSWORD_BCRYPT_DEFAULT_COST") < pos("DIRECTORY_SEPARATOR"), "DIRECTORY_SEPARATOR must follow PASSWORD_*");
+    assert!(pos("DIRECTORY_SEPARATOR") < pos("GLOB_BRACE"), "GLOB_* must follow DIRECTORY_SEPARATOR");
+    assert!(pos("GLOB_AVAILABLE_FLAGS") < pos("SCANDIR_SORT_ASCENDING"), "SCANDIR_* must follow GLOB_*");
+    assert!(pos("SCANDIR_SORT_NONE") < pos("STREAM_USE_PATH"), "STREAM_* must follow SCANDIR_*");
+    assert!(pos("STREAM_META_ACCESS") > pos("STREAM_USE_PATH"), "STREAM_* block must be last");
+    // Classes: __PHP_Incomplete_Class first, then AssertionError,
+    // then php_user_filter / StreamBucket / Directory.
+    let cpos = |name: &str| {
+        out.find(&format!("class {name}"))
+            .unwrap_or_else(|| panic!("--re standard is missing class {name}"))
+    };
+    assert!(cpos("__PHP_Incomplete_Class") < cpos("AssertionError"), "__PHP_Incomplete_Class must precede AssertionError");
+    assert!(cpos("AssertionError") < cpos("php_user_filter"), "AssertionError must precede php_user_filter");
+    assert!(cpos("php_user_filter") < cpos("StreamBucket"), "php_user_filter must precede StreamBucket");
+    assert!(cpos("StreamBucket") < cpos("Directory"), "StreamBucket must precede Directory");
+}
