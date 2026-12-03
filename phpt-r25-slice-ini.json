@@ -1,0 +1,34 @@
+{
+  "per_ext": {
+    "standard": {
+      "total": 1,
+      "oracle_pass": 0,
+      "oracle_fail": 1,
+      "skip": 0,
+      "rust_pass": 0,
+      "rust_fail": 1,
+      "rust_notrun": 0
+    }
+  },
+  "total": {
+    "total": 1,
+    "oracle_pass": 0,
+    "oracle_fail": 1,
+    "skip": 0,
+    "rust_pass": 0,
+    "rust_fail": 1,
+    "rust_notrun": 0
+  },
+  "failures": [
+    [
+      "ext/standard/tests/general_functions/parse_ini_basic.phpt",
+      "oracle-EXPECT",
+      "array(29) {\\n  [\"basic\"]=>\\n  array(15) {\\n    [\"basicval\"]=>\\n    string(3) \"bar\"\\n    [\"longval\"]=>\\n    string(5) \"12345\"\\n    [\"with.dot\"]=>\\n    string(7) \"fooobar\"\\n    [\"boolon\"]=>\\n    string(1) \"1\"\\n    [\"booltrue\"]=>\\n    string(1) \"1\"\\n    [\"boolyes\"]=>\\n    string(1) \"1\"\\n    [\"booloff\"]=>\\n    string(0"
+    ],
+    [
+      "ext/standard/tests/general_functions/parse_ini_basic.phpt",
+      "rust",
+      "array(29) {\\n  [\"basic\"]=>\\n  array(15) {\\n    [\"basicval\"]=>\\n    string(3) \"bar\"\\n    [\"longval\"]=>\\n    string(5) \"12345\"\\n    [\"with.dot\"]=>\\n    string(7) \"fooobar\"\\n    [\"boolon\"]=>\\n    string(1) \"1\"\\n    [\"booltrue\"]=>\\n    string(1) \"1\"\\n    [\"boolyes\"]=>\\n    string(1) \"1\"\\n    [\"booloff\"]=>\\n    string(0"
+    ]
+  ]
+}

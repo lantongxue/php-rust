@@ -105,6 +105,7 @@ use crate::ext_standard_incomplete_class as ic;
 use crate::ext_standard_dl as dlm;
 use crate::ext_standard_proc_open as po;
 use crate::ext_standard_file as ef;
+use crate::ext_standard_browscap as bc;
 use crate::main_streams as ms;
 use crate::main_streams_plain_wrapper as mpw;
 use crate::main_streams_memory as msm;
@@ -426,6 +427,51 @@ unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
     );
     zend_string_release(name_zstr);
     rc
+}
+
+/// Resolve one `-d name=value` pair to the value C applies (round 25).
+/// The CLI parses -d pairs as ini syntax at startup (php_init_config
+/// -> configuration_hash): bare bool words become "1"/"" (the ini
+/// scanner's BOOL_TRUE/BOOL_FALSE tokens) and bare constants /
+/// expressions are evaluated (error_reporting=E_ALL -> "30719"). The
+/// per-request loop used to apply the RAW pair, so `-d
+/// auto_detect_line_endings=on` left ini_get() at "on" while the
+/// oracle says "1" — and the re-apply re-fired the on_modify
+/// deprecation and marked the entry modified, so the request-end
+/// restore fired it a second time (oracle: 1 deprecation per process,
+/// Rust: 2). Returns the resolved value plus whether the pair went
+/// through the startup buffer (see the -d loop: pairs that did were
+/// already applied at registration, so the loop must not re-apply
+/// them — only the lib-test path, where run_script is called with ini
+/// pairs but php_init_config ran with NULL entries, falls back to the
+/// raw value (eval_ini_expr'd)).
+fn resolve_ini_value(name: &str, raw_value: &str) -> (String, bool) {
+    unsafe {
+        let n = CString::new(name).unwrap();
+        let name_zstr = zend_string_init(n.as_ptr(), name.len(), false);
+        let found = ini::cfg_get_entry_ex(std::mem::transmute(name_zstr));
+        zend_string_release(name_zstr);
+        if !found.is_null() {
+            // configuration_hash holds parsed strings for top-level
+            // entries (a `foo[bar]=baz` pair would be an array).
+            let zv: *mut z::zval = std::mem::transmute(found);
+            if ((*zv).u1.type_info & 0xFF) as i32 == z::IS_STRING {
+                let s: *mut z::zend_string = (*zv).value.str_0;
+                if !s.is_null() {
+                    let bytes =
+                        std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len);
+                    return (
+                        String::from_utf8_lossy(bytes).into_owned(),
+                        true,
+                    );
+                }
+            }
+        }
+    }
+    (
+        eval_ini_expr(raw_value).unwrap_or_else(|| raw_value.to_string()),
+        false,
+    )
 }
 
 /// Round 17: `cli_register_file_handles` (sapi/cli/php_cli.c:530) —
@@ -1359,6 +1405,33 @@ pub unsafe fn request_startup() {
     // (the tcp_loopback_socket scanner test). C resets it every
     // RINIT for exactly this reason.
     ef::file_globals.default_context = ::core::ptr::null_mut();
+    // Round 25: browscap MINIT (ext/standard/basic_functions.c:306,
+    // BASIC_MINIT_SUBMODULE(browscap) in zm_startup_basic — C order
+    // is var, file, browscap; the harness mirrors basic's MINIT
+    // piecemeal and never called this one, so a `--INI--
+    // browscap=...` path was never opened at startup: the oracle
+    // warns `Cannot open "..." for reading` and fatals `Unable to
+    // start standard module` (7 get_browser tests), while Rust
+    // started fine and get_browser() only warned `browscap ini
+    // directive not set`. The entry itself IS registered (core
+    // table, main/main.c:887), so zend_ini_string_ex reads the
+    // -d/php.ini value; browscap_read_file warns on open failure
+    // and the MINIT returns FAILURE. Placed here (after the
+    // putenv_ht init and the wrapper registrations) rather than in
+    // C order so the fatal catch-branch's request_tail runs on
+    // initialized state. On failure, mirror
+    // zend_startup_module_ex (Zend/zend_API.c:2490): E_CORE_ERROR
+    // "Unable to start standard module" — the cli_error_cb bailout
+    // turns it into exit 255, as in C.
+    if bc::zm_startup_browscap(0, STANDARD_MODULE_NUMBER) as ::core::ffi::c_int
+        != bc::SUCCESS as ::core::ffi::c_int
+    {
+        z::zend_error(
+            z::E_CORE_ERROR,
+            b"Unable to start %s module\0".as_ptr() as *const c_char,
+            b"standard\0".as_ptr() as *const c_char,
+        );
+    }
     // Mirror ZEND_MINIT_FUNCTION(core) (main/main.c:2402): class
     // registration runs with EG(current_module) = the core module
     // entry. do_register_internal_class derefs it (->type, to decide
@@ -2382,6 +2455,19 @@ pub unsafe fn request_startup() {
         mm::php_stream_open_for_zend;
     z::zend_stream_open_function = Some(std::mem::transmute(stream_open_fn));
     z::zend_message_dispatcher_p = Some(mm::php_message_handler_for_zend);
+    // Round 25: `zend_startup` (Zend/zend.c:974) also sets
+    // `zend_getenv` from the utility table (`zuf.getenv_function =
+    // sapi_getenv`, main/main.c:2284). The harness never wired it,
+    // so any `${VAR}` reference in an ini file panicked on the
+    // `.expect("non-null function pointer")` in the translated
+    // `zend_ini_get_var` (Zend/zend_ini_parser.y:182) — e.g.
+    // parse_ini_basic, whose .data file has `var1 = ${basicval}`.
+    // Faithful as-is: the CLI SAPI never sets sapi_module.getenv
+    // (php_cli.c:438), so the hand-written sapi_getenv returns NULL
+    // and the libc `getenv` fallback in zend_ini_get_var resolves
+    // the variable — exactly like the oracle. Same signature, no
+    // transmute needed.
+    z::zend_getenv = Some(crate::zend_alloc_shim::sapi_getenv);
     // Round 11: mirror `zend_startup` (Zend/zend.c) calling
     // `zend_startup_system_id()` — it inits the MD5 context that
     // the real `zend_add_system_entropy` (zend_system_id.c, landed
@@ -2540,6 +2626,23 @@ unsafe fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
     sa == sb
 }
 
+/// Read a zend_string's bytes, length-aware (round 25).
+/// `CStr::from_ptr` stops at the first NUL, which silently truncates
+/// messages that legitimately contain NUL bytes — GH-22905's
+/// ReflectionException messages embed "foo\0bar" in the class name,
+/// and the oracle prints the NUL through (zend_string is
+/// length-aware). The 26 gh22905 .phpt tests all failed on this: the
+/// harness printed `Class "foo` and dropped the rest of the message,
+/// the stack trace and the `\n  thrown` line. Use this wherever a
+/// message / filename / trace zend_string is turned into Rust text.
+unsafe fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
+    if s.is_null() {
+        b""
+    } else {
+        std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len)
+    }
+}
+
 /// CLI error callback: mirror main/main.c php_error_cb's plain-text
 /// display path (display_errors=1, html_errors=0) — "\n{label}: {msg} in
 /// {file} on line {n}\n" — but write into the same OUTPUT capture as
@@ -2678,16 +2781,14 @@ unsafe extern "C" fn cli_error_cb(
     let msg = if message.is_null() {
         String::new()
     } else {
-        unsafe { ::std::ffi::CStr::from_ptr((*message).val.as_ptr()) }
-            .to_string_lossy()
-            .into_owned()
+        // Round 25: length-aware, not CStr — see zstr_bytes.
+        String::from_utf8_lossy(zstr_bytes(message)).into_owned()
     };
     let file = if error_filename.is_null() {
         String::from("Unknown")
     } else {
-        unsafe { ::std::ffi::CStr::from_ptr((*error_filename).val.as_ptr()) }
-            .to_string_lossy()
-            .into_owned()
+        // Round 25: length-aware, not CStr — see zstr_bytes.
+        String::from_utf8_lossy(zstr_bytes(error_filename)).into_owned()
     };
     // Round 19: fatal-error backtraces (main/main.c php_error_cb).
     // zend_error() already fetched EG(last_fatal_error_backtrace)
@@ -2730,9 +2831,8 @@ unsafe extern "C" fn cli_error_cb(
         if s.is_null() {
             String::new()
         } else {
-            unsafe { ::std::ffi::CStr::from_ptr((*s).val.as_ptr()) }
-                .to_string_lossy()
-                .into_owned()
+            // Round 25: length-aware, not CStr — see zstr_bytes.
+            String::from_utf8_lossy(zstr_bytes(std::mem::transmute(s))).into_owned()
         }
     } else {
         String::new()
@@ -2757,6 +2857,14 @@ unsafe extern "C" fn cli_error_cb(
             _ => 6, // LOG_INFO (deprecated, strict, parse)
         };
         let log = format!("PHP {label}:  {msg} in {file} on line {error_lineno}{trace_suffix}");
+        // Round 25: C builds this line with spprintf %s
+        // (main/main.c:1486), so a NUL in the message truncates it
+        // there too — and CString::new would panic on it. Truncate
+        // at the first NUL to stay faithful (and panic-free).
+        let log = match log.find('\0') {
+            Some(i) => &log[..i],
+            None => &log[..],
+        };
         let log_c = CString::new(log).unwrap();
         mm::php_log_err_with_severity(log_c.as_ptr(), syslog_type);
     }
@@ -2895,6 +3003,19 @@ unsafe extern "C" fn cli_error_cb(
     // by run_script_inner): a fatal outside a request would
     // otherwise exit(-1) with the capture unflushed.
     if fatal {
+        // Round 25: mirror php_error_cb (main/main.c:1529-1531): an
+        // E_CORE_ERROR before the modules are initialized — "bad
+        // error in module startup - no way we can live with this" —
+        // exits -2 (254), not the request-fatal 255. This is the
+        // browscap MINIT failure path (a bad --INI-- browscap=...
+        // aborts module startup). module_initialized is the
+        // translated flag, flipped by
+        // php_harness_module_startup_done at the end of
+        // request_startup (and re-armed around the -d loop, which C
+        // also runs during module startup).
+        if type_ == z::E_CORE_ERROR && !mm::php_get_module_initialized() {
+            std::process::exit(-2);
+        }
         ea::executor_globals.exit_status = 255;
         if type_0 & z::E_DONT_BAIL == 0 && !ea::executor_globals.bailout.is_null() {
             crate::zend_alloc::zend_set_memory_limit(mm::core_globals.memory_limit as usize);
@@ -3184,16 +3305,27 @@ unsafe fn run_script_inner(
         return (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status);
     }
     activate_interned_strings();
-    request_startup();
-    OUTPUT.lock().unwrap().clear();
-    // Round 19: enable live output for cli_mode (see output_write):
-    // the CLI must stream like C's SAPI, or interactive children
-    // deadlock waiting for output the child only emits at exit.
-    // Enabled after the clear so startup output stays dropped, as
-    // before; the e2e tests (cli_mode=false) keep capturing.
+    // Round 25: in cli_mode, enable live output BEFORE request_startup
+    // so startup errors stream like the oracle CLI prints them. A
+    // `-d auto_detect_line_endings=on` deprecation fires once, at
+    // registration, and the oracle shows it before the script output;
+    // the harness dropped it in the clear below, so after the
+    // round-25 -d-loop fix (which stopped the per-request re-fire)
+    // the CLI showed 0 deprecations instead of the oracle's 1. The
+    // clear still runs: the streamed bytes are already on stdout,
+    // and the capture must start empty for the request (the -S
+    // server reuses the capture as the response body). e2e tests
+    // (cli_mode=false) keep capturing without streaming.
     if cli_mode {
         OUTPUT_STREAMING.store(true, std::sync::atomic::Ordering::SeqCst);
     }
+    request_startup();
+    OUTPUT.lock().unwrap().clear();
+    // Round 19: live output for cli_mode (see output_write): the CLI
+    // must stream like C's SAPI, or interactive children deadlock
+    // waiting for output the child only emits at exit. Enabled
+    // before request_startup since round 25 (above); the e2e tests
+    // (cli_mode=false) keep capturing.
     // Round 17: thread the CLI argv into the request (sapi/cli/php.c
     // do_cli): SG(request_info).argc/argv = [php_self, args...] with
     // argv[0] the script path as given, and CLI_PHP_SELF /
@@ -3231,8 +3363,45 @@ unsafe fn run_script_inner(
     // persistent-string heap corruption at STARTUP stage).
     mm::php_harness_module_startup_begin();
     for (name, value) in ini {
-        let value = eval_ini_expr(value).unwrap_or_else(|| value.to_string());
+        // Round 25: resolve the pair through the startup buffer when
+        // it went through php_init_config (configuration_hash holds
+        // the parser-normalized value: "on" -> "1", E_ALL -> "30719");
+        // fall back to the raw pair for the lib-test path, where the
+        // startup buffer never saw it. C's CLI never re-applies -d
+        // per request — the value is already the entry's global value
+        // from registration, and the request-end deactivate restores
+        // any runtime ini_set — so a pair that went through the
+        // startup buffer is SKIPPED here, except the five
+        // HARDCODED_INI names (request_startup re-applies those per
+        // request, so a -d override of one must be re-applied after
+        // it). Skipping matters beyond the re-fire: some on_modify
+        // handlers NORMALIZE the value (date.timezone stores "UTC"
+        // for an invalid value), so the entry never holds the raw
+        // config value and an equality check alone cannot skip it —
+        // re-applying fired the "Invalid date.timezone value"
+        // warning a second time (4 date_default_timezone tests).
+        let (value, in_config) = resolve_ini_value(name, value);
         let value = value.as_str();
+        if in_config
+            && !matches!(
+                *name,
+                "html_errors"
+                    | "implicit_flush"
+                    | "output_buffering"
+                    | "max_execution_time"
+                    | "max_input_time"
+            )
+        {
+            continue;
+        }
+        let n = CString::new(*name).unwrap();
+        let cur = zi::zend_ini_string(n.as_ptr(), name.len(), 0);
+        if !cur.is_null() {
+            let cur_s = unsafe { std::ffi::CStr::from_ptr(cur) };
+            if cur_s.to_bytes() == value.as_bytes() {
+                continue;
+            }
+        }
         // Round 17: a failed -d is SILENT in the C CLI — no
         // "cannot set ini" message. Unknown names are accepted into
         // configuration_hash, and known names with invalid values

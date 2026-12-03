@@ -1,0 +1,44 @@
+{
+  "per_ext": {
+    "standard": {
+      "total": 2,
+      "oracle_pass": 0,
+      "oracle_fail": 2,
+      "skip": 0,
+      "rust_pass": 0,
+      "rust_fail": 2,
+      "rust_notrun": 0
+    }
+  },
+  "total": {
+    "total": 2,
+    "oracle_pass": 0,
+    "oracle_fail": 2,
+    "skip": 0,
+    "rust_pass": 0,
+    "rust_fail": 2,
+    "rust_notrun": 0
+  },
+  "failures": [
+    [
+      "ext/standard/tests/file/auto_detect_line_endings_1.phpt",
+      "oracle-EXPECT",
+      "\\nDeprecated: auto_detect_line_endings is deprecated in Unknown on line 0\\nstring(1) \"1\"\\nbool(false)\\nbool(false)\\nbool(false)\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/file/auto_detect_line_endings_1.phpt",
+      "rust",
+      "\\nDeprecated: auto_detect_line_endings is deprecated in Unknown on line 0\\nstring(1) \"1\"\\nbool(false)\\nbool(false)\\nbool(false)\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/file/auto_detect_line_endings_2.phpt",
+      "oracle-EXPECTF",
+      "\\nDeprecated: auto_detect_line_endings is deprecated in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-611995-auto_detect_line_endings_2.php on line 3\\nstring(2) \"on\"\\nstring(8) \"fooBar1\r\"\\nstring(8) \"fooBar2\r\"\\nstring(7) \"fooBar3\"\\nDone\\n"
+    ],
+    [
+      "ext/standard/tests/file/auto_detect_line_endings_2.phpt",
+      "rust",
+      "\\nDeprecated: auto_detect_line_endings is deprecated in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-611995-auto_detect_line_endings_2.php on line 3\\nstring(2) \"on\"\\nstring(8) \"fooBar1\r\"\\nstring(8) \"fooBar2\r\"\\nstring(7) \"fooBar3\"\\nDone\\n"
+    ]
+  ]
+}

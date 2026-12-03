@@ -4667,17 +4667,26 @@ pub unsafe extern "C" fn zend_throw_error(
     let mut va = VaListImpl::from_va_list(args.clone());
     let mut message: *mut zend_string = zend_vstrpprintf(0 as size_t, format, va.as_va_list());
     if !executor_globals.current_execute_data.is_null() && !compiler_globals.in_compilation {
-        // The C version calls zend_throw_exception_ex(ce, 0, "%S", message);
-        // the non-variadic zend_throw_exception takes the message as a C
-        // string, which is the same result.
-        zend_throw_exception(
+        // Round 25: C (Zend/zend.c:1849-1852) uses "%S" here "so that
+        // the message can contain null bytes" — the old code passed
+        // (*message).val to the C-string zend_throw_exception, which
+        // truncated the message at the first NUL (gh22905
+        // Reflection_getAttributes: `Class "foo` instead of
+        // `Class "foo\0bar" not found`).
+        zend_throw_exception_ex(
             exception_ce,
-            &raw mut (*message).val as *mut ::core::ffi::c_char,
             0 as zend_long,
+            b"%S\0".as_ptr() as *const ::core::ffi::c_char,
+            message,
         );
     } else {
+        // C (Zend/zend.c:1854) passes "%s" with ZSTR_VAL(message) —
+        // the compile-time path truncates at a NUL in the oracle too;
+        // the old code passed the message as the FORMAT, which would
+        // also interpret any % in it as a specifier.
         zend_error_noreturn(
             E_ERROR,
+            b"%s\0".as_ptr() as *const ::core::ffi::c_char,
             &raw mut (*message).val as *mut ::core::ffi::c_char,
         );
     }
