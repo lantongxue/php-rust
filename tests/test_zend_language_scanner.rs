@@ -4380,6 +4380,355 @@ fn end_to_end_cli_stdin_compile_file_round40() {
 }
 
 #[test]
+fn end_to_end_cli_auto_prepend_append_round42() {
+    // Round 42: auto_prepend_file / auto_append_file were never
+    // executed by the Rust CLI, while C runs them around every
+    // php_execute_script call (main/main.c: php_execute_script_ex
+    // — prepend → primary → append, each a zend_execute_script
+    // (ZEND_REQUIRE); a step returning FAILURE skips the rest).
+    // That covers -f, stdin, the -F file (per line) and -S served
+    // scripts; -r / -B / -R / -E use zend_eval_string and get
+    // none of it. All expected values below were probed on the
+    // oracle first (tmp/probe-r42/).
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r42auto-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(dir.join("prepend.php"), "<?php echo \"PREPEND\\n\"; ?>\n").unwrap();
+    std::fs::write(dir.join("append.php"), "<?php echo \"APPEND\\n\"; ?>\n").unwrap();
+    std::fs::write(dir.join("main.php"), "<?php echo \"MAIN\\n\"; ?>\n").unwrap();
+    std::fs::write(
+        dir.join("pre-exit.php"),
+        "<?php echo \"PRE-EXIT\\n\"; exit(3); ?>\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("main-exit.php"),
+        "<?php echo \"MAIN\\n\"; exit(3); ?>\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("main-throw.php"),
+        "<?php echo \"MAIN\\n\"; throw new Exception(\"boom\"); ?>\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("parse-err.php"), "<?php echo \"X\" \n").unwrap();
+    std::fs::write(
+        dir.join("pre-inc.php"),
+        "<?php echo \"PRE-INC=\"; var_dump(get_included_files()); ?>\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("main-inc.php"),
+        "<?php echo \"MAIN-INC=\"; var_dump(get_included_files()); ?>\n",
+    )
+    .unwrap();
+    std::fs::create_dir_all(dir.join("incl")).unwrap();
+    std::fs::write(
+        dir.join("incl").join("pre.php"),
+        "<?php echo \"INCL-PRE\\n\"; ?>\n",
+    )
+    .unwrap();
+
+    // -f with prepend + append.
+    let (out, err, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "auto_prepend_file=prepend.php",
+            "-d",
+            "auto_append_file=append.php",
+            "-f",
+            "main.php",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(out, "PREPEND\nMAIN\nAPPEND\n");
+
+    // -f with prepend only.
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &["-d", "auto_prepend_file=prepend.php", "-f", "main.php"],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "PREPEND\nMAIN\n");
+
+    // Missing prepend: warning + fatal, rc 255, main never runs.
+    let (out, err, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "auto_prepend_file=/nonexistent/pre.php",
+            "-f",
+            "main.php",
+        ],
+        None,
+    );
+    assert_eq!(code, 255);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        "\nWarning: Unknown: Failed to open stream: No such file or directory in Unknown on line 0\n\nFatal error: Failed opening required '/nonexistent/pre.php' (include_path='.:') in Unknown on line 0\nStack trace:\n#0 {main}\n"
+    );
+
+    // stdin with prepend + append (absolute paths: cli_run_bytes
+    // does not control the child cwd).
+    let (out, err, code) = cli_run_bytes(
+        &[
+            "-d",
+            &format!("auto_prepend_file={abs}/prepend.php"),
+            "-d",
+            &format!("auto_append_file={abs}/append.php"),
+        ],
+        Some(b"<?php echo \"STDIN-BODY\\n\";"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, b"");
+    assert_eq!(out, b"PREPEND\nSTDIN-BODY\nAPPEND\n");
+
+    // exit() in the prepend skips the main script and the append
+    // (zend_exception_error returns FAILURE even for unwind-exit).
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "auto_prepend_file=pre-exit.php",
+            "-d",
+            "auto_append_file=append.php",
+            "-f",
+            "main.php",
+        ],
+        None,
+    );
+    assert_eq!(code, 3);
+    assert_eq!(out, "PRE-EXIT\n");
+
+    // exit() in the main script skips the append.
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "auto_prepend_file=prepend.php",
+            "-d",
+            "auto_append_file=append.php",
+            "-f",
+            "main-exit.php",
+        ],
+        None,
+    );
+    assert_eq!(code, 3);
+    assert_eq!(out, "PREPEND\nMAIN\n");
+
+    // Uncaught throw in the main script skips the append.
+    let (out, err, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "auto_prepend_file=prepend.php",
+            "-d",
+            "auto_append_file=append.php",
+            "-f",
+            "main-throw.php",
+        ],
+        None,
+    );
+    assert_eq!(code, 255);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        format!(
+            "PREPEND\nMAIN\n\nFatal error: Uncaught Exception: boom in {abs}/main-throw.php:1\nStack trace:\n#0 {{main}}\n  thrown in {abs}/main-throw.php on line 1\n"
+        )
+    );
+
+    // Parse error in the prepend: main and append skipped.
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "auto_prepend_file=parse-err.php",
+            "-d",
+            "auto_append_file=append.php",
+            "-f",
+            "main.php",
+        ],
+        None,
+    );
+    assert_eq!(code, 255);
+    assert_eq!(
+        out,
+        format!(
+            "\nParse error: syntax error, unexpected end of file, expecting \",\" or \";\" in {abs}/parse-err.php on line 2\n"
+        )
+    );
+
+    // included_files order for -f: [main, prepend] in both.
+    let main_inc = format!("{abs}/main-inc.php");
+    let pre_inc = format!("{abs}/pre-inc.php");
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &["-d", "auto_prepend_file=pre-inc.php", "-f", "main-inc.php"],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert!(
+        out.contains(&format!(
+            "PRE-INC=array(2) {{\n  [0]=>\n  string({}) \"{main_inc}\"\n  [1]=>\n  string({}) \"{pre_inc}\"\n}}",
+            main_inc.len(),
+            pre_inc.len()
+        )),
+        "prepend sees [main, prepend]: {out}"
+    );
+    assert!(
+        out.contains(&format!(
+            "MAIN-INC=array(2) {{\n  [0]=>\n  string({}) \"{main_inc}\"\n  [1]=>\n  string({}) \"{pre_inc}\"\n}}",
+            main_inc.len(),
+            pre_inc.len()
+        )),
+        "main sees [main, prepend]: {out}"
+    );
+
+    // Prepend found via include_path.
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            &format!("include_path={}/incl:.", abs),
+            "-d",
+            "auto_prepend_file=pre.php",
+            "-f",
+            "main.php",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "INCL-PRE\nMAIN\n");
+
+    // -F file: prepend/append run per line; the prepend sees $argn.
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "auto_prepend_file=prepend.php",
+            "-d",
+            "auto_append_file=append.php",
+            "-F",
+            "main.php",
+        ],
+        Some("l1\nl2\n"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "PREPEND\nMAIN\nAPPEND\nPREPEND\nMAIN\nAPPEND\n");
+
+    // -R and -r never run prepend/append (zend_eval_string).
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &["-d", "auto_prepend_file=prepend.php", "-R", "echo $argn, \"\\n\";"],
+        Some("line1\n"),
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "line1\n");
+    let (out, _, code) = cli_run_cwd(
+        &dir,
+        &[
+            "-d",
+            "auto_prepend_file=prepend.php",
+            "-r",
+            "echo \"BODY\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "BODY\n");
+
+    // -S served script: prepend/append run; the served prepend
+    // sees [prepend] only (FILENAME handle is not pre-registered
+    // by php_execute_script_ex), the served script sees
+    // [prepend, main].
+    use std::io::{Read, Write};
+    std::fs::write(dir.join("srv.php"), "<?php echo \"SERVED\\n\"; ?>\n").unwrap();
+    std::fs::write(
+        dir.join("inc.php"),
+        "<?php echo \"SERVED-INC=\"; var_dump(get_included_files()); ?>\n",
+    )
+    .unwrap();
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+    let php = env!("CARGO_BIN_EXE_php");
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args([
+            "-d",
+            &format!("auto_prepend_file={abs}/pre-inc.php"),
+            "-d",
+            &format!("auto_append_file={abs}/append.php"),
+            "-S",
+            &format!("127.0.0.1:{port}"),
+            "-t",
+            &abs,
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let body = get(port, "/srv.php");
+    assert!(
+        body.contains("PRE-INC=array(1)")
+            && body.contains("SERVED\nAPPEND\n"),
+        "served prepend/append: {body}"
+    );
+    let body = get(port, "/inc.php");
+    assert!(
+        body.contains(&format!(
+            "PRE-INC=array(1) {{\n  [0]=>\n  string({}) \"{pre_inc}\"\n}}",
+            pre_inc.len()
+        )),
+        "served prepend sees [prepend] only: {body}"
+    );
+    let inc = format!("{abs}/inc.php");
+    assert!(
+        body.contains(&format!(
+            "SERVED-INC=array(2) {{\n  [0]=>\n  string({}) \"{pre_inc}\"\n  [1]=>\n  string({}) \"{inc}\"\n}}",
+            pre_inc.len(),
+            inc.len()
+        )),
+        "served script sees [prepend, main]: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn end_to_end_re_core_no_default_lines_round41() {
     // Round 41 (1): the five HARDCODED_INI values must NOT show
     // up as modified ini entries. C applies them as the entries'

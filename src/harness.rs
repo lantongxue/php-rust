@@ -3774,19 +3774,21 @@ unsafe extern "C" fn cli_error_cb(
     // one and the string stays empty. The trace string has no
     // trailing newline (zend_trace_to_string); the display formats
     // below add it, matching C's "%s%s\n" layout.
-    // Round 19: only attach the trace when the fatal happened in a
-    // compile/execution context. C checks removed directives (e.g.
-    // magic_quotes_gpc) in php_module_startup with EG(active)==0,
-    // so no backtrace is fetched and the oracle prints no trace;
-    // the harness runs the same check after activation, and the
-    // translated zend_error fetched a synthetic "#0 {main}". The
-    // gate reproduces C: compile-time fatals (redeclare class,
-    // in_compilation==1) and execution fatals (E_USER_ERROR,
-    // current_execute_data non-NULL) keep their traces; parse
-    // errors still have none (E_PARSE is not in E_FATAL_ERRORS).
-    let has_context = c::compiler_globals.in_compilation
-        || !ea::executor_globals.current_execute_data.is_null();
-    let backtrace = if has_context
+    // Round 42: the only gate beyond C's own (EG(active) plus a
+    // fetched backtrace) is SUPPRESS_FATAL_BACKTRACE, which
+    // run_script_inner sets for its startup sequence — C runs the
+    // equivalent work at module startup with EG(active)==0, so no
+    // backtrace is fetched there and the oracle prints no trace
+    // (removed-directive E_CORE_ERRORs, browscap MINIT failure),
+    // while the harness runs it after activation and the translated
+    // zend_error would fetch the synthetic "#0 {main}". The
+    // round-19 gate this replaces (in_compilation ||
+    // current_execute_data) was too broad: a missing
+    // auto_prepend/auto_append file fails in open_file_for_scanning,
+    // before zend_compile sets in_compilation and with no execute
+    // frame yet, so it swallowed the "#0 {main}" the oracle prints
+    // for that fatal.
+    let backtrace = if !SUPPRESS_FATAL_BACKTRACE.load(std::sync::atomic::Ordering::SeqCst)
         && ea::executor_globals.active
         && ea::executor_globals
             .last_fatal_error_backtrace
@@ -5162,6 +5164,166 @@ unsafe fn compile_string_path(
     )
 }
 
+/// Round 42: expand a script path the way eval_code_unit does
+/// (translated expand_filepath — lexical, realpath-cache
+/// populating), or None when it does not resolve. Shared by
+/// eval_code_unit and the auto_prepend/auto_append
+/// pre-registration below. A NUL in the name resolves to None
+/// (the old inline code panicked in CString::new instead).
+unsafe fn expand_path(filename: &str) -> Option<String> {
+    let cname = CString::new(filename).ok()?;
+    let mut realbuf = vec![0 as c_char; 4096];
+    let real = mfw::expand_filepath(cname.as_ptr(), realbuf.as_mut_ptr());
+    if real.is_null() {
+        None
+    } else {
+        Some(
+            unsafe { ::std::ffi::CStr::from_ptr(real) }
+                .to_string_lossy()
+                .into_owned(),
+        )
+    }
+}
+
+/// Round 42: register a primary script's real path in
+/// EG(included_files) BEFORE the auto_prepend file runs — the
+/// block php_execute_script_ex runs before the prepend
+/// (main/main.c:2647-2657), so get_included_files() inside the
+/// prepend already lists the main script first (probed: [main,
+/// prepend] for -f). The -S server does NOT pre-register: its
+/// dispatch handle is a FILENAME handle, and the C condition is
+/// `primary_file->type != ZEND_HANDLE_FILENAME` — probed: a
+/// served prepend sees [prepend] only, the served script sees
+/// [prepend, main]. So this is gated on !SERVER_MODE. The
+/// stdin / "Command line *" names are never registered (same
+/// skip rule as eval_code_unit's own registration, which runs
+/// again after compile — a duplicate add is a no-op).
+unsafe fn register_primary_included_file(filename: &str) {
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        return;
+    }
+    if matches!(
+        filename,
+        "Standard input code"
+            | "Command line code"
+            | "Command line begin code"
+            | "Command line run code"
+            | "Command line end code"
+    ) {
+        return;
+    }
+    if let Some(path) = expand_path(filename) {
+        let zstr = zend_string_init(path.as_ptr() as *const c_char, path.len(), false);
+        let added = h::zend_hash_add_empty_element(
+            std::mem::transmute(&raw mut ea::executor_globals.included_files),
+            std::mem::transmute(zstr),
+        );
+        if added.is_null() {
+            // Duplicate key: the hash did not take ownership.
+            zend_string_release(std::mem::transmute(zstr));
+        }
+    }
+}
+
+/// Round 42: compile a file by NAME through the translated
+/// `zend_compile_file` on a filename handle (the
+/// `zend_stream_init_filename` path C's php_execute_script_ex
+/// uses for auto_prepend/auto_append files) — NOT the plain-
+/// fopen path compile_file_primary uses for the primary script.
+/// The filename handle goes through the stream wrapper, so the
+/// name resolves via include_path (probed: a prepend found in
+/// include_path runs) and a missing file prints C's "Failed
+/// opening required" warning+fatal (probed: rc 255, main
+/// skipped). The translated `compile_filename` helper
+/// (require's machinery) builds the handle, compiles, registers
+/// opened_path in EG(included_files) and destroys the handle;
+/// the filename string is copied by init_filename_ex, so the
+/// caller's copy is released here.
+unsafe fn compile_file_by_name(filename: &[u8]) -> *mut c::zend_op_array {
+    let fname = zend_string_init(filename.as_ptr() as *const c_char, filename.len(), false);
+    let op = s::compile_filename(s::ZEND_REQUIRE, std::mem::transmute(fname));
+    zend_string_release(std::mem::transmute(fname));
+    std::mem::transmute(op)
+}
+
+/// Round 42: read PG(auto_prepend_file)/PG(auto_append_file)
+/// (main/main.c:852: OnUpdateString into core_globals). Unset
+/// or empty → None, matching C's `PG(x) && PG(x)[0]` guard in
+/// php_execute_script_ex. Returned as bytes: the value is a C
+/// string, and the filename handle below takes raw bytes + len.
+unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
+    let read = |p: *mut c_char| -> Option<Vec<u8>> {
+        if p.is_null() {
+            return None;
+        }
+        let b = unsafe { ::std::ffi::CStr::from_ptr(p) }.to_bytes();
+        if b.is_empty() {
+            None
+        } else {
+            Some(b.to_vec())
+        }
+    };
+    (
+        read(mm::core_globals.auto_prepend_file),
+        read(mm::core_globals.auto_append_file),
+    )
+}
+
+/// Round 42: execute one auto_prepend/auto_append file the way
+/// C's zend_execute_script(ZEND_REQUIRE, ...) does — compile by
+/// name (include_path resolution, "Failed opening required" on
+/// a missing file) then execute. Returns (forced, aborted):
+/// aborted is true when the step FAILED — compile NULL,
+/// uncaught exception, OR unwind-exit (zend_exception_error
+/// returns FAILURE even for unwind-exit: "further execution
+/// should still be aborted" — probed: exit() in the prepend
+/// skips the main script, exit() in the main skips the append).
+/// The display name is the lossy decode; the compile step uses
+/// the raw bytes.
+unsafe fn execute_auto_file(path: &[u8], cli_mode: bool) -> (Option<i32>, bool) {
+    let name = String::from_utf8_lossy(path);
+    eval_code_unit_full("", &name, cli_mode, false, None, Some(path))
+}
+
+/// Round 42: mirrors php_execute_script_ex's prepend → primary
+/// → append chain (main/main.c:2673-2681). Each step is a
+/// zend_execute_script(ZEND_REQUIRE, ...); a step that returns
+/// FAILURE skips the rest. `primary` is the already-chosen eval
+/// for the main script (Execute path or one -F line). Returns
+/// the "forced" exit code of the last step that produced one
+/// (like eval_code_unit), or None — the caller reads
+/// EG(exit_status) after the tail, as usual.
+unsafe fn execute_with_auto_files(
+    primary: impl FnOnce() -> (Option<i32>, bool),
+    cli_mode: bool,
+) -> Option<i32> {
+    let (pre, app) = auto_prepend_append();
+    let mut forced = None;
+    if let Some(pre) = &pre {
+        let (f, aborted) = execute_auto_file(pre, cli_mode);
+        if f.is_some() {
+            forced = f;
+        }
+        if aborted {
+            return forced;
+        }
+    }
+    let (f, aborted) = primary();
+    if f.is_some() {
+        forced = f;
+    }
+    if aborted {
+        return forced;
+    }
+    if let Some(app) = &app {
+        let (f, _aborted) = execute_auto_file(app, cli_mode);
+        if f.is_some() {
+            forced = f;
+        }
+    }
+    forced
+}
+
 /// Round 32: compile + optimize + execute ONE code string inside
 /// the current request, mirroring zend_eval_string_ex(code, NULL,
 /// filename, 1) — the unit C's PROCESS_STDIN loop evaluates per
@@ -5180,13 +5342,27 @@ unsafe fn compile_string_path(
 /// longjmp) bypasses this entirely via the sigsetjmp catch in
 /// run_script_inner — like C's do_cli try, which also skips -E on
 /// a real fatal.
-unsafe fn eval_code_unit(
+/// Round 42: the second return value is the php_execute_script
+/// abort signal — true when the unit FAILED in
+/// zend_execute_script's sense (compile NULL, uncaught
+/// exception, or unwind-exit; zend_exception_error returns
+/// FAILURE even for unwind-exit), false when it completed
+/// normally or its exception was swallowed by a handler. The
+/// auto_prepend/auto_append chain (execute_with_auto_files)
+/// needs it: exit() in the prepend must skip the main script
+/// even though the exit code itself comes out as None.
+/// `via_filename` selects the filename-handle compile path for
+/// auto_prepend/auto_append files (see compile_file_by_name);
+/// None keeps the existing string / fp-file / stdin-bytes
+/// selection.
+unsafe fn eval_code_unit_full(
     code: &str,
     filename: &str,
     cli_mode: bool,
     resolve_filename: bool,
     stdin_bytes: Option<&[u8]>,
-) -> Option<i32> {
+    via_filename: Option<&[u8]>,
+) -> (Option<i32>, bool) {
     // Round 33: C's php_execute_script compiles the primary script
     // via zend_compile_file with the file handle's opened_path —
     // the expanded real path (main/main.c: php_execute_script
@@ -5214,18 +5390,7 @@ unsafe fn eval_code_unit(
     // std::fs::canonicalize): like C it also populates the
     // realpath cache (see the included_files block below).
     let resolved: Option<String> = if resolve_filename {
-        let cname = CString::new(filename).unwrap();
-        let mut realbuf = vec![0 as c_char; 4096];
-        let real = mfw::expand_filepath(cname.as_ptr(), realbuf.as_mut_ptr());
-        if real.is_null() {
-            None
-        } else {
-            Some(
-                unsafe { ::std::ffi::CStr::from_ptr(real) }
-                    .to_string_lossy()
-                    .into_owned(),
-            )
-        }
+        expand_path(filename)
     } else {
         None
     };
@@ -5259,7 +5424,12 @@ unsafe fn eval_code_unit(
     // (zend_multibyte-03/-05/-13). String sources (`-r`, stdin, eval,
     // lib tests) keep `compile_string` — the oracle treats them the
     // same way (`zend_prepare_string_for_scanning`).
-    let op_array: *mut c::zend_op_array = if let Some(bytes) = stdin_bytes {
+    let op_array: *mut c::zend_op_array = if let Some(bytes) = via_filename {
+        // Round 42: an auto_prepend/auto_append file compiles by
+        // name through the stream wrapper (see
+        // compile_file_by_name) — `code` is unused on this path.
+        compile_file_by_name(bytes)
+    } else if let Some(bytes) = stdin_bytes {
         // Round 40: a stdin script compiles through
         // `zend_compile_file` on the raw bytes (see
         // `compile_bytes_via_file`) — the path C's CLI takes for
@@ -5289,7 +5459,7 @@ unsafe fn eval_code_unit(
                 let ex_obj = ea::executor_globals.exception;
                 ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
             }
-            return Some(255);
+            return (Some(255), true);
         }
         assert!(!op_array.is_null(), "compile_string returned NULL for {code:?}");
     }
@@ -5381,7 +5551,7 @@ unsafe fn eval_code_unit(
         let ex_obj = ea::executor_globals.exception;
         if ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
             ea::executor_globals.exception = std::ptr::null_mut();
-            return None;
+            return (None, true);
         }
         // Uncaught exception: mirror php_execute_script, which calls
         // zend_exception_error and exits 255. Print it before the
@@ -5412,12 +5582,26 @@ unsafe fn eval_code_unit(
         if !ea::executor_globals.exception.is_null() {
             let ex_obj = ea::executor_globals.exception;
             ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
-            return Some(255);
+            return (Some(255), true);
         }
         // The handler swallowed the exception: fall through to the
         // normal return below; the exit code is EG(exit_status).
     }
-    None
+    (None, false)
+}
+
+/// Round 42: thin wrapper over eval_code_unit_full preserving
+/// the old return contract (Some(255) = fatal printed, None =
+/// completed normally incl. unwind-exit) for the -B/-R/-F/-E
+/// and Execute call sites that do not need the abort signal.
+unsafe fn eval_code_unit(
+    code: &str,
+    filename: &str,
+    cli_mode: bool,
+    resolve_filename: bool,
+    stdin_bytes: Option<&[u8]>,
+) -> Option<i32> {
+    eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None).0
 }
 
 /// Round 32: set $argn (the line, trailing \n/\r stripped) and
@@ -5471,6 +5655,10 @@ unsafe fn run_script_inner(
         // Route engine errors into the output capture (see cli_error_cb).
         z::zend_error_cb = Some(cli_error_cb);
     }
+    // Round 42: suppress the fatal backtrace for the startup
+    // sequence below (see SUPPRESS_FATAL_BACKTRACE); cleared just
+    // before the mode dispatch, so the script phase shows it.
+    SUPPRESS_FATAL_BACKTRACE.store(true, std::sync::atomic::Ordering::SeqCst);
     // Round 18: the fatal-error bailout. C's CLI wraps execute in
     // zend_first_try/zend_catch (sapi/cli/php.c do_cli); php_error_cb
     // longjmps there on fatal errors (see the cli_error_cb tail).
@@ -5937,6 +6125,11 @@ unsafe fn run_script_inner(
         mo::php_output_set_implicit_flush(1);
     }
 
+    // Round 42: the startup sequence is done — clear the fatal
+    // backtrace suppression (see SUPPRESS_FATAL_BACKTRACE) so the
+    // script phase below (compile + run, all modes) shows the
+    // trace C shows for its fatals.
+    SUPPRESS_FATAL_BACKTRACE.store(false, std::sync::atomic::Ordering::SeqCst);
     // Round 31: non-execute CLI modes (-l lint, --ini=diff,
     // --ri main) branch here, after the shared request setup
     // above (bailout, request_startup, -d loop, directive checks,
@@ -6078,7 +6271,23 @@ unsafe fn run_script_inner(
                     } else if let Some((path, contents)) = &file {
                         // Round 33: the -F file is a real file C
                         // re-opens per line — resolve its path.
-                        if let Some(forced) = eval_code_unit(contents, path, true, true, None) {
+                        // Round 42: C executes it per line via
+                        // cli_seek_file_begin + php_execute_script
+                        // (php_cli.c:1030-1035), so the
+                        // auto_prepend/auto_append files run per
+                        // line too (probed: PREPEND/MAIN/APPEND x2
+                        // for two lines). $argn/$argi are set
+                        // before the chain (set_argn_argi above),
+                        // so the prepend sees them (probed:
+                        // PRE-ARGN="hello"). -B/-R/-E are
+                        // zend_eval_string and get none of this.
+                        register_primary_included_file(path);
+                        if let Some(forced) = execute_with_auto_files(
+                            || unsafe {
+                                eval_code_unit_full(contents, path, true, true, None, None)
+                            },
+                            true,
+                        ) {
                             ea::executor_globals.exit_status = forced;
                         }
                     }
@@ -6102,7 +6311,25 @@ unsafe fn run_script_inner(
     // Some(255) and forces the exit code; anything else reads
     // EG(exit_status) AFTER the tail (round 18: the tail may set it
     // to 255 for a swallowed shutdown exception, bug77751).
-    let forced = eval_code_unit(code, filename, cli_mode, resolve_filename, stdin_bytes);
+    // Round 42: C's php_execute_script_ex (main/main.c) wraps file
+    // and stdin scripts with the auto_prepend/auto_append files;
+    // -r and lib-test eval paths (zend_eval_string) get none of
+    // it — gate on the same two flags that select the
+    // zend_compile_file path (resolve_filename / stdin_bytes).
+    // The -S server dispatches through run_script_file too
+    // (resolve_filename=true), so served scripts get the chain
+    // as well (probed: PREPEND/SERVED/APPEND).
+    let forced = if resolve_filename || stdin_bytes.is_some() {
+        register_primary_included_file(filename);
+        execute_with_auto_files(
+            || unsafe {
+                eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None)
+            },
+            cli_mode,
+        )
+    } else {
+        eval_code_unit(code, filename, cli_mode, resolve_filename, stdin_bytes)
+    };
     request_tail();
     // Round 18: restore EG(bailout) (stack slot, see above).
     ea::executor_globals.bailout = __orig_bailout;
@@ -6298,6 +6525,34 @@ pub static REFLECTION_MODE: std::sync::atomic::AtomicBool =
 pub fn set_reflection_mode(on: bool) {
     REFLECTION_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
 }
+
+/// Round 42: suppress the fatal-error backtrace while the harness
+/// runs its request-startup sequence (request_startup, the -d loop,
+/// the removed-directive checks, $argv, output-handler startup).
+/// C runs the equivalent work at module startup with
+/// EG(active)==0, so zend_error() never fetches a backtrace there
+/// (Zend/zend.c:1536) and the oracle prints no trace — e.g. the
+/// removed-directive E_CORE_ERRORs ("Directive 'magic_quotes_gpc'
+/// is no longer available in PHP") and the browscap MINIT failure
+/// ("Unable to start standard module", 7 get_browser tests). The
+/// harness runs the same work after activation (EG(active)==1), so
+/// the translated zend_error DOES fetch one (empty array -> the
+/// synthetic "#0 {main}"). run_script_inner sets this true on
+/// entry and clears it just before the mode dispatch, so script
+/// execution (compile + run, all modes) shows the trace C shows.
+/// It replaces the round-19 `has_context` gate in cli_error_cb
+/// (in_compilation || current_execute_data), which was too broad:
+/// a missing auto_prepend/auto_append file fails in
+/// open_file_for_scanning, before zend_compile sets in_compilation
+/// and with no execute frame yet, so the gate swallowed the "#0
+/// {main}" the oracle prints there. A bailout out of the startup
+/// sequence (a directive E_CORE_ERROR) skips the clear, but the
+/// request is exiting (255) and the next run_script_inner call
+/// sets the flag again, so a stale true cannot leak into a later
+/// script phase. Only consulted by cli_error_cb (cli_mode only);
+/// lib tests never install that callback.
+pub static SUPPRESS_FATAL_BACKTRACE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
 
 /// Round 35: the server variables for the current request, in C's
 /// registration order (sapi_cli_server_register_variables,
