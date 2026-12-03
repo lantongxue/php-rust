@@ -668,6 +668,44 @@ fn end_to_end_date_interval_time() {
     }
 }
 
+#[test]
+fn end_to_end_date_create_from_format() {
+    // Round 24: date_create_from_format() / DateTime::createFromFormat()
+    // — translated in round 9, never exercised until now. Expected
+    // outputs verified against the C oracle (sapi/cli/php) first:
+    // basic + d/m/Y + invalid (false, no warning) + '!' reset with a
+    // named timezone + the static call + the 2021-02-29 overflow
+    // (object returned, warning_count 1 via getLastErrors()).
+    unsafe {
+        let out = run_script("<?php date_default_timezone_set('UTC'); $d = date_create_from_format('Y-m-d H:i:s', '2020-01-02 03:04:05'); echo $d ? $d->format('Y-m-d H:i:s') : 'false', \"\\n\"; $d2 = date_create_from_format('d/m/Y', '31/12/2019'); echo $d2 ? $d2->format('Y-m-d') : 'false', \"\\n\"; $d3 = date_create_from_format('Y-m-d', 'not-a-date'); var_dump($d3); $d4 = date_create_from_format('!Y-m-d', '2020-02-29', new DateTimeZone('America/New_York')); echo $d4->format('Y-m-d H:i:s P'), \"\\n\"; $d5 = DateTime::createFromFormat('H:i', '23:59'); echo $d5->format('H:i'), \"\\n\"; $d6 = date_create_from_format('Y-m-d', '2021-02-29'); $e = DateTime::getLastErrors(); var_dump($e['warning_count'], $e['error_count']);");
+        assert_eq!(
+            out,
+            b"2020-01-02 03:04:05\n2019-12-31\nbool(false)\n2020-02-29 00:00:00 -05:00\n23:59\nint(1)\nint(0)\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_date_sunrise_sunset() {
+    // Round 24: date_sunrise()/date_sunset() — translated in round 9,
+    // never exercised until now. Fixed timestamp + London coords so
+    // every value is deterministic; all three SUNFUNCS_RET_* modes.
+    // Both the function and the constant are deprecated, so each call
+    // emits two E_DEPRECATED notices (captured with the leading "\n"
+    // of the display path). Expected outputs verified against the C
+    // oracle first. Uses run_script_named (cli_mode=true) so the
+    // notices land in the capture via cli_error_cb — plain run_script
+    // leaves zend_error_cb at the default, which writes to real
+    // stderr (the display_errors_gate test uses the same pattern).
+    unsafe {
+        let (out, _) = run_script_named("<?php date_default_timezone_set('UTC'); echo date_sunrise(1234567890, SUNFUNCS_RET_STRING, 51.5, -0.12, 90, 0), \"\\n\"; echo date_sunset(1234567890, SUNFUNCS_RET_STRING, 51.5, -0.12, 90, 0), \"\\n\"; echo date_sunrise(1234567890, SUNFUNCS_RET_TIMESTAMP, 51.5, -0.12, 90, 0), \"\\n\"; echo date_sunset(1234567890, SUNFUNCS_RET_TIMESTAMP, 51.5, -0.12, 90, 0), \"\\n\"; echo date_sunrise(1234567890, SUNFUNCS_RET_DOUBLE, 51.5, -0.12, 90, 0), \"\\n\"; echo date_sunset(1234567890, SUNFUNCS_RET_DOUBLE, 51.5, -0.12, 90, 0), \"\\n\";", "test.php", &[], &["test.php".to_string()]);
+        assert_eq!(
+            out,
+            b"\nDeprecated: Constant SUNFUNCS_RET_STRING is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in test.php on line 1\n\nDeprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in test.php on line 1\n07:21\n\nDeprecated: Constant SUNFUNCS_RET_STRING is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in test.php on line 1\n\nDeprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in test.php on line 1\n17:07\n\nDeprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in test.php on line 1\n\nDeprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in test.php on line 1\n1234509689\n\nDeprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in test.php on line 1\n\nDeprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in test.php on line 1\n1234544871\n\nDeprecated: Constant SUNFUNCS_RET_DOUBLE is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in test.php on line 1\n\nDeprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in test.php on line 1\n7.3581495895598\n\nDeprecated: Constant SUNFUNCS_RET_DOUBLE is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in test.php on line 1\n\nDeprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in test.php on line 1\n17.131060367738\n"
+        );
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Round 10: optimizer e2e — every script above already runs through
 // `zend_optimize_script` (level -1, OPcache default) via `run_script`,

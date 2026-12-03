@@ -2490,6 +2490,14 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// Test entry point: the filename is `test.php` and a parse failure
 /// panics, exactly like the old `run_script` in the test file.
 /// Round 17: argv is just the script name (no trailing args).
+/// Compile `code` ("test.php") and run it, returning the captured
+/// stdout. NOTE: engine errors (warnings, deprecations, fatals) do
+/// NOT land in the returned output here — `run_script_inner` only
+/// installs `cli_error_cb` when `cli_mode` is true, and this wrapper
+/// passes false, so errors go to real stderr via the default
+/// callback. Tests that need error text in the output (e.g. the
+/// date_sunrise deprecation notices) must use `run_script_named`
+/// instead (round 24 lesson).
 pub unsafe fn run_script(code: &str) -> Vec<u8> {
     let (out, _exit_code) =
         run_script_inner(code, "test.php", &[], false, &["test.php".to_string()]);
