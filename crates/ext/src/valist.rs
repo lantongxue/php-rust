@@ -1,0 +1,124 @@
+//! Hand-written SysV AMD64 va_list (verbatim copy of the
+//! `VaListImpl` in the main crate's zend_API.rs, round 4/8).
+//!
+//! The ext crate cannot depend on the main crate (that would be
+//! circular: the main crate's harness depends on this crate), so
+//! the two variadic functions in this crate (mysqli_exception's
+//! php_mysqli_throw_sql_exception, mysqlnd_debug's debug print)
+//! use this local copy. It is a plain 24-byte value type; the
+//! copy is ABI-identical to the original by construction.
+
+// overflow_arg_area, reg_save_area. Verified 2026-12-01 (probe in
+// /tmp/vatest): Rust's `std::ffi::VaList` on this target is exactly this
+// struct (sizeof == 24; gp_offset/fp_offset/overflow/reg_save_area at
+// offsets 0/4/8/16; varargs found in the register save area at the
+// offsets the SysV ABI predicts), so `from_va_list` transmutes a
+// received `VaList` into this struct and `as_va_list` transmutes it back.
+// This is x86_64 SysV-specific; it must be revisited if the crate ever
+// targets another ABI. Copy+Clone (round 8): a va_list is a 24-byte
+// value type in C and callers routinely va_copy it (e.g.
+// ap_php_vasprintf probes the size with a copy, then formats with the
+// original), so the Rust mirror must be copyable too.
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct VaListImpl {
+    gp_offset: u32,
+    fp_offset: u32,
+    overflow_arg_area: *mut ::core::ffi::c_void,
+    reg_save_area: *mut ::core::ffi::c_void,
+}
+
+fn va_list_align_up(x: usize, a: usize) -> usize {
+    (x + a - 1) & !(a - 1)
+}
+
+impl VaListImpl {
+    pub unsafe fn from_va_list(ap: ::core::ffi::VaList<'_>) -> VaListImpl {
+        ::std::mem::transmute(ap)
+    }
+
+    pub unsafe fn as_va_list(&mut self) -> ::core::ffi::VaList<'_> {
+        ::std::mem::transmute_copy(self)
+    }
+
+    // SysV AMD64 va_arg (System V ABI section 3.5.7). GP-class values
+    // (integer / pointer, at most 8 bytes) come from the register save
+    // area while gp_offset < 48, then from the overflow area; FP-class
+    // values (f32/f64) come from the 16-byte xmm save slots while
+    // fp_offset < 48 + 16*16, then from the overflow area. Every va_arg
+    // in this TU is a pointer (GP class); the FP branch is implemented
+    // for completeness. Types larger than 8 bytes are not used by this
+    // TU and panic rather than silently misbehave.
+    pub unsafe fn arg<T: 'static>(&mut self) -> T {
+        let size = ::std::mem::size_of::<T>();
+        assert!(
+            size <= 8,
+            "php-c2rust VaListImpl::arg: type larger than 8 bytes is unsupported"
+        );
+        let is_fp = ::std::any::TypeId::of::<T>() == ::std::any::TypeId::of::<f64>()
+            || ::std::any::TypeId::of::<T>() == ::std::any::TypeId::of::<f32>();
+        if is_fp {
+            if self.fp_offset + 16 <= 48 + 16 * 16 {
+                let ptr =
+                    (self.reg_save_area as *mut u8).add(self.fp_offset as usize) as *const T;
+                self.fp_offset += 16;
+                return ::std::ptr::read_unaligned(ptr);
+            }
+            let ovf = va_list_align_up(self.overflow_arg_area as usize, 8);
+            self.overflow_arg_area = (ovf + 8) as *mut ::core::ffi::c_void;
+            return ::std::ptr::read_unaligned(ovf as *const T);
+        }
+        if self.gp_offset < 48 {
+            let ptr = (self.reg_save_area as *mut u8).add(self.gp_offset as usize);
+            self.gp_offset += 8;
+            let mut out = ::std::mem::MaybeUninit::<T>::uninit();
+            ::std::ptr::copy_nonoverlapping(ptr, out.as_mut_ptr() as *mut u8, size);
+            return out.assume_init();
+        }
+        let ovf = va_list_align_up(self.overflow_arg_area as usize, 8);
+        self.overflow_arg_area = (ovf + 8) as *mut ::core::ffi::c_void;
+        let mut out = ::std::mem::MaybeUninit::<T>::uninit();
+        ::std::ptr::copy_nonoverlapping(ovf as *const u8, out.as_mut_ptr() as *mut u8, size);
+        out.assume_init()
+    }
+
+    // C `long double` (x87 80-bit extended, 16-byte storage) is SysV
+    // MEMORY class: always in the overflow area, 16-byte aligned, so
+    // it can never be read with arg<T> (which asserts size <= 8).
+    // snprintf.c's %Lf reads it and immediately casts to double
+    // ((double) va_arg(ap, long double)), so this returns the f64 the
+    // C code would have produced. Layout: bytes 0..8 mantissa (64-bit,
+    // explicit integer bit), bytes 8..10 sign (bit 15) + exponent
+    // (bits 0..15, bias 16383); value = mantissa * 2^(exp-16383-63).
+    // Added round 8 for main/snprintf.c.
+    pub unsafe fn arg_long_double(&mut self) -> f64 {
+        let ovf = va_list_align_up(self.overflow_arg_area as usize, 16);
+        self.overflow_arg_area = (ovf + 16) as *mut ::core::ffi::c_void;
+        let raw = ::std::ptr::read_unaligned(ovf as *const [u8; 16]);
+        let mantissa = u64::from_le_bytes(raw[0..8].try_into().unwrap());
+        let sign_exp = u16::from_le_bytes(raw[8..10].try_into().unwrap());
+        let sign = (sign_exp >> 15) != 0;
+        let exp = (sign_exp & 0x7fff) as i32;
+        let value = if exp == 0 {
+            // Zero (mantissa 0) or denormal: exponent -16382, no
+            // implicit leading bit. Either way the value underflows
+            // to 0.0 as an f64 (the smallest long-double denormal is
+            // ~1e-4932); the powi() call yields 0.0 here.
+            (mantissa as f64) * 2f64.powi(-16382 - 63)
+        } else if exp == 0x7fff {
+            // Inf (mantissa == integer-bit only) or NaN.
+            if mantissa == 0x8000_0000_0000_0000 {
+                f64::INFINITY
+            } else {
+                f64::NAN
+            }
+        } else {
+            (mantissa as f64) * 2f64.powi(exp - 16383 - 63)
+        };
+        if sign {
+            -value
+        } else {
+            value
+        }
+    }
+}

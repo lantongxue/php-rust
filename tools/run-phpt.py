@@ -44,6 +44,10 @@ EXT_DIRS = {
     "standard": "ext/standard/tests",
     "date": "ext/date/tests",
     "json": "ext/json/tests",
+    # Round 20: mysqli/pdo_mysql (the oracle build has both; most of
+    # their tests need a live MySQL server and skip via --SKIPIF--).
+    "mysqli": "ext/mysqli/tests",
+    "pdo_mysql": "ext/pdo_mysql/tests",
 }
 
 

@@ -5,6 +5,13 @@ edition = "2021"
 description = "Mechanical C-to-Rust translation of php-src (PHP 8.5.14-dev), module by module"
 license = "PHP-3.01"
 
+# Round 20: workspace with the extension crate. The single lib crate
+# (376 TUs) no longer fits the 6 GiB build cell, so the 40 round-20
+# extension modules live in crates/ext (php-c2rust-ext); the main
+# crate is back to its round-19 size. See crates/ext/src/lib.rs.
+[workspace]
+members = [".", "crates/ext"]
+
 [lib]
 name = "php_c2rust"
 path = "src/lib.rs"
@@ -15,3 +22,4 @@ path = "src/bin/php.rs"
 
 [dependencies]
 libc = "0.2"
+php-c2rust-ext = { path = "crates/ext" }

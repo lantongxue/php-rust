@@ -13,4 +13,9 @@ name = "php-c2rust"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-c2rust-ext",
 ]
+
+[[package]]
+name = "php-c2rust-ext"
+version = "0.1.0"

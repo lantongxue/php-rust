@@ -1914,3 +1914,118 @@ fn end_to_end_d_startup_origin() {
         );
     }
 }
+
+#[test]
+fn end_to_end_mysqli_connect_failure() {
+    unsafe {
+        // Round 20: no MySQL server — the failure path is the test.
+        // Default report mode is STRICT|ERROR, so mysqli_connect
+        // throws mysqli_sql_exception (code 2002, SQLSTATE HY000).
+        let out = run_script("<?php try { mysqli_connect(\"127.0.0.1\", \"no\", \"no\", \"no\"); } catch (mysqli_sql_exception $e) { echo \"EX: \", $e->getMessage(), \" code=\", $e->getCode(), \" state=\", $e->getSqlState(), \"\\n\"; }");
+        assert_eq!(out, b"EX: Connection refused code=2002 state=HY000\n");
+    }
+}
+
+#[test]
+fn end_to_end_mysqli_connect_report_off() {
+    unsafe {
+        // Round 20: REPORT_OFF turns the throw into a warning +
+        // false, and mysqli_connect_errno/error report the failure.
+        let out = run_script("<?php mysqli_report(MYSQLI_REPORT_OFF); var_dump(mysqli_connect(\"127.0.0.1\", \"no\", \"no\", \"no\")); var_dump(mysqli_connect_errno(), mysqli_connect_error());");
+        assert_eq!(
+            out,
+            b"\nWarning: mysqli_connect(): (HY000/2002): Connection refused in test.php on line 1\nbool(false)\nint(2002)\nstring(18) \"Connection refused\"\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_mysqli_report_returns_true() {
+    unsafe {
+        // Round 20: mysqli_report() returns bool(true) for any mode.
+        let out = run_script("<?php var_dump(mysqli_report(MYSQLI_REPORT_OFF)); var_dump(mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT)); var_dump(mysqli_report(MYSQLI_REPORT_ALL));");
+        assert_eq!(out, b"bool(true)\nbool(true)\nbool(true)\n");
+    }
+}
+
+#[test]
+fn end_to_end_mysqli_init_and_client_info() {
+    unsafe {
+        // Round 20: mysqli_init() builds an unconnected object with
+        // the six default properties; the client info/version come
+        // from mysqlnd and need no connection.
+        let out = run_script("<?php $m = mysqli_init(); var_dump(get_class($m)); var_dump($m->client_info, $m->client_version, $m->connect_errno, $m->connect_error, $m->errno, $m->error); var_dump(mysqli_get_client_info()); var_dump(mysqli_get_client_version());");
+        assert_eq!(
+            out,
+            b"string(6) \"mysqli\"\nstring(18) \"mysqlnd 8.5.14-dev\"\nint(80514)\nint(0)\nNULL\nint(0)\nstring(0) \"\"\nstring(18) \"mysqlnd 8.5.14-dev\"\nint(80514)\n"
+        );
+    }
+}
+
+#[test]
+fn end_to_end_mysqli_real_escape_string_no_connection() {
+    unsafe {
+        // Round 20: a null link is a TypeError; a method call on an
+        // unconnected mysqli object is a fatal "not fully
+        // initialized" (the fatal trace format is asserted loosely —
+        // only the message is stable).
+        let out = run_script("<?php try { mysqli_real_escape_string(null, \"x\"); } catch (TypeError $e) { echo $e->getMessage(), \"\\n\"; }");
+        assert_eq!(
+            out,
+            b"mysqli_real_escape_string(): Argument #1 ($mysql) must be of type mysqli, null given\n"
+        );
+        let out = run_script("<?php $m = mysqli_init(); var_dump($m->client_info); $m->real_escape_string(\"a'b\");");
+        assert!(out.starts_with(b"string(18) \"mysqlnd 8.5.14-dev\"\n"));
+        assert!(std::str::from_utf8(&out)
+            .unwrap()
+            .contains("mysqli object is not fully initialized"));
+    }
+}
+
+#[test]
+fn end_to_end_mysqli_new_failure() {
+    unsafe {
+        // Round 20: `new mysqli(...)` connects in the constructor
+        // and throws the same mysqli_sql_exception on failure.
+        let out = run_script("<?php try { new mysqli(\"127.0.0.1\", \"no\", \"no\", \"no\"); } catch (mysqli_sql_exception $e) { echo \"EX: \", $e->getMessage(), \" code=\", $e->getCode(), \"\\n\"; }");
+        assert_eq!(out, b"EX: Connection refused code=2002\n");
+    }
+}
+
+#[test]
+fn end_to_end_pdo_construct_failure() {
+    unsafe {
+        // Round 20: no MySQL server — PDO's constructor throws
+        // PDOException with the SQLSTATE-prefixed message.
+        let out = run_script("<?php try { new PDO(\"mysql:host=127.0.0.1;dbname=no\", \"no\", \"no\"); } catch (PDOException $e) { echo \"EX: \", $e->getMessage(), \" [\", $e->getCode(), \"]\\n\"; }");
+        assert_eq!(out, b"EX: SQLSTATE[HY000] [2002] Connection refused [2002]\n");
+    }
+}
+
+#[test]
+fn end_to_end_pdo_quote_paths() {
+    unsafe {
+        // Round 20: PDO::quote is an instance method (static call is
+        // an Error) and needs an initialized object (a PDO built
+        // without its constructor is "uninitialized"). No working
+        // driver exists in this build, so a live quote() call has no
+        // oracle-comparable path here.
+        let out = run_script("<?php try { PDO::quote(\"x\"); } catch (Error $e) { echo get_class($e), \": \", $e->getMessage(), \"\\n\"; }");
+        assert_eq!(
+            out,
+            b"Error: Non-static method PDO::quote() cannot be called statically\n"
+        );
+        let out = run_script("<?php $r = new ReflectionClass(\"PDO\"); $p = $r->newInstanceWithoutConstructor(); try { $p->quote(\"a'b\"); } catch (Error $e) { echo get_class($e), \": \", $e->getMessage(), \"\\n\"; }");
+        assert_eq!(out, b"Error: PDO object is uninitialized\n");
+    }
+}
+
+#[test]
+fn end_to_end_pdo_available_drivers() {
+    unsafe {
+        // Round 20: only pdo_mysql is registered (the oracle build
+        // has no pdo_sqlite either, so this matches it exactly).
+        let out = run_script("<?php var_dump(PDO::getAvailableDrivers());");
+        assert_eq!(out, b"array(1) {\n  [0]=>\n  string(5) \"mysql\"\n}\n");
+    }
+}

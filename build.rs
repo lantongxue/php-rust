@@ -10,6 +10,9 @@
 //! restart (the .so symlink lives in -dev); reinstall it if linking
 //! fails after a restart.
 //!
+//! (Round 20: the zlib link for mysqlnd's compress/uncompress moved
+//! to crates/ext/build.rs with the mysqlnd modules.)
+//!
 //! Assembles the two Boost.Context fcontext primitives (round 15:
 //! Zend/asm/make_x86_64_sysv_elf_gas.S + jump_x86_64_sysv_elf_gas.S
 //! from php-src) and links the objects. c2rust cannot translate asm,

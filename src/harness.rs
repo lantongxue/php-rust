@@ -80,6 +80,10 @@ static TAIL_ENTERED: std::sync::atomic::AtomicBool =
 use crate::ext_standard_http_fopen_wrapper as hfw;
 use crate::ext_standard_ftp_fopen_wrapper as ffw;
 use crate::ext_uri_php_uri as uri;
+use php_c2rust_ext::ext_mysqli_mysqli as mi;
+use php_c2rust_ext::ext_mysqlnd_php_mysqlnd as mn;
+use php_c2rust_ext::ext_pdo_pdo as pd;
+use php_c2rust_ext::ext_pdo_mysql_pdo_mysql as pm;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -245,6 +249,10 @@ const SPL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 9;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 10;
 const URI_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 15;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -865,6 +873,33 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 20: mysqli/mysqlnd/pdo_mysql ini tables — the
+        // MINITs are NOT called for their ini registration (same
+        // opcache/date pattern: the fixups strip the
+        // REGISTER_INI_ENTRIES call from each MINIT). mysqli.* (12
+        // entries), mysqlnd.* (11), pdo_mysql.* (2). PDO itself
+        // has no ini entries.
+        let mi_ini = &raw const mi::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            mi_ini,
+            MYSQLI_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        let mn_ini = &raw const mn::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            mn_ini,
+            MYSQLND_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        let pm_ini = &raw const pm::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            pm_ini,
+            PDO_MYSQL_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
         // Round 18: url_scanner_ex table (ext/standard/
         // url_scanner_ex.c, zm_startup_url_scanner_ex) — registers
         // url_rewriter.tags/host + session.trans_sid_tags/hosts.
@@ -1298,6 +1333,18 @@ pub unsafe fn request_startup() {
         uri::uri_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         uri::uri_module_entry.module_number = URI_MODULE_NUMBER;
+        mn::mysqlnd_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        mn::mysqlnd_module_entry.module_number = MYSQLND_MODULE_NUMBER;
+        mi::mysqli_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        mi::mysqli_module_entry.module_number = MYSQLI_MODULE_NUMBER;
+        pd::pdo_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        pd::pdo_module_entry.module_number = PDO_MODULE_NUMBER;
+        pm::pdo_mysql_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        pm::pdo_mysql_module_entry.module_number = PDO_MYSQL_MODULE_NUMBER;
         registry_add("standard", standard_module_entry());
         registry_add("core", core_module_entry());
         registry_add(
@@ -1339,6 +1386,22 @@ pub unsafe fn request_startup() {
         registry_add(
             "uri",
             std::mem::transmute(&raw mut uri::uri_module_entry),
+        );
+        registry_add(
+            "mysqlnd",
+            std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
+        );
+        registry_add(
+            "mysqli",
+            std::mem::transmute(&raw mut mi::mysqli_module_entry),
+        );
+        registry_add(
+            "pdo",
+            std::mem::transmute(&raw mut pd::pdo_module_entry),
+        );
+        registry_add(
+            "pdo_mysql",
+            std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
         );
     });
     set_current_module(standard_module_entry());
@@ -1902,6 +1965,84 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut rf::reflection_module_entry));
     let result = rf::zm_startup_reflection(0, 0);
     assert_eq!(result, rf::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 20: mysqlnd + mysqli + PDO + pdo_mysql. C startup
+    // order is mysqlnd first (mysqli/pdo_mysql depend on it),
+    // then mysqli, pdo, pdo_mysql.
+    //
+    // mysqlnd MINIT + both GINITs are Once-only (pcre precedent):
+    // zm_startup_mysqlnd only registers ini entries (stripped —
+    // the table is registered in INI_INIT above) and calls
+    // mysqlnd_library_init, which is itself guarded by
+    // mysqlnd_library_initted and does process-level setup
+    // (method tables, stats, plugins, auth plugins, reverse-API
+    // init). The GINITs set real defaults (mysqli max_links /
+    // max_persistent = -1, allow_persistent = 1, report_mode =
+    // STRICT|ERROR; mysqlnd net buffer sizes/timeout, mempool
+    // size, collect_statistics) — zero-init differs. The
+    // pdo_mysql GINIT is skipped: it only writes
+    // default_socket = NULL, which zero-init already gives.
+    // mysqlnd/pdo_mysql RINIT/RSHUTDOWN are compiled out of this
+    // build (debug-only: MYSQLND/PDO debug setup + PHP_DEBUG
+    // RSHUTDOWN), so there is nothing to call for them.
+    static MYSQLND_INIT: Once = Once::new();
+    MYSQLND_INIT.call_once(|| unsafe {
+        mn::zm_globals_ctor_mysqlnd(&raw mut mn::mysqlnd_globals);
+        let result = mn::zm_startup_mysqlnd(0, MYSQLND_MODULE_NUMBER);
+        assert_eq!(result, mn::SUCCESS);
+    });
+    static MYSQLI_GLOBALS_INIT: Once = Once::new();
+    MYSQLI_GLOBALS_INIT.call_once(|| unsafe {
+        mi::zm_globals_ctor_mysqli(&raw mut mi::mysqli_globals);
+    });
+    // mysqli function table (107 entries) + MINIT + RINIT, per
+    // request like the json/random classes (the class table is
+    // rebuilt per request; the handler-struct memcpy/offset/
+    // free_obj setup inside the MINIT is idempotent). The MINIT
+    // registers the mysqli/mysqli_result/mysqli_stmt/
+    // mysqli_driver/mysqli_warning classes + the
+    // mysqli_sql_exception class, the MYSQLI_* constants and the
+    // mysqlnd reverse API; the RINIT resets error_msg/error_no/
+    // report_mode. current_module is the mysqli entry: class
+    // registration attributes the classes to mysqli.
+    set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
+    let mitable = &raw const mi::ext_functions as *const mi::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(mitable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    let result = mi::zm_startup_mysqli(0, MYSQLI_MODULE_NUMBER);
+    assert_eq!(result, mi::SUCCESS);
+    let result = mi::zm_activate_mysqli(0, 0);
+    assert_eq!(result, mi::SUCCESS);
+    set_current_module(standard_module_entry());
+    // PDO function table (pdo_drivers) + MINIT, per request: the
+    // MINIT inits the sqlstate error table + the driver hash,
+    // registers PDOException/PDO/PDOStatement/PDORow + the PDO_*
+    // class constants. current_module is the pdo entry.
+    set_current_module(std::mem::transmute(&raw mut pd::pdo_module_entry));
+    let pdtable = &raw const pd::ext_functions as *const pd::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(pdtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    let result = pd::zm_startup_pdo(0, PDO_MODULE_NUMBER);
+    assert_eq!(result, pd::SUCCESS);
+    set_current_module(standard_module_entry());
+    // pdo_mysql MINIT, per request, AFTER the pdo MINIT (it
+    // registers the mysql driver into pdo_driver_hash and the
+    // Pdo\Mysql class + PDO::MYSQL_ATTR_* deprecated constants).
+    // The module has no function table. current_module is the
+    // pdo_mysql entry.
+    set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
+    let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
+    assert_eq!(result, pm::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 12: the standard extension's constants
     // (`register_basic_functions_symbols`, basic_functions.c
@@ -3448,6 +3589,9 @@ unsafe fn request_tail() {
     // Round 14: mirror PHP_RSHUTDOWN_FUNCTION(pcre) — frees the
     // per-request gctx_zmm + the cached subpats tables.
     pc::zm_deactivate_pcre(0, 0);
+    // Round 20: mirror PHP_RSHUTDOWN_FUNCTION(mysqli) — frees
+    // MyG(error_msg) if a connect error set one.
+    mi::zm_deactivate_mysqli(0, 0);
     // Round 14 (rest): mirror RSHUTDOWN's php_deactivate_ticks —
     // clears the tick-function list so one test's registered tick
     // functions don't leak into the next request.

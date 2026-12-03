@@ -51,9 +51,12 @@ def rust_needed(path):
 
 
 modules = {}
-for name in sorted(os.listdir(os.path.join(ROOT, "src"))):
-    if name.endswith(".rs"):
-        modules[name[:-3]] = os.path.join(ROOT, "src", name)
+# Round 20: the extension modules live in crates/ext (see
+# crates/ext/src/lib.rs); scan both src dirs.
+for srcdir in (os.path.join(ROOT, "src"), os.path.join(ROOT, "crates", "ext", "src")):
+    for name in sorted(os.listdir(srcdir)):
+        if name.endswith(".rs"):
+            modules[name[:-3]] = os.path.join(srcdir, name)
 
 defined_all = set()
 needed_by_mod = {}

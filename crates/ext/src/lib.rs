@@ -1,0 +1,58 @@
+//! Round-20 extension modules of the php-c2rust translation.
+//!
+//! Split out of the main crate in round 20: the single lib crate
+//! (376 TUs) no longer fits the 6 GiB build cell — a full `cargo
+//! check` / test build OOM-kills rustc at ~90s (rustc RSS 4.6 GiB
+//! and climbing at 55s). The main crate is back to its round-19
+//! size (336 TUs, which builds); this crate holds the 40 round-20
+//! modules and is small on its own. The split is one-directional:
+//! this crate depends on nothing in the main crate (the translated
+//! modules talk to the rest of the translation through extern "C"
+//! declarations, resolved by the linker), and the main crate's
+//! harness depends on this crate. The only former cross-crate
+//! reference, `crate::zend_API::VaListImpl`, is replaced by the
+//! local `valist` module below (a verbatim copy).
+//!
+//! New extension modules land here, not in the main crate.
+
+pub mod valist;
+pub mod ext_mysqli_mysqli;
+pub mod ext_mysqli_mysqli_api;
+pub mod ext_mysqli_mysqli_driver;
+pub mod ext_mysqli_mysqli_exception;
+pub mod ext_mysqli_mysqli_nonapi;
+pub mod ext_mysqli_mysqli_prop;
+pub mod ext_mysqli_mysqli_report;
+pub mod ext_mysqli_mysqli_result_iterator;
+pub mod ext_mysqli_mysqli_warning;
+pub mod ext_mysqlnd_mysqlnd_alloc;
+pub mod ext_mysqlnd_mysqlnd_auth;
+pub mod ext_mysqlnd_mysqlnd_block_alloc;
+pub mod ext_mysqlnd_mysqlnd_charset;
+pub mod ext_mysqlnd_mysqlnd_commands;
+pub mod ext_mysqlnd_mysqlnd_connection;
+pub mod ext_mysqlnd_mysqlnd_debug;
+pub mod ext_mysqlnd_mysqlnd_driver;
+pub mod ext_mysqlnd_mysqlnd_ext_plugin;
+pub mod ext_mysqlnd_mysqlnd_loaddata;
+pub mod ext_mysqlnd_mysqlnd_plugin;
+pub mod ext_mysqlnd_mysqlnd_protocol_frame_codec;
+pub mod ext_mysqlnd_mysqlnd_ps;
+pub mod ext_mysqlnd_mysqlnd_ps_codec;
+pub mod ext_mysqlnd_mysqlnd_read_buffer;
+pub mod ext_mysqlnd_mysqlnd_result;
+pub mod ext_mysqlnd_mysqlnd_result_meta;
+pub mod ext_mysqlnd_mysqlnd_reverse_api;
+pub mod ext_mysqlnd_mysqlnd_statistics;
+pub mod ext_mysqlnd_mysqlnd_vio;
+pub mod ext_mysqlnd_mysqlnd_wireprotocol;
+pub mod ext_mysqlnd_php_mysqlnd;
+pub mod ext_pdo_pdo;
+pub mod ext_pdo_pdo_dbh;
+pub mod ext_pdo_pdo_sql_parser;
+pub mod ext_pdo_pdo_sqlstate;
+pub mod ext_pdo_pdo_stmt;
+pub mod ext_pdo_mysql_mysql_driver;
+pub mod ext_pdo_mysql_mysql_sql_parser;
+pub mod ext_pdo_mysql_mysql_statement;
+pub mod ext_pdo_mysql_pdo_mysql;

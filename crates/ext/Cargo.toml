@@ -1,0 +1,17 @@
+[package]
+name = "php-c2rust-ext"
+version = "0.1.0"
+edition = "2021"
+description = "Round-20 extension modules of the php-c2rust translation (mysqli, mysqlnd, PDO, pdo_mysql), split out of the main crate so each crate fits the 6 GiB build cell"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_ext"
+path = "src/lib.rs"
+
+# No dependencies: the translated modules only use core/std and talk
+# to the rest of the translation through extern "C" declarations
+# (linker-resolved), plus the local valist module below. In
+# particular they do NOT depend on the main php-c2rust crate — that
+# would be circular (the main crate's harness depends on this crate).
+[dependencies]

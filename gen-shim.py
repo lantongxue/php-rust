@@ -374,6 +374,18 @@ PCRE2 = {
     "php_pcre2_set_match_limit",
 }
 
+# Symbols provided by the system zlib at link time (never stubbed —
+# a generated abort-stub would SHADOW the real library symbol for
+# the whole binary, same landmine as the LIBC set).
+# Round 20: ext/mysqlnd's protocol frame codec compresses packets
+# with zlib's compress/uncompress (mysqlnd_protocol_frame_codec.c);
+# the oracle links -lz. Both verified present in libz.so.1.3 with
+# `nm -D`. The link itself comes from build.rs
+# (cargo:rustc-link-lib=z).
+ZLIB = {
+    "compress", "uncompress",
+}
+
 PRIMITIVES = {
     "bool", "u8", "u16", "u32", "u64", "u128", "i8", "i16", "i32", "i64",
     "i128", "usize", "isize", "f32", "f64", "char", "str",
@@ -493,9 +505,27 @@ def rust_types(path):
 
 
 modules = {}
-for name in sorted(os.listdir(os.path.join(ROOT, "src"))):
-    if name.endswith(".rs") and name != "zend_alloc_shim_generated.rs":
-        modules[name[:-3]] = os.path.join(ROOT, "src", name)
+module_crate = {}  # module -> owning crate's path prefix ("" = main
+# crate, reached as crate::...; "php_c2rust_ext" = the ext crate,
+# reached as php_c2rust_ext::...). Round 20: the 40 extension
+# modules moved to crates/ext (the single lib crate no longer fits
+# the 6 GiB build cell); gen-shim must see their definitions too,
+# or it would stub symbols the ext crate already defines (a stub
+# would shadow the real definition at link time and abort at
+# runtime), and stub signatures must import ext-owned types from
+# the ext crate. lib.rs files carry no definitions and are skipped
+# (both crates have one; keying by filename would collide).
+for srcdir, prefix in [
+    (os.path.join(ROOT, "src"), ""),
+    (os.path.join(ROOT, "crates", "ext", "src"), "php_c2rust_ext"),
+]:
+    for name in sorted(os.listdir(srcdir)):
+        if name.endswith(".rs") and name not in (
+            "zend_alloc_shim_generated.rs",
+            "lib.rs",
+        ):
+            modules[name[:-3]] = os.path.join(srcdir, name)
+            module_crate[name[:-3]] = prefix
 
 defined_all = set()
 real_defined = set()
@@ -568,7 +598,7 @@ sym2c = c_symbol_map()
 # Compute the stub list
 # ---------------------------------------------------------------------------
 
-missing = sorted(set(needed) - defined_all - LIBC - PCRE2 - ASM)
+missing = sorted(set(needed) - defined_all - LIBC - PCRE2 - ASM - ZLIB)
 print(f"modules: {len(modules)}  defined: {len(defined_all)}  "
       f"needed: {len(needed)}  missing (non-libc): {len(missing)}")
 
@@ -662,7 +692,12 @@ lines.append("")
 if ffi_imports:
     lines.append(f"use ::core::ffi::{{{', '.join(sorted(ffi_imports))}}};")
 for t in sorted(crate_imports):
-    lines.append(f"use crate::{crate_imports[t]}::{t};")
+    mod = crate_imports[t]
+    prefix = module_crate.get(mod, "")
+    if prefix:
+        lines.append(f"use {prefix}::{mod}::{t};")
+    else:
+        lines.append(f"use crate::{mod}::{t};")
 lines.append("")
 
 n_fn = n_static = 0

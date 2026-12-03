@@ -1,0 +1,23 @@
+{
+  "per_ext": {
+    "pdo_mysql": {
+      "total": 20,
+      "oracle_pass": 1,
+      "oracle_fail": 0,
+      "skip": 19,
+      "rust_pass": 1,
+      "rust_fail": 0,
+      "rust_notrun": 0
+    }
+  },
+  "total": {
+    "total": 20,
+    "oracle_pass": 1,
+    "oracle_fail": 0,
+    "skip": 19,
+    "rust_pass": 1,
+    "rust_fail": 0,
+    "rust_notrun": 0
+  },
+  "failures": []
+}
