@@ -42,14 +42,20 @@ use std::path::{Path, PathBuf};
 
 const PHP_VERSION: &str = "8.5.14-dev";
 
-/// Reason phrases (php_cli_server.c's http_status_map; unknown
-/// codes fall back to C's "Unknown Status Code").
+/// Reason phrases (main/http_status_codes.h's http_status_map, all 48
+/// entries; unknown codes fall back to C's "Unknown Status Code").
 fn reason_phrase(code: i32) -> &'static str {
     match code {
+        100 => "Continue",
+        101 => "Switching Protocols",
         200 => "OK",
         201 => "Created",
         202 => "Accepted",
+        203 => "Non-Authoritative Information",
         204 => "No Content",
+        205 => "Reset Content",
+        206 => "Partial Content",
+        300 => "Multiple Choices",
         301 => "Moved Permanently",
         302 => "Found",
         303 => "See Other",
@@ -59,11 +65,35 @@ fn reason_phrase(code: i32) -> &'static str {
         308 => "Permanent Redirect",
         400 => "Bad Request",
         401 => "Unauthorized",
+        402 => "Payment Required",
         403 => "Forbidden",
         404 => "Not Found",
         405 => "Method Not Allowed",
+        406 => "Not Acceptable",
+        407 => "Proxy Authentication Required",
+        408 => "Request Timeout",
+        409 => "Conflict",
+        410 => "Gone",
+        411 => "Length Required",
+        412 => "Precondition Failed",
+        413 => "Request Entity Too Large",
+        414 => "Request-URI Too Long",
+        415 => "Unsupported Media Type",
+        416 => "Requested Range Not Satisfiable",
+        417 => "Expectation Failed",
+        426 => "Upgrade Required",
+        428 => "Precondition Required",
+        429 => "Too Many Requests",
+        431 => "Request Header Fields Too Large",
+        451 => "Unavailable For Legal Reasons",
         500 => "Internal Server Error",
         501 => "Not Implemented",
+        502 => "Bad Gateway",
+        503 => "Service Unavailable",
+        504 => "Gateway Timeout",
+        505 => "HTTP Version Not Supported",
+        506 => "Variant Also Negotiates",
+        511 => "Network Authentication Required",
         _ => "Unknown Status Code",
     }
 }
@@ -1540,7 +1570,34 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     let listener = match TcpListener::bind(bind_addr) {
         Ok(l) => l,
         Err(e) => {
-            eprintln!("Failed to listen on {}: {e}", cfg.bind_addr);
+            // C logs this through php_cli_server_logf (php_cli_server.c:2593-2597):
+            // "[date] Failed to listen on [host]:port (reason: <bare strerror>)",
+            // with the host bracketed only when it contains ':' (IPv6).
+            // Rust's io::Error Display appends "(os error N)"; C's errstr is
+            // the bare strerror text, so look it up directly.
+            let reason = match e.raw_os_error() {
+                Some(errno) => unsafe {
+                    let ptr = libc::strerror(errno);
+                    if ptr.is_null() {
+                        "?".to_owned()
+                    } else {
+                        std::ffi::CStr::from_ptr(ptr).to_string_lossy().into_owned()
+                    }
+                },
+                None => "?".to_owned(),
+            };
+            let (open, close) = if host.contains(':') { ("[", "]") } else { ("", "") };
+            // `host` is the raw split of the -S argument, so an IPv6
+            // host still carries its brackets here ([::2]); C's
+            // parse_addr strips them and re-adds them only for the
+            // message (php_cli_server.c:2463-2489, 2593-2596).
+            let host_bare = host
+                .strip_prefix('[')
+                .and_then(|h| h.strip_suffix(']'))
+                .unwrap_or(&host);
+            log_line(&format!(
+                "Failed to listen on {open}{host_bare}{close}:{port} (reason: {reason})"
+            ));
             return 1;
         }
     };

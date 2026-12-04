@@ -8071,3 +8071,196 @@ fn end_to_end_cli_server_ipv6_round57() {
     );
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_status_codes_round58() {
+    // Round 58: the -S reason-phrase table is C's full
+    // main/http_status_codes.h http_status_map (48 entries). The
+    // hand-written table only had 18, so 30 codes came out as
+    // "Unknown Status Code" (probe tmp/probe-r58/probe-c.py:
+    // 38/68 before, 68/68 after). This test sweeps the whole
+    // table plus unknowns through http_response_code() and pins
+    // the wire status line for each.
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r58codes-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("code.php"), "<?php http_response_code((int)$_GET['c']); echo 'x';\n")
+        .unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let connect = || -> std::net::TcpStream {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+    };
+    let raw = |path: &str| -> Vec<u8> {
+        let mut stream = connect();
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        // Round 53: tolerate RST (server may close with unread
+        // bytes in its receive buffer).
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let status_line = |resp: &[u8]| -> String {
+        let end = resp.iter().position(|&b| b == b'\r').unwrap_or(resp.len());
+        String::from_utf8_lossy(&resp[..end]).into_owned()
+    };
+    // (code, reason) — C's http_status_map verbatim.
+    let table: &[(i32, &str)] = &[
+        (100, "Continue"),
+        (101, "Switching Protocols"),
+        (200, "OK"),
+        (201, "Created"),
+        (202, "Accepted"),
+        (203, "Non-Authoritative Information"),
+        (204, "No Content"),
+        (205, "Reset Content"),
+        (206, "Partial Content"),
+        (300, "Multiple Choices"),
+        (301, "Moved Permanently"),
+        (302, "Found"),
+        (303, "See Other"),
+        (304, "Not Modified"),
+        (305, "Use Proxy"),
+        (307, "Temporary Redirect"),
+        (308, "Permanent Redirect"),
+        (400, "Bad Request"),
+        (401, "Unauthorized"),
+        (402, "Payment Required"),
+        (403, "Forbidden"),
+        (404, "Not Found"),
+        (405, "Method Not Allowed"),
+        (406, "Not Acceptable"),
+        (407, "Proxy Authentication Required"),
+        (408, "Request Timeout"),
+        (409, "Conflict"),
+        (410, "Gone"),
+        (411, "Length Required"),
+        (412, "Precondition Failed"),
+        (413, "Request Entity Too Large"),
+        (414, "Request-URI Too Long"),
+        (415, "Unsupported Media Type"),
+        (416, "Requested Range Not Satisfiable"),
+        (417, "Expectation Failed"),
+        (426, "Upgrade Required"),
+        (428, "Precondition Required"),
+        (429, "Too Many Requests"),
+        (431, "Request Header Fields Too Large"),
+        (451, "Unavailable For Legal Reasons"),
+        (500, "Internal Server Error"),
+        (501, "Not Implemented"),
+        (502, "Bad Gateway"),
+        (503, "Service Unavailable"),
+        (504, "Gateway Timeout"),
+        (505, "HTTP Version Not Supported"),
+        (506, "Variant Also Negotiates"),
+        (511, "Network Authentication Required"),
+    ];
+    for (code, reason) in table {
+        let r = raw(&format!("/code.php?c={code}"));
+        assert_eq!(
+            status_line(&r),
+            format!("HTTP/1.0 {code} {reason}"),
+            "status {code}"
+        );
+    }
+    // Codes with no C entry keep the placeholder.
+    for code in [102, 103, 418, 999, 600] {
+        let r = raw(&format!("/code.php?c={code}"));
+        assert_eq!(
+            status_line(&r),
+            format!("HTTP/1.0 {code} Unknown Status Code"),
+            "unknown status {code}"
+        );
+    }
+    // http_response_code(0) is a pure getter in C (head.c: `if
+    // (response_code)` guards the set) — the code stays 200.
+    let r = raw("/code.php?c=0");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "code 0 is a getter");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_server_listen_failure_round58() {
+    // Round 58: a -S listen failure is logged through C's
+    // php_cli_server_logf (php_cli_server.c:2593-2597), so the
+    // line carries the "[date] " prefix, the "(reason: <bare
+    // strerror>)" suffix, and brackets around an IPv6 host.
+    // Rust used to print a bare eprintln! with io::Error's
+    // "(os error N)" suffix (probe tmp/probe-r58/probe-d2.py).
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r58listen-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let php = env!("CARGO_BIN_EXE_php");
+    let run = |addr: &str| -> (i32, String) {
+        let out = std::process::Command::new(php)
+            .args(["-n", "-S", addr, "-t", &abs])
+            .output()
+            .unwrap();
+        let text = String::from_utf8_lossy(&out.stderr).into_owned()
+            + &String::from_utf8_lossy(&out.stdout);
+        (out.status.code().unwrap_or(-1), text)
+    };
+    // Unroutable IPv4: date prefix, (reason: ...) form, no
+    // "(os error N)".
+    let (rc, text) = run("999.999.999.999:18001");
+    assert_eq!(rc, 1, "bad-ip rc: {text}");
+    assert!(
+        text.contains("] Failed to listen on 999.999.999.999:18001 (reason: Cannot assign requested address)"),
+        "bad-ip message: {text}"
+    );
+    assert!(!text.contains("os error"), "no os-error suffix: {text}");
+    // Port already in use.
+    let holder = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let busy = holder.local_addr().unwrap().port();
+    let (rc, text) = run(&format!("127.0.0.1:{busy}"));
+    assert_eq!(rc, 1, "in-use rc: {text}");
+    assert!(
+        text.contains(&format!(
+            "] Failed to listen on 127.0.0.1:{busy} (reason: Address already in use)"
+        )),
+        "in-use message: {text}"
+    );
+    drop(holder);
+    // Unassigned IPv6: host bracketed in the message.
+    let (rc, text) = run("[::2]:18012");
+    assert_eq!(rc, 1, "ipv6 rc: {text}");
+    assert!(
+        text.contains("] Failed to listen on [::2]:18012 (reason: Cannot assign requested address)"),
+        "ipv6 message: {text}"
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}
