@@ -1704,7 +1704,19 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
 
 struct Request {
     method: String,
-    target: String,
+    target: String, // the URL span C's parser consumed (REQUEST_URI,
+    // access log and error pages all show this, C's
+    // request->request_uri — php_cli_server.c:735,1224,2048);
+    // normally the raw target as sent, but a short
+    // absolute-form target eats into the version bytes, so for
+    // "http:" it is the whole "http: HTTP/1.1" (round 62)
+    // Round 62: the origin-form dispatch span the request-line
+    // URL machine reduces the target to (parse_request_url):
+    // the path (+ query + fragment) for origin/asterisk form,
+    // the path after scheme://host[:port] for absolute form, or
+    // "/" when the URL carries no path. handle_connection
+    // dispatches on this, never on `target`.
+    path: String,
     version: String, // "HTTP/1.1" (proto-formatted, see read_request)
     proto_num: i32,  // 101 for HTTP/1.1 (C: major*100+minor)
     // Round 51: whether the method token completed a known method
@@ -1734,6 +1746,66 @@ fn header<'a>(headers: &'a [(String, String)], name: &str) -> Option<&'a str> {
 /// original-case `headers_orig` table, joining duplicates with ", "
 /// (C's php_cli_server.c `finish_header`, round 36 / gh16137).
 /// Used for the head section and for chunked trailers alike.
+/// C's http-parser `tokens[]` table (php_http_parser.c, RFC 2616):
+/// a header field-name byte is legal iff it is a token char —
+/// alphanumerics, SP, or one of `!"#$%&'*+-./^_`|~}`. Everything
+/// else (TAB, `@`, `(`, separators, controls, DEL, >= 0x80, NUL)
+/// is a parse error. Note SP *is* a token, so a space is kept
+/// verbatim inside the name — the name is never trimmed.
+fn is_header_field_token(b: u8) -> bool {
+    b == b' '
+        || b.is_ascii_alphanumeric()
+        || matches!(
+            b,
+            b'!' | b'"'
+                | b'#'
+                | b'$'
+                | b'%'
+                | b'&'
+                | b'\''
+                | b'*'
+                | b'+'
+                | b'-'
+                | b'.'
+                | b'/'
+                | b'^'
+                | b'_'
+                | b'`'
+                | b'|'
+                | b'}'
+                | b'~'
+        )
+}
+
+/// One step of C's header pending machine (php_http_parser.c
+/// s_header_field_start / s_header_field + php_cli_server.c
+/// on_header_field / save_header): `span` is one line's field
+/// name, `value` its value if the line had a ':'. A header whose
+/// value already arrived is saved when the next field starts;
+/// a header with no value yet has this span APPENDED to its name
+/// (on_header_field with last==HEADER_FIELD concatenates).
+fn header_field_step(
+    pending: &mut Option<(String, Option<String>)>,
+    headers: &mut Vec<(String, String)>,
+    headers_orig: &mut Vec<(String, String)>,
+    span: &str,
+    value: Option<&str>,
+) {
+    match pending.take() {
+        Some((name, Some(v))) => {
+            add_header(headers, headers_orig, &name, &v);
+            *pending = Some((span.to_string(), value.map(|s| s.to_string())));
+        }
+        Some((mut name, None)) => {
+            name.push_str(span);
+            *pending = Some((name, value.map(|s| s.to_string())));
+        }
+        None => {
+            *pending = Some((span.to_string(), value.map(|s| s.to_string())));
+        }
+    }
+}
+
 fn add_header(
     headers: &mut Vec<(String, String)>,
     headers_orig: &mut Vec<(String, String)>,
@@ -1778,16 +1850,370 @@ enum ReadFail {
 /// lone LF in chunk framing and drops the request immediately
 /// (probed: LF-only chunk framing gets an empty response, not a
 /// hang waiting for more data).
+/// Split a buffered request head into lines the way C's
+/// http-parser scans it (php_http_parser.c, non-strict:
+/// HTTP_PARSER_STRICT is never defined, so STRICT_CHECK is a
+/// no-op — sapi/cli/php_http_parser.h:39-43 defines only
+/// PHP_HTTP_PARSER_STRICT, default 0, and the .c file tests the
+/// undefined HTTP_PARSER_STRICT). A line ends at CR or LF; after
+/// a CR exactly one more byte is consumed, whatever it is
+/// (s_header_almost_done / s_headers_almost_done), while a bare
+/// LF ends the line on its own (s_header_value / s_header_field_
+/// start `goto ..._almost_done`). The head ends at an empty line
+/// — a CR (plus its skipped byte) or a bare LF at field start.
+/// Leading CR/LF bytes before the request line are skipped one
+/// at a time (s_start_req — probed: an empty first line serves
+/// 200). The one exception: the REQUEST line's CR must be
+/// followed by LF — s_req_line_almost_done is a plain `if (ch !=
+/// LF) goto error`, not STRICT_CHECK (probed: the oracle drops
+/// `HTTP/1.1\rXHost: ...`).
+/// Returns Ok(None) when the buffer does not yet hold a complete
+/// head (including the byte skipped after a trailing CR),
+/// Err(()) for a request-line CR not followed by LF, and
+/// Ok(Some((lines, head_end))) with the raw lines (lossy UTF-8,
+/// terminators excluded) and the head's byte length otherwise.
+fn split_head_lines(buf: &[u8]) -> Result<Option<(Vec<String>, usize)>, ()> {
+    let mut i = 0;
+    while i < buf.len() && (buf[i] == b'\r' || buf[i] == b'\n') {
+        i += 1;
+    }
+    if i >= buf.len() {
+        return Ok(None);
+    }
+    let mut lines: Vec<String> = Vec::new();
+    loop {
+        let mut j = i;
+        while j < buf.len() && buf[j] != b'\r' && buf[j] != b'\n' {
+            j += 1;
+        }
+        if j >= buf.len() {
+            return Ok(None);
+        }
+        if j == i {
+            // Empty line: end of head.
+            if buf[j] == b'\r' {
+                if j + 1 >= buf.len() {
+                    return Ok(None);
+                }
+                return Ok(Some((lines, j + 2)));
+            }
+            return Ok(Some((lines, j + 1)));
+        }
+        let is_first = lines.is_empty();
+        if buf[j] == b'\r' {
+            if j + 1 >= buf.len() {
+                return Ok(None);
+            }
+            if is_first && buf[j + 1] != b'\n' {
+                return Err(());
+            }
+            lines.push(String::from_utf8_lossy(&buf[i..j]).into_owned());
+            i = j + 2;
+        } else {
+            lines.push(String::from_utf8_lossy(&buf[i..j]).into_owned());
+            i = j + 1;
+        }
+    }
+}
+
+/// A byte C's http-parser accepts as an ordinary path/query/
+/// fragment byte (php_http_parser.c `normal_url_char[256]`,
+/// 128 entries, the rest zero-filled): printable ASCII except
+/// space, '#' and '?'. Controls, DEL and bytes >= 0x80 are
+/// parse errors in the URL (probed: TAB, DEL, 0x80 in path,
+/// query and fragment, and after '*', all drop the request
+/// while Rust served). '"' (34), '<', '\\' and the rest of
+/// printable ASCII are normal (probed SAME).
+fn is_normal_url_char(b: u8) -> bool {
+    (33..=126).contains(&b) && b != b'#' && b != b'?'
+}
+
+/// Parse the request line's target the way C's http-parser does
+/// (php_http_parser.c s_req_spaces_before_url / s_req_schema /
+/// s_req_host / s_req_port / s_req_path / s_req_query_string /
+/// s_req_fragment, non-strict). The machine runs over the target
+/// plus the version token (`target + " " + version`, or just the
+/// target when there is no version) because a short absolute-form
+/// target lets the parser run past the target into the version
+/// bytes: "http:" eats the space and "HTTP/1.1" as host+path, so
+/// the oracle answers HTTP/0.9 404 for path "/1.1" (probed).
+/// Returns the URL span the parser consumed (which is also
+/// C's request->request_uri — the 404 page, REQUEST_URI and the
+/// access log all show it, so for "http:" it is the whole
+/// "http: HTTP/1.1", probed), the origin-form dispatch span (the
+/// path, with any query/fragment still attached —
+/// handle_connection strips the fragment and splits the query —
+/// or "/" when the URL carries no path) and the proto number
+/// (101 for HTTP/1.1, 9 when the URL ends without a version).
+/// The absolute form is any letter scheme, case-insensitive
+/// (probed: "ftp://...", "HTTP://...", "a://..." all serve the
+/// path); after ':' any two bytes are consumed (the "://" are
+/// STRICT_CHECK, i.e. no-ops — probed: "http:/vars.php" and
+/// "http:vars.php" both serve path "/"), and a '.' or digit in
+/// the scheme position switches to host parsing directly
+/// (probed: "example.com/vars.php" serves /vars.php, and
+/// "h2c://..." takes path "//127.0.0.1:PORT/vars.php"). The host
+/// is letters/digits/'.'/'-' only and the port digits only:
+/// '?', '#', '[', '@', a letter in the port, or '_' in the host
+/// are parse errors (probed: all drop), as is any byte after
+/// the host/port other than '/' or the space ending the URL
+/// (probed: "http://host:PORT?x=1" and "...#frag" drop, while
+/// "http://host:PORT" with no path serves "/"). A URL that ends
+/// in the host or port state never completes — with no version
+/// the oracle drops "http://host" and "http://host:PORT"
+/// (s_req_host / s_req_port have no CR case, unlike s_req_path
+/// which ends the URL with proto 0.9), while a path-state URL
+/// ending at the line end is HTTP/0.9 (probed SAME).
+fn parse_request_url(target: &str, version_token: &str) -> Result<(String, String, i32), ReadFail> {
+    let mut s = String::with_capacity(target.len() + version_token.len() + 1);
+    s.push_str(target);
+    if !version_token.is_empty() {
+        s.push(' ');
+        s.push_str(version_token);
+    }
+    let b = s.as_bytes();
+    #[derive(PartialEq)]
+    enum St {
+        Schema,
+        SchemaSlash,
+        SchemaSlashSlash,
+        Host,
+        Port,
+        Path,
+        QueryStart,
+        Query,
+        Fragment,
+    }
+    let mut state;
+    let mut path_start: Option<usize> = None;
+    let mut i = 0;
+    match b.first() {
+        Some(c) if *c == b'/' || *c == b'*' => {
+            state = St::Path;
+            path_start = Some(0);
+        }
+        Some(c) if c.is_ascii_alphabetic() => state = St::Schema,
+        _ => return Err(ReadFail::Malformed),
+    }
+    let mut url_end: Option<usize> = None;
+    while i < b.len() {
+        let ch = b[i];
+        match state {
+            St::Schema => {
+                if ch.is_ascii_alphabetic() {
+                    i += 1;
+                } else if ch == b':' {
+                    state = St::SchemaSlash;
+                    i += 1;
+                } else if ch == b'.' || ch.is_ascii_digit() {
+                    state = St::Host;
+                    i += 1;
+                } else {
+                    return Err(ReadFail::Malformed);
+                }
+            }
+            St::SchemaSlash | St::SchemaSlashSlash => {
+                // Any byte at all (STRICT_CHECK no-op).
+                state = if state == St::SchemaSlash {
+                    St::SchemaSlashSlash
+                } else {
+                    St::Host
+                };
+                i += 1;
+            }
+            St::Host => {
+                if ch.is_ascii_alphanumeric() || ch == b'.' || ch == b'-' {
+                    i += 1;
+                } else if ch == b':' {
+                    state = St::Port;
+                    i += 1;
+                } else if ch == b'/' {
+                    state = St::Path;
+                    path_start = Some(i);
+                    i += 1;
+                } else if ch == b' ' {
+                    url_end = Some(i);
+                    break;
+                } else {
+                    return Err(ReadFail::Malformed);
+                }
+            }
+            St::Port => {
+                if ch.is_ascii_digit() {
+                    i += 1;
+                } else if ch == b'/' {
+                    state = St::Path;
+                    path_start = Some(i);
+                    i += 1;
+                } else if ch == b' ' {
+                    url_end = Some(i);
+                    break;
+                } else {
+                    return Err(ReadFail::Malformed);
+                }
+            }
+            St::Path => {
+                if is_normal_url_char(ch) {
+                    i += 1;
+                } else if ch == b'?' {
+                    state = St::QueryStart;
+                    i += 1;
+                } else if ch == b'#' {
+                    state = St::Fragment;
+                    i += 1;
+                } else if ch == b' ' {
+                    url_end = Some(i);
+                    break;
+                } else {
+                    return Err(ReadFail::Malformed);
+                }
+            }
+            St::QueryStart => {
+                if is_normal_url_char(ch) {
+                    state = St::Query;
+                    i += 1;
+                } else if ch == b'?' {
+                    i += 1;
+                } else if ch == b'#' {
+                    state = St::Fragment;
+                    i += 1;
+                } else if ch == b' ' {
+                    url_end = Some(i);
+                    break;
+                } else {
+                    return Err(ReadFail::Malformed);
+                }
+            }
+            St::Query => {
+                if is_normal_url_char(ch) || ch == b'?' {
+                    i += 1;
+                } else if ch == b'#' {
+                    state = St::Fragment;
+                    i += 1;
+                } else if ch == b' ' {
+                    url_end = Some(i);
+                    break;
+                } else {
+                    return Err(ReadFail::Malformed);
+                }
+            }
+            St::Fragment => {
+                if is_normal_url_char(ch) || ch == b'?' || ch == b'#' {
+                    i += 1;
+                } else if ch == b' ' {
+                    url_end = Some(i);
+                    break;
+                } else {
+                    return Err(ReadFail::Malformed);
+                }
+            }
+        }
+    }
+    let (span, path, proto_num) = match url_end {
+        Some(end) => {
+            let version_str = &s[end + 1..];
+            let proto = if version_str.is_empty() {
+                9
+            } else {
+                let (major, minor) =
+                    parse_http_version(version_str).ok_or(ReadFail::Malformed)?;
+                (major * 100 + minor) as i32
+            };
+            (
+                s[..end].to_string(),
+                match path_start {
+                    Some(p) => s[p..end].to_string(),
+                    None => "/".to_string(),
+                },
+                proto,
+            )
+        }
+        None => {
+            // The URL ran to the end of the request line: only a
+            // path/query/fragment URL completes (proto 0.9); a
+            // scheme/host/port URL never completes (drop).
+            match state {
+                St::Path | St::QueryStart | St::Query | St::Fragment => (
+                    s.clone(),
+                    match path_start {
+                        Some(p) => s[p..].to_string(),
+                        None => "/".to_string(),
+                    },
+                    9,
+                ),
+                _ => return Err(ReadFail::Malformed),
+            }
+        }
+    };
+    Ok((span, path, proto_num))
+}
+
+/// Read one trailer line after a chunked terminal chunk.
+/// Trailers are parsed as headers (F_TRAILING feeds the same
+/// field/value states), so a line ends at CR or LF; after a CR
+/// exactly one more byte is consumed, whatever it is
+/// (s_header_almost_done is STRICT_CHECK, a no-op — probed:
+/// "X-T: 1\rX-U: 2" registers X-T="1" and "-U"="2"), while a
+/// bare LF ends the line on its own. An empty line ends the
+/// trailer section.
 fn read_chunk_line(stream: &mut TcpStream, rest: &mut Vec<u8>) -> Result<Vec<u8>, ReadFail> {
     loop {
-        if let Some(pos) = find_subslice(rest, b"\r\n") {
-            let line = rest[..pos].to_vec();
-            rest.drain(..pos + 2);
-            return Ok(line);
+        let mut j = 0;
+        while j < rest.len() && rest[j] != b'\r' && rest[j] != b'\n' {
+            j += 1;
         }
-        if let Some(nl) = rest.iter().position(|&b| b == b'\n') {
-            if nl == 0 || rest[nl - 1] != b'\r' {
+        if j < rest.len() {
+            if rest[j] == b'\r' {
+                if j + 1 >= rest.len() {
+                    // The byte skipped after the CR has not
+                    // arrived yet; read more before deciding.
+                } else {
+                    let line = rest[..j].to_vec();
+                    rest.drain(..j + 2);
+                    return Ok(line);
+                }
+            } else {
+                let line = rest[..j].to_vec();
+                rest.drain(..j + 1);
+                return Ok(line);
+            }
+        }
+        if rest.len() > 65536 {
+            return Err(ReadFail::Malformed);
+        }
+        let mut chunk = [0u8; 4096];
+        match stream.read(&mut chunk) {
+            Ok(0) => return Err(ReadFail::EofDuringRequest),
+            Ok(n) => rest.extend_from_slice(&chunk[..n]),
+            Err(e) => return Err(ReadFail::Io(errno_string(e.raw_os_error().unwrap_or(0)))),
+        }
+    }
+}
+
+/// Read one chunk-size line. Unlike a trailer line, a size line
+/// ends ONLY at CR: the size states reject a bare LF outright
+/// (s_chunk_size / s_chunk_size_start error on any non-hex byte
+/// that is not ';' or ' ' — probed: "5\nhello..." drops). After
+/// the CR exactly one more byte is consumed, whatever it is
+/// (s_chunk_size_almost_done is STRICT_CHECK, a no-op — probed:
+/// "5\rXhello..." serves with INPUT="hello").
+fn read_chunk_size_line(stream: &mut TcpStream, rest: &mut Vec<u8>) -> Result<Vec<u8>, ReadFail> {
+    loop {
+        let mut j = 0;
+        while j < rest.len() && rest[j] != b'\r' && rest[j] != b'\n' {
+            j += 1;
+        }
+        if j < rest.len() {
+            if rest[j] == b'\n' {
                 return Err(ReadFail::Malformed);
+            }
+            if j + 1 >= rest.len() {
+                // The byte skipped after the CR has not arrived
+                // yet; read more before deciding.
+            } else {
+                let line = rest[..j].to_vec();
+                rest.drain(..j + 2);
+                return Ok(line);
             }
         }
         if rest.len() > 65536 {
@@ -1827,12 +2253,15 @@ fn parse_content_length(v: &str) -> Option<usize> {
     Some(n)
 }
 
-/// Parse a chunk-size line: 1+ hex digits (case-insensitive, leading
-/// zeros fine), then only spaces / printable ASCII up to the end of
-/// the line (the `;extension` tail, or llhttp's leniency for
-/// `5 xyz`). A TAB or any other control byte after the size is
-/// rejected — probed: `5\t` drops the request while `5 ` and
-/// `5 xyz` are accepted.
+/// Parse a chunk-size line the way C's http-parser does
+/// (php_http_parser.c s_chunk_size / s_chunk_parameters): 1+
+/// hex digits (case-insensitive, leading zeros fine), then the
+/// line must end, or continue with ';' or ' ' — anything after
+/// that is the chunk extension and is ignored up to the CRLF,
+/// control bytes and NUL included ("5;ext=\x01" serves,
+/// probed). Any other byte right after the digits ('x', TAB,
+/// '+') is a parse error: "5x", "0x5" and "5\t" all drop the
+/// request (probed), while "5 xyz", "5;ext=1" and "5 " serve.
 fn parse_chunk_size(line: &[u8]) -> Option<usize> {
     let mut i = 0;
     while i < line.len() && line[i].is_ascii_hexdigit() {
@@ -1842,10 +2271,8 @@ fn parse_chunk_size(line: &[u8]) -> Option<usize> {
         return None;
     }
     let size = usize::from_str_radix(std::str::from_utf8(&line[..i]).ok()?, 16).ok()?;
-    for &b in &line[i..] {
-        if !(0x20..=0x7e).contains(&b) {
-            return None;
-        }
+    if i < line.len() && line[i] != b';' && line[i] != b' ' {
+        return None;
     }
     Some(size)
 }
@@ -1947,8 +2374,7 @@ fn parse_http_version(token: &str) -> Option<(u32, u32)> {
 fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     let mut buf: Vec<u8> = Vec::new();
     let mut chunk = [0u8; 4096];
-    let head_end;
-    loop {
+    let (head_lines, head_end) = loop {
         if buf.len() > 65536 {
             return Err(ReadFail::Malformed);
         }
@@ -1965,26 +2391,21 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
                 return Err(ReadFail::Io(errno_string(e.raw_os_error().unwrap_or(0))))
             }
         }
-        if let Some(pos) = find_subslice(&buf, b"\r\n\r\n") {
-            head_end = pos + 4;
-            break;
+        match split_head_lines(&buf) {
+            Ok(Some((lines, end))) => break (lines, end),
+            Ok(None) => continue,
+            Err(()) => return Err(ReadFail::Malformed),
         }
-        if let Some(pos) = find_subslice(&buf, b"\n\n") {
-            head_end = pos + 2;
-            break;
-        }
-    }
-    let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
-    let mut lines = head.lines();
+    };
+    let mut lines = head_lines.into_iter();
     // C skips leading empty lines before the request line
     // (php_http_parser.c: a bare CRLF ahead of the request is
-    // s_req_first_line, probed: an empty first line serves 200).
-    let request_line = loop {
-        match lines.next() {
-            Some(l) if !l.is_empty() => break l,
-            Some(_) => continue,
-            None => return Err(ReadFail::Malformed),
-        }
+    // s_start_req, probed: an empty first line serves 200) —
+    // split_head_lines already skipped them, so the first line
+    // here is always the request line.
+    let request_line = match lines.next() {
+        Some(l) => l,
+        None => return Err(ReadFail::Malformed),
     };
     // The request line is scanned with space skipping, not a naive
     // split: C's parser skips spaces before the URL and before the
@@ -2013,24 +2434,17 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     if target.is_empty() {
         return Err(ReadFail::Malformed);
     }
-    // C's convention (php_http_parser): major*100+minor, so 101
-    // for HTTP/1.1, 100 for HTTP/1.0 — and the status line and
-    // SERVER_PROTOCOL are formatted back from that number
-    // (php_cli_server.c:343-352), so HTTP/1.999 answers
-    // `HTTP/10.99` and HTTP/1.01 answers `HTTP/1.1` (probed).
-    // A missing version is HTTP/0.9 (proto 9). (The harness's
-    // sapi_activate separately defaults SG proto_num to 1000; that
-    // only feeds sapi_header_op's Location->303 check, where C's
-    // cli server also lands below 1000 with 101 — same outcome.)
-    let (major, minor) = if version_token.is_empty() {
-        (0, 9)
-    } else {
-        parse_http_version(version_token).ok_or(ReadFail::Malformed)?
-    };
-    let proto_num = (major * 100 + minor) as i32;
+    // Round 62: the target and the version are parsed together
+    // by parse_request_url — C's URL machine runs over the
+    // target plus the version token (a short absolute-form
+    // target eats into the version bytes), and it also decides
+    // the proto number (101 for HTTP/1.1, 9 when the URL ends
+    // without a version), the dispatch path, and the URL span
+    // itself — which becomes the request target for REQUEST_URI,
+    // the access log and error pages (C's request->request_uri).
+    let (target, path, proto_num) = parse_request_url(&target, &version_token)?;
     let version = format!("HTTP/{}.{}", proto_num / 100, proto_num % 100);
     let method = method.to_string();
-    let target = target.to_string();
     // Round 53: a literal NUL byte anywhere in the method token or
     // the request target is a parse error in C's http-parser (the
     // URL and method states accept no NUL) — the connection is
@@ -2057,22 +2471,44 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     // C's parser matches F_CHUNKED per line, so the joined
     // "chunked, gzip" value in `headers` must not be used here.
     let mut te_values: Vec<String> = Vec::new();
+    // Round 62: C's header pending machine (php_http_parser.c
+    // s_header_field_start / s_header_field + php_cli_server.c
+    // on_header_field / save_header / on_headers_complete). A
+    // header line's field name is the raw span before ':' (or
+    // the whole line when there is no ':'), never trimmed — SP
+    // is a TOKEN in C's tokens[] table, so " continued: x"
+    // registers " continued" and "X-A : v" registers "X-A ".
+    // A line without ':' does not register at once: its name is
+    // pending, and the next field's name is APPENDED to it
+    // (on_header_field with last==HEADER_FIELD concatenates),
+    // so "BadHeader" + "X-A: 1" registers "BadHeaderX-A"="1"
+    // and two colon-less lines concatenate the same way; only
+    // a pending name left at headers_complete is saved with an
+    // empty value ("BadHeader" alone registers ""). A byte
+    // that is not a token (TAB, '@', separators, controls,
+    // DEL, >= 0x80, NUL — probed) or an empty name (": v") is
+    // a parse error and the request is dropped. The
+    // Content-Length / Transfer-Encoding matcher resets at
+    // each line (the parser's header_state switch runs on the
+    // line's first char), so a pending name never contributes
+    // to it: "BadHeader" + "Content-Length: 5" still reads 5
+    // body bytes (probed), and only the current line's span —
+    // "content-length" plus trailing spaces
+    // ("Content-Length : 5" counts, " Content-Length: 5"
+    // does not) — is tested.
+    let mut pending: Option<(String, Option<String>)> = None;
     for line in lines {
         if line.is_empty() {
             continue;
         }
-        if let Some((name, value)) = line.split_once(':') {
-            // Round 53: a NUL in a header FIELD NAME is a parse
-            // error in C (the field-name state rejects it) — drop
-            // the request (probed: `X-\0A: b` drops on the oracle,
-            // and the Rust server died in CString::new(name) at
-            // registration). A NUL in the VALUE is accepted and
-            // truncated at registration instead (see
-            // build_server_vars; probed: `X-A: a\0b` registers
-            // "a").
-            if name.contains('\0') {
-                return Err(ReadFail::Malformed);
-            }
+        let (span, value) = match line.split_once(':') {
+            Some((n, v)) => (n, Some(v.trim_start_matches(' '))),
+            None => (line.as_str(), None),
+        };
+        if span.is_empty() || !span.bytes().all(is_header_field_token) {
+            return Err(ReadFail::Malformed);
+        }
+        if let Some(value) = value {
             // Round 36: C joins duplicate header values with ", "
             // (php_cli_server.c `finish_header`: the lowercased
             // `headers` table updates the running value, and
@@ -2087,8 +2523,10 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
             // (`X-Foo: bar   ` stores "bar   ", and
             // `Content-Length: 5 ` stores "5 " while still
             // reading 5 body bytes).
-            let value = value.trim_start_matches(' ');
-            if name.trim().eq_ignore_ascii_case("content-length") {
+            if span
+                .trim_end_matches(' ')
+                .eq_ignore_ascii_case("content-length")
+            {
                 // Round 61: C's http-parser validates a
                 // Content-Length value WHILE parsing the header
                 // line: spaces are skipped, digits accumulate,
@@ -2108,16 +2546,25 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
                     last_content_length = Some(value.to_string());
                 }
             }
-            if name.trim().eq_ignore_ascii_case("transfer-encoding") {
+            if span
+                .trim_end_matches(' ')
+                .eq_ignore_ascii_case("transfer-encoding")
+            {
                 te_values.push(value.to_string());
             }
-            add_header(
-                &mut headers,
-                &mut headers_orig,
-                name.trim(),
-                value,
-            );
         }
+        header_field_step(&mut pending, &mut headers, &mut headers_orig, span, value);
+    }
+    // headers_complete: a pending field with no value yet is saved
+    // with an empty string (php_cli_server.c on_headers_complete,
+    // HEADER_FIELD case).
+    if let Some((name, value)) = pending.take() {
+        add_header(
+            &mut headers,
+            &mut headers_orig,
+            &name,
+            value.as_deref().unwrap_or(""),
+        );
     }
     // Round 49/61: Transfer-Encoding: chunked — C de-chunks the
     // body with its http-parser (php_cli_server.c on_body
@@ -2148,17 +2595,18 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     let mut body: Vec<u8> = buf[head_end..].to_vec();
     if te_chunked {
         // The body may already be partly in `buf`; the rest is
-        // streamed in as the chunked framing demands. Chunk-size
-        // lines and the chunk data itself must end with CRLF —
-        // bare LF framing is rejected by C (probed), as are a
-        // non-hex size, data not followed by CRLF, and EOF before
-        // the terminal chunk + trailer terminator: all drop the
-        // request with no response.
+        // streamed in as the chunked framing demands. A chunk-size
+        // line ends at CR (one byte skipped after it, whatever it
+        // is) — a bare LF in the size line is rejected by C
+        // (probed); after the chunk data two bytes are consumed,
+        // whatever they are (probed). A non-hex size, a short read
+        // and EOF before the terminal chunk + trailer terminator
+        // drop the request with no response.
         let mut rest = std::mem::take(&mut body);
         let mut decoded: Vec<u8> = Vec::new();
         let mut trailers: Vec<Vec<u8>> = Vec::new();
         loop {
-            let line = read_chunk_line(stream, &mut rest)?;
+            let line = read_chunk_size_line(stream, &mut rest)?;
             let size = parse_chunk_size(&line).ok_or(ReadFail::Malformed)?;
             if size == 0 {
                 loop {
@@ -2170,6 +2618,13 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
                 }
                 break;
             }
+            // Round 62: after the chunk data exactly two bytes
+            // are consumed, whatever they are — the
+            // s_chunk_data_almost_done / s_chunk_data_done states
+            // are STRICT_CHECK (no-ops), so "helloXX0..." and
+            // "hello\rX0..." both serve with INPUT="hello"
+            // (probed); only a short read / EOF drops the
+            // request. The old "\r\n" check was too strict.
             let need = size.checked_add(2).ok_or(ReadFail::Malformed)?;
             while rest.len() < need {
                 let mut chunk = [0u8; 4096];
@@ -2183,36 +2638,36 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
                     }
                 }
             }
-            if &rest[size..size + 2] != b"\r\n" {
-                return Err(ReadFail::Malformed);
-            }
             decoded.extend_from_slice(&rest[..size]);
             rest.drain(..size + 2);
         }
-        // C drops the LAST trailer line: its on_message_complete
-        // never flushes the pending header (probed — one trailer
-        // registers none, two register the first, three the first
-        // two; a garbage last line is dropped the same way). The
-        // rest register like ordinary headers (same join rules),
-        // and lines without ':' are ignored.
-        trailers.pop();
-        for l in trailers {
-            let s = String::from_utf8_lossy(&l).into_owned();
-            if let Some((name, value)) = s.split_once(':') {
-                // Round 53: same NUL-in-field-name rule as the
-                // header loop above — a NUL name drops the
-                // request (C's parser rejects it in trailers too).
-                if name.contains('\0') {
-                    return Err(ReadFail::Malformed);
-                }
-                add_header(
-                    &mut headers,
-                    &mut headers_orig,
-                    name.trim(),
-                    value.trim_start_matches(' '),
-                );
+        // Round 62: trailers run the same pending machine as
+        // ordinary headers (the parser's F_TRAILING state feeds
+        // the same field/value callbacks), so a colon-less
+        // trailer line's name concatenates with the next
+        // trailer's ("Garbage" + "X-T: 1" registers
+        // "GarbageX-T"="1", probed) — but the pending header
+        // left at on_message_complete is NEVER flushed, so the
+        // last trailer line registers nothing (probed: one
+        // trailer registers none, two register the first, three
+        // the first two). A non-token byte in any trailer name
+        // — including the last line — is still a parse error
+        // (the parser errors while parsing it, before the drop).
+        let mut pending: Option<(String, Option<String>)> = None;
+        for l in &trailers {
+            let s = String::from_utf8_lossy(l).into_owned();
+            let (span, value) = match s.split_once(':') {
+                Some((n, v)) => (n, Some(v.trim_start_matches(' '))),
+                None => (s.as_str(), None),
+            };
+            if span.is_empty() || !span.bytes().all(is_header_field_token) {
+                return Err(ReadFail::Malformed);
             }
+            header_field_step(&mut pending, &mut headers, &mut headers_orig, span, value);
         }
+        // on_message_complete drops the pending header: it is
+        // intentionally discarded here, never registered.
+        drop(pending);
         // Round 49: bytes past the complete message in the same
         // recv drop the request (see the Content-Length branch).
         if !rest.is_empty() {
@@ -2257,6 +2712,7 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     Ok(Request {
         method,
         target,
+        path,
         version,
         proto_num,
         method_implemented,
@@ -2917,34 +3373,20 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
         }
     };
 
-    // Absolute-form targets (proxies) reduce to origin-form.
-    let mut target = req.target.clone();
-    if let Some(rest) = target
-        .strip_prefix("http://")
-        .or_else(|| target.strip_prefix("https://"))
-    {
-        match rest.find('/') {
-            Some(i) => target = rest[i..].to_string(),
-            None => target = "/".to_string(),
-        }
-    }
+    // Round 62: the request-line URL machine in read_request
+    // (parse_request_url) already reduced the target to the
+    // origin-form dispatch span and dropped any target that is
+    // neither origin-form nor asterisk-form nor absolute-form
+    // (probed: `GET foo/bar`, `GET foo`, `FOO bar`); in C's
+    // parser (s_req_spaces_before_url) both '/' and '*' start a
+    // path, so any `*`-prefixed target is a path (probed: `*`
+    // and `*?a=1` both 404 with the target echoed). The 501
+    // check below must come after this, for the same reason —
+    // and the target was validated before it, so a request that
+    // reaches here always has a dispatchable path.
+    let mut target = req.path.clone();
     if let Some((base, _)) = target.split_once('#') {
         target = base.to_string();
-    }
-    // C parses the target before dispatch: a target that is neither
-    // origin-form nor asterisk-form nor absolute-form is a parse
-    // error and the connection is dropped with no response
-    // (probed: `GET foo/bar`, `GET foo`, `FOO bar`). In C's
-    // parser (s_req_spaces_before_url) both '/' and '*' start a
-    // path, so any `*`-prefixed target is a path (probed: `*` and
-    // `*?a=1` both 404 with the target echoed). The 501 check
-    // below must come after this, for the same reason.
-    if !target.starts_with('/') && !target.starts_with('*') {
-        // C's parser rejects this target while reading the request
-        // line (s_req_spaces_before_url), so the drop is logged
-        // like any other parse error (see above).
-        log_line(&format!("{peer} Invalid request (Malformed HTTP request)"));
-        return;
     }
     // C's parser classifies the method before dispatch
     // (php_cli_server.c:2681): a token that is not a known method

@@ -8705,3 +8705,210 @@ fn end_to_end_cli_server_te_nonchunked_round61() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_header_chunk_url_round62() {
+    // Round 62: the -S server's header-field, chunk-size and
+    // request-target parsing now follow C's non-strict
+    // http-parser (php_http_parser.c — HTTP_PARSER_STRICT is
+    // never defined, so STRICT_CHECK is a no-op) instead of
+    // Rust's stricter reading. Three families, all probed
+    // oracle-vs-Rust first (tmp/probe-r62/*.py, 124 cases):
+    // (1) header fields: the field name is the raw span before
+    // ':' (never trimmed, SP is a token), a colon-less line's
+    // name stays pending and the next field's name is APPENDED
+    // to it ("BadHeader" + "X-A: 1" registers
+    // "BadHeaderX-A"="1"), and a non-token byte or an empty name
+    // is a parse error; (2) chunk framing: a size line ends at
+    // CR (one byte skipped after it, whatever it is) and two
+    // bytes are consumed after the chunk data, whatever they are
+    // ("5\rXhello...", "helloXX0..." both serve), while a bare
+    // LF in the size line and a non-hex size still drop; (3)
+    // request targets: the full URL state machine — any letter
+    // scheme, a '.'/digit switching to host parsing, '?'/'#'/
+    // '['/'@'/bad-port after the host dropping the request, and
+    // control/DEL/high bytes in the path/query/fragment dropping
+    // it — with the URL span (which may eat into the version
+    // bytes, "http:" -> "http: HTTP/1.1") as REQUEST_URI.
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r62hdr-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("headers.php"),
+        "<?php\n$all = $_SERVER;\nksort($all);\nforeach ($all as $k => $v) { echo $k, \"=\", json_encode($v), \"\\n\"; }\necho \"GET=\", json_encode($_GET), \"\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("input.php"),
+        "<?php\necho \"INPUT=\", json_encode(file_get_contents(\"php://input\")), \"\\n\";\necho \"POST=\", json_encode($_POST), \"\\n\";\necho \"GET=\", json_encode($_GET), \"\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("vars.php"),
+        "<?php\nforeach ([\"REQUEST_URI\",\"SCRIPT_NAME\",\"QUERY_STRING\",\"SERVER_PROTOCOL\"] as $k) { echo $k, \"=\", isset($_SERVER[$k]) ? json_encode($_SERVER[$k]) : \"(unset)\", \"\\n\"; }\necho \"GET=\", json_encode($_GET), \"\\n\";\n",
+    )
+    .unwrap();
+
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let raw = |data: &[u8]| -> Vec<u8> {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream.write_all(data).unwrap();
+        let mut buf = Vec::new();
+        // A dropped request may arrive as RST (the server closes
+        // with unread bytes in its receive buffer) instead of a
+        // clean FIN; either way the response is empty. (Round 53.)
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let text = |b: Vec<u8>| String::from_utf8_lossy(&b).into_owned();
+
+    // (1) A colon-less line's name concatenates with the next
+    // field's name; the pending header at headers_complete is
+    // saved with an empty value.
+    let body = text(raw(
+        b"GET /headers.php HTTP/1.1\r\nHost: x\r\nBadHeader\r\nX-A: 1\r\nConnection: close\r\n\r\n",
+    ));
+    assert!(
+        body.contains("HTTP_BADHEADERX_A=\"1\""),
+        "pending name concatenates: {body}"
+    );
+    let body = text(raw(
+        b"GET /headers.php HTTP/1.1\r\nHost: x\r\nConnection: close\r\nBadHeader\r\n\r\n",
+    ));
+    assert!(
+        body.contains("HTTP_BADHEADER=\"\""),
+        "pending name alone registers empty: {body}"
+    );
+    // A CR ends a header line and the next byte is skipped,
+    // whatever it is: "X-A: 1\rX-B: 2" registers X-A="1" and
+    // "-B"="2" (spelled HTTP__B).
+    let body = text(raw(
+        b"GET /headers.php HTTP/1.1\r\nHost: x\r\nX-A: 1\rX-B: 2\r\nConnection: close\r\n\r\n",
+    ));
+    assert!(body.contains("HTTP_X_A=\"1\""), "CR ends value: {body}");
+    assert!(body.contains("HTTP__B=\"2\""), "byte after CR skipped: {body}");
+    // A non-token byte in a field name drops the request.
+    assert!(
+        raw(b"GET /headers.php HTTP/1.1\r\nHost: x\r\n\tBad: 1\r\nConnection: close\r\n\r\n")
+            .is_empty(),
+        "TAB-leading header line drops the request"
+    );
+    assert!(
+        raw(b"GET /headers.php HTTP/1.1\r\nHost: x\r\n: v\r\nConnection: close\r\n\r\n")
+            .is_empty(),
+        "empty field name drops the request"
+    );
+    // A leading space keeps Content-Length from being a CL at
+    // all, so the 5 body bytes are extra and the request drops.
+    assert!(
+        raw(b"POST /input.php HTTP/1.1\r\nHost: x\r\n Content-Length: 5\r\nConnection: close\r\n\r\nhello")
+            .is_empty(),
+        "leading-space CL is not a CL"
+    );
+
+    // (2) Chunk-size extensions (even with a control byte) are
+    // ignored, and the bytes after the size CR / the chunk data
+    // are consumed whatever they are.
+    for (label, frame) in [
+        ("ext-ctrl", "5;ext=\x01\r\nhello\r\n0\r\n\r\n"),
+        ("size-CR-X", "5\rXhello\r\n0\r\n\r\n"),
+        ("data-XX", "5\r\nhelloXX0\r\n\r\n"),
+        ("data-CR-X", "5\r\nhello\rX0\r\n\r\n"),
+    ] {
+        let req = format!(
+            "POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n{frame}"
+        );
+        let body = text(raw(req.as_bytes()));
+        assert!(
+            body.contains("INPUT=\"hello\""),
+            "chunk frame {label} serves: {body}"
+        );
+    }
+    // A non-hex size and a bare LF in the size line still drop.
+    assert!(
+        raw(b"POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n5x\r\nhello\r\n0\r\n\r\n")
+            .is_empty(),
+        "size 5x drops the request"
+    );
+    assert!(
+        raw(b"POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n5\nhello\r\n0\r\n\r\n")
+            .is_empty(),
+        "bare LF size line drops the request"
+    );
+
+    // (3) Absolute-form targets: any scheme serves the path,
+    // a dotted host without a scheme serves the path, and a
+    // '?'/'#'/bracket/userinfo/bad-port after the host drops.
+    for (label, target) in [
+        ("ftp", format!("ftp://127.0.0.1:{port}/vars.php")),
+        ("upper", format!("HTTP://127.0.0.1:{port}/vars.php")),
+        ("dot-host", "example.com/vars.php".to_string()),
+        ("query-path", format!("http://127.0.0.1:{port}/vars.php?x=1")),
+    ] {
+        let req = format!("GET {target} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n");
+        let body = text(raw(req.as_bytes()));
+        assert!(
+            body.contains("SCRIPT_NAME=\"\\/vars.php\""),
+            "absolute-form {label} serves /vars.php: {body}"
+        );
+    }
+    for (label, target) in [
+        ("host-query", format!("http://127.0.0.1:{port}?x=1")),
+        ("port-frag", format!("http://127.0.0.1:{port}#frag")),
+        ("ipv6", format!("http://[::1]:{port}/vars.php")),
+        ("userinfo", format!("http://user@127.0.0.1:{port}/vars.php")),
+        ("bad-port", "http://127.0.0.1:abc/vars.php".to_string()),
+    ] {
+        let req = format!("GET {target} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n");
+        assert!(
+            raw(req.as_bytes()).is_empty(),
+            "absolute-form {label} drops the request"
+        );
+    }
+    // A short absolute-form target eats into the version bytes:
+    // the URL span (REQUEST_URI and the 404 page) is the whole
+    // "http: HTTP/1.1" and the dispatch path is "/1.1".
+    let body = text(raw(b"GET http: HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"));
+    assert!(
+        body.contains("HTTP/0.9 404 Not Found")
+            && body.contains("<code class=\"url\">http: HTTP/1.1</code>"),
+        "degenerate absolute-form keeps the full URL span: {body}"
+    );
+    // Control / DEL / high bytes in the path drop the request.
+    assert!(
+        raw(b"GET /x\ty HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n").is_empty(),
+        "TAB in the path drops the request"
+    );
+    assert!(
+        raw(b"GET /x\x80y HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n").is_empty(),
+        "high byte in the path drops the request"
+    );
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
