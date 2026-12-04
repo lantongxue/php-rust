@@ -442,6 +442,14 @@ struct CliServerGlobals {
 
 static mut CLI_SERVER_GLOBALS: CliServerGlobals = CliServerGlobals { color: false };
 
+/// Round 54: read the cli_server.color ini value for the access log
+/// (php_cli_server_log_response colors the line when
+/// CLI_SERVER_G(color) is on AND stdout is a tty —
+/// sapi/cli/php_cli_server.c:1208).
+pub unsafe fn cli_server_color() -> bool {
+    CLI_SERVER_GLOBALS.color
+}
+
 /// Round 35: the cli_server ini table (sapi/cli/php_cli_server.c:469-471):
 /// one boolean entry, cli_server.color, default "0" (Off),
 /// PHP_INI_ALL, OnUpdateBool into CLI_SERVER_GLOBALS.color, boolean
@@ -946,6 +954,12 @@ pub fn build_ini_entries(args: &[&str]) -> String {
 }
 
 pub unsafe fn request_startup() {
+    // Round 54: clear the previous request's last error (see
+    // clear_last_error) before anything in this request can raise
+    // one — C clears it at the previous request's shutdown, so a
+    // fatal/parse error must not leak into this request's access-log
+    // line or error_get_last().
+    clear_last_error();
     // Round 16: the harness IS the CLI SAPI (the C oracle is
     // sapi/cli/php) — set sapi_module.name up front, before anything
     // reads it. `register_main_symbols` (below) registers PHP_SAPI
@@ -3923,6 +3937,65 @@ unsafe fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
     } else {
         std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len)
     }
+}
+
+/// Round 54: clear PG(last_error_*) — C's clear_last_error
+/// (main/main.c:1328), called at request shutdown
+/// (php_free_request_globals, main.c:1755, and php_request_shutdown
+/// step 15, main.c:2083). The harness clears it at the START of
+/// the next request instead: the -S server logs the response AFTER
+/// run_script_file returns (after the tail), so clearing in the
+/// tail would wipe the fatal/parse error the access log must print
+/// (php_cli_server_log_response appends it). Clearing here is
+/// observably identical — the log for request N reads N's error
+/// before N+1 starts, and error_get_last() in N's shutdown
+/// functions (which run inside the tail) still sees it. Called
+/// from request_startup (every PHP request) and from the server's
+/// handle_connection (every connection — static/404/501 requests
+/// never start a PHP request, so the startup clear would not run
+/// for them and a previous request's fatal would leak into their
+/// log lines).
+pub unsafe fn clear_last_error() {
+    let cg = &raw mut mm::core_globals;
+    if !(*cg).last_error_message.is_null() {
+        zend_string_release(std::mem::transmute((*cg).last_error_message));
+        (*cg).last_error_message = std::ptr::null_mut();
+    }
+    if !(*cg).last_error_file.is_null() {
+        zend_string_release(std::mem::transmute((*cg).last_error_file));
+        (*cg).last_error_file = std::ptr::null_mut();
+    }
+}
+
+/// Round 54: the fatal-error suffix for the -S access log — C's
+/// php_cli_server_log_response (sapi/cli/php_cli_server.c:1197-1205,
+/// 1232-1242) appends " - %s in %s on line %d" with
+/// PG(last_error_message/file/lineno) when the last error's type is
+/// in E_FATAL_ERRORS (E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR |
+/// E_USER_ERROR | E_RECOVERABLE_ERROR | E_PARSE — Zend/zend_errors.h:47,
+/// so parse errors count too). Returns None when there is no stored
+/// error or it is not fatal (warnings, notices, deprecations).
+/// The message is the raw string cli_error_cb stored — for an
+/// uncaught exception that is "Uncaught Error: ... in file:1\nStack
+/// trace:\n#0 {main}\n  thrown", so the log line ends with
+/// "...#0 {main}\n  thrown in file on line 1", exactly like C.
+pub unsafe fn last_fatal_error() -> Option<(String, String, i32)> {
+    let cg = &raw mut mm::core_globals;
+    if (*cg).last_error_message.is_null() || (*cg).last_error_type & z::E_FATAL_ERRORS == 0
+    {
+        return None;
+    }
+    let msg = String::from_utf8_lossy(zstr_bytes(std::mem::transmute(
+        (*cg).last_error_message,
+    )))
+    .into_owned();
+    let file = if (*cg).last_error_file.is_null() {
+        String::new()
+    } else {
+        String::from_utf8_lossy(zstr_bytes(std::mem::transmute((*cg).last_error_file)))
+            .into_owned()
+    };
+    Some((msg, file, (*cg).last_error_lineno))
 }
 
 /// CLI error callback: mirror main/main.c php_error_cb's plain-text

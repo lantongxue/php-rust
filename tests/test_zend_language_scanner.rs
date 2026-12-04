@@ -6965,3 +6965,299 @@ fn end_to_end_cli_server_nul_round53() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_mime_round54() {
+    // Round 54: static-file Content-Type now comes from C's full
+    // mime_type_map.h (1,181 pairs) instead of the ~30-entry
+    // hand-written table — the probe (tmp/probe-r54/probe-mime.py,
+    // 120 files) had 74 DIFFs: 5 wrong values (xml text/xml vs
+    // application/xml, js/mjs text/javascript vs
+    // application/javascript, ico image/x-icon vs
+    // image/vnd.microsoft.icon, wav audio/x-wav vs audio/wave)
+    // and 69 missing extensions (ts, yaml, toml, wasm, 7z, epub,
+    // doc/xls/ppt, flac, mkv, ...). The `; charset=UTF-8` suffix
+    // for text/* already matched and is kept.
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r54mime-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let files: &[(&str, &str)] = &[
+        ("a.js", "application/javascript"),
+        ("a.mjs", "application/javascript"),
+        ("a.xml", "application/xml"),
+        ("a.ico", "image/vnd.microsoft.icon"),
+        ("a.wav", "audio/wave"),
+        ("a.ts", "video/mp2t"),
+        ("a.yaml", "text/yaml; charset=UTF-8"),
+        ("a.toml", "application/toml"),
+        ("a.wasm", "application/wasm"),
+        ("a.7z", "application/x-7z-compressed"),
+        ("a.epub", "application/epub+zip"),
+        ("a.doc", "application/msword"),
+        ("a.xls", "application/vnd.ms-excel"),
+        ("a.ppt", "application/vnd.ms-powerpoint"),
+        ("a.flac", "audio/x-flac"),
+        ("a.mkv", "video/x-matroska"),
+        ("a.json", "application/json"),
+        ("a.html", "text/html; charset=UTF-8"),
+        ("a.txt", "text/plain; charset=UTF-8"),
+        ("a.css", "text/css; charset=UTF-8"),
+        ("a.png", "image/png"),
+    ];
+    for (name, _) in files {
+        std::fs::write(dir.join(name), b"x").unwrap();
+    }
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let get = |path: &str| -> Vec<u8> {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let content_type = |resp: &[u8]| -> String {
+        let head = String::from_utf8_lossy(resp);
+        for line in head.lines() {
+            if let Some(v) = line.strip_prefix("Content-Type: ") {
+                return v.trim().to_string();
+            }
+        }
+        String::new()
+    };
+    for (name, want) in files {
+        let resp = get(&format!("/{name}"));
+        assert!(
+            resp.starts_with(b"HTTP/1.0 200 OK"),
+            "{name} status: {:?}",
+            String::from_utf8_lossy(&resp)
+        );
+        assert_eq!(content_type(&resp), *want, "{name} Content-Type");
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_server_access_log_round54() {
+    // Round 54: the access log now matches C's format
+    // (php_cli_server_log_response / logf, php_cli_server.c:1190,
+    // 771): `[ctime] addr [status]: METHOD uri` with the strerror
+    // suffix on error pages and the fatal/parse suffix on 200s,
+    // plus per-connection `Accepted` / `Closing` lines and the
+    // preconnection / Invalid-request lines for dropped
+    // connections. The probe battery (tmp/probe-r54/probe-log*.py)
+    // established the exact lines, including the errno model: a
+    // fresh server's errno is EINVAL (glibc's sigaction wrapper
+    // rejects NPTL signals 32/33 in the ctor's zend_signal_init),
+    // a failed stat leaves ENOENT, and the stale value carries
+    // across requests.
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r54log-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("ok.php"), "<?php echo \"OK\\n\";\n").unwrap();
+    std::fs::write(dir.join("bad.php"), "<?php echo (;\n").unwrap();
+    std::fs::write(dir.join("fatal.php"), "<?php throw new Error(\"boom\");\n").unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let log_path = std::env::temp_dir()
+        .join(format!("php-c2rust-r54log-{}.log", std::process::id()));
+    let _ = std::fs::remove_file(&log_path);
+    let log_file = std::fs::File::create(&log_path).unwrap();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::from(log_file))
+        .spawn()
+        .unwrap();
+    let connect = || -> std::net::TcpStream {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+    };
+    let raw = |req: &[u8]| -> Vec<u8> {
+        let mut stream = connect();
+        stream.write_all(req).unwrap();
+        let mut buf = Vec::new();
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let status_line = |resp: &[u8]| -> String {
+        let end = resp.iter().position(|&b| b == b'\r').unwrap_or(resp.len());
+        String::from_utf8_lossy(&resp[..end]).into_owned()
+    };
+
+    // 1. Unknown method on a fresh server: 501, errno EINVAL.
+    let r = raw(b"FOO /ok.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 501 Not Implemented", "501 status");
+    // 2. Missing static file: 404, stat leaves ENOENT.
+    let r = raw(b"GET /nope.txt HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 404 Not Found", "404 status");
+    // 3. Unknown method again: the stale ENOENT carries over.
+    let r = raw(b"FOO /ok.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 501 Not Implemented", "501 again status");
+    // 4. Plain 200: no suffix.
+    let r = raw(b"GET /ok.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "200 status");
+    // 5. Parse-error script: 200 with the parse suffix.
+    let r = raw(b"GET /bad.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "parse-error status");
+    // 6. Fatal script: 200 with the uncaught suffix.
+    let r = raw(b"GET /fatal.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "fatal status");
+    // 7. Bare connect + close: the speculative preconnection line.
+    drop(connect());
+    std::thread::sleep(std::time::Duration::from_millis(200));
+    // 8. Relative target: parse drop, Malformed.
+    let r = raw(b"GET foo/bar HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert!(r.is_empty(), "relative target is dropped: {:?}", r);
+    // 9. Garbage request line: parse drop, Malformed.
+    let r = raw(b"GARBAGE\r\n\r\n");
+    assert!(r.is_empty(), "garbage request is dropped: {:?}", r);
+    // 10. Request line then EOF mid-headers: Unexpected EOF.
+    {
+        let mut stream = connect();
+        stream.write_all(b"GET /ok.php HTTP/1.0\r\n").unwrap();
+        drop(stream);
+    }
+    std::thread::sleep(std::time::Duration::from_millis(200));
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let log = std::fs::read_to_string(&log_path).unwrap();
+    // Normalize: the ctime date, the ephemeral peer ports, and the
+    // temp-dir path (the server's argv path is absolute).
+    let mut norm = String::new();
+    for line in log.lines() {
+        let mut l = line.to_string();
+        if let Some(end) = l.find(']') {
+            if l.starts_with('[') {
+                l = format!("[DATE]{}", &l[end + 1..]);
+            }
+        }
+        // Peer addresses: 127.0.0.1:<port> -> 127.0.0.1:PORT.
+        let mut out = String::new();
+        let mut rest = l.as_str();
+        while let Some(i) = rest.find("127.0.0.1:") {
+            out.push_str(&rest[..i + 10]);
+            rest = &rest[i + 10..];
+            let digits: usize = rest.chars().take_while(|c| c.is_ascii_digit()).count();
+            out.push_str("PORT");
+            rest = &rest[digits..];
+        }
+        out.push_str(rest);
+        norm.push_str(&out.replace(&abs, "{DIR}"));
+        norm.push('\n');
+    }
+
+    assert!(
+        norm.contains("[DATE] PHP 8.5.14-dev Development Server (http://127.0.0.1:PORT) started"),
+        "banner line: {norm}"
+    );
+    assert_eq!(
+        norm.matches(" Accepted").count(),
+        10,
+        "one Accepted per connection: {norm}"
+    );
+    assert_eq!(
+        norm.matches(" Closing").count(),
+        10,
+        "one Closing per connection: {norm}"
+    );
+    assert!(
+        norm.contains("[DATE] 127.0.0.1:PORT [501]: NOTIMPLEMENTED /ok.php - Invalid argument"),
+        "fresh 501 logs EINVAL: {norm}"
+    );
+    assert!(
+        norm.contains("[DATE] 127.0.0.1:PORT [404]: GET /nope.txt - No such file or directory"),
+        "404 logs ENOENT: {norm}"
+    );
+    assert!(
+        norm.contains("[DATE] 127.0.0.1:PORT [501]: NOTIMPLEMENTED /ok.php - No such file or directory"),
+        "stale 501 logs ENOENT: {norm}"
+    );
+    assert!(
+        norm.contains("[DATE] 127.0.0.1:PORT [200]: GET /ok.php\n"),
+        "plain 200 has no suffix: {norm}"
+    );
+    assert!(
+        norm.contains("[DATE] 127.0.0.1:PORT [200]: GET /bad.php - syntax error, unexpected token \";\" in {DIR}/bad.php on line 1"),
+        "parse-error suffix: {norm}"
+    );
+    assert!(
+        norm.contains("[DATE] 127.0.0.1:PORT [200]: GET /fatal.php - Uncaught Error: boom in {DIR}/fatal.php:1"),
+        "fatal suffix head: {norm}"
+    );
+    assert!(
+        norm.contains("Stack trace:\n#0 {main}\n"),
+        "fatal stack trace: {norm}"
+    );
+    assert!(
+        norm.contains("thrown in {DIR}/fatal.php on line 1"),
+        "fatal suffix tail: {norm}"
+    );
+    assert!(
+        norm.contains("Closed without sending a request; it was probably just an unused speculative preconnection"),
+        "preconnection line: {norm}"
+    );
+    assert_eq!(
+        norm.matches("Invalid request (Malformed HTTP request)").count(),
+        2,
+        "two Malformed drops: {norm}"
+    );
+    assert!(
+        norm.contains("Invalid request (Unexpected EOF)"),
+        "EOF-mid-headers line: {norm}"
+    );
+
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_file(&log_path);
+}

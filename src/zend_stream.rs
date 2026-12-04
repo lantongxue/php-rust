@@ -1889,8 +1889,28 @@ pub unsafe extern "C" fn zend_stream_fixup(
         }
         (*file_handle).type_0 = ZEND_HANDLE_STREAM as ::core::ffi::c_int as uint8_t;
         (*file_handle).handle.stream.handle = (*file_handle).handle.fp as *mut ::core::ffi::c_void;
+        // Round 54: isatty() is a TCGETS ioctl; on a non-tty it
+        // fails with ENOTTY and sets errno — but C's script path
+        // never reaches this call (php_stream_open_for_zend opens
+        // the script through the streams wrapper and hard-codes
+        // isatty = 0, main/main.c:1727), so C's errno is untouched
+        // by a script compile. The harness opens the primary
+        // script with fopen + ZEND_HANDLE_FP instead (see
+        // compile_file_primary), so this isatty runs on every
+        // served script and its ENOTTY leaked into the server
+        // errno model — a stale 501 logged "Inappropriate ioctl
+        // for device" instead of the 404's "No such file or
+        // directory" (probed, tmp/probe-r54/strace-*.log: the
+        // oracle issues zero TCGETS ioctls in the same sequence).
+        // The VALUE is still stored; only the errno side effect
+        // is suppressed. (A genuine FP handle from a TTY-less
+        // stdin under the CLI would leave ENOTTY in C but not
+        // here — unobservable: no access log outside -S, and
+        // under -S no FP compiles happen.)
+        let saved_errno = unsafe { *libc::__errno_location() };
         (*file_handle).handle.stream.isatty =
             isatty(fileno((*file_handle).handle.stream.handle as *mut FILE));
+        unsafe { *libc::__errno_location() = saved_errno; }
         (*file_handle).handle.stream.reader = ::core::mem::transmute::<
             Option<
                 unsafe extern "C" fn(
