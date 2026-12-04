@@ -1404,6 +1404,24 @@ pub unsafe fn request_startup() {
     });
     static INI_INIT: std::sync::Once = std::sync::Once::new();
     INI_INIT.call_once(|| unsafe {
+        // Round 70: mirror zend_startup (Zend/zend.c:1059) — C sets
+        // EG(error_reporting) = E_ALL & ~E_NOTICE before
+        // php_init_config and before any ini registration, so a
+        // core-table on_modify that warns at STARTUP stage
+        // (OnChangeMemoryLimit for `-d memory_limit=0`,
+        // OnChangeMaxMemoryLimit for `-d max_memory_limit=1`) is
+        // not swallowed by cli_error_cb's error_reporting gate.
+        // The harness never runs zend_startup, so
+        // EG(error_reporting) was 0 here: the warning (and the
+        // E_ERROR) never displayed, while the date.timezone
+        // warning did — ext/date's MINIT registers after the Zend
+        // table's error_reporting entry has already set E_ALL
+        // (the core table registers before the Zend table, like
+        // C's php_module_startup: core first, then
+        // zend_register_standard_ini_entries). The Round 17
+        // per-request reset below still governs runtime values;
+        // this only covers the registration window, like C.
+        ea::executor_globals.error_reporting = z::E_ALL & !z::E_NOTICE;
         // Round 33: mysqlnd + mysqli GINITs run FIRST, before any
         // ini registration below. C runs GINITs at module startup,
         // before MINIT registers the ini entries — and registration
@@ -4434,7 +4452,30 @@ unsafe extern "C" fn cli_error_cb(
         && ((mm::php_get_module_initialized() && !mm::core_globals.during_request_startup)
             || mm::core_globals.display_startup_errors);
     if show {
-    if display_errors == 2
+    if mm::core_globals.xmlrpc_errors {
+        // Round 70: mirror php_error_cb's xmlrpc branch
+        // (main/main.c:1495, translated main_main.rs:5493-5506):
+        // it wins over html_errors AND over display_errors=stderr
+        // — the XML fault goes through php_printf (the output
+        // layer), not real stderr. faultCode is
+        // PG(xmlrpc_error_number); faultString is
+        // "{label}:{msg} in {file} on line {line}{trace}" with no
+        // space after the colon and no prepend/append. The
+        // harness had no xmlrpc branch at all, so `-d
+        // xmlrpc_errors=1` printed the plain-text warning (or,
+        // with display_errors=stderr, the stderr line) while the
+        // oracle prints the XML fault to stdout.
+        let text = format!(
+            "<?xml version=\"1.0\"?><methodResponse><fault><value><struct><member><name>faultCode</name><value><int>{}</int></value></member><member><name>faultString</name><value><string>{label}:{msg} in {file} on line {error_lineno}{trace_suffix}</string></value></member></struct></value></fault></methodResponse>",
+            mm::core_globals.xmlrpc_error_number
+        );
+        unsafe {
+            mo::php_output_write(
+                text.as_ptr() as *const ::core::ffi::c_char,
+                text.len(),
+            );
+        }
+    } else if display_errors == 2
         && !mm::core_globals.html_errors
         && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
     {
@@ -4476,6 +4517,24 @@ unsafe extern "C" fn cli_error_cb(
         && msg.starts_with("Uncaught ")
         && !mo::output_globals.running.is_null())
     {
+        // Round 70: PG(error_prepend_string/error_append_string)
+        // are read once here for both display formats — the HTML
+        // branch below and the plain-text branch (C's php_error_cb
+        // reads them for both; the plain-text format is
+        // "%s\n%s: %S in %s on line %d%s%s\n%s", main/main.c:1521).
+        // NULL by default (STR_PRINT).
+        let prepend: &[u8] = if mm::core_globals.error_prepend_string.is_null() {
+            b""
+        } else {
+            unsafe { ::std::ffi::CStr::from_ptr(mm::core_globals.error_prepend_string) }
+                .to_bytes()
+        };
+        let append: &[u8] = if mm::core_globals.error_append_string.is_null() {
+            b""
+        } else {
+            unsafe { ::std::ffi::CStr::from_ptr(mm::core_globals.error_append_string) }
+                .to_bytes()
+        };
         if mm::core_globals.html_errors {
             // Round 19: HTML error format (main/main.c:1498-1507).
             // Non-fatal: prepend + "<br />\n<b>{label}</b>:  {msg}
@@ -4488,18 +4547,6 @@ unsafe extern "C" fn cli_error_cb(
             // which the lossy `msg` above would replace with
             // U+FFFD. prepend/append are PG(error_prepend_string/
             // error_append_string), NULL by default (STR_PRINT).
-            let prepend: &[u8] = if mm::core_globals.error_prepend_string.is_null() {
-                b""
-            } else {
-                unsafe { ::std::ffi::CStr::from_ptr(mm::core_globals.error_prepend_string) }
-                    .to_bytes()
-            };
-            let append: &[u8] = if mm::core_globals.error_append_string.is_null() {
-                b""
-            } else {
-                unsafe { ::std::ffi::CStr::from_ptr(mm::core_globals.error_append_string) }
-                    .to_bytes()
-            };
             let msg_raw: &[u8] = if message.is_null() {
                 b""
             } else {
@@ -4572,12 +4619,27 @@ unsafe extern "C" fn cli_error_cb(
                 );
             }
         } else {
-            let text =
-                format!("\n{label}: {msg} in {file} on line {error_lineno}{trace_suffix}\n");
+            // Round 70: C's plain-text display (main/main.c:1521)
+            // is "%s\n%s: %S in %s on line %d%s%s\n%s" — prepend
+            // before the leading newline, append after the trailing
+            // one. The harness only printed the middle, so `-d
+            // error_prepend_string=<<PRE>>` (and append) were
+            // silently ignored in plain-text mode while the oracle
+            // wraps every error with them (warnings, fatals, parse
+            // errors, startup warnings alike). The stderr branch
+            // above stays bare: C's fprintf path has no
+            // prepend/append (main/main.c:1506-1514).
+            let mut out: Vec<u8> = Vec::new();
+            out.extend_from_slice(prepend);
+            out.extend_from_slice(
+                format!("\n{label}: {msg} in {file} on line {error_lineno}{trace_suffix}\n")
+                    .as_bytes(),
+            );
+            out.extend_from_slice(append);
             unsafe {
                 mo::php_output_write(
-                    text.as_ptr() as *const ::core::ffi::c_char,
-                    text.len(),
+                    out.as_ptr() as *const ::core::ffi::c_char,
+                    out.len(),
                 );
             }
         }
@@ -4591,12 +4653,25 @@ unsafe extern "C" fn cli_error_cb(
     // recursion (60s hang). Mirror php_error_cb's tail:
     // exit_status=255, restore the memory limit, mark objects
     // destructed, reset the compiler if compiling a fatal, then
-    // zend_bailout() (unless E_DONT_BAIL). module_initialized is
-    // always true by the time this runs; the !display_errors 500
-    // header branch is skipped (no HTTP response code in the CLI).
-    // The bailout is guarded on EG(bailout) being installed (it is,
-    // by run_script_inner): a fatal outside a request would
-    // otherwise exit(-1) with the capture unflushed.
+    // zend_bailout() (unless E_DONT_BAIL). The bailout is guarded
+    // on module_initialized as well as EG(bailout) (it is, by
+    // run_script_inner): a fatal outside a request would
+    // otherwise exit(-1) with the capture unflushed. The
+    // !display_errors 500 header branch is skipped (no HTTP
+    // response code in the CLI).
+    // Round 70: the module_initialized guard is load-bearing, not
+    // belt-and-braces — C's tail (translated main_main.rs:5678ff)
+    // sets exit_status=255 unconditionally but only bails inside
+    // `if (module_initialized)`. The -d loop re-arms
+    // module_initialized=false (php_harness_module_startup_begin,
+    // round 17), so an E_ERROR raised while applying a -d value —
+    // e.g. -d max_memory_limit=1/0 — must NOT bail: the oracle
+    // prints the fatal, runs the script anyway (ini_get returns
+    // "-1"), and exits 255. Without the guard the harness longjmps
+    // out of the -d loop (rc 1, script never runs). The R68
+    // removed-directive path is unaffected: module_initialized is
+    // already true at the check point (module_startup_done runs
+    // before it), so that E_CORE_ERROR still bails (rc 1).
     if fatal {
         // Round 25: mirror php_error_cb (main/main.c:1529-1531): an
         // E_CORE_ERROR before the modules are initialized — "bad
@@ -4612,7 +4687,10 @@ unsafe extern "C" fn cli_error_cb(
             std::process::exit(-2);
         }
         ea::executor_globals.exit_status = 255;
-        if type_0 & z::E_DONT_BAIL == 0 && !ea::executor_globals.bailout.is_null() {
+        if mm::php_get_module_initialized()
+            && type_0 & z::E_DONT_BAIL == 0
+            && !ea::executor_globals.bailout.is_null()
+        {
             crate::zend_alloc::zend_set_memory_limit(mm::core_globals.memory_limit as usize);
             zend_objects_store_mark_destructed(
                 &raw mut ea::executor_globals.objects_store,

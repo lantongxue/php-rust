@@ -9894,3 +9894,96 @@ fn end_to_end_cli_eval_open_tag_round69() {
     );
     assert_eq!((rc, out.as_str(), err.as_str()), (0, "BRE", ""));
 }
+
+#[test]
+fn end_to_end_cli_startup_memory_limit_and_error_strings_round70() {
+    // Round 70: three harness gaps, all probed in tmp/probe-r70
+    // (probe-r70.py 22/22 SAME, xmlrpc-probe.py 7/7 SAME).
+    // (1) Startup memory_limit warnings: C's zend_startup sets
+    // EG(error_reporting) = E_ALL & ~E_NOTICE before ini
+    // registration, so -d memory_limit=0 warns and keeps 128M.
+    let (out, err, rc) = cli_run(
+        &[
+            "-n",
+            "-d",
+            "memory_limit=0",
+            "-r",
+            "var_dump(ini_get(\"memory_limit\"));",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "memory_limit=0 rc");
+    assert_eq!(
+        out,
+        "\nWarning: Failed to set memory limit to 0 bytes (Current memory usage is 2097152 bytes) in Unknown on line 0\nstring(4) \"128M\"\n",
+        "memory_limit=0 stdout"
+    );
+    assert_eq!(err, "", "memory_limit=0 stderr");
+    // (1b) -d max_memory_limit=1 fatals (rc 255) but does NOT bail
+    // out of module startup: C's php_error_cb tail only bails
+    // inside `if (module_initialized)`, and the -d loop re-arms
+    // module_initialized=false — so the script still runs (and
+    // ini_get returns "-1"). The harness used to longjmp out of
+    // the -d loop (rc 1, script never ran).
+    let (out, err, rc) = cli_run(
+        &[
+            "-n",
+            "-d",
+            "max_memory_limit=1",
+            "-r",
+            "var_dump(ini_get(\"max_memory_limit\"));",
+        ],
+        None,
+    );
+    assert_eq!(rc, 255, "max_memory_limit=1 rc");
+    assert_eq!(
+        out,
+        "\nFatal error: Failed to set memory limit to 1 bytes (Current memory usage is 2097152 bytes) in Unknown on line 0\nstring(2) \"-1\"\n",
+        "max_memory_limit=1 stdout"
+    );
+    assert_eq!(err, "", "max_memory_limit=1 stderr");
+    // (2) error_prepend_string / error_append_string in plain-text
+    // display: C's format is "%s\n%s: %S in %s on line %d%s%s\n%s"
+    // (main/main.c:1521) — prepend before the leading newline,
+    // append after the trailing one.
+    let (out, err, rc) = cli_run(
+        &[
+            "-n",
+            "-d",
+            "error_prepend_string=<<PRE>>",
+            "-d",
+            "error_append_string=<<POST>>",
+            "-r",
+            "trigger_error(\"w\", E_USER_WARNING);",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "prepend/append rc");
+    assert_eq!(
+        out,
+        "<<PRE>>\nWarning: w in Command line code on line 1\n<<POST>>",
+        "prepend/append stdout"
+    );
+    assert_eq!(err, "", "prepend/append stderr");
+    // (3) xmlrpc_errors=1: the XML fault goes to stdout via the
+    // output layer (main/main.c:1495), winning over html_errors
+    // and display_errors=stderr; no prepend/append; no space
+    // after the colon in faultString.
+    let (out, err, rc) = cli_run(
+        &[
+            "-n",
+            "-d",
+            "xmlrpc_errors=1",
+            "-r",
+            "trigger_error(\"w\", E_USER_WARNING);",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "xmlrpc rc");
+    assert_eq!(
+        out,
+        "<?xml version=\"1.0\"?><methodResponse><fault><value><struct><member><name>faultCode</name><value><int>0</int></value></member><member><name>faultString</name><value><string>Warning:w in Command line code on line 1</string></value></member></struct></value></fault></methodResponse>",
+        "xmlrpc stdout"
+    );
+    assert_eq!(err, "", "xmlrpc stderr");
+}
