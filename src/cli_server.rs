@@ -1616,19 +1616,21 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
         Err(_) => port,
     };
 
-    // The router is opened relative to the process cwd (the .inc
-    // spawns the server with cwd = docroot, so a bare "index.php"
-    // resolves there); fall back to docroot/<router>.
+    // Round 63: the router is opened exactly as given on the command
+    // line, relative to the process cwd — C's do_cli_server takes
+    // argv[php_optind] verbatim (php_cli_server.c) and
+    // dispatch_router opens it through the stream wrapper with no
+    // docroot join and no startup chdir. The old fallback to
+    // docroot/<router> made a relative router that only exists under
+    // the docroot run on Rust while the oracle failed to open it
+    // (warning + fatal in the 200 body, request ends — no decline,
+    // no static dispatch; probed: HEAD /file.txt with a relative
+    // router started from outside the docroot).
     let (router, router_str) = match &cfg.router {
         Some(r) => {
             let p = PathBuf::from(r);
-            let resolved = if p.exists() {
-                p
-            } else {
-                doc_root.join(r)
-            };
-            let s = resolved.to_string_lossy().into_owned();
-            (Some(resolved), Some(s))
+            let s = p.to_string_lossy().into_owned();
+            (Some(p), Some(s))
         }
         None => (None, None),
     };

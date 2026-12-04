@@ -8912,3 +8912,144 @@ fn end_to_end_cli_server_header_chunk_url_round62() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_router_path_round63() {
+    // Round 63: the -S router is opened exactly as given on the
+    // command line, relative to the process cwd — C's do_cli_server
+    // takes argv[php_optind] verbatim (no docroot join, no startup
+    // chdir). Rust used to fall back to docroot/<router> when the
+    // relative path did not exist in the cwd, so a router that only
+    // exists under the docroot ran on Rust while the oracle failed
+    // to open it (warning + fatal in the 200 body, request ends —
+    // no decline, no static dispatch; probed in tmp/probe-r63).
+    // A relative router that DOES exist in the cwd still runs
+    // (same file C opens), and an absolute router declines as
+    // before (round 43).
+    use std::io::{Read, Write};
+    let base = std::env::temp_dir().join(format!("php-c2rust-r63router-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let docroot = base.join("docroot");
+    let otherdir = base.join("other");
+    std::fs::create_dir_all(&docroot).unwrap();
+    std::fs::create_dir_all(&otherdir).unwrap();
+    std::fs::write(docroot.join("ok.php"), "<?php echo \"MARKER\\n\";\n").unwrap();
+    std::fs::write(docroot.join("file.txt"), "FILE-CONTENT\n").unwrap();
+    std::fs::write(
+        docroot.join("router.php"),
+        "<?php echo \"ROUTER\\n\"; return false;\n",
+    )
+    .unwrap();
+    let abs = docroot.to_string_lossy().into_owned();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let raw = |port: u16, request: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream.write_all(request.as_bytes()).unwrap();
+        let mut buf = Vec::new();
+        // Round 53: a dropped request may arrive as RST instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let php = env!("CARGO_BIN_EXE_php");
+    let spawn = |router: &str, cwd: &std::path::Path| -> (std::process::Child, u16) {
+        let port = free_port();
+        let child = std::process::Command::new(php)
+            .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs, router])
+            .current_dir(cwd)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+
+    // Relative router that only exists under the docroot, server
+    // started from another directory: the router must FAIL to open
+    // (warning + fatal in the 200 body, served script never runs,
+    // no static dispatch).
+    let (mut child, port) = spawn("router.php", &otherdir);
+    let body = raw(port, "GET /ok.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert!(body.contains("HTTP/1.0 200 OK"), "rel router status: {body}");
+    assert!(
+        body.contains("Failed to open stream: No such file or directory"),
+        "rel router warning: {body}"
+    );
+    assert!(
+        body.contains("Failed opening required 'router.php' (include_path='.:')"),
+        "rel router fatal: {body}"
+    );
+    assert!(!body.contains("MARKER"), "router must not run the script: {body}");
+    assert!(!body.contains("ROUTER"), "router must not run: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Same failing router under HEAD: the oracle sends just the
+    // header block — the warning + fatal body is suppressed by
+    // headers_only (C's php_output_header sets PHP_OUTPUT_DISABLED
+    // when php_header() refuses for HEAD) and the static dispatch
+    // never runs, so there is no second header block either.
+    let (mut child, port) = spawn("router.php", &otherdir);
+    let body = raw(port, "HEAD /file.txt HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert!(body.contains("HTTP/1.0 200 OK"), "rel router HEAD status: {body}");
+    assert!(
+        !body.contains("Failed to open stream"),
+        "HEAD must suppress the router warning body: {body}"
+    );
+    assert!(
+        !body.contains("Content-Type: text/plain"),
+        "HEAD must not send the static block: {body}"
+    );
+    assert!(
+        !body.contains("FILE-CONTENT"),
+        "HEAD must not send the static file: {body}"
+    );
+    assert_eq!(
+        body.matches("HTTP/1.0 200 OK").count(),
+        1,
+        "HEAD must send exactly one header block: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Relative router, server started from the docroot: the same
+    // name now resolves in the cwd, so the router runs and
+    // declines to the served script.
+    let (mut child, port) = spawn("router.php", &docroot);
+    let body = raw(port, "GET /ok.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert!(body.contains("ROUTER\n"), "cwd router output: {body}");
+    assert!(body.contains("MARKER\n"), "declined script output: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Absolute router declines as before (round 43 regression
+    // cover for the path change).
+    let router_abs = docroot.join("router.php").to_string_lossy().into_owned();
+    let (mut child, port) = spawn(&router_abs, &otherdir);
+    let body = raw(port, "GET /ok.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert!(body.contains("ROUTER\n"), "abs router output: {body}");
+    assert!(body.contains("MARKER\n"), "abs declined script output: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    let _ = std::fs::remove_dir_all(&base);
+}
