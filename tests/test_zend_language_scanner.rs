@@ -10690,3 +10690,89 @@ fn end_to_end_cli_server_request_vars_round75() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_f_and_repeat_round77() {
+    // Round 77: `-f` opens FIRST in do_repeat (php_cli.c:884),
+    // before the mode switch — a missing file fails before the
+    // -r code runs, and an existing file supplies php_self /
+    // argv[0] / SCRIPT_FILENAME while the -r code still runs
+    // (__FILE__ stays "Command line code"). And a param_error
+    // does NOT return: C falls to `out:` where the --repeat
+    // check re-runs the dispatch N-1 times with the leftover
+    // getopt state, with the exit status sticky (1, or 255 when
+    // a repeat iteration lints bad stdin). Pinned by the
+    // probe-r77 battery (40/40 SAME) and probeBL2/BL3/BL4/BL5
+    // (20/20, 23/23, 19/19, 14/14 SAME). Runs the bin as a
+    // subprocess (round 75): the repeat/param paths are bin
+    // behavior, and the -f introspection needs real argv.
+    let dir = std::env::temp_dir().join(format!(
+        "php-c2rust-r77-{}",
+        std::process::id()
+    ));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("fexist.php");
+    std::fs::write(&file, "<?php echo \"F\\n\";\n").unwrap();
+    let path = file.to_string_lossy().into_owned();
+
+    // -f + -r: the -r code runs, php_self is the file.
+    let (out, err, code) = cli_run(
+        &[
+            "-f",
+            &path,
+            "-r",
+            "var_dump($_SERVER['PHP_SELF'], $_SERVER['SCRIPT_FILENAME'], __FILE__); echo \"R\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "-f + -r rc: {out} {err}");
+    assert_eq!(err, "", "-f + -r stderr: {err}");
+    assert!(
+        out.contains(&format!("string({}) \"{path}\"", path.len())),
+        "PHP_SELF/SCRIPT_FILENAME are the -f path: {out}"
+    );
+    assert!(out.contains("Command line code"), "__FILE__ stays Command line code: {out}");
+    assert!(out.ends_with("R\n"), "the -r code runs: {out}");
+
+    // -f missing + -r: open failure, the -r code never runs.
+    let (out, err, code) = cli_run(
+        &["-f", "/nonexistent-xyz.php", "-r", "echo \"R\\n\";"],
+        None,
+    );
+    assert_eq!(code, 1, "-f missing + -r rc: {out} {err}");
+    assert_eq!(out, "", "-f missing + -r stdout: {out}");
+    assert_eq!(
+        err, "Could not open input file: /nonexistent-xyz.php\n",
+        "-f missing + -r stderr: {err}"
+    );
+
+    // param_error + --repeat: the dispatch re-runs, rc stays 1.
+    let (out, err, code) = cli_run(
+        &["-r", "echo \"X1\\n\";", "-r", "echo \"X2\\n\";", "--repeat", "2"],
+        None,
+    );
+    assert_eq!(code, 1, "dup -r + repeat rc: {out} {err}");
+    assert_eq!(err, "", "dup -r + repeat stderr: {err}");
+    assert_eq!(
+        out,
+        "You can use -r only once.\nFinished execution, repeating...\nX1\n",
+        "dup -r + repeat stdout: {out}"
+    );
+
+    // Sticky rc: `-l --repeat 2` with bad piped code is 255 —
+    // iteration 1 lints the bad code, iteration 2 lints empty
+    // stdin (success) but must not reset the exit status.
+    let (out, err, code) = cli_run(&["-l", "--repeat", "2"], Some("<?php echo 9"));
+    assert_eq!(code, 255, "lint stdin bad + repeat rc: {out} {err}");
+    assert_eq!(err, "", "lint stdin bad + repeat stderr: {err}");
+    assert!(
+        out.contains("Parse error"),
+        "lint stdin bad + repeat stdout: {out}"
+    );
+    assert!(
+        out.contains("No syntax errors detected in Standard input code"),
+        "repeat iteration lints the empty stdin: {out}"
+    );
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

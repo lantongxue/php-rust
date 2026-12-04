@@ -904,7 +904,19 @@ fn pending_missing_file(c: &ScanC) -> Option<String> {
                 _ => None,
             }
         }
-        Mode::ProcessStdin => match &c.process_file {
+        // Round 77: -f opens first in do_repeat even when the mode
+        // then evals -r code (a missing file fails before the -r
+        // code runs, probed), so CliDirect checks script_file too.
+        Mode::CliDirect => match &c.script_file {
+            Some(f) if read_script_file_bytes(f).is_err() => Some(f.clone()),
+            _ => None,
+        },
+        // Round 77: with no -F, a -f file IS the per-line file
+        // (C's `exec_run || script_file` check, php_cli.c:997) —
+        // a missing one fails before -B/-R/-E run (probed). -F
+        // wins when both are set (C's -F case overwrites
+        // script_file; -f-then--F was probed SAME).
+        Mode::ProcessStdin => match c.process_file.as_ref().or(c.script_file.as_ref()) {
             Some(f) if read_script_file_bytes(f).is_err() => Some(f.clone()),
             _ => None,
         },
@@ -1547,14 +1559,35 @@ fn main() -> ExitCode {
     // CONTINUES after a param_error — a later error overwrites it
     // (probed: `-a -r x -r y` -> "You can use -r only once.",
     // `-r x -r y -a` -> the -a message).
+    // Round 77: the param_error does NOT return — C's `goto err`
+    // (php_cli.c:854-857) falls to `out:`, where the --num_repeats
+    // check (1193-1196) fires: with --repeat N the dispatch
+    // re-runs N-1 more times with the leftover getopt state (mode
+    // LINT lints stdin, -r/-f/-B re-run, -s highlights stdin),
+    // and the exit status stays 1 unless a repeat iteration sets
+    // a different non-zero code (a lint failure -> 255). No
+    // "Executing for the first time..." marker — the first
+    // "iteration" never dispatched, so the marker that C prints
+    // at do_cli entry (before the param check) never fires either;
+    // "Finished execution, repeating..." prints before each
+    // repeat iteration. startup_done is set here so the repeat
+    // iterations' open-failed arms don't re-run startup.
+    // Round 72: shared with the open-failed arms below (see
+    // startup_then_open_failed) and the pre-check before the
+    // --repeat markers.
+    let startup_done = std::cell::Cell::new(false);
+    let mut param_failed = false;
+    let mut rc = ExitCode::SUCCESS;
     if let Some(msg) = &c.param_error {
         if run_module_startup(&ini, &["Standard input code".to_string()]) == ExitCode::from(1)
         {
             return ExitCode::from(1);
         }
+        startup_done.set(true);
         print!("{msg}");
         let _ = std::io::stdout().flush();
-        return ExitCode::from(1);
+        rc = ExitCode::from(1);
+        param_failed = true;
     }
 
     // --- pass-2 mode dispatch ---
@@ -1571,7 +1604,6 @@ fn main() -> ExitCode {
     // Round 72: shared with the open-failed arms below (see
     // startup_then_open_failed) and the pre-check before the
     // --repeat markers.
-    let startup_done = std::cell::Cell::new(false);
     let run_once = || -> ExitCode {
         match c.mode.clone() {
         Mode::CliDirect => {
@@ -1582,8 +1614,28 @@ fn main() -> ExitCode {
             } else {
                 c.exec_direct.clone().unwrap_or_default()
             };
-            let mut argv = vec!["Standard input code".to_string()];
+            // Round 77: -f opens FIRST in do_repeat (php_cli.c:884),
+            // before the mode switch — a missing file fails before
+            // the -r code runs, and an existing file supplies
+            // php_self/argv[0] (and SCRIPT_FILENAME, via the
+            // harness's argv[0] fallback) while the -r code still
+            // runs (probed: `-f file.php -r '...'` runs the -r
+            // code with $argv[0]/PHP_SELF/SCRIPT_FILENAME all the
+            // file path, __FILE__ still "Command line code").
+            // Under -H the file path is a pointer into argv, so it
+            // is zeroed like the -r code (same idiom as the -F
+            // arm below).
+            let mut argv = vec![match &c.script_file {
+                Some(f) if !c.hide_argv => f.clone(),
+                Some(_) => String::new(),
+                None => "Standard input code".to_string(),
+            }];
             argv.extend_from_slice(&c.positionals);
+            if let Some(f) = &c.script_file {
+                if read_script_file_bytes(f).is_err() {
+                    return startup_then_open_failed(&ini, &argv, f, &startup_done);
+                }
+            }
             // Round 69: wrap unconditionally — C compiles -r code
             // with ZEND_COMPILE_POSITION_AFTER_OPEN_TAG, so a leading
             // `<?php` is a parse error there; skipping the wrap
@@ -1624,7 +1676,14 @@ fn main() -> ExitCode {
                 .exec_end
                 .as_deref()
                 .map(|s| wrap_code(if c.hide_argv { "" } else { s }));
-            let file_code = match &c.process_file {
+            // Round 77: with no -F, a -f file IS the per-line file
+            // (C's `exec_run || script_file` check, php_cli.c:997 —
+            // probed: `-f file -B code` runs the file once per
+            // stdin line, `-f file -E code` the same, while `-R`
+            // ignores it because exec_run is set). -F wins when
+            // both are set (C's -F case overwrites script_file).
+            let eff_file = c.process_file.as_ref().or(c.script_file.as_ref());
+            let file_code = match eff_file {
                 Some(f) => match read_script_file_bytes(f) {
                     Ok(bytes) => Some((f.clone(), String::from_utf8_lossy(&bytes).into_owned())),
                     Err(_) => {
@@ -1639,7 +1698,7 @@ fn main() -> ExitCode {
             // literal. Under -H the file path is a pointer into
             // argv, so it is zeroed like -r code (round 31); the
             // literal survives.
-            let mut argv = vec![match &c.process_file {
+            let mut argv = vec![match eff_file {
                 Some(f) if !c.hide_argv => f.clone(),
                 Some(_) => String::new(),
                 None => "Standard input code".to_string(),
@@ -1867,24 +1926,47 @@ fn main() -> ExitCode {
     // time..." (module startup is in main, the markers in do_cli).
     // A startup bailout (rc 1) returns at once with no open
     // failure, like C; anything else continues to the loop, which
-    // reports the open failure once per iteration.
-    if let Some(f) = pending_missing_file(&c) {
-        startup_done.set(true);
-        if run_module_startup(&ini, &[f]) == ExitCode::from(1) {
-            return ExitCode::from(1);
+    // reports the open failure once per iteration. Skipped on the
+    // param_error path (round 77): startup already ran in the
+    // param block, and the repeat iterations report the open
+    // failure themselves.
+    if !param_failed {
+        if let Some(f) = pending_missing_file(&c) {
+            startup_done.set(true);
+            if run_module_startup(&ini, &[f]) == ExitCode::from(1) {
+                return ExitCode::from(1);
+            }
         }
     }
-    if repeats > 1 {
+    if repeats > 1 && !param_failed {
         print!("Executing for the first time...\n");
         let _ = std::io::stdout().flush();
     }
-    let mut rc = ExitCode::SUCCESS;
-    for i in 0..repeats {
-        if i > 0 {
+    // Round 77: the exit status is STICKY across repeats, like
+    // C's EG(exit_status) (never reset by a later success): the
+    // final rc is the last non-zero iteration rc, or the param
+    // error's 1 when every repeat iteration succeeds. The plain
+    // `rc = run_once()` overwrite lost a failure whenever a later
+    // iteration succeeded — visible only when the input is stdin
+    // (consumed in iteration 1, empty in iteration 2): `-l
+    // --repeat 2` with bad piped code is 255 on the oracle, was
+    // 0 here. On the param_error path the loop runs repeats-1
+    // iterations (the first "iteration" never dispatched) with
+    // "Finished execution, repeating..." before each.
+    let iters = if param_failed {
+        repeats.saturating_sub(1)
+    } else {
+        repeats
+    };
+    for i in 0..iters {
+        if i > 0 || param_failed {
             print!("Finished execution, repeating...\n");
             let _ = std::io::stdout().flush();
         }
-        rc = run_once();
+        let iter_rc = run_once();
+        if iter_rc != ExitCode::SUCCESS {
+            rc = iter_rc;
+        }
     }
     rc
 }

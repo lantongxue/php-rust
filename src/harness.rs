@@ -6859,6 +6859,13 @@ unsafe fn run_script_inner(
     // shows "". A real file path (or the lib-test "test.php"
     // stand-in, which the argv test expects verbatim) passes
     // through; the magic literals become "".
+    // Round 77: when the compile filename is a magic literal but
+    // argv[0] (php_self) is a real path, a file WAS opened for
+    // this request — C's do_repeat opens script_file before the
+    // mode switch even when the mode then evals -r code, so `-f
+    // file.php -r '...'` shows SCRIPT_FILENAME=file.php while
+    // __FILE__ stays "Command line code" (probed). Fall back to
+    // script_path (argv[0]) then; the magic literals stay "".
     let script_filename = if matches!(
         filename,
         "Standard input code"
@@ -6867,7 +6874,19 @@ unsafe fn run_script_inner(
             | "Command line run code"
             | "Command line end code"
     ) {
-        ""
+        if matches!(
+            script_path,
+            "Standard input code"
+                | "Command line code"
+                | "Command line begin code"
+                | "Command line run code"
+                | "Command line end code"
+                | ""
+        ) {
+            ""
+        } else {
+            script_path
+        }
     } else {
         filename
     };
