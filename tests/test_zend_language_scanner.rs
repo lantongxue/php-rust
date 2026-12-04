@@ -12597,3 +12597,376 @@ string(6) "mailto"
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_random_reflection_round85() {
+    // Round 85: scouting found no new engine gap (360 cases
+    // across 18 batteries HN-IE, 356 SAME, the only 4 DIFFs
+    // are 1 unseeded-array_rand script bug + the known
+    // lexbor non-gap), so per the round-24 precedent this
+    // round lands oracle-verified e2e tests instead of
+    // engine changes. random deep: seeded mt_rand/rand/
+    // shuffle/array_rand determinism, random_int range,
+    // random_bytes lengths, getrandmax - plus reflection
+    // deep: method filters, param defaults/variadic,
+    // named/union types, enum reflection, getClosure,
+    // method invoke, properties, constants, attributes
+    // - pinned by scoutHO (19/20) + scoutHP (20/20).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 85 e2e 1: random + reflection deep (scout HO 19/20 + HP 20/20 SAME).
+mt_srand(1234); var_dump(mt_rand(), mt_rand(), mt_rand(1, 100));
+mt_srand(42); $a = [mt_rand(), mt_rand()]; mt_srand(42); $c = [mt_rand(), mt_rand()]; var_dump($a === $c);
+srand(99); var_dump(rand(), rand(1, 10));
+mt_srand(7); $a = [1, 2, 3, 4, 5]; shuffle($a); var_dump($a);
+mt_srand(11); var_dump(array_rand(['a', 'b', 'c']), array_rand(['a' => 1, 'b' => 2]));
+var_dump(random_int(1, 10) >= 1 && random_int(1, 10) <= 10, random_int(5, 5));
+var_dump(strlen(random_bytes(16)));
+var_dump(mt_getrandmax(), getrandmax());
+var_dump(random_int(PHP_INT_MIN, PHP_INT_MIN) === PHP_INT_MIN);
+mt_srand(1); var_dump(mt_rand(0, 1), mt_rand(0, 1), mt_rand(0, 1));
+var_dump(array_rand([10, 20, 30], 2));
+mt_srand(3.9); var_dump(mt_rand(1, 1000));
+var_dump(strlen(bin2hex(random_bytes(8))));
+mt_srand(0); var_dump(mt_rand(), mt_rand());
+srand(5); $a = rand(); srand(5); $c = rand(); var_dump($a === $c);
+mt_srand(11); $a = ['x' => 1, 'y' => 2, 'z' => 3]; shuffle($a); var_dump($a);
+var_dump(array_rand(['k1' => 'v1', 'k2' => 'v2'], 1));
+var_dump(mt_rand(0, mt_getrandmax()) <= mt_getrandmax());
+class R85 { public function a() {} protected function b() {} private function c() {} public static function s() {} } $rc = new ReflectionClass('R85'); var_dump(array_map(fn($m) => $m->getName(), $rc->getMethods(ReflectionMethod::IS_PUBLIC)));
+function f85($a, $b = 42, ...$rest) {} $rf = new ReflectionFunction('f85'); var_dump(array_map(fn($p) => [$p->getName(), $p->isDefaultValueAvailable() ? $p->getDefaultValue() : null, $p->isVariadic()], $rf->getParameters()));
+function f86(int $x, ?string $y): bool { return true; } $rf = new ReflectionFunction('f86'); var_dump((string)$rf->getParameters()[0]->getType(), (string)$rf->getParameters()[1]->getType(), (string)$rf->getReturnType());
+enum Col85: string { case Red = 'r'; case Blue = 'b'; } $re = new ReflectionEnum('Col85'); var_dump($re->isBacked(), $re->getBackingType()->getName(), array_map(fn($c) => $c->getName(), $re->getCases()));
+function f87($x) { return $x * 3; } $rf = new ReflectionFunction('f87'); $cl = $rf->getClosure(); var_dump($cl(7));
+class M85 { public function hi($n) { return 'hi ' . $n; } } $rm = new ReflectionMethod('M85', 'hi'); var_dump($rm->invoke(new M85, 'bob'));
+class P85 { public $a = 1; protected $b = 2; private $c = 3; } $rc = new ReflectionClass('P85'); var_dump(array_map(fn($p) => [$p->getName(), $p->getDefaultValue()], $rc->getProperties()));
+class K85 { const A = 1; public const B = 'x'; } $rc = new ReflectionClass('K85'); var_dump($rc->getConstants());
+interface I85 {} class C85 implements I85 {} var_dump((new ReflectionClass('C85'))->implementsInterface('I85'), (new ReflectionClass('C85'))->isSubclassOf('I85'));
+class D85 { public function __construct(public int $x, private string $y = 'd') {} } $rc = new ReflectionClass('D85'); var_dump(array_map(fn($p) => $p->getName(), $rc->getConstructor()->getParameters()));
+class S85 { public static $n = 5; } $rc = new ReflectionClass('S85'); $sp = $rc->getProperty('n'); var_dump($sp->isStatic(), $sp->getValue());
+#[Attribute] class At85 { public function __construct(public string $v) {} } #[At85('hello')] class E85 {} $rc = new ReflectionClass('E85'); var_dump(count($rc->getAttributes()), $rc->getAttributes()[0]->getName());
+function f88(int|string $x): int|float { return 1; } $rf = new ReflectionFunction('f88'); var_dump((string)$rf->getParameters()[0]->getType(), (string)$rf->getReturnType());
+class B185 {} class C185 extends B185 {} var_dump((new ReflectionClass('C185'))->getParentClass()->getName(), (new ReflectionClass('B185'))->getParentClass());
+interface I185 {} interface I285 {} class Z85 implements I185, I285 {} var_dump((new ReflectionClass('Z85'))->getInterfaceNames());
+trait T185 {} trait T285 {} class U85 { use T185, T285; } var_dump((new ReflectionClass('U85'))->getTraitNames());
+function f89() {} $rf = new ReflectionFunction('f89'); var_dump($rf->getFileName(), $rf->getStartLine() > 0);
+abstract class Ab85 {} final class Fi85 {} var_dump((new ReflectionClass('Ab85'))->isAbstract(), (new ReflectionClass('Fi85'))->isFinal());
+class St85 { public static function g() { return 1; } public function h() { return 2; } } $rc = new ReflectionClass('St85'); var_dump($rc->getMethod('g')->isStatic(), $rc->getMethod('h')->isStatic());
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round85 rc: {out} {err}");
+    assert_eq!(err, "", "round85 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(411284887)
+int(1068724585)
+int(7)
+bool(true)
+int(1443707200)
+int(10)
+array(5) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(4)
+  [2]=>
+  int(2)
+  [3]=>
+  int(5)
+  [4]=>
+  int(1)
+}
+int(0)
+string(1) "b"
+bool(true)
+int(5)
+int(16)
+int(2147483647)
+int(2147483647)
+bool(true)
+int(1)
+int(1)
+int(0)
+array(2) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(1)
+}
+
+Deprecated: Implicit conversion from float 3.9 to int loses precision in Command line code on line 13
+int(987)
+int(16)
+int(1178568022)
+int(1273124119)
+bool(true)
+array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+}
+string(2) "k1"
+bool(true)
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "s"
+}
+array(3) {
+  [0]=>
+  array(3) {
+    [0]=>
+    string(1) "a"
+    [1]=>
+    NULL
+    [2]=>
+    bool(false)
+  }
+  [1]=>
+  array(3) {
+    [0]=>
+    string(1) "b"
+    [1]=>
+    int(42)
+    [2]=>
+    bool(false)
+  }
+  [2]=>
+  array(3) {
+    [0]=>
+    string(4) "rest"
+    [1]=>
+    NULL
+    [2]=>
+    bool(true)
+  }
+}
+string(3) "int"
+string(7) "?string"
+string(4) "bool"
+bool(true)
+string(6) "string"
+array(2) {
+  [0]=>
+  string(3) "Red"
+  [1]=>
+  string(4) "Blue"
+}
+int(21)
+string(6) "hi bob"
+array(3) {
+  [0]=>
+  array(2) {
+    [0]=>
+    string(1) "a"
+    [1]=>
+    int(1)
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    string(1) "b"
+    [1]=>
+    int(2)
+  }
+  [2]=>
+  array(2) {
+    [0]=>
+    string(1) "c"
+    [1]=>
+    int(3)
+  }
+}
+array(2) {
+  ["A"]=>
+  int(1)
+  ["B"]=>
+  string(1) "x"
+}
+bool(true)
+bool(true)
+array(2) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "y"
+}
+bool(true)
+int(5)
+int(1)
+string(4) "At85"
+string(10) "string|int"
+string(9) "int|float"
+string(4) "B185"
+bool(false)
+array(2) {
+  [0]=>
+  string(4) "I185"
+  [1]=>
+  string(4) "I285"
+}
+array(2) {
+  [0]=>
+  string(4) "T185"
+  [1]=>
+  string(4) "T285"
+}
+string(17) "Command line code"
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_oop_errors_round85() {
+    // Round 85: OOP + error handling deep - readonly
+    // class, enum implementing interface, abstract+final,
+    // static property inheritance, __serialize roundtrip,
+    // clone magic, late static binding, promoted readonly,
+    // interface const, trait alias, anonymous Countable,
+    // __callStatic, destructors, typed static, final
+    // extend error, const visibility, variadic/named-arg
+    // ctor, enum cases, __isset/__get - plus error
+    // handling: handler return false/true, error_get_last,
+    // deprecated, notice, try/finally return, catch
+    // hierarchy, Error catch, error_reporting levels,
+    // handler args, nested try+previous, @ suppression,
+    // fatal catchable, throwable finally, restore twice,
+    // E_USER_ERROR swallowed, intdiv by zero, TypeError,
+    // ValueError, uncaught exception (rc 255; R71: the
+    // handler never fires for -r units) - pinned by
+    // scoutHU (20/20) + scoutHV (20/20).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 85 e2e 2: OOP + error handling deep (scout HU 20/20 + HV 20/20 SAME).
+readonly class RC85 { public function __construct(public int $x, public string $y = 'a') {} } $o = new RC85(3); var_dump($o->x, $o->y); try { $o->x = 4; } catch (Error $e) { var_dump($e->getMessage()); }
+interface HL85 { public function label(): string; } enum S85: string implements HL85 { case On = 'on'; case Off = 'off'; public function label(): string { return strtoupper($this->value); } } var_dump(S85::On->label(), S85::tryFrom('off'));
+abstract class A85a { final public function f() { return 'final'; } abstract public function g(); } class B85a extends A85a { public function g() { return 'g'; } } var_dump((new B85a)->f(), (new B85a)->g());
+class P85b { public static $n = 1; public static function inc() { static::$n++; } } class C85b extends P85b { public static $n = 10; } C85b::inc(); var_dump(C85b::$n, P85b::$n);
+class O85 { public $a = 1; public function __serialize(): array { return ['a' => $this->a + 1]; } public function __unserialize(array $d): void { $this->a = $d['a']; } } $o = unserialize(serialize(new O85)); var_dump($o->a);
+class K85b { public $v = 1; public function __clone() { $this->v *= 10; } } $a = new K85b; $b = clone $a; var_dump($a->v, $b->v);
+class B85b { public static function make() { return new static(); } } class D85b extends B85b {} var_dump(get_class(D85b::make()), get_class(B85b::make()));
+class P85c { public function __construct(public readonly int $x, private string $y) {} public function getY() { return $this->y; } } $o = new P85c(5, 'z'); var_dump($o->x, $o->getY());
+interface I85b { public const V = 42; } class C85c implements I85b {} var_dump(C85c::V, I85b::V);
+trait T85 { public function hi() { return 'trait'; } } class U85b { use T85 { hi as hello; } } var_dump((new U85b)->hello());
+$o = new class implements Countable { public function count(): int { return 3; } }; var_dump(count($o), get_class($o));
+class M85b { public static function __callStatic($n, $a) { return $n . ':' . implode(',', $a); } } var_dump(M85b::foo(1, 2));
+class D85a { public function __destruct() { echo 'd1'; } } class D85c { public function __destruct() { echo 'd2'; } } $a = new D85a; $b = new D85c; unset($a, $b); echo '|';
+class TS85 { public static int $n = 0; } TS85::$n = 7; var_dump(TS85::$n);
+class CV85 { protected const P = 1; private const Q = 2; public static function get() { return [self::P, self::Q]; } } var_dump(CV85::get());
+class VC85 { public array $items; public function __construct(...$items) { $this->items = $items; } } var_dump((new VC85(1, 2, 3))->items);
+class NA85 { public function __construct(public int $a, public int $b) {} } var_dump((new NA85(b: 2, a: 1))->a);
+enum E85b { case A; case B; case C; } var_dump(count(E85b::cases()), E85b::A->name);
+class MG85 { private $d = ['k' => 1]; public function __isset($n) { return isset($this->d[$n]); } public function __get($n) { return $this->d[$n] ?? null; } } $o = new MG85; var_dump(isset($o->k), isset($o->z), $o->k);
+set_error_handler(function($no, $s) { echo 'H1:'; return false; }); trigger_error('warn-x', E_USER_WARNING); restore_error_handler(); echo 'done';
+set_error_handler(function($no, $s) { echo 'H2:'; return true; }); trigger_error('warn-y', E_USER_WARNING); restore_error_handler(); echo 'done';
+@trigger_error('last-one', E_USER_WARNING); var_dump(error_get_last()['message'] ?? null, error_get_last()['type'] ?? null);
+set_error_handler(function($no, $s) { echo 'DEP:'; return true; }); trigger_error('old-api', E_USER_DEPRECATED); restore_error_handler(); echo 'done';
+set_error_handler(function($no, $s) { echo 'N:'; return true; }); trigger_error('note', E_USER_NOTICE); restore_error_handler(); echo 'done';
+function f85e() { try { return 't'; } finally { echo 'F'; } } var_dump(f85e());
+try { throw new InvalidArgumentException('ia'); } catch (LogicException $e) { echo 'logic'; } catch (Exception $e) { echo 'exc'; }
+try { undefined_function_xyz(); } catch (Error $e) { var_dump(get_class($e)); }
+var_dump(error_reporting(), error_reporting(E_ALL & ~E_DEPRECATED), error_reporting(E_ALL));
+set_error_handler(function($no, $s, $f, $l) { var_dump($no, $s, $f, $l); return true; }); trigger_error('arg-test', E_USER_WARNING); restore_error_handler();
+try { try { throw new Exception('inner'); } catch (Exception $e) { throw new RuntimeException('outer', 0, $e); } } catch (RuntimeException $e) { var_dump($e->getMessage(), $e->getPrevious()->getMessage()); }
+var_dump(@file_get_contents('/nonexistent-xyz'), error_get_last() !== null);
+try { $x = new UndefinedClass123(); } catch (Error $e) { var_dump(str_contains($e->getMessage(), 'UndefinedClass123')); }
+try { throw new Error('e1'); } catch (Throwable $e) { echo 'caught:'; } finally { echo 'fin'; }
+set_error_handler(function() { return true; }); restore_error_handler(); restore_error_handler(); trigger_error('after-restore', E_USER_WARNING); echo 'done';
+set_error_handler(function() { return true; }); trigger_error('fatal-user', E_USER_ERROR); echo 'after';
+try { $x = intdiv(1, 0); } catch (DivisionByZeroError $e) { var_dump($e->getMessage()); }
+function needInt85(int $x) { return $x; } try { needInt85('abc'); } catch (TypeError $e) { var_dump(str_contains($e->getMessage(), 'needInt85')); }
+try { array_rand([], 1); } catch (ValueError $e) { var_dump($e->getMessage()); }
+set_exception_handler(function($e) { echo 'EX:' . get_class($e) . ':' . $e->getMessage(); }); throw new RuntimeException('boom');
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 255, "round85 rc: {out} {err}");
+    assert_eq!(err, "", "round85 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+string(1) "a"
+string(40) "Cannot modify readonly property RC85::$x"
+string(2) "ON"
+enum(S85::Off)
+string(5) "final"
+string(1) "g"
+int(11)
+int(1)
+int(2)
+int(1)
+int(10)
+string(4) "D85b"
+string(4) "B85b"
+int(5)
+string(1) "z"
+int(42)
+int(42)
+string(5) "trait"
+int(3)
+string(42) "Countable@anonymous Command line code:12$3"
+string(7) "foo:1,2"
+d1d2|int(7)
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+int(1)
+int(3)
+string(1) "A"
+bool(true)
+bool(false)
+int(1)
+H1:
+Warning: warn-x in Command line code on line 21
+doneH2:donestring(8) "last-one"
+int(512)
+DEP:doneN:doneFstring(1) "t"
+logicstring(5) "Error"
+int(30719)
+int(30719)
+int(22527)
+int(512)
+string(8) "arg-test"
+string(17) "Command line code"
+int(30)
+string(5) "outer"
+string(5) "inner"
+bool(false)
+bool(true)
+bool(true)
+caught:fin
+Warning: after-restore in Command line code on line 35
+doneafterstring(16) "Division by zero"
+bool(true)
+string(52) "array_rand(): Argument #1 ($array) must not be empty"
+
+Fatal error: Uncaught RuntimeException: boom in Command line code:40
+Stack trace:
+#0 {main}
+  thrown in Command line code on line 40
+"#,
+    );
+}
