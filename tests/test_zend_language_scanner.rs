@@ -12161,3 +12161,228 @@ array(1) {
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_mbstring_deep_round83() {
+    // Round 83: scouting found no new engine gap (360 cases
+    // across 18 batteries GD-GU, 358 SAME, the only 2 DIFFs
+    // the known lexbor -m non-gap), so per the round-24
+    // precedent this round lands oracle-verified e2e tests
+    // instead of engine changes. mbstring deep: strlen/
+    // substr/strpos/case/convert_encoding/detect_encoding/
+    // ereg/split/chr/ord/width/trim/scrub/ereg_search/
+    // convert_kana/strcut/HTML-ENTITIES - pinned by scoutGD
+    // (20/20 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 83 e2e 1: mbstring deep (scout GD 20/20 SAME).
+var_dump(mb_strlen('héllo wörld'));
+var_dump(mb_substr('héllo wörld', 2, 3));
+var_dump(mb_substr('héllo', -2));
+var_dump(mb_strpos('héllo wörld', 'ö'));
+var_dump(mb_strrpos('aöböc', 'ö'));
+var_dump(mb_strtolower('HÉLLO WÖRLD'));
+var_dump(mb_strtoupper('héllo wörld'));
+var_dump(mb_convert_case('héllo wörld', MB_CASE_TITLE));
+var_dump(mb_convert_encoding('héllo', 'UTF-8', 'ISO-8859-1'));
+var_dump(mb_detect_encoding('héllo', ['UTF-8', 'ISO-8859-1']));
+var_dump(mb_ereg('l+', 'héllo'));
+var_dump(mb_ereg_replace('l+', 'L', 'héllo'));
+var_dump(mb_split(',', 'a,b,c'));
+var_dump(mb_str_split('héllo', 2));
+var_dump(mb_chr(0xE9));
+var_dump(mb_chr(0x1F600));
+var_dump(mb_ord('é'));
+var_dump(mb_internal_encoding());
+var_dump(mb_strwidth('héllo'));
+var_dump(mb_strwidth('ａｂ'));
+var_dump(mb_strimwidth('héllo wörld', 0, 6, '...'));
+mb_parse_str('a=1&b=héllo', $o);
+var_dump($o);
+var_dump(mb_substr_count('héllo héllo', 'llo'));
+var_dump(mb_strrichr('HÉLLO', 'é'));
+var_dump(mb_trim('  héllo  '));
+var_dump(in_array('UTF-8', mb_list_encodings()));
+var_dump(mb_scrub("a\xffb", 'UTF-8'));
+mb_ereg_search_init('héllo wörld');
+var_dump(mb_ereg_search('w'));
+var_dump(mb_ereg_search_getregs());
+var_dump(mb_convert_kana('ａｂｃ', 'a'));
+var_dump(mb_strcut('héllo wörld', 0, 5));
+var_dump(mb_strtolower('ÄÖÜ'));
+var_dump(mb_convert_encoding('héllo', 'HTML-ENTITIES', 'UTF-8'));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round83 rc: {out} {err}");
+    assert_eq!(err, "", "round83 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(11)
+string(3) "llo"
+string(2) "lo"
+int(7)
+int(3)
+string(13) "héllo wörld"
+string(13) "HÉLLO WÖRLD"
+string(13) "Héllo Wörld"
+string(8) "hÃ©llo"
+string(5) "UTF-8"
+bool(true)
+string(5) "héLo"
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+array(3) {
+  [0]=>
+  string(3) "hé"
+  [1]=>
+  string(2) "ll"
+  [2]=>
+  string(1) "o"
+}
+string(2) "é"
+string(4) "😀"
+int(233)
+string(5) "UTF-8"
+int(5)
+int(4)
+string(7) "hél..."
+array(2) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  string(6) "héllo"
+}
+int(2)
+string(5) "ÉLLO"
+string(6) "héllo"
+bool(true)
+string(3) "a?b"
+bool(true)
+array(1) {
+  [0]=>
+  string(1) "w"
+}
+string(3) "abc"
+string(5) "héll"
+string(6) "äöü"
+
+Deprecated: mb_convert_encoding(): Handling HTML entities via mbstring is deprecated; use htmlspecialchars, htmlentities, or mb_encode_numericentity/mb_decode_numericentity instead in Command line code on line 36
+string(12) "h&eacute;llo"
+"#,
+    );
+}
+
+#[test]
+fn end_to_end_cli_hash_password_round83() {
+    // Round 83: hash / password deep - hash/hmac/pbkdf2/
+    // hash_equals/crc32/md5/sha1/password_hash+verify
+    // (bcrypt cost 4, only booleans/length asserted -
+    // the salt is random)/password_get_info/needs_rehash/
+    // hash_init+update+final/hash_copy/sha3-256/crypt/
+    // hash_file/md5_file/sha1_file/hash_hmac_file -
+    // pinned by scoutGE (20/20 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 83 e2e 2: hash / password deep (scout GE 20/20 SAME).
+var_dump(hash('md5', 'abc'));
+var_dump(hash('sha256', 'abc'));
+var_dump(hash('crc32b', 'abc'));
+var_dump(hash_hmac('sha256', 'data', 'key'));
+var_dump(hash_pbkdf2('sha256', 'password', 'salt', 1000, 32));
+var_dump(hash_pbkdf2('sha1', 'password', 'salt', 2, 10));
+var_dump(hash_equals('abc', 'abc'));
+var_dump(hash_equals('abc', 'abd'));
+var_dump(hash_equals('abc', 'ab'));
+var_dump(crc32('abc'));
+var_dump(crc32(''));
+var_dump(md5('abc'));
+var_dump(sha1('abc'));
+$h = password_hash('secret', PASSWORD_BCRYPT, ['cost' => 4]);
+var_dump(password_verify('secret', $h));
+var_dump(password_verify('wrong', $h));
+var_dump(strlen($h));
+var_dump(password_get_info($h)['algoName']);
+var_dump(password_needs_rehash($h, PASSWORD_BCRYPT, ['cost' => 4]));
+var_dump(password_needs_rehash($h, PASSWORD_BCRYPT, ['cost' => 5]));
+$h2 = password_hash('x', PASSWORD_DEFAULT);
+var_dump(password_verify('x', $h2));
+var_dump(password_get_info($h2)['algo'] !== null);
+var_dump(in_array('sha256', hash_algos()));
+var_dump(in_array('md5', hash_algos()));
+$c = hash_init('sha256');
+hash_update($c, 'a');
+hash_update($c, 'bc');
+var_dump(hash_final($c));
+var_dump(hash('sha256', 'abc'));
+$c = hash_init('md5');
+hash_update($c, 'ab');
+$d = hash_copy($c);
+hash_update($d, 'c');
+var_dump(hash_final($d));
+var_dump(hash('sha3-256', 'abc'));
+var_dump(hash('sha512', 'abc'));
+var_dump(defined('PASSWORD_ARGON2I'));
+var_dump(defined('PASSWORD_ARGON2ID'));
+var_dump(crypt('secret', '$2y$04$abcdefghijklmnopqrstuu') === crypt('secret', '$2y$04$abcdefghijklmnopqrstuu'));
+$f = sys_get_temp_dir() . '/r83-e2e-hash';
+file_put_contents($f, 'abc');
+var_dump(hash_file('md5', $f));
+var_dump(md5_file($f));
+var_dump(sha1_file($f));
+var_dump(hash_hmac_file('sha256', $f, 'key'));
+unlink($f);
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round83 rc: {out} {err}");
+    assert_eq!(err, "", "round83 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(32) "900150983cd24fb0d6963f7d28e17f72"
+string(64) "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+string(8) "352441c2"
+string(64) "5031fe3d989c6d1537a013fa6e739da23463fdaec3b70137d828e36ace221bd0"
+string(32) "632c2812e46d4604102ba7618e9d6d7d"
+string(10) "ea6c014dc7"
+bool(true)
+bool(false)
+bool(false)
+int(891568578)
+int(0)
+string(32) "900150983cd24fb0d6963f7d28e17f72"
+string(40) "a9993e364706816aba3e25717850c26c9cd0d89d"
+bool(true)
+bool(false)
+int(60)
+string(6) "bcrypt"
+bool(false)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+string(64) "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+string(64) "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+string(32) "900150983cd24fb0d6963f7d28e17f72"
+string(64) "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532"
+string(128) "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"
+bool(false)
+bool(false)
+bool(true)
+string(32) "900150983cd24fb0d6963f7d28e17f72"
+string(32) "900150983cd24fb0d6963f7d28e17f72"
+string(40) "a9993e364706816aba3e25717850c26c9cd0d89d"
+string(64) "9c196e32dc0175f86f4b1cb89289d6619de6bee699e4c378e68309ed97a1a6ab"
+"#,
+    );
+}
