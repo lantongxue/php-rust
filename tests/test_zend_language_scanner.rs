@@ -7852,3 +7852,222 @@ fn end_to_end_cli_server_auth_round56() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_query_fragment_round57() {
+    // Round 57: C's http-parser splits the query at '#' (the
+    // s_req_fragment_start state), so the fragment never reaches
+    // query_string — while request_uri keeps it (the on_url span
+    // covers the whole target). Rust's dispatch already parsed
+    // the query from the fragment-stripped target (so SG
+    // query_string / $_GET were right), but build_server_vars
+    // re-derived QUERY_STRING from the raw req.target and leaked
+    // `#frag` into $_SERVER['QUERY_STRING'] (`/vars.php?a=1#frag`
+    // gave `a=1#frag` on Rust, `a=1` on the oracle). It now takes
+    // the dispatch's parsed query. Probed in tmp/probe-r57/
+    // probe1.py (42/42 SAME, incl. the two fragment cases).
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r57frag-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("vars.php"),
+        "<?php foreach ([\"REQUEST_URI\",\"QUERY_STRING\"] as $k) { echo $k, \"=\", isset($_SERVER[$k]) ? $_SERVER[$k] : \"(unset)\", \"\\n\"; }\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("get.php"), "<?php var_dump($_GET);\n").unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let connect = || -> std::net::TcpStream {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+    };
+    let raw = |path: &str| -> String {
+        let mut stream = connect();
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        let _ = stream.read_to_end(&mut buf);
+        let text = String::from_utf8_lossy(&buf).into_owned();
+        match text.split("\r\n\r\n").nth(1) {
+            Some(b) => b.to_string(),
+            None => String::new(),
+        }
+    };
+    let vars = |path: &str| -> Vec<(String, String)> {
+        raw(path)
+            .lines()
+            .filter_map(|l| l.split_once('=').map(|(k, v)| (k.to_string(), v.to_string())))
+            .collect()
+    };
+    let get = |v: &[(String, String)], k: &str| -> String {
+        v.iter()
+            .find(|(kk, _)| kk == k)
+            .map(|(_, vv)| vv.clone())
+            .unwrap_or_else(|| "(missing)".to_string())
+    };
+
+    // Query with a fragment: QUERY_STRING stops at '#', but
+    // REQUEST_URI keeps the whole target.
+    let v = vars("/vars.php?a=1#frag");
+    assert_eq!(get(&v, "QUERY_STRING"), "a=1", "frag QUERY_STRING: {v:?}");
+    assert_eq!(
+        get(&v, "REQUEST_URI"),
+        "/vars.php?a=1#frag",
+        "frag REQUEST_URI: {v:?}"
+    );
+    let v = vars("/vars.php?a=1&b=2#frag");
+    assert_eq!(get(&v, "QUERY_STRING"), "a=1&b=2", "frag2 QUERY_STRING: {v:?}");
+    assert_eq!(
+        get(&v, "REQUEST_URI"),
+        "/vars.php?a=1&b=2#frag",
+        "frag2 REQUEST_URI: {v:?}"
+    );
+    // Bare fragment, no query: QUERY_STRING stays unset.
+    let v = vars("/vars.php#frag");
+    assert_eq!(get(&v, "QUERY_STRING"), "(unset)", "bare frag QUERY_STRING: {v:?}");
+    assert_eq!(
+        get(&v, "REQUEST_URI"),
+        "/vars.php#frag",
+        "bare frag REQUEST_URI: {v:?}"
+    );
+    // $_GET also stops at the fragment (was already right via the
+    // dispatch's parsed query — pinned here so it stays right).
+    let body = raw("/get.php?a=1#frag");
+    assert!(
+        body.contains("[\"a\"]=>\n  string(1) \"1\""),
+        "frag $_GET: {body}"
+    );
+    assert!(!body.contains("frag"), "frag leaked into $_GET: {body}");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_server_ipv6_round57() {
+    // Round 57: C's php_cli_server_parse_addr strips the brackets
+    // from a [::1]:port listen address (php_cli_server.c:2463-2489),
+    // so SERVER_NAME is the bare host `::1` — and REMOTE_ADDR
+    // strips them too (php_cli_server.c:695-703) — while the banner
+    // re-adds them when the host contains ':' (2920-2922). Rust
+    // kept the brackets in both server vars (`[::1]`). The stored
+    // host is now bracket-free and print_banner re-adds the
+    // brackets, so the banner text is unchanged. Probed in
+    // tmp/probe-r57/probe3.py (vars SAME, access log SAME after
+    // normalizing the ephemeral peer ports).
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r57v6-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("vars.php"),
+        "<?php foreach ([\"SERVER_NAME\",\"SERVER_PORT\",\"REMOTE_ADDR\",\"REMOTE_PORT\"] as $k) { echo $k, \"=\", isset($_SERVER[$k]) ? $_SERVER[$k] : \"(unset)\", \"\\n\"; }\n",
+    )
+    .unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("[::1]:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let log_path = dir.join("server.log");
+    let log_file = std::fs::File::create(&log_path).unwrap();
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("[::1]:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        // Round 57: log_line writes to stderr (eprintln!), not
+        // stdout — the banner lives in the stderr file.
+        .stderr(log_file)
+        .spawn()
+        .unwrap();
+    let connect = || -> std::net::TcpStream {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("[::1]:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+    };
+    let raw = |path: &str| -> String {
+        let mut stream = connect();
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: [::1]:{port}\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        let _ = stream.read_to_end(&mut buf);
+        let text = String::from_utf8_lossy(&buf).into_owned();
+        match text.split("\r\n\r\n").nth(1) {
+            Some(b) => b.to_string(),
+            None => String::new(),
+        }
+    };
+    let body = raw("/vars.php");
+    let vars: Vec<(String, String)> = body
+        .lines()
+        .filter_map(|l| l.split_once('=').map(|(k, v)| (k.to_string(), v.to_string())))
+        .collect();
+    let get = |k: &str| -> String {
+        vars.iter()
+            .find(|(kk, _)| kk == k)
+            .map(|(_, vv)| vv.clone())
+            .unwrap_or_else(|| "(missing)".to_string())
+    };
+    assert_eq!(get("SERVER_NAME"), "::1", "ipv6 SERVER_NAME: {vars:?}");
+    assert_eq!(get("SERVER_PORT"), port.to_string(), "ipv6 SERVER_PORT: {vars:?}");
+    assert_eq!(get("REMOTE_ADDR"), "::1", "ipv6 REMOTE_ADDR: {vars:?}");
+    assert!(
+        get("REMOTE_PORT").chars().all(|c| c.is_ascii_digit()),
+        "ipv6 REMOTE_PORT: {vars:?}"
+    );
+
+    let _ = child.kill();
+    let _ = child.wait();
+    // Banner keeps the brackets (C re-adds them for IPv6 hosts).
+    let log = std::fs::read_to_string(&log_path).unwrap();
+    assert!(
+        log.contains(&format!(
+            "Development Server (http://[::1]:{port}) started"
+        )),
+        "ipv6 banner: {log}"
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}

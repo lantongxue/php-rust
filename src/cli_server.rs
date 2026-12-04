@@ -1357,10 +1357,13 @@ fn log_line(msg: &str) {
 /// The startup banner the .inc polls for:
 /// `PHP <version> Development Server (http://host:port) started`.
 /// C logs it through logf too, so it carries the date prefix
-/// (php_cli_server.c:2920).
+/// (php_cli_server.c:2920). Round 57: C wraps the host in brackets
+/// when it contains ':' (IPv6, php_cli_server.c:2917-2922) — the
+/// stored host itself is bracket-free (parse_addr strips them).
 fn print_banner(host: &str, port: u16) {
+    let (open, close) = if host.contains(':') { ("[", "]") } else { ("", "") };
     log_line(&format!(
-        "PHP {PHP_VERSION} Development Server (http://{host}:{port}) started"
+        "PHP {PHP_VERSION} Development Server (http://{open}{host}{close}:{port}) started"
     ));
 }
 
@@ -1569,7 +1572,16 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
         router,
         router_str,
         ini: cfg.ini,
-        host: host.clone(),
+        // Round 57: C's php_cli_server_parse_addr returns the host
+        // WITHOUT brackets for [::1]:port (php_cli_server.c:2463-2489),
+        // so SERVER_NAME is the bare host (::1); the banner re-adds
+        // the brackets (print_banner). The bind above already used
+        // the raw string, so only the stored host is stripped.
+        host: host
+            .strip_prefix('[')
+            .and_then(|h| h.strip_suffix(']'))
+            .unwrap_or(&host)
+            .to_string(),
         port: actual_port,
     };
 
@@ -2607,6 +2619,17 @@ fn build_server_vars(
     path_info: &Option<String>,
     script_path: &str,
     peer: &str,
+    // Round 57: the query string as already parsed in the dispatch
+    // (fragment-stripped target, `target.split_once('?')`) — C's
+    // parser splits the query at '#' (s_req_fragment_start) so the
+    // fragment never reaches query_string, while request_uri keeps
+    // it (on_url span). The old code re-derived the query here from
+    // req.target and leaked `#frag` into $_SERVER['QUERY_STRING']
+    // (`/vars2.php?a=1#frag` gave QUERY_STRING `a=1#frag` on Rust,
+    // `a=1` on the oracle). SG query_string / $_GET were already
+    // correct (the dispatch passes this same parsed query to
+    // set_server_request).
+    query: &Option<String>,
 ) -> Vec<(String, String)> {
     // Round 35: the server variables for one request, in C's
     // registration order (sapi_cli_server_register_variables,
@@ -2652,8 +2675,19 @@ fn build_server_vars(
         vars.push((name.to_string(), value.to_string()));
     };
     put("DOCUMENT_ROOT", &ctx.doc_root_str);
+    // Round 57: C's REMOTE_ADDR strips the IPv6 brackets
+    // (php_cli_server.c:695-703: addr_start skips '[', addr_end
+    // backs off ']'; `[::1]:port` registers REMOTE_ADDR `::1`).
+    // peer comes from SocketAddr Display, so it is always
+    // well-formed `[::1]:port` — strip a matched pair.
     let (remote_addr, remote_port) = match peer.rsplit_once(':') {
-        Some((a, p)) => (a.to_string(), p.to_string()),
+        Some((a, p)) => {
+            let a = a
+                .strip_prefix('[')
+                .and_then(|s| s.strip_suffix(']'))
+                .unwrap_or(a);
+            (a.to_string(), p.to_string())
+        }
         None => (peer.to_string(), String::new()),
     };
     put("REMOTE_ADDR", &remote_addr);
@@ -2685,12 +2719,8 @@ fn build_server_vars(
     } else {
         put("PHP_SELF", vpath);
     }
-    let query = match req.target.split_once('?') {
-        Some((_, q)) => Some(q.to_string()),
-        None => None,
-    };
     if let Some(q) = query {
-        put("QUERY_STRING", trunc_nul(&q));
+        put("QUERY_STRING", trunc_nul(q));
     }
     for (name, value) in &req.headers {
         let key = name.to_ascii_uppercase().replace('-', "_");
@@ -3024,6 +3054,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
             &path_info,
             &script_filename,
             &peer,
+            &query,
         );
         unsafe {
             crate::harness::set_server_vars(vars);
