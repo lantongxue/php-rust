@@ -2180,9 +2180,13 @@ fn read_chunk_line(stream: &mut TcpStream, rest: &mut Vec<u8>) -> Result<Vec<u8>
                 return Ok(line);
             }
         }
-        if rest.len() > 65536 {
-            return Err(ReadFail::Malformed);
-        }
+        // Round 65: no size cap here. C counts only head bytes
+        // against PHP_HTTP_MAX_HEADER_SIZE (80 KiB); trailer lines
+        // run with F_TRAILING set, which excludes them from
+        // PARSING_HEADER (php_http_parser.c:198), so a trailer line
+        // of any length is accepted. The old 64 KiB cap was a
+        // round-19 invention with no C counterpart (probed: a 70 KiB
+        // trailer line serves on the oracle).
         let mut chunk = [0u8; 4096];
         match stream.read(&mut chunk) {
             Ok(0) => return Err(ReadFail::EofDuringRequest),
@@ -2218,9 +2222,11 @@ fn read_chunk_size_line(stream: &mut TcpStream, rest: &mut Vec<u8>) -> Result<Ve
                 return Ok(line);
             }
         }
-        if rest.len() > 65536 {
-            return Err(ReadFail::Malformed);
-        }
+        // Round 65: no size cap here either. The chunk-size states
+        // are body states, past s_headers_almost_done, so
+        // PARSING_HEADER is false for them (php_http_parser.c:198)
+        // and a chunk extension of any length is accepted (probed:
+        // a 70 KiB extension serves on the oracle).
         let mut chunk = [0u8; 4096];
         match stream.read(&mut chunk) {
             Ok(0) => return Err(ReadFail::EofDuringRequest),
@@ -2376,10 +2382,19 @@ fn parse_http_version(token: &str) -> Option<(u32, u32)> {
 fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     let mut buf: Vec<u8> = Vec::new();
     let mut chunk = [0u8; 4096];
+    // Round 65: C's head limit is PHP_HTTP_MAX_HEADER_SIZE
+    // (80*1024, sapi/cli/php_http_parser.h:48): the parser counts
+    // every head byte in nread — request line, headers and the
+    // terminating CRLF, leading empty lines included — and errors
+    // once nread exceeds it (php_http_parser.c:308-311; nread is
+    // reset to 0 at s_headers_almost_done, so the body and the
+    // trailers get no budget from it). The old 64 KiB cap was a
+    // round-19 invention with no C counterpart (probed: a 70 KiB
+    // head serves on the oracle, a 100 KiB head drops on both
+    // sides). The check runs on the head length itself once the
+    // blank line is found, and on the buffered length while it is
+    // not — with no blank line yet, everything buffered is head.
     let (head_lines, head_end) = loop {
-        if buf.len() > 65536 {
-            return Err(ReadFail::Malformed);
-        }
         match stream.read(&mut chunk) {
             Ok(0) => {
                 return Err(if buf.is_empty() {
@@ -2394,8 +2409,18 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
             }
         }
         match split_head_lines(&buf) {
-            Ok(Some((lines, end))) => break (lines, end),
-            Ok(None) => continue,
+            Ok(Some((lines, end))) => {
+                if end > 80 * 1024 {
+                    return Err(ReadFail::Malformed);
+                }
+                break (lines, end);
+            }
+            Ok(None) => {
+                if buf.len() > 80 * 1024 {
+                    return Err(ReadFail::Malformed);
+                }
+                continue;
+            }
             Err(()) => return Err(ReadFail::Malformed),
         }
     };

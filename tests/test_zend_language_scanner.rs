@@ -9157,3 +9157,114 @@ fn end_to_end_cli_server_short_body_round64() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&base);
 }
+
+#[test]
+fn end_to_end_cli_server_head_size_round65() {
+    // Round 65: C's head limit is PHP_HTTP_MAX_HEADER_SIZE (80*1024,
+    // sapi/cli/php_http_parser.h:48) — the parser counts every head
+    // byte in nread and errors once it exceeds it; chunk-size and
+    // trailer lines are not header states (trailers set F_TRAILING),
+    // so they have no size cap at all. Rust had three round-19
+    // 64 KiB caps with no C counterpart (probed in tmp/probe-r65):
+    // a 70 KiB head served on the oracle but was dropped here, and
+    // 70 KiB chunk extensions / trailer lines likewise.
+    use std::io::{Read, Write};
+    let base = std::env::temp_dir().join(format!("php-c2rust-r65head-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let docroot = base.join("docroot");
+    std::fs::create_dir_all(&docroot).unwrap();
+    std::fs::write(
+        docroot.join("vars.php"),
+        "<?php echo \"OK\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        docroot.join("input.php"),
+        "<?php echo \"INPUT=\", json_encode(file_get_contents(\"php://input\")), \"\\n\";\n",
+    )
+    .unwrap();
+    let abs = docroot.to_string_lossy().into_owned();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let raw_fin = |port: u16, request: &[u8]| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream.write_all(request).unwrap();
+        stream.shutdown(std::net::Shutdown::Write).unwrap();
+        let mut buf = Vec::new();
+        // Round 53: a dropped request may arrive as RST instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+    let head_with_cookie = |total: usize| -> Vec<u8> {
+        let pre = b"GET /vars.php HTTP/1.1\r\nHost: x\r\nCookie: ";
+        let post = b"\r\nConnection: close\r\n\r\n";
+        let mut req = Vec::with_capacity(total);
+        req.extend_from_slice(pre);
+        req.extend(std::iter::repeat(b'a').take(total - pre.len() - post.len()));
+        req.extend_from_slice(post);
+        req
+    };
+
+    let php = env!("CARGO_BIN_EXE_php");
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+
+    // 70 KiB head: serves (was dropped by the old 64 KiB cap).
+    let body = raw_fin(port, &head_with_cookie(70000));
+    assert!(body.contains("HTTP/1.1 200 OK"), "70k head status: {body:.200}");
+
+    // Exactly 80 KiB head: serves (nread == limit is not an error).
+    let body = raw_fin(port, &head_with_cookie(81920));
+    assert!(body.contains("HTTP/1.1 200 OK"), "81920 head status: {body:.200}");
+
+    // 80 KiB + 1 head: dropped (nread exceeds the limit).
+    let body = raw_fin(port, &head_with_cookie(81921));
+    assert_eq!(body, "", "81921 head must be dropped: {body:.200}");
+
+    // 100 KiB head: dropped on both sides.
+    let body = raw_fin(port, &head_with_cookie(100000));
+    assert_eq!(body, "", "100k head must be dropped: {body:.200}");
+
+    // Chunked POST whose size line carries a 70 KiB extension:
+    // serves with the decoded body (no size cap on the size line).
+    let mut req = b"POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n5;".to_vec();
+    req.extend(std::iter::repeat(b'x').take(70000));
+    req.extend_from_slice(b"\r\nhello\r\n0\r\n\r\n");
+    let body = raw_fin(port, &req);
+    assert!(body.contains("INPUT=\"hello\""), "70k chunk ext: {body:.200}");
+
+    // Chunked POST whose trailer line carries a 70 KiB value:
+    // serves with the decoded body (no size cap on trailers).
+    let mut req = b"POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n5\r\nhello\r\n0\r\nX-T: ".to_vec();
+    req.extend(std::iter::repeat(b'y').take(70000));
+    req.extend_from_slice(b"\r\n\r\n");
+    let body = raw_fin(port, &req);
+    assert!(body.contains("INPUT=\"hello\""), "70k trailer: {body:.200}");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&base);
+}
