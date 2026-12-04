@@ -12970,3 +12970,436 @@ Stack trace:
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_string_array_deep_round86() {
+    // Round 86: scouting found no new engine gap (360 cases
+    // across 18 batteries IF-IW, 360 SAME, 0 DIFF), so per
+    // the round-24 precedent this round lands oracle-
+    // verified e2e tests instead of engine changes.
+    // string deep: str_replace with count/array,
+    // substr_count, str_split, chunk_split, wordwrap cut,
+    // levenshtein, similar_text, soundex, metaphone,
+    // str_pad, str_repeat, trim charlist, str_word_count,
+    // substr_compare, str_ireplace, strpbrk, strstr,
+    // strtok, strspn/strcspn - plus array deep: map with
+    // two arrays, filter USE_KEY, reduce, column with
+    // index key, chunk preserve, combine, diff_assoc,
+    // intersect_key, merge_recursive, unique SORT_REGULAR,
+    // count_values, sum/product, keys search, flip dup,
+    // reverse preserve, slice negative, splice,
+    // walk_recursive, usort spaceship, multisort - pinned
+    // by scoutIF (20/20) + scoutIG (20/20).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 86 e2e 1: string + array functions deep (scout IF 20/20 + IG 20/20 SAME).
+$s = 'a-b-c'; var_dump(str_replace('-', '+', $s, $n), $n);
+var_dump(str_replace(['a', 'b'], ['x', 'y'], 'aabbcc'));
+var_dump(substr_count('aaa', 'aa'), substr_count('abcabc', 'bc'), substr_count('hello', 'l', 2));
+var_dump(str_split('abcdef', 2), str_split('ab', 5));
+var_dump(chunk_split('abcdef', 2, '-'));
+var_dump(wordwrap('abcdefghij klm', 4, "\n", true));
+var_dump(levenshtein('kitten', 'sitting'), levenshtein('flaw', 'lawn'));
+var_dump(similar_text('abc', 'axc', $p), $p);
+var_dump(soundex('Euler'), soundex('Ellery'), soundex('Washington'));
+var_dump(metaphone('programming'), metaphone('Smith'));
+var_dump(str_pad('ab', 6, '0', STR_PAD_LEFT), str_pad('ab', 6, '-', STR_PAD_BOTH));
+var_dump(str_repeat('ab', 0), str_repeat('ab', 3));
+var_dump(trim('xxhelloxx', 'x'), ltrim('..a..', '.'), rtrim('a..', '.'));
+var_dump(str_word_count('hello world foo'), str_word_count('hello world foo', 1), str_word_count('hello world foo', 2));
+var_dump(substr_compare('abcdef', 'cde', 2), substr_compare('abcdef', 'CDE', 2, 3, true));
+var_dump(str_ireplace('A', 'x', 'aAa'));
+var_dump(strpbrk('hello', 'lo'), strpbrk('hello', 'z'));
+var_dump(strstr('name@example.com', '@', true), strstr('hello', 'l'));
+$t = strtok('a,b;c', ',;'); $o = [$t]; while (($t = strtok(',;')) !== false) { $o[] = $t; } var_dump($o);
+var_dump(strspn('abcdef', 'abc'), strcspn('abcdef', 'def'), strspn('1123', '0123456789'));
+var_dump(array_map(fn($a, $c) => $a + $c, [1, 2], [10, 20]));
+var_dump(array_filter(['a' => 1, 'b' => 2, 'c' => 3], fn($k) => $k !== 'b', ARRAY_FILTER_USE_KEY));
+var_dump(array_reduce([1, 2, 3, 4], fn($c, $v) => $c + $v, 0));
+var_dump(array_column([['id' => 1, 'n' => 'a'], ['id' => 2, 'n' => 'b']], 'n', 'id'));
+var_dump(array_chunk(['a' => 1, 'b' => 2, 'c' => 3], 2, true));
+var_dump(array_combine(['a', 'b'], [1, 2]));
+var_dump(array_diff_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]));
+var_dump(array_intersect_key(['a' => 1, 'b' => 2], ['b' => 9, 'c' => 3]));
+var_dump(array_merge_recursive(['a' => [1]], ['a' => [2]]));
+var_dump(array_unique([1, '1', 1.0, 2], SORT_REGULAR));
+var_dump(array_count_values(['a', 'b', 'a', 'c', 'b', 'a']));
+var_dump(array_sum([1, 2.5, 3]), array_product([2, 3, 4]));
+var_dump(array_keys(['a' => 1, 'b' => 2, 'c' => 1], 1));
+var_dump(array_flip(['a', 'b', 'a']));
+var_dump(array_reverse(['a' => 1, 'b' => 2], true));
+var_dump(array_slice([1, 2, 3, 4, 5], -3, 2));
+$a = [1, 2, 3, 4]; var_dump(array_splice($a, 1, 2, [9, 8]), $a);
+$a = ['x' => [1, 2], 'y' => 3]; array_walk_recursive($a, function (&$v) { $v *= 10; }); var_dump($a);
+$a = [['v' => 3], ['v' => 1], ['v' => 2]]; usort($a, fn($x, $y) => $x['v'] <=> $y['v']); var_dump($a);
+$a = [3, 1, 2]; $c = ['c', 'a', 'b']; array_multisort($a, $c); var_dump($a, $c);
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round86 rc: {out} {err}");
+    assert_eq!(err, "", "round86 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "a+b+c"
+int(2)
+string(6) "xxyycc"
+int(1)
+int(2)
+int(2)
+array(3) {
+  [0]=>
+  string(2) "ab"
+  [1]=>
+  string(2) "cd"
+  [2]=>
+  string(2) "ef"
+}
+array(1) {
+  [0]=>
+  string(2) "ab"
+}
+string(9) "ab-cd-ef-"
+string(16) "abcd
+efgh
+ij
+klm"
+int(3)
+int(2)
+int(2)
+float(66.66666666666667)
+string(4) "E460"
+string(4) "E460"
+string(4) "W252"
+string(7) "PRKRMNK"
+string(3) "SM0"
+string(6) "0000ab"
+string(6) "--ab--"
+string(0) ""
+string(6) "ababab"
+string(5) "hello"
+string(3) "a.."
+string(1) "a"
+int(3)
+array(3) {
+  [0]=>
+  string(5) "hello"
+  [1]=>
+  string(5) "world"
+  [2]=>
+  string(3) "foo"
+}
+array(3) {
+  [0]=>
+  string(5) "hello"
+  [6]=>
+  string(5) "world"
+  [12]=>
+  string(3) "foo"
+}
+int(1)
+int(0)
+string(3) "xxx"
+string(3) "llo"
+bool(false)
+string(4) "name"
+string(3) "llo"
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+int(3)
+int(3)
+int(4)
+array(2) {
+  [0]=>
+  int(11)
+  [1]=>
+  int(22)
+}
+array(2) {
+  ["a"]=>
+  int(1)
+  ["c"]=>
+  int(3)
+}
+int(10)
+array(2) {
+  [1]=>
+  string(1) "a"
+  [2]=>
+  string(1) "b"
+}
+array(2) {
+  [0]=>
+  array(2) {
+    ["a"]=>
+    int(1)
+    ["b"]=>
+    int(2)
+  }
+  [1]=>
+  array(1) {
+    ["c"]=>
+    int(3)
+  }
+}
+array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    int(2)
+  }
+}
+array(2) {
+  [0]=>
+  int(1)
+  [3]=>
+  int(2)
+}
+array(3) {
+  ["a"]=>
+  int(3)
+  ["b"]=>
+  int(2)
+  ["c"]=>
+  int(1)
+}
+float(6.5)
+int(24)
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "c"
+}
+array(2) {
+  ["a"]=>
+  int(2)
+  ["b"]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(4)
+}
+array(2) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(9)
+  [2]=>
+  int(8)
+  [3]=>
+  int(4)
+}
+array(2) {
+  ["x"]=>
+  array(2) {
+    [0]=>
+    int(10)
+    [1]=>
+    int(20)
+  }
+  ["y"]=>
+  int(30)
+}
+array(3) {
+  [0]=>
+  array(1) {
+    ["v"]=>
+    int(1)
+  }
+  [1]=>
+  array(1) {
+    ["v"]=>
+    int(2)
+  }
+  [2]=>
+  array(1) {
+    ["v"]=>
+    int(3)
+  }
+}
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_pdo_sqlite_deep_round86() {
+    // Round 86: PDO + SQLite3 deep - prepare/bind/execute,
+    // fetch modes ASSOC/NUM/OBJ/BOTH/COLUMN, fetchColumn,
+    // transactions commit/rollback, ERRMODE_EXCEPTION,
+    // rowCount, quote, exec/query throwing PDOException
+    // on bad SQL (both sides) with errorCode/errorInfo
+    // after the catch, SQLite3 class lastInsertRowID/
+    // changes/querySingle/escapeString/prepare/bindValue,
+    // getAttribute driver/client, inTransaction,
+    // lastInsertId across two inserts - pinned by
+    // scoutIV (20/20). Two scout script bugs were fixed
+    // before merging: querySingle() is SQLite3-only and
+    // was wrongly called on PDO; exec() in silent mode
+    // throws here instead of returning false.
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 86 e2e 2: PDO + SQLite3 deep (scout IV 20/20 SAME, 2 script bugs fixed).
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (id INTEGER PRIMARY KEY, v TEXT)'); $st = $db->prepare('INSERT INTO t (v) VALUES (:v)'); $st->bindValue(':v', 'hello'); $st->execute(); var_dump($db->lastInsertId());
+$db = new PDO('sqlite::memory:'); $db->exec("CREATE TABLE t (id INTEGER, v TEXT)"); $db->exec("INSERT INTO t VALUES (1, 'a'), (2, 'b')"); var_dump($db->query('SELECT * FROM t ORDER BY id')->fetchAll(PDO::FETCH_ASSOC)); var_dump($db->query('SELECT * FROM t ORDER BY id')->fetchAll(PDO::FETCH_NUM));
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (id INTEGER, v TEXT)'); $db->exec("INSERT INTO t VALUES (1, 'x')"); $o = $db->query('SELECT * FROM t')->fetch(PDO::FETCH_OBJ); var_dump($o->id, $o->v);
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (v TEXT)'); $db->exec("INSERT INTO t VALUES ('a'), ('b')"); var_dump($db->query('SELECT v FROM t ORDER BY v')->fetchColumn(), $db->query('SELECT v FROM t ORDER BY v')->fetchAll(PDO::FETCH_COLUMN));
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (v TEXT)'); $db->beginTransaction(); $db->exec("INSERT INTO t VALUES ('a')"); $db->commit(); var_dump($db->query('SELECT COUNT(*) FROM t')->fetchColumn());
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (v TEXT)'); $db->beginTransaction(); $db->exec("INSERT INTO t VALUES ('a')"); $db->rollBack(); var_dump($db->query('SELECT COUNT(*) FROM t')->fetchColumn());
+$db = new PDO('sqlite::memory:'); $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); try { $db->exec('CREATE TABLEx'); } catch (PDOException $e) { var_dump($e->getCode(), $db->errorCode()); }
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (v TEXT)'); $db->exec("INSERT INTO t VALUES ('a'), ('b'), ('c')"); $st = $db->prepare('UPDATE t SET v = ? WHERE v = ?'); $st->execute(['z', 'a']); var_dump($st->rowCount());
+$db = new PDO('sqlite::memory:'); var_dump($db->quote("o'clock"));
+$db = new PDO('sqlite::memory:'); try { $db->exec('BAD SQL'); } catch (PDOException $e) { var_dump(get_class($e), $e->getCode(), $e->getMessage()); } var_dump($db->errorCode(), $db->errorInfo()[0]);
+$db = new SQLite3(':memory:'); $db->exec('CREATE TABLE t (id INTEGER PRIMARY KEY, v TEXT)'); $db->exec("INSERT INTO t (v) VALUES ('hi')"); var_dump($db->lastInsertRowID(), $db->changes(), $db->querySingle('SELECT v FROM t'));
+var_dump(SQLite3::escapeString("o'clock"));
+$db = new SQLite3(':memory:'); $db->exec('CREATE TABLE t (v TEXT)'); $st = $db->prepare('INSERT INTO t VALUES (:v)'); $st->bindValue(':v', 'p', SQLITE3_TEXT); $st->execute(); var_dump($db->querySingle('SELECT v FROM t'));
+$db = new PDO('sqlite::memory:'); var_dump($db->getAttribute(PDO::ATTR_DRIVER_NAME), $db->getAttribute(PDO::ATTR_CLIENT_VERSION) !== false);
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (id INTEGER, v TEXT)'); $db->exec("INSERT INTO t VALUES (1, 'a')"); var_dump($db->query('SELECT * FROM t')->fetch(PDO::FETCH_BOTH));
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (a INTEGER, b INTEGER)'); $st = $db->prepare('INSERT INTO t VALUES (:a, :b)'); $st->execute([':a' => 5, ':b' => 6]); var_dump($db->query('SELECT a + b FROM t')->fetchColumn());
+$db = new SQLite3(':memory:'); var_dump($db->exec('CREATE TABLE t (v TEXT)'), $db->close());
+$db = new PDO('sqlite::memory:'); var_dump($db->inTransaction()); $db->beginTransaction(); var_dump($db->inTransaction()); $db->rollBack(); var_dump($db->inTransaction());
+$db = new PDO('sqlite::memory:'); $db->exec('CREATE TABLE t (id INTEGER PRIMARY KEY, v TEXT)'); $db->exec("INSERT INTO t (v) VALUES ('a')"); $db->exec("INSERT INTO t (v) VALUES ('b')"); var_dump($db->lastInsertId());
+$db = new SQLite3(':memory:'); $db->exec('CREATE TABLE t (a INTEGER, b TEXT)'); $db->exec("INSERT INTO t VALUES (1, 'x'), (2, 'y')"); var_dump($db->querySingle('SELECT b FROM t WHERE a = 2'), $db->querySingle('SELECT COUNT(*) FROM t'));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round86 rc: {out} {err}");
+    assert_eq!(err, "", "round86 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "1"
+array(2) {
+  [0]=>
+  array(2) {
+    ["id"]=>
+    int(1)
+    ["v"]=>
+    string(1) "a"
+  }
+  [1]=>
+  array(2) {
+    ["id"]=>
+    int(2)
+    ["v"]=>
+    string(1) "b"
+  }
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "a"
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(1) "b"
+  }
+}
+int(1)
+string(1) "x"
+string(1) "a"
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+int(1)
+int(0)
+string(5) "HY000"
+string(5) "HY000"
+int(1)
+string(10) "'o''clock'"
+string(12) "PDOException"
+string(5) "HY000"
+string(58) "SQLSTATE[HY000]: General error: 1 near "BAD": syntax error"
+string(5) "HY000"
+string(5) "HY000"
+int(1)
+int(1)
+string(2) "hi"
+string(8) "o''clock"
+string(1) "p"
+string(6) "sqlite"
+bool(true)
+array(4) {
+  ["id"]=>
+  int(1)
+  [0]=>
+  int(1)
+  ["v"]=>
+  string(1) "a"
+  [1]=>
+  string(1) "a"
+}
+int(11)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+string(1) "2"
+string(1) "y"
+int(2)
+"#,
+    );
+}
