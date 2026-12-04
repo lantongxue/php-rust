@@ -3814,6 +3814,30 @@ fn end_to_end_cli_server_html_errors_round34() {
 }
 
 #[test]
+fn end_to_end_ob_chunk_size_round76() {
+    // Round 76: a chunk_size output handler must see one write per
+    // echo. C's CLI never runs the optimizer, but the harness did
+    // (round 10), and the optimizer's block pass compresses
+    // consecutive constant ECHOs (Zend/Optimizer/block_pass.c:
+    // "compress consecutive ECHO's") — `echo "ab"; echo "cd";`
+    // became a single "abcd" write, so the chunk handler was
+    // called once with "abcd" instead of once per 2-byte chunk
+    // (oracle: [ab][cd][ef][]). Round 76 removes the optimizer
+    // call from eval_code_unit; this test pins the chunk
+    // boundaries (separate constant echoes, comma echoes, int
+    // echoes). Expected output verified against the C oracle
+    // (tmp/probe-r76/probe-r76.py, cb-chunk cases).
+    unsafe {
+        let out = run_script(
+            "<?php ob_start(function($s){ return \"[\".$s.\"]\"; }, 2); echo \"ab\"; echo \"cd\"; echo \"ef\"; ob_end_flush(); echo \"\\n\"; \
+             ob_start(function($s){ return \"[\".$s.\"]\"; }, 2); echo \"ab\", \"cd\"; ob_end_flush(); echo \"\\n\"; \
+             ob_start(function($s){ return \"[\".$s.\"]\"; }, 2); echo 12; echo 34; ob_end_flush(); echo \"\\n\";",
+        );
+        assert_eq!(out, b"[ab][cd][ef][]\n[ab][cd][]\n[12][34][]\n");
+    }
+}
+
+#[test]
 fn end_to_end_cli_server_vars_round35() {
     // Round 35: the cli-server SAPI identity + $_SERVER fidelity.
     // C's cli_server_sapi_module (sapi/cli/php_cli_server.c:807)

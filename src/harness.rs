@@ -20,9 +20,12 @@
 //! json, opcache, date, hash, pcre, random, spl), the ext MINITs that
 //! can run (json, uri, exec, password, assert, hash, pcre, string/crc32/
 //! base64 intrin), the SPL/reflection class registrars, and the optimizer
-//! startup. The optimizer runs per script in `run_script_inner` via
-//! `zend_optimize_script(script, -1, 0)` (OPcache default), the way
-//! OPcache calls it on a compiled script.
+//! startup (`zend_optimizer_startup`, once — it only builds the
+//! func_info database). The optimizer itself does NOT run per script:
+//! round 76 removed the round-10 `zend_optimize_script(script, -1, 0)`
+//! call from `run_script_inner` because C's CLI never optimizes
+//! (opcache.enable_cli=0 by default); running it produced the round-73
+//! `serialize()` fold and the round-76 ECHO-compression divergences.
 //!
 //! Skipped pieces and why: the full `php_module_startup` is NOT called
 //! (it runs php_init_config / zend_parse_ini_file, which lives in
@@ -1842,9 +1845,9 @@ pub unsafe fn request_startup() {
     // default branch's zend_hash_index_find_ptr for types with no
     // switch case (11/12/999/0) — the table is empty (no handler
     // is ever registered by the harness) but must be initialized.
-    // Note: must run before zend_optimize_script (run_script_inner):
-    // SCCP evaluates @compile-time-eval calls like
-    // image_type_to_extension(1000000, false) at optimize time.
+    // (Round 76: the old "must run before zend_optimize_script"
+    // note is gone with the optimizer call — SCCP no longer
+    // evaluates @compile-time-eval calls at compile time here.)
     static IMAGE_INIT: Once = Once::new();
     IMAGE_INIT.call_once(|| unsafe {
         let result = ei::zm_startup_image(0, STANDARD_MODULE_NUMBER);
@@ -6376,35 +6379,30 @@ unsafe fn eval_code_unit_full(
             }
         }
     }
-    // Round 10: run the optimizer over the compiled op_array, the
-    // way OPcache calls `zend_optimize_script()` on a compiled
-    // script (PHP 8.5 has no compiler hook for it — the optimizer
-    // only runs from ext/opcache). Build a `zend_script` around the
-    // op_array: the optimizer works on `script.main_op_array` in
-    // place and the passes may reallocate the opcode array, so copy
-    // the struct in and back out. The function/class tables are
-    // initialized empty — a zeroed table would segfault
-    // `zend_hash_find_ptr` (round 9's configuration_hash lesson) —
-    // and the foreach loops then just visit main_op_array.
-    // `filename` stays NULL: no pass reads it at debug_level 0.
-    // Level -1 is OPcache's default (all passes, including the
-    // call-graph path for pass 6+7).
-    let mut script: opt::zend_script = std::mem::zeroed();
-    script.main_op_array = std::ptr::read(op_array as *mut opt::zend_op_array);
-    h::_zend_hash_init(
-        std::mem::transmute(&mut script.function_table),
-        8,
-        None,
-        true,
-    );
-    h::_zend_hash_init(
-        std::mem::transmute(&mut script.class_table),
-        8,
-        None,
-        true,
-    );
-    opt::zend_optimize_script(&mut script, -1, 0);
-    std::ptr::write(op_array as *mut opt::zend_op_array, script.main_op_array);
+    // Round 76: the optimizer does NOT run here any more (the
+    // round-10 `zend_optimize_script(script, -1, 0)` call is gone).
+    // C's CLI never optimizes: `zend_optimize_script` is only
+    // called by ext/opcache, and CLI defaults to
+    // `opcache.enable_cli=0` — verified this round: even with
+    // `opcache.enable_cli=1` the oracle leaves the CLI scripts
+    // list empty and does not merge echoes. Running it here
+    // produced observable divergences that no per-function
+    // carve-out can fix in general: round 73's SCCP folding of
+    // `serialize(1/3)` (startup `serialize_precision` baked into
+    // the folded constant, `ini_set` then had no effect) and this
+    // round's block-pass compression of consecutive constant
+    // ECHOs (Zend/Optimizer/block_pass.c: "compress consecutive
+    // ECHO's") — `echo "ab"; echo "cd";` became one write, so a
+    // chunk_size=2 output handler saw `abcd` once instead of
+    // `ab` then `cd`. `eval()` and `include` never ran it (C's
+    // `zend_optimize` returns early for ZEND_EVAL_CODE, and the
+    // harness never called it on included files), which is why
+    // those paths already matched. The translated optimizer
+    // modules stay in the crate (they are still exercised by
+    // nothing in CLI mode, exactly like C's CLI) and
+    // `zend_optimizer_startup()` still runs once in
+    // `request_startup` — harmless, it only builds the
+    // func_info database.
     let mut retval: e::zval = std::mem::zeroed();
     e::zend_execute(op_array as *mut e::zend_op_array, &mut retval);
     // Round 43: the script's return value (IS_UNDEF when it never
