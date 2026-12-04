@@ -4674,9 +4674,27 @@ unsafe extern "C" fn cli_error_cb(
     // zend_bailout() (unless E_DONT_BAIL). The bailout is guarded
     // on module_initialized as well as EG(bailout) (it is, by
     // run_script_inner): a fatal outside a request would
-    // otherwise exit(-1) with the capture unflushed. The
-    // !display_errors 500 header branch is skipped (no HTTP
-    // response code in the CLI).
+    // otherwise exit(-1) with the capture unflushed.
+    // Round 73: the !display_errors 500 header branch is NOT
+    // skipped anymore — the round-18 comment said "no HTTP
+    // response code in the CLI", which is true for the plain CLI
+    // (there the replace is invisible: no HTTP response is ever
+    // sent, and C's SAPI.c does the same replace), but under -S
+    // the oracle answers 500 to a fatal with display_errors=0
+    // (probed: E_USER_ERROR, E_PARSE, E_RECOVERABLE_ERROR, and
+    // ob_start()-buffered fatals all 500; display_errors=stderr,
+    // already-sent headers, a script-set non-200 code, and
+    // warnings all stay as they were). Mirror php_error_cb's
+    // tail (main/main.c:1540-1551, translated
+    // main_main.rs:5678): inside `if (module_initialized)`,
+    // before the E_DONT_BAIL check, when `!PG(display_errors)
+    // && !SG(headers_sent) &&
+    // SG(sapi_headers).http_response_code == 200`, replace the
+    // status line with "HTTP/1.0 500 Internal Server Error"
+    // via sapi_header_op(SAPI_HEADER_REPLACE, ...) — the
+    // hand-written sapi_header_op parses the HTTP/ line, sets
+    // http_response_code=500 and stores the verbatim status
+    // line, which the -S dispatch sends as-is (server_status_line).
     // Round 70: the module_initialized guard is load-bearing, not
     // belt-and-braces — C's tail (translated main_main.rs:5678ff)
     // sets exit_status=255 unconditionally but only bails inside
@@ -4705,6 +4723,27 @@ unsafe extern "C" fn cli_error_cb(
             std::process::exit(-2);
         }
         ea::executor_globals.exit_status = 255;
+        // Round 73: see the comment above — the 500 branch runs
+        // before (and regardless of) the E_DONT_BAIL bailout
+        // check below, exactly like C's tail.
+        if mm::php_get_module_initialized()
+            && display_errors == 0
+            && shim::sapi_globals.headers_sent == 0
+            && shim::sapi_globals.sapi_headers.http_response_code == 200
+        {
+            let line = b"HTTP/1.0 500 Internal Server Error";
+            let mut ctr = crate::ext_standard_head::sapi_header_line {
+                line: line.as_ptr() as *const ::core::ffi::c_char,
+                line_len: line.len(),
+                c2rust_unnamed: crate::ext_standard_head::C2RustUnnamed_16 {
+                    response_code: 0,
+                },
+            };
+            crate::zend_alloc_shim::sapi_header_op(
+                crate::ext_standard_head::SAPI_HEADER_REPLACE,
+                &raw mut ctr as *mut ::core::ffi::c_void,
+            );
+        }
         if mm::php_get_module_initialized()
             && type_0 & z::E_DONT_BAIL == 0
             && !ea::executor_globals.bailout.is_null()

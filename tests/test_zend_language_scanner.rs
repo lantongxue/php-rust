@@ -791,6 +791,29 @@ fn optimizer_function_call_graph() {
     }
 }
 
+#[test]
+fn optimizer_serialize_not_folded_round73() {
+    // Round 73: SCCP must not constant-fold `serialize()` of a
+    // constant double. serialize() carries @compile-time-eval in its
+    // stub, but its double formatting reads PG(serialize_precision),
+    // which ini_set() can change at runtime — it violates the flag's
+    // contract ("no dependence on global state", sccp.c). Before the
+    // fix the call was folded at compile time with the startup
+    // precision (-1), so `serialize(1/3)` came out
+    // `d:0.3333333333333333;` even after
+    // ini_set('serialize_precision', 3) (oracle: `d:0.333;`).
+    // can_ct_eval_func_call now excludes serialize; the genuinely
+    // pure folds (strlen, serialize of a string) still work.
+    unsafe {
+        let out = run_script(
+            "<?php ini_set('serialize_precision', 3); echo serialize(1/3);",
+        );
+        assert_eq!(out, b"d:0.333;");
+        let out = run_script("<?php echo strlen(\"abc\"), serialize(\"abc\");");
+        assert_eq!(out, b"3s:3:\"abc\";");
+    }
+}
+
 /// Minimal fake HTTP server for the http-wrapper e2e test: one
 /// connection, reads the request headers, replies `hello-http\n`.
 /// Returns the ephemeral port.
@@ -7307,6 +7330,168 @@ fn end_to_end_cli_server_nul_round53() {
             && !String::from_utf8_lossy(b).contains("router-dump.php"),
         "dump SCRIPT_FILENAME is the target, not the router: {:?}",
         b
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_server_fatal_500_round73() {
+    // Round 73: a fatal under -S with display_errors=0 answers
+    // 500. C's php_error_cb tail (main/main.c:1540-1551) replaces
+    // the status line with "HTTP/1.0 500 Internal Server Error"
+    // when a fatal fires while display_errors is off, headers are
+    // unsent, and the code is still 200; the harness cli_error_cb
+    // skipped that branch (round-18 comment: "no HTTP response
+    // code in the CLI"), so Rust answered 200. The branch is now
+    // mirrored (probed: E_USER_ERROR, E_PARSE, E_RECOVERABLE_ERROR
+    // and ob_start()-buffered fatals all 500; display_errors=stderr,
+    // already-sent headers, a script-set non-200 code, and warnings
+    // all stay as they were).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r73srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("fatal.php"), "<?php\ntrigger_error('boom', E_USER_ERROR);\n").unwrap();
+    std::fs::write(
+        dir.join("fatal-echo.php"),
+        "<?php\necho \"before\\n\";\ntrigger_error('boom', E_USER_ERROR);\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("fatal-404.php"),
+        "<?php\nheader('HTTP/1.1 404 Not Found');\ntrigger_error('boom', E_USER_ERROR);\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("parse.php"), "<?php\necho 'x' @@@;\n").unwrap();
+    std::fs::write(
+        dir.join("warn.php"),
+        "<?php\ntrigger_error('wobble', E_USER_WARNING);\necho \"after\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("shutdown500.php"),
+        "<?php\nregister_shutdown_function(function(){ echo \"SHUTDOWN-CODE:\"; var_dump(http_response_code()); });\ntrigger_error('boom', E_USER_ERROR);\n",
+    )
+    .unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let serve = |display_off: bool| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-n"]);
+        if display_off {
+            cmd.args(["-d", "display_errors=0"]);
+        }
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        let child = cmd
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let raw = |port: u16, req: &[u8]| -> Vec<u8> {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream.write_all(req).unwrap();
+        let mut buf = Vec::new();
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let status_line = |resp: &[u8]| -> String {
+        let end = resp.iter().position(|&b| b == b'\r').unwrap_or(resp.len());
+        String::from_utf8_lossy(&resp[..end]).into_owned()
+    };
+    fn body_bytes(resp: &[u8]) -> &[u8] {
+        match resp.windows(4).position(|w| w == b"\r\n\r\n") {
+            Some(i) => &resp[i + 4..],
+            None => &[],
+        }
+    }
+
+    let (mut child, port) = serve(true);
+    let r = raw(port, b"GET /fatal.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(
+        status_line(&r),
+        "HTTP/1.0 500 Internal Server Error",
+        "fatal + display_errors=0 is 500: {:?}",
+        String::from_utf8_lossy(&r)
+    );
+    assert!(body_bytes(&r).is_empty(), "500 body is empty: {:?}", body_bytes(&r));
+    let r = raw(port, b"GET /parse.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(
+        status_line(&r),
+        "HTTP/1.0 500 Internal Server Error",
+        "parse error + display_errors=0 is 500: {:?}",
+        String::from_utf8_lossy(&r)
+    );
+    let r = raw(port, b"GET /shutdown500.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(
+        status_line(&r),
+        "HTTP/1.0 500 Internal Server Error",
+        "shutdown500 status: {:?}",
+        String::from_utf8_lossy(&r)
+    );
+    assert!(
+        String::from_utf8_lossy(body_bytes(&r)).contains("SHUTDOWN-CODE:int(500)"),
+        "shutdown fn sees the 500 code: {:?}",
+        body_bytes(&r)
+    );
+    // Controls: a warning stays 200, output already sent stays
+    // 200, a script-set non-200 code is kept.
+    let r = raw(port, b"GET /warn.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "warning stays 200");
+    assert!(
+        String::from_utf8_lossy(body_bytes(&r)).contains("after"),
+        "warning script runs on: {:?}",
+        body_bytes(&r)
+    );
+    let r = raw(port, b"GET /fatal-echo.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "headers-sent fatal stays 200");
+    assert!(
+        String::from_utf8_lossy(body_bytes(&r)).contains("before"),
+        "echoed output is kept: {:?}",
+        body_bytes(&r)
+    );
+    let r = raw(port, b"GET /fatal-404.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(
+        status_line(&r),
+        "HTTP/1.1 404 Not Found",
+        "script-set 404 is kept verbatim: {:?}",
+        String::from_utf8_lossy(&r)
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Control: with display_errors on, the same fatal stays 200
+    // and the error is displayed.
+    let (mut child, port) = serve(false);
+    let r = raw(port, b"GET /fatal.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "fatal + display on stays 200");
+    assert!(
+        String::from_utf8_lossy(body_bytes(&r)).contains("boom"),
+        "fatal is displayed: {:?}",
+        body_bytes(&r)
     );
     let _ = child.kill();
     let _ = child.wait();

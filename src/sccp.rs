@@ -3942,6 +3942,28 @@ unsafe extern "C" fn can_ct_eval_func_call(
     mut num_args: uint32_t,
     mut args: *mut *mut zval,
 ) -> bool {
+    // Round 73: `serialize` carries @compile-time-eval in its stub
+    // (ext/standard/basic_functions.stub.php), but it violates the
+    // flag's contract (Zend/Optimizer/sccp.c, can_ct_eval_func_call:
+    // "must always produce the same result for the same arguments,
+    // and have no dependence on global state"): double formatting
+    // reads PG(serialize_precision), which ini_set() can change at
+    // runtime. C never observes the fold on CLI code — the optimizer
+    // only runs via opcache (ZendAccelerator.c), and -r/eval code is
+    // never optimized — but the harness runs the optimizer on every
+    // top-level unit (round 10), so `serialize(1/3)` was folded at
+    // compile time with the startup precision (-1) and a later
+    // ini_set('serialize_precision', 3) had no effect (oracle:
+    // d:0.333;). Exclude it here; the other 176 flagged functions
+    // were audited and are pure or process-constant.
+    if zend_string_equals_cstr(
+        name,
+        b"serialize\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    ) {
+        return false_0 != 0;
+    }
     if (*func).common.fn_flags & ZEND_ACC_COMPILE_TIME_EVAL as uint32_t != 0 {
         return true_0 != 0;
     }
