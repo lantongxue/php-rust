@@ -11061,3 +11061,327 @@ int(1)
         "pcre deep stdout: {out}"
     );
 }
+#[test]
+fn end_to_end_cli_streams_deep_round80() {
+    // Round 80: scouting found no new engine gap (541 cases
+    // across 24 batteries DO-EL, 540 SAME, the only DIFF
+    // the known lexbor -m non-gap), so per the round-24
+    // precedent this round lands oracle-verified e2e tests
+    // instead of engine changes. Streams deep: php://memory
+    // and php://temp, data:// wrapper, stream filters
+    // (rot13/strip_tags/base64/toupper), stream_copy_to_stream,
+    // stream meta data, stream contexts, wrappers/filters/
+    // transports lists, stream_select on a socket pair -
+    // pinned by scoutDQ (25/25 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 80 e2e 1: streams deep (scoutDQ 25/25 SAME)
+$f = fopen('php://memory', 'r+');
+fwrite($f, 'hello');
+rewind($f);
+var_dump(stream_get_contents($f), ftell($f));
+fclose($f);
+
+$f = fopen('php://temp/maxmemory:10', 'r+');
+fwrite($f, str_repeat('x', 100));
+rewind($f);
+var_dump(strlen(stream_get_contents($f)));
+fclose($f);
+
+var_dump(file_get_contents('data://text/plain;base64,SGVsbG8='), file_get_contents('data:text/plain,hello'));
+
+$f = fopen('php://memory', 'r+');
+stream_filter_append($f, 'string.rot13');
+fwrite($f, 'hello');
+rewind($f);
+var_dump(stream_get_contents($f));
+fclose($f);
+
+$f = fopen('php://memory', 'r+');
+stream_filter_append($f, 'string.strip_tags');
+fwrite($f, '<p>hi</p>');
+rewind($f);
+var_dump(stream_get_contents($f));
+fclose($f);
+
+$f = fopen('php://memory', 'r+');
+stream_filter_append($f, 'convert.base64-encode');
+fwrite($f, 'hello');
+rewind($f);
+var_dump(stream_get_contents($f));
+fclose($f);
+
+$f = fopen('php://memory', 'r+');
+stream_filter_append($f, 'string.toupper');
+fwrite($f, 'hello');
+rewind($f);
+var_dump(stream_get_contents($f));
+fclose($f);
+
+$a = fopen('php://memory', 'r+');
+$c = fopen('php://memory', 'r+');
+fwrite($a, 'abc');
+rewind($a);
+var_dump(stream_copy_to_stream($a, $c), stream_get_contents($c, -1, 0));
+fclose($a);
+fclose($c);
+
+$f = fopen('php://memory', 'r+');
+$m = stream_get_meta_data($f);
+var_dump($m['wrapper_type'], $m['stream_type'], $m['mode'], $m['seekable'], $m['eof']);
+fclose($f);
+
+$ctx = stream_context_create(['http' => ['method' => 'GET']]);
+var_dump(stream_context_get_options($ctx)['http']['method']);
+stream_context_set_option($ctx, 'http', 'timeout', 5);
+var_dump(stream_context_get_options($ctx)['http']['timeout']);
+
+var_dump(stream_get_wrappers());
+var_dump(stream_get_filters());
+var_dump(stream_get_transports());
+var_dump(stream_is_local('php://memory'), stream_is_local('/tmp/x'), stream_is_local('http://example.com'));
+
+$f = fopen('php://memory', 'r+');
+var_dump(stream_set_blocking($f, false), stream_set_blocking($f, true));
+fclose($f);
+
+$s = stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
+fwrite($s[0], 'x');
+$r = [$s[1]];
+$w = [];
+$e = [];
+var_dump(stream_select($r, $w, $e, 0), count($r));
+fclose($s[0]);
+fclose($s[1]);
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round80 rc: {out} {err}");
+    assert_eq!(err, "", "round80 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "hello"
+int(5)
+int(100)
+string(5) "Hello"
+string(5) "hello"
+string(5) "hello"
+
+Warning: stream_filter_append(): Unable to locate filter "string.strip_tags" in Command line code on line 24
+string(9) "<p>hi</p>"
+string(8) "YUdWcw=="
+string(5) "HELLO"
+int(3)
+string(3) "abc"
+string(3) "PHP"
+string(6) "MEMORY"
+string(3) "w+b"
+bool(true)
+bool(false)
+string(3) "GET"
+int(5)
+array(6) {
+  [0]=>
+  string(3) "php"
+  [1]=>
+  string(4) "file"
+  [2]=>
+  string(4) "glob"
+  [3]=>
+  string(4) "data"
+  [4]=>
+  string(4) "http"
+  [5]=>
+  string(3) "ftp"
+}
+array(6) {
+  [0]=>
+  string(12) "string.rot13"
+  [1]=>
+  string(14) "string.toupper"
+  [2]=>
+  string(14) "string.tolower"
+  [3]=>
+  string(9) "convert.*"
+  [4]=>
+  string(8) "consumed"
+  [5]=>
+  string(7) "dechunk"
+}
+array(4) {
+  [0]=>
+  string(3) "tcp"
+  [1]=>
+  string(3) "udp"
+  [2]=>
+  string(4) "unix"
+  [3]=>
+  string(3) "udg"
+}
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+int(1)
+int(1)
+"#,
+    );
+}
+
+#[test]
+fn end_to_end_cli_oop_deep_round80() {
+    // Round 80: OOP deep round 3 - trait conflict resolution
+    // and visibility aliasing, abstract classes, anonymous
+    // classes, readonly properties, enums with methods and
+    // tryFrom, magic __get/__set/__isset/__unset/__call/
+    // __callStatic/__toString/__debugInfo/__clone, late static
+    // binding, interface constants, class-const visibility,
+    // constructor promotion - pinned by scoutDU (25/25 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 80 e2e 2: OOP deep round 3 (scoutDU 25/25 SAME)
+trait T1 { function f() { return 't1'; } }
+trait T2 { function f() { return 't2'; } }
+class C { use T1, T2 { T1::f insteadof T2; T2::f as g; } }
+$c = new C;
+var_dump($c->f(), $c->g());
+
+trait T { private function f() { return 'x'; } }
+class C2 { use T { f as public; } }
+var_dump((new C2)->f());
+
+abstract class A { abstract public function f($x); public function g() { return $this->f(2); } }
+class B extends A { public function f($x) { return $x * 3; } }
+var_dump((new B)->g());
+try { new A; } catch (Throwable $e) { echo get_class($e), "\n"; }
+
+$o = new class(5) { public $v; function __construct($v) { $this->v = $v; } function get() { return $this->v * 2; } };
+var_dump($o->get());
+
+class R { public readonly int $x; function __construct() { $this->x = 7; } }
+$r = new R;
+var_dump($r->x);
+try { $r->x = 8; } catch (Throwable $e) { echo get_class($e), "\n"; }
+
+enum E: string {
+    case A = 'a';
+    case B = 'b';
+    public function label(): string { return strtoupper($this->value); }
+    public static function fromLabel(string $l): self { return self::from(strtolower($l)); }
+}
+var_dump(E::A->label(), E::fromLabel('B')->name, E::cases());
+
+enum E2: int { case One = 1; case Two = 2; }
+var_dump(E2::tryFrom(1), E2::tryFrom(9), E2::from(2)->name);
+
+class M {
+    private $d = [];
+    function __get($k) { return $this->d[$k] ?? null; }
+    function __set($k, $v) { $this->d[$k] = $v; }
+    function __isset($k) { return isset($this->d[$k]); }
+    function __unset($k) { unset($this->d[$k]); }
+}
+$m = new M;
+$m->x = 5;
+var_dump($m->x, isset($m->x));
+unset($m->x);
+var_dump(isset($m->x), $m->x);
+
+class M2 {
+    function __call($n, $a) { return "$n:" . implode(',', $a); }
+    static function __callStatic($n, $a) { return "s:$n"; }
+}
+$m2 = new M2;
+var_dump($m2->foo(1, 2), M2::bar(3));
+
+class T3 { function __toString() { return 'str'; } }
+$t = new T3;
+var_dump((string)$t, "$t", $t . '!');
+
+class D { public $a = 1; private $b = 2; function __debugInfo() { return ['shown' => 42]; } }
+var_dump(new D);
+
+class CL { public $o; function __clone() { $this->o = clone $this->o; } }
+$a = new stdClass;
+$a->v = 1;
+$cl = new CL;
+$cl->o = $a;
+$d = clone $cl;
+$d->o->v = 2;
+var_dump($cl->o->v, $d->o->v);
+
+class LA { public static $who = 'A'; public static function who() { return static::$who; } public static function selfWho() { return self::$who; } }
+class LB extends LA { public static $who = 'B'; }
+var_dump(LB::who(), LB::selfWho(), LA::who());
+
+interface I { public const X = 5; public function f(); }
+class CI implements I { public function f() { return self::X; } }
+var_dump(I::X, (new CI)->f());
+
+class CC { public const A = 1; protected const B = 2; private const C = 3; public static function getB() { return self::B; } }
+var_dump(CC::A, CC::getB());
+
+class P { function __construct(public int $x, private string $y = 'd') { } function get() { return [$this->x, $this->y]; } }
+var_dump((new P(3))->get());
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round80 rc: {out} {err}");
+    assert_eq!(err, "", "round80 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "t1"
+string(2) "t2"
+string(1) "x"
+int(6)
+Error
+int(10)
+int(7)
+Error
+string(1) "A"
+string(1) "B"
+array(2) {
+  [0]=>
+  enum(E::A)
+  [1]=>
+  enum(E::B)
+}
+enum(E2::One)
+NULL
+string(3) "Two"
+int(5)
+bool(true)
+bool(false)
+NULL
+string(7) "foo:1,2"
+string(5) "s:bar"
+string(3) "str"
+string(3) "str"
+string(4) "str!"
+object(D)#12 (1) {
+  ["shown"]=>
+  int(42)
+}
+int(1)
+int(2)
+string(1) "B"
+string(1) "A"
+string(1) "A"
+int(5)
+int(5)
+int(1)
+int(2)
+array(2) {
+  [0]=>
+  int(3)
+  [1]=>
+  string(1) "d"
+}
+"#,
+    );
+}
