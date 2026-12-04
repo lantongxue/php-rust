@@ -10869,3 +10869,195 @@ var_dump($db->querySingle('SELECT v FROM t WHERE id=1'));"#,
         "sqlite/pdo stdout: {out}"
     );
 }
+
+#[test]
+fn end_to_end_cli_json_deep_round79() {
+    // Round 79: scouting found no new engine gap (535 cases
+    // across 35 batteries CE-DN, 533 SAME, the only 2 DIFFs
+    // the known lexbor -m non-gap), so per the round-24
+    // precedent this round lands oracle-verified e2e tests
+    // instead of engine changes. JSON deep: json_validate,
+    // JSON_THROW_ON_ERROR (JsonException message/code),
+    // invalid UTF-8 encode paths, bigint/float decode,
+    // JSON_NUMERIC_CHECK, depth limits, FORCE_OBJECT and
+    // PRESERVE_ZERO_FRACTION - pinned by scoutCR (13/13 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// json_validate + throw-on-error + invalid UTF-8 + bigint + depth + numeric check
+var_dump(json_validate('{"a":1}'), json_validate('{bad'), json_validate('[1,2,3]'), json_validate(''));
+try { json_decode('{bad', false, 512, JSON_THROW_ON_ERROR); } catch (JsonException $e) { echo "JsonException: ", $e->getMessage(), "\n"; }
+try { json_encode("\xff", JSON_THROW_ON_ERROR); } catch (JsonException $e) { echo "JsonException2: ", $e->getCode(), "\n"; }
+var_dump(json_encode("\xff"), json_last_error(), json_last_error_msg());
+var_dump(json_encode("\xff", JSON_INVALID_UTF8_SUBSTITUTE), json_encode("\xff", JSON_INVALID_UTF8_IGNORE));
+var_dump(json_decode('9223372036854775807'), json_decode('9223372036854775808'), json_decode('1.0e400'));
+var_dump(json_encode(['a'=>'123', 'b'=>'1.5', 'c'=>'x'], JSON_NUMERIC_CHECK));
+$d=[]; $c=&$d; for ($i=0;$i<10;$i++) { $c['x']=[]; $c=&$c['x']; }
+var_dump(json_encode($d, 0, 3), json_last_error(), json_last_error_msg());
+var_dump(json_decode('[[[[1]]]]', true, 3), json_last_error(), json_last_error_msg());
+var_dump(json_encode([]), json_encode([], JSON_FORCE_OBJECT), json_encode(['a'=>1.0], JSON_PRESERVE_ZERO_FRACTION));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "json deep rc: {out} {err}");
+    assert_eq!(err, "", "json deep stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+JsonException: Syntax error
+JsonException2: 5
+bool(false)
+int(5)
+string(56) "Malformed UTF-8 characters, possibly incorrectly encoded"
+string(8) ""\ufffd""
+string(2) """"
+int(9223372036854775807)
+float(9.223372036854776E+18)
+float(INF)
+string(25) "{"a":123,"b":1.5,"c":"x"}"
+bool(false)
+int(1)
+string(28) "Maximum stack depth exceeded"
+NULL
+int(1)
+string(28) "Maximum stack depth exceeded"
+string(2) "[]"
+string(2) "{}"
+string(9) "{"a":1.0}"
+"#,
+        "json deep stdout: {out}"
+    );
+}
+
+#[test]
+fn end_to_end_cli_pcre_deep_round79() {
+    // Round 79: same scouting round as the JSON test above -
+    // PCRE deep: preg_replace_callback_array, preg_split with
+    // DELIM_CAPTURE / OFFSET_CAPTURE / NO_EMPTY, named
+    // backreferences, unicode \p classes, recursive patterns,
+    // preg_last_error_msg, replace limits with count, preg_grep
+    // (incl. INVERT), preg_quote and PREG_SET_ORDER match-all
+    // - pinned by scoutCL (20/20 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// preg_replace_callback_array + split flags + named backrefs + unicode + recursive + last error
+var_dump(preg_replace_callback_array(['/\d/' => fn($m)=>$m[0]+1, '/[a-z]/' => fn($m)=>strtoupper($m[0])], 'a1b2'));
+var_dump(preg_split('/(,)/', 'a,b,c', -1, PREG_SPLIT_DELIM_CAPTURE), preg_split('/,/', 'a,b', -1, PREG_SPLIT_OFFSET_CAPTURE), preg_split('/,/', 'a,,b', -1, PREG_SPLIT_NO_EMPTY));
+var_dump(preg_match('/(?P<word>\w+) (?P=word)/', 'go go', $m), $m);
+var_dump(preg_match('/^\p{L}+$/u', 'héllo'), preg_match('/\p{Greek}+/u', 'αβγ'));
+var_dump(preg_match('/\((?:[^()]|(?R))*\)/', '(a(b)c)'), preg_match('/\((?:[^()]|(?R))*\)/', '(a(b'));
+var_dump(preg_match('/(\w+)\s+\1/', 'go go'));
+var_dump(@preg_match('/(/', 'x'), preg_last_error(), preg_last_error_msg());
+var_dump(preg_replace('/a/', 'x', 'aaa', 2), preg_replace('/a/', 'x', 'aaa', -1, $c), $c);
+var_dump(preg_grep('/^a/', ['apple','banana','avocado']), preg_grep('/^a/', ['apple','banana'], PREG_GREP_INVERT));
+var_dump(preg_quote('a+b*c?'), preg_quote('a/b', '/'));
+preg_match_all('/(\w)(\d)/', 'a1 b2', $m, PREG_SET_ORDER); var_dump($m);
+var_dump(preg_match('/foo(?=bar)/', 'foobar'), preg_match('/foo(?!bar)/', 'foobaz'), preg_match('/(?<=a)b/', 'ab'), preg_match('/(?<!a)b/', 'xb'));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "pcre deep rc: {out} {err}");
+    assert_eq!(err, "", "pcre deep stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "A2B3"
+array(5) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) ","
+  [2]=>
+  string(1) "b"
+  [3]=>
+  string(1) ","
+  [4]=>
+  string(1) "c"
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    string(1) "a"
+    [1]=>
+    int(0)
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    string(1) "b"
+    [1]=>
+    int(2)
+  }
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+int(1)
+array(3) {
+  [0]=>
+  string(5) "go go"
+  ["word"]=>
+  string(2) "go"
+  [1]=>
+  string(2) "go"
+}
+int(1)
+int(1)
+int(1)
+int(0)
+int(1)
+bool(false)
+int(1)
+string(14) "Internal error"
+string(3) "xxa"
+string(3) "xxx"
+int(3)
+array(2) {
+  [0]=>
+  string(5) "apple"
+  [2]=>
+  string(7) "avocado"
+}
+array(1) {
+  [1]=>
+  string(6) "banana"
+}
+string(9) "a\+b\*c\?"
+string(4) "a\/b"
+array(2) {
+  [0]=>
+  array(3) {
+    [0]=>
+    string(2) "a1"
+    [1]=>
+    string(1) "a"
+    [2]=>
+    string(1) "1"
+  }
+  [1]=>
+  array(3) {
+    [0]=>
+    string(2) "b2"
+    [1]=>
+    string(1) "b"
+    [2]=>
+    string(1) "2"
+  }
+}
+int(1)
+int(1)
+int(1)
+int(1)
+"#,
+        "pcre deep stdout: {out}"
+    );
+}
