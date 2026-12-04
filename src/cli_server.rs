@@ -2049,7 +2049,14 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     // NOT an error in C (last wins for the body length; $_SERVER
     // still shows the joined value, probed) — so track it here
     // instead of reading the joined `headers` entry later.
+    // Round 61: a digit-less CL line leaves the previous value
+    // untouched (C's parser only assigns content_length at a
+    // line's first digit), so only lines with a digit update it.
     let mut last_content_length: Option<String> = None;
+    // Round 61: one entry per Transfer-Encoding header line —
+    // C's parser matches F_CHUNKED per line, so the joined
+    // "chunked, gzip" value in `headers` must not be used here.
+    let mut te_values: Vec<String> = Vec::new();
     for line in lines {
         if line.is_empty() {
             continue;
@@ -2082,7 +2089,27 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
             // reading 5 body bytes).
             let value = value.trim_start_matches(' ');
             if name.trim().eq_ignore_ascii_case("content-length") {
-                last_content_length = Some(value.to_string());
+                // Round 61: C's http-parser validates a
+                // Content-Length value WHILE parsing the header
+                // line: spaces are skipped, digits accumulate,
+                // any other byte (TAB, '+', '-', letters, NUL)
+                // is a parse error and the request is dropped —
+                // even when Transfer-Encoding: chunked is also
+                // present (probed: TE chunked + CL abc/-1/+5/
+                // 5\t5 all drop on the oracle, while Rust's
+                // chunked branch never looked at CL and served).
+                // An empty / spaces-only value is NOT an error
+                // (the length stays 0), and a digit-less line
+                // leaves a previous line's value untouched.
+                if !value.bytes().all(|b| b == b' ' || b.is_ascii_digit()) {
+                    return Err(ReadFail::Malformed);
+                }
+                if value.bytes().any(|b| b.is_ascii_digit()) {
+                    last_content_length = Some(value.to_string());
+                }
+            }
+            if name.trim().eq_ignore_ascii_case("transfer-encoding") {
+                te_values.push(value.to_string());
             }
             add_header(
                 &mut headers,
@@ -2092,34 +2119,32 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
             );
         }
     }
-    // Round 49: Transfer-Encoding: chunked — C de-chunks the body
-    // with its llhttp parser (php_cli_server.c on_body accumulates
-    // the decoded bytes; request_info.content_length is the decoded
-    // length, so the existing set_server_request call below, which
-    // passes req.body.len(), is already right). The TE list must
-    // consist solely of "chunked" tokens (case-insensitive,
-    // trimmed); anything else — gzip, identity, an empty value, a
-    // stray comma — makes the oracle drop the connection with no
-    // response, so return None. Chunked wins over Content-Length
-    // for the body, but the Content-Length header itself stays in
-    // `headers` (C still reports CONTENT_LENGTH in $_SERVER when
-    // both are sent).
-    let te_chunked = match header(&headers, "transfer-encoding") {
-        None => false,
-        Some(v) => {
-            // Round 49: tokens are trimmed of SPACES only — a TAB
-            // anywhere in the value drops the request (probed:
-            // "\tchunked", "chunked\t", "  \tchunked" all dropped).
-            let ok = !v.is_empty()
-                && v.split(',').all(|t| {
-                    t.trim_matches(' ').eq_ignore_ascii_case("chunked")
-                });
-            if !ok {
-                return Err(ReadFail::Malformed);
-            }
-            true
-        }
-    };
+    // Round 49/61: Transfer-Encoding: chunked — C de-chunks the
+    // body with its http-parser (php_cli_server.c on_body
+    // accumulates the decoded bytes; request_info.content_length
+    // is the decoded length, so the existing set_server_request
+    // call below, which passes req.body.len(), is already right).
+    // Chunked wins over Content-Length for the body, but the
+    // Content-Length header itself stays in `headers` (C still
+    // reports CONTENT_LENGTH in $_SERVER when both are sent).
+    // Round 61 corrects the round-49 rule: F_CHUNKED is set iff
+    // SOME Transfer-Encoding header line's value is exactly
+    // "chunked" (leading spaces skipped, case-insensitive, only
+    // trailing spaces after — php_http_parser.c
+    // h_matching_transfer_encoding_chunked). Any other value —
+    // gzip, identity, "chunked, gzip", "gzip, chunked", an empty
+    // value, a TAB anywhere — is simply NOT chunked: the body
+    // is read per Content-Length (or empty when there is none),
+    // never dropped for the TE value itself. Round 49 misread
+    // this: its non-chunked TE cases all sent a chunked-encoded
+    // body with no Content-Length, so the oracle dropped them
+    // only because the message was already complete at the end
+    // of the headers and the body bytes were extra in the same
+    // recv (the nbytes rule) — the same drop Rust already does
+    // in the Content-Length branch below.
+    let te_chunked = te_values
+        .iter()
+        .any(|v| v.trim_end_matches(' ').eq_ignore_ascii_case("chunked"));
     let mut body: Vec<u8> = buf[head_end..].to_vec();
     if te_chunked {
         // The body may already be partly in `buf`; the rest is

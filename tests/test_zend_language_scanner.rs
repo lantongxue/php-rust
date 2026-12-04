@@ -8540,3 +8540,168 @@ fn end_to_end_cli_server_empty_query_round59() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_te_nonchunked_round61() {
+    // Round 61: a Transfer-Encoding value other than exactly
+    // "chunked" is NOT chunked — C's http-parser sets F_CHUNKED
+    // iff some TE header line's value is exactly "chunked"
+    // (leading spaces skipped, case-insensitive, only trailing
+    // spaces after), and any other value is ignored: the body is
+    // read per Content-Length. Round 49 had the rule backwards
+    // (it dropped any non-all-chunked TE list), because its
+    // probes all sent a chunked-encoded body with no
+    // Content-Length, so the oracle dropped them only via the
+    // nbytes rule (the message was already complete at the end
+    // of the headers and the body bytes were extra in the same
+    // recv). The same round also validates every Content-Length
+    // line while parsing: a non-digit non-space byte (abc / -1 /
+    // +5 / 5\t5) is a parse error even when Transfer-Encoding:
+    // chunked is also present, and a digit-less line (empty /
+    // spaces-only) leaves a previous line's value untouched.
+    // Oracle probes are tmp/probe-r61/probe-te.py (14/14),
+    // probe-te2.py (16/16), probe-te3.py (10/10) — all
+    // byte-identical after the fix, Date/port normalized.
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r61te-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("input.php"),
+        "<?php\nvar_dump(file_get_contents('php://input'));\nvar_dump($_POST);\necho \"END\\n\";\n",
+    )
+    .unwrap();
+
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let post_raw = |raw: &[u8]| -> Vec<u8> {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream.write_all(raw).unwrap();
+        let mut buf = Vec::new();
+        // A dropped request may arrive as RST (the server closes
+        // with unread bytes in its receive buffer) instead of a
+        // clean FIN; either way the response is empty. (Round 53.)
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let text = |b: Vec<u8>| String::from_utf8_lossy(&b).into_owned();
+
+    // Non-chunked TE values: the body is read per Content-Length.
+    for (label, te) in [
+        ("gzip", "gzip"),
+        ("identity", "identity"),
+        ("empty", ""),
+        ("chunked-gzip", "chunked, gzip"),
+        ("gzip-chunked", "gzip, chunked"),
+        ("tab-lead", "\tchunked"),
+        ("tab-trail", "chunked\t"),
+        ("chunked-chunked", "chunked chunked"),
+    ] {
+        let raw = format!(
+            "POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: {te}\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello"
+        );
+        let body = text(post_raw(raw.as_bytes()));
+        assert!(
+            body.contains("string(5) \"hello\""),
+            "TE {label} reads the CL body: {body}"
+        );
+    }
+
+    // Two TE lines, one of them exactly "chunked": de-chunked.
+    let chunked_body = "5\r\nhello\r\n0\r\n\r\n";
+    for (label, first, second) in [
+        ("gzip-then-chunked", "gzip", "chunked"),
+        ("chunked-then-gzip", "chunked", "gzip"),
+    ] {
+        let raw = format!(
+            "POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: {first}\r\nTransfer-Encoding: {second}\r\nConnection: close\r\n\r\n{chunked_body}"
+        );
+        let body = text(post_raw(raw.as_bytes()));
+        assert!(
+            body.contains("string(5) \"hello\""),
+            "TE {label} de-chunks: {body}"
+        );
+    }
+
+    // Content-Length is validated while parsing, even when the
+    // request is chunked: a bad CL line drops the request.
+    for (label, cl) in [
+        ("abc", "abc"),
+        ("neg", "-1"),
+        ("plus", "+5"),
+        ("tab-mid", "5\t5"),
+    ] {
+        let raw = format!(
+            "POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nContent-Length: {cl}\r\nConnection: close\r\n\r\n{chunked_body}"
+        );
+        assert!(
+            post_raw(raw.as_bytes()).is_empty(),
+            "chunked + bad CL {label} drops the request"
+        );
+    }
+    // A bad CL line drops the request whichever side of a good
+    // line it is on (C's parser errors at the offending line).
+    assert!(
+        post_raw(
+            b"POST /input.php HTTP/1.1\r\nHost: x\r\nContent-Length: abc\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello"
+        )
+        .is_empty(),
+        "CL abc then 5 drops the request"
+    );
+    assert!(
+        post_raw(
+            b"POST /input.php HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\nContent-Length: abc\r\nConnection: close\r\n\r\nhello"
+        )
+        .is_empty(),
+        "CL 5 then abc drops the request"
+    );
+
+    // An empty Content-Length is not an error (length stays 0).
+    let body = text(post_raw(
+        b"POST /input.php HTTP/1.1\r\nHost: x\r\nContent-Length:\r\nConnection: close\r\n\r\n",
+    ));
+    assert!(body.contains("string(0) \"\""), "empty CL serves: {body}");
+    // A digit-less CL line leaves a previous line's value alone.
+    let body = text(post_raw(
+        b"POST /input.php HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\nContent-Length:\r\nConnection: close\r\n\r\nhello",
+    ));
+    assert!(
+        body.contains("string(5) \"hello\""),
+        "CL 5 then empty keeps 5: {body}"
+    );
+    // Chunked + empty CL still de-chunks.
+    let raw = format!(
+        "POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nContent-Length:\r\nConnection: close\r\n\r\n{chunked_body}"
+    );
+    let body = text(post_raw(raw.as_bytes()));
+    assert!(
+        body.contains("string(5) \"hello\""),
+        "chunked + empty CL de-chunks: {body}"
+    );
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
