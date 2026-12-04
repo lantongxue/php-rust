@@ -11793,3 +11793,371 @@ bool(false)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_types_deep_round82() {
+    // Round 82: scouting found no new engine gap (362 cases
+    // across 18 batteries FL-GC, 359 SAME, the only 3 DIFFs
+    // the known lexbor non-gap - get_loaded_extensions count
+    // and -m listings), so per the round-24 precedent this
+    // round lands oracle-verified e2e tests instead of engine
+    // changes. Type system deep: union/intersection types,
+    // readonly class/props, first-class callables, named args,
+    // variadic unpack, typed-prop uninitialized errors, never
+    // return, static return type, WeakReference/WeakMap,
+    // backed enums, declare(strict_types=1) - pinned by
+    // scoutFL (20/20 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"declare(strict_types=1);
+// Round 82 e2e 1: type system deep (scoutFL 20/20 SAME)
+function u_ok(int|string $x): int|string { return $x; }
+var_dump(u_ok(3), u_ok("a"));
+function u_err(int|string $x): int { return $x; }
+try { u_err(1.5); } catch (TypeError $e) { echo "TypeError-u\n"; }
+
+interface IA { public function a(); }
+interface IB { public function b(); }
+class CAB implements IA, IB { public function a(){} public function b(){} }
+function g_ab(IA&IB $x): string { return get_class($x); }
+echo g_ab(new CAB), "\n";
+class CAOnly implements IA { public function a(){} }
+try { g_ab(new CAOnly); } catch (TypeError $e) { echo "TypeError-ab\n"; }
+
+readonly class RP { public function __construct(public int $x) {} }
+$p = new RP(5);
+var_dump($p->x);
+try { $p->x = 6; } catch (Error $e) { echo "Error-readonly\n"; }
+class RP2 { public readonly int $x; }
+try { var_dump((new RP2)->x); } catch (Error $e) { echo "Error-uninit\n"; }
+
+$f = strlen(...);
+var_dump($f("hello"));
+class CM { public static function m($x) { return $x * 2; } }
+$g = CM::m(...);
+var_dump($g(21));
+
+function n_args($a, $b = 2, $c = 3) { return "$a-$b-$c"; }
+echo n_args(c: 9, a: 1), "\n";
+try { n_args(a: 1, a: 2); } catch (Error $e) { echo "Error-named\n"; }
+
+function v_sum(...$args) { return array_sum($args); }
+var_dump(v_sum(...[1, 2, 3]));
+try { $r = v_sum(...["x" => 1]); var_dump($r); } catch (Error $e) { echo "Error-unpack\n"; }
+
+class TP { public int $x; }
+try { echo (new TP)->x; } catch (Error $e) { echo "Error-typed-uninit\n"; }
+
+function n_ret(): never { throw new Exception("x"); }
+try { n_ret(); } catch (Exception $e) { echo "caught-never\n"; }
+
+class SA { public static function make(): static { return new static; } }
+class SB extends SA {}
+var_dump(get_class(SB::make()));
+
+$o = new stdClass; $o->x = 1;
+$w = WeakReference::create($o);
+var_dump($w->get() === $o);
+unset($o);
+var_dump($w->get());
+$m = new WeakMap; $o2 = new stdClass; $m[$o2] = 42;
+var_dump(count($m), $m[$o2]);
+unset($o2);
+var_dump(count($m));
+
+enum SE: string { case H = "h"; case T = "t"; }
+var_dump(SE::from("h"), SE::tryFrom("z"), SE::H->value);
+try { SE::from("z"); } catch (ValueError $e) { echo "ValueError-enum\n"; }
+
+function s_typed(int $x) { return $x; }
+try { s_typed("3"); } catch (TypeError $e) { echo "TypeError-strict\n"; }
+var_dump(s_typed(3));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round82 rc: {out} {err}");
+    assert_eq!(err, "", "round82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+string(1) "a"
+TypeError-u
+CAB
+TypeError-ab
+int(5)
+Error-readonly
+Error-uninit
+int(5)
+int(42)
+1-2-9
+Error-named
+int(6)
+int(1)
+Error-typed-uninit
+caught-never
+string(2) "SB"
+bool(true)
+NULL
+int(1)
+int(42)
+int(0)
+enum(SE::H)
+NULL
+string(1) "h"
+ValueError-enum
+TypeError-strict
+int(3)
+"#,
+    );
+}
+
+#[test]
+fn end_to_end_cli_spl_deep_round82() {
+    // Round 82: SPL deep - SplFileObject CSV flags and
+    // setCsvControl, SplHeap, SplPriorityQueue (incl.
+    // EXTR_BOTH), SplObjectStorage, SplFixedArray,
+    // ArrayObject ARRAY_AS_PROPS + ksort,
+    // CallbackFilterIterator, LimitIterator, AppendIterator,
+    // MultipleIterator, SplStack/SplQueue, SplTempFileObject,
+    // FilesystemIterator, GlobIterator - pinned by scoutFU
+    // (20/20 SAME). Works in a fixed subdir of
+    // sys_get_temp_dir() and cleans it at start and end,
+    // so repeated runs agree.
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 82 e2e 2: SPL deep (scoutFU 20/20 SAME)
+$d = sys_get_temp_dir() . "/r82-e2e-spl";
+@mkdir($d, 0777, true);
+foreach (glob("$d/*") as $old) { @unlink($old); }
+
+$f = "$d/data.csv";
+file_put_contents($f, "a,b\n1,2\n\n3,4\n");
+$o = new SplFileObject($f);
+$o->setFlags(SplFileObject::READ_CSV | SplFileObject::SKIP_EMPTY | SplFileObject::READ_AHEAD);
+foreach ($o as $row) { var_dump($row); }
+
+$f2 = "$d/semi.csv";
+file_put_contents($f2, "a;b;c\n");
+$o2 = new SplFileObject($f2);
+$o2->setCsvControl(";", '"', "\\");
+var_dump($o2->fgetcsv());
+
+class MH extends SplHeap { protected function compare($a, $b): int { return $a <=> $b; } }
+$h = new MH; $h->insert(3); $h->insert(1); $h->insert(2);
+var_dump($h->extract(), $h->extract(), $h->count());
+
+$q = new SplPriorityQueue;
+$q->insert("low", 1); $q->insert("high", 5); $q->insert("mid", 3);
+var_dump($q->extract(), $q->extract());
+$q2 = new SplPriorityQueue;
+$q2->setExtractFlags(SplPriorityQueue::EXTR_BOTH);
+$q2->insert("x", 9);
+var_dump($q2->extract());
+
+$s = new SplObjectStorage;
+$a = new stdClass; $b = new stdClass;
+$s->attach($a, "A"); $s->attach($b);
+var_dump(count($s), $s->contains($a), $s[$a], isset($s[$b]));
+$s->detach($a);
+var_dump(count($s), $s->contains($a));
+
+$fa = SplFixedArray::fromArray([1, 2, 3]);
+var_dump($fa->count(), $fa[1]);
+$fa->setSize(5);
+var_dump($fa->count(), $fa[4]);
+try { $fa[9]; } catch (RuntimeException $e) { echo "RuntimeException-fa\n"; }
+
+$ao = new ArrayObject(["b" => 2, "a" => 1], ArrayObject::ARRAY_AS_PROPS);
+var_dump($ao->b);
+$ao->ksort();
+var_dump(array_keys($ao->getArrayCopy()));
+
+$it = new CallbackFilterIterator(new ArrayIterator([1, 2, 3, 4]), function($v) { return $v % 2 === 0; });
+var_dump(iterator_to_array($it));
+$li = new LimitIterator(new ArrayIterator([1, 2, 3, 4, 5]), 1, 3);
+var_dump(iterator_to_array($li));
+$ap = new AppendIterator;
+$ap->append(new ArrayIterator([1, 2]));
+$ap->append(new ArrayIterator([3]));
+var_dump(iterator_to_array($ap));
+$mi = new MultipleIterator(MultipleIterator::MIT_KEYS_ASSOC);
+$mi->attachIterator(new ArrayIterator([1, 2]), "x");
+$mi->attachIterator(new ArrayIterator(["a", "b"]), "y");
+foreach ($mi as $k => $v) { var_dump($k, $v); }
+
+$st = new SplStack; $st->push(1); $st->push(2);
+var_dump($st->pop());
+$sq = new SplQueue; $sq->enqueue(1); $sq->enqueue(2);
+var_dump($sq->dequeue());
+
+$tf = new SplTempFileObject;
+$tf->fwrite("a,b\n1,2\n");
+$tf->rewind();
+$tf->setFlags(SplFileObject::READ_CSV);
+var_dump($tf->fgetcsv());
+
+file_put_contents("$d/a.txt", "x");
+file_put_contents("$d/b.php", "y");
+$di = new FilesystemIterator($d);
+$names = [];
+foreach ($di as $file) { $names[] = $file->getFilename(); }
+sort($names);
+var_dump($names);
+$gi = new GlobIterator("$d/*.txt");
+$gnames = [];
+foreach ($gi as $file) { $gnames[] = $file->getFilename(); }
+sort($gnames);
+var_dump($gnames);
+
+foreach (glob("$d/*") as $old) { @unlink($old); }
+@rmdir($d);
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round82 rc: {out} {err}");
+    assert_eq!(err, "", "round82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(2) {
+  [0]=>
+  string(1) "1"
+  [1]=>
+  string(1) "2"
+}
+array(1) {
+  [0]=>
+  NULL
+}
+array(2) {
+  [0]=>
+  string(1) "3"
+  [1]=>
+  string(1) "4"
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+int(3)
+int(2)
+int(1)
+string(4) "high"
+string(3) "mid"
+array(2) {
+  ["data"]=>
+  string(1) "x"
+  ["priority"]=>
+  int(9)
+}
+
+Deprecated: Method SplObjectStorage::attach() is deprecated since 8.5, use method SplObjectStorage::offsetSet() instead in Command line code on line 32
+
+Deprecated: Method SplObjectStorage::attach() is deprecated since 8.5, use method SplObjectStorage::offsetSet() instead in Command line code on line 32
+
+Deprecated: Method SplObjectStorage::contains() is deprecated since 8.5, use method SplObjectStorage::offsetExists() instead in Command line code on line 33
+int(2)
+bool(true)
+string(1) "A"
+bool(true)
+
+Deprecated: Method SplObjectStorage::detach() is deprecated since 8.5, use method SplObjectStorage::offsetUnset() instead in Command line code on line 34
+
+Deprecated: Method SplObjectStorage::contains() is deprecated since 8.5, use method SplObjectStorage::offsetExists() instead in Command line code on line 35
+int(1)
+bool(false)
+int(3)
+int(2)
+int(5)
+NULL
+RuntimeException-fa
+int(2)
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(2) {
+  [1]=>
+  int(2)
+  [3]=>
+  int(4)
+}
+array(3) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+  [3]=>
+  int(4)
+}
+array(2) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+}
+array(2) {
+  ["x"]=>
+  int(0)
+  ["y"]=>
+  int(0)
+}
+array(2) {
+  ["x"]=>
+  int(1)
+  ["y"]=>
+  string(1) "a"
+}
+array(2) {
+  ["x"]=>
+  int(1)
+  ["y"]=>
+  int(1)
+}
+array(2) {
+  ["x"]=>
+  int(2)
+  ["y"]=>
+  string(1) "b"
+}
+int(2)
+int(1)
+
+Deprecated: SplFileObject::fgetcsv(): the $escape parameter must be provided, as its default value will change, either explicitly or via SplFileObject::setCsvControl() in Command line code on line 70
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(4) {
+  [0]=>
+  string(5) "a.txt"
+  [1]=>
+  string(5) "b.php"
+  [2]=>
+  string(8) "data.csv"
+  [3]=>
+  string(8) "semi.csv"
+}
+array(1) {
+  [0]=>
+  string(5) "a.txt"
+}
+"#,
+    );
+}
