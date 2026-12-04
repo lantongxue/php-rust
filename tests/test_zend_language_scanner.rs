@@ -7261,3 +7261,348 @@ fn end_to_end_cli_server_access_log_round54() {
     let _ = std::fs::remove_dir_all(&dir);
     let _ = std::fs::remove_file(&log_path);
 }
+
+#[test]
+fn end_to_end_cli_server_status_line_round55() {
+    // Round 55: a served script's custom status line and Date
+    // header now match C (php_cli_server.c:556-562,
+    // sapi_cli_server_send_headers uses http_status_line verbatim
+    // when set; append_essential_headers skips its own Date when
+    // a header longer than "Date:" starts with it). The probe
+    // battery (tmp/probe-r55/probe-hdr.py) established all 36
+    // cases byte-identical; this test pins the wire behavior.
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r55hdr-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("plain.php"), "<?php echo \"hi\";\n").unwrap();
+    std::fs::write(
+        dir.join("date.php"),
+        "<?php header(\"Date: Wed, 01 Jan 2025 00:00:00 GMT\"); echo \"hi\";\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("date-bare.php"), "<?php header(\"Date:\"); echo \"hi\";\n")
+        .unwrap();
+    std::fs::write(
+        dir.join("statusline.php"),
+        "<?php header(\"HTTP/1.1 404 Custom Reason\"); echo \"hi\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("statusline2.php"),
+        "<?php header(\"HTTP/1.0 418 I'm a teapot\"); echo \"hi\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("flush1.php"),
+        "<?php header(\"HTTP/1.1 404 Custom\"); flush(); echo \"hi\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("flush3.php"),
+        "<?php header(\"HTTP/1.1 404 Custom\"); echo \"hi\"; flush();\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("hrc.php"),
+        "<?php header(\"HTTP/1.1 404 Custom\"); http_response_code(500); echo \"hi\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("hrm.php"),
+        "<?php header(\"HTTP/1.1 404 Custom\"); header_remove(); echo \"hi\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("datestatus.php"),
+        "<?php header(\"Date: Wed, 01 Jan 2025 00:00:00 GMT\"); header(\"HTTP/1.1 404 Custom\"); echo \"hi\";\n",
+    )
+    .unwrap();
+    // Round 55: stored header lines go out verbatim — the old
+    // split-into-(name, value) + rejoin with ": " mangled the
+    // spelling (sp1-sp6 probes).
+    std::fs::write(dir.join("sp1.php"), "<?php header(\"X-A:bar\"); echo \"hi\";\n").unwrap();
+    std::fs::write(
+        dir.join("sp2.php"),
+        "<?php header(\"X-A:  double\"); echo \"hi\";\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("sp3.php"), "<?php header(\"X-A:\"); echo \"hi\";\n").unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let connect = || -> std::net::TcpStream {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+    };
+    let raw = |path: &str| -> Vec<u8> {
+        let mut stream = connect();
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        // Round 53: tolerate RST (server may close with unread
+        // bytes in its receive buffer).
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let status_line = |resp: &[u8]| -> String {
+        let end = resp.iter().position(|&b| b == b'\r').unwrap_or(resp.len());
+        String::from_utf8_lossy(&resp[..end]).into_owned()
+    };
+    let header_lines = |resp: &[u8]| -> Vec<String> {
+        let text = String::from_utf8_lossy(resp).into_owned();
+        let head = text.split("\r\n\r\n").next().unwrap_or("");
+        head.split("\r\n").skip(1).map(|s| s.to_string()).collect()
+    };
+    let date_lines = |resp: &[u8]| -> Vec<String> {
+        header_lines(resp)
+            .into_iter()
+            .filter(|l| l.to_ascii_lowercase().starts_with("date:"))
+            .collect()
+    };
+
+    // Plain script: default status line, one auto Date.
+    let r = raw("/plain.php");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "plain status");
+    assert_eq!(date_lines(&r).len(), 1, "plain has one Date: {:?}", r);
+    // Script-set Date suppresses the auto Date (no duplicate).
+    let r = raw("/date.php");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "date status");
+    assert_eq!(
+        date_lines(&r),
+        vec!["Date: Wed, 01 Jan 2025 00:00:00 GMT"],
+        "script Date only"
+    );
+    // Bare "Date:" (len 5) does NOT suppress: auto + bare.
+    let r = raw("/date-bare.php");
+    assert_eq!(date_lines(&r).len(), 2, "bare Date keeps auto: {:?}", r);
+    assert!(
+        date_lines(&r).iter().any(|l| l == "Date:"),
+        "bare Date line present: {:?}",
+        r
+    );
+    // Custom status line verbatim (incl. the HTTP/1.1 version on
+    // an HTTP/1.0 request, and a reason phrase C has no entry for).
+    let r = raw("/statusline.php");
+    assert_eq!(
+        status_line(&r),
+        "HTTP/1.1 404 Custom Reason",
+        "custom status line"
+    );
+    let r = raw("/statusline2.php");
+    assert_eq!(
+        status_line(&r),
+        "HTTP/1.0 418 I'm a teapot",
+        "custom 418 status line"
+    );
+    // The line survives a flush before and after the first echo:
+    // C sends it at the first flush and frees it; the harness
+    // snapshots it there (harness::SENT_STATUS_LINE).
+    let r = raw("/flush1.php");
+    assert_eq!(status_line(&r), "HTTP/1.1 404 Custom", "flush1 status");
+    let r = raw("/flush3.php");
+    assert_eq!(status_line(&r), "HTTP/1.1 404 Custom", "flush3 status");
+    // http_response_code() after header('HTTP/...') warns and
+    // changes the code, but the wire keeps the custom line.
+    let r = raw("/hrc.php");
+    assert_eq!(status_line(&r), "HTTP/1.1 404 Custom", "hrc status");
+    assert!(
+        String::from_utf8_lossy(&r)
+            .contains("Calling http_response_code() after header('HTTP/...') has no effect"),
+        "hrc warning: {:?}",
+        r
+    );
+    // header_remove() does not clear the status line.
+    let r = raw("/hrm.php");
+    assert_eq!(status_line(&r), "HTTP/1.1 404 Custom", "hrm status");
+    // Date suppression + custom status line together.
+    let r = raw("/datestatus.php");
+    assert_eq!(
+        status_line(&r),
+        "HTTP/1.1 404 Custom",
+        "datestatus status"
+    );
+    assert_eq!(
+        date_lines(&r),
+        vec!["Date: Wed, 01 Jan 2025 00:00:00 GMT"],
+        "datestatus Date only"
+    );
+    // Stored header lines go out verbatim: no space added after
+    // a missing one, double spaces kept, empty value keeps no
+    // trailing space.
+    let r = raw("/sp1.php");
+    assert!(
+        header_lines(&r).iter().any(|l| l == "X-A:bar"),
+        "sp1 no-space kept: {:?}",
+        r
+    );
+    let r = raw("/sp2.php");
+    assert!(
+        header_lines(&r).iter().any(|l| l == "X-A:  double"),
+        "sp2 double space kept: {:?}",
+        r
+    );
+    let r = raw("/sp3.php");
+    assert!(
+        header_lines(&r).iter().any(|l| l == "X-A:"),
+        "sp3 empty value, no trailing space: {:?}",
+        r
+    );
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_server_304_round55() {
+    // Round 55: C's cli-server dispatch suppresses the default
+    // Content-Type for a 304 response (php_cli_server.c:2351-2353)
+    // — but only for the shutdown send: headers already sent
+    // during execution keep the default. Probed in
+    // tmp/probe-r55/probe-hdr.py (s304*/ob304* cases).
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r55304-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("s304.php"), "<?php http_response_code(304); echo \"hi\";\n")
+        .unwrap();
+    std::fs::write(dir.join("s304c.php"), "<?php http_response_code(304);").unwrap();
+    std::fs::write(
+        dir.join("s304f.php"),
+        "<?php http_response_code(304); flush();",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("ob304.php"),
+        "<?php ob_start(); http_response_code(304); echo \"hi\";",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("ob304b.php"),
+        "<?php ob_start(); http_response_code(304); echo \"hi\"; ob_end_flush();",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("ob304c.php"),
+        "<?php ob_start(); http_response_code(304); echo \"hi\"; ob_end_clean();",
+    )
+    .unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let connect = || -> std::net::TcpStream {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+    };
+    let raw = |path: &str| -> Vec<u8> {
+        let mut stream = connect();
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let status_line = |resp: &[u8]| -> String {
+        let end = resp.iter().position(|&b| b == b'\r').unwrap_or(resp.len());
+        String::from_utf8_lossy(&resp[..end]).into_owned()
+    };
+    let has_content_type = |resp: &[u8]| -> bool {
+        let text = String::from_utf8_lossy(resp).into_owned();
+        let head = text.split("\r\n\r\n").next().unwrap_or("");
+        head.split("\r\n")
+            .skip(1)
+            .any(|l| l.to_ascii_lowercase().starts_with("content-type:"))
+    };
+    let body = |resp: &[u8]| -> Vec<u8> {
+        let text = resp.to_vec();
+        match text.windows(4).position(|w| w == b"\r\n\r\n") {
+            Some(i) => text[i + 4..].to_vec(),
+            None => Vec::new(),
+        }
+    };
+
+    // Echo + 304: headers went out during execution, default kept.
+    let r = raw("/s304.php");
+    assert_eq!(status_line(&r), "HTTP/1.0 304 Not Modified", "s304 status");
+    assert!(has_content_type(&r), "s304 keeps Content-type: {:?}", r);
+    assert_eq!(body(&r), b"hi", "s304 body");
+    // No output + 304: shutdown send, default suppressed.
+    let r = raw("/s304c.php");
+    assert_eq!(status_line(&r), "HTTP/1.0 304 Not Modified", "s304c status");
+    assert!(!has_content_type(&r), "s304c omits Content-type: {:?}", r);
+    assert!(body(&r).is_empty(), "s304c body");
+    // flush() + 304, no echo: headers went out at the flush.
+    let r = raw("/s304f.php");
+    assert_eq!(status_line(&r), "HTTP/1.0 304 Not Modified", "s304f status");
+    assert!(has_content_type(&r), "s304f keeps Content-type: {:?}", r);
+    // ob_start() + 304 + echo, no flush: buffered, shutdown send.
+    let r = raw("/ob304.php");
+    assert_eq!(status_line(&r), "HTTP/1.0 304 Not Modified", "ob304 status");
+    assert!(!has_content_type(&r), "ob304 omits Content-type: {:?}", r);
+    assert_eq!(body(&r), b"hi", "ob304 body");
+    // ob_end_flush() during execution: headers went out then.
+    let r = raw("/ob304b.php");
+    assert_eq!(status_line(&r), "HTTP/1.0 304 Not Modified", "ob304b status");
+    assert!(has_content_type(&r), "ob304b keeps Content-type: {:?}", r);
+    assert_eq!(body(&r), b"hi", "ob304b body");
+    // ob_end_clean() discards the output: shutdown send again.
+    let r = raw("/ob304c.php");
+    assert_eq!(status_line(&r), "HTTP/1.0 304 Not Modified", "ob304c status");
+    assert!(!has_content_type(&r), "ob304c omits Content-type: {:?}", r);
+    assert!(body(&r).is_empty(), "ob304c body");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}

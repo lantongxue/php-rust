@@ -2380,24 +2380,52 @@ fn error_body(status: i32, request_uri: &str, head_only: bool) -> Vec<u8> {
 /// declines to a static file after its headers were sent needs
 /// its own block written before the static dispatch's block
 /// (round 44; see the decline handling below).
+///
+/// Round 55: `status_line` is a script-set custom status line
+/// (harness::server_status_line) — C's sapi_cli_server_send_headers
+/// writes SG(sapi_headers).http_status_line verbatim when it is set
+/// (php_cli_server.c:556-562), so the block starts with it instead
+/// of the default `{version} {code} {reason}` line. `suppress_date`
+/// is C's append_essential_headers Date check (php_cli_server.
+/// c:360-375): a script-set Date: header suppresses the auto Date
+/// line. Both are None/false for error pages, the empty 200 and
+/// static files, which C sends with sapi_headers == NULL.
+///
+/// Round 55: `extra_headers` are the RAW "Name: value" lines,
+/// written verbatim. C's sapi_cli_server_send_headers appends
+/// each stored header line as-is; the harness used to split the
+/// lines into (name, value) pairs and rejoin them with ": ",
+/// which mangled the spelling — `X-A:bar` gained a space,
+/// `X-A:  double` collapsed to one, `X-A:` gained a trailing
+/// space, `X-A:\tb` lost its tab, `X-A : x` lost the space
+/// before the colon (probed: sp1-sp6). Script headers now come
+/// from harness::server_response_header_lines (the stored lines);
+/// the constructed blocks below build the same raw strings.
 fn send_header_block(
     stream: &mut TcpStream,
     version: &str,
     status: i32,
     host: Option<&str>,
-    extra_headers: &[(String, String)],
+    extra_headers: &[String],
+    status_line: Option<&str>,
+    suppress_date: bool,
 ) {
     let mut out = Vec::new();
-    out.extend_from_slice(
-        format!("{version} {status} {}\r\n", reason_phrase(status)).as_bytes(),
-    );
+    match status_line {
+        Some(line) => out.extend_from_slice(format!("{line}\r\n").as_bytes()),
+        None => out.extend_from_slice(
+            format!("{version} {status} {}\r\n", reason_phrase(status)).as_bytes(),
+        ),
+    }
     if let Some(h) = host {
         out.extend_from_slice(format!("Host: {h}\r\n").as_bytes());
     }
-    out.extend_from_slice(format!("Date: {}\r\n", http_date()).as_bytes());
+    if !suppress_date {
+        out.extend_from_slice(format!("Date: {}\r\n", http_date()).as_bytes());
+    }
     out.extend_from_slice(b"Connection: close\r\n");
-    for (name, value) in extra_headers {
-        out.extend_from_slice(format!("{name}: {value}\r\n").as_bytes());
+    for line in extra_headers {
+        out.extend_from_slice(format!("{line}\r\n").as_bytes());
     }
     out.extend_from_slice(b"\r\n");
     let _ = stream.write_all(&out);
@@ -2411,10 +2439,20 @@ fn send_response(
     version: &str,
     status: i32,
     host: Option<&str>,
-    extra_headers: &[(String, String)],
+    extra_headers: &[String],
     body: &[u8],
+    status_line: Option<&str>,
+    suppress_date: bool,
 ) {
-    send_header_block(stream, version, status, host, extra_headers);
+    send_header_block(
+        stream,
+        version,
+        status,
+        host,
+        extra_headers,
+        status_line,
+        suppress_date,
+    );
     let _ = stream.write_all(body);
     let _ = stream.flush();
 }
@@ -2429,7 +2467,7 @@ fn send_response(
 /// expose_php (a -d override in ctx.ini; default on — a php.ini
 /// value is not visible here, only the -d list is).
 fn send_empty_200(stream: &mut TcpStream, ctx: &Ctx, req: &Request) {
-    let mut extra: Vec<(String, String)> = Vec::new();
+    let mut extra: Vec<String> = Vec::new();
     let expose = ctx
         .ini
         .iter()
@@ -2442,18 +2480,14 @@ fn send_empty_200(stream: &mut TcpStream, ctx: &Ctx, req: &Request) {
                 || v.is_empty())
         });
     if expose {
-        extra.push((
-            "X-Powered-By".to_string(),
-            format!("PHP/{PHP_VERSION}"),
-        ));
+        extra.push(format!("X-Powered-By: PHP/{PHP_VERSION}"));
     }
-    extra.push((
+    extra.push(
         // Round 53: the SAPI default content-type header is spelled
         // "Content-type" (lowercase t) — the error page's
         // "Content-Type" (send_error) is a different writer.
-        "Content-type".to_string(),
-        "text/html; charset=UTF-8".to_string(),
-    ));
+        "Content-type: text/html; charset=UTF-8".to_string(),
+    );
     send_response(
         stream,
         &req.version,
@@ -2461,6 +2495,8 @@ fn send_empty_200(stream: &mut TcpStream, ctx: &Ctx, req: &Request) {
         header(&req.headers, "host"),
         &extra,
         &[],
+        None,
+        false,
     );
 }
 
@@ -2477,19 +2513,13 @@ fn send_error(
     message: Option<&str>,
 ) {
     let body = error_body(status, &req.target, head_only);
-    let mut extra: Vec<(String, String)> = vec![
-        (
-            "X-Powered-By".to_string(),
-            format!("PHP/{PHP_VERSION}"),
-        ),
-        (
-            "Content-Type".to_string(),
-            "text/html; charset=UTF-8".to_string(),
-        ),
-        ("Content-Length".to_string(), body.len().to_string()),
+    let mut extra: Vec<String> = vec![
+        format!("X-Powered-By: PHP/{PHP_VERSION}"),
+        "Content-Type: text/html; charset=UTF-8".to_string(),
+        format!("Content-Length: {}", body.len()),
     ];
     if status == 405 {
-        extra.push(("Allow".to_string(), "GET, HEAD, POST".to_string()));
+        extra.push("Allow: GET, HEAD, POST".to_string());
     }
     send_response(
         stream,
@@ -2498,6 +2528,8 @@ fn send_error(
         header(&req.headers, "host"),
         &extra,
         &body,
+        None,
+        false,
     );
     log_response(
         req,
@@ -2750,9 +2782,14 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
     // with no router header block at all).
     let mut declined_body: Vec<u8> = Vec::new();
     let mut declined_status: i32 = 200;
-    let mut declined_headers: Vec<(String, String)> = Vec::new();
+    let mut declined_headers: Vec<String> = Vec::new();
     let mut declined_headers_sent = false;
     let mut declined_to_static = false;
+    // Round 55: the router's custom status line and Date
+    // suppression travel with its header block (see
+    // send_header_block).
+    let mut declined_status_line: Option<String> = None;
+    let mut declined_suppress_date = false;
 
     if ctx.router.is_some() || !is_static {
         // Script dispatch (router first, else the translated .php).
@@ -2940,16 +2977,34 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
             // dispatch below emits them first when the router's
             // headers were sent during execution (see the
             // prefix write there).
-            let (status, headers) =
-                unsafe { crate::harness::server_response_headers() };
+            let (status, _) = unsafe { crate::harness::server_response_headers() };
+            // Round 55: the header block carries the stored lines
+            // verbatim (see send_header_block) — the split-pair
+            // form mangled the spelling (sp1-sp6).
+            let headers = unsafe { crate::harness::server_response_header_lines() };
             declined_status = status;
             declined_headers = headers;
+            // Round 55: the router's custom status line and Date
+            // suppression travel with its header block (see
+            // send_header_block): C sent the router's block during
+            // the router's execution with the same rules.
+            declined_status_line =
+                unsafe { crate::harness::server_status_line() };
+            declined_suppress_date =
+                unsafe { crate::harness::server_has_date_header() };
             declined_headers_sent = crate::harness::router_headers_sent();
             declined_body = body;
             declined_to_static = true;
         } else {
-            let (status, headers) =
-                unsafe { crate::harness::server_response_headers() };
+            let (status, _) = unsafe { crate::harness::server_response_headers() };
+            // Round 55: the header block carries the stored lines
+            // verbatim (see send_header_block).
+            let headers = unsafe { crate::harness::server_response_header_lines() };
+            // Round 55: custom status line + Date suppression
+            // (see send_header_block).
+            let status_line = unsafe { crate::harness::server_status_line() };
+            let suppress_date =
+                unsafe { crate::harness::server_has_date_header() };
             send_response(
                 &mut stream,
                 &req.version,
@@ -2957,6 +3012,8 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
                 header(&req.headers, "host"),
                 &headers,
                 &body,
+                status_line.as_deref(),
+                suppress_date,
             );
             // Round 53: C logs the dispatch_script 400 for a
             // decline to a NUL target even though the client sees
@@ -3004,6 +3061,8 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
                 declined_status,
                 header(&req.headers, "host"),
                 &declined_headers,
+                declined_status_line.as_deref(),
+                declined_suppress_date,
             );
         }
         let prefix = std::mem::take(&mut declined_body);
@@ -3058,14 +3117,14 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
             return;
         }
     };
-    let mut extra: Vec<(String, String)> = Vec::new();
+    let mut extra: Vec<String> = Vec::new();
     if let Some(mime) = mime_type(&ext.to_ascii_lowercase()) {
         let ct = if mime.starts_with("text/") {
             format!("{mime}; charset=UTF-8")
         } else {
             mime.to_string()
         };
-        extra.push(("Content-Type".to_string(), ct));
+        extra.push(format!("Content-Type: {ct}"));
     }
     // Round 44: the Content-Length covers the file only — the
     // router's output (if any) was already written above, ahead
@@ -3073,7 +3132,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
     // decline says Content-Length: <file size>, with the router
     // output sitting before the block).
     let full = bytes;
-    extra.push(("Content-Length".to_string(), full.len().to_string()));
+    extra.push(format!("Content-Length: {}", full.len()));
     let body: &[u8] = if head_only { &[] } else { &full };
     send_response(
         &mut stream,
@@ -3082,6 +3141,8 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
         header(&req.headers, "host"),
         &extra,
         body,
+        None,
+        false,
     );
     log_response(&req, 200, peer, None);
     if declined_to_static {

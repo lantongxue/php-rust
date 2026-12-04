@@ -7031,6 +7031,31 @@ unsafe fn run_script_inner(
 /// The end-of-request tail (mirrors RSHUTDOWN pieces): flush output
 /// buffers, run the pcre RSHUTDOWN, clear the tick-function list.
 unsafe fn request_tail() {
+    // Round 55: C's cli-server dispatch suppresses the default
+    // Content-Type for a 304 response (php_cli_server.c:2351-2353:
+    // after dispatch_script, `if (SG(sapi_headers).
+    // http_response_code == 304) SG(sapi_headers).
+    // send_default_content_type = 0`) — but only for the
+    // shutdown send: headers already sent during execution keep
+    // the default (probed: echo + 304, flush() + 304, and
+    // ob_end_flush() + 304 all keep "Content-type: text/html;
+    // charset=UTF-8", while 304 with no output and 304 under
+    // ob_start() without a flush omit it). This tail is the
+    // shutdown send's choke point — the output flush below
+    // (php_output_end_all) is what would add the default via
+    // sapi_send_headers — so clear the flag here, before the
+    // shutdown functions run (in C they run inside
+    // php_request_shutdown, after the dispatch's check, so a
+    // shutdown function that echoes also goes through the
+    // post-check send and skips the default). Gated on
+    // SERVER_MODE: C's CLI has no such check, and the flag is
+    // only read by sapi_send_headers.
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        let sg = &raw mut shim::sapi_globals;
+        if (*sg).sapi_headers.http_response_code == 304 {
+            (*sg).sapi_headers.send_default_content_type = 0;
+        }
+    }
     // Round 18: at most once per request (see TAIL_ENTERED) — the
     // fatal-error catch calls the tail again after a bailout, and a
     // second run would re-invoke user ob callbacks / re-deactivate.
@@ -7565,6 +7590,99 @@ pub unsafe fn set_server_request(
     static mut SERVER_CONTEXT_SENTINEL: u8 = 0;
     shim::sapi_globals.server_context =
         &raw mut SERVER_CONTEXT_SENTINEL as *mut ::core::ffi::c_void;
+}
+
+/// Round 55: the custom status line a served script set with
+/// `header("HTTP/1.1 404 Custom")` — SG(sapi_headers).
+/// http_status_line, set by the translated sapi_header_op's
+/// "HTTP/..." branch (zend_alloc_shim.rs) and read verbatim by
+/// C's sapi_cli_server_send_headers (php_cli_server.c:556-562)
+/// when it is set. The -S server reads it after run_script_file
+/// returns, next to server_response_headers, and sends it as the
+/// status line instead of the default `{version} {code} {reason}`
+/// line (probed: "HTTP/1.1 404 Custom Reason" on an HTTP/1.0
+/// request; "HTTP/1.0 418 I'm a teapot" instead of the harness's
+/// "418 Unknown Status Code").
+///
+/// The line cannot be read live only: the harness's
+/// sapi_send_headers frees it at the end of every call
+/// (sapi_send_headers_free, main/SAPI.c:494), and it runs during
+/// execution — the first echo/flush sends the headers, so a
+/// script that sets the line and then echoes/flushes would find
+/// it gone by dispatch end (probed: flush1/flush3). C sends the
+/// line at that first flush and then frees it, so the snapshot
+/// taken there is exactly the line C put on the wire:
+/// snapshot_status_line() copies it the first time
+/// sapi_send_headers runs with a live line, and server_status_line()
+/// prefers the snapshot over the live value. A later header()
+/// cannot replace it (headers_sent blocks header() after the
+/// first send), and http_response_code() after header('HTTP/...')
+/// only warns and changes the code — the line stays (probed:
+/// hrc.php keeps "HTTP/1.1 404 Custom" on the wire while the
+/// access log records 500). header_remove() never touches the
+/// line (probed: hrm.php/hrm3.php keep it), so no snapshot
+/// invalidation is needed there. Cleared per request in
+/// sapi_activate, next to the live line's own reset.
+static SENT_STATUS_LINE: std::sync::Mutex<Option<String>> =
+    std::sync::Mutex::new(None);
+
+/// Round 55: snapshot SG(sapi_headers).http_status_line into
+/// SENT_STATUS_LINE, if a live line exists and no snapshot was
+/// taken yet this request. Called from the shim's
+/// sapi_send_headers just before it frees the line.
+pub(crate) unsafe fn snapshot_status_line() {
+    let sg = &raw mut shim::sapi_globals;
+    if (*sg).sapi_headers.http_status_line.is_null() {
+        return;
+    }
+    let mut slot = SENT_STATUS_LINE.lock().unwrap();
+    if slot.is_none() {
+        let line = std::ffi::CStr::from_ptr((*sg).sapi_headers.http_status_line)
+            .to_string_lossy()
+            .into_owned();
+        *slot = Some(line);
+    }
+}
+
+/// Round 55: the custom status line in effect for this request
+/// (see SENT_STATUS_LINE): the snapshot if sapi_send_headers
+/// already ran, else the live line. None when the script never
+/// set one.
+pub unsafe fn server_status_line() -> Option<String> {
+    if let Some(s) = SENT_STATUS_LINE.lock().unwrap().clone() {
+        return Some(s);
+    }
+    let sg = &raw mut shim::sapi_globals;
+    if (*sg).sapi_headers.http_status_line.is_null() {
+        return None;
+    }
+    Some(
+        std::ffi::CStr::from_ptr((*sg).sapi_headers.http_status_line)
+            .to_string_lossy()
+            .into_owned(),
+    )
+}
+
+/// Round 55: clear SENT_STATUS_LINE for the next request.
+/// Called from the shim's sapi_activate, next to the live
+/// line's own reset.
+pub(crate) unsafe fn clear_sent_status_line() {
+    *SENT_STATUS_LINE.lock().unwrap() = None;
+}
+
+/// Round 55: whether the SAPI headers contain a Date: header
+/// that suppresses the auto Date line — C's
+/// append_essential_headers (php_cli_server.c:360-375) skips its
+/// own Date when a header longer than "Date:" starts with it
+/// (case-insensitive). Checked on the raw llist lines, so the
+/// bare "Date:" (len 5, probed: does NOT suppress) and a
+/// "Date : x" (space before the colon, no suppress) are handled
+/// exactly like C. Called by the -S server after run_script_file
+/// returns, next to server_response_headers.
+pub unsafe fn server_has_date_header() -> bool {
+    server_response_header_lines().iter().any(|l| {
+        l.len() > 5 && l.as_bytes()[..5].eq_ignore_ascii_case(b"Date:")
+    })
 }
 
 /// Round 19: read the response back after run_script_named

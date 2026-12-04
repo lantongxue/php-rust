@@ -820,6 +820,14 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
         }
     }
 
+    // Round 55: snapshot the custom status line before freeing
+    // it (see harness::SENT_STATUS_LINE): the -S server sends
+    // the line verbatim, but it reads the response only after
+    // run_script_file returns — by then this free has already
+    // run (the first echo/flush sends the headers). C sends the
+    // line at that first send and then frees it too, so the
+    // snapshot is exactly what C put on the wire.
+    crate::harness::snapshot_status_line();
     // sapi_send_headers_free (SAPI.c:494): free the status line.
     if !(*sg).sapi_headers.http_status_line.is_null() {
         crate::zend_alloc::_efree(
@@ -890,6 +898,10 @@ pub unsafe extern "C" fn sapi_activate() {
     );
     (*sg).sapi_headers.send_default_content_type = 1;
     (*sg).sapi_headers.http_status_line = ::core::ptr::null_mut();
+    // Round 55: clear the snapshot of the custom status line
+    // (see harness::SENT_STATUS_LINE) next to the live line's
+    // own reset, so it cannot leak into the next request.
+    crate::harness::clear_sent_status_line();
     (*sg).sapi_headers.mimetype = ::core::ptr::null_mut();
     (*sg).headers_sent = 0;
     if (*sg).callback_func.u1.type_info != crate::zend::IS_UNDEF as u32 {
