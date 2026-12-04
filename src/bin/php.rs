@@ -174,15 +174,18 @@ fn print_version() {
     println!("    with Zend OPcache v{version}, Copyright (c), by Zend Technologies");
 }
 
-/// Wrap bare code in `<?php ` (the -r arm does the same): the
-/// harness compiles with ZEND_COMPILE_POSITION_AT_OPEN_TAG, so
-/// code without an open tag would run as inline HTML.
+/// Wrap code in `<?php ` unconditionally: C's do_cli feeds -B/-R/-E
+/// (like -r) to zend_eval_string, which compiles with
+/// ZEND_COMPILE_POSITION_AFTER_OPEN_TAG (Zend/zend_execute_API.c:1389)
+/// — the scanner starts in ST_IN_SCRIPTING, so any `<?php`/`<?` in
+/// the code is a parse error (unexpected token "<"). The harness
+/// compiles with ZEND_COMPILE_POSITION_AT_OPEN_TAG, so code without
+/// an open tag would run as inline HTML — hence the wrap. An earlier
+/// version skipped the wrap when the code started with `<?`, which
+/// let `-r '<?php echo 1;'` run here while the oracle parse-errors
+/// (round 69).
 fn wrap_code(code: &str) -> String {
-    if code.trim_start().starts_with("<?") {
-        code.to_string()
-    } else {
-        format!("<?php {code}")
-    }
+    format!("<?php {code}")
 }
 
 /// Escape a string for embedding in a single-quoted PHP literal.
@@ -1475,11 +1478,11 @@ fn main() -> ExitCode {
             };
             let mut argv = vec!["Standard input code".to_string()];
             argv.extend_from_slice(&c.positionals);
-            let code = if code.trim_start().starts_with("<?") {
-                code
-            } else {
-                format!("<?php {code}")
-            };
+            // Round 69: wrap unconditionally — C compiles -r code
+            // with ZEND_COMPILE_POSITION_AFTER_OPEN_TAG, so a leading
+            // `<?php` is a parse error there; skipping the wrap
+            // when the code started with `<?` let it run here.
+            let code = format!("<?php {code}");
             // Round 33: the -r compile filename is "Command line
             // code" (C's zend_eval_string call, php_cli.c) while
             // php_self/argv[0] stay "Standard input code" (probed:

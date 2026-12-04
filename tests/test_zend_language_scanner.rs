@@ -9806,3 +9806,91 @@ fn end_to_end_cli_server_removed_directive_startup_round68() {
     assert_eq!(err, "", "CLI display_startup_errors=0 stderr");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Round 69: `-r`/`-B`/`-R`/`-E` code with a leading open tag is a
+/// parse error on the oracle but used to run here. C feeds the code
+/// to zend_eval_string, which compiles with
+/// ZEND_COMPILE_POSITION_AFTER_OPEN_TAG (Zend/zend_execute_API.c:1389)
+/// — the scanner starts in ST_IN_SCRIPTING, so any `<?php`/`<?` is
+/// `unexpected token "<"`. The bin skipped its `<?php ` wrap when
+/// the code started with `<?` (the harness compiles at
+/// ZEND_COMPILE_POSITION_AT_OPEN_TAG), so the open tag scanned fine
+/// and the code ran. The wrap is now unconditional. Probed in
+/// tmp/probe-r69 (probe-r69.py 15/15 SAME after the fix).
+#[test]
+fn end_to_end_cli_eval_open_tag_round69() {
+    let parse_err = |name: &str| {
+        format!(
+            "\nParse error: syntax error, unexpected token \"<\", expecting end of file in {name} on line 1\n"
+        )
+    };
+    // -r with any leading open tag: parse error, rc 255, no output.
+    for code in [
+        "<?php echo 1;",
+        "<?php",
+        "<? echo 1;",
+        " <?php echo 1;",
+        "<?php echo 1; ?><?php echo 2;",
+        "<?php echo 1; ?>",
+        "<?PHP echo 1;",
+    ] {
+        let (out, err, rc) = cli_run(&["-r", code], None);
+        assert_eq!(rc, 255, "-r {code:?} rc");
+        assert_eq!(out, parse_err("Command line code"), "-r {code:?} stdout");
+        assert_eq!(err, "", "-r {code:?} stderr");
+    }
+    // Plain -r still works, and a close tag still drops to inline HTML.
+    let (out, err, rc) = cli_run(&["-r", "echo 1;"], None);
+    assert_eq!((rc, out.as_str(), err.as_str()), (0, "1", ""));
+    let (out, err, rc) = cli_run(&["-r", "echo 1; ?> trailing"], None);
+    assert_eq!((rc, out.as_str(), err.as_str()), (0, "1 trailing", ""));
+    // -B with an open tag: parse error at startup; -E still runs.
+    let (out, err, rc) = cli_run(
+        &["-B", "<?php echo \"B\";", "-R", "echo \"R\";", "-E", "echo \"E\";"],
+        Some(""),
+    );
+    assert_eq!(rc, 255, "-B open tag rc");
+    assert_eq!(
+        out,
+        format!("{}E", parse_err("Command line begin code")),
+        "-B open tag stdout"
+    );
+    assert_eq!(err, "", "-B open tag stderr");
+    // -R with an open tag, no input lines: the -R code is never
+    // compiled, so no error — B and E run, rc 0.
+    let (out, err, rc) = cli_run(
+        &["-B", "echo \"B\";", "-R", "<?php echo \"R\";", "-E", "echo \"E\";"],
+        Some(""),
+    );
+    assert_eq!((rc, out.as_str(), err.as_str()), (0, "BE", ""));
+    // -R with an open tag, one input line: parse error after B, then E.
+    let (out, err, rc) = cli_run(
+        &["-B", "echo \"B\";", "-R", "<?php echo \"R\";", "-E", "echo \"E\";"],
+        Some("x\n"),
+    );
+    assert_eq!(rc, 255, "-R open tag rc");
+    assert_eq!(
+        out,
+        format!("B{}E", parse_err("Command line run code")),
+        "-R open tag stdout"
+    );
+    assert_eq!(err, "", "-R open tag stderr");
+    // -E with an open tag: B and R run, then the parse error, rc 255.
+    let (out, err, rc) = cli_run(
+        &["-B", "echo \"B\";", "-R", "echo \"R\";", "-E", "<?php echo \"E\";"],
+        Some("x\n"),
+    );
+    assert_eq!(rc, 255, "-E open tag rc");
+    assert_eq!(
+        out,
+        format!("BR{}", parse_err("Command line end code")),
+        "-E open tag stdout"
+    );
+    assert_eq!(err, "", "-E open tag stderr");
+    // Plain -B/-R/-E still works end to end.
+    let (out, err, rc) = cli_run(
+        &["-B", "echo \"B\";", "-R", "echo \"R\";", "-E", "echo \"E\";"],
+        Some("x\n"),
+    );
+    assert_eq!((rc, out.as_str(), err.as_str()), (0, "BRE", ""));
+}
