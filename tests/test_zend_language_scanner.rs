@@ -9053,3 +9053,107 @@ fn end_to_end_cli_server_router_path_round63() {
 
     let _ = std::fs::remove_dir_all(&base);
 }
+
+#[test]
+fn end_to_end_cli_server_short_body_round64() {
+    // Round 64: EOF before the full Content-Length body drops the
+    // request with no response — C's php_cli_server_client_read_request
+    // returns -1 ("unexpected EOF") on recv()==0 and the connection
+    // is closed without dispatching (php_cli_server.c:1896-1903).
+    // Rust's Content-Length branch used `Ok(0) => break` and served
+    // the partial body instead (probed in tmp/probe-r64): POST
+    // CL:10 + 5 bytes + FIN, GET CL:10 + 5 bytes + FIN, and POST
+    // CL:5 + 0 bytes + FIN all drop on the oracle. The chunked
+    // branch already dropped on EOF (round 49), so only the
+    // Content-Length branch needed the fix.
+    use std::io::{Read, Write};
+    let base = std::env::temp_dir().join(format!("php-c2rust-r64body-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let docroot = base.join("docroot");
+    std::fs::create_dir_all(&docroot).unwrap();
+    std::fs::write(
+        docroot.join("input.php"),
+        "<?php echo \"INPUT=\", json_encode(file_get_contents(\"php://input\")), \"\\n\";\n",
+    )
+    .unwrap();
+    let abs = docroot.to_string_lossy().into_owned();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let raw_fin = |port: u16, request: &[u8]| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream.write_all(request).unwrap();
+        stream.shutdown(std::net::Shutdown::Write).unwrap();
+        let mut buf = Vec::new();
+        // Round 53: a dropped request may arrive as RST instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let php = env!("CARGO_BIN_EXE_php");
+    let port = free_port();
+    let mut child = std::process::Command::new(php)
+        .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+
+    // POST with a short body, then FIN: dropped, no response.
+    let body = raw_fin(
+        port,
+        b"POST /input.php HTTP/1.1\r\nHost: x\r\nContent-Length: 10\r\nConnection: close\r\n\r\nhello",
+    );
+    assert_eq!(body, "", "short POST body must be dropped: {body:?}");
+
+    // POST with no body at all, then FIN: dropped, no response.
+    let body = raw_fin(
+        port,
+        b"POST /input.php HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\nConnection: close\r\n\r\n",
+    );
+    assert_eq!(body, "", "zero-byte POST body must be dropped: {body:?}");
+
+    // GET with a short body, then FIN: dropped, no response.
+    let body = raw_fin(
+        port,
+        b"GET /input.php HTTP/1.1\r\nHost: x\r\nContent-Length: 10\r\nConnection: close\r\n\r\nhello",
+    );
+    assert_eq!(body, "", "short GET body must be dropped: {body:?}");
+
+    // Truncated chunked body, then FIN: dropped (round 49
+    // regression cover — the chunked branch already did this).
+    let body = raw_fin(
+        port,
+        b"POST /input.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n5\r\nhel",
+    );
+    assert_eq!(body, "", "truncated chunked body must be dropped: {body:?}");
+
+    // Exact-length body, then FIN: served as before.
+    let body = raw_fin(
+        port,
+        b"POST /input.php HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello",
+    );
+    assert!(body.contains("HTTP/1.1 200 OK"), "exact body status: {body}");
+    assert!(body.contains("INPUT=\"hello\""), "exact body input: {body}");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&base);
+}

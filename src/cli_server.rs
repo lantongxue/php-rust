@@ -2697,16 +2697,30 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
             return Err(ReadFail::Malformed);
         }
         // The body may already be partly in `buf`; read the rest.
+        // Round 64: EOF before the full Content-Length body drops
+        // the request — C's php_cli_server_client_read_request
+        // returns -1 ("unexpected EOF") on recv()==0 and the
+        // connection is closed without dispatching
+        // (php_cli_server.c:1896-1903, recv_event_read_request
+        // case -1); the old `Ok(0) => break` served the partial
+        // body instead (probed: POST CL:10 + 5 bytes + FIN, GET
+        // CL:10 + 5 bytes + FIN, POST CL:5 + 0 bytes + FIN all
+        // drop on the oracle). A read error drops too, like the
+        // chunked branch and C's recv()<0 path.
         while body.len() < content_length {
             match stream.read(&mut chunk) {
-                Ok(0) => break,
+                Ok(0) => return Err(ReadFail::EofDuringRequest),
                 Ok(n) => {
                     if body.len() + n > content_length {
                         return Err(ReadFail::Malformed);
                     }
                     body.extend_from_slice(&chunk[..n])
                 }
-                Err(_) => break,
+                Err(e) => {
+                    return Err(ReadFail::Io(errno_string(
+                        e.raw_os_error().unwrap_or(0),
+                    )))
+                }
             }
         }
         body.truncate(content_length);
