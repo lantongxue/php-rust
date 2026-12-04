@@ -11385,3 +11385,411 @@ array(2) {
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_datetime_deep_round81() {
+    // Round 81: scouting found no new engine gap (511 cases
+    // across 25 batteries EM-FK, 509 SAME, the only 2 DIFFs
+    // the known lexbor -m non-gap), so per the round-24
+    // precedent this round lands oracle-verified e2e tests
+    // instead of engine changes. DateTime deep: immutable
+    // modify, DatePeriod, ISO intervals, diff invert, tz
+    // transitions, sun info, strtotime fixed-base, date_parse,
+    // createFromFormat, @0 timestamp, format chars, interval
+    // add, getdate/idate/gmdate, listIdentifiers, tz offsets,
+    // setDate/setTime/setISODate/modify - pinned by scoutEM
+    // (20/20 SAME) and scoutFI (20/20 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 81 e2e 1: DateTime deep (scoutEM 20/20, scoutFI 20/20 SAME)
+date_default_timezone_set('UTC');
+$d = new DateTimeImmutable('2020-02-29 12:00:00', new DateTimeZone('UTC'));
+$e = $d->modify('+1 day');
+var_dump($d->format('Y-m-d'), $e->format('Y-m-d'), $d === $e);
+
+$p = new DatePeriod(new DateTime('2020-01-01'), new DateInterval('P1D'), 3);
+foreach ($p as $x) echo $x->format('Y-m-d'), ' ';
+echo "\n";
+
+$i = new DateInterval('P1Y2M3DT4H5M6S');
+var_dump($i->y, $i->m, $i->d, $i->h, $i->i, $i->s, $i->invert);
+$j = DateInterval::createFromDateString('2 days 3 hours');
+var_dump($j->d, $j->h);
+
+$a = new DateTime('2020-01-01');
+$c = new DateTime('2020-03-15');
+$diff = $a->diff($c);
+var_dump($diff->days, $diff->m, $diff->d, $diff->invert);
+$back = $c->diff($a);
+var_dump($back->days, $back->invert);
+
+$tz = new DateTimeZone('America/New_York');
+$t = $tz->getTransitions(strtotime('2020-03-01 UTC'), strtotime('2020-04-01 UTC'));
+var_dump(count($t), $t[1]['abbr'], $t[1]['offset'], $t[1]['isdst']);
+
+$info = date_sun_info(strtotime('2020-06-21 UTC'), 51.5, -0.12);
+var_dump(gmdate('H:i', $info['sunrise']), gmdate('H:i', $info['sunset']), $info['transit'] > $info['sunrise']);
+var_dump(date_sunrise(strtotime('2020-06-21 UTC'), SUNFUNCS_RET_STRING, 51.5, -0.12));
+
+var_dump(gmdate('Y-m-d', strtotime('next Thursday', 1580515200)), gmdate('Y-m-d', strtotime('last day of February 2020', 0)));
+
+var_dump(date_parse('2020-02-29 12:34:56')['month'], date_parse_from_format('d/m/Y', '29/02/2020')['day']);
+$cf = DateTime::createFromFormat('Y-m-d|', '2020-02-29');
+var_dump($cf->format('Y-m-d H:i:s'), DateTime::getLastErrors()['warning_count']);
+
+$ts = new DateTime('@0', new DateTimeZone('UTC'));
+var_dump($ts->format('Y-m-d H:i:s e'), $ts->getTimestamp());
+
+$f = new DateTime('2020-06-21 12:00:00', new DateTimeZone('UTC'));
+var_dump($f->format('c'), $f->format('r'), $f->format('U'), $f->format('z'), $f->format('W'), $f->format('L'), $f->format('o'));
+
+$g = new DateTime('2020-01-31');
+var_dump($g->add(new DateInterval('P1M'))->format('Y-m-d'));
+$h = new DateTime('2020-02-29');
+var_dump($h->add(new DateInterval('P1Y'))->format('Y-m-d'));
+
+var_dump(getdate(1580515200)['wday'], getdate(1580515200)['yday'], idate('z', 1580515200));
+var_dump(gmdate('Y-m-d H:i:s', 0), gmdate('D, d M Y', 1580515200));
+
+$ids = DateTimeZone::listIdentifiers();
+var_dump(in_array('UTC', $ids), in_array('America/New_York', $ids), in_array('Asia/Shanghai', $ids), count($ids) > 400);
+var_dump($tz->getOffset(new DateTime('2020-01-01', new DateTimeZone('UTC'))), $tz->getOffset(new DateTime('2020-07-01', new DateTimeZone('UTC'))));
+var_dump(timezone_name_from_abbr('EST'), timezone_name_from_abbr('EST', -5 * 3600, 0));
+
+$sd = new DateTime('2020-01-01 00:00:00');
+$sd->setDate(2021, 12, 31);
+$sd->setTime(23, 59, 58);
+var_dump($sd->format('Y-m-d H:i:s'));
+$sd->setTimestamp(0);
+var_dump($sd->format('Y-m-d'));
+$iso = new DateTime;
+$iso->setISODate(2020, 10, 3);
+var_dump($iso->format('Y-m-d'));
+$md = new DateTime('2020-01-01');
+var_dump($md->modify('first day of next month')->format('Y-m-d'), $md->modify('last day of this month')->format('Y-m-d'));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round81 rc: {out} {err}");
+    assert_eq!(err, "", "round81 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2020-02-29"
+string(10) "2020-03-01"
+bool(false)
+2020-01-01 2020-01-02 2020-01-03 2020-01-04 
+int(1)
+int(2)
+int(3)
+int(4)
+int(5)
+int(6)
+int(0)
+int(2)
+int(3)
+int(74)
+int(2)
+int(14)
+int(0)
+int(74)
+int(1)
+int(2)
+string(3) "EDT"
+int(-14400)
+bool(true)
+string(5) "03:43"
+string(5) "20:21"
+bool(true)
+
+Deprecated: Constant SUNFUNCS_RET_STRING is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 29
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 29
+string(5) "03:41"
+string(10) "2020-02-06"
+string(10) "2020-02-29"
+int(2)
+int(29)
+
+Warning: Trying to access array offset on false in Command line code on line 35
+string(19) "2020-02-29 00:00:00"
+NULL
+string(26) "1970-01-01 00:00:00 +00:00"
+int(0)
+string(25) "2020-06-21T12:00:00+00:00"
+string(31) "Sun, 21 Jun 2020 12:00:00 +0000"
+string(10) "1592740800"
+string(3) "172"
+string(2) "25"
+string(1) "1"
+string(4) "2020"
+string(10) "2020-03-02"
+string(10) "2021-03-01"
+int(6)
+int(31)
+int(31)
+string(19) "1970-01-01 00:00:00"
+string(16) "Sat, 01 Feb 2020"
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+int(-18000)
+int(-14400)
+string(16) "America/New_York"
+string(16) "America/New_York"
+string(19) "2021-12-31 23:59:58"
+string(10) "1970-01-01"
+string(10) "2020-03-04"
+string(10) "2020-02-01"
+string(10) "2020-02-29"
+"#,
+    );
+}
+
+#[test]
+fn end_to_end_cli_files_deep_round81() {
+    // Round 81: file functions deep - file_get_contents offset
+    // and maxlen, FILE_APPEND|LOCK_EX, fgetcsv/fputcsv,
+    // fseek/ftell, flock, glob/GLOB_BRACE, fnmatch, realpath,
+    // stat/touch with a fixed timestamp, parse_ini_file,
+    // copy/rename/unlink, readfile, file(), fgets/feof,
+    // fwrite/ftruncate, is_dir/is_file, dirname/basename/
+    // pathinfo - pinned by scoutEQ (20/20 SAME). The script
+    // works in a fixed subdir of sys_get_temp_dir() and
+    // cleans it at start and end, so repeated runs agree.
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 81 e2e 2: file functions deep (scoutEQ 20/20 SAME)
+$dir = sys_get_temp_dir() . '/php-c2rust-r81-e2e';
+@mkdir($dir);
+foreach (glob($dir . '/*') ?: [] as $f) @unlink($f);
+
+file_put_contents($dir . '/f1.txt', '0123456789abcdef');
+var_dump(file_get_contents($dir . '/f1.txt', false, null, 5), file_get_contents($dir . '/f1.txt', false, null, 5, 3), file_get_contents($dir . '/f1.txt', false, null, 100));
+
+file_put_contents($dir . '/f2.txt', 'a');
+file_put_contents($dir . '/f2.txt', 'b', FILE_APPEND);
+file_put_contents($dir . '/f2.txt', 'c', FILE_APPEND | LOCK_EX);
+var_dump(file_get_contents($dir . '/f2.txt'));
+
+file_put_contents($dir . '/c.csv', "a,b,\"c,d\"\n1,2,3\n");
+$f = fopen($dir . '/c.csv', 'r');
+var_dump(fgetcsv($f), fgetcsv($f), fgetcsv($f));
+fclose($f);
+$f = fopen($dir . '/c2.csv', 'w');
+var_dump(fputcsv($f, ['a', 'b,c', 'd"e']), fputcsv($f, [1, 2, 3], ';'));
+fclose($f);
+var_dump(file_get_contents($dir . '/c2.csv'));
+
+file_put_contents($dir . '/f3.txt', '0123456789');
+$f = fopen($dir . '/f3.txt', 'r');
+var_dump(ftell($f), fseek($f, 5), ftell($f), fread($f, 3), fseek($f, -2, SEEK_END), fread($f, 2), fseek($f, 100));
+fclose($f);
+
+$f = fopen($dir . '/f4.txt', 'w');
+var_dump(flock($f, LOCK_EX | LOCK_NB), flock($f, LOCK_UN), flock($f, LOCK_SH | LOCK_NB));
+fclose($f);
+
+file_put_contents($dir . '/g1.php', '');
+file_put_contents($dir . '/g2.txt', '');
+var_dump(glob($dir . '/*.php'), glob($dir . '/*.{php,txt}', GLOB_BRACE), glob($dir . '/*.zzz'));
+var_dump(fnmatch('*.php', 'a.php'), fnmatch('*.php', 'a.txt'), fnmatch('a?.php', 'ab.php'), fnmatch('*.PHP', 'a.php', FNM_CASEFOLD));
+
+file_put_contents($dir . '/r.txt', 'x');
+var_dump(realpath($dir . '/../php-c2rust-r81-e2e/r.txt') !== false, realpath($dir . '/missing'), realpath($dir . '/./r.txt') !== false);
+
+file_put_contents($dir . '/s.txt', 'hello');
+$s = stat($dir . '/s.txt');
+var_dump($s['size'], $s[7]);
+var_dump(touch($dir . '/s.txt', 1000000000), filemtime($dir . '/s.txt'));
+
+file_put_contents($dir . '/i.ini', "a=1\nb=\"hello\"\n[c]\nd=2.5\n");
+var_dump(parse_ini_file($dir . '/i.ini'), parse_ini_file($dir . '/i.ini', true));
+
+file_put_contents($dir . '/o.txt', 'orig');
+var_dump(copy($dir . '/o.txt', $dir . '/o2.txt'), file_get_contents($dir . '/o2.txt'), rename($dir . '/o2.txt', $dir . '/o3.txt'), file_exists($dir . '/o3.txt'), unlink($dir . '/o3.txt'));
+
+file_put_contents($dir . '/rf.txt', 'ABC');
+var_dump(readfile($dir . '/rf.txt'));
+
+file_put_contents($dir . '/lines.txt', "a\nb\nc");
+var_dump(file($dir . '/lines.txt'), file($dir . '/lines.txt', FILE_IGNORE_NEW_LINES));
+
+file_put_contents($dir . '/g.txt', "line1\nline2");
+$f = fopen($dir . '/g.txt', 'r');
+var_dump(fgets($f), fgets($f), fgets($f), feof($f));
+fclose($f);
+
+$f = fopen($dir . '/w.txt', 'w');
+var_dump(fwrite($f, 'hello world'), ftruncate($f, 5));
+fclose($f);
+var_dump(file_get_contents($dir . '/w.txt'));
+
+var_dump(is_dir($dir), is_file($dir), is_dir($dir . '/missing'), file_exists($dir), is_readable($dir), is_writable($dir));
+var_dump(dirname('/a/b/c.txt'), dirname('/a/b/c.txt', 2), basename('/a/b/c.txt'), basename('/a/b/c.txt', '.txt'), pathinfo('/a/b/c.txt'));
+
+foreach (glob($dir . '/*') ?: [] as $f) @unlink($f);
+@rmdir($dir);
+var_dump(file_exists($dir));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round81 rc: {out} {err}");
+    assert_eq!(err, "", "round81 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(11) "56789abcdef"
+string(3) "567"
+string(0) ""
+string(3) "abc"
+
+Deprecated: fgetcsv(): the $escape parameter must be provided as its default value will change in Command line code on line 16
+
+Deprecated: fgetcsv(): the $escape parameter must be provided as its default value will change in Command line code on line 16
+
+Deprecated: fgetcsv(): the $escape parameter must be provided as its default value will change in Command line code on line 16
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(3) "c,d"
+}
+array(3) {
+  [0]=>
+  string(1) "1"
+  [1]=>
+  string(1) "2"
+  [2]=>
+  string(1) "3"
+}
+bool(false)
+
+Deprecated: fputcsv(): the $escape parameter must be provided as its default value will change in Command line code on line 19
+
+Deprecated: fputcsv(): the $escape parameter must be provided as its default value will change in Command line code on line 19
+int(15)
+int(6)
+string(21) "a,"b,c","d""e"
+1;2;3
+"
+int(0)
+int(0)
+int(5)
+string(3) "567"
+int(0)
+string(2) "89"
+int(0)
+bool(true)
+bool(true)
+bool(true)
+array(1) {
+  [0]=>
+  string(30) "/tmp/php-c2rust-r81-e2e/g1.php"
+}
+array(6) {
+  [0]=>
+  string(30) "/tmp/php-c2rust-r81-e2e/g1.php"
+  [1]=>
+  string(30) "/tmp/php-c2rust-r81-e2e/f1.txt"
+  [2]=>
+  string(30) "/tmp/php-c2rust-r81-e2e/f2.txt"
+  [3]=>
+  string(30) "/tmp/php-c2rust-r81-e2e/f3.txt"
+  [4]=>
+  string(30) "/tmp/php-c2rust-r81-e2e/f4.txt"
+  [5]=>
+  string(30) "/tmp/php-c2rust-r81-e2e/g2.txt"
+}
+array(0) {
+}
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+int(5)
+int(5)
+bool(true)
+int(1000000000)
+array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  string(5) "hello"
+  ["d"]=>
+  string(3) "2.5"
+}
+array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  string(5) "hello"
+  ["c"]=>
+  array(1) {
+    ["d"]=>
+    string(3) "2.5"
+  }
+}
+bool(true)
+string(4) "orig"
+bool(true)
+bool(true)
+bool(true)
+ABCint(3)
+array(3) {
+  [0]=>
+  string(2) "a
+"
+  [1]=>
+  string(2) "b
+"
+  [2]=>
+  string(1) "c"
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+string(6) "line1
+"
+string(5) "line2"
+bool(false)
+bool(true)
+int(11)
+bool(true)
+string(5) "hello"
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(true)
+bool(true)
+string(4) "/a/b"
+string(2) "/a"
+string(5) "c.txt"
+string(1) "c"
+array(4) {
+  ["dirname"]=>
+  string(4) "/a/b"
+  ["basename"]=>
+  string(5) "c.txt"
+  ["extension"]=>
+  string(3) "txt"
+  ["filename"]=>
+  string(1) "c"
+}
+bool(false)
+"#,
+    );
+}
