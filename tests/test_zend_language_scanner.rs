@@ -5674,3 +5674,305 @@ fn end_to_end_cli_server_expose_php_round48() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_chunked_round49() {
+    // Round 49: the -S server de-chunks Transfer-Encoding: chunked
+    // POST bodies (and the header/CL/pipelining rules around them).
+    // The server previously dropped every chunked body (the module
+    // doc said chunked was unsupported) and trimmed header values
+    // with trim() (C strips leading spaces only), parsed
+    // Content-Length strictly (C's http-parser skips spaces between
+    // digits and takes the last duplicate), and accepted pipelined
+    // bytes past the first request (C drops the request when one
+    // recv() holds more than the first request). Oracle probes are
+    // tmp/probe-r49/chunk-compare.py (40/40), header-compare.py
+    // (16/16), pipe-compare.py (10/10) — all byte-identical after
+    // the fix, Date/port normalized.
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r49srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("chunk.php"),
+        "<?php\nksort($_SERVER);\nforeach ($_SERVER as $k => $v) {\n    if (str_starts_with($k, 'HTTP_') || str_starts_with($k, 'CONTENT') || $k === 'REQUEST_METHOD' || $k === 'REQUEST_URI') {\n        echo \"$k=$v\\n\";\n    }\n}\nvar_dump($_POST);\nvar_dump(file_get_contents('php://input'));\necho \"END\\n\";\n",
+    )
+    .unwrap();
+
+    let (mut child, port) = {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let child = std::process::Command::new(php)
+            .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let post_raw = |raw: &[u8]| -> Vec<u8> {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream.write_all(raw).unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        buf
+    };
+    let text = |b: Vec<u8>| String::from_utf8_lossy(&b).into_owned();
+
+    // Chunked basic: two chunks de-chunk to "hello world".
+    let body = text(post_raw(
+        b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\n5\r\nhello\r\n6\r\n world\r\n0\r\n\r\n",
+    ));
+    assert!(body.contains("string(11) \"hello world\""), "chunked body de-chunked: {body}");
+
+    // Trailers: the LAST trailer line is dropped (C never flushes
+    // the pending header on message-complete); two trailers
+    // register only the first.
+    let body = text(post_raw(
+        b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\n0\r\nX-One: 1\r\nX-Two: 2\r\n\r\n",
+    ));
+    assert!(body.contains("HTTP_X_ONE=1"), "first trailer registers: {body}");
+    assert!(!body.contains("HTTP_X_TWO"), "last trailer is dropped: {body}");
+
+    // Chunked wins over Content-Length for the body, but the CL
+    // header stays in $_SERVER.
+    let body = text(post_raw(
+        b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nContent-Length: 3\r\nTransfer-Encoding: chunked\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\n5\r\nhello\r\n0\r\n\r\n",
+    ));
+    assert!(body.contains("CONTENT_LENGTH=3"), "CL stays in _SERVER: {body}");
+    assert!(body.contains("string(5) \"hello\""), "chunked body wins: {body}");
+
+    // Non-hex chunk size: the request is dropped, empty response.
+    assert!(
+        post_raw(
+            b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\nzz\r\nhello\r\n0\r\n\r\n",
+        )
+        .is_empty(),
+        "bad chunk size drops the request"
+    );
+    // TE list with anything but "chunked" tokens: dropped.
+    assert!(
+        post_raw(
+            b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: gzip, chunked\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\n5\r\nhello\r\n0\r\n\r\n",
+        )
+        .is_empty(),
+        "gzip, chunked drops the request"
+    );
+    // A TAB anywhere in the TE value: dropped.
+    assert!(
+        post_raw(
+            b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: \tchunked\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\n5\r\nhello\r\n0\r\n\r\n",
+        )
+        .is_empty(),
+        "tab in TE drops the request"
+    );
+
+    // Content-Length "5 5": C's http-parser skips spaces between
+    // digits, so the length is 55.
+    let mut raw = b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nContent-Length: 5 5\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\n".to_vec();
+    raw.extend_from_slice(&[b'A'; 55]);
+    let body = text(post_raw(&raw));
+    assert!(body.contains("string(55)"), "CL '5 5' reads 55 bytes: {body}");
+
+    // Duplicate Content-Length: the LAST wins for the body length.
+    let body = text(post_raw(
+        b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\nContent-Length: 6\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\nhello!",
+    ));
+    assert!(body.contains("string(6) \"hello!\""), "last duplicate CL wins: {body}");
+    assert!(body.contains("CONTENT_LENGTH=5, 6"), "joined CL stays in _SERVER: {body}");
+
+    // CL:0 with junk bytes in the same write: dropped.
+    assert!(
+        post_raw(
+            b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nContent-Length: 0\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\nhello",
+        )
+        .is_empty(),
+        "CL:0 + junk in one write drops the request"
+    );
+
+    // Pipelined GETs in one write: neither is served.
+    assert!(
+        post_raw(b"GET /chunk.php HTTP/1.0\r\nHost: x\r\n\r\nGET /chunk.php HTTP/1.0\r\nHost: x\r\n\r\n")
+            .is_empty(),
+        "pipelined GET+GET drops the request"
+    );
+
+    // Header values: C strips only LEADING spaces — trailing
+    // spaces and tabs are kept.
+    let body = text(post_raw(
+        b"GET /chunk.php HTTP/1.0\r\nHost: x\r\nX-Foo: bar \r\nX-Bar:\tbar\t\r\n\r\n",
+    ));
+    assert!(body.contains("HTTP_X_FOO=bar \n"), "trailing space kept: {body}");
+    assert!(body.contains("HTTP_X_BAR=\tbar\t\n"), "tabs kept: {body}");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_server_post_max_size_round49() {
+    // Round 49: a post_max_size overrun warns into the -S response
+    // body. The warning fires in request startup — sapi_activate()
+    // reads the POST body (urlencoded/chunked) or
+    // php_hash_environment() eagerly creates $_POST (multipart) —
+    // but the harness cleared the output capture AFTER
+    // request_startup, wiping it; only the live-streamed copy
+    // reached the server's stdout. The clear now runs at the
+    // per-request boundary inside request_startup (after INI
+    // registration, before sapi_activate), PG(during_request_startup)
+    // is set there and cleared when execution starts (so the
+    // warning attributes to "PHP Request Startup"), and the
+    // X-Powered-By block moved before php_hash_environment with a
+    // STARTUP_OUTPUT_SENT gate (see harness.rs). Oracle probes are
+    // tmp/probe-r49/probe-pms.py: urlencoded/chunked over-limit
+    // suppress X-Powered-By (the warning sends the headers before
+    // the block runs), multipart over-limit keeps it (its warning
+    // fires after the block), and a `-d auto_detect_line_endings=on`
+    // deprecation never lands in a -S response (it fires at INI
+    // registration, i.e. at server startup in C).
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r49pms-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("chunk.php"),
+        "<?php\nksort($_SERVER);\nforeach ($_SERVER as $k => $v) {\n    if (str_starts_with($k, 'HTTP_') || str_starts_with($k, 'CONTENT') || $k === 'REQUEST_METHOD' || $k === 'REQUEST_URI') {\n        echo \"$k=$v\\n\";\n    }\n}\nvar_dump($_POST);\nvar_dump(file_get_contents('php://input'));\necho \"END\\n\";\n",
+    )
+    .unwrap();
+
+    let serve = |extra_args: &[&str]| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-n"]);
+        cmd.args(extra_args);
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        let child = cmd
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let post_raw = |port: u16, raw: &[u8]| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream.write_all(raw).unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    // Content-Length over the limit: warning in the body, $_POST
+    // empty, php://input intact, no X-Powered-By.
+    let (mut child, port) = serve(&["-d", "post_max_size=10"]);
+    let body = post_raw(
+        port,
+        b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nContent-Length: 20\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\nxxxxxxxxxxxxxxxxxxxx",
+    );
+    assert!(
+        body.contains("PHP Request Startup: POST Content-Length of 20 bytes exceeds the limit of 10 bytes"),
+        "urlencoded over-limit warning with startup origin: {body}"
+    );
+    assert!(body.contains("array(0)"), "$_POST empty: {body}");
+    assert!(body.contains("string(20) \"xxxxxxxxxxxxxxxxxxxx\""), "php://input intact: {body}");
+    assert!(!body.contains("X-Powered-By"), "over-limit urlencoded suppresses X-Powered-By: {body}");
+
+    // Chunked over the limit: same warning, same suppression.
+    let body = post_raw(
+        port,
+        b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\n14\r\nxxxxxxxxxxxxxxxxxxxx\r\n0\r\n\r\n",
+    );
+    assert!(
+        body.contains("PHP Request Startup: POST Content-Length of 20 bytes exceeds the limit of 10 bytes"),
+        "chunked over-limit warning with startup origin: {body}"
+    );
+    assert!(!body.contains("X-Powered-By"), "over-limit chunked suppresses X-Powered-By: {body}");
+
+    // Under the limit: no warning, X-Powered-By present.
+    let body = post_raw(
+        port,
+        b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nContent-Length: 5\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\na=1&b",
+    );
+    assert!(!body.contains("POST Content-Length"), "under-limit has no warning: {body}");
+    assert!(body.contains("X-Powered-By: PHP/8.5.14-dev"), "under-limit keeps X-Powered-By: {body}");
+
+    // Multipart over the limit: warning with the startup origin,
+    // but X-Powered-By is KEPT (its warning fires after the block).
+    let mbody = {
+        let mut v = b"--BB\r\nContent-Disposition: form-data; name=\"f\"\r\n\r\n".to_vec();
+        v.extend_from_slice(&[b'y'; 30]);
+        v.extend_from_slice(b"\r\n--BB--\r\n");
+        v
+    };
+    let mut raw = format!(
+        "POST /chunk.php HTTP/1.1\r\nHost: x\r\nContent-Type: multipart/form-data; boundary=BB\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+        mbody.len()
+    )
+    .into_bytes();
+    raw.extend_from_slice(&mbody);
+    let body = post_raw(port, &raw);
+    assert!(
+        body.contains(&format!(
+            "PHP Request Startup: POST Content-Length of {} bytes exceeds the limit of 10 bytes",
+            mbody.len()
+        )),
+        "multipart over-limit warning with startup origin: {body}"
+    );
+    assert!(body.contains("X-Powered-By: PHP/8.5.14-dev"), "multipart over-limit keeps X-Powered-By: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // `-d auto_detect_line_endings=on`: the deprecation fires at
+    // INI registration (server startup in C) and must NOT land in
+    // a -S response; the post warning still does.
+    let (mut child, port) =
+        serve(&["-d", "post_max_size=10", "-d", "auto_detect_line_endings=on"]);
+    let body = post_raw(
+        port,
+        b"POST /chunk.php HTTP/1.1\r\nHost: x\r\nContent-Length: 20\r\nContent-Type: application/x-www-form-urlencoded\r\nConnection: close\r\n\r\nxxxxxxxxxxxxxxxxxxxx",
+    );
+    assert!(
+        !body.contains("auto_detect_line_endings is deprecated"),
+        "INI deprecation must not land in a -S response: {body}"
+    );
+    assert!(
+        body.contains("PHP Request Startup: POST Content-Length of 20 bytes exceeds the limit of 10 bytes"),
+        "post warning still lands in the response: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -1436,7 +1436,14 @@ pub unsafe extern "C" fn sapi_read_standard_form_data() {
     // (the post_max_size ini, in SG(post_max_size)) applies.
     let post_max_size = (*sg).post_max_size;
     if post_max_size > 0 && (*sg).request_info.content_length > post_max_size {
-        crate::zend::zend_error(
+        // Round 49: C calls php_error_docref here (SAPI.c:263), not
+        // zend_error — the docref path runs php_verror, which
+        // prepends the origin ("PHP Request Startup" during request
+        // startup). zend_error formats the raw message, so the
+        // warning showed with no origin at all while the oracle
+        // shows "PHP Request Startup: POST Content-Length ...".
+        crate::main_main::php_error_docref(
+            ::core::ptr::null(),
             crate::zend::E_WARNING,
             b"POST Content-Length of %ld bytes exceeds the limit of %ld bytes\0".as_ptr()
                 as *const ::core::ffi::c_char,
@@ -1467,7 +1474,10 @@ pub unsafe extern "C" fn sapi_read_standard_form_data() {
                         std::mem::transmute(body),
                         0,
                     );
-                    crate::zend::zend_error(
+                    // Round 49: php_error_docref, like C (SAPI.c) —
+                    // see the post_max_size warning above.
+                    crate::main_main::php_error_docref(
+                        ::core::ptr::null(),
                         crate::zend::E_WARNING,
                         b"POST data can't be buffered; all data discarded\0".as_ptr()
                             as *const ::core::ffi::c_char,
@@ -1476,7 +1486,9 @@ pub unsafe extern "C" fn sapi_read_standard_form_data() {
                 }
             }
             if post_max_size > 0 && (*sg).read_post_bytes > post_max_size {
-                crate::zend::zend_error(
+                // Round 49: php_error_docref, like C (SAPI.c:289).
+                crate::main_main::php_error_docref(
+                    ::core::ptr::null(),
                     crate::zend::E_WARNING,
                     b"Actual POST length does not match Content-Length, and exceeds %ld bytes\0"
                         .as_ptr() as *const ::core::ffi::c_char,

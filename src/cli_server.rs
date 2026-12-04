@@ -7,8 +7,9 @@
 //!
 //! - Listens on one address (port 0 = let the OS pick, the banner
 //!   prints the real port), serves one connection at a time.
-//! - Request line + headers + Content-Length body; no chunked
-//!   transfer encoding (PHP's http wrapper client never sends it).
+//! - Request line + headers + Content-Length body, or a
+//!   Transfer-Encoding: chunked body (round 49 — de-chunked like
+//!   C's llhttp parser; see read_request for the exact rules).
 //! - vpath translation walks up the path until an existing file or
 //!   directory is found (php_cli_server_request_translate_vpath):
 //!   a directory resolves to index.php/index.html, the remainder
@@ -305,8 +306,116 @@ fn header<'a>(headers: &'a [(String, String)], name: &str) -> Option<&'a str> {
         .map(|(_, v)| v.as_str())
 }
 
+/// Add one header to the lowercased `headers` table and the
+/// original-case `headers_orig` table, joining duplicates with ", "
+/// (C's php_cli_server.c `finish_header`, round 36 / gh16137).
+/// Used for the head section and for chunked trailers alike.
+fn add_header(
+    headers: &mut Vec<(String, String)>,
+    headers_orig: &mut Vec<(String, String)>,
+    name: &str,
+    value: &str,
+) {
+    let name_lc = name.to_ascii_lowercase();
+    let joined = match headers.iter_mut().find(|(n, _)| *n == name_lc) {
+        Some(e) => {
+            e.1.push_str(", ");
+            e.1.push_str(value);
+            e.1.clone()
+        }
+        None => {
+            headers.push((name_lc, value.to_string()));
+            value.to_string()
+        }
+    };
+    match headers_orig.iter_mut().find(|(n, _)| *n == name) {
+        Some(e) => e.1 = joined,
+        None => headers_orig.push((name.to_string(), joined)),
+    }
+}
+
+/// Read one CRLF-terminated line from `rest`, refilling from `stream`
+/// as needed. Returns None on EOF/error, if the line grows past
+/// 64 KiB without a CRLF (the same bound as the head section), or
+/// if a bare LF appears before any CRLF — C's parser errors on a
+/// lone LF in chunk framing and drops the request immediately
+/// (probed: LF-only chunk framing gets an empty response, not a
+/// hang waiting for more data).
+fn read_chunk_line(stream: &mut TcpStream, rest: &mut Vec<u8>) -> Option<Vec<u8>> {
+    loop {
+        if let Some(pos) = find_subslice(rest, b"\r\n") {
+            let line = rest[..pos].to_vec();
+            rest.drain(..pos + 2);
+            return Some(line);
+        }
+        if let Some(nl) = rest.iter().position(|&b| b == b'\n') {
+            if nl == 0 || rest[nl - 1] != b'\r' {
+                return None;
+            }
+        }
+        if rest.len() > 65536 {
+            return None;
+        }
+        let mut chunk = [0u8; 4096];
+        match stream.read(&mut chunk) {
+            Ok(0) => return None,
+            Ok(n) => rest.extend_from_slice(&chunk[..n]),
+            Err(_) => return None,
+        }
+    }
+}
+
+/// Parse a Content-Length value the way C's http-parser does:
+/// leading OWS is already stripped at storage; digits accumulate
+/// and SP (0x20) between digits is skipped ("5 5" is 55 — probed);
+/// anything else (tab, '+', '-', letters) or an empty value is an
+/// error, and so is overflow. On overflow C's server dies trying to
+/// allocate the body; we drop the request instead (deliberate).
+fn parse_content_length(v: &str) -> Option<usize> {
+    let mut n: usize = 0;
+    let mut any_digit = false;
+    for &b in v.as_bytes() {
+        if b == b' ' {
+            continue;
+        }
+        if !b.is_ascii_digit() {
+            return None;
+        }
+        any_digit = true;
+        n = n.checked_mul(10)?.checked_add((b - b'0') as usize)?;
+    }
+    if !any_digit {
+        return None;
+    }
+    Some(n)
+}
+
+/// Parse a chunk-size line: 1+ hex digits (case-insensitive, leading
+/// zeros fine), then only spaces / printable ASCII up to the end of
+/// the line (the `;extension` tail, or llhttp's leniency for
+/// `5 xyz`). A TAB or any other control byte after the size is
+/// rejected — probed: `5\t` drops the request while `5 ` and
+/// `5 xyz` are accepted.
+fn parse_chunk_size(line: &[u8]) -> Option<usize> {
+    let mut i = 0;
+    while i < line.len() && line[i].is_ascii_hexdigit() {
+        i += 1;
+    }
+    if i == 0 {
+        return None;
+    }
+    let size = usize::from_str_radix(std::str::from_utf8(&line[..i]).ok()?, 16).ok()?;
+    for &b in &line[i..] {
+        if !(0x20..=0x7e).contains(&b) {
+            return None;
+        }
+    }
+    Some(size)
+}
+
 /// Read one request: headers up to \r\n\r\n, then exactly
-/// Content-Length bytes of body. Returns None on EOF before any
+/// Content-Length bytes of body, or a de-chunked body when
+/// Transfer-Encoding: chunked. Returns None on EOF before any
 /// byte (readiness probe) or on a malformed/oversized request.
 fn read_request(stream: &mut TcpStream) -> Option<Request> {
     let mut buf: Vec<u8> = Vec::new();
@@ -352,6 +461,11 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
     };
     let mut headers: Vec<(String, String)> = Vec::new();
     let mut headers_orig: Vec<(String, String)> = Vec::new();
+    // Round 49: the last raw Content-Length value — duplicates are
+    // NOT an error in C (last wins for the body length; $_SERVER
+    // still shows the joined value, probed) — so track it here
+    // instead of reading the joined `headers` entry later.
+    let mut last_content_length: Option<String> = None;
     for line in lines {
         if line.is_empty() {
             continue;
@@ -365,39 +479,151 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
             // spelled differently adds a new key, gh16137).
             // Both vecs are built here so $_SERVER's HTTP_* keys
             // (which read `headers`) match C too.
-            let name_lc = name.trim().to_ascii_lowercase();
-            let name_orig = name.trim().to_string();
-            let value = value.trim().to_string();
-            let joined = match headers.iter_mut().find(|(n, _)| *n == name_lc) {
-                Some(e) => {
-                    e.1.push_str(", ");
-                    e.1.push_str(&value);
-                    e.1.clone()
+            // Round 49: C strips only LEADING SPACES from a header
+            // value — a leading TAB is kept (probed: `X-Foo:\tbar\t`
+            // stores "\tbar\t"), and trailing spaces/tabs are kept
+            // (`X-Foo: bar   ` stores "bar   ", and
+            // `Content-Length: 5 ` stores "5 " while still
+            // reading 5 body bytes).
+            let value = value.trim_start_matches(' ');
+            if name.trim().eq_ignore_ascii_case("content-length") {
+                last_content_length = Some(value.to_string());
+            }
+            add_header(
+                &mut headers,
+                &mut headers_orig,
+                name.trim(),
+                value,
+            );
+        }
+    }
+    // Round 49: Transfer-Encoding: chunked — C de-chunks the body
+    // with its llhttp parser (php_cli_server.c on_body accumulates
+    // the decoded bytes; request_info.content_length is the decoded
+    // length, so the existing set_server_request call below, which
+    // passes req.body.len(), is already right). The TE list must
+    // consist solely of "chunked" tokens (case-insensitive,
+    // trimmed); anything else — gzip, identity, an empty value, a
+    // stray comma — makes the oracle drop the connection with no
+    // response, so return None. Chunked wins over Content-Length
+    // for the body, but the Content-Length header itself stays in
+    // `headers` (C still reports CONTENT_LENGTH in $_SERVER when
+    // both are sent).
+    let te_chunked = match header(&headers, "transfer-encoding") {
+        None => false,
+        Some(v) => {
+            // Round 49: tokens are trimmed of SPACES only — a TAB
+            // anywhere in the value drops the request (probed:
+            // "\tchunked", "chunked\t", "  \tchunked" all dropped).
+            let ok = !v.is_empty()
+                && v.split(',').all(|t| {
+                    t.trim_matches(' ').eq_ignore_ascii_case("chunked")
+                });
+            if !ok {
+                return None;
+            }
+            true
+        }
+    };
+    let mut body: Vec<u8> = buf[head_end..].to_vec();
+    if te_chunked {
+        // The body may already be partly in `buf`; the rest is
+        // streamed in as the chunked framing demands. Chunk-size
+        // lines and the chunk data itself must end with CRLF —
+        // bare LF framing is rejected by C (probed), as are a
+        // non-hex size, data not followed by CRLF, and EOF before
+        // the terminal chunk + trailer terminator: all drop the
+        // request with no response.
+        let mut rest = std::mem::take(&mut body);
+        let mut decoded: Vec<u8> = Vec::new();
+        let mut trailers: Vec<Vec<u8>> = Vec::new();
+        loop {
+            let line = read_chunk_line(stream, &mut rest)?;
+            let size = parse_chunk_size(&line)?;
+            if size == 0 {
+                loop {
+                    let l = read_chunk_line(stream, &mut rest)?;
+                    if l.is_empty() {
+                        break;
+                    }
+                    trailers.push(l);
                 }
-                None => {
-                    headers.push((name_lc, value.clone()));
-                    value
+                break;
+            }
+            let need = size.checked_add(2)?;
+            while rest.len() < need {
+                let mut chunk = [0u8; 4096];
+                match stream.read(&mut chunk) {
+                    Ok(0) => return None,
+                    Ok(n) => rest.extend_from_slice(&chunk[..n]),
+                    Err(_) => return None,
                 }
-            };
-            match headers_orig.iter_mut().find(|(n, _)| *n == name_orig) {
-                Some(e) => e.1 = joined,
-                None => headers_orig.push((name_orig, joined)),
+            }
+            if &rest[size..size + 2] != b"\r\n" {
+                return None;
+            }
+            decoded.extend_from_slice(&rest[..size]);
+            rest.drain(..size + 2);
+        }
+        // C drops the LAST trailer line: its on_message_complete
+        // never flushes the pending header (probed — one trailer
+        // registers none, two register the first, three the first
+        // two; a garbage last line is dropped the same way). The
+        // rest register like ordinary headers (same join rules),
+        // and lines without ':' are ignored.
+        trailers.pop();
+        for l in trailers {
+            let s = String::from_utf8_lossy(&l).into_owned();
+            if let Some((name, value)) = s.split_once(':') {
+                add_header(
+                    &mut headers,
+                    &mut headers_orig,
+                    name.trim(),
+                    value.trim_start_matches(' '),
+                );
             }
         }
-    }
-    let content_length: usize = header(&headers, "content-length")
-        .and_then(|v| v.parse().ok())
-        .unwrap_or(0);
-    // The body may already be partly in `buf`; read the rest.
-    let mut body: Vec<u8> = buf[head_end..].to_vec();
-    while body.len() < content_length {
-        match stream.read(&mut chunk) {
-            Ok(0) => break,
-            Ok(n) => body.extend_from_slice(&chunk[..n]),
-            Err(_) => break,
+        // Round 49: bytes past the complete message in the same
+        // recv drop the request (see the Content-Length branch).
+        if !rest.is_empty() {
+            return None;
         }
+        body = decoded;
+    } else {
+        // Round 49: a present-but-invalid Content-Length drops the
+        // request (C's parser errors: "abc", "+5", "-1", "5\t5",
+        // empty — all probed); a missing one means an empty body.
+        // The length comes from the LAST raw value, not the joined
+        // "5, 6" entry in `headers`.
+        let content_length: usize = match &last_content_length {
+            None => 0,
+            Some(v) => parse_content_length(v)?,
+        };
+        // Round 49: C does one recv() per read and drops the
+        // request when that recv holds bytes past the complete
+        // message (nbytes_consumed != nbytes_read — probed:
+        // pipelined requests, trailing garbage, and CL:0 + junk
+        // all get no response). Bytes already buffered past the
+        // body, or a body read that over-delivers past the body,
+        // are the same thing here: drop.
+        if body.len() > content_length {
+            return None;
+        }
+        // The body may already be partly in `buf`; read the rest.
+        while body.len() < content_length {
+            match stream.read(&mut chunk) {
+                Ok(0) => break,
+                Ok(n) => {
+                    if body.len() + n > content_length {
+                        return None;
+                    }
+                    body.extend_from_slice(&chunk[..n])
+                }
+                Err(_) => break,
+            }
+        }
+        body.truncate(content_length);
     }
-    body.truncate(content_length);
     Some(Request {
         method,
         target,

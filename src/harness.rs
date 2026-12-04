@@ -3366,6 +3366,36 @@ pub unsafe fn request_startup() {
         // register_main_symbols needs it before this Once runs.)
         mo::php_output_direct = Some(capture_write);
     });
+    // Round 49: the per-request boundary. Everything above is
+    // module startup (INI_INIT, MINITs — C's php_module_startup,
+    // once per process, whose output goes to the process's
+    // stdout/stderr, never into a response); everything below is
+    // request startup (C's php_request_startup, per request).
+    // Three things happen here, in C's order:
+    // (a) The capture is cleared. It must start empty for the
+    // request — the -S server reuses it as the response body —
+    // but the clear has to sit AFTER the module-startup output
+    // (a `-d auto_detect_line_endings=on` deprecation fires once,
+    // at INI registration, and the oracle never puts it in a
+    // -S response) and BEFORE sapi_activate() (whose post_max_size
+    // warning belongs in the response body). Round 25 had the
+    // clear after request_startup, which dropped the warning too.
+    OUTPUT.lock().unwrap().clear();
+    // (b) Module startup ends here (moved up from the end of this
+    // function): php_harness_module_startup_done() flips
+    // module_startup off, so php_verror attributes the request
+    // phase to "PHP Request Startup", not "PHP Startup" — the
+    // post_max_size warning fires below, in sapi_activate().
+    mm::php_harness_module_startup_done();
+    // (c) Request startup begins: PG(during_request_startup) = 1
+    // (main/main.c:1920). The harness never set it — the
+    // translated php_request_startup does, but the harness mirrors
+    // request startup here and never calls it — so php_verror
+    // attributed startup warnings to "Unknown" (multipart) or
+    // nothing (urlencoded, which bypassed php_verror entirely
+    // before round 49). Cleared at the top of eval_code_unit_full,
+    // mirroring php_execute_script (main/main.c:2634).
+    mm::core_globals.during_request_startup = true;
     // Per request (mirrors php_request_startup, main/main.c:1922):
     // reset the output globals and the handler stack.
     mo::php_output_activate();
@@ -3378,7 +3408,16 @@ pub unsafe fn request_startup() {
     // on first output; the stub is now a faithful implementation,
     // so the hardwire is gone and header() works before output —
     // see zend_alloc_shim.rs.)
+    // Round 49: sample whether sapi_activate() wrote anything
+    // (see STARTUP_OUTPUT_SENT) — the post_max_size warning is
+    // the only output it can produce, and C sends the headers on
+    // it, which the X-Powered-By block below must know about.
+    let output_before_sapi = OUTPUT.lock().unwrap().len();
     crate::zend_alloc_shim::sapi_activate();
+    STARTUP_OUTPUT_SENT.store(
+        OUTPUT.lock().unwrap().len() > output_before_sapi,
+        std::sync::atomic::Ordering::SeqCst,
+    );
     // Round 48: zend_signal_activate + zend_set_timeout
     // (php_request_startup, main/main.c:1935-1943, translated in
     // main_main.rs:6064) — the harness never called either, so
@@ -3417,10 +3456,11 @@ pub unsafe fn request_startup() {
     // entries cannot leak into the next request.
     *MAP_PTR_LAST_BASE.lock().unwrap() = c::compiler_globals.map_ptr_last;
     // Round 16: mirror the end of php_module_startup (which the
-    // harness never calls) — flip the startup flags so php_verror
-    // attributes runtime errors to the active function name instead
-    // of "PHP Startup". Idempotent; runs every request_startup.
-    mm::php_harness_module_startup_done();
+    // harness never calls) — php_harness_module_startup_done() used
+    // to run here, but round 49 moved it up to the per-request
+    // boundary above (before php_output_activate), so the post
+    // warning in sapi_activate() already attributes to "PHP Request
+    // Startup". It is idempotent, so no second call is needed.
     // Round 19: mark the modules activated (php_module_startup sets
     // core_globals.modules_activated; the harness never calls it).
     // php_log_err_with_severity formats error_log timestamps in the
@@ -5643,6 +5683,18 @@ unsafe fn eval_code_unit_full(
     stdin_bytes: Option<&[u8]>,
     via_filename: Option<&[u8]>,
 ) -> (Option<i32>, bool, bool) {
+    // Round 49: C clears PG(during_request_startup) at the top of
+    // php_execute_script (main/main.c:2634) — from here on, errors
+    // attribute to the running code, not "PHP Request Startup".
+    // Every execute path funnels through here (Execute arm,
+    // PROCESS_STDIN loop, auto_prepend/auto_append chain), so this
+    // is the one place to clear the flag request_startup set (see
+    // the per-request boundary there). The lint path never calls
+    // this function, so a lint compile error keeps the startup
+    // attribution, like C's do_cli lint (which never executes).
+    // Idempotent: the prepend/primary/append chain calls this
+    // three times per request; only the first clear matters.
+    mm::core_globals.during_request_startup = false;
     // Round 33: C's php_execute_script compiles the primary script
     // via zend_compile_file with the file handle's opened_path —
     // the expanded real path (main/main.c: php_execute_script
@@ -5962,6 +6014,10 @@ unsafe fn run_script_inner(
     // strip, --ini) must not see a stale true from an earlier
     // request.
     ROUTER_HEADERS_SENT.store(false, std::sync::atomic::Ordering::SeqCst);
+    // Round 49: same reset for STARTUP_OUTPUT_SENT (see the
+    // X-Powered-By block) — a request with no POST overrun must
+    // not inherit a stale true from an earlier request.
+    STARTUP_OUTPUT_SENT.store(false, std::sync::atomic::Ordering::SeqCst);
     // Round 18: the fatal-error bailout. C's CLI wraps execute in
     // zend_first_try/zend_catch (sapi/cli/php.c do_cli); php_error_cb
     // longjmps there on fatal errors (see the cli_error_cb tail).
@@ -6003,14 +6059,13 @@ unsafe fn run_script_inner(
     // Round 25: in cli_mode, enable live output BEFORE request_startup
     // so startup errors stream like the oracle CLI prints them. A
     // `-d auto_detect_line_endings=on` deprecation fires once, at
-    // registration, and the oracle shows it before the script output;
-    // the harness dropped it in the clear below, so after the
-    // round-25 -d-loop fix (which stopped the per-request re-fire)
-    // the CLI showed 0 deprecations instead of the oracle's 1. The
-    // clear still runs: the streamed bytes are already on stdout,
-    // and the capture must start empty for the request (the -S
-    // server reuses the capture as the response body). e2e tests
-    // (cli_mode=false) keep capturing without streaming.
+    // registration, and the oracle shows it before the script output.
+    // Round 49: the capture is cleared inside request_startup, at
+    // the per-request boundary (after INI registration, before
+    // sapi_activate) — the deprecation is dropped from the capture
+    // (it streamed already) while the post_max_size warning, fired
+    // later in sapi_activate(), is kept. e2e tests (cli_mode=false)
+    // keep capturing without streaming.
     if cli_mode {
         OUTPUT_STREAMING.store(true, std::sync::atomic::Ordering::SeqCst);
     }
@@ -6028,7 +6083,6 @@ unsafe fn run_script_inner(
     // must see it cleared again.
     c::compiler_globals.skip_shebang =
         cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst);
-    OUTPUT.lock().unwrap().clear();
     // Round 19: live output for cli_mode (see output_write): the CLI
     // must stream like C's SAPI, or interactive children deadlock
     // waiting for output the child only emits at exit. Enabled
@@ -6389,13 +6443,6 @@ unsafe fn run_script_inner(
     // still run with the 8 MiB default limit. Cheap (one
     // /proc/self/maps scan) and idempotent, so per request is fine.
     crate::zend_call_stack::zend_call_stack_init();
-    // Round 17: php_hash_environment (main/php_variables.c, called
-    // from php_request_startup): registers $argv/$argc into
-    // EG(symbol_table) from SG(request_info).argc/argv and activates
-    // the auto-globals (php_auto_globals_create_server copies
-    // $argc/$argv into $_SERVER['argc'/'argv'], and
-    // sapi_cli_register_variables fills the rest of $_SERVER).
-    let _ = mv::php_hash_environment();
     // Round 48: mirror php_request_startup's X-Powered-By
     // (main/main.c, translated in main_main.rs:6079): `if
     // (PG(expose_php) && !SG(headers_sent))
@@ -6407,12 +6454,30 @@ unsafe fn run_script_inner(
     // php_request_startup) sent no X-Powered-By under -S while
     // the harness still sent it (probed). Moved here, after the
     // -d loop — the same reason the round-37 output-handler
-    // block sits here. No output has happened yet, so
-    // headers_sent is still 0; on the plain CLI the CLI header
+    // block sits here. On the plain CLI the CLI header
     // handler discards it (sapi_header_add_op frees instead of
     // storing), so headers_list() stays empty there, like C. The
     // version comes from mm::PHP_VERSION, not a literal.
-    if mm::core_globals.expose_php && shim::sapi_globals.headers_sent == 0 {
+    // Round 49: this block now sits BEFORE php_hash_environment
+    // below, matching C's php_request_startup order (X-Powered-By
+    // at main.c:1949, output handler at 1953, php_hash_environment
+    // at 1966) — the harness had it after, which put the
+    // multipart post_max_size warning (fired by
+    // php_hash_environment's eager $_POST creation) before the
+    // header. And the gate gains STARTUP_OUTPUT_SENT: C's check
+    // is `!SG(headers_sent)`, and a urlencoded/chunked over-limit
+    // POST warns in sapi_activate — before this block — through
+    // the output layer with no buffer active yet, which sends the
+    // headers; the harness's cli_error_cb writes straight to the
+    // capture and never marks headers_sent, so the flag carries
+    // that fact (see request_startup). The multipart warning fires
+    // after this block, so it never suppresses the header — the
+    // oracle sends X-Powered-By for it, and now so does the
+    // harness (probed).
+    if mm::core_globals.expose_php
+        && shim::sapi_globals.headers_sent == 0
+        && !STARTUP_OUTPUT_SENT.load(std::sync::atomic::Ordering::SeqCst)
+    {
         let version =
             unsafe { std::ffi::CStr::from_ptr(mm::PHP_VERSION.as_ptr()) }
                 .to_str()
@@ -6482,6 +6547,23 @@ unsafe fn run_script_inner(
         mo::php_output_set_implicit_flush(1);
     }
 
+    // Round 17: php_hash_environment (main/php_variables.c, called
+    // from php_request_startup): registers $argv/$argc into
+    // EG(symbol_table) from SG(request_info).argc/argv and activates
+    // the auto-globals (php_auto_globals_create_server copies
+    // $argc/$argv into $_SERVER['argc'/'argv'], and
+    // sapi_cli_register_variables fills the rest of $_SERVER).
+    // Round 49: runs after the output-handler block now, like C
+    // (X-Powered-By at main.c:1949, output handler at 1953,
+    // php_hash_environment at 1966) — its eager $_POST creation
+    // fires the multipart post_max_size warning here, with
+    // during_request_startup still set (cleared only when
+    // execution starts, in eval_code_unit_full), so the warning
+    // attributes to "PHP Request Startup" like the oracle.
+    // It also sits after the X-Powered-By block (see above), so
+    // that warning never suppresses the header — the oracle sends
+    // X-Powered-By for it, and now so does the harness (probed).
+    let _ = mv::php_hash_environment();
     // Round 42: the startup sequence is done — clear the fatal
     // backtrace suppression (see SUPPRESS_FATAL_BACKTRACE) so the
     // script phase below (compile + run, all modes) shows the
@@ -7066,6 +7148,26 @@ pub static ROUTER_HEADERS_SENT: std::sync::atomic::AtomicBool =
 pub fn router_headers_sent() -> bool {
     ROUTER_HEADERS_SENT.load(std::sync::atomic::Ordering::SeqCst)
 }
+
+/// Round 49: whether any output was written to the capture during
+/// request_startup's sapi_activate() — i.e. the post_max_size
+/// overrun warning (the only output sapi_activate can produce).
+/// In C that warning goes through php_error_cb → php_output_write
+/// with no output buffer active yet, so the headers are sent
+/// (php_output_header → sapi_send_headers) and php_request_startup's
+/// X-Powered-By block (`expose_php && !headers_sent`) skips the
+/// header. The harness's cli_error_cb writes straight to the
+/// capture and never marks headers_sent, so the block would add
+/// X-Powered-By anyway — probed: the oracle sends no X-Powered-By
+/// for an over-limit urlencoded/chunked POST, the harness did.
+/// Sampled around sapi_activate() in request_startup (the capture
+/// is empty there — the clear just ran — so any growth is the
+/// warning); reset at the top of run_script_inner; read by the
+/// X-Powered-By block below. The multipart warning does NOT set
+/// this: it fires later, in php_hash_environment, after the
+/// X-Powered-By block — and the oracle sends X-Powered-By for it.
+pub static STARTUP_OUTPUT_SENT: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
 
 /// Round 35: the server variables for the current request, in C's
 /// registration order (sapi_cli_server_register_variables,
