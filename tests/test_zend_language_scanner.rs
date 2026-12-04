@@ -10484,3 +10484,185 @@ fn end_to_end_cli_server_var_defined_round74() {
         "eager _SERVER carries argv/argc: {text}"
     );
 }
+
+#[test]
+fn end_to_end_cli_headers_cli_mode_round75() {
+    // Round 75: CLI-mode header behavior, pinned by scouting
+    // (tmp/probe-r75/scoutAK.py, all 29/29 SAME). The CLI SAPI
+    // discards headers: header() returns NULL and headers_list()
+    // stays empty even before any output, while setcookie()
+    // still returns true; http_response_code() starts false,
+    // setting it returns true and the value sticks. A header()
+    // after output warns "Cannot modify header information -
+    // headers already sent" on both sides (the warning names
+    // Command line code here, test.php under run_script_named).
+    // Runs the bin as a subprocess: the response code and the
+    // headers-sent flag are process-wide harness state, so an
+    // in-process run would pollute end_to_end_headers_cli (which
+    // expects http_response_code() to read false) and
+    // end_to_end_headers_sent_harness in the same test process
+    // — the first version of this test did exactly that (3
+    // failures: this test plus those two old ones).
+    // No engine change this round; this test only pins behavior
+    // the scouting batteries verified against the oracle.
+    let php = env!("CARGO_BIN_EXE_php");
+    let code = "$a = http_response_code(); $b = http_response_code(404); $c = http_response_code(); $d = header('X-A: 1'); $l1 = headers_list(); $e = setcookie('a', 'b'); $l2 = headers_list(); header_remove('X-A'); echo 'rc0:', var_export($a, true), \"\\n\"; echo 'set:', var_export($b, true), \"\\n\"; echo 'rc1:', var_export($c, true), \"\\n\"; echo 'hdr:', var_export($d, true), \"\\n\"; echo 'list1:', json_encode($l1), \"\\n\"; echo 'cookie:', var_export($e, true), \"\\n\"; echo 'list2:', json_encode($l2), \"\\n\"; echo 'after-out:'; $f = header('X-B: 2'); echo var_export($f, true), \"\\n\";";
+    let out = std::process::Command::new(php)
+        .args(["-r", code])
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "exit: {}", out.status);
+    assert!(
+        out.stderr.is_empty(),
+        "stderr: {:?}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert!(text.contains("rc0:false"), "http_response_code() starts false: {text}");
+    assert!(text.contains("set:true"), "setting the code returns true: {text}");
+    assert!(text.contains("rc1:404"), "the code sticks: {text}");
+    assert!(text.contains("hdr:NULL"), "header() returns NULL in CLI: {text}");
+    assert!(text.contains("list1:[]"), "headers_list() stays empty in CLI: {text}");
+    assert!(text.contains("cookie:true"), "setcookie() returns true in CLI: {text}");
+    assert!(text.contains("list2:[]"), "setcookie() adds nothing to headers_list() in CLI: {text}");
+    assert!(
+        text.contains("Cannot modify header information - headers already sent"),
+        "header() after output warns: {text}"
+    );
+    assert!(
+        text.contains("Command line code:1"),
+        "warning names the -r source: {text}"
+    );
+    assert!(
+        text.trim_end().ends_with("NULL"),
+        "header() after output still returns NULL: {text}"
+    );
+}
+
+#[test]
+fn end_to_end_cli_server_request_vars_round75() {
+    // Round 75: -S request-variable population ($_GET/$_POST/
+    // $_COOKIE/$_REQUEST, setcookie/setrawcookie wire headers,
+    // header_remove, http_response_code), pinned by scouting
+    // (tmp/probe-r75/scoutAH.py, 21/21 SAME, and scoutAF.py
+    // multipart/server cases). The oracle and the Rust server
+    // agree byte-for-byte on all of these after Date normalization;
+    // this test pins the shapes in the e2e suite. No engine
+    // change this round.
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r75srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("req.php"),
+        "<?php echo json_encode([$_GET, $_POST, $_COOKIE, $_REQUEST]); echo \"\\n\"; echo $_SERVER['QUERY_STRING'] ?? 'no-qs', \"\\n\"; echo $_SERVER['REQUEST_METHOD'], \"\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("cookie.php"),
+        "<?php setcookie('c1', 'v1', 0, '/'); setcookie('c2', 'v2', ['expires'=>0, 'path'=>'/', 'httponly'=>true, 'samesite'=>'Lax']); setrawcookie('c3', 'a%20b'); header('X-Test: hi'); var_dump(headers_list()); echo 'done';\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("rcode.php"),
+        "<?php http_response_code(201); var_dump(http_response_code()); echo 'created';\n",
+    )
+    .unwrap();
+
+    let php = env!("CARGO_BIN_EXE_php");
+    let serve = || -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let child = std::process::Command::new(php)
+            .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let raw = |port: u16, req: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream.write_all(req.as_bytes()).unwrap();
+        let mut buf = Vec::new();
+        // Round 53: tolerate RST on read; assert on the body.
+        let _ = stream.read_to_end(&mut buf);
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let (mut child, port) = serve();
+    let body = raw(
+        port,
+        "GET /req.php?a=1&b=two&c[]=x&c[]=y HTTP/1.1\r\nHost: x\r\nCookie: k1=v1; k2=v%202\r\nConnection: close\r\n\r\n",
+    );
+    assert!(body.contains("\"a\":\"1\""), "GET a: {body}");
+    assert!(body.contains("\"b\":\"two\""), "GET b: {body}");
+    assert!(body.contains("\"c\":[\"x\",\"y\"]"), "GET array: {body}");
+    assert!(body.contains("\"k1\":\"v1\""), "COOKIE k1: {body}");
+    assert!(body.contains("\"k2\":\"v 2\""), "COOKIE k2 url-decoded: {body}");
+    assert!(
+        body.contains("a=1&b=two&c[]=x&c[]=y"),
+        "QUERY_STRING verbatim: {body}"
+    );
+    assert!(body.ends_with("GET\n"), "REQUEST_METHOD: {body}");
+
+    let body = raw(
+        port,
+        "POST /req.php?a=9 HTTP/1.1\r\nHost: x\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 11\r\nConnection: close\r\n\r\np=1&q=hello",
+    );
+    assert!(body.contains("\"a\":\"9\""), "POST keeps GET a: {body}");
+    assert!(body.contains("\"p\":\"1\""), "POST p: {body}");
+    assert!(body.contains("\"q\":\"hello\""), "POST q: {body}");
+    assert!(body.contains("a=9"), "POST QUERY_STRING: {body}");
+    assert!(body.ends_with("POST\n"), "POST method: {body}");
+
+    let body = raw(
+        port,
+        "GET /cookie.php HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n",
+    );
+    assert!(body.contains("Set-Cookie: c1=v1; path=/"), "setcookie c1: {body}");
+    assert!(
+        body.contains("Set-Cookie: c2=v2; path=/; HttpOnly; SameSite=Lax"),
+        "setcookie c2 options: {body}"
+    );
+    assert!(body.contains("Set-Cookie: c3=a%20b"), "setrawcookie c3: {body}");
+    assert!(body.contains("X-Test: hi"), "custom header: {body}");
+    assert!(
+        body.contains("\"Set-Cookie: c1=v1; path=/\""),
+        "headers_list c1: {body}"
+    );
+    assert!(body.contains("done"), "cookie body: {body}");
+
+    let body = raw(
+        port,
+        "GET /rcode.php HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n",
+    );
+    assert!(
+        body.starts_with("HTTP/1.1 201 Created"),
+        "response code 201: {body}"
+    );
+    assert!(body.contains("int(201)"), "http_response_code() reads 201: {body}");
+    assert!(body.contains("created"), "rcode body: {body}");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
