@@ -1032,7 +1032,19 @@ pub unsafe fn request_startup() {
     } else {
         None
     };
-    shim::sapi_module.log_message = Some(crate::zend_alloc_shim::sapi_cli_log_message);
+    // Round 67: in server mode the log_message is the server's
+    // (sapi_cli_server_log_message, sapi/cli/php_cli_server.c:800)
+    // — it writes "[date] msg" through the server log, while the
+    // CLI's writes the bare message. Without this a -S
+    // display_startup_errors=0 startup warning logged as "PHP
+    // Warning: ..." with no [date] prefix (round 66 gap); the
+    // same switch covers request-time log lines (log_errors=1),
+    // which C prefixes the same way.
+    shim::sapi_module.log_message = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        Some(crate::cli_server::sapi_cli_server_log_message)
+    } else {
+        Some(crate::zend_alloc_shim::sapi_cli_log_message)
+    };
     // Round 35: in server mode the register function is the
     // cli-server one (sapi_cli_server_register_variables,
     // sapi/cli/php_cli_server.c:687) — C registers exactly the
@@ -3481,6 +3493,17 @@ pub unsafe fn request_startup() {
         unsafe {
             *libc::__errno_location() = saved_errno;
         }
+    }
+    // Round 67: server module-startup-only call (see
+    // server_module_startup): the -S server runs the
+    // module-startup region at process start, before the banner,
+    // so return here — the per-request boundary below (capture
+    // clear, php_output_activate, sapi_activate, timeout arming)
+    // is per request and must not run at server start. The first
+    // request re-enters with the flag clear and runs the whole
+    // function; the Onces above skip.
+    if MODULE_STARTUP_ONLY.load(std::sync::atomic::Ordering::SeqCst) {
+        return;
     }
     // Round 49: the per-request boundary. Everything above is
     // module startup (INI_INIT, MINITs — C's php_module_startup,
@@ -7401,6 +7424,63 @@ pub static SERVER_MODE: std::sync::atomic::AtomicBool =
 
 pub fn set_server_mode(on: bool) {
     SERVER_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Round 67: module-startup-only mode for the -S server start
+/// (see server_module_startup). While set, request_startup()
+/// returns right after its module-startup region (after the
+/// round-60 errno restore), before the per-request boundary.
+/// Only ever set by server_module_startup itself, cleared before
+/// it returns, so the first request runs the whole function.
+static MODULE_STARTUP_ONLY: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Round 67: run the module-startup region of request_startup()
+/// at -S process start (called from run_server, after
+/// set_server_mode, before print_banner). C's main runs
+/// php_module_startup before do_cli_server
+/// (sapi/cli/php_cli.c:1355), so -d extension warnings, the
+/// auto_detect deprecation and MINIT failures happen before the
+/// banner; the harness used to run all of it lazily on the first
+/// request (the Onces inside request_startup), so the server
+/// printed the banner and listened first, and a failing browscap
+/// killed the process on the first request instead of at startup
+/// (rc 254, no banner — probed). The flag makes request_startup
+/// return before the per-request boundary (no capture clear, no
+/// php_output_activate, no sapi_activate, no timeout arming —
+/// arming the ITIMER_PROF with no request running would fire
+/// SIGPROF into the accept loop); the first request re-enters
+/// request_startup with the flag clear and runs the whole
+/// function, the Onces above skipping. A startup fatal inside
+/// the region needs no bailout: EG(bailout) is NULL at server
+/// start, so cli_error_cb's tail cannot longjmp, and the only
+/// E_CORE_ERROR there (browscap MINIT failure) exits -2 directly
+/// in cli_error_cb, matching the oracle's 254.
+pub unsafe fn server_module_startup() {
+    // Round 67: run_script_inner's pre-request_startup setup,
+    // which the early call otherwise skips. The MM must be
+    // started (start_memory_manager + interned_strings_init)
+    // before any allocation in the module-startup region — without
+    // it the first zend_startup_constants allocation segfaults
+    // (the server path never ran init_mm_for_tests; only each
+    // request's run_script_inner does). Hold the guard only for
+    // this call: the first request re-locks it, and a guard held
+    // across run_server would deadlock it. cli_error_cb must be
+    // wired or startup warnings/fatals go through
+    // zend_error_cb_default (no display_startup_errors gates, no
+    // HTML format, no exit(-2) on browscap). The fatal backtrace
+    // is suppressed for the call, like run_script_inner's startup
+    // sequence (restored after: the first request re-arms it).
+    // activate_interned_strings runs under the guard, in
+    // run_script_inner's order (activation before module startup).
+    let _mm = crate::init_mm_for_tests();
+    z::zend_error_cb = Some(cli_error_cb);
+    SUPPRESS_FATAL_BACKTRACE.store(true, std::sync::atomic::Ordering::SeqCst);
+    activate_interned_strings();
+    MODULE_STARTUP_ONLY.store(true, std::sync::atomic::Ordering::SeqCst);
+    request_startup();
+    MODULE_STARTUP_ONLY.store(false, std::sync::atomic::Ordering::SeqCst);
+    SUPPRESS_FATAL_BACKTRACE.store(false, std::sync::atomic::Ordering::SeqCst);
 }
 
 /// Round 41: reflection mode for the CLI's --rf/--rc/--re/--rz/

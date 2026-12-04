@@ -1390,6 +1390,26 @@ fn log_line(msg: &str) {
     let _ = std::io::stderr().flush();
 }
 
+/// Round 67: `sapi_cli_server_log_message`
+/// (sapi/cli/php_cli_server.c:800) — the cli-server SAPI's
+/// log_message: the server log write (sapi_cli_server_log_write,
+/// php_cli_server.c:771: "[date] msg", log level 3, always on at
+/// the default level). Wired as sapi_module.log_message in server
+/// mode (see the SAPI wiring in harness.rs); the CLI keeps
+/// sapi_cli_log_message's bare eprintln. php_log_err_with_severity
+/// calls it when error_log is unset, so -S log lines (startup
+/// warnings with display_startup_errors=0, request-time warnings
+/// with log_errors=1) carry the [date] prefix like the oracle's.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_cli_server_log_message(
+    message: *const ::core::ffi::c_char,
+    _syslog_type: ::core::ffi::c_int,
+) {
+    if !message.is_null() {
+        log_line(&unsafe { std::ffi::CStr::from_ptr(message) }.to_string_lossy());
+    }
+}
+
 /// The startup banner the .inc polls for:
 /// `PHP <version> Development Server (http://host:port) started`.
 /// C logs it through logf too, so it carries the date prefix
@@ -1659,6 +1679,22 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     // process (no header handler — headers are stored for us to
     // send; see harness::SERVER_MODE).
     unsafe { crate::harness::set_server_mode(true) };
+    // Round 67: run module startup here, before the banner — C's
+    // main runs php_module_startup before do_cli_server
+    // (sapi/cli/php_cli.c:1355), so -d extension warnings, the
+    // auto_detect deprecation and MINIT failures (browscap: exit
+    // 254, no banner, never listens) happen at process start.
+    // The harness used to run all of it lazily on the first
+    // request (the Onces inside request_startup), so the server
+    // printed the banner and listened first, and a failing
+    // browscap killed the process on the first request instead.
+    // server_module_startup runs only the module-startup region
+    // of request_startup and returns before the per-request
+    // boundary (no capture clear, no sapi_activate, no timeout
+    // arming); the first request re-runs request_startup whole.
+    // It also runs run_script_inner's pre-startup setup (MM init,
+    // cli_error_cb, interned-strings activation) itself.
+    unsafe { crate::harness::server_module_startup() };
     print_banner(&ctx.host, ctx.port);
 
     // Round 60: C's do_cli_server runs zend_signal_init() here,

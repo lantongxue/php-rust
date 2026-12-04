@@ -9471,3 +9471,165 @@ fn end_to_end_cli_server_head_size_round65() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&base);
 }
+
+#[test]
+fn end_to_end_cli_server_startup_warnings_round67() {
+    // Round 67: -S startup warnings fire at process start, before
+    // the banner — C's main runs php_module_startup before
+    // do_cli_server (sapi/cli/php_cli.c:1355); the harness used to
+    // run all of it lazily on the first request, so the banner
+    // printed first and a failing browscap killed the process on
+    // the first request instead of at startup. And -S log lines
+    // carry the [date] server prefix (sapi_cli_server_log_message,
+    // php_cli_server.c:800); the harness used the CLI's bare
+    // log_message, so a display_startup_errors=0 startup warning
+    // logged with no prefix. Probed in tmp/probe-r67
+    // (probe-r67.py 8/8 SAME).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r67srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(dir.join("plain.php"), "<?php echo \"hi\\n\";\n").unwrap();
+
+    let serve = |extra_args: &[&str]| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(extra_args);
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        let child = cmd
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        // Round 53: a dropped request may arrive as RST instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+    // -d display_startup_errors=0 -d extension=nonexistent_xyz.so:
+    // the log line is the FIRST stderr line (dated, before the
+    // banner); nothing displays on stdout; the response is clean.
+    let (mut child, port) = serve(&[
+        "-d",
+        "display_startup_errors=0",
+        "-d",
+        "extension=nonexistent_xyz.so",
+    ]);
+    let body = get(port, "/plain.php");
+    assert!(body.contains("hi\n"), "plain response body: {body}");
+    assert!(
+        !body.contains("Unable to load dynamic library"),
+        "startup warning must not land in a -S response: {body}"
+    );
+    let _ = child.kill();
+    let out = child.wait_with_output().unwrap();
+    let server_out = String::from_utf8_lossy(&out.stdout).into_owned();
+    let server_err = String::from_utf8_lossy(&out.stderr).into_owned();
+    assert_eq!(server_out, "", "dse0: no stdout display: {server_out}");
+    let lines: Vec<&str> = server_err.lines().collect();
+    assert!(
+        lines.len() >= 2,
+        "stderr has the warning + banner lines: {server_err}"
+    );
+    assert!(
+        lines[0].starts_with('[')
+            && lines[0].contains(
+                "PHP Warning:  PHP Startup: Unable to load dynamic library 'nonexistent_xyz.so'"
+            ),
+        "first stderr line is the dated startup warning: {server_err}"
+    );
+    assert!(
+        lines[1].contains("Development Server (http://127.0.0.1:"),
+        "second stderr line is the banner: {server_err}"
+    );
+    // -d display_startup_errors=0 -d auto_detect_line_endings=on:
+    // same shape for the deprecation log line.
+    let (mut child, port) = serve(&[
+        "-d",
+        "display_startup_errors=0",
+        "-d",
+        "auto_detect_line_endings=on",
+    ]);
+    let body = get(port, "/plain.php");
+    assert!(body.contains("hi\n"), "plain response body: {body}");
+    assert!(
+        !body.contains("auto_detect_line_endings is deprecated"),
+        "startup deprecation must not land in a -S response: {body}"
+    );
+    let _ = child.kill();
+    let out = child.wait_with_output().unwrap();
+    let server_out = String::from_utf8_lossy(&out.stdout).into_owned();
+    let server_err = String::from_utf8_lossy(&out.stderr).into_owned();
+    assert_eq!(server_out, "", "dse0: no stdout display: {server_out}");
+    let lines: Vec<&str> = server_err.lines().collect();
+    assert!(
+        lines.len() >= 2,
+        "stderr has the deprecation + banner lines: {server_err}"
+    );
+    assert!(
+        lines[0].starts_with('[')
+            && lines[0]
+                .contains("PHP Deprecated:  auto_detect_line_endings is deprecated"),
+        "first stderr line is the dated deprecation: {server_err}"
+    );
+    assert!(
+        lines[1].contains("Development Server (http://127.0.0.1:"),
+        "second stderr line is the banner: {server_err}"
+    );
+    // -n -d browscap=/nonexistent: the process exits 254 at
+    // startup, before the banner, and never listens.
+    let (mut child, _port) = serve(&["-n", "-d", "browscap=/nonexistent/browscap.ini"]);
+    let status = (0..100).find_map(|_| match child.try_wait() {
+        Ok(Some(s)) => Some(s),
+        _ => {
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            None
+        }
+    });
+    let status = match status {
+        Some(s) => s,
+        None => {
+            let _ = child.kill();
+            panic!("browscap server did not exit at startup");
+        }
+    };
+    assert_eq!(status.code(), Some(254), "browscap exit code");
+    let out = child.wait_with_output().unwrap();
+    let server_out = String::from_utf8_lossy(&out.stdout).into_owned();
+    let server_err = String::from_utf8_lossy(&out.stderr).into_owned();
+    assert!(
+        server_out.contains("Unable to start standard module"),
+        "browscap fatal on stdout: {server_out}"
+    );
+    assert!(
+        !server_err.contains("Development Server"),
+        "no banner on browscap failure: {server_err}"
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}
