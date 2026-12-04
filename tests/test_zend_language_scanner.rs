@@ -10776,3 +10776,96 @@ fn end_to_end_cli_f_and_repeat_round77() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_fiber_generator_round78() {
+    // Round 78: scouting found no new engine gap (397/397 SAME
+    // across 17 batteries BN-CD), so per the round-24 precedent
+    // this round lands oracle-verified e2e tests instead of
+    // engine changes. Fiber suspend/resume with values, and
+    // generator send()/yield-from return values — pinned by
+    // scoutCB (20/20 SAME). Runs the bin as a subprocess
+    // (round 75): fibers/generators are per-request state, but
+    // the subprocess form also keeps the test immune to any
+    // process-wide harness state.
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$f = new Fiber(function() {
+    echo "A\n";
+    $v = Fiber::suspend(1);
+    echo "got $v\n";
+    $w = Fiber::suspend(2);
+    echo "got $w\n";
+    return 'done';
+});
+var_dump($f->start());
+var_dump($f->resume('a'));
+var_dump($f->resume('b'));
+var_dump($f->getReturn());
+var_dump($f->isTerminated());
+function g() {
+    $x = yield 1;
+    echo "got $x\n";
+    $y = yield 2;
+    echo "got $y\n";
+    return 'done';
+}
+$g = g();
+var_dump($g->current());
+$g->send('a');
+$g->send('b');
+var_dump($g->getReturn());
+function inner() { yield 1; return 'inner-done'; }
+function outer() { $r = yield from inner(); var_dump($r); yield 2; }
+var_dump(iterator_to_array(outer()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "fiber/generator rc: {out} {err}");
+    assert_eq!(err, "", "fiber/generator stderr: {err}");
+    assert_eq!(
+        out,
+        "A\nint(1)\ngot a\nint(2)\ngot b\nNULL\nstring(4) \"done\"\nbool(true)\nint(1)\ngot a\ngot b\nstring(4) \"done\"\nstring(10) \"inner-done\"\narray(1) {\n  [0]=>\n  int(2)\n}\n",
+        "fiber/generator stdout: {out}"
+    );
+}
+
+#[test]
+fn end_to_end_cli_sqlite_pdo_round78() {
+    // Round 78: same scouting round as the fiber test above —
+    // PDO prepared statements + transactions (rollback keeps
+    // the row count at 3 while lastInsertId still reports the
+    // rolled-back id 4) and the SQLite3 class (lastInsertRowID
+    // / changes / querySingle), pinned by scoutBZ (20/20 SAME).
+    // In-memory databases only, so no files are involved.
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = new PDO('sqlite::memory:');
+$p->exec('CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT)');
+$p->exec("INSERT INTO t(v) VALUES('a'),('b')");
+$s = $p->prepare('INSERT INTO t(v) VALUES(:v)');
+$s->execute([':v' => 'c']);
+var_dump($p->query('SELECT id, v FROM t ORDER BY id')->fetchAll(PDO::FETCH_ASSOC));
+$p->beginTransaction();
+$p->exec("INSERT INTO t(v) VALUES('d')");
+$p->rollBack();
+var_dump($p->query('SELECT COUNT(*) FROM t')->fetchColumn());
+var_dump($p->lastInsertId());
+$db = new SQLite3(':memory:');
+$db->exec('CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT)');
+$db->exec("INSERT INTO t(v) VALUES('x')");
+var_dump($db->lastInsertRowID(), $db->changes());
+var_dump($db->querySingle('SELECT v FROM t WHERE id=1'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "sqlite/pdo rc: {out} {err}");
+    assert_eq!(err, "", "sqlite/pdo stderr: {err}");
+    assert_eq!(
+        out,
+        "array(3) {\n  [0]=>\n  array(2) {\n    [\"id\"]=>\n    int(1)\n    [\"v\"]=>\n    string(1) \"a\"\n  }\n  [1]=>\n  array(2) {\n    [\"id\"]=>\n    int(2)\n    [\"v\"]=>\n    string(1) \"b\"\n  }\n  [2]=>\n  array(2) {\n    [\"id\"]=>\n    int(3)\n    [\"v\"]=>\n    string(1) \"c\"\n  }\n}\nint(3)\nstring(1) \"4\"\nint(1)\nint(1)\nstring(1) \"x\"\n",
+        "sqlite/pdo stdout: {out}"
+    );
+}
