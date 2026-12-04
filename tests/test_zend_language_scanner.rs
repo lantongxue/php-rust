@@ -5976,3 +5976,159 @@ fn end_to_end_cli_server_post_max_size_round49() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_stdout_round50() {
+    // Round 50: what the -S server process prints to its own stdout,
+    // and what goes into the response body. C's php_output_write
+    // falls through to php_output_direct (real stdout) while the
+    // output layer is inactive: startup -d warnings (fired at INI
+    // registration, before php_output_activate) and request-tail
+    // ini-restore warnings (fired after the flush) belong on the
+    // server console, never in a response; script output belongs in
+    // the response only. The harness used to (a) stream every served
+    // response body to the server console (run_script_file hardcodes
+    // cli_mode=true, and the streaming gate was cli_mode alone),
+    // and (b) append the tail-restore deprecation to the response
+    // body (zend_ini_deactivate ran before php_output_end_all with
+    // the capture still open). Both are fixed in harness.rs
+    // (OUTPUT_ACTIVE routing + the !SERVER_MODE streaming gate).
+    // Expected outputs from the C oracle (tmp/probe-r50/):
+    // line-buffered oracle -S stdout has exactly the startup
+    // deprecation (once) and the restore deprecation (once, after
+    // ade.php's ini_set), and no response bodies; the ade.php
+    // response is just the runtime deprecation + "X".
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r50srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(dir.join("plain.php"), "<?php echo \"hi\\n\";\n").unwrap();
+    std::fs::write(
+        dir.join("ade.php"),
+        "<?php ini_set('auto_detect_line_endings','1'); echo \"X\\n\";\n",
+    )
+    .unwrap();
+
+    let serve = |extra_args: &[&str]| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-n"]);
+        cmd.args(extra_args);
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        let child = cmd
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    // `-d auto_detect_line_endings=on`: the startup deprecation
+    // must not land in a response, the restore deprecation must not
+    // land in a response, and no response body may leak to the
+    // server console.
+    let (mut child, port) = serve(&["-d", "auto_detect_line_endings=on"]);
+    let body = get(port, "/plain.php");
+    assert!(body.contains("hi\n"), "plain response body: {body}");
+    assert!(
+        !body.contains("auto_detect_line_endings is deprecated"),
+        "startup deprecation must not land in a -S response: {body}"
+    );
+    let body = get(port, "/ade.php");
+    assert_eq!(
+        body.matches("auto_detect_line_endings is deprecated").count(),
+        1,
+        "ade response has exactly the runtime deprecation: {body}"
+    );
+    assert!(
+        body.contains("X\n"),
+        "ade response body still has the script output: {body}"
+    );
+    assert!(
+        !body.contains("on line <b>0</b>"),
+        "restore deprecation must not land in a -S response: {body}"
+    );
+    let _ = child.kill();
+    let out = child.wait_with_output().unwrap();
+    let server_out = String::from_utf8_lossy(&out.stdout).into_owned();
+    assert_eq!(
+        server_out
+            .matches("auto_detect_line_endings is deprecated")
+            .count(),
+        2,
+        "server stdout has the startup + restore deprecations: {server_out}"
+    );
+    assert!(
+        server_out.contains("on line <b>0</b>"),
+        "server stdout has the restore deprecation (Unknown/0): {server_out}"
+    );
+    assert!(
+        !server_out.contains("hi\n"),
+        "response body must not leak to the server console: {server_out}"
+    );
+    assert!(
+        !server_out.contains("\nX\n"),
+        "response body must not leak to the server console: {server_out}"
+    );
+
+    // `-d default_charset=FOO`: the mbstring hook warns 4 times at
+    // INI registration (once per -d application, twice per
+    // application — the CLI prints the same 4), all on the server
+    // console, none in any response. The 4 are 2x "INI setting
+    // contains invalid encoding" + 2x "Unknown encoding ... in ini
+    // setting", so count the "PHP Startup:" origin instead of one
+    // of the two texts.
+    let (mut child, port) = serve(&["-d", "default_charset=FOO"]);
+    let body = get(port, "/plain.php");
+    assert!(body.contains("hi\n"), "dcs plain response body: {body}");
+    assert!(
+        !body.contains("INI setting contains invalid encoding"),
+        "mbstring startup warning must not land in a -S response: {body}"
+    );
+    let body = get(port, "/plain.php");
+    assert!(body.contains("hi\n"), "dcs second response body: {body}");
+    assert!(
+        !body.contains("INI setting contains invalid encoding"),
+        "mbstring startup warning must not land in a -S response: {body}"
+    );
+    let _ = child.kill();
+    let out = child.wait_with_output().unwrap();
+    let server_out = String::from_utf8_lossy(&out.stdout).into_owned();
+    assert_eq!(
+        server_out.matches("PHP Startup:").count(),
+        4,
+        "server stdout has exactly the 4 mbstring startup warnings: {server_out}"
+    );
+    assert!(
+        !server_out.contains("hi\n"),
+        "response body must not leak to the server console: {server_out}"
+    );
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

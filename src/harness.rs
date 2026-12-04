@@ -171,6 +171,29 @@ static OUTPUT: Mutex<Vec<u8>> = Mutex::new(Vec::new());
 static OUTPUT_STREAMING: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
+/// Round 50: whether the output layer is active (C's OG(flags) &
+/// PHP_OUTPUT_ACTIVATED). Error display and SAPI writes route on
+/// it: while active, output_write appends to the capture (the
+/// response under -S, the streamed stdout under the CLI); while
+/// inactive — before php_output_activate() in request_startup, or
+/// around the ini restore / after the flush in request_tail — C's
+/// php_output_write falls through to php_output_direct (the
+/// process's real stdout), so the harness writes straight to real
+/// stdout too, never into the capture. That is the whole -S stdout
+/// story: startup -d warnings (fired at INI registration, before
+/// activation) and request-tail ini-restore warnings (fired after
+/// the flush) belong on the server console, like the oracle's (its
+/// stdout shows them once line-buffered; the round-49 "oracle
+/// prints nothing" note was a stdio-buffering artifact — the
+/// server was SIGTERM'd before its fully-buffered stdout flushed),
+/// while script output belongs in the response only. Set true at
+/// the per-request boundary in request_startup (next to
+/// php_output_activate), flipped off around zend_ini_deactivate()
+/// and after php_output_end_all() in request_tail; the next
+/// request's boundary turns it back on.
+static OUTPUT_ACTIVE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
 /// Round 19: live output for the CLI. C's CLI SAPI writes script
 /// output to stdout as it is produced; the harness capture held it
 /// until the request ended, so interactive children deadlocked: a
@@ -182,6 +205,19 @@ static OUTPUT_STREAMING: std::sync::atomic::AtomicBool =
 /// the OUTPUT clear) for cli_mode only; the e2e tests keep the
 /// capturing mode, so their assertions are unaffected.
 fn output_write(bytes: &[u8]) {
+    if !OUTPUT_ACTIVE.load(std::sync::atomic::Ordering::SeqCst) {
+        // Round 50: output layer inactive — see OUTPUT_ACTIVE.
+        // Never into the capture: a startup -d warning must not
+        // land in a -S response, and a tail-restore warning must
+        // not either (C flushes the response at shutdown step 3
+        // and restores ini at step 9, after deactivation).
+        use std::io::Write;
+        let stdout = std::io::stdout();
+        let mut lock = stdout.lock();
+        let _ = lock.write_all(bytes);
+        let _ = lock.flush();
+        return;
+    }
     OUTPUT.lock().unwrap().extend_from_slice(bytes);
     if OUTPUT_STREAMING.load(std::sync::atomic::Ordering::SeqCst) {
         use std::io::Write;
@@ -3400,6 +3436,10 @@ pub unsafe fn request_startup() {
     // reset the output globals and the handler stack.
     mo::php_output_activate();
     zend_write = Some(mo::php_output_write);
+    // Round 50: the output layer is active from here (see
+    // OUTPUT_ACTIVE) — errors from here on go into the capture
+    // (the response under -S) until request_tail closes it.
+    OUTPUT_ACTIVE.store(true, std::sync::atomic::Ordering::SeqCst);
     // Round 17: sapi_activate (main/SAPI.c:436) — init the headers
     // llist, send_default_content_type=1, http_status_line/mimetype
     // NULL, headers_sent=0, proto_num=1000. Per request, like C.
@@ -6066,7 +6106,15 @@ unsafe fn run_script_inner(
     // (it streamed already) while the post_max_size warning, fired
     // later in sapi_activate(), is kept. e2e tests (cli_mode=false)
     // keep capturing without streaming.
-    if cli_mode {
+    // Round 50: the gate used to be cli_mode alone, but the -S
+    // dispatch calls run_script_file, which hardcodes cli_mode=true
+    // (the -S server runs the same execute path as -f), so every
+    // served response body was duplicated to the server console —
+    // the oracle's -S stdout carries only error displays. Gate on
+    // !SERVER_MODE as well; startup warnings still reach the
+    // console on both SAPIs through output_write's inactive branch
+    // (OUTPUT_ACTIVE), not through streaming.
+    if cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         OUTPUT_STREAMING.store(true, std::sync::atomic::Ordering::SeqCst);
     }
     request_startup();
@@ -6886,7 +6934,25 @@ unsafe fn request_tail() {
     // request_startup / -d loop. The five HARDCODED_INI base values
     // (round 41) are never modified, so deactivate leaves them
     // alone and the next request_startup leaves them in place.
+    // Round 50: C restores ini entries at php_request_shutdown
+    // step 9 (main/main.c:2055, inside zend_deactivate) — AFTER the
+    // output flush (step 3, php_output_end_all) and output
+    // deactivation (step 6). An on_modify that warns while
+    // restoring (e.g. auto_detect_line_endings back to "1" after a
+    // runtime ini_set('1')) therefore goes through
+    // php_output_direct (real stdout), never into the response:
+    // the oracle's served ade.php response is just the runtime
+    // deprecation + "X", while the harness used to append the
+    // restore deprecation to the response body. The harness runs
+    // the restore here, before the flush, so flip OUTPUT_ACTIVE
+    // off around it: its errors bypass the capture (and reach
+    // stdout directly — the CLI prints them, like the oracle,
+    // and the -S server console shows them, like the oracle's
+    // line-buffered stdout) and the flag is restored before the
+    // flush, whose ob callbacks still write into the capture.
+    OUTPUT_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
     zi::zend_ini_deactivate();
+    OUTPUT_ACTIVE.store(true, std::sync::atomic::Ordering::SeqCst);
     // Round 9: end output buffering for this request (mirrors
     // RSHUTDOWN's php_output_end_all, main/main.c:2018): flush any
     // buffers the script left open, so the next test starts at ob
@@ -6896,6 +6962,12 @@ unsafe fn request_tail() {
     // handler stack, which php_output_activate rebuilds per request
     // anyway.)
     mo::php_output_end_all();
+    // Round 50: the response is fixed once the buffers are flushed
+    // (C shutdown step 3) — nothing after this point
+    // (sapi_send_headers, the resource destroy, the RSHUTDOWN
+    // mirrors) may write into it; their errors go straight to real
+    // stdout, like C's post-deactivation php_output_direct.
+    OUTPUT_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
     // Round 18: exceptions from __destruct (step 2) and from the
     // output flush (step 3) are swallowed in C — both steps run
     // inside zend_try in php_request_shutdown (main/main.c:2014,
