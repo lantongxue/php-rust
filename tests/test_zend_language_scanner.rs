@@ -3553,7 +3553,11 @@ fn end_to_end_cli_server_html_errors_round34() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
 
@@ -3660,7 +3664,11 @@ fn end_to_end_cli_server_vars_round35() {
         stream.write_all(head.as_bytes()).unwrap();
         stream.write_all(body.as_bytes()).unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
     let get = |path: &str| -> String {
@@ -3910,7 +3918,11 @@ fn end_to_end_cli_server_functions_round36() {
             .write_all(b"GET /funcs.php HTTP/1.0\r\nHost: localhost\r\nFoo-Bar: Bar\r\nX-Dup: one\r\nX-Dup: two\r\nCookie: Foo\r\ncOOKIE: Bar\r\n\r\n")
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     })();
     let (head, body) = raw.split_once("\r\n\r\n").expect("no header/body split");
@@ -3993,7 +4005,11 @@ fn end_to_end_cli_server_compile_file_round38() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
 
@@ -4155,7 +4171,11 @@ fn end_to_end_cli_process_title_server_round39() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
 
@@ -4679,7 +4699,11 @@ fn end_to_end_cli_auto_prepend_append_round42() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
     let php = env!("CARGO_BIN_EXE_php");
@@ -4836,7 +4860,11 @@ fn end_to_end_server_no_stdin_constants_round41() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
 
@@ -4917,7 +4945,11 @@ fn end_to_end_cli_server_chdir_round43() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
 
@@ -5036,7 +5068,11 @@ fn end_to_end_cli_server_router_decline_round43() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
     let php = env!("CARGO_BIN_EXE_php");
@@ -5192,7 +5228,11 @@ fn end_to_end_cli_server_router_decline_static_headers_round44() {
             .write_all(format!("{method} {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
     let php = env!("CARGO_BIN_EXE_php");
@@ -5638,7 +5678,11 @@ fn end_to_end_cli_server_expose_php_round48() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
 
@@ -5730,7 +5774,11 @@ fn end_to_end_cli_server_chunked_round49() {
         let mut stream = stream.expect("server did not start");
         stream.write_all(raw).unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // A dropped request may arrive as RST (the server closes with
+        // unread bytes in its receive buffer) instead of a clean FIN;
+        // either way the response is empty. (Round 53: the baseline
+        // run flaked here with ConnectionReset on a drop case.)
+        let _ = stream.read_to_end(&mut buf);
         buf
     };
     let text = |b: Vec<u8>| String::from_utf8_lossy(&b).into_owned();
@@ -5891,7 +5939,11 @@ fn end_to_end_cli_server_post_max_size_round49() {
         let mut stream = stream.expect("server did not start");
         stream.write_all(raw).unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
 
@@ -6045,7 +6097,11 @@ fn end_to_end_cli_server_stdout_round50() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
 
@@ -6489,7 +6545,11 @@ fn end_to_end_cli_error_display_headers_sent_round52() {
             .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
             .unwrap();
         let mut buf = Vec::new();
-        stream.read_to_end(&mut buf).unwrap();
+        // Round 53: a dropped request may arrive as RST (the server
+        // closes with unread bytes in its receive buffer) instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
         String::from_utf8_lossy(&buf).into_owned()
     };
     for extra in [&[][..], &["-d", "display_errors=stderr"][..]] {
@@ -6676,6 +6736,232 @@ fn end_to_end_cli_include_directory_errno_round52() {
         out.contains("Failed to open stream: Success in Command line code on line 1"),
         "after-stmt include errno is Success: {out}"
     );
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_server_nul_round53() {
+    // Round 53: NUL bytes under -S (the router+NUL corner R51 left
+    // as-is, plus the server-var and parser NUL handling it exposed).
+    // C (probed, tmp/probe-r53/router-nul.py 26/26 SAME):
+    // - PATH_INFO / SCRIPT_NAME / PHP_SELF keep their NULs: the
+    //   register function is length-aware for the known vars, so
+    //   /pagepi.php/extra%00 gives PATH_INFO string(7) "/extra\0"
+    //   and /sub/page.php%00.php gives SCRIPT_NAME string(18);
+    //   PHP_SELF is strpprintf("%s%s", vpath, path_info), so each
+    //   half truncates at its first NUL ("/pagepi.php/extra\0x"
+    //   -> "/pagepi.php/extra", 17 chars);
+    // - SCRIPT_FILENAME is the TARGET's translated path (strlen
+    //   truncated), not the router's — a handling router on
+    //   /pagepi.php/extra%00 shows docroot/pagepi.php;
+    // - a NUL script target (ext still "php", e.g. %00.php) does
+    //   NOT 400 to the client: dispatch_script's 400 page is queued
+    //   behind the request shutdown's SAPI 200, so the client sees
+    //   200 with an empty body (the access log still records 400);
+    //   with a router the router runs first and the same 200-empty
+    //   follows on decline, router output kept;
+    // - a header value NUL truncates at registration (`X-A: a\0b`
+    //   registers "a"), it does not drop the request;
+    // - a literal NUL in the method token or the request target is
+    //   a parse error: the connection is dropped with no response;
+    //   a NUL in a header FIELD NAME drops too. (Before this round
+    //   the Rust side 404ed a NUL path, 501ed a NUL method, stripped
+    //   the NUL out of PATH_INFO, 500ed a router+NUL dispatch — and
+    //   a NUL in the query, Content-Type or Cookie panicked in
+    //   CString::new().unwrap() and killed the server process.)
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r53srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("sub")).unwrap();
+    std::fs::write(dir.join("sub").join("page.php"), "<?php echo \"SUB-PAGE\\n\";\n").unwrap();
+    std::fs::write(
+        dir.join("pagepi.php"),
+        "<?php var_dump($_SERVER[\"PATH_INFO\"] ?? null);\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("dump.php"),
+        "<?php var_dump($_SERVER[\"HTTP_X_A\"] ?? null); var_dump($_SERVER[\"SCRIPT_NAME\"]); var_dump($_SERVER[\"SCRIPT_FILENAME\"]); var_dump($_SERVER[\"PHP_SELF\"]);\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("file.txt"), "STATIC-CONTENT\n").unwrap();
+    std::fs::write(
+        dir.join("router-decline.php"),
+        "<?php echo \"ROUTER-OUT\\n\"; return false;\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("router-handle.php"),
+        "<?php echo \"ROUTER-HANDLED\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("router-dump.php"),
+        "<?php var_dump($_SERVER[\"SCRIPT_NAME\"]); var_dump($_SERVER[\"PATH_INFO\"] ?? null); var_dump($_SERVER[\"PHP_SELF\"]); var_dump($_SERVER[\"SCRIPT_FILENAME\"]);\n",
+    )
+    .unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let serve = |router: Option<&str>| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        if let Some(r) = router {
+            cmd.arg(dir.join(r).to_string_lossy().into_owned());
+        }
+        let child = cmd
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let raw = |port: u16, req: &[u8]| -> Vec<u8> {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream.write_all(req).unwrap();
+        let mut buf = Vec::new();
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let status_line = |resp: &[u8]| -> String {
+        let end = resp.iter().position(|&b| b == b'\r').unwrap_or(resp.len());
+        String::from_utf8_lossy(&resp[..end]).into_owned()
+    };
+    fn body_bytes(resp: &[u8]) -> &[u8] {
+        match resp.windows(4).position(|w| w == b"\r\n\r\n") {
+            Some(i) => &resp[i + 4..],
+            None => &[],
+        }
+    }
+
+    // No-router server: PATH_INFO NUL, NUL script target, raw NULs.
+    let (mut child, port) = serve(None);
+    let r = raw(port, b"GET /pagepi.php/extra%00 HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "pathinfo-nul status");
+    assert!(
+        body_bytes(&r).windows(10).any(|w| w == b"string(7) "),
+        "PATH_INFO is string(7): {:?}",
+        body_bytes(&r)
+    );
+    assert!(
+        body_bytes(&r).windows(8).any(|w| w == b"/extra\0\""),
+        "PATH_INFO keeps the NUL: {:?}",
+        body_bytes(&r)
+    );
+    let r = raw(port, b"GET /sub/page.php%00.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(
+        status_line(&r),
+        "HTTP/1.0 200 OK",
+        "NUL script target answers 200, not 400: {:?}",
+        String::from_utf8_lossy(&r)
+    );
+    assert!(
+        body_bytes(&r).is_empty(),
+        "NUL script target body is empty: {:?}",
+        body_bytes(&r)
+    );
+    let r = raw(
+        port,
+        b"GET /dump.php HTTP/1.0\r\nHost: x\r\nX-A: a\0b\r\n\r\n",
+    );
+    assert!(
+        body_bytes(&r).windows(13).any(|w| w == b"string(1) \"a\""),
+        "header NUL truncates the value: {:?}",
+        body_bytes(&r)
+    );
+    // Raw NULs drop the connection with no response — and the server
+    // survives them: the plain GET after each one still serves.
+    for req in [
+        &b"GET /du\0mp.php HTTP/1.0\r\nHost: x\r\n\r\n"[..],
+        &b"GET /dump.php?a=b\0c HTTP/1.0\r\nHost: x\r\n\r\n"[..],
+        &b"GE\0T /dump.php HTTP/1.0\r\nHost: x\r\n\r\n"[..],
+        &b"GET /dump.php HTTP/1.0\r\nHost: x\r\nX-\0A: b\r\n\r\n"[..],
+    ] {
+        let r = raw(port, req);
+        assert!(r.is_empty(), "raw NUL drops the request: {:?}", r);
+        let r = raw(port, b"GET /sub/page.php HTTP/1.0\r\nHost: x\r\n\r\n");
+        assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "server survives raw NUL");
+        assert!(
+            String::from_utf8_lossy(body_bytes(&r)).contains("SUB-PAGE"),
+            "server serves after raw NUL"
+        );
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Decline router + NUL script target: router runs, decline
+    // leaves the 200-empty (router output kept, nothing appended).
+    let (mut child, port) = serve(Some("router-decline.php"));
+    let r = raw(port, b"GET /sub/page.php%00.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "decline+NUL status");
+    assert_eq!(
+        body_bytes(&r),
+        b"ROUTER-OUT\n",
+        "decline+NUL keeps only the router output: {:?}",
+        body_bytes(&r)
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Handle router + NUL script target: the router's output.
+    let (mut child, port) = serve(Some("router-handle.php"));
+    let r = raw(port, b"GET /sub/page.php%00.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "handle+NUL status");
+    assert_eq!(
+        body_bytes(&r),
+        b"ROUTER-HANDLED\n",
+        "handle+NUL body: {:?}",
+        body_bytes(&r)
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Dump router: SCRIPT_NAME keeps the NUL, PATH_INFO keeps it,
+    // PHP_SELF truncates each half at its NUL, SCRIPT_FILENAME is
+    // the target's path (not the router).
+    let (mut child, port) = serve(Some("router-dump.php"));
+    let r = raw(
+        port,
+        b"GET /pagepi.php/extra%00x HTTP/1.0\r\nHost: x\r\n\r\n",
+    );
+    let b = body_bytes(&r);
+    assert!(
+        b.windows(10).any(|w| w == b"string(8) "),
+        "dump PATH_INFO is string(8): {:?}",
+        b
+    );
+    assert!(
+        b.windows(17).any(|w| w == b"string(17) \"/page"),
+        "dump PHP_SELF is string(17): {:?}",
+        b
+    );
+    assert!(
+        String::from_utf8_lossy(b).contains("pagepi.php")
+            && !String::from_utf8_lossy(b).contains("router-dump.php"),
+        "dump SCRIPT_FILENAME is the target, not the router: {:?}",
+        b
+    );
+    let _ = child.kill();
+    let _ = child.wait();
 
     let _ = std::fs::remove_dir_all(&dir);
 }

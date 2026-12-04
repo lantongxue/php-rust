@@ -7251,6 +7251,16 @@ static SIGNAL_STARTUP: std::sync::Once = std::sync::Once::new();
 pub enum DeclineTarget<'a> {
     Script(&'a str, &'a str),
     Static,
+    /// Round 53: the router declined to a script target whose file
+    /// cannot be read (a NUL in the translated path — C's
+    /// dispatch_script 400s on it, but the error page is queued
+    /// behind the request shutdown's SAPI 200, so the client sees
+    /// a 200 with just the router's output). Nothing runs on
+    /// decline; the server sends the empty 200 itself. Still a
+    /// router dispatch (is_router, ROUTER_DECLINED) — only the
+    /// second execution is skipped (the `_` arm in the Execute
+    /// arm below already covers it).
+    Unreachable,
 }
 
 /// Round 43: set by the Execute arm when the primary file script
@@ -7421,6 +7431,20 @@ unsafe extern "C" fn server_read_post(buf: *mut c_char, count: usize) -> usize {
 ///   resets it — without this a 500 set by one request would leak
 ///   into the next request's response. And installs
 ///   sapi_module.read_post for the body (see SERVER_BODY).
+/// Round 53: SG(request_info) fields are C strings — a NUL byte in
+/// one truncates it there (C stores pointers into length-tracked
+/// buffers, and every downstream use is strlen-based).
+/// CString::new panics on a NUL instead, which killed the whole -S
+/// server (exit 101) on a raw NUL in the query, Content-Type or
+/// Cookie (probed). Truncate at the first NUL, like C.
+fn cstr_trunc(s: &str) -> std::ffi::CString {
+    let truncated = match s.find('\0') {
+        Some(i) => &s[..i],
+        None => s,
+    };
+    std::ffi::CString::new(truncated).unwrap()
+}
+
 #[allow(clippy::too_many_arguments)]
 pub unsafe fn set_server_request(
     method: &str,
@@ -7434,19 +7458,19 @@ pub unsafe fn set_server_request(
     body: &[u8],
 ) {
     let ri = &raw mut shim::sapi_globals.request_info;
-    (*ri).request_method = CString::new(method).unwrap().into_raw();
-    (*ri).request_uri = CString::new(request_uri).unwrap().into_raw();
-    (*ri).path_translated = CString::new(path_translated).unwrap().into_raw();
+    (*ri).request_method = cstr_trunc(method).into_raw();
+    (*ri).request_uri = cstr_trunc(request_uri).into_raw();
+    (*ri).path_translated = cstr_trunc(path_translated).into_raw();
     (*ri).query_string = match query_string {
-        Some(q) => CString::new(q).unwrap().into_raw(),
+        Some(q) => cstr_trunc(q).into_raw(),
         None => std::ptr::null_mut(),
     };
     (*ri).content_type = match content_type {
-        Some(t) => CString::new(t).unwrap().into_raw(),
+        Some(t) => cstr_trunc(t).into_raw(),
         None => std::ptr::null(),
     };
     (*ri).cookie_data = match cookie_data {
-        Some(c) => CString::new(c).unwrap().into_raw(),
+        Some(c) => cstr_trunc(c).into_raw(),
         None => std::ptr::null_mut(),
     };
     (*ri).content_length = content_length;

@@ -1074,15 +1074,60 @@ pub unsafe extern "C" fn sapi_cli_server_register_variables(
 ) {
     let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
     let input_filter = (*module).input_filter;
+    // Round 53: C registers the known vars length-aware and without
+    // the input filter (sapi_cli_server_register_known_var_char/str
+    // -> php_register_known_variable), so a NUL inside PATH_INFO /
+    // SCRIPT_NAME / PHP_SELF survives into $_SERVER (probed:
+    // PATH_INFO string(7) "/extra\0", SCRIPT_NAME string(18)
+    // "/sub/page.php\0.php"). The translated
+    // php_register_variable_safe does the same length-aware init
+    // and, for these plain identifier names, ends in the same
+    // php_register_variable_quick as the known-variable path.
+    // QUERY_STRING and the HTTP_*/CONTENT_* values go through the
+    // input filter with strlen (C's sapi_cli_server_register_variable),
+    // so a NUL there truncates the value — build_server_vars
+    // already truncated those, so the CString below cannot fail.
+    // (Before this round every value went through
+    // CString::new().unwrap() here and register_one's strlen, so
+    // NULs were silently stripped in build_server_vars to keep the
+    // CString from panicking.)
+    const KNOWN_VARS: &[&str] = &[
+        "DOCUMENT_ROOT",
+        "REMOTE_ADDR",
+        "REMOTE_PORT",
+        "SERVER_SOFTWARE",
+        "SERVER_PROTOCOL",
+        "SERVER_NAME",
+        "SERVER_PORT",
+        "REQUEST_URI",
+        "REQUEST_METHOD",
+        "SCRIPT_NAME",
+        "SCRIPT_FILENAME",
+        "PATH_INFO",
+        "PHP_SELF",
+    ];
     for (name, value) in crate::harness::server_vars_snapshot() {
+        let known = KNOWN_VARS.contains(&name.as_str());
         let name_c = std::ffi::CString::new(name).unwrap();
-        let value_c = std::ffi::CString::new(value).unwrap();
-        register_one(
-            input_filter,
-            name_c.as_ptr(),
-            value_c.as_ptr() as *mut ::core::ffi::c_char,
-            track_vars_array,
-        );
+        if known {
+            crate::main_variables::php_register_variable_safe(
+                name_c.as_ptr(),
+                value.as_ptr() as *const ::core::ffi::c_char,
+                value.len(),
+                std::mem::transmute::<
+                    *mut crate::ext_opcache_zend_accelerator::zval,
+                    *mut crate::main_variables::zval,
+                >(track_vars_array),
+            );
+        } else {
+            let value_c = std::ffi::CString::new(value).unwrap();
+            register_one(
+                input_filter,
+                name_c.as_ptr(),
+                value_c.as_ptr() as *mut ::core::ffi::c_char,
+                track_vars_array,
+            );
+        }
     }
 }
 

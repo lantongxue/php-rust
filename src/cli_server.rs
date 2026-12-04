@@ -592,6 +592,18 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
     let version = format!("HTTP/{}.{}", proto_num / 100, proto_num % 100);
     let method = method.to_string();
     let target = target.to_string();
+    // Round 53: a literal NUL byte anywhere in the method token or
+    // the request target is a parse error in C's http-parser (the
+    // URL and method states accept no NUL) — the connection is
+    // dropped with no response (probed: `GET /du\0mp.php`,
+    // `GET /dump.php?a=b\0c`, `GE\0T /dump.php` all drop on the
+    // oracle). Without this the Rust side served a 404 for a NUL
+    // path and a 501 for a NUL method — and worse, the NUL reached
+    // a CString::new().unwrap() in set_server_request and killed
+    // the whole server process (exit 101) on a NUL in the query.
+    if method.contains('\0') || target.contains('\0') {
+        return None;
+    }
     let mut headers: Vec<(String, String)> = Vec::new();
     let mut headers_orig: Vec<(String, String)> = Vec::new();
     // Round 49: the last raw Content-Length value — duplicates are
@@ -604,6 +616,17 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
             continue;
         }
         if let Some((name, value)) = line.split_once(':') {
+            // Round 53: a NUL in a header FIELD NAME is a parse
+            // error in C (the field-name state rejects it) — drop
+            // the request (probed: `X-\0A: b` drops on the oracle,
+            // and the Rust server died in CString::new(name) at
+            // registration). A NUL in the VALUE is accepted and
+            // truncated at registration instead (see
+            // build_server_vars; probed: `X-A: a\0b` registers
+            // "a").
+            if name.contains('\0') {
+                return None;
+            }
             // Round 36: C joins duplicate header values with ", "
             // (php_cli_server.c `finish_header`: the lowercased
             // `headers` table updates the running value, and
@@ -708,6 +731,12 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
         for l in trailers {
             let s = String::from_utf8_lossy(&l).into_owned();
             if let Some((name, value)) = s.split_once(':') {
+                // Round 53: same NUL-in-field-name rule as the
+                // header loop above — a NUL name drops the
+                // request (C's parser rejects it in trailers too).
+                if name.contains('\0') {
+                    return None;
+                }
                 add_header(
                     &mut headers,
                     &mut headers_orig,
@@ -1030,6 +1059,51 @@ fn send_response(
     let _ = stream.flush();
 }
 
+/// Round 53: the empty 200 C's script dispatch leaves behind when
+/// dispatch_script's NUL check fires: the 400 error page is queued
+/// in the content sender, but request_shutdown's SAPI flush sends
+/// the 200 first and the connection closes (probed: /sub/page.php%00.php
+/// and /marker.php%00.php answer `HTTP/1.0 200 OK` with the default
+/// headers and an empty body; the access log still records 400 —
+/// the caller logs that separately). X-Powered-By follows
+/// expose_php (a -d override in ctx.ini; default on — a php.ini
+/// value is not visible here, only the -d list is).
+fn send_empty_200(stream: &mut TcpStream, ctx: &Ctx, req: &Request) {
+    let mut extra: Vec<(String, String)> = Vec::new();
+    let expose = ctx
+        .ini
+        .iter()
+        .rev()
+        .find(|(k, _)| k.eq_ignore_ascii_case("expose_php"))
+        .map_or(true, |(_, v)| {
+            !(v == "0"
+                || v.eq_ignore_ascii_case("off")
+                || v.eq_ignore_ascii_case("false")
+                || v.is_empty())
+        });
+    if expose {
+        extra.push((
+            "X-Powered-By".to_string(),
+            format!("PHP/{PHP_VERSION}"),
+        ));
+    }
+    extra.push((
+        // Round 53: the SAPI default content-type header is spelled
+        // "Content-type" (lowercase t) — the error page's
+        // "Content-Type" (send_error) is a different writer.
+        "Content-type".to_string(),
+        "text/html; charset=UTF-8".to_string(),
+    ));
+    send_response(
+        stream,
+        &req.version,
+        200,
+        header(&req.headers, "host"),
+        &extra,
+        &[],
+    );
+}
+
 /// C's error page (send_error_page): status line, essential
 /// headers, X-Powered-By, Content-Type, Content-Length (0 for
 /// HEAD), Allow for 405.
@@ -1074,6 +1148,18 @@ fn send_error(
     );
 }
 
+/// Round 53: truncate a server-var value at its first NUL byte —
+/// C's strlen semantics for the values the register function sends
+/// through sapi_cli_server_register_variable (SCRIPT_FILENAME,
+/// QUERY_STRING, header values) and for the two halves of PHP_SELF
+/// (strpprintf "%s%s").
+fn trunc_nul(s: &str) -> &str {
+    match s.find('\0') {
+        Some(i) => &s[..i],
+        None => s,
+    }
+}
+
 /// Set (and clear stale) $_SERVER variables for one request via the
 /// process environment — the harness imports environ into $_SERVER
 /// (sapi_cli_register_variables). Mirrors
@@ -1112,9 +1198,27 @@ fn build_server_vars(
     // PREV-clearing logic: a missing header/query in this request
     // cannot leak the previous request's value.
     let mut vars: Vec<(String, String)> = Vec::new();
+    // Round 53: C's register function is length-aware for the known
+    // vars (sapi_cli_server_register_known_var_char/str, with the
+    // tracked vpath_len / path_info_len) but uses strlen for the
+    // rest (sapi_cli_server_register_variable: strlen(val) into the
+    // input filter). So the known vars keep their NULs verbatim
+    // (probed: PATH_INFO "/extra\0" is string(7), SCRIPT_NAME
+    // "/sub/page.php\0.php" is string(18)) while SCRIPT_FILENAME
+    // (strlen(path_translated)), QUERY_STRING and header values
+    // truncate at the first NUL (probed: `X-A: a\0b` registers "a",
+    // SCRIPT_FILENAME for a NUL target is the truncated path).
+    // PHP_SELF is strpprintf("%s%s", vpath, path_info) when a
+    // path_info exists, so each half truncates at its first NUL
+    // (probed: "/pagepi.php/extra\0x" gives PHP_SELF
+    // "/pagepi.php/extra", 17 chars); without a path_info it is
+    // the vpath at full length, NUL included. (Before this round
+    // `put` filtered every NUL out of every value — "/extra\0x"
+    // became "/extrax" — to keep a CString::new().unwrap() in the
+    // register function from panicking; the register function is
+    // length-aware now, so the filter is gone.)
     let mut put = |name: &str, value: &str| {
-        let clean: String = value.chars().filter(|c| *c != '\0').collect();
-        vars.push((name.to_string(), clean));
+        vars.push((name.to_string(), value.to_string()));
     };
     put("DOCUMENT_ROOT", &ctx.doc_root_str);
     let (remote_addr, remote_port) = match peer.rsplit_once(':') {
@@ -1140,10 +1244,13 @@ fn build_server_vars(
     put("REQUEST_URI", &req.target);
     put("REQUEST_METHOD", &req.method);
     put("SCRIPT_NAME", vpath);
-    put("SCRIPT_FILENAME", script_path);
+    put("SCRIPT_FILENAME", trunc_nul(script_path));
     if let Some(pi) = path_info {
         put("PATH_INFO", pi);
-        put("PHP_SELF", &format!("{vpath}{pi}"));
+        put(
+            "PHP_SELF",
+            &format!("{}{}", trunc_nul(vpath), trunc_nul(pi)),
+        );
     } else {
         put("PHP_SELF", vpath);
     }
@@ -1152,14 +1259,14 @@ fn build_server_vars(
         None => None,
     };
     if let Some(q) = query {
-        put("QUERY_STRING", &q);
+        put("QUERY_STRING", trunc_nul(&q));
     }
     for (name, value) in &req.headers {
         let key = name.to_ascii_uppercase().replace('-', "_");
         if key == "CONTENT_TYPE" || key == "CONTENT_LENGTH" {
-            put(&key, value);
+            put(&key, trunc_nul(value));
         }
-        put(&format!("HTTP_{key}"), value);
+        put(&format!("HTTP_{key}"), trunc_nul(value));
     }
     vars
 }
@@ -1258,6 +1365,12 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
         // decline runs the served script in the SAME harness
         // request (see DeclineTarget), so both sources must be
         // available before the dispatch starts.
+        // Round 53: the translated path's NUL flag, for the
+        // dispatch_script check below (C: strlen(path_translated)
+        // != path_translated_len).
+        let path_has_nul = path_translated.as_ref().map_or(false, |p| {
+            std::os::unix::ffi::OsStrExt::as_bytes(p.as_os_str()).contains(&0)
+        });
         let served: Option<(String, String)> =
             if ctx.router.is_some() && !is_static {
                 let p = path_translated.clone().unwrap();
@@ -1266,10 +1379,17 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
                         String::from_utf8_lossy(&b).into_owned(),
                         p.to_string_lossy().into_owned(),
                     )),
-                    Err(_) => {
-                        send_error(&mut stream, &req, 500, false);
-                        return;
-                    }
+                    // Round 53: do NOT 500 here — C runs the router
+                    // first and only dispatches the served script
+                    // on decline. A read failure is (in practice) a
+                    // NUL in the path, which C's dispatch_script
+                    // then 400s — but the error page is queued
+                    // behind the request shutdown's SAPI 200, so the
+                    // client sees a 200 with just the router's
+                    // output (probed). DeclineTarget::Unreachable
+                    // carries that: the router runs, nothing runs
+                    // on decline, the server sends the empty 200.
+                    Err(_) => None,
                 }
             } else {
                 None
@@ -1278,21 +1398,25 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
             (Some(_), Some((code, name))) => {
                 Some(crate::harness::DeclineTarget::Script(code, name))
             }
+            (Some(_), None) if !is_static => {
+                Some(crate::harness::DeclineTarget::Unreachable)
+            }
             (Some(_), None) => Some(crate::harness::DeclineTarget::Static),
             (None, _) => None,
         };
         let decline_to_static = matches!(decline, Some(crate::harness::DeclineTarget::Static));
         // C's dispatch_script 400s when the translated path
-        // contains a NUL (strlen != tracked length); with no
-        // router that path is the script itself. (With a router,
-        // C runs the router first and 400s only on decline to the
-        // script — the router+NUL corner is left as-is.)
-        if ctx.router.is_none()
-            && path_translated.as_ref().map_or(false, |p| {
-                std::os::unix::ffi::OsStrExt::as_bytes(p.as_os_str()).contains(&0)
-            })
-        {
-            send_error(&mut stream, &req, 400, false);
+        // contains a NUL (strlen != tracked length) — but the 400
+        // page is queued behind the request shutdown's SAPI 200
+        // (probed: /sub/page.php%00.php answers 200 with an empty
+        // body, and the access log still records 400), so the
+        // client sees the empty 200, not the error page. With a
+        // router the same happens on decline to the NUL target
+        // (the router's output stays); that case is handled after
+        // the router run below via DeclineTarget::Unreachable.
+        if ctx.router.is_none() && path_has_nul {
+            send_empty_200(&mut stream, ctx, &req);
+            log_response(&req.method, &req.target, &req.version, 400, &peer);
             return;
         }
         let script_path: PathBuf = match &ctx.router {
@@ -1307,6 +1431,19 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
             }
         };
         let script_str = script_path.to_string_lossy().into_owned();
+        // Round 53: SCRIPT_FILENAME is the TARGET's translated
+        // path, not the executed script's (C's
+        // populate_request_info: SG(request_info).path_translated =
+        // client->request.path_translated; the register function
+        // falls back to the router only when there is no translated
+        // path). Probed: a handling router on /pagepi.php/extra%00
+        // shows SCRIPT_FILENAME=docroot/pagepi.php, not the router.
+        // build_server_vars / set_server_request truncate it at the
+        // first NUL (C's strlen for SCRIPT_FILENAME).
+        let script_filename: String = match &path_translated {
+            Some(p) => p.to_string_lossy().into_owned(),
+            None => script_str.clone(),
+        };
         let request_uri = req.target.clone();
         // Round 35: the server variables travel to the harness as a
         // Vec (set_server_vars), not via the process environment.
@@ -1321,7 +1458,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
             &req,
             &vpath_final,
             &path_info,
-            &script_str,
+            &script_filename,
             &peer,
         );
         unsafe {
@@ -1332,7 +1469,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
             crate::harness::set_server_request(
                 &req.method,
                 &request_uri,
-                &script_str,
+                &script_filename,
                 query.as_deref(),
                 header(&req.headers, "content-type"),
                 header(&req.headers, "cookie"),
@@ -1411,7 +1548,16 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
                 &headers,
                 &body,
             );
-            log_response(&req.method, &req.target, &req.version, status, &peer);
+            // Round 53: C logs the dispatch_script 400 for a
+            // decline to a NUL target even though the client sees
+            // the shutdown 200 (probed: the access log records
+            // [400] for /marker.php%00.php).
+            let log_status = if path_has_nul && crate::harness::router_declined() {
+                400
+            } else {
+                status
+            };
+            log_response(&req.method, &req.target, &req.version, log_status, &peer);
             unsafe { crate::harness::server_after_request() };
             return;
         }
