@@ -1335,8 +1335,10 @@ pub unsafe fn request_startup() {
     // zend_hash_add_ptr rejects the duplicate name and unregisters
     // the module's entries. The values persist across requests (NTS
     // globals). NOTE: the full php_module_startup is NOT called —
-    // it would also load extensions; `php_init_config` is the only
-    // part of it the harness runs. And allow_url_include's C default is
+    // its extension-loading step runs separately (round 66:
+    // php_ini_register_extensions between phase 1 and phase 2 below);
+    // `php_init_config` is the only other part of it the harness runs.
+    // And allow_url_include's C default is
     // "0", not "1" — the round-11 note said "1" for both; the
     // harness had been hand-setting it to true.
     // Round 36: init SG(known_post_content_types) BEFORE INI_INIT.
@@ -2652,6 +2654,28 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+
+    // Round 66: load `-d extension=` / `-d zend_extension=` (and php.ini
+    // extension= lines) — C's php_module_startup calls
+    // php_ini_register_extensions() (main/main.c:2391) after the internal
+    // extensions are registered (phase 1 above) and before
+    // zend_startup_modules() runs the MINITs (phase 2 below), so a missing
+    // .so warns here ("PHP Startup: Unable to load dynamic library ..." /
+    // "Failed loading Zend extension ...") before any MINIT output. The
+    // harness never called the translated function
+    // (main_php_ini.rs:3368) — the lists php_init_config filled were never
+    // applied, so `-d extension=nonexistent.so` was silent on every mode.
+    // Once-guarded: the function destroys both lists, so it is
+    // once-per-process by construction; the Once matches the other startup
+    // blocks (lib tests share one process and call request_startup per
+    // request). A successfully loaded .so would register its module here
+    // (C order) — its MINIT would not run (the harness MINITs are explicit
+    // calls), but no .so exists in the oracle's extension_dir, so the
+    // success path is untestable here and only the failure path is covered.
+    static EXTENSION_LOAD_INIT: Once = Once::new();
+    EXTENSION_LOAD_INIT.call_once(|| unsafe {
+        ini::php_ini_register_extensions();
+    });
 
     // Round 47: the ctype and json tables now run in phase 1 above
     // (insertion order). ctype has no MINIT — the table IS the
@@ -4200,7 +4224,14 @@ unsafe extern "C" fn cli_error_cb(
     // (error_log is unset); the mapping below is C's anyway.
     let display_errors = mm::core_globals.display_errors;
     let log_errors = mm::core_globals.log_errors;
-    if display_errors == 0 && !log_errors {
+    // Round 66: mirror php_error_cb's outer gate (main/main.c:1422-1427,
+    // translated main_main.rs:5417-5424): during module startup
+    // (!module_initialized) the error proceeds even when display_errors
+    // and log_errors are both off — C logs it (see the log condition
+    // below) instead of dropping it. Without this a `-d display_errors=0
+    // -d extension=nonexistent.so` run printed nothing while the oracle
+    // logs "PHP Warning:  PHP Startup: ..." to stderr.
+    if display_errors == 0 && !log_errors && mm::php_get_module_initialized() {
         return;
     }
     let label = z::zend_error_type_label(type_0);
@@ -4270,7 +4301,16 @@ unsafe extern "C" fn cli_error_cb(
     } else {
         format!("\nStack trace:\n{backtrace}")
     };
-    if log_errors {
+    // Round 66: mirror php_error_cb's log condition (main/main.c:1489-1490,
+    // translated main_main.rs:5464-5466): during module startup the error
+    // is ALSO logged when display_startup_errors is off or display_errors
+    // is off — that is how the oracle's `-d display_startup_errors=0`
+    // (or `-d display_errors=0`) startup warning reaches stderr as a
+    // "PHP Warning:  ..." log line even with log_errors=0.
+    if log_errors
+        || (!mm::php_get_module_initialized()
+            && (!mm::core_globals.display_startup_errors || display_errors == 0))
+    {
         let syslog_type = match type_ & z::E_ALL {
             t if t == z::E_ERROR
                 || t == z::E_CORE_ERROR
@@ -4300,9 +4340,40 @@ unsafe extern "C" fn cli_error_cb(
     // 1366-1545) — with log_errors=1 and display_errors=0 the error
     // is logged and NOT displayed. The capture write below must be
     // gated on display_errors, not just reached past the log block.
-    if display_errors == 0 {
-        return;
-    }
+    // Round 66: mirror php_error_cb's display condition (main/main.c:1495,
+    // translated main_main.rs:5488-5491): display_errors alone is not
+    // enough — during module startup AND during request startup the error
+    // is displayed only when display_startup_errors is on; only after
+    // request startup (module_initialized && !during_request_startup) does
+    // display_errors suffice. Without this a `-d display_startup_errors=0
+    // -d extension=nonexistent.so` run displayed the warning on stdout
+    // while the oracle only logs it to stderr. The gate wraps only the
+    // display: the fatal tail below still runs for a suppressed fatal (C
+    // bails out regardless of display — a removed-directive E_CORE_ERROR
+    // with display_startup_errors=0 still exits 1). Under -S the display
+    // is NOT dropped: C's php_printf at module startup falls through to
+    // php_output_direct (real stdout — the output layer is inactive, so
+    // the cli-server ub_write's NULL client never sees it), in HTML
+    // format since html_errors=1 under -S (probed with stdbuf -oL: the
+    // -S console shows the extension warning and the auto_detect
+    // deprecation; the earlier unbuffered probe lost them to stdio
+    // buffering, not to the SAPI — round 50's lesson).
+    // Round 18: C's php_error_cb (main/main.c) bails out on fatal
+    // errors — computed here (before the show gate) so both the
+    // display's else branch below and the fatal tail see it.
+    let fatal = matches!(
+        type_,
+        t if t == z::E_ERROR
+            || t == z::E_CORE_ERROR
+            || t == z::E_COMPILE_ERROR
+            || t == z::E_PARSE
+            || t == z::E_USER_ERROR
+            || t == z::E_RECOVERABLE_ERROR
+    );
+    let show = display_errors != 0
+        && ((mm::php_get_module_initialized() && !mm::core_globals.during_request_startup)
+            || mm::core_globals.display_startup_errors);
+    if show {
     if display_errors == 2
         && !mm::core_globals.html_errors
         && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
@@ -4323,20 +4394,8 @@ unsafe extern "C" fn cli_error_cb(
         // verified against the oracle: the stderr line starts
         // directly with "Warning:").
         eprintln!("{label}: {msg} in {file} on line {error_lineno}{trace_suffix}");
-        return;
-    }
+    } else
     // display_errors == 1 (stdout): the existing capture write below.
-    // Round 18: C's php_error_cb (main/main.c) bails out on fatal
-    // errors — ...
-    let fatal = matches!(
-        type_,
-        t if t == z::E_ERROR
-            || t == z::E_CORE_ERROR
-            || t == z::E_COMPILE_ERROR
-            || t == z::E_PARSE
-            || t == z::E_USER_ERROR
-            || t == z::E_RECOVERABLE_ERROR
-    );
     // Round 18: an "Uncaught ..." fatal raised while an output
     // handler is running (inside php_output_end_all's callback,
     // OG(running) != NULL) is written into the handler's buffer in
@@ -4463,6 +4522,7 @@ unsafe extern "C" fn cli_error_cb(
             }
         }
     }
+    } // end if show (round 66): the fatal tail below runs even when hidden
     // Round 18: C's php_error_cb (main/main.c) bails out on fatal
     // errors — this mirror only did the display/log half, so
     // `trigger_error(..., E_USER_ERROR)` printed "Fatal error" and

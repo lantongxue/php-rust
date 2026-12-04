@@ -1316,15 +1316,18 @@ fn main() -> ExitCode {
         Err(rc) => return rc,
     };
 
-    // -v/--version wins over everything and exits without starting
-    // the engine (round 30). -i/-v/-m never touch the file.
-    match a.immediate {
-        Some(Immediate::Version) => {
-            print_version();
-            return ExitCode::SUCCESS;
-        }
-        _ => {}
-    }
+    // -v/--version wins over everything — but it does NOT skip the
+    // engine (round 66 corrects round 30): C's main() runs
+    // php_module_startup before do_cli handles -v
+    // (sapi/cli/php_cli.c:1355-1385), so startup output (extension
+    // warnings, the auto_detect deprecation, charset warnings) precedes
+    // the banner, and a startup fatal (removed directive) prints
+    // instead of the banner with rc 1. The Version arm below runs
+    // after the ini setup (php_init_config reads
+    // sapi_module.ini_entries), via an empty snippet — run_script_named
+    // runs request_startup + the -d loop + the directive checks under
+    // the bailout catch, like -i/-m — and the banner prints only when
+    // it succeeds. -i/-v/-m never touch the file.
 
     // ini_entries / executable location: the -d pairs and the -c/-n
     // flags apply to every mode that starts the engine (including
@@ -1361,6 +1364,21 @@ fn main() -> ExitCode {
         if a.no_ini {
             harness::set_no_ini();
         }
+    }
+
+    // Round 66: -v runs module startup first (see the comment above
+    // the ini setup). An empty snippet runs the whole startup
+    // sequence; the banner prints only on success (a startup fatal
+    // already printed, rc 1). The code is "<?php " — the same empty
+    // body -r '' compiles to (a bare "" compiles to a NULL op_array,
+    // rc 255); the filename/argv are the -r ones, unobservable with
+    // no user code running.
+    if let Some(Immediate::Version) = a.immediate {
+        let rc = run_snippet("<?php ", &ini, &["Standard input code".to_string()], "Command line code");
+        if rc == ExitCode::SUCCESS {
+            print_version();
+        }
+        return rc;
     }
 
     match a.immediate {

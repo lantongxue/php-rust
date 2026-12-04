@@ -2715,6 +2715,209 @@ fn cli_run(args: &[&str], stdin: Option<&str>) -> (String, String, i32) {
     )
 }
 
+/// Round 66: `-d extension=` / `-d zend_extension=` are applied at module
+/// startup (php_ini_register_extensions, main/main.c:2391) — a missing .so
+/// warns before any other output, and -v runs module startup first, so the
+/// warning precedes the banner (round 30's no-engine -v was wrong). The
+/// oracle's extension_dir does not exist, so every load fails with ENOENT
+/// here; every expected value was probed on the oracle first (probe-ext2).
+#[test]
+fn end_to_end_cli_extension_loading_round66() {
+    let ext_dir = "/usr/local/lib/php/extensions/no-debug-non-zts-20250925";
+    let tried = |name: &str| {
+        format!(
+            "(tried: {ext_dir}/{name} ({ext_dir}/{name}: cannot open shared object file: No such file or directory), {ext_dir}/{name}.so ({ext_dir}/{name}.so: cannot open shared object file: No such file or directory))"
+        )
+    };
+    let tried_xyz = tried("nonexistent_xyz.so");
+    // extension= : php_error_docref E_CORE_WARNING -> "PHP Startup: " prefix, stdout.
+    let (out, err, code) = cli_run(
+        &["-d", "extension=nonexistent_xyz.so", "-r", "echo \"hi\\n\";"],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        format!("\nWarning: PHP Startup: Unable to load dynamic library 'nonexistent_xyz.so' {tried_xyz} in Unknown on line 0\nhi\n")
+    );
+    // -v runs module startup first: the warning precedes the banner.
+    let (out, err, code) = cli_run(&["-d", "extension=nonexistent_xyz.so", "-v"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert!(
+        out.starts_with(&format!(
+            "\nWarning: PHP Startup: Unable to load dynamic library 'nonexistent_xyz.so' {tried_xyz} in Unknown on line 0\nPHP 8.5.14-dev (cli) (built: "
+        )),
+        "{out}"
+    );
+    // -i likewise: the warning precedes the phpinfo output.
+    let (out, err, code) = cli_run(&["-d", "extension=nonexistent_xyz.so", "-i"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert!(
+        out.starts_with(&format!(
+            "\nWarning: PHP Startup: Unable to load dynamic library 'nonexistent_xyz.so' {tried_xyz} in Unknown on line 0\n"
+        )),
+        "{out}"
+    );
+    // -m likewise (the module list itself differs by the known lexbor gap).
+    let (out, err, code) = cli_run(&["-d", "extension=nonexistent_xyz.so", "-m"], None);
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert!(
+        out.starts_with(&format!(
+            "\nWarning: PHP Startup: Unable to load dynamic library 'nonexistent_xyz.so' {tried_xyz} in Unknown on line 0\n[PHP Modules]\n"
+        )),
+        "{out}"
+    );
+    // Absolute path: first try is the path as-is, second is ext_dir + "/" + path + ".so".
+    let (out, err, code) = cli_run(
+        &["-d", "extension=/tmp/nonexistent_xyz.so", "-r", "echo \"hi\\n\";"],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        format!("\nWarning: PHP Startup: Unable to load dynamic library '/tmp/nonexistent_xyz.so' (tried: /tmp/nonexistent_xyz.so (/tmp/nonexistent_xyz.so: cannot open shared object file: No such file or directory), {ext_dir}//tmp/nonexistent_xyz.so.so ({ext_dir}//tmp/nonexistent_xyz.so.so: cannot open shared object file: No such file or directory)) in Unknown on line 0\nhi\n")
+    );
+    // An existing .so that is not a PHP library: dlopen succeeds, get_module is missing.
+    let (out, err, code) = cli_run(
+        &[
+            "-d",
+            "extension=/lib/x86_64-linux-gnu/libsqlite3.so.0",
+            "-r",
+            "echo \"hi\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        "\nWarning: PHP Startup: Invalid library (maybe not a PHP library) '/lib/x86_64-linux-gnu/libsqlite3.so.0' in Unknown on line 0\nhi\n"
+    );
+    // zend_extension= (relative): zend_error E_CORE_WARNING -> no "PHP Startup:" prefix.
+    let (out, err, code) = cli_run(
+        &["-d", "zend_extension=nonexistent_xyz.so", "-r", "echo \"hi\\n\";"],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        format!("\nWarning: Failed loading Zend extension 'nonexistent_xyz.so' {tried_xyz} in Unknown on line 0\nhi\n")
+    );
+    // zend_extension= (absolute): zend_load_extension writes straight to stderr.
+    let (out, err, code) = cli_run(
+        &["-d", "zend_extension=/tmp/nonexistent_xyz.so", "-r", "echo \"hi\\n\";"],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "hi\n");
+    assert_eq!(
+        err,
+        "Failed loading /tmp/nonexistent_xyz.so:  /tmp/nonexistent_xyz.so: cannot open shared object file: No such file or directory\n"
+    );
+    // ... and an existing non-Zend .so: "doesn't appear to be a valid Zend extension".
+    let (out, err, code) = cli_run(
+        &[
+            "-d",
+            "zend_extension=/lib/x86_64-linux-gnu/libsqlite3.so.0",
+            "-r",
+            "echo \"hi\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "hi\n");
+    assert_eq!(
+        err,
+        "/lib/x86_64-linux-gnu/libsqlite3.so.0 doesn't appear to be a valid Zend extension\n"
+    );
+    // Two extensions warn in -d order; Zend extensions load before PHP ones.
+    let (out, err, code) = cli_run(
+        &[
+            "-d",
+            "zend_extension=zzz_xyz.so",
+            "-d",
+            "extension=aaa_xyz.so",
+            "-r",
+            "echo \"hi\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        format!("\nWarning: Failed loading Zend extension 'zzz_xyz.so' {} in Unknown on line 0\n\nWarning: PHP Startup: Unable to load dynamic library 'aaa_xyz.so' {} in Unknown on line 0\nhi\n", tried("zzz_xyz.so"), tried("aaa_xyz.so"))
+    );
+    // display_startup_errors=0: not displayed; logged to stderr instead.
+    let (out, err, code) = cli_run(
+        &[
+            "-d",
+            "display_startup_errors=0",
+            "-d",
+            "extension=nonexistent_xyz.so",
+            "-r",
+            "echo \"hi\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "hi\n");
+    assert_eq!(
+        err,
+        format!("PHP Warning:  PHP Startup: Unable to load dynamic library 'nonexistent_xyz.so' {tried_xyz} in Unknown on line 0\n")
+    );
+    // display_errors=0: not displayed; logged to stderr instead.
+    let (out, err, code) = cli_run(
+        &[
+            "-d",
+            "display_errors=0",
+            "-d",
+            "extension=nonexistent_xyz.so",
+            "-r",
+            "echo \"hi\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "hi\n");
+    assert_eq!(
+        err,
+        format!("PHP Warning:  PHP Startup: Unable to load dynamic library 'nonexistent_xyz.so' {tried_xyz} in Unknown on line 0\n")
+    );
+    // display_errors=stderr: the warning goes to stderr without the leading newline.
+    let (out, err, code) = cli_run(
+        &[
+            "-d",
+            "display_errors=stderr",
+            "-d",
+            "extension=nonexistent_xyz.so",
+            "-r",
+            "echo \"hi\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(code, 0);
+    assert_eq!(out, "hi\n");
+    assert_eq!(
+        err,
+        format!("Warning: PHP Startup: Unable to load dynamic library 'nonexistent_xyz.so' {tried_xyz} in Unknown on line 0\n")
+    );
+    // A startup fatal (removed directive) prints instead of the -v banner, rc 1.
+    let (out, err, code) = cli_run(&["-d", "magic_quotes_gpc=1", "-v"], None);
+    assert_eq!(code, 1);
+    assert_eq!(err, "");
+    assert_eq!(
+        out,
+        "\nFatal error: Directive 'magic_quotes_gpc' is no longer available in PHP in Unknown on line 0\n"
+    );
+}
+
 /// Round 31: the CLI rewrite — full getopt emulation (main/getopt.c)
 /// with the exact error texts, including the stale-optchr quirk;
 /// -h/--help, -a, the no-op flags, -d without `=`, the -i/-v/-m
