@@ -93,6 +93,7 @@ use crate::ext_opcache_zend_accelerator_module as oc;
 use crate::ext_date as dt;
 use crate::main_php_ini as ini;
 use crate::zend_ini as zi;
+use crate::zend_signal as zsig;
 use crate::main_output as mo;
 use crate::zend_alloc_shim_generated as shim;
 use crate::ext_standard_basic_functions as bf;
@@ -3378,34 +3379,35 @@ pub unsafe fn request_startup() {
     // so the hardwire is gone and header() works before output —
     // see zend_alloc_shim.rs.)
     crate::zend_alloc_shim::sapi_activate();
-    // Round 36: mirror php_request_startup's X-Powered-By
-    // (main/main.c, translated in main_main.rs:6079): `if
-    // (PG(expose_php) && !SG(headers_sent))
-    // sapi_add_header_ex("X-Powered-By: PHP/" PHP_VERSION, ..., 1, 1)`
-    // — i.e. sapi_header_op(SAPI_HEADER_REPLACE, ...). The harness's
-    // mirror never did this, so served scripts saw no X-Powered-By in
-    // headers_list()/apache_response_headers() and the wire response
-    // lacked it too (probed: oracle sends it, Rust didn't). On the
-    // plain CLI the CLI header handler discards it (sapi_header_add_op
-    // frees instead of storing), so headers_list() stays empty there,
-    // like C. The version comes from mm::PHP_VERSION, not a literal.
-    if mm::core_globals.expose_php && shim::sapi_globals.headers_sent == 0 {
-        let version =
-            unsafe { std::ffi::CStr::from_ptr(mm::PHP_VERSION.as_ptr()) }
-                .to_str()
-                .unwrap_or("8.5.14-dev");
-        let line = format!("X-Powered-By: PHP/{version}");
-        let mut ctr = crate::ext_standard_head::sapi_header_line {
-            line: line.as_ptr() as *const c_char,
-            line_len: line.len(),
-            c2rust_unnamed: crate::ext_standard_head::C2RustUnnamed_16 {
-                response_code: 0,
-            },
-        };
-        crate::zend_alloc_shim::sapi_header_op(
-            crate::ext_standard_head::SAPI_HEADER_REPLACE,
-            &raw mut ctr as *mut ::core::ffi::c_void,
-        );
+    // Round 48: zend_signal_activate + zend_set_timeout
+    // (php_request_startup, main/main.c:1935-1943, translated in
+    // main_main.rs:6064) — the harness never called either, so
+    // set_time_limit()/max_execution_time never fired: the
+    // ITIMER_PROF was armed by OnUpdateTimeout at runtime with
+    // reset_signals=0, but no SIGPROF handler was ever installed
+    // (the handler is installed once per request by
+    // zend_set_timeout(..., 1) here), so the process died on the
+    // default SIGPROF action (rc 155, "Profiling timer expired")
+    // instead of the fatal "Maximum execution time ... exceeded"
+    // (rc 255, probed). zend_signal_startup is C's do_cli
+    // once-per-process call (sapi/cli/php_cli.c:1284) — it fills
+    // global_orig_handlers (which activate copies into
+    // handlers[]) and the signal mask, so it runs under a
+    // process-wide Once here (lib tests share one process and
+    // call request_startup directly). EG(timeout_seconds) is
+    // already the ini default (30) here: INI_INIT above ran
+    // first and OnUpdateTimeout at STARTUP stage only sets it,
+    // no timer. A later -d max_execution_time re-arms via
+    // OnUpdateTimeout at runtime (unset + set_timeout(value, 0))
+    // with the handler already in place — the same as C, where
+    // -d is parsed before php_request_startup. The tail disarms
+    // (see request_tail).
+    SIGNAL_STARTUP.call_once(|| zsig::zend_signal_startup());
+    zsig::zend_signal_activate();
+    if mm::core_globals.max_input_time == -(1 as ::core::ffi::c_int) as z::zend_long {
+        ea::zend_set_timeout(ea::executor_globals.timeout_seconds, true);
+    } else {
+        ea::zend_set_timeout(mm::core_globals.max_input_time, true);
     }
     // Round 14 (rest): save CG(map_ptr_last) after all the MINITs
     // above (the zend_activate side of the save/restore pair — see
@@ -6394,6 +6396,40 @@ unsafe fn run_script_inner(
     // $argc/$argv into $_SERVER['argc'/'argv'], and
     // sapi_cli_register_variables fills the rest of $_SERVER).
     let _ = mv::php_hash_environment();
+    // Round 48: mirror php_request_startup's X-Powered-By
+    // (main/main.c, translated in main_main.rs:6079): `if
+    // (PG(expose_php) && !SG(headers_sent))
+    // sapi_add_header_ex("X-Powered-By: PHP/" PHP_VERSION, ..., 1, 1)`
+    // — i.e. sapi_header_op(SAPI_HEADER_REPLACE, ...). It lived in
+    // request_startup since round 36, but that runs BEFORE the -d
+    // loop above, so a `-d expose_php=0` was not yet applied and
+    // the oracle (which parses -d in php_init_config, before
+    // php_request_startup) sent no X-Powered-By under -S while
+    // the harness still sent it (probed). Moved here, after the
+    // -d loop — the same reason the round-37 output-handler
+    // block sits here. No output has happened yet, so
+    // headers_sent is still 0; on the plain CLI the CLI header
+    // handler discards it (sapi_header_add_op frees instead of
+    // storing), so headers_list() stays empty there, like C. The
+    // version comes from mm::PHP_VERSION, not a literal.
+    if mm::core_globals.expose_php && shim::sapi_globals.headers_sent == 0 {
+        let version =
+            unsafe { std::ffi::CStr::from_ptr(mm::PHP_VERSION.as_ptr()) }
+                .to_str()
+                .unwrap_or("8.5.14-dev");
+        let line = format!("X-Powered-By: PHP/{version}");
+        let mut ctr = crate::ext_standard_head::sapi_header_line {
+            line: line.as_ptr() as *const c_char,
+            line_len: line.len(),
+            c2rust_unnamed: crate::ext_standard_head::C2RustUnnamed_16 {
+                response_code: 0,
+            },
+        };
+        crate::zend_alloc_shim::sapi_header_op(
+            crate::ext_standard_head::SAPI_HEADER_REPLACE,
+            &raw mut ctr as *mut ::core::ffi::c_void,
+        );
+    }
     // Round 37: mirror php_request_startup's output-handler startup
     // (main/main.c:1953-1963, translated in main_main.rs:6086): if the
     // `output_handler` ini is set, start it as the request's first
@@ -6850,6 +6886,21 @@ unsafe fn request_tail() {
         ea::executor_globals.exception = std::ptr::null_mut();
         ea::executor_globals.exit_status = 255;
     }
+    // Round 48: disarm the execution timer and deactivate Zend
+    // signals (php_request_shutdown steps 4 and 16,
+    // main/main.c:2025, 2095) — the pair of request_startup's
+    // zend_set_timeout/zend_signal_activate. zend_unset_timeout
+    // disarms ITIMER_PROF (no-op when timeout_seconds is 0, e.g.
+    // after set_time_limit(0)); zend_signal_deactivate only flips
+    // active=0 and drops any queued signals — like C it does NOT
+    // restore the OS handlers, so a stray signal after the
+    // request still reaches zend_signal_handler, which dispatches
+    // to the original handlers activate copied in. Without the
+    // disarm, the 30 s default timer armed at request start
+    // would fire into a later request (or into idle time in a
+    // lib-test process) and set vm_interrupt on unrelated code.
+    ea::zend_unset_timeout();
+    zsig::zend_signal_deactivate();
 }
 // ---------------------------------------------------------------------------
 // Built-in server support (round 19, -S; src/cli_server.rs).
@@ -6945,6 +6996,12 @@ pub static SUPPRESS_FATAL_BACKTRACE: std::sync::atomic::AtomicBool =
 /// cli_error_cb before any bailout (probed: 254 on both sides).
 pub static STARTUP_PHASE: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
+
+/// Round 48: process-wide Once for zend_signal_startup (see
+/// request_startup) — C calls it once per process in do_cli
+/// (sapi/cli/php_cli.c:1284); the harness has no do_cli entry,
+/// so the first request_startup in the process runs it.
+static SIGNAL_STARTUP: std::sync::Once = std::sync::Once::new();
 
 /// Round 43: what a -S router dispatch does when the router
 /// returns false. `Script(code, filename)` runs the served script

@@ -5510,3 +5510,167 @@ fn end_to_end_get_defined_functions_order_round47() {
         assert!(w[0] < w[1], "function order must increase: {idx:?}");
     }
 }
+
+#[test]
+fn end_to_end_cli_execution_timeout_round48() {
+    // Round 48: set_time_limit()/max_execution_time now fires. The
+    // harness never called zend_signal_activate()/zend_set_timeout()
+    // in request_startup, so the ITIMER_PROF armed by
+    // OnUpdateTimeout at runtime had no SIGPROF handler and the
+    // process died on the default action (rc 155) instead of the
+    // fatal "Maximum execution time ... exceeded" (rc 255). The
+    // oracle outputs are tmp/probe-r48/probe-timeout.sh.
+    let (out, err, rc) = cli_run(&["-r", "set_time_limit(1); while (true) {}"], None);
+    assert_eq!(rc, 255, "set_time_limit fatal rc: {out}{err}");
+    assert!(
+        out.contains("Fatal error: Maximum execution time of 1 second exceeded"),
+        "set_time_limit fatal: {out}"
+    );
+    assert!(out.contains("Stack trace:\n#0 {main}"), "timeout trace: {out}");
+
+    let (out, err, rc) = cli_run(
+        &["-d", "max_execution_time=1", "-r", "while (true) {}"],
+        None,
+    );
+    assert_eq!(rc, 255, "-d max_execution_time fatal rc: {out}{err}");
+    assert!(
+        out.contains("Fatal error: Maximum execution time of 1 second exceeded"),
+        "-d max_execution_time fatal: {out}"
+    );
+
+    let (out, err, rc) = cli_run(
+        &["-r", "ini_set('max_execution_time', 1); while (true) {}"],
+        None,
+    );
+    assert_eq!(rc, 255, "ini_set max_execution_time fatal rc: {out}{err}");
+    assert!(
+        out.contains("Fatal error: Maximum execution time of 1 second exceeded"),
+        "ini_set max_execution_time fatal: {out}"
+    );
+
+    // A shutdown function still runs after a timeout fatal.
+    let (out, _err, rc) = cli_run(
+        &[
+            "-r",
+            "register_shutdown_function(function () { echo \"shutdown\\n\"; }); set_time_limit(1); while (true) {}",
+        ],
+        None,
+    );
+    assert_eq!(rc, 255, "timeout + shutdown rc: {out}");
+    assert!(out.contains("shutdown\n"), "shutdown runs after timeout: {out}");
+
+    // set_time_limit(0) disables the limit again.
+    let (out, err, rc) = cli_run(
+        &[
+            "-r",
+            "set_time_limit(1); set_time_limit(0); $t = time(); while (time() - $t < 1) {} echo \"done\\n\";",
+        ],
+        None,
+    );
+    assert_eq!((rc, out.as_str(), err.as_str()), (0, "done\n", ""));
+
+    // sleep() is not interrupted by the timer (oracle-verified):
+    // the timeout fires at the next opcode check after it returns,
+    // and the script ends right there.
+    let (out, err, rc) = cli_run(
+        &["-d", "max_execution_time=1", "-r", "sleep(2); echo \"done\\n\";"],
+        None,
+    );
+    assert_eq!((rc, out.as_str(), err.as_str()), (0, "done\n", ""));
+}
+
+#[test]
+fn end_to_end_cli_server_expose_php_round48() {
+    // Round 48: `-d expose_php=0` now suppresses X-Powered-By
+    // under -S. The header block lived in request_startup, which
+    // runs BEFORE the -d loop, so the -d value was not yet applied
+    // (C parses -d in php_init_config, before php_request_startup)
+    // and the harness still sent the header. Moved to
+    // run_script_inner, after the -d loop (the round-37
+    // output-handler precedent). Oracle outputs are
+    // tmp/probe-r48/probe-xpb.sh. The 404 error page still
+    // carries X-Powered-By even with expose_php=0 on the oracle
+    // (the server's own error-page path, not the script path),
+    // so it must be present there on both sides.
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r48srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("xpb.php"),
+        "<?php echo \"headers_list=\", json_encode(headers_list()), \"\\n\"; echo \"apache_response_headers=\", json_encode(apache_response_headers()), \"\\n\"; echo \"body-ok\\n\";\n",
+    )
+    .unwrap();
+
+    let serve = |extra_args: &[&str]| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-n"]);
+        cmd.args(extra_args);
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        let child = cmd
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    // expose_php=0: no header on the wire or in the header lists.
+    let (mut child, port) = serve(&["-d", "expose_php=0"]);
+    let body = get(port, "/xpb.php");
+    assert!(!body.contains("X-Powered-By"), "expose_php=0 must send no X-Powered-By: {body}");
+    assert!(
+        body.contains("headers_list=[\"Content-type: text\\/html; charset=UTF-8\"]"),
+        "headers_list without X-Powered-By: {body}"
+    );
+    let body = get(port, "/no-such-file.txt");
+    assert!(body.contains("404 Not Found"), "404 status: {body}");
+    assert!(
+        body.contains("X-Powered-By: PHP/8.5.14-dev"),
+        "404 error page still carries X-Powered-By on the oracle: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Default: the header is present on the wire and in the lists.
+    let (mut child, port) = serve(&[]);
+    let body = get(port, "/xpb.php");
+    assert!(
+        body.contains("X-Powered-By: PHP/8.5.14-dev"),
+        "default must send X-Powered-By: {body}"
+    );
+    assert!(
+        body.contains("headers_list=[\"X-Powered-By: PHP\\/8.5.14-dev\",\"Content-type: text\\/html; charset=UTF-8\"]"),
+        "headers_list with X-Powered-By: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
