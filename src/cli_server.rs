@@ -1308,6 +1308,12 @@ struct Ctx {
     doc_root_str: String,
     router: Option<PathBuf>,
     router_str: Option<String>,
+    // Round 60: the router path as given on the command line (C's
+    // server->router), for the by-name compile of an unreadable
+    // router — the "Failed opening required" fatal names it
+    // verbatim, so a relative missing router prints the relative
+    // path, not the docroot-joined `router` above.
+    router_given: Option<String>,
     ini: Vec<(String, String)>,
     host: String,
     port: u16,
@@ -1401,22 +1407,26 @@ fn print_banner(host: &str, port: u16) {
 /// (get_last_error, php_cli_server.c:287, is just strerror(errno)
 /// at send_error_page time). C's server ctor runs zend_signal_init()
 /// after the banner (php_cli_server.c:2934); the glibc sigaction
-/// wrapper rejects the NPTL-internal signals 32/33 with EINVAL
-/// (no syscall — strace shows the loop skipping them), so a fresh
-/// server's errno is EINVAL, and it stays that way until a syscall
-/// in some request fails (a 404's stat/open leaves ENOENT, a
-/// script's failing open leaves its own errno — and a clean
-/// request leaves it untouched, since C's per-request startup
-/// never re-zeroes it; the OnUpdateLong zeroing ran once at config
-/// application, before the ctor's signal init). The Rust harness
-/// restores errno around its signal startup (round 52), so the
-/// real thread errno is 0 here instead — track C's value
-/// explicitly: EINVAL at server start, updated by every failing
-/// server-path syscall (translate_vpath stats, static open/read,
-/// script read) and, after a script runs, from the real thread
-/// errno when it is non-zero (a script's failing libc call leaves
-/// the same errno on both sides; a clean script leaves the real
-/// errno 0, which must NOT overwrite the EINVAL — see
+/// wrapper leaves errno == EINVAL when it queries the NPTL-internal
+/// signal 32 (no syscall — strace shows the query succeeding, and a
+/// gdb watchpoint on the oracle shows the EINVAL write inside
+/// __sigaction), so a fresh server's errno is EINVAL, and it stays
+/// that way until a syscall in some request fails (a 404's stat/open
+/// leaves ENOENT, a script's failing open leaves its own errno — and
+/// a clean request leaves it untouched, since C's per-request
+/// startup never re-zeroes it; the OnUpdateLong zeroing ran once at
+/// config application, before the ctor's signal init). Round 60:
+/// run_server now runs the translated init too (see there), so the
+/// real thread errno is EINVAL at server start like C's — the
+/// explicit tracking below is still needed for the error pages,
+/// because the dispatch's Rust reads (std::fs::read and friends)
+/// set the real errno where C's C reads do not: EINVAL at server
+/// start, updated by every failing server-path syscall
+/// (translate_vpath stats, static open/read, script read) and,
+/// after a script runs, from the real thread errno when it is
+/// non-zero (a script's failing libc call leaves the same errno on
+/// both sides; a clean script leaves the real errno untouched,
+/// which must NOT overwrite the EINVAL with 0 — see
 /// sync_server_errno).
 static SERVER_ERRNO: std::sync::atomic::AtomicI32 =
     std::sync::atomic::AtomicI32::new(libc::EINVAL);
@@ -1449,7 +1459,7 @@ fn server_errno_string() -> String {
 
 /// After a script runs, adopt the real thread errno when it is
 /// non-zero (see SERVER_ERRNO). A clean script leaves the real
-/// errno 0 (the harness zeroed it at INI registration); adopting
+/// errno untouched (EINVAL on a fresh server — round 60); adopting
 /// 0 would turn the next error page's "Invalid argument" into
 /// "Success", which the oracle never prints.
 fn sync_server_errno() {
@@ -1628,6 +1638,7 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
         doc_root_str,
         router,
         router_str,
+        router_given: cfg.router.clone(),
         ini: cfg.ini,
         // Round 57: C's php_cli_server_parse_addr returns the host
         // WITHOUT brackets for [::1]:port (php_cli_server.c:2463-2489),
@@ -1647,6 +1658,25 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     // send; see harness::SERVER_MODE).
     unsafe { crate::harness::set_server_mode(true) };
     print_banner(&ctx.host, ctx.port);
+
+    // Round 60: C's do_cli_server runs zend_signal_init() here,
+    // after the banner and before the event loop
+    // (php_cli_server.c:2934) — a second run after the one in
+    // main's zend_signal_startup (php_cli.c:1284), which the ini
+    // parse in between had reset to errno 0 (round 52). The init
+    // loop queries sigaction(1..NSIG, NULL, &sa); glibc's wrapper
+    // leaves errno == EINVAL for the NPTL-internal signal 32 even
+    // on a successful query (gdb watchpoint on the oracle: the
+    // only EINVAL write, once here and once at startup), so a
+    // fresh -S server's errno is EINVAL — while the CLI, which
+    // never runs the second init, sees 0 at its first statement
+    // and its directory warnings read "Success". The harness only
+    // ran the startup once (round 52's save/restore keeps errno 0
+    // for the CLI), so its -S warnings said "Success" too; run
+    // the translated init here as well so the real thread errno
+    // matches C's (SERVER_ERRNO already tracks the same value
+    // for the error pages — see below).
+    unsafe { crate::zend_signal::zend_signal_init() };
 
     // Sequential accept loop (C's default single process). C logs
     // one line per connection open ("Accepted") and close
@@ -3033,18 +3063,33 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
             Some(r) => r.clone(),
             None => path_translated.clone().unwrap(),
         };
-        let code = match std::fs::read(&script_path) {
-            Ok(b) => String::from_utf8_lossy(&b).into_owned(),
+        // Round 60: a router the dispatch cannot read is NOT a
+        // 500 — C runs it through php_execute_script on the filename
+        // handle (php_cli_server_dispatch_router), and the compile
+        // fails with the warning + fatal in the body at status 200:
+        // a missing router (stream open fails ENOENT) and a
+        // directory router (std::fs::read fails EISDIR where C's
+        // fopen succeeds and only the stream wrapper's S_ISREG
+        // check fails) alike (probed). The served script has no
+        // such case: translate_vpath already 404s a missing target,
+        // and its read failure is a NUL path, handled above via
+        // DeclineTarget::Unreachable — so only a router read may
+        // fail here, and it takes the by-name path below (None).
+        let code: Option<String> = match std::fs::read(&script_path) {
+            Ok(b) => Some(String::from_utf8_lossy(&b).into_owned()),
             Err(e) => {
-                note_os_error(&e);
-                send_error(
-                    &mut stream,
-                    &req,
-                    500,
-                    false,
-                    Some(&server_errno_string()),
-                );
-                return;
+                if ctx.router.is_none() {
+                    note_os_error(&e);
+                    send_error(
+                        &mut stream,
+                        &req,
+                        500,
+                        false,
+                        Some(&server_errno_string()),
+                    );
+                    return;
+                }
+                None
             }
         };
         let script_str = script_path.to_string_lossy().into_owned();
@@ -3184,14 +3229,42 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
             // same request when the router returns false (see
             // DeclineTarget); a decline to a static file falls
             // through to the static dispatch below instead.
-            crate::harness::run_script_file(
-                &code,
-                &script_str,
-                &ini_refs,
-                &[],
-                ctx.router.is_none(),
-                decline,
-            )
+            // Round 60: an unreadable router (code None above)
+            // compiles BY NAME (see run_script_file_by_name) so the
+            // translated stream machinery fails like C's — the
+            // pre-read code path cannot express a file that does
+            // not open. Restore the real thread errno to C's
+            // tracked value first: the failed std::fs::read left
+            // EISDIR for a directory (C's open succeeds there, so
+            // the warning reads the stale errno — EINVAL on a fresh
+            // server); for a missing router the translated open
+            // fails ENOENT and overwrites the restore, so it is
+            // harmless there. Do not note_os_error the read: C's
+            // post-request errno is whatever the compile left
+            // (ENOENT / EINVAL), which sync_server_errno below
+            // adopts from the real errno.
+            match &code {
+                Some(c) => crate::harness::run_script_file(
+                    c,
+                    &script_str,
+                    &ini_refs,
+                    &[],
+                    ctx.router.is_none(),
+                    decline,
+                ),
+                None => {
+                    unsafe {
+                        *libc::__errno_location() =
+                            SERVER_ERRNO.load(std::sync::atomic::Ordering::SeqCst);
+                    }
+                    crate::harness::run_script_file_by_name(
+                        ctx.router_given.as_deref().unwrap_or(&script_str),
+                        &ini_refs,
+                        &[],
+                        decline,
+                    )
+                }
+            }
         };
         // Round 54: adopt the script's leftover thread errno (see
         // sync_server_errno) before the response is sent and logged

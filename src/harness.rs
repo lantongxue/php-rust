@@ -954,6 +954,9 @@ pub fn build_ini_entries(args: &[&str]) -> String {
 }
 
 pub unsafe fn request_startup() {
+    // Round 60: save the real thread errno for the server-mode
+    // restore after the startup Onces below (see there).
+    let saved_errno = unsafe { *libc::__errno_location() };
     // Round 54: clear the previous request's last error (see
     // clear_last_error) before anything in this request can raise
     // one — C clears it at the previous request's shutdown, so a
@@ -3427,6 +3430,34 @@ pub unsafe fn request_startup() {
         let result = opt::zend_optimizer_startup();
         assert_eq!(result, opt::SUCCESS);
     });
+    // Round 60: in server mode, restore the errno saved at the top
+    // of this function. C runs everything above (the module-startup
+    // Onces — locale, ini config, ini registration, MINITs) once
+    // at process startup, before the server ctor's second
+    // zend_signal_init leaves errno == EINVAL, so a request never
+    // sees their errno side effects: LOCALE_INIT's setlocale fails
+    // the missing locale-archive open with ENOENT, and the ini
+    // OnUpdate* handlers zero errno (zend_ini_parse_quantity
+    // zeroes it before strtoll — the last zeroer is a module's ini
+    // registration, e.g. pcre's OnUpdateBacktrackLimit, which runs
+    // long after INI_INIT). The harness runs all of it lazily on
+    // the first request instead, and the clobbering left a fresh
+    // -S server's first request with errno 0 — absolute-path
+    // directory opens then warned "Success" instead of C's
+    // "Invalid argument" (relative paths re-set EINVAL later in
+    // the open path, so only the absolute ones showed it; the
+    // second and later requests were already right, the Onces
+    // being one-shot). The CLI keeps the clobbering: C's do_cli
+    // parses ini after signal startup and before the first
+    // statement, so its first statement sees errno 0 (round 52).
+    // Placed here, at the module-startup / request-startup
+    // boundary below: everything below is per-request work whose
+    // errno effects are C-faithful and must be kept.
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        unsafe {
+            *libc::__errno_location() = saved_errno;
+        }
+    }
     // Round 49: the per-request boundary. Everything above is
     // module startup (INI_INIT, MINITs — C's php_module_startup,
     // once per process, whose output goes to the process's
@@ -3507,13 +3538,12 @@ pub unsafe fn request_startup() {
     // -d is parsed before php_request_startup. The tail disarms
     // (see request_tail).
     // Round 52: save/restore errno around zend_signal_startup().
-    // glibc refuses sigaction() on the two NPTL-internal realtime
-    // signals (32, 33) with EINVAL, and the translated startup
-    // installs handlers for all signals 1..NSIG, so the call leaves
-    // errno == EINVAL (gdb watchpoint: the only origin — the
-    // sscanf loop in zend_call_stack_get only re-writes the
-    // pre-existing value via vfscanf's inchar() EOF restore; a
-    // plain-C fgets+sscanf loop leaves errno 0). In C the same
+    // glibc's sigaction wrapper leaves errno == EINVAL when the
+    // translated startup queries the two NPTL-internal realtime
+    // signals (32, 33) — even on a successful query (gdb
+    // watchpoint, round 60: no failing syscall anywhere) — and
+    // the translated startup installs handlers for all signals
+    // 1..NSIG, so the call leaves errno == EINVAL (the sscanf
     // call runs at do_cli startup and errno is reset to 0 by a
     // later ini OnUpdateLong (zend_ini_parse_quantity zeroes
     // errno before strtoll, gdb watchpoint on the oracle) before
@@ -3600,7 +3630,7 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// instead (round 24 lesson).
 pub unsafe fn run_script(code: &str) -> Vec<u8> {
     let (out, _exit_code) =
-        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None, false, None);
+        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None, None, false, None);
     out
 }
 
@@ -3622,7 +3652,7 @@ pub unsafe fn run_script_named(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, false, None)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, None, false, None)
 }
 
 /// Round 40: like `run_script_named`, but the code is raw stdin
@@ -3649,6 +3679,7 @@ pub unsafe fn run_script_stdin(
         CliRunMode::Execute,
         false,
         Some(bytes),
+        None,
         false,
         None,
     )
@@ -3682,7 +3713,44 @@ pub unsafe fn run_script_file(
     // Some only for a router dispatch; None everywhere else.
     decline: Option<DeclineTarget<'_>>,
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None, chdir_to_script, decline)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None, None, chdir_to_script, decline)
+}
+
+/// Round 60: like `run_script_file`, but the file is compiled BY
+/// NAME through the stream wrapper (see `compile_file_by_name`) —
+/// the path C's `php_execute_script` takes for a filename handle
+/// (`zend_stream_init_filename` + `php_execute_script_ex`), NOT
+/// the pre-read code. Only for a -S router the dispatch could not
+/// read: a missing router (the stream open fails ENOENT) or a
+/// directory router (the S_ISREG sanity check in `_php_stream_fopen`
+/// fails) both fail in `open_file_for_scanning` with C's warning +
+/// fatal ("Failed to open stream: ..." + "Failed opening required
+/// ...") in the response body at status 200 — the dispatch used to
+/// answer 500 for both (probed). `filename` is the router path as
+/// given on the command line (C's `server->router`): the fatal
+/// names it verbatim, so a relative missing router prints the
+/// relative path, not the docroot-joined one the dispatch resolved
+/// for the read attempt. `chdir_to_script` is false: the router
+/// dispatch sets SAPI_OPTION_NO_CHDIR.
+pub unsafe fn run_script_file_by_name(
+    filename: &str,
+    ini: &[(&str, &str)],
+    argv: &[String],
+    decline: Option<DeclineTarget<'_>>,
+) -> (Vec<u8>, i32) {
+    run_script_inner(
+        "",
+        filename,
+        ini,
+        true,
+        argv,
+        CliRunMode::Execute,
+        true,
+        None,
+        Some(filename.as_bytes()),
+        false,
+        decline,
+    )
 }
 
 /// Round 31: one `php -l` input: either a file the CLI could not
@@ -3743,6 +3811,7 @@ pub unsafe fn lint_sources(
         CliRunMode::Lint { sources },
         false,
         None,
+        None,
         false,
         None,
     )
@@ -3751,7 +3820,7 @@ pub unsafe fn lint_sources(
 /// Round 31: `php --ini=diff` — print the INI entries whose
 /// current value differs from the compiled-in default.
 pub unsafe fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
-    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None, false, None)
+    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None, None, false, None)
 }
 
 /// Round 31: `php --ri main` — print the Core (module 0) ini
@@ -3765,6 +3834,7 @@ pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (
         argv,
         CliRunMode::DisplayIniMain,
         false,
+        None,
         None,
         false,
         None,
@@ -3800,6 +3870,7 @@ pub unsafe fn process_stdin(
             end: end.map(str::to_string),
         },
         false,
+        None,
         None,
         false,
         None,
@@ -5812,6 +5883,7 @@ unsafe fn execute_file_script(
     cli_mode: bool,
     resolve_filename: bool,
     stdin_bytes: Option<&[u8]>,
+    via_filename: Option<&[u8]>,
     chdir_to_script: bool,
 ) -> (Option<i32>, bool) {
     register_primary_included_file(filename);
@@ -5822,7 +5894,7 @@ unsafe fn execute_file_script(
     };
     let (forced, declined) = execute_with_auto_files(
         || unsafe {
-            eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None)
+            eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, via_filename)
         },
         cli_mode,
     );
@@ -6180,6 +6252,12 @@ unsafe fn run_script_inner(
     cli_run_mode: CliRunMode<'_>,
     resolve_filename: bool,
     stdin_bytes: Option<&[u8]>,
+    // Round 60: compile the primary by filename through the stream
+    // wrapper (see eval_code_unit_full's via_filename) instead of
+    // the pre-read code — Some only for a -S router the dispatch
+    // could not read (missing file, or a directory: the stream
+    // wrapper's S_ISREG check fails); None everywhere else.
+    via_filename: Option<&[u8]>,
     // Round 43: chdir to the primary script's directory around the
     // Execute chain (see the Execute arm) — true only for -S served
     // scripts; the CLI never chdirs (SAPI_OPTION_NO_CHDIR) and the
@@ -6989,6 +7067,7 @@ unsafe fn run_script_inner(
             cli_mode,
             resolve_filename,
             stdin_bytes,
+            via_filename,
             chdir_to_script,
         )
     } else {
@@ -7013,7 +7092,7 @@ unsafe fn run_script_inner(
         match decline {
             Some(DeclineTarget::Script(code2, filename2)) => {
                 let (forced2, _) =
-                    execute_file_script(code2, filename2, cli_mode, true, None, true);
+                    execute_file_script(code2, filename2, cli_mode, true, None, None, true);
                 forced2.or(forced)
             }
             _ => forced,

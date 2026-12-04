@@ -5147,6 +5147,151 @@ fn end_to_end_cli_server_router_decline_round43() {
 }
 
 #[test]
+fn end_to_end_cli_server_router_unreadable_round60() {
+    // Round 60: a router the server cannot read is NOT a 500 — C
+    // runs it through php_execute_script on the filename handle
+    // (php_cli_server_dispatch_router), and the compile fails in
+    // open_file_for_scanning with the warning + fatal in the body
+    // at status 200: a missing router (the stream open fails
+    // ENOENT) and a directory router (the S_ISREG sanity check in
+    // _php_stream_fopen fails) alike. The directory warning reads
+    // "Invalid argument" on the oracle: the server ctor's second
+    // zend_signal_init leaves errno == EINVAL (see run_server),
+    // while the CLI never runs it and reads "Success" (round 52)
+    // — the spelling is pinned here, not just in the probes.
+    // Expected outputs from the C oracle (tmp/probe-r60/probe6.py).
+    use std::io::{Read, Write};
+    let base = std::env::temp_dir().join(format!("php-c2rust-r60router-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let docroot = base.join("docroot");
+    let routerdir = base.join("routerdir");
+    std::fs::create_dir_all(&docroot).unwrap();
+    std::fs::create_dir_all(&routerdir).unwrap();
+    // Round 60 (test fix): the relative directory router must
+    // resolve from the server's cwd (the docroot) — a directory
+    // that only exists next to the docroot reads "No such file
+    // or directory" on the oracle too, so the rel case needs its
+    // own directory inside the docroot.
+    std::fs::create_dir_all(docroot.join("routerdir")).unwrap();
+    std::fs::write(docroot.join("ok.php"), "<?php echo \"MARKER\\n\";\n").unwrap();
+    let abs = docroot.to_string_lossy().into_owned();
+
+    let free_port = || {
+        std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port()
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        // Round 53: a dropped request may arrive as RST instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    let php = env!("CARGO_BIN_EXE_php");
+    let spawn = |router: &str| -> (std::process::Child, u16) {
+        let port = free_port();
+        let child = std::process::Command::new(php)
+            .args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs, router])
+            .current_dir(&docroot)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+
+    // Directory router, absolute path.
+    let dir_s = routerdir.to_string_lossy().into_owned();
+    let (mut child, port) = spawn(&dir_s);
+    let body = get(port, "/ok.php");
+    assert!(body.contains("HTTP/1.0 200 OK"), "dir router status: {body}");
+    assert!(
+        body.contains("Failed to open stream: Invalid argument"),
+        "dir router warning: {body}"
+    );
+    assert!(
+        body.contains(&format!(
+            "Failed opening required '{dir_s}' (include_path='.:')"
+        )),
+        "dir router fatal: {body}"
+    );
+    assert!(!body.contains("MARKER"), "router must not run the script: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Missing router, absolute path.
+    let missing = base.join("missing.php").to_string_lossy().into_owned();
+    let (mut child, port) = spawn(&missing);
+    let body = get(port, "/ok.php");
+    assert!(body.contains("HTTP/1.0 200 OK"), "missing router status: {body}");
+    assert!(
+        body.contains("Failed to open stream: No such file or directory"),
+        "missing router warning: {body}"
+    );
+    assert!(
+        body.contains(&format!(
+            "Failed opening required '{missing}' (include_path='.:')"
+        )),
+        "missing router fatal: {body}"
+    );
+    assert!(!body.contains("MARKER"), "router must not run the script: {body}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Directory router, relative path (server cwd is the docroot):
+    // the fatal names the path as given, not docroot-joined.
+    let (mut child, port) = spawn("routerdir");
+    let body = get(port, "/ok.php");
+    assert!(body.contains("HTTP/1.0 200 OK"), "rel dir router status: {body}");
+    assert!(
+        body.contains("Failed to open stream: Invalid argument"),
+        "rel dir router warning: {body}"
+    );
+    assert!(
+        body.contains("Failed opening required 'routerdir' (include_path='.:')"),
+        "rel dir router fatal: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Missing router, relative path: same, with ENOENT.
+    let (mut child, port) = spawn("nosuch.php");
+    let body = get(port, "/ok.php");
+    assert!(body.contains("HTTP/1.0 200 OK"), "rel missing router status: {body}");
+    assert!(
+        body.contains("Failed to open stream: No such file or directory"),
+        "rel missing router warning: {body}"
+    );
+    assert!(
+        body.contains("Failed opening required 'nosuch.php' (include_path='.:')"),
+        "rel missing router fatal: {body}"
+    );
+    let _ = child.kill();
+    let _ = child.wait();
+
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
 fn end_to_end_cli_server_router_decline_static_headers_round44() {
     // Round 44: a router that declines to a static file — the
     // oracle's response is NOT one clean static response. C
