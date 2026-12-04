@@ -10107,3 +10107,158 @@ fn end_to_end_cli_repeated_errors_and_exception_handler_scope_round71() {
         String::from_utf8_lossy(&out.stdout)
     );
 }
+
+#[test]
+fn end_to_end_cli_missing_file_runs_module_startup_first_round72() {
+    // Round 72: C's main() runs php_module_startup before do_cli
+    // (sapi/cli/php_cli.c:1355-1385), and do_cli opens the input
+    // file (cli_seek_file_begin, php_cli.c:897) and prints pass-2
+    // parameter errors (php_cli.c:854) only after that — so every
+    // PHP Startup warning precedes "Could not open input file" and
+    // every param error. The bin used to check the file / print the
+    // param error before any harness call, dropping all of them
+    // (tmp/probe-r72/probe-r72.py was 6/31 pre-fix).
+    const CHARSET_WARNINGS: &str = "\nWarning: PHP Startup: INI setting contains invalid encoding \"cp1253\" in Unknown on line 0\n\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\n\nWarning: PHP Startup: INI setting contains invalid encoding \"cp1253\" in Unknown on line 0\n";
+    let dir = std::env::temp_dir().join(format!("php-r72-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let missing = dir.join("nosuch.php");
+    let missing_s = missing.to_str().unwrap();
+    let open_failed = format!("Could not open input file: {missing_s}\n");
+    // (1) Missing file: startup warnings, then the open failure, rc 1.
+    let (out, err, rc) = cli_run(
+        &["-d", "default_charset=cp1253", missing_s],
+        None,
+    );
+    assert_eq!(rc, 1, "missing rc");
+    assert_eq!(out, CHARSET_WARNINGS, "missing stdout");
+    assert_eq!(err, open_failed, "missing stderr");
+    // (2) Missing file + non-bailing startup fatal: fatal, then the
+    // open failure, rc 1 (not 255).
+    let (out, err, rc) = cli_run(
+        &["-d", "max_memory_limit=1", missing_s],
+        None,
+    );
+    assert_eq!(rc, 1, "maxmem rc");
+    assert_eq!(
+        out,
+        "\nFatal error: Failed to set memory limit to 1 bytes (Current memory usage is 2097152 bytes) in Unknown on line 0\n",
+        "maxmem stdout"
+    );
+    assert_eq!(err, open_failed, "maxmem stderr");
+    // (3) Missing file + removed directive: the startup bailout
+    // exits 1 in main before do_cli — fatal only, no open failure.
+    let (out, err, rc) = cli_run(&["-d", "track_errors=1", missing_s], None);
+    assert_eq!(rc, 1, "removed rc");
+    assert_eq!(
+        out,
+        "\nFatal error: Directive 'track_errors' is no longer available in PHP in Unknown on line 0\n",
+        "removed stdout"
+    );
+    assert_eq!(err, "", "removed stderr");
+    // (4) Missing file + --repeat 2: warnings once, before the
+    // first repeat marker; the open failure once per iteration.
+    let (out, err, rc) = cli_run(
+        &["-d", "default_charset=cp1253", "--repeat", "2", missing_s],
+        None,
+    );
+    assert_eq!(rc, 1, "repeat rc");
+    assert_eq!(
+        out,
+        format!("{CHARSET_WARNINGS}Executing for the first time...\nFinished execution, repeating...\n"),
+        "repeat stdout"
+    );
+    assert_eq!(err, format!("{open_failed}{open_failed}"), "repeat stderr");
+    // (5) Param error: startup warnings, then the message, rc 1.
+    let (out, err, rc) = cli_run(
+        &[
+            "-d",
+            "default_charset=cp1253",
+            "-r",
+            "echo 1;",
+            "-r",
+            "echo 2;",
+        ],
+        None,
+    );
+    assert_eq!(rc, 1, "param rc");
+    assert_eq!(
+        out,
+        format!("{CHARSET_WARNINGS}You can use -r only once.\n"),
+        "param stdout"
+    );
+    assert_eq!(err, "", "param stderr");
+    // (6) Param error + removed directive: fatal only, rc 1 — the
+    // startup bailout happens before do_cli prints the param error.
+    let (out, err, rc) = cli_run(
+        &["-d", "track_errors=1", "-r", "echo 1;", "-r", "echo 2;"],
+        None,
+    );
+    assert_eq!(rc, 1, "param-removed rc");
+    assert_eq!(
+        out,
+        "\nFatal error: Directive 'track_errors' is no longer available in PHP in Unknown on line 0\n",
+        "param-removed stdout"
+    );
+    assert_eq!(err, "", "param-removed stderr");
+    // (7) -F missing file: same as (1).
+    let (out, err, rc) = cli_run(
+        &["-d", "default_charset=cp1253", "-F", missing_s],
+        Some(""),
+    );
+    assert_eq!(rc, 1, "F rc");
+    assert_eq!(out, CHARSET_WARNINGS, "F stdout");
+    assert_eq!(err, open_failed, "F stderr");
+    // (8) -S ignores param errors entirely: the server starts and
+    // serves (probed on the oracle; the bin used to print the
+    // param error and exit instead).
+    use std::io::{Read, Write};
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    std::fs::write(dir.join("file.txt"), "STATIC-CONTENT\n").unwrap();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args([
+            "-n",
+            "-S",
+            &format!("127.0.0.1:{port}"),
+            "-t",
+            dir.to_str().unwrap(),
+            "-r",
+            "echo 1;",
+            "-r",
+            "echo 2;",
+        ])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let mut stream = None;
+    for _ in 0..100 {
+        match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+            Ok(s) => {
+                stream = Some(s);
+                break;
+            }
+            Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+        }
+    }
+    let mut stream = stream.expect("server did not start");
+    stream
+        .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+        .unwrap();
+    stream
+        .write_all(b"GET /file.txt HTTP/1.0\r\nHost: x\r\n\r\n")
+        .unwrap();
+    let mut buf = Vec::new();
+    let _ = stream.read_to_end(&mut buf);
+    let text = String::from_utf8_lossy(&buf).into_owned();
+    assert!(text.starts_with("HTTP/1.0 200 OK"), "S-param status: {text}");
+    assert!(text.ends_with("STATIC-CONTENT\n"), "S-param body: {text}");
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}

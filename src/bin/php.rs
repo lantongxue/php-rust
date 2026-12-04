@@ -842,6 +842,87 @@ fn open_failed(file: &str) -> ExitCode {
     ExitCode::from(1)
 }
 
+/// Round 72: run module startup before reporting a failure C
+/// reports from do_cli — a missing input file, or a pass-2
+/// parameter error. C's main() runs php_module_startup before
+/// do_cli (sapi/cli/php_cli.c:1355-1385), and do_cli opens the
+/// file (cli_seek_file_begin, php_cli.c:897) and prints param
+/// errors (php_cli.c:854) only after that, so every PHP Startup
+/// warning (-d extension=/zend_extension=, the mbstring encoding
+/// warnings, -d memory_limit, the auto_detect deprecation, bad
+/// date.timezone) precedes both messages — the bin used to check
+/// the file / print the param error before any harness call, so
+/// those warnings were silently dropped there (probed). An empty
+/// snippet runs the whole startup sequence (INI_INIT, the -d loop,
+/// the directive checks) and nothing else: it compiles to an
+/// empty op_array, runs no user code, and -r-style snippets never
+/// run auto_prepend/auto_append. Returns the snippet's exit code:
+/// 1 only when startup itself bailed (a removed directive — C
+/// exits in main before do_cli, so no further message follows);
+/// 0 or 255 otherwise (a non-bailing startup fatal like
+/// max_memory_limit=1 still lets do_cli report the open failure).
+fn run_module_startup(ini: &[(String, String)], argv: &[String]) -> ExitCode {
+    // The same empty body the -v arm uses (round 66): a bare ""
+    // compiles to a NULL op_array (rc 255), "<?php " does not.
+    run_snippet("<?php ", ini, argv, "Command line code")
+}
+
+/// Round 72: the open failure, after module startup (see
+/// run_module_startup). `startup_done` is shared with main():
+/// main pre-runs startup before the --repeat markers when it can
+/// already see the file is missing (C prints the warnings before
+/// "Executing for the first time..."), so a repeat run must not
+/// re-run it; the per-arm call below is the safety net for a mode
+/// the pre-check missed. A startup bailout (rc 1) returns at
+/// once — C never reaches do_cli then.
+fn startup_then_open_failed(
+    ini: &[(String, String)],
+    argv: &[String],
+    file: &str,
+    startup_done: &std::cell::Cell<bool>,
+) -> ExitCode {
+    if !startup_done.get() {
+        startup_done.set(true);
+        if run_module_startup(ini, argv) == ExitCode::from(1) {
+            return ExitCode::from(1);
+        }
+    }
+    open_failed(file)
+}
+
+/// Round 72: the file a pass-2 mode would fail to open (see
+/// startup_then_open_failed), resolved the same way each mode
+/// resolves it — so main() can run module startup before the
+/// --repeat markers, like C. None when the mode opens no file,
+/// or the file opens (directories open fine on both sides).
+fn pending_missing_file(c: &ScanC) -> Option<String> {
+    match &c.mode {
+        Mode::Standard => {
+            let (file, _) = mode_file(&c.script_file, &c.positionals, c.ended_by_dashdash);
+            match file {
+                Some(f) if read_script_file_bytes(&f).is_err() => Some(f),
+                _ => None,
+            }
+        }
+        Mode::ProcessStdin => match &c.process_file {
+            Some(f) if read_script_file_bytes(f).is_err() => Some(f.clone()),
+            _ => None,
+        },
+        Mode::Highlight
+        | Mode::Strip
+        | Mode::Reflection(_, _)
+        | Mode::ShowIniConfig
+        | Mode::ShowIniDiff => {
+            let (file, _) = mode_file(&c.script_file, &c.positionals, c.ended_by_dashdash);
+            match file {
+                Some(f) if std::fs::File::open(&f).is_err() => Some(f),
+                _ => None,
+            }
+        }
+        _ => None,
+    }
+}
+
 /// Run a PHP snippet through the request harness (the -m/--ini/-s/
 /// -w/--rf/... code paths, and -i). Returns the process exit code.
 /// The harness streams the output live to stdout (cli_mode), so
@@ -1425,14 +1506,6 @@ fn main() -> ExitCode {
         Err(rc) => return rc,
     };
 
-    // param_error (C's PUTS + exit 1) wins over everything else:
-    // `-R x -a` prints the readline message on the oracle.
-    if let Some(msg) = &c.param_error {
-        print!("{msg}");
-        let _ = std::io::stdout().flush();
-        return ExitCode::from(1);
-    }
-
     // -S short-circuits every pass-2 mode: the server starts and
     // the -r/-l/--rf/... is ignored (probed on the oracle). The
     // positional (or -f) arg is the router.
@@ -1461,6 +1534,29 @@ fn main() -> ExitCode {
         return ExitCode::from(rc as u8);
     }
 
+    // Round 72: param_error (C's PUTS + exit 1) is do_cli's, not
+    // main's — C's getopt loop that sets it runs inside do_cli,
+    // after php_module_startup in main (sapi/cli/php_cli.c:854),
+    // so the startup warnings precede the message, and under -S
+    // it never prints at all (do_cli_server runs instead — the
+    // old check sat before the -S branch, so `-S ... -r x -r y`
+    // errored instead of serving, probed). Run the startup
+    // sequence first; a startup bailout (rc 1, e.g. a removed
+    // directive) returns at once with no param message, like C
+    // (module startup fails before do_cli runs). The loop below
+    // CONTINUES after a param_error — a later error overwrites it
+    // (probed: `-a -r x -r y` -> "You can use -r only once.",
+    // `-r x -r y -a` -> the -a message).
+    if let Some(msg) = &c.param_error {
+        if run_module_startup(&ini, &["Standard input code".to_string()]) == ExitCode::from(1)
+        {
+            return ExitCode::from(1);
+        }
+        print!("{msg}");
+        let _ = std::io::stdout().flush();
+        return ExitCode::from(1);
+    }
+
     // --- pass-2 mode dispatch ---
     // Round 32: --repeat re-runs the whole dispatch with a fresh
     // request per iteration (C's do_repeat, php_cli.c:884/1193):
@@ -1472,6 +1568,10 @@ fn main() -> ExitCode {
     // blocks. atoi<=0 runs once: C loops forever there (num_repeats
     // goes negative and never hits 0), deliberately not reproduced
     // (same precedent as `php -l -- <arg>`).
+    // Round 72: shared with the open-failed arms below (see
+    // startup_then_open_failed) and the pre-check before the
+    // --repeat markers.
+    let startup_done = std::cell::Cell::new(false);
     let run_once = || -> ExitCode {
         match c.mode.clone() {
         Mode::CliDirect => {
@@ -1527,7 +1627,9 @@ fn main() -> ExitCode {
             let file_code = match &c.process_file {
                 Some(f) => match read_script_file_bytes(f) {
                     Ok(bytes) => Some((f.clone(), String::from_utf8_lossy(&bytes).into_owned())),
-                    Err(_) => return open_failed(f),
+                    Err(_) => {
+                        return startup_then_open_failed(&ini, &[f.clone()], f, &startup_done)
+                    }
                 },
                 None => None,
             };
@@ -1579,7 +1681,7 @@ fn main() -> ExitCode {
             match file {
                 Some(f) => {
                     if std::fs::File::open(&f).is_err() {
-                        return open_failed(&f);
+                        return startup_then_open_failed(&ini, &argv, &f, &startup_done);
                     }
                     if std::fs::metadata(&f).map(|m| m.is_dir()).unwrap_or(false) {
                         // Round 52: a directory is an empty script
@@ -1632,7 +1734,7 @@ fn main() -> ExitCode {
             match file {
                 Some(f) => {
                     if std::fs::File::open(&f).is_err() {
-                        return open_failed(&f);
+                        return startup_then_open_failed(&ini, &argv, &f, &startup_done);
                     }
                     if std::fs::metadata(&f).map(|m| m.is_dir()).unwrap_or(false) {
                         // Round 52: a directory is an empty script
@@ -1692,7 +1794,7 @@ fn main() -> ExitCode {
                 // cli_seek_file_begin) and the mode never runs if
                 // it cannot be opened.
                 if std::fs::File::open(f).is_err() {
-                    return open_failed(f);
+                    return startup_then_open_failed(&ini, &argv, f, &startup_done);
                 }
             }
             let filename = file.clone().unwrap_or_else(|| "Standard input code".to_string());
@@ -1711,7 +1813,7 @@ fn main() -> ExitCode {
                 mode_file(&c.script_file, &c.positionals, c.ended_by_dashdash);
             if let Some(f) = &file {
                 if std::fs::File::open(f).is_err() {
-                    return open_failed(f);
+                    return startup_then_open_failed(&ini, &argv, f, &startup_done);
                 }
             }
             let filename = file.clone().unwrap_or_else(|| "Standard input code".to_string());
@@ -1722,7 +1824,7 @@ fn main() -> ExitCode {
                 mode_file(&c.script_file, &c.positionals, c.ended_by_dashdash);
             if let Some(f) = &file {
                 if std::fs::File::open(f).is_err() {
-                    return open_failed(f);
+                    return startup_then_open_failed(&ini, &argv, f, &startup_done);
                 }
             }
             let (_out, rc) = unsafe { harness::print_ini_diff(&ini_refs(&ini), &argv) };
@@ -1735,7 +1837,9 @@ fn main() -> ExitCode {
                 Some(f) => {
                     let code = match read_script_file_bytes(&f) {
                         Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
-                        Err(_) => return open_failed(&f),
+                        Err(_) => {
+                            return startup_then_open_failed(&ini, &argv, &f, &startup_done)
+                        }
                     };
                     run_snippet_file(&code, &ini, &argv, &f)
                 }
@@ -1757,6 +1861,19 @@ fn main() -> ExitCode {
         }
     };
     let repeats = c.num_repeats.max(1);
+    // Round 72: when the input file is already known missing,
+    // run module startup HERE, before the --repeat markers — C
+    // prints the startup warnings before "Executing for the first
+    // time..." (module startup is in main, the markers in do_cli).
+    // A startup bailout (rc 1) returns at once with no open
+    // failure, like C; anything else continues to the loop, which
+    // reports the open failure once per iteration.
+    if let Some(f) = pending_missing_file(&c) {
+        startup_done.set(true);
+        if run_module_startup(&ini, &[f]) == ExitCode::from(1) {
+            return ExitCode::from(1);
+        }
+    }
     if repeats > 1 {
         print!("Executing for the first time...\n");
         let _ = std::io::stdout().flush();
