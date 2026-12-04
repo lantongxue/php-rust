@@ -12386,3 +12386,214 @@ string(64) "9c196e32dc0175f86f4b1cb89289d6619de6bee699e4c378e68309ed97a1a6ab"
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_serialize_deep_round84() {
+    // Round 84: scouting found no new engine gap (360 cases
+    // across 18 batteries GV-HM, 358 SAME, the only 2 DIFFs
+    // the known lexbor -m non-gap), so per the round-24
+    // precedent this round lands oracle-verified e2e tests
+    // instead of engine changes. serialize deep: basic/
+    // nested/object props/__sleep+__wakeup/__serialize+
+    // __unserialize/allowed_classes/float INF-NAN/int keys/
+    // refs/recursive/enum/DateTimeImmutable/closure
+    // exception/resource/ArrayObject/unserialize/var_export
+    // - pinned by scoutGV (20/20 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 84 e2e 1: serialize deep (scout GV 20/20 SAME).
+var_dump(serialize([1, 'a', true, null, 1.5]));
+var_dump(serialize(['a' => [1, 2], 'b' => ['c' => 'x']]));
+class S84 { public $a = 1; public $b = 2; }
+var_dump(serialize(new S84));
+class W84 { public $a = 1; public $b = 2; public function __sleep() { return ['a']; } public function __wakeup() { $this->b = 99; } }
+$o = new W84; $s = serialize($o); $o2 = unserialize($s); var_dump($o2->a, $o2->b);
+class M84 { public $a = 1; public function __serialize(): array { return ['a' => $this->a * 2]; } public function __unserialize(array $d): void { $this->a = $d['a']; } }
+$o = new M84; var_dump(serialize($o)); $o2 = unserialize(serialize($o)); var_dump($o2->a);
+$s = serialize(new stdClass);
+var_dump(unserialize($s, ['allowed_classes' => false]) instanceof __PHP_Incomplete_Class, unserialize($s, ['allowed_classes' => true]) instanceof stdClass);
+var_dump(serialize(1.5), serialize(INF), serialize(-INF), serialize(NAN));
+var_dump(serialize([10 => 'a', 2 => 'b']));
+$a = [1, 2]; $b = ['x' => &$a]; var_dump(serialize($b));
+$a = []; $a['self'] = &$a; var_dump(serialize($a));
+enum E84: string { case A = 'a'; }
+var_dump(serialize(E84::A));
+var_dump(serialize(new DateTimeImmutable('2020-01-02 03:04:05', new DateTimeZone('UTC'))));
+try { serialize(function() {}); } catch (Throwable $e) { var_dump(get_class($e), $e->getMessage()); }
+$f = fopen('php://memory', 'r'); var_dump(serialize($f)); fclose($f);
+var_dump(serialize(new ArrayObject([1, 2, 3])));
+var_dump(unserialize('a:2:{i:0;s:1:"a";i:1;i:42;}'));
+var_dump(var_export([1, 'a' => 2], true));
+var_dump(serialize("a\"b\\c\nd"));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round84 rc: {out} {err}");
+    assert_eq!(err, "", "round84 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(50) "a:5:{i:0;i:1;i:1;s:1:"a";i:2;b:1;i:3;N;i:4;d:1.5;}"
+string(66) "a:2:{s:1:"a";a:2:{i:0;i:1;i:1;i:2;}s:1:"b";a:1:{s:1:"c";s:1:"x";}}"
+string(38) "O:3:"S84":2:{s:1:"a";i:1;s:1:"b";i:2;}"
+int(1)
+int(99)
+string(26) "O:3:"M84":1:{s:1:"a";i:2;}"
+int(2)
+bool(true)
+bool(true)
+string(6) "d:1.5;"
+string(6) "d:INF;"
+string(7) "d:-INF;"
+string(6) "d:NAN;"
+string(31) "a:2:{i:10;s:1:"a";i:2;s:1:"b";}"
+string(36) "a:1:{s:1:"x";a:2:{i:0;i:1;i:1;i:2;}}"
+string(38) "a:1:{s:4:"self";a:1:{s:4:"self";R:2;}}"
+string(12) "E:5:"E84:A";"
+string(124) "O:17:"DateTimeImmutable":3:{s:4:"date";s:26:"2020-01-02 03:04:05.000000";s:13:"timezone_type";i:3;s:8:"timezone";s:3:"UTC";}"
+string(9) "Exception"
+string(41) "Serialization of 'Closure' is not allowed"
+string(4) "i:0;"
+string(81) "O:11:"ArrayObject":4:{i:0;i:0;i:1;a:3:{i:0;i:1;i:1;i:2;i:2;i:3;}i:2;a:0:{}i:3;N;}"
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  int(42)
+}
+string(31) "array (
+  0 => 1,
+  'a' => 2,
+)"
+string(14) "s:7:"a"b\c
+d";"
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_url_deep_round84() {
+    // Round 84: URL functions deep - parse_url full+parts/
+    // parse_str/urlencode+rawurlencode/decode/
+    // http_build_query (sep/nested/RFC3986)/base64
+    // (strict invalid)/ipv6/plus/fragment/port/mailto/
+    // dot keys - pinned by scoutGW (20/20 SAME).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 84 e2e 2: URL functions deep (scout GW 20/20 SAME).
+var_dump(parse_url('https://user:pass@example.com:8080/p?q=1&r=2#frag'));
+var_dump(parse_url('https://example.com/p', PHP_URL_SCHEME), parse_url('https://example.com/p', PHP_URL_HOST), parse_url('https://example.com/p', PHP_URL_PATH));
+var_dump(parse_url('http:///example.com'));
+parse_str('a=1&b[]=2&b[]=3&c[d]=4', $o); var_dump($o);
+var_dump(urlencode('a b&c=d'), rawurlencode('a b&c=d'), urldecode('a+b%26c'), rawurldecode('a+b%26c'));
+var_dump(http_build_query(['a' => 1, 'b' => ['x', 'y'], 'c' => null]));
+var_dump(http_build_query(['a' => 1, 'b' => 2], '', ';'));
+var_dump(base64_encode('hello'), base64_decode('aGVsbG8='), base64_decode('aGVsbG8', true), base64_decode('!!!', true));
+var_dump(parse_url('?a=1'), parse_url('/path/to?x=1'));
+var_dump(urlencode('héllo'), rawurlencode('a/b?c'));
+var_dump(http_build_query(['a' => 'b c'], '', '&', PHP_QUERY_RFC3986));
+parse_str('a.b=1&a_b=2', $o); var_dump($o);
+var_dump(strtr(base64_encode('>>>???'), '+/', '-_'));
+var_dump(parse_url('http://[::1]:8080/x'));
+var_dump(urldecode('a+b'), rawurldecode('a+b'));
+var_dump(http_build_query(['a' => ['b' => ['c' => 1]]]));
+var_dump(parse_url('https://example.com/#frag', PHP_URL_FRAGMENT));
+var_dump(urlencode(''), rawurlencode(''));
+var_dump(http_build_query([]) === '');
+var_dump(parse_url('ftp://host:21/dir', PHP_URL_PORT), parse_url('mailto:a@b.c', PHP_URL_SCHEME));
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round84 rc: {out} {err}");
+    assert_eq!(err, "", "round84 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(8) {
+  ["scheme"]=>
+  string(5) "https"
+  ["host"]=>
+  string(11) "example.com"
+  ["port"]=>
+  int(8080)
+  ["user"]=>
+  string(4) "user"
+  ["pass"]=>
+  string(4) "pass"
+  ["path"]=>
+  string(2) "/p"
+  ["query"]=>
+  string(7) "q=1&r=2"
+  ["fragment"]=>
+  string(4) "frag"
+}
+string(5) "https"
+string(11) "example.com"
+string(2) "/p"
+bool(false)
+array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  array(2) {
+    [0]=>
+    string(1) "2"
+    [1]=>
+    string(1) "3"
+  }
+  ["c"]=>
+  array(1) {
+    ["d"]=>
+    string(1) "4"
+  }
+}
+string(11) "a+b%26c%3Dd"
+string(13) "a%20b%26c%3Dd"
+string(5) "a b&c"
+string(5) "a+b&c"
+string(25) "a=1&b%5B0%5D=x&b%5B1%5D=y"
+string(7) "a=1;b=2"
+string(8) "aGVsbG8="
+string(5) "hello"
+string(5) "hello"
+bool(false)
+array(1) {
+  ["query"]=>
+  string(3) "a=1"
+}
+array(2) {
+  ["path"]=>
+  string(8) "/path/to"
+  ["query"]=>
+  string(3) "x=1"
+}
+string(10) "h%C3%A9llo"
+string(9) "a%2Fb%3Fc"
+string(7) "a=b%20c"
+array(1) {
+  ["a_b"]=>
+  string(1) "2"
+}
+string(8) "Pj4-Pz8_"
+array(4) {
+  ["scheme"]=>
+  string(4) "http"
+  ["host"]=>
+  string(5) "[::1]"
+  ["port"]=>
+  int(8080)
+  ["path"]=>
+  string(2) "/x"
+}
+string(3) "a b"
+string(3) "a+b"
+string(17) "a%5Bb%5D%5Bc%5D=1"
+string(4) "frag"
+string(0) ""
+string(0) ""
+bool(true)
+int(21)
+string(6) "mailto"
+"#,
+    );
+}
