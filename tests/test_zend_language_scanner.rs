@@ -8264,3 +8264,134 @@ fn end_to_end_cli_server_listen_failure_round58() {
     );
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_empty_query_round59() {
+    // Round 59: a bare `?` leaves QUERY_STRING unset. C's
+    // http-parser only fires the query_string callback for a
+    // non-empty query span, so `/vars.php?` keeps
+    // request->query_string NULL (probe tmp/probe-r59/probe3.py:
+    // `/vars.php?`, `/vars.php?#frag`, `/?`, `/vars.php?#` all
+    // DIFF before — Rust registered QUERY_STRING=""). A `?` with
+    // anything after it still registers (`&a=1`, `a=1`).
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r59emptyq-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("vars.php"),
+        "<?php echo 'QUERY_STRING=', isset($_SERVER['QUERY_STRING']) ? $_SERVER['QUERY_STRING'] : '(unset)', \"\\n\"; echo 'GET=', json_encode($_GET), \"\\n\"; echo 'POST=', json_encode($_POST), \"\\n\";\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("index.php"), "<?php echo 'QUERY_STRING=', isset($_SERVER['QUERY_STRING']) ? $_SERVER['QUERY_STRING'] : '(unset)', \"\\n\"; echo 'GET=', json_encode($_GET), \"\\n\";\n").unwrap();
+    std::fs::write(dir.join("router.php"), "<?php return false;\n").unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let php = env!("CARGO_BIN_EXE_php");
+    let start = |router: bool| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        if router {
+            cmd.arg(format!("{abs}/router.php"));
+        }
+        let child = cmd
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let raw = |port: u16, req: &[u8]| -> Vec<u8> {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream.write_all(req).unwrap();
+        let mut buf = Vec::new();
+        // Round 53: tolerate RST (server may close with unread
+        // bytes in its receive buffer).
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let get = |port: u16, path: &str| -> Vec<u8> {
+        raw(
+            port,
+            format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes(),
+        )
+    };
+    let body = |resp: &[u8]| -> String {
+        let text = String::from_utf8_lossy(resp).into_owned();
+        match text.find("\r\n\r\n") {
+            Some(i) => text[i + 4..].to_string(),
+            None => text,
+        }
+    };
+
+    let (mut child, port) = start(false);
+    // Bare `?` — QUERY_STRING unset, $_GET empty.
+    for path in ["/vars.php?", "/vars.php?#frag", "/vars.php?#", "/?"] {
+        let b = body(&get(port, path));
+        assert!(
+            b.contains("QUERY_STRING=(unset)"),
+            "{path} should leave QUERY_STRING unset: {b}"
+        );
+        assert!(b.contains("GET=[]"), "{path} GET should be empty: {b}");
+    }
+    // Leading '?'s in the query are ignored by C's parser
+    // (s_req_query_string_start skips them; the query MARK lands
+    // on the first normal url char), so `??a=1` is `a=1` and
+    // `??` alone is unset like `?`.
+    for path in ["/vars.php??", "/vars.php??#frag"] {
+        let b = body(&get(port, path));
+        assert!(
+            b.contains("QUERY_STRING=(unset)"),
+            "{path} should leave QUERY_STRING unset: {b}"
+        );
+    }
+    for path in ["/vars.php??a=1", "/vars.php???a=1"] {
+        let b = body(&get(port, path));
+        assert!(b.contains("QUERY_STRING=a=1"), "{path}: {b}");
+        assert!(b.contains("GET={\"a\":\"1\"}"), "{path} GET: {b}");
+    }
+    // Non-empty queries still register.
+    let b = body(&get(port, "/vars.php?a=1"));
+    assert!(b.contains("QUERY_STRING=a=1"), "a=1: {b}");
+    let b = body(&get(port, "/vars.php?&a=1"));
+    assert!(b.contains("QUERY_STRING=&a=1"), "&a=1: {b}");
+    // POST with a bare `?`: QUERY_STRING unset, $_POST populated.
+    let req = b"POST /vars.php? HTTP/1.0\r\nHost: x\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 3\r\n\r\na=1";
+    let b = body(&raw(port, req));
+    assert!(b.contains("QUERY_STRING=(unset)"), "POST bare ?: {b}");
+    assert!(b.contains("POST={\"a\":\"1\"}"), "POST bare ? body: {b}");
+    let _ = child.kill();
+    let _ = child.wait();
+
+    // Same with a declining router: the target still dispatches
+    // with QUERY_STRING unset.
+    let (mut child, port) = start(true);
+    let b = body(&get(port, "/vars.php?"));
+    assert!(
+        b.contains("QUERY_STRING=(unset)"),
+        "router bare ?: {b}"
+    );
+    let b = body(&get(port, "/vars.php?a=1"));
+    assert!(b.contains("QUERY_STRING=a=1"), "router a=1: {b}");
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}

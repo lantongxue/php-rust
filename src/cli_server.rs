@@ -2899,8 +2899,28 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
         send_error(&mut stream, &req, 501, false, Some(&server_errno_string()));
         return;
     }
+    // Round 59: (a) an empty query is None, not Some("") — C's
+    // http-parser only fires the query_string callback for a
+    // non-empty query span, so `/vars.php?` leaves
+    // request->query_string NULL and QUERY_STRING unset; (b)
+    // leading '?'s in the query are ignored — the parser's
+    // s_req_query_string_start state skips extra '?' ("XXX ignore
+    // extra '?'") and only MARKs the query at the first normal
+    // url char, so `/vars.php??a=1` has QUERY_STRING `a=1` (and
+    // `/vars.php??` is unset like `/vars.php?`). A '?' later in
+    // the query stays literal (`a=1?b=2`, probed SAME).
     let (raw_path, query) = match target.split_once('?') {
-        Some((p, q)) => (p.to_string(), Some(q.to_string())),
+        Some((p, q)) => {
+            let q = q.trim_start_matches('?');
+            (
+                p.to_string(),
+                if q.is_empty() {
+                    None
+                } else {
+                    Some(q.to_string())
+                },
+            )
+        }
         None => (target.clone(), None),
     };
     let decoded = url_decode(&raw_path);
