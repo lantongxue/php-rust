@@ -3466,6 +3466,34 @@ pub unsafe fn request_startup() {
         let result = opt::zend_optimizer_startup();
         assert_eq!(result, opt::SUCCESS);
     });
+    // Round 68: mirror the end of C's php_module_startup
+    // (main/main.c:2426-2497): `module_initialized = true`, then the
+    // deprecated/removed-directive check ("Check for deprecated
+    // directives"), which reads the php.ini / -d values from
+    // configuration_hash (filled by php_init_config above). It used
+    // to run in run_script_inner after the -d loop — i.e. after
+    // request startup had begun (during_request_startup=true, the
+    // capture cleared) — so under -S a removed directive killed the
+    // FIRST REQUEST (200 with the fatal in the body, the server kept
+    // listening) instead of exiting 1 at startup like the oracle,
+    // the allow_url_include deprecation landed in EVERY response
+    // body instead of once on the console, and with
+    // display_startup_errors=0 the fatal was hidden (C shows it:
+    // at the check point during_request_startup is still false, so
+    // the display condition's (module_initialized &&
+    // !during_request_startup) arm holds). The check belongs here,
+    // at the end of the module-startup region: after INI_INIT and
+    // the MINITs (C runs it after zend_post_startup), before the
+    // per-request boundary below. php_harness_module_startup_done()
+    // mirrors main.c:2426 (module_initialized = true just before
+    // the check); the boundary below calls it again (idempotent).
+    // The E_CORE_ERROR bailout lands in run_script_inner's catch
+    // (rc 1, STARTUP_PHASE) on the CLI, and in
+    // server_module_startup's bailout (exit 1) under -S — EG(bailout)
+    // is NULL at server start, so without that the fatal tail would
+    // return normally and the server would listen.
+    mm::php_harness_module_startup_done();
+    check_deprecated_removed_directives();
     // Round 60: in server mode, restore the errno saved at the top
     // of this function. C runs everything above (the module-startup
     // Onces — locale, ini config, ini registration, MINITs) once
@@ -4254,9 +4282,18 @@ unsafe extern "C" fn cli_error_cb(
     // below) instead of dropping it. Without this a `-d display_errors=0
     // -d extension=nonexistent.so` run printed nothing while the oracle
     // logs "PHP Warning:  PHP Startup: ..." to stderr.
-    if display_errors == 0 && !log_errors && mm::php_get_module_initialized() {
-        return;
-    }
+    // Round 68: this gate must NOT return early. C's gate only skips
+    // the display/log block (main/main.c:1432-1523); the fatal tail
+    // ("Bail out if we can't recover", main/main.c:1545+) runs
+    // unconditionally afterwards. The old `return` swallowed fatals
+    // when display_errors=0 and log_errors=0 (probed: `-d
+    // display_errors=0 -d magic_quotes_gpc=1 -r 'echo 1;'` ran the
+    // script and exited 0, while the oracle exits 1 with no output).
+    // No early return is needed for the display/log half: with
+    // display_errors=0 and log_errors=0 (and module_initialized) the
+    // log condition below is already false and `show` is already
+    // false, so both blocks skip on their own — the only effect of
+    // removing the return is that the fatal tail below now runs.
     let label = z::zend_error_type_label(type_0);
     let msg = if message.is_null() {
         String::new()
@@ -6326,6 +6363,175 @@ unsafe fn set_argn_argi(line: &[u8], index: i64) {
     );
 }
 
+/// Round 68: the deprecated/removed-directive check, extracted from
+/// run_script_inner (see there for the history). C runs it at the end
+/// of php_module_startup (main/main.c:2432-2497, "Check for deprecated
+/// directives"), AFTER `module_initialized = true` (main.c:2426) and
+/// after every MINIT, reading the php.ini / -d values with
+/// cfg_get_long() from configuration_hash. Once per process, like C's
+/// one php_module_startup: a second run would re-print the
+/// allow_url_include deprecation (and, in the lib-test process, the
+/// guard also keeps the later run_script_inner calls from re-firing
+/// it). The flag is set before the loop runs: an E_CORE_ERROR bails
+/// out of the process (CLI rc 1, -S exit 1), so no re-entry can
+/// observe a half-run state.
+static DIRECTIVE_CHECKS_DONE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+unsafe fn check_deprecated_removed_directives() {
+    if DIRECTIVE_CHECKS_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
+        return;
+    }
+    // Round 18: deprecated/removed-directive check (main/main.c,
+    // php_module_startup, "Check for deprecated directives").
+    // The harness never calls php_module_startup, so -d
+    // allow_url_include=1 was silent (highlight_file.phpt expects
+    // "Deprecated: Directive 'allow_url_include' is deprecated in
+    // Unknown on line 0" first). An E_CORE_ERROR here bails out via
+    // the installed EG(bailout), like C's zend_try/zend_catch
+    // around the loop. The "Unknown on line 0" origin comes free:
+    // no script is executing yet. The check calls zend_error
+    // directly (not php_error_docref), so php_verror never
+    // attributes it to "PHP Startup" — the oracle's fatal has no
+    // such prefix either.
+    let directive_checks: [(::core::ffi::c_int, *const c_char, *const c_char); 19] = [
+        (
+            z::E_DEPRECATED,
+            b"Directive '%s' is deprecated\0" as *const u8 as *const c_char,
+            b"allow_url_include\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"allow_call_time_pass_reference\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"asp_tags\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"define_syslog_variables\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"highlight.bg\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"magic_quotes_gpc\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"magic_quotes_runtime\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"magic_quotes_sybase\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"register_globals\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"register_long_arrays\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_gid\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_include_dir\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_exec_dir\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_allowed_env_vars\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"safe_mode_protected_env_vars\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"zend.ze1_compatibility_mode\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"track_errors\0" as *const u8 as *const c_char,
+        ),
+        (
+            z::E_CORE_ERROR,
+            b"Directive '%s' is no longer available in PHP\0" as *const u8
+                as *const c_char,
+            b"disable_classes\0" as *const u8 as *const c_char,
+        ),
+    ];
+    for (level, phrase, name) in directive_checks {
+        // Round 19: C reads these with cfg_get_long() (main/main.c),
+        // i.e. from configuration_hash — the raw php.ini / -d values,
+        // NOT the live ini entries. That matters for removed
+        // directives, which have no entry at all: -d magic_quotes_gpc=1
+        // must still fatal (get_cfg_var_variation8), and it only
+        // lands in configuration_hash (via php_init_config's
+        // ini_entries parse). Round 18 used zend_ini_long() on the
+        // live table because the hash was never filled; now that
+        // php_init_config runs (see request_startup), use the C
+        // source. cfg_get_long sets the out-param to 0 and returns
+        // FAILURE when the key is absent, so a missing directive
+        // reads 0 exactly like the old path.
+        let mut value: z::zend_long = 0;
+        if !name.is_null() {
+            let _ = ini::cfg_get_long(name, &mut value);
+        }
+        if value != 0 {
+            z::zend_error(level, phrase, name);
+        }
+    }
+}
+
 unsafe fn run_script_inner(
     code: &str,
     filename: &str,
@@ -6637,154 +6843,10 @@ unsafe fn run_script_inner(
         0,
     );
     api::zend_disable_functions(df);
-    // Round 18: deprecated/removed-directive check (main/main.c,
-    // php_module_startup, "Check for deprecated directives").
-    // The harness never calls php_module_startup, so -d
-    // allow_url_include=1 was silent (highlight_file.phpt expects
-    // "Deprecated: Directive 'allow_url_include' is deprecated in
-    // Unknown on line 0" first). Runs after the -d loop: C applies
-    // -d at module startup, before this check. An E_CORE_ERROR
-    // here bails out via the installed EG(bailout), like C's
-    // zend_try/zend_catch around the loop. The "Unknown on line 0"
-    // origin comes free: no script is executing yet, and
-    // php_harness_module_startup_done already ran, so it is not
-    // attributed to "PHP Startup".
-    let directive_checks: [(::core::ffi::c_int, *const c_char, *const c_char); 19] = [
-        (
-            z::E_DEPRECATED,
-            b"Directive '%s' is deprecated\0" as *const u8 as *const c_char,
-            b"allow_url_include\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"allow_call_time_pass_reference\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"asp_tags\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"define_syslog_variables\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"highlight.bg\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"magic_quotes_gpc\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"magic_quotes_runtime\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"magic_quotes_sybase\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"register_globals\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"register_long_arrays\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"safe_mode\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"safe_mode_gid\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"safe_mode_include_dir\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"safe_mode_exec_dir\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"safe_mode_allowed_env_vars\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"safe_mode_protected_env_vars\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"zend.ze1_compatibility_mode\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"track_errors\0" as *const u8 as *const c_char,
-        ),
-        (
-            z::E_CORE_ERROR,
-            b"Directive '%s' is no longer available in PHP\0" as *const u8
-                as *const c_char,
-            b"disable_classes\0" as *const u8 as *const c_char,
-        ),
-    ];
-    for (level, phrase, name) in directive_checks {
-        // Round 19: C reads these with cfg_get_long() (main/main.c),
-        // i.e. from configuration_hash — the raw php.ini / -d values,
-        // NOT the live ini entries. That matters for removed
-        // directives, which have no entry at all: -d magic_quotes_gpc=1
-        // must still fatal (get_cfg_var_variation8), and it only
-        // lands in configuration_hash (via php_init_config's
-        // ini_entries parse). Round 18 used zend_ini_long() on the
-        // live table because the hash was never filled; now that
-        // php_init_config runs (see request_startup), use the C
-        // source. cfg_get_long sets the out-param to 0 and returns
-        // FAILURE when the key is absent, so a missing directive
-        // reads 0 exactly like the old path.
-        let mut value: z::zend_long = 0;
-        if !name.is_null() {
-            let _ = ini::cfg_get_long(name, &mut value);
-        }
-        if value != 0 {
-            z::zend_error(level, phrase, name);
-        }
-    }
+    // Round 68: the deprecated/removed-directive check used to live
+    // here, after the -d loop. It now runs in request_startup's
+    // module-startup region (check_deprecated_removed_directives),
+    // mirroring C's php_module_startup tail — see there.
     // Round 18: zend_call_stack_init() (Zend/zend_call_stack.c,
     // called from zend_activate after the ini refresh) — computes
     // EG(stack_base)/EG(stack_limit) from the detected stack (or the
@@ -7477,8 +7539,33 @@ pub unsafe fn server_module_startup() {
     z::zend_error_cb = Some(cli_error_cb);
     SUPPRESS_FATAL_BACKTRACE.store(true, std::sync::atomic::Ordering::SeqCst);
     activate_interned_strings();
+    // Round 68: install a bailout around the module-startup region
+    // (same shape as run_script_inner's): a removed-directive
+    // E_CORE_ERROR from the directive check longjmps here, and C's
+    // main() exits 1 when php_module_startup returns FAILURE
+    // (sapi/cli/php_cli.c:1355-1359). Without it EG(bailout) is NULL
+    // at server start, so cli_error_cb's fatal tail returns normally
+    // after setting exit_status=255 and the server would print the
+    // banner and listen. The only E_CORE_ERROR that can reach this
+    // bailout is the directive check — a browscap MINIT failure
+    // exits -2 directly in cli_error_cb before the bailout
+    // (module_initialized is still false there). A longjmp out
+    // skips the flag restores below, but the process exits 1
+    // immediately, so no cleanup is needed.
+    let mut __bailout: ea::sigjmp_buf = [ea::__jmp_buf_tag {
+        __jmpbuf: [0; 8],
+        __mask_was_saved: 0,
+        __saved_mask: ea::__sigset_t { __val: [0; 16] },
+    }; 1];
+    let __orig_bailout = ea::executor_globals.bailout;
+    ea::executor_globals.bailout = &raw mut __bailout;
+    if __sigsetjmp(&raw mut __bailout as *mut ea::__jmp_buf_tag, 0) != 0 {
+        // Fatal during module startup (removed directive): exit 1 like C.
+        std::process::exit(1);
+    }
     MODULE_STARTUP_ONLY.store(true, std::sync::atomic::Ordering::SeqCst);
     request_startup();
+    ea::executor_globals.bailout = __orig_bailout;
     MODULE_STARTUP_ONLY.store(false, std::sync::atomic::Ordering::SeqCst);
     SUPPRESS_FATAL_BACKTRACE.store(false, std::sync::atomic::Ordering::SeqCst);
 }

@@ -9633,3 +9633,176 @@ fn end_to_end_cli_server_startup_warnings_round67() {
     );
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_removed_directive_startup_round68() {
+    // Round 68: removed directives under -S exit 1 at process start
+    // (C's php_module_startup tail, main/main.c:2432-2497) — the
+    // harness used to run the check per request in run_script_inner,
+    // so the server listened and served the fatal as a 200 body on
+    // every request, and the allow_url_include deprecation landed in
+    // every response body. Two adjacent fixes ride along: the fatal
+    // is shown with display_startup_errors=0 (C shows it: at the
+    // check point during_request_startup is still false), and a
+    // fatal is no longer swallowed when display_errors=0 (C's outer
+    // gate only skips the display/log block; the fatal tail runs
+    // regardless). Probed in tmp/probe-r68 (probe-r68.py 12/12 SAME).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r68srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(dir.join("plain.php"), "<?php echo \"hi\\n\";\n").unwrap();
+
+    let serve = |extra_args: &[&str]| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(extra_args);
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        let child = cmd
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let wait_exit = |child: &mut std::process::Child| -> std::process::ExitStatus {
+        match (0..100).find_map(|_| match child.try_wait() {
+            Ok(Some(s)) => Some(s),
+            _ => {
+                std::thread::sleep(std::time::Duration::from_millis(50));
+                None
+            }
+        }) {
+            Some(s) => s,
+            None => {
+                let _ = child.kill();
+                panic!("server did not exit at startup");
+            }
+        }
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        // Round 53: a dropped request may arrive as RST instead of
+        // a clean FIN; either way the bytes already read are the
+        // response, and the tests below assert on them.
+        let _ = stream.read_to_end(&mut buf);
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+
+    // -S -d magic_quotes_gpc=1: exits 1 at startup, HTML fatal on
+    // stdout, no banner, never listens.
+    let (mut child, port) = serve(&["-d", "magic_quotes_gpc=1"]);
+    let status = wait_exit(&mut child);
+    assert_eq!(status.code(), Some(1), "magic_quotes_gpc -S exit code");
+    assert!(
+        std::net::TcpStream::connect(format!("127.0.0.1:{port}")).is_err(),
+        "server never listens on a removed directive"
+    );
+    let out = child.wait_with_output().unwrap();
+    let server_out = String::from_utf8_lossy(&out.stdout).into_owned();
+    let server_err = String::from_utf8_lossy(&out.stderr).into_owned();
+    assert!(
+        server_out.contains("Fatal error")
+            && server_out.contains("Directive 'magic_quotes_gpc' is no longer available in PHP"),
+        "fatal on stdout at startup: {server_out}"
+    );
+    assert!(
+        !server_err.contains("Development Server"),
+        "no banner on removed-directive failure: {server_err}"
+    );
+    // -S -d display_errors=0 -d magic_quotes_gpc=1: still exits 1,
+    // with no output at all (the fatal tail runs regardless of
+    // display — the round-66 outer gate used to swallow it).
+    let (mut child, _port) = serve(&[
+        "-d",
+        "display_errors=0",
+        "-d",
+        "magic_quotes_gpc=1",
+    ]);
+    let status = wait_exit(&mut child);
+    assert_eq!(status.code(), Some(1), "display_errors=0 -S exit code");
+    let out = child.wait_with_output().unwrap();
+    assert_eq!(out.stdout, b"" as &[u8], "display_errors=0: no stdout");
+    assert_eq!(out.stderr, b"" as &[u8], "display_errors=0: no stderr");
+    // -S -d allow_url_include=1: the deprecation prints once on
+    // stdout at startup (HTML), never in a response body.
+    let (mut child, port) = serve(&["-d", "allow_url_include=1"]);
+    let body = get(port, "/plain.php");
+    assert!(body.contains("hi\n"), "plain response body: {body}");
+    assert!(
+        !body.contains("allow_url_include"),
+        "startup deprecation must not land in a -S response: {body}"
+    );
+    let body2 = get(port, "/plain.php");
+    assert!(
+        body2.contains("hi\n") && !body2.contains("allow_url_include"),
+        "second response is clean too: {body2}"
+    );
+    let _ = child.kill();
+    let out = child.wait_with_output().unwrap();
+    let server_out = String::from_utf8_lossy(&out.stdout).into_owned();
+    assert_eq!(
+        server_out
+            .matches("Directive 'allow_url_include' is deprecated")
+            .count(),
+        1,
+        "deprecation printed exactly once at startup: {server_out}"
+    );
+    // CLI: -d display_errors=0 -d magic_quotes_gpc=1 still exits 1.
+    let (out, err, code) = cli_run(
+        &[
+            "-d",
+            "display_errors=0",
+            "-d",
+            "magic_quotes_gpc=1",
+            "-r",
+            "echo 1;",
+        ],
+        None,
+    );
+    assert_eq!(code, 1, "CLI display_errors=0 removed-directive rc");
+    assert_eq!(out, "", "CLI display_errors=0 removed-directive stdout");
+    assert_eq!(err, "", "CLI display_errors=0 removed-directive stderr");
+    // CLI: -d display_startup_errors=0 -d magic_quotes_gpc=1 shows
+    // the fatal (text format) and exits 1.
+    let (out, err, code) = cli_run(
+        &[
+            "-d",
+            "display_startup_errors=0",
+            "-d",
+            "magic_quotes_gpc=1",
+            "-r",
+            "echo 1;",
+        ],
+        None,
+    );
+    assert_eq!(code, 1, "CLI display_startup_errors=0 rc");
+    assert_eq!(
+        out,
+        "\nFatal error: Directive 'magic_quotes_gpc' is no longer available in PHP in Unknown on line 0\n",
+        "CLI display_startup_errors=0 stdout"
+    );
+    assert_eq!(err, "", "CLI display_startup_errors=0 stderr");
+    let _ = std::fs::remove_dir_all(&dir);
+}
