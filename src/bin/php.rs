@@ -776,6 +776,54 @@ fn read_stdin_bytes() -> Vec<u8> {
     buf
 }
 
+/// Read a script file the way C's CLI does: `fopen(path, "rb")`
+/// (cli_seek_file_begin, sapi/cli/php_cli.c:577) succeeds on a
+/// directory — the read then yields EOF — so a directory is an
+/// empty script, not "Could not open input file" (oracle: `php -f
+/// /tmp` rc 0 silent, `php -l /tmp` "No syntax errors detected",
+/// `-F /tmp` runs -B once with $argn undefined; all probed).
+/// `std::fs::read` fails on directories (EISDIR), so check first.
+/// Used by the -f, -l and -F paths.
+fn read_script_file_bytes(path: &str) -> std::io::Result<Vec<u8>> {
+    match std::fs::metadata(path) {
+        Ok(md) if md.is_dir() => Ok(Vec::new()),
+        _ => std::fs::read(path),
+    }
+}
+
+/// Run -s (highlight) or -w (strip) on `bytes` via a pid-unique
+/// temp file, reporting `display` as the filename. The -s/-w stdin
+/// arms (round 40) write stdin to a temp file for the same reason —
+/// no string form of highlight_string/php_strip_whitespace survives
+/// non-UTF-8 bytes — and the directory arms (round 52) need it
+/// because the PHP stream wrapper cannot open a directory at all,
+/// while C's CLI opens the file with plain fopen and works on the
+/// (empty) content. The temp file is removed afterwards.
+fn run_sw_on_temp_bytes(
+    bytes: &[u8],
+    highlight: bool,
+    ini: &[(String, String)],
+    argv: &[String],
+    display: &str,
+) -> ExitCode {
+    let tag = if highlight { "highlight" } else { "strip" };
+    let tmp = std::env::temp_dir().join(format!(
+        "php-c2rust-{tag}-{}.php",
+        std::process::id()
+    ));
+    let path = tmp.to_string_lossy().into_owned();
+    if std::fs::write(&tmp, bytes).is_err() {
+        return open_failed(display);
+    }
+    let rc = if highlight {
+        run_snippet(&highlight_snippet(Some(&path), None), ini, argv, display)
+    } else {
+        run_snippet(&strip_snippet(&path), ini, argv, display)
+    };
+    let _ = std::fs::remove_file(&tmp);
+    rc
+}
+
 /// The two "open" failures C prints (php_cli.c: cli_seek_file_begin
 /// / do_cli): just `Could not open input file: %s` to stderr, rc 1,
 /// no usage, no `(os error)` suffix (round 31 fix — the old driver
@@ -876,7 +924,7 @@ fn lint_sources(
             // BEFORE the zeroing, so the name is the original path
             // even under -H.
             let display = if hide_argv { String::new() } else { p.clone() };
-            match std::fs::read(&p) {
+            match read_script_file_bytes(&p) {
                 Ok(bytes) => {
                     // Round 40: raw bytes, not a lossy String —
                     // the harness compiles them through
@@ -916,7 +964,7 @@ fn lint_sources(
             if p == "--" {
                 break;
             }
-            match std::fs::read(p) {
+            match read_script_file_bytes(p) {
                 Ok(bytes) => {
                     // Round 40: raw bytes, not a lossy String —
                     // the harness compiles them through
@@ -1450,7 +1498,7 @@ fn main() -> ExitCode {
                 .as_deref()
                 .map(|s| wrap_code(if c.hide_argv { "" } else { s }));
             let file_code = match &c.process_file {
-                Some(f) => match std::fs::read(f) {
+                Some(f) => match read_script_file_bytes(f) {
                     Ok(bytes) => Some((f.clone(), String::from_utf8_lossy(&bytes).into_owned())),
                     Err(_) => return open_failed(f),
                 },
@@ -1506,6 +1554,19 @@ fn main() -> ExitCode {
                     if std::fs::File::open(&f).is_err() {
                         return open_failed(&f);
                     }
+                    if std::fs::metadata(&f).map(|m| m.is_dir()).unwrap_or(false) {
+                        // Round 52: a directory is an empty script
+                        // for C's -s (cli_seek_file_begin fopen +
+                        // open_file_for_scanning reads 0 bytes, so
+                        // the oracle prints the empty highlight).
+                        // The translated highlight_file() goes
+                        // through the PHP stream wrapper, whose open
+                        // fails on a directory — highlight an empty
+                        // temp file instead (same idiom as the stdin
+                        // arm below). The display filename stays the
+                        // directory path.
+                        return run_sw_on_temp_bytes(&[], true, &ini, &argv, &f);
+                    }
                     run_snippet(&highlight_snippet(Some(&f), None), &ini, &argv, &f)
                 }
                 None => {
@@ -1545,6 +1606,19 @@ fn main() -> ExitCode {
                 Some(f) => {
                     if std::fs::File::open(&f).is_err() {
                         return open_failed(&f);
+                    }
+                    if std::fs::metadata(&f).map(|m| m.is_dir()).unwrap_or(false) {
+                        // Round 52: a directory is an empty script
+                        // for C's -w (fopen + open_file_for_scanning
+                        // reads 0 bytes, so the oracle prints
+                        // nothing). The translated
+                        // php_strip_whitespace() goes through the PHP
+                        // stream wrapper, whose open fails on a
+                        // directory — strip an empty temp file
+                        // instead (same idiom as the stdin arm
+                        // below). The display filename stays the
+                        // directory path.
+                        return run_sw_on_temp_bytes(&[], false, &ini, &argv, &f);
                     }
                     run_snippet(&strip_snippet(&f), &ini, &argv, &f)
                 }
@@ -1632,7 +1706,7 @@ fn main() -> ExitCode {
                 mode_file(&c.script_file, &c.positionals, c.ended_by_dashdash);
             match file {
                 Some(f) => {
-                    let code = match std::fs::read(&f) {
+                    let code = match read_script_file_bytes(&f) {
                         Ok(bytes) => String::from_utf8_lossy(&bytes).into_owned(),
                         Err(_) => return open_failed(&f),
                     };

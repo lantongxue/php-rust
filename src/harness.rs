@@ -1346,6 +1346,31 @@ pub unsafe fn request_startup() {
             true,
         );
     });
+    // Round 9: output buffering (main/output.c). Mirror
+    // php_module_startup (main/main.c:2255, 2275): php_output_startup()
+    // once, then route echo through php_output_write. The SAPI write
+    // (sapi_module.ub_write) is the harness capture.
+    // php_output_direct is pointed at the capture too (it is the
+    // fallback for unbuffered/disabled writes).
+    // Round 52: this Once runs BEFORE INI_INIT, not after it. C's
+    // php_module_startup calls php_output_startup() before the
+    // module MINITs, and php_output_startup() is what flips
+    // php_output_direct from its stderr default (main/output.c:98)
+    // to stdout (output.c:142). The harness had it after INI_INIT,
+    // so the round-52 cli_error_cb routing (display via
+    // mo::php_output_write) sent startup warnings — the browscap
+    // MINIT failure, the -d auto_detect_line_endings deprecation —
+    // to real stderr instead of real stdout, failing the round-43
+    // browscap and round-50 server-stdout tests. (sapi_module.name
+    // is set at the top of request_startup — register_main_symbols
+    // needs it before this Once runs — and register_main_symbols
+    // is above.)
+    static OUTPUT_INIT: Once = Once::new();
+    OUTPUT_INIT.call_once(|| unsafe {
+        mo::php_output_startup();
+        shim::sapi_module.ub_write = Some(capture_write);
+        mo::php_output_direct = Some(capture_write);
+    });
     static INI_INIT: std::sync::Once = std::sync::Once::new();
     INI_INIT.call_once(|| unsafe {
         // Round 33: mysqlnd + mysqli GINITs run FIRST, before any
@@ -3388,20 +3413,6 @@ pub unsafe fn request_startup() {
         let result = opt::zend_optimizer_startup();
         assert_eq!(result, opt::SUCCESS);
     });
-    // Round 9: output buffering (main/output.c). Mirror
-    // php_module_startup (main/main.c:2255, 2275): php_output_startup()
-    // once, then route echo through php_output_write. The SAPI write
-    // (sapi_module.ub_write) is the harness capture.
-    // php_output_direct is pointed at the capture too (it is the
-    // fallback for unbuffered/disabled writes).
-    static OUTPUT_INIT: Once = Once::new();
-    OUTPUT_INIT.call_once(|| unsafe {
-        mo::php_output_startup();
-        shim::sapi_module.ub_write = Some(capture_write);
-        // (sapi_module.name is set at the top of request_startup —
-        // register_main_symbols needs it before this Once runs.)
-        mo::php_output_direct = Some(capture_write);
-    });
     // Round 49: the per-request boundary. Everything above is
     // module startup (INI_INIT, MINITs — C's php_module_startup,
     // once per process, whose output goes to the process's
@@ -3481,7 +3492,30 @@ pub unsafe fn request_startup() {
     // with the handler already in place — the same as C, where
     // -d is parsed before php_request_startup. The tail disarms
     // (see request_tail).
+    // Round 52: save/restore errno around zend_signal_startup().
+    // glibc refuses sigaction() on the two NPTL-internal realtime
+    // signals (32, 33) with EINVAL, and the translated startup
+    // installs handlers for all signals 1..NSIG, so the call leaves
+    // errno == EINVAL (gdb watchpoint: the only origin — the
+    // sscanf loop in zend_call_stack_get only re-writes the
+    // pre-existing value via vfscanf's inchar() EOF restore; a
+    // plain-C fgets+sscanf loop leaves errno 0). In C the same
+    // call runs at do_cli startup and errno is reset to 0 by a
+    // later ini OnUpdateLong (zend_ini_parse_quantity zeroes
+    // errno before strtoll, gdb watchpoint on the oracle) before
+    // the first statement executes; the harness runs signal
+    // startup AFTER INI_INIT, so nothing resets it, and the first
+    // statement's errno-sensitive warning (include/require/
+    // highlight_file/php_strip_whitespace of a directory, whose
+    // _php_stream_fopen S_ISREG check fails without setting errno)
+    // printed "Invalid argument" instead of the oracle's
+    // "Success" (probed). Saving errno here makes the first
+    // statement see the post-INI_INIT value, like C.
+    let saved_errno = unsafe { *libc::__errno_location() };
     SIGNAL_STARTUP.call_once(|| zsig::zend_signal_startup());
+    unsafe {
+        *libc::__errno_location() = saved_errno;
+    }
     zsig::zend_signal_activate();
     if mm::core_globals.max_input_time == -(1 as ::core::ffi::c_int) as z::zend_long {
         ea::zend_set_timeout(ea::executor_globals.timeout_seconds, true);
@@ -4125,8 +4159,21 @@ unsafe extern "C" fn cli_error_cb(
     if display_errors == 0 {
         return;
     }
-    if display_errors == 2 {
+    if display_errors == 2
+        && !mm::core_globals.html_errors
+        && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
         // PHP_DISPLAY_ERRORS_STDERR: real stderr, not the capture.
+        // Round 52: C only takes this branch when html_errors is
+        // false AND the SAPI name is cli/cgi/phpdbg AND the mode is
+        // stderr (main/main.c:1506-1524) — with html_errors=1 the
+        // HTML display runs via php_printf regardless of the mode,
+        // and under SAPI "cli-server" the stderr branch never
+        // applies (the harness SAPI name is "cli-server" exactly
+        // when SERVER_MODE is on, round 35). The old code took it
+        // unconditionally, so `-d display_errors=stderr` under -S
+        // (or with html_errors=1 on the CLI) swallowed the warning
+        // to the server's stderr instead of the response body.
         // C writes the same message to stderr via fprintf, WITHOUT
         // the leading "\n" the stdout path uses (main/main.c:141-147;
         // verified against the oracle: the stderr line starts
@@ -4231,11 +4278,45 @@ unsafe extern "C" fn cli_error_cb(
                 out.extend_from_slice(b"\n");
             }
             out.extend_from_slice(append);
-            output_write(&out);
+            // Round 52: route the display through the translated
+            // php_output_write (main/output.c) instead of the raw
+            // capture write — C displays via php_printf, which runs
+            // php_output_op: with no handler active that calls
+            // php_output_header() (recording the output-start
+            // file:line from the current execute position) and
+            // php_header() → sapi_send_headers() (default
+            // Content-type, headers_sent=1), and with a handler
+            // active the text goes into the handler's buffer. The
+            // old raw write bypassed all of that, so a warning with
+            // no other output left headers_sent() false, reported
+            // the output-start line of the first echo instead of
+            // the warning's line, and let a later header() through
+            // (probed: hs.php/hs2.php/hs3.php). With the output
+            // layer inactive (startup/tail warnings) php_output_write
+            // falls through to php_output_direct → capture_write →
+            // output_write, i.e. exactly the old destination
+            // (real stdout while OUTPUT_ACTIVE is false), so the
+            // round-49/50 startup behavior is unchanged.
+            // PHP_OUTPUT_HANDLER_WRITE is 0x00, so the
+            // php_output_lock_error gate inside php_output_op never
+            // fires for a plain write — a non-fatal error raised
+            // while a handler runs (the "Producing output..."
+            // deprecation) is still shown, like C.
+            unsafe {
+                mo::php_output_write(
+                    out.as_ptr() as *const ::core::ffi::c_char,
+                    out.len(),
+                );
+            }
         } else {
             let text =
                 format!("\n{label}: {msg} in {file} on line {error_lineno}{trace_suffix}\n");
-            output_write(text.as_bytes());
+            unsafe {
+                mo::php_output_write(
+                    text.as_ptr() as *const ::core::ffi::c_char,
+                    text.len(),
+                );
+            }
         }
     }
     // Round 18: C's php_error_cb (main/main.c) bails out on fatal
@@ -6516,12 +6597,14 @@ unsafe fn run_script_inner(
     // is `!SG(headers_sent)`, and a urlencoded/chunked over-limit
     // POST warns in sapi_activate — before this block — through
     // the output layer with no buffer active yet, which sends the
-    // headers; the harness's cli_error_cb writes straight to the
-    // capture and never marks headers_sent, so the flag carries
-    // that fact (see request_startup). The multipart warning fires
-    // after this block, so it never suppresses the header — the
-    // oracle sends X-Powered-By for it, and now so does the
-    // harness (probed).
+    // headers. Round 52: cli_error_cb now routes the display
+    // through php_output_write, so the warning marks headers_sent
+    // for real and the `headers_sent == 0` conjunct alone would
+    // suppress the header; STARTUP_OUTPUT_SENT is kept as a
+    // second, independent record of the same fact (see
+    // request_startup). The multipart warning fires after this
+    // block, so it never suppresses the header — the oracle sends
+    // X-Powered-By for it, and now so does the harness (probed).
     if mm::core_globals.expose_php
         && shim::sapi_globals.headers_sent == 0
         && !STARTUP_OUTPUT_SENT.load(std::sync::atomic::Ordering::SeqCst)

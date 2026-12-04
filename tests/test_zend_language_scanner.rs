@@ -6331,3 +6331,351 @@ fn end_to_end_cli_server_request_line_round51() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_error_display_headers_sent_round52() {
+    // Round 52: a displayed warning/error goes through the output
+    // layer (C's php_error_cb displays via php_printf), so it marks
+    // the headers sent, records the output-start file:line, and
+    // lands in an active output buffer. The harness wrote it
+    // straight to the capture, so headers_sent() stayed false, the
+    // output-start line was the first echo's line instead of the
+    // warning's, and a later header() went through (probed:
+    // hs.php/hs2.php/hs3.php). And the display_errors=stderr branch
+    // only applies when html_errors is false AND the SAPI name is
+    // cli/cgi/phpdbg (main/main.c:1506-1524) — with html_errors=1
+    // the HTML display runs via php_printf regardless of the mode,
+    // and under SAPI "cli-server" the stderr branch never applies.
+    // CLI cases first (cli_run splits stdout/stderr).
+    let (out, err, rc) = cli_run(
+        &[
+            "-n",
+            "-d",
+            "display_errors=1",
+            "-d",
+            "html_errors=0",
+            "-r",
+            "trigger_error(\"x\", E_USER_WARNING); var_dump(headers_sent());",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "text warning rc: {out} {err}");
+    assert!(out.contains("Warning: x in Command line code on line 1"), "text warning in stdout: {out}");
+    assert!(out.contains("bool(true)"), "warning marks headers sent: {out}");
+    assert!(err.is_empty(), "nothing on stderr: {err}");
+
+    let (out, err, rc) = cli_run(
+        &[
+            "-n",
+            "-d",
+            "display_errors=1",
+            "-d",
+            "html_errors=1",
+            "-r",
+            "trigger_error(\"x\", E_USER_WARNING); var_dump(headers_sent());",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "html warning rc: {out} {err}");
+    assert!(out.contains("<b>Warning</b>"), "html warning in stdout: {out}");
+    assert!(out.contains("bool(true)"), "html warning marks headers sent: {out}");
+    assert!(err.is_empty(), "nothing on stderr: {err}");
+
+    // display_errors=stderr with html_errors=1: the HTML display
+    // runs on stdout, not stderr (the oracle prints the HTML
+    // warning to stdout here).
+    let (out, err, rc) = cli_run(
+        &[
+            "-n",
+            "-d",
+            "display_errors=stderr",
+            "-d",
+            "html_errors=1",
+            "-r",
+            "trigger_error(\"x\", E_USER_WARNING); var_dump(headers_sent());",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "stderr+html1 rc: {out} {err}");
+    assert!(out.contains("<b>Warning</b>"), "html warning on stdout: {out}");
+    assert!(out.contains("bool(true)"), "warning marks headers sent: {out}");
+    assert!(err.is_empty(), "nothing on stderr: {err}");
+
+    // display_errors=stderr with html_errors=0: real stderr, and
+    // the warning never touches the output layer, so headers_sent
+    // stays false.
+    let (out, err, rc) = cli_run(
+        &[
+            "-n",
+            "-d",
+            "display_errors=stderr",
+            "-d",
+            "html_errors=0",
+            "-r",
+            "trigger_error(\"x\", E_USER_WARNING); var_dump(headers_sent());",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "stderr+html0 rc: {out} {err}");
+    assert!(out.contains("bool(false)"), "stderr warning leaves headers unsent: {out}");
+    assert!(
+        err.contains("Warning: x in Command line code on line 1"),
+        "warning on stderr: {err}"
+    );
+
+    // The output-start file:line is the warning's own location
+    // (plain CLI defaults: html_errors=0 via HARDCODED_INI).
+    let (out, _, rc) = cli_run(
+        &[
+            "-n",
+            "-r",
+            "trigger_error(\"x\", E_USER_WARNING); var_dump(headers_sent($f,$l)); echo \"file=$f line=$l\\n\";",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "output-start rc: {out}");
+    assert!(out.contains("bool(true)"), "warning marks headers sent: {out}");
+    assert!(
+        out.contains("file=Command line code line=1"),
+        "output started at the warning's line: {out}"
+    );
+
+    // -S: the warning is in the response body (HTML, html_errors=1
+    // under the server SAPI) and marks the headers sent — including
+    // with display_errors=stderr, whose stderr branch never applies
+    // under SAPI "cli-server".
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r52srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    std::fs::write(
+        dir.join("w.php"),
+        "<?php trigger_error('x', E_USER_WARNING); var_dump(headers_sent()); var_dump(headers_sent($f,$l)); echo \"line=$l\\n\";\n",
+    )
+    .unwrap();
+    let serve = |extra_args: &[&str]| -> (std::process::Child, u16) {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .unwrap()
+            .local_addr()
+            .unwrap()
+            .port();
+        let php = env!("CARGO_BIN_EXE_php");
+        let mut cmd = std::process::Command::new(php);
+        cmd.args(["-n"]);
+        cmd.args(extra_args);
+        cmd.args(["-S", &format!("127.0.0.1:{port}"), "-t", &abs]);
+        let child = cmd
+            .stdout(std::process::Stdio::piped())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        (child, port)
+    };
+    let get = |port: u16, path: &str| -> String {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        stream.read_to_end(&mut buf).unwrap();
+        String::from_utf8_lossy(&buf).into_owned()
+    };
+    for extra in [&[][..], &["-d", "display_errors=stderr"][..]] {
+        let (mut child, port) = serve(extra);
+        let body = get(port, "/w.php");
+        assert!(
+            body.contains("<b>Warning</b>:  x in <b>"),
+            "served warning is HTML in the body (extra={extra:?}): {body}"
+        );
+        assert!(
+            body.contains("bool(true)"),
+            "served warning marks headers sent (extra={extra:?}): {body}"
+        );
+        assert!(
+            body.contains("line=1"),
+            "served output started at the warning's line (extra={extra:?}): {body}"
+        );
+        let _ = child.kill();
+        let _ = child.wait();
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_directory_script_round52() {
+    // Round 52: a directory as the CLI script. C's
+    // cli_seek_file_begin opens it with plain fopen("rb"), which
+    // succeeds on a directory; the read then yields EOF, so the
+    // directory is an empty script: `php -f /tmp` rc 0 silent,
+    // `php -l /tmp` "No syntax errors detected", `-s` prints the
+    // empty highlight, `-w` prints nothing, `-F /tmp` runs -B once
+    // with $argn undefined. The bin used std::fs::read (EISDIR)
+    // and reported "Could not open input file" for -f/-l/-F, and
+    // the -s/-w arms called highlight_file/php_strip_whitespace on
+    // the directory, whose stream-wrapper open fails. All probed
+    // against the oracle.
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r52dir-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.to_string_lossy().into_owned();
+
+    let (out, err, rc) = cli_run(&["-n", "-f", &path], None);
+    assert_eq!(rc, 0, "-f dir rc: {out} {err}");
+    assert!(out.is_empty() && err.is_empty(), "-f dir silent: {out} {err}");
+
+    let (out, err, rc) = cli_run(&["-n", &path], None);
+    assert_eq!(rc, 0, "positional dir rc: {out} {err}");
+    assert!(out.is_empty() && err.is_empty(), "positional dir silent: {out} {err}");
+
+    let (out, err, rc) = cli_run(&["-n", "-l", &path], None);
+    assert_eq!(rc, 0, "-l dir rc: {out} {err}");
+    assert_eq!(
+        out,
+        format!("No syntax errors detected in {path}\n"),
+        "-l dir output: {out}"
+    );
+    assert!(err.is_empty(), "-l dir stderr: {err}");
+
+    let (out, err, rc) = cli_run(&["-n", "-s", &path], None);
+    assert_eq!(rc, 0, "-s dir rc: {out} {err}");
+    assert_eq!(
+        out,
+        "<pre><code style=\"color: #000000\"></code></pre>",
+        "-s dir output: {out}"
+    );
+    assert!(err.is_empty(), "-s dir stderr: {err}");
+
+    let (out, err, rc) = cli_run(&["-n", "-w", &path], None);
+    assert_eq!(rc, 0, "-w dir rc: {out} {err}");
+    assert!(out.is_empty() && err.is_empty(), "-w dir silent: {out} {err}");
+
+    // -F with a directory: -B runs once, $argn is undefined, -R
+    // never runs (no lines).
+    let (out, err, rc) = cli_run(
+        &["-n", "-B", "echo \"B:$argn\\n\";", "-F", &path],
+        Some("x\n"),
+    );
+    assert_eq!(rc, 0, "-F dir rc: {out} {err}");
+    assert!(out.contains("B:"), "-F dir runs -B once: {out}");
+    assert!(
+        out.contains("Undefined variable $argn"),
+        "-F dir leaves $argn undefined: {out}"
+    );
+
+    // Controls: a missing file still fails the same way.
+    let missing = dir.join("nonexistent.php").to_string_lossy().into_owned();
+    let (out, err, rc) = cli_run(&["-n", "-f", &missing], None);
+    assert_eq!(rc, 1, "-f missing rc: {out} {err}");
+    assert_eq!(
+        err,
+        format!("Could not open input file: {missing}\n"),
+        "-f missing stderr: {err}"
+    );
+    let (out, err, rc) = cli_run(&["-n", "-l", &missing], None);
+    assert_eq!(rc, 1, "-l missing rc: {out} {err}");
+    assert_eq!(
+        err,
+        format!("Could not open input file: {missing}\n"),
+        "-l missing stderr: {err}"
+    );
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_include_directory_errno_round52() {
+    // Round 52: errno at the first statement. include/require/
+    // highlight_file/php_strip_whitespace of a directory fail in
+    // _php_stream_fopen's S_ISREG check WITHOUT setting errno, so
+    // php_stream_display_wrapper_errors prints strerror(errno) —
+    // whatever errno was left at. The oracle says "Success"
+    // (errno 0); the harness said "Invalid argument" (errno
+    // EINVAL, left by zend_signal_startup's sigaction on the
+    // NPTL-internal signals 32/33, which glibc refuses). The
+    // harness now saves/restores errno around that call, so the
+    // first statement sees the post-INI_INIT value, like C.
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r52dir2-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.to_string_lossy().into_owned();
+
+    let (out, _, rc) = cli_run(&["-n", "-r", &format!("include \"{path}\";")], None);
+    assert_eq!(rc, 0, "include dir rc: {out}");
+    assert!(
+        out.contains("Failed to open stream: Success in Command line code on line 1"),
+        "include dir errno is Success: {out}"
+    );
+    assert!(
+        out.contains(&format!("Failed opening '{path}' for inclusion")),
+        "include dir second warning: {out}"
+    );
+
+    let (out, _, rc) =
+        cli_run(&["-n", "-r", &format!("highlight_file(\"{path}\");")], None);
+    assert_eq!(rc, 0, "highlight dir rc: {out}");
+    assert!(
+        out.contains("Failed to open stream: Success in Command line code on line 1"),
+        "highlight dir errno is Success: {out}"
+    );
+
+    let (out, _, rc) = cli_run(
+        &["-n", "-r", &format!("var_dump(php_strip_whitespace(\"{path}\"));")],
+        None,
+    );
+    assert_eq!(rc, 0, "strip dir rc: {out}");
+    assert!(
+        out.contains("Failed to open stream: Success in Command line code on line 1"),
+        "strip dir errno is Success: {out}"
+    );
+    assert!(out.contains("string(0) \"\""), "strip dir returns empty: {out}");
+
+    let (out, _, rc) = cli_run(&["-n", "-r", &format!("require \"{path}\";")], None);
+    assert_eq!(rc, 255, "require dir rc: {out}");
+    assert!(
+        out.contains("Failed to open stream: Success in Command line code on line 1"),
+        "require dir errno is Success: {out}"
+    );
+    assert!(
+        out.contains(&format!("Failed opening required '{path}'")),
+        "require dir fatal: {out}"
+    );
+
+    // Controls: a missing file reports ENOENT on both sides, and
+    // an include after another statement already saw Success
+    // before this round (kept as a guard).
+    let (out, _, rc) = cli_run(
+        &["-n", "-r", &format!("include \"/nonexistent\"; include \"{path}\";")],
+        None,
+    );
+    assert_eq!(rc, 0, "missing-then-dir rc: {out}");
+    assert_eq!(
+        out.matches("Failed to open stream: No such file or directory").count(),
+        2,
+        "missing-then-dir keeps the ENOENT errno: {out}"
+    );
+    let (out, _, rc) = cli_run(
+        &["-n", "-r", &format!("$x = 1+1; include \"{path}\";")],
+        None,
+    );
+    assert_eq!(rc, 0, "after-stmt include rc: {out}");
+    assert!(
+        out.contains("Failed to open stream: Success in Command line code on line 1"),
+        "after-stmt include errno is Success: {out}"
+    );
+
+    let _ = std::fs::remove_dir_all(&dir);
+}
