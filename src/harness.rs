@@ -4222,11 +4222,18 @@ unsafe extern "C" fn cli_error_cb(
     // EG(last_fatal_error_backtrace)). In EH_THROW mode the return
     // above already fired, so thrown warnings are not stored —
     // like C.
-    {
+    // Round 71: `display` is C's repeated-error check
+    // (main/main.c:1373-1390) — same message AND (same file+line,
+    // unless ignore_repeated_source) as the last stored error
+    // means "already shown, drop it". C computes it once and uses
+    // it for the store AND for the whole display/log block
+    // (main/main.c:1432: `display && (...)`); the harness only
+    // used it for the store, so a repeated warning was still
+    // displayed AND logged. Hoist it to the function scope so the
+    // log condition and `show` below can gate on it too.
+    let display = {
         let cg = &raw mut mm::core_globals;
-        let display = if (*cg).ignore_repeated_errors
-            && !(*cg).last_error_message.is_null()
-        {
+        if (*cg).ignore_repeated_errors && !(*cg).last_error_message.is_null() {
             let same_msg =
                 zstr_equal(std::mem::transmute((*cg).last_error_message), message);
             let same_src = (*cg).ignore_repeated_source
@@ -4238,7 +4245,10 @@ unsafe extern "C" fn cli_error_cb(
             !(same_msg && same_src)
         } else {
             true
-        };
+        }
+    };
+    {
+        let cg = &raw mut mm::core_globals;
         if display && !message.is_null() {
             // clear_last_error (main_main.rs:5316): release the old
             // strings. The translated fn is private; inline it.
@@ -4385,9 +4395,13 @@ unsafe extern "C" fn cli_error_cb(
     // is off — that is how the oracle's `-d display_startup_errors=0`
     // (or `-d display_errors=0`) startup warning reaches stderr as a
     // "PHP Warning:  ..." log line even with log_errors=0.
-    if log_errors
-        || (!mm::php_get_module_initialized()
-            && (!mm::core_globals.display_startup_errors || display_errors == 0))
+    // Round 71: the log half of C's gate also needs `display`
+    // (see the Round 71 note at the store above): a repeated
+    // error is neither displayed nor logged.
+    if display
+        && (log_errors
+            || (!mm::php_get_module_initialized()
+                && (!mm::core_globals.display_startup_errors || display_errors == 0)))
     {
         let syslog_type = match type_ & z::E_ALL {
             t if t == z::E_ERROR
@@ -4448,7 +4462,11 @@ unsafe extern "C" fn cli_error_cb(
             || t == z::E_USER_ERROR
             || t == z::E_RECOVERABLE_ERROR
     );
-    let show = display_errors != 0
+    // Round 71: `show` also needs `display` (repeated errors
+    // are dropped before display — see the Round 71 note at the
+    // store above).
+    let show = display
+        && display_errors != 0
         && ((mm::php_get_module_initialized() && !mm::core_globals.during_request_startup)
             || mm::core_globals.display_startup_errors);
     if show {
@@ -6220,20 +6238,42 @@ unsafe fn eval_code_unit_full(
     // (zend_multibyte-03/-05/-13). String sources (`-r`, stdin, eval,
     // lib tests) keep `compile_string` — the oracle treats them the
     // same way (`zend_prepare_string_for_scanning`).
+    // Round 71: whether this unit compiled through the FILE path
+    // (zend_compile_file) or the STRING path
+    // (zend_compile_string). Only the file path runs through
+    // zend_execute_scripts, which calls the user exception
+    // handler for an uncaught exception (Zend/zend.c:2003-2004);
+    // the string path runs through zend_eval_stringl_ex, which
+    // goes straight to zend_exception_error
+    // (Zend/zend_execute_API.c:1438-1445, handle_exceptions=1)
+    // and never calls the handler. The harness called the handler
+    // for every unit, so `-r 'set_exception_handler(...); throw
+    // ...'` swallowed the exception (rc 0) while the oracle
+    // fatals (rc 255). File-compiled: auto_prepend/auto_append
+    // (via_filename), stdin scripts (stdin_bytes — C runs stdin
+    // through php_execute_script on an fp handle,
+    // sapi/cli/php_cli.c:915), -f/-F (resolve_filename). String:
+    // -r/-B/-R/-E and the lib-test stand-ins.
+    let mut file_compiled = false;
     let op_array: *mut c::zend_op_array = if let Some(bytes) = via_filename {
         // Round 42: an auto_prepend/auto_append file compiles by
         // name through the stream wrapper (see
         // compile_file_by_name) — `code` is unused on this path.
+        file_compiled = true;
         compile_file_by_name(bytes)
     } else if let Some(bytes) = stdin_bytes {
         // Round 40: a stdin script compiles through
         // `zend_compile_file` on the raw bytes (see
         // `compile_bytes_via_file`) — the path C's CLI takes for
         // stdin. `code` is unused on this path (the bin passes "").
+        file_compiled = true;
         compile_bytes_via_file(bytes, compile_filename)
     } else if resolve_filename {
         match compile_file_primary(filename, resolved.as_deref()) {
-            Some(op) => op,
+            Some(op) => {
+                file_compiled = true;
+                op
+            }
             // Unreachable in practice (the bin already read the file),
             // but keep today's behavior instead of failing outright.
             None => {
@@ -6375,8 +6415,14 @@ unsafe fn eval_code_unit_full(
         // catch above when the handler's throw is printed via
         // zend_throw_exception_internal, so the code after it only
         // runs when no fatal was printed.
-        if ea::executor_globals.user_exception_handler.u1.type_info
-            != z::IS_UNDEF as u32
+        // Round 71: the handler call above is zend_execute_scripts
+        // behavior — file-compiled units only (see `file_compiled`
+        // at the compile selection above). String-compiled units
+        // (-r/-B/-R/-E, eval'd code) go through
+        // zend_eval_stringl_ex, which never calls the handler.
+        if file_compiled
+            && ea::executor_globals.user_exception_handler.u1.type_info
+                != z::IS_UNDEF as u32
         {
             z::zend_user_exception_handler();
         }

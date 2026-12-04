@@ -9987,3 +9987,123 @@ fn end_to_end_cli_startup_memory_limit_and_error_strings_round70() {
     );
     assert_eq!(err, "", "xmlrpc stderr");
 }
+
+/// Round 71: three small harness gaps, all probed in tmp/probe-r71
+/// (probe-r71.py 26/26 SAME; scout7 25/25, scout8 28/28 after the
+/// fix, both flipped from 22/25 and 27/28).
+/// (1) ignore_repeated_errors=1: C gates the whole display/log
+/// block on `display` (main/main.c:1432) — a repeated warning is
+/// neither displayed nor logged. The harness only used `display`
+/// for the last-error store, so the warning printed twice (and
+/// logged twice).
+/// (2) set_exception_handler scope: only file-compiled units call
+/// the user handler (zend_execute_scripts, Zend/zend.c:2003-2004);
+/// -r/-B/-R/-E go through zend_eval_stringl_ex and never call it
+/// (Zend/zend_execute_API.c:1438-1445), so -r + throw fatals with
+/// rc 255 while the harness swallowed it (rc 0).
+/// (3) PHP_INI_SCAN_DIR="" with --ini prints "(none)" (C turns an
+/// empty scan path into NULL, main/php_ini.c:720-721); the bin
+/// printed "".
+#[test]
+fn end_to_end_cli_repeated_errors_and_exception_handler_scope_round71() {
+    // (1) Repeated warning, same line: shown once.
+    let (out, err, rc) = cli_run(
+        &[
+            "-d",
+            "ignore_repeated_errors=1",
+            "-r",
+            "trigger_error(\"same\", E_USER_WARNING); trigger_error(\"same\", E_USER_WARNING);",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "ir-display rc");
+    assert_eq!(
+        out, "\nWarning: same in Command line code on line 1\n",
+        "ir-display stdout"
+    );
+    assert_eq!(err, "", "ir-display stderr");
+    // (1) Repeated warning with log_errors=1: logged once, shown once.
+    let (out, err, rc) = cli_run(
+        &[
+            "-d",
+            "ignore_repeated_errors=1",
+            "-d",
+            "log_errors=1",
+            "-r",
+            "trigger_error(\"same\", E_USER_WARNING); trigger_error(\"same\", E_USER_WARNING);",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "ir-log rc");
+    assert_eq!(
+        out, "\nWarning: same in Command line code on line 1\n",
+        "ir-log stdout"
+    );
+    assert_eq!(
+        err, "PHP Warning:  same in Command line code on line 1\n",
+        "ir-log stderr"
+    );
+    // (1) Different messages are not repeats: both shown.
+    let (out, err, rc) = cli_run(
+        &[
+            "-d",
+            "ignore_repeated_errors=1",
+            "-r",
+            "trigger_error(\"one\", E_USER_WARNING); trigger_error(\"two\", E_USER_WARNING);",
+        ],
+        None,
+    );
+    assert_eq!(rc, 0, "ir-different rc");
+    assert_eq!(
+        out,
+        "\nWarning: one in Command line code on line 1\n\nWarning: two in Command line code on line 1\n",
+        "ir-different stdout"
+    );
+    assert_eq!(err, "", "ir-different stderr");
+    // (2) -r with a handler: the handler is NOT called; fatal, rc 255.
+    let (out, err, rc) = cli_run(
+        &[
+            "-r",
+            "set_exception_handler(function($e){ echo 'EXH:'.$e->getMessage().\"\\n\"; }); throw new Exception('boom');",
+        ],
+        None,
+    );
+    assert_eq!(rc, 255, "exh-r rc");
+    assert_eq!(
+        out,
+        "\nFatal error: Uncaught Exception: boom in Command line code:1\nStack trace:\n#0 {main}\n  thrown in Command line code on line 1\n",
+        "exh-r stdout"
+    );
+    assert_eq!(err, "", "exh-r stderr");
+    // (2) A file script with a handler: the handler IS called, rc 0.
+    let dir = std::env::temp_dir().join(format!("php-r71-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("handler.php");
+    std::fs::write(
+        &file,
+        "<?php set_exception_handler(function($e){ echo 'EXH:'.$e->getMessage().\"\\n\"; }); throw new Exception('boom');\n",
+    )
+    .unwrap();
+    let (out, err, rc) = cli_run(&["-f", file.to_str().unwrap()], None);
+    assert_eq!((rc, out.as_str(), err.as_str()), (0, "EXH:boom\n", ""), "exh-file");
+    // (2) -F with one input line: the file runs per line via
+    // php_execute_script, so the handler IS called, rc 0.
+    let (out, err, rc) = cli_run(&["-F", file.to_str().unwrap()], Some("a\n"));
+    assert_eq!((rc, out.as_str(), err.as_str()), (0, "EXH:boom\n", ""), "exh-F");
+    let _ = std::fs::remove_dir_all(&dir);
+    // (3) PHP_INI_SCAN_DIR="" with --ini: "(none)", not "".
+    let php = env!("CARGO_BIN_EXE_php");
+    let out = std::process::Command::new(php)
+        .args(["--ini"])
+        .env("PHP_INI_SCAN_DIR", "")
+        .stdin(std::process::Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(0), "scan-empty rc");
+    assert!(
+        String::from_utf8_lossy(&out.stdout)
+            .contains("Scan for additional .ini files in: (none)\n"),
+        "scan-empty stdout: {}",
+        String::from_utf8_lossy(&out.stdout)
+    );
+}

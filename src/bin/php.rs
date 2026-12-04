@@ -232,8 +232,14 @@ fn ini_config_snippet(no_ini: bool) -> String {
     let scan_line = if no_ini {
         r#"echo "Scan for additional .ini files in: (none)\n";"#
     } else {
+        // Round 71: C's php_init_config ends with "Make sure an
+        // empty php_ini_scanned_path ends up as NULL"
+        // (main/php_ini.c:720-721), so PHP_INI_SCAN_DIR="" prints
+        // "(none)" in --ini, not "". The env var itself is
+        // non-false (""), so the empty string needs the same
+        // treatment as false here.
         r#"$s = getenv("PHP_INI_SCAN_DIR");
-echo "Scan for additional .ini files in: ", $s === false ? "(none)" : "\"$s\"", "\n";"#
+echo "Scan for additional .ini files in: ", ($s === false || $s === "") ? "(none)" : "\"$s\"", "\n";"#
     };
     let scanned_line = if no_ini {
         r#"echo "Additional .ini files parsed:      (none)\n";"#
