@@ -7199,7 +7199,14 @@ pub unsafe extern "C" fn php_handle_auth_data(
     }
     if ret == -(1 as ::core::ffi::c_int) {
         sapi_globals.request_info.auth_password = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        sapi_globals.request_info.auth_user = sapi_globals.request_info.auth_password;
+        // C: SG(request_info).auth_user = SG(request_info).auth_password = NULL
+        // (main/main.c:2799) — chained assignment; c2rust dropped the
+        // trailing `= NULL`, leaving auth_user = the stale
+        // auth_password. Set both to NULL explicitly.
+        sapi_globals.request_info.auth_password =
+            ::core::ptr::null_mut::<::core::ffi::c_char>();
+        sapi_globals.request_info.auth_user =
+            ::core::ptr::null_mut::<::core::ffi::c_char>();
     } else {
         sapi_globals.request_info.auth_digest = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }

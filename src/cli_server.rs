@@ -2194,6 +2194,23 @@ fn normalize_vpath(decoded: &[u8]) -> String {
     }
     let mut r = String::from("/");
     r.push_str(&out.join("/"));
+    // Round 56: C's normalize_vpath keeps a single trailing slash
+    // when the last input segment is "", "." or ".." — the ".."
+    // case keeps the slash that separated the popped segment
+    // (/vars.php/x/.. -> /vars.php/, probed), and a trailing "/."
+    // collapses to "/" the same way (/vars.php/. -> /vars.php/).
+    // Without it translate_vpath never sees the empty trailing
+    // segment, so PATH_INFO comes out unset instead of "/" and
+    // PHP_SELF loses its trailing slash (probed: /vars.php/,
+    // /vars.php//, /vars.php/., /vars.php/x/.. all give PATH_INFO
+    // "/" on the oracle). The "/" root itself needs no append.
+    if r != "/" {
+        if let Some(last) = s.rsplit('/').next() {
+            if last.is_empty() || last == "." || last == ".." {
+                r.push('/');
+            }
+        }
+    }
     r
 }
 
@@ -2306,14 +2323,34 @@ fn translate_vpath(doc_root: &Path, vpath: &str) -> (Option<PathBuf>, Option<Str
                         note_os_error(&e);
                     }
                 }
-                // Pop the last segment and try the parent.
-                let last = match candidate.file_name() {
-                    Some(f) => f.to_string_lossy().into_owned(),
-                    None => return (None, None, vpath.to_string()),
+                // Pop the last segment and try the parent. C scans
+                // back to the previous '/' (translate_vpath), so a
+                // trailing '/' pops an EMPTY segment — Path's
+                // file_name() would skip the slash and pop "vars.php"
+                // instead, walking up to the docroot and resolving
+                // its index.php (probed: /vars.php/ must give
+                // PATH_INFO "/" on vars.php, not the docroot index).
+                // Pop on the string form, where the trailing slash
+                // is still visible.
+                let cand_str = candidate.to_string_lossy().into_owned();
+                let (last, parent) = if cand_str.ends_with('/') {
+                    let stripped = &cand_str[..cand_str.len() - 1];
+                    if stripped.is_empty() {
+                        return (None, None, vpath.to_string());
+                    }
+                    (String::new(), Some(PathBuf::from(stripped)))
+                } else {
+                    match candidate.file_name() {
+                        Some(f) => (
+                            f.to_string_lossy().into_owned(),
+                            candidate.parent().map(|p| p.to_path_buf()),
+                        ),
+                        None => return (None, None, vpath.to_string()),
+                    }
                 };
                 popped.insert(0, last);
-                match candidate.parent() {
-                    Some(p) => candidate = p.to_path_buf(),
+                match parent {
+                    Some(p) => candidate = p,
                     None => return (None, None, vpath.to_string()),
                 }
                 if candidate == *doc_root {
@@ -2662,6 +2699,39 @@ fn build_server_vars(
         }
         put(&format!("HTTP_{key}"), trunc_nul(value));
     }
+    // Round 56: PHP_AUTH_* — C registers them in
+    // php_register_server_variables AFTER the SAPI register
+    // function (i.e. after the headers above), from the
+    // SG(request_info).auth_* fields that php_handle_auth_data
+    // filled in (the dispatch calls the translated function
+    // before building this Vec). A NULL field registers nothing
+    // (probed: empty password stays unset, empty user registers
+    // as "", a NUL inside the decoded user hides the ':' from
+    // strchr so nothing registers — all reproduced by the
+    // translated function itself).
+    unsafe {
+        let ri = &crate::zend_alloc_shim_generated::sapi_globals.request_info;
+        let auth_str = |p: *const std::ffi::c_char| -> Option<String> {
+            if p.is_null() {
+                None
+            } else {
+                Some(
+                    std::ffi::CStr::from_ptr(p)
+                        .to_string_lossy()
+                        .into_owned(),
+                )
+            }
+        };
+        if let Some(u) = auth_str(ri.auth_user) {
+            put("PHP_AUTH_USER", &u);
+        }
+        if let Some(p) = auth_str(ri.auth_password) {
+            put("PHP_AUTH_PW", &p);
+        }
+        if let Some(d) = auth_str(ri.auth_digest) {
+            put("PHP_AUTH_DIGEST", &d);
+        }
+    }
     vars
 }
 
@@ -2893,6 +2963,60 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
         // which also made CLI_PHP_SELF the filesystem path — now it
         // comes from `filename` instead, the same value, so
         // CLI_SCRIPT_FILENAME for getlastmod() is unchanged).
+        // Round 56: C's php_cli_server_request_startup calls
+        // php_handle_auth_data on the Authorization header (if any)
+        // before php_request_startup (php_cli_server.c:2255); the
+        // translated php_register_server_variables then registers
+        // PHP_AUTH_USER / PHP_AUTH_PW / PHP_AUTH_DIGEST into
+        // $_SERVER (main/php_variables.c:760). The harness
+        // registers server vars from the Vec built below, so
+        // build_server_vars appends them from
+        // SG(request_info).auth_* (see there). The MM must be
+        // started before the translated function emallocs:
+        // init_mm_for_tests starts it Once per process; the guard
+        // is dropped before run_script_file takes the same mutex
+        // again (holding it across would deadlock). The call is
+        // unconditional — with no (or a non-Basic/Digest) header
+        // the translated function NULLs all three fields, so a
+        // previous request's auth cannot leak into this one.
+        {
+            let _mm = crate::init_mm_for_tests();
+            let auth_c = header(&req.headers, "authorization")
+                .map(|v| std::ffi::CString::new(trunc_nul(v)).unwrap());
+            unsafe {
+                // C's populate_request_info NULLs all three auth
+                // fields (php_cli_server.c:1963) before
+                // php_handle_auth_data runs, so a previous
+                // request's credentials cannot leak into this one:
+                // e.g. `alice:` (empty password) must stay unset,
+                // not re-show the previous request's password (the
+                // translated function only sets auth_password when
+                // it is non-empty), and a non-Basic/Digest request
+                // after a Basic one must show nothing.
+                let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+                (*sg).request_info.auth_user = ::core::ptr::null_mut();
+                (*sg).request_info.auth_password = ::core::ptr::null_mut();
+                (*sg).request_info.auth_digest = ::core::ptr::null_mut();
+                // The translated php_handle_auth_data decodes Basic
+                // credentials via php_base64_decode_ex, which calls
+                // through php_base64_decode_ex_ptr — set only by the
+                // base64-intrin submodule MINIT in request_startup,
+                // which runs later (inside run_script_file). Calling
+                // the MINIT here first: it is pure (CPUID dispatch
+                // assigning the two pointers, module_number unused),
+                // idempotent, and request_startup repeats it with
+                // the same result. Without it the first Basic-auth
+                // request panics the server ("non-null function
+                // pointer") and the connection is refused.
+                let _ = crate::ext_standard_base64::zm_startup_base64_intrin(0, 0);
+                crate::main_main::php_handle_auth_data(
+                    auth_c
+                        .as_ref()
+                        .map(|c| c.as_ptr())
+                        .unwrap_or(std::ptr::null()),
+                );
+            }
+        }
         let vars = build_server_vars(
             ctx,
             &req,

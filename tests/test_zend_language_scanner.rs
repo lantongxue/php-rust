@@ -7606,3 +7606,249 @@ fn end_to_end_cli_server_304_round55() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_trailing_slash_round56() {
+    // Round 56: C's normalize_vpath (php_cli_server.c:1542) keeps a
+    // single trailing slash when the last input segment is "", "."
+    // or ".." — so /vars.php/, /vars.php//, /vars.php/. and
+    // /vars.php/x/.. all run vars.php with PATH_INFO="/" and
+    // PHP_SELF="/vars.php/". Rust's normalize_vpath used to drop
+    // empty segments and lose the slash (PATH_INFO unset,
+    // PHP_SELF="/vars.php"). The translate_vpath pop also had to
+    // move to the string form: a trailing "/" pops an empty
+    // segment, while Path::file_name() skips the slash and pops
+    // vars.php instead (walking up to the docroot index). Probed
+    // in tmp/probe-r56/probe4.py (18/18) and probe5.py (7/7,
+    // missing-path fallback to the docroot index).
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r56slash-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("vars.php"),
+        "<?php foreach ([\"PATH_INFO\",\"PHP_SELF\",\"SCRIPT_NAME\"] as $k) { echo $k, \"=\", isset($_SERVER[$k]) ? $_SERVER[$k] : \"(unset)\", \"\\n\"; }\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("index.php"),
+        "<?php foreach ([\"PATH_INFO\",\"PHP_SELF\",\"SCRIPT_NAME\"] as $k) { echo $k, \"=\", isset($_SERVER[$k]) ? $_SERVER[$k] : \"(unset)\", \"\\n\"; }\n",
+    )
+    .unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let connect = || -> std::net::TcpStream {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+    };
+    let raw = |path: &str| -> String {
+        let mut stream = connect();
+        stream
+            .write_all(format!("GET {path} HTTP/1.0\r\nHost: x\r\n\r\n").as_bytes())
+            .unwrap();
+        let mut buf = Vec::new();
+        // Round 53: tolerate RST (server may close with unread
+        // bytes in its receive buffer).
+        let _ = stream.read_to_end(&mut buf);
+        let text = String::from_utf8_lossy(&buf).into_owned();
+        match text.split("\r\n\r\n").nth(1) {
+            Some(b) => b.to_string(),
+            None => String::new(),
+        }
+    };
+    let vars = |path: &str| -> Vec<(String, String)> {
+        raw(path)
+            .lines()
+            .filter_map(|l| l.split_once('=').map(|(k, v)| (k.to_string(), v.to_string())))
+            .collect()
+    };
+    let get = |v: &[(String, String)], k: &str| -> String {
+        v.iter()
+            .find(|(kk, _)| kk == k)
+            .map(|(_, vv)| vv.clone())
+            .unwrap_or_else(|| "(missing)".to_string())
+    };
+
+    // No trailing slash: no PATH_INFO.
+    let v = vars("/vars.php");
+    assert_eq!(get(&v, "PATH_INFO"), "(unset)", "/vars.php PATH_INFO");
+    assert_eq!(get(&v, "PHP_SELF"), "/vars.php", "/vars.php PHP_SELF");
+    // Trailing slash / dot / dotdot: PATH_INFO="/".
+    for path in ["/vars.php/", "/vars.php//", "/vars.php/.", "/vars.php/x/..", "/vars.php/x/../"] {
+        let v = vars(path);
+        assert_eq!(get(&v, "PATH_INFO"), "/", "{path} PATH_INFO: {v:?}");
+        assert_eq!(get(&v, "PHP_SELF"), "/vars.php/", "{path} PHP_SELF: {v:?}");
+        assert_eq!(get(&v, "SCRIPT_NAME"), "/vars.php", "{path} SCRIPT_NAME: {v:?}");
+    }
+    // Ordinary extra path segment still works.
+    let v = vars("/vars.php/extra");
+    assert_eq!(get(&v, "PATH_INFO"), "/extra", "/vars.php/extra PATH_INFO");
+    assert_eq!(get(&v, "PHP_SELF"), "/vars.php/extra", "/vars.php/extra PHP_SELF");
+    // Missing path falls back to the docroot index with the full
+    // remainder as PATH_INFO.
+    let v = vars("/nosuch/extra");
+    assert_eq!(get(&v, "PATH_INFO"), "/nosuch/extra", "/nosuch/extra PATH_INFO");
+    assert_eq!(get(&v, "PHP_SELF"), "/index.php/nosuch/extra", "/nosuch/extra PHP_SELF");
+    assert_eq!(get(&v, "SCRIPT_NAME"), "/index.php", "/nosuch/extra SCRIPT_NAME");
+    let v = vars("/nosuch/");
+    assert_eq!(get(&v, "PATH_INFO"), "/nosuch/", "/nosuch/ PATH_INFO");
+    assert_eq!(get(&v, "PHP_SELF"), "/index.php/nosuch/", "/nosuch/ PHP_SELF");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn end_to_end_cli_server_auth_round56() {
+    // Round 56: C's php_cli_server_request_startup calls
+    // php_handle_auth_data on the Authorization header
+    // (php_cli_server.c:2255) and php_register_server_variables
+    // registers PHP_AUTH_USER / PHP_AUTH_PW / PHP_AUTH_DIGEST into
+    // $_SERVER. Two bugs fell out of wiring the translated
+    // function in: (1) php_base64_decode_ex_ptr is only set by the
+    // base64-intrin MINIT inside request_startup, which runs after
+    // the auth call — the first Basic request panicked the server
+    // ("non-null function pointer"); the MINIT is pure/idempotent
+    // so it now runs first. (2) C's populate_request_info NULLs
+    // all three auth fields per request (php_cli_server.c:1963)
+    // and the translated function NULLs user+password on a
+    // non-match (main/main.c:2799, a chained assignment c2rust
+    // mistranslated as `auth_user = auth_password`) — without
+    // those, `alice:` re-showed the previous request's password.
+    // Cases run in sequence on one server so a leak from an
+    // earlier request is visible. Probed in
+    // tmp/probe-r56/probe3.py (11/11) and probe4.py (14/14).
+    use std::io::{Read, Write};
+    let dir = std::env::temp_dir()
+        .join(format!("php-c2rust-r56auth-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("auth.php"),
+        "<?php foreach ([\"PHP_AUTH_USER\",\"PHP_AUTH_PW\",\"PHP_AUTH_DIGEST\"] as $k) { echo $k, \"=\", isset($_SERVER[$k]) ? $_SERVER[$k] : \"(unset)\", \"\\n\"; }\n",
+    )
+    .unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    let connect = || -> std::net::TcpStream {
+        let mut stream = None;
+        for _ in 0..100 {
+            match std::net::TcpStream::connect(format!("127.0.0.1:{port}")) {
+                Ok(s) => {
+                    stream = Some(s);
+                    break;
+                }
+                Err(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+            }
+        }
+        let mut stream = stream.expect("server did not start");
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream
+    };
+    let raw_req = |req: &str| -> String {
+        let mut stream = connect();
+        stream.write_all(req.as_bytes()).unwrap();
+        let mut buf = Vec::new();
+        // Round 53: tolerate RST (server may close with unread
+        // bytes in its receive buffer).
+        let _ = stream.read_to_end(&mut buf);
+        let text = String::from_utf8_lossy(&buf).into_owned();
+        match text.split("\r\n\r\n").nth(1) {
+            Some(b) => b.to_string(),
+            None => String::new(),
+        }
+    };
+    let auth_vars = |auth_header: Option<&str>| -> Vec<(String, String)> {
+        let req = match auth_header {
+            Some(a) => format!("GET /auth.php HTTP/1.0\r\nHost: x\r\nAuthorization: {a}\r\n\r\n"),
+            None => "GET /auth.php HTTP/1.0\r\nHost: x\r\n\r\n".to_string(),
+        };
+        raw_req(&req)
+            .lines()
+            .filter_map(|l| l.split_once('=').map(|(k, v)| (k.to_string(), v.to_string())))
+            .collect()
+    };
+    let get = |v: &[(String, String)], k: &str| -> String {
+        v.iter()
+            .find(|(kk, _)| kk == k)
+            .map(|(_, vv)| vv.clone())
+            .unwrap_or_else(|| "(missing)".to_string())
+    };
+
+    // Basic with password.
+    let v = auth_vars(Some("Basic YWxpY2U6czNjcmV0"));
+    assert_eq!(get(&v, "PHP_AUTH_USER"), "alice", "basic user: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_PW"), "s3cret", "basic pw: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_DIGEST"), "(unset)", "basic digest: {v:?}");
+    // Empty password stays unset (must not re-show s3cret).
+    let v = auth_vars(Some("Basic YWxpY2U6"));
+    assert_eq!(get(&v, "PHP_AUTH_USER"), "alice", "empty-pass user: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_PW"), "(unset)", "empty-pass pw: {v:?}");
+    // No colon in the decoded value: nothing registers.
+    let v = auth_vars(Some("Basic YWxpY2U="));
+    assert_eq!(get(&v, "PHP_AUTH_USER"), "(unset)", "no-colon user: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_PW"), "(unset)", "no-colon pw: {v:?}");
+    // Non-Basic/Digest scheme after a Basic request: nothing leaks.
+    let v = auth_vars(Some("Bearer abc.def.ghi"));
+    assert_eq!(get(&v, "PHP_AUTH_USER"), "(unset)", "bearer user: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_PW"), "(unset)", "bearer pw: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_DIGEST"), "(unset)", "bearer digest: {v:?}");
+    // No Authorization header at all: nothing registers.
+    let v = auth_vars(None);
+    assert_eq!(get(&v, "PHP_AUTH_USER"), "(unset)", "no-auth user: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_PW"), "(unset)", "no-auth pw: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_DIGEST"), "(unset)", "no-auth digest: {v:?}");
+    // Digest: the full value after "Digest " is registered verbatim.
+    let digest = "username=\"bob\", realm=\"test\", nonce=\"abc123\", uri=\"/auth.php\", response=\"deadbeef\"";
+    let v = auth_vars(Some(&format!("Digest {digest}")));
+    assert_eq!(get(&v, "PHP_AUTH_USER"), "(unset)", "digest user: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_PW"), "(unset)", "digest pw: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_DIGEST"), digest, "digest value: {v:?}");
+    // Lowercase scheme still matches (case-insensitive).
+    let v = auth_vars(Some("basic Ym9iOnB3Mg=="));
+    assert_eq!(get(&v, "PHP_AUTH_USER"), "bob", "lowercase user: {v:?}");
+    assert_eq!(get(&v, "PHP_AUTH_PW"), "pw2", "lowercase pw: {v:?}");
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
