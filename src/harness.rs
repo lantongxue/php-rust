@@ -7154,6 +7154,31 @@ unsafe fn run_script_inner(
     // that warning never suppresses the header — the oracle sends
     // X-Powered-By for it, and now so does the harness (probed).
     let _ = mv::php_hash_environment();
+    // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
+    // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the
+    // symbol table right after request startup, before dispatching
+    // to any mode, so get_defined_vars() lists it in every CLI mode
+    // (-r/-f/-B/-R/-E, stdin, -l...). The harness never did: with
+    // auto_globals_jit=1 and register_argc_argv=0 (C's default,
+    // main/main.c:842), $_SERVER registers JIT and is created only
+    // on first access, so get_defined_vars() missed it (probed:
+    // oracle -r/-f list _SERVER, Rust lists 6/8 vars without it).
+    // The call goes after php_hash_environment above: the auto-globals
+    // are activated there, and argc/argv are already set (run_script_inner
+    // sets them before the -d loop), so php_auto_globals_create_server
+    // copies $argv/$argc into $_SERVER, like C — do_cli sets argc/argv
+    // before php_request_startup. The _str form is the same hash
+    // lookup as the known-string call C makes. Gated on CLI mode and
+    // NOT server mode: do_cli_server never calls it (probed: a served
+    // get_defined_vars() lists no $_SERVER on either side).
+    if cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        let _ = unsafe {
+            c::zend_is_auto_global_str(
+                b"_SERVER\0" as *const u8 as *const c_char,
+                7,
+            )
+        };
+    }
     // Round 42: the startup sequence is done — clear the fatal
     // backtrace suppression (see SUPPRESS_FATAL_BACKTRACE) so the
     // script phase below (compile + run, all modes) shows the

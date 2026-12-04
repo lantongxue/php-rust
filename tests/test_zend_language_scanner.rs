@@ -10447,3 +10447,40 @@ fn end_to_end_cli_missing_file_runs_module_startup_first_round72() {
     let _ = child.wait();
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_var_defined_round74() {
+    // Round 74: do_cli calls zend_is_auto_global($_SERVER)
+    // (sapi/cli/php_cli.c:952) right after request startup, so
+    // $_SERVER is materialized in the symbol table before user code
+    // runs and get_defined_vars() lists it in every CLI mode. The
+    // harness never did: with auto_globals_jit=1 and
+    // register_argc_argv=0 (C's default, main/main.c:842), $_SERVER
+    // registers JIT and was created only on first access, so
+    // get_defined_vars() missed it (oracle -r/-f list _SERVER,
+    // Rust did not). The eager copy still carries $argv/$argc
+    // (run_script_inner sets them before the -d loop, like do_cli
+    // sets them before php_request_startup). _ENV and _REQUEST stay
+    // lazy on both sides (they are not do_cli-materialized), and
+    // -S served scripts must NOT get $_SERVER pre-materialized
+    // (do_cli_server never calls it — pinned by probe-r74, not
+    // here: the server e2e tests spawn the bin).
+    let (out, code) = unsafe {
+        run_script_named(
+            "<?php $v = array_keys(get_defined_vars()); echo (in_array('_SERVER', $v) ? 'SRV:yes' : 'SRV:no'), \"\\n\"; echo (in_array('_ENV', $v) ? 'ENV:yes' : 'ENV:no'), \"\\n\"; echo (in_array('_REQUEST', $v) ? 'REQ:yes' : 'REQ:no'), \"\\n\"; echo (in_array('_GET', $v) && in_array('_POST', $v) && in_array('_COOKIE', $v) && in_array('_FILES', $v) ? 'GPCF:yes' : 'GPCF:no'), \"\\n\"; echo $_SERVER['argv'][0], '|', $_SERVER['argc'], \"\\n\";",
+            "test.php",
+            &[],
+            &["test.php".to_string()],
+        )
+    };
+    assert_eq!(code, 0);
+    let text = String::from_utf8_lossy(&out);
+    assert!(text.contains("SRV:yes"), "get_defined_vars lists _SERVER: {text}");
+    assert!(text.contains("ENV:no"), "_ENV stays lazy: {text}");
+    assert!(text.contains("REQ:no"), "_REQUEST stays lazy: {text}");
+    assert!(text.contains("GPCF:yes"), "_GET/_POST/_COOKIE/_FILES present: {text}");
+    assert!(
+        text.contains("test.php|1"),
+        "eager _SERVER carries argv/argc: {text}"
+    );
+}

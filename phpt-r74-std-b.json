@@ -1,0 +1,279 @@
+{
+ "per_ext": {
+  "standard": {
+   "total": 1000,
+   "oracle_pass": 655,
+   "oracle_fail": 25,
+   "skip": 320,
+   "rust_pass": 654,
+   "rust_fail": 26,
+   "rust_notrun": 0
+  }
+ },
+ "total": {
+  "total": 1000,
+  "oracle_pass": 655,
+  "oracle_fail": 25,
+  "skip": 320,
+  "rust_pass": 654,
+  "rust_fail": 26,
+  "rust_notrun": 0
+ },
+ "failures": [
+  [
+   "ext/standard/tests/file/chmod_basic.phpt",
+   "oracle-EXPECT",
+   "Error: 5777 does not match 7777\\nError: 5776 does not match 7776\\nError: 5775 does not match 7775\\nError: 5774 does not match 7774\\nError: 5773 does not match 7773\\nError: 5772 does not match 7772\\nError: 5771 does not match 7771\\nError: 5770 does not match 7770\\nError: 5767 does not match 7767\\nError: 5766 "
+  ],
+  [
+   "ext/standard/tests/file/chmod_basic.phpt",
+   "rust",
+   "Error: 5777 does not match 7777\\nError: 5776 does not match 7776\\nError: 5775 does not match 7775\\nError: 5774 does not match 7774\\nError: 5773 does not match 7773\\nError: 5772 does not match 7772\\nError: 5771 does not match 7771\\nError: 5770 does not match 7770\\nError: 5767 does not match 7767\\nError: 5766 "
+  ],
+  [
+   "ext/standard/tests/file/file_get_contents_with_custom_uri_parser.phpt",
+   "rust",
+   "file_get_contents(): Provided stream context has invalid value for the \"uri_parser_class\" option\\n\\nWarning: file_get_contents(http:///example.com): Failed to open stream: operation failed in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-file_get_contents_with_custom_uri_parser"
+  ],
+  [
+   "ext/standard/tests/file/fputcsv_variation17.phpt",
+   "oracle-EXPECTF",
+   "aaa,bbb,ccc,dddd||123,456,789||\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"||\\naaa,bbb,ccc,dddd|123,456,789|\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"|\\naaa,bbb,ccc,dddd\\n123,456,789\\n\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"\\n\\naaa,bbb,ccc,dddd\\n123,456,789\\n\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"\\n\\naaa,bbb,ccc,dddd\u0000123,456,789\u0000\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"\u0000\\n\\n"
+  ],
+  [
+   "ext/standard/tests/file/fputcsv_variation17.phpt",
+   "rust",
+   "aaa,bbb,ccc,dddd||123,456,789||\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"||\\naaa,bbb,ccc,dddd|123,456,789|\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"|\\naaa,bbb,ccc,dddd\\n123,456,789\\n\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"\\n\\naaa,bbb,ccc,dddd\\n123,456,789\\n\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"\\n\\naaa,bbb,ccc,dddd\u0000123,456,789\u0000\"\"\"aaa\"\"\",\"\"\"bbb\"\"\"\u0000\\n\\n"
+  ],
+  [
+   "ext/standard/tests/file/fread_oom_chunk_size.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104857600 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom_chunk_size.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom"
+  ],
+  [
+   "ext/standard/tests/file/fread_oom_chunk_size.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104857600 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom_chunk_size.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom"
+  ],
+  [
+   "ext/standard/tests/file/fread_oom_filter_chunk_size.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104857600 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom_filter_chunk_size.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fr"
+  ],
+  [
+   "ext/standard/tests/file/fread_oom_filter_chunk_size.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104857600 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom_filter_chunk_size.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fr"
+  ],
+  [
+   "ext/standard/tests/file/fread_oom_length.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104861696 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom_length.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom_len"
+  ],
+  [
+   "ext/standard/tests/file/fread_oom_length.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104861696 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom_length.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-fread_oom_len"
+  ],
+  [
+   "ext/standard/tests/file/gh9441.phpt",
+   "oracle-EXPECT",
+   "int(0)\\nint(10)\\nstring(0) \"\"\\nstring(0) \"\"\\n"
+  ],
+  [
+   "ext/standard/tests/file/gh9441.phpt",
+   "rust",
+   "int(0)\\nint(10)\\nstring(0) \"\"\\nstring(0) \"\"\\n"
+  ],
+  [
+   "ext/standard/tests/file/is_uploaded_file_basic.phpt",
+   "oracle-EXPECT",
+   "\\nWarning: Undefined array key \"pics\" in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-is_uploaded_file_basic.php on line 3\\n\\nWarning: Trying to access array offset on null in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-is_uploaded_file_basic.php on li"
+  ],
+  [
+   "ext/standard/tests/file/is_uploaded_file_basic.phpt",
+   "rust",
+   "\\nWarning: Undefined array key \"pics\" in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-is_uploaded_file_basic.php on line 3\\n\\nWarning: Trying to access array offset on null in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-is_uploaded_file_basic.php on li"
+  ],
+  [
+   "ext/standard/tests/file/move_uploaded_file_basic.phpt",
+   "oracle-EXPECT",
+   "Valid move\\n\\nWarning: Undefined array key \"file1\" in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-move_uploaded_file_basic.php on line 6\\n\\nWarning: Trying to access array offset on null in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-move_uploaded_file"
+  ],
+  [
+   "ext/standard/tests/file/move_uploaded_file_basic.phpt",
+   "rust",
+   "Valid move\\n\\nWarning: Undefined array key \"file1\" in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-move_uploaded_file_basic.php on line 6\\n\\nWarning: Trying to access array offset on null in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-move_uploaded_file"
+  ],
+  [
+   "ext/standard/tests/file/oom_file.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-oom_file.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-oom_file.php(6): file('"
+  ],
+  [
+   "ext/standard/tests/file/oom_file.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-oom_file.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-oom_file.php(6): file('"
+  ],
+  [
+   "ext/standard/tests/file/oom_file_get_contents.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12595200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-oom_file_get_contents.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-oom_file_"
+  ],
+  [
+   "ext/standard/tests/file/oom_file_get_contents.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12595200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-oom_file_get_contents.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-oom_file_"
+  ],
+  [
+   "ext/standard/tests/file/symlink_to_symlink.phpt",
+   "oracle-EXPECTF",
+   "string(43) \".run-phpt-36427-symlink_to_symlink.php_file\"\\nstring(44) \".run-phpt-36427-symlink_to_symlink.php_link1\"\\nstring(50) \".run-phpt-36427-symlink_to_symlink.php_nonexistent\"\\nstring(97) \"/home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-symlink_to_symlink.php_file\"\\nstring(98)"
+  ],
+  [
+   "ext/standard/tests/file/symlink_to_symlink.phpt",
+   "rust",
+   "string(43) \".run-phpt-36427-symlink_to_symlink.php_file\"\\nstring(44) \".run-phpt-36427-symlink_to_symlink.php_link1\"\\nstring(50) \".run-phpt-36427-symlink_to_symlink.php_nonexistent\"\\nstring(97) \"/home/hatch/workspace/php-src/ext/standard/tests/file/.run-phpt-36427-symlink_to_symlink.php_file\"\\nstring(98)"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1253_0.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1253_0.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1253_1.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: INI setting contains invalid encoding \"cp1253\" in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: INI setting cont"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1253_1.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: INI setting contains invalid encoding \"cp1253\" in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: INI setting cont"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1253_2.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1253_2.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1253\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1255_0.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1255_0.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1255_1.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: INI setting contains invalid encoding \"cp1255\" in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: INI setting cont"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1255_1.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: INI setting contains invalid encoding \"cp1255\" in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: INI setting cont"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1255_2.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1255_2.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1255\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1256_0.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1256_0.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1256_1.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1256_1.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1256_2.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: INI setting contains invalid encoding \"cp1256\" in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: INI setting cont"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp1256_2.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: INI setting contains invalid encoding \"cp1256\" in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp1256\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: INI setting cont"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp874_0.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: INI setting contains invalid encoding \"cp874\" in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp874\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp874\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: INI setting contain"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp874_0.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: INI setting contains invalid encoding \"cp874\" in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp874\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp874\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: INI setting contain"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp874_1.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp874\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp874\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests/f"
+  ],
+  [
+   "ext/standard/tests/file/windows_mb_path/test_cp874_1.phpt",
+   "rust",
+   "\\nWarning: PHP Startup: Unknown encoding \"cp874\" in ini setting in Unknown on line 0\\n\\nWarning: PHP Startup: Unknown encoding \"cp874\" in ini setting in Unknown on line 0\\n\\nFatal error: Uncaught Error: Call to undefined function sapi_windows_cp_get() in /home/hatch/workspace/php-src/ext/standard/tests/f"
+  ],
+  [
+   "ext/standard/tests/filters/php_user_filter_01.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Declaration of bar::filter($in, $out, &$consumed): int must be compatible with php_user_filter::filter($in, $out, &$consumed, bool $closing): int in /home/hatch/workspace/php-src/ext/standard/tests/filters/.run-phpt-36427-php_user_filter_01.php on line 8\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/filters/php_user_filter_01.phpt",
+   "rust",
+   "\\nFatal error: Declaration of bar::filter($in, $out, &$consumed): int must be compatible with php_user_filter::filter($in, $out, &$consumed, bool $closing): int in /home/hatch/workspace/php-src/ext/standard/tests/filters/.run-phpt-36427-php_user_filter_01.php on line 8\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/filters/php_user_filter_02.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Declaration of foo::filter($in, $out, $consumed, $closing): int must be compatible with php_user_filter::filter($in, $out, &$consumed, bool $closing): int in /home/hatch/workspace/php-src/ext/standard/tests/filters/.run-phpt-36427-php_user_filter_02.php on line 3\\nStack trace:\\n#0 {main}"
+  ],
+  [
+   "ext/standard/tests/filters/php_user_filter_02.phpt",
+   "rust",
+   "\\nFatal error: Declaration of foo::filter($in, $out, $consumed, $closing): int must be compatible with php_user_filter::filter($in, $out, &$consumed, bool $closing): int in /home/hatch/workspace/php-src/ext/standard/tests/filters/.run-phpt-36427-php_user_filter_02.php on line 3\\nStack trace:\\n#0 {main}"
+  ],
+  [
+   "ext/standard/tests/filters/php_user_filter_03.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Declaration of foo::onCreate($var): bool must be compatible with php_user_filter::onCreate(): bool in /home/hatch/workspace/php-src/ext/standard/tests/filters/.run-phpt-36427-php_user_filter_03.php on line 4\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/filters/php_user_filter_03.phpt",
+   "rust",
+   "\\nFatal error: Declaration of foo::onCreate($var): bool must be compatible with php_user_filter::onCreate(): bool in /home/hatch/workspace/php-src/ext/standard/tests/filters/.run-phpt-36427-php_user_filter_03.php on line 4\\nStack trace:\\n#0 {main}\\n"
+  ]
+ ]
+}
