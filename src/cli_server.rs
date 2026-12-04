@@ -287,8 +287,14 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
 struct Request {
     method: String,
     target: String,
-    version: String, // "HTTP/1.1"
+    version: String, // "HTTP/1.1" (proto-formatted, see read_request)
     proto_num: i32,  // 101 for HTTP/1.1 (C: major*100+minor)
+    // Round 51: whether the method token completed a known method
+    // in C's parser trie (sapi/cli/php_http_parser.c). A token that
+    // is not a known method is PHP_HTTP_NOT_IMPLEMENTED and the
+    // server answers 501 — but only after the target parses, so
+    // handle_connection checks the target first.
+    method_implemented: bool,
     headers: Vec<(String, String)>, // (lowercased name, value)
     // Round 36: the same headers in C's `headers_original_case` form
     // (sapi/cli/php_cli_server.c:1718-1721) for apache_request_headers()
@@ -413,6 +419,96 @@ fn parse_chunk_size(line: &[u8]) -> Option<usize> {
     Some(size)
 }
 
+/// C's method matcher (sapi/cli/php_http_parser.c, s_req_method):
+/// the first byte selects a tentative method and each further byte
+/// either matches the tentative string or re-routes to another
+/// method sharing the prefix (CONNECT -> CHECKOUT/COPY,
+/// MKCOL -> MOVE/MKCALENDAR/MERGE/M-SEARCH/MKACTIVITY,
+/// POST -> PROPFIND/PUT/PATCH, SUBSCRIBE -> SEARCH,
+/// UNLOCK -> UNSUBSCRIBE, PROPFIND -> PROPPATCH). A token that
+/// ends before its matcher is complete, or that re-routes nowhere,
+/// is PHP_HTTP_NOT_IMPLEMENTED -> the server answers 501
+/// ("Request method not supported.", probed: FOO, ACL, PURGE,
+/// QUERY, truncated GE, mixed-case Get, GETX all 501). A first
+/// byte outside A-Z is a parse error instead (the connection is
+/// dropped — probed: `get` and `gET` get no response at all).
+fn method_is_implemented(method: &str) -> bool {
+    let b = method.as_bytes();
+    // First byte already validated A-Z by the caller.
+    let mut matcher: &str = match b[0] {
+        b'C' => "CONNECT",
+        b'D' => "DELETE",
+        b'G' => "GET",
+        b'H' => "HEAD",
+        b'L' => "LOCK",
+        b'M' => "MKCOL",
+        b'N' => "NOTIFY",
+        b'O' => "OPTIONS",
+        b'P' => "POST",
+        b'R' => "REPORT",
+        b'S' => "SUBSCRIBE",
+        b'T' => "TRACE",
+        b'U' => "UNLOCK",
+        _ => return false,
+    };
+    for (i, &ch) in b.iter().enumerate().skip(1) {
+        // index == position: C consumes the first byte in the
+        // assign state with index=1, then checks each further
+        // byte against matcher[index] before ++index.
+        if i < matcher.len() && ch == matcher.as_bytes()[i] {
+            continue;
+        }
+        matcher = match matcher {
+            "CONNECT" if i == 1 && ch == b'H' => "CHECKOUT",
+            "CONNECT" if i == 2 && ch == b'P' => "COPY",
+            "MKCOL" if i == 1 && ch == b'O' => "MOVE",
+            "MKCOL" if i == 3 && ch == b'A' => "MKCALENDAR",
+            "MKCOL" if i == 1 && ch == b'E' => "MERGE",
+            "MKCOL" if i == 1 && ch == b'-' => "M-SEARCH",
+            "MKCOL" if i == 2 && ch == b'A' => "MKACTIVITY",
+            "POST" if i == 1 && ch == b'R' => "PROPFIND",
+            "POST" if i == 1 && ch == b'U' => "PUT",
+            "POST" if i == 1 && ch == b'A' => "PATCH",
+            "SUBSCRIBE" if i == 1 && ch == b'E' => "SEARCH",
+            "UNLOCK" if i == 2 && ch == b'S' => "UNSUBSCRIBE",
+            "PROPFIND" if i == 4 && ch == b'P' => "PROPPATCH",
+            _ => return false,
+        };
+    }
+    // End of token: an incompletely matched method is
+    // NOT_IMPLEMENTED too (GE, G, POST alone).
+    matcher.len() == b.len()
+}
+
+/// C's HTTP version parser (php_http_parser.c, s_req_http_major /
+/// s_req_http_minor): major and minor are digits only, each at most
+/// 999, major's first digit 1-9 (so HTTP/0.9, HTTP/2 and
+/// HTTP/01.1 are parse errors — the connection is dropped, probed),
+/// and nothing may follow the minor digits. A missing version is
+/// HTTP/0.9, not an error (probed: 2-part request lines serve with
+/// status line `HTTP/0.9 200 OK`).
+fn parse_http_version(token: &str) -> Option<(u32, u32)> {
+    let rest = token.strip_prefix("HTTP/")?;
+    let (major_s, minor_s) = rest.split_once('.')?;
+    if major_s.is_empty() || minor_s.is_empty() {
+        return None;
+    }
+    if !major_s.as_bytes()[0].is_ascii_digit() || major_s.as_bytes()[0] == b'0' {
+        return None;
+    }
+    if !major_s.bytes().all(|b| b.is_ascii_digit())
+        || !minor_s.bytes().all(|b| b.is_ascii_digit())
+    {
+        return None;
+    }
+    let major: u32 = major_s.parse().ok()?;
+    let minor: u32 = minor_s.parse().ok()?;
+    if major > 999 || minor > 999 {
+        return None;
+    }
+    Some((major, minor))
+}
+
 /// Read one request: headers up to \r\n\r\n, then exactly
 /// Content-Length bytes of body, or a de-chunked body when
 /// Transfer-Encoding: chunked. Returns None on EOF before any
@@ -441,24 +537,61 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
     }
     let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
     let mut lines = head.lines();
-    let request_line = lines.next()?;
-    let mut parts = request_line.splitn(3, ' ');
-    let method = parts.next()?.to_string();
-    let target = parts.next()?.to_string();
-    let version = parts.next().unwrap_or("HTTP/1.0").to_string();
-    if method.is_empty() || target.is_empty() || !version.starts_with("HTTP/") {
+    // C skips leading empty lines before the request line
+    // (php_http_parser.c: a bare CRLF ahead of the request is
+    // s_req_first_line, probed: an empty first line serves 200).
+    let request_line = loop {
+        match lines.next() {
+            Some(l) if !l.is_empty() => break l,
+            Some(_) => continue,
+            None => return None,
+        }
+    };
+    // The request line is scanned with space skipping, not a naive
+    // split: C's parser skips spaces before the URL and before the
+    // version (probed: `GET  /x HTTP/1.0` and `GET /x  HTTP/1.0`
+    // both serve), while a leading space or a missing target is a
+    // parse error (the connection is dropped).
+    let (method, rest) = match request_line.split_once(' ') {
+        Some((m, r)) => (m, r),
+        None => return None,
+    };
+    if method.is_empty() {
+        return None;
+    }
+    // A method whose first byte is not A-Z is a parse error in C
+    // (start_req_method_assign only accepts A-Z) — the connection
+    // is dropped with no response (probed: `get`, `gET`).
+    if !method.as_bytes()[0].is_ascii_uppercase() {
+        return None;
+    }
+    let method_implemented = method_is_implemented(method);
+    let rest = rest.trim_start_matches(' ');
+    let (target, version_token) = match rest.split_once(' ') {
+        Some((t, v)) => (t, v.trim_start_matches(' ')),
+        None => (rest, ""),
+    };
+    if target.is_empty() {
         return None;
     }
     // C's convention (php_http_parser): major*100+minor, so 101
-    // for HTTP/1.1, 100 for HTTP/1.0. (The harness's sapi_activate
-    // separately defaults SG proto_num to 1000; that only feeds
-    // sapi_header_op's Location->303 check, where C's cli server
-    // also lands below 1000 with 101 — same outcome.)
-    let proto_num = match version.as_str() {
-        "HTTP/1.0" => 100,
-        "HTTP/1.1" => 101,
-        _ => 101,
+    // for HTTP/1.1, 100 for HTTP/1.0 — and the status line and
+    // SERVER_PROTOCOL are formatted back from that number
+    // (php_cli_server.c:343-352), so HTTP/1.999 answers
+    // `HTTP/10.99` and HTTP/1.01 answers `HTTP/1.1` (probed).
+    // A missing version is HTTP/0.9 (proto 9). (The harness's
+    // sapi_activate separately defaults SG proto_num to 1000; that
+    // only feeds sapi_header_op's Location->303 check, where C's
+    // cli server also lands below 1000 with 101 — same outcome.)
+    let (major, minor) = if version_token.is_empty() {
+        (0, 9)
+    } else {
+        parse_http_version(version_token)?
     };
+    let proto_num = (major * 100 + minor) as i32;
+    let version = format!("HTTP/{}.{}", proto_num / 100, proto_num % 100);
+    let method = method.to_string();
+    let target = target.to_string();
     let mut headers: Vec<(String, String)> = Vec::new();
     let mut headers_orig: Vec<(String, String)> = Vec::new();
     // Round 49: the last raw Content-Length value — duplicates are
@@ -629,6 +762,7 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
         target,
         version,
         proto_num,
+        method_implemented,
         headers,
         headers_orig,
         body,
@@ -746,6 +880,43 @@ fn translate_vpath(doc_root: &Path, vpath: &str) -> (Option<PathBuf>, Option<Str
                 return (Some(candidate), path_info, v);
             }
             Err(_) => {
+                // C's php_sys_stat sees the path truncated at the
+                // first NUL (C-string semantics), so a
+                // NUL-containing candidate can still match the file
+                // whose name is the truncated prefix — and then
+                // dispatch 400s on the strlen/len mismatch
+                // (probed: /sub/page.php%00x -> 400 on the oracle,
+                // 200 here). Mirror that: retry the stat on the
+                // NUL-truncated candidate.
+                {
+                    let bytes =
+                        std::os::unix::ffi::OsStrExt::as_bytes(candidate.as_os_str());
+                    if let Some(nul) = bytes.iter().position(|&b| b == 0) {
+                        let truncated = std::path::PathBuf::from(
+                            <std::ffi::OsStr as std::os::unix::ffi::OsStrExt>::from_bytes(
+                                &bytes[..nul],
+                            ),
+                        );
+                        if let Ok(md) = std::fs::metadata(&truncated) {
+                            if md.is_file() {
+                                let path_info = if popped.is_empty() {
+                                    None
+                                } else {
+                                    Some(format!("/{}", popped.join("/")))
+                                };
+                                return (Some(candidate), path_info, vpath.to_string());
+                            }
+                            if md.is_dir() {
+                                // C appends "/index.php" past the
+                                // NUL, so the stat still sees just
+                                // the directory — no index file ever
+                                // resolves through a NUL, and
+                                // path_translated stays NULL -> 404.
+                                return (None, None, vpath.to_string());
+                            }
+                        }
+                    }
+                }
                 // Pop the last segment and try the parent.
                 let last = match candidate.file_name() {
                     Some(f) => f.to_string_lossy().into_owned(),
@@ -1017,8 +1188,23 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
     if let Some((base, _)) = target.split_once('#') {
         target = base.to_string();
     }
-    if !target.starts_with('/') {
-        send_error(&mut stream, &req, 400, false);
+    // C parses the target before dispatch: a target that is neither
+    // origin-form nor asterisk-form nor absolute-form is a parse
+    // error and the connection is dropped with no response
+    // (probed: `GET foo/bar`, `GET foo`, `FOO bar`). In C's
+    // parser (s_req_spaces_before_url) both '/' and '*' start a
+    // path, so any `*`-prefixed target is a path (probed: `*` and
+    // `*?a=1` both 404 with the target echoed). The 501 check
+    // below must come after this, for the same reason.
+    if !target.starts_with('/') && !target.starts_with('*') {
+        return;
+    }
+    // C's parser classifies the method before dispatch
+    // (php_cli_server.c:2681): a token that is not a known method
+    // answers 501 Not Implemented (probed: FOO, ACL, PURGE, QUERY,
+    // truncated GE, mixed-case Get, GETX).
+    if !req.method_implemented {
+        send_error(&mut stream, &req, 501, false);
         return;
     }
     let (raw_path, query) = match target.split_once('?') {
@@ -1096,6 +1282,19 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
             (None, _) => None,
         };
         let decline_to_static = matches!(decline, Some(crate::harness::DeclineTarget::Static));
+        // C's dispatch_script 400s when the translated path
+        // contains a NUL (strlen != tracked length); with no
+        // router that path is the script itself. (With a router,
+        // C runs the router first and 400s only on decline to the
+        // script — the router+NUL corner is left as-is.)
+        if ctx.router.is_none()
+            && path_translated.as_ref().map_or(false, |p| {
+                std::os::unix::ffi::OsStrExt::as_bytes(p.as_os_str()).contains(&0)
+            })
+        {
+            send_error(&mut stream, &req, 400, false);
+            return;
+        }
         let script_path: PathBuf = match &ctx.router {
             Some(r) => r.clone(),
             None => path_translated.clone().unwrap(),
@@ -1258,6 +1457,17 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx) {
         return;
     }
     let head_only = req.method.eq_ignore_ascii_case("HEAD");
+    // C's begin_send_static 400s when the translated path contains
+    // a NUL (strlen != tracked length, probed:
+    // /sub/page.php%00x -> 400) — after the 405 check above, like
+    // C. The decline prefix is written first, matching C (router
+    // output precedes the error page).
+    if path_translated.as_ref().map_or(false, |p| {
+        std::os::unix::ffi::OsStrExt::as_bytes(p.as_os_str()).contains(&0)
+    }) {
+        send_error(&mut stream, &req, 400, false);
+        return;
+    }
     let file = match path_translated {
         Some(p) => p,
         None => {

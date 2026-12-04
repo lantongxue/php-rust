@@ -6132,3 +6132,202 @@ fn end_to_end_cli_server_stdout_round50() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn end_to_end_cli_server_request_line_round51() {
+    // Round 51: C-faithful -S request-line parsing
+    // (sapi/cli/php_http_parser.c + php_cli_server.c dispatch).
+    // The old code split the line on single spaces, echoed the raw
+    // version token, served every method token, 400ed relative
+    // targets, and let a %00 in the path walk up to an index. C:
+    // - the method trie classifies the token before dispatch: an
+    //   unknown/truncated/mixed-case method is NOT_IMPLEMENTED ->
+    //   501 "Request method not supported." (probed: FOO, ACL,
+    //   PURGE, QUERY, GE, Get, GETX), while a first byte outside
+    //   A-Z is a parse error (probed: `get`, `gET` -> drop);
+    // - a target that is neither origin-form nor `*` nor
+    //   absolute-form is a parse error -> drop with no response
+    //   (probed: `GET foo/bar`, `FOO bar`), checked BEFORE 501;
+    // - the asterisk-form target is accepted and 404s with `*`
+    //   echoed in the error body;
+    // - the version is validated (major 1-9 first digit, each part
+    //   <= 999, nothing after the minor) and proto_num is
+    //   major*100+minor, formatted back for the status line and
+    //   SERVER_PROTOCOL (probed: HTTP/1.999 -> `HTTP/10.99`,
+    //   HTTP/1.01 -> `HTTP/1.1`, no version -> HTTP/0.9, while
+    //   HTTP/0.9, HTTP/2, HTTP/1.1000, HTTP/01.1 and a trailing
+    //   space all drop);
+    // - leading empty lines and spaces before the URL/version are
+    //   skipped (probed: empty first line, `GET  /x`, `GET /x  V`
+    //   all serve);
+    // - a NUL in the translated path 400s (probed:
+    //   /sub/page.php%00x -> 400, where C's stat sees the
+    //   NUL-truncated name).
+    use std::io::{Read, Write};
+    let dir =
+        std::env::temp_dir().join(format!("php-c2rust-r51srv-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("sub")).unwrap();
+    std::fs::write(dir.join("sub").join("page.php"), "<?php echo \"SUB-PAGE\\n\";\n").unwrap();
+    std::fs::write(dir.join("sub").join("index.php"), "<?php echo \"SUB-INDEX\\n\";\n").unwrap();
+    std::fs::write(
+        dir.join("vars.php"),
+        "<?php echo $_SERVER['SERVER_PROTOCOL'], \" \", $_SERVER['REQUEST_METHOD'], \"\\n\";\n",
+    )
+    .unwrap();
+    let abs = dir.to_string_lossy().into_owned();
+    let port = std::net::TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
+    let php = env!("CARGO_BIN_EXE_php");
+    let mut child = std::process::Command::new(php)
+        .args(["-n", "-S", &format!("127.0.0.1:{port}"), "-t", &abs])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .unwrap();
+    for _ in 0..100 {
+        if std::net::TcpStream::connect(format!("127.0.0.1:{port}")).is_ok() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    let raw = |req: &[u8]| -> Vec<u8> {
+        let mut stream = std::net::TcpStream::connect(format!("127.0.0.1:{port}")).unwrap();
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(5)))
+            .unwrap();
+        stream.write_all(req).unwrap();
+        let mut buf = Vec::new();
+        let _ = stream.read_to_end(&mut buf);
+        buf
+    };
+    let status_line = |resp: &[u8]| -> String {
+        let end = resp.iter().position(|&b| b == b'\r').unwrap_or(resp.len());
+        String::from_utf8_lossy(&resp[..end]).into_owned()
+    };
+    let body = |resp: &[u8]| -> String {
+        String::from_utf8_lossy(resp).into_owned()
+    };
+
+    // Baseline: a plain GET still serves.
+    let r = raw(b"GET /sub/page.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "plain GET: {}", body(&r));
+    assert!(body(&r).contains("SUB-PAGE"), "plain GET body: {}", body(&r));
+
+    // Method trie: unknown / truncated / mixed-case -> 501.
+    for m in ["FOO", "ACL", "PURGE", "QUERY", "GE", "G", "GETX", "Get", "Mkcol", "PRI"] {
+        let req = format!("{m} /sub/page.php HTTP/1.0\r\nHost: x\r\n\r\n");
+        let r = raw(req.as_bytes());
+        assert_eq!(
+            status_line(&r),
+            "HTTP/1.0 501 Not Implemented",
+            "method {m} must 501: {}",
+            body(&r)
+        );
+        assert!(
+            body(&r).contains("Request method not supported."),
+            "method {m} 501 body: {}",
+            body(&r)
+        );
+    }
+    // Trie re-routes are implemented methods and serve.
+    for m in [
+        "CHECKOUT", "CONNECT", "COPY", "DELETE", "HEAD", "LOCK", "M-SEARCH", "MERGE",
+        "MKACTIVITY", "MKCALENDAR", "MKCOL", "MOVE", "NOTIFY", "OPTIONS", "PATCH", "POST",
+        "PROPFIND", "PROPPATCH", "PUT", "REPORT", "SEARCH", "SUBSCRIBE", "TRACE", "UNLOCK",
+        "UNSUBSCRIBE",
+    ] {
+        let req = format!("{m} /sub/page.php HTTP/1.0\r\nHost: x\r\n\r\n");
+        let r = raw(req.as_bytes());
+        assert!(
+            status_line(&r).contains("200 OK"),
+            "method {m} must serve 200: {}",
+            body(&r)
+        );
+    }
+    // First byte outside A-Z -> parse error, connection dropped.
+    for req in [
+        "get /sub/page.php HTTP/1.0\r\nHost: x\r\n\r\n",
+        "gET /sub/page.php HTTP/1.0\r\nHost: x\r\n\r\n",
+    ] {
+        assert!(raw(req.as_bytes()).is_empty(), "lowercase method must drop: {req}");
+    }
+
+    // Relative targets -> drop (before any 501).
+    for req in [
+        "GET foo/bar HTTP/1.0\r\nHost: x\r\n\r\n",
+        "GET foo HTTP/1.0\r\nHost: x\r\n\r\n",
+        "FOO bar HTTP/1.0\r\nHost: x\r\n\r\n",
+        "GET HTTP/1.0 HTTP/1.0\r\nHost: x\r\n\r\n",
+    ] {
+        assert!(raw(req.as_bytes()).is_empty(), "relative target must drop: {req}");
+    }
+
+    // Asterisk-form target -> 404 with `*` echoed.
+    let r = raw(b"OPTIONS * HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 404 Not Found", "OPTIONS *: {}", body(&r));
+    assert!(
+        body(&r).contains("The requested resource <code class=\"url\">*</code>"),
+        "OPTIONS * 404 body echoes *: {}",
+        body(&r)
+    );
+    let r = raw(b"OPTIONS *?a=1 HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 404 Not Found", "OPTIONS *?a=1: {}", body(&r));
+    assert!(
+        body(&r).contains("The requested resource <code class=\"url\">*?a=1</code>"),
+        "OPTIONS *?a=1 404 body echoes *?a=1: {}",
+        body(&r)
+    );
+    // Any `*`-prefixed target is a path in C (s_req_spaces_before_url
+    // sends both '/' and '*' to the path state), so `*foo` 404s too.
+    let r = raw(b"OPTIONS *foo HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 404 Not Found", "OPTIONS *foo: {}", body(&r));
+
+    // Version rules: missing version -> HTTP/0.9; proto_num formats back.
+    let r = raw(b"GET /vars.php\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/0.9 200 OK", "no version: {}", body(&r));
+    assert!(body(&r).contains("HTTP/0.9 GET\n"), "no version SERVER_PROTOCOL: {}", body(&r));
+    let r = raw(b"GET /vars.php HTTP/1.999\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/10.99 200 OK", "HTTP/1.999: {}", body(&r));
+    assert!(body(&r).contains("HTTP/10.99 GET\n"), "HTTP/1.999 SERVER_PROTOCOL: {}", body(&r));
+    let r = raw(b"GET /vars.php HTTP/1.01\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.1 200 OK", "HTTP/1.01: {}", body(&r));
+    assert!(body(&r).contains("HTTP/1.1 GET\n"), "HTTP/1.01 SERVER_PROTOCOL: {}", body(&r));
+    let r = raw(b"GET /vars.php HTTP/1.2\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.2 200 OK", "HTTP/1.2: {}", body(&r));
+    let r = raw(b"CHECKOUT /vars.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert!(body(&r).contains("HTTP/1.0 CHECKOUT\n"), "CHECKOUT REQUEST_METHOD: {}", body(&r));
+    // Invalid versions -> drop.
+    for req in [
+        "GET /sub/page.php HTTP/0.9\r\nHost: x\r\n\r\n",
+        "GET /sub/page.php HTTP/2\r\nHost: x\r\n\r\n",
+        "GET /sub/page.php HTTP/1.1000\r\nHost: x\r\n\r\n",
+        "GET /sub/page.php HTTP/01.1\r\nHost: x\r\n\r\n",
+        "GET /sub/page.php HTTP/1.1 \r\nHost: x\r\n\r\n",
+        "GET /sub/page.php HTTP/1.0 EXTRA\r\nHost: x\r\n\r\n",
+    ] {
+        assert!(raw(req.as_bytes()).is_empty(), "invalid version must drop: {req}");
+    }
+
+    // Leading empty line and extra spaces are skipped.
+    let r = raw(b"\r\nGET /sub/page.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "leading empty line: {}", body(&r));
+    let r = raw(b"GET  /sub/page.php HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "double space before URL: {}", body(&r));
+    let r = raw(b"GET /sub/page.php  HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 200 OK", "double space before version: {}", body(&r));
+
+    // NUL in the translated path -> 400 (C's stat sees the
+    // NUL-truncated file name); a NUL in a missing path stays 404.
+    let r = raw(b"GET /sub/page.php%00x HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 400 Bad Request", "NUL path: {}", body(&r));
+    let r = raw(b"GET /nope%00 HTTP/1.0\r\nHost: x\r\n\r\n");
+    assert_eq!(status_line(&r), "HTTP/1.0 404 Not Found", "NUL missing path: {}", body(&r));
+
+    let _ = child.kill();
+    let _ = child.wait();
+    let _ = std::fs::remove_dir_all(&dir);
+}
