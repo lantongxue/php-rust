@@ -136261,3 +136261,2777 @@ int(2)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_strings_arrays_math_round134() {
+    // Round 134: scouting found no new engine gap (360 cases
+    // across 18 batteries PL-QC, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). Strings forty-sixth pass:
+    // str_replace count, substr_count, str_split unicode, str_pad
+    // numeric, wordwrap cut, str_repeat, strtr array, trim masks,
+    // explode empty/limit ValueError, implode nested Array-warning,
+    // strcmp family, levenshtein costs, similar_text percent,
+    // soundex/metaphone, str_shuffle sorted, chunk_split,
+    // str_ireplace, parse_str, str_increment/str_decrement,
+    // htmlspecialchars; arrays forty-fifth pass: array_combine
+    // (mismatch ValueError), array_diff/assoc/key, array_intersect/
+    // assoc/key, array_fill/fill_keys, array_pad, array_reverse,
+    // array_slice negative, array_splice, array_keys search,
+    // array_search/in_array strict, array_sum strings, array_unique
+    // regular, array_walk_recursive, array_map multi, array_filter
+    // falsy, array_reduce string, list() assign, array_key_exists,
+    // array_is_list, compact/extract; numbers/math forty-fifth pass:
+    // pow ints, sqrt ValueError, log variants, round precision, ceil/floor
+    // negative, abs, intdiv DivisionByZeroError, fmod, deg/rad, trig, hypot/atan2,
+    // bindec/octdec, hexdec, base_convert, number_format,
+    // is_numeric, intval bases, floatval forms, mt_rand seeded,
+    // random_int fixed, pow zero-negative throw.
+    // round134 case: pl-chunk-split41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(chunk_split('abcdef', 2, '-'), chunk_split('abcdefgh', 3, '|'), chunk_split('ab', 5, '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-chunk-split41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-chunk-split41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "ab-cd-ef-"
+string(11) "abc|def|gh|"
+string(3) "ab."
+"#,
+    );
+    // round134 case: pl-explode-limit41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(explode(',', 'a,b,c,d', 2), explode(',', 'a,b,c', -1), explode(':', 'a:b:c', 0), explode('|', 'nodelim')); try { var_dump(explode('', 'abc')); } catch (ValueError $e) { var_dump('explode-empty-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-explode-limit41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-explode-limit41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(5) "b,c,d"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(1) {
+  [0]=>
+  string(5) "a:b:c"
+}
+array(1) {
+  [0]=>
+  string(7) "nodelim"
+}
+string(19) "explode-empty-threw"
+"#,
+    );
+    // round134 case: pl-htmlspecialchars41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(htmlspecialchars('<a href="x">&\'134\'</a>', ENT_QUOTES, 'UTF-8'), htmlspecialchars_decode('&lt;b&gt; &amp; &quot;q&quot;', ENT_QUOTES), htmlentities('a<b>&"c"', ENT_QUOTES, 'UTF-8'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-htmlspecialchars41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-htmlspecialchars41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(58) "&lt;a href=&quot;x&quot;&gt;&amp;&#039;134&#039;&lt;/a&gt;"
+string(9) "<b> & "q""
+string(28) "a&lt;b&gt;&amp;&quot;c&quot;"
+"#,
+    );
+    // round134 case: pl-implode-nested41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(implode('-', [1, 2, 3]), implode('', ['a', 'b']), implode(',', [])); $n = [1, [2, 3]]; var_dump(@implode(',', $n));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-implode-nested41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-implode-nested41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "1-2-3"
+string(2) "ab"
+string(0) ""
+string(7) "1,Array"
+"#,
+    );
+    // round134 case: pl-levenshtein41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(levenshtein('kitten', 'sitting'), levenshtein('abc', 'abc'), levenshtein('flaw', 'lawn'), levenshtein('a', 'b', 1, 2, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-levenshtein41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-levenshtein41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(0)
+int(2)
+int(2)
+"#,
+    );
+    // round134 case: pl-parse-str41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"parse_str('a=1&b=2&c=hello+world', $o); var_dump($o); parse_str('x[]=1&x[]=2&y[z]=3', $o2); var_dump($o2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-parse-str41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-parse-str41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  string(1) "2"
+  ["c"]=>
+  string(11) "hello world"
+}
+array(2) {
+  ["x"]=>
+  array(2) {
+    [0]=>
+    string(1) "1"
+    [1]=>
+    string(1) "2"
+  }
+  ["y"]=>
+  array(1) {
+    ["z"]=>
+    string(1) "3"
+  }
+}
+"#,
+    );
+    // round134 case: pl-similar-text41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = 0; var_dump(similar_text('hello', 'hallo', $p), $p); $p2 = 0; var_dump(similar_text('abc', 'xyz', $p2), $p2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-similar-text41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-similar-text41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+float(80)
+int(0)
+float(0)
+"#,
+    );
+    // round134 case: pl-soundex41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(soundex('Smith'), soundex('Smyth'), soundex('hello'), metaphone('Smith'), metaphone('hello134'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-soundex41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-soundex41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "S530"
+string(4) "S530"
+string(4) "H400"
+string(3) "SM0"
+string(2) "HL"
+"#,
+    );
+    // round134 case: pl-str-increment41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_increment('a1'), str_increment('az'), str_decrement('b'), str_increment('a9')); try { var_dump(str_increment('')); } catch (ValueError $e) { var_dump('inc-empty-threw'); } try { var_dump(str_decrement('a')); } catch (ValueError $e) { var_dump('dec-a-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-str-increment41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-str-increment41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "a2"
+string(2) "ba"
+string(1) "a"
+string(2) "b0"
+string(15) "inc-empty-threw"
+string(11) "dec-a-threw"
+"#,
+    );
+    // round134 case: pl-str-ireplace41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_ireplace('HELLO', 'hi', 'Say HELLO'), str_ireplace(['a', 'B'], ['1', '2'], 'aAbB'), str_ireplace('x', 'y', 'no match'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-str-ireplace41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-str-ireplace41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "Say hi"
+string(4) "1122"
+string(8) "no match"
+"#,
+    );
+    // round134 case: pl-str-pad-numeric41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_pad('42', 6, '0', STR_PAD_LEFT), str_pad('7', 4, '*', STR_PAD_BOTH), str_pad('134', 2, 'x'), str_pad('', 3, '-', STR_PAD_RIGHT));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-str-pad-numeric41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-str-pad-numeric41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "000042"
+string(4) "*7**"
+string(3) "134"
+string(3) "---"
+"#,
+    );
+    // round134 case: pl-str-repeat41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_repeat('ab', 3), str_repeat('x', 0), str_repeat('134', 2)); try { var_dump(str_repeat('a', -1)); } catch (ValueError $e) { var_dump('repeat-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-str-repeat41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-str-repeat41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "ababab"
+string(0) ""
+string(6) "134134"
+string(16) "repeat-neg-threw"
+"#,
+    );
+    // round134 case: pl-str-replace-count41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = 'aaa bbb aaa'; $n = 0; $r = str_replace('aaa', 'X', $s, $n); var_dump($r, $n); $r2 = str_replace(['a', 'b'], ['1', '2'], 'aabbcc', $n2); var_dump($r2, $n2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-str-replace-count41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-str-replace-count41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "X bbb X"
+int(2)
+string(6) "1122cc"
+int(4)
+"#,
+    );
+    // round134 case: pl-str-shuffle41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = str_shuffle('abcdef'); $a = str_split($s); sort($a); var_dump($a, strlen($s)); $s2 = str_shuffle('134'); $a2 = str_split($s2); sort($a2); var_dump($a2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-str-shuffle41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-str-shuffle41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(6) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+  [3]=>
+  string(1) "d"
+  [4]=>
+  string(1) "e"
+  [5]=>
+  string(1) "f"
+}
+int(6)
+array(3) {
+  [0]=>
+  string(1) "1"
+  [1]=>
+  string(1) "3"
+  [2]=>
+  string(1) "4"
+}
+"#,
+    );
+    // round134 case: pl-str-split-unicode41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_split('abcdef', 2), str_split('ab', 1), str_split('a134b', 3)); $u = str_split('héllo', 1); var_dump(count($u), $u[0], $u[1]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-str-split-unicode41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-str-split-unicode41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(2) "ab"
+  [1]=>
+  string(2) "cd"
+  [2]=>
+  string(2) "ef"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(2) {
+  [0]=>
+  string(3) "a13"
+  [1]=>
+  string(2) "4b"
+}
+int(6)
+string(1) "h"
+string(1) "�"
+"#,
+    );
+    // round134 case: pl-strcmp-family41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strcmp('abc', 'abd'), strcmp('abc', 'abc'), strcasecmp('ABC', 'abc'), strncmp('abcdef', 'abcx', 3), strncmp('abcdef', 'abcx', 4), strnatcmp('a2', 'a10'), strnatcasecmp('A2', 'a10'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-strcmp-family41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-strcmp-family41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-1)
+int(0)
+int(0)
+int(0)
+int(-20)
+int(-1)
+int(-1)
+"#,
+    );
+    // round134 case: pl-strtr-array41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('hello world', ['hello' => 'hi', 'world' => '134']), strtr('aabbcc', 'abc', 'XYZ'), strtr('aXbXc', ['X' => '--']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-strtr-array41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-strtr-array41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "hi 134"
+string(6) "XXYYZZ"
+string(7) "a--b--c"
+"#,
+    );
+    // round134 case: pl-substr-count41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(substr_count('ababab', 'ab'), substr_count('aaaa', 'aa'), substr_count('hello world', 'o', 5), substr_count('abcabcabc', 'abc', 1, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-substr-count41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-substr-count41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(2)
+int(1)
+int(1)
+"#,
+    );
+    // round134 case: pl-trim-mask41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(trim('xx134yy', 'xy'), ltrim('134abc134', '012'), rtrim('abc134', '012'), trim(" \t hello134 \n"), trim('..a..', '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-trim-mask41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-trim-mask41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "134"
+string(8) "34abc134"
+string(6) "abc134"
+string(8) "hello134"
+string(1) "a"
+"#,
+    );
+    // round134 case: pl-wordwrap-cut41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(wordwrap('aaa bbb ccc ddd', 5, '|'), wordwrap('abcdefghij', 3, '-', true), wordwrap('one two three', 4, "\n", false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pl-wordwrap-cut41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pl-wordwrap-cut41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "aaa|bbb|ccc|ddd"
+string(13) "abc-def-ghi-j"
+string(13) "one
+two
+three"
+"#,
+    );
+    // round134 case: pm-array-combine41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_combine(['a', 'b'], [1, 2]), array_combine([], [])); try { var_dump(array_combine(['a'], [1, 2])); } catch (ValueError $e) { var_dump('combine-mismatch-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-combine41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-combine41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(0) {
+}
+string(22) "combine-mismatch-threw"
+"#,
+    );
+    // round134 case: pm-array-diff41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_diff([1, 2, 3], [2]), array_diff(['a', 'b'], ['b', 'c']), array_diff_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_diff_key(['a' => 1, 'b' => 2], ['b' => 9]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-diff41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-diff41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(3)
+}
+array(1) {
+  [0]=>
+  string(1) "a"
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round134 case: pm-array-fill41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill(0, 3, 'x'), array_fill(2, 2, 134), array_fill_keys(['a', 'b'], 0), array_fill(-1, 2, 'n'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-fill41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-fill41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+  [2]=>
+  string(1) "x"
+}
+array(2) {
+  [2]=>
+  int(134)
+  [3]=>
+  int(134)
+}
+array(2) {
+  ["a"]=>
+  int(0)
+  ["b"]=>
+  int(0)
+}
+array(2) {
+  [-1]=>
+  string(1) "n"
+  [0]=>
+  string(1) "n"
+}
+"#,
+    );
+    // round134 case: pm-array-filter-falsy41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_filter([0, 1, '', 'x', false, null, 2]), array_filter([1, 2, 3, 4], fn($v) => $v % 2 === 0), array_filter([], fn($v) => true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-filter-falsy41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-filter-falsy41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [1]=>
+  int(1)
+  [3]=>
+  string(1) "x"
+  [6]=>
+  int(2)
+}
+array(2) {
+  [1]=>
+  int(2)
+  [3]=>
+  int(4)
+}
+array(0) {
+}
+"#,
+    );
+    // round134 case: pm-array-intersect41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_intersect([1, 2, 3], [2, 3, 4]), array_intersect_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_intersect_key(['a' => 1, 'b' => 2], ['b' => 5]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-intersect41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-intersect41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round134 case: pm-array-is-list41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_is_list([1, 2, 3]), array_is_list(['a' => 1]), array_is_list([]), array_is_list([0 => 'a', 2 => 'b']), array_is_list([1 => 'a']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-is-list41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-is-list41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round134 case: pm-array-key-exists41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_key_exists('a', ['a' => null]), array_key_exists('b', ['a' => 1]), array_key_exists(0, [5, 6]), isset(['a' => null]['a']), key_exists('a', ['a' => 1]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-key-exists41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-key-exists41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round134 case: pm-array-keys-search41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_keys(['a' => 1, 'b' => 2, 'c' => 1], 1), array_keys([10, 20, 30]), array_search(2, [1, 2, 3]), array_search('2', [1, 2, 3], true), array_search(9, [1, 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-keys-search41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-keys-search41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "c"
+}
+array(3) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(1)
+  [2]=>
+  int(2)
+}
+int(1)
+bool(false)
+bool(false)
+"#,
+    );
+    // round134 case: pm-array-map-multi41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_map(fn($a, $b) => $a + $b, [1, 2], [10, 20]), array_map('strtoupper', ['a', 'b']), array_map(null, [1, 2], ['x', 'y']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-map-multi41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-map-multi41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(11)
+  [1]=>
+  int(22)
+}
+array(2) {
+  [0]=>
+  string(1) "A"
+  [1]=>
+  string(1) "B"
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "x"
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(1) "y"
+  }
+}
+"#,
+    );
+    // round134 case: pm-array-pad41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_pad([1, 2], 4, 0), array_pad([1, 2], -4, 0), array_pad([1], 1, 9), array_pad([], 2, 'x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-pad41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-pad41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(0)
+  [3]=>
+  int(0)
+}
+array(4) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(0)
+  [2]=>
+  int(1)
+  [3]=>
+  int(2)
+}
+array(1) {
+  [0]=>
+  int(1)
+}
+array(2) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+}
+"#,
+    );
+    // round134 case: pm-array-reduce-string41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reduce(['a', 'b', 'c'], fn($c, $v) => $c . $v, ''), array_reduce([1, 2, 3, 4], fn($c, $v) => $c + $v, 0), array_reduce([], fn($c, $v) => $c, 'dflt'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-reduce-string41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-reduce-string41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "abc"
+int(10)
+string(4) "dflt"
+"#,
+    );
+    // round134 case: pm-array-reverse41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reverse([1, 2, 3]), array_reverse(['a' => 1, 'b' => 2], true), array_reverse(['a' => 1, 'b' => 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-reverse41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-reverse41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round134 case: pm-array-search-strict41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(in_array('2', [1, 2, 3], true), in_array('2', [1, 2, 3]), in_array(2, ['1', '2'], true), in_array(2, ['1', '2']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-search-strict41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-search-strict41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round134 case: pm-array-slice-neg41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_slice([1, 2, 3, 4, 5], -2), array_slice([1, 2, 3, 4, 5], 1, -1), array_slice(['a' => 1, 'b' => 2, 'c' => 3], 1, 1, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-slice-neg41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-slice-neg41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(4)
+  [1]=>
+  int(5)
+}
+array(3) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+  [2]=>
+  int(4)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round134 case: pm-array-splice41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2, 3, 4]; var_dump(array_splice($a, 1, 2, [9, 8]), $a); $b = [1, 2, 3]; var_dump(array_splice($b, 1, 0, [7]), $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-splice41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-splice41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(9)
+  [2]=>
+  int(8)
+  [3]=>
+  int(4)
+}
+array(0) {
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(7)
+  [2]=>
+  int(2)
+  [3]=>
+  int(3)
+}
+"#,
+    );
+    // round134 case: pm-array-sum-strings41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_sum([1, 2, 3]), array_sum(['1', '2.5', 'x']), array_sum([]), array_product([2, 3, 4]), array_product([]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-sum-strings41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-sum-strings41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: array_sum(): Addition is not supported on type string in Command line code on line 1
+int(6)
+float(3.5)
+int(0)
+int(24)
+int(1)
+"#,
+    );
+    // round134 case: pm-array-unique41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_unique([1, 1, 2, 2, 3]), array_unique(['a', 'A', 'b'], SORT_STRING), array_unique(['1', 1, '1.0'], SORT_REGULAR), array_unique([1, 2, 1], SORT_NUMERIC));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-unique41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-unique41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(2)
+  [4]=>
+  int(3)
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "A"
+  [2]=>
+  string(1) "b"
+}
+array(1) {
+  [0]=>
+  string(1) "1"
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round134 case: pm-array-walk-recursive41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, [2, 3], 4]; array_walk_recursive($a, function (&$v) { $v *= 10; }); var_dump($a); $b = ['x' => 1, 'y' => ['z' => 2]]; $out = []; array_walk_recursive($b, function ($v, $k) use (&$out) { $out[] = "$k=$v"; }); var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-array-walk-recursive41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-array-walk-recursive41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(10)
+  [1]=>
+  array(2) {
+    [0]=>
+    int(20)
+    [1]=>
+    int(30)
+  }
+  [2]=>
+  int(40)
+}
+array(2) {
+  [0]=>
+  string(3) "x=1"
+  [1]=>
+  string(3) "z=2"
+}
+"#,
+    );
+    // round134 case: pm-compact-extract41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $b = 'two'; $c = compact('a', 'b'); var_dump($c); $vars = ['x' => 134, 'y' => 'z']; extract($vars); var_dump($x, $y); extract($vars, EXTR_PREFIX_ALL, 'p'); var_dump($p_x);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-compact-extract41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-compact-extract41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  string(3) "two"
+}
+int(134)
+string(1) "z"
+int(134)
+"#,
+    );
+    // round134 case: pm-list-assign41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"list($a, $b) = [1, 2]; var_dump($a, $b); [$x, , $z] = [10, 20, 30]; var_dump($x, $z); ['k' => $v] = ['k' => 134]; var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pm-list-assign41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pm-list-assign41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(10)
+int(30)
+int(134)
+"#,
+    );
+    // round134 case: pn-abs41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(abs(-5), abs(5), abs(-3.14), abs(0), abs(PHP_INT_MIN + 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-abs41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-abs41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(5)
+float(3.14)
+int(0)
+int(9223372036854775807)
+"#,
+    );
+    // round134 case: pn-base-convert41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base_convert('ff', 16, 10), base_convert('255', 10, 16), base_convert('1010', 2, 10), base_convert('134', 10, 2), base_convert('z', 36, 10));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-base-convert41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-base-convert41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "255"
+string(2) "ff"
+string(2) "10"
+string(8) "10000110"
+string(2) "35"
+"#,
+    );
+    // round134 case: pn-bindec-octdec41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(bindec('1010'), bindec('13413411'), octdec('17'), octdec('777'), hexdec('ff'), hexdec('FF'), hexdec('134'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-bindec-octdec41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-bindec-octdec41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Invalid characters passed for attempted conversion, these have been ignored in Command line code on line 1
+int(10)
+int(15)
+int(15)
+int(511)
+int(255)
+int(255)
+int(308)
+"#,
+    );
+    // round134 case: pn-ceil-floor-neg41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(ceil(1.2), ceil(-1.2), floor(1.8), floor(-1.8), ceil(5), floor(5), ceil(-0.5), floor(-0.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-ceil-floor-neg41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-ceil-floor-neg41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(2)
+float(-1)
+float(1)
+float(-2)
+float(5)
+float(5)
+float(-0)
+float(-1)
+"#,
+    );
+    // round134 case: pn-deg-rad41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(deg2rad(180), rad2deg(M_PI), deg2rad(90), rad2deg(M_PI_2), deg2rad(0), rad2deg(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-deg-rad41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-deg-rad41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.141592653589793)
+float(180)
+float(1.5707963267948966)
+float(90)
+float(0)
+float(0)
+"#,
+    );
+    // round134 case: pn-floatval-forms41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floatval('3.14'), floatval('1e3'), floatval('0x10'), floatval(' 2.5 '), floatval('abc'), floatval('134abc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-floatval-forms41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-floatval-forms41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(1000)
+float(0)
+float(2.5)
+float(0)
+float(134)
+"#,
+    );
+    // round134 case: pn-fmod41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fmod(5.5, 2), fmod(-5.5, 2), fmod(5.5, -2), fmod(10, 3), fmod(0, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-fmod41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-fmod41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(1.5)
+float(-1.5)
+float(1.5)
+float(1)
+float(0)
+"#,
+    );
+    // round134 case: pn-hypot-atan241
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(hypot(3, 4), hypot(5, 12), atan2(0, -1), atan2(1, 0), atan2(-1, -1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-hypot-atan241 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-hypot-atan241 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(5)
+float(13)
+float(3.141592653589793)
+float(1.5707963267948966)
+float(-2.356194490192345)
+"#,
+    );
+    // round134 case: pn-intdiv41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intdiv(7, 2), intdiv(-7, 2), intdiv(7, -2), intdiv(0, 5)); try { var_dump(intdiv(1, 0)); } catch (DivisionByZeroError $e) { var_dump('intdiv-zero-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-intdiv41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-intdiv41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(-3)
+int(-3)
+int(0)
+string(17) "intdiv-zero-threw"
+"#,
+    );
+    // round134 case: pn-intval-bases41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('42'), intval('4.9'), intval('0x1A', 0), intval('010', 8), intval('1010', 2), intval('ff', 16), intval('3.99e2'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-intval-bases41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-intval-bases41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+int(4)
+int(26)
+int(8)
+int(10)
+int(255)
+int(399)
+"#,
+    );
+    // round134 case: pn-is-numeric41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_numeric(42), is_numeric('42'), is_numeric('4.2'), is_numeric('0x1A'), is_numeric(' 42 '), is_numeric('abc'), is_numeric('1e3'), is_numeric(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-is-numeric41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-is-numeric41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round134 case: pn-log-variants41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(log(100), log(100, 10), log(8, 2), log10(1000), log1p(0), exp(1) > 2.7, exp(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-log-variants41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-log-variants41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4.605170185988092)
+float(2)
+float(3)
+float(3)
+float(0)
+bool(true)
+float(1)
+"#,
+    );
+    // round134 case: pn-mt-rand-seeded41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(134); var_dump(mt_rand(), mt_rand(), mt_rand(1, 10), mt_rand(5, 5)); mt_srand(134); var_dump(mt_rand());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-mt-rand-seeded41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-mt-rand-seeded41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1742476017)
+int(459774739)
+int(3)
+int(5)
+int(1742476017)
+"#,
+    );
+    // round134 case: pn-number-format41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(1344567.891, 2), number_format(1344.5, 0), number_format(1000, 2, ',', '.'), number_format(3.14159, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-number-format41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-number-format41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "1,344,567.89"
+string(5) "1,345"
+string(8) "1.000,00"
+string(5) "3.142"
+"#,
+    );
+    // round134 case: pn-pow-ints41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, 10), pow(3, 3), pow(2, -2), pow(0, 0), pow(-2, 3), pow(10, 0), pow(5, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-pow-ints41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-pow-ints41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1024)
+int(27)
+float(0.25)
+int(1)
+int(-8)
+int(1)
+int(25)
+"#,
+    );
+    // round134 case: pn-pow-zero-neg41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, -1), pow(0, 5), pow(1, 100), pow(-1, 2), pow(-1, 3)); try { $v = pow(0, -1); var_dump($v); } catch (DivisionByZeroError $e) { var_dump('pow-zero-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-pow-zero-neg41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-pow-zero-neg41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0.5)
+int(0)
+int(1)
+int(1)
+int(-1)
+
+Deprecated: Power of base 0 and negative exponent is deprecated in Command line code on line 1
+float(INF)
+"#,
+    );
+    // round134 case: pn-random-int-fixed41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(random_int(5, 5), random_int(0, 0), random_int(-3, -3), random_int(134, 134));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-random-int-fixed41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-random-int-fixed41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(0)
+int(-3)
+int(134)
+"#,
+    );
+    // round134 case: pn-round-precision41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(3.14159, 2), round(2.5), round(3.5), round(-2.5), round(134.456, -1), round(1.2345, 3, PHP_ROUND_HALF_DOWN), round(1.2355, 3, PHP_ROUND_HALF_UP));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-round-precision41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-round-precision41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(3)
+float(4)
+float(-3)
+float(130)
+float(1.234)
+float(1.236)
+"#,
+    );
+    // round134 case: pn-sqrt41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sqrt(16), sqrt(2), sqrt(0), sqrt(1024)); try { var_dump(sqrt(-1)); } catch (ValueError $e) { var_dump('sqrt-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-sqrt41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-sqrt41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4)
+float(1.4142135623730951)
+float(0)
+float(32)
+float(NAN)
+"#,
+    );
+    // round134 case: pn-trig41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sin(0), cos(0), tan(0), sin(M_PI_2), cos(M_PI), asin(1), acos(0), atan(1), atan2(1, 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pn-trig41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pn-trig41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1)
+float(0)
+float(1)
+float(-1)
+float(1.5707963267948966)
+float(1.5707963267948966)
+float(0.7853981633974483)
+float(0.7853981633974483)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_datetime_types_oop_round134() {
+    // Round 134: date/time forty-fifth pass, types/casts forty-fifth
+    // pass, OOP forty-sixth pass. Date/time: fixed timestamps, date/
+    // gmdate codes, mktime/gmmktime, strtotime absolute/relative
+    // (fixed base),
+    // DateTime add/sub, date_diff, DateInterval format, DatePeriod,
+    // timezone offsets (DST), date_parse, checkdate, idate, getdate
+    // fixed, date_sunrise/sunset, createFromFormat '!' prefix,
+    // DateTime compare, DateTimeImmutable, timezone_name_from_abbr,
+    // microtime range,
+    // date_default_timezone_get/set. Types/casts: gettype all, settype chain,
+    // boolval, intval/floatval strings, __toString/Array-warning
+    // string cast, is_scalar/is_callable, empty variants, isset
+    // nested, var_dump types, print_r nested, var_export types,
+    // serialize roundtrip, json_encode types, (array)/(object)
+    // casts, type juggling, get_debug_type, is_countable/is_iterable,
+    // unset nested, float/string casts,
+    // bool casts. OOP: abstract + final, interfaces, trait alias/
+    // insteadof, backed enum, clone shallow, magic accessors,
+    // __call/__callStatic variadic, __invoke, __toString context,
+    // __debugInfo, __serialize/__unserialize, destructor order,
+    // late static binding, visibility reflection, anonymous class
+    // with args, class const visibility, instanceof self/parent,
+    // final method, readonly props, reflection methods.
+    // round134 case: po-checkdate41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(checkdate(2, 29, 2024), checkdate(2, 29, 2023), checkdate(13, 1, 2023), checkdate(1, 0, 2023), checkdate(12, 31, 1999));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-checkdate41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-checkdate41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round134 case: po-createfromformat-bang41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = DateTime::createFromFormat('!Y-m-d', '2023-11-14'); var_dump($d->format('Y-m-d H:i:s')); $d2 = DateTime::createFromFormat('!Y-m-d', '2024-13-40'); var_dump($d2->format('Y-m-d')); $d3 = DateTime::createFromFormat('!d/m/Y H:i', '14/11/2023 09:30'); var_dump($d3->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-createfromformat-bang41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-createfromformat-bang41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 00:00:00"
+string(10) "2025-02-09"
+string(19) "2023-11-14 09:30:00"
+"#,
+    );
+    // round134 case: po-date-default-tz41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$old = date_default_timezone_get(); date_default_timezone_set('UTC'); var_dump(date_default_timezone_get()); date_default_timezone_set('Asia/Shanghai'); var_dump(date_default_timezone_get()); date_default_timezone_set($old);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-date-default-tz41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-date-default-tz41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "UTC"
+string(13) "Asia/Shanghai"
+"#,
+    );
+    // round134 case: po-date-diff41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2023-01-01', new DateTimeZone('UTC')); $b = new DateTime('2023-11-14', new DateTimeZone('UTC')); $diff = $a->diff($b); var_dump($diff->days, $diff->m, $diff->d, $diff->invert); $diff2 = $b->diff($a); var_dump($diff2->invert, $diff2->days);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-date-diff41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-date-diff41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(317)
+int(10)
+int(13)
+int(0)
+int(1)
+int(317)
+"#,
+    );
+    // round134 case: po-date-gmdate41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y', 1700000000), date('m/d', 1700000000), gmdate('H:i', 1700000000), date('l', 1700000000), date('D', 1700000000), date('z', 1700000000), date('W', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-date-gmdate41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-date-gmdate41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "2023"
+string(5) "11/14"
+string(5) "22:13"
+string(7) "Tuesday"
+string(3) "Tue"
+string(3) "317"
+string(2) "46"
+"#,
+    );
+    // round134 case: po-date-parse41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_parse('2023-11-14 12:30:45'), date_parse('2024-02-29 00:00:00')['day'], date_parse('not a date')['error_count'] > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-date-parse41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-date-parse41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(12) {
+  ["year"]=>
+  int(2023)
+  ["month"]=>
+  int(11)
+  ["day"]=>
+  int(14)
+  ["hour"]=>
+  int(12)
+  ["minute"]=>
+  int(30)
+  ["second"]=>
+  int(45)
+  ["fraction"]=>
+  float(0)
+  ["warning_count"]=>
+  int(0)
+  ["warnings"]=>
+  array(0) {
+  }
+  ["error_count"]=>
+  int(0)
+  ["errors"]=>
+  array(0) {
+  }
+  ["is_localtime"]=>
+  bool(false)
+}
+int(29)
+bool(true)
+"#,
+    );
+    // round134 case: po-date-sunrise41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_sunrise(1700000000, SUNFUNCS_RET_TIMESTAMP, 37.7749, -134.4194, 90, 0) > 0, date_sunset(1700000000, SUNFUNCS_RET_TIMESTAMP, 37.7749, -134.4194, 90, 0) > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-date-sunrise41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-date-sunrise41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+bool(true)
+bool(true)
+"#,
+    );
+    // round134 case: po-dateinterval-format41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = new DateInterval('P1Y2M3DT4H5M6S'); var_dump($i->format('%y years %m months %d days %h:%i:%s')); $i2 = DateInterval::createFromDateString('2 days'); var_dump($i2->d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-dateinterval-format41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-dateinterval-format41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(29) "1 years 2 months 3 days 4:5:6"
+int(2)
+"#,
+    );
+    // round134 case: po-dateperiod41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$start = new DateTime('2023-11-01', new DateTimeZone('UTC')); $end = new DateTime('2023-11-04', new DateTimeZone('UTC')); $p = new DatePeriod($start, new DateInterval('P1D'), $end); $out = []; foreach ($p as $d) { $out[] = $d->format('Y-m-d'); } var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-dateperiod41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-dateperiod41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(10) "2023-11-01"
+  [1]=>
+  string(10) "2023-11-02"
+  [2]=>
+  string(10) "2023-11-03"
+}
+"#,
+    );
+    // round134 case: po-datetime-add-sub41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2023-11-14 12:00:00', new DateTimeZone('UTC')); $d->add(new DateInterval('P1DT2H')); var_dump($d->format('Y-m-d H:i:s')); $d->sub(new DateInterval('P2D')); var_dump($d->format('Y-m-d H:i:s')); $d->modify('+3 hours'); var_dump($d->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-datetime-add-sub41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-datetime-add-sub41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-15 14:00:00"
+string(19) "2023-11-13 14:00:00"
+string(19) "2023-11-13 17:00:00"
+"#,
+    );
+    // round134 case: po-datetime-compare41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2023-11-14', new DateTimeZone('UTC')); $b = new DateTime('2023-11-15', new DateTimeZone('UTC')); var_dump($a < $b, $a == $b, $a > $b, $a == new DateTime('2023-11-14', new DateTimeZone('UTC')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-datetime-compare41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-datetime-compare41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round134 case: po-datetime-immutable41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTimeImmutable('2023-11-14 12:00:00', new DateTimeZone('UTC')); $d2 = $d->modify('+1 day'); var_dump($d->format('Y-m-d'), $d2->format('Y-m-d'), $d->add(new DateInterval('P1M'))->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-datetime-immutable41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-datetime-immutable41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2023-11-14"
+string(10) "2023-11-15"
+string(10) "2023-12-14"
+"#,
+    );
+    // round134 case: po-getdate-fixed41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(getdate(1700000000)['year'], getdate(1700000000)['mon'], getdate(1700000000)['mday'], getdate(1700000000)['hours'], getdate(1700000000)['weekday']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-getdate-fixed41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-getdate-fixed41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+string(7) "Tuesday"
+"#,
+    );
+    // round134 case: po-idate41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(idate('Y', 1700000000), idate('m', 1700000000), idate('d', 1700000000), idate('H', 1700000000), idate('U', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-idate41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-idate41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+int(1700000000)
+"#,
+    );
+    // round134 case: po-microtime-range41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_float(microtime(true)), microtime(true) > 0, is_string(microtime()), strlen(microtime()) > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-microtime-range41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-microtime-range41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round134 case: po-mktime41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(mktime(12, 30, 0, 11, 14, 2023), gmmktime(12, 30, 0, 11, 14, 2023), mktime(0, 0, 0, 1, 1, 1970), mktime(23, 59, 59, 12, 31, 1999));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-mktime41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-mktime41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1699965000)
+int(1699965000)
+int(0)
+int(946684799)
+"#,
+    );
+    // round134 case: po-strtotime-abs41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('2023-11-14 12:30:00'), strtotime('2024-02-29'), strtotime('2000-01-01'), strtotime('+1 day', 1700000000), strtotime('-1 week', 1700000000), strtotime('next Monday', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-strtotime-abs41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-strtotime-abs41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1699965000)
+int(1709164800)
+int(946684800)
+int(1700086400)
+int(1699395200)
+int(1700438400)
+"#,
+    );
+    // round134 case: po-timestamps-fixed41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i:s', 1700000000), gmdate('Y-m-d H:i:s', 1700000000), date('U', 0), date('r', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-timestamps-fixed41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-timestamps-fixed41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 22:13:20"
+string(19) "2023-11-14 22:13:20"
+string(1) "0"
+string(31) "Tue, 14 Nov 2023 22:13:20 +0000"
+"#,
+    );
+    // round134 case: po-timezone-abbr41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(timezone_name_from_abbr('EST'), timezone_name_from_abbr('CST', -21600, 0), timezone_name_from_abbr('XYZ') === false, timezone_name_from_abbr('', 28800, 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-timezone-abbr41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-timezone-abbr41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "America/New_York"
+string(15) "America/Chicago"
+bool(true)
+string(13) "Asia/Shanghai"
+"#,
+    );
+    // round134 case: po-timezone-offsets41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$tz = new DateTimeZone('America/New_York'); var_dump($tz->getOffset(new DateTime('2023-01-15', $tz)), $tz->getOffset(new DateTime('2023-07-15', $tz))); $tz2 = new DateTimeZone('Asia/Shanghai'); var_dump($tz2->getOffset(new DateTime('2023-01-15', $tz2)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 po-timezone-offsets41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 po-timezone-offsets41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-18000)
+int(-14400)
+int(28800)
+"#,
+    );
+    // round134 case: pp-array-object-casts41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((array) 5, (array) 'x', (array) null, (object) ['a' => 1], (object) 5, (array) new stdClass(), (object) 'str');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-array-object-casts41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-array-object-casts41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  int(5)
+}
+array(1) {
+  [0]=>
+  string(1) "x"
+}
+array(0) {
+}
+object(stdClass)#1 (1) {
+  ["a"]=>
+  int(1)
+}
+object(stdClass)#2 (1) {
+  ["scalar"]=>
+  int(5)
+}
+array(0) {
+}
+object(stdClass)#3 (1) {
+  ["scalar"]=>
+  string(3) "str"
+}
+"#,
+    );
+    // round134 case: pp-bool-cast41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((bool) 1, (bool) 0, (bool) '', (bool) '0', (bool) '00', (bool) [], (bool) [0], (bool) null, (bool) 'false', (bool) 0.0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-bool-cast41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-bool-cast41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round134 case: pp-boolval41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(boolval(0), boolval(1), boolval(''), boolval('0'), boolval('00'), boolval([]), boolval([0]), boolval(null), boolval('false'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-boolval41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-boolval41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round134 case: pp-empty-variants41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(empty(0), empty('0'), empty(''), empty([]), empty(null), empty(false), empty('x'), empty([0]), empty(0.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-empty-variants41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-empty-variants41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round134 case: pp-float-string41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((float) '3.14', (float) 134, (int) 3.99, (int) -3.99, (string) 1e3, (bool) '1', (bool) '0', (bool) 0.5);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-float-string41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-float-string41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(134)
+int(3)
+int(-3)
+string(4) "1000"
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round134 case: pp-get-debug-type41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(get_debug_type(1), get_debug_type('x'), get_debug_type([]), get_debug_type(null), get_debug_type(new stdClass()), get_debug_type(1.5), get_debug_type(true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-get-debug-type41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-get-debug-type41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(6) "string"
+string(5) "array"
+string(4) "null"
+string(8) "stdClass"
+string(5) "float"
+string(4) "bool"
+"#,
+    );
+    // round134 case: pp-gettype-all41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gettype(1), gettype(1.5), gettype('x'), gettype(true), gettype(null), gettype([]), gettype(new stdClass()), gettype(function () {}), gettype(fopen('php://memory', 'r')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-gettype-all41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-gettype-all41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+string(6) "object"
+string(8) "resource"
+"#,
+    );
+    // round134 case: pp-intval-floatval-strings41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('134abc'), intval('  42  '), floatval('1.5e3'), floatval('.5'), intval(true), intval(false), intval(null), floatval(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-intval-floatval-strings41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-intval-floatval-strings41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(134)
+int(42)
+float(1500)
+float(0.5)
+int(1)
+int(0)
+int(0)
+float(0)
+"#,
+    );
+    // round134 case: pp-is-countable-iterable41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_countable([]), is_countable(new ArrayObject()), is_countable('x'), is_iterable([]), is_iterable(new ArrayIterator([1])), is_iterable('x'), is_iterable(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-is-countable-iterable41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-is-countable-iterable41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round134 case: pp-is-scalar-callable41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_scalar(1), is_scalar('x'), is_scalar([]), is_scalar(null), is_callable('strlen'), is_callable('nosuchfn134'), is_callable(fn() => 1), is_callable([new stdClass(), 'm']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-is-scalar-callable41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-is-scalar-callable41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round134 case: pp-isset-nested41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['y' => 1], 'n' => null]; var_dump(isset($a['x']), isset($a['x']['y']), isset($a['x']['z']), isset($a['n']), isset($a['m']), isset($a['x']['y']['z']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-isset-nested41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-isset-nested41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round134 case: pp-json-encode-types41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode([1, 'a', true, null]), json_encode(['k' => 1]), json_encode(134), json_encode('s'), json_encode(1.5), json_encode([]), json_encode(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-json-encode-types41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-json-encode-types41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "[1,"a",true,null]"
+string(7) "{"k":1}"
+string(3) "134"
+string(3) ""s""
+string(3) "1.5"
+string(2) "[]"
+string(2) "{}"
+"#,
+    );
+    // round134 case: pp-print-r-nested41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(print_r([1, ['a' => 2], 'x' => [3, 4]], true)); var_dump(print_r(new stdClass(), true) !== '');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-print-r-nested41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-print-r-nested41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(162) "Array
+(
+    [0] => 1
+    [1] => Array
+        (
+            [a] => 2
+        )
+
+    [x] => Array
+        (
+            [0] => 3
+            [1] => 4
+        )
+
+)
+"
+bool(true)
+"#,
+    );
+    // round134 case: pp-serialize-roundtrip41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => [2, 3]]; $s = serialize($a); var_dump($s, unserialize($s) === $a); var_dump(serialize(134), unserialize(serialize(1.5)), unserialize(serialize('str')), unserialize(serialize(null)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-serialize-roundtrip41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-serialize-roundtrip41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(48) "a:2:{s:1:"x";i:1;s:1:"y";a:2:{i:0;i:2;i:1;i:3;}}"
+bool(true)
+string(6) "i:134;"
+float(1.5)
+string(3) "str"
+NULL
+"#,
+    );
+    // round134 case: pp-settype-chain41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = '42'; settype($v, 'int'); var_dump($v); settype($v, 'string'); var_dump($v); settype($v, 'bool'); var_dump($v); settype($v, 'float'); var_dump($v); settype($v, 'array'); var_dump($v); settype($v, 'null'); var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-settype-chain41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-settype-chain41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+string(2) "42"
+bool(true)
+float(1)
+array(1) {
+  [0]=>
+  float(1)
+}
+NULL
+"#,
+    );
+    // round134 case: pp-tostring-array-warning41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((string) 42, (string) 3.14, (string) true, (string) null, (string) [1, 2]); $o = new class { public function __toString(): string { return 'obj134'; } }; var_dump((string) $o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-tostring-array-warning41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-tostring-array-warning41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: Array to string conversion in Command line code on line 1
+string(2) "42"
+string(4) "3.14"
+string(1) "1"
+string(0) ""
+string(5) "Array"
+string(6) "obj134"
+"#,
+    );
+    // round134 case: pp-type-juggling41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump('10' + 2, '10' . 2, '3' * '4', '10' - '2', '134' == 134, '134' === 134, '0x10' + 0, '1e2' + 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-type-juggling41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-type-juggling41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: A non-numeric value encountered in Command line code on line 1
+int(12)
+string(3) "102"
+int(12)
+int(8)
+bool(true)
+bool(false)
+int(0)
+float(100)
+"#,
+    );
+    // round134 case: pp-unset-nested41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => 2, 'z' => ['p' => 3]]; unset($a['y']); var_dump($a); unset($a['z']['p']); var_dump($a); $v = 5; unset($v); var_dump(isset($v));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-unset-nested41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-unset-nested41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["x"]=>
+  int(1)
+  ["z"]=>
+  array(1) {
+    ["p"]=>
+    int(3)
+  }
+}
+array(2) {
+  ["x"]=>
+  int(1)
+  ["z"]=>
+  array(0) {
+  }
+}
+bool(false)
+"#,
+    );
+    // round134 case: pp-var-dump-types41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(134, 1.5, 's', true, false, null, [1, 'a'], new stdClass());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-var-dump-types41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-var-dump-types41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(134)
+float(1.5)
+string(1) "s"
+bool(true)
+bool(false)
+NULL
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  string(1) "a"
+}
+object(stdClass)#1 (0) {
+}
+"#,
+    );
+    // round134 case: pp-var-export-types41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(var_export([1, 'a', true, null], true), var_export(3.14, true), var_export('s134', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pp-var-export-types41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pp-var-export-types41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(57) "array (
+  0 => 1,
+  1 => 'a',
+  2 => true,
+  3 => NULL,
+)"
+string(4) "3.14"
+string(6) "'s134'"
+"#,
+    );
+    // round134 case: pq-abstract-final41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class Abs134 { abstract public function m(): string; public function n(): string { return 'n134'; } } final class Fin134 extends Abs134 { public function m(): string { return 'm134'; } } $o = new Fin134(); var_dump($o->m(), $o->n());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-abstract-final41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-abstract-final41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "m134"
+string(4) "n134"
+"#,
+    );
+    // round134 case: pq-anon-class-args41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new class(134, 'x') { public function __construct(public int $n, public string $s) {} public function get(): string { return $this->n . $this->s; } }; var_dump($o->get(), get_class($o) !== '');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-anon-class-args41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-anon-class-args41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "134x"
+bool(true)
+"#,
+    );
+    // round134 case: pq-backed-enum41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum Suit134: string { case Hearts = 'H'; case Spades = 'S'; } var_dump(Suit134::Hearts->value, Suit134::from('S'), Suit134::tryFrom('X'), Suit134::cases());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-backed-enum41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-backed-enum41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "H"
+enum(Suit134::Spades)
+NULL
+array(2) {
+  [0]=>
+  enum(Suit134::Hearts)
+  [1]=>
+  enum(Suit134::Spades)
+}
+"#,
+    );
+    // round134 case: pq-call-variadic41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Cv134 { public function __call(string $n, array $args): string { return $n . ':' . implode(',', $args); } public static function __callStatic(string $n, array $args): string { return 'static:' . $n . ':' . count($args); } } $o = new Cv134(); var_dump($o->foo(1, 2), $o->bar(), Cv134::baz('a', 'b', 'c'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-call-variadic41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-call-variadic41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "foo:1,2"
+string(4) "bar:"
+string(12) "static:baz:3"
+"#,
+    );
+    // round134 case: pq-class-const-visibility41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Cc134 { public const P = 1; protected const R = 2; private const V = 3; public static function getR(): int { return self::R; } } var_dump(Cc134::P, Cc134::getR()); $r = new ReflectionClass('Cc134'); var_dump($r->getConstant('P'), $r->getReflectionConstant('R')->isProtected());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-class-const-visibility41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-class-const-visibility41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(1)
+bool(true)
+"#,
+    );
+    // round134 case: pq-clone-shallow41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Sh134 { public stdClass $o; public function __construct() { $this->o = new stdClass(); $this->o->v = 1; } } $a = new Sh134(); $b = clone $a; $b->o->v = 134; var_dump($a->o->v, $b->o->v, $a !== $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-clone-shallow41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-clone-shallow41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(134)
+int(134)
+bool(true)
+"#,
+    );
+    // round134 case: pq-debuginfo41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Di134 { private string $s = 'secret134'; public int $n = 5; public function __debugInfo(): array { return ['n' => $this->n, 'shown' => true]; } } $o = new Di134(); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-debuginfo41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-debuginfo41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(Di134)#1 (2) {
+  ["n"]=>
+  int(5)
+  ["shown"]=>
+  bool(true)
+}
+"#,
+    );
+    // round134 case: pq-destructor-order41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Dt134 { public string $n; public function __construct(string $n) { $this->n = $n; } public function __destruct() { echo 'd:' . $this->n . '|'; } } $a = new Dt134('a'); $b = new Dt134('b'); unset($a); echo 'mid|'; unset($b); echo 'end|';"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-destructor-order41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-destructor-order41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"d:a|mid|d:b|end|"#,
+    );
+    // round134 case: pq-final-method41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Fm134 { final public function f(): string { return 'final134'; } } class Fm134b extends Fm134 { public function g(): string { return $this->f(); } } $o = new Fm134b(); var_dump($o->f(), $o->g());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-final-method41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-final-method41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "final134"
+string(8) "final134"
+"#,
+    );
+    // round134 case: pq-instanceof-self-parent41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Par134 { } class Ch134 extends Par134 { public function check(): array { return [$this instanceof self, $this instanceof parent, $this instanceof Par134]; } } $o = new Ch134(); var_dump($o->check());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-instanceof-self-parent41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-instanceof-self-parent41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  bool(true)
+  [1]=>
+  bool(true)
+  [2]=>
+  bool(true)
+}
+"#,
+    );
+    // round134 case: pq-interfaces41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface If134 { public function a(): int; } interface If134b extends If134 { public function b(): int; } class Impl134 implements If134b { public function a(): int { return 1; } public function b(): int { return 2; } } $o = new Impl134(); var_dump($o instanceof If134, $o instanceof If134b, $o->a(), $o->b());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-interfaces41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-interfaces41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+int(1)
+int(2)
+"#,
+    );
+    // round134 case: pq-invoke41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Inv134 { public function __invoke(int $x, int $y = 10): int { return $x + $y; } } $o = new Inv134(); var_dump($o(1), $o(2, 3), is_callable($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-invoke41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-invoke41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(11)
+int(5)
+bool(true)
+"#,
+    );
+    // round134 case: pq-late-static-binding41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Lb134 { public static string $who = 'base'; public static function who(): string { return static::$who; } } class Lb134b extends Lb134 { public static string $who = 'child134'; } var_dump(Lb134::who(), Lb134b::who());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-late-static-binding41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-late-static-binding41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "base"
+string(8) "child134"
+"#,
+    );
+    // round134 case: pq-magic-accessors41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Mg134 { private array $d = []; public function __get(string $n): mixed { return $this->d[$n] ?? 'none134'; } public function __set(string $n, mixed $v): void { $this->d[$n] = $v; } public function __isset(string $n): bool { return isset($this->d[$n]); } public function __unset(string $n): void { unset($this->d[$n]); } } $o = new Mg134(); $o->x = 5; var_dump($o->x, $o->y, isset($o->x)); unset($o->x); var_dump(isset($o->x));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-magic-accessors41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-magic-accessors41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+string(7) "none134"
+bool(true)
+bool(false)
+"#,
+    );
+    // round134 case: pq-readonly-props41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Ro134 { public function __construct(public readonly int $n, public readonly string $s) {} } $o = new Ro134(134, 'r'); var_dump($o->n, $o->s); try { $o->n = 5; } catch (Error $e) { var_dump('readonly-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-readonly-props41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-readonly-props41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(134)
+string(1) "r"
+string(14) "readonly-threw"
+"#,
+    );
+    // round134 case: pq-reflection-methods41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Rm134 { public function a(): void {} public static function b(): void {} private function c(): void {} } $r = new ReflectionClass('Rm134'); $ms = []; foreach ($r->getMethods() as $m) { $ms[] = [$m->getName(), $m->isStatic(), $m->isPublic(), $m->isPrivate()]; } sort($ms); var_dump($ms);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-reflection-methods41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-reflection-methods41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(4) {
+    [0]=>
+    string(1) "a"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [1]=>
+  array(4) {
+    [0]=>
+    string(1) "b"
+    [1]=>
+    bool(true)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [2]=>
+  array(4) {
+    [0]=>
+    string(1) "c"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(true)
+  }
+}
+"#,
+    );
+    // round134 case: pq-serialize-magic41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Sm134 { public int $a = 1; public string $b = 'x'; public function __serialize(): array { return ['a' => $this->a, 'b' => $this->b]; } public function __unserialize(array $d): void { $this->a = $d['a']; $this->b = $d['b']; } } $o = new Sm134(); $s = serialize($o); var_dump($s); $o2 = unserialize($s); var_dump($o2->a, $o2->b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-serialize-magic41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-serialize-magic41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(44) "O:5:"Sm134":2:{s:1:"a";i:1;s:1:"b";s:1:"x";}"
+int(1)
+string(1) "x"
+"#,
+    );
+    // round134 case: pq-tostring-context41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Ts134 { public function __toString(): string { return 'ts134'; } } $o = new Ts134(); var_dump("x$o", $o . '', sprintf('%s', $o), strtoupper($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-tostring-context41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-tostring-context41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "xts134"
+string(5) "ts134"
+string(5) "ts134"
+string(5) "TS134"
+"#,
+    );
+    // round134 case: pq-trait-alias41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"trait Tr134a { public function say(): string { return 'a134'; } } trait Tr134b { public function say(): string { return 'b134'; } } class Use134 { use Tr134a, Tr134b { Tr134a::say as sayA; Tr134b::say insteadof Tr134a; } } $o = new Use134(); var_dump($o->say(), $o->sayA());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-trait-alias41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-trait-alias41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "b134"
+string(4) "a134"
+"#,
+    );
+    // round134 case: pq-visibility-reflection41
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Vr134 { public int $pub = 1; protected int $pro = 2; private int $pri = 3; public function m(): void {} protected function mp(): void {} } $r = new ReflectionClass('Vr134'); $props = []; foreach ($r->getProperties() as $p) { $props[] = [$p->getName(), $p->isPublic(), $p->isProtected(), $p->isPrivate()]; } var_dump($props); var_dump(count($r->getMethods()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round134 pq-visibility-reflection41 rc: {out} {err}");
+    assert_eq!(err, "", "round134 pq-visibility-reflection41 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(4) {
+    [0]=>
+    string(3) "pub"
+    [1]=>
+    bool(true)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(false)
+  }
+  [1]=>
+  array(4) {
+    [0]=>
+    string(3) "pro"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [2]=>
+  array(4) {
+    [0]=>
+    string(3) "pri"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(true)
+  }
+}
+int(2)
+"#,
+    );
+}
