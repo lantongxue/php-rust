@@ -44517,3 +44517,2999 @@ int(3)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_strings_arrays_math_round101() {
+    // Round 101: scouting found no new engine gap (360 cases
+    // across 18 batteries SP-TG, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). Strings thirteenth pass:
+    // str_replace count, substr_count, str_split unicode, str_pad
+    // numeric, wordwrap cut, str_repeat, strtr array, trim masks,
+    // explode empty/limit ValueError, implode nested Array-warning,
+    // strcmp family, levenshtein costs, similar_text percent,
+    // soundex/metaphone, str_shuffle sorted, chunk_split,
+    // str_ireplace, parse_str, str_increment/str_decrement,
+    // htmlspecialchars; arrays twelfth pass: array_combine
+    // (mismatch ValueError), array_diff/udiff, array_intersect/
+    // uintersect, array_fill/fill_keys, array_pad, array_reverse,
+    // array_slice negative, array_splice, array_keys search,
+    // array_search/in_array strict, array_sum strings, array_unique
+    // regular, array_walk_recursive, array_map multi, array_filter
+    // falsy, array_reduce string, list() assign, array_key_exists,
+    // array_is_list, compact/extract; numbers/math twelfth pass:
+    // pow ints, sqrt, log variants, round precision, ceil/floor
+    // negative, abs, intdiv, fmod, deg/rad, trig, hypot/atan2,
+    // bindec/octdec, hexdec, base_convert, number_format,
+    // is_numeric, intval bases, floatval forms, mt_rand seeded,
+    // random_int fixed.
+    // round101 case: sp-chunk-split8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(chunk_split('abcdef101', 3, '-'), chunk_split('ab', 5, '|'), chunk_split('', 1, '-'), chunk_split('abc', 2, ''), chunk_split('a', 1, 'END'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-chunk-split8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-chunk-split8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "abc-def-101-"
+string(3) "ab|"
+string(1) "-"
+string(3) "abc"
+string(4) "aEND"
+"#,
+    );
+    // round101 case: sp-explode-empty8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { var_dump(explode('', 'abc')); } catch (ValueError $e) { var_dump('empty-sep-threw'); } try { var_dump(explode(',', 'abc', 0)); } catch (ValueError $e) { var_dump('zero-limit-threw'); } var_dump(explode(',', 'a,b,c', -1), explode(',', ',a,', 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-explode-empty8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-explode-empty8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "empty-sep-threw"
+array(1) {
+  [0]=>
+  string(3) "abc"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(3) {
+  [0]=>
+  string(0) ""
+  [1]=>
+  string(1) "a"
+  [2]=>
+  string(0) ""
+}
+"#,
+    );
+    // round101 case: sp-htmlspecialchars8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(htmlspecialchars('<a href="x">&\'q\'</a>'), htmlspecialchars('a & b', ENT_QUOTES), html_entity_decode('&lt;b&gt; &amp; &quot;q&quot;'), htmlspecialchars('héllo', ENT_QUOTES, 'UTF-8'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-htmlspecialchars8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-htmlspecialchars8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(56) "&lt;a href=&quot;x&quot;&gt;&amp;&#039;q&#039;&lt;/a&gt;"
+string(9) "a &amp; b"
+string(9) "<b> & "q""
+string(6) "héllo"
+"#,
+    );
+    // round101 case: sp-implode-nested8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$log = []; set_error_handler(function ($no, $s) use (&$log) { $log[] = [$no, $s]; return true; }); $r = implode(',', [['a'], 'b']); restore_error_handler(); var_dump($log, $r);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-implode-nested8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-implode-nested8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(26) "Array to string conversion"
+  }
+}
+string(7) "Array,b"
+"#,
+    );
+    // round101 case: sp-levenshtein8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(levenshtein('kitten', 'sitting'), levenshtein('hello', 'hallo'), levenshtein('abc', 'abc'), levenshtein('flaw', 'lawn', 1, 2, 3), levenshtein('', 'abc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-levenshtein8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-levenshtein8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(1)
+int(0)
+int(4)
+int(3)
+"#,
+    );
+    // round101 case: sp-parse-str8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"parse_str('a=1&b=2&c=hello%20world', $o); var_dump($o); parse_str('x[]=1&x[]=2&y[z]=3', $o2); var_dump($o2); parse_str('a=1&a=2', $o3); var_dump($o3);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-parse-str8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-parse-str8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  string(1) "2"
+  ["c"]=>
+  string(11) "hello world"
+}
+array(2) {
+  ["x"]=>
+  array(2) {
+    [0]=>
+    string(1) "1"
+    [1]=>
+    string(1) "2"
+  }
+  ["y"]=>
+  array(1) {
+    ["z"]=>
+    string(1) "3"
+  }
+}
+array(1) {
+  ["a"]=>
+  string(1) "2"
+}
+"#,
+    );
+    // round101 case: sp-similar-text8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(similar_text('hello', 'hallo', $p), $p, similar_text('abc', 'abc', $q), $q, similar_text('a', 'b', $r), $r);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-similar-text8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-similar-text8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+float(80)
+int(3)
+float(100)
+int(0)
+float(0)
+"#,
+    );
+    // round101 case: sp-soundex8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(soundex('Euler'), soundex('Ellery'), metaphone('hello'), metaphone('world'), soundex('101'), metaphone('programming'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-soundex8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-soundex8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "E460"
+string(4) "E460"
+string(2) "HL"
+string(4) "WRLT"
+string(4) "0000"
+string(7) "PRKRMNK"
+"#,
+    );
+    // round101 case: sp-str-increment8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_increment('a'), str_increment('z'), str_increment('A9'), str_increment('aZ9'), str_decrement('b'), str_decrement('c'), str_decrement('AA'), str_increment('a1'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-str-increment8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-str-increment8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "b"
+string(2) "aa"
+string(2) "B0"
+string(3) "bA0"
+string(1) "a"
+string(1) "b"
+string(1) "Z"
+string(2) "a2"
+"#,
+    );
+    // round101 case: sp-str-ireplace8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_ireplace('HELLO', 'hi', 'say HELLO hello'), str_ireplace(['A', 'B'], ['1', '2'], 'aAbB'), str_ireplace('x', 'y', 'abc', $c), $c);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-str-ireplace8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-str-ireplace8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "say hi hi"
+string(4) "1122"
+string(3) "abc"
+int(0)
+"#,
+    );
+    // round101 case: sp-str-pad-num8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_pad('ab', 7, '12', STR_PAD_BOTH), str_pad('ab', 5, '0', STR_PAD_LEFT), str_pad('101', 6, '-', STR_PAD_RIGHT), str_pad('x', 1, '0'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-str-pad-num8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-str-pad-num8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "12ab121"
+string(5) "000ab"
+string(6) "101---"
+string(1) "x"
+"#,
+    );
+    // round101 case: sp-str-repeat8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_repeat('ab', 0), str_repeat('ab', 1), str_repeat('x', 101), strlen(str_repeat('ab101', 3)), str_repeat('', 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-str-repeat8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-str-repeat8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(0) ""
+string(2) "ab"
+string(101) "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+int(15)
+string(0) ""
+"#,
+    );
+    // round101 case: sp-str-replace-count8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_replace('a', 'X', 'aaa', $c), $c, str_replace(['a', 'b'], ['X', 'Y'], 'aabb', $c2), $c2, str_replace('z', 'Z', 'abc', $c3), $c3);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-str-replace-count8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-str-replace-count8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "XXX"
+int(3)
+string(4) "XXYY"
+int(4)
+string(3) "abc"
+int(0)
+"#,
+    );
+    // round101 case: sp-str-shuffle-sorted8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = str_shuffle('aabbcc101'); $a = str_split($s); sort($a); var_dump(implode('', $a), strlen($s)); $t = str_shuffle('xyz101'); $c = str_split($t); sort($c); var_dump(implode('', $c));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-str-shuffle-sorted8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-str-shuffle-sorted8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "011aabbcc"
+int(9)
+string(6) "011xyz"
+"#,
+    );
+    // round101 case: sp-str-split-unicode8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_split('héllo', 2), str_split('日本語', 1), str_split('ab', 1), str_split('a101b', 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-str-split-unicode8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-str-split-unicode8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(2) "h�"
+  [1]=>
+  string(2) "�l"
+  [2]=>
+  string(2) "lo"
+}
+array(9) {
+  [0]=>
+  string(1) "�"
+  [1]=>
+  string(1) "�"
+  [2]=>
+  string(1) "�"
+  [3]=>
+  string(1) "�"
+  [4]=>
+  string(1) "�"
+  [5]=>
+  string(1) "�"
+  [6]=>
+  string(1) "�"
+  [7]=>
+  string(1) "�"
+  [8]=>
+  string(1) "�"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(3) {
+  [0]=>
+  string(2) "a1"
+  [1]=>
+  string(2) "01"
+  [2]=>
+  string(1) "b"
+}
+"#,
+    );
+    // round101 case: sp-strcmp8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strcmp('abc', 'abd'), strcmp('abd', 'abc'), strcmp('abc', 'abc'), strcasecmp('ABC', 'abc'), strnatcmp('a2', 'a10'), strnatcasecmp('A10', 'a2'), strcoll('b', 'a'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-strcmp8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-strcmp8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-1)
+int(1)
+int(0)
+int(0)
+int(-1)
+int(1)
+int(1)
+"#,
+    );
+    // round101 case: sp-strtr-array8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('hello101', ['hell' => 'H', 'llo' => 'L', 'o' => '0']), strtr('aab', ['aa' => 'X', 'a' => 'Y']), strtr('xyz', ['x' => '1', 'y' => '2', 'z' => '3']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-strtr-array8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-strtr-array8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "H0101"
+string(2) "Xb"
+string(3) "123"
+"#,
+    );
+    // round101 case: sp-substr-count8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(substr_count('ababab', 'ab'), substr_count('ababab', 'ab', 2), substr_count('ababab', 'ab', 2, 2), substr_count('aaa', 'aa'), substr_count('hello101', 'l', 3, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-substr-count8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-substr-count8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(2)
+int(1)
+int(1)
+int(1)
+"#,
+    );
+    // round101 case: sp-trim-mask8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(trim("\t\n101\r\n", " \t\n\r"), trim('xx101xx', 'x'), ltrim('...a...', '.'), rtrim('b!!!', '!'), trim('  101  '), trim("\x0B\x0C101\x0B\x0C", " \t\n\r\x0B\x0C"));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-trim-mask8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-trim-mask8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "101"
+string(3) "101"
+string(4) "a..."
+string(1) "b"
+string(3) "101"
+string(3) "101"
+"#,
+    );
+    // round101 case: sp-wordwrap-cut8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(wordwrap('aa bb cc101', 3, '|', true), wordwrap('aaaaaaaaaa', 3, '|', true), wordwrap('short', 10, '|'), wordwrap('a b c d e', 2, "\n", true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sp-wordwrap-cut8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sp-wordwrap-cut8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "aa|bb|cc1|01"
+string(13) "aaa|aaa|aaa|a"
+string(5) "short"
+string(9) "a
+b
+c
+d
+e"
+"#,
+    );
+    // round101 case: sq-array-combine8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { array_combine(['a'], [1, 2]); var_dump('no-throw'); } catch (ValueError $e) { var_dump('combine-mismatch-threw'); } var_dump(array_combine(['a', 'b'], [1, 2]), array_combine([], []), array_combine(['a', 'a'], [1, 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-combine8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-combine8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(22) "combine-mismatch-threw"
+array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(0) {
+}
+array(1) {
+  ["a"]=>
+  int(2)
+}
+"#,
+    );
+    // round101 case: sq-array-diff8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_diff([1, 2, 3, 4], [2, 4]), array_diff(['a' => 1, 'b' => 2], ['b' => 2]), array_udiff([1, 2, 3], [2], fn($a, $b) => $a <=> $b));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-diff8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-diff8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(3)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round101 case: sq-array-fill8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill(0, 3, 'x'), array_fill(-2, 2, 101), array_fill_keys(['a', 'b'], 0), array_fill_keys([], 'x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-fill8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-fill8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+  [2]=>
+  string(1) "x"
+}
+array(2) {
+  [-2]=>
+  int(101)
+  [-1]=>
+  int(101)
+}
+array(2) {
+  ["a"]=>
+  int(0)
+  ["b"]=>
+  int(0)
+}
+array(0) {
+}
+"#,
+    );
+    // round101 case: sq-array-filter-falsy8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_filter([0, 1, '', 'x', false, null, [], 2]), array_filter(['a' => 0, 'b' => 1, 'c' => '']), array_filter([1, 2, 3], fn($v) => $v % 2 === 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-filter-falsy8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-filter-falsy8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [1]=>
+  int(1)
+  [3]=>
+  string(1) "x"
+  [7]=>
+  int(2)
+}
+array(1) {
+  ["b"]=>
+  int(1)
+}
+array(1) {
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round101 case: sq-array-intersect8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_intersect([1, 2, 3], [2, 3, 4]), array_intersect(['a' => 1, 'b' => 2], ['a' => 1]), array_uintersect([1, 2, 3], [2, 3], fn($a, $b) => $a <=> $b));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-intersect8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-intersect8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round101 case: sq-array-is-list8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_is_list([1, 2, 3]), array_is_list([]), array_is_list([0 => 1, 2 => 2]), array_is_list(['0' => 'a', '1' => 'b']), array_is_list([1 => 'a']), array_is_list(range(1, 5)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-is-list8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-is-list8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round101 case: sq-array-key-exists8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_key_exists('a', ['a' => null]), isset(['a' => null]['a']), array_key_exists(0, [1, 2]), array_key_exists('x', []), key_exists('a', ['a' => 1]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-key-exists8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-key-exists8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round101 case: sq-array-keys-search8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_keys(['a' => 1, 'b' => '1', 'c' => 1], '1'), array_keys(['a' => 1, 'b' => '1'], '1', true), array_keys([1, 2, 1], 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-keys-search8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-keys-search8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+array(1) {
+  [0]=>
+  string(1) "b"
+}
+array(0) {
+}
+"#,
+    );
+    // round101 case: sq-array-map-multi8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_map(fn($a, $b) => $a + $b, [1, 2, 3], [10, 20]), array_map(null, [1, 2], ['a']), array_map('strtoupper', ['a', 'b']), array_map(fn($v) => $v, []));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-map-multi8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-map-multi8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(11)
+  [1]=>
+  int(22)
+  [2]=>
+  int(3)
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "a"
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    NULL
+  }
+}
+array(2) {
+  [0]=>
+  string(1) "A"
+  [1]=>
+  string(1) "B"
+}
+array(0) {
+}
+"#,
+    );
+    // round101 case: sq-array-pad8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_pad([1, 2], 4, 0), array_pad([1, 2], -4, 0), array_pad([1, 2, 3], 2, 0), array_pad([], 2, 'x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-pad8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-pad8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(0)
+  [3]=>
+  int(0)
+}
+array(4) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(0)
+  [2]=>
+  int(1)
+  [3]=>
+  int(2)
+}
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(2) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+}
+"#,
+    );
+    // round101 case: sq-array-reduce-str8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reduce(['a', 'b', 'c'], fn($c, $v) => $c . $v, ''), array_reduce([1, 2, 3], fn($c, $v) => $c + $v, 101), array_reduce([], fn($c, $v) => $c, 'init'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-reduce-str8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-reduce-str8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "abc"
+int(107)
+string(4) "init"
+"#,
+    );
+    // round101 case: sq-array-reverse8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reverse([1, 2, 3]), array_reverse(['a' => 1, 'b' => 2], true), array_reverse(['a' => 1, 'b' => 2]), array_reverse([]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-reverse8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-reverse8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+array(0) {
+}
+"#,
+    );
+    // round101 case: sq-array-search8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_search('1', [1, 2, '1']), array_search('1', [1, 2, '1'], true), in_array(1, ['1', 2]), in_array(1, ['1', 2], true), array_search(99, [1, 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-search8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-search8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+int(2)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round101 case: sq-array-slice-neg8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_slice([1, 2, 3, 4, 5], -3), array_slice([1, 2, 3, 4, 5], 1, -1), array_slice(['a' => 1, 'b' => 2], -1, null, true), array_slice([1, 2], 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-slice-neg8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-slice-neg8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(4)
+  [2]=>
+  int(5)
+}
+array(3) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+  [2]=>
+  int(4)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+array(0) {
+}
+"#,
+    );
+    // round101 case: sq-array-splice8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2, 3, 4, 5]; var_dump(array_splice($a, 2), $a); $b = [1, 2, 3]; var_dump(array_splice($b, -1, 1, [9, 8]), $b); $c = [1, 2]; var_dump(array_splice($c, 5, 1, [7]), $c);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-splice8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-splice8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(4)
+  [2]=>
+  int(5)
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+array(1) {
+  [0]=>
+  int(3)
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(9)
+  [3]=>
+  int(8)
+}
+array(0) {
+}
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(7)
+}
+"#,
+    );
+    // round101 case: sq-array-sum-str8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_sum(['1', '2.5', 3]), array_sum(['a', 1]), array_sum([1, '2x']), array_product(['2', 3]), array_sum([true, false, 1]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-sum-str8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-sum-str8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: array_sum(): Addition is not supported on type string in Command line code on line 1
+
+Warning: A non-numeric value encountered in Command line code on line 1
+float(6.5)
+int(1)
+int(3)
+int(6)
+int(2)
+"#,
+    );
+    // round101 case: sq-array-unique-regular8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_unique([1, '1', 1.0, true], SORT_REGULAR), array_unique([1, '1', 1.0, true], SORT_NUMERIC), array_unique(['b', 'a', 'b'], SORT_STRING));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-unique-regular8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-unique-regular8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  int(1)
+}
+array(1) {
+  [0]=>
+  int(1)
+}
+array(2) {
+  [0]=>
+  string(1) "b"
+  [1]=>
+  string(1) "a"
+}
+"#,
+    );
+    // round101 case: sq-array-walk-recursive8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => [1, 2], 'y' => [3]]; array_walk_recursive($a, function (&$v) { $v *= 10; }); var_dump($a); $b = [1, [2, [3]]]; $out = []; array_walk_recursive($b, function ($v) use (&$out) { $out[] = $v; }); var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-array-walk-recursive8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-array-walk-recursive8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["x"]=>
+  array(2) {
+    [0]=>
+    int(10)
+    [1]=>
+    int(20)
+  }
+  ["y"]=>
+  array(1) {
+    [0]=>
+    int(30)
+  }
+}
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round101 case: sq-compact-extract8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $b = 2; var_dump(compact('a', 'b'), compact(['a', 'b', 'nosuch'])); $arr = ['x' => 10, 'y' => 20]; extract($arr); var_dump($x, $y); extract(['x' => 99], EXTR_SKIP); var_dump($x);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-compact-extract8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-compact-extract8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: compact(): Undefined variable $nosuch in Command line code on line 1
+array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+int(10)
+int(20)
+int(10)
+"#,
+    );
+    // round101 case: sq-list-assign8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"[$a, $b] = [1, 2]; var_dump($a, $b); list($c, , $d) = [1, 2, 3]; var_dump($c, $d); ['x' => $e, 'y' => $f] = ['x' => 10, 'y' => 20]; var_dump($e, $f); [$g, [$h, $i]] = [1, [2, 3]]; var_dump($g, $h, $i);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sq-list-assign8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sq-list-assign8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(1)
+int(3)
+int(10)
+int(20)
+int(1)
+int(2)
+int(3)
+"#,
+    );
+    // round101 case: sr-abs-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(abs(-101), abs(101), abs(-1.5), abs(0), abs(PHP_INT_MIN + 1), abs(-PHP_INT_MAX));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-abs-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-abs-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(101)
+int(101)
+float(1.5)
+int(0)
+int(9223372036854775807)
+int(9223372036854775807)
+"#,
+    );
+    // round101 case: sr-base-convert8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base_convert('101', 2, 10), base_convert('ff', 16, 2), base_convert('255', 10, 16), base_convert('777', 8, 10), base_convert('z', 36, 10), base_convert('10', 10, 36));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-base-convert8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-base-convert8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "5"
+string(8) "11111111"
+string(2) "ff"
+string(3) "511"
+string(2) "35"
+string(1) "a"
+"#,
+    );
+    // round101 case: sr-bindec-octdec8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(bindec('101'), bindec('1111'), octdec('777'), octdec('10'), bindec('0'), octdec('0'), bindec('101010'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-bindec-octdec8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-bindec-octdec8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(15)
+int(511)
+int(8)
+int(0)
+int(0)
+int(42)
+"#,
+    );
+    // round101 case: sr-ceil-floor-neg8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(ceil(-1.5), floor(-1.5), ceil(1.5), floor(1.5), ceil(-0.1), floor(-0.1), ceil(0.0), floor(0.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-ceil-floor-neg8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-ceil-floor-neg8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(-1)
+float(-2)
+float(2)
+float(1)
+float(-0)
+float(-1)
+float(0)
+float(0)
+"#,
+    );
+    // round101 case: sr-deg-rad8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(deg2rad(360), deg2rad(45), rad2deg(M_PI * 2), rad2deg(1), deg2rad(270), rad2deg(M_PI / 4));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-deg-rad8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-deg-rad8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(6.283185307179586)
+float(0.7853981633974483)
+float(360)
+float(57.29577951308232)
+float(4.71238898038469)
+float(45)
+"#,
+    );
+    // round101 case: sr-floatval-forms8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floatval('101.5'), floatval('1e3'), floatval('  -2.5 '), floatval('101abc'), floatval(''), floatval(true), floatval(null), floatval('0x10'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-floatval-forms8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-floatval-forms8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(101.5)
+float(1000)
+float(-2.5)
+float(101)
+float(0)
+float(1)
+float(0)
+float(0)
+"#,
+    );
+    // round101 case: sr-fmod-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fmod(10.5, 3), fmod(-10.5, 3), fmod(10.5, -3), fmod(5, 2.5), fmod(0, 5), fmod(7.25, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-fmod-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-fmod-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(1.5)
+float(-1.5)
+float(1.5)
+float(0)
+float(0)
+float(1.25)
+"#,
+    );
+    // round101 case: sr-hexdec-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(hexdec('FF'), hexdec('ff'), hexdec('0xFF'), hexdec('10'), hexdec('deadbeef'), hexdec('0'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-hexdec-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-hexdec-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(255)
+int(255)
+int(255)
+int(16)
+int(3735928559)
+int(0)
+"#,
+    );
+    // round101 case: sr-hypot-atan28
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(hypot(6, 8), hypot(1, 1), hypot(0, 5), atan2(0, -1), atan2(1, 0), atan2(-1, 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-hypot-atan28 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-hypot-atan28 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(10)
+float(1.4142135623730951)
+float(5)
+float(3.141592653589793)
+float(1.5707963267948966)
+float(-1.5707963267948966)
+"#,
+    );
+    // round101 case: sr-intdiv-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intdiv(10, 3), intdiv(-10, 3), intdiv(10, -3), intdiv(-10, -3), intdiv(0, 7), intdiv(101, 7));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-intdiv-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-intdiv-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(-3)
+int(-3)
+int(3)
+int(0)
+int(14)
+"#,
+    );
+    // round101 case: sr-intval-bases8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('101', 2), intval('101', 8), intval('101', 16), intval('101', 36), intval('0b101', 0), intval('010', 0), intval(' 101 ', 10), intval(99.9));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-intval-bases8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-intval-bases8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(65)
+int(257)
+int(1297)
+int(5)
+int(8)
+int(101)
+int(99)
+"#,
+    );
+    // round101 case: sr-is-numeric8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_numeric('101'), is_numeric('1.5e3'), is_numeric('+101'), is_numeric('-101'), is_numeric('0b101'), is_numeric(' 101 '), is_numeric('1_000'), is_numeric('NaN'), is_numeric(101));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-is-numeric8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-is-numeric8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round101 case: sr-log-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(log(1000, 10), log(2), log1p(0.5), log1p(-0.5), expm1(0), expm1(1), log10(101), log(1024, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-log-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-log-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3)
+float(0.6931471805599453)
+float(0.4054651081081644)
+float(-0.6931471805599453)
+float(0)
+float(1.718281828459045)
+float(2.0043213737826426)
+float(10)
+"#,
+    );
+    // round101 case: sr-mt-rand-seeded8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(101); var_dump(mt_rand(), mt_rand(), mt_rand(0, 101), mt_rand(5, 5)); mt_srand(101); var_dump(mt_rand());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-mt-rand-seeded8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-mt-rand-seeded8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1108957615)
+int(1186571013)
+int(13)
+int(5)
+int(1108957615)
+"#,
+    );
+    // round101 case: sr-number-format8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(1234567.891, 2), number_format(1234567.891, 0), number_format(1000, 2, ',', '.'), number_format(-99.9, 1), number_format(0, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-number-format8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-number-format8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "1,234,567.89"
+string(9) "1,234,568"
+string(8) "1.000,00"
+string(5) "-99.9"
+string(4) "0.00"
+"#,
+    );
+    // round101 case: sr-pow-int8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, 10), pow(3, 3), pow(10, 0), pow(0, 5), pow(-3, 2), pow(2, -1), pow(5, 0.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-pow-int8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-pow-int8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1024)
+int(27)
+int(1)
+int(0)
+int(9)
+float(0.5)
+float(2.23606797749979)
+"#,
+    );
+    // round101 case: sr-random-int8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(random_int(7, 7), random_int(-5, -5), random_int(0, 0), random_int(0, 1000) >= 0 && random_int(0, 1000) <= 1000, random_int(1, 2) >= 1 && random_int(1, 2) <= 2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-random-int8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-random-int8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(7)
+int(-5)
+int(0)
+bool(true)
+bool(true)
+"#,
+    );
+    // round101 case: sr-round-prec8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(123.456, 2), round(123.456, -1), round(123.456, 0), round(0.125, 2), round(-123.456, 2), round(999.5, 0), round(2.675, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-round-prec8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-round-prec8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(123.46)
+float(120)
+float(123)
+float(0.13)
+float(-123.46)
+float(1000)
+float(2.68)
+"#,
+    );
+    // round101 case: sr-sqrt-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sqrt(16), sqrt(2), sqrt(0), sqrt(10000), sqrt(0.5), sqrt(1e6));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-sqrt-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-sqrt-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4)
+float(1.4142135623730951)
+float(0)
+float(100)
+float(0.7071067811865476)
+float(1000)
+"#,
+    );
+    // round101 case: sr-trig-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sin(M_PI / 6), cos(M_PI / 3), tan(M_PI / 4), asin(0.5), acos(0.5), atan(1), atan2(3, 4), sinh(0), cosh(0), tanh(1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 sr-trig-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 sr-trig-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0.49999999999999994)
+float(0.5000000000000001)
+float(0.9999999999999999)
+float(0.5235987755982989)
+float(1.0471975511965979)
+float(0.7853981633974483)
+float(0.6435011087932844)
+float(0)
+float(1)
+float(0.7615941559557649)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_datetime_types_oop_round101() {
+    // Round 101: date/time twelfth pass, types/casts twelfth
+    // pass, OOP thirteenth pass. Date/time: fixed timestamps, date/
+    // gmdate codes, mktime/gmmktime, strtotime absolute/relative,
+    // DateTime add/sub, date_diff, DateInterval format, DatePeriod,
+    // timezone offsets (DST), date_parse, checkdate, idate, getdate
+    // fixed, date_sunrise/sunset, createFromFormat '!' prefix,
+    // DateTime compare, DateTimeImmutable, timezone_name_from_abbr,
+    // microtime range. Types/casts: gettype all, settype chain,
+    // boolval, intval/floatval strings, __toString/Array-warning
+    // string cast, is_scalar/is_callable, empty variants, isset
+    // nested, var_dump types, print_r nested, var_export types,
+    // serialize roundtrip, json_encode types, (array)/(object)
+    // casts, type juggling, get_debug_type, is_countable/is_iterable,
+    // unset nested. OOP: abstract + final, interfaces, trait alias/
+    // insteadof, backed enum, clone shallow, magic accessors,
+    // __call/__callStatic variadic, __invoke, __toString context,
+    // __debugInfo, __serialize/__unserialize, destructor order,
+    // late static binding, visibility reflection, anonymous class
+    // with args, class const visibility, instanceof self/parent,
+    // final method, readonly props, reflection methods.
+    // round101 case: ss-checkdate8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(checkdate(2, 29, 2024), checkdate(2, 29, 2023), checkdate(0, 1, 2024), checkdate(13, 1, 2024), checkdate(4, 31, 2024), checkdate(12, 31, 2024));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-checkdate8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-checkdate8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round101 case: ss-createformat-bang8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = DateTime::createFromFormat('!Y-m-d', '2024-03-15'); var_dump($d->format('Y-m-d H:i:s')); $e = DateTime::createFromFormat('!d/m/Y H:i', '15/03/2024 10:20'); var_dump($e->format('Y-m-d H:i:s')); $f = DateTime::createFromFormat('Y-m-d', '2024-02-30'); var_dump($f === false, DateTime::getLastErrors()['warning_count']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-createformat-bang8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-createformat-bang8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2024-03-15 00:00:00"
+string(19) "2024-03-15 10:20:00"
+bool(false)
+int(1)
+"#,
+    );
+    // round101 case: ss-date-format8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i:s', 1700000000), date('D, d M Y', 1700000000), date('U', 1700000000), date('z W', 1700000000), date('a A g G h H', 1700000000), date('Y-m-d', 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-date-format8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-date-format8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 22:13:20"
+string(16) "Tue, 14 Nov 2023"
+string(10) "1700000000"
+string(6) "317 46"
+string(17) "pm PM 10 22 10 22"
+string(10) "1970-01-01"
+"#,
+    );
+    // round101 case: ss-date-parse8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_parse('2024-02-29 10:20:30'), date_parse('2024-13-40'), date_parse_from_format('Y-m-d', '2024-03-15'), date_parse_from_format('d/m/Y', '15/03/2024'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-date-parse8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-date-parse8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(12) {
+  ["year"]=>
+  int(2024)
+  ["month"]=>
+  int(2)
+  ["day"]=>
+  int(29)
+  ["hour"]=>
+  int(10)
+  ["minute"]=>
+  int(20)
+  ["second"]=>
+  int(30)
+  ["fraction"]=>
+  float(0)
+  ["warning_count"]=>
+  int(0)
+  ["warnings"]=>
+  array(0) {
+  }
+  ["error_count"]=>
+  int(0)
+  ["errors"]=>
+  array(0) {
+  }
+  ["is_localtime"]=>
+  bool(false)
+}
+array(15) {
+  ["year"]=>
+  int(2024)
+  ["month"]=>
+  int(1)
+  ["day"]=>
+  int(1)
+  ["hour"]=>
+  bool(false)
+  ["minute"]=>
+  bool(false)
+  ["second"]=>
+  bool(false)
+  ["fraction"]=>
+  bool(false)
+  ["warning_count"]=>
+  int(0)
+  ["warnings"]=>
+  array(0) {
+  }
+  ["error_count"]=>
+  int(1)
+  ["errors"]=>
+  array(1) {
+    [6]=>
+    string(20) "Unexpected character"
+  }
+  ["is_localtime"]=>
+  bool(true)
+  ["zone_type"]=>
+  int(1)
+  ["zone"]=>
+  int(-144000)
+  ["is_dst"]=>
+  bool(false)
+}
+array(12) {
+  ["year"]=>
+  int(2024)
+  ["month"]=>
+  int(3)
+  ["day"]=>
+  int(15)
+  ["hour"]=>
+  bool(false)
+  ["minute"]=>
+  bool(false)
+  ["second"]=>
+  bool(false)
+  ["fraction"]=>
+  bool(false)
+  ["warning_count"]=>
+  int(0)
+  ["warnings"]=>
+  array(0) {
+  }
+  ["error_count"]=>
+  int(0)
+  ["errors"]=>
+  array(0) {
+  }
+  ["is_localtime"]=>
+  bool(false)
+}
+array(12) {
+  ["year"]=>
+  int(2024)
+  ["month"]=>
+  int(3)
+  ["day"]=>
+  int(15)
+  ["hour"]=>
+  bool(false)
+  ["minute"]=>
+  bool(false)
+  ["second"]=>
+  bool(false)
+  ["fraction"]=>
+  bool(false)
+  ["warning_count"]=>
+  int(0)
+  ["warnings"]=>
+  array(0) {
+  }
+  ["error_count"]=>
+  int(0)
+  ["errors"]=>
+  array(0) {
+  }
+  ["is_localtime"]=>
+  bool(false)
+}
+"#,
+    );
+    // round101 case: ss-date-sun8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_sunrise(1700000000, SUNFUNCS_RET_TIMESTAMP, 0, 0), date_sunset(1700000000, SUNFUNCS_RET_TIMESTAMP, 0, 0), date_sunrise(1700000000, SUNFUNCS_RET_STRING, 51.5, 0), date_sun_info(1700000000, 51.5, 0)['sunrise'] > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-date-sun8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-date-sun8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+
+Deprecated: Constant SUNFUNCS_RET_STRING is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+int(1699940384)
+int(1699984141)
+string(5) "07:14"
+bool(true)
+"#,
+    );
+    // round101 case: ss-datetime-add8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2024-01-15 10:00:00', new DateTimeZone('UTC')); $d->add(new DateInterval('P10D')); var_dump($d->format('Y-m-d')); $d->sub(new DateInterval('P1M')); var_dump($d->format('Y-m-d')); $d->add(new DateInterval('PT2H30M')); var_dump($d->format('Y-m-d H:i'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-datetime-add8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-datetime-add8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2024-01-25"
+string(10) "2023-12-25"
+string(16) "2023-12-25 12:30"
+"#,
+    );
+    // round101 case: ss-datetime-compare8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2024-01-01', new DateTimeZone('UTC')); $b = new DateTime('2024-01-02', new DateTimeZone('UTC')); $c = new DateTime('2024-01-01', new DateTimeZone('UTC')); var_dump($a < $b, $a > $b, $a == $c, $a === $c, $a != $b, $a <=> $b, $b <=> $a, $a <=> $c);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-datetime-compare8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-datetime-compare8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+int(-1)
+int(1)
+int(0)
+"#,
+    );
+    // round101 case: ss-datetime-diff8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2024-01-01', new DateTimeZone('UTC')); $c = new DateTime('2024-03-15', new DateTimeZone('UTC')); $i = $a->diff($c); var_dump($i->days, $i->m, $i->d, $i->invert); $j = $c->diff($a); var_dump($j->days, $j->invert); var_dump($a->diff($a)->days);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-datetime-diff8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-datetime-diff8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(74)
+int(2)
+int(14)
+int(0)
+int(74)
+int(1)
+int(0)
+"#,
+    );
+    // round101 case: ss-datetime-immutable8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTimeImmutable('2024-01-15 10:00:00', new DateTimeZone('UTC')); $e = $d->modify('+1 day'); var_dump($d->format('Y-m-d'), $e->format('Y-m-d'), $d !== $e); $f = $d->setDate(2025, 6, 30); var_dump($d->format('Y-m-d'), $f->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-datetime-immutable8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-datetime-immutable8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2024-01-15"
+string(10) "2024-01-16"
+bool(true)
+string(10) "2024-01-15"
+string(10) "2025-06-30"
+"#,
+    );
+    // round101 case: ss-getdate-fixed8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$g = getdate(1700000000); var_dump($g['year'], $g['mon'], $g['mday'], $g['hours'], $g['minutes'], $g['seconds'], $g['yday'], $g['weekday'], $g['month']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-getdate-fixed8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-getdate-fixed8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+int(13)
+int(20)
+int(317)
+string(7) "Tuesday"
+string(8) "November"
+"#,
+    );
+    // round101 case: ss-gmdate8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gmdate('Y-m-d H:i:s', 1700000000), gmdate('D', 1700000000), gmdate('U', 1700000000), gmdate('Y-m-d', 0), gmdate('H:i', 3661));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-gmdate8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-gmdate8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 22:13:20"
+string(3) "Tue"
+string(10) "1700000000"
+string(10) "1970-01-01"
+string(5) "01:01"
+"#,
+    );
+    // round101 case: ss-idate8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(idate('Y', 1700000000), idate('m', 1700000000), idate('d', 1700000000), idate('H', 1700000000), idate('w', 1700000000), idate('z', 1700000000), idate('t', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-idate8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-idate8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+int(2)
+int(317)
+int(30)
+"#,
+    );
+    // round101 case: ss-interval-format8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = new DateInterval('P1Y2M3DT4H5M6S'); var_dump($i->format('%y years %m months %d days'), $i->format('%h:%i:%s'), $i->format('%a')); $k = DateInterval::createFromDateString('2 days'); var_dump($k->d, $k->format('%d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-interval-format8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-interval-format8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(23) "1 years 2 months 3 days"
+string(5) "4:5:6"
+string(9) "(unknown)"
+int(2)
+string(1) "2"
+"#,
+    );
+    // round101 case: ss-microtime-range8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_float(microtime(true)), microtime(true) > 1700000000, is_string(microtime()), str_contains(microtime(), ' '), time() >= 1700000000, date('Y', time()) >= '2024');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-microtime-range8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-microtime-range8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round101 case: ss-mktime-gmt8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(mktime(0, 0, 0, 1, 1, 2024), mktime(12, 30, 15, 6, 15, 2024), gmmktime(0, 0, 0, 1, 1, 2024), mktime(0, 0, 0, 2, 29, 2024), mktime(0, 0, 0, 13, 1, 2024));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-mktime-gmt8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-mktime-gmt8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1704067200)
+int(1718454615)
+int(1704067200)
+int(1709164800)
+int(1735689600)
+"#,
+    );
+    // round101 case: ss-period-iter8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = new DateTime('2024-01-01', new DateTimeZone('UTC')); $e = new DateTime('2024-01-05', new DateTimeZone('UTC')); $p = new DatePeriod($s, new DateInterval('P1D'), $e); $out = []; foreach ($p as $d) { $out[] = $d->format('m-d'); } var_dump($out); $p2 = new DatePeriod($s, new DateInterval('P1D'), 2); var_dump(iterator_count($p2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-period-iter8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-period-iter8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(5) "01-01"
+  [1]=>
+  string(5) "01-02"
+  [2]=>
+  string(5) "01-03"
+  [3]=>
+  string(5) "01-04"
+}
+int(3)
+"#,
+    );
+    // round101 case: ss-strtotime-abs8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('2024-01-01'), strtotime('2024-02-29 12:00:00'), strtotime('1970-01-01 00:00:00 UTC'), strtotime('2000-01-01'), strtotime('not a date'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-strtotime-abs8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-strtotime-abs8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1704067200)
+int(1709208000)
+int(0)
+int(946684800)
+bool(false)
+"#,
+    );
+    // round101 case: ss-strtotime-rel8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('+1 day', 1700000000), strtotime('-1 week', 1700000000), strtotime('next Monday', 1700000000), strtotime('last day of next month', 1700000000), strtotime('first day of January 2025', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-strtotime-rel8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-strtotime-rel8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1700086400)
+int(1699395200)
+int(1700438400)
+int(1704060800)
+int(1735689600)
+"#,
+    );
+    // round101 case: ss-timezone-abbr8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(timezone_name_from_abbr('EST'), timezone_name_from_abbr('PST', -8 * 3600), timezone_name_from_abbr(''), timezone_name_from_abbr('XYZ'), timezone_abbreviations_list()['est'][0]['timezone_id']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-timezone-abbr8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-timezone-abbr8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "America/New_York"
+string(19) "America/Los_Angeles"
+bool(false)
+bool(false)
+string(16) "America/New_York"
+"#,
+    );
+    // round101 case: ss-tz-offset8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$z = new DateTimeZone('America/New_York'); $w = new DateTime('2024-01-15 12:00:00', $z); $s = new DateTime('2024-07-15 12:00:00', $z); var_dump($w->getOffset(), $s->getOffset(), $w->format('T'), $s->format('T')); $u = new DateTimeZone('UTC'); var_dump((new DateTime('2024-01-15', $u))->getOffset());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 ss-tz-offset8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 ss-tz-offset8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-18000)
+int(-14400)
+string(3) "EST"
+string(3) "EDT"
+int(0)
+"#,
+    );
+    // round101 case: st-boolval-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(boolval(0), boolval(1), boolval(''), boolval('0'), boolval('00'), boolval('false'), boolval([]), boolval([0]), boolval(null), boolval(0.0), boolval(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-boolval-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-boolval-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round101 case: st-cast-array8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((array) 101, (array) 'ab', (array) null, (array) true, (array) 1.5, (array) new stdClass()); $o = new stdClass(); $o->a = 1; $o->b = 2; var_dump((array) $o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-cast-array8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-cast-array8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  int(101)
+}
+array(1) {
+  [0]=>
+  string(2) "ab"
+}
+array(0) {
+}
+array(1) {
+  [0]=>
+  bool(true)
+}
+array(1) {
+  [0]=>
+  float(1.5)
+}
+array(0) {
+}
+array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round101 case: st-cast-object8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((object) ['a' => 1, 'b' => 2], (object) 101, (object) 'ab', (object) null, (object) true, (object) 1.5, (object) []);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-cast-object8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-cast-object8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(stdClass)#1 (2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+object(stdClass)#2 (1) {
+  ["scalar"]=>
+  int(101)
+}
+object(stdClass)#3 (1) {
+  ["scalar"]=>
+  string(2) "ab"
+}
+object(stdClass)#4 (0) {
+}
+object(stdClass)#5 (1) {
+  ["scalar"]=>
+  bool(true)
+}
+object(stdClass)#6 (1) {
+  ["scalar"]=>
+  float(1.5)
+}
+object(stdClass)#7 (0) {
+}
+"#,
+    );
+    // round101 case: st-empty-variants8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(empty(0), empty(''), empty('0'), empty([]), empty(null), empty(false), empty(0.0), empty('00'), empty([0]), empty(' '), empty(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-empty-variants8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-empty-variants8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round101 case: st-floatval-forms8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floatval('101.5abc'), floatval('abc'), floatval('1e-3'), floatval('-0.5'), floatval(''), floatval(101), floatval(true), floatval('INF'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-floatval-forms8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-floatval-forms8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(101.5)
+float(0)
+float(0.001)
+float(-0.5)
+float(0)
+float(101)
+float(1)
+float(0)
+"#,
+    );
+    // round101 case: st-get-debug-type8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(get_debug_type(1), get_debug_type(1.5), get_debug_type('x'), get_debug_type(true), get_debug_type(null), get_debug_type([]), get_debug_type(new stdClass()), get_debug_type(new DateTime('2024-01-01')), get_debug_type(function () {}));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-get-debug-type8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-get-debug-type8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(5) "float"
+string(6) "string"
+string(4) "bool"
+string(4) "null"
+string(5) "array"
+string(8) "stdClass"
+string(8) "DateTime"
+string(7) "Closure"
+"#,
+    );
+    // round101 case: st-gettype-all8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gettype(1), gettype(1.5), gettype('x'), gettype(true), gettype(null), gettype([]), gettype(new stdClass()), gettype(function () {}), gettype(fopen('php://memory', 'r')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-gettype-all8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-gettype-all8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+string(6) "object"
+string(8) "resource"
+"#,
+    );
+    // round101 case: st-intval-strings8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('101abc'), intval('abc101'), intval('  42  '), intval('-42'), intval('1e3'), intval('0x10'), intval(''), intval(null), intval(true), intval(3.99));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-intval-strings8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-intval-strings8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(101)
+int(0)
+int(42)
+int(-42)
+int(1000)
+int(0)
+int(0)
+int(0)
+int(1)
+int(3)
+"#,
+    );
+    // round101 case: st-is-countable-iterable8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_countable([]), is_countable('x'), is_countable(new ArrayObject([])), is_countable(new stdClass()), is_iterable([]), is_iterable(new ArrayObject([])), is_iterable('x'), is_iterable(new stdClass()), is_iterable(101));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-is-countable-iterable8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-is-countable-iterable8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round101 case: st-is-scalar8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_scalar(1), is_scalar('x'), is_scalar(true), is_scalar([]), is_scalar(null), is_numeric('101'), is_numeric(101), is_callable('strlen'), is_callable('nosuchfn101'), is_callable([new stdClass(), 'x']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-is-scalar8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-is-scalar8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round101 case: st-isset-nested8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['y' => null, 'z' => 1]]; var_dump(isset($a['x']['y']), isset($a['x']['z']), isset($a['x']), isset($a['q']), isset($a['x']['y']['deep'])); $b = null; var_dump(isset($b), isset($b['x']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-isset-nested8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-isset-nested8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round101 case: st-json-encode-types8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode(101), json_encode(1.5), json_encode('s'), json_encode(true), json_encode(null), json_encode([1, 2]), json_encode(['a' => 1]), json_encode(new stdClass()), json_encode(new ArrayObject([1])));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-json-encode-types8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-json-encode-types8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "101"
+string(3) "1.5"
+string(3) ""s""
+string(4) "true"
+string(4) "null"
+string(5) "[1,2]"
+string(7) "{"a":1}"
+string(2) "{}"
+string(7) "{"0":1}"
+"#,
+    );
+    // round101 case: st-print-r-nested8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => [1, 2], 'y' => ['z' => 'w']]; var_dump(print_r($a, true), print_r(101, true), print_r(null, true), print_r(new stdClass(), true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-print-r-nested8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-print-r-nested8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(149) "Array
+(
+    [x] => Array
+        (
+            [0] => 1
+            [1] => 2
+        )
+
+    [y] => Array
+        (
+            [z] => w
+        )
+
+)
+"
+string(3) "101"
+string(0) ""
+string(20) "stdClass Object
+(
+)
+"
+"#,
+    );
+    // round101 case: st-serialize-roundtrip8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => [2, 3], 'z' => null]; $s = serialize($a); var_dump($s, unserialize($s)); $o = new stdClass(); $o->a = 101; $s2 = serialize($o); var_dump($s2, unserialize($s2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-serialize-roundtrip8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-serialize-roundtrip8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(58) "a:3:{s:1:"x";i:1;s:1:"y";a:2:{i:0;i:2;i:1;i:3;}s:1:"z";N;}"
+array(3) {
+  ["x"]=>
+  int(1)
+  ["y"]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    int(3)
+  }
+  ["z"]=>
+  NULL
+}
+string(33) "O:8:"stdClass":1:{s:1:"a";i:101;}"
+object(stdClass)#2 (1) {
+  ["a"]=>
+  int(101)
+}
+"#,
+    );
+    // round101 case: st-settype-chain8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = '101'; settype($v, 'int'); var_dump($v); settype($v, 'string'); var_dump($v); settype($v, 'float'); var_dump($v); settype($v, 'bool'); var_dump($v); settype($v, 'array'); var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-settype-chain8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-settype-chain8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(101)
+string(3) "101"
+float(101)
+bool(true)
+array(1) {
+  [0]=>
+  bool(true)
+}
+"#,
+    );
+    // round101 case: st-strval-tostring8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class ST101 { public function __toString(): string { return 'st101'; } } var_dump((string) new ST101(), strval(101), strval(1.5), strval(true), strval(null)); $log = []; set_error_handler(function ($no, $s) use (&$log) { $log[] = [$no, $s]; return true; }); $r = (string) ['a']; restore_error_handler(); var_dump($log, $r);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-strval-tostring8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-strval-tostring8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "st101"
+string(3) "101"
+string(3) "1.5"
+string(1) "1"
+string(0) ""
+array(1) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(26) "Array to string conversion"
+  }
+}
+string(5) "Array"
+"#,
+    );
+    // round101 case: st-type-juggling8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump('101' == 101, '101' === 101, '101' + 1, '101abc' + 1, '1' . 2, 1 . '2', '10' * '2', '10' - '3', '10' / '4', '10' % '3', '0' == false, '' == false, '0' == null);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-type-juggling8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-type-juggling8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: A non-numeric value encountered in Command line code on line 1
+bool(true)
+bool(false)
+int(102)
+int(102)
+string(2) "12"
+string(2) "12"
+int(20)
+int(7)
+float(2.5)
+int(1)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round101 case: st-unset-nested8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['y' => 1, 'z' => 2], 'w' => 3]; unset($a['x']['y']); var_dump($a); unset($a['w']); var_dump($a); $b = [1, 2, 3]; unset($b[1]); var_dump($b, array_values($b));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-unset-nested8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-unset-nested8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["x"]=>
+  array(1) {
+    ["z"]=>
+    int(2)
+  }
+  ["w"]=>
+  int(3)
+}
+array(1) {
+  ["x"]=>
+  array(1) {
+    ["z"]=>
+    int(2)
+  }
+}
+array(2) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(3)
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(3)
+}
+"#,
+    );
+    // round101 case: st-var-dump-types8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(101, 1.5, 's', true, null, [1, 'a'], new stdClass());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-var-dump-types8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-var-dump-types8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(101)
+float(1.5)
+string(1) "s"
+bool(true)
+NULL
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  string(1) "a"
+}
+object(stdClass)#1 (0) {
+}
+"#,
+    );
+    // round101 case: st-var-export-types8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(var_export(101, true), var_export(1.5, true), var_export('s', true), var_export(true, true), var_export(null, true), var_export([1, 'a'], true), var_export(new stdClass(), true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 st-var-export-types8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 st-var-export-types8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "101"
+string(3) "1.5"
+string(3) "'s'"
+string(4) "true"
+string(4) "NULL"
+string(31) "array (
+  0 => 1,
+  1 => 'a',
+)"
+string(17) "(object) array(
+)"
+"#,
+    );
+    // round101 case: su-abstract-final8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class AB101 { abstract public function m(): string; public function n(): string { return 'n101'; } } class CB101 extends AB101 { public function m(): string { return 'm101'; } } $o = new CB101(); var_dump($o->m(), $o->n(), $o instanceof AB101); $r = new ReflectionClass('AB101'); var_dump($r->isAbstract(), (new ReflectionClass('CB101'))->isAbstract());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-abstract-final8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-abstract-final8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "m101"
+string(4) "n101"
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round101 case: su-anon-class-args8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new class(5, 'x') { public function __construct(public int $n, public string $s) {} public function sum(): int { return $this->n + strlen($this->s); } }; var_dump($o->sum(), $o instanceof stdClass, get_parent_class($o), $o::class !== 'stdClass');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-anon-class-args8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-anon-class-args8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(6)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round101 case: su-backed-enum8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum EN101: int { case A = 1; case B = 2; public function label(): string { return 'case-' . $this->name; } } var_dump(EN101::A->label(), EN101::from(2), EN101::tryFrom(99), EN101::A->value, EN101::cases());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-backed-enum8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-backed-enum8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "case-A"
+enum(EN101::B)
+NULL
+int(1)
+array(2) {
+  [0]=>
+  enum(EN101::A)
+  [1]=>
+  enum(EN101::B)
+}
+"#,
+    );
+    // round101 case: su-call-static8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class CA101 { public function __call($m, $a) { return 'call:' . $m . ':' . implode(',', $a); } public static function __callStatic($m, $a) { return 'static:' . $m . ':' . implode(',', $a); } } $o = new CA101(); var_dump($o->foo(1, 2), CA101::bar('x'), $o->baz());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-call-static8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-call-static8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "call:foo:1,2"
+string(12) "static:bar:x"
+string(9) "call:baz:"
+"#,
+    );
+    // round101 case: su-class-const8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class CC101 { public const A = 1; protected const B = 2; private const C = 3; const D = 4; } var_dump(CC101::A, CC101::D); $r = new ReflectionClass('CC101'); var_dump($r->getConstant('A'), $r->getReflectionConstant('B')->isProtected(), $r->getReflectionConstant('C')->isPrivate(), $r->getReflectionConstant('D')->isPublic());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-class-const8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-class-const8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(4)
+int(1)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round101 case: su-clone-shallow8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class IN101 { public int $v = 1; } class OU101 { public IN101 $inner; public function __construct() { $this->inner = new IN101(); } } $a = new OU101(); $b = clone $a; var_dump($a->inner === $b->inner, $a !== $b); $b->inner->v = 101; var_dump($a->inner->v); $b->inner = new IN101(); var_dump($a->inner === $b->inner);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-clone-shallow8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-clone-shallow8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+int(101)
+bool(false)
+"#,
+    );
+    // round101 case: su-debuginfo8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class DI101 { public int $a = 1; private int $b = 2; public function __debugInfo(): array { return ['a' => $this->a * 101]; } } var_dump(new DI101());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-debuginfo8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-debuginfo8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(DI101)#1 (1) {
+  ["a"]=>
+  int(101)
+}
+"#,
+    );
+    // round101 case: su-destructor-order8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class DE101 { public string $n; public function __construct($n) { $this->n = $n; } public function __destruct() { echo 'd:' . $this->n . '|'; } } $a = new DE101('a'); $b = new DE101('b'); unset($a); echo 'mid|'; unset($b); echo 'end|';"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-destructor-order8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-destructor-order8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"d:a|mid|d:b|end|"#,
+    );
+    // round101 case: su-final-method8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class FM101 { final public function f(): string { return 'final101'; } public function g(): string { return 'g101'; } } class FS101 extends FM101 { public function g(): string { return 'g-child'; } } $o = new FS101(); var_dump($o->f(), $o->g()); $r = new ReflectionClass('FM101'); var_dump($r->getMethod('f')->isFinal(), $r->getMethod('g')->isFinal(), $r->isFinal());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-final-method8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-final-method8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "final101"
+string(7) "g-child"
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round101 case: su-instanceof-parent8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class PA101 { public function who(): string { return 'parent'; } } class CH101b extends PA101 { public function who(): string { return parent::who() . '-child'; } public function check(): bool { return $this instanceof PA101; } } $o = new CH101b(); var_dump($o->who(), $o->check(), $o instanceof PA101, $o instanceof CH101b, $o instanceof stdClass);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-instanceof-parent8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-instanceof-parent8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "parent-child"
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round101 case: su-interface-impl8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface IF101 { public function a(): int; } interface IG101 extends IF101 { public function b(): int; } class CI101 implements IG101 { public function a(): int { return 1; } public function b(): int { return 2; } } $o = new CI101(); var_dump($o->a(), $o->b(), $o instanceof IF101, $o instanceof IG101);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-interface-impl8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-interface-impl8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+bool(true)
+bool(true)
+"#,
+    );
+    // round101 case: su-invoke8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class IV101 { public function __invoke(int $x, int $y = 0): int { return $x + $y; } } $o = new IV101(); var_dump($o(3), $o(3, 4), is_callable($o), ($o)(10, 90));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-invoke8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-invoke8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(7)
+bool(true)
+int(100)
+"#,
+    );
+    // round101 case: su-magic-accessors8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class MG101 { private array $d = []; public function __get($k) { return $this->d[$k] ?? 'def101'; } public function __set($k, $v) { $this->d[$k] = $v; } public function __isset($k) { return isset($this->d[$k]); } public function __unset($k) { unset($this->d[$k]); } } $o = new MG101(); $o->x = 5; var_dump($o->x, $o->y, isset($o->x), isset($o->y)); unset($o->x); var_dump(isset($o->x), $o->x);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-magic-accessors8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-magic-accessors8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+string(6) "def101"
+bool(true)
+bool(false)
+bool(false)
+string(6) "def101"
+"#,
+    );
+    // round101 case: su-readonly8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class RO101 { public function __construct(public readonly int $v, public readonly string $s) {} } $o = new RO101(5, 'x'); var_dump($o->v, $o->s); try { $o->v = 6; } catch (Error $e) { var_dump('readonly-threw'); } var_dump($o->v); $r = new ReflectionClass('RO101'); var_dump($r->getProperty('v')->isReadOnly());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-readonly8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-readonly8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+string(1) "x"
+string(14) "readonly-threw"
+int(5)
+bool(true)
+"#,
+    );
+    // round101 case: su-reflection-methods8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class RM101 { public function a() {} protected function b() {} private function c() {} public static function d() {} } $r = new ReflectionClass('RM101'); $ms = []; foreach ($r->getMethods() as $m) { $ms[] = $m->getName(); } sort($ms); var_dump($ms, $r->hasMethod('a'), $r->hasMethod('zzz'), $r->getMethod('d')->isStatic());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-reflection-methods8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-reflection-methods8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+  [3]=>
+  string(1) "d"
+}
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round101 case: su-serialize-magic8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class SM101 { public int $v = 5; public function __serialize(): array { return ['v' => $this->v * 2]; } public function __unserialize(array $d): void { $this->v = $d['v']; } } $o = new SM101(); $s = serialize($o); var_dump($s); $u = unserialize($s); var_dump($u->v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-serialize-magic8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-serialize-magic8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(29) "O:5:"SM101":1:{s:1:"v";i:10;}"
+int(10)
+"#,
+    );
+    // round101 case: su-static-lsb8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class BA101 { public static string $who = 'base'; public static function who(): string { return static::$who; } public static function name(): string { return static::class; } } class CH101 extends BA101 { public static string $who = 'child'; } var_dump(BA101::who(), CH101::who(), BA101::name(), CH101::name());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-static-lsb8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-static-lsb8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "base"
+string(5) "child"
+string(5) "BA101"
+string(5) "CH101"
+"#,
+    );
+    // round101 case: su-tostring8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class TS101 { public function __toString(): string { return 'ts101'; } } $o = new TS101(); var_dump((string) $o, 'x' . $o, "$o", strval($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-tostring8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-tostring8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "ts101"
+string(6) "xts101"
+string(5) "ts101"
+string(5) "ts101"
+"#,
+    );
+    // round101 case: su-trait-use8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"trait TR101 { public function hello(): string { return 'hello101'; } public function who(): string { return 'trait'; } } trait TU101 { public function who(): string { return 'other'; } } class CT101 { use TR101, TU101 { TR101::who insteadof TU101; TU101::who as whoOther; } } $o = new CT101(); var_dump($o->hello(), $o->who(), $o->whoOther());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-trait-use8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-trait-use8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "hello101"
+string(5) "trait"
+string(5) "other"
+"#,
+    );
+    // round101 case: su-visibility-reflect8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class VI101 { public int $pub = 1; protected int $pro = 2; private int $pri = 3; } $r = new ReflectionClass('VI101'); var_dump($r->getProperty('pub')->isPublic(), $r->getProperty('pro')->isProtected(), $r->getProperty('pri')->isPrivate()); $o = new VI101(); var_dump($o->pub); $p = $r->getProperty('pri'); $p->setAccessible(true); var_dump($p->getValue($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round101 su-visibility-reflect8 rc: {out} {err}");
+    assert_eq!(err, "", "round101 su-visibility-reflect8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+int(1)
+
+Deprecated: Method ReflectionProperty::setAccessible() is deprecated since 8.5, as it has no effect since PHP 8.1 in Command line code on line 1
+int(3)
+"#,
+    );
+}
