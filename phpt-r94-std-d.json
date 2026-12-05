@@ -1,0 +1,374 @@
+{
+ "per_ext": {
+  "standard": {
+   "total": 937,
+   "oracle_pass": 813,
+   "oracle_fail": 35,
+   "skip": 89,
+   "rust_pass": 813,
+   "rust_fail": 35,
+   "rust_notrun": 0
+  }
+ },
+ "total": {
+  "total": 937,
+  "oracle_pass": 813,
+  "oracle_fail": 35,
+  "skip": 89,
+  "rust_pass": 813,
+  "rust_fail": 35,
+  "rust_notrun": 0
+ },
+ "failures": [
+  [
+   "ext/standard/tests/streams/bug70362.phpt",
+   "oracle-EXPECT",
+   "\\nWarning: copy(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/streams/bug70362.txt) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-bug70362.php on line 5\\n\\nWarning: copy(/home/hatch/work"
+  ],
+  [
+   "ext/standard/tests/streams/bug70362.phpt",
+   "rust",
+   "\\nWarning: copy(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/streams/bug70362.txt) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-bug70362.php on line 5\\n\\nWarning: copy(/home/hatch/work"
+  ],
+  [
+   "ext/standard/tests/streams/bug74090.phpt",
+   "oracle-EXPECT",
+   "\\nWarning: stream_socket_sendto(): Operation not permitted\\n in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-bug74090.php on line 21\\nbool(false)\\n"
+  ],
+  [
+   "ext/standard/tests/streams/bug74090.phpt",
+   "rust",
+   "\\nWarning: stream_socket_sendto(): Operation not permitted\\n in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-bug74090.php on line 21\\nbool(false)\\n"
+  ],
+  [
+   "ext/standard/tests/streams/bug74951.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: fopen(e0ploit://): Failed to open stream: operation failed in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-bug74951.php on line 7\\n"
+  ],
+  [
+   "ext/standard/tests/streams/bug74951.phpt",
+   "rust",
+   "\\nWarning: fopen(e0ploit://): Failed to open stream: operation failed in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-bug74951.php on line 7\\n"
+  ],
+  [
+   "ext/standard/tests/streams/gh20286.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Cannot redeclare function a() (previously declared in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-gh20286.php:14) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-gh20286.php on line 14\\nStack trace:\\n#0 /home/hatch/workspace/php-"
+  ],
+  [
+   "ext/standard/tests/streams/gh20286.phpt",
+   "rust",
+   "\\nFatal error: Cannot redeclare function a() (previously declared in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-gh20286.php:14) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-gh20286.php on line 14\\nStack trace:\\n#0 /home/hatch/workspace/php-"
+  ],
+  [
+   "ext/standard/tests/streams/gh8409.phpt",
+   "oracle-EXPECTF",
+   "ERROR: this should not be visible\\nOK: persistent stream closed\\n"
+  ],
+  [
+   "ext/standard/tests/streams/gh8409.phpt",
+   "rust",
+   "ERROR: this should not be visible\\nOK: persistent stream closed\\n"
+  ],
+  [
+   "ext/standard/tests/streams/glob-wrapper.phpt",
+   "oracle-EXPECTF",
+   "** Opening /home/hatch/workspace/php-src/ext/standard/tests/streams\\n\\nWarning: opendir(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/streams) is not within the allowed path(s): (/does_not_exist) in /home/hatch/workspace/php-src/ext/standard/tests/streams"
+  ],
+  [
+   "ext/standard/tests/streams/glob-wrapper.phpt",
+   "rust",
+   "** Opening /home/hatch/workspace/php-src/ext/standard/tests/streams\\n\\nWarning: opendir(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/standard/tests/streams) is not within the allowed path(s): (/does_not_exist) in /home/hatch/workspace/php-src/ext/standard/tests/streams"
+  ],
+  [
+   "ext/standard/tests/streams/oom_stream_copy_to_stream_memory.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12587008 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-oom_stream_copy_to_stream_memory.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-ph"
+  ],
+  [
+   "ext/standard/tests/streams/oom_stream_copy_to_stream_memory.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12587008 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-oom_stream_copy_to_stream_memory.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-ph"
+  ],
+  [
+   "ext/standard/tests/streams/oom_stream_get_contents.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12595200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-oom_stream_get_contents.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476"
+  ],
+  [
+   "ext/standard/tests/streams/oom_stream_get_contents.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 12595200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-oom_stream_get_contents.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476"
+  ],
+  [
+   "ext/standard/tests/streams/stream_get_line_oom_chunk_size.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104857600 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-stream_get_line_oom_chunk_size.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-php"
+  ],
+  [
+   "ext/standard/tests/streams/stream_get_line_oom_chunk_size.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104857600 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-phpt-124476-stream_get_line_oom_chunk_size.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/streams/.run-php"
+  ],
+  [
+   "ext/standard/tests/streams/stream_get_meta_data_file_variation4.phpt",
+   "oracle-EXPECTF",
+   "Create a file:\\narray(9) {\\n  [\"timed_out\"]=>\\n  bool(false)\\n  [\"blocked\"]=>\\n  bool(true)\\n  [\"eof\"]=>\\n  bool(false)\\n  [\"wrapper_type\"]=>\\n  string(9) \"plainfile\"\\n  [\"stream_type\"]=>\\n  string(5) \"STDIO\"\\n  [\"mode\"]=>\\n  string(2) \"w+\"\\n  [\"unread_bytes\"]=>\\n  int(0)\\n  [\"seekable\"]=>\\n  bool(true)\\n  [\"uri\"]=>\\n"
+  ],
+  [
+   "ext/standard/tests/streams/stream_get_meta_data_file_variation4.phpt",
+   "rust",
+   "Create a file:\\narray(9) {\\n  [\"timed_out\"]=>\\n  bool(false)\\n  [\"blocked\"]=>\\n  bool(true)\\n  [\"eof\"]=>\\n  bool(false)\\n  [\"wrapper_type\"]=>\\n  string(9) \"plainfile\"\\n  [\"stream_type\"]=>\\n  string(5) \"STDIO\"\\n  [\"mode\"]=>\\n  string(2) \"w+\"\\n  [\"unread_bytes\"]=>\\n  int(0)\\n  [\"seekable\"]=>\\n  bool(true)\\n  [\"uri\"]=>\\n"
+  ],
+  [
+   "ext/standard/tests/strings/chunk_split_variation3.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 209719296 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-chunk_split_variation3.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-1244"
+  ],
+  [
+   "ext/standard/tests/strings/chunk_split_variation3.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 209719296 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-chunk_split_variation3.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-1244"
+  ],
+  [
+   "ext/standard/tests/strings/oom_explode.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_explode.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_explode."
+  ],
+  [
+   "ext/standard/tests/strings/oom_explode.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_explode.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_explode."
+  ],
+  [
+   "ext/standard/tests/strings/oom_implode.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 32509952 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_implode.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/strings/oom_implode.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 32509952 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_implode.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/strings/oom_levenshtein.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 8392704 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_levenshtein.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_leve"
+  ],
+  [
+   "ext/standard/tests/strings/oom_levenshtein.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 8392704 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_levenshtein.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_leve"
+  ],
+  [
+   "ext/standard/tests/strings/oom_nl2br.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 14684160 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_nl2br.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_nl2br.php"
+  ],
+  [
+   "ext/standard/tests/strings/oom_nl2br.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 14684160 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_nl2br.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_nl2br.php"
+  ],
+  [
+   "ext/standard/tests/strings/oom_setcookie_value.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_setcookie_value.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_"
+  ],
+  [
+   "ext/standard/tests/strings/oom_setcookie_value.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_setcookie_value.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_"
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_getcsv.phpt",
+   "oracle-EXPECTF",
+   "\\nDeprecated: str_getcsv(): the $escape parameter must be provided as its default value will change in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_getcsv.php on line 3\\n\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) "
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_getcsv.phpt",
+   "rust",
+   "\\nDeprecated: str_getcsv(): the $escape parameter must be provided as its default value will change in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_getcsv.php on line 3\\n\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) "
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_ireplace.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_ireplace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_st"
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_ireplace.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_ireplace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_st"
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_replace.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_replace.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_replace.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_replace.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_split.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_split.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_s"
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_split.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_split.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_s"
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_word_count.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_word_count.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_s"
+  ],
+  [
+   "ext/standard/tests/strings/oom_str_word_count.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_str_word_count.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_s"
+  ],
+  [
+   "ext/standard/tests/strings/oom_strtr.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_strtr.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/strings/oom_strtr.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_strtr.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/standard/tests/strings/oom_substr_replace.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_substr_replace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_s"
+  ],
+  [
+   "ext/standard/tests/strings/oom_substr_replace.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_substr_replace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_s"
+  ],
+  [
+   "ext/standard/tests/strings/oom_unpack.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_unpack.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_unpack.ph"
+  ],
+  [
+   "ext/standard/tests/strings/oom_unpack.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_unpack.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-oom_unpack.ph"
+  ],
+  [
+   "ext/standard/tests/strings/pathinfo.phpt",
+   "oracle-EXPECTF",
+   "array(2) {\\n  [\"basename\"]=>\\n  string(0) \"\"\\n  [\"filename\"]=>\\n  string(0) \"\"\\n}\\narray(4) {\\n  [\"dirname\"]=>\\n  string(1) \".\"\\n  [\"basename\"]=>\\n  string(1) \".\"\\n  [\"extension\"]=>\\n  string(0) \"\"\\n  [\"filename\"]=>\\n  string(0) \"\"\\n}\\narray(4) {\\n  [\"dirname\"]=>\\n  string(1) \".\"\\n  [\"basename\"]=>\\n  string(2) \"..\"\\n  ["
+  ],
+  [
+   "ext/standard/tests/strings/pathinfo.phpt",
+   "rust",
+   "array(2) {\\n  [\"basename\"]=>\\n  string(0) \"\"\\n  [\"filename\"]=>\\n  string(0) \"\"\\n}\\narray(4) {\\n  [\"dirname\"]=>\\n  string(1) \".\"\\n  [\"basename\"]=>\\n  string(1) \".\"\\n  [\"extension\"]=>\\n  string(0) \"\"\\n  [\"filename\"]=>\\n  string(0) \"\"\\n}\\narray(4) {\\n  [\"dirname\"]=>\\n  string(1) \".\"\\n  [\"basename\"]=>\\n  string(2) \"..\"\\n  ["
+  ],
+  [
+   "ext/standard/tests/strings/printf_64bit.phpt",
+   "oracle-EXPECTF",
+   "\\n*** Output for zero argument ***\\nprintf() expects at least 1 argument, 0 given\\n\\n*** Output for insufficient number of arguments ***\\nError found: 5 arguments are required, 3 given\\n*** Output for scalar argument ***\\n3\\n\\n*** Output for float type ***\\n\\n Input Float numbers variation array is:\\nArray\\n(\\n  "
+  ],
+  [
+   "ext/standard/tests/strings/printf_64bit.phpt",
+   "rust",
+   "\\n*** Output for zero argument ***\\nprintf() expects at least 1 argument, 0 given\\n\\n*** Output for insufficient number of arguments ***\\nError found: 5 arguments are required, 3 given\\n*** Output for scalar argument ***\\n3\\n\\n*** Output for float type ***\\n\\n Input Float numbers variation array is:\\nArray\\n(\\n  "
+  ],
+  [
+   "ext/standard/tests/strings/sprintf_variation15.phpt",
+   "oracle-EXPECTF",
+   "*** Testing sprintf() : string formats with string values ***\\n\\n-- Iteration 1 --\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(1) \" \"\\nstring(1) \" \"\\nstring(1) \"\t\"\\nstring(1) \"\\n\"\\nstring(4) \"    \"\\nstring(30) \"                              \"\\n\\n-- Iteration 2 --\\nstring(1) \" \"\\nstring(1) \" \"\\nstring(2) \"  \"\\nstring(2) \"  \""
+  ],
+  [
+   "ext/standard/tests/strings/sprintf_variation15.phpt",
+   "rust",
+   "*** Testing sprintf() : string formats with string values ***\\n\\n-- Iteration 1 --\\nstring(0) \"\"\\nstring(0) \"\"\\nstring(1) \" \"\\nstring(1) \" \"\\nstring(1) \"\t\"\\nstring(1) \"\\n\"\\nstring(4) \"    \"\\nstring(30) \"                              \"\\n\\n-- Iteration 2 --\\nstring(1) \" \"\\nstring(1) \" \"\\nstring(2) \"  \"\\nstring(2) \"  \""
+  ],
+  [
+   "ext/standard/tests/strings/sprintf_variation52.phpt",
+   "oracle-EXPECTF",
+   "*** Testing sprintf() : with  typical format strings ***\\n\\n-- Testing for '%%%.2f' as the format parameter --\\nstring(15) \"%12345678900.00\"\\n\\n-- Testing for '%%' as the format parameter --\\nstring(1) \"%\"\\n\\n-- Testing for precision value more than maximum --\\n\\nNotice: sprintf(): Requested precision of 988 "
+  ],
+  [
+   "ext/standard/tests/strings/sprintf_variation52.phpt",
+   "rust",
+   "*** Testing sprintf() : with  typical format strings ***\\n\\n-- Testing for '%%%.2f' as the format parameter --\\nstring(15) \"%12345678900.00\"\\n\\n-- Testing for '%%' as the format parameter --\\nstring(1) \"%\"\\n\\n-- Testing for precision value more than maximum --\\n\\nNotice: sprintf(): Requested precision of 988 "
+  ],
+  [
+   "ext/standard/tests/strings/str_ireplace_oom.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-str_ireplace_oom.php on line 8\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-str_ire"
+  ],
+  [
+   "ext/standard/tests/strings/str_ireplace_oom.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 4194304 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-str_ireplace_oom.php on line 8\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-str_ire"
+  ],
+  [
+   "ext/standard/tests/strings/str_pad_variation1.phpt",
+   "oracle-EXPECTF",
+   "*** Testing str_pad() function: with large value for for 'pad_length' argument ***\\nstr_pad(): Argument #2 ($length) must be of type int, float given\\n\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 9223372036854779904 bytes) in /home/hatch/workspace/php-src/ext/stand"
+  ],
+  [
+   "ext/standard/tests/strings/str_pad_variation1.phpt",
+   "rust",
+   "*** Testing str_pad() function: with large value for for 'pad_length' argument ***\\nstr_pad(): Argument #2 ($length) must be of type int, float given\\n\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 9223372036854779904 bytes) in /home/hatch/workspace/php-src/ext/stand"
+  ],
+  [
+   "ext/standard/tests/strings/wordwrap_memory_limit.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 4294905856 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-wordwrap_memory_limit.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-1244"
+  ],
+  [
+   "ext/standard/tests/strings/wordwrap_memory_limit.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 4294905856 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-wordwrap_memory_limit.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-1244"
+  ],
+  [
+   "ext/standard/tests/strings/wordwrap_memory_limit_002.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-wordwrap_memory_limit_002.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-1244"
+  ],
+  [
+   "ext/standard/tests/strings/wordwrap_memory_limit_002.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-wordwrap_memory_limit_002.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-1244"
+  ],
+  [
+   "ext/standard/tests/strings/wordwrap_memory_limit_003.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 6451200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-wordwrap_memory_limit_003.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-1244"
+  ],
+  [
+   "ext/standard/tests/strings/wordwrap_memory_limit_003.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 10485760 bytes exhausted (tried to allocate 6451200 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-wordwrap_memory_limit_003.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-1244"
+  ],
+  [
+   "ext/standard/tests/strings/wordwrap_memory_limit_004.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4198400 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-wordwrap_memory_limit_004.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-12447"
+  ],
+  [
+   "ext/standard/tests/strings/wordwrap_memory_limit_004.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4198400 bytes) in /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-124476-wordwrap_memory_limit_004.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/standard/tests/strings/.run-phpt-12447"
+  ],
+  [
+   "ext/standard/tests/versioning/php_sapi_name_variation001.phpt",
+   "oracle-EXPECT",
+   "cli"
+  ],
+  [
+   "ext/standard/tests/versioning/php_sapi_name_variation001.phpt",
+   "rust",
+   "cli"
+  ]
+ ]
+}

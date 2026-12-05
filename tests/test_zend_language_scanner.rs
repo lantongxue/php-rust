@@ -25870,3 +25870,2591 @@ int(5)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_strings_arrays_math_round94() {
+    // Round 94: scouting found no new engine gap (360 cases
+    // across 18 batteries NT-OK, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). Strings sixth pass:
+    // strtr array, str_replace count/array replace, substr_replace
+    // negative, str_repeat zero, str_shuffle sorted, str_word_count
+    // fmt 2, count_chars modes, sscanf mixed, sprintf formats,
+    // vprintf capture, strcmp empty, strpos offsets, explode limit
+    // neg/empty-separator ValueError, trim masks, htmlspecialchars
+    // flags, strip_tags allowed, nl2br xhtml, str_pad multibyte,
+    // chunk_split edge, addslashes roundtrip; arrays fifth pass:
+    // array_key_exists vs isset, array_search strict, count
+    // recursive, push/pop/shift/unshift, sort flags, asort/arsort/
+    // ksort/krsort, array_multisort, diff_uassoc/uintersect cb,
+    // array_map 3 arrays, array_filter falsy, array_reduce assoc,
+    // list() string keys, extract PREFIX_SAME, compact, array_fill
+    // neg start, range variants, array_pad neg, array_slice string
+    // keys, array_change_key_case, unset then values/keys; numbers/
+    // math fifth pass: pow overflow, sqrt/log neg, exp overflow,
+    // round neg precision, floor/ceil neg, intdiv INT_MIN/-1
+    // ArithmeticError, fmod INF/NAN, base_convert 36, dechex neg,
+    // seeded mt_rand range, random_bytes lengths, min() no-args
+    // ArgumentCountError, number_format neg, is_nan/is_finite/
+    // is_infinite, atan2 zero, hypot zero, hyperbolic zero, seeded
+    // srand sequence, intval/floatval edge.
+    // round94 case: nt-addslashes-roundtrip
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(addslashes("o'clock"), stripslashes("o\'clock"), addcslashes('a,b;c', ',;'), stripcslashes('a\,b\;c'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-addslashes-roundtrip rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-addslashes-roundtrip stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "o\'clock"
+string(7) "o'clock"
+string(7) "a\,b\;c"
+string(5) "a,b;c"
+"#,
+    );
+    // round94 case: nt-chunk-split-edge
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(chunk_split('abcdef', 2, '|'), chunk_split('', 3), chunk_split('abc', 10, '-'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-chunk-split-edge rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-chunk-split-edge stderr: {err}");
+    assert_eq!(
+        out,
+        "string(9) \"ab|cd|ef|\"\nstring(2) \"\r\n\"\nstring(4) \"abc-\"\n",
+    );
+    // round94 case: nt-count-chars-modes
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(count_chars('aabbc', 3), count_chars('hello', 1), count_chars('', 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-count-chars-modes rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-count-chars-modes stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "abc"
+array(4) {
+  [101]=>
+  int(1)
+  [104]=>
+  int(1)
+  [108]=>
+  int(2)
+  [111]=>
+  int(1)
+}
+string(0) ""
+"#,
+    );
+    // round94 case: nt-explode-limit-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { var_dump(explode('', 'abc')); } catch (ValueError $e) { var_dump('value-error'); } var_dump(explode(',', 'a,b,c,d', -1), explode(',', 'a,b,c,d', 2), explode(',', 'abc', 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-explode-limit-neg rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-explode-limit-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(11) "value-error"
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(5) "b,c,d"
+}
+array(1) {
+  [0]=>
+  string(3) "abc"
+}
+"#,
+    );
+    // round94 case: nt-htmlspecialchars-flags
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(htmlspecialchars('<a href="x">&\'', ENT_QUOTES | ENT_HTML5), htmlspecialchars('<a>&', ENT_NOQUOTES), htmlspecialchars_decode('&quot;x&quot;', ENT_QUOTES));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-htmlspecialchars-flags rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-htmlspecialchars-flags stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(39) "&lt;a href=&quot;x&quot;&gt;&amp;&apos;"
+string(14) "&lt;a&gt;&amp;"
+string(3) ""x""
+"#,
+    );
+    // round94 case: nt-nl2br-xhtml
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(nl2br("a\nb\r\nc", true), nl2br("a\nb", false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-nl2br-xhtml rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-nl2br-xhtml stderr: {err}");
+    assert_eq!(
+        out,
+        "string(18) \"a<br />\nb<br />\r\nc\"\nstring(7) \"a<br>\nb\"\n",
+    );
+    // round94 case: nt-sprintf-formats
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sprintf('%05d|%08.2f|%x|%o|%b|%c|%e', 42, 3.14159, 255, 8, 5, 65, 12345.6789));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-sprintf-formats rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-sprintf-formats stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(38) "00042|00003.14|ff|10|101|A|1.234568e+4"
+"#,
+    );
+    // round94 case: nt-sscanf-mixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sscanf('42 hello 3.14', '%d %s %f'), sscanf('2024-03-15', '%d-%d-%d'), sscanf('abc', '%d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-sscanf-mixed rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-sscanf-mixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(42)
+  [1]=>
+  string(5) "hello"
+  [2]=>
+  float(3.14)
+}
+array(3) {
+  [0]=>
+  int(2024)
+  [1]=>
+  int(3)
+  [2]=>
+  int(15)
+}
+array(1) {
+  [0]=>
+  NULL
+}
+"#,
+    );
+    // round94 case: nt-str-pad-mb
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_pad('ab', 6, 'é', STR_PAD_RIGHT), strlen(str_pad('ab', 6, 'é', STR_PAD_RIGHT)), str_pad('ab', 2, '-'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-str-pad-mb rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-str-pad-mb stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "abéé"
+int(6)
+string(2) "ab"
+"#,
+    );
+    // round94 case: nt-str-repeat-zero
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_repeat('ab', 0), str_repeat('x', 3), str_repeat('', 5), strlen(str_repeat('ab', 100)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-str-repeat-zero rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-str-repeat-zero stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(0) ""
+string(3) "xxx"
+string(0) ""
+int(200)
+"#,
+    );
+    // round94 case: nt-str-replace-count
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_replace(['a', 'b'], ['X', 'Y'], 'aabbcc', $c), $c, str_replace(['a', 'b'], ['X'], 'aabbcc', $d), $d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-str-replace-count rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-str-replace-count stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "XXYYcc"
+int(4)
+string(4) "XXcc"
+int(4)
+"#,
+    );
+    // round94 case: nt-str-shuffle-sorted
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = str_shuffle('aabbcc'); $a = str_split($s); sort($a); var_dump(strlen($s), implode('', $a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-str-shuffle-sorted rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-str-shuffle-sorted stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(6)
+string(6) "aabbcc"
+"#,
+    );
+    // round94 case: nt-strcmp-empty
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strcmp('', ''), strcmp('', 'a'), strcmp('a', ''), strcasecmp('', ''), strnatcmp('', 'a'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-strcmp-empty rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-strcmp-empty stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+int(-1)
+int(1)
+int(0)
+int(-1)
+"#,
+    );
+    // round94 case: nt-strip-tags-allowed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strip_tags('<p>hi</p><b>bye</b>', '<b>'), strip_tags('<p>hi</p>', []), strip_tags('no tags'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-strip-tags-allowed rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-strip-tags-allowed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "hi<b>bye</b>"
+string(2) "hi"
+string(7) "no tags"
+"#,
+    );
+    // round94 case: nt-strpos-offsets
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strpos('hello hello', 'hello', 1), stripos('HELLO hello', 'hello', 1), strrpos('hello hello', 'hello', -6), strpos('hello', 'z', 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-strpos-offsets rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-strpos-offsets stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(6)
+int(6)
+int(0)
+bool(false)
+"#,
+    );
+    // round94 case: nt-strtr-array
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('hello world', ['hello' => 'hi', 'world' => 'there']), strtr('aaa', ['a' => 'b']), strtr('hello', 'el', 'EL'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-strtr-array rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-strtr-array stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "hi there"
+string(3) "bbb"
+string(5) "hELLo"
+"#,
+    );
+    // round94 case: nt-substr-replace-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(substr_replace('hello world', 'PHP', -5, 5), substr_replace('hello world', 'PHP', 6, 0), substr_replace('hello', 'X', 2, -1), substr_replace('hello', 'X', 10, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-substr-replace-neg rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-substr-replace-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "hello PHP"
+string(14) "hello PHPworld"
+string(4) "heXo"
+string(6) "helloX"
+"#,
+    );
+    // round94 case: nt-trim-masks
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(trim("\t\n hello \n\t", "\t\n "), ltrim('xxhelloxx', 'x'), rtrim('xxhelloxx', 'x'), trim('0hello0', '0'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-trim-masks rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-trim-masks stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "hello"
+string(7) "helloxx"
+string(7) "xxhello"
+string(5) "hello"
+"#,
+    );
+    // round94 case: nt-vprintf-capture
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"ob_start(); $n = vprintf('%s-%d-%s', ['a', 7, 'b']); $s = ob_get_clean(); var_dump($n, $s);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-vprintf-capture rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-vprintf-capture stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+string(5) "a-7-b"
+"#,
+    );
+    // round94 case: nt-word-count-fmt2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_word_count('hello world foo', 2), str_word_count('one two', 2, 'o'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nt-word-count-fmt2 rc: {out} {err}");
+    assert_eq!(err, "", "round94 nt-word-count-fmt2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(5) "hello"
+  [6]=>
+  string(5) "world"
+  [12]=>
+  string(3) "foo"
+}
+array(2) {
+  [0]=>
+  string(3) "one"
+  [4]=>
+  string(3) "two"
+}
+"#,
+    );
+    // round94 case: nu-asort-ksort
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['b' => 2, 'a' => 1]; asort($a); var_dump($a); $b = ['b' => 2, 'a' => 1]; arsort($b); var_dump($b); $c = ['b' => 2, 'a' => 1]; ksort($c); var_dump($c); $d = ['b' => 2, 'a' => 1]; krsort($d); var_dump($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-asort-ksort rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-asort-ksort stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round94 case: nu-change-key-case
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_change_key_case(['A' => 1, 'B' => 2]), array_change_key_case(['A' => 1, 'B' => 2], CASE_UPPER), array_change_key_case([1 => 'x', 'a' => 'y']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-change-key-case rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-change-key-case stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(2) {
+  ["A"]=>
+  int(1)
+  ["B"]=>
+  int(2)
+}
+array(2) {
+  [1]=>
+  string(1) "x"
+  ["a"]=>
+  string(1) "y"
+}
+"#,
+    );
+    // round94 case: nu-compact-defined
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$x = 1; $y = 'two'; var_dump(compact('x', 'y'), compact(['x', 'y']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-compact-defined rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-compact-defined stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["x"]=>
+  int(1)
+  ["y"]=>
+  string(3) "two"
+}
+array(2) {
+  ["x"]=>
+  int(1)
+  ["y"]=>
+  string(3) "two"
+}
+"#,
+    );
+    // round94 case: nu-count-recursive
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(count(['a', ['b', 'c'], 'd'], COUNT_RECURSIVE), count(['a' => ['b' => 1]], COUNT_RECURSIVE), count([], COUNT_RECURSIVE));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-count-recursive rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-count-recursive stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(2)
+int(0)
+"#,
+    );
+    // round94 case: nu-diff-uintersect-cb
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_diff_uassoc(['a' => 1, 'b' => 2], ['a' => 1, 'c' => 2], fn($x, $y) => $x <=> $y), array_uintersect(['a' => 1, 'b' => 2], ['b' => 2, 'c' => 3], fn($x, $y) => $x <=> $y));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-diff-uintersect-cb rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-diff-uintersect-cb stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round94 case: nu-extract-prefix-same
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $vars = ['a' => 2, 'b' => 3]; var_dump(extract($vars, EXTR_PREFIX_SAME, 'pre'), $a, $pre_a, $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-extract-prefix-same rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-extract-prefix-same stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+int(1)
+int(2)
+int(3)
+"#,
+    );
+    // round94 case: nu-fill-neg-start
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill(-2, 3, 'x'), array_fill(5, 2, 0), array_fill(0, 0, 'x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-fill-neg-start rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-fill-neg-start stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [-2]=>
+  string(1) "x"
+  [-1]=>
+  string(1) "x"
+  [0]=>
+  string(1) "x"
+}
+array(2) {
+  [5]=>
+  int(0)
+  [6]=>
+  int(0)
+}
+array(0) {
+}
+"#,
+    );
+    // round94 case: nu-filter-falsy
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_filter([0, '', null, false, '0', [], 'a', 1]), array_filter([1, 2, 3], fn($v) => $v > 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-filter-falsy rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-filter-falsy stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [6]=>
+  string(1) "a"
+  [7]=>
+  int(1)
+}
+array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round94 case: nu-key-exists-vs-isset
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_key_exists('a', ['a' => null]), isset(['a' => null]['a']), array_key_exists(0, [null]), isset([null][0]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-key-exists-vs-isset rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-key-exists-vs-isset stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round94 case: nu-list-string-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"['a' => $x, 'b' => $y] = ['a' => 1, 'b' => 2]; var_dump($x, $y); list($p, $q) = [3, 4]; var_dump($p, $q);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-list-string-keys rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-list-string-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(3)
+int(4)
+"#,
+    );
+    // round94 case: nu-map-three-arrays
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_map(fn($a, $b, $c) => [$a, $b, $c], [1, 2], ['x', 'y', 'z'], [true]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-map-three-arrays rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-map-three-arrays stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(3) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "x"
+    [2]=>
+    bool(true)
+  }
+  [1]=>
+  array(3) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(1) "y"
+    [2]=>
+    NULL
+  }
+  [2]=>
+  array(3) {
+    [0]=>
+    NULL
+    [1]=>
+    string(1) "z"
+    [2]=>
+    NULL
+  }
+}
+"#,
+    );
+    // round94 case: nu-multisort-two
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [3, 1, 2]; $b = ['c', 'a', 'b']; array_multisort($a, SORT_ASC, $b, SORT_ASC); var_dump($a, $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-multisort-two rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-multisort-two stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+"#,
+    );
+    // round94 case: nu-pad-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_pad([1, 2], -5, 0), array_pad([1, 2], 5, 0), array_pad([1, 2], 2, 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-pad-neg rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-pad-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(5) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(0)
+  [2]=>
+  int(0)
+  [3]=>
+  int(1)
+  [4]=>
+  int(2)
+}
+array(5) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(0)
+  [3]=>
+  int(0)
+  [4]=>
+  int(0)
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round94 case: nu-push-pop-shift-unshift
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2]; var_dump(array_push($a, 3, 4), $a, array_pop($a), array_shift($a), array_unshift($a, 9), $a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-push-pop-shift-unshift rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-push-pop-shift-unshift stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+  [3]=>
+  int(4)
+}
+int(4)
+int(1)
+int(3)
+array(3) {
+  [0]=>
+  int(9)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round94 case: nu-range-variants
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(range('a', 'e'), range(0, 10, 3), range(5, 1, -1), range(1.0, 2.0, 0.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-range-variants rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-range-variants stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(5) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+  [3]=>
+  string(1) "d"
+  [4]=>
+  string(1) "e"
+}
+array(4) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(3)
+  [2]=>
+  int(6)
+  [3]=>
+  int(9)
+}
+array(5) {
+  [0]=>
+  int(5)
+  [1]=>
+  int(4)
+  [2]=>
+  int(3)
+  [3]=>
+  int(2)
+  [4]=>
+  int(1)
+}
+array(3) {
+  [0]=>
+  float(1)
+  [1]=>
+  float(1.5)
+  [2]=>
+  float(2)
+}
+"#,
+    );
+    // round94 case: nu-reduce-assoc
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reduce(['a' => 1, 'b' => 2], fn($c, $v) => $c + $v, 10), array_reduce(['a', 'b'], fn($c, $v) => $c . $v));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-reduce-assoc rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-reduce-assoc stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(13)
+string(2) "ab"
+"#,
+    );
+    // round94 case: nu-search-strict
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_search(1, ['1', 1, true]), array_search(1, ['1', 1, true], true), array_search('z', ['a', 'b']), array_search(1, [1.0, '1']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-search-strict rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-search-strict stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+int(1)
+bool(false)
+int(0)
+"#,
+    );
+    // round94 case: nu-slice-string-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_slice(['a' => 1, 'b' => 2, 'c' => 3], 1, 1), array_slice(['a' => 1, 'b' => 2], 0, 1, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-slice-string-keys rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-slice-string-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round94 case: nu-sort-flags
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['10', '9', 'a', 'B']; sort($a, SORT_STRING); var_dump($a); $b = ['10', '9', 2]; sort($b, SORT_NUMERIC); var_dump($b); $c = [3, 1, 2]; sort($c, SORT_REGULAR); var_dump($c);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-sort-flags rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-sort-flags stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(2) "10"
+  [1]=>
+  string(1) "9"
+  [2]=>
+  string(1) "B"
+  [3]=>
+  string(1) "a"
+}
+array(3) {
+  [0]=>
+  int(2)
+  [1]=>
+  string(1) "9"
+  [2]=>
+  string(2) "10"
+}
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round94 case: nu-unset-then-values
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [10, 20, 30]; unset($a[1]); var_dump($a, array_values($a), array_keys($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nu-unset-then-values rc: {out} {err}");
+    assert_eq!(err, "", "round94 nu-unset-then-values stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(10)
+  [2]=>
+  int(30)
+}
+array(2) {
+  [0]=>
+  int(10)
+  [1]=>
+  int(30)
+}
+array(2) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round94 case: nv-atan2-zero
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(atan2(0, 0), atan2(1, 0), atan2(-1, 0), atan2(0, -1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-atan2-zero rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-atan2-zero stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1.5707963267948966)
+float(-1.5707963267948966)
+float(3.141592653589793)
+"#,
+    );
+    // round94 case: nv-base-convert-36
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base_convert('10', 36, 10), base_convert('zz', 36, 10), base_convert('100', 2, 36), base_convert('ff', 16, 36));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-base-convert-36 rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-base-convert-36 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "36"
+string(4) "1295"
+string(1) "4"
+string(2) "73"
+"#,
+    );
+    // round94 case: nv-dechex-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(dechex(-1), dechex(0), dechex(255), decbin(0), decoct(0), decbin(5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-dechex-neg rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-dechex-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "ffffffffffffffff"
+string(1) "0"
+string(2) "ff"
+string(1) "0"
+string(1) "0"
+string(3) "101"
+"#,
+    );
+    // round94 case: nv-exp-overflow
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(exp(1000), exp(0), exp(1), exp(-1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-exp-overflow rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-exp-overflow stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(INF)
+float(1)
+float(2.718281828459045)
+float(0.36787944117144233)
+"#,
+    );
+    // round94 case: nv-floor-ceil-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floor(-0.5), ceil(-0.5), floor(0.5), ceil(0.5), floor(-2.0), ceil(-2.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-floor-ceil-neg rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-floor-ceil-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(-1)
+float(-0)
+float(0)
+float(1)
+float(-2)
+float(-2)
+"#,
+    );
+    // round94 case: nv-fmod-inf
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fmod(INF, 2), fmod(5.5, INF), fmod(NAN, 2), fmod(10, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-fmod-inf rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-fmod-inf stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(NAN)
+float(5.5)
+float(NAN)
+float(1)
+"#,
+    );
+    // round94 case: nv-hyperbolic-zero
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sinh(0), cosh(0), tanh(0), asinh(0), acosh(1), atanh(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-hyperbolic-zero rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-hyperbolic-zero stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1)
+float(0)
+float(0)
+float(0)
+float(0)
+"#,
+    );
+    // round94 case: nv-hypot-zero
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(hypot(0, 0), hypot(3, 4), hypot(-3, 4), hypot(0, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-hypot-zero rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-hypot-zero stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(5)
+float(5)
+float(5)
+"#,
+    );
+    // round94 case: nv-intdiv-min-overflow
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { var_dump(intdiv(PHP_INT_MIN, -1)); } catch (ArithmeticError $e) { var_dump('arith-error'); } var_dump(intdiv(PHP_INT_MIN, 1), intdiv(5, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-intdiv-min-overflow rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-intdiv-min-overflow stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(11) "arith-error"
+int(-9223372036854775808)
+int(2)
+"#,
+    );
+    // round94 case: nv-intval-floatval-edge
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval(1.5e19), intval('0x1F', 0), floatval('1e-3'), floatval('  12.5xyz'), intval(true), intval(false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-intval-floatval-edge rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-intval-floatval-edge stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: The float 1.5E+19 is not representable as an int, cast occurred in Command line code on line 1
+int(-3446744073709551616)
+int(31)
+float(0.001)
+float(12.5)
+int(1)
+int(0)
+"#,
+    );
+    // round94 case: nv-is-nan-finite-inf
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_nan(NAN), is_finite(NAN), is_infinite(NAN), is_nan(INF), is_finite(1.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-is-nan-finite-inf rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-is-nan-finite-inf stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round94 case: nv-log-neg-zero
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(log(-1), log(0), log(1), log(M_E));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-log-neg-zero rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-log-neg-zero stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(NAN)
+float(-INF)
+float(0)
+float(1)
+"#,
+    );
+    // round94 case: nv-min-max-valueerror
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { var_dump(min()); } catch (ArgumentCountError $e) { var_dump('arg-count-error'); } var_dump(min([1, 2]), max([1, 2]), min(3, 1, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-min-max-valueerror rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-min-max-valueerror stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "arg-count-error"
+int(1)
+int(2)
+int(1)
+"#,
+    );
+    // round94 case: nv-mt-rand-range
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(94); var_dump(mt_rand(5, 5), mt_rand(0, 1), mt_rand(0, 1), mt_rand(1, 100));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-mt-rand-range rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-mt-rand-range stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(0)
+int(0)
+int(34)
+"#,
+    );
+    // round94 case: nv-number-format-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(-1234.567, 2), number_format(-0.5, 0), number_format(0, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-number-format-neg rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-number-format-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "-1,234.57"
+string(2) "-1"
+string(4) "0.00"
+"#,
+    );
+    // round94 case: nv-pow-overflow
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, 63), pow(10, 20), pow(2, 10), pow(0.5, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-pow-overflow rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-pow-overflow stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(9.223372036854776E+18)
+float(1.0E+20)
+int(1024)
+float(0.25)
+"#,
+    );
+    // round94 case: nv-random-bytes-len
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strlen(random_bytes(16)), strlen(bin2hex(random_bytes(8))), strlen(random_bytes(1)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-random-bytes-len rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-random-bytes-len stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(16)
+int(16)
+int(1)
+"#,
+    );
+    // round94 case: nv-round-neg-precision
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(12345.678, -2), round(12345.678, -1), round(15.5, -1), round(149, -2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-round-neg-precision rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-round-neg-precision stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(12300)
+float(12350)
+float(20)
+float(100)
+"#,
+    );
+    // round94 case: nv-sqrt-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sqrt(-1), sqrt(0), sqrt(2), sqrt(144));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-sqrt-neg rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-sqrt-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(NAN)
+float(0)
+float(1.4142135623730951)
+float(12)
+"#,
+    );
+    // round94 case: nv-srand-sequence
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"srand(94); var_dump(rand(), rand(1, 100), rand(1, 100), getrandmax());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nv-srand-sequence rc: {out} {err}");
+    assert_eq!(err, "", "round94 nv-srand-sequence stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1544869213)
+int(99)
+int(73)
+int(2147483647)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_datetime_types_oop_round94() {
+    // Round 94: date/time fifth pass, types/casts fifth
+    // pass, OOP sixth pass. Date/time: fixed timestamps, mktime/
+    // gmmktime, strtotime absolute/relative, DateTimeImmutable
+    // chain, date_diff days/invert, DateInterval format, DatePeriod
+    // iterations, timezone offsets (DST), date_sun_info fixed,
+    // date_parse full, idate formats, getdate fixed, checkdate leap,
+    // format codes UTC, setDate/setTime/setTimestamp, modify weeks,
+    // DateTime compare, createFromFormat fail, DateTime with tz.
+    // Types/casts: gettype all, settype chain, is_a/is_subclass_of,
+    // instanceof interfaces, empty variants, isset/unset nested,
+    // var_export types, serialize roundtrip, json_encode types,
+    // string cast on __toString/Array warning, array/object casts,
+    // boolval/intval strings, floatval forms, is_countable/
+    // is_iterable, get_debug_type, print_r nested, var_dump nested,
+    // unset keys, type juggling, loose comparison. OOP: abstract +
+    // final, interface const, trait alias/insteadof, late static
+    // binding, clone shallow, ctor promotion readonly, backed enum
+    // methods, pure enum, magic accessors, __call/__callStatic
+    // variadic, __toString context, __debugInfo, __serialize/
+    // __unserialize, destructor order, inherited constructor,
+    // parent static prop, anonymous class with args, class const
+    // visibility, instanceof self/parent/static, class info fns.
+    // round94 case: nw-checkdate-leap
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(checkdate(2, 29, 2024), checkdate(2, 29, 2023), checkdate(2, 30, 2024), checkdate(0, 1, 2024), checkdate(13, 1, 2024), checkdate(4, 31, 2024));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-checkdate-leap rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-checkdate-leap stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round94 case: nw-createfromformat-fail
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(DateTime::createFromFormat('Y-m-d', 'not-a-date'), DateTime::createFromFormat('!Y-m-d', '2024-13-40')->format('Y-m-d H:i:s'), DateTime::createFromFormat('!Y-m-d', '2024-03-15')->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-createfromformat-fail rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-createfromformat-fail stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+string(19) "2025-02-09 00:00:00"
+string(19) "2024-03-15 00:00:00"
+"#,
+    );
+    // round94 case: nw-date-create-tz
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2024-01-01 12:00:00', new DateTimeZone('Asia/Shanghai')); var_dump($d->format('Y-m-d H:i:s e'), $d->getTimezone()->getName(), $d->getOffset());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-date-create-tz rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-date-create-tz stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(33) "2024-01-01 12:00:00 Asia/Shanghai"
+string(13) "Asia/Shanghai"
+int(28800)
+"#,
+    );
+    // round94 case: nw-date-fixed-ts
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i:s', 1700000000), gmdate('Y-m-d H:i:s', 1700000000), date('U', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-date-fixed-ts rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-date-fixed-ts stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 22:13:20"
+string(19) "2023-11-14 22:13:20"
+string(10) "1700000000"
+"#,
+    );
+    // round94 case: nw-date-format-codes-utc
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"date_default_timezone_set('UTC'); var_dump(date('D d M Y H:i:s e T', 1700000000), date('r', 1700000000), date('c', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-date-format-codes-utc rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-date-format-codes-utc stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(32) "Tue 14 Nov 2023 22:13:20 UTC UTC"
+string(31) "Tue, 14 Nov 2023 22:13:20 +0000"
+string(25) "2023-11-14T22:13:20+00:00"
+"#,
+    );
+    // round94 case: nw-date-parse-full
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = date_parse('2024-03-15 10:30:00'); var_dump($p['year'], $p['month'], $p['day'], $p['hour'], $p['minute'], $p['second'], $p['error_count'], $p['warning_count']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-date-parse-full rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-date-parse-full stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2024)
+int(3)
+int(15)
+int(10)
+int(30)
+int(0)
+int(0)
+int(0)
+"#,
+    );
+    // round94 case: nw-datetime-compare
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2024-01-01'); $b = new DateTime('2024-06-01'); var_dump($a < $b, $a > $b, $a == $b, $a != $b, $a <=> $b, $b <=> $a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-datetime-compare rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-datetime-compare stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(true)
+int(-1)
+int(1)
+"#,
+    );
+    // round94 case: nw-datetime-set-methods
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2024-01-01'); $d->setDate(2025, 6, 15); var_dump($d->format('Y-m-d')); $d->setTime(23, 59, 58); var_dump($d->format('H:i:s')); $d->setTimestamp(1700000000); var_dump($d->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-datetime-set-methods rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-datetime-set-methods stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2025-06-15"
+string(8) "23:59:58"
+string(10) "2023-11-14"
+"#,
+    );
+    // round94 case: nw-diff-days-invert
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2024-01-01'); $b = new DateTime('2024-03-15'); $d = $a->diff($b); var_dump($d->days, $d->m, $d->d, $d->invert); $e = $b->diff($a); var_dump($e->days, $e->invert);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-diff-days-invert rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-diff-days-invert stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(74)
+int(2)
+int(14)
+int(0)
+int(74)
+int(1)
+"#,
+    );
+    // round94 case: nw-getdate-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$g = getdate(1700000000); var_dump($g['year'], $g['mon'], $g['mday'], $g['hours'], $g['minutes'], $g['seconds'], $g['yday']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-getdate-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-getdate-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+int(13)
+int(20)
+int(317)
+"#,
+    );
+    // round94 case: nw-idate-formats
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(idate('Y', 1700000000), idate('z', 1700000000), idate('W', 1700000000), idate('t', 1700000000), idate('L', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-idate-formats rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-idate-formats stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(317)
+int(46)
+int(30)
+int(0)
+"#,
+    );
+    // round94 case: nw-immutable-chain
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTimeImmutable('2024-03-15 10:00:00'); var_dump($d->modify('+1 day')->format('Y-m-d'), $d->format('Y-m-d'), $d->add(new DateInterval('P1D'))->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-immutable-chain rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-immutable-chain stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2024-03-16"
+string(10) "2024-03-15"
+string(10) "2024-03-16"
+"#,
+    );
+    // round94 case: nw-interval-format
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = new DateInterval('P1Y2M3DT4H5M6S'); var_dump($i->format('%y years %m months %d days %h:%i:%s'), $i->y, $i->m, $i->d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-interval-format rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-interval-format stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(29) "1 years 2 months 3 days 4:5:6"
+int(1)
+int(2)
+int(3)
+"#,
+    );
+    // round94 case: nw-mktime-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(mktime(10, 30, 0, 3, 15, 2024), gmmktime(10, 30, 0, 3, 15, 2024), mktime(0, 0, 0, 2, 29, 2024));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-mktime-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-mktime-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1710498600)
+int(1710498600)
+int(1709164800)
+"#,
+    );
+    // round94 case: nw-modify-weeks
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2024-03-15'); var_dump($d->modify('+2 weeks')->format('Y-m-d'), $d->modify('first day of this month')->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-modify-weeks rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-modify-weeks stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2024-03-29"
+string(10) "2024-03-01"
+"#,
+    );
+    // round94 case: nw-period-iterations
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = new DatePeriod(new DateTime('2024-01-01'), new DateInterval('P7D'), new DateTime('2024-01-29')); $out = []; foreach ($p as $d) { $out[] = $d->format('Y-m-d'); } var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-period-iterations rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-period-iterations stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(10) "2024-01-01"
+  [1]=>
+  string(10) "2024-01-08"
+  [2]=>
+  string(10) "2024-01-15"
+  [3]=>
+  string(10) "2024-01-22"
+}
+"#,
+    );
+    // round94 case: nw-strtotime-abs
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('2024-02-29'), strtotime('2023-12-31 23:59:59'), strtotime('1970-01-01 00:00:01'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-strtotime-abs rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-strtotime-abs stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1709164800)
+int(1704067199)
+int(1)
+"#,
+    );
+    // round94 case: nw-strtotime-relative-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('+1 day', 1700000000), strtotime('next Monday', 1700000000), strtotime('last day of February 2024'), strtotime('-1 week', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-strtotime-relative-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-strtotime-relative-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1700086400)
+int(1700438400)
+int(1709164800)
+int(1699395200)
+"#,
+    );
+    // round94 case: nw-sun-info-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = date_sun_info(1700000000, 40.7128, -74.0060); var_dump($s['sunrise'] > 0, $s['sunset'] > $s['sunrise'], $s['transit'] > $s['sunrise'], $s['transit'] < $s['sunset']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-sun-info-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-sun-info-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round94 case: nw-timezone-offset-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$tz = new DateTimeZone('America/New_York'); var_dump($tz->getOffset(new DateTime('2024-01-15', $tz)), $tz->getOffset(new DateTime('2024-07-15', $tz))); $u = new DateTimeZone('UTC'); var_dump($u->getOffset(new DateTime('2024-01-15')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nw-timezone-offset-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round94 nw-timezone-offset-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-18000)
+int(-14400)
+int(0)
+"#,
+    );
+    // round94 case: nx-boolval-intval-str
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(boolval('0'), boolval('false'), boolval(''), boolval([]), boolval(0.0), intval(' 42 '), intval(null), intval('42abc'), intval(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-boolval-intval-str rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-boolval-intval-str stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+int(42)
+int(0)
+int(42)
+int(0)
+"#,
+    );
+    // round94 case: nx-cast-array-object
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((array) new stdClass(), (array) 5, (array) 'ab', (array) null, (object) ['a' => 1], (object) 5);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-cast-array-object rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-cast-array-object stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(0) {
+}
+array(1) {
+  [0]=>
+  int(5)
+}
+array(1) {
+  [0]=>
+  string(2) "ab"
+}
+array(0) {
+}
+object(stdClass)#1 (1) {
+  ["a"]=>
+  int(1)
+}
+object(stdClass)#2 (1) {
+  ["scalar"]=>
+  int(5)
+}
+"#,
+    );
+    // round94 case: nx-cast-string-object
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class S94 { public function __toString(): string { return 's94'; } } var_dump((string) new S94(), (string) 42, (string) 1.5, (string) true, (string) null, (string) [1, 2]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-cast-string-object rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-cast-string-object stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: Array to string conversion in Command line code on line 1
+string(3) "s94"
+string(2) "42"
+string(3) "1.5"
+string(1) "1"
+string(0) ""
+string(5) "Array"
+"#,
+    );
+    // round94 case: nx-empty-magic
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(empty(0), empty('0'), empty(''), empty(null), empty(false), empty([]), empty('false'), empty(0.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-empty-magic rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-empty-magic stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round94 case: nx-floatval-forms
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floatval('INF'), floatval('-INF'), floatval('1e308'), floatval('0x10'), floatval(''), floatval(true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-floatval-forms rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-floatval-forms stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(0)
+float(1.0E+308)
+float(0)
+float(0)
+float(1)
+"#,
+    );
+    // round94 case: nx-get-debug-type
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$f = fopen('php://memory', 'r'); var_dump(get_debug_type(1), get_debug_type('s'), get_debug_type([]), get_debug_type(new stdClass()), get_debug_type($f), get_debug_type(function () {})); fclose($f);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-get-debug-type rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-get-debug-type stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(6) "string"
+string(5) "array"
+string(8) "stdClass"
+string(17) "resource (stream)"
+string(7) "Closure"
+"#,
+    );
+    // round94 case: nx-gettype-all
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$f = fopen('php://memory', 'r'); var_dump(gettype(1), gettype(1.5), gettype('s'), gettype(true), gettype(null), gettype([]), gettype(new stdClass()), gettype($f), gettype(function () {})); fclose($f);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-gettype-all rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-gettype-all stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+string(8) "resource"
+string(6) "object"
+"#,
+    );
+    // round94 case: nx-instanceof-interface
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(new ArrayObject([]) instanceof Countable, new ArrayObject([]) instanceof ArrayAccess, new ArrayObject([]) instanceof IteratorAggregate, [] instanceof Countable);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-instanceof-interface rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-instanceof-interface stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round94 case: nx-is-a-variants
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_a(new stdClass(), 'stdClass'), is_a('stdClass', 'stdClass', true), is_a(new Exception('x'), 'Throwable'), is_a(new Exception('x'), 'Exception', false), is_subclass_of(new RuntimeException('x'), 'Exception'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-is-a-variants rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-is-a-variants stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round94 case: nx-is-countable-iterable
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_countable([]), is_countable(new ArrayObject([])), is_countable(5), is_iterable([]), is_iterable(new ArrayObject([])), is_iterable('str'), is_iterable(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-is-countable-iterable rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-is-countable-iterable stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round94 case: nx-isset-unset-nested
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['y' => 1]]; var_dump(isset($a['x']['y']), isset($a['x']['z']), isset($a['z']['y'])); unset($a['x']['y']); var_dump(isset($a['x']['y']), $a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-isset-unset-nested rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-isset-unset-nested stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+array(1) {
+  ["x"]=>
+  array(0) {
+  }
+}
+"#,
+    );
+    // round94 case: nx-json-types
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode(1.0, JSON_PRESERVE_ZERO_FRACTION), json_encode(['a' => 1.0], JSON_PRESERVE_ZERO_FRACTION), json_encode(new stdClass()), json_encode([]), json_encode((object)[]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-json-types rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-json-types stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "1.0"
+string(9) "{"a":1.0}"
+string(2) "{}"
+string(2) "[]"
+string(2) "{}"
+"#,
+    );
+    // round94 case: nx-loose-comparison
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump('0' == false, '0' == 0, '' == 0, null == 0, [] == false, '0' == null, 0 == 'foo', 1 == '1foo');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-loose-comparison rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-loose-comparison stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round94 case: nx-print-r-nested
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(print_r(['a' => ['b' => [1, 2]]], true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-print-r-nested rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-print-r-nested stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(168) "Array
+(
+    [a] => Array
+        (
+            [b] => Array
+                (
+                    [0] => 1
+                    [1] => 2
+                )
+
+        )
+
+)
+"
+"#,
+    );
+    // round94 case: nx-serialize-roundtrip
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = ['a' => 1, 'b' => [1, 2], 'c' => 'x']; var_dump(unserialize(serialize($v)) === $v, serialize(1), serialize(1.5), serialize(true), serialize(null), serialize('s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-serialize-roundtrip rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-serialize-roundtrip stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+string(4) "i:1;"
+string(6) "d:1.5;"
+string(4) "b:1;"
+string(2) "N;"
+string(8) "s:1:"s";"
+"#,
+    );
+    // round94 case: nx-settype-chain
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = '42'; settype($v, 'int'); var_dump($v); settype($v, 'float'); var_dump($v); settype($v, 'string'); var_dump($v); settype($v, 'bool'); var_dump($v); settype($v, 'array'); var_dump($v); settype($v, 'null'); var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-settype-chain rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-settype-chain stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+float(42)
+string(2) "42"
+bool(true)
+array(1) {
+  [0]=>
+  bool(true)
+}
+NULL
+"#,
+    );
+    // round94 case: nx-type-juggling
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump('1' + '2', '1' . '2', '10' - '3', '2' * '3', '7' / '2', '10' % '3', +'5', -'5');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-type-juggling rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-type-juggling stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+string(2) "12"
+int(7)
+int(6)
+float(3.5)
+int(1)
+int(5)
+int(-5)
+"#,
+    );
+    // round94 case: nx-unset-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['a' => 1, 'b' => 2, 'c' => 3]; unset($a['b']); var_dump($a); $b = [1, 2, 3]; unset($b[0]); var_dump($b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-unset-keys rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-unset-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["c"]=>
+  int(3)
+}
+array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round94 case: nx-var-dump-nested
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(['a' => ['b' => 1], 'c' => [true, null]]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-var-dump-nested rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-var-dump-nested stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  array(1) {
+    ["b"]=>
+    int(1)
+  }
+  ["c"]=>
+  array(2) {
+    [0]=>
+    bool(true)
+    [1]=>
+    NULL
+  }
+}
+"#,
+    );
+    // round94 case: nx-var-export-types
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(var_export([1, 'a', true, null], true), var_export(3.14, true), var_export('hi', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 nx-var-export-types rc: {out} {err}");
+    assert_eq!(err, "", "round94 nx-var-export-types stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(57) "array (
+  0 => 1,
+  1 => 'a',
+  2 => true,
+  3 => NULL,
+)"
+string(4) "3.14"
+string(4) "'hi'"
+"#,
+    );
+    // round94 case: ny-abstract-final
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class A94 { abstract public function m(): string; final public function f(): string { return 'final94'; } } class B94 extends A94 { public function m(): string { return 'm94'; } } $b = new B94(); var_dump($b->m(), $b->f());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-abstract-final rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-abstract-final stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "m94"
+string(7) "final94"
+"#,
+    );
+    // round94 case: ny-anon-class-args
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new class(94, 'x') implements Countable { public function __construct(public int $n, public string $s) {} public function count(): int { return $this->n; } }; var_dump($o->count(), $o->s, $o instanceof Countable);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-anon-class-args rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-anon-class-args stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(94)
+string(1) "x"
+bool(true)
+"#,
+    );
+    // round94 case: ny-call-variadic
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class V94 { public function __call(string $n, array $a): string { return $n . ':' . implode(',', $a); } public static function __callStatic(string $n, array $a): string { return 'static:' . $n; } } $v = new V94(); var_dump($v->foo(1, 2, 3), V94::bar());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-call-variadic rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-call-variadic stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "foo:1,2,3"
+string(10) "static:bar"
+"#,
+    );
+    // round94 case: ny-class-const-visibility
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class CC94 { public const P = 1; protected const R = 2; private const V = 3; public static function getR(): int { return self::R; } public static function getV(): int { return self::V; } } var_dump(CC94::P, CC94::getR(), CC94::getV());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-class-const-visibility rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-class-const-visibility stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(3)
+"#,
+    );
+    // round94 case: ny-class-info-fns
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class CI94 { public int $a = 1; public static int $s = 2; public function m() {} public static function sm() {} } var_dump(get_class_methods('CI94'), get_class_vars('CI94'), get_object_vars(new CI94()), property_exists('CI94', 'a'), method_exists('CI94', 'm'), class_exists('CI94'), get_parent_class('CI94'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-class-info-fns rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-class-info-fns stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "m"
+  [1]=>
+  string(2) "sm"
+}
+array(2) {
+  ["a"]=>
+  int(1)
+  ["s"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round94 case: ny-clone-shallow
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Inner94 { public int $v = 1; } class Outer94 { public Inner94 $in; public function __construct() { $this->in = new Inner94(); } } $o = new Outer94(); $c = clone $o; $c->in->v = 94; var_dump($o->in->v, $c->in->v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-clone-shallow rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-clone-shallow stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(94)
+int(94)
+"#,
+    );
+    // round94 case: ny-ctor-promotion-readonly
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class R94 { public function __construct(public readonly int $id, public string $name = 'n94') {} } $r = new R94(7); var_dump($r->id, $r->name);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-ctor-promotion-readonly rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-ctor-promotion-readonly stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(7)
+string(3) "n94"
+"#,
+    );
+    // round94 case: ny-debug-info
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class D94 { public int $a = 1; private int $b = 2; public function __debugInfo(): array { return ['a' => $this->a, 'shown' => true]; } } var_dump(new D94());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-debug-info rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-debug-info stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(D94)#1 (2) {
+  ["a"]=>
+  int(1)
+  ["shown"]=>
+  bool(true)
+}
+"#,
+    );
+    // round94 case: ny-destruct-order
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class K94 { public function __construct(public string $n) {} public function __destruct() { echo 'd' . $this->n . '|'; } } $a = new K94('a'); $b = new K94('b'); unset($a); $c = new K94('c'); echo 'end|';"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-destruct-order rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-destruct-order stderr: {err}");
+    assert_eq!(
+        out,
+        r#"da|end|dc|db|"#,
+    );
+    // round94 case: ny-enum-backed-methods
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum S94: string { case A = 'a'; case B = 'b'; public function label(): string { return 'lbl-' . $this->value; } } var_dump(S94::A->label(), S94::from('b'), S94::tryFrom('z'), S94::cases());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-enum-backed-methods rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-enum-backed-methods stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "lbl-a"
+enum(S94::B)
+NULL
+array(2) {
+  [0]=>
+  enum(S94::A)
+  [1]=>
+  enum(S94::B)
+}
+"#,
+    );
+    // round94 case: ny-enum-pure
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum P94e { case X; case Y; } var_dump(P94e::X === P94e::X, P94e::X === P94e::Y, P94e::X->name, P94e::cases());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-enum-pure rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-enum-pure stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+string(1) "X"
+array(2) {
+  [0]=>
+  enum(P94e::X)
+  [1]=>
+  enum(P94e::Y)
+}
+"#,
+    );
+    // round94 case: ny-inherit-constructor
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Base94 { public string $v; public function __construct(string $v = 'base94') { $this->v = $v; } } class Child94 extends Base94 {} var_dump((new Child94())->v, (new Child94('x94'))->v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-inherit-constructor rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-inherit-constructor stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "base94"
+string(3) "x94"
+"#,
+    );
+    // round94 case: ny-instanceof-self-parent
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class IS94 {} class IT94 extends IS94 { public function check(): array { return [$this instanceof self, $this instanceof parent, $this instanceof static, $this instanceof IS94]; } } var_dump((new IT94())->check());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-instanceof-self-parent rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-instanceof-self-parent stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  bool(true)
+  [1]=>
+  bool(true)
+  [2]=>
+  bool(true)
+  [3]=>
+  bool(true)
+}
+"#,
+    );
+    // round94 case: ny-interface-const
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface I94 { public const C = 94; public function m(): int; } class C94 implements I94 { public function m(): int { return self::C; } } var_dump(I94::C, (new C94())->m());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-interface-const rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-interface-const stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(94)
+int(94)
+"#,
+    );
+    // round94 case: ny-magic-accessors
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class M94 { private array $d = []; public function __get(string $k): mixed { return $this->d[$k] ?? null; } public function __set(string $k, mixed $v): void { $this->d[$k] = $v; } public function __isset(string $k): bool { return isset($this->d[$k]); } public function __unset(string $k): void { unset($this->d[$k]); } } $m = new M94(); $m->a = 94; var_dump($m->a, isset($m->a), isset($m->b)); unset($m->a); var_dump(isset($m->a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-magic-accessors rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-magic-accessors stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(94)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round94 case: ny-parent-static-prop
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class SP94 { public static int $n = 1; } class SQ94 extends SP94 {} SP94::$n = 5; var_dump(SP94::$n, SQ94::$n); SQ94::$n = 9; var_dump(SP94::$n, SQ94::$n);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-parent-static-prop rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-parent-static-prop stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(5)
+int(9)
+int(9)
+"#,
+    );
+    // round94 case: ny-serialize-magic
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Z94 { public int $a = 1; public int $b = 2; public function __serialize(): array { return ['a' => $this->a]; } public function __unserialize(array $d): void { $this->a = $d['a']; $this->b = 94; } } $z = new Z94(); $s = serialize($z); var_dump($s); $u = unserialize($s); var_dump($u->a, $u->b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-serialize-magic rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-serialize-magic stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(26) "O:3:"Z94":1:{s:1:"a";i:1;}"
+int(1)
+int(94)
+"#,
+    );
+    // round94 case: ny-static-late
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class P94 { public static function who(): string { return static::class; } public static function selfWho(): string { return self::class; } } class Q94 extends P94 {} var_dump(Q94::who(), Q94::selfWho(), P94::who());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-static-late rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-static-late stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "Q94"
+string(3) "P94"
+string(3) "P94"
+"#,
+    );
+    // round94 case: ny-tostring-context
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class T94 { public function __toString(): string { return 't94'; } } $t = new T94(); var_dump("x{$t}y", 'p' . $t, (string) $t);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-tostring-context rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-tostring-context stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "xt94y"
+string(4) "pt94"
+string(3) "t94"
+"#,
+    );
+    // round94 case: ny-trait-alias
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"trait T94a { public function who(): string { return 'a94'; } } trait T94b { public function who(): string { return 'b94'; } } class U94 { use T94a, T94b { T94b::who insteadof T94a; T94a::who as whoA; } } $u = new U94(); var_dump($u->who(), $u->whoA());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round94 ny-trait-alias rc: {out} {err}");
+    assert_eq!(err, "", "round94 ny-trait-alias stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "b94"
+string(3) "a94"
+"#,
+    );
+}
