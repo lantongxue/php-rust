@@ -30962,3 +30962,2612 @@ bool(false)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_strings_arrays_math_round96() {
+    // Round 96: scouting found no new engine gap (360 cases
+    // across 18 batteries PD-PU, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). Strings eighth pass:
+    // strtr array, str_replace count, substr_replace negative,
+    // str_repeat zero, str_shuffle sorted, str_word_count fmt 2,
+    // count_chars modes, sscanf mixed, sprintf formats, vprintf
+    // capture, strcmp empty, strpos offsets, explode neg limit/
+    // empty-separator ValueError, trim charlists, htmlspecialchars
+    // flags, strip_tags allowed, nl2br xhtml, str_pad multibyte,
+    // chunk_split edge, addslashes roundtrip; arrays seventh
+    // pass: array_key_exists vs isset, array_search strict, count
+    // recursive, push/pop/shift/unshift, sort flags, asort/arsort/
+    // ksort/krsort, array_multisort, array_diff_uassoc/
+    // array_uintersect callbacks, array_map 3 arrays, array_filter
+    // falsy, array_reduce assoc, list() string keys, extract
+    // PREFIX_SAME, compact, array_fill neg start, range variants,
+    // array_pad neg; numbers/math seventh pass: pow overflow,
+    // sqrt/log neg, exp overflow, round neg precision, floor/ceil
+    // neg, intdiv INT_MIN/-1 ArithmeticError, fmod INF/NAN,
+    // base_convert 36, dechex neg, seeded mt_rand range,
+    // random_bytes lengths, min() no-args ArgumentCountError,
+    // number_format neg, is_nan/is_finite/is_infinite, atan2 zero,
+    // hypot zero, hyperbolic zero, seeded srand sequence,
+    // intval/floatval edge, log/exp edge.
+    // round96 case: pd-addslashes-roundtrip2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = "it's \"quoted\" \\ path"; $e = addslashes($s); var_dump($e, stripslashes($e) === $s, addcslashes('a.b', '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-addslashes-roundtrip2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-addslashes-roundtrip2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(24) "it\'s \"quoted\" \\ path"
+bool(true)
+string(4) "a\.b"
+"#,
+    );
+    // round96 case: pd-chunk-split-edge2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(chunk_split('abcdef', 2, '-'), chunk_split('', 2), chunk_split('ab', 5, '|'), chunk_split('abc', 1, ''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-chunk-split-edge2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-chunk-split-edge2 stderr: {err}");
+    assert_eq!(
+        out,
+        "string(9) \"ab-cd-ef-\"\nstring(2) \"\r\n\"\nstring(3) \"ab|\"\nstring(3) \"abc\"\n",
+    );
+    // round96 case: pd-count-chars-modes2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(count_chars('hello', 1), count_chars('hello', 3), count_chars('aabb', 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-count-chars-modes2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-count-chars-modes2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [101]=>
+  int(1)
+  [104]=>
+  int(1)
+  [108]=>
+  int(2)
+  [111]=>
+  int(1)
+}
+string(4) "ehlo"
+array(2) {
+  [97]=>
+  int(2)
+  [98]=>
+  int(2)
+}
+"#,
+    );
+    // round96 case: pd-explode-neg-limit2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(explode(',', 'a,b,c,d', -1), explode(',', 'a,b,c,d', 2)); try { var_dump(explode('', 'abc')); } catch (ValueError $e) { var_dump('value-error'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-explode-neg-limit2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-explode-neg-limit2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(5) "b,c,d"
+}
+string(11) "value-error"
+"#,
+    );
+    // round96 case: pd-htmlspecialchars-flags2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(htmlspecialchars('<a href="x">&\'', ENT_QUOTES | ENT_HTML5, 'UTF-8'), htmlspecialchars('a & b', ENT_NOQUOTES, 'UTF-8'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-htmlspecialchars-flags2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-htmlspecialchars-flags2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(39) "&lt;a href=&quot;x&quot;&gt;&amp;&apos;"
+string(9) "a &amp; b"
+"#,
+    );
+    // round96 case: pd-nl2br-xhtml3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(nl2br("a\nb", true), nl2br("a\r\nb", true), nl2br("a\nb", false), nl2br('plain', false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-nl2br-xhtml3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-nl2br-xhtml3 stderr: {err}");
+    assert_eq!(
+        out,
+        "string(9) \"a<br />\nb\"\nstring(10) \"a<br />\r\nb\"\nstring(7) \"a<br>\nb\"\nstring(5) \"plain\"\n",
+    );
+    // round96 case: pd-sprintf-formats2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sprintf('%05d', 42), sprintf('%.2f', 3.14159), sprintf('%x', 255), sprintf('%b', 5), sprintf('%08.3f', 1.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-sprintf-formats2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-sprintf-formats2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "00042"
+string(4) "3.14"
+string(2) "ff"
+string(3) "101"
+string(8) "0001.500"
+"#,
+    );
+    // round96 case: pd-sscanf-mixed2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sscanf('42 is the answer', '%d %s %s %s'), sscanf('3.14 x', '%f %s'), sscanf('2024-03-15', '%d-%d-%d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-sscanf-mixed2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-sscanf-mixed2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  int(42)
+  [1]=>
+  string(2) "is"
+  [2]=>
+  string(3) "the"
+  [3]=>
+  string(6) "answer"
+}
+array(2) {
+  [0]=>
+  float(3.14)
+  [1]=>
+  string(1) "x"
+}
+array(3) {
+  [0]=>
+  int(2024)
+  [1]=>
+  int(3)
+  [2]=>
+  int(15)
+}
+"#,
+    );
+    // round96 case: pd-str-pad-multibyte2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_pad('hé', 6, '-'), str_pad('ab', 6, '-', STR_PAD_BOTH), strlen(str_pad('hé', 6, '-')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-str-pad-multibyte2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-str-pad-multibyte2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "hé---"
+string(6) "--ab--"
+int(6)
+"#,
+    );
+    // round96 case: pd-str-repeat-zero2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_repeat('ab', 0), str_repeat('ab', 1), str_repeat('x', 5), strlen(str_repeat('ab', 0)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-str-repeat-zero2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-str-repeat-zero2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(0) ""
+string(2) "ab"
+string(5) "xxxxx"
+int(0)
+"#,
+    );
+    // round96 case: pd-str-replace-count2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_replace('a', 'A', 'banana', $c), $c, str_replace(['a', 'n'], ['X', 'Y'], 'banana', $d), $d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-str-replace-count2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-str-replace-count2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "bAnAnA"
+int(3)
+string(6) "bXYXYX"
+int(5)
+"#,
+    );
+    // round96 case: pd-str-shuffle-sort2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = str_split(str_shuffle('abcde')); sort($s); var_dump(implode('', $s), strlen(str_shuffle('abcde')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-str-shuffle-sort2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-str-shuffle-sort2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "abcde"
+int(5)
+"#,
+    );
+    // round96 case: pd-str-word-count-fmt2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_word_count('hello world foo', 2), str_word_count('one two', 1), str_word_count('a b c', 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-str-word-count-fmt2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-str-word-count-fmt2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(5) "hello"
+  [6]=>
+  string(5) "world"
+  [12]=>
+  string(3) "foo"
+}
+array(2) {
+  [0]=>
+  string(3) "one"
+  [1]=>
+  string(3) "two"
+}
+int(3)
+"#,
+    );
+    // round96 case: pd-strcmp-empty2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strcmp('', ''), strcmp('', 'a'), strcmp('a', ''), strcmp('abc', 'abd'), strcasecmp('ABC', 'abc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-strcmp-empty2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-strcmp-empty2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+int(-1)
+int(1)
+int(-1)
+int(0)
+"#,
+    );
+    // round96 case: pd-strip-tags-allowed2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strip_tags('<p>hi</p><b>bold</b>', '<b>'), strip_tags('<p>hi</p><b>bold</b>'), strip_tags('a<b>c</b>d', ''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-strip-tags-allowed2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-strip-tags-allowed2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(13) "hi<b>bold</b>"
+string(6) "hibold"
+string(3) "acd"
+"#,
+    );
+    // round96 case: pd-strpos-offsets2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strpos('hello hello', 'hello', 1), strrpos('hello hello', 'hello'), strpos('hello', 'x'), strrpos('hello', 'l', -3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-strpos-offsets2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-strpos-offsets2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(6)
+int(6)
+bool(false)
+int(2)
+"#,
+    );
+    // round96 case: pd-strtr-array2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('hello world', ['hello' => 'hi', 'world' => 'there']), strtr('aabbcc', ['aa' => 'X', 'b' => 'Y']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-strtr-array2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-strtr-array2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "hi there"
+string(5) "XYYcc"
+"#,
+    );
+    // round96 case: pd-substr-replace-neg2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(substr_replace('hello world', 'PHP', -5), substr_replace('hello world', 'PHP', 0, -6), substr_replace('hello', 'X', -1, 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-substr-replace-neg2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-substr-replace-neg2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "hello PHP"
+string(9) "PHP world"
+string(5) "hellX"
+"#,
+    );
+    // round96 case: pd-trim-charlists2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(trim('xxhelloxx', 'x'), ltrim('yyhello', 'y'), rtrim('hellozz', 'z'), trim('ababa', 'ab'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-trim-charlists2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-trim-charlists2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "hello"
+string(5) "hello"
+string(5) "hello"
+string(0) ""
+"#,
+    );
+    // round96 case: pd-vprintf-capture2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"ob_start(); vprintf('%s-%d-%0.1f', ['a96', 7, 2.5]); $o = ob_get_clean(); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pd-vprintf-capture2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pd-vprintf-capture2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "a96-7-2.5"
+"#,
+    );
+    // round96 case: pe-array-diff-uassoc2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_diff_uassoc(['a' => 1, 'b' => 2], ['a' => 1, 'c' => 3], 'strcmp'), array_diff_uassoc(['a' => 1], ['a' => 2], 'strcmp'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-diff-uassoc2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-diff-uassoc2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round96 case: pe-array-fill-neg2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill(-2, 3, 'x'), array_fill(0, 2, null), array_fill(5, 1, 'z'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-fill-neg2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-fill-neg2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [-2]=>
+  string(1) "x"
+  [-1]=>
+  string(1) "x"
+  [0]=>
+  string(1) "x"
+}
+array(2) {
+  [0]=>
+  NULL
+  [1]=>
+  NULL
+}
+array(1) {
+  [5]=>
+  string(1) "z"
+}
+"#,
+    );
+    // round96 case: pe-array-filter-falsy2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_filter([0, 1, '', 'a', false, null, [], 2]), array_filter([0, 1, 2], fn($v) => $v > 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-filter-falsy2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-filter-falsy2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [1]=>
+  int(1)
+  [3]=>
+  string(1) "a"
+  [7]=>
+  int(2)
+}
+array(2) {
+  [1]=>
+  int(1)
+  [2]=>
+  int(2)
+}
+"#,
+    );
+    // round96 case: pe-array-key-exists2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['a' => null, 'b' => 2]; var_dump(array_key_exists('a', $a), isset($a['a']), array_key_exists('c', $a), isset($a['b']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-key-exists2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-key-exists2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round96 case: pe-array-map-3arr2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_map(fn($a, $b, $c) => $a + $b + $c, [1, 2], [10, 20], [100, 200]), array_map(null, [1, 2], ['a', 'b']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-map-3arr2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-map-3arr2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(111)
+  [1]=>
+  int(222)
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "a"
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(1) "b"
+  }
+}
+"#,
+    );
+    // round96 case: pe-array-multisort2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [3, 1, 2]; $b = ['c', 'a', 'b']; array_multisort($a, $b); var_dump($a, $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-multisort2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-multisort2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+"#,
+    );
+    // round96 case: pe-array-pad-neg2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_pad([1, 2], -5, 0), array_pad([1, 2], 4, 0), array_pad([], 2, 'x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-pad-neg2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-pad-neg2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(5) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(0)
+  [2]=>
+  int(0)
+  [3]=>
+  int(1)
+  [4]=>
+  int(2)
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(0)
+  [3]=>
+  int(0)
+}
+array(2) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+}
+"#,
+    );
+    // round96 case: pe-array-reduce-assoc2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reduce(['a' => 1, 'b' => 2], fn($c, $v) => $c + $v, 0), array_reduce([], fn($c, $v) => $c + $v, 96));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-reduce-assoc2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-reduce-assoc2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(96)
+"#,
+    );
+    // round96 case: pe-array-search-strict2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_search('1', [1, '1', 2]), array_search('1', [1, '1', 2], true), array_search(3, [1, 2]), array_search('x', ['a', 'x']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-search-strict2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-search-strict2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+int(1)
+bool(false)
+int(1)
+"#,
+    );
+    // round96 case: pe-array-uintersect2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_uintersect(['a' => 1, 'b' => 2], ['a' => 1, 'c' => 3], 'strcmp'), array_uintersect([1, 2, 3], [2, 3, 4], fn($a, $b) => $a <=> $b));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-array-uintersect2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-array-uintersect2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round96 case: pe-asort-arsort2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['b' => 2, 'a' => 1, 'c' => 3]; asort($a); var_dump($a); arsort($a); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-asort-arsort2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-asort-arsort2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+  ["c"]=>
+  int(3)
+}
+array(3) {
+  ["c"]=>
+  int(3)
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round96 case: pe-compact2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$x = 1; $y = 'two'; var_dump(compact('x', 'y'), compact(['x', 'y']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-compact2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-compact2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["x"]=>
+  int(1)
+  ["y"]=>
+  string(3) "two"
+}
+array(2) {
+  ["x"]=>
+  int(1)
+  ["y"]=>
+  string(3) "two"
+}
+"#,
+    );
+    // round96 case: pe-count-recursive2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(count([1, [2, 3], [4, [5]]], COUNT_RECURSIVE), count([1, [2, 3]], COUNT_NORMAL), count([]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-count-recursive2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-count-recursive2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(8)
+int(2)
+int(0)
+"#,
+    );
+    // round96 case: pe-extract-prefix-same2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 96; extract(['a' => 1, 'b' => 2], EXTR_PREFIX_SAME, 'pre'); var_dump($a, $pre_a, $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-extract-prefix-same2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-extract-prefix-same2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(96)
+int(1)
+int(2)
+"#,
+    );
+    // round96 case: pe-ksort-krsort2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['b' => 2, 'a' => 1, 'c' => 3]; ksort($a); var_dump($a); krsort($a); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-ksort-krsort2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-ksort-krsort2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+  ["c"]=>
+  int(3)
+}
+array(3) {
+  ["c"]=>
+  int(3)
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round96 case: pe-list-string-keys2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"list('a' => $x, 'b' => $y) = ['a' => 1, 'b' => 2]; var_dump($x, $y); ['a' => $p, 'b' => $q] = ['a' => 3, 'b' => 4]; var_dump($p, $q);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-list-string-keys2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-list-string-keys2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(3)
+int(4)
+"#,
+    );
+    // round96 case: pe-push-pop2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2]; var_dump(array_push($a, 3, 4), $a, array_pop($a), $a); $e = []; var_dump(array_pop($e));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-push-pop2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-push-pop2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+  [3]=>
+  int(4)
+}
+int(4)
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+NULL
+"#,
+    );
+    // round96 case: pe-range-variants2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(range(1, 10, 3), range('a', 'e'), range(5, 1, -1), range(0, 1, 0.25));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-range-variants2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-range-variants2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(4)
+  [2]=>
+  int(7)
+  [3]=>
+  int(10)
+}
+array(5) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+  [3]=>
+  string(1) "d"
+  [4]=>
+  string(1) "e"
+}
+array(5) {
+  [0]=>
+  int(5)
+  [1]=>
+  int(4)
+  [2]=>
+  int(3)
+  [3]=>
+  int(2)
+  [4]=>
+  int(1)
+}
+array(5) {
+  [0]=>
+  float(0)
+  [1]=>
+  float(0.25)
+  [2]=>
+  float(0.5)
+  [3]=>
+  float(0.75)
+  [4]=>
+  float(1)
+}
+"#,
+    );
+    // round96 case: pe-shift-unshift2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2, 3]; var_dump(array_shift($a), $a, array_unshift($a, 0, -1), $a); $e = []; var_dump(array_shift($e));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-shift-unshift2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-shift-unshift2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+array(2) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+}
+int(4)
+array(4) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(-1)
+  [2]=>
+  int(2)
+  [3]=>
+  int(3)
+}
+NULL
+"#,
+    );
+    // round96 case: pe-sort-flags2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['10', '9', '2']; sort($a, SORT_STRING); var_dump($a); $b = ['10', '9', '2']; sort($b, SORT_NUMERIC); var_dump($b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pe-sort-flags2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pe-sort-flags2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(2) "10"
+  [1]=>
+  string(1) "2"
+  [2]=>
+  string(1) "9"
+}
+array(3) {
+  [0]=>
+  string(1) "2"
+  [1]=>
+  string(1) "9"
+  [2]=>
+  string(2) "10"
+}
+"#,
+    );
+    // round96 case: pf-atan2-zero2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(atan2(0, 0), atan2(0, -1), atan2(1, 0), atan2(-1, 0), atan2(0, 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-atan2-zero2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-atan2-zero2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(3.141592653589793)
+float(1.5707963267948966)
+float(-1.5707963267948966)
+float(0)
+"#,
+    );
+    // round96 case: pf-base-convert-362
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base_convert('z', 36, 10), base_convert('255', 10, 36), base_convert('ff', 16, 2), base_convert('101', 2, 10));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-base-convert-362 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-base-convert-362 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "35"
+string(2) "73"
+string(8) "11111111"
+string(1) "5"
+"#,
+    );
+    // round96 case: pf-dechex-neg2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(dechex(-1), dechex(-255), dechex(0), dechex(255), dechex(PHP_INT_MAX));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-dechex-neg2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-dechex-neg2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "ffffffffffffffff"
+string(16) "ffffffffffffff01"
+string(1) "0"
+string(2) "ff"
+string(16) "7fffffffffffffff"
+"#,
+    );
+    // round96 case: pf-exp-overflow2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(exp(1000), exp(-1000), exp(0), is_infinite(exp(1000)), exp(-1000) === 0.0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-exp-overflow2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-exp-overflow2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(INF)
+float(0)
+float(1)
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: pf-floor-ceil-neg2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floor(-1.5), ceil(-1.5), floor(-0.1), ceil(-0.1), floor(2.5), ceil(2.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-floor-ceil-neg2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-floor-ceil-neg2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(-2)
+float(-1)
+float(-1)
+float(-0)
+float(2)
+float(3)
+"#,
+    );
+    // round96 case: pf-fmod-inf-nan2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fmod(INF, 2), fmod(5.5, INF), fmod(NAN, 2), fmod(5.5, 2.0), fmod(-5.5, 2.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-fmod-inf-nan2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-fmod-inf-nan2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(NAN)
+float(5.5)
+float(NAN)
+float(1.5)
+float(-1.5)
+"#,
+    );
+    // round96 case: pf-hyperbolic-zero2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sinh(0), cosh(0), tanh(0), sinh(1), cosh(1) > 1, tanh(1) < 1);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-hyperbolic-zero2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-hyperbolic-zero2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1)
+float(0)
+float(1.1752011936438014)
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: pf-hypot-zero2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(hypot(0, 0), hypot(3, 4), hypot(-3, -4), hypot(1, 1), hypot(0, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-hypot-zero2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-hypot-zero2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(5)
+float(5)
+float(1.4142135623730951)
+float(5)
+"#,
+    );
+    // round96 case: pf-intdiv-overflow2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { var_dump(intdiv(PHP_INT_MIN, -1)); } catch (ArithmeticError $e) { var_dump('arithmetic-error'); } var_dump(intdiv(PHP_INT_MIN, 1), intdiv(PHP_INT_MAX, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-intdiv-overflow2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-intdiv-overflow2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "arithmetic-error"
+int(-9223372036854775808)
+int(4611686018427387903)
+"#,
+    );
+    // round96 case: pf-intval-floatval-edge2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('  42abc'), intval('0x1F', 0), intval('010', 0), floatval('1.5e-3'), floatval('  2.5 '));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-intval-floatval-edge2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-intval-floatval-edge2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+int(31)
+int(8)
+float(0.0015)
+float(2.5)
+"#,
+    );
+    // round96 case: pf-is-nan-finite2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_nan(NAN), is_nan(1.0), is_finite(INF), is_finite(1.5), is_infinite(-INF), is_infinite(1.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-is-nan-finite2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-is-nan-finite2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round96 case: pf-log-exp-edge2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(log(0), log(INF), exp(-INF), log(1), exp(1) > 2, is_infinite(log(0)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-log-exp-edge2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-log-exp-edge2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(-INF)
+float(INF)
+float(0)
+float(0)
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: pf-min-noargs2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { var_dump(min()); } catch (ArgumentCountError $e) { var_dump('arg-count-error'); } var_dump(min(3, 1, 2), max(3, 1, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-min-noargs2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-min-noargs2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "arg-count-error"
+int(1)
+int(3)
+"#,
+    );
+    // round96 case: pf-mt-rand-range2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(96); var_dump(mt_rand(1, 100), mt_rand(1, 100), mt_rand(0, 1), mt_rand(50, 50));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-mt-rand-range2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-mt-rand-range2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(73)
+int(43)
+int(0)
+int(50)
+"#,
+    );
+    // round96 case: pf-number-format-neg2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(-1234.567, 2), number_format(-0.5, 0), number_format(1234.5, 2, '.', ','));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-number-format-neg2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-number-format-neg2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "-1,234.57"
+string(2) "-1"
+string(8) "1,234.50"
+"#,
+    );
+    // round96 case: pf-pow-overflow2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(10, 400), pow(2, 1024), is_infinite(pow(10, 400)), pow(2, 10));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-pow-overflow2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-pow-overflow2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(INF)
+float(INF)
+bool(true)
+int(1024)
+"#,
+    );
+    // round96 case: pf-random-bytes-len2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strlen(random_bytes(1)), strlen(random_bytes(2)), strlen(random_bytes(16)), strlen(bin2hex(random_bytes(8))));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-random-bytes-len2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-random-bytes-len2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(16)
+int(16)
+"#,
+    );
+    // round96 case: pf-round-neg-precision2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(1234.567, -2), round(1250, -2), round(1234.567, -1), round(15, -1), round(1499, -2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-round-neg-precision2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-round-neg-precision2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(1200)
+float(1300)
+float(1230)
+float(20)
+float(1500)
+"#,
+    );
+    // round96 case: pf-sqrt-log-neg2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sqrt(-1), log(-1), sqrt(0), log(1), is_nan(sqrt(-1)), is_nan(log(-1)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-sqrt-log-neg2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-sqrt-log-neg2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(NAN)
+float(NAN)
+float(0)
+float(0)
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: pf-srand-seq2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"srand(96); var_dump(rand(), rand(), rand(1, 10), rand(1, 10));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pf-srand-seq2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pf-srand-seq2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(461036586)
+int(1020541421)
+int(9)
+int(7)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_datetime_types_oop_round96() {
+    // Round 96: date/time seventh pass, types/casts seventh
+    // pass, OOP eighth pass. Date/time: fixed timestamps,
+    // mktime/gmmktime, strtotime absolute/relative,
+    // DateTimeImmutable chain, date_diff days/invert,
+    // DateInterval format, DatePeriod iterations, timezone
+    // offsets (DST), date_sun_info fixed, date_parse full, idate
+    // formats, getdate fixed, checkdate leap, format codes UTC,
+    // setDate/setTime/setTimestamp, modify weeks, DateTime
+    // compare, createFromFormat fail, DateTime with tz, strtotime
+    // weekday. Types/casts: gettype all, settype chain, is_a/
+    // is_subclass_of, instanceof interfaces, empty variants,
+    // isset/unset nested, var_export types, serialize roundtrip,
+    // json_encode types, __toString/Array-warning string cast,
+    // array/object casts, boolval/intval strings, floatval forms,
+    // is_countable/is_iterable, get_debug_type, print_r nested,
+    // var_dump nested, unset keys, type juggling, loose
+    // comparison. OOP: abstract + final, interface const, trait
+    // alias/insteadof, late static binding, clone shallow, ctor
+    // promotion readonly, backed enum methods, pure enum, magic
+    // accessors, __call/__callStatic variadic, __toString context,
+    // __debugInfo, __serialize/__unserialize, destructor order,
+    // inherited constructor, parent static prop, anonymous class
+    // with args, class const visibility, instanceof self/parent/
+    // static, class info fns.
+    // round96 case: pg-checkdate-leap2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(checkdate(2, 29, 2024), checkdate(2, 29, 2023), checkdate(2, 29, 2000), checkdate(2, 29, 1900), checkdate(4, 31, 2024));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-checkdate-leap2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-checkdate-leap2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round96 case: pg-createfromformat-fail2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(DateTime::createFromFormat('!Y-m-d', '2024-02-30')->format('Y-m-d'), DateTime::createFromFormat('Y-m-d', 'not-a-date'), DateTime::createFromFormat('!Y-m-d', '2024-13-01')->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-createfromformat-fail2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-createfromformat-fail2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2024-03-01"
+bool(false)
+string(10) "2025-01-01"
+"#,
+    );
+    // round96 case: pg-date-diff-days2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2024-01-01'); $b = new DateTime('2024-01-31'); $d = $a->diff($b); var_dump($d->days, $d->invert); $e = $b->diff($a); var_dump($e->days, $e->invert);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-date-diff-days2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-date-diff-days2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(30)
+int(0)
+int(30)
+int(1)
+"#,
+    );
+    // round96 case: pg-date-parse-full2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = date_parse('2024-03-15 10:30:45'); var_dump($p['year'], $p['month'], $p['day'], $p['hour'], $p['minute'], $p['second'], $p['error_count'], $p['warning_count']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-date-parse-full2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-date-parse-full2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2024)
+int(3)
+int(15)
+int(10)
+int(30)
+int(45)
+int(0)
+int(0)
+"#,
+    );
+    // round96 case: pg-date-sun-info-fixed2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = date_sun_info(1700000000, 40.7128, -74.0060); var_dump(array_keys($s), $s['sunrise'] < $s['sunset'], $s['transit'] > $s['sunrise']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-date-sun-info-fixed2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-date-sun-info-fixed2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(9) {
+  [0]=>
+  string(7) "sunrise"
+  [1]=>
+  string(6) "sunset"
+  [2]=>
+  string(7) "transit"
+  [3]=>
+  string(20) "civil_twilight_begin"
+  [4]=>
+  string(18) "civil_twilight_end"
+  [5]=>
+  string(23) "nautical_twilight_begin"
+  [6]=>
+  string(21) "nautical_twilight_end"
+  [7]=>
+  string(27) "astronomical_twilight_begin"
+  [8]=>
+  string(25) "astronomical_twilight_end"
+}
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: pg-dateinterval-format2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = new DateInterval('P1Y2M3DT4H5M6S'); var_dump($i->format('%y-%m-%d %h:%i:%s'), $i->format('%a'), (new DateInterval('PT90M'))->format('%h hours %i minutes'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-dateinterval-format2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-dateinterval-format2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(11) "1-2-3 4:5:6"
+string(9) "(unknown)"
+string(18) "0 hours 90 minutes"
+"#,
+    );
+    // round96 case: pg-dateperiod-iter2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = new DatePeriod(new DateTime('2024-03-01'), new DateInterval('P1D'), 3); $out = []; foreach ($p as $d) { $out[] = $d->format('Y-m-d'); } var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-dateperiod-iter2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-dateperiod-iter2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(10) "2024-03-01"
+  [1]=>
+  string(10) "2024-03-02"
+  [2]=>
+  string(10) "2024-03-03"
+  [3]=>
+  string(10) "2024-03-04"
+}
+"#,
+    );
+    // round96 case: pg-datetime-compare2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2024-01-01'); $b = new DateTime('2024-06-01'); var_dump($a < $b, $a > $b, $a == $b, $a == new DateTime('2024-01-01'), $a <=> $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-datetime-compare2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-datetime-compare2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(true)
+int(-1)
+"#,
+    );
+    // round96 case: pg-datetime-tz2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2024-03-15 10:30:00', new DateTimeZone('Asia/Shanghai')); var_dump($d->format('Y-m-d H:i:s P'), $d->getTimezone()->getName(), $d->getOffset());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-datetime-tz2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-datetime-tz2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(26) "2024-03-15 10:30:00 +08:00"
+string(13) "Asia/Shanghai"
+int(28800)
+"#,
+    );
+    // round96 case: pg-datetimeimmutable-chain2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = (new DateTimeImmutable('2024-01-01'))->modify('+1 month')->modify('+10 days'); var_dump($d->format('Y-m-d'), (new DateTimeImmutable('2024-01-01'))->setDate(2025, 6, 30)->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-datetimeimmutable-chain2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-datetimeimmutable-chain2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2024-02-11"
+string(10) "2025-06-30"
+"#,
+    );
+    // round96 case: pg-fixed-timestamps2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i:s', 1700000000), gmdate('Y-m-d H:i:s', 1700000000), date('D', 1700000000), gmdate('D', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-fixed-timestamps2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-fixed-timestamps2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 22:13:20"
+string(19) "2023-11-14 22:13:20"
+string(3) "Tue"
+string(3) "Tue"
+"#,
+    );
+    // round96 case: pg-format-codes-utc2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"date_default_timezone_set('UTC'); var_dump(date('e', 1700000000), date('T', 1700000000), date('P', 1700000000), date('O', 1700000000), date('c', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-format-codes-utc2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-format-codes-utc2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "UTC"
+string(3) "UTC"
+string(6) "+00:00"
+string(5) "+0000"
+string(25) "2023-11-14T22:13:20+00:00"
+"#,
+    );
+    // round96 case: pg-getdate-fixed2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$g = getdate(1700000000); var_dump($g['year'], $g['mon'], $g['mday'], $g['hours'], $g['minutes'], $g['seconds'], $g['weekday']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-getdate-fixed2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-getdate-fixed2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+int(13)
+int(20)
+string(7) "Tuesday"
+"#,
+    );
+    // round96 case: pg-idate-formats2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(idate('Y', 1700000000), idate('m', 1700000000), idate('d', 1700000000), idate('H', 1700000000), idate('i', 1700000000), idate('s', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-idate-formats2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-idate-formats2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+int(13)
+int(20)
+"#,
+    );
+    // round96 case: pg-mktime-gmmktime2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(mktime(10, 30, 0, 3, 15, 2024), gmmktime(10, 30, 0, 3, 15, 2024), mktime(0, 0, 0, 1, 1, 1970));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-mktime-gmmktime2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-mktime-gmmktime2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1710498600)
+int(1710498600)
+int(0)
+"#,
+    );
+    // round96 case: pg-modify-weeks2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2024-03-15'); var_dump($d->modify('+2 weeks')->format('Y-m-d'), $d->modify('next Friday')->format('Y-m-d'), $d->modify('last day of next month')->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-modify-weeks2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-modify-weeks2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2024-03-29"
+string(10) "2024-04-05"
+string(10) "2024-05-31"
+"#,
+    );
+    // round96 case: pg-setdate-settime2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2024-01-01 00:00:00'); $d->setDate(2025, 6, 30); var_dump($d->format('Y-m-d')); $d->setTime(23, 59, 58); var_dump($d->format('H:i:s')); $d->setTimestamp(1700000000); var_dump($d->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-setdate-settime2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-setdate-settime2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2025-06-30"
+string(8) "23:59:58"
+string(19) "2023-11-14 22:13:20"
+"#,
+    );
+    // round96 case: pg-strtotime-abs-rel2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('2024-03-15 10:30:00'), strtotime('+2 days', 1700000000), strtotime('-1 week', 1700000000), strtotime('2024-01-01'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-strtotime-abs-rel2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-strtotime-abs-rel2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1710498600)
+int(1700172800)
+int(1699395200)
+int(1704067200)
+"#,
+    );
+    // round96 case: pg-strtotime-weekday2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('next Monday', 1700000000), strtotime('last Friday', 1700000000), strtotime('first day of next month', 1700000000), date('Y-m-d', strtotime('next Monday', 1700000000)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-strtotime-weekday2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-strtotime-weekday2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1700438400)
+int(1699574400)
+int(1701468800)
+string(10) "2023-11-20"
+"#,
+    );
+    // round96 case: pg-timezone-offsets2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$tz = new DateTimeZone('America/New_York'); var_dump($tz->getOffset(new DateTime('2024-01-15', $tz)), $tz->getOffset(new DateTime('2024-07-15', $tz)), $tz->getName());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pg-timezone-offsets2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pg-timezone-offsets2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-18000)
+int(-14400)
+string(16) "America/New_York"
+"#,
+    );
+    // round96 case: ph-array-object-casts3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((array) ['a' => 1], (object) ['a' => 1], (array) new stdClass(), (object) 42, (array) 'ab');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-array-object-casts3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-array-object-casts3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["a"]=>
+  int(1)
+}
+object(stdClass)#1 (1) {
+  ["a"]=>
+  int(1)
+}
+array(0) {
+}
+object(stdClass)#2 (1) {
+  ["scalar"]=>
+  int(42)
+}
+array(1) {
+  [0]=>
+  string(2) "ab"
+}
+"#,
+    );
+    // round96 case: ph-boolval-intval-str2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(boolval('0'), boolval('false'), boolval(''), boolval('1'), intval('42abc'), intval('0b101', 0), intval('  -7  '));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-boolval-intval-str2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-boolval-intval-str2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(true)
+int(42)
+int(5)
+int(-7)
+"#,
+    );
+    // round96 case: ph-empty-variants3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(empty('0'), empty(0), empty([]), empty('0.0'), empty(0.0), empty(''), empty(null), empty(false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-empty-variants3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-empty-variants3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: ph-floatval-forms3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floatval('3.14'), floatval('1e3'), floatval('0x10'), floatval('  -2.5e-2  '), floatval('abc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-floatval-forms3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-floatval-forms3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(1000)
+float(0)
+float(-0.025)
+float(0)
+"#,
+    );
+    // round96 case: ph-get-debug-type3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(get_debug_type(1), get_debug_type(1.5), get_debug_type('s'), get_debug_type([]), get_debug_type(new stdClass()), get_debug_type(null), get_debug_type(true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-get-debug-type3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-get-debug-type3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(5) "float"
+string(6) "string"
+string(5) "array"
+string(8) "stdClass"
+string(4) "null"
+string(4) "bool"
+"#,
+    );
+    // round96 case: ph-gettype-all2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gettype(1), gettype(1.5), gettype('s'), gettype(true), gettype(null), gettype([]), gettype(new stdClass()), gettype(function () {}));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-gettype-all2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-gettype-all2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+string(6) "object"
+"#,
+    );
+    // round96 case: ph-instanceof-iface2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((new ArrayObject([])) instanceof ArrayAccess, (new ArrayObject([])) instanceof IteratorAggregate, (new SplFixedArray(1)) instanceof Countable, (new stdClass()) instanceof Countable);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-instanceof-iface2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-instanceof-iface2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round96 case: ph-is-a-subclass2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_a(new RuntimeException(), 'Exception'), is_a('RuntimeException', 'Exception', true), is_subclass_of('RuntimeException', 'Exception', true), is_subclass_of(new RuntimeException(), 'Exception'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-is-a-subclass2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-is-a-subclass2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: ph-is-countable-iterable3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_countable([]), is_countable(new ArrayObject([])), is_countable('x'), is_iterable([]), is_iterable(new ArrayObject([])), is_iterable(1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-is-countable-iterable3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-is-countable-iterable3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round96 case: ph-isset-unset-nested2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['y' => 1]]; var_dump(isset($a['x']['y']), isset($a['x']['z']), isset($a['z']['y'])); unset($a['x']['y']); var_dump(isset($a['x']['y']), $a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-isset-unset-nested2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-isset-unset-nested2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+array(1) {
+  ["x"]=>
+  array(0) {
+  }
+}
+"#,
+    );
+    // round96 case: ph-json-encode-types3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode(1), json_encode(1.5), json_encode('s'), json_encode(true), json_encode(null), json_encode([1, 2]), json_encode(['a' => 1]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-json-encode-types3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-json-encode-types3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "1"
+string(3) "1.5"
+string(3) ""s""
+string(4) "true"
+string(4) "null"
+string(5) "[1,2]"
+string(7) "{"a":1}"
+"#,
+    );
+    // round96 case: ph-loose-comparison2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(0 == 'foo', '1' == 1, [] == false, [1] == true, '' == false, '0' == false, null == 0, 'a' == 'a');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-loose-comparison2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-loose-comparison2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: ph-print-r-nested2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(print_r(['a' => [1, [2, 3]], 'b' => 'x'], true), print_r(new stdClass(), true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-print-r-nested2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-print-r-nested2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(202) "Array
+(
+    [a] => Array
+        (
+            [0] => 1
+            [1] => Array
+                (
+                    [0] => 2
+                    [1] => 3
+                )
+
+        )
+
+    [b] => x
+)
+"
+string(20) "stdClass Object
+(
+)
+"
+"#,
+    );
+    // round96 case: ph-serialize-roundtrip2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = ['a' => [1, 2], 'b' => new stdClass()]; $s = serialize($v); var_dump($s, unserialize($s));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-serialize-roundtrip2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-serialize-roundtrip2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(63) "a:2:{s:1:"a";a:2:{i:0;i:1;i:1;i:2;}s:1:"b";O:8:"stdClass":0:{}}"
+array(2) {
+  ["a"]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    int(2)
+  }
+  ["b"]=>
+  object(stdClass)#2 (0) {
+  }
+}
+"#,
+    );
+    // round96 case: ph-settype-chain2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = '42'; settype($v, 'int'); var_dump($v); settype($v, 'float'); var_dump($v); settype($v, 'string'); var_dump($v); settype($v, 'bool'); var_dump($v); settype($v, 'array'); var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-settype-chain2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-settype-chain2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+float(42)
+string(2) "42"
+bool(true)
+array(1) {
+  [0]=>
+  bool(true)
+}
+"#,
+    );
+    // round96 case: ph-tostring-array-warn2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((string) [1, 2], (string) 1.5, (string) true, (string) null, (string) 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-tostring-array-warn2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-tostring-array-warn2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: Array to string conversion in Command line code on line 1
+string(5) "Array"
+string(3) "1.5"
+string(1) "1"
+string(0) ""
+string(1) "0"
+"#,
+    );
+    // round96 case: ph-type-juggling2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump('1' + 2, '1.5' * 2, '10' - '2', '2' . 3, '5' % 2, '1e2' + 1, '0x10' + 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-type-juggling2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-type-juggling2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: A non-numeric value encountered in Command line code on line 1
+int(3)
+float(3)
+int(8)
+string(2) "23"
+int(1)
+float(101)
+int(0)
+"#,
+    );
+    // round96 case: ph-unset-keys2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['a' => 1, 'b' => 2, 'c' => 3]; unset($a['b']); var_dump($a, array_keys($a)); unset($a[0]); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-unset-keys2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-unset-keys2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["c"]=>
+  int(3)
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "c"
+}
+array(2) {
+  ["a"]=>
+  int(1)
+  ["c"]=>
+  int(3)
+}
+"#,
+    );
+    // round96 case: ph-var-dump-nested2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(['a' => [1, 2], 'b' => ['c' => null]], new stdClass());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-var-dump-nested2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-var-dump-nested2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    int(2)
+  }
+  ["b"]=>
+  array(1) {
+    ["c"]=>
+    NULL
+  }
+}
+object(stdClass)#1 (0) {
+}
+"#,
+    );
+    // round96 case: ph-var-export-types2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(var_export(1.5, true), var_export('s', true), var_export([1, 'a'], true), var_export(null, true), var_export(true, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 ph-var-export-types2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 ph-var-export-types2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "1.5"
+string(3) "'s'"
+string(31) "array (
+  0 => 1,
+  1 => 'a',
+)"
+string(4) "NULL"
+string(4) "true"
+"#,
+    );
+    // round96 case: pi-abstract-final2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class AB96 { abstract public function m(): string; final public function f(): string { return 'f96'; } } class AC96 extends AB96 { public function m(): string { return 'm96'; } } $o = new AC96(); var_dump($o->m(), $o->f());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-abstract-final2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-abstract-final2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "m96"
+string(3) "f96"
+"#,
+    );
+    // round96 case: pi-anon-class-args2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new class(96, 'x') { public function __construct(public int $n, public string $s) {} public function get(): string { return $this->n . $this->s; } }; var_dump($o->get(), $o->n, $o instanceof stdClass);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-anon-class-args2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-anon-class-args2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "96x"
+int(96)
+bool(false)
+"#,
+    );
+    // round96 case: pi-backed-enum-methods2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum BE96: string { case A = 'a96'; case B = 'b96'; public function label(): string { return 'L:' . $this->value; } public static function all(): array { return self::cases(); } } var_dump(BE96::A->label(), BE96::from('b96'), BE96::tryFrom('z'), count(BE96::all()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-backed-enum-methods2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-backed-enum-methods2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "L:a96"
+enum(BE96::B)
+NULL
+int(2)
+"#,
+    );
+    // round96 case: pi-call-variadic2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class CV96 { public function __call(string $n, array $a): string { return $n . ':' . count($a); } public static function __callStatic(string $n, array $a): string { return 'S:' . $n . ':' . count($a); } } $o = new CV96(); var_dump($o->a(1, 2, 3), $o->b(), CV96::c(1), CV96::d(1, 2, 3, 4));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-call-variadic2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-call-variadic2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "a:3"
+string(3) "b:0"
+string(5) "S:c:1"
+string(5) "S:d:4"
+"#,
+    );
+    // round96 case: pi-class-const-vis2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class CC96 { public const PUB = 1; protected const PRO = 2; private const PRI = 3; public static function getPro(): int { return self::PRO; } public static function getPri(): int { return self::PRI; } } var_dump(CC96::PUB, CC96::getPro(), CC96::getPri());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-class-const-vis2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-class-const-vis2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(3)
+"#,
+    );
+    // round96 case: pi-class-info-fns2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class CI96 implements Countable { public function count(): int { return 96; } } var_dump(get_class(new CI96()), get_parent_class(new CI96()), get_class_methods('CI96'), class_implements('CI96'), class_parents('CI96'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-class-info-fns2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-class-info-fns2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "CI96"
+bool(false)
+array(1) {
+  [0]=>
+  string(5) "count"
+}
+array(1) {
+  ["Countable"]=>
+  string(9) "Countable"
+}
+array(0) {
+}
+"#,
+    );
+    // round96 case: pi-clone-shallow2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class CS96 { public stdClass $inner; public function __construct() { $this->inner = new stdClass(); $this->inner->v = 96; } } $a = new CS96(); $b = clone $a; $b->inner->v = 97; var_dump($a->inner->v, $b->inner->v, $a !== $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-clone-shallow2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-clone-shallow2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(97)
+int(97)
+bool(true)
+"#,
+    );
+    // round96 case: pi-ctor-promotion-readonly2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class PR96 { public function __construct(public readonly int $id, public readonly string $name = 'n96') {} } $o = new PR96(96); var_dump($o->id, $o->name); try { $o->id = 1; } catch (Error $e) { var_dump('readonly-error'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-ctor-promotion-readonly2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-ctor-promotion-readonly2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(96)
+string(3) "n96"
+string(14) "readonly-error"
+"#,
+    );
+    // round96 case: pi-debuginfo2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class DI96 { public int $a = 1; private int $b = 2; public function __debugInfo(): array { return ['a' => $this->a, 'hidden' => 'h96']; } } var_dump(new DI96());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-debuginfo2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-debuginfo2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(DI96)#1 (2) {
+  ["a"]=>
+  int(1)
+  ["hidden"]=>
+  string(3) "h96"
+}
+"#,
+    );
+    // round96 case: pi-destructor-order3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class DO96 { public function __construct(public string $n) {} public function __destruct() { echo 'D' . $this->n . '|'; } } function mk96() { $a = new DO96('p'); $b = new DO96('q'); echo 'in|'; } mk96(); echo 'out|';"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-destructor-order3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-destructor-order3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"in|Dp|Dq|out|"#,
+    );
+    // round96 case: pi-inherited-ctor2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class IC96p { public int $v; public function __construct(int $v = 96) { $this->v = $v; } } class IC96c extends IC96p {} var_dump((new IC96c())->v, (new IC96c(5))->v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-inherited-ctor2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-inherited-ctor2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(96)
+int(5)
+"#,
+    );
+    // round96 case: pi-instanceof-self-parent2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class IS96p {} class IS96c extends IS96p { public function test(): array { return [$this instanceof self, $this instanceof parent, $this instanceof static, $this instanceof IS96p]; } } var_dump((new IS96c())->test());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-instanceof-self-parent2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-instanceof-self-parent2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  bool(true)
+  [1]=>
+  bool(true)
+  [2]=>
+  bool(true)
+  [3]=>
+  bool(true)
+}
+"#,
+    );
+    // round96 case: pi-interface-const2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface IC96 { public const V = 96; public const S = 's96'; } class ID96 implements IC96 {} var_dump(IC96::V, IC96::S, ID96::V);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-interface-const2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-interface-const2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(96)
+string(3) "s96"
+int(96)
+"#,
+    );
+    // round96 case: pi-late-static2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LS96 { public static function who(): string { return static::class; } public static function make(): static { return new static(); } } class LT96 extends LS96 {} var_dump(LT96::who(), LS96::who(), get_class(LT96::make()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-late-static2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-late-static2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "LT96"
+string(4) "LS96"
+string(4) "LT96"
+"#,
+    );
+    // round96 case: pi-magic-accessors3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class MA96 { private array $d = []; public function __set(string $k, mixed $v): void { $this->d[$k] = $v; } public function __get(string $k): mixed { return $this->d[$k] ?? null; } public function __isset(string $k): bool { return isset($this->d[$k]); } public function __unset(string $k): void { unset($this->d[$k]); } } $o = new MA96(); $o->x = 96; var_dump($o->x, isset($o->x)); unset($o->x); var_dump(isset($o->x), $o->x);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-magic-accessors3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-magic-accessors3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(96)
+bool(true)
+bool(false)
+NULL
+"#,
+    );
+    // round96 case: pi-parent-static-prop2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class PS96p { public static int $n = 1; public static function bump(): void { static::$n++; } } class PS96c extends PS96p {} PS96c::bump(); var_dump(PS96c::$n, PS96p::$n); PS96p::bump(); var_dump(PS96p::$n, PS96c::$n);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-parent-static-prop2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-parent-static-prop2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+int(2)
+int(3)
+int(3)
+"#,
+    );
+    // round96 case: pi-pure-enum2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum PE96 { case A; case B; case C; } var_dump(PE96::A->name, PE96::cases(), PE96::A === PE96::A, PE96::A instanceof PE96);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-pure-enum2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-pure-enum2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "A"
+array(3) {
+  [0]=>
+  enum(PE96::A)
+  [1]=>
+  enum(PE96::B)
+  [2]=>
+  enum(PE96::C)
+}
+bool(true)
+bool(true)
+"#,
+    );
+    // round96 case: pi-serialize-unserialize2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class SU96 { public int $a = 96; public function __serialize(): array { return ['a' => $this->a * 2]; } public function __unserialize(array $d): void { $this->a = $d['a']; } } $o = new SU96(); $s = serialize($o); var_dump($s); var_dump(unserialize($s)->a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-serialize-unserialize2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-serialize-unserialize2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(29) "O:4:"SU96":1:{s:1:"a";i:192;}"
+int(192)
+"#,
+    );
+    // round96 case: pi-tostring-context3
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class TS96 { public function __toString(): string { return 'ts96'; } } $t = new TS96(); var_dump("$t", 'x' . $t, $t . 'y', strtoupper($t), (string) $t);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-tostring-context3 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-tostring-context3 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "ts96"
+string(5) "xts96"
+string(5) "ts96y"
+string(4) "TS96"
+string(4) "ts96"
+"#,
+    );
+    // round96 case: pi-trait-alias2
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"trait TA96 { public function m(): string { return 'a96'; } } trait TB96 { public function m(): string { return 'b96'; } } class TC96 { use TA96, TB96 { TA96::m insteadof TB96; TB96::m as mB96; } } $o = new TC96(); var_dump($o->m(), $o->mB96());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round96 pi-trait-alias2 rc: {out} {err}");
+    assert_eq!(err, "", "round96 pi-trait-alias2 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "a96"
+string(3) "b96"
+"#,
+    );
+}
