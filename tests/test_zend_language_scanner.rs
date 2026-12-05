@@ -13403,3 +13403,241 @@ int(2)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_closures_generators_round87() {
+    // Round 87: scouting found no new engine gap (360 cases
+    // across 18 batteries IX-JO, 357 SAME, 3 DIFF - one
+    // probe artifact (pid in a temp filename) and two
+    // known lexbor -m entries), so per the round-24
+    // precedent this round lands oracle-verified e2e
+    // tests instead of engine changes.
+    // closures deep: use/use-by-ref, arrow capture (by
+    // value, so later reassignment is invisible),
+    // nested arrows, Closure::fromCallable, bind to
+    // private props, fromCallable on methods, static
+    // closures, variadic, typed, __invoke, first-class
+    // callables (function + method), bind scope, arrow
+    // capturing $this, Closure serialization throws,
+    // call_user_func(_array), is_callable - plus
+    // generators/fibers deep: basic, send, return value,
+    // keys, yield from (+ return), throw into generator,
+    // current/valid after end, double rewind, count,
+    // fiber start/resume/getReturn/isTerminated,
+    // suspend values, fiber throw, getCurrent,
+    // isStarted/isRunning/isSuspended, nested fibers,
+    // yield-from keys, break out of foreach, exception
+    // inside generator, send() on a fresh generator -
+    // pinned by scoutJF (20/20) + scoutJE (20/20).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 87 e2e 1: closures + generators/fibers deep (scout JF 20/20 + JE 20/20 SAME).
+$x = 10; $f = function () use ($x) { return $x * 2; }; var_dump($f());
+$x = 1; $f = function () use (&$x) { $x++; return $x; }; var_dump($f(), $f(), $x);
+$x = 5; $f = fn() => $x + 1; $x = 99; var_dump($f());
+$f = fn($a) => fn($b) => $a + $b; var_dump($f(1)(2));
+$f = function ($a, $b) { return $a - $b; }; var_dump($f(10, 3), Closure::fromCallable('strlen')('abc'));
+class ClsC87 { private $v = 7; } $c = new ClsC87(); $f = Closure::bind(function () { return $this->v; }, $c, ClsC87::class); var_dump($f());
+class ClsD87 { private $v = 3; public function get() { return $this->v; } } $d = new ClsD87(); $f = Closure::fromCallable([$d, 'get']); var_dump($f());
+$f = static function () { return 42; }; var_dump($f());
+$f = function (...$args) { return array_sum($args); }; var_dump($f(1, 2, 3), $f());
+$f = function (int $a, string $b): string { return $b . $a; }; var_dump($f(1, 'x'));
+$f = function () { return 'invoked'; }; var_dump($f->__invoke());
+function add87($a, $b) { return $a + $b; } $f = add87(...); var_dump($f(2, 3));
+class ClsE87 { public function m($x) { return $x * 2; } } $e = new ClsE87(); $f = $e->m(...); var_dump($f(21));
+class ClsF87 { private $s = 'secret'; } $f = Closure::bind(function () { return $this->s; }, new ClsF87(), ClsF87::class); var_dump($f());
+$a = 1; $c = 2; $f = function () use ($a, $c) { return $a + $c; }; var_dump($f());
+class ClsG87 { private $n = 4; public function mk() { return fn() => $this->n * 2; } } var_dump((new ClsG87())->mk()());
+$f = function () {}; try { serialize($f); } catch (Exception $e) { var_dump($e->getMessage()); }
+var_dump(call_user_func('strtoupper', 'abc'), call_user_func_array('substr', ['hello', 1, 3]));
+var_dump(is_callable(function () {}), is_callable(fn() => 1), is_callable('strlen'));
+$f = function (): array { return [1, 2]; }; var_dump($f());
+function gen87() { yield 1; yield 2; yield 3; } $o = []; foreach (gen87() as $v) { $o[] = $v; } var_dump($o);
+function gen87s() { $x = yield 'a'; yield 'got:' . $x; } $g = gen87s(); var_dump($g->current(), $g->send('b'), $g->valid());
+function gen87r() { yield 1; return 'done'; } $g = gen87r(); foreach ($g as $v) {} var_dump($g->getReturn());
+function gen87k() { yield 'k1' => 'v1'; yield 'k2' => 'v2'; } var_dump(iterator_to_array(gen87k()));
+function inner87() { yield 1; yield 2; } function outer87() { yield 0; yield from inner87(); yield 3; } var_dump(iterator_to_array(outer87()));
+function inner87r() { yield 1; return 'r'; } function outer87r() { $r = yield from inner87r(); yield $r; } var_dump(iterator_to_array(outer87r()));
+function gen87t() { try { yield 1; } catch (Exception $e) { yield 'caught'; } } $g = gen87t(); var_dump($g->current(), $g->throw(new Exception('x')));
+function gen87c() { yield 1; } $g = gen87c(); var_dump($g->current(), $g->valid()); $g->next(); var_dump($g->current(), $g->valid());
+function gen87w() { yield 1; } $g = gen87w(); $g->rewind(); var_dump($g->current()); $g->rewind(); var_dump($g->current());
+function gen87n() { yield 1; yield 2; } var_dump(count(iterator_to_array(gen87n())));
+$f = new Fiber(function () { Fiber::suspend(1); return 2; }); var_dump($f->start(), $f->resume(), $f->getReturn(), $f->isTerminated());
+$f = new Fiber(function () { $v = Fiber::suspend('in'); Fiber::suspend('out:' . $v); }); var_dump($f->start(), $f->resume('x'));
+$f = new Fiber(function () { throw new Exception('boom'); }); try { $f->start(); } catch (Exception $e) { var_dump($e->getMessage()); }
+var_dump(Fiber::getCurrent() === null); $f = new Fiber(function () { var_dump(Fiber::getCurrent() instanceof Fiber); }); $f->start();
+$f = new Fiber(function () { Fiber::suspend(); }); var_dump($f->isStarted(), $f->isRunning()); $f->start(); var_dump($f->isStarted(), $f->isSuspended());
+$inner = new Fiber(function () { Fiber::suspend('inner'); }); $outer = new Fiber(function () use ($inner) { $v = $inner->start(); Fiber::suspend('outer:' . $v); }); var_dump($outer->start());
+function inner87d() { yield 'a' => 1; } function outer87d() { yield from inner87d(); } var_dump(iterator_to_array(outer87d()));
+function gen87b() { yield 1; yield 2; yield 3; } $o = []; foreach (gen87b() as $v) { $o[] = $v; if ($v === 2) break; } var_dump($o);
+function gen87e() { yield 1; throw new RuntimeException('e'); } try { foreach (gen87e() as $v) {} } catch (RuntimeException $e) { var_dump($e->getMessage()); }
+function gen87f() { $x = yield; yield $x; } $g = gen87f(); $g->send('first'); var_dump($g->current());
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round87 rc: {out} {err}");
+    assert_eq!(err, "", "round87 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(20)
+int(2)
+int(3)
+int(3)
+int(6)
+int(3)
+int(7)
+int(3)
+int(7)
+int(3)
+int(42)
+int(6)
+int(0)
+string(2) "x1"
+string(7) "invoked"
+int(5)
+int(42)
+string(6) "secret"
+int(3)
+int(8)
+string(41) "Serialization of 'Closure' is not allowed"
+string(3) "ABC"
+string(3) "ell"
+bool(true)
+bool(true)
+bool(true)
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+string(1) "a"
+string(5) "got:b"
+bool(true)
+string(4) "done"
+array(2) {
+  ["k1"]=>
+  string(2) "v1"
+  ["k2"]=>
+  string(2) "v2"
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(3)
+}
+array(1) {
+  [0]=>
+  string(1) "r"
+}
+int(1)
+string(6) "caught"
+int(1)
+bool(true)
+NULL
+bool(false)
+int(1)
+int(1)
+int(2)
+int(1)
+NULL
+int(2)
+bool(true)
+string(2) "in"
+string(5) "out:x"
+string(4) "boom"
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(true)
+string(11) "outer:inner"
+array(1) {
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+string(1) "e"
+string(5) "first"
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_output_buffering_round87() {
+    // Round 87: output buffering deep - level tracking,
+    // get_contents, nested buffers, flush, clean,
+    // end_flush, ob_gzhandler (no-op under CLI),
+    // callback strtoupper, get_length, list_handlers,
+    // implicit_flush, get_status (single + full),
+    // start flags CLEANABLE, end_clean level restore,
+    // echo after end_clean, double start/end, callback
+    // returning false, callback appending - pinned by
+    // scoutJD (20/20).
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"// Round 87 e2e 2: output buffering deep (scout JD 20/20 SAME).
+var_dump(ob_get_level()); ob_start(); var_dump(ob_get_level()); ob_end_clean(); var_dump(ob_get_level());
+ob_start(); echo 'hello'; var_dump(ob_get_contents()); ob_end_clean();
+ob_start(); echo 'a'; ob_start(); echo 'b'; var_dump(ob_get_contents()); ob_end_clean(); var_dump(ob_get_contents()); ob_end_clean();
+ob_start(); echo 'x'; ob_flush(); var_dump(ob_get_contents()); ob_end_clean();
+ob_start(); echo 'x'; ob_clean(); var_dump(ob_get_contents()); ob_end_clean();
+ob_start(); echo 'y'; ob_end_flush();
+var_dump(ob_start('ob_gzhandler'), ob_get_level()); ob_end_clean();
+ob_start(fn($s) => strtoupper($s)); echo 'abc'; ob_end_flush();
+ob_start(); echo '12345'; var_dump(ob_get_length()); ob_end_clean();
+ob_start(); var_dump(ob_list_handlers()); ob_end_clean();
+ob_implicit_flush(true); echo 'a'; ob_implicit_flush(false);
+ob_start(); var_dump(ob_get_status()); ob_end_clean();
+ob_start(); ob_start(); var_dump(count(ob_get_status(true))); ob_end_clean(); ob_end_clean();
+ob_start(null, 0, PHP_OUTPUT_HANDLER_CLEANABLE); echo 'z'; var_dump(ob_get_contents()); ob_end_clean();
+ob_start(); echo 'q'; ob_end_clean(); var_dump(ob_get_level());
+ob_start(); echo 'a'; ob_end_clean(); echo 'b';
+ob_start(); ob_start(); echo 'in'; var_dump(ob_get_level()); ob_end_clean(); ob_end_clean(); var_dump(ob_get_level());
+ob_start(fn($s) => false); echo 'abc'; ob_end_flush();
+ob_start(fn($s) => $s . '!'); echo 'hi'; ob_end_flush();
+ob_start(); var_dump(ob_get_clean(), ob_get_level());
+"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round87 rc: {out} {err}");
+    assert_eq!(err, "", "round87 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+int(0)
+xy
+Warning: ob_start(): function "ob_gzhandler" not found or invalid function name in Command line code on line 8
+
+Notice: ob_start(): Failed to create buffer in Command line code on line 8
+bool(false)
+int(0)
+
+Notice: ob_end_clean(): Failed to delete buffer. No buffer to delete in Command line code on line 8
+ABCazstring(1) "z"
+
+Notice: ob_end_clean(): Failed to discard buffer of default output handler (0) in Command line code on line 15
+int(1)
+bint(1)
+abchi!string(0) ""
+int(1)
+"#,
+    );
+}

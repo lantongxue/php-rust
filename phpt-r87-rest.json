@@ -1,0 +1,816 @@
+{
+ "per_ext": {
+  "spl": {
+   "total": 803,
+   "oracle_pass": 783,
+   "oracle_fail": 11,
+   "skip": 9,
+   "rust_pass": 783,
+   "rust_fail": 11,
+   "rust_notrun": 0
+  },
+  "date": {
+   "total": 708,
+   "oracle_pass": 694,
+   "oracle_fail": 1,
+   "skip": 13,
+   "rust_pass": 694,
+   "rust_fail": 1,
+   "rust_notrun": 0
+  },
+  "hash": {
+   "total": 86,
+   "oracle_pass": 76,
+   "oracle_fail": 2,
+   "skip": 8,
+   "rust_pass": 76,
+   "rust_fail": 2,
+   "rust_notrun": 0
+  },
+  "pcre": {
+   "total": 175,
+   "oracle_pass": 159,
+   "oracle_fail": 9,
+   "skip": 7,
+   "rust_pass": 159,
+   "rust_fail": 9,
+   "rust_notrun": 0
+  },
+  "random": {
+   "total": 70,
+   "oracle_pass": 69,
+   "oracle_fail": 0,
+   "skip": 1,
+   "rust_pass": 69,
+   "rust_fail": 0,
+   "rust_notrun": 0
+  },
+  "reflection": {
+   "total": 544,
+   "oracle_pass": 529,
+   "oracle_fail": 1,
+   "skip": 14,
+   "rust_pass": 529,
+   "rust_fail": 1,
+   "rust_notrun": 0
+  },
+  "json": {
+   "total": 97,
+   "oracle_pass": 90,
+   "oracle_fail": 5,
+   "skip": 2,
+   "rust_pass": 90,
+   "rust_fail": 5,
+   "rust_notrun": 0
+  },
+  "sqlite3": {
+   "total": 103,
+   "oracle_pass": 97,
+   "oracle_fail": 2,
+   "skip": 4,
+   "rust_pass": 97,
+   "rust_fail": 2,
+   "rust_notrun": 0
+  },
+  "mbstring": {
+   "total": 453,
+   "oracle_pass": 409,
+   "oracle_fail": 41,
+   "skip": 3,
+   "rust_pass": 409,
+   "rust_fail": 41,
+   "rust_notrun": 0
+  }
+ },
+ "total": {
+  "total": 3039,
+  "oracle_pass": 2906,
+  "oracle_fail": 72,
+  "skip": 61,
+  "rust_pass": 2906,
+  "rust_fail": 72,
+  "rust_notrun": 0
+ },
+ "failures": [
+  [
+   "ext/spl/tests/ArrayObject/gh10519.phpt",
+   "oracle-EXPECTF",
+   "\\nDeprecated: ArrayIterator::__construct(): Using an object as a backing array for ArrayIterator is deprecated, as it allows violating class constraints and invariants in /home/hatch/workspace/php-src/ext/spl/tests/ArrayObject/.run-phpt-58406-gh10519.php on line 11\\nstring(51) \"{\"test\":{\"a\":{\"2\":\"\",\"3"
+  ],
+  [
+   "ext/spl/tests/ArrayObject/gh10519.phpt",
+   "rust",
+   "\\nDeprecated: ArrayIterator::__construct(): Using an object as a backing array for ArrayIterator is deprecated, as it allows violating class constraints and invariants in /home/hatch/workspace/php-src/ext/spl/tests/ArrayObject/.run-phpt-58406-gh10519.php on line 11\\nstring(51) \"{\"test\":{\"a\":{\"2\":\"\",\"3"
+  ],
+  [
+   "ext/spl/tests/RecursiveIteratorIterator_dtor_order.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Cannot use \"self\" as a class name as it is reserved in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-RecursiveIteratorIterator_dtor_order.php(7) : eval()'d code on line 1\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/spl/tests/RecursiveIteratorIterator_dtor_order.phpt",
+   "rust",
+   "\\nFatal error: Cannot use \"self\" as a class name as it is reserved in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-RecursiveIteratorIterator_dtor_order.php(7) : eval()'d code on line 1\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/spl/tests/SplFileObject/bug64782.phpt",
+   "oracle-EXPECTF",
+   "object(SplFileObject)#1 (5) {\\n  [\"pathName\":\"SplFileInfo\":private]=>\\n  string(86) \"/home/hatch/workspace/php-src/ext/spl/tests/SplFileObject/.run-phpt-58406-bug64782.php\"\\n  [\"fileName\":\"SplFileInfo\":private]=>\\n  string(28) \".run-phpt-58406-bug64782.php\"\\n  [\"openMode\":\"SplFileObject\":private]=>\\n  str"
+  ],
+  [
+   "ext/spl/tests/SplFileObject/bug64782.phpt",
+   "rust",
+   "object(SplFileObject)#1 (5) {\\n  [\"pathName\":\"SplFileInfo\":private]=>\\n  string(86) \"/home/hatch/workspace/php-src/ext/spl/tests/SplFileObject/.run-phpt-58406-bug64782.php\"\\n  [\"fileName\":\"SplFileInfo\":private]=>\\n  string(28) \".run-phpt-58406-bug64782.php\"\\n  [\"openMode\":\"SplFileObject\":private]=>\\n  str"
+  ],
+  [
+   "ext/spl/tests/SplFileObject/fileobject_getbasename_basic.phpt",
+   "oracle-EXPECT",
+   ".run-phpt-58406-fileobject_getbasename_basic.php"
+  ],
+  [
+   "ext/spl/tests/SplFileObject/fileobject_getbasename_basic.phpt",
+   "rust",
+   ".run-phpt-58406-fileobject_getbasename_basic.php"
+  ],
+  [
+   "ext/spl/tests/SplFileObject/fileobject_getfileinfo_basic.phpt",
+   "oracle-EXPECTF",
+   "object(SplFileInfo)#2 (2) {\\n  [\"pathName\":\"SplFileInfo\":private]=>\\n  string(106) \"/home/hatch/workspace/php-src/ext/spl/tests/SplFileObject/.run-phpt-58406-fileobject_getfileinfo_basic.php\"\\n  [\"fileName\":\"SplFileInfo\":private]=>\\n  string(48) \".run-phpt-58406-fileobject_getfileinfo_basic.php\"\\n}\\nstrin"
+  ],
+  [
+   "ext/spl/tests/SplFileObject/fileobject_getfileinfo_basic.phpt",
+   "rust",
+   "object(SplFileInfo)#2 (2) {\\n  [\"pathName\":\"SplFileInfo\":private]=>\\n  string(106) \"/home/hatch/workspace/php-src/ext/spl/tests/SplFileObject/.run-phpt-58406-fileobject_getfileinfo_basic.php\"\\n  [\"fileName\":\"SplFileInfo\":private]=>\\n  string(48) \".run-phpt-58406-fileobject_getfileinfo_basic.php\"\\n}\\nstrin"
+  ],
+  [
+   "ext/spl/tests/SplObjectStorage/gh14639.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 2097152 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/spl/tests/SplObjectStorage/.run-phpt-58406-gh14639.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/spl/tests/SplObjectStorage/.run-phpt-58406-gh14639.ph"
+  ],
+  [
+   "ext/spl/tests/SplObjectStorage/gh14639.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 2097152 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/spl/tests/SplObjectStorage/.run-phpt-58406-gh14639.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/spl/tests/SplObjectStorage/.run-phpt-58406-gh14639.ph"
+  ],
+  [
+   "ext/spl/tests/bug54281.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Uncaught Error: Object is not initialized in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug54281.php:8\\nStack trace:\\n#0 {main}\\n  thrown in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug54281.php on line 8\\n"
+  ],
+  [
+   "ext/spl/tests/bug54281.phpt",
+   "rust",
+   "\\nFatal error: Uncaught Error: Object is not initialized in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug54281.php:8\\nStack trace:\\n#0 {main}\\n  thrown in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug54281.php on line 8\\n"
+  ],
+  [
+   "ext/spl/tests/bug67247.phpt",
+   "oracle-EXPECTF",
+   "size: 1\\n\\nFatal error: Possible integer overflow in memory allocation (2305843009213693953 * 16 + 0) in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug67247.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug67247.php(4): SplFixedArray->setSiz"
+  ],
+  [
+   "ext/spl/tests/bug67247.phpt",
+   "rust",
+   "size: 1\\n\\nFatal error: Possible integer overflow in memory allocation (2305843009213693953 * 16 + 0) in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug67247.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug67247.php(4): SplFixedArray->setSiz"
+  ],
+  [
+   "ext/spl/tests/bug68825.phpt",
+   "oracle-EXPECTF",
+   "string(72) \"/home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug68825.php\"\\n"
+  ],
+  [
+   "ext/spl/tests/bug68825.phpt",
+   "rust",
+   "string(72) \"/home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug68825.php\"\\n"
+  ],
+  [
+   "ext/spl/tests/bug69737.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Uncaught Error: Call to undefined method SplMinHeap::notexist() in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug69737.php:4\\nStack trace:\\n#0 [internal function]: SplMinHeap1->compare(1, 6)\\n#1 /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug69737.php(9): "
+  ],
+  [
+   "ext/spl/tests/bug69737.phpt",
+   "rust",
+   "\\nFatal error: Uncaught Error: Call to undefined method SplMinHeap::notexist() in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug69737.php:4\\nStack trace:\\n#0 [internal function]: SplMinHeap1->compare(1, 6)\\n#1 /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-bug69737.php(9): "
+  ],
+  [
+   "ext/spl/tests/dit_002.phpt",
+   "oracle-EXPECTF",
+   "===DirectoryIterator===\\nDirectoryIterator\\n===FilesystemIterator===\\n\\nFatal error: Uncaught RuntimeException: Could not open file in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-dit_002.php:14\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-dit_002.php(14): F"
+  ],
+  [
+   "ext/spl/tests/dit_002.phpt",
+   "rust",
+   "===DirectoryIterator===\\nDirectoryIterator\\n===FilesystemIterator===\\n\\nFatal error: Uncaught RuntimeException: Could not open file in /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-dit_002.php:14\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/spl/tests/.run-phpt-58406-dit_002.php(14): F"
+  ],
+  [
+   "ext/date/tests/ExtendDateTime.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Method MyDateTime::__set_state() must take exactly 1 argument in /home/hatch/workspace/php-src/ext/date/tests/.run-phpt-58406-ExtendDateTime.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/date/tests/ExtendDateTime.phpt",
+   "rust",
+   "\\nFatal error: Method MyDateTime::__set_state() must take exactly 1 argument in /home/hatch/workspace/php-src/ext/date/tests/.run-phpt-58406-ExtendDateTime.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/hash/tests/hash_pbkdf2_max_length.phpt",
+   "oracle-EXPECTF",
+   "Hard memory limit of 268435456 bytes exhausted (tried to allocate 4611686018427387904 bytes) in /home/hatch/workspace/php-src/ext/hash/tests/.run-phpt-58406-hash_pbkdf2_max_length.php on line 3\\n"
+  ],
+  [
+   "ext/hash/tests/hash_pbkdf2_max_length.phpt",
+   "rust",
+   "Hard memory limit of 268435456 bytes exhausted (tried to allocate 4611686018427387904 bytes) in /home/hatch/workspace/php-src/ext/hash/tests/.run-phpt-58406-hash_pbkdf2_max_length.php on line 3\\n"
+  ],
+  [
+   "ext/hash/tests/hash_pbkdf2_max_length_raw.phpt",
+   "oracle-EXPECTF",
+   "Hard memory limit of 268435456 bytes exhausted (tried to allocate 9223372036854775808 bytes) in /home/hatch/workspace/php-src/ext/hash/tests/.run-phpt-58406-hash_pbkdf2_max_length_raw.php on line 3\\n"
+  ],
+  [
+   "ext/hash/tests/hash_pbkdf2_max_length_raw.phpt",
+   "rust",
+   "Hard memory limit of 268435456 bytes exhausted (tried to allocate 9223372036854775808 bytes) in /home/hatch/workspace/php-src/ext/hash/tests/.run-phpt-58406-hash_pbkdf2_max_length_raw.php on line 3\\n"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_filter.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2621440 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_filter.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_filter.php(3): preg_filte"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_filter.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2621440 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_filter.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_filter.php(3): preg_filte"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_match_all.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_all.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_all.php(3): preg"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_match_all.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_all.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_all.php(3): preg"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_match_all_named_groups.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 16777216 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_all_named_groups.php on line 8\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_al"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_match_all_named_groups.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 16777216 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_all_named_groups.php on line 8\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_al"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_match_captures.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_captures.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_captures."
+  ],
+  [
+   "ext/pcre/tests/oom_preg_match_captures.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 6295552 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_captures.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_match_captures."
+  ],
+  [
+   "ext/pcre/tests/oom_preg_replace.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2621440 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_replace.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2621440 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_replace_callback.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 10489856 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace_callback.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace_callba"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_replace_callback.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 10489856 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace_callback.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace_callba"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_replace_callback_array.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 10489856 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace_callback_array.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace_"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_replace_callback_array.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 10489856 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace_callback_array.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_replace_"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_split.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_split.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_split.php(3): preg_split('"
+  ],
+  [
+   "ext/pcre/tests/oom_preg_split.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_split.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-oom_preg_split.php(3): preg_split('"
+  ],
+  [
+   "ext/pcre/tests/preg_replace_callback_fatal_error_leak.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Cannot redeclare function test() (previously declared in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-preg_replace_callback_fatal_error_leak.php:3) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-preg_replace_callback_fatal_error_leak.php on line 7\\nStack"
+  ],
+  [
+   "ext/pcre/tests/preg_replace_callback_fatal_error_leak.phpt",
+   "rust",
+   "\\nFatal error: Cannot redeclare function test() (previously declared in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-preg_replace_callback_fatal_error_leak.php:3) in /home/hatch/workspace/php-src/ext/pcre/tests/.run-phpt-58406-preg_replace_callback_fatal_error_leak.php on line 7\\nStack"
+  ],
+  [
+   "ext/reflection/tests/ReflectionFiber_errors.phpt",
+   "oracle-EXPECTF",
+   "Cannot fetch information from a fiber that has not been started or is terminated\\nCannot fetch information from a fiber that has not been started or is terminated\\nCannot fetch information from a fiber that has not been started or is terminated\\nstring(93) \"/home/hatch/workspace/php-src/ext/reflection/"
+  ],
+  [
+   "ext/reflection/tests/ReflectionFiber_errors.phpt",
+   "rust",
+   "Cannot fetch information from a fiber that has not been started or is terminated\\nCannot fetch information from a fiber that has not been started or is terminated\\nCannot fetch information from a fiber that has not been started or is terminated\\nstring(93) \"/home/hatch/workspace/php-src/ext/reflection/"
+  ],
+  [
+   "ext/json/tests/json_decode_oom_utf8_substitute.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 16777216 bytes exhausted (tried to allocate 31461376 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_decode_oom_utf8_substitute.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_decode_oom_"
+  ],
+  [
+   "ext/json/tests/json_decode_oom_utf8_substitute.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 16777216 bytes exhausted (tried to allocate 31461376 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_decode_oom_utf8_substitute.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_decode_oom_"
+  ],
+  [
+   "ext/json/tests/json_encode_oom_escape.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4096 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_escape.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_escape.php(3):"
+  ],
+  [
+   "ext/json/tests/json_encode_oom_escape.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4096 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_escape.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_escape.php(3):"
+  ],
+  [
+   "ext/json/tests/json_encode_oom_partial_output.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_partial_output.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_par"
+  ],
+  [
+   "ext/json/tests/json_encode_oom_partial_output.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_partial_output.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_par"
+  ],
+  [
+   "ext/json/tests/json_encode_oom_pretty_print.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_pretty_print.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_prett"
+  ],
+  [
+   "ext/json/tests/json_encode_oom_pretty_print.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_pretty_print.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_prett"
+  ],
+  [
+   "ext/json/tests/json_encode_oom_string_prealloc.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 33554432 bytes exhausted (tried to allocate 20975616 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_string_prealloc.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_"
+  ],
+  [
+   "ext/json/tests/json_encode_oom_string_prealloc.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 33554432 bytes exhausted (tried to allocate 20975616 bytes) in /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_string_prealloc.php on line 4\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/json/tests/.run-phpt-58406-json_encode_oom_"
+  ],
+  [
+   "ext/sqlite3/tests/sqlite3_21_security.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: chdir(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/sqlite3/tests) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/sqlite3/tests/.run-phpt-58406-sqlite3_21_security.php on line 2\\nWithin test directory\\n\\nWarning: SQLite3::__construc"
+  ],
+  [
+   "ext/sqlite3/tests/sqlite3_21_security.phpt",
+   "rust",
+   "\\nWarning: chdir(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/sqlite3/tests) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/sqlite3/tests/.run-phpt-58406-sqlite3_21_security.php on line 2\\nWithin test directory\\n\\nWarning: SQLite3::__construc"
+  ],
+  [
+   "ext/sqlite3/tests/sqlite3_22_loadextension.phpt",
+   "oracle-EXPECTF",
+   "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/sqlite3/tests/new_db.inc) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/sqlite3/tests/.run-phpt-58406-sqlite3_22_loadextension.php on line 3\\n\\nWarning: require_once(/home"
+  ],
+  [
+   "ext/sqlite3/tests/sqlite3_22_loadextension.phpt",
+   "rust",
+   "\\nWarning: require_once(): open_basedir restriction in effect. File(/home/hatch/workspace/php-src/ext/sqlite3/tests/new_db.inc) is not within the allowed path(s): (.) in /home/hatch/workspace/php-src/ext/sqlite3/tests/.run-phpt-58406-sqlite3_22_loadextension.php on line 3\\n\\nWarning: require_once(/home"
+  ],
+  [
+   "ext/mbstring/tests/bug52681.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/bug52681.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-bug52681.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace/php-src/ext"
+  ],
+  [
+   "ext/mbstring/tests/bug52681.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/bug52681.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-bug52681.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace/php-src/ext"
+  ],
+  [
+   "ext/mbstring/tests/bug63447_001.phpt",
+   "oracle-EXPECT",
+   "array(0) {\\n}\\n"
+  ],
+  [
+   "ext/mbstring/tests/bug63447_001.phpt",
+   "rust",
+   "array(0) {\\n}\\n"
+  ],
+  [
+   "ext/mbstring/tests/bug63447_002.phpt",
+   "oracle-EXPECT",
+   "array(0) {\\n}\\n"
+  ],
+  [
+   "ext/mbstring/tests/bug63447_002.phpt",
+   "rust",
+   "array(0) {\\n}\\n"
+  ],
+  [
+   "ext/mbstring/tests/bug63447_003.phpt",
+   "oracle-EXPECT",
+   "Array\\n(\\n)\\n"
+  ],
+  [
+   "ext/mbstring/tests/bug63447_003.phpt",
+   "rust",
+   "Array\\n(\\n)\\n"
+  ],
+  [
+   "ext/mbstring/tests/gh16229.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail_gh16229.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-gh16229.php on line 4\\n"
+  ],
+  [
+   "ext/mbstring/tests/gh16229.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail_gh16229.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-gh16229.php on line 4\\n"
+  ],
+  [
+   "ext/mbstring/tests/gh7902.phpt",
+   "oracle-EXPECT",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/gh7902.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-gh7902.php on line 10\\n\\nWarning: fopen(/home/hatch/workspace/php-src/ext/mbstr"
+  ],
+  [
+   "ext/mbstring/tests/gh7902.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/gh7902.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-gh7902.php on line 10\\n\\nWarning: fopen(/home/hatch/workspace/php-src/ext/mbstr"
+  ],
+  [
+   "ext/mbstring/tests/gh8086.phpt",
+   "oracle-EXPECT",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/gh8086.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-gh8086.php on line 10\\n\\nWarning: fopen(/home/hatch/workspace/php-src/ext/mbstr"
+  ],
+  [
+   "ext/mbstring/tests/gh8086.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/gh8086.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-gh8086.php on line 10\\n\\nWarning: fopen(/home/hatch/workspace/php-src/ext/mbstr"
+  ],
+  [
+   "ext/mbstring/tests/mb_http_input.phpt",
+   "oracle-EXPECT",
+   "\\nWarning: Undefined array key \"a\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input.php on line 3\\n\\n\\nWarning: Undefined array key \"b\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input.php on line 4\\n\\nbool(false)\\nbool(false)\\nbool(false)\\nbo"
+  ],
+  [
+   "ext/mbstring/tests/mb_http_input.phpt",
+   "rust",
+   "\\nWarning: Undefined array key \"a\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input.php on line 3\\n\\n\\nWarning: Undefined array key \"b\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input.php on line 4\\n\\nbool(false)\\nbool(false)\\nbool(false)\\nbo"
+  ],
+  [
+   "ext/mbstring/tests/mb_http_input_multi_post.phpt",
+   "oracle-EXPECT",
+   "\\nWarning: Undefined array key \"a\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input_multi_post.php on line 3\\n\\n\\nWarning: Undefined array key \"b\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input_multi_post.php on line 4\\n\\nbool(false)\\nbool"
+  ],
+  [
+   "ext/mbstring/tests/mb_http_input_multi_post.phpt",
+   "rust",
+   "\\nWarning: Undefined array key \"a\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input_multi_post.php on line 3\\n\\n\\nWarning: Undefined array key \"b\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input_multi_post.php on line 4\\n\\nbool(false)\\nbool"
+  ],
+  [
+   "ext/mbstring/tests/mb_http_input_pass.phpt",
+   "oracle-EXPECT",
+   "\\nWarning: Undefined array key \"a\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input_pass.php on line 3\\n\\n\\nWarning: Undefined array key \"b\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input_pass.php on line 4\\n\\nbool(false)\\nbool(false)\\nbool"
+  ],
+  [
+   "ext/mbstring/tests/mb_http_input_pass.phpt",
+   "rust",
+   "\\nWarning: Undefined array key \"a\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input_pass.php on line 3\\n\\n\\nWarning: Undefined array key \"b\" in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_http_input_pass.php on line 4\\n\\nbool(false)\\nbool(false)\\nbool"
+  ],
+  [
+   "ext/mbstring/tests/mb_rfc1867_getword_overread.phpt",
+   "oracle-EXPECT",
+   "int(0)\\nDone\\n"
+  ],
+  [
+   "ext/mbstring/tests/mb_rfc1867_getword_overread.phpt",
+   "rust",
+   "int(0)\\nDone\\n"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail01.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail01.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail01.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail01.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail01.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail01.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail02.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail02.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail02.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail02.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail02.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail02.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail03.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail03.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail03.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail03.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail03.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail03.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail04.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail04.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail04.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail04.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail04.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail04.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail05.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail05.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail05.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail05.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail05.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail05.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail06.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail06.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail06.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail06.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail06.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail06.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail07.phpt",
+   "oracle-EXPECTF",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail07.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail07.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/mb_send_mail07.phpt",
+   "rust",
+   "sh: 1: {MAIL:/home/hatch/workspace/php-src/ext/mbstring/tests/mb_send_mail07.eml}: not found\\n\\nWarning: mb_send_mail(): Sendmail exited with non-zero exit code 127 in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-mb_send_mail07.php on line 5\\n\\nWarning: readfile(/home/hatch/workspace"
+  ],
+  [
+   "ext/mbstring/tests/oom_buf_growth.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 7909376 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_buf_growth.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_buf_growth.php(5): str_"
+  ],
+  [
+   "ext/mbstring/tests/oom_buf_growth.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 7983104 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_buf_growth.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_buf_growth.php(5): str_"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_convert_case.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_case.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_case.ph"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_convert_case.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_case.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_case.ph"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_convert_encoding.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_encoding.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_enc"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_convert_encoding.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_encoding.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_enc"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_convert_variables.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_variables.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_va"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_convert_variables.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_variables.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_va"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_convert_variables_many.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_variables_many.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_conve"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_convert_variables_many.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_convert_variables_many.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_conve"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_decode_mimeheader.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 5636096 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_decode_mimeheader.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_decode_mim"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_decode_mimeheader.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 5636096 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_decode_mimeheader.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_decode_mim"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_encode_mimeheader.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_encode_mimeheader.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_encode_mim"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_encode_mimeheader.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_encode_mimeheader.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_encode_mim"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_encode_numericentity.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_encode_numericentity.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_encode_"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_encode_numericentity.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_encode_numericentity.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_encode_"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_ereg_replace.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_ereg_replace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_ereg_replace.ph"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_ereg_replace.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_ereg_replace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_ereg_replace.ph"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_eregi_replace.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_eregi_replace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_eregi_replace."
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_eregi_replace.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_eregi_replace.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_eregi_replace."
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_parse_str.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_parse_str.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_parse_str.php(3):"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_parse_str.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 16781312 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_parse_str.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_parse_str.php(3):"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_parse_str_vars.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_parse_str_vars.php on line 9\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_parse_str_var"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_parse_str_vars.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2097152 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_parse_str_vars.php on line 9\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_parse_str_var"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_split.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_split.php on line 2\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_split.php(2): mb_split"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_split.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 2101248 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_split.php on line 2\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_split.php(2): mb_split"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_str_pad.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104861696 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_pad.php on line 2\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_pad.php(2): mb"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_str_pad.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 104861696 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_pad.php on line 2\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_pad.php(2): mb"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_str_split.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 33558528 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split.php on line 2\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split.php(2):"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_str_split.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 33558528 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split.php on line 2\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split.php(2):"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_str_split_filter.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 33558528 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split_filter.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split_"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_str_split_filter.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 33558528 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split_filter.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split_"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_str_split_fixed_width.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 33558528 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split_fixed_width.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_s"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_str_split_fixed_width.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 33558528 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_split_fixed_width.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_str_s"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_strcut_filter.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4096 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strcut_filter.php on line 7\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strcut_filter.php"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_strcut_filter.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 4096 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strcut_filter.php on line 7\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strcut_filter.php"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_strimwidth.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 16777216 bytes exhausted (tried to allocate 5771264 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strimwidth.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strimwidth.php(6"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_strimwidth.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 16777216 bytes exhausted (tried to allocate 5771264 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strimwidth.php on line 6\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strimwidth.php(6"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_strtoupper.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strtoupper.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strtoupper.php(3)"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_strtoupper.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strtoupper.php on line 3\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_strtoupper.php(3)"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_substr_count.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_substr_count.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_substr_count.ph"
+  ],
+  [
+   "ext/mbstring/tests/oom_mb_substr_count.phpt",
+   "rust",
+   "\\nFatal error: Allowed memory size of 8388608 bytes exhausted (tried to allocate 1572864 bytes) in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_substr_count.php on line 5\\nStack trace:\\n#0 /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-oom_mb_substr_count.ph"
+  ],
+  [
+   "ext/mbstring/tests/zend_multibyte-11.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Encoding declaration pragma must be the very first statement in the script in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-zend_multibyte-11.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/mbstring/tests/zend_multibyte-11.phpt",
+   "rust",
+   "\\nFatal error: Encoding declaration pragma must be the very first statement in the script in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-zend_multibyte-11.php on line 3\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/mbstring/tests/zend_multibyte-12.phpt",
+   "oracle-EXPECTF",
+   "\\nFatal error: Encoding declaration pragma must be the very first statement in the script in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-zend_multibyte-12.php on line 4\\nStack trace:\\n#0 {main}\\n"
+  ],
+  [
+   "ext/mbstring/tests/zend_multibyte-12.phpt",
+   "rust",
+   "\\nFatal error: Encoding declaration pragma must be the very first statement in the script in /home/hatch/workspace/php-src/ext/mbstring/tests/.run-phpt-58406-zend_multibyte-12.php on line 4\\nStack trace:\\n#0 {main}\\n"
+  ]
+ ]
+}
