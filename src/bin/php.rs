@@ -174,18 +174,21 @@ fn print_version() {
     println!("    with Zend OPcache v{version}, Copyright (c), by Zend Technologies");
 }
 
-/// Wrap code in `<?php ` unconditionally: C's do_cli feeds -B/-R/-E
-/// (like -r) to zend_eval_string, which compiles with
-/// ZEND_COMPILE_POSITION_AFTER_OPEN_TAG (Zend/zend_execute_API.c:1389)
-/// — the scanner starts in ST_IN_SCRIPTING, so any `<?php`/`<?` in
-/// the code is a parse error (unexpected token "<"). The harness
-/// compiles with ZEND_COMPILE_POSITION_AT_OPEN_TAG, so code without
-/// an open tag would run as inline HTML — hence the wrap. An earlier
-/// version skipped the wrap when the code started with `<?`, which
-/// let `-r '<?php echo 1;'` run here while the oracle parse-errors
-/// (round 69).
-fn wrap_code(code: &str) -> String {
-    format!("<?php {code}")
+/// Raw user code (-r/-B/-R/-E) for the AFTER_OPEN_TAG compile path
+/// (see harness::run_script_named_raw): C feeds it to zend_eval_string,
+/// which compiles with ZEND_COMPILE_POSITION_AFTER_OPEN_TAG
+/// (Zend/zend_execute_API.c:1389) — no `<?php ` wrap (round 88:
+/// the wrap shifted `__COMPILER_HALT_OFFSET__` by 6). A leading
+/// `<?php` is a parse error there, as on the oracle (round 69).
+/// Empty code becomes a single space: `compile_string` returns NULL
+/// for an empty source (rc 255), while the oracle runs empty -r
+/// code as a no-op (rc 0); a space compiles to an empty op_array.
+fn raw_code(code: &str) -> &str {
+    if code.is_empty() {
+        " "
+    } else {
+        code
+    }
 }
 
 /// Escape a string for embedding in a single-quoted PHP literal.
@@ -947,6 +950,15 @@ fn run_snippet(code: &str, ini: &[(String, String)], argv: &[String], filename: 
     ExitCode::from(rc as u8)
 }
 
+/// Like run_snippet, but the code is raw user code compiled
+/// AFTER_OPEN_TAG (round 88) — the -r path.
+fn run_snippet_raw(code: &str, ini: &[(String, String)], argv: &[String], filename: &str) -> ExitCode {
+    let ini_refs: Vec<(&str, &str)> =
+        ini.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
+    let (_out, rc) = unsafe { harness::run_script_named_raw(code, filename, &ini_refs, argv) };
+    ExitCode::from(rc as u8)
+}
+
 /// Like run_snippet, but the code was read from a real file (the
 /// `-f` / positional path): the compile filename is the file's
 /// real path (round 33 — C opens the file, so parse errors and
@@ -1636,11 +1648,12 @@ fn main() -> ExitCode {
                     return startup_then_open_failed(&ini, &argv, f, &startup_done);
                 }
             }
-            // Round 69: wrap unconditionally — C compiles -r code
-            // with ZEND_COMPILE_POSITION_AFTER_OPEN_TAG, so a leading
-            // `<?php` is a parse error there; skipping the wrap
-            // when the code started with `<?` let it run here.
-            let code = format!("<?php {code}");
+            // Round 88: no `<?php ` wrap — the raw code compiles
+            // AFTER_OPEN_TAG (see raw_code), so a leading `<?php`
+            // is a parse error here as on the oracle (round 69),
+            // and `__COMPILER_HALT_OFFSET__` is no longer shifted
+            // by the 6-byte wrap.
+            let raw = raw_code(&code);
             // Round 33: the -r compile filename is "Command line
             // code" (C's zend_eval_string call, php_cli.c) while
             // php_self/argv[0] stay "Standard input code" (probed:
@@ -1649,7 +1662,7 @@ fn main() -> ExitCode {
             // input code"). The filename arg only drives the
             // compile filename (and the magic-literal
             // SCRIPT_FILENAME rule, which maps it to "").
-            run_snippet(&code, &ini, &argv, "Command line code")
+            run_snippet_raw(raw, &ini, &argv, "Command line code")
         }
         Mode::ProcessStdin => {
             // Round 32: -B/-R/-F/-E. -H zeroes the -B/-R/-E code
@@ -1660,22 +1673,23 @@ fn main() -> ExitCode {
             // missing file is "Could not open input file" even with
             // empty stdin, while a parse error only surfaces per
             // line (both probed). The harness reads stdin line by
-            // line inside one request. The -B/-R/-E code is wrapped
-            // in `<?php ` like -r (the harness compiles at open
-            // tag); the -F file is not (C executes it as a file,
-            // so a file without `<?php` is inline HTML there too).
+            // line inside one request. The -B/-R/-E code is raw
+            // (round 88: compiled AFTER_OPEN_TAG like -r, no
+            // `<?php ` wrap); the -F file is not (C executes it as
+            // a file, so a file without `<?php` is inline HTML
+            // there too).
             let begin = c
                 .exec_begin
                 .as_deref()
-                .map(|s| wrap_code(if c.hide_argv { "" } else { s }));
+                .map(|s| raw_code(if c.hide_argv { "" } else { s }));
             let run = c
                 .exec_run
                 .as_deref()
-                .map(|s| wrap_code(if c.hide_argv { "" } else { s }));
+                .map(|s| raw_code(if c.hide_argv { "" } else { s }));
             let end = c
                 .exec_end
                 .as_deref()
-                .map(|s| wrap_code(if c.hide_argv { "" } else { s }));
+                .map(|s| raw_code(if c.hide_argv { "" } else { s }));
             // Round 77: with no -F, a -f file IS the per-line file
             // (C's `exec_run || script_file` check, php_cli.c:997 —
             // probed: `-f file -B code` runs the file once per

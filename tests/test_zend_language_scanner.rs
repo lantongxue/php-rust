@@ -13641,3 +13641,242 @@ int(1)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_halt_compiler_offset_round88() {
+    // Round 88: scouting found one real engine gap (360 cases
+    // across 18 batteries JP-KG, 359 SAME, 1 DIFF):
+    // `__COMPILER_HALT_OFFSET__` in -r code read 60 where the
+    // oracle reads 54. Root cause: the bin wrapped -r code in
+    // `<?php ` (6 bytes) because the harness compiled at
+    // ZEND_COMPILE_POSITION_AT_OPEN_TAG, while C feeds -r code
+    // to zend_eval_string, which compiles AFTER_OPEN_TAG
+    // (Zend/zend_execute_API.c:1389). Fix: raw -r/-B/-R/-E code
+    // now compiles AFTER_OPEN_TAG with no wrap (snippets and
+    // lib-test code keep AT_OPEN_TAG with their own `<?php`).
+    // Pinned here at two prefix lengths (54, 62), plus the
+    // round-69 guard (`-r '<?php ...'` still parse-errors) and
+    // empty -r still rc 0 (empty code maps to a single space:
+    // compile_string returns NULL for an empty source).
+    // round88 case: halt-offset-54
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(__COMPILER_HALT_OFFSET__); __halt_compiler(); hello-data-88"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 halt-offset-54 rc: {out} {err}");
+    assert_eq!(err, "", "round88 halt-offset-54 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(54)
+"#,
+    );
+    // round88 case: halt-offset-62
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$x = 1; var_dump(__COMPILER_HALT_OFFSET__); __halt_compiler(); ABC"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 halt-offset-62 rc: {out} {err}");
+    assert_eq!(err, "", "round88 halt-offset-62 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(62)
+"#,
+    );
+    // round88 case: phptag-parse-error
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"<?php echo 1;"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 255, "round88 phptag-parse-error rc: {out} {err}");
+    assert_eq!(err, "", "round88 phptag-parse-error stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Parse error: syntax error, unexpected token "<", expecting end of file in Command line code on line 1
+"#,
+    );
+    // round88 case: empty-r
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#""#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 empty-r rc: {out} {err}");
+    assert_eq!(err, "", "round88 empty-r stderr: {err}");
+    assert_eq!(
+        out,
+        r#""#,
+    );
+}
+#[test]
+fn end_to_end_cli_scout_fixes_round88() {
+    // Round 88: fixed versions of the scout cases that died
+    // rc 255 on the oracle (script bugs, both sides dying
+    // identically — scout only as written): stream_set_chunk_size
+    // with 0 and fread with 0 raise ValueError (caught here),
+    // stream_get_contents on a closed stream raises TypeError
+    // (not ValueError — caught here); 1.0/0.0 throws
+    // DivisionByZeroError (fdiv instead); the reflection case
+    // referenced a class defined in another -r process (defined
+    // in-script here); nested list() cannot mix [] and list()
+    // (nested list() here); ob handlers receive ($buffer, $phase)
+    // so bare strtoupper dies with ArgumentCountError (two-arg
+    // closure here); Generator has no close() method (finally
+    // runs on completion here); plus a fixed custom stream
+    // wrapper (stream_read returns '' after the first byte).
+    // round88 case: chunk-size
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = fopen('php://memory', 'r+'); var_dump(stream_set_chunk_size($s, 1024)); try { stream_set_chunk_size($s, 0); } catch (ValueError $e) { var_dump('chunk-value-error'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 chunk-size rc: {out} {err}");
+    assert_eq!(err, "", "round88 chunk-size stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(8192)
+string(17) "chunk-value-error"
+"#,
+    );
+    // round88 case: fread-zero
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = fopen('php://memory', 'r+'); fwrite($s, 'abc'); rewind($s); try { fread($s, 0); } catch (ValueError $e) { var_dump('fread-value-error'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 fread-zero rc: {out} {err}");
+    assert_eq!(err, "", "round88 fread-zero stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "fread-value-error"
+"#,
+    );
+    // round88 case: closed-contents
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = fopen('php://memory', 'r+'); fclose($s); try { var_dump(stream_get_contents($s)); } catch (TypeError $e) { var_dump('closed-type-error'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 closed-contents rc: {out} {err}");
+    assert_eq!(err, "", "round88 closed-contents stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "closed-type-error"
+"#,
+    );
+    // round88 case: finite-nan
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_finite(fdiv(1.0, 0.0)), is_nan(acos(2)), is_infinite(fdiv(1.0, 0.0)), fdiv(5.0, 2.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 finite-nan rc: {out} {err}");
+    assert_eq!(err, "", "round88 finite-nan stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(true)
+float(2.5)
+"#,
+    );
+    // round88 case: reflection-anon
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class JxG88 { public function __construct() { throw new Exception('ctor'); } public $v = 5; } $anon = new class {}; var_dump((new ReflectionClass($anon))->isAnonymous(), (new ReflectionClass('stdClass'))->isInternal(), (new ReflectionClass('JxG88'))->isUserDefined());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 reflection-anon rc: {out} {err}");
+    assert_eq!(err, "", "round88 reflection-anon stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round88 case: list-nested
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['p' => 1, 'q' => 2], 'y' => 3]; list('x' => list('p' => $p, 'q' => $q), 'y' => $y) = $a; var_dump($p, $q, $y);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 list-nested rc: {out} {err}");
+    assert_eq!(err, "", "round88 list-nested stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(3)
+"#,
+    );
+    // round88 case: ob-handler-2arg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"ob_start(fn($s, $phase) => strtoupper($s)); echo 'abc'; ob_end_flush();"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 ob-handler-2arg rc: {out} {err}");
+    assert_eq!(err, "", "round88 ob-handler-2arg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"ABC"#,
+    );
+    // round88 case: gen-finally-complete
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function kf_r88() { try { yield 1; return 'ret'; } finally { echo 'fin;'; } } $g = kf_r88(); foreach ($g as $v) {} var_dump($g->getReturn()); echo "\n";"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 gen-finally-complete rc: {out} {err}");
+    assert_eq!(err, "", "round88 gen-finally-complete stderr: {err}");
+    assert_eq!(
+        out,
+        r#"fin;string(3) "ret"
+
+"#,
+    );
+    // round88 case: wrapper-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class JpW88 { public $context; private $done = false; public function stream_open($p, $m, $o, &$u) { return true; } public function stream_read($n) { if ($this->done) return ''; $this->done = true; return 'x'; } public function stream_eof() { return $this->done; } public function stream_stat() { return ['size' => 1]; } } var_dump(stream_wrapper_register('jp88b', 'JpW88'), file_get_contents('jp88b://a'), stream_wrapper_unregister('jp88b'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round88 wrapper-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round88 wrapper-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+string(1) "x"
+bool(true)
+"#,
+    );
+}

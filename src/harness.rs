@@ -3726,7 +3726,7 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// instead (round 24 lesson).
 pub unsafe fn run_script(code: &str) -> Vec<u8> {
     let (out, _exit_code) =
-        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None, None, false, None);
+        run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None, None, false, None, false);
     out
 }
 
@@ -3748,7 +3748,19 @@ pub unsafe fn run_script_named(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, None, false, None)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, None, false, None, false)
+}
+
+/// Round 88: like `run_script_named`, but the code is raw user code
+/// (-r) compiled AFTER_OPEN_TAG (see compile_string_path) — no
+/// `<?php ` wrap, so `__COMPILER_HALT_OFFSET__` matches the oracle.
+pub unsafe fn run_script_named_raw(
+    code: &str,
+    filename: &str,
+    ini: &[(&str, &str)],
+    argv: &[String],
+) -> (Vec<u8>, i32) {
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, None, false, None, true)
 }
 
 /// Round 40: like `run_script_named`, but the code is raw stdin
@@ -3778,6 +3790,7 @@ pub unsafe fn run_script_stdin(
         None,
         false,
         None,
+        false,
     )
 }
 
@@ -3809,7 +3822,7 @@ pub unsafe fn run_script_file(
     // Some only for a router dispatch; None everywhere else.
     decline: Option<DeclineTarget<'_>>,
 ) -> (Vec<u8>, i32) {
-    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None, None, chdir_to_script, decline)
+    run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None, None, chdir_to_script, decline, false)
 }
 
 /// Round 60: like `run_script_file`, but the file is compiled BY
@@ -3846,6 +3859,7 @@ pub unsafe fn run_script_file_by_name(
         Some(filename.as_bytes()),
         false,
         decline,
+        false,
     )
 }
 
@@ -3910,13 +3924,14 @@ pub unsafe fn lint_sources(
         None,
         false,
         None,
+        false,
     )
 }
 
 /// Round 31: `php --ini=diff` — print the INI entries whose
 /// current value differs from the compiled-in default.
 pub unsafe fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
-    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None, None, false, None)
+    run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None, None, false, None, false)
 }
 
 /// Round 31: `php --ri main` — print the Core (module 0) ini
@@ -3934,6 +3949,7 @@ pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (
         None,
         false,
         None,
+        false,
     )
 }
 
@@ -3970,6 +3986,7 @@ pub unsafe fn process_stdin(
         None,
         false,
         None,
+        false,
     )
 }
 
@@ -5909,9 +5926,20 @@ unsafe fn compile_bytes_via_file(bytes: &[u8], filename: &str) -> *mut c::zend_o
 /// The `zend_compile_string` path (string sources: `-r`, stdin, eval,
 /// lib tests). Kept as a helper so `eval_code_unit` can fall back to it
 /// when the file open fails.
+/// Round 88: `after_open_tag` selects the compile position. C feeds
+/// -r/-B/-R/-E code to zend_eval_string, which compiles with
+/// ZEND_COMPILE_POSITION_AFTER_OPEN_TAG (Zend/zend_execute_API.c:1389)
+/// — the scanner starts in ST_IN_SCRIPTING with no open tag. The
+/// harness used to compile everything at AT_OPEN_TAG, so the bin
+/// wrapped the code in `<?php ` (6 bytes) to satisfy it — and that
+/// shifted `__COMPILER_HALT_OFFSET__` by exactly 6 (probed: oracle
+/// 54, Rust 60 for the same -r code). Raw user code (-r/-B/-R/-E)
+/// now compiles AFTER_OPEN_TAG with no wrap; snippets and lib-test
+/// code keep AT_OPEN_TAG (they carry their own `<?php` prefix).
 unsafe fn compile_string_path(
     src: *mut crate::zend_string::zend_string,
     compile_filename: &str,
+    after_open_tag: bool,
 ) -> *mut c::zend_op_array {
     // Call through the `zend_compile_string` pointer, the real engine
     // dispatch path (set by request_startup above).
@@ -5920,7 +5948,11 @@ unsafe fn compile_string_path(
     compile(
         src as *mut c::zend_string,
         fname.as_ptr(),
-        s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position,
+        if after_open_tag {
+            s::ZEND_COMPILE_POSITION_AFTER_OPEN_TAG as c::zend_compile_position
+        } else {
+            s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position
+        },
     )
 }
 
@@ -6042,7 +6074,7 @@ unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
 /// the raw bytes.
 unsafe fn execute_auto_file(path: &[u8], cli_mode: bool) -> (Option<i32>, bool, bool) {
     let name = String::from_utf8_lossy(path);
-    eval_code_unit_full("", &name, cli_mode, false, None, Some(path))
+    eval_code_unit_full("", &name, cli_mode, false, None, Some(path), false)
 }
 
 /// Round 43: VCWD_CHDIR_FILE(filename) — chdir to the directory
@@ -6143,6 +6175,9 @@ unsafe fn execute_file_script(
     stdin_bytes: Option<&[u8]>,
     via_filename: Option<&[u8]>,
     chdir_to_script: bool,
+    // Round 88: compile string code AFTER_OPEN_TAG (see
+    // compile_string_path) — threaded from run_script_inner.
+    after_open_tag: bool,
 ) -> (Option<i32>, bool) {
     register_primary_included_file(filename);
     let chdir_old = if chdir_to_script {
@@ -6152,7 +6187,7 @@ unsafe fn execute_file_script(
     };
     let (forced, declined) = execute_with_auto_files(
         || unsafe {
-            eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, via_filename)
+            eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, via_filename, after_open_tag)
         },
         cli_mode,
     );
@@ -6206,6 +6241,9 @@ unsafe fn eval_code_unit_full(
     resolve_filename: bool,
     stdin_bytes: Option<&[u8]>,
     via_filename: Option<&[u8]>,
+    // Round 88: compile string code AFTER_OPEN_TAG (see
+    // compile_string_path) — true only for raw -r/-B/-R/-E code.
+    after_open_tag: bool,
 ) -> (Option<i32>, bool, bool) {
     // Round 49: C clears PG(during_request_startup) at the top of
     // php_execute_script (main/main.c:2634) — from here on, errors
@@ -6320,12 +6358,12 @@ unsafe fn eval_code_unit_full(
             // but keep today's behavior instead of failing outright.
             None => {
                 src = zend_string_init(code.as_ptr() as *const c_char, code.len(), false);
-                compile_string_path(src, compile_filename)
+                compile_string_path(src, compile_filename, after_open_tag)
             }
         }
     } else {
         src = zend_string_init(code.as_ptr() as *const c_char, code.len(), false);
-        compile_string_path(src, compile_filename)
+        compile_string_path(src, compile_filename, after_open_tag)
     };
     if op_array.is_null() {
         if cli_mode {
@@ -6484,8 +6522,11 @@ unsafe fn eval_code_unit(
     cli_mode: bool,
     resolve_filename: bool,
     stdin_bytes: Option<&[u8]>,
+    // Round 88: compile string code AFTER_OPEN_TAG (see
+    // compile_string_path) — true for raw -B/-R/-E code.
+    after_open_tag: bool,
 ) -> Option<i32> {
-    eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None).0
+    eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None, after_open_tag).0
 }
 
 /// Round 32: set $argn (the line, trailing \n/\r stripped) and
@@ -6716,6 +6757,11 @@ unsafe fn run_script_inner(
     // Round 43: the -S router decline target (see DeclineTarget) —
     // Some only for a router dispatch; None everywhere else.
     decline: Option<DeclineTarget<'_>>,
+    // Round 88: compile string code AFTER_OPEN_TAG (see
+    // compile_string_path) — true only for raw -r code via
+    // run_script_named_raw; the -B/-R/-E units pass true directly
+    // at their eval_code_unit calls below.
+    compile_after_open_tag: bool,
 ) -> (Vec<u8>, i32) {
     let _mm = crate::init_mm_for_tests();
     if cli_mode {
@@ -7310,7 +7356,7 @@ unsafe fn run_script_inner(
             // verified the file opens).
             if let Some(b) = &begin {
                 if let Some(forced) =
-                    eval_code_unit(b, "Command line begin code", true, false, None)
+                    eval_code_unit(b, "Command line begin code", true, false, None, true)
                 {
                     ea::executor_globals.exit_status = forced;
                 }
@@ -7338,7 +7384,7 @@ unsafe fn run_script_inner(
                     set_argn_argi(&buf, index);
                     if let Some(r) = &run {
                         if let Some(forced) =
-                            eval_code_unit(r, "Command line run code", true, false, None)
+                            eval_code_unit(r, "Command line run code", true, false, None, true)
                         {
                             ea::executor_globals.exit_status = forced;
                         }
@@ -7358,7 +7404,7 @@ unsafe fn run_script_inner(
                         register_primary_included_file(path);
                         if let Some(forced) = execute_with_auto_files(
                             || unsafe {
-                                eval_code_unit_full(contents, path, true, true, None, None)
+                                eval_code_unit_full(contents, path, true, true, None, None, false)
                             },
                             true,
                         )
@@ -7370,7 +7416,7 @@ unsafe fn run_script_inner(
                 }
             }
             if let Some(e) = &end {
-                if let Some(forced) = eval_code_unit(e, "Command line end code", true, false, None) {
+                if let Some(forced) = eval_code_unit(e, "Command line end code", true, false, None, true) {
                     ea::executor_globals.exit_status = forced;
                 }
             }
@@ -7419,10 +7465,11 @@ unsafe fn run_script_inner(
             stdin_bytes,
             via_filename,
             chdir_to_script,
+            compile_after_open_tag,
         )
     } else {
         (
-            eval_code_unit(code, filename, cli_mode, resolve_filename, stdin_bytes),
+            eval_code_unit(code, filename, cli_mode, resolve_filename, stdin_bytes, compile_after_open_tag),
             false,
         )
     };
@@ -7442,7 +7489,7 @@ unsafe fn run_script_inner(
         match decline {
             Some(DeclineTarget::Script(code2, filename2)) => {
                 let (forced2, _) =
-                    execute_file_script(code2, filename2, cli_mode, true, None, None, true);
+                    execute_file_script(code2, filename2, cli_mode, true, None, None, true, false);
                 forced2.or(forced)
             }
             _ => forced,
