@@ -18124,3 +18124,2418 @@ array(3) {
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_strings_arrays_math_round91() {
+    // Round 91: scouting found no new engine gap (360 cases
+    // across 18 batteries LR-MI, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). Strings third pass: strtr
+    // array/chars, substr_replace arrays, str_replace count/
+    // arrays, levenshtein costs, similar_text percent, soundex/
+    // metaphone, str_pad types, str_repeat zero, strtok multi,
+    // strpbrk, strspn/strcspn, nl2br, strip_tags allowed,
+    // htmlentities/htmlspecialchars flags, addslashes,
+    // quotemeta, str_rot13, str_increment/str_decrement;
+    // arrays second pass: array_fill/fill_keys, array_pad neg,
+    // array_slice preserve, array_splice replace, array_chunk
+    // preserve, array_combine, array_diff/intersect variants,
+    // array_merge_recursive, array_unique SORT_REGULAR,
+    // array_count_values, array_sum/product, array_keys search,
+    // array_flip/reverse, array_search/in_array strict,
+    // array_walk ref, array_map multi, array_filter flags,
+    // array_column index; numbers/math second pass: round modes
+    // HALF_UP/DOWN/EVEN/ODD, round precision, number_format,
+    // intdiv/fmod, fdiv, pow/sqrt, log/exp, trig, ceil/floor/
+    // abs, min/max, is_finite/is_infinite/is_nan, seeded
+    // mt_rand, int/float checks, intval bases, base_convert,
+    // strval/boolval, number constants, bcmath/gmp absence,
+    // pow overflow, round half negative.
+    // round91 case: lr-addslashes
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(addslashes("it's \"quoted\" \\ end"), stripslashes("it\'s \"q\" \\ "));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-addslashes rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-addslashes stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(23) "it\'s \"quoted\" \\ end"
+string(10) "it's "q"  "
+"#,
+    );
+    // round91 case: lr-htmlentities-flags
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(htmlentities('<a href="x">&amp;\'', ENT_QUOTES, 'UTF-8'), htmlspecialchars('<a>&"\'', ENT_QUOTES | ENT_HTML5, 'UTF-8', false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-htmlentities-flags rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-htmlentities-flags stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(43) "&lt;a href=&quot;x&quot;&gt;&amp;amp;&#039;"
+string(26) "&lt;a&gt;&amp;&quot;&apos;"
+"#,
+    );
+    // round91 case: lr-levenshtein-costs
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(levenshtein('kitten', 'sitting'), levenshtein('kitten', 'sitting', 1, 2, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-levenshtein-costs rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-levenshtein-costs stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(5)
+"#,
+    );
+    // round91 case: lr-nl2br
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(nl2br("a\nb\r\nc", false), nl2br("a\nb", true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-nl2br rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-nl2br stderr: {err}");
+    assert_eq!(
+        out,
+        "string(14) \"a<br>\nb<br>\r\nc\"\nstring(9) \"a<br />\nb\"\n",
+    );
+    // round91 case: lr-quotemeta
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(quotemeta('a.b*c+d?e[f]g(h)i$j^k|l'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-quotemeta rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-quotemeta stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(33) "a\.b\*c\+d\?e\[f\]g\(h\)i\$j\^k|l"
+"#,
+    );
+    // round91 case: lr-similar-text-pct
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"similar_text('hello', 'hallo', $p); var_dump($p);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-similar-text-pct rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-similar-text-pct stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(80)
+"#,
+    );
+    // round91 case: lr-soundex-metaphone
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(soundex('Smith'), soundex('Smyth'), metaphone('programming'), metaphone('programing'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-soundex-metaphone rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-soundex-metaphone stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "S530"
+string(4) "S530"
+string(7) "PRKRMNK"
+string(7) "PRKRMNK"
+"#,
+    );
+    // round91 case: lr-str-increment-decrement
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_increment('a9'), str_increment('zz'), str_decrement('b0'), str_decrement('a1'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-str-increment-decrement rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-str-increment-decrement stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "b0"
+string(3) "aaa"
+string(2) "a9"
+string(2) "a0"
+"#,
+    );
+    // round91 case: lr-str-pad-types
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_pad('ab', 6, '-', STR_PAD_LEFT), str_pad('ab', 6, '-', STR_PAD_BOTH), str_pad('ab', 6, '-=', STR_PAD_RIGHT));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-str-pad-types rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-str-pad-types stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "----ab"
+string(6) "--ab--"
+string(6) "ab-=-="
+"#,
+    );
+    // round91 case: lr-str-repeat-zero
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_repeat('ab', 0), str_repeat('ab', 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-str-repeat-zero rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-str-repeat-zero stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(0) ""
+string(6) "ababab"
+"#,
+    );
+    // round91 case: lr-str-replace-arrays
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_replace(['a', 'b'], ['x', 'y'], 'aabbcc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-str-replace-arrays rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-str-replace-arrays stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "xxyycc"
+"#,
+    );
+    // round91 case: lr-str-replace-count
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_replace('a', 'b', 'banana', $n), $n);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-str-replace-count rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-str-replace-count stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "bbnbnb"
+int(3)
+"#,
+    );
+    // round91 case: lr-str-rot13
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_rot13('Hello, World!'), str_rot13(str_rot13('Hello')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-str-rot13 rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-str-rot13 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(13) "Uryyb, Jbeyq!"
+string(5) "Hello"
+"#,
+    );
+    // round91 case: lr-strip-tags-allowed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strip_tags('<p>hi <b>there</b> <i>x</i></p>', ['<b>']), strip_tags('<a href="u">t</a>'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-strip-tags-allowed rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-strip-tags-allowed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "hi <b>there</b> x"
+string(1) "t"
+"#,
+    );
+    // round91 case: lr-strpbrk
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strpbrk('hello', 'lo'), strpbrk('hello', 'z'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-strpbrk rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-strpbrk stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "llo"
+bool(false)
+"#,
+    );
+    // round91 case: lr-strspn-strcspn
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strspn('aaabbb', 'a'), strcspn('aaabbb', 'b'), strspn('123abc', '0123456789'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-strspn-strcspn rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-strspn-strcspn stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(3)
+int(3)
+"#,
+    );
+    // round91 case: lr-strtok-multi
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = strtok('a,b;c d', ',; '); var_dump($s, strtok(',; '), strtok(',; '), strtok(',; '));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-strtok-multi rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-strtok-multi stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "a"
+string(1) "b"
+string(1) "c"
+string(1) "d"
+"#,
+    );
+    // round91 case: lr-strtr-array
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('hello world', ['hello' => 'hi', 'world' => 'there']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-strtr-array rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-strtr-array stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "hi there"
+"#,
+    );
+    // round91 case: lr-strtr-chars
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('abcabc', 'abc', 'xyz'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-strtr-chars rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-strtr-chars stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "xyzxyz"
+"#,
+    );
+    // round91 case: lr-substr-replace-array
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(substr_replace(['aaa', 'bbb'], 'X', 1, 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lr-substr-replace-array rc: {out} {err}");
+    assert_eq!(err, "", "round91 lr-substr-replace-array stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(3) "aXa"
+  [1]=>
+  string(3) "bXb"
+}
+"#,
+    );
+    // round91 case: ls-array-chunk-preserve
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_chunk(['a' => 1, 'b' => 2, 'c' => 3], 2, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-chunk-preserve rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-chunk-preserve stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  array(2) {
+    ["a"]=>
+    int(1)
+    ["b"]=>
+    int(2)
+  }
+  [1]=>
+  array(1) {
+    ["c"]=>
+    int(3)
+  }
+}
+"#,
+    );
+    // round91 case: ls-array-column-index
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_column([['id' => 1, 'v' => 'a'], ['id' => 2, 'v' => 'b']], 'v', 'id'), array_column([['id' => 1], ['id' => 2]], null, 'id'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-column-index rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-column-index stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [1]=>
+  string(1) "a"
+  [2]=>
+  string(1) "b"
+}
+array(2) {
+  [1]=>
+  array(1) {
+    ["id"]=>
+    int(1)
+  }
+  [2]=>
+  array(1) {
+    ["id"]=>
+    int(2)
+  }
+}
+"#,
+    );
+    // round91 case: ls-array-combine
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_combine(['a', 'b'], [1, 2]), array_combine([], []));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-combine rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-combine stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(0) {
+}
+"#,
+    );
+    // round91 case: ls-array-count-values
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_count_values(['a', 'b', 'a', 1, 1, '1']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-count-values rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-count-values stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  int(2)
+  ["b"]=>
+  int(1)
+  [1]=>
+  int(3)
+}
+"#,
+    );
+    // round91 case: ls-array-diff-variants
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_diff_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_diff_key(['a' => 1, 'b' => 2], ['b' => 9]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-diff-variants rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-diff-variants stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round91 case: ls-array-fill
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill(2, 3, 'x'), array_fill(-1, 2, 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-fill rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-fill stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [2]=>
+  string(1) "x"
+  [3]=>
+  string(1) "x"
+  [4]=>
+  string(1) "x"
+}
+array(2) {
+  [-1]=>
+  int(0)
+  [0]=>
+  int(0)
+}
+"#,
+    );
+    // round91 case: ls-array-fill-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill_keys(['a', 'b'], 7));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-fill-keys rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-fill-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(7)
+  ["b"]=>
+  int(7)
+}
+"#,
+    );
+    // round91 case: ls-array-filter-flags
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_filter(['a' => 1, 'b' => 2, 'c' => 3], fn($k) => $k !== 'b', ARRAY_FILTER_USE_KEY), array_filter([1, 0, 2, 0, 3], fn($v, $k) => $v > 0 && $k > 0, ARRAY_FILTER_USE_BOTH));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-filter-flags rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-filter-flags stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["c"]=>
+  int(3)
+}
+array(2) {
+  [2]=>
+  int(2)
+  [4]=>
+  int(3)
+}
+"#,
+    );
+    // round91 case: ls-array-flip-reverse
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_flip(['a' => 1, 'b' => 2]), array_reverse(['a' => 1, 'b' => 2], true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-flip-reverse rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-flip-reverse stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [1]=>
+  string(1) "a"
+  [2]=>
+  string(1) "b"
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round91 case: ls-array-intersect-variants
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_intersect_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_intersect_key(['a' => 1, 'b' => 2], ['b' => 9, 'c' => 3]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-intersect-variants rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-intersect-variants stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["a"]=>
+  int(1)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round91 case: ls-array-keys-search
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_keys(['a' => 1, 'b' => 2, 'c' => 1], 1), array_keys(['a' => 1, 'b' => 2, 'c' => 1], 1, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-keys-search rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-keys-search stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "c"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "c"
+}
+"#,
+    );
+    // round91 case: ls-array-map-multi
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_map(function ($a, $b) { return $a + $b; }, [1, 2, 3], [10, 20]), array_map(null, [1, 2], ['a', 'b']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-map-multi rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-map-multi stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(11)
+  [1]=>
+  int(22)
+  [2]=>
+  int(3)
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "a"
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(1) "b"
+  }
+}
+"#,
+    );
+    // round91 case: ls-array-merge-recursive
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_merge_recursive(['a' => [1]], ['a' => [2]]), array_merge_recursive(['a' => 1], ['a' => 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-merge-recursive rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-merge-recursive stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["a"]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    int(2)
+  }
+}
+array(1) {
+  ["a"]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    int(2)
+  }
+}
+"#,
+    );
+    // round91 case: ls-array-pad-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_pad([1, 2], 5, 0), array_pad([1, 2], -4, 9));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-pad-neg rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-pad-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(5) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(0)
+  [3]=>
+  int(0)
+  [4]=>
+  int(0)
+}
+array(4) {
+  [0]=>
+  int(9)
+  [1]=>
+  int(9)
+  [2]=>
+  int(1)
+  [3]=>
+  int(2)
+}
+"#,
+    );
+    // round91 case: ls-array-search-strict
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_search(1, ['1', 2, 1]), array_search(1, ['1', 2, 1], true), in_array('1', [1, 2], true), in_array(1, [1, 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-search-strict rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-search-strict stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+int(2)
+bool(false)
+bool(true)
+"#,
+    );
+    // round91 case: ls-array-slice-preserve
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_slice(['a' => 1, 'b' => 2, 'c' => 3], 1, 1, true), array_slice([1, 2, 3, 4], -2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-slice-preserve rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-slice-preserve stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["b"]=>
+  int(2)
+}
+array(2) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(4)
+}
+"#,
+    );
+    // round91 case: ls-array-splice-replace
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2, 3, 4]; var_dump(array_splice($a, 1, 2, [9, 8]), $a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-splice-replace rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-splice-replace stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(9)
+  [2]=>
+  int(8)
+  [3]=>
+  int(4)
+}
+"#,
+    );
+    // round91 case: ls-array-sum-product
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_sum([1, 2.5, '3']), array_product([2, 3, 4]), array_sum([]), array_product([]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-sum-product rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-sum-product stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(6.5)
+int(24)
+int(0)
+int(1)
+"#,
+    );
+    // round91 case: ls-array-unique-regular
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_unique([1, '1', 1.0, true, 'a', 'a'], SORT_REGULAR));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-unique-regular rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-unique-regular stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(1)
+  [4]=>
+  string(1) "a"
+}
+"#,
+    );
+    // round91 case: ls-array-walk-ref
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2, 3]; array_walk($a, function (&$v, $k) { $v = $v * 10 + $k; }); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 ls-array-walk-ref rc: {out} {err}");
+    assert_eq!(err, "", "round91 ls-array-walk-ref stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(10)
+  [1]=>
+  int(21)
+  [2]=>
+  int(32)
+}
+"#,
+    );
+    // round91 case: lt-base-convert
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base_convert('255', 10, 16), base_convert('ff', 16, 2), base_convert('1010', 2, 10), decbin(10), dechex(255), decoct(8), bindec('1010'), hexdec('ff'), octdec('10'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-base-convert rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-base-convert stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "ff"
+string(8) "11111111"
+string(2) "10"
+string(4) "1010"
+string(2) "ff"
+string(2) "10"
+int(10)
+int(255)
+int(8)
+"#,
+    );
+    // round91 case: lt-bcmath-exists
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(function_exists('bcadd'), function_exists('gmp_init'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-bcmath-exists rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-bcmath-exists stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(false)
+"#,
+    );
+    // round91 case: lt-ceil-floor-abs
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(ceil(1.1), ceil(-1.1), floor(1.9), floor(-1.9), abs(-5), abs(5), abs(-2.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-ceil-floor-abs rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-ceil-floor-abs stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(2)
+float(-1)
+float(1)
+float(-2)
+int(5)
+int(5)
+float(2.5)
+"#,
+    );
+    // round91 case: lt-fdiv
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fdiv(1.0, 0.0), fdiv(-1.0, 0.0), fdiv(0.0, 0.0), fdiv(6.0, 2.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-fdiv rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-fdiv stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(INF)
+float(-INF)
+float(NAN)
+float(3)
+"#,
+    );
+    // round91 case: lt-finite-nan
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_finite(1.0), is_finite(INF), is_infinite(INF), is_infinite(-INF), is_nan(NAN), is_nan(0.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-finite-nan rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-finite-nan stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round91 case: lt-int-float-checks
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_int(1), is_int(1.0), is_float(1.0), is_float(1), is_numeric('12'), is_numeric('12.5'), is_numeric('1e3'), is_numeric('x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-int-float-checks rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-int-float-checks stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round91 case: lt-intdiv-fmod
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intdiv(7, 2), intdiv(-7, 2), intdiv(7, -2), fmod(5.5, 2), fmod(-5.5, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-intdiv-fmod rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-intdiv-fmod stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(-3)
+int(-3)
+float(1.5)
+float(-1.5)
+"#,
+    );
+    // round91 case: lt-intval-base
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('42'), intval('0x2a', 0), intval('010', 8), intval('101', 2), intval(3.99), intval(-3.99), intval('3.5abc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-intval-base rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-intval-base stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+int(42)
+int(8)
+int(5)
+int(3)
+int(-3)
+int(3)
+"#,
+    );
+    // round91 case: lt-log-exp
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(log(100, 10), log(8, 2), log(M_E), log10(1000), log(8, 2), exp(1), expm1(0), log1p(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-log-exp rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-log-exp stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(2)
+float(3)
+float(1)
+float(3)
+float(3)
+float(2.718281828459045)
+float(0)
+float(0)
+"#,
+    );
+    // round91 case: lt-min-max
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(min(1, 2, 3), max(1, 2, 3), min([3, 1, 2]), max(['a', 'b', 'c']), min(1.5, 1), max(-1, 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-min-max rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-min-max stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(3)
+int(1)
+string(1) "c"
+int(1)
+int(0)
+"#,
+    );
+    // round91 case: lt-mt-rand-seeded
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(91); var_dump(mt_rand(), mt_rand(1, 10), mt_rand(1, 10), mt_getrandmax());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-mt-rand-seeded rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-mt-rand-seeded stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(431651929)
+int(3)
+int(9)
+int(2147483647)
+"#,
+    );
+    // round91 case: lt-number-consts
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(PHP_INT_MAX, PHP_INT_MIN, PHP_INT_SIZE, PHP_FLOAT_MAX > 1e300, PHP_FLOAT_MIN < 1e-300, PHP_FLOAT_EPSILON > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-number-consts rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-number-consts stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(9223372036854775807)
+int(-9223372036854775808)
+int(8)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round91 case: lt-number-format
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(1234.5678, 2), number_format(1234567.891, 2, ',', ' '), number_format(1234.5, 0), number_format(-9876.543, 3, '.', ','));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-number-format rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-number-format stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "1,234.57"
+string(12) "1 234 567,89"
+string(5) "1,235"
+string(10) "-9,876.543"
+"#,
+    );
+    // round91 case: lt-pow-overflow
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(10, 400), pow(-1, 0.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-pow-overflow rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-pow-overflow stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(INF)
+float(NAN)
+"#,
+    );
+    // round91 case: lt-pow-sqrt
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, 10), pow(2, -2), pow(9, 0.5), sqrt(2), sqrt(0), 2 ** 10, 2 ** -1);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-pow-sqrt rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-pow-sqrt stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1024)
+float(0.25)
+float(3)
+float(1.4142135623730951)
+float(0)
+int(1024)
+float(0.5)
+"#,
+    );
+    // round91 case: lt-round-half-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(-2.5), round(-3.5), round(-2.5, 0, PHP_ROUND_HALF_DOWN), round(-2.5, 0, PHP_ROUND_HALF_EVEN));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-round-half-neg rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-round-half-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(-3)
+float(-4)
+float(-2)
+float(-2)
+"#,
+    );
+    // round91 case: lt-round-modes
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(2.5), round(3.5), round(2.5, 0, PHP_ROUND_HALF_DOWN), round(3.5, 0, PHP_ROUND_HALF_DOWN), round(2.5, 0, PHP_ROUND_HALF_EVEN), round(3.5, 0, PHP_ROUND_HALF_EVEN), round(2.5, 0, PHP_ROUND_HALF_ODD));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-round-modes rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-round-modes stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3)
+float(4)
+float(2)
+float(3)
+float(2)
+float(4)
+float(3)
+"#,
+    );
+    // round91 case: lt-round-precision
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(123.4567, 2), round(123.4567, -1), round(0.125, 2), round(-2.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-round-precision rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-round-precision stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(123.46)
+float(120)
+float(0.13)
+float(-3)
+"#,
+    );
+    // round91 case: lt-strval-boolval
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strval(42), strval(1.5), strval(true), strval(null), strval([1, 2]), boolval(0), boolval('0'), boolval(''), boolval('false'), boolval([]), boolval([0]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-strval-boolval rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-strval-boolval stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: Array to string conversion in Command line code on line 1
+string(2) "42"
+string(3) "1.5"
+string(1) "1"
+string(0) ""
+string(5) "Array"
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round91 case: lt-trig
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sin(0), cos(0), tan(0), asin(0), acos(1), atan(1), atan2(1, 1), hypot(3, 4), deg2rad(180), rad2deg(M_PI));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lt-trig rc: {out} {err}");
+    assert_eq!(err, "", "round91 lt-trig stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1)
+float(0)
+float(0)
+float(0)
+float(0.7853981633974483)
+float(0.7853981633974483)
+float(5)
+float(3.141592653589793)
+float(180)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_datetime_types_oop_round91() {
+    // Round 91: date/time second pass, types/casts second
+    // pass, OOP third pass. Date/time (fixed timestamps only):
+    // date/gmdate fixed, mktime/gmmktime, strtotime fixed
+    // base, date_create/diff, date_add/sub, date_modify,
+    // timezone_identifiers_list, tz offsets, default tz,
+    // idate/getdate, localtime, checkdate, createFromFormat
+    // with !, immutable, interval strings, sunrise/sunset
+    // fixed, sun info fixed, ATOM format, date_parse;
+    // types/casts: gettype all, settype, int/float/string/
+    // bool/array/object casts, is_scalar, is_callable,
+    // is_countable/is_iterable, empty/isset, var_dump types,
+    // print_r, get_debug_type, is_a/is_subclass_of,
+    // isset/unset, double casts, null coalesce types;
+    // OOP: interface defaults, abstract ctor, static prop
+    // override, late static new, destructor order, __toString,
+    // __invoke, __debugInfo, __callStatic, clone deep,
+    // class/interface/trait/enum exists, get_class_methods/
+    // vars, property/method_exists, class_alias, parent
+    // class, get_class, instanceof expr, const visibility,
+    // enum implementing an interface.
+    // round91 case: lu-checkdate
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(checkdate(2, 29, 2020), checkdate(2, 29, 2021), checkdate(13, 1, 2020), checkdate(0, 1, 2020), checkdate(1, 32, 2020));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-checkdate rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-checkdate stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round91 case: lu-createfromformat-bang
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(DateTime::createFromFormat('!Y-m-d', '2020-02-29')->format('Y-m-d H:i:s'), DateTime::createFromFormat('!d/m/Y H:i', '15/03/2020 10:30')->format('Y-m-d H:i'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-createfromformat-bang rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-createfromformat-bang stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2020-02-29 00:00:00"
+string(16) "2020-03-15 10:30"
+"#,
+    );
+    // round91 case: lu-date-add-sub
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = date_create('2020-01-31'); date_add($d, date_interval_create_from_date_string('1 month')); var_dump($d->format('Y-m-d')); date_sub($d, date_interval_create_from_date_string('10 days')); var_dump($d->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-date-add-sub rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-date-add-sub stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2020-03-02"
+string(10) "2020-02-21"
+"#,
+    );
+    // round91 case: lu-date-create-diff
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = date_create('2020-01-01'); $c = date_create('2020-03-15'); $i = date_diff($a, $c); var_dump($i->days, $i->m, $i->d, $i->invert);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-date-create-diff rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-date-create-diff stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(74)
+int(2)
+int(14)
+int(0)
+"#,
+    );
+    // round91 case: lu-date-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i:s', 1577836800), date('D M j Y', 1577836800), date('W', 1577836800), date('z', 1577836800), date('L', 1577836800));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-date-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-date-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2020-01-01 00:00:00"
+string(14) "Wed Jan 1 2020"
+string(2) "01"
+string(1) "0"
+string(1) "1"
+"#,
+    );
+    // round91 case: lu-date-modify
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = date_create('2020-01-01'); date_modify($d, '+2 weeks 3 days'); var_dump($d->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-date-modify rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-date-modify stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2020-01-18"
+"#,
+    );
+    // round91 case: lu-date-parse
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = date_parse('2020-02-29 10:20:30'); var_dump($p['year'], $p['month'], $p['day'], $p['hour'], $p['error_count'], $p['warning_count']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-date-parse rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-date-parse stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2020)
+int(2)
+int(29)
+int(10)
+int(0)
+int(0)
+"#,
+    );
+    // round91 case: lu-default-tz
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_default_timezone_get()); date_default_timezone_set('Asia/Shanghai'); var_dump(date_default_timezone_get(), date('H', 1577836800)); date_default_timezone_set('UTC');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-default-tz rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-default-tz stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "UTC"
+string(13) "Asia/Shanghai"
+string(2) "08"
+"#,
+    );
+    // round91 case: lu-format-atom
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((new DateTime('2020-01-01 12:00:00+00:00'))->format(DateTime::ATOM), (new DateTime('2020-01-01 12:00:00+00:00'))->format('U'), (new DateTime('@1577836800'))->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-format-atom rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-format-atom stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(25) "2020-01-01T12:00:00+00:00"
+string(10) "1577880000"
+string(19) "2020-01-01 00:00:00"
+"#,
+    );
+    // round91 case: lu-gmdate-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gmdate('Y-m-d H:i:s', 1577836800), gmdate('U', 1577836800), gmdate('r', 0), gmdate('c', 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-gmdate-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-gmdate-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2020-01-01 00:00:00"
+string(10) "1577836800"
+string(31) "Thu, 01 Jan 1970 00:00:00 +0000"
+string(25) "1970-01-01T00:00:00+00:00"
+"#,
+    );
+    // round91 case: lu-idate-getdate
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(idate('Y', 1577836800), idate('m', 1577836800), idate('d', 1577836800), idate('H', 1577836800)); $g = getdate(1577836800); var_dump($g['year'], $g['mon'], $g['mday'], $g['weekday'], $g['yday']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-idate-getdate rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-idate-getdate stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2020)
+int(1)
+int(1)
+int(0)
+int(2020)
+int(1)
+int(1)
+string(9) "Wednesday"
+int(0)
+"#,
+    );
+    // round91 case: lu-immutable
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = date_create_immutable('2020-01-01'); $e = $d->modify('+1 day'); var_dump($d->format('Y-m-d'), $e->format('Y-m-d'), $d === $e);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-immutable rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-immutable stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2020-01-01"
+string(10) "2020-01-02"
+bool(false)
+"#,
+    );
+    // round91 case: lu-interval-string
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = date_interval_create_from_date_string('2 years 3 months 4 days'); var_dump($i->y, $i->m, $i->d); $j = new DateInterval('P1DT2H30M'); var_dump($j->d, $j->h, $j->i);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-interval-string rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-interval-string stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+int(3)
+int(4)
+int(1)
+int(2)
+int(30)
+"#,
+    );
+    // round91 case: lu-localtime
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$l = localtime(1577836800, true); var_dump($l['tm_year'] + 1900, $l['tm_mon'] + 1, $l['tm_mday'], $l['tm_wday'], $l['tm_yday']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-localtime rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-localtime stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2020)
+int(1)
+int(1)
+int(3)
+int(0)
+"#,
+    );
+    // round91 case: lu-mktime
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(mktime(0, 0, 0, 1, 1, 2020), gmmktime(12, 30, 0, 6, 15, 2020), mktime(0, 0, 0, 2, 29, 2020));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-mktime rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-mktime stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1577836800)
+int(1592224200)
+int(1582934400)
+"#,
+    );
+    // round91 case: lu-strtotime-fixed-base
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d', strtotime('+1 day', 1577836800)), date('Y-m-d', strtotime('next Monday', 1577836800)), date('Y-m-d', strtotime('2020-02-29 +1 year', 1577836800)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-strtotime-fixed-base rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-strtotime-fixed-base stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2020-01-02"
+string(10) "2020-01-06"
+string(10) "2021-03-01"
+"#,
+    );
+    // round91 case: lu-sun-info-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = date_sun_info(1577836800, 38.4, -9); var_dump($i['sunrise'] > 0, $i['sunset'] > $i['sunrise'], $i['transit'] > $i['sunrise'] && $i['transit'] < $i['sunset']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-sun-info-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-sun-info-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round91 case: lu-sunrise-sunset-fixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_sunrise(1577836800, SUNFUNCS_RET_TIMESTAMP, 38.4, -9), date_sunset(1577836800, SUNFUNCS_RET_TIMESTAMP, 38.4, -9));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-sunrise-sunset-fixed rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-sunrise-sunset-fixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+int(1577865094)
+int(1577899626)
+"#,
+    );
+    // round91 case: lu-tz-abbrev
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$z = new DateTimeZone('America/New_York'); $a = $z->getOffset(new DateTime('2020-01-01')); $b = $z->getOffset(new DateTime('2020-07-01')); var_dump($a, $b, $z->getName());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-tz-abbrev rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-tz-abbrev stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-18000)
+int(-14400)
+string(16) "America/New_York"
+"#,
+    );
+    // round91 case: lu-tz-identifiers
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(in_array('Europe/Paris', timezone_identifiers_list()), in_array('UTC', timezone_identifiers_list()), count(timezone_identifiers_list(DateTimeZone::EUROPE)) > 10, count(timezone_identifiers_list(DateTimeZone::AMERICA)) > 10);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lu-tz-identifiers rc: {out} {err}");
+    assert_eq!(err, "", "round91 lu-tz-identifiers stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round91 case: lv-bool-string-cast
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((string)(bool)1, (string)(bool)0, (int)(bool)'x', (bool)(int)'0');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-bool-string-cast rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-bool-string-cast stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "1"
+string(0) ""
+int(1)
+bool(false)
+"#,
+    );
+    // round91 case: lv-cast-array
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((array)5, (array)'x', (array)null, (array)new stdClass, (array)[1, 2]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-cast-array rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-cast-array stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  int(5)
+}
+array(1) {
+  [0]=>
+  string(1) "x"
+}
+array(0) {
+}
+array(0) {
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round91 case: lv-cast-bool
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((bool)1, (bool)0, (bool)'', (bool)'0', (bool)'00', (bool)'false', (bool)[], (bool)[0], (bool)0.0, (bool)-1);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-cast-bool rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-cast-bool stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round91 case: lv-cast-float
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((float)'3.5', (float)3, (float)'1e3', (float)true, (float)'abc');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-cast-float rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-cast-float stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.5)
+float(3)
+float(1000)
+float(1)
+float(0)
+"#,
+    );
+    // round91 case: lv-cast-int
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((int)'42', (int)'-42', (int)3.99, (int)-3.99, (int)true, (int)false, (int)null, (int)'abc', (int)'12abc');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-cast-int rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-cast-int stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+int(-42)
+int(3)
+int(-3)
+int(1)
+int(0)
+int(0)
+int(0)
+int(12)
+"#,
+    );
+    // round91 case: lv-cast-object
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = (object)['a' => 1, 'b' => 2]; var_dump($o->a, $o->b); $p = (object)5; var_dump($p->scalar); $q = (object)'str'; var_dump($q->scalar);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-cast-object rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-cast-object stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(5)
+string(3) "str"
+"#,
+    );
+    // round91 case: lv-cast-string
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((string)42, (string)1.5, (string)true, (string)false, (string)null, (string)[1, 2]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-cast-string rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-cast-string stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: Array to string conversion in Command line code on line 1
+string(2) "42"
+string(3) "1.5"
+string(1) "1"
+string(0) ""
+string(0) ""
+string(5) "Array"
+"#,
+    );
+    // round91 case: lv-double-cast
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((int)(string)42.7, (string)(int)'42.7', (float)(int)3.7);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-double-cast rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-double-cast stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+string(2) "42"
+float(3)
+"#,
+    );
+    // round91 case: lv-empty-isset
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 0; $b = ''; $c = []; $d = null; $e = 'x'; var_dump(empty($a), empty($b), empty($c), empty($d), empty($e), isset($a), isset($d), isset($f));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-empty-isset rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-empty-isset stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round91 case: lv-get-debug-type
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(get_debug_type(1), get_debug_type('x'), get_debug_type([]), get_debug_type(new stdClass), get_debug_type(new ArrayObject([])), get_debug_type(null), get_debug_type(fopen('php://memory', 'r')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-get-debug-type rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-get-debug-type stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(6) "string"
+string(5) "array"
+string(8) "stdClass"
+string(11) "ArrayObject"
+string(4) "null"
+string(17) "resource (stream)"
+"#,
+    );
+    // round91 case: lv-gettype-all
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gettype(1), gettype(1.5), gettype('x'), gettype(true), gettype(null), gettype([]), gettype(new stdClass), gettype(fopen('php://memory', 'r')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-gettype-all rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-gettype-all stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+string(8) "resource"
+"#,
+    );
+    // round91 case: lv-is-a-subclass
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LvBase91 {} class LvChild91 extends LvBase91 {} $o = new LvChild91; var_dump(is_a($o, 'LvBase91'), is_a($o, 'LvChild91'), is_a('LvChild91', 'LvBase91', true), is_subclass_of($o, 'LvBase91'), is_subclass_of('LvChild91', 'LvBase91'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-is-a-subclass rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-is-a-subclass stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round91 case: lv-is-callable
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_callable('strlen'), is_callable('nope_fn_91'), is_callable(function () {}), is_callable([new ArrayObject([]), 'count']), is_callable('ArrayObject::count'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-is-callable rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-is-callable stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round91 case: lv-is-countable-iterable
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_countable([]), is_countable('x'), is_countable(new ArrayObject([])), is_iterable([]), is_iterable('x'), is_iterable(new ArrayObject([])), is_iterable(new stdClass));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-is-countable-iterable rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-is-countable-iterable stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round91 case: lv-is-scalar
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_scalar(1), is_scalar('x'), is_scalar(true), is_scalar([]), is_scalar(new stdClass), is_scalar(null));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-is-scalar rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-is-scalar stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round91 case: lv-isset-unset-var
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; var_dump(isset($a)); unset($a); var_dump(isset($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-isset-unset-var rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-isset-unset-var stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+"#,
+    );
+    // round91 case: lv-null-coalesce-type
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = null; var_dump($a ?? 1, ($a ?? 'x') === 'x'); $b = 0; var_dump($b ?? 2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-null-coalesce-type rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-null-coalesce-type stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+bool(true)
+int(0)
+"#,
+    );
+    // round91 case: lv-print-r
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(print_r([1, 2], true)); print_r(['a' => 1]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-print-r rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-print-r stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(36) "Array
+(
+    [0] => 1
+    [1] => 2
+)
+"
+Array
+(
+    [a] => 1
+)
+"#,
+    );
+    // round91 case: lv-settype
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = '42'; settype($a, 'int'); var_dump($a); $b = '3.5'; settype($b, 'float'); var_dump($b); $c = 1; settype($c, 'string'); var_dump($c); $d = 0; settype($d, 'bool'); var_dump($d); $e = 1; settype($e, 'array'); var_dump($e);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-settype rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-settype stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+float(3.5)
+string(1) "1"
+bool(false)
+array(1) {
+  [0]=>
+  int(1)
+}
+"#,
+    );
+    // round91 case: lv-var-dump-types
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(1, 1.5, 's', true, null, [1, 'a'], new stdClass);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lv-var-dump-types rc: {out} {err}");
+    assert_eq!(err, "", "round91 lv-var-dump-types stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+float(1.5)
+string(1) "s"
+bool(true)
+NULL
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  string(1) "a"
+}
+object(stdClass)#1 (0) {
+}
+"#,
+    );
+    // round91 case: lw-abstract-ctor
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class LwAbs91 { public function __construct(public int $v) {} abstract public function get(): int; } class LwAbsC91 extends LwAbs91 { public function get(): int { return $this->v * 2; } } var_dump((new LwAbsC91(21))->get());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-abstract-ctor rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-abstract-ctor stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+"#,
+    );
+    // round91 case: lw-call-static
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwCs91 { public static function __callStatic($n, $a) { return $n . ':' . count($a); } } var_dump(LwCs91::foo(1, 2, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-call-static rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-call-static stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "foo:3"
+"#,
+    );
+    // round91 case: lw-class-alias
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwOrig91 { public $v = 91; } class_alias('LwOrig91', 'LwAlias91'); var_dump((new LwAlias91)->v, is_a(new LwAlias91, 'LwOrig91'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-class-alias rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-class-alias stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(91)
+bool(true)
+"#,
+    );
+    // round91 case: lw-class-exists
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(class_exists('stdClass'), class_exists('Nope91'), interface_exists('Iterator'), trait_exists('NopeTrait91'), enum_exists('NopeEnum91'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-class-exists rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-class-exists stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round91 case: lw-clone-deep
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwCd91 { public $o; public function __clone(): void { $this->o = clone $this->o; } } $a = new LwCd91; $a->o = new stdClass; $a->o->v = 1; $b = clone $a; $b->o->v = 2; var_dump($a->o->v, $b->o->v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-clone-deep rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-clone-deep stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+"#,
+    );
+    // round91 case: lw-const-visibility
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwCv91 { public const A = 1; protected const B = 2; private const C = 3; } var_dump(LwCv91::A, LwCv91::class);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-const-visibility rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-const-visibility stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+string(6) "LwCv91"
+"#,
+    );
+    // round91 case: lw-debuginfo
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwDb91 { public $a = 1; private $b = 2; public function __debugInfo(): array { return ['shown' => $this->a]; } } var_dump(new LwDb91);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-debuginfo rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-debuginfo stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(LwDb91)#1 (1) {
+  ["shown"]=>
+  int(1)
+}
+"#,
+    );
+    // round91 case: lw-destructor-order
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwD91 { public function __construct(public $n) {} public function __destruct() { echo 'D', $this->n, ';'; } } $a = new LwD91(1); $b = new LwD91(2); unset($a); echo 'mid;';"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-destructor-order rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-destructor-order stderr: {err}");
+    assert_eq!(
+        out,
+        r#"D1;mid;D2;"#,
+    );
+    // round91 case: lw-enum-interface
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface LwEi91 { public function label(): string; } enum LwEe91: string implements LwEi91 { case A = 'a'; public function label(): string { return 'L' . $this->value; } } var_dump(LwEe91::A->label(), LwEe91::A instanceof LwEi91);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-enum-interface rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-enum-interface stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "La"
+bool(true)
+"#,
+    );
+    // round91 case: lw-get-class
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwGc91 {} $o = new LwGc91; var_dump(get_class($o), get_class(new stdClass));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-get-class rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-get-class stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "LwGc91"
+string(8) "stdClass"
+"#,
+    );
+    // round91 case: lw-get-class-methods
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwGm91 { public function a() {} protected function b() {} private function c() {} public static function d() {} } var_dump(get_class_methods('LwGm91'), get_class_methods(new LwGm91));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-get-class-methods rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-get-class-methods stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "d"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "d"
+}
+"#,
+    );
+    // round91 case: lw-get-class-vars
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwGv91 { public $a = 1; protected $b = 2; private $c = 3; public static $s = 4; } var_dump(get_class_vars('LwGv91'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-get-class-vars rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-get-class-vars stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["s"]=>
+  int(4)
+}
+"#,
+    );
+    // round91 case: lw-instanceof-expr
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwIe91 {} $o = new LwIe91; var_dump($o instanceof LwIe91, $o instanceof stdClass, 'LwIe91' instanceof LwIe91);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-instanceof-expr rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-instanceof-expr stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round91 case: lw-interface-default
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface LwI91 { public function m(): int; } class LwC91 implements LwI91 { public function m(): int { return 91; } } var_dump((new LwC91)->m());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-interface-default rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-interface-default stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(91)
+"#,
+    );
+    // round91 case: lw-invoke
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwInv91 { public function __invoke($x) { return $x * 3; } } $o = new LwInv91; var_dump($o(7), is_callable($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-invoke rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-invoke stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(21)
+bool(true)
+"#,
+    );
+    // round91 case: lw-late-static-new
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwN91 { public static function make() { return new static; } } class LwNC91 extends LwN91 {} var_dump(get_class(LwNC91::make()), get_class(LwN91::make()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-late-static-new rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-late-static-new stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "LwNC91"
+string(5) "LwN91"
+"#,
+    );
+    // round91 case: lw-parent-class
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwPc91 {} class LwPcC91 extends LwPc91 {} var_dump(get_parent_class('LwPcC91'), get_parent_class(new LwPcC91), get_parent_class('LwPc91'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-parent-class rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-parent-class stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "LwPc91"
+string(6) "LwPc91"
+bool(false)
+"#,
+    );
+    // round91 case: lw-property-method-exists
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwPm91 { public $x = 1; public function m() {} } $o = new LwPm91; var_dump(property_exists($o, 'x'), property_exists($o, 'y'), method_exists($o, 'm'), method_exists($o, 'n'), isset($o->x));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-property-method-exists rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-property-method-exists stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round91 case: lw-static-prop-override
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwS91 { public static $v = 'base'; public static function get() { return static::$v; } } class LwSC91 extends LwS91 { public static $v = 'child'; } var_dump(LwSC91::get(), LwS91::get());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-static-prop-override rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-static-prop-override stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "child"
+string(4) "base"
+"#,
+    );
+    // round91 case: lw-tostring
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LwT91 { public function __toString(): string { return 'lw91'; } } $o = new LwT91; var_dump((string)$o, 'x' . $o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round91 lw-tostring rc: {out} {err}");
+    assert_eq!(err, "", "round91 lw-tostring stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "lw91"
+string(5) "xlw91"
+"#,
+    );
+}
