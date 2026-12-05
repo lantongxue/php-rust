@@ -15856,3 +15856,2271 @@ string(4) "NULL"
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_url_serialize_datetime_round90() {
+    // Round 90: scouting found no new engine gap (360 cases
+    // across 18 batteries KZ-LQ, 359 SAME, 1 DIFF — the -m case,
+    // the known lexbor non-gap), so no engine code changed
+    // (R24 precedent). URL + serialize + DateTime edge: parse_url
+    // full/no-scheme/component/IPv6/invalid, http_build_query
+    // nested/numeric-prefix/arg-sep/RFC3986 vs RFC1738,
+    // urlencode vs rawurlencode, parse_str dots, base64,
+    // userinfo, empty query; serialize/unserialize: scalars,
+    // nested arrays, public/private/protected objects, references,
+    // recursive arrays, allowed_classes false/true, invalid input,
+    // __sleep/__wakeup, __serialize/__unserialize, enums, INF/NAN,
+    // closure serialize throws, int/float keys, max_depth,
+    // DateTime roundtrip, ArrayObject/SplFixedArray, var_export
+    // roundtrip; DateTime edge: DST spring-forward/fall-back,
+    // DatePeriod end date + INCLUDE_END_DATE, createFromFormat
+    // fail/warnings, microseconds, modify strings, ISO week,
+    // negative timestamp, diff invert, RFC2822/COOKIE/W3C,
+    // timezone transitions, sun info/sunrise/sunset, strtotime
+    // midnight/noon/first/last, gmdate vs date, compare,
+    // immutable modify chain.
+    // round90 case: kz-base64
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base64_encode('hello'), base64_decode('aGVsbG8='), base64_decode('!!!', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-base64 rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-base64 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "aGVsbG8="
+string(5) "hello"
+bool(false)
+"#,
+    );
+    // round90 case: kz-base64-url
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr(base64_encode('hello world?'), '+/', '-_'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-base64-url rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-base64-url stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "aGVsbG8gd29ybGQ_"
+"#,
+    );
+    // round90 case: kz-http-build-query-arg-sep
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(http_build_query(['a' => 1, 'b' => 2], '', ';'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-http-build-query-arg-sep rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-http-build-query-arg-sep stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "a=1;b=2"
+"#,
+    );
+    // round90 case: kz-http-build-query-empty
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(http_build_query([]), http_build_query(['a' => null, 'b' => '']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-http-build-query-empty rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-http-build-query-empty stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(0) ""
+string(2) "b="
+"#,
+    );
+    // round90 case: kz-http-build-query-nested
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(http_build_query(['a' => ['b' => 1, 'c' => 2], 'd' => 'e f']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-http-build-query-nested rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-http-build-query-nested stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(27) "a%5Bb%5D=1&a%5Bc%5D=2&d=e+f"
+"#,
+    );
+    // round90 case: kz-http-build-query-num-prefix
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(http_build_query([0 => 'a', 1 => 'b'], 'n_'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-http-build-query-num-prefix rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-http-build-query-num-prefix stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(11) "n_0=a&n_1=b"
+"#,
+    );
+    // round90 case: kz-parse-str
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"parse_str('a=1&b[]=2&b[]=3&c[d]=4', $o); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-str rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-str stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  array(2) {
+    [0]=>
+    string(1) "2"
+    [1]=>
+    string(1) "3"
+  }
+  ["c"]=>
+  array(1) {
+    ["d"]=>
+    string(1) "4"
+  }
+}
+"#,
+    );
+    // round90 case: kz-parse-str-dots
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"parse_str('a.b=1&a_b=2', $o); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-str-dots rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-str-dots stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["a_b"]=>
+  string(1) "2"
+}
+"#,
+    );
+    // round90 case: kz-parse-str-plus
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"parse_str('a=hello+world&b=%41', $o); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-str-plus rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-str-plus stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  string(11) "hello world"
+  ["b"]=>
+  string(1) "A"
+}
+"#,
+    );
+    // round90 case: kz-parse-url-component
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_url('https://example.com/a?b=c', PHP_URL_HOST), parse_url('https://example.com/a?b=c', PHP_URL_QUERY), parse_url('https://example.com/a', PHP_URL_PORT));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-url-component rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-url-component stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(11) "example.com"
+string(3) "b=c"
+NULL
+"#,
+    );
+    // round90 case: kz-parse-url-frag
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_url('https://x/?a=b#c', PHP_URL_FRAGMENT), parse_url('https://x/#', PHP_URL_FRAGMENT));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-url-frag rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-url-frag stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "c"
+string(0) ""
+"#,
+    );
+    // round90 case: kz-parse-url-full
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_url('https://user:pass@example.com:8080/p/a/t/h?x=1&y=2#frag'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-url-full rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-url-full stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(8) {
+  ["scheme"]=>
+  string(5) "https"
+  ["host"]=>
+  string(11) "example.com"
+  ["port"]=>
+  int(8080)
+  ["user"]=>
+  string(4) "user"
+  ["pass"]=>
+  string(4) "pass"
+  ["path"]=>
+  string(8) "/p/a/t/h"
+  ["query"]=>
+  string(7) "x=1&y=2"
+  ["fragment"]=>
+  string(4) "frag"
+}
+"#,
+    );
+    // round90 case: kz-parse-url-invalid
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_url('http:///example.com'), parse_url('://bad'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-url-invalid rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-url-invalid stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+array(1) {
+  ["path"]=>
+  string(6) "://bad"
+}
+"#,
+    );
+    // round90 case: kz-parse-url-ipv6
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_url('http://[::1]:8080/x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-url-ipv6 rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-url-ipv6 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  ["scheme"]=>
+  string(4) "http"
+  ["host"]=>
+  string(5) "[::1]"
+  ["port"]=>
+  int(8080)
+  ["path"]=>
+  string(2) "/x"
+}
+"#,
+    );
+    // round90 case: kz-parse-url-no-scheme
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_url('/path?x=1'), parse_url('mailto:a@b.c'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-url-no-scheme rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-url-no-scheme stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["path"]=>
+  string(5) "/path"
+  ["query"]=>
+  string(3) "x=1"
+}
+array(2) {
+  ["scheme"]=>
+  string(6) "mailto"
+  ["path"]=>
+  string(5) "a@b.c"
+}
+"#,
+    );
+    // round90 case: kz-parse-url-port-default
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_url('https://example.com/', PHP_URL_PORT), parse_url('http://example.com:80/'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-parse-url-port-default rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-parse-url-port-default stderr: {err}");
+    assert_eq!(
+        out,
+        r#"NULL
+array(4) {
+  ["scheme"]=>
+  string(4) "http"
+  ["host"]=>
+  string(11) "example.com"
+  ["port"]=>
+  int(80)
+  ["path"]=>
+  string(1) "/"
+}
+"#,
+    );
+    // round90 case: kz-query-rfc3986
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(http_build_query(['q' => 'a&b=c'], '', '&', PHP_QUERY_RFC3986), http_build_query(['q' => 'a&b=c'], '', '&', PHP_QUERY_RFC1738));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-query-rfc3986 rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-query-rfc3986 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(11) "q=a%26b%3Dc"
+string(11) "q=a%26b%3Dc"
+"#,
+    );
+    // round90 case: kz-url-userinfo
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_url('ftp://u:p@h/', PHP_URL_USER), parse_url('ftp://u:p@h/', PHP_URL_PASS), parse_url('ftp://u@h/', PHP_URL_PASS));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-url-userinfo rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-url-userinfo stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "u"
+string(1) "p"
+NULL
+"#,
+    );
+    // round90 case: kz-urlencode-multibyte
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(urlencode('héllo'), rawurlencode('héllo'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-urlencode-multibyte rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-urlencode-multibyte stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "h%C3%A9llo"
+string(10) "h%C3%A9llo"
+"#,
+    );
+    // round90 case: kz-urlencode-vs-raw
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(urlencode('a b+c/d?e'), rawurlencode('a b+c/d?e'), urldecode('a+b%2Fc'), rawurldecode('a+b%2Fc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 kz-urlencode-vs-raw rc: {out} {err}");
+    assert_eq!(err, "", "round90 kz-urlencode-vs-raw stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "a+b%2Bc%2Fd%3Fe"
+string(17) "a%20b%2Bc%2Fd%3Fe"
+string(5) "a b/c"
+string(5) "a+b/c"
+"#,
+    );
+    // round90 case: la-serialize-arrayobject
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(serialize(new ArrayObject([1, 2])), serialize(new SplFixedArray(2)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-arrayobject rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-arrayobject stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(73) "O:11:"ArrayObject":4:{i:0;i:0;i:1;a:2:{i:0;i:1;i:1;i:2;}i:2;a:0:{}i:3;N;}"
+string(37) "O:13:"SplFixedArray":2:{i:0;N;i:1;N;}"
+"#,
+    );
+    // round90 case: la-serialize-closure-throws
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { serialize(function () {}); } catch (Throwable $e) { echo get_class($e), ':', $e->getMessage(), "\n"; }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-closure-throws rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-closure-throws stderr: {err}");
+    assert_eq!(
+        out,
+        r#"Exception:Serialization of 'Closure' is not allowed
+"#,
+    );
+    // round90 case: la-serialize-datetime
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2020-01-01 12:00:00+00:00'); $e = unserialize(serialize($d)); var_dump($e->format('Y-m-d H:i:s e'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-datetime rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-datetime stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(26) "2020-01-01 12:00:00 +00:00"
+"#,
+    );
+    // round90 case: la-serialize-enum
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum LaEnum90: string { case A = 'a'; case B = 'b'; } var_dump(serialize(LaEnum90::A), serialize([LaEnum90::B]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-enum rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-enum stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(18) "E:10:"LaEnum90:A";"
+string(28) "a:1:{i:0;E:10:"LaEnum90:B";}"
+"#,
+    );
+    // round90 case: la-serialize-float
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(serialize(1.5), serialize(INF), serialize(-INF), serialize(NAN));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-float rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-float stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "d:1.5;"
+string(6) "d:INF;"
+string(7) "d:-INF;"
+string(6) "d:NAN;"
+"#,
+    );
+    // round90 case: la-serialize-float-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(serialize([1.5 => 'a', 2.5 => 'b']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-float-keys rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-float-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Implicit conversion from float 1.5 to int loses precision in Command line code on line 1
+
+Deprecated: Implicit conversion from float 2.5 to int loses precision in Command line code on line 1
+string(30) "a:2:{i:1;s:1:"a";i:2;s:1:"b";}"
+"#,
+    );
+    // round90 case: la-serialize-int-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(serialize([2 => 'b', 0 => 'a']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-int-keys rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-int-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(30) "a:2:{i:2;s:1:"b";i:0;s:1:"a";}"
+"#,
+    );
+    // round90 case: la-serialize-magic
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LaMagic90 { private $data = ['k' => 7]; public function __serialize(): array { return $this->data; } public function __unserialize(array $d): void { $this->data = $d; } public function get(): mixed { return $this->data['k']; } } $o = unserialize(serialize(new LaMagic90)); var_dump($o->get());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-magic rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-magic stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(7)
+"#,
+    );
+    // round90 case: la-serialize-nested
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(serialize(['a' => [1, 2], 'b' => ['x' => 'y']]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-nested rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-nested stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(66) "a:2:{s:1:"a";a:2:{i:0;i:1;i:1;i:2;}s:1:"b";a:1:{s:1:"x";s:1:"y";}}"
+"#,
+    );
+    // round90 case: la-serialize-object-public
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LaPub90 { public $a = 1; public $b = 'x'; } var_dump(serialize(new LaPub90));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-object-public rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-object-public stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(46) "O:7:"LaPub90":2:{s:1:"a";i:1;s:1:"b";s:1:"x";}"
+"#,
+    );
+    // round90 case: la-serialize-private-protected
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LaPriv90 { private $p = 1; protected $q = 2; public $r = 3; } var_dump(serialize(new LaPriv90));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-private-protected rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-private-protected stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(69) "O:8:"LaPriv90":3:{s:11:" LaPriv90 p";i:1;s:4:" * q";i:2;s:1:"r";i:3;}"
+"#,
+    );
+    // round90 case: la-serialize-recursive
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = []; $a['self'] = &$a; var_dump(serialize($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-recursive rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-recursive stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(38) "a:1:{s:4:"self";a:1:{s:4:"self";R:2;}}"
+"#,
+    );
+    // round90 case: la-serialize-refs
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2]; $c = ['x' => &$a]; var_dump(serialize($c));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-refs rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-refs stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(36) "a:1:{s:1:"x";a:2:{i:0;i:1;i:1;i:2;}}"
+"#,
+    );
+    // round90 case: la-serialize-scalars
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(serialize([1, 1.5, true, null, 'str']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-scalars rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-scalars stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(52) "a:5:{i:0;i:1;i:1;d:1.5;i:2;b:1;i:3;N;i:4;s:3:"str";}"
+"#,
+    );
+    // round90 case: la-serialize-sleep-wakeup
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LaSleep90 { public $a = 1; public $b = 2; public function __sleep(): array { return ['a']; } public function __wakeup(): void { $this->b = 99; } } $o = unserialize(serialize(new LaSleep90)); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-serialize-sleep-wakeup rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-serialize-sleep-wakeup stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(LaSleep90)#1 (2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(99)
+}
+"#,
+    );
+    // round90 case: la-unserialize-allowed-false
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(unserialize('O:8:"stdClass":0:{}', ['allowed_classes' => false]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-unserialize-allowed-false rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-unserialize-allowed-false stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(__PHP_Incomplete_Class)#1 (1) {
+  ["__PHP_Incomplete_Class_Name"]=>
+  string(8) "stdClass"
+}
+"#,
+    );
+    // round90 case: la-unserialize-allowed-true
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(unserialize('O:8:"stdClass":0:{}', ['allowed_classes' => ['stdClass']]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-unserialize-allowed-true rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-unserialize-allowed-true stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(stdClass)#1 (0) {
+}
+"#,
+    );
+    // round90 case: la-unserialize-invalid
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(unserialize('garbage'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-unserialize-invalid rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-unserialize-invalid stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: unserialize(): Error at offset 0 of 7 bytes in Command line code on line 1
+bool(false)
+"#,
+    );
+    // round90 case: la-unserialize-max-depth
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(unserialize('a:1:{i:0;a:1:{i:0;a:1:{i:0;s:1:"x";}}}', ['max_depth' => 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-unserialize-max-depth rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-unserialize-max-depth stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: unserialize(): Maximum depth of 2 exceeded. The depth limit can be changed using the max_depth unserialize() option or the unserialize_max_depth ini setting in Command line code on line 1
+
+Warning: unserialize(): Error at offset 23 of 38 bytes in Command line code on line 1
+bool(false)
+"#,
+    );
+    // round90 case: la-var-export-roundtrip
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = ['a' => 1, 'b' => ['x' => true, 'y' => null]]; $code = var_export($v, true); $w = eval('return ' . $code . ';'); var_dump($w === $v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 la-var-export-roundtrip rc: {out} {err}");
+    assert_eq!(err, "", "round90 la-var-export-roundtrip stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+"#,
+    );
+    // round90 case: lb-createfromformat-fail
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(DateTime::createFromFormat('!Y-m-d', '2020-13-01'), DateTime::getLastErrors());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-createfromformat-fail rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-createfromformat-fail stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(DateTime)#1 (3) {
+  ["date"]=>
+  string(26) "2021-01-01 00:00:00.000000"
+  ["timezone_type"]=>
+  int(3)
+  ["timezone"]=>
+  string(3) "UTC"
+}
+array(4) {
+  ["warning_count"]=>
+  int(1)
+  ["warnings"]=>
+  array(1) {
+    [10]=>
+    string(27) "The parsed date was invalid"
+  }
+  ["error_count"]=>
+  int(0)
+  ["errors"]=>
+  array(0) {
+  }
+}
+"#,
+    );
+    // round90 case: lb-createfromformat-warnings
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = DateTime::createFromFormat('Y-m-d', '2020-02-30'); var_dump($d->format('Y-m-d'), DateTime::getLastErrors()['warning_count']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-createfromformat-warnings rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-createfromformat-warnings stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2020-03-01"
+int(1)
+"#,
+    );
+    // round90 case: lb-date-sun-info
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = date_sun_info(1577836800, 38.4, -9); var_dump(date('H:i', $i['sunrise']), date('H:i', $i['sunset']), date('H:i', $i['transit']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-date-sun-info rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-date-sun-info stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "07:53"
+string(5) "17:25"
+string(5) "12:39"
+"#,
+    );
+    // round90 case: lb-date-sunrise-sunset
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_sunrise(1577836800, SUNFUNCS_RET_STRING, 38.4, -9), date_sunset(1577836800, SUNFUNCS_RET_STRING, 38.4, -9));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-date-sunrise-sunset rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-date-sunrise-sunset stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Constant SUNFUNCS_RET_STRING is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+
+Deprecated: Constant SUNFUNCS_RET_STRING is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+string(5) "07:51"
+string(5) "17:27"
+"#,
+    );
+    // round90 case: lb-datetime-compare
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2020-01-01'); $c = new DateTime('2020-06-01'); var_dump($a < $c, $a == $c, $a <=> $c, $c <=> $a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-datetime-compare rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-datetime-compare stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+int(-1)
+int(1)
+"#,
+    );
+    // round90 case: lb-diff-invert
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2020-03-20'); $c = new DateTime('2020-01-15'); $i = $a->diff($c); var_dump($i->invert, $i->m, $i->d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-diff-invert rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-diff-invert stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(5)
+"#,
+    );
+    // round90 case: lb-dst-fall-back
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2020-10-25 02:30:00', new DateTimeZone('Europe/Berlin')); var_dump($d->format('Y-m-d H:i:s P'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-dst-fall-back rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-dst-fall-back stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(26) "2020-10-25 02:30:00 +01:00"
+"#,
+    );
+    // round90 case: lb-dst-spring-forward
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2020-03-29 02:30:00', new DateTimeZone('Europe/Berlin')); var_dump($d->format('Y-m-d H:i:s P'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-dst-spring-forward rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-dst-spring-forward stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(26) "2020-03-29 03:30:00 +02:00"
+"#,
+    );
+    // round90 case: lb-format-rfc2822
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((new DateTime('2020-01-01 12:00:00+00:00'))->format(DATE_RFC2822), (new DateTime('2020-01-01 12:00:00+00:00'))->format(DATE_COOKIE), (new DateTime('2020-01-01'))->format(DATE_W3C));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-format-rfc2822 rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-format-rfc2822 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(31) "Wed, 01 Jan 2020 12:00:00 +0000"
+string(40) "Wednesday, 01-Jan-2020 12:00:00 GMT+0000"
+string(25) "2020-01-01T00:00:00+00:00"
+"#,
+    );
+    // round90 case: lb-gmdate-vs-date
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"date_default_timezone_set('America/New_York'); var_dump(gmdate('H', 1577836800), date('H', 1577836800));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-gmdate-vs-date rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-gmdate-vs-date stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "00"
+string(2) "19"
+"#,
+    );
+    // round90 case: lb-immutable-modify-chain
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTimeImmutable('2020-01-01'); $e = $d->setDate(2021, 5, 5)->setTime(3, 4, 5); var_dump($d->format('Y-m-d H:i:s'), $e->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-immutable-modify-chain rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-immutable-modify-chain stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2020-01-01 00:00:00"
+string(19) "2021-05-05 03:04:05"
+"#,
+    );
+    // round90 case: lb-microseconds
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((new DateTime('2020-01-01 00:00:00.123456'))->format('u'), (new DateTime('2020-01-01 00:00:00.123456'))->format('Y-m-d H:i:s.u'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-microseconds rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-microseconds stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "123456"
+string(26) "2020-01-01 00:00:00.123456"
+"#,
+    );
+    // round90 case: lb-modify-strings
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2020-01-15'); $d->modify('last day of next month'); var_dump($d->format('Y-m-d')); $d->modify('first Monday of January 2021'); var_dump($d->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-modify-strings rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-modify-strings stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2020-02-29"
+string(10) "2021-01-04"
+"#,
+    );
+    // round90 case: lb-period-end-date
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = new DatePeriod(new DateTime('2020-01-01'), new DateInterval('P1D'), new DateTime('2020-01-04')); var_dump(iterator_count($p)); foreach ($p as $d) { echo $d->format('d'), ' '; }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-period-end-date rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-period-end-date stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+01 02 03 "#,
+    );
+    // round90 case: lb-period-include-end
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = new DatePeriod(new DateTime('2020-01-01'), new DateInterval('P1D'), new DateTime('2020-01-04'), DatePeriod::INCLUDE_END_DATE); var_dump(iterator_count($p));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-period-include-end rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-period-include-end stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+"#,
+    );
+    // round90 case: lb-set-iso-week
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime(); $d->setISODate(2020, 53, 7); var_dump($d->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-set-iso-week rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-set-iso-week stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2021-01-03"
+"#,
+    );
+    // round90 case: lb-strtotime-first-last
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d', strtotime('first day of February 2020')), date('Y-m-d', strtotime('last day of February 2020')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-strtotime-first-last rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-strtotime-first-last stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2020-02-01"
+string(10) "2020-02-29"
+"#,
+    );
+    // round90 case: lb-strtotime-midnight-noon
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i', strtotime('midnight', 1577836800)), date('Y-m-d H:i', strtotime('noon', 1577836800)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-strtotime-midnight-noon rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-strtotime-midnight-noon stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "2020-01-01 00:00"
+string(16) "2020-01-01 12:00"
+"#,
+    );
+    // round90 case: lb-timestamp-negative
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime(); $d->setTimestamp(-1); var_dump($d->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-timestamp-negative rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-timestamp-negative stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "1969-12-31 23:59:59"
+"#,
+    );
+    // round90 case: lb-tz-transitions
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$z = new DateTimeZone('America/New_York'); $t = $z->getTransitions(strtotime('2020-03-01'), strtotime('2020-04-01')); var_dump(count($t), $t[1]['abbr'], $t[1]['isdst']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lb-tz-transitions rc: {out} {err}");
+    assert_eq!(err, "", "round90 lb-tz-transitions stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+string(3) "EDT"
+bool(true)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_reflection_weak_sorting_round90() {
+    // Round 90: reflection + weakrefs/attributes + sorting deep.
+    // Reflection: class methods, parameter defaults/types,
+    // return type, class constants, properties, interfaces/traits,
+    // enum reflection, function/method invoke, closure reflection
+    // (fixed scout case: closure use cannot take defaults),
+    // attribute reflection + args, variadic params, class flags,
+    // default properties, static methods, parent class,
+    // extension reflection, function file/line; WeakMap/
+    // WeakReference: basic, foreach, non-object key throws,
+    // two refs, detach, count after GC, get after unset,
+    // array access; attributes: repeatable, flags, on property/
+    // parameter/class-const/method/function, newInstance args,
+    // not inherited, named args; sorting: SORT_FLAG_CASE,
+    // natsort/natcasesort, rsort keys, asort stability,
+    // ksort string, array_multisort two arrays/desc/columns,
+    // usort spaceship/stability, SORT_LOCALE_STRING, seeded
+    // shuffle/array_rand, numeric vs string sort, arsort,
+    // krsort, sort objects, SORT_REGULAR, natsort keys.
+    // round90 case: lc-attribute-args
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute] class LcArg90 { public function __construct(public $a, public $b = 'd') {} } #[LcArg90('x', b: 'y')] class LcArgC90 {} $r = new ReflectionClass('LcArgC90'); var_dump($r->getAttributes()[0]->getArguments());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-attribute-args rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-attribute-args stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "x"
+  ["b"]=>
+  string(1) "y"
+}
+"#,
+    );
+    // round90 case: lc-attribute-reflection
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute] class LcAttr90 { public function __construct(public $v) {} } #[LcAttr90(7)] class LcMarked90 {} $r = new ReflectionClass('LcMarked90'); $a = $r->getAttributes('LcAttr90'); var_dump(count($a), $a[0]->newInstance()->v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-attribute-reflection rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-attribute-reflection stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(7)
+"#,
+    );
+    // round90 case: lc-class-constants
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LcC90 { const A = 1; public const B = 2; private const C = 3; } $r = new ReflectionClass('LcC90'); var_dump($r->getConstants(), $r->getConstant('B'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-class-constants rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-class-constants stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["A"]=>
+  int(1)
+  ["B"]=>
+  int(2)
+  ["C"]=>
+  int(3)
+}
+int(2)
+"#,
+    );
+    // round90 case: lc-class-flags
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class LcAbs90 {} final class LcFin90 {} interface LcInt90 {} trait LcTr90 {} var_dump((new ReflectionClass('LcAbs90'))->isAbstract(), (new ReflectionClass('LcFin90'))->isFinal(), (new ReflectionClass('LcInt90'))->isInterface(), (new ReflectionClass('LcTr90'))->isTrait());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-class-flags rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-class-flags stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round90 case: lc-class-methods
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LcA90 { public function foo($x, $y = 2) {} protected function bar() {} private function baz() {} } $r = new ReflectionClass('LcA90'); var_dump(count($r->getMethods()), count($r->getMethods(ReflectionMethod::IS_PUBLIC)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-class-methods rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-class-methods stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(1)
+"#,
+    );
+    // round90 case: lc-class-props
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LcP90 { public $a = 1; protected $b = 2; private $c = 3; public static $s = 4; } $r = new ReflectionClass('LcP90'); var_dump(count($r->getProperties()), $r->getProperty('b')->isProtected(), $r->getProperty('s')->isStatic());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-class-props rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-class-props stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+bool(true)
+bool(true)
+"#,
+    );
+    // round90 case: lc-closure-reflection
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$y = 5; $f = function ($x) use ($y) { return $x + $y; }; $r = new ReflectionFunction($f); var_dump(count($r->getParameters()), $r->getStaticVariables());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-closure-reflection rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-closure-reflection stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+array(1) {
+  ["y"]=>
+  int(5)
+}
+"#,
+    );
+    // round90 case: lc-enum-reflection
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum LcE90: int { case X = 1; case Y = 2; } $r = new ReflectionEnum('LcE90'); var_dump($r->isBacked(), (string)$r->getBackingType(), count($r->getCases()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-enum-reflection rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-enum-reflection stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+string(3) "int"
+int(2)
+"#,
+    );
+    // round90 case: lc-extension-reflection
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$r = new ReflectionExtension('date'); var_dump(count($r->getFunctions()) > 0, in_array('DateTime', $r->getClassNames()), $r->getName());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-extension-reflection rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-extension-reflection stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+string(4) "date"
+"#,
+    );
+    // round90 case: lc-function-file-line
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function lcFl90() {} $r = new ReflectionFunction('lcFl90'); var_dump($r->getFileName(), $r->getStartLine() > 0, $r->getEndLine() >= $r->getStartLine());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-function-file-line rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-function-file-line stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "Command line code"
+bool(true)
+bool(true)
+"#,
+    );
+    // round90 case: lc-function-invoke
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function lcSum90($a, $b) { return $a + $b; } $r = new ReflectionFunction('lcSum90'); var_dump($r->invoke(2, 3), $r->invokeArgs([4, 5]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-function-invoke rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-function-invoke stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(9)
+"#,
+    );
+    // round90 case: lc-interfaces-traits
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface LcI90 {} trait LcT90 {} class LcD90 implements LcI90 { use LcT90; } $r = new ReflectionClass('LcD90'); var_dump($r->getInterfaceNames(), $r->getTraitNames());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-interfaces-traits rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-interfaces-traits stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  string(5) "LcI90"
+}
+array(1) {
+  [0]=>
+  string(5) "LcT90"
+}
+"#,
+    );
+    // round90 case: lc-method-invoke
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LcM90 { public function greet($n) { return 'hi ' . $n; } } $m = new ReflectionMethod('LcM90', 'greet'); var_dump($m->invoke(new LcM90, 'bob'), $m->isPublic());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-method-invoke rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-method-invoke stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "hi bob"
+bool(true)
+"#,
+    );
+    // round90 case: lc-method-static
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LcS90 { public static function sm() {} public function im() {} } $r = new ReflectionClass('LcS90'); var_dump($r->getMethod('sm')->isStatic(), $r->getMethod('im')->isStatic());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-method-static rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-method-static stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+"#,
+    );
+    // round90 case: lc-param-defaults
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function lcFn90($a, $b = 42, $c = 'x') {} $r = new ReflectionFunction('lcFn90'); $ps = $r->getParameters(); var_dump($ps[0]->isDefaultValueAvailable(), $ps[1]->getDefaultValue(), $ps[2]->isOptional());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-param-defaults rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-param-defaults stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+int(42)
+bool(true)
+"#,
+    );
+    // round90 case: lc-param-types
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function lcFnT90(int $a, ?string $b, array $c = []) {} $r = new ReflectionFunction('lcFnT90'); $ps = $r->getParameters(); var_dump((string)$ps[0]->getType(), (string)$ps[1]->getType(), $ps[1]->allowsNull(), $ps[2]->getType()->isBuiltin());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-param-types rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-param-types stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(7) "?string"
+bool(true)
+bool(true)
+"#,
+    );
+    // round90 case: lc-param-variadic
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function lcVar90($a, ...$rest) {} $r = new ReflectionFunction('lcVar90'); $ps = $r->getParameters(); var_dump($ps[1]->isVariadic(), $ps[0]->isVariadic());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-param-variadic rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-param-variadic stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+"#,
+    );
+    // round90 case: lc-parent-class
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LcBase90 {} class LcChild90 extends LcBase90 {} $r = new ReflectionClass('LcChild90'); var_dump($r->getParentClass()->getName(), $r->getShortName(), $r->getNamespaceName());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-parent-class rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-parent-class stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "LcBase90"
+string(9) "LcChild90"
+string(0) ""
+"#,
+    );
+    // round90 case: lc-property-default
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LcDef90 { public $a = 5; public $b; public static $s = [1, 2]; } var_dump((new ReflectionClass('LcDef90'))->getDefaultProperties());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-property-default rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-property-default stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["s"]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    int(2)
+  }
+  ["a"]=>
+  int(5)
+  ["b"]=>
+  NULL
+}
+"#,
+    );
+    // round90 case: lc-return-type
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function lcFnR90(): int { return 1; } var_dump((string)(new ReflectionFunction('lcFnR90'))->getReturnType());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 lc-return-type rc: {out} {err}");
+    assert_eq!(err, "", "round90 lc-return-type stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+"#,
+    );
+    // round90 case: ld-attr-class-const-target
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute(Attribute::TARGET_CLASS_CONST)] class LdCc90 {} class LdCcC90 { #[LdCc90] public const K = 5; } $r = new ReflectionClassConstant('LdCcC90', 'K'); var_dump(count($r->getAttributes()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-class-const-target rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-class-const-target stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+"#,
+    );
+    // round90 case: ld-attr-flags
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_FUNCTION)] class LdFl90 {} var_dump(Attribute::TARGET_CLASS, Attribute::TARGET_FUNCTION, Attribute::IS_REPEATABLE);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-flags rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-flags stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(128)
+"#,
+    );
+    // round90 case: ld-attr-named-args
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute] class LdNa90 { public function __construct(public $a, public $b) {} } #[LdNa90(b: 'y', a: 'x')] class LdNaC90 {} $r = new ReflectionClass('LdNaC90'); $i = $r->getAttributes()[0]->newInstance(); var_dump($i->a, $i->b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-named-args rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-named-args stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "x"
+string(1) "y"
+"#,
+    );
+    // round90 case: ld-attr-new-instance-args
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute] class LdNi90 { public function __construct(public $a, public $b) {} } #[LdNi90(3, 4)] class LdNiC90 {} $r = new ReflectionClass('LdNiC90'); $i = $r->getAttributes()[0]->newInstance(); var_dump($i->a, $i->b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-new-instance-args rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-new-instance-args stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(4)
+"#,
+    );
+    // round90 case: ld-attr-not-inherited
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute] class LdInh90 {} #[LdInh90] class LdBase90 {} class LdChild90 extends LdBase90 {} var_dump(count((new ReflectionClass('LdChild90'))->getAttributes()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-not-inherited rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-not-inherited stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+"#,
+    );
+    // round90 case: ld-attr-on-function
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute(Attribute::TARGET_FUNCTION)] class LdFn90 {} #[LdFn90] function ldFnA90() {} $r = new ReflectionFunction('ldFnA90'); var_dump(count($r->getAttributes()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-on-function rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-on-function stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+"#,
+    );
+    // round90 case: ld-attr-on-param
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute(Attribute::TARGET_PARAMETER)] class LdPar90 {} function ldFn90(#[LdPar90] $x) {} $r = new ReflectionFunction('ldFn90'); var_dump(count($r->getParameters()[0]->getAttributes()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-on-param rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-on-param stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+"#,
+    );
+    // round90 case: ld-attr-on-property
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute] class LdProp90 {} class LdPropC90 { #[LdProp90] public $x = 1; } $r = new ReflectionProperty('LdPropC90', 'x'); var_dump(count($r->getAttributes()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-on-property rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-on-property stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+"#,
+    );
+    // round90 case: ld-attr-reflection-attribute
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute] class LdRa90 { public function __construct(public $v) {} } #[LdRa90(9)] class LdRaC90 {} $a = (new ReflectionClass('LdRaC90'))->getAttributes()[0]; var_dump($a->getName(), $a->getArguments());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-reflection-attribute rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-reflection-attribute stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "LdRa90"
+array(1) {
+  [0]=>
+  int(9)
+}
+"#,
+    );
+    // round90 case: ld-attr-repeatable
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute(Attribute::IS_REPEATABLE)] class LdRep90 { public function __construct(public $v) {} } #[LdRep90(1)] #[LdRep90(2)] class LdRepC90 {} $r = new ReflectionClass('LdRepC90'); var_dump(count($r->getAttributes('LdRep90')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-repeatable rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-repeatable stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+"#,
+    );
+    // round90 case: ld-attr-target-method
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"#[Attribute(Attribute::TARGET_METHOD)] class LdMeth90 {} class LdMethC90 { #[LdMeth90] public function m() {} } $r = new ReflectionMethod('LdMethC90', 'm'); var_dump(count($r->getAttributes()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-attr-target-method rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-attr-target-method stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+"#,
+    );
+    // round90 case: ld-weakmap-array-access
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$m = new WeakMap; $o = new stdClass; $m[$o] = 'v'; var_dump($m[$o], $m->offsetExists($o)); $m->offsetUnset($o); var_dump($m->offsetExists($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakmap-array-access rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakmap-array-access stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "v"
+bool(true)
+bool(false)
+"#,
+    );
+    // round90 case: ld-weakmap-basic
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$m = new WeakMap; $a = new stdClass; $b = new stdClass; $m[$a] = 'A'; $m[$b] = 'B'; var_dump(count($m), isset($m[$a]), $m[$a]); unset($a); var_dump(count($m));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakmap-basic rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakmap-basic stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+bool(true)
+string(1) "A"
+int(1)
+"#,
+    );
+    // round90 case: ld-weakmap-count-after-gc
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$m = new WeakMap; $a = new stdClass; $m[$a] = 1; unset($a); gc_collect_cycles(); var_dump(count($m));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakmap-count-after-gc rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakmap-count-after-gc stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+"#,
+    );
+    // round90 case: ld-weakmap-detach
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$m = new WeakMap; $a = new stdClass; $m[$a] = 1; unset($m[$a]); var_dump(count($m), isset($m[$a]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakmap-detach rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakmap-detach stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(0)
+bool(false)
+"#,
+    );
+    // round90 case: ld-weakmap-foreach
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$m = new WeakMap; $a = new stdClass; $a->id = 1; $b = new stdClass; $b->id = 2; $m[$a] = 'x'; $m[$b] = 'y'; foreach ($m as $k => $v) { echo $k->id, $v, ';'; } echo "\n";"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakmap-foreach rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakmap-foreach stderr: {err}");
+    assert_eq!(
+        out,
+        r#"1x;2y;
+"#,
+    );
+    // round90 case: ld-weakmap-non-object-key
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"try { $m = new WeakMap; $m['str'] = 1; } catch (Throwable $e) { echo get_class($e), "\n"; }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakmap-non-object-key rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakmap-non-object-key stderr: {err}");
+    assert_eq!(
+        out,
+        r#"TypeError
+"#,
+    );
+    // round90 case: ld-weakref-basic
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new stdClass; $o->v = 1; $w = WeakReference::create($o); var_dump($w->get()->v); unset($o); var_dump($w->get());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakref-basic rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakref-basic stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+NULL
+"#,
+    );
+    // round90 case: ld-weakref-get-after-unset
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new stdClass; $w = WeakReference::create($o); $o = null; var_dump($w->get());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakref-get-after-unset rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakref-get-after-unset stderr: {err}");
+    assert_eq!(
+        out,
+        r#"NULL
+"#,
+    );
+    // round90 case: ld-weakref-two-refs
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new stdClass; $w1 = WeakReference::create($o); $w2 = WeakReference::create($o); var_dump($w1->get() === $w2->get()); unset($o); var_dump($w1->get(), $w2->get());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 ld-weakref-two-refs rc: {out} {err}");
+    assert_eq!(err, "", "round90 ld-weakref-two-refs stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+NULL
+NULL
+"#,
+    );
+    // round90 case: le-array-rand-seeded
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(3); var_dump(array_rand([10, 20, 30, 40]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-array-rand-seeded rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-array-rand-seeded stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+"#,
+    );
+    // round90 case: le-arsort
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 3, 'y' => 1, 'z' => 2]; arsort($a); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-arsort rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-arsort stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["x"]=>
+  int(3)
+  ["z"]=>
+  int(2)
+  ["y"]=>
+  int(1)
+}
+"#,
+    );
+    // round90 case: le-asort-stable
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['a' => 2, 'b' => 1, 'c' => 2, 'd' => 1]; asort($a); var_dump(array_keys($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-asort-stable rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-asort-stable stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(1) "b"
+  [1]=>
+  string(1) "d"
+  [2]=>
+  string(1) "a"
+  [3]=>
+  string(1) "c"
+}
+"#,
+    );
+    // round90 case: le-krsort
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['a' => 1, 'c' => 3, 'b' => 2]; krsort($a); var_dump(array_keys($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-krsort rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-krsort stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "c"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "a"
+}
+"#,
+    );
+    // round90 case: le-ksort-string
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['10' => 'a', '9' => 'b', '100' => 'c']; ksort($a, SORT_STRING); var_dump(array_keys($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-ksort-string rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-ksort-string stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(10)
+  [1]=>
+  int(100)
+  [2]=>
+  int(9)
+}
+"#,
+    );
+    // round90 case: le-multisort-columns
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$rows = [['n' => 'b', 'v' => 2], ['n' => 'a', 'v' => 3], ['n' => 'c', 'v' => 1]]; $ns = array_column($rows, 'n'); array_multisort($ns, $rows); var_dump($rows);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-multisort-columns rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-multisort-columns stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(2) {
+    ["n"]=>
+    string(1) "a"
+    ["v"]=>
+    int(3)
+  }
+  [1]=>
+  array(2) {
+    ["n"]=>
+    string(1) "b"
+    ["v"]=>
+    int(2)
+  }
+  [2]=>
+  array(2) {
+    ["n"]=>
+    string(1) "c"
+    ["v"]=>
+    int(1)
+  }
+}
+"#,
+    );
+    // round90 case: le-multisort-desc
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 3, 2]; $b = ['a', 'c', 'b']; array_multisort($a, SORT_DESC, $b); var_dump($a, $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-multisort-desc rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-multisort-desc stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+}
+array(3) {
+  [0]=>
+  string(1) "c"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "a"
+}
+"#,
+    );
+    // round90 case: le-multisort-two-arrays
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [3, 1, 2]; $b = ['c', 'a', 'b']; array_multisort($a, $b); var_dump($a, $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-multisort-two-arrays rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-multisort-two-arrays stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+"#,
+    );
+    // round90 case: le-natcasesort
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['B2', 'a10', 'A1', 'b1']; natcasesort($a); var_dump(array_values($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-natcasesort rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-natcasesort stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(2) "A1"
+  [1]=>
+  string(3) "a10"
+  [2]=>
+  string(2) "b1"
+  [3]=>
+  string(2) "B2"
+}
+"#,
+    );
+    // round90 case: le-natsort
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['img12', 'img1', 'img2', 'img10']; natsort($a); var_dump(array_values($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-natsort rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-natsort stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(4) "img1"
+  [1]=>
+  string(4) "img2"
+  [2]=>
+  string(5) "img10"
+  [3]=>
+  string(5) "img12"
+}
+"#,
+    );
+    // round90 case: le-natsort-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['k1' => 'img12', 'k2' => 'img1', 'k3' => 'img2']; natsort($a); var_dump(array_keys($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-natsort-keys rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-natsort-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(2) "k2"
+  [1]=>
+  string(2) "k3"
+  [2]=>
+  string(2) "k1"
+}
+"#,
+    );
+    // round90 case: le-rsort-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 3, 'y' => 1, 'z' => 2]; rsort($a); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-rsort-keys rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-rsort-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+}
+"#,
+    );
+    // round90 case: le-shuffle-seeded
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(3); $a = [1, 2, 3, 4, 5]; shuffle($a); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-shuffle-seeded rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-shuffle-seeded stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(5) {
+  [0]=>
+  int(4)
+  [1]=>
+  int(3)
+  [2]=>
+  int(5)
+  [3]=>
+  int(1)
+  [4]=>
+  int(2)
+}
+"#,
+    );
+    // round90 case: le-sort-case-flag
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['b', 'A', 'c', 'B']; sort($a, SORT_STRING | SORT_FLAG_CASE); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-sort-case-flag rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-sort-case-flag stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(1) "A"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "B"
+  [3]=>
+  string(1) "c"
+}
+"#,
+    );
+    // round90 case: le-sort-locale
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"setlocale(LC_COLLATE, 'C'); $a = ['b', 'A', 'a', 'B']; sort($a, SORT_LOCALE_STRING); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-sort-locale rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-sort-locale stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(1) "A"
+  [1]=>
+  string(1) "B"
+  [2]=>
+  string(1) "a"
+  [3]=>
+  string(1) "b"
+}
+"#,
+    );
+    // round90 case: le-sort-numeric-strings
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['10', '9', '100']; sort($a, SORT_NUMERIC); var_dump($a); $b = ['10', '9', '100']; sort($b, SORT_STRING); var_dump($b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-sort-numeric-strings rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-sort-numeric-strings stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "9"
+  [1]=>
+  string(2) "10"
+  [2]=>
+  string(3) "100"
+}
+array(3) {
+  [0]=>
+  string(2) "10"
+  [1]=>
+  string(3) "100"
+  [2]=>
+  string(1) "9"
+}
+"#,
+    );
+    // round90 case: le-sort-objects
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class LeObj90 { public function __construct(public $v) {} } $a = [new LeObj90(3), new LeObj90(1), new LeObj90(2)]; usort($a, fn($x, $y) => $x->v <=> $y->v); var_dump(array_map(fn($o) => $o->v, $a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-sort-objects rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-sort-objects stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round90 case: le-sort-regular
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [2, '10', 1, 'a']; sort($a, SORT_REGULAR); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-sort-regular rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-sort-regular stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  string(2) "10"
+  [3]=>
+  string(1) "a"
+}
+"#,
+    );
+    // round90 case: le-usort-spaceship
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [3, 1, 2]; usort($a, fn($x, $y) => $x <=> $y); var_dump($a);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-usort-spaceship rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-usort-spaceship stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round90 case: le-usort-stability
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [['k' => 1, 'id' => 'a'], ['k' => 1, 'id' => 'b'], ['k' => 0, 'id' => 'c']]; usort($a, fn($x, $y) => $x['k'] <=> $y['k']); var_dump(array_column($a, 'id'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round90 le-usort-stability rc: {out} {err}");
+    assert_eq!(err, "", "round90 le-usort-stability stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "c"
+  [1]=>
+  string(1) "a"
+  [2]=>
+  string(1) "b"
+}
+"#,
+    );
+}
