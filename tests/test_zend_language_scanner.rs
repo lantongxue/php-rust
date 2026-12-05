@@ -13880,3 +13880,1979 @@ bool(true)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_spl_files_round89() {
+    // Round 89: scouting found no new engine gap (360 cases
+    // across 18 batteries KH-KY, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). SPL + files deep: SplFixedArray
+    // resize/offset, SplMinHeap/SplMaxHeap, SplPriorityQueue EXTR_BOTH,
+    // SplObjectStorage attach/detach, ArrayObject count/iterator,
+    // SplDoublyLinkedList, SplStack/SplQueue, SplFileObject line
+    // iteration + CSV flags, SplTempFileObject, FilterIterator,
+    // LimitIterator, AppendIterator, InfiniteIterator,
+    // RecursiveArrayIterator; files: basename suffix, fgetcsv/fputcsv,
+    // glob brace/onlydir, scandir sort, tempnam, tmpfile, FILE_APPEND,
+    // readfile, filesize on missing file, is_dir/is_file,
+    // disk_free_space, rename overwrite, chmod, fgets length,
+    // fread partial, file() flags, parse_ini_string. Two fixed
+    // scout cases: SplFileObject has no count() (foreach counting
+    // instead — iterator_count() hangs on both sides, mutual hang)
+    // and getSize() on php://temp fails with stat failed
+    // (dropped).
+    // round89 case: kn-append-iterator
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new AppendIterator(); $a->append(new ArrayIterator([1, 2])); $a->append(new ArrayIterator([3])); var_dump(iterator_to_array($a));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-append-iterator rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-append-iterator stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round89 case: kn-arrayobject-count
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new ArrayObject(['a' => 1, 'b' => 2]); var_dump($a->count(), count($a), $a['a']); $a['c'] = 3; var_dump($a->count());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-arrayobject-count rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-arrayobject-count stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+int(2)
+int(1)
+int(3)
+"#,
+    );
+    // round89 case: kn-arrayobject-iterator
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new ArrayObject([1, 2, 3]); $it = $a->getIterator(); var_dump(get_class($it), iterator_to_array($it));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-arrayobject-iterator rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-arrayobject-iterator stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(13) "ArrayIterator"
+array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round89 case: kn-doublylinkedlist
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$l = new SplDoublyLinkedList(); $l->push('a'); $l->push('b'); $l->unshift('z'); var_dump($l->count(), $l->bottom(), $l->top(), $l->pop(), $l->shift());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-doublylinkedlist rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-doublylinkedlist stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+string(1) "z"
+string(1) "b"
+string(1) "b"
+string(1) "z"
+"#,
+    );
+    // round89 case: kn-fileobject-csv
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kn'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/b.csv'; file_put_contents($f, "a,b\n1,2\n"); $o = new SplFileObject($f); $o->setFlags(SplFileObject::READ_CSV); var_dump($o->fgetcsv(), $o->fgetcsv()); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-fileobject-csv rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-fileobject-csv stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: SplFileObject::fgetcsv(): the $escape parameter must be provided, as its default value will change, either explicitly or via SplFileObject::setCsvControl() in Command line code on line 1
+
+Deprecated: SplFileObject::fgetcsv(): the $escape parameter must be provided, as its default value will change, either explicitly or via SplFileObject::setCsvControl() in Command line code on line 1
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(2) {
+  [0]=>
+  string(1) "1"
+  [1]=>
+  string(1) "2"
+}
+"#,
+    );
+    // round89 case: kn-fileobject-lines
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kn'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/a.txt'; file_put_contents($f, "l1\nl2\nl3\n"); $o = new SplFileObject($f); $n = 0; foreach ($o as $line) { $n++; echo trim($line), '|'; } var_dump($n, $o->key()); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-fileobject-lines rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-fileobject-lines stderr: {err}");
+    assert_eq!(
+        out,
+        r#"l1|l2|l3||int(4)
+int(4)
+"#,
+    );
+    // round89 case: kn-filter-iterator
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class KnF89 extends FilterIterator { public function accept(): bool { return $this->current() % 2 === 0; } } $f = new KnF89(new ArrayIterator([1, 2, 3, 4])); var_dump(iterator_to_array($f));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-filter-iterator rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-filter-iterator stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [1]=>
+  int(2)
+  [3]=>
+  int(4)
+}
+"#,
+    );
+    // round89 case: kn-fixedarray-iter
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = SplFixedArray::fromArray([1, 2, 3]); $a->setSize(5); var_dump($a->count(), $a->toArray(), $a->getSize());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-fixedarray-iter rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-fixedarray-iter stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+array(5) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+  [3]=>
+  NULL
+  [4]=>
+  NULL
+}
+int(5)
+"#,
+    );
+    // round89 case: kn-fixedarray-offset
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new SplFixedArray(3); $a[0] = 'x'; var_dump(isset($a[0]), isset($a[1]), $a->offsetExists(2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-fixedarray-offset rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-fixedarray-offset stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round89 case: kn-heap-count
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$h = new SplMinHeap(); $h->insert(3); $h->insert(1); $h->insert(2); var_dump($h->count(), $h->extract(), $h->top());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-heap-count rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-heap-count stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(1)
+int(2)
+"#,
+    );
+    // round89 case: kn-infinite-iterator
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = new InfiniteIterator(new ArrayIterator([1, 2])); $i->rewind(); $out = []; for ($n = 0; $n < 5; $n++) { $out[] = $i->current(); $i->next(); } var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-infinite-iterator rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-infinite-iterator stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(5) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+  [3]=>
+  int(2)
+  [4]=>
+  int(1)
+}
+"#,
+    );
+    // round89 case: kn-iterator-count
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$it = new ArrayIterator([1, 2, 3, 4]); var_dump(iterator_count($it), iterator_to_array($it));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-iterator-count rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-iterator-count stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+  [3]=>
+  int(4)
+}
+"#,
+    );
+    // round89 case: kn-limit-iterator
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$l = new LimitIterator(new ArrayIterator([1, 2, 3, 4, 5]), 1, 3); var_dump(iterator_to_array($l));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-limit-iterator rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-limit-iterator stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+  [3]=>
+  int(4)
+}
+"#,
+    );
+    // round89 case: kn-maxheap-extract
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$h = new SplMaxHeap(); foreach ([5, 1, 4, 2] as $v) { $h->insert($v); } var_dump($h->extract(), $h->extract(), $h->count());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-maxheap-extract rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-maxheap-extract stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(4)
+int(2)
+"#,
+    );
+    // round89 case: kn-objectstorage-attach
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = new SplObjectStorage(); $o1 = new stdClass; $o2 = new stdClass; $s->attach($o1, 'first'); $s->attach($o2); var_dump($s->count(), $s->contains($o1), $s[$o1], $s->contains(new stdClass));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-objectstorage-attach rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-objectstorage-attach stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Method SplObjectStorage::attach() is deprecated since 8.5, use method SplObjectStorage::offsetSet() instead in Command line code on line 1
+
+Deprecated: Method SplObjectStorage::attach() is deprecated since 8.5, use method SplObjectStorage::offsetSet() instead in Command line code on line 1
+
+Deprecated: Method SplObjectStorage::contains() is deprecated since 8.5, use method SplObjectStorage::offsetExists() instead in Command line code on line 1
+
+Deprecated: Method SplObjectStorage::contains() is deprecated since 8.5, use method SplObjectStorage::offsetExists() instead in Command line code on line 1
+int(2)
+bool(true)
+string(5) "first"
+bool(false)
+"#,
+    );
+    // round89 case: kn-objectstorage-detach
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = new SplObjectStorage(); $o = new stdClass; $s->attach($o); $s->detach($o); var_dump($s->count(), $s->contains($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-objectstorage-detach rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-objectstorage-detach stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Method SplObjectStorage::attach() is deprecated since 8.5, use method SplObjectStorage::offsetSet() instead in Command line code on line 1
+
+Deprecated: Method SplObjectStorage::detach() is deprecated since 8.5, use method SplObjectStorage::offsetUnset() instead in Command line code on line 1
+
+Deprecated: Method SplObjectStorage::contains() is deprecated since 8.5, use method SplObjectStorage::offsetExists() instead in Command line code on line 1
+int(0)
+bool(false)
+"#,
+    );
+    // round89 case: kn-priorityqueue-iter
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$q = new SplPriorityQueue(); $q->insert('a', 1); $q->insert('b', 3); $q->insert('c', 2); $q->setExtractFlags(SplPriorityQueue::EXTR_BOTH); var_dump($q->extract(), $q->extract());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-priorityqueue-iter rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-priorityqueue-iter stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["data"]=>
+  string(1) "b"
+  ["priority"]=>
+  int(3)
+}
+array(2) {
+  ["data"]=>
+  string(1) "c"
+  ["priority"]=>
+  int(2)
+}
+"#,
+    );
+    // round89 case: kn-recursive-array-iterator
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$r = new RecursiveArrayIterator(['a' => [1, 2], 'b' => 3]); $it = new RecursiveIteratorIterator($r); $out = []; foreach ($it as $v) { $out[] = $v; } var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-recursive-array-iterator rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-recursive-array-iterator stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+"#,
+    );
+    // round89 case: kn-stack-queue
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = new SplStack(); $s->push(1); $s->push(2); var_dump($s->pop()); $q = new SplQueue(); $q->enqueue(1); $q->enqueue(2); var_dump($q->dequeue());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-stack-queue rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-stack-queue stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+int(1)
+"#,
+    );
+    // round89 case: kn-tempfileobject
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new SplTempFileObject(); $o->fwrite('hello'); $o->rewind(); var_dump($o->fgets());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kn-tempfileobject rc: {out} {err}");
+    assert_eq!(err, "", "round89 kn-tempfileobject stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "hello"
+"#,
+    );
+    // round89 case: kl-basename-suffix
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(basename('/a/b/c.php', '.php'), basename('/a/b/c.php', 'php'), basename('/a/b/'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-basename-suffix rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-basename-suffix stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "c"
+string(2) "c."
+string(1) "b"
+"#,
+    );
+    // round89 case: kl-chmod
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/g.txt'; file_put_contents($f, 'x'); var_dump(chmod($f, 0600), fileperms($f) & 0777); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-chmod rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-chmod stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+int(384)
+"#,
+    );
+    // round89 case: kl-disk-free
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_int(disk_free_space(sys_get_temp_dir())), disk_free_space(sys_get_temp_dir()) > 0, is_int(disk_total_space(sys_get_temp_dir())));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-disk-free rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-disk-free stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round89 case: kl-fgetcsv-custom
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/a.csv'; file_put_contents($f, "a;b;c\n1;2;3\n"); $h = fopen($f, 'r'); var_dump(fgetcsv($h, 0, ';'), fgetcsv($h, 0, ';')); fclose($h); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-fgetcsv-custom rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-fgetcsv-custom stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: fgetcsv(): the $escape parameter must be provided as its default value will change in Command line code on line 1
+
+Deprecated: fgetcsv(): the $escape parameter must be provided as its default value will change in Command line code on line 1
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+array(3) {
+  [0]=>
+  string(1) "1"
+  [1]=>
+  string(1) "2"
+  [2]=>
+  string(1) "3"
+}
+"#,
+    );
+    // round89 case: kl-fgets-length
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/h.txt'; file_put_contents($f, "abcdef\nghij\n"); $h = fopen($f, 'r'); var_dump(fgets($h, 4), fgets($h)); fclose($h); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-fgets-length rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-fgets-length stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "abc"
+string(4) "def
+"
+"#,
+    );
+    // round89 case: kl-file-append
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/c.txt'; file_put_contents($f, 'a'); file_put_contents($f, 'b', FILE_APPEND); var_dump(file_get_contents($f)); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-file-append rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-file-append stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "ab"
+"#,
+    );
+    // round89 case: kl-file-flags
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/j.txt'; file_put_contents($f, "a\nb\nc\n"); var_dump(file($f, FILE_IGNORE_NEW_LINES), count(file($f))); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-file-flags rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-file-flags stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+}
+int(3)
+"#,
+    );
+    // round89 case: kl-filesize-missing
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(@filesize('/tmp/r89-nope-kl.txt'), @filemtime('/tmp/r89-nope-kl.txt'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-filesize-missing rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-filesize-missing stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(false)
+"#,
+    );
+    // round89 case: kl-fputcsv
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/b.csv'; $h = fopen($f, 'w'); var_dump(fputcsv($h, ['a', 'b,c', 'd"e'])); fclose($h); var_dump(file_get_contents($f)); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-fputcsv rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-fputcsv stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: fputcsv(): the $escape parameter must be provided as its default value will change in Command line code on line 1
+int(15)
+string(15) "a,"b,c","d""e"
+"
+"#,
+    );
+    // round89 case: kl-fread-partial
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/i.txt'; file_put_contents($f, '0123456789'); $h = fopen($f, 'r'); var_dump(fread($h, 3), fread($h, 3), fread($h, 10)); fclose($h); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-fread-partial rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-fread-partial stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "012"
+string(3) "345"
+string(4) "6789"
+"#,
+    );
+    // round89 case: kl-glob-brace
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); file_put_contents($d . '/x.txt', ''); file_put_contents($d . '/y.log', ''); var_dump(count(glob($d . '/*.{txt,log}', GLOB_BRACE))); unlink($d . '/x.txt'); unlink($d . '/y.log'); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-glob-brace rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-glob-brace stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+"#,
+    );
+    // round89 case: kl-glob-onlydir
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); mkdir($d . '/sub'); file_put_contents($d . '/f.txt', ''); var_dump(glob($d . '/*', GLOB_ONLYDIR)); unlink($d . '/f.txt'); rmdir($d . '/sub'); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-glob-onlydir rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-glob-onlydir stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  string(15) "/tmp/r89-kl/sub"
+}
+"#,
+    );
+    // round89 case: kl-ini-scan
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_ini_string('a[]=1\na[]=2'), parse_ini_string('a.b=3'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-ini-scan rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-ini-scan stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: syntax error, unexpected '=' in Unknown on line 1
+ in Command line code on line 1
+bool(false)
+array(1) {
+  ["a.b"]=>
+  string(1) "3"
+}
+"#,
+    );
+    // round89 case: kl-is-dir-file
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_dir(sys_get_temp_dir()), is_file(sys_get_temp_dir()), is_dir(__FILE__));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-is-dir-file rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-is-dir-file stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round89 case: kl-parse-ini-string
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(parse_ini_string("[s]\na=1\nb=true\n", true), parse_ini_string('a=1;b=2', false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-parse-ini-string rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-parse-ini-string stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["s"]=>
+  array(2) {
+    ["a"]=>
+    string(1) "1"
+    ["b"]=>
+    string(1) "1"
+  }
+}
+array(1) {
+  ["a"]=>
+  string(1) "1"
+}
+"#,
+    );
+    // round89 case: kl-readfile
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $f = $d . '/d.txt'; file_put_contents($f, 'readfile'); ob_start(); var_dump(readfile($f)); $o = ob_get_clean(); var_dump($o); unlink($f); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-readfile rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-readfile stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "readfileint(8)
+"
+"#,
+    );
+    // round89 case: kl-rename-overwrite
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); file_put_contents($d . '/e.txt', 'old'); file_put_contents($d . '/f.txt', 'new'); var_dump(rename($d . '/f.txt', $d . '/e.txt'), file_get_contents($d . '/e.txt')); unlink($d . '/e.txt'); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-rename-overwrite rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-rename-overwrite stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+string(3) "new"
+"#,
+    );
+    // round89 case: kl-scandir-sort
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); file_put_contents($d . '/b.txt', ''); file_put_contents($d . '/a.txt', ''); var_dump(scandir($d, SCANDIR_SORT_DESCENDING)); unlink($d . '/a.txt'); unlink($d . '/b.txt'); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-scandir-sort rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-scandir-sort stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  string(5) "b.txt"
+  [1]=>
+  string(5) "a.txt"
+  [2]=>
+  string(2) ".."
+  [3]=>
+  string(1) "."
+}
+"#,
+    );
+    // round89 case: kl-tempnam
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = sys_get_temp_dir() . '/r89-kl'; foreach (glob($d . '/*') ?: [] as $x) { unlink($x); } @rmdir($d); @mkdir($d); $t = tempnam($d, 'pre'); var_dump(str_starts_with(basename($t), 'pre'), file_exists($t)); unlink($t); rmdir($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-tempnam rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-tempnam stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+"#,
+    );
+    // round89 case: kl-tmpfile
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$h = tmpfile(); fwrite($h, 'tmpdata'); rewind($h); var_dump(stream_get_contents($h)); fclose($h);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kl-tmpfile rc: {out} {err}");
+    assert_eq!(err, "", "round89 kl-tmpfile stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "tmpdata"
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_json_math_vars_round89() {
+    // Round 89: JSON + math + vars deep, plus the fixed generator
+    // count case. JSON: slash/unicode options, assoc decode,
+    // empty object, depth limits, BIGINT_AS_STRING, serialize
+    // precision, Traversable encoding, JsonSerializable, invalid
+    // input, int key order, float keys, bool/null, validate,
+    // UTF-8 errors, depth messages, escapes, int overflow,
+    // duplicate keys, nested enums; math: abs/ceil/floor, exp/log,
+    // pow, sqrt, trig, round precision, number_format, min/max,
+    // is_numeric forms, intval/floatval, base converts, seeded
+    // random, constants, deg2rad, intdiv, fmod, 2**62; vars:
+    // is_*/gettype, settype, empty/isset, var_export, print_r,
+    // serialize/unserialize, get_defined_vars, compact/extract,
+    // references, static vars, globals, list assignment, spread,
+    // null coalescing, ternary, clone vs assign. Three fixed scout
+    // cases: json_validate() flags (only JSON_INVALID_UTF8_IGNORE
+    // is allowed), abs('abc') throws TypeError, unparenthesized
+    // ternary chains are a parse error in PHP 8; plus count() on
+    // a Generator throws TypeError (iterator_count instead).
+    // round89 case: kj-decode-assoc-false
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_decode('{"a":1}', false)->a, json_decode('[1,2]', false)[1]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-decode-assoc-false rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-decode-assoc-false stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+"#,
+    );
+    // round89 case: kj-decode-duplicate-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_decode('{"a":1,"a":2}', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-decode-duplicate-keys rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-decode-duplicate-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["a"]=>
+  int(2)
+}
+"#,
+    );
+    // round89 case: kj-decode-flags-combo
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_decode('12345678901234567890', true, 512, JSON_BIGINT_AS_STRING), json_decode('1.5', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-decode-flags-combo rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-decode-flags-combo stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(20) "12345678901234567890"
+float(1.5)
+"#,
+    );
+    // round89 case: kj-decode-max-depth-msg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_decode('[[[[1]]]]', true, 3), json_last_error_msg());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-decode-max-depth-msg rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-decode-max-depth-msg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"NULL
+string(28) "Maximum stack depth exceeded"
+"#,
+    );
+    // round89 case: kj-decode-null-invalid
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_decode(''), json_decode('null'), json_decode('nul'), json_last_error());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-decode-null-invalid rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-decode-null-invalid stderr: {err}");
+    assert_eq!(
+        out,
+        r#"NULL
+NULL
+NULL
+int(4)
+"#,
+    );
+    // round89 case: kj-encode-bool-null
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode([true, false, null]), json_decode('[true,false,null]', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-bool-null rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-bool-null stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "[true,false,null]"
+array(3) {
+  [0]=>
+  bool(true)
+  [1]=>
+  bool(false)
+  [2]=>
+  NULL
+}
+"#,
+    );
+    // round89 case: kj-encode-empty-obj
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode(new stdClass), json_encode((object)[]), json_encode([]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-empty-obj rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-empty-obj stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "{}"
+string(2) "{}"
+string(2) "[]"
+"#,
+    );
+    // round89 case: kj-encode-error-utf8
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode("\xff"), json_last_error(), json_last_error_msg());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-error-utf8 rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-error-utf8 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+int(5)
+string(56) "Malformed UTF-8 characters, possibly incorrectly encoded"
+"#,
+    );
+    // round89 case: kj-encode-float-keys
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode([1.5 => 'a', 2.5 => 'b']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-float-keys rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-float-keys stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Implicit conversion from float 1.5 to int loses precision in Command line code on line 1
+
+Deprecated: Implicit conversion from float 2.5 to int loses precision in Command line code on line 1
+string(17) "{"1":"a","2":"b"}"
+"#,
+    );
+    // round89 case: kj-encode-int-keys-order
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode([2 => 'b', 0 => 'a', 1 => 'c']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-int-keys-order rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-int-keys-order stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(25) "{"2":"b","0":"a","1":"c"}"
+"#,
+    );
+    // round89 case: kj-encode-int-overflow
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode(PHP_INT_MAX), json_encode(PHP_INT_MIN));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-int-overflow rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-int-overflow stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "9223372036854775807"
+string(20) "-9223372036854775808"
+"#,
+    );
+    // round89 case: kj-encode-jsonserializable
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class KjS89 implements JsonSerializable { public function jsonSerialize(): mixed { return ['k' => 42]; } } var_dump(json_encode(new KjS89));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-jsonserializable rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-jsonserializable stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "{"k":42}"
+"#,
+    );
+    // round89 case: kj-encode-nested-depth
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode([[[1]]], 0, 2), json_last_error());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-nested-depth rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-nested-depth stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+int(1)
+"#,
+    );
+    // round89 case: kj-encode-nested-enum
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum KjE89: int { case X = 1; case Y = 2; } var_dump(json_encode(['a' => KjE89::X, 'b' => KjE89::Y]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-nested-enum rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-nested-enum stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(13) "{"a":1,"b":2}"
+"#,
+    );
+    // round89 case: kj-encode-serialize-precision
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"ini_set('serialize_precision', 3); var_dump(json_encode(1.23456), json_encode(1.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-serialize-precision rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-serialize-precision stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "1.23"
+string(3) "1.5"
+"#,
+    );
+    // round89 case: kj-encode-slash-opts
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode('a/b', JSON_UNESCAPED_SLASHES), json_encode('a/b'), json_encode('a"b', JSON_UNESCAPED_SLASHES));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-slash-opts rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-slash-opts stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) ""a/b""
+string(6) ""a\/b""
+string(6) ""a\"b""
+"#,
+    );
+    // round89 case: kj-encode-string-escapes
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode("a\u{1f600}b"), json_encode("tab\there"));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-string-escapes rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-string-escapes stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) ""a\ud83d\ude00b""
+string(11) ""tab\there""
+"#,
+    );
+    // round89 case: kj-encode-traversable
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode(new ArrayObject(['a' => 1])), json_encode(new ArrayIterator([1, 2])));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-traversable rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-traversable stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "{"a":1}"
+string(13) "{"0":1,"1":2}"
+"#,
+    );
+    // round89 case: kj-encode-unicode-opts
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode('héllo', JSON_UNESCAPED_UNICODE), json_encode('héllo'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-encode-unicode-opts rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-encode-unicode-opts stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) ""héllo""
+string(12) ""h\u00e9llo""
+"#,
+    );
+    // round89 case: kj-validate-opts
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_validate('{"a":1}'), json_validate('x', 512));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kj-validate-opts rc: {out} {err}");
+    assert_eq!(err, "", "round89 kj-validate-opts stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+"#,
+    );
+    // round89 case: km-abs-types
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(abs(-5), abs(-5.5), abs(0), abs(0.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-abs-types rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-abs-types stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+float(5.5)
+int(0)
+float(0)
+"#,
+    );
+    // round89 case: km-asin-acos-atan
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(asin(0), asin(1), acos(0), acos(1), atan(1), atan2(1, 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-asin-acos-atan rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-asin-acos-atan stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1.5707963267948966)
+float(1.5707963267948966)
+float(0)
+float(0.7853981633974483)
+float(0.7853981633974483)
+"#,
+    );
+    // round89 case: km-bindec-octdec-hexdec
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(bindec('1010'), octdec('17'), hexdec('ff'), hexdec('0xFF'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-bindec-octdec-hexdec rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-bindec-octdec-hexdec stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(10)
+int(15)
+int(255)
+int(255)
+"#,
+    );
+    // round89 case: km-ceil-floor-neg
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(ceil(-1.5), floor(-1.5), ceil(1.5), floor(1.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-ceil-floor-neg rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-ceil-floor-neg stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(-1)
+float(-2)
+float(2)
+float(1)
+"#,
+    );
+    // round89 case: km-decbin-dechex-decoct
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(decbin(10), dechex(255), decoct(8), decbin(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-decbin-dechex-decoct rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-decbin-dechex-decoct stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "1010"
+string(2) "ff"
+string(2) "10"
+string(1) "0"
+"#,
+    );
+    // round89 case: km-deg2rad-45
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(deg2rad(180), rad2deg(M_PI), deg2rad(90));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-deg2rad-45 rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-deg2rad-45 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.141592653589793)
+float(180)
+float(1.5707963267948966)
+"#,
+    );
+    // round89 case: km-exp-log
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(exp(0), exp(1) > 2.71 && exp(1) < 2.72, log(M_E), log(100, 10));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-exp-log rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-exp-log stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(1)
+bool(true)
+float(1)
+float(2)
+"#,
+    );
+    // round89 case: km-floor-div
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intdiv(7, 2), intdiv(-7, 2), intdiv(7, -2), intdiv(-7, -2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-floor-div rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-floor-div stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(-3)
+int(-3)
+int(3)
+"#,
+    );
+    // round89 case: km-gmp-less
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_int(2 ** 62), 2 ** 62 > 0, (2 ** 62) * 2 > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-gmp-less rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-gmp-less stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round89 case: km-intval-floatval
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('42abc'), intval(4.9), intval(-4.9), floatval('3.14abc'), intval('0x10', 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-intval-floatval rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-intval-floatval stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+int(4)
+int(-4)
+float(3.14)
+int(16)
+"#,
+    );
+    // round89 case: km-is-numeric-forms
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_numeric('1e3'), is_numeric('0x10'), is_numeric(' 5 '), is_numeric('5.5'), is_numeric(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-is-numeric-forms rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-is-numeric-forms stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+"#,
+    );
+    // round89 case: km-min-max-mixed
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(min(3, 1, 2), max(3, 1, 2), min(-1, 0, 1), max('a', 'b'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-min-max-mixed rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-min-max-mixed stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(3)
+int(-1)
+string(1) "b"
+"#,
+    );
+    // round89 case: km-modulo-float
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fmod(10.5, 3), fmod(-10.5, 3), 10 % 3, -10 % 3);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-modulo-float rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-modulo-float stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(1.5)
+float(-1.5)
+int(1)
+int(-1)
+"#,
+    );
+    // round89 case: km-number-format
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(1234567.89), number_format(1234567.89, 2, ',', '.'), number_format(1000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-number-format rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-number-format stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "1,234,568"
+string(12) "1.234.567,89"
+string(5) "1,000"
+"#,
+    );
+    // round89 case: km-pi-e-consts
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(M_PI > 3.14 && M_PI < 3.15, M_E > 2.71 && M_E < 2.72, M_SQRT2 > 1.41 && M_SQRT2 < 1.42);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-pi-e-consts rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-pi-e-consts stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round89 case: km-pow-int
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, 10), pow(2, -1), pow(0, 0), pow(5, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-pow-int rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-pow-int stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1024)
+float(0.5)
+int(1)
+int(125)
+"#,
+    );
+    // round89 case: km-random-seeded-range
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(7); $a = mt_rand(1, 10); mt_srand(7); $c = mt_rand(1, 10); var_dump($a === $c, $a >= 1 && $a <= 10);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-random-seeded-range rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-random-seeded-range stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+"#,
+    );
+    // round89 case: km-round-precision
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(123.456, 2), round(123.456, -1), round(123.456, 0), round(0.125, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-round-precision rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-round-precision stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(123.46)
+float(120)
+float(123)
+float(0.13)
+"#,
+    );
+    // round89 case: km-sin-cos-tan
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sin(0), cos(0), tan(0), sin(M_PI / 2), cos(M_PI));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-sin-cos-tan rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-sin-cos-tan stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1)
+float(0)
+float(1)
+float(-1)
+"#,
+    );
+    // round89 case: km-sqrt-edge
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sqrt(0), sqrt(2) > 1.41 && sqrt(2) < 1.42, sqrt(100));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 km-sqrt-edge rc: {out} {err}");
+    assert_eq!(err, "", "round89 km-sqrt-edge stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+bool(true)
+float(10)
+"#,
+    );
+    // round89 case: kr-clone-vs-assign
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new stdClass; $a->v = 1; $b = $a; $b->v = 2; var_dump($a->v); $c = clone $a; $c->v = 3; var_dump($a->v, $c->v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-clone-vs-assign rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-clone-vs-assign stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+int(2)
+int(3)
+"#,
+    );
+    // round89 case: kr-compact-extract
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $b = 2; $c = compact('a', 'b'); var_dump($c); $arr = ['x' => 10, 'y' => 20]; extract($arr); var_dump($x, $y);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-compact-extract rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-compact-extract stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+int(10)
+int(20)
+"#,
+    );
+    // round89 case: kr-empty-isset
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 0; $b = ''; $c = null; $d = []; $e = '0'; var_dump(empty($a), empty($b), empty($c), empty($d), empty($e), empty($f), isset($a), isset($c), isset($f));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-empty-isset rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-empty-isset stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round89 case: kr-get-defined-vars
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function kr_f89($p) { $l = 1; return array_keys(get_defined_vars()); } var_dump(kr_f89(5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-get-defined-vars rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-get-defined-vars stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "p"
+  [1]=>
+  string(1) "l"
+}
+"#,
+    );
+    // round89 case: kr-gettype
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gettype(1), gettype(1.5), gettype('x'), gettype(true), gettype(null), gettype([]), gettype(new stdClass));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-gettype rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-gettype stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+"#,
+    );
+    // round89 case: kr-global-var
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$g89 = 5; function kr_g89() { global $g89; return $g89; } var_dump(kr_g89());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-global-var rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-global-var stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+"#,
+    );
+    // round89 case: kr-is-types
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_int(1), is_float(1.0), is_string('x'), is_bool(true), is_null(null), is_array([]), is_object(new stdClass), is_resource(fopen('php://memory', 'r')), is_scalar(1), is_numeric('5'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-is-types rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-is-types stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round89 case: kr-isset-unset-multi
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $b = 2; var_dump(isset($a, $b)); unset($a, $b); var_dump(isset($a), isset($b));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-isset-unset-multi rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-isset-unset-multi stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round89 case: kr-list-assign
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"list($a, $b) = [1, 2]; var_dump($a, $b); [$c, $d] = [3, 4]; var_dump($c, $d); list(, $e) = [5, 6]; var_dump($e);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-list-assign rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-list-assign stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(3)
+int(4)
+int(6)
+"#,
+    );
+    // round89 case: kr-null-coalesce
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = null; var_dump($a ?? 'def', $missing89 ?? 'def2', ['k' => 1]['missing'] ?? 'def3');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-null-coalesce rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-null-coalesce stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "def"
+string(4) "def2"
+string(4) "def3"
+"#,
+    );
+    // round89 case: kr-print-r
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new stdClass; $o->a = 1; var_dump(print_r($o, true), print_r([1, [2]], true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-print-r rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-print-r stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(33) "stdClass Object
+(
+    [a] => 1
+)
+"
+string(82) "Array
+(
+    [0] => 1
+    [1] => Array
+        (
+            [0] => 2
+        )
+
+)
+"
+"#,
+    );
+    // round89 case: kr-reference-assign
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $b = &$a; $b = 2; var_dump($a); $c = [1, 2]; $d = &$c[0]; $d = 9; var_dump($c);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-reference-assign rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-reference-assign stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+array(2) {
+  [0]=>
+  &int(9)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round89 case: kr-serialize-types
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(serialize(1), serialize(1.5), serialize('x'), serialize(true), serialize(null), serialize([1, 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-serialize-types rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-serialize-types stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "i:1;"
+string(6) "d:1.5;"
+string(8) "s:1:"x";"
+string(4) "b:1;"
+string(2) "N;"
+string(22) "a:2:{i:0;i:1;i:1;i:2;}"
+"#,
+    );
+    // round89 case: kr-settype
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = '42'; var_dump(settype($v, 'int'), $v); $w = 3.7; var_dump(settype($w, 'string'), $w); $u = 1; var_dump(settype($u, 'bool'), $u);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-settype rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-settype stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+int(42)
+bool(true)
+string(3) "3.7"
+bool(true)
+bool(true)
+"#,
+    );
+    // round89 case: kr-spread-assign
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2]; $b = [...$a, 3]; var_dump($b); $c = ['k' => 1]; $d = [...$c, 'k2' => 2]; var_dump($d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-spread-assign rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-spread-assign stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(2) {
+  ["k"]=>
+  int(1)
+  ["k2"]=>
+  int(2)
+}
+"#,
+    );
+    // round89 case: kr-static-var
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function kr_s89() { static $n = 0; return ++$n; } var_dump(kr_s89(), kr_s89(), kr_s89());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-static-var rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-static-var stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(3)
+"#,
+    );
+    // round89 case: kr-ternary-chain
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(1 > 2 ? 'a' : (3 > 2 ? 'b' : 'c'), false ?: 'fallback', 0 ?: 'zero-fallback');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-ternary-chain rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-ternary-chain stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "b"
+string(8) "fallback"
+string(13) "zero-fallback"
+"#,
+    );
+    // round89 case: kr-unserialize-basic
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(unserialize('i:42;'), unserialize('s:3:"abc";'), unserialize('a:2:{i:0;i:1;i:1;i:2;}'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-unserialize-basic rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-unserialize-basic stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+string(3) "abc"
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round89 case: kr-var-dump-nested
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(['a' => ['b' => ['c' => 1]]], (object)['x' => [1, 2]]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-var-dump-nested rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-var-dump-nested stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  ["a"]=>
+  array(1) {
+    ["b"]=>
+    array(1) {
+      ["c"]=>
+      int(1)
+    }
+  }
+}
+object(stdClass)#1 (1) {
+  ["x"]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    int(2)
+  }
+}
+"#,
+    );
+    // round89 case: kr-var-export
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(var_export(['a' => 1, 'b' => [2, 3]], true), var_export(3.5, true), var_export(null, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kr-var-export rc: {out} {err}");
+    assert_eq!(err, "", "round89 kr-var-export stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(70) "array (
+  'a' => 1,
+  'b' => 
+  array (
+    0 => 2,
+    1 => 3,
+  ),
+)"
+string(3) "3.5"
+string(4) "NULL"
+"#,
+    );
+    // round89 case: kx-gen-count
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"function kx_c89() { yield 1; yield 2; } var_dump(iterator_count(kx_c89()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round89 kx-gen-count rc: {out} {err}");
+    assert_eq!(err, "", "round89 kx-gen-count stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2)
+"#,
+    );
+}
