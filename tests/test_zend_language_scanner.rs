@@ -233351,3 +233351,2777 @@ int(2)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_strings_arrays_math_round169() {
+    // Round 169: scouting found no new engine gap (360 cases
+    // across 18 batteries AOG-AOX, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). Strings eighty-first pass:
+    // str_replace count, substr_count, str_split unicode, str_pad
+    // numeric, wordwrap cut, str_repeat, strtr array, trim masks,
+    // explode empty/limit ValueError, implode nested Array-warning,
+    // strcmp family, levenshtein costs, similar_text percent,
+    // soundex/metaphone, str_shuffle sorted, chunk_split,
+    // str_ireplace, parse_str, str_increment/str_decrement,
+    // htmlspecialchars; arrays eightieth pass: array_combine
+    // (mismatch ValueError), array_diff/assoc/key, array_intersect/
+    // assoc/key, array_fill/fill_keys, array_pad, array_reverse,
+    // array_slice negative, array_splice, array_keys search,
+    // array_search/in_array strict, array_sum strings, array_unique
+    // regular, array_walk_recursive, array_map multi, array_filter
+    // falsy, array_reduce string, list() assign, array_key_exists,
+    // array_is_list, compact/extract; numbers/math eightieth pass:
+    // pow ints, sqrt ValueError, log variants, round precision, ceil/floor
+    // negative, abs, intdiv DivisionByZeroError, fmod, deg/rad, trig, hypot/atan2,
+    // bindec/octdec, hexdec, base_convert, number_format,
+    // is_numeric, intval bases, floatval forms, mt_rand seeded,
+    // random_int fixed, pow zero-negative throw.
+    // round169 case: aog-chunk-split76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(chunk_split('abcdef', 2, '-'), chunk_split('abcdefgh', 3, '|'), chunk_split('ab', 5, '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-chunk-split76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-chunk-split76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "ab-cd-ef-"
+string(11) "abc|def|gh|"
+string(3) "ab."
+"#,
+    );
+    // round169 case: aog-explode-limit76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(explode(',', 'a,b,c,d', 2), explode(',', 'a,b,c', -1), explode(':', 'a:b:c', 0), explode('|', 'nodelim')); try { var_dump(explode('', 'abc')); } catch (ValueError $e) { var_dump('explode-empty-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-explode-limit76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-explode-limit76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(5) "b,c,d"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(1) {
+  [0]=>
+  string(5) "a:b:c"
+}
+array(1) {
+  [0]=>
+  string(7) "nodelim"
+}
+string(19) "explode-empty-threw"
+"#,
+    );
+    // round169 case: aog-htmlspecialchars76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(htmlspecialchars('<a href="x">&\'169\'</a>', ENT_QUOTES, 'UTF-8'), htmlspecialchars_decode('&lt;b&gt; &amp; &quot;q&quot;', ENT_QUOTES), htmlentities('a<b>&"c"', ENT_QUOTES, 'UTF-8'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-htmlspecialchars76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-htmlspecialchars76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(58) "&lt;a href=&quot;x&quot;&gt;&amp;&#039;169&#039;&lt;/a&gt;"
+string(9) "<b> & "q""
+string(28) "a&lt;b&gt;&amp;&quot;c&quot;"
+"#,
+    );
+    // round169 case: aog-implode-nested76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(implode('-', [1, 2, 3]), implode('', ['a', 'b']), implode(',', [])); $n = [1, [2, 3]]; var_dump(@implode(',', $n));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-implode-nested76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-implode-nested76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "1-2-3"
+string(2) "ab"
+string(0) ""
+string(7) "1,Array"
+"#,
+    );
+    // round169 case: aog-levenshtein76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(levenshtein('kitten', 'sitting'), levenshtein('abc', 'abc'), levenshtein('flaw', 'lawn'), levenshtein('a', 'b', 1, 2, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-levenshtein76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-levenshtein76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(0)
+int(2)
+int(2)
+"#,
+    );
+    // round169 case: aog-parse-str76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"parse_str('a=1&b=2&c=hello+world', $o); var_dump($o); parse_str('x[]=1&x[]=2&y[z]=3', $o2); var_dump($o2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-parse-str76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-parse-str76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  string(1) "2"
+  ["c"]=>
+  string(11) "hello world"
+}
+array(2) {
+  ["x"]=>
+  array(2) {
+    [0]=>
+    string(1) "1"
+    [1]=>
+    string(1) "2"
+  }
+  ["y"]=>
+  array(1) {
+    ["z"]=>
+    string(1) "3"
+  }
+}
+"#,
+    );
+    // round169 case: aog-similar-text76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = 0; var_dump(similar_text('hello', 'hallo', $p), $p); $p2 = 0; var_dump(similar_text('abc', 'xyz', $p2), $p2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-similar-text76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-similar-text76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+float(80)
+int(0)
+float(0)
+"#,
+    );
+    // round169 case: aog-soundex76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(soundex('Smith'), soundex('Smyth'), soundex('hello'), metaphone('Smith'), metaphone('hello169'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-soundex76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-soundex76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "S530"
+string(4) "S530"
+string(4) "H400"
+string(3) "SM0"
+string(2) "HL"
+"#,
+    );
+    // round169 case: aog-str-increment76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_increment('a1'), str_increment('az'), str_decrement('b'), str_increment('a9')); try { var_dump(str_increment('')); } catch (ValueError $e) { var_dump('inc-empty-threw'); } try { var_dump(str_decrement('a')); } catch (ValueError $e) { var_dump('dec-a-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-str-increment76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-str-increment76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "a2"
+string(2) "ba"
+string(1) "a"
+string(2) "b0"
+string(15) "inc-empty-threw"
+string(11) "dec-a-threw"
+"#,
+    );
+    // round169 case: aog-str-ireplace76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_ireplace('HELLO', 'hi', 'Say HELLO'), str_ireplace(['a', 'B'], ['1', '2'], 'aAbB'), str_ireplace('x', 'y', 'no match'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-str-ireplace76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-str-ireplace76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "Say hi"
+string(4) "1122"
+string(8) "no match"
+"#,
+    );
+    // round169 case: aog-str-pad-numeric76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_pad('42', 6, '0', STR_PAD_LEFT), str_pad('7', 4, '*', STR_PAD_BOTH), str_pad('169', 2, 'x'), str_pad('', 3, '-', STR_PAD_RIGHT));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-str-pad-numeric76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-str-pad-numeric76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "000042"
+string(4) "*7**"
+string(3) "169"
+string(3) "---"
+"#,
+    );
+    // round169 case: aog-str-repeat76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_repeat('ab', 3), str_repeat('x', 0), str_repeat('169', 2)); try { var_dump(str_repeat('a', -1)); } catch (ValueError $e) { var_dump('repeat-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-str-repeat76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-str-repeat76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "ababab"
+string(0) ""
+string(6) "169169"
+string(16) "repeat-neg-threw"
+"#,
+    );
+    // round169 case: aog-str-replace-count76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = 'aaa bbb aaa'; $n = 0; $r = str_replace('aaa', 'X', $s, $n); var_dump($r, $n); $r2 = str_replace(['a', 'b'], ['1', '2'], 'aabbcc', $n2); var_dump($r2, $n2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-str-replace-count76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-str-replace-count76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "X bbb X"
+int(2)
+string(6) "1122cc"
+int(4)
+"#,
+    );
+    // round169 case: aog-str-shuffle76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = str_shuffle('abcdef'); $a = str_split($s); sort($a); var_dump($a, strlen($s)); $s2 = str_shuffle('169'); $a2 = str_split($s2); sort($a2); var_dump($a2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-str-shuffle76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-str-shuffle76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(6) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+  [3]=>
+  string(1) "d"
+  [4]=>
+  string(1) "e"
+  [5]=>
+  string(1) "f"
+}
+int(6)
+array(3) {
+  [0]=>
+  string(1) "1"
+  [1]=>
+  string(1) "6"
+  [2]=>
+  string(1) "9"
+}
+"#,
+    );
+    // round169 case: aog-str-split-unicode76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_split('abcdef', 2), str_split('ab', 1), str_split('a169b', 3)); $u = str_split('héllo', 1); var_dump(count($u), $u[0], $u[1]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-str-split-unicode76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-str-split-unicode76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(2) "ab"
+  [1]=>
+  string(2) "cd"
+  [2]=>
+  string(2) "ef"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(2) {
+  [0]=>
+  string(3) "a16"
+  [1]=>
+  string(2) "9b"
+}
+int(6)
+string(1) "h"
+string(1) "�"
+"#,
+    );
+    // round169 case: aog-strcmp-family76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strcmp('abc', 'abd'), strcmp('abc', 'abc'), strcasecmp('ABC', 'abc'), strncmp('abcdef', 'abcx', 3), strncmp('abcdef', 'abcx', 4), strnatcmp('a2', 'a10'), strnatcasecmp('A2', 'a10'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-strcmp-family76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-strcmp-family76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-1)
+int(0)
+int(0)
+int(0)
+int(-20)
+int(-1)
+int(-1)
+"#,
+    );
+    // round169 case: aog-strtr-array76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('hello world', ['hello' => 'hi', 'world' => '169']), strtr('aabbcc', 'abc', 'XYZ'), strtr('aXbXc', ['X' => '--']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-strtr-array76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-strtr-array76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "hi 169"
+string(6) "XXYYZZ"
+string(7) "a--b--c"
+"#,
+    );
+    // round169 case: aog-substr-count76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(substr_count('ababab', 'ab'), substr_count('aaaa', 'aa'), substr_count('hello world', 'o', 5), substr_count('abcabcabc', 'abc', 1, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-substr-count76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-substr-count76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(2)
+int(1)
+int(1)
+"#,
+    );
+    // round169 case: aog-trim-mask76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(trim('xx169yy', 'xy'), ltrim('169abc169', '012'), rtrim('abc169', '012'), trim(" \t hello169 \n"), trim('..a..', '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-trim-mask76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-trim-mask76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "169"
+string(8) "69abc169"
+string(6) "abc169"
+string(8) "hello169"
+string(1) "a"
+"#,
+    );
+    // round169 case: aog-wordwrap-cut76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(wordwrap('aaa bbb ccc ddd', 5, '|'), wordwrap('abcdefghij', 3, '-', true), wordwrap('one two three', 4, "\n", false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aog-wordwrap-cut76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aog-wordwrap-cut76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "aaa|bbb|ccc|ddd"
+string(13) "abc-def-ghi-j"
+string(13) "one
+two
+three"
+"#,
+    );
+    // round169 case: aoh-array-combine76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_combine(['a', 'b'], [1, 2]), array_combine([], [])); try { var_dump(array_combine(['a'], [1, 2])); } catch (ValueError $e) { var_dump('combine-mismatch-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-combine76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-combine76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(0) {
+}
+string(22) "combine-mismatch-threw"
+"#,
+    );
+    // round169 case: aoh-array-diff76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_diff([1, 2, 3], [2]), array_diff(['a', 'b'], ['b', 'c']), array_diff_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_diff_key(['a' => 1, 'b' => 2], ['b' => 9]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-diff76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-diff76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(3)
+}
+array(1) {
+  [0]=>
+  string(1) "a"
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round169 case: aoh-array-fill76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill(0, 3, 'x'), array_fill(2, 2, 169), array_fill_keys(['a', 'b'], 0), array_fill(-1, 2, 'n'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-fill76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-fill76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+  [2]=>
+  string(1) "x"
+}
+array(2) {
+  [2]=>
+  int(169)
+  [3]=>
+  int(169)
+}
+array(2) {
+  ["a"]=>
+  int(0)
+  ["b"]=>
+  int(0)
+}
+array(2) {
+  [-1]=>
+  string(1) "n"
+  [0]=>
+  string(1) "n"
+}
+"#,
+    );
+    // round169 case: aoh-array-filter-falsy76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_filter([0, 1, '', 'x', false, null, 2]), array_filter([1, 2, 3, 4], fn($v) => $v % 2 === 0), array_filter([], fn($v) => true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-filter-falsy76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-filter-falsy76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [1]=>
+  int(1)
+  [3]=>
+  string(1) "x"
+  [6]=>
+  int(2)
+}
+array(2) {
+  [1]=>
+  int(2)
+  [3]=>
+  int(4)
+}
+array(0) {
+}
+"#,
+    );
+    // round169 case: aoh-array-intersect76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_intersect([1, 2, 3], [2, 3, 4]), array_intersect_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_intersect_key(['a' => 1, 'b' => 2], ['b' => 5]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-intersect76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-intersect76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round169 case: aoh-array-is-list76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_is_list([1, 2, 3]), array_is_list(['a' => 1]), array_is_list([]), array_is_list([0 => 'a', 2 => 'b']), array_is_list([1 => 'a']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-is-list76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-is-list76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round169 case: aoh-array-key-exists76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_key_exists('a', ['a' => null]), array_key_exists('b', ['a' => 1]), array_key_exists(0, [5, 6]), isset(['a' => null]['a']), key_exists('a', ['a' => 1]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-key-exists76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-key-exists76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round169 case: aoh-array-keys-search76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_keys(['a' => 1, 'b' => 2, 'c' => 1], 1), array_keys([10, 20, 30]), array_search(2, [1, 2, 3]), array_search('2', [1, 2, 3], true), array_search(9, [1, 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-keys-search76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-keys-search76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "c"
+}
+array(3) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(1)
+  [2]=>
+  int(2)
+}
+int(1)
+bool(false)
+bool(false)
+"#,
+    );
+    // round169 case: aoh-array-map-multi76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_map(fn($a, $b) => $a + $b, [1, 2], [10, 20]), array_map('strtoupper', ['a', 'b']), array_map(null, [1, 2], ['x', 'y']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-map-multi76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-map-multi76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(11)
+  [1]=>
+  int(22)
+}
+array(2) {
+  [0]=>
+  string(1) "A"
+  [1]=>
+  string(1) "B"
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "x"
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(1) "y"
+  }
+}
+"#,
+    );
+    // round169 case: aoh-array-pad76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_pad([1, 2], 4, 0), array_pad([1, 2], -4, 0), array_pad([1], 1, 9), array_pad([], 2, 'x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-pad76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-pad76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(0)
+  [3]=>
+  int(0)
+}
+array(4) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(0)
+  [2]=>
+  int(1)
+  [3]=>
+  int(2)
+}
+array(1) {
+  [0]=>
+  int(1)
+}
+array(2) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+}
+"#,
+    );
+    // round169 case: aoh-array-reduce-string76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reduce(['a', 'b', 'c'], fn($c, $v) => $c . $v, ''), array_reduce([1, 2, 3, 4], fn($c, $v) => $c + $v, 0), array_reduce([], fn($c, $v) => $c, 'dflt'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-reduce-string76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-reduce-string76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "abc"
+int(10)
+string(4) "dflt"
+"#,
+    );
+    // round169 case: aoh-array-reverse76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reverse([1, 2, 3]), array_reverse(['a' => 1, 'b' => 2], true), array_reverse(['a' => 1, 'b' => 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-reverse76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-reverse76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round169 case: aoh-array-search-strict76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(in_array('2', [1, 2, 3], true), in_array('2', [1, 2, 3]), in_array(2, ['1', '2'], true), in_array(2, ['1', '2']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-search-strict76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-search-strict76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round169 case: aoh-array-slice-neg76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_slice([1, 2, 3, 4, 5], -2), array_slice([1, 2, 3, 4, 5], 1, -1), array_slice(['a' => 1, 'b' => 2, 'c' => 3], 1, 1, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-slice-neg76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-slice-neg76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(4)
+  [1]=>
+  int(5)
+}
+array(3) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+  [2]=>
+  int(4)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round169 case: aoh-array-splice76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2, 3, 4]; var_dump(array_splice($a, 1, 2, [9, 8]), $a); $b = [1, 2, 3]; var_dump(array_splice($b, 1, 0, [7]), $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-splice76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-splice76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(9)
+  [2]=>
+  int(8)
+  [3]=>
+  int(4)
+}
+array(0) {
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(7)
+  [2]=>
+  int(2)
+  [3]=>
+  int(3)
+}
+"#,
+    );
+    // round169 case: aoh-array-sum-strings76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_sum([1, 2, 3]), array_sum(['1', '2.5', 'x']), array_sum([]), array_product([2, 3, 4]), array_product([]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-sum-strings76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-sum-strings76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: array_sum(): Addition is not supported on type string in Command line code on line 1
+int(6)
+float(3.5)
+int(0)
+int(24)
+int(1)
+"#,
+    );
+    // round169 case: aoh-array-unique76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_unique([1, 1, 2, 2, 3]), array_unique(['a', 'A', 'b'], SORT_STRING), array_unique(['1', 1, '1.0'], SORT_REGULAR), array_unique([1, 2, 1], SORT_NUMERIC));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-unique76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-unique76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(2)
+  [4]=>
+  int(3)
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "A"
+  [2]=>
+  string(1) "b"
+}
+array(1) {
+  [0]=>
+  string(1) "1"
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round169 case: aoh-array-walk-recursive76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, [2, 3], 4]; array_walk_recursive($a, function (&$v) { $v *= 10; }); var_dump($a); $b = ['x' => 1, 'y' => ['z' => 2]]; $out = []; array_walk_recursive($b, function ($v, $k) use (&$out) { $out[] = "$k=$v"; }); var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-array-walk-recursive76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-array-walk-recursive76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(10)
+  [1]=>
+  array(2) {
+    [0]=>
+    int(20)
+    [1]=>
+    int(30)
+  }
+  [2]=>
+  int(40)
+}
+array(2) {
+  [0]=>
+  string(3) "x=1"
+  [1]=>
+  string(3) "z=2"
+}
+"#,
+    );
+    // round169 case: aoh-compact-extract76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $b = 'two'; $c = compact('a', 'b'); var_dump($c); $vars = ['x' => 169, 'y' => 'z']; extract($vars); var_dump($x, $y); extract($vars, EXTR_PREFIX_ALL, 'p'); var_dump($p_x);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-compact-extract76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-compact-extract76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  string(3) "two"
+}
+int(169)
+string(1) "z"
+int(169)
+"#,
+    );
+    // round169 case: aoh-list-assign76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"list($a, $b) = [1, 2]; var_dump($a, $b); [$x, , $z] = [10, 20, 30]; var_dump($x, $z); ['k' => $v] = ['k' => 169]; var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoh-list-assign76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoh-list-assign76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(10)
+int(30)
+int(169)
+"#,
+    );
+    // round169 case: aoi-abs76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(abs(-5), abs(5), abs(-3.14), abs(0), abs(PHP_INT_MIN + 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-abs76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-abs76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(5)
+float(3.14)
+int(0)
+int(9223372036854775807)
+"#,
+    );
+    // round169 case: aoi-base-convert76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base_convert('ff', 16, 10), base_convert('255', 10, 16), base_convert('1010', 2, 10), base_convert('169', 10, 2), base_convert('z', 36, 10));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-base-convert76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-base-convert76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "255"
+string(2) "ff"
+string(2) "10"
+string(8) "10101001"
+string(2) "35"
+"#,
+    );
+    // round169 case: aoi-bindec-octdec76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(bindec('1010'), bindec('16916911'), octdec('17'), octdec('777'), hexdec('ff'), hexdec('FF'), hexdec('169'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-bindec-octdec76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-bindec-octdec76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Invalid characters passed for attempted conversion, these have been ignored in Command line code on line 1
+int(10)
+int(15)
+int(15)
+int(511)
+int(255)
+int(255)
+int(361)
+"#,
+    );
+    // round169 case: aoi-ceil-floor-neg76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(ceil(1.2), ceil(-1.2), floor(1.8), floor(-1.8), ceil(5), floor(5), ceil(-0.5), floor(-0.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-ceil-floor-neg76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-ceil-floor-neg76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(2)
+float(-1)
+float(1)
+float(-2)
+float(5)
+float(5)
+float(-0)
+float(-1)
+"#,
+    );
+    // round169 case: aoi-deg-rad76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(deg2rad(180), rad2deg(M_PI), deg2rad(90), rad2deg(M_PI_2), deg2rad(0), rad2deg(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-deg-rad76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-deg-rad76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.141592653589793)
+float(180)
+float(1.5707963267948966)
+float(90)
+float(0)
+float(0)
+"#,
+    );
+    // round169 case: aoi-floatval-forms76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floatval('3.14'), floatval('1e3'), floatval('0x10'), floatval(' 2.5 '), floatval('abc'), floatval('169abc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-floatval-forms76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-floatval-forms76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(1000)
+float(0)
+float(2.5)
+float(0)
+float(169)
+"#,
+    );
+    // round169 case: aoi-fmod76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fmod(5.5, 2), fmod(-5.5, 2), fmod(5.5, -2), fmod(10, 3), fmod(0, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-fmod76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-fmod76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(1.5)
+float(-1.5)
+float(1.5)
+float(1)
+float(0)
+"#,
+    );
+    // round169 case: aoi-hypot-atan276
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(hypot(3, 4), hypot(5, 12), atan2(0, -1), atan2(1, 0), atan2(-1, -1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-hypot-atan276 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-hypot-atan276 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(5)
+float(13)
+float(3.141592653589793)
+float(1.5707963267948966)
+float(-2.356194490192345)
+"#,
+    );
+    // round169 case: aoi-intdiv76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intdiv(7, 2), intdiv(-7, 2), intdiv(7, -2), intdiv(0, 5)); try { var_dump(intdiv(1, 0)); } catch (DivisionByZeroError $e) { var_dump('intdiv-zero-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-intdiv76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-intdiv76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(-3)
+int(-3)
+int(0)
+string(17) "intdiv-zero-threw"
+"#,
+    );
+    // round169 case: aoi-intval-bases76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('42'), intval('4.9'), intval('0x1A', 0), intval('010', 8), intval('1010', 2), intval('ff', 16), intval('3.99e2'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-intval-bases76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-intval-bases76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+int(4)
+int(26)
+int(8)
+int(10)
+int(255)
+int(399)
+"#,
+    );
+    // round169 case: aoi-is-numeric76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_numeric(42), is_numeric('42'), is_numeric('4.2'), is_numeric('0x1A'), is_numeric(' 42 '), is_numeric('abc'), is_numeric('1e3'), is_numeric(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-is-numeric76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-is-numeric76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round169 case: aoi-log-variants76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(log(100), log(100, 10), log(8, 2), log10(1000), log1p(0), exp(1) > 2.7, exp(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-log-variants76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-log-variants76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4.605170185988092)
+float(2)
+float(3)
+float(3)
+float(0)
+bool(true)
+float(1)
+"#,
+    );
+    // round169 case: aoi-mt-rand-seeded76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(169); var_dump(mt_rand(), mt_rand(), mt_rand(1, 10), mt_rand(5, 5)); mt_srand(169); var_dump(mt_rand());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-mt-rand-seeded76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-mt-rand-seeded76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1437935249)
+int(239104792)
+int(6)
+int(5)
+int(1437935249)
+"#,
+    );
+    // round169 case: aoi-number-format76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(1694567.891, 2), number_format(1694.5, 0), number_format(1000, 2, ',', '.'), number_format(3.16959, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-number-format76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-number-format76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "1,694,567.89"
+string(5) "1,695"
+string(8) "1.000,00"
+string(5) "3.170"
+"#,
+    );
+    // round169 case: aoi-pow-ints76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, 10), pow(3, 3), pow(2, -2), pow(0, 0), pow(-2, 3), pow(10, 0), pow(5, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-pow-ints76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-pow-ints76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1024)
+int(27)
+float(0.25)
+int(1)
+int(-8)
+int(1)
+int(25)
+"#,
+    );
+    // round169 case: aoi-pow-zero-neg76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, -1), pow(0, 5), pow(1, 100), pow(-1, 2), pow(-1, 3)); try { $v = pow(0, -1); var_dump($v); } catch (DivisionByZeroError $e) { var_dump('pow-zero-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-pow-zero-neg76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-pow-zero-neg76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0.5)
+int(0)
+int(1)
+int(1)
+int(-1)
+
+Deprecated: Power of base 0 and negative exponent is deprecated in Command line code on line 1
+float(INF)
+"#,
+    );
+    // round169 case: aoi-random-int-fixed76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(random_int(5, 5), random_int(0, 0), random_int(-3, -3), random_int(169, 169));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-random-int-fixed76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-random-int-fixed76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(0)
+int(-3)
+int(169)
+"#,
+    );
+    // round169 case: aoi-round-precision76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(3.16959, 2), round(2.5), round(3.5), round(-2.5), round(169.456, -1), round(1.2345, 3, PHP_ROUND_HALF_DOWN), round(1.2355, 3, PHP_ROUND_HALF_UP));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-round-precision76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-round-precision76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.17)
+float(3)
+float(4)
+float(-3)
+float(170)
+float(1.234)
+float(1.236)
+"#,
+    );
+    // round169 case: aoi-sqrt76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sqrt(16), sqrt(2), sqrt(0), sqrt(1024)); try { var_dump(sqrt(-1)); } catch (ValueError $e) { var_dump('sqrt-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-sqrt76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-sqrt76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4)
+float(1.4142135623730951)
+float(0)
+float(32)
+float(NAN)
+"#,
+    );
+    // round169 case: aoi-trig76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sin(0), cos(0), tan(0), sin(M_PI_2), cos(M_PI), asin(1), acos(0), atan(1), atan2(1, 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoi-trig76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoi-trig76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1)
+float(0)
+float(1)
+float(-1)
+float(1.5707963267948966)
+float(1.5707963267948966)
+float(0.7853981633974483)
+float(0.7853981633974483)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_datetime_types_oop_round169() {
+    // Round 169: date/time eightieth pass, types/casts eightieth
+    // pass, OOP eighty-first pass. Date/time: fixed timestamps, date/
+    // gmdate codes, mktime/gmmktime, strtotime absolute/relative
+    // (fixed base),
+    // DateTime add/sub, date_diff, DateInterval format, DatePeriod,
+    // timezone offsets (DST), date_parse, checkdate, idate, getdate
+    // fixed, date_sunrise/sunset, createFromFormat '!' prefix,
+    // DateTime compare, DateTimeImmutable, timezone_name_from_abbr,
+    // microtime range,
+    // date_default_timezone_get/set. Types/casts: gettype all, settype chain,
+    // boolval, intval/floatval strings, __toString/Array-warning
+    // string cast, is_scalar/is_callable, empty variants, isset
+    // nested, var_dump types, print_r nested, var_export types,
+    // serialize roundtrip, json_encode types, (array)/(object)
+    // casts, type juggling, get_debug_type, is_countable/is_iterable,
+    // unset nested, float/string casts,
+    // bool casts. OOP: abstract + final, interfaces, trait alias/
+    // insteadof, backed enum, clone shallow, magic accessors,
+    // __call/__callStatic variadic, __invoke, __toString context,
+    // __debugInfo, __serialize/__unserialize, destructor order,
+    // late static binding, visibility reflection, anonymous class
+    // with args, class const visibility, instanceof self/parent,
+    // final method, readonly props, reflection methods.
+    // round169 case: aoj-checkdate76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(checkdate(2, 29, 2024), checkdate(2, 29, 2023), checkdate(13, 1, 2023), checkdate(1, 0, 2023), checkdate(12, 31, 1999));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-checkdate76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-checkdate76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round169 case: aoj-createfromformat-bang76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = DateTime::createFromFormat('!Y-m-d', '2023-11-14'); var_dump($d->format('Y-m-d H:i:s')); $d2 = DateTime::createFromFormat('!Y-m-d', '2024-13-40'); var_dump($d2->format('Y-m-d')); $d3 = DateTime::createFromFormat('!d/m/Y H:i', '14/11/2023 09:30'); var_dump($d3->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-createfromformat-bang76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-createfromformat-bang76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 00:00:00"
+string(10) "2025-02-09"
+string(19) "2023-11-14 09:30:00"
+"#,
+    );
+    // round169 case: aoj-date-default-tz76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$old = date_default_timezone_get(); date_default_timezone_set('UTC'); var_dump(date_default_timezone_get()); date_default_timezone_set('Asia/Shanghai'); var_dump(date_default_timezone_get()); date_default_timezone_set($old);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-date-default-tz76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-date-default-tz76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "UTC"
+string(13) "Asia/Shanghai"
+"#,
+    );
+    // round169 case: aoj-date-diff76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2023-01-01', new DateTimeZone('UTC')); $b = new DateTime('2023-11-14', new DateTimeZone('UTC')); $diff = $a->diff($b); var_dump($diff->days, $diff->m, $diff->d, $diff->invert); $diff2 = $b->diff($a); var_dump($diff2->invert, $diff2->days);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-date-diff76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-date-diff76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(317)
+int(10)
+int(13)
+int(0)
+int(1)
+int(317)
+"#,
+    );
+    // round169 case: aoj-date-gmdate76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y', 1700000000), date('m/d', 1700000000), gmdate('H:i', 1700000000), date('l', 1700000000), date('D', 1700000000), date('z', 1700000000), date('W', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-date-gmdate76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-date-gmdate76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "2023"
+string(5) "11/14"
+string(5) "22:13"
+string(7) "Tuesday"
+string(3) "Tue"
+string(3) "317"
+string(2) "46"
+"#,
+    );
+    // round169 case: aoj-date-parse76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_parse('2023-11-14 12:30:45'), date_parse('2024-02-29 00:00:00')['day'], date_parse('not a date')['error_count'] > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-date-parse76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-date-parse76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(12) {
+  ["year"]=>
+  int(2023)
+  ["month"]=>
+  int(11)
+  ["day"]=>
+  int(14)
+  ["hour"]=>
+  int(12)
+  ["minute"]=>
+  int(30)
+  ["second"]=>
+  int(45)
+  ["fraction"]=>
+  float(0)
+  ["warning_count"]=>
+  int(0)
+  ["warnings"]=>
+  array(0) {
+  }
+  ["error_count"]=>
+  int(0)
+  ["errors"]=>
+  array(0) {
+  }
+  ["is_localtime"]=>
+  bool(false)
+}
+int(29)
+bool(true)
+"#,
+    );
+    // round169 case: aoj-date-sunrise76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_sunrise(1700000000, SUNFUNCS_RET_TIMESTAMP, 37.7749, -169.4194, 90, 0) > 0, date_sunset(1700000000, SUNFUNCS_RET_TIMESTAMP, 37.7749, -169.4194, 90, 0) > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-date-sunrise76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-date-sunrise76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+bool(true)
+bool(true)
+"#,
+    );
+    // round169 case: aoj-dateinterval-format76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = new DateInterval('P1Y2M3DT4H5M6S'); var_dump($i->format('%y years %m months %d days %h:%i:%s')); $i2 = DateInterval::createFromDateString('2 days'); var_dump($i2->d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-dateinterval-format76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-dateinterval-format76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(29) "1 years 2 months 3 days 4:5:6"
+int(2)
+"#,
+    );
+    // round169 case: aoj-dateperiod76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$start = new DateTime('2023-11-01', new DateTimeZone('UTC')); $end = new DateTime('2023-11-04', new DateTimeZone('UTC')); $p = new DatePeriod($start, new DateInterval('P1D'), $end); $out = []; foreach ($p as $d) { $out[] = $d->format('Y-m-d'); } var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-dateperiod76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-dateperiod76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(10) "2023-11-01"
+  [1]=>
+  string(10) "2023-11-02"
+  [2]=>
+  string(10) "2023-11-03"
+}
+"#,
+    );
+    // round169 case: aoj-datetime-add-sub76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2023-11-14 12:00:00', new DateTimeZone('UTC')); $d->add(new DateInterval('P1DT2H')); var_dump($d->format('Y-m-d H:i:s')); $d->sub(new DateInterval('P2D')); var_dump($d->format('Y-m-d H:i:s')); $d->modify('+3 hours'); var_dump($d->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-datetime-add-sub76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-datetime-add-sub76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-15 14:00:00"
+string(19) "2023-11-13 14:00:00"
+string(19) "2023-11-13 17:00:00"
+"#,
+    );
+    // round169 case: aoj-datetime-compare76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2023-11-14', new DateTimeZone('UTC')); $b = new DateTime('2023-11-15', new DateTimeZone('UTC')); var_dump($a < $b, $a == $b, $a > $b, $a == new DateTime('2023-11-14', new DateTimeZone('UTC')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-datetime-compare76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-datetime-compare76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round169 case: aoj-datetime-immutable76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTimeImmutable('2023-11-14 12:00:00', new DateTimeZone('UTC')); $d2 = $d->modify('+1 day'); var_dump($d->format('Y-m-d'), $d2->format('Y-m-d'), $d->add(new DateInterval('P1M'))->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-datetime-immutable76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-datetime-immutable76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2023-11-14"
+string(10) "2023-11-15"
+string(10) "2023-12-14"
+"#,
+    );
+    // round169 case: aoj-getdate-fixed76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(getdate(1700000000)['year'], getdate(1700000000)['mon'], getdate(1700000000)['mday'], getdate(1700000000)['hours'], getdate(1700000000)['weekday']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-getdate-fixed76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-getdate-fixed76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+string(7) "Tuesday"
+"#,
+    );
+    // round169 case: aoj-idate76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(idate('Y', 1700000000), idate('m', 1700000000), idate('d', 1700000000), idate('H', 1700000000), idate('U', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-idate76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-idate76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2023)
+int(11)
+int(14)
+int(22)
+int(1700000000)
+"#,
+    );
+    // round169 case: aoj-microtime-range76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_float(microtime(true)), microtime(true) > 0, is_string(microtime()), strlen(microtime()) > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-microtime-range76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-microtime-range76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round169 case: aoj-mktime76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(mktime(12, 30, 0, 11, 14, 2023), gmmktime(12, 30, 0, 11, 14, 2023), mktime(0, 0, 0, 1, 1, 1970), mktime(23, 59, 59, 12, 31, 1999));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-mktime76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-mktime76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1699965000)
+int(1699965000)
+int(0)
+int(946684799)
+"#,
+    );
+    // round169 case: aoj-strtotime-abs76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('2023-11-14 12:30:00'), strtotime('2024-02-29'), strtotime('2000-01-01'), strtotime('+1 day', 1700000000), strtotime('-1 week', 1700000000), strtotime('next Monday', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-strtotime-abs76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-strtotime-abs76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1699965000)
+int(1709164800)
+int(946684800)
+int(1700086400)
+int(1699395200)
+int(1700438400)
+"#,
+    );
+    // round169 case: aoj-timestamps-fixed76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i:s', 1700000000), gmdate('Y-m-d H:i:s', 1700000000), date('U', 0), date('r', 1700000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-timestamps-fixed76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-timestamps-fixed76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 22:13:20"
+string(19) "2023-11-14 22:13:20"
+string(1) "0"
+string(31) "Tue, 14 Nov 2023 22:13:20 +0000"
+"#,
+    );
+    // round169 case: aoj-timezone-abbr76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(timezone_name_from_abbr('EST'), timezone_name_from_abbr('CST', -21690, 0), timezone_name_from_abbr('XYZ') === false, timezone_name_from_abbr('', 28800, 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-timezone-abbr76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-timezone-abbr76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "America/New_York"
+string(15) "America/Chicago"
+bool(true)
+string(13) "Asia/Shanghai"
+"#,
+    );
+    // round169 case: aoj-timezone-offsets76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$tz = new DateTimeZone('America/New_York'); var_dump($tz->getOffset(new DateTime('2023-01-15', $tz)), $tz->getOffset(new DateTime('2023-07-15', $tz))); $tz2 = new DateTimeZone('Asia/Shanghai'); var_dump($tz2->getOffset(new DateTime('2023-01-15', $tz2)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aoj-timezone-offsets76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aoj-timezone-offsets76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-18000)
+int(-14400)
+int(28800)
+"#,
+    );
+    // round169 case: aok-array-object-casts76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((array) 5, (array) 'x', (array) null, (object) ['a' => 1], (object) 5, (array) new stdClass(), (object) 'str');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-array-object-casts76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-array-object-casts76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  int(5)
+}
+array(1) {
+  [0]=>
+  string(1) "x"
+}
+array(0) {
+}
+object(stdClass)#1 (1) {
+  ["a"]=>
+  int(1)
+}
+object(stdClass)#2 (1) {
+  ["scalar"]=>
+  int(5)
+}
+array(0) {
+}
+object(stdClass)#3 (1) {
+  ["scalar"]=>
+  string(3) "str"
+}
+"#,
+    );
+    // round169 case: aok-bool-cast76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((bool) 1, (bool) 0, (bool) '', (bool) '0', (bool) '00', (bool) [], (bool) [0], (bool) null, (bool) 'false', (bool) 0.0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-bool-cast76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-bool-cast76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round169 case: aok-boolval76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(boolval(0), boolval(1), boolval(''), boolval('0'), boolval('00'), boolval([]), boolval([0]), boolval(null), boolval('false'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-boolval76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-boolval76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round169 case: aok-empty-variants76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(empty(0), empty('0'), empty(''), empty([]), empty(null), empty(false), empty('x'), empty([0]), empty(0.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-empty-variants76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-empty-variants76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round169 case: aok-float-string76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((float) '3.14', (float) 169, (int) 3.99, (int) -3.99, (string) 1e3, (bool) '1', (bool) '0', (bool) 0.5);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-float-string76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-float-string76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(169)
+int(3)
+int(-3)
+string(4) "1000"
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round169 case: aok-get-debug-type76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(get_debug_type(1), get_debug_type('x'), get_debug_type([]), get_debug_type(null), get_debug_type(new stdClass()), get_debug_type(1.5), get_debug_type(true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-get-debug-type76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-get-debug-type76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(6) "string"
+string(5) "array"
+string(4) "null"
+string(8) "stdClass"
+string(5) "float"
+string(4) "bool"
+"#,
+    );
+    // round169 case: aok-gettype-all76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gettype(1), gettype(1.5), gettype('x'), gettype(true), gettype(null), gettype([]), gettype(new stdClass()), gettype(function () {}), gettype(fopen('php://memory', 'r')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-gettype-all76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-gettype-all76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+string(6) "object"
+string(8) "resource"
+"#,
+    );
+    // round169 case: aok-intval-floatval-strings76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('169abc'), intval('  42  '), floatval('1.5e3'), floatval('.5'), intval(true), intval(false), intval(null), floatval(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-intval-floatval-strings76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-intval-floatval-strings76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(169)
+int(42)
+float(1500)
+float(0.5)
+int(1)
+int(0)
+int(0)
+float(0)
+"#,
+    );
+    // round169 case: aok-is-countable-iterable76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_countable([]), is_countable(new ArrayObject()), is_countable('x'), is_iterable([]), is_iterable(new ArrayIterator([1])), is_iterable('x'), is_iterable(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-is-countable-iterable76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-is-countable-iterable76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round169 case: aok-is-scalar-callable76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_scalar(1), is_scalar('x'), is_scalar([]), is_scalar(null), is_callable('strlen'), is_callable('nosuchfn169'), is_callable(fn() => 1), is_callable([new stdClass(), 'm']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-is-scalar-callable76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-is-scalar-callable76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round169 case: aok-isset-nested76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['y' => 1], 'n' => null]; var_dump(isset($a['x']), isset($a['x']['y']), isset($a['x']['z']), isset($a['n']), isset($a['m']), isset($a['x']['y']['z']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-isset-nested76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-isset-nested76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round169 case: aok-json-encode-types76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode([1, 'a', true, null]), json_encode(['k' => 1]), json_encode(169), json_encode('s'), json_encode(1.5), json_encode([]), json_encode(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-json-encode-types76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-json-encode-types76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "[1,"a",true,null]"
+string(7) "{"k":1}"
+string(3) "169"
+string(3) ""s""
+string(3) "1.5"
+string(2) "[]"
+string(2) "{}"
+"#,
+    );
+    // round169 case: aok-print-r-nested76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(print_r([1, ['a' => 2], 'x' => [3, 4]], true)); var_dump(print_r(new stdClass(), true) !== '');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-print-r-nested76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-print-r-nested76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(162) "Array
+(
+    [0] => 1
+    [1] => Array
+        (
+            [a] => 2
+        )
+
+    [x] => Array
+        (
+            [0] => 3
+            [1] => 4
+        )
+
+)
+"
+bool(true)
+"#,
+    );
+    // round169 case: aok-serialize-roundtrip76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => [2, 3]]; $s = serialize($a); var_dump($s, unserialize($s) === $a); var_dump(serialize(169), unserialize(serialize(1.5)), unserialize(serialize('str')), unserialize(serialize(null)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-serialize-roundtrip76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-serialize-roundtrip76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(48) "a:2:{s:1:"x";i:1;s:1:"y";a:2:{i:0;i:2;i:1;i:3;}}"
+bool(true)
+string(6) "i:169;"
+float(1.5)
+string(3) "str"
+NULL
+"#,
+    );
+    // round169 case: aok-settype-chain76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = '42'; settype($v, 'int'); var_dump($v); settype($v, 'string'); var_dump($v); settype($v, 'bool'); var_dump($v); settype($v, 'float'); var_dump($v); settype($v, 'array'); var_dump($v); settype($v, 'null'); var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-settype-chain76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-settype-chain76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+string(2) "42"
+bool(true)
+float(1)
+array(1) {
+  [0]=>
+  float(1)
+}
+NULL
+"#,
+    );
+    // round169 case: aok-tostring-array-warning76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((string) 42, (string) 3.14, (string) true, (string) null, (string) [1, 2]); $o = new class { public function __toString(): string { return 'obj169'; } }; var_dump((string) $o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-tostring-array-warning76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-tostring-array-warning76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: Array to string conversion in Command line code on line 1
+string(2) "42"
+string(4) "3.14"
+string(1) "1"
+string(0) ""
+string(5) "Array"
+string(6) "obj169"
+"#,
+    );
+    // round169 case: aok-type-juggling76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump('10' + 2, '10' . 2, '3' * '4', '10' - '2', '169' == 169, '169' === 169, '0x10' + 0, '1e2' + 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-type-juggling76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-type-juggling76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: A non-numeric value encountered in Command line code on line 1
+int(12)
+string(3) "102"
+int(12)
+int(8)
+bool(true)
+bool(false)
+int(0)
+float(100)
+"#,
+    );
+    // round169 case: aok-unset-nested76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => 2, 'z' => ['p' => 3]]; unset($a['y']); var_dump($a); unset($a['z']['p']); var_dump($a); $v = 5; unset($v); var_dump(isset($v));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-unset-nested76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-unset-nested76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["x"]=>
+  int(1)
+  ["z"]=>
+  array(1) {
+    ["p"]=>
+    int(3)
+  }
+}
+array(2) {
+  ["x"]=>
+  int(1)
+  ["z"]=>
+  array(0) {
+  }
+}
+bool(false)
+"#,
+    );
+    // round169 case: aok-var-dump-types76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(169, 1.5, 's', true, false, null, [1, 'a'], new stdClass());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-var-dump-types76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-var-dump-types76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(169)
+float(1.5)
+string(1) "s"
+bool(true)
+bool(false)
+NULL
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  string(1) "a"
+}
+object(stdClass)#1 (0) {
+}
+"#,
+    );
+    // round169 case: aok-var-export-types76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(var_export([1, 'a', true, null], true), var_export(3.14, true), var_export('s169', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aok-var-export-types76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aok-var-export-types76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(57) "array (
+  0 => 1,
+  1 => 'a',
+  2 => true,
+  3 => NULL,
+)"
+string(4) "3.14"
+string(6) "'s169'"
+"#,
+    );
+    // round169 case: aol-abstract-final76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class Abs169 { abstract public function m(): string; public function n(): string { return 'n169'; } } final class Fin169 extends Abs169 { public function m(): string { return 'm169'; } } $o = new Fin169(); var_dump($o->m(), $o->n());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-abstract-final76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-abstract-final76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "m169"
+string(4) "n169"
+"#,
+    );
+    // round169 case: aol-anon-class-args76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new class(169, 'x') { public function __construct(public int $n, public string $s) {} public function get(): string { return $this->n . $this->s; } }; var_dump($o->get(), get_class($o) !== '');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-anon-class-args76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-anon-class-args76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "169x"
+bool(true)
+"#,
+    );
+    // round169 case: aol-backed-enum76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum Suit169: string { case Hearts = 'H'; case Spades = 'S'; } var_dump(Suit169::Hearts->value, Suit169::from('S'), Suit169::tryFrom('X'), Suit169::cases());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-backed-enum76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-backed-enum76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "H"
+enum(Suit169::Spades)
+NULL
+array(2) {
+  [0]=>
+  enum(Suit169::Hearts)
+  [1]=>
+  enum(Suit169::Spades)
+}
+"#,
+    );
+    // round169 case: aol-call-variadic76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Cv169 { public function __call(string $n, array $args): string { return $n . ':' . implode(',', $args); } public static function __callStatic(string $n, array $args): string { return 'static:' . $n . ':' . count($args); } } $o = new Cv169(); var_dump($o->foo(1, 2), $o->bar(), Cv169::baz('a', 'b', 'c'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-call-variadic76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-call-variadic76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "foo:1,2"
+string(4) "bar:"
+string(12) "static:baz:3"
+"#,
+    );
+    // round169 case: aol-class-const-visibility76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Cc169 { public const P = 1; protected const R = 2; private const V = 3; public static function getR(): int { return self::R; } } var_dump(Cc169::P, Cc169::getR()); $r = new ReflectionClass('Cc169'); var_dump($r->getConstant('P'), $r->getReflectionConstant('R')->isProtected());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-class-const-visibility76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-class-const-visibility76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(1)
+bool(true)
+"#,
+    );
+    // round169 case: aol-clone-shallow76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Sh169 { public stdClass $o; public function __construct() { $this->o = new stdClass(); $this->o->v = 1; } } $a = new Sh169(); $b = clone $a; $b->o->v = 169; var_dump($a->o->v, $b->o->v, $a !== $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-clone-shallow76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-clone-shallow76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(169)
+int(169)
+bool(true)
+"#,
+    );
+    // round169 case: aol-debuginfo76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Di169 { private string $s = 'secret169'; public int $n = 5; public function __debugInfo(): array { return ['n' => $this->n, 'shown' => true]; } } $o = new Di169(); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-debuginfo76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-debuginfo76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(Di169)#1 (2) {
+  ["n"]=>
+  int(5)
+  ["shown"]=>
+  bool(true)
+}
+"#,
+    );
+    // round169 case: aol-destructor-order76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Dt169 { public string $n; public function __construct(string $n) { $this->n = $n; } public function __destruct() { echo 'd:' . $this->n . '|'; } } $a = new Dt169('a'); $b = new Dt169('b'); unset($a); echo 'mid|'; unset($b); echo 'end|';"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-destructor-order76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-destructor-order76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"d:a|mid|d:b|end|"#,
+    );
+    // round169 case: aol-final-method76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Fm169 { final public function f(): string { return 'final169'; } } class Fm169b extends Fm169 { public function g(): string { return $this->f(); } } $o = new Fm169b(); var_dump($o->f(), $o->g());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-final-method76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-final-method76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "final169"
+string(8) "final169"
+"#,
+    );
+    // round169 case: aol-instanceof-self-parent76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Par169 { } class Ch169 extends Par169 { public function check(): array { return [$this instanceof self, $this instanceof parent, $this instanceof Par169]; } } $o = new Ch169(); var_dump($o->check());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-instanceof-self-parent76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-instanceof-self-parent76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  bool(true)
+  [1]=>
+  bool(true)
+  [2]=>
+  bool(true)
+}
+"#,
+    );
+    // round169 case: aol-interfaces76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface If169 { public function a(): int; } interface If169b extends If169 { public function b(): int; } class Impl169 implements If169b { public function a(): int { return 1; } public function b(): int { return 2; } } $o = new Impl169(); var_dump($o instanceof If169, $o instanceof If169b, $o->a(), $o->b());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-interfaces76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-interfaces76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+int(1)
+int(2)
+"#,
+    );
+    // round169 case: aol-invoke76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Inv169 { public function __invoke(int $x, int $y = 10): int { return $x + $y; } } $o = new Inv169(); var_dump($o(1), $o(2, 3), is_callable($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-invoke76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-invoke76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(11)
+int(5)
+bool(true)
+"#,
+    );
+    // round169 case: aol-late-static-binding76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Lb169 { public static string $who = 'base'; public static function who(): string { return static::$who; } } class Lb169b extends Lb169 { public static string $who = 'child169'; } var_dump(Lb169::who(), Lb169b::who());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-late-static-binding76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-late-static-binding76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "base"
+string(8) "child169"
+"#,
+    );
+    // round169 case: aol-magic-accessors76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Mg169 { private array $d = []; public function __get(string $n): mixed { return $this->d[$n] ?? 'none169'; } public function __set(string $n, mixed $v): void { $this->d[$n] = $v; } public function __isset(string $n): bool { return isset($this->d[$n]); } public function __unset(string $n): void { unset($this->d[$n]); } } $o = new Mg169(); $o->x = 5; var_dump($o->x, $o->y, isset($o->x)); unset($o->x); var_dump(isset($o->x));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-magic-accessors76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-magic-accessors76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+string(7) "none169"
+bool(true)
+bool(false)
+"#,
+    );
+    // round169 case: aol-readonly-props76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Ro169 { public function __construct(public readonly int $n, public readonly string $s) {} } $o = new Ro169(169, 'r'); var_dump($o->n, $o->s); try { $o->n = 5; } catch (Error $e) { var_dump('readonly-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-readonly-props76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-readonly-props76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(169)
+string(1) "r"
+string(14) "readonly-threw"
+"#,
+    );
+    // round169 case: aol-reflection-methods76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Rm169 { public function a(): void {} public static function b(): void {} private function c(): void {} } $r = new ReflectionClass('Rm169'); $ms = []; foreach ($r->getMethods() as $m) { $ms[] = [$m->getName(), $m->isStatic(), $m->isPublic(), $m->isPrivate()]; } sort($ms); var_dump($ms);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-reflection-methods76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-reflection-methods76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(4) {
+    [0]=>
+    string(1) "a"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [1]=>
+  array(4) {
+    [0]=>
+    string(1) "b"
+    [1]=>
+    bool(true)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [2]=>
+  array(4) {
+    [0]=>
+    string(1) "c"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(true)
+  }
+}
+"#,
+    );
+    // round169 case: aol-serialize-magic76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Sm169 { public int $a = 1; public string $b = 'x'; public function __serialize(): array { return ['a' => $this->a, 'b' => $this->b]; } public function __unserialize(array $d): void { $this->a = $d['a']; $this->b = $d['b']; } } $o = new Sm169(); $s = serialize($o); var_dump($s); $o2 = unserialize($s); var_dump($o2->a, $o2->b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-serialize-magic76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-serialize-magic76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(44) "O:5:"Sm169":2:{s:1:"a";i:1;s:1:"b";s:1:"x";}"
+int(1)
+string(1) "x"
+"#,
+    );
+    // round169 case: aol-tostring-context76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Ts169 { public function __toString(): string { return 'ts169'; } } $o = new Ts169(); var_dump("x$o", $o . '', sprintf('%s', $o), strtoupper($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-tostring-context76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-tostring-context76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "xts169"
+string(5) "ts169"
+string(5) "ts169"
+string(5) "TS169"
+"#,
+    );
+    // round169 case: aol-trait-alias76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"trait Tr169a { public function say(): string { return 'a169'; } } trait Tr169b { public function say(): string { return 'b169'; } } class Use169 { use Tr169a, Tr169b { Tr169a::say as sayA; Tr169b::say insteadof Tr169a; } } $o = new Use169(); var_dump($o->say(), $o->sayA());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-trait-alias76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-trait-alias76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "b169"
+string(4) "a169"
+"#,
+    );
+    // round169 case: aol-visibility-reflection76
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Vr169 { public int $pub = 1; protected int $pro = 2; private int $pri = 3; public function m(): void {} protected function mp(): void {} } $r = new ReflectionClass('Vr169'); $props = []; foreach ($r->getProperties() as $p) { $props[] = [$p->getName(), $p->isPublic(), $p->isProtected(), $p->isPrivate()]; } var_dump($props); var_dump(count($r->getMethods()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round169 aol-visibility-reflection76 rc: {out} {err}");
+    assert_eq!(err, "", "round169 aol-visibility-reflection76 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(4) {
+    [0]=>
+    string(3) "pub"
+    [1]=>
+    bool(true)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(false)
+  }
+  [1]=>
+  array(4) {
+    [0]=>
+    string(3) "pro"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [2]=>
+  array(4) {
+    [0]=>
+    string(3) "pri"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(true)
+  }
+}
+int(2)
+"#,
+    );
+}
