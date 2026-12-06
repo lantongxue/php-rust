@@ -5,3 +5,4 @@ transpile/
 __pycache__/
 *.log
 *.d
+phpt-*.json
