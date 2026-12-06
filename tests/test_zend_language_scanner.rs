@@ -249995,3 +249995,2777 @@ int(2)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_strings_arrays_math_round175() {
+    // Round 175: scouting found no new engine gap (360 cases
+    // across 18 batteries ASK-ATB, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). Strings eighty-seventh pass:
+    // str_replace count, substr_count, str_split unicode, str_pad
+    // numeric, wordwrap cut, str_repeat, strtr array, trim masks,
+    // explode empty/limit ValueError, implode nested Array-warning,
+    // strcmp family, levenshtein costs, similar_text percent,
+    // soundex/metaphone, str_shuffle sorted, chunk_split,
+    // str_ireplace, parse_str, str_increment/str_decrement,
+    // htmlspecialchars; arrays eighty-sixth pass: array_combine
+    // (mismatch ValueError), array_diff/assoc/key, array_intersect/
+    // assoc/key, array_fill/fill_keys, array_pad, array_reverse,
+    // array_slice negative, array_splice, array_keys search,
+    // array_search/in_array strict, array_sum strings, array_unique
+    // regular, array_walk_recursive, array_map multi, array_filter
+    // falsy, array_reduce string, list() assign, array_key_exists,
+    // array_is_list, compact/extract; numbers/math eighty-sixth pass:
+    // pow ints, sqrt ValueError, log variants, round precision, ceil/floor
+    // negative, abs, intdiv DivisionByZeroError, fmod, deg/rad, trig, hypot/atan2,
+    // bindec/octdec, hexdec, base_convert, number_format,
+    // is_numeric, intval bases, floatval forms, mt_rand seeded,
+    // random_int fixed, pow zero-negative throw.
+    // round175 case: ask-chunk-split82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(chunk_split('abcdef', 2, '-'), chunk_split('abcdefgh', 3, '|'), chunk_split('ab', 5, '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-chunk-split82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-chunk-split82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "ab-cd-ef-"
+string(11) "abc|def|gh|"
+string(3) "ab."
+"#,
+    );
+    // round175 case: ask-explode-limit82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(explode(',', 'a,b,c,d', 2), explode(',', 'a,b,c', -1), explode(':', 'a:b:c', 0), explode('|', 'nodelim')); try { var_dump(explode('', 'abc')); } catch (ValueError $e) { var_dump('explode-empty-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-explode-limit82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-explode-limit82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(5) "b,c,d"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(1) {
+  [0]=>
+  string(5) "a:b:c"
+}
+array(1) {
+  [0]=>
+  string(7) "nodelim"
+}
+string(19) "explode-empty-threw"
+"#,
+    );
+    // round175 case: ask-htmlspecialchars82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(htmlspecialchars('<a href="x">&\'175\'</a>', ENT_QUOTES, 'UTF-8'), htmlspecialchars_decode('&lt;b&gt; &amp; &quot;q&quot;', ENT_QUOTES), htmlentities('a<b>&"c"', ENT_QUOTES, 'UTF-8'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-htmlspecialchars82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-htmlspecialchars82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(58) "&lt;a href=&quot;x&quot;&gt;&amp;&#039;175&#039;&lt;/a&gt;"
+string(9) "<b> & "q""
+string(28) "a&lt;b&gt;&amp;&quot;c&quot;"
+"#,
+    );
+    // round175 case: ask-implode-nested82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(implode('-', [1, 2, 3]), implode('', ['a', 'b']), implode(',', [])); $n = [1, [2, 3]]; var_dump(@implode(',', $n));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-implode-nested82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-implode-nested82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "1-2-3"
+string(2) "ab"
+string(0) ""
+string(7) "1,Array"
+"#,
+    );
+    // round175 case: ask-levenshtein82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(levenshtein('kitten', 'sitting'), levenshtein('abc', 'abc'), levenshtein('flaw', 'lawn'), levenshtein('a', 'b', 1, 2, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-levenshtein82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-levenshtein82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(0)
+int(2)
+int(2)
+"#,
+    );
+    // round175 case: ask-parse-str82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"parse_str('a=1&b=2&c=hello+world', $o); var_dump($o); parse_str('x[]=1&x[]=2&y[z]=3', $o2); var_dump($o2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-parse-str82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-parse-str82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  string(1) "2"
+  ["c"]=>
+  string(11) "hello world"
+}
+array(2) {
+  ["x"]=>
+  array(2) {
+    [0]=>
+    string(1) "1"
+    [1]=>
+    string(1) "2"
+  }
+  ["y"]=>
+  array(1) {
+    ["z"]=>
+    string(1) "3"
+  }
+}
+"#,
+    );
+    // round175 case: ask-similar-text82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = 0; var_dump(similar_text('hello', 'hallo', $p), $p); $p2 = 0; var_dump(similar_text('abc', 'xyz', $p2), $p2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-similar-text82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-similar-text82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+float(80)
+int(0)
+float(0)
+"#,
+    );
+    // round175 case: ask-soundex82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(soundex('Smith'), soundex('Smyth'), soundex('hello'), metaphone('Smith'), metaphone('hello175'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-soundex82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-soundex82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "S530"
+string(4) "S530"
+string(4) "H400"
+string(3) "SM0"
+string(2) "HL"
+"#,
+    );
+    // round175 case: ask-str-increment82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_increment('a1'), str_increment('az'), str_decrement('b'), str_increment('a9')); try { var_dump(str_increment('')); } catch (ValueError $e) { var_dump('inc-empty-threw'); } try { var_dump(str_decrement('a')); } catch (ValueError $e) { var_dump('dec-a-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-str-increment82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-str-increment82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "a2"
+string(2) "ba"
+string(1) "a"
+string(2) "b0"
+string(15) "inc-empty-threw"
+string(11) "dec-a-threw"
+"#,
+    );
+    // round175 case: ask-str-ireplace82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_ireplace('HELLO', 'hi', 'Say HELLO'), str_ireplace(['a', 'B'], ['1', '2'], 'aAbB'), str_ireplace('x', 'y', 'no match'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-str-ireplace82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-str-ireplace82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "Say hi"
+string(4) "1122"
+string(8) "no match"
+"#,
+    );
+    // round175 case: ask-str-pad-numeric82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_pad('42', 6, '0', STR_PAD_LEFT), str_pad('7', 4, '*', STR_PAD_BOTH), str_pad('175', 2, 'x'), str_pad('', 3, '-', STR_PAD_RIGHT));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-str-pad-numeric82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-str-pad-numeric82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "000042"
+string(4) "*7**"
+string(3) "175"
+string(3) "---"
+"#,
+    );
+    // round175 case: ask-str-repeat82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_repeat('ab', 3), str_repeat('x', 0), str_repeat('175', 2)); try { var_dump(str_repeat('a', -1)); } catch (ValueError $e) { var_dump('repeat-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-str-repeat82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-str-repeat82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "ababab"
+string(0) ""
+string(6) "175175"
+string(16) "repeat-neg-threw"
+"#,
+    );
+    // round175 case: ask-str-replace-count82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = 'aaa bbb aaa'; $n = 0; $r = str_replace('aaa', 'X', $s, $n); var_dump($r, $n); $r2 = str_replace(['a', 'b'], ['1', '2'], 'aabbcc', $n2); var_dump($r2, $n2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-str-replace-count82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-str-replace-count82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "X bbb X"
+int(2)
+string(6) "1122cc"
+int(4)
+"#,
+    );
+    // round175 case: ask-str-shuffle82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = str_shuffle('abcdef'); $a = str_split($s); sort($a); var_dump($a, strlen($s)); $s2 = str_shuffle('175'); $a2 = str_split($s2); sort($a2); var_dump($a2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-str-shuffle82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-str-shuffle82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(6) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+  [3]=>
+  string(1) "d"
+  [4]=>
+  string(1) "e"
+  [5]=>
+  string(1) "f"
+}
+int(6)
+array(3) {
+  [0]=>
+  string(1) "1"
+  [1]=>
+  string(1) "5"
+  [2]=>
+  string(1) "7"
+}
+"#,
+    );
+    // round175 case: ask-str-split-unicode82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_split('abcdef', 2), str_split('ab', 1), str_split('a175b', 3)); $u = str_split('héllo', 1); var_dump(count($u), $u[0], $u[1]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-str-split-unicode82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-str-split-unicode82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(2) "ab"
+  [1]=>
+  string(2) "cd"
+  [2]=>
+  string(2) "ef"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(2) {
+  [0]=>
+  string(3) "a17"
+  [1]=>
+  string(2) "5b"
+}
+int(6)
+string(1) "h"
+string(1) "�"
+"#,
+    );
+    // round175 case: ask-strcmp-family82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strcmp('abc', 'abd'), strcmp('abc', 'abc'), strcasecmp('ABC', 'abc'), strncmp('abcdef', 'abcx', 3), strncmp('abcdef', 'abcx', 4), strnatcmp('a2', 'a10'), strnatcasecmp('A2', 'a10'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-strcmp-family82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-strcmp-family82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-1)
+int(0)
+int(0)
+int(0)
+int(-20)
+int(-1)
+int(-1)
+"#,
+    );
+    // round175 case: ask-strtr-array82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('hello world', ['hello' => 'hi', 'world' => '175']), strtr('aabbcc', 'abc', 'XYZ'), strtr('aXbXc', ['X' => '--']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-strtr-array82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-strtr-array82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "hi 175"
+string(6) "XXYYZZ"
+string(7) "a--b--c"
+"#,
+    );
+    // round175 case: ask-substr-count82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(substr_count('ababab', 'ab'), substr_count('aaaa', 'aa'), substr_count('hello world', 'o', 5), substr_count('abcabcabc', 'abc', 1, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-substr-count82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-substr-count82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(2)
+int(1)
+int(1)
+"#,
+    );
+    // round175 case: ask-trim-mask82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(trim('xx175yy', 'xy'), ltrim('175abc175', '012'), rtrim('abc175', '012'), trim(" \t hello175 \n"), trim('..a..', '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-trim-mask82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-trim-mask82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "175"
+string(8) "75abc175"
+string(6) "abc175"
+string(8) "hello175"
+string(1) "a"
+"#,
+    );
+    // round175 case: ask-wordwrap-cut82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(wordwrap('aaa bbb ccc ddd', 5, '|'), wordwrap('abcdefghij', 3, '-', true), wordwrap('one two three', 4, "\n", false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 ask-wordwrap-cut82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 ask-wordwrap-cut82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "aaa|bbb|ccc|ddd"
+string(13) "abc-def-ghi-j"
+string(13) "one
+two
+three"
+"#,
+    );
+    // round175 case: asl-array-combine82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_combine(['a', 'b'], [1, 2]), array_combine([], [])); try { var_dump(array_combine(['a'], [1, 2])); } catch (ValueError $e) { var_dump('combine-mismatch-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-combine82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-combine82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(0) {
+}
+string(22) "combine-mismatch-threw"
+"#,
+    );
+    // round175 case: asl-array-diff82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_diff([1, 2, 3], [2]), array_diff(['a', 'b'], ['b', 'c']), array_diff_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_diff_key(['a' => 1, 'b' => 2], ['b' => 9]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-diff82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-diff82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(3)
+}
+array(1) {
+  [0]=>
+  string(1) "a"
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round175 case: asl-array-fill82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill(0, 3, 'x'), array_fill(2, 2, 175), array_fill_keys(['a', 'b'], 0), array_fill(-1, 2, 'n'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-fill82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-fill82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+  [2]=>
+  string(1) "x"
+}
+array(2) {
+  [2]=>
+  int(175)
+  [3]=>
+  int(175)
+}
+array(2) {
+  ["a"]=>
+  int(0)
+  ["b"]=>
+  int(0)
+}
+array(2) {
+  [-1]=>
+  string(1) "n"
+  [0]=>
+  string(1) "n"
+}
+"#,
+    );
+    // round175 case: asl-array-filter-falsy82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_filter([0, 1, '', 'x', false, null, 2]), array_filter([1, 2, 3, 4], fn($v) => $v % 2 === 0), array_filter([], fn($v) => true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-filter-falsy82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-filter-falsy82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [1]=>
+  int(1)
+  [3]=>
+  string(1) "x"
+  [6]=>
+  int(2)
+}
+array(2) {
+  [1]=>
+  int(2)
+  [3]=>
+  int(4)
+}
+array(0) {
+}
+"#,
+    );
+    // round175 case: asl-array-intersect82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_intersect([1, 2, 3], [2, 3, 4]), array_intersect_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_intersect_key(['a' => 1, 'b' => 2], ['b' => 5]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-intersect82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-intersect82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round175 case: asl-array-is-list82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_is_list([1, 2, 3]), array_is_list(['a' => 1]), array_is_list([]), array_is_list([0 => 'a', 2 => 'b']), array_is_list([1 => 'a']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-is-list82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-is-list82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round175 case: asl-array-key-exists82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_key_exists('a', ['a' => null]), array_key_exists('b', ['a' => 1]), array_key_exists(0, [5, 6]), isset(['a' => null]['a']), key_exists('a', ['a' => 1]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-key-exists82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-key-exists82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round175 case: asl-array-keys-search82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_keys(['a' => 1, 'b' => 2, 'c' => 1], 1), array_keys([10, 20, 30]), array_search(2, [1, 2, 3]), array_search('2', [1, 2, 3], true), array_search(9, [1, 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-keys-search82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-keys-search82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "c"
+}
+array(3) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(1)
+  [2]=>
+  int(2)
+}
+int(1)
+bool(false)
+bool(false)
+"#,
+    );
+    // round175 case: asl-array-map-multi82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_map(fn($a, $b) => $a + $b, [1, 2], [10, 20]), array_map('strtoupper', ['a', 'b']), array_map(null, [1, 2], ['x', 'y']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-map-multi82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-map-multi82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(11)
+  [1]=>
+  int(22)
+}
+array(2) {
+  [0]=>
+  string(1) "A"
+  [1]=>
+  string(1) "B"
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "x"
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(1) "y"
+  }
+}
+"#,
+    );
+    // round175 case: asl-array-pad82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_pad([1, 2], 4, 0), array_pad([1, 2], -4, 0), array_pad([1], 1, 9), array_pad([], 2, 'x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-pad82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-pad82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(0)
+  [3]=>
+  int(0)
+}
+array(4) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(0)
+  [2]=>
+  int(1)
+  [3]=>
+  int(2)
+}
+array(1) {
+  [0]=>
+  int(1)
+}
+array(2) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+}
+"#,
+    );
+    // round175 case: asl-array-reduce-string82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reduce(['a', 'b', 'c'], fn($c, $v) => $c . $v, ''), array_reduce([1, 2, 3, 4], fn($c, $v) => $c + $v, 0), array_reduce([], fn($c, $v) => $c, 'dflt'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-reduce-string82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-reduce-string82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "abc"
+int(10)
+string(4) "dflt"
+"#,
+    );
+    // round175 case: asl-array-reverse82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reverse([1, 2, 3]), array_reverse(['a' => 1, 'b' => 2], true), array_reverse(['a' => 1, 'b' => 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-reverse82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-reverse82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round175 case: asl-array-search-strict82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(in_array('2', [1, 2, 3], true), in_array('2', [1, 2, 3]), in_array(2, ['1', '2'], true), in_array(2, ['1', '2']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-search-strict82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-search-strict82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round175 case: asl-array-slice-neg82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_slice([1, 2, 3, 4, 5], -2), array_slice([1, 2, 3, 4, 5], 1, -1), array_slice(['a' => 1, 'b' => 2, 'c' => 3], 1, 1, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-slice-neg82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-slice-neg82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(4)
+  [1]=>
+  int(5)
+}
+array(3) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+  [2]=>
+  int(4)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round175 case: asl-array-splice82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2, 3, 4]; var_dump(array_splice($a, 1, 2, [9, 8]), $a); $b = [1, 2, 3]; var_dump(array_splice($b, 1, 0, [7]), $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-splice82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-splice82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(9)
+  [2]=>
+  int(8)
+  [3]=>
+  int(4)
+}
+array(0) {
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(7)
+  [2]=>
+  int(2)
+  [3]=>
+  int(3)
+}
+"#,
+    );
+    // round175 case: asl-array-sum-strings82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_sum([1, 2, 3]), array_sum(['1', '2.5', 'x']), array_sum([]), array_product([2, 3, 4]), array_product([]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-sum-strings82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-sum-strings82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: array_sum(): Addition is not supported on type string in Command line code on line 1
+int(6)
+float(3.5)
+int(0)
+int(24)
+int(1)
+"#,
+    );
+    // round175 case: asl-array-unique82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_unique([1, 1, 2, 2, 3]), array_unique(['a', 'A', 'b'], SORT_STRING), array_unique(['1', 1, '1.0'], SORT_REGULAR), array_unique([1, 2, 1], SORT_NUMERIC));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-unique82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-unique82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(2)
+  [4]=>
+  int(3)
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "A"
+  [2]=>
+  string(1) "b"
+}
+array(1) {
+  [0]=>
+  string(1) "1"
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round175 case: asl-array-walk-recursive82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, [2, 3], 4]; array_walk_recursive($a, function (&$v) { $v *= 10; }); var_dump($a); $b = ['x' => 1, 'y' => ['z' => 2]]; $out = []; array_walk_recursive($b, function ($v, $k) use (&$out) { $out[] = "$k=$v"; }); var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-array-walk-recursive82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-array-walk-recursive82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(10)
+  [1]=>
+  array(2) {
+    [0]=>
+    int(20)
+    [1]=>
+    int(30)
+  }
+  [2]=>
+  int(40)
+}
+array(2) {
+  [0]=>
+  string(3) "x=1"
+  [1]=>
+  string(3) "z=2"
+}
+"#,
+    );
+    // round175 case: asl-compact-extract82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $b = 'two'; $c = compact('a', 'b'); var_dump($c); $vars = ['x' => 175, 'y' => 'z']; extract($vars); var_dump($x, $y); extract($vars, EXTR_PREFIX_ALL, 'p'); var_dump($p_x);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-compact-extract82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-compact-extract82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  string(3) "two"
+}
+int(175)
+string(1) "z"
+int(175)
+"#,
+    );
+    // round175 case: asl-list-assign82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"list($a, $b) = [1, 2]; var_dump($a, $b); [$x, , $z] = [10, 20, 30]; var_dump($x, $z); ['k' => $v] = ['k' => 175]; var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asl-list-assign82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asl-list-assign82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(10)
+int(30)
+int(175)
+"#,
+    );
+    // round175 case: asm-abs82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(abs(-5), abs(5), abs(-3.14), abs(0), abs(PHP_INT_MIN + 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-abs82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-abs82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(5)
+float(3.14)
+int(0)
+int(9223372036854775807)
+"#,
+    );
+    // round175 case: asm-base-convert82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base_convert('ff', 16, 10), base_convert('255', 10, 16), base_convert('1010', 2, 10), base_convert('175', 10, 2), base_convert('z', 36, 10));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-base-convert82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-base-convert82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "255"
+string(2) "ff"
+string(2) "10"
+string(8) "10101111"
+string(2) "35"
+"#,
+    );
+    // round175 case: asm-bindec-octdec82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(bindec('1010'), bindec('17517511'), octdec('17'), octdec('777'), hexdec('ff'), hexdec('FF'), hexdec('175'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-bindec-octdec82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-bindec-octdec82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Invalid characters passed for attempted conversion, these have been ignored in Command line code on line 1
+int(10)
+int(15)
+int(15)
+int(511)
+int(255)
+int(255)
+int(373)
+"#,
+    );
+    // round175 case: asm-ceil-floor-neg82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(ceil(1.2), ceil(-1.2), floor(1.8), floor(-1.8), ceil(5), floor(5), ceil(-0.5), floor(-0.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-ceil-floor-neg82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-ceil-floor-neg82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(2)
+float(-1)
+float(1)
+float(-2)
+float(5)
+float(5)
+float(-0)
+float(-1)
+"#,
+    );
+    // round175 case: asm-deg-rad82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(deg2rad(180), rad2deg(M_PI), deg2rad(90), rad2deg(M_PI_2), deg2rad(0), rad2deg(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-deg-rad82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-deg-rad82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.141592653589793)
+float(180)
+float(1.5707963267948966)
+float(90)
+float(0)
+float(0)
+"#,
+    );
+    // round175 case: asm-floatval-forms82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floatval('3.14'), floatval('1e3'), floatval('0x10'), floatval(' 2.5 '), floatval('abc'), floatval('175abc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-floatval-forms82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-floatval-forms82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(1000)
+float(0)
+float(2.5)
+float(0)
+float(175)
+"#,
+    );
+    // round175 case: asm-fmod82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fmod(5.5, 2), fmod(-5.5, 2), fmod(5.5, -2), fmod(10, 3), fmod(0, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-fmod82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-fmod82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(1.5)
+float(-1.5)
+float(1.5)
+float(1)
+float(0)
+"#,
+    );
+    // round175 case: asm-hypot-atan282
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(hypot(3, 4), hypot(5, 12), atan2(0, -1), atan2(1, 0), atan2(-1, -1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-hypot-atan282 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-hypot-atan282 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(5)
+float(13)
+float(3.141592653589793)
+float(1.5707963267948966)
+float(-2.356194490192345)
+"#,
+    );
+    // round175 case: asm-intdiv82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intdiv(7, 2), intdiv(-7, 2), intdiv(7, -2), intdiv(0, 5)); try { var_dump(intdiv(1, 0)); } catch (DivisionByZeroError $e) { var_dump('intdiv-zero-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-intdiv82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-intdiv82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(-3)
+int(-3)
+int(0)
+string(17) "intdiv-zero-threw"
+"#,
+    );
+    // round175 case: asm-intval-bases82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('42'), intval('4.9'), intval('0x1A', 0), intval('010', 8), intval('1010', 2), intval('ff', 16), intval('3.99e2'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-intval-bases82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-intval-bases82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+int(4)
+int(26)
+int(8)
+int(10)
+int(255)
+int(399)
+"#,
+    );
+    // round175 case: asm-is-numeric82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_numeric(42), is_numeric('42'), is_numeric('4.2'), is_numeric('0x1A'), is_numeric(' 42 '), is_numeric('abc'), is_numeric('1e3'), is_numeric(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-is-numeric82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-is-numeric82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round175 case: asm-log-variants82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(log(100), log(100, 10), log(8, 2), log10(1000), log1p(0), exp(1) > 2.7, exp(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-log-variants82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-log-variants82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4.605170185988092)
+float(2)
+float(3)
+float(3)
+float(0)
+bool(true)
+float(1)
+"#,
+    );
+    // round175 case: asm-mt-rand-seeded82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(175); var_dump(mt_rand(), mt_rand(), mt_rand(1, 10), mt_rand(5, 5)); mt_srand(175); var_dump(mt_rand());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-mt-rand-seeded82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-mt-rand-seeded82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1722470538)
+int(897159978)
+int(5)
+int(5)
+int(1722470538)
+"#,
+    );
+    // round175 case: asm-number-format82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(1754567.891, 2), number_format(1754.5, 0), number_format(1000, 2, ',', '.'), number_format(3.17559, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-number-format82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-number-format82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "1,754,567.89"
+string(5) "1,755"
+string(8) "1.000,00"
+string(5) "3.176"
+"#,
+    );
+    // round175 case: asm-pow-ints82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, 10), pow(3, 3), pow(2, -2), pow(0, 0), pow(-2, 3), pow(10, 0), pow(5, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-pow-ints82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-pow-ints82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1024)
+int(27)
+float(0.25)
+int(1)
+int(-8)
+int(1)
+int(25)
+"#,
+    );
+    // round175 case: asm-pow-zero-neg82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, -1), pow(0, 5), pow(1, 100), pow(-1, 2), pow(-1, 3)); try { $v = pow(0, -1); var_dump($v); } catch (DivisionByZeroError $e) { var_dump('pow-zero-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-pow-zero-neg82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-pow-zero-neg82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0.5)
+int(0)
+int(1)
+int(1)
+int(-1)
+
+Deprecated: Power of base 0 and negative exponent is deprecated in Command line code on line 1
+float(INF)
+"#,
+    );
+    // round175 case: asm-random-int-fixed82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(random_int(5, 5), random_int(0, 0), random_int(-3, -3), random_int(175, 175));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-random-int-fixed82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-random-int-fixed82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(0)
+int(-3)
+int(175)
+"#,
+    );
+    // round175 case: asm-round-precision82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(3.17559, 2), round(2.5), round(3.5), round(-2.5), round(175.456, -1), round(1.2345, 3, PHP_ROUND_HALF_DOWN), round(1.2355, 3, PHP_ROUND_HALF_UP));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-round-precision82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-round-precision82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.18)
+float(3)
+float(4)
+float(-3)
+float(180)
+float(1.234)
+float(1.236)
+"#,
+    );
+    // round175 case: asm-sqrt82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sqrt(16), sqrt(2), sqrt(0), sqrt(1024)); try { var_dump(sqrt(-1)); } catch (ValueError $e) { var_dump('sqrt-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-sqrt82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-sqrt82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4)
+float(1.4142135623730951)
+float(0)
+float(32)
+float(NAN)
+"#,
+    );
+    // round175 case: asm-trig82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sin(0), cos(0), tan(0), sin(M_PI_2), cos(M_PI), asin(1), acos(0), atan(1), atan2(1, 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asm-trig82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asm-trig82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1)
+float(0)
+float(1)
+float(-1)
+float(1.5707963267948966)
+float(1.5707963267948966)
+float(0.7853981633974483)
+float(0.7853981633974483)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_datetime_types_oop_round175() {
+    // Round 175: date/time eighty-sixth pass, types/casts eighty-sixth
+    // pass, OOP eighty-seventh pass. Date/time: fixed timestamps, date/
+    // gmdate codes, mktime/gmmktime, strtotime absolute/relative
+    // (fixed base),
+    // DateTime add/sub, date_diff, DateInterval format, DatePeriod,
+    // timezone offsets (DST), date_parse, checkdate, idate, getdate
+    // fixed, date_sunrise/sunset, createFromFormat '!' prefix,
+    // DateTime compare, DateTimeImmutable, timezone_name_from_abbr,
+    // microtime range,
+    // date_default_timezone_get/set. Types/casts: gettype all, settype chain,
+    // boolval, intval/floatval strings, __toString/Array-warning
+    // string cast, is_scalar/is_callable, empty variants, isset
+    // nested, var_dump types, print_r nested, var_export types,
+    // serialize roundtrip, json_encode types, (array)/(object)
+    // casts, type juggling, get_debug_type, is_countable/is_iterable,
+    // unset nested, float/string casts,
+    // bool casts. OOP: abstract + final, interfaces, trait alias/
+    // insteadof, backed enum, clone shallow, magic accessors,
+    // __call/__callStatic variadic, __invoke, __toString context,
+    // __debugInfo, __serialize/__unserialize, destructor order,
+    // late static binding, visibility reflection, anonymous class
+    // with args, class const visibility, instanceof self/parent,
+    // final method, readonly props, reflection methods.
+    // round175 case: asn-checkdate82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(checkdate(2, 29, 2024), checkdate(2, 29, 2023), checkdate(13, 1, 2023), checkdate(1, 0, 2023), checkdate(12, 31, 1999));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-checkdate82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-checkdate82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round175 case: asn-createfromformat-bang82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = DateTime::createFromFormat('!Y-m-d', '2023-11-14'); var_dump($d->format('Y-m-d H:i:s')); $d2 = DateTime::createFromFormat('!Y-m-d', '2024-13-40'); var_dump($d2->format('Y-m-d')); $d3 = DateTime::createFromFormat('!d/m/Y H:i', '14/11/2023 09:30'); var_dump($d3->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-createfromformat-bang82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-createfromformat-bang82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 00:00:00"
+string(10) "2025-02-09"
+string(19) "2023-11-14 09:30:00"
+"#,
+    );
+    // round175 case: asn-date-default-tz82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$old = date_default_timezone_get(); date_default_timezone_set('UTC'); var_dump(date_default_timezone_get()); date_default_timezone_set('Asia/Shanghai'); var_dump(date_default_timezone_get()); date_default_timezone_set($old);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-date-default-tz82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-date-default-tz82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "UTC"
+string(13) "Asia/Shanghai"
+"#,
+    );
+    // round175 case: asn-date-diff82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2023-01-01', new DateTimeZone('UTC')); $b = new DateTime('2023-11-14', new DateTimeZone('UTC')); $diff = $a->diff($b); var_dump($diff->days, $diff->m, $diff->d, $diff->invert); $diff2 = $b->diff($a); var_dump($diff2->invert, $diff2->days);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-date-diff82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-date-diff82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(317)
+int(10)
+int(13)
+int(0)
+int(1)
+int(317)
+"#,
+    );
+    // round175 case: asn-date-gmdate82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y', 1750000000), date('m/d', 1750000000), gmdate('H:i', 1750000000), date('l', 1750000000), date('D', 1750000000), date('z', 1750000000), date('W', 1750000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-date-gmdate82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-date-gmdate82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "2025"
+string(5) "06/15"
+string(5) "15:06"
+string(6) "Sunday"
+string(3) "Sun"
+string(3) "165"
+string(2) "24"
+"#,
+    );
+    // round175 case: asn-date-parse82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_parse('2023-11-14 12:30:45'), date_parse('2024-02-29 00:00:00')['day'], date_parse('not a date')['error_count'] > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-date-parse82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-date-parse82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(12) {
+  ["year"]=>
+  int(2023)
+  ["month"]=>
+  int(11)
+  ["day"]=>
+  int(14)
+  ["hour"]=>
+  int(12)
+  ["minute"]=>
+  int(30)
+  ["second"]=>
+  int(45)
+  ["fraction"]=>
+  float(0)
+  ["warning_count"]=>
+  int(0)
+  ["warnings"]=>
+  array(0) {
+  }
+  ["error_count"]=>
+  int(0)
+  ["errors"]=>
+  array(0) {
+  }
+  ["is_localtime"]=>
+  bool(false)
+}
+int(29)
+bool(true)
+"#,
+    );
+    // round175 case: asn-date-sunrise82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_sunrise(1750000000, SUNFUNCS_RET_TIMESTAMP, 37.7749, -175.4194, 90, 0) > 0, date_sunset(1750000000, SUNFUNCS_RET_TIMESTAMP, 37.7749, -175.4194, 90, 0) > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-date-sunrise82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-date-sunrise82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+bool(true)
+bool(true)
+"#,
+    );
+    // round175 case: asn-dateinterval-format82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = new DateInterval('P1Y2M3DT4H5M6S'); var_dump($i->format('%y years %m months %d days %h:%i:%s')); $i2 = DateInterval::createFromDateString('2 days'); var_dump($i2->d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-dateinterval-format82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-dateinterval-format82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(29) "1 years 2 months 3 days 4:5:6"
+int(2)
+"#,
+    );
+    // round175 case: asn-dateperiod82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$start = new DateTime('2023-11-01', new DateTimeZone('UTC')); $end = new DateTime('2023-11-04', new DateTimeZone('UTC')); $p = new DatePeriod($start, new DateInterval('P1D'), $end); $out = []; foreach ($p as $d) { $out[] = $d->format('Y-m-d'); } var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-dateperiod82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-dateperiod82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(10) "2023-11-01"
+  [1]=>
+  string(10) "2023-11-02"
+  [2]=>
+  string(10) "2023-11-03"
+}
+"#,
+    );
+    // round175 case: asn-datetime-add-sub82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2023-11-14 12:00:00', new DateTimeZone('UTC')); $d->add(new DateInterval('P1DT2H')); var_dump($d->format('Y-m-d H:i:s')); $d->sub(new DateInterval('P2D')); var_dump($d->format('Y-m-d H:i:s')); $d->modify('+3 hours'); var_dump($d->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-datetime-add-sub82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-datetime-add-sub82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-15 14:00:00"
+string(19) "2023-11-13 14:00:00"
+string(19) "2023-11-13 17:00:00"
+"#,
+    );
+    // round175 case: asn-datetime-compare82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2023-11-14', new DateTimeZone('UTC')); $b = new DateTime('2023-11-15', new DateTimeZone('UTC')); var_dump($a < $b, $a == $b, $a > $b, $a == new DateTime('2023-11-14', new DateTimeZone('UTC')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-datetime-compare82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-datetime-compare82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round175 case: asn-datetime-immutable82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTimeImmutable('2023-11-14 12:00:00', new DateTimeZone('UTC')); $d2 = $d->modify('+1 day'); var_dump($d->format('Y-m-d'), $d2->format('Y-m-d'), $d->add(new DateInterval('P1M'))->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-datetime-immutable82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-datetime-immutable82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2023-11-14"
+string(10) "2023-11-15"
+string(10) "2023-12-14"
+"#,
+    );
+    // round175 case: asn-getdate-fixed82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(getdate(1750000000)['year'], getdate(1750000000)['mon'], getdate(1750000000)['mday'], getdate(1750000000)['hours'], getdate(1750000000)['weekday']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-getdate-fixed82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-getdate-fixed82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2025)
+int(6)
+int(15)
+int(15)
+string(6) "Sunday"
+"#,
+    );
+    // round175 case: asn-idate82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(idate('Y', 1750000000), idate('m', 1750000000), idate('d', 1750000000), idate('H', 1750000000), idate('U', 1750000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-idate82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-idate82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2025)
+int(6)
+int(15)
+int(15)
+int(1750000000)
+"#,
+    );
+    // round175 case: asn-microtime-range82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_float(microtime(true)), microtime(true) > 0, is_string(microtime()), strlen(microtime()) > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-microtime-range82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-microtime-range82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round175 case: asn-mktime82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(mktime(12, 30, 0, 11, 14, 2023), gmmktime(12, 30, 0, 11, 14, 2023), mktime(0, 0, 0, 1, 1, 1970), mktime(23, 59, 59, 12, 31, 1999));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-mktime82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-mktime82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1699965000)
+int(1699965000)
+int(0)
+int(946684799)
+"#,
+    );
+    // round175 case: asn-strtotime-abs82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('2023-11-14 12:30:00'), strtotime('2024-02-29'), strtotime('2000-01-01'), strtotime('+1 day', 1750000000), strtotime('-1 week', 1750000000), strtotime('next Monday', 1750000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-strtotime-abs82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-strtotime-abs82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1699965000)
+int(1709164800)
+int(946684800)
+int(1750086400)
+int(1749395200)
+int(1750032000)
+"#,
+    );
+    // round175 case: asn-timestamps-fixed82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i:s', 1750000000), gmdate('Y-m-d H:i:s', 1750000000), date('U', 0), date('r', 1750000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-timestamps-fixed82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-timestamps-fixed82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2025-06-15 15:06:40"
+string(19) "2025-06-15 15:06:40"
+string(1) "0"
+string(31) "Sun, 15 Jun 2025 15:06:40 +0000"
+"#,
+    );
+    // round175 case: asn-timezone-abbr82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(timezone_name_from_abbr('EST'), timezone_name_from_abbr('CST', -21750, 0), timezone_name_from_abbr('XYZ') === false, timezone_name_from_abbr('', 28800, 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-timezone-abbr82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-timezone-abbr82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "America/New_York"
+string(15) "America/Chicago"
+bool(true)
+string(13) "Asia/Shanghai"
+"#,
+    );
+    // round175 case: asn-timezone-offsets82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$tz = new DateTimeZone('America/New_York'); var_dump($tz->getOffset(new DateTime('2023-01-15', $tz)), $tz->getOffset(new DateTime('2023-07-15', $tz))); $tz2 = new DateTimeZone('Asia/Shanghai'); var_dump($tz2->getOffset(new DateTime('2023-01-15', $tz2)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asn-timezone-offsets82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asn-timezone-offsets82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-18000)
+int(-14400)
+int(28800)
+"#,
+    );
+    // round175 case: aso-array-object-casts82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((array) 5, (array) 'x', (array) null, (object) ['a' => 1], (object) 5, (array) new stdClass(), (object) 'str');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-array-object-casts82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-array-object-casts82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  int(5)
+}
+array(1) {
+  [0]=>
+  string(1) "x"
+}
+array(0) {
+}
+object(stdClass)#1 (1) {
+  ["a"]=>
+  int(1)
+}
+object(stdClass)#2 (1) {
+  ["scalar"]=>
+  int(5)
+}
+array(0) {
+}
+object(stdClass)#3 (1) {
+  ["scalar"]=>
+  string(3) "str"
+}
+"#,
+    );
+    // round175 case: aso-bool-cast82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((bool) 1, (bool) 0, (bool) '', (bool) '0', (bool) '00', (bool) [], (bool) [0], (bool) null, (bool) 'false', (bool) 0.0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-bool-cast82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-bool-cast82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round175 case: aso-boolval82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(boolval(0), boolval(1), boolval(''), boolval('0'), boolval('00'), boolval([]), boolval([0]), boolval(null), boolval('false'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-boolval82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-boolval82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round175 case: aso-empty-variants82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(empty(0), empty('0'), empty(''), empty([]), empty(null), empty(false), empty('x'), empty([0]), empty(0.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-empty-variants82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-empty-variants82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round175 case: aso-float-string82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((float) '3.14', (float) 175, (int) 3.99, (int) -3.99, (string) 1e3, (bool) '1', (bool) '0', (bool) 0.5);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-float-string82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-float-string82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(175)
+int(3)
+int(-3)
+string(4) "1000"
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round175 case: aso-get-debug-type82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(get_debug_type(1), get_debug_type('x'), get_debug_type([]), get_debug_type(null), get_debug_type(new stdClass()), get_debug_type(1.5), get_debug_type(true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-get-debug-type82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-get-debug-type82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(6) "string"
+string(5) "array"
+string(4) "null"
+string(8) "stdClass"
+string(5) "float"
+string(4) "bool"
+"#,
+    );
+    // round175 case: aso-gettype-all82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gettype(1), gettype(1.5), gettype('x'), gettype(true), gettype(null), gettype([]), gettype(new stdClass()), gettype(function () {}), gettype(fopen('php://memory', 'r')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-gettype-all82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-gettype-all82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+string(6) "object"
+string(8) "resource"
+"#,
+    );
+    // round175 case: aso-intval-floatval-strings82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('175abc'), intval('  42  '), floatval('1.5e3'), floatval('.5'), intval(true), intval(false), intval(null), floatval(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-intval-floatval-strings82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-intval-floatval-strings82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(175)
+int(42)
+float(1500)
+float(0.5)
+int(1)
+int(0)
+int(0)
+float(0)
+"#,
+    );
+    // round175 case: aso-is-countable-iterable82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_countable([]), is_countable(new ArrayObject()), is_countable('x'), is_iterable([]), is_iterable(new ArrayIterator([1])), is_iterable('x'), is_iterable(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-is-countable-iterable82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-is-countable-iterable82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round175 case: aso-is-scalar-callable82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_scalar(1), is_scalar('x'), is_scalar([]), is_scalar(null), is_callable('strlen'), is_callable('nosuchfn175'), is_callable(fn() => 1), is_callable([new stdClass(), 'm']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-is-scalar-callable82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-is-scalar-callable82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round175 case: aso-isset-nested82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['y' => 1], 'n' => null]; var_dump(isset($a['x']), isset($a['x']['y']), isset($a['x']['z']), isset($a['n']), isset($a['m']), isset($a['x']['y']['z']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-isset-nested82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-isset-nested82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round175 case: aso-json-encode-types82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode([1, 'a', true, null]), json_encode(['k' => 1]), json_encode(175), json_encode('s'), json_encode(1.5), json_encode([]), json_encode(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-json-encode-types82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-json-encode-types82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "[1,"a",true,null]"
+string(7) "{"k":1}"
+string(3) "175"
+string(3) ""s""
+string(3) "1.5"
+string(2) "[]"
+string(2) "{}"
+"#,
+    );
+    // round175 case: aso-print-r-nested82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(print_r([1, ['a' => 2], 'x' => [3, 4]], true)); var_dump(print_r(new stdClass(), true) !== '');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-print-r-nested82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-print-r-nested82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(162) "Array
+(
+    [0] => 1
+    [1] => Array
+        (
+            [a] => 2
+        )
+
+    [x] => Array
+        (
+            [0] => 3
+            [1] => 4
+        )
+
+)
+"
+bool(true)
+"#,
+    );
+    // round175 case: aso-serialize-roundtrip82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => [2, 3]]; $s = serialize($a); var_dump($s, unserialize($s) === $a); var_dump(serialize(175), unserialize(serialize(1.5)), unserialize(serialize('str')), unserialize(serialize(null)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-serialize-roundtrip82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-serialize-roundtrip82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(48) "a:2:{s:1:"x";i:1;s:1:"y";a:2:{i:0;i:2;i:1;i:3;}}"
+bool(true)
+string(6) "i:175;"
+float(1.5)
+string(3) "str"
+NULL
+"#,
+    );
+    // round175 case: aso-settype-chain82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = '42'; settype($v, 'int'); var_dump($v); settype($v, 'string'); var_dump($v); settype($v, 'bool'); var_dump($v); settype($v, 'float'); var_dump($v); settype($v, 'array'); var_dump($v); settype($v, 'null'); var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-settype-chain82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-settype-chain82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+string(2) "42"
+bool(true)
+float(1)
+array(1) {
+  [0]=>
+  float(1)
+}
+NULL
+"#,
+    );
+    // round175 case: aso-tostring-array-warning82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((string) 42, (string) 3.14, (string) true, (string) null, (string) [1, 2]); $o = new class { public function __toString(): string { return 'obj175'; } }; var_dump((string) $o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-tostring-array-warning82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-tostring-array-warning82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: Array to string conversion in Command line code on line 1
+string(2) "42"
+string(4) "3.14"
+string(1) "1"
+string(0) ""
+string(5) "Array"
+string(6) "obj175"
+"#,
+    );
+    // round175 case: aso-type-juggling82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump('10' + 2, '10' . 2, '3' * '4', '10' - '2', '175' == 175, '175' === 175, '0x10' + 0, '1e2' + 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-type-juggling82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-type-juggling82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: A non-numeric value encountered in Command line code on line 1
+int(12)
+string(3) "102"
+int(12)
+int(8)
+bool(true)
+bool(false)
+int(0)
+float(100)
+"#,
+    );
+    // round175 case: aso-unset-nested82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => 2, 'z' => ['p' => 3]]; unset($a['y']); var_dump($a); unset($a['z']['p']); var_dump($a); $v = 5; unset($v); var_dump(isset($v));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-unset-nested82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-unset-nested82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["x"]=>
+  int(1)
+  ["z"]=>
+  array(1) {
+    ["p"]=>
+    int(3)
+  }
+}
+array(2) {
+  ["x"]=>
+  int(1)
+  ["z"]=>
+  array(0) {
+  }
+}
+bool(false)
+"#,
+    );
+    // round175 case: aso-var-dump-types82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(175, 1.5, 's', true, false, null, [1, 'a'], new stdClass());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-var-dump-types82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-var-dump-types82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(175)
+float(1.5)
+string(1) "s"
+bool(true)
+bool(false)
+NULL
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  string(1) "a"
+}
+object(stdClass)#1 (0) {
+}
+"#,
+    );
+    // round175 case: aso-var-export-types82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(var_export([1, 'a', true, null], true), var_export(3.14, true), var_export('s175', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 aso-var-export-types82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 aso-var-export-types82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(57) "array (
+  0 => 1,
+  1 => 'a',
+  2 => true,
+  3 => NULL,
+)"
+string(4) "3.14"
+string(6) "'s175'"
+"#,
+    );
+    // round175 case: asp-abstract-final82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class Abs175 { abstract public function m(): string; public function n(): string { return 'n175'; } } final class Fin175 extends Abs175 { public function m(): string { return 'm175'; } } $o = new Fin175(); var_dump($o->m(), $o->n());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-abstract-final82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-abstract-final82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "m175"
+string(4) "n175"
+"#,
+    );
+    // round175 case: asp-anon-class-args82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new class(175, 'x') { public function __construct(public int $n, public string $s) {} public function get(): string { return $this->n . $this->s; } }; var_dump($o->get(), get_class($o) !== '');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-anon-class-args82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-anon-class-args82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "175x"
+bool(true)
+"#,
+    );
+    // round175 case: asp-backed-enum82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum Suit175: string { case Hearts = 'H'; case Spades = 'S'; } var_dump(Suit175::Hearts->value, Suit175::from('S'), Suit175::tryFrom('X'), Suit175::cases());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-backed-enum82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-backed-enum82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "H"
+enum(Suit175::Spades)
+NULL
+array(2) {
+  [0]=>
+  enum(Suit175::Hearts)
+  [1]=>
+  enum(Suit175::Spades)
+}
+"#,
+    );
+    // round175 case: asp-call-variadic82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Cv175 { public function __call(string $n, array $args): string { return $n . ':' . implode(',', $args); } public static function __callStatic(string $n, array $args): string { return 'static:' . $n . ':' . count($args); } } $o = new Cv175(); var_dump($o->foo(1, 2), $o->bar(), Cv175::baz('a', 'b', 'c'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-call-variadic82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-call-variadic82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "foo:1,2"
+string(4) "bar:"
+string(12) "static:baz:3"
+"#,
+    );
+    // round175 case: asp-class-const-visibility82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Cc175 { public const P = 1; protected const R = 2; private const V = 3; public static function getR(): int { return self::R; } } var_dump(Cc175::P, Cc175::getR()); $r = new ReflectionClass('Cc175'); var_dump($r->getConstant('P'), $r->getReflectionConstant('R')->isProtected());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-class-const-visibility82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-class-const-visibility82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(1)
+bool(true)
+"#,
+    );
+    // round175 case: asp-clone-shallow82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Sh175 { public stdClass $o; public function __construct() { $this->o = new stdClass(); $this->o->v = 1; } } $a = new Sh175(); $b = clone $a; $b->o->v = 175; var_dump($a->o->v, $b->o->v, $a !== $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-clone-shallow82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-clone-shallow82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(175)
+int(175)
+bool(true)
+"#,
+    );
+    // round175 case: asp-debuginfo82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Di175 { private string $s = 'secret175'; public int $n = 5; public function __debugInfo(): array { return ['n' => $this->n, 'shown' => true]; } } $o = new Di175(); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-debuginfo82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-debuginfo82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(Di175)#1 (2) {
+  ["n"]=>
+  int(5)
+  ["shown"]=>
+  bool(true)
+}
+"#,
+    );
+    // round175 case: asp-destructor-order82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Dt175 { public string $n; public function __construct(string $n) { $this->n = $n; } public function __destruct() { echo 'd:' . $this->n . '|'; } } $a = new Dt175('a'); $b = new Dt175('b'); unset($a); echo 'mid|'; unset($b); echo 'end|';"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-destructor-order82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-destructor-order82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"d:a|mid|d:b|end|"#,
+    );
+    // round175 case: asp-final-method82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Fm175 { final public function f(): string { return 'final175'; } } class Fm175b extends Fm175 { public function g(): string { return $this->f(); } } $o = new Fm175b(); var_dump($o->f(), $o->g());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-final-method82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-final-method82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "final175"
+string(8) "final175"
+"#,
+    );
+    // round175 case: asp-instanceof-self-parent82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Par175 { } class Ch175 extends Par175 { public function check(): array { return [$this instanceof self, $this instanceof parent, $this instanceof Par175]; } } $o = new Ch175(); var_dump($o->check());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-instanceof-self-parent82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-instanceof-self-parent82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  bool(true)
+  [1]=>
+  bool(true)
+  [2]=>
+  bool(true)
+}
+"#,
+    );
+    // round175 case: asp-interfaces82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface If175 { public function a(): int; } interface If175b extends If175 { public function b(): int; } class Impl175 implements If175b { public function a(): int { return 1; } public function b(): int { return 2; } } $o = new Impl175(); var_dump($o instanceof If175, $o instanceof If175b, $o->a(), $o->b());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-interfaces82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-interfaces82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+int(1)
+int(2)
+"#,
+    );
+    // round175 case: asp-invoke82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Inv175 { public function __invoke(int $x, int $y = 10): int { return $x + $y; } } $o = new Inv175(); var_dump($o(1), $o(2, 3), is_callable($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-invoke82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-invoke82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(11)
+int(5)
+bool(true)
+"#,
+    );
+    // round175 case: asp-late-static-binding82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Lb175 { public static string $who = 'base'; public static function who(): string { return static::$who; } } class Lb175b extends Lb175 { public static string $who = 'child175'; } var_dump(Lb175::who(), Lb175b::who());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-late-static-binding82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-late-static-binding82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "base"
+string(8) "child175"
+"#,
+    );
+    // round175 case: asp-magic-accessors82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Mg175 { private array $d = []; public function __get(string $n): mixed { return $this->d[$n] ?? 'none175'; } public function __set(string $n, mixed $v): void { $this->d[$n] = $v; } public function __isset(string $n): bool { return isset($this->d[$n]); } public function __unset(string $n): void { unset($this->d[$n]); } } $o = new Mg175(); $o->x = 5; var_dump($o->x, $o->y, isset($o->x)); unset($o->x); var_dump(isset($o->x));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-magic-accessors82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-magic-accessors82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+string(7) "none175"
+bool(true)
+bool(false)
+"#,
+    );
+    // round175 case: asp-readonly-props82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Ro175 { public function __construct(public readonly int $n, public readonly string $s) {} } $o = new Ro175(175, 'r'); var_dump($o->n, $o->s); try { $o->n = 5; } catch (Error $e) { var_dump('readonly-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-readonly-props82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-readonly-props82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(175)
+string(1) "r"
+string(14) "readonly-threw"
+"#,
+    );
+    // round175 case: asp-reflection-methods82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Rm175 { public function a(): void {} public static function b(): void {} private function c(): void {} } $r = new ReflectionClass('Rm175'); $ms = []; foreach ($r->getMethods() as $m) { $ms[] = [$m->getName(), $m->isStatic(), $m->isPublic(), $m->isPrivate()]; } sort($ms); var_dump($ms);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-reflection-methods82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-reflection-methods82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(4) {
+    [0]=>
+    string(1) "a"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [1]=>
+  array(4) {
+    [0]=>
+    string(1) "b"
+    [1]=>
+    bool(true)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [2]=>
+  array(4) {
+    [0]=>
+    string(1) "c"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(true)
+  }
+}
+"#,
+    );
+    // round175 case: asp-serialize-magic82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Sm175 { public int $a = 1; public string $b = 'x'; public function __serialize(): array { return ['a' => $this->a, 'b' => $this->b]; } public function __unserialize(array $d): void { $this->a = $d['a']; $this->b = $d['b']; } } $o = new Sm175(); $s = serialize($o); var_dump($s); $o2 = unserialize($s); var_dump($o2->a, $o2->b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-serialize-magic82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-serialize-magic82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(44) "O:5:"Sm175":2:{s:1:"a";i:1;s:1:"b";s:1:"x";}"
+int(1)
+string(1) "x"
+"#,
+    );
+    // round175 case: asp-tostring-context82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Ts175 { public function __toString(): string { return 'ts175'; } } $o = new Ts175(); var_dump("x$o", $o . '', sprintf('%s', $o), strtoupper($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-tostring-context82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-tostring-context82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "xts175"
+string(5) "ts175"
+string(5) "ts175"
+string(5) "TS175"
+"#,
+    );
+    // round175 case: asp-trait-alias82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"trait Tr175a { public function say(): string { return 'a175'; } } trait Tr175b { public function say(): string { return 'b175'; } } class Use175 { use Tr175a, Tr175b { Tr175a::say as sayA; Tr175b::say insteadof Tr175a; } } $o = new Use175(); var_dump($o->say(), $o->sayA());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-trait-alias82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-trait-alias82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "b175"
+string(4) "a175"
+"#,
+    );
+    // round175 case: asp-visibility-reflection82
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Vr175 { public int $pub = 1; protected int $pro = 2; private int $pri = 3; public function m(): void {} protected function mp(): void {} } $r = new ReflectionClass('Vr175'); $props = []; foreach ($r->getProperties() as $p) { $props[] = [$p->getName(), $p->isPublic(), $p->isProtected(), $p->isPrivate()]; } var_dump($props); var_dump(count($r->getMethods()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round175 asp-visibility-reflection82 rc: {out} {err}");
+    assert_eq!(err, "", "round175 asp-visibility-reflection82 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(4) {
+    [0]=>
+    string(3) "pub"
+    [1]=>
+    bool(true)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(false)
+  }
+  [1]=>
+  array(4) {
+    [0]=>
+    string(3) "pro"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [2]=>
+  array(4) {
+    [0]=>
+    string(3) "pri"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(true)
+  }
+}
+int(2)
+"#,
+    );
+}
