@@ -1,0 +1,114 @@
+name: Build binaries
+
+# Manual trigger only: run from the Actions tab (Run workflow).
+# Builds the `php` binary (src/bin/php.rs) on Linux, Windows and macOS
+# and uploads one artifact per OS.
+#
+# Status:
+# - Linux (ubuntu-24.04, x86_64) is the working target: it mirrors the
+#   local build (php-src checked out as a sibling dir, PCRE2 10.44 built
+#   from source into ~/.local/pcre2, system libsqlite3/libonig/zlib).
+# - Windows and macOS are experimental (continue-on-error): build.rs
+#   currently hardcodes the x86_64 SysV ELF fcontext asm pair
+#   (make/jump_x86_64_sysv_elf_gas.S) and asserts
+#   $HOME/.local/pcre2/lib/libpcre2-8.so, so those jobs fail until
+#   build.rs is ported to the per-platform asm variants in
+#   php-src/Zend/asm (x86_64_ms_pe, x86_64_sysv_macho, arm64_aapcs)
+#   and to a portable PCRE2 lookup. They stay in the matrix so the
+#   port can be validated from the Actions tab as soon as it lands.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            experimental: false
+            php_bin: php
+            artifact: php-linux-x86_64
+          - os: windows-2022
+            experimental: true
+            php_bin: php.exe
+            artifact: php-windows-x86_64
+          - os: macos-14
+            experimental: true
+            php_bin: php
+            artifact: php-macos-arm64
+    steps:
+      - name: Check out php-c2rust
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          path: php-c2rust
+
+      # build.rs expects php-src as a sibling of the crate (../php-src),
+      # so both repos are checked out side by side, like ~/workspace.
+      - name: Check out php-src (sibling)
+        uses: actions/checkout@v4
+        with:
+          repository: php/php-src
+          ref: fc925de6 # PHP 8.5.14-dev, the commit the translation tracks
+          fetch-depth: 1
+          path: php-src
+
+      - name: Install Rust 1.99.0
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.0
+
+      - name: Install system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libsqlite3-dev libonig-dev zlib1g-dev
+
+      - name: Install system libraries (macOS)
+        if: runner.os == 'macOS'
+        run: brew install sqlite oniguruma
+
+      # Provides sqlite3/oniguruma/zlib/pcre2 for the future Windows port;
+      # build.rs still asserts the $HOME/.local/pcre2 .so path, so this
+      # job is expected to fail until build.rs is ported (see header).
+      - name: Install system libraries (Windows)
+        if: runner.os == 'Windows'
+        run: vcpkg install sqlite3 oniguruma zlib pcre2
+
+      # build.rs asserts $HOME/.local/pcre2/lib/libpcre2-8.so exists
+      # (PCRE2 10.44; the system 10.42 lacks PCRE2_EXTRA_CASELESS_RESTRICT).
+      - name: Build PCRE2 10.44 (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          curl -L -o /tmp/pcre2-10.44.tar.gz https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.44/pcre2-10.44.tar.gz
+          tar -xzf /tmp/pcre2-10.44.tar.gz -C /tmp
+          cd /tmp/pcre2-10.44
+          ./configure --prefix="$HOME/.local/pcre2" --enable-jit
+          make -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
+          make install
+
+      - name: Build release binary
+        working-directory: php-c2rust
+        run: cargo build --release --locked --bin php
+
+      - name: Smoke test
+        working-directory: php-c2rust
+        shell: bash
+        run: |
+          ./target/release/${{ matrix.php_bin }} -v
+          ./target/release/${{ matrix.php_bin }} -r 'echo "php-c2rust ok\n";'
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: php-c2rust/target/release/${{ matrix.php_bin }}
+          if-no-files-found: error
