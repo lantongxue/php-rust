@@ -16,6 +16,14 @@ name: Build binaries
 #   php-src/Zend/asm (x86_64_ms_pe, x86_64_sysv_macho, arm64_aapcs)
 #   and to a portable PCRE2 lookup. They stay in the matrix so the
 #   port can be validated from the Actions tab as soon as it lands.
+# - macOS runs on macos-15: GitHub retired the macos-14 image on
+#   2026-11-02, and jobs targeting it are cancelled before they start
+#   with "The configuration 'macos-14-arm64-us-default' is not
+#   supported" (run 47768348802).
+# - The php-src ref below MUST be the full 40-char SHA: actions/checkout
+#   treats anything shorter as a branch/tag name and fetches
+#   +refs/heads/<ref>* — the 8-char short SHA fc925de6 failed every
+#   checkout (run 47768348802, ubuntu + windows) with git exit 1.
 
 on:
   workflow_dispatch:
@@ -40,7 +48,7 @@ jobs:
             experimental: true
             php_bin: php.exe
             artifact: php-windows-x86_64
-          - os: macos-14
+          - os: macos-15
             experimental: true
             php_bin: php
             artifact: php-macos-arm64
@@ -57,7 +65,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: php/php-src
-          ref: fc925de6 # PHP 8.5.14-dev, the commit the translation tracks
+          ref: fc925de68d3a098b44f02b37b366277012096e43 # PHP 8.5.14-dev, the commit the translation tracks (full SHA — see header)
           fetch-depth: 1
           path: php-src
 
