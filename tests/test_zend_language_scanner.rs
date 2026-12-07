@@ -311023,3 +311023,2777 @@ int(2)
 "#,
     );
 }
+#[test]
+fn end_to_end_cli_strings_arrays_math_round197() {
+    // Round 197: scouting found no new engine gap (360 cases
+    // across 18 batteries BLQ-BMH, 360 SAME, 0 DIFF), so no engine
+    // code changed (R24 precedent). Strings one hundred ninth pass:
+    // str_replace count, substr_count, str_split unicode, str_pad
+    // numeric, wordwrap cut, str_repeat, strtr array, trim masks,
+    // explode empty/limit ValueError, implode nested Array-warning,
+    // strcmp family, levenshtein costs, similar_text percent,
+    // soundex/metaphone, str_shuffle sorted, chunk_split,
+    // str_ireplace, parse_str, str_increment/str_decrement,
+    // htmlspecialchars; arrays one hundred eighth pass: array_combine
+    // (mismatch ValueError), array_diff/assoc/key, array_intersect/
+    // assoc/key, array_fill/fill_keys, array_pad, array_reverse,
+    // array_slice negative, array_splice, array_keys search,
+    // array_search/in_array strict, array_sum strings, array_unique
+    // regular, array_walk_recursive, array_map multi, array_filter
+    // falsy, array_reduce string, list() assign, array_key_exists,
+    // array_is_list, compact/extract; numbers/math one hundred eighth pass:
+    // pow ints, sqrt ValueError, log variants, round precision, ceil/floor
+    // negative, abs, intdiv DivisionByZeroError, fmod, deg/rad, trig, hypot/atan2,
+    // bindec/octdec, hexdec, base_convert, number_format,
+    // is_numeric, intval bases, floatval forms, mt_rand seeded,
+    // random_int fixed, pow zero-negative throw.
+    // round197 case: blq-chunk-split104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(chunk_split('abcdef', 2, '-'), chunk_split('abcdefgh', 3, '|'), chunk_split('ab', 5, '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-chunk-split104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-chunk-split104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(9) "ab-cd-ef-"
+string(11) "abc|def|gh|"
+string(3) "ab."
+"#,
+    );
+    // round197 case: blq-explode-limit104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(explode(',', 'a,b,c,d', 2), explode(',', 'a,b,c', -1), explode(':', 'a:b:c', 0), explode('|', 'nodelim')); try { var_dump(explode('', 'abc')); } catch (ValueError $e) { var_dump('explode-empty-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-explode-limit104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-explode-limit104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(5) "b,c,d"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(1) {
+  [0]=>
+  string(5) "a:b:c"
+}
+array(1) {
+  [0]=>
+  string(7) "nodelim"
+}
+string(19) "explode-empty-threw"
+"#,
+    );
+    // round197 case: blq-htmlspecialchars104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(htmlspecialchars('<a href="x">&\'197\'</a>', ENT_QUOTES, 'UTF-8'), htmlspecialchars_decode('&lt;b&gt; &amp; &quot;q&quot;', ENT_QUOTES), htmlentities('a<b>&"c"', ENT_QUOTES, 'UTF-8'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-htmlspecialchars104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-htmlspecialchars104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(58) "&lt;a href=&quot;x&quot;&gt;&amp;&#039;197&#039;&lt;/a&gt;"
+string(9) "<b> & "q""
+string(28) "a&lt;b&gt;&amp;&quot;c&quot;"
+"#,
+    );
+    // round197 case: blq-implode-nested104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(implode('-', [1, 2, 3]), implode('', ['a', 'b']), implode(',', [])); $n = [1, [2, 3]]; var_dump(@implode(',', $n));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-implode-nested104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-implode-nested104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(5) "1-2-3"
+string(2) "ab"
+string(0) ""
+string(7) "1,Array"
+"#,
+    );
+    // round197 case: blq-levenshtein104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(levenshtein('kitten', 'sitting'), levenshtein('abc', 'abc'), levenshtein('flaw', 'lawn'), levenshtein('a', 'b', 1, 2, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-levenshtein104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-levenshtein104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(0)
+int(2)
+int(2)
+"#,
+    );
+    // round197 case: blq-parse-str104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"parse_str('a=1&b=2&c=hello+world', $o); var_dump($o); parse_str('x[]=1&x[]=2&y[z]=3', $o2); var_dump($o2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-parse-str104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-parse-str104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  ["a"]=>
+  string(1) "1"
+  ["b"]=>
+  string(1) "2"
+  ["c"]=>
+  string(11) "hello world"
+}
+array(2) {
+  ["x"]=>
+  array(2) {
+    [0]=>
+    string(1) "1"
+    [1]=>
+    string(1) "2"
+  }
+  ["y"]=>
+  array(1) {
+    ["z"]=>
+    string(1) "3"
+  }
+}
+"#,
+    );
+    // round197 case: blq-similar-text104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$p = 0; var_dump(similar_text('hello', 'hallo', $p), $p); $p2 = 0; var_dump(similar_text('abc', 'xyz', $p2), $p2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-similar-text104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-similar-text104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(4)
+float(80)
+int(0)
+float(0)
+"#,
+    );
+    // round197 case: blq-soundex104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(soundex('Smith'), soundex('Smyth'), soundex('hello'), metaphone('Smith'), metaphone('hello197'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-soundex104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-soundex104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "S530"
+string(4) "S530"
+string(4) "H400"
+string(3) "SM0"
+string(2) "HL"
+"#,
+    );
+    // round197 case: blq-str-increment104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_increment('a1'), str_increment('az'), str_decrement('b'), str_increment('a9')); try { var_dump(str_increment('')); } catch (ValueError $e) { var_dump('inc-empty-threw'); } try { var_dump(str_decrement('a')); } catch (ValueError $e) { var_dump('dec-a-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-str-increment104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-str-increment104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(2) "a2"
+string(2) "ba"
+string(1) "a"
+string(2) "b0"
+string(15) "inc-empty-threw"
+string(11) "dec-a-threw"
+"#,
+    );
+    // round197 case: blq-str-ireplace104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_ireplace('HELLO', 'hi', 'Say HELLO'), str_ireplace(['a', 'B'], ['1', '2'], 'aAbB'), str_ireplace('x', 'y', 'no match'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-str-ireplace104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-str-ireplace104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "Say hi"
+string(4) "1122"
+string(8) "no match"
+"#,
+    );
+    // round197 case: blq-str-pad-numeric104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_pad('42', 6, '0', STR_PAD_LEFT), str_pad('7', 4, '*', STR_PAD_BOTH), str_pad('197', 2, 'x'), str_pad('', 3, '-', STR_PAD_RIGHT));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-str-pad-numeric104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-str-pad-numeric104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "000042"
+string(4) "*7**"
+string(3) "197"
+string(3) "---"
+"#,
+    );
+    // round197 case: blq-str-repeat104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_repeat('ab', 3), str_repeat('x', 0), str_repeat('197', 2)); try { var_dump(str_repeat('a', -1)); } catch (ValueError $e) { var_dump('repeat-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-str-repeat104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-str-repeat104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "ababab"
+string(0) ""
+string(6) "197197"
+string(16) "repeat-neg-threw"
+"#,
+    );
+    // round197 case: blq-str-replace-count104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = 'aaa bbb aaa'; $n = 0; $r = str_replace('aaa', 'X', $s, $n); var_dump($r, $n); $r2 = str_replace(['a', 'b'], ['1', '2'], 'aabbcc', $n2); var_dump($r2, $n2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-str-replace-count104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-str-replace-count104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "X bbb X"
+int(2)
+string(6) "1122cc"
+int(4)
+"#,
+    );
+    // round197 case: blq-str-shuffle104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$s = str_shuffle('abcdef'); $a = str_split($s); sort($a); var_dump($a, strlen($s)); $s2 = str_shuffle('197'); $a2 = str_split($s2); sort($a2); var_dump($a2);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-str-shuffle104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-str-shuffle104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(6) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+  [2]=>
+  string(1) "c"
+  [3]=>
+  string(1) "d"
+  [4]=>
+  string(1) "e"
+  [5]=>
+  string(1) "f"
+}
+int(6)
+array(3) {
+  [0]=>
+  string(1) "1"
+  [1]=>
+  string(1) "7"
+  [2]=>
+  string(1) "9"
+}
+"#,
+    );
+    // round197 case: blq-str-split-unicode104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(str_split('abcdef', 2), str_split('ab', 1), str_split('a197b', 3)); $u = str_split('héllo', 1); var_dump(count($u), $u[0], $u[1]);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-str-split-unicode104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-str-split-unicode104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(2) "ab"
+  [1]=>
+  string(2) "cd"
+  [2]=>
+  string(2) "ef"
+}
+array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "b"
+}
+array(2) {
+  [0]=>
+  string(3) "a19"
+  [1]=>
+  string(2) "7b"
+}
+int(6)
+string(1) "h"
+string(1) "�"
+"#,
+    );
+    // round197 case: blq-strcmp-family104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strcmp('abc', 'abd'), strcmp('abc', 'abc'), strcasecmp('ABC', 'abc'), strncmp('abcdef', 'abcx', 3), strncmp('abcdef', 'abcx', 4), strnatcmp('a2', 'a10'), strnatcasecmp('A2', 'a10'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-strcmp-family104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-strcmp-family104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-1)
+int(0)
+int(0)
+int(0)
+int(-20)
+int(-1)
+int(-1)
+"#,
+    );
+    // round197 case: blq-strtr-array104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtr('hello world', ['hello' => 'hi', 'world' => '197']), strtr('aabbcc', 'abc', 'XYZ'), strtr('aXbXc', ['X' => '--']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-strtr-array104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-strtr-array104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "hi 197"
+string(6) "XXYYZZ"
+string(7) "a--b--c"
+"#,
+    );
+    // round197 case: blq-substr-count104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(substr_count('ababab', 'ab'), substr_count('aaaa', 'aa'), substr_count('hello world', 'o', 5), substr_count('abcabcabc', 'abc', 1, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-substr-count104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-substr-count104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(2)
+int(1)
+int(1)
+"#,
+    );
+    // round197 case: blq-trim-mask104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(trim('xx197yy', 'xy'), ltrim('197abc197', '012'), rtrim('abc197', '012'), trim(" \t hello197 \n"), trim('..a..', '.'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-trim-mask104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-trim-mask104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "197"
+string(8) "97abc197"
+string(6) "abc197"
+string(8) "hello197"
+string(1) "a"
+"#,
+    );
+    // round197 case: blq-wordwrap-cut104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(wordwrap('aaa bbb ccc ddd', 5, '|'), wordwrap('abcdefghij', 3, '-', true), wordwrap('one two three', 4, "\n", false));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blq-wordwrap-cut104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blq-wordwrap-cut104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(15) "aaa|bbb|ccc|ddd"
+string(13) "abc-def-ghi-j"
+string(13) "one
+two
+three"
+"#,
+    );
+    // round197 case: blr-array-combine104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_combine(['a', 'b'], [1, 2]), array_combine([], [])); try { var_dump(array_combine(['a'], [1, 2])); } catch (ValueError $e) { var_dump('combine-mismatch-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-combine104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-combine104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  int(2)
+}
+array(0) {
+}
+string(22) "combine-mismatch-threw"
+"#,
+    );
+    // round197 case: blr-array-diff104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_diff([1, 2, 3], [2]), array_diff(['a', 'b'], ['b', 'c']), array_diff_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_diff_key(['a' => 1, 'b' => 2], ['b' => 9]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-diff104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-diff104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(3)
+}
+array(1) {
+  [0]=>
+  string(1) "a"
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round197 case: blr-array-fill104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_fill(0, 3, 'x'), array_fill(2, 2, 197), array_fill_keys(['a', 'b'], 0), array_fill(-1, 2, 'n'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-fill104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-fill104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+  [2]=>
+  string(1) "x"
+}
+array(2) {
+  [2]=>
+  int(197)
+  [3]=>
+  int(197)
+}
+array(2) {
+  ["a"]=>
+  int(0)
+  ["b"]=>
+  int(0)
+}
+array(2) {
+  [-1]=>
+  string(1) "n"
+  [0]=>
+  string(1) "n"
+}
+"#,
+    );
+    // round197 case: blr-array-filter-falsy104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_filter([0, 1, '', 'x', false, null, 2]), array_filter([1, 2, 3, 4], fn($v) => $v % 2 === 0), array_filter([], fn($v) => true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-filter-falsy104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-filter-falsy104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [1]=>
+  int(1)
+  [3]=>
+  string(1) "x"
+  [6]=>
+  int(2)
+}
+array(2) {
+  [1]=>
+  int(2)
+  [3]=>
+  int(4)
+}
+array(0) {
+}
+"#,
+    );
+    // round197 case: blr-array-intersect104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_intersect([1, 2, 3], [2, 3, 4]), array_intersect_assoc(['a' => 1, 'b' => 2], ['a' => 1, 'b' => 3]), array_intersect_key(['a' => 1, 'b' => 2], ['b' => 5]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-intersect104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-intersect104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [1]=>
+  int(2)
+  [2]=>
+  int(3)
+}
+array(1) {
+  ["a"]=>
+  int(1)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round197 case: blr-array-is-list104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_is_list([1, 2, 3]), array_is_list(['a' => 1]), array_is_list([]), array_is_list([0 => 'a', 2 => 'b']), array_is_list([1 => 'a']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-is-list104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-is-list104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round197 case: blr-array-key-exists104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_key_exists('a', ['a' => null]), array_key_exists('b', ['a' => 1]), array_key_exists(0, [5, 6]), isset(['a' => null]['a']), key_exists('a', ['a' => 1]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-key-exists104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-key-exists104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round197 case: blr-array-keys-search104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_keys(['a' => 1, 'b' => 2, 'c' => 1], 1), array_keys([10, 20, 30]), array_search(2, [1, 2, 3]), array_search('2', [1, 2, 3], true), array_search(9, [1, 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-keys-search104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-keys-search104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "c"
+}
+array(3) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(1)
+  [2]=>
+  int(2)
+}
+int(1)
+bool(false)
+bool(false)
+"#,
+    );
+    // round197 case: blr-array-map-multi104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_map(fn($a, $b) => $a + $b, [1, 2], [10, 20]), array_map('strtoupper', ['a', 'b']), array_map(null, [1, 2], ['x', 'y']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-map-multi104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-map-multi104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(11)
+  [1]=>
+  int(22)
+}
+array(2) {
+  [0]=>
+  string(1) "A"
+  [1]=>
+  string(1) "B"
+}
+array(2) {
+  [0]=>
+  array(2) {
+    [0]=>
+    int(1)
+    [1]=>
+    string(1) "x"
+  }
+  [1]=>
+  array(2) {
+    [0]=>
+    int(2)
+    [1]=>
+    string(1) "y"
+  }
+}
+"#,
+    );
+    // round197 case: blr-array-pad104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_pad([1, 2], 4, 0), array_pad([1, 2], -4, 0), array_pad([1], 1, 9), array_pad([], 2, 'x'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-pad104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-pad104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+  [2]=>
+  int(0)
+  [3]=>
+  int(0)
+}
+array(4) {
+  [0]=>
+  int(0)
+  [1]=>
+  int(0)
+  [2]=>
+  int(1)
+  [3]=>
+  int(2)
+}
+array(1) {
+  [0]=>
+  int(1)
+}
+array(2) {
+  [0]=>
+  string(1) "x"
+  [1]=>
+  string(1) "x"
+}
+"#,
+    );
+    // round197 case: blr-array-reduce-string104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reduce(['a', 'b', 'c'], fn($c, $v) => $c . $v, ''), array_reduce([1, 2, 3, 4], fn($c, $v) => $c + $v, 0), array_reduce([], fn($c, $v) => $c, 'dflt'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-reduce-string104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-reduce-string104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "abc"
+int(10)
+string(4) "dflt"
+"#,
+    );
+    // round197 case: blr-array-reverse104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_reverse([1, 2, 3]), array_reverse(['a' => 1, 'b' => 2], true), array_reverse(['a' => 1, 'b' => 2]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-reverse104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-reverse104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(3)
+  [1]=>
+  int(2)
+  [2]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+array(2) {
+  ["b"]=>
+  int(2)
+  ["a"]=>
+  int(1)
+}
+"#,
+    );
+    // round197 case: blr-array-search-strict104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(in_array('2', [1, 2, 3], true), in_array('2', [1, 2, 3]), in_array(2, ['1', '2'], true), in_array(2, ['1', '2']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-search-strict104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-search-strict104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round197 case: blr-array-slice-neg104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_slice([1, 2, 3, 4, 5], -2), array_slice([1, 2, 3, 4, 5], 1, -1), array_slice(['a' => 1, 'b' => 2, 'c' => 3], 1, 1, true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-slice-neg104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-slice-neg104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(4)
+  [1]=>
+  int(5)
+}
+array(3) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+  [2]=>
+  int(4)
+}
+array(1) {
+  ["b"]=>
+  int(2)
+}
+"#,
+    );
+    // round197 case: blr-array-splice104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, 2, 3, 4]; var_dump(array_splice($a, 1, 2, [9, 8]), $a); $b = [1, 2, 3]; var_dump(array_splice($b, 1, 0, [7]), $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-splice104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-splice104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  [0]=>
+  int(2)
+  [1]=>
+  int(3)
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(9)
+  [2]=>
+  int(8)
+  [3]=>
+  int(4)
+}
+array(0) {
+}
+array(4) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(7)
+  [2]=>
+  int(2)
+  [3]=>
+  int(3)
+}
+"#,
+    );
+    // round197 case: blr-array-sum-strings104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_sum([1, 2, 3]), array_sum(['1', '2.5', 'x']), array_sum([]), array_product([2, 3, 4]), array_product([]));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-sum-strings104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-sum-strings104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: array_sum(): Addition is not supported on type string in Command line code on line 1
+int(6)
+float(3.5)
+int(0)
+int(24)
+int(1)
+"#,
+    );
+    // round197 case: blr-array-unique104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(array_unique([1, 1, 2, 2, 3]), array_unique(['a', 'A', 'b'], SORT_STRING), array_unique(['1', 1, '1.0'], SORT_REGULAR), array_unique([1, 2, 1], SORT_NUMERIC));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-unique104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-unique104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(1)
+  [2]=>
+  int(2)
+  [4]=>
+  int(3)
+}
+array(3) {
+  [0]=>
+  string(1) "a"
+  [1]=>
+  string(1) "A"
+  [2]=>
+  string(1) "b"
+}
+array(1) {
+  [0]=>
+  string(1) "1"
+}
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  int(2)
+}
+"#,
+    );
+    // round197 case: blr-array-walk-recursive104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = [1, [2, 3], 4]; array_walk_recursive($a, function (&$v) { $v *= 10; }); var_dump($a); $b = ['x' => 1, 'y' => ['z' => 2]]; $out = []; array_walk_recursive($b, function ($v, $k) use (&$out) { $out[] = "$k=$v"; }); var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-array-walk-recursive104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-array-walk-recursive104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  int(10)
+  [1]=>
+  array(2) {
+    [0]=>
+    int(20)
+    [1]=>
+    int(30)
+  }
+  [2]=>
+  int(40)
+}
+array(2) {
+  [0]=>
+  string(3) "x=1"
+  [1]=>
+  string(3) "z=2"
+}
+"#,
+    );
+    // round197 case: blr-compact-extract104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = 1; $b = 'two'; $c = compact('a', 'b'); var_dump($c); $vars = ['x' => 197, 'y' => 'z']; extract($vars); var_dump($x, $y); extract($vars, EXTR_PREFIX_ALL, 'p'); var_dump($p_x);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-compact-extract104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-compact-extract104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["a"]=>
+  int(1)
+  ["b"]=>
+  string(3) "two"
+}
+int(197)
+string(1) "z"
+int(197)
+"#,
+    );
+    // round197 case: blr-list-assign104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"list($a, $b) = [1, 2]; var_dump($a, $b); [$x, , $z] = [10, 20, 30]; var_dump($x, $z); ['k' => $v] = ['k' => 197]; var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blr-list-assign104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blr-list-assign104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(10)
+int(30)
+int(197)
+"#,
+    );
+    // round197 case: bls-abs104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(abs(-5), abs(5), abs(-3.14), abs(0), abs(PHP_INT_MIN + 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-abs104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-abs104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(5)
+float(3.14)
+int(0)
+int(9223372036854775807)
+"#,
+    );
+    // round197 case: bls-base-convert104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(base_convert('ff', 16, 10), base_convert('255', 10, 16), base_convert('1010', 2, 10), base_convert('197', 10, 2), base_convert('z', 36, 10));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-base-convert104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-base-convert104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "255"
+string(2) "ff"
+string(2) "10"
+string(8) "11000101"
+string(2) "35"
+"#,
+    );
+    // round197 case: bls-bindec-octdec104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(bindec('1010'), bindec('19719711'), octdec('17'), octdec('777'), hexdec('ff'), hexdec('FF'), hexdec('197'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-bindec-octdec104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-bindec-octdec104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Invalid characters passed for attempted conversion, these have been ignored in Command line code on line 1
+int(10)
+int(15)
+int(15)
+int(511)
+int(255)
+int(255)
+int(407)
+"#,
+    );
+    // round197 case: bls-ceil-floor-neg104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(ceil(1.2), ceil(-1.2), floor(1.8), floor(-1.8), ceil(5), floor(5), ceil(-0.5), floor(-0.5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-ceil-floor-neg104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-ceil-floor-neg104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(2)
+float(-1)
+float(1)
+float(-2)
+float(5)
+float(5)
+float(-0)
+float(-1)
+"#,
+    );
+    // round197 case: bls-deg-rad104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(deg2rad(197), rad2deg(M_PI), deg2rad(90), rad2deg(M_PI_2), deg2rad(0), rad2deg(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-deg-rad104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-deg-rad104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.4382986264288293)
+float(180)
+float(1.5707963267948966)
+float(90)
+float(0)
+float(0)
+"#,
+    );
+    // round197 case: bls-floatval-forms104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(floatval('3.14'), floatval('1e3'), floatval('0x10'), floatval(' 2.5 '), floatval('abc'), floatval('197abc'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-floatval-forms104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-floatval-forms104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(1000)
+float(0)
+float(2.5)
+float(0)
+float(197)
+"#,
+    );
+    // round197 case: bls-fmod104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(fmod(5.5, 2), fmod(-5.5, 2), fmod(5.5, -2), fmod(10, 3), fmod(0, 5));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-fmod104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-fmod104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(1.5)
+float(-1.5)
+float(1.5)
+float(1)
+float(0)
+"#,
+    );
+    // round197 case: bls-hypot-atan2104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(hypot(3, 4), hypot(5, 12), atan2(0, -1), atan2(1, 0), atan2(-1, -1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-hypot-atan2104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-hypot-atan2104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(5)
+float(13)
+float(3.141592653589793)
+float(1.5707963267948966)
+float(-2.356194490192345)
+"#,
+    );
+    // round197 case: bls-intdiv104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intdiv(7, 2), intdiv(-7, 2), intdiv(7, -2), intdiv(0, 5)); try { var_dump(intdiv(1, 0)); } catch (DivisionByZeroError $e) { var_dump('intdiv-zero-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-intdiv104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-intdiv104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(3)
+int(-3)
+int(-3)
+int(0)
+string(17) "intdiv-zero-threw"
+"#,
+    );
+    // round197 case: bls-intval-bases104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('42'), intval('4.9'), intval('0x1A', 0), intval('010', 8), intval('1010', 2), intval('ff', 16), intval('3.99e2'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-intval-bases104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-intval-bases104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+int(4)
+int(26)
+int(8)
+int(10)
+int(255)
+int(399)
+"#,
+    );
+    // round197 case: bls-is-numeric104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_numeric(42), is_numeric('42'), is_numeric('4.2'), is_numeric('0x1A'), is_numeric(' 42 '), is_numeric('abc'), is_numeric('1e3'), is_numeric(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-is-numeric104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-is-numeric104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round197 case: bls-log-variants104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(log(100), log(100, 10), log(8, 2), log10(1000), log1p(0), exp(1) > 2.7, exp(0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-log-variants104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-log-variants104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4.605170185988092)
+float(2)
+float(3)
+float(3)
+float(0)
+bool(true)
+float(1)
+"#,
+    );
+    // round197 case: bls-mt-rand-seeded104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"mt_srand(197); var_dump(mt_rand(), mt_rand(), mt_rand(1, 10), mt_rand(5, 5)); mt_srand(197); var_dump(mt_rand());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-mt-rand-seeded104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-mt-rand-seeded104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1863815560)
+int(1419514270)
+int(6)
+int(5)
+int(1863815560)
+"#,
+    );
+    // round197 case: bls-number-format104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(number_format(1974567.891, 2), number_format(1974.5, 0), number_format(1000, 2, ',', '.'), number_format(3.19759, 3));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-number-format104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-number-format104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(12) "1,974,567.89"
+string(5) "1,975"
+string(8) "1.000,00"
+string(5) "3.198"
+"#,
+    );
+    // round197 case: bls-pow-ints104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, 10), pow(3, 3), pow(2, -2), pow(0, 0), pow(-2, 3), pow(10, 0), pow(5, 2));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-pow-ints104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-pow-ints104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1024)
+int(27)
+float(0.25)
+int(1)
+int(-8)
+int(1)
+int(25)
+"#,
+    );
+    // round197 case: bls-pow-zero-neg104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(pow(2, -1), pow(0, 5), pow(1, 100), pow(-1, 2), pow(-1, 3)); try { $v = pow(0, -1); var_dump($v); } catch (DivisionByZeroError $e) { var_dump('pow-zero-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-pow-zero-neg104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-pow-zero-neg104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0.5)
+int(0)
+int(1)
+int(1)
+int(-1)
+
+Deprecated: Power of base 0 and negative exponent is deprecated in Command line code on line 1
+float(INF)
+"#,
+    );
+    // round197 case: bls-random-int-fixed104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(random_int(5, 5), random_int(0, 0), random_int(-3, -3), random_int(197, 197));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-random-int-fixed104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-random-int-fixed104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+int(0)
+int(-3)
+int(197)
+"#,
+    );
+    // round197 case: bls-round-precision104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(round(3.19759, 2), round(2.5), round(3.5), round(-2.5), round(197.456, -1), round(1.2345, 3, PHP_ROUND_HALF_DOWN), round(1.2355, 3, PHP_ROUND_HALF_UP));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-round-precision104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-round-precision104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.2)
+float(3)
+float(4)
+float(-3)
+float(200)
+float(1.234)
+float(1.236)
+"#,
+    );
+    // round197 case: bls-sqrt104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sqrt(16), sqrt(2), sqrt(0), sqrt(1024)); try { var_dump(sqrt(-1)); } catch (ValueError $e) { var_dump('sqrt-neg-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-sqrt104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-sqrt104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(4)
+float(1.4142135623730951)
+float(0)
+float(32)
+float(NAN)
+"#,
+    );
+    // round197 case: bls-trig104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(sin(0), cos(0), tan(0), sin(M_PI_2), cos(M_PI), asin(1), acos(0), atan(1), atan2(1, 1));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 bls-trig104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 bls-trig104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(0)
+float(1)
+float(0)
+float(1)
+float(-1)
+float(1.5707963267948966)
+float(1.5707963267948966)
+float(0.7853981633974483)
+float(0.7853981633974483)
+"#,
+    );
+}
+#[test]
+fn end_to_end_cli_datetime_types_oop_round197() {
+    // Round 197: date/time one hundred eighth pass, types/casts one hundred eighth
+    // pass, OOP one hundred ninth pass. Date/time: fixed timestamps, date/
+    // gmdate codes, mktime/gmmktime, strtotime absolute/relative
+    // (fixed base),
+    // DateTime add/sub, date_diff, DateInterval format, DatePeriod,
+    // timezone offsets (DST), date_parse, checkdate, idate, getdate
+    // fixed, date_sunrise/sunset, createFromFormat '!' prefix,
+    // DateTime compare, DateTimeImmutable, timezone_name_from_abbr,
+    // microtime range,
+    // date_default_timezone_get/set. Types/casts: gettype all, settype chain,
+    // boolval, intval/floatval strings, __toString/Array-warning
+    // string cast, is_scalar/is_callable, empty variants, isset
+    // nested, var_dump types, print_r nested, var_export types,
+    // serialize roundtrip, json_encode types, (array)/(object)
+    // casts, type juggling, get_debug_type, is_countable/is_iterable,
+    // unset nested, float/string casts,
+    // bool casts. OOP: abstract + final, interfaces, trait alias/
+    // insteadof, backed enum, clone shallow, magic accessors,
+    // __call/__callStatic variadic, __invoke, __toString context,
+    // __debugInfo, __serialize/__unserialize, destructor order,
+    // late static binding, visibility reflection, anonymous class
+    // with args, class const visibility, instanceof self/parent,
+    // final method, readonly props, reflection methods.
+    // round197 case: blt-checkdate104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(checkdate(2, 29, 2024), checkdate(2, 29, 2023), checkdate(13, 1, 2023), checkdate(1, 0, 2023), checkdate(12, 31, 1999));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-checkdate104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-checkdate104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round197 case: blt-createfromformat-bang104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = DateTime::createFromFormat('!Y-m-d', '2023-11-14'); var_dump($d->format('Y-m-d H:i:s')); $d2 = DateTime::createFromFormat('!Y-m-d', '2024-13-40'); var_dump($d2->format('Y-m-d')); $d3 = DateTime::createFromFormat('!d/m/Y H:i', '14/11/2023 09:30'); var_dump($d3->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-createfromformat-bang104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-createfromformat-bang104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-14 00:00:00"
+string(10) "2025-02-09"
+string(19) "2023-11-14 09:30:00"
+"#,
+    );
+    // round197 case: blt-date-default-tz104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$old = date_default_timezone_get(); date_default_timezone_set('UTC'); var_dump(date_default_timezone_get()); date_default_timezone_set('Asia/Shanghai'); var_dump(date_default_timezone_get()); date_default_timezone_set($old);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-date-default-tz104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-date-default-tz104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "UTC"
+string(13) "Asia/Shanghai"
+"#,
+    );
+    // round197 case: blt-date-diff104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2023-01-01', new DateTimeZone('UTC')); $b = new DateTime('2023-11-14', new DateTimeZone('UTC')); $diff = $a->diff($b); var_dump($diff->days, $diff->m, $diff->d, $diff->invert); $diff2 = $b->diff($a); var_dump($diff2->invert, $diff2->days);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-date-diff104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-date-diff104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(317)
+int(10)
+int(13)
+int(0)
+int(1)
+int(317)
+"#,
+    );
+    // round197 case: blt-date-gmdate104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y', 1970000000), date('m/d', 1970000000), gmdate('H:i', 1970000000), date('l', 1970000000), date('D', 1970000000), date('z', 1970000000), date('W', 1970000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-date-gmdate104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-date-gmdate104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "2032"
+string(5) "06/04"
+string(5) "22:13"
+string(6) "Friday"
+string(3) "Fri"
+string(3) "155"
+string(2) "23"
+"#,
+    );
+    // round197 case: blt-date-parse104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_parse('2023-11-14 12:30:45'), date_parse('2024-02-29 00:00:00')['day'], date_parse('not a date')['error_count'] > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-date-parse104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-date-parse104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(12) {
+  ["year"]=>
+  int(2023)
+  ["month"]=>
+  int(11)
+  ["day"]=>
+  int(14)
+  ["hour"]=>
+  int(12)
+  ["minute"]=>
+  int(30)
+  ["second"]=>
+  int(45)
+  ["fraction"]=>
+  float(0)
+  ["warning_count"]=>
+  int(0)
+  ["warnings"]=>
+  array(0) {
+  }
+  ["error_count"]=>
+  int(0)
+  ["errors"]=>
+  array(0) {
+  }
+  ["is_localtime"]=>
+  bool(false)
+}
+int(29)
+bool(true)
+"#,
+    );
+    // round197 case: blt-date-sunrise104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date_sunrise(1970000000, SUNFUNCS_RET_TIMESTAMP, 37.7749, -197.4197, 90, 0) > 0, date_sunset(1970000000, SUNFUNCS_RET_TIMESTAMP, 37.7749, -197.4197, 90, 0) > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-date-sunrise104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-date-sunrise104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunrise() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+
+Deprecated: Constant SUNFUNCS_RET_TIMESTAMP is deprecated since 8.4, as date_sunrise() and date_sunset() were deprecated in 8.1 in Command line code on line 1
+
+Deprecated: Function date_sunset() is deprecated since 8.1, use date_sun_info() instead in Command line code on line 1
+bool(true)
+bool(true)
+"#,
+    );
+    // round197 case: blt-dateinterval-format104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$i = new DateInterval('P1Y2M3DT4H5M6S'); var_dump($i->format('%y years %m months %d days %h:%i:%s')); $i2 = DateInterval::createFromDateString('2 days'); var_dump($i2->d);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-dateinterval-format104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-dateinterval-format104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(29) "1 years 2 months 3 days 4:5:6"
+int(2)
+"#,
+    );
+    // round197 case: blt-dateperiod104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$start = new DateTime('2023-11-01', new DateTimeZone('UTC')); $end = new DateTime('2023-11-04', new DateTimeZone('UTC')); $p = new DatePeriod($start, new DateInterval('P1D'), $end); $out = []; foreach ($p as $d) { $out[] = $d->format('Y-m-d'); } var_dump($out);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-dateperiod104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-dateperiod104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  string(10) "2023-11-01"
+  [1]=>
+  string(10) "2023-11-02"
+  [2]=>
+  string(10) "2023-11-03"
+}
+"#,
+    );
+    // round197 case: blt-datetime-add-sub104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTime('2023-11-14 12:00:00', new DateTimeZone('UTC')); $d->add(new DateInterval('P1DT2H')); var_dump($d->format('Y-m-d H:i:s')); $d->sub(new DateInterval('P2D')); var_dump($d->format('Y-m-d H:i:s')); $d->modify('+3 hours'); var_dump($d->format('Y-m-d H:i:s'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-datetime-add-sub104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-datetime-add-sub104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2023-11-15 14:00:00"
+string(19) "2023-11-13 14:00:00"
+string(19) "2023-11-13 17:00:00"
+"#,
+    );
+    // round197 case: blt-datetime-compare104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = new DateTime('2023-11-14', new DateTimeZone('UTC')); $b = new DateTime('2023-11-15', new DateTimeZone('UTC')); var_dump($a < $b, $a == $b, $a > $b, $a == new DateTime('2023-11-14', new DateTimeZone('UTC')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-datetime-compare104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-datetime-compare104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round197 case: blt-datetime-immutable104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$d = new DateTimeImmutable('2023-11-14 12:00:00', new DateTimeZone('UTC')); $d2 = $d->modify('+1 day'); var_dump($d->format('Y-m-d'), $d2->format('Y-m-d'), $d->add(new DateInterval('P1M'))->format('Y-m-d'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-datetime-immutable104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-datetime-immutable104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(10) "2023-11-14"
+string(10) "2023-11-15"
+string(10) "2023-12-14"
+"#,
+    );
+    // round197 case: blt-getdate-fixed104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(getdate(1970000000)['year'], getdate(1970000000)['mon'], getdate(1970000000)['mday'], getdate(1970000000)['hours'], getdate(1970000000)['weekday']);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-getdate-fixed104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-getdate-fixed104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2032)
+int(6)
+int(4)
+int(22)
+string(6) "Friday"
+"#,
+    );
+    // round197 case: blt-idate104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(idate('Y', 1970000000), idate('m', 1970000000), idate('d', 1970000000), idate('H', 1970000000), idate('U', 1970000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-idate104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-idate104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(2032)
+int(6)
+int(4)
+int(22)
+int(1970000000)
+"#,
+    );
+    // round197 case: blt-microtime-range104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_float(microtime(true)), microtime(true) > 0, is_string(microtime()), strlen(microtime()) > 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-microtime-range104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-microtime-range104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+"#,
+    );
+    // round197 case: blt-mktime104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(mktime(12, 30, 0, 11, 14, 2023), gmmktime(12, 30, 0, 11, 14, 2023), mktime(0, 0, 0, 1, 1, 1970), mktime(23, 59, 59, 12, 31, 1999));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-mktime104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-mktime104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1699965000)
+int(1699965000)
+int(0)
+int(946684799)
+"#,
+    );
+    // round197 case: blt-strtotime-abs104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(strtotime('2023-11-14 12:30:00'), strtotime('2024-02-29'), strtotime('2000-01-01'), strtotime('+1 day', 1970000000), strtotime('-1 week', 1970000000), strtotime('next Monday', 1970000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-strtotime-abs104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-strtotime-abs104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1699965000)
+int(1709164800)
+int(946684800)
+int(1970086400)
+int(1969395200)
+int(1970179200)
+"#,
+    );
+    // round197 case: blt-timestamps-fixed104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(date('Y-m-d H:i:s', 1970000000), gmdate('Y-m-d H:i:s', 1970000000), date('U', 0), date('r', 1970000000));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-timestamps-fixed104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-timestamps-fixed104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(19) "2032-06-04 22:13:20"
+string(19) "2032-06-04 22:13:20"
+string(1) "0"
+string(31) "Fri, 04 Jun 2032 22:13:20 +0000"
+"#,
+    );
+    // round197 case: blt-timezone-abbr104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(timezone_name_from_abbr('EST'), timezone_name_from_abbr('CST', -21970, 0), timezone_name_from_abbr('XYZ') === false, timezone_name_from_abbr('', 28800, 0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-timezone-abbr104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-timezone-abbr104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(16) "America/New_York"
+string(15) "America/Chicago"
+bool(true)
+string(13) "Asia/Shanghai"
+"#,
+    );
+    // round197 case: blt-timezone-offsets104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$tz = new DateTimeZone('America/New_York'); var_dump($tz->getOffset(new DateTime('2023-01-15', $tz)), $tz->getOffset(new DateTime('2023-07-15', $tz))); $tz2 = new DateTimeZone('Asia/Shanghai'); var_dump($tz2->getOffset(new DateTime('2023-01-15', $tz2)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blt-timezone-offsets104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blt-timezone-offsets104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(-18000)
+int(-14400)
+int(28800)
+"#,
+    );
+    // round197 case: blu-array-object-casts104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((array) 5, (array) 'x', (array) null, (object) ['a' => 1], (object) 5, (array) new stdClass(), (object) 'str');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-array-object-casts104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-array-object-casts104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(1) {
+  [0]=>
+  int(5)
+}
+array(1) {
+  [0]=>
+  string(1) "x"
+}
+array(0) {
+}
+object(stdClass)#1 (1) {
+  ["a"]=>
+  int(1)
+}
+object(stdClass)#2 (1) {
+  ["scalar"]=>
+  int(5)
+}
+array(0) {
+}
+object(stdClass)#3 (1) {
+  ["scalar"]=>
+  string(3) "str"
+}
+"#,
+    );
+    // round197 case: blu-bool-cast104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((bool) 1, (bool) 0, (bool) '', (bool) '0', (bool) '00', (bool) [], (bool) [0], (bool) null, (bool) 'false', (bool) 0.0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-bool-cast104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-bool-cast104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round197 case: blu-boolval104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(boolval(0), boolval(1), boolval(''), boolval('0'), boolval('00'), boolval([]), boolval([0]), boolval(null), boolval('false'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-boolval104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-boolval104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(false)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round197 case: blu-empty-variants104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(empty(0), empty('0'), empty(''), empty([]), empty(null), empty(false), empty('x'), empty([0]), empty(0.0));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-empty-variants104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-empty-variants104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+"#,
+    );
+    // round197 case: blu-float-string104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((float) '3.14', (float) 197, (int) 3.99, (int) -3.99, (string) 1e3, (bool) '1', (bool) '0', (bool) 0.5);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-float-string104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-float-string104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"float(3.14)
+float(197)
+int(3)
+int(-3)
+string(4) "1000"
+bool(true)
+bool(false)
+bool(true)
+"#,
+    );
+    // round197 case: blu-get-debug-type104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(get_debug_type(1), get_debug_type('x'), get_debug_type([]), get_debug_type(null), get_debug_type(new stdClass()), get_debug_type(1.5), get_debug_type(true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-get-debug-type104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-get-debug-type104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(3) "int"
+string(6) "string"
+string(5) "array"
+string(4) "null"
+string(8) "stdClass"
+string(5) "float"
+string(4) "bool"
+"#,
+    );
+    // round197 case: blu-gettype-all104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(gettype(1), gettype(1.5), gettype('x'), gettype(true), gettype(null), gettype([]), gettype(new stdClass()), gettype(function () {}), gettype(fopen('php://memory', 'r')));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-gettype-all104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-gettype-all104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "integer"
+string(6) "double"
+string(6) "string"
+string(7) "boolean"
+string(4) "NULL"
+string(5) "array"
+string(6) "object"
+string(6) "object"
+string(8) "resource"
+"#,
+    );
+    // round197 case: blu-intval-floatval-strings104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(intval('197abc'), intval('  42  '), floatval('1.5e3'), floatval('.5'), intval(true), intval(false), intval(null), floatval(''));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-intval-floatval-strings104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-intval-floatval-strings104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(197)
+int(42)
+float(1500)
+float(0.5)
+int(1)
+int(0)
+int(0)
+float(0)
+"#,
+    );
+    // round197 case: blu-is-countable-iterable104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_countable([]), is_countable(new ArrayObject()), is_countable('x'), is_iterable([]), is_iterable(new ArrayIterator([1])), is_iterable('x'), is_iterable(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-is-countable-iterable104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-is-countable-iterable104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(true)
+bool(true)
+bool(false)
+bool(false)
+"#,
+    );
+    // round197 case: blu-is-scalar-callable104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(is_scalar(1), is_scalar('x'), is_scalar([]), is_scalar(null), is_callable('strlen'), is_callable('nosuchfn197'), is_callable(fn() => 1), is_callable([new stdClass(), 'm']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-is-scalar-callable104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-is-scalar-callable104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(true)
+bool(false)
+bool(true)
+bool(false)
+"#,
+    );
+    // round197 case: blu-isset-nested104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => ['y' => 1], 'n' => null]; var_dump(isset($a['x']), isset($a['x']['y']), isset($a['x']['z']), isset($a['n']), isset($a['m']), isset($a['x']['y']['z']));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-isset-nested104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-isset-nested104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+bool(false)
+bool(false)
+bool(false)
+bool(false)
+"#,
+    );
+    // round197 case: blu-json-encode-types104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(json_encode([1, 'a', true, null]), json_encode(['k' => 1]), json_encode(197), json_encode('s'), json_encode(1.5), json_encode([]), json_encode(new stdClass()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-json-encode-types104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-json-encode-types104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(17) "[1,"a",true,null]"
+string(7) "{"k":1}"
+string(3) "197"
+string(3) ""s""
+string(3) "1.5"
+string(2) "[]"
+string(2) "{}"
+"#,
+    );
+    // round197 case: blu-print-r-nested104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(print_r([1, ['a' => 2], 'x' => [3, 4]], true)); var_dump(print_r(new stdClass(), true) !== '');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-print-r-nested104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-print-r-nested104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(162) "Array
+(
+    [0] => 1
+    [1] => Array
+        (
+            [a] => 2
+        )
+
+    [x] => Array
+        (
+            [0] => 3
+            [1] => 4
+        )
+
+)
+"
+bool(true)
+"#,
+    );
+    // round197 case: blu-serialize-roundtrip104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => [2, 3]]; $s = serialize($a); var_dump($s, unserialize($s) === $a); var_dump(serialize(197), unserialize(serialize(1.5)), unserialize(serialize('str')), unserialize(serialize(null)));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-serialize-roundtrip104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-serialize-roundtrip104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(48) "a:2:{s:1:"x";i:1;s:1:"y";a:2:{i:0;i:2;i:1;i:3;}}"
+bool(true)
+string(6) "i:197;"
+float(1.5)
+string(3) "str"
+NULL
+"#,
+    );
+    // round197 case: blu-settype-chain104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$v = '42'; settype($v, 'int'); var_dump($v); settype($v, 'string'); var_dump($v); settype($v, 'bool'); var_dump($v); settype($v, 'float'); var_dump($v); settype($v, 'array'); var_dump($v); settype($v, 'null'); var_dump($v);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-settype-chain104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-settype-chain104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(42)
+string(2) "42"
+bool(true)
+float(1)
+array(1) {
+  [0]=>
+  float(1)
+}
+NULL
+"#,
+    );
+    // round197 case: blu-tostring-array-warning104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump((string) 42, (string) 3.14, (string) true, (string) null, (string) [1, 2]); $o = new class { public function __toString(): string { return 'obj197'; } }; var_dump((string) $o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-tostring-array-warning104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-tostring-array-warning104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: Array to string conversion in Command line code on line 1
+string(2) "42"
+string(4) "3.14"
+string(1) "1"
+string(0) ""
+string(5) "Array"
+string(6) "obj197"
+"#,
+    );
+    // round197 case: blu-type-juggling104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump('10' + 2, '10' . 2, '3' * '4', '10' - '2', '197' == 197, '197' === 197, '0x10' + 0, '1e2' + 0);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-type-juggling104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-type-juggling104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"
+Warning: A non-numeric value encountered in Command line code on line 1
+int(12)
+string(3) "102"
+int(12)
+int(8)
+bool(true)
+bool(false)
+int(0)
+float(100)
+"#,
+    );
+    // round197 case: blu-unset-nested104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$a = ['x' => 1, 'y' => 2, 'z' => ['p' => 3]]; unset($a['y']); var_dump($a); unset($a['z']['p']); var_dump($a); $v = 5; unset($v); var_dump(isset($v));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-unset-nested104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-unset-nested104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(2) {
+  ["x"]=>
+  int(1)
+  ["z"]=>
+  array(1) {
+    ["p"]=>
+    int(3)
+  }
+}
+array(2) {
+  ["x"]=>
+  int(1)
+  ["z"]=>
+  array(0) {
+  }
+}
+bool(false)
+"#,
+    );
+    // round197 case: blu-var-dump-types104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(197, 1.5, 's', true, false, null, [1, 'a'], new stdClass());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-var-dump-types104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-var-dump-types104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(197)
+float(1.5)
+string(1) "s"
+bool(true)
+bool(false)
+NULL
+array(2) {
+  [0]=>
+  int(1)
+  [1]=>
+  string(1) "a"
+}
+object(stdClass)#1 (0) {
+}
+"#,
+    );
+    // round197 case: blu-var-export-types104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"var_dump(var_export([1, 'a', true, null], true), var_export(3.14, true), var_export('s197', true));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blu-var-export-types104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blu-var-export-types104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(57) "array (
+  0 => 1,
+  1 => 'a',
+  2 => true,
+  3 => NULL,
+)"
+string(4) "3.14"
+string(6) "'s197'"
+"#,
+    );
+    // round197 case: blv-abstract-final104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"abstract class Abs197 { abstract public function m(): string; public function n(): string { return 'n197'; } } final class Fin197 extends Abs197 { public function m(): string { return 'm197'; } } $o = new Fin197(); var_dump($o->m(), $o->n());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-abstract-final104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-abstract-final104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "m197"
+string(4) "n197"
+"#,
+    );
+    // round197 case: blv-anon-class-args104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"$o = new class(197, 'x') { public function __construct(public int $n, public string $s) {} public function get(): string { return $this->n . $this->s; } }; var_dump($o->get(), get_class($o) !== '');"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-anon-class-args104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-anon-class-args104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "197x"
+bool(true)
+"#,
+    );
+    // round197 case: blv-backed-enum104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"enum Suit197: string { case Hearts = 'H'; case Spades = 'S'; } var_dump(Suit197::Hearts->value, Suit197::from('S'), Suit197::tryFrom('X'), Suit197::cases());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-backed-enum104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-backed-enum104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(1) "H"
+enum(Suit197::Spades)
+NULL
+array(2) {
+  [0]=>
+  enum(Suit197::Hearts)
+  [1]=>
+  enum(Suit197::Spades)
+}
+"#,
+    );
+    // round197 case: blv-call-variadic104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Cv197 { public function __call(string $n, array $args): string { return $n . ':' . implode(',', $args); } public static function __callStatic(string $n, array $args): string { return 'static:' . $n . ':' . count($args); } } $o = new Cv197(); var_dump($o->foo(1, 2), $o->bar(), Cv197::baz('a', 'b', 'c'));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-call-variadic104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-call-variadic104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(7) "foo:1,2"
+string(4) "bar:"
+string(12) "static:baz:3"
+"#,
+    );
+    // round197 case: blv-class-const-visibility104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Cc197 { public const P = 1; protected const R = 2; private const V = 3; public static function getR(): int { return self::R; } } var_dump(Cc197::P, Cc197::getR()); $r = new ReflectionClass('Cc197'); var_dump($r->getConstant('P'), $r->getReflectionConstant('R')->isProtected());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-class-const-visibility104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-class-const-visibility104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(1)
+int(2)
+int(1)
+bool(true)
+"#,
+    );
+    // round197 case: blv-clone-shallow104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Sh197 { public stdClass $o; public function __construct() { $this->o = new stdClass(); $this->o->v = 1; } } $a = new Sh197(); $b = clone $a; $b->o->v = 197; var_dump($a->o->v, $b->o->v, $a !== $b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-clone-shallow104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-clone-shallow104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(197)
+int(197)
+bool(true)
+"#,
+    );
+    // round197 case: blv-debuginfo104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Di197 { private string $s = 'secret197'; public int $n = 5; public function __debugInfo(): array { return ['n' => $this->n, 'shown' => true]; } } $o = new Di197(); var_dump($o);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-debuginfo104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-debuginfo104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"object(Di197)#1 (2) {
+  ["n"]=>
+  int(5)
+  ["shown"]=>
+  bool(true)
+}
+"#,
+    );
+    // round197 case: blv-destructor-order104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Dt197 { public string $n; public function __construct(string $n) { $this->n = $n; } public function __destruct() { echo 'd:' . $this->n . '|'; } } $a = new Dt197('a'); $b = new Dt197('b'); unset($a); echo 'mid|'; unset($b); echo 'end|';"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-destructor-order104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-destructor-order104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"d:a|mid|d:b|end|"#,
+    );
+    // round197 case: blv-final-method104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Fm197 { final public function f(): string { return 'final197'; } } class Fm197b extends Fm197 { public function g(): string { return $this->f(); } } $o = new Fm197b(); var_dump($o->f(), $o->g());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-final-method104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-final-method104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(8) "final197"
+string(8) "final197"
+"#,
+    );
+    // round197 case: blv-instanceof-self-parent104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Par197 { } class Ch197 extends Par197 { public function check(): array { return [$this instanceof self, $this instanceof parent, $this instanceof Par197]; } } $o = new Ch197(); var_dump($o->check());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-instanceof-self-parent104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-instanceof-self-parent104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  bool(true)
+  [1]=>
+  bool(true)
+  [2]=>
+  bool(true)
+}
+"#,
+    );
+    // round197 case: blv-interfaces104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"interface If197 { public function a(): int; } interface If197b extends If197 { public function b(): int; } class Impl197 implements If197b { public function a(): int { return 1; } public function b(): int { return 2; } } $o = new Impl197(); var_dump($o instanceof If197, $o instanceof If197b, $o->a(), $o->b());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-interfaces104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-interfaces104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"bool(true)
+bool(true)
+int(1)
+int(2)
+"#,
+    );
+    // round197 case: blv-invoke104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Inv197 { public function __invoke(int $x, int $y = 10): int { return $x + $y; } } $o = new Inv197(); var_dump($o(1), $o(2, 3), is_callable($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-invoke104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-invoke104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(11)
+int(5)
+bool(true)
+"#,
+    );
+    // round197 case: blv-late-static-binding104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Lb197 { public static string $who = 'base'; public static function who(): string { return static::$who; } } class Lb197b extends Lb197 { public static string $who = 'child197'; } var_dump(Lb197::who(), Lb197b::who());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-late-static-binding104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-late-static-binding104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "base"
+string(8) "child197"
+"#,
+    );
+    // round197 case: blv-magic-accessors104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Mg197 { private array $d = []; public function __get(string $n): mixed { return $this->d[$n] ?? 'none197'; } public function __set(string $n, mixed $v): void { $this->d[$n] = $v; } public function __isset(string $n): bool { return isset($this->d[$n]); } public function __unset(string $n): void { unset($this->d[$n]); } } $o = new Mg197(); $o->x = 5; var_dump($o->x, $o->y, isset($o->x)); unset($o->x); var_dump(isset($o->x));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-magic-accessors104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-magic-accessors104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(5)
+string(7) "none197"
+bool(true)
+bool(false)
+"#,
+    );
+    // round197 case: blv-readonly-props104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Ro197 { public function __construct(public readonly int $n, public readonly string $s) {} } $o = new Ro197(197, 'r'); var_dump($o->n, $o->s); try { $o->n = 5; } catch (Error $e) { var_dump('readonly-threw'); }"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-readonly-props104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-readonly-props104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"int(197)
+string(1) "r"
+string(14) "readonly-threw"
+"#,
+    );
+    // round197 case: blv-reflection-methods104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Rm197 { public function a(): void {} public static function b(): void {} private function c(): void {} } $r = new ReflectionClass('Rm197'); $ms = []; foreach ($r->getMethods() as $m) { $ms[] = [$m->getName(), $m->isStatic(), $m->isPublic(), $m->isPrivate()]; } sort($ms); var_dump($ms);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-reflection-methods104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-reflection-methods104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(4) {
+    [0]=>
+    string(1) "a"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [1]=>
+  array(4) {
+    [0]=>
+    string(1) "b"
+    [1]=>
+    bool(true)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [2]=>
+  array(4) {
+    [0]=>
+    string(1) "c"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(true)
+  }
+}
+"#,
+    );
+    // round197 case: blv-serialize-magic104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Sm197 { public int $a = 1; public string $b = 'x'; public function __serialize(): array { return ['a' => $this->a, 'b' => $this->b]; } public function __unserialize(array $d): void { $this->a = $d['a']; $this->b = $d['b']; } } $o = new Sm197(); $s = serialize($o); var_dump($s); $o2 = unserialize($s); var_dump($o2->a, $o2->b);"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-serialize-magic104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-serialize-magic104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(44) "O:5:"Sm197":2:{s:1:"a";i:1;s:1:"b";s:1:"x";}"
+int(1)
+string(1) "x"
+"#,
+    );
+    // round197 case: blv-tostring-context104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Ts197 { public function __toString(): string { return 'ts197'; } } $o = new Ts197(); var_dump("x$o", $o . '', sprintf('%s', $o), strtoupper($o));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-tostring-context104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-tostring-context104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(6) "xts197"
+string(5) "ts197"
+string(5) "ts197"
+string(5) "TS197"
+"#,
+    );
+    // round197 case: blv-trait-alias104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"trait Tr197a { public function say(): string { return 'a197'; } } trait Tr197b { public function say(): string { return 'b197'; } } class Use197 { use Tr197a, Tr197b { Tr197a::say as sayA; Tr197b::say insteadof Tr197a; } } $o = new Use197(); var_dump($o->say(), $o->sayA());"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-trait-alias104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-trait-alias104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"string(4) "b197"
+string(4) "a197"
+"#,
+    );
+    // round197 case: blv-visibility-reflection104
+    let (out, err, code) = cli_run(
+        &[
+            "-r",
+            r#"class Vr197 { public int $pub = 1; protected int $pro = 2; private int $pri = 3; public function m(): void {} protected function mp(): void {} } $r = new ReflectionClass('Vr197'); $props = []; foreach ($r->getProperties() as $p) { $props[] = [$p->getName(), $p->isPublic(), $p->isProtected(), $p->isPrivate()]; } var_dump($props); var_dump(count($r->getMethods()));"#,
+        ],
+        None,
+    );
+    assert_eq!(code, 0, "round197 blv-visibility-reflection104 rc: {out} {err}");
+    assert_eq!(err, "", "round197 blv-visibility-reflection104 stderr: {err}");
+    assert_eq!(
+        out,
+        r#"array(3) {
+  [0]=>
+  array(4) {
+    [0]=>
+    string(3) "pub"
+    [1]=>
+    bool(true)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(false)
+  }
+  [1]=>
+  array(4) {
+    [0]=>
+    string(3) "pro"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(true)
+    [3]=>
+    bool(false)
+  }
+  [2]=>
+  array(4) {
+    [0]=>
+    string(3) "pri"
+    [1]=>
+    bool(false)
+    [2]=>
+    bool(false)
+    [3]=>
+    bool(true)
+  }
+}
+int(2)
+"#,
+    );
+}
