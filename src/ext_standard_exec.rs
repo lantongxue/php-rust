@@ -2623,7 +2623,14 @@ pub unsafe extern "C" fn php_exec(
                             as *mut ::core::ffi::c_char;
                         b = buf.offset(bufl as isize);
                     } else {
-                        b = b.offset(bufl as isize);
+                        /* C: `bufl += b - buf; b = buf + bufl;` — the
+                         * c2rust output dropped the `bufl` update, so a
+                         * long last line with no trailing newline was
+                         * truncated to one EXEC_INPUT_BUF chunk (R214:
+                         * exec_last_line_after_long_line, 4095 not 8190). */
+                        bufl =
+                            bufl.wrapping_add(b.offset_from(buf) as ::core::ffi::c_long as size_t);
+                        b = buf.offset(bufl as isize);
                     }
                 } else {
                     if b != buf {

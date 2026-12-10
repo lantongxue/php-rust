@@ -723,7 +723,15 @@ unsafe extern "C" fn mb_wchar_to_uuencode(
         current_block = 7333393191927787629;
     } else if len == 0 && end as ::core::ffi::c_int != 0 && bytes_encoded == 0 && n_cached_bits == 0
     {
-        (*buf).out = (*buf).out.offset(-1);
+        /* C: `MB_CONVERT_BUF_STORE(buf, out - 1, limit)` — remove the
+         * trailing length byte the previous call left behind. The old
+         * code stored `(*buf).out - 1`, the stale write position from
+         * function entry, which after a realloc in
+         * mb_convert_buf_ensure points into the freed buffer and makes
+         * the result length garbage (GH-26110, R214). Store the local
+         * `out`, rebased by ensure, instead. */
+        (*buf).out = out.offset(-1);
+        (*buf).limit = limit;
         return;
     } else {
         let mut len_byte: *mut ::core::ffi::c_uchar = out

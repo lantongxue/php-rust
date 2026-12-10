@@ -5190,13 +5190,11 @@ unsafe extern "C" fn consumed_filter_filter(
     if !bytes_consumed.is_null() {
         *bytes_consumed = consumed;
     }
-    if flags & PSFS_FLAG_FLUSH_CLOSE != 0 {
-        _php_stream_seek(
-            stream,
-            ((*data).offset as size_t).wrapping_add((*data).consumed) as zend_off_t,
-            0 as ::core::ffi::c_int,
-        );
-    }
+    /* C's consumed_filter_filter has no FLUSH_CLOSE handling. The seek
+     * that used to be here rewound the stream on flush-close and
+     * invalidated the read buffer (_php_stream_seek zeroes
+     * readpos/writepos), so data already filtered into the buffer was
+     * lost (and re-read) — GH-25959, R214. Deleted to match C. */
     (*data).consumed = (*data).consumed.wrapping_add(consumed);
     return PSFS_PASS_ON;
 }

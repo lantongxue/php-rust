@@ -416,6 +416,12 @@ extern "C" {
         zv: *mut zval,
         strict: bool,
     ) -> bool;
+    fn zend_assign_to_typed_ref(
+        variable_ptr: *mut zval,
+        orig_value: *mut zval,
+        value_type: uint8_t,
+        strict: bool,
+    ) -> *mut zval;
     fn zval_update_constant_ex(pp: *mut zval, scope: *mut zend_class_entry) -> zend_result;
     fn get_active_function_or_method_name() -> *mut zend_string;
     fn zend_fetch_class_by_name(
@@ -12591,6 +12597,85 @@ pub unsafe extern "C" fn zim_ReflectionClass_getStaticPropertyValue(
         );
     };
 }
+/* R214 (GH-24729): local copies of the C static inlines from
+ * Zend/zend_execute.h, which this TU otherwise cannot call (every TU
+ * keeps its own private copy). Written in the same c2rust style as the
+ * copies in zend_execute.rs / zend_API.rs. IS_CONST = (1<<0),
+ * IS_TMP_VAR = (1<<1), IS_VAR = (1<<2), IS_CV = (1<<3). */
+#[inline(always)]
+unsafe extern "C" fn zend_copy_to_variable(
+    mut variable_ptr: *mut zval,
+    mut value: *mut zval,
+    mut value_type: uint8_t,
+) {
+    let mut ref_0: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
+    if value_type as ::core::ffi::c_int
+        & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+        != 0
+        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+    {
+        ref_0 = (*value).value.counted;
+        value = &raw mut (*(*value).value.ref_0).val as *mut zval;
+    }
+    let mut _z1: *mut zval = variable_ptr;
+    let mut _z2: *const zval = value;
+    let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
+    let mut _t: uint32_t = (*_z2).u1.type_info;
+    (*_z1).value.counted = _gc;
+    (*_z1).u1.type_info = _t;
+    if value_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int {
+        if (*variable_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            zval_addref_p(variable_ptr as *mut zval);
+        }
+    } else if value_type as ::core::ffi::c_int
+        & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+            | (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int)
+        != 0
+    {
+        if (*variable_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            zval_addref_p(variable_ptr as *mut zval);
+        }
+    } else if value_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
+        && !ref_0.is_null()
+    {
+        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 as uint32_t {
+            _efree(ref_0 as *mut ::core::ffi::c_void);
+        } else if (*variable_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            zval_addref_p(variable_ptr as *mut zval);
+        }
+    }
+}
+#[inline(always)]
+unsafe extern "C" fn zend_assign_to_variable(
+    mut variable_ptr: *mut zval,
+    mut value: *mut zval,
+    mut value_type: uint8_t,
+    mut strict: bool,
+) -> *mut zval {
+    if (*variable_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if zval_get_type(variable_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+            if !(*(*variable_ptr).value.ref_0).sources.ptr.is_null() {
+                return zend_assign_to_typed_ref(variable_ptr, value, value_type, strict);
+            }
+            variable_ptr = &raw mut (*(*variable_ptr).value.ref_0).val as *mut zval;
+            if (*variable_ptr).u1.v.type_flags as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+                /* ZVAL_COPY_VALUE only (not refcounted any more) */
+                zend_copy_to_variable(variable_ptr, value, value_type);
+                return variable_ptr;
+            }
+        }
+        let mut garbage: *mut zend_refcounted = (*variable_ptr).value.counted;
+        zend_copy_to_variable(variable_ptr, value, value_type);
+        /* GC_DTOR_NO_REF(garbage): copy first, destroy old after. */
+        if zend_gc_delref(&raw mut (*garbage).gc) == 0 as uint32_t {
+            rc_dtor_func(&raw mut (*garbage).gc as *mut zend_refcounted_h as *mut zend_refcounted);
+        }
+        return variable_ptr;
+    }
+    zend_copy_to_variable(variable_ptr, value, value_type);
+    variable_ptr
+}
 #[no_mangle]
 pub unsafe extern "C" fn zim_ReflectionClass_setStaticPropertyValue(
     mut execute_data: *mut zend_execute_data,
@@ -12652,29 +12737,29 @@ pub unsafe extern "C" fn zim_ReflectionClass_setStaticPropertyValue(
         );
         return;
     }
-    if zval_get_type(variable_ptr) as ::core::ffi::c_int == IS_REFERENCE {
-        let mut ref_0: *mut zend_reference = (*variable_ptr).value.ref_0;
-        variable_ptr = &raw mut (*(*variable_ptr).value.ref_0).val as *mut zval;
-        if !zend_verify_ref_assignable_zval(ref_0, value as *mut zval, 0 as ::core::ffi::c_int != 0)
-        {
-            return;
-        }
-    }
     if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
         && !zend_verify_property_type(prop_info, value as *mut zval, 0 as ::core::ffi::c_int != 0)
     {
         return;
     }
-    zval_ptr_dtor(variable_ptr as *mut zval);
-    let mut _z1: *mut zval = variable_ptr;
-    let mut _z2: *const zval = value;
-    let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-    let mut _t: uint32_t = (*_z2).u1.type_info;
-    (*_z1).value.counted = _gc;
-    (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-        zend_gc_addref(&raw mut (*_gc).gc);
+    /* C (ext/reflection/php_reflection.c, GH-24729): Z_TRY_ADDREF_P(value)
+     * then zend_assign_to_variable(variable_ptr, value, IS_TMP_VAR, 0).
+     * The old code destroyed the old value FIRST and then copied into
+     * the slot by hand: the destructor unbinds the property (A::$x =
+     * &$z), so the copy landed in freed memory ("zend_mm_heap
+     * corrupted"). zend_assign_to_variable copies first and destroys
+     * the old garbage after, and routes typed references through
+     * zend_assign_to_typed_ref — so the IS_REFERENCE /
+     * zend_verify_ref_assignable_zval pre-check above is gone too. */
+    if (*value).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        zval_addref_p(value as *mut zval);
     }
+    zend_assign_to_variable(
+        variable_ptr,
+        value,
+        ((1 as ::core::ffi::c_int) << 1) as uint8_t,
+        0 as ::core::ffi::c_int != 0,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_ReflectionClass_getDefaultProperties(

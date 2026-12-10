@@ -21737,7 +21737,36 @@ unsafe extern "C" fn php_array_intersect_key(
     let mut param_spec: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut h: zend_ulong = 0;
+    let mut old_user_compare_fci: zend_fcall_info = _zend_fcall_info {
+        size: 0,
+        function_name: _zval_struct {
+            value: _zend_value { lval: 0 },
+            u1: C2RustUnnamed_0 { type_info: 0 },
+            u2: C2RustUnnamed { next: 0 },
+        },
+        retval: ::core::ptr::null::<zval>() as *mut zval,
+        params: ::core::ptr::null::<zval>() as *mut zval,
+        object: ::core::ptr::null::<zend_object>() as *mut zend_object,
+        param_count: 0,
+        named_params: ::core::ptr::null::<HashTable>() as *mut HashTable,
+    };
+    let mut old_user_compare_fci_cache: zend_fcall_info_cache = _zend_fcall_info_cache {
+        function_handler: ::core::ptr::null::<zend_function>() as *mut zend_function,
+        calling_scope: ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry,
+        called_scope: ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry,
+        object: ::core::ptr::null::<zend_object>() as *mut zend_object,
+        closure: ::core::ptr::null::<zend_object>() as *mut zend_object,
+    };
     argc = (*execute_data).This.u2.num_args;
+    /* R214: C's php_array_{diff,intersect}_key back up BG(user_compare_fci)
+     * at entry (PHP_ARRAY_CMP_FUNC_BACKUP) and restore it on every exit,
+     * so a nested user callback does not leak its fci into the caller.
+     * Without this, array_udiff_assoc/array_uintersect_assoc leave the
+     * inner callback installed (array_user_assoc_nested_compare). */
+    old_user_compare_fci = basic_globals.user_compare_fci;
+    old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
+    array_globals.compare_deprecation_thrown = 0 as ::core::ffi::c_int != 0;
+    basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
     if data_compare_type == INTERSECT_COMP_DATA_USER {
         param_spec = b"+f\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
         intersect_data_compare_func = Some(
@@ -21763,6 +21792,8 @@ unsafe extern "C" fn php_array_intersect_key(
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
+        basic_globals.user_compare_fci = old_user_compare_fci;
+        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
         return;
     }
     i = 0 as uint32_t;
@@ -21773,6 +21804,8 @@ unsafe extern "C" fn php_array_intersect_key(
                 b"must be of type array, %s given\0" as *const u8 as *const ::core::ffi::c_char,
                 zend_zval_value_name(args.offset(i as isize) as *mut zval),
             );
+        basic_globals.user_compare_fci = old_user_compare_fci;
+        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
             return;
         }
         i = i.wrapping_add(1);
@@ -21895,6 +21928,8 @@ unsafe extern "C" fn php_array_intersect_key(
         }
         _count = _count.wrapping_sub(1);
     }
+    basic_globals.user_compare_fci = old_user_compare_fci;
+    basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
 }
 unsafe extern "C" fn php_array_intersect(
     mut execute_data: *mut zend_execute_data,
@@ -22677,7 +22712,36 @@ unsafe extern "C" fn php_array_diff_key(
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut h: zend_ulong = 0;
+    let mut old_user_compare_fci: zend_fcall_info = _zend_fcall_info {
+        size: 0,
+        function_name: _zval_struct {
+            value: _zend_value { lval: 0 },
+            u1: C2RustUnnamed_0 { type_info: 0 },
+            u2: C2RustUnnamed { next: 0 },
+        },
+        retval: ::core::ptr::null::<zval>() as *mut zval,
+        params: ::core::ptr::null::<zval>() as *mut zval,
+        object: ::core::ptr::null::<zend_object>() as *mut zend_object,
+        param_count: 0,
+        named_params: ::core::ptr::null::<HashTable>() as *mut HashTable,
+    };
+    let mut old_user_compare_fci_cache: zend_fcall_info_cache = _zend_fcall_info_cache {
+        function_handler: ::core::ptr::null::<zend_function>() as *mut zend_function,
+        calling_scope: ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry,
+        called_scope: ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry,
+        object: ::core::ptr::null::<zend_object>() as *mut zend_object,
+        closure: ::core::ptr::null::<zend_object>() as *mut zend_object,
+    };
     argc = (*execute_data).This.u2.num_args;
+    /* R214: C's php_array_{diff,intersect}_key back up BG(user_compare_fci)
+     * at entry (PHP_ARRAY_CMP_FUNC_BACKUP) and restore it on every exit,
+     * so a nested user callback does not leak its fci into the caller.
+     * Without this, array_udiff_assoc/array_uintersect_assoc leave the
+     * inner callback installed (array_user_assoc_nested_compare). */
+    old_user_compare_fci = basic_globals.user_compare_fci;
+    old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
+    array_globals.compare_deprecation_thrown = 0 as ::core::ffi::c_int != 0;
+    basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
     if data_compare_type == DIFF_COMP_DATA_USER {
         if zend_parse_parameters(
             (*execute_data).This.u2.num_args,
@@ -22689,6 +22753,8 @@ unsafe extern "C" fn php_array_diff_key(
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
+        basic_globals.user_compare_fci = old_user_compare_fci;
+        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
             return;
         }
         diff_data_compare_func = Some(
@@ -22704,6 +22770,8 @@ unsafe extern "C" fn php_array_diff_key(
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
+        basic_globals.user_compare_fci = old_user_compare_fci;
+        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
             return;
         }
         if data_compare_type == DIFF_COMP_DATA_INTERNAL {
@@ -22721,6 +22789,8 @@ unsafe extern "C" fn php_array_diff_key(
                 b"must be of type array, %s given\0" as *const u8 as *const ::core::ffi::c_char,
                 zend_zval_value_name(args.offset(i as isize) as *mut zval),
             );
+        basic_globals.user_compare_fci = old_user_compare_fci;
+        basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
             return;
         }
         i = i.wrapping_add(1);
@@ -22843,6 +22913,8 @@ unsafe extern "C" fn php_array_diff_key(
         }
         _count = _count.wrapping_sub(1);
     }
+    basic_globals.user_compare_fci = old_user_compare_fci;
+    basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
 }
 unsafe extern "C" fn php_array_diff(
     mut execute_data: *mut zend_execute_data,

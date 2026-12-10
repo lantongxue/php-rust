@@ -5248,6 +5248,13 @@ pub unsafe extern "C" fn _php_stream_seek(
                 } else {
                     offset = (*stream).position + offset;
                 }
+                /* C falls through from SEEK_CUR into the SEEK_SET case
+                 * (ZEND_FALLTHROUGH), which rejects a resolved negative
+                 * offset. Rust `match` does not fall through, so the
+                 * check is repeated here (GH-21700, R214). */
+                if offset < 0 as zend_off_t {
+                    return -(1 as ::core::ffi::c_int);
+                }
                 whence = SEEK_SET;
             }
             SEEK_SET => {
