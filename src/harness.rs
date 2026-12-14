@@ -92,6 +92,7 @@ use php_c2rust_ext::ext_sqlite3_sqlite3 as sq;
 use php_c2rust_ext::ext_mbstring_mbstring as mb;
 use php_c2rust_ext::ext_zlib_zlib as zb;
 use php_c2rust_ext::ext_zlib_zlib_fopen_wrapper as zw;
+use php_c2rust_ext::ext_session_session as sess;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -320,7 +321,8 @@ const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 4;
 const SPL_MODULE_NUMBER: ::core::ffi::c_int = 11;
 const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 19;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 14;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 21;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 12;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 15;
@@ -335,7 +337,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 22;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1459,6 +1461,8 @@ pub unsafe fn request_startup() {
         sq::zm_globals_ctor_sqlite3(&raw mut sq::sqlite3_globals);
         // Round 488: zlib GINIT, same round-33 rule.
         zb::zm_globals_ctor_zlib(&raw mut zb::zlib_globals);
+        // Round 489: session GINIT (zm_globals_ctor_ps), same rule.
+        sess::zm_globals_ctor_ps(&raw mut sess::ps_globals);
         mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
@@ -1592,6 +1596,14 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             zl_ini,
             ZLIB_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 489: session table (31 entries), Once.
+        let sess_ini = &raw const sess::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            sess_ini,
+            SESSION_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2122,6 +2134,10 @@ pub unsafe fn request_startup() {
         mb::mbstring_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         mb::mbstring_module_entry.module_number = MBSTRING_MODULE_NUMBER;
+        // Round 489: session entry (#20), stamped like the others.
+        sess::session_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sess::session_module_entry.module_number = SESSION_MODULE_NUMBER;
         // Round 39: registry insertion order is observable through
         // get_loaded_extensions() (the translated zif iterates
         // EG(module_registry) in hash order). C registers in the
@@ -2177,11 +2193,15 @@ pub unsafe fn request_startup() {
             "spl",
             std::mem::transmute(&raw mut spl::spl_module_entry),
         );
-        registry_add("standard", standard_module_entry());
+        // Round 489: session after SPL; adding session re-sorted
+        // the oracle's module order (probed get_loaded_extensions:
+        // ..., SPL, session, standard, Zend OPcache, PDO, mysqlnd,
+        // pdo_sqlite, random, Reflection, pdo_mysql, mysqli).
         registry_add(
-            "mysqlnd",
-            std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
+            "session",
+            std::mem::transmute(&raw mut sess::session_module_entry),
         );
+        registry_add("standard", standard_module_entry());
         // Round 22: the key is the lowercased name, not "opcache":
         // zend_register_module_ex (Zend/zend_API.c) lowercases
         // module->name for the registry key, and the
@@ -2199,8 +2219,8 @@ pub unsafe fn request_startup() {
             std::mem::transmute(&raw mut pd::pdo_module_entry),
         );
         registry_add(
-            "pdo_mysql",
-            std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
+            "mysqlnd",
+            std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
         );
         registry_add(
             "pdo_sqlite",
@@ -2213,6 +2233,10 @@ pub unsafe fn request_startup() {
         registry_add(
             "reflection",
             std::mem::transmute(&raw mut rf::reflection_module_entry),
+        );
+        registry_add(
+            "pdo_mysql",
+            std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
         );
         registry_add(
             "mysqli",
@@ -2515,6 +2539,19 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(rtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // session table (23 entries) — insertion order after random
+    // (round 489; php_builtin_extensions order ..., random,
+    // reflection, session, uri; reflection/uri have no table).
+    set_current_module(std::mem::transmute(&raw mut sess::session_module_entry));
+    let sesstable = &raw const sess::ext_functions as *const sess::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sesstable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3070,6 +3107,16 @@ pub unsafe fn request_startup() {
         *mut spl::_zend_string,
     ) -> *mut spl::_zend_class_entry = spl::spl_perform_autoload;
     ea::zend_autoload = std::mem::transmute(Some(spl_autoload));
+    // Round 489: session MINIT, per request, right after SPL
+    // (C's sorted order: SPL, session, standard — probed via
+    // get_loaded_extensions / get_defined_constants categories).
+    // Registers the _SESSION auto-global, the SessionHandler*
+    // interfaces/class and the PHP_SESSION_* constants; ini
+    // registration is stripped (table registered Once above).
+    set_current_module(std::mem::transmute(&raw mut sess::session_module_entry));
+    let result = sess::zm_startup_session(0, SESSION_MODULE_NUMBER);
+    assert_eq!(result, sess::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 46: moved here (right after SPL) — C's sorted MINIT
     // order has standard after mbstring and before PDO; it used
     // to run after mbstring at the end of the module
@@ -7286,6 +7333,11 @@ unsafe fn run_script_inner(
     // segfaulted in zend_hash_str_find on a NULL table).
     let result = zb::zm_activate_zlib(0, ZLIB_MODULE_NUMBER);
     assert_eq!(result, zb::SUCCESS);
+    // Round 489: session RINIT, same zend_activate_modules site
+    // (auto_start reads cookies from PG(http_globals), populated
+    // by php_hash_environment above).
+    let result = sess::zm_activate_session(0, SESSION_MODULE_NUMBER);
+    assert_eq!(result, sess::SUCCESS);
     // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
     // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the
     // symbol table right after request startup, before dispatching
@@ -7607,6 +7659,11 @@ unsafe fn request_tail() {
     if TAIL_ENTERED.swap(true, std::sync::atomic::Ordering::SeqCst) {
         return;
     }
+    // Round 489: php_request_shutdown sets EG(flags) |=
+    // EG_FLAGS_IN_SHUTDOWN at entry (main/main.c); error origin
+    // then reads "PHP Request Shutdown" instead of "Unknown"
+    // (ext/session's RSHUTDOWN flush warnings exposed it).
+    ea::executor_globals.flags |= mm::EG_FLAGS_IN_SHUTDOWN as u8;
     // Round 18: putenv_ht RSHUTDOWN (ext/standard/
     // basic_functions.c, PHP_RSHUTDOWN_FUNCTION(basic):
     // zend_hash_destroy(&BG(putenv_ht))) — the pair of the RINIT
@@ -7696,6 +7753,12 @@ unsafe fn request_tail() {
     // output through uncompressed (ob_003), and ini_set(...,0) saw
     // the restored 1 and compressed anyway (ob_002). The flip stays
     // so restore warnings still bypass the capture.
+    // Round 489: session RSHUTDOWN runs before the ini restore,
+    // like C (zend_deactivate_modules inside zend_deactivate,
+    // before zend_ini_deactivate): restoring session.* ini while
+    // a session is still active warns "Session ini settings
+    // cannot be changed when a session is active" at Unknown.
+    sess::zm_deactivate_session(0, 0);
     OUTPUT_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
     zi::zend_ini_deactivate();
     OUTPUT_ACTIVE.store(true, std::sync::atomic::Ordering::SeqCst);

@@ -9486,19 +9486,116 @@ run vs 6-digit in R487, truncation 18, oom 1, mail_log 2, unclassified
 22,804 - 7,911 = 14,893 (ledger: ext/zlib 164 removed; everything else
 as in the R487 ledger).
 
-## Next round (489): ext/session
 
-Implement ext/session next in the programme order, same pipeline:
-inspect session.c + mod_files.c/mod_user.c/mod_mm.c TUs, rebuild oracle
-with --enable-session added (record configure), register module in
-correct position (check php_builtin_extensions order with session),
-verify php -m / --re / --ri / get_loaded_extensions / functions /
-constants vs oracle (lexbor explicit), add ALL ext/session .phpt (276)
-to the comparison (expected total 7911+276=8187, remaining 14617),
-validate chunk counts/offsets, baseline 1121/1121, scanner A 693 + B 339
-protected, new session e2e in A. Dev symlinks first (loss count 36,
-last R488 final attempt). Standing blockers: lexbor/uriparser (2
-rust-only), JIT, live MySQL, intl (C++). Audit of implemented-area
-tests missing from the set (Zend 5441, tests/ 895, opcache 1075, uri
-335, pdo 135, sapi/cli 125, ctype 49) still owed per the full-coverage
-requirement; ledger updated each round.
+## Round 489 (2026-12-14): ext/session landed
+
+Baseline 1121/1121 clean first run (scanner A 693/693 in 151.32s,
+B 339/339 in 101.13s; dev symlinks present, loss count still 36).
+Oracle rebuilt adding --enable-session to the R488 configure
+(--disable-all --enable-cli --without-pear --enable-ctype
+--with-mysqli=mysqlnd --enable-pdo --with-pdo-mysql=mysqlnd
+--with-pdo-sqlite --with-sqlite3 --enable-mbstring --with-zlib
+--enable-session; php-src source untouched). First configure failed:
+oniguruma headers/pkg-config missing (only libonig5 runtime); apt-get
+update + install libonig-dev 6.9.9-1build1 fixed it reproducibly
+(libxml2 headers also present now from the R488 apt round).
+php -m: both sides gain session (rust 21 modules, oracle 22, still
+only lexbor missing). get_loaded_extensions order with session:
+Core, date, pcre, sqlite3, zlib, ctype, hash, json, (lexbor),
+mbstring, uri, SPL, session, standard, Zend OPcache, PDO, mysqlnd,
+pdo_sqlite, random, Reflection, pdo_mysql, mysqli — adding session
+re-sorted mysqlnd/pdo_mysql vs the pre-session order; harness
+registry updated to match exactly. Module numbers: session #20,
+uri 20 -> 21, cli_server 21 -> 22. --re session / --ri session
+byte-identical to oracle (31 ini entries, PHP_SESSION_* constants,
+SessionHandlerInterface/SessionIdInterface/
+SessionUpdateTimestampHandlerInterface/SessionHandler, save
+handlers "files user", serializers "php_serialize php php_binary");
+all-module --re/--ri diff only known 8.5.14/8.5.15 drift + lexbor;
+get_defined_functions 954 both, identical order (+23 session
+functions); get_defined_constants categories identical incl. new
+session category. -S verified: Set-Cookie header block identical
+(modulo version), cookie resume increments counter 1 -> 2 both sides.
+
+Toolchain: compile_commands.json 424 -> 429 entries (5 session TUs
+cloned from the zlib entry; local, not pushed). Transpiled session.c
+(3474 C lines), mod_files.c (704), mod_user.c (300),
+mod_user_class.c (165), mod_mm.c (491, HAVE_LIBMM undefined so an
+8-line empty module, matching oracle without --with-mm) into
+crates/ext/src/ext_session_*.rs (16,970 + 1,498 + 2,446 + 1,818 + 8
+lines after fixups: extern types -> opaque structs, bitfield struct
+-> hand accessors, REGISTER_INI_ENTRIES stripped from MINIT, ini
+table + GINIT in harness INI_INIT Once, function table phase 1 after
+random (php_builtin order: session after reflection), MINIT per
+request after SPL, RINIT after zlib RINIT following
+php_hash_environment). No new system lib. Gen-shim file untouched
+(measured 61 fn + 10 statics in the generated file; no session
+symbol stubbed — link resolved everything, see gap 1).
+
+Gaps found by widening and fixed faithfully from C:
+(1) Link: php_random_pcgoneseq128xslrr64_seed128 was non-pub
+#[inline] in src/ext_random_engine_pcgoneseq128xslrr64.rs; it is
+non-static in C (ext/random/php_random.h) and session's id
+generation calls it — added #[no_mangle] pub.
+(2) Session RSHUTDOWN ran after zend_ini_deactivate in request_tail:
+10 session tests warned "Session ini settings cannot be changed when
+a session is active" during ini restore. Moved
+zm_deactivate_session before zend_ini_deactivate (after
+php_output_end_all), per C zend_deactivate_modules inside
+zend_deactivate before ini restore.
+(3) EG_FLAGS_IN_SHUTDOWN never set: shutdown-time session warnings
+read "Warning: Unknown: ..." instead of "Warning: PHP Request
+Shutdown: ..." (gh13891, gh18634, bug60634_error_3/4,
+session_set_save_handler_iface_002). php_request_shutdown sets
+EG(flags) |= EG_FLAGS_IN_SHUTDOWN at entry; harness request_tail
+now does the same after the TAIL_ENTERED guard.
+Session-only .phpt progression: rust 232/276 (rust-only 16) ->
+242 (rust-only 6) -> 247 (rust-only 1). The one remaining
+rust-only is session_regenerate_id_cookie.phpt: it needs a php-cgi
+binary (sapi/cgi/tests/include.inc get_cgi_path); the oracle tree
+has one, the Rust build has no CGI SAPI. Recorded honestly as a
+known gap alongside lexbor/uriparser, not papered over.
+Five local e2e assertions updated to oracle-verified new values
+(php -m list, loaded-extensions order/numbers, module numbers
+session #20/uri #21, getConstants categories, function count
+931 -> 954) — none weakened. New e2e round489_session_extension in
+scanner A (693 -> 694, B 339 unchanged, backups in tmp/r489).
+
+Final: 1122/1122 (A 694/694 in 154.09s, B 339/339 in 103.35s).
+First final attempt: A 689/694 — 4 stale assertions (above) + R44
+server router-decline flake (single-run 5/5); second attempt
+693/694 (uri module-number assertion); both recorded, not replaced.
+.phpt widened: ext/session 276 added to tools/run-phpt.py EXT_DIRS
+(local only) and the rest chunk; total validated 8,187 (a/b/c 1000,
+d 944, rest 3484, pdo 759; offsets 0/1000/2000/3000 asserted), six
+EXIT:0, 2026-12-14 11:22:40-11:25:50 UTC. Oracle 6716 pass / 241
+fail / 1230 skip; rust 6713 / 244; rust-only 3 (2 lexbor/uriparser
++ session_regenerate_id_cookie CGI), oracle-only 0, both-fail 241
+(26 new both-fail session tests, mostly rfc1867 upload-progress and
+user-handler cases failing identically in kind on both sides).
+Per-ext rust: standard 3246/3944 (up from 3234 — session-enabled
+oracle un-skips standard session tests), spl 783/803, date 694/709,
+reflection 530/545, mbstring 410/454, pcre 160/176, session
+247/276 (oracle 248), zlib 146/164, sqlite3 98/104, json 90/97,
+pdo_sqlite 90/97, hash 76/86, mysqli 69/492, random 69/70,
+pdo_mysql 5/170. kind-diff 20. Remaining not-yet-covered:
+22,804 - 8,187 = 14,617 (ledger: ext/session 276 removed;
+everything else as in the R487 ledger).
+
+## Next round (490): ext/sockets
+
+Implement ext/sockets next in the programme order, same pipeline:
+inspect sockets.c + conversions.c/multicast.c/sendrecvmsg.c/
+sockaddr_conv.c TUs, rebuild oracle with --enable-sockets added,
+register module in correct position (check php_builtin_extensions
+order), verify php -m / --re / --ri / get_loaded_extensions /
+functions / constants vs oracle (lexbor explicit), add ALL
+ext/sockets .phpt (128 per R487 ledger, recount) to the comparison
+(expected total 8187+128=8315, remaining 14489), validate chunk
+counts/offsets, baseline 1122/1122, scanner A 694 + B 339 protected,
+new sockets e2e in A. Dev symlinks first (loss count 36, last R488).
+Standing blockers: lexbor/uriparser (2 rust-only), CGI SAPI
+(session_regenerate_id_cookie rust-only), JIT, live MySQL, intl
+(C++). Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli 125,
+ctype 49) still owed; ledger updated each round.

@@ -1191,7 +1191,10 @@ unsafe extern "C" fn step(mut s: *mut php_random_status_state_pcgoneseq128xslrr6
     );
 }
 #[inline]
-unsafe extern "C" fn php_random_pcgoneseq128xslrr64_seed128(
+// Round 489: non-static in C (ext/random/php_random.h); ext/session
+// calls it, so export it like the other cross-TU symbols.
+#[no_mangle]
+pub unsafe extern "C" fn php_random_pcgoneseq128xslrr64_seed128(
     mut s: *mut php_random_status_state_pcgoneseq128xslrr64,
     mut seed: php_random_uint128_t,
 ) {
