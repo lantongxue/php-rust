@@ -120,3 +120,4 @@ pub mod ext_libxml_image_svg;
 pub mod ext_xml_xml;
 pub mod ext_xml_compat;
 pub mod ext_simplexml_simplexml;
+pub mod ext_xmlreader_php_xmlreader;

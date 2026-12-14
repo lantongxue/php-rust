@@ -97,6 +97,7 @@ use php_c2rust_ext::ext_sockets_sockets as sock;
 use php_c2rust_ext::ext_libxml_libxml as lx;
 use php_c2rust_ext::ext_xml_xml as xm;
 use php_c2rust_ext::ext_simplexml_simplexml as sx;
+use php_c2rust_ext::ext_xmlreader_php_xmlreader as xr;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -330,6 +331,7 @@ const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 22;
 const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 const XML_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const URI_MODULE_NUMBER: ::core::ffi::c_int = 24;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 14;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
@@ -345,7 +347,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 27;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -2168,6 +2170,10 @@ pub unsafe fn request_startup() {
         sx::simplexml_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         sx::simplexml_module_entry.module_number = SIMPLEXML_MODULE_NUMBER;
+        // Round 494: xmlreader entry (#26), stamped like the others.
+        xr::xmlreader_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        xr::xmlreader_module_entry.module_number = XMLREADER_MODULE_NUMBER;
         // Round 491: basic_functions_module (ext/standard) carries
         // module_number 0 statically; ext/standard/image.c registers
         // IMAGETYPE_* handler constants with it, so stamp the real
@@ -2287,6 +2293,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "xml",
             std::mem::transmute(&raw mut xm::xml_module_entry),
+        );
+        // Round 494: xmlreader last (deps: libxml Required; probed
+        // oracle get_loaded_extensions: ..., SimpleXML, xml,
+        // xmlreader — appended, nothing re-sorted).
+        registry_add(
+            "xmlreader",
+            std::mem::transmute(&raw mut xr::xmlreader_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -3538,6 +3551,31 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut xm::xml_module_entry));
     let result = xm::zm_startup_xml(0, XML_MODULE_NUMBER);
     assert_eq!(result, xm::SUCCESS);
+    // Round 494: xmlreader MINIT, per request, last (deps: libxml
+    // Required; probed XMLReader is the last declared class, no
+    // functions/constants/ini entries). Two harness adaptations:
+    // (1) C runs MINIT once and MSHUTDOWN destroys the persistent
+    // xmlreader_prop_handlers hash; here MINIT re-runs per
+    // request, so destroy the previous hash first or each
+    // request leaks it (zend_hash_init overwrites).
+    // (2) MINIT chains zend_post_startup_cb to
+    // xmlreader_fixup_temporaries; the harness never calls
+    // zend_post_startup (php_module_startup is not called), and
+    // re-chaining per request would make prev point at the
+    // fixup itself. Save/restore the callback around MINIT:
+    // in non-ZTS the fixup only re-copies the run_time_cache
+    // map pointers MINIT's memcpy already copied.
+    static XMLREADER_MINIT_DONE: std::sync::atomic::AtomicBool =
+        std::sync::atomic::AtomicBool::new(false);
+    if XMLREADER_MINIT_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
+        let result = xr::zm_shutdown_xmlreader(0, XMLREADER_MODULE_NUMBER);
+        assert_eq!(result, xr::SUCCESS);
+    }
+    let saved_post_startup_cb = crate::zend::zend_post_startup_cb;
+    set_current_module(std::mem::transmute(&raw mut xr::xmlreader_module_entry));
+    let result = xr::zm_startup_xmlreader(0, XMLREADER_MODULE_NUMBER);
+    assert_eq!(result, xr::SUCCESS);
+    crate::zend::zend_post_startup_cb = saved_post_startup_cb;
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the

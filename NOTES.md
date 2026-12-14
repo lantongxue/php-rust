@@ -9910,22 +9910,125 @@ ledger). Audit of implemented-area tests missing from the set
 (Zend 5441, tests/ 895, opcache 1075, uri 335, pdo 135,
 sapi/cli 125, ctype 49) still owed.
 
-## Next round (494): xml family — ext/xmlreader next
+## Round 494 (2026-12-14): ext/xmlreader landed
 
-Implement ext/xmlreader next (then xmlwriter), same pipeline
-per extension: rebuild oracle with --enable-xmlreader added,
-register module in correct position (deps libxml; adding an
-ext can re-sort the whole registry/MINIT order and renumber —
-R493 did both — probe, don't assume append), verify php -m /
---re / --ri / get_loaded_extensions / functions / constants /
-classes vs oracle (lexbor explicit), add ALL .phpt of
-ext/xmlreader (63, recount) to the comparison, validate chunk
-counts/offsets, baseline 1126/1126, scanner A 698 + B 339
-protected, new e2e in A per extension. Dev symlinks first
-(loss count 38, last R493; a restart may also drop dev
-headers/llvm-18 until the apt replay restores them — cache
-extraction into tmp worked in R493). Standing blockers:
+Baseline 1126/1126 clean first run (scanner A 698/698 in
+193.66s, B 339/339 in 129.48s; dev symlinks
+libsqlite3/libonig/libxml2, dev headers and llvm-18 all
+present at start, loss count still 38).
+Oracle rebuilt adding --enable-xmlreader to the R493
+configure (php-src source untouched; oracle bin backed up
+first). php -m: both sides gain xmlreader (rust 25 -> 26
+modules, oracle 26 -> 27, still only lexbor missing).
+get_loaded_extensions: xmlreader appended last (..., libxml,
+sockets, SimpleXML, xml, xmlreader — nothing re-sorted);
+harness registry follows it minus lexbor. Module numbers:
+xmlreader #26, cli_server 26 -> 27, everything else
+unchanged (probed --re numbers). --re xmlreader /
+--ri xmlreader byte-identical to oracle (XMLReader class,
+22 class constants, 5 static + 23 methods, 14 virtual
+properties, deps libxml, no functions, no ini entries);
+all-module --re/--ri diff empty; get_defined_functions
+1024 both, identical order (unchanged — xmlreader adds no
+functions); get_defined_constants categories identical
+(..., mysqli, libxml, sockets, xml — no xmlreader
+category); get_declared_classes fully identical
+(..., SimpleXMLElement, SimpleXMLIterator, XMLParser,
+XMLReader last, 171); PDO::getAvailableDrivers()
+unchanged (mysql, sqlite).
+
+Toolchain: compile_commands.json 440 -> 441 entries (1
+xmlreader TU cloned from the simplexml entry, filename
+php_xmlreader.c replaced before directory per the R492
+bug, verified no simplexml left in arguments; local, not
+pushed). Transpiled php_xmlreader.c (1417 C lines) into
+crates/ext/src/ext_xmlreader_php_xmlreader.rs (10,080
+lines after fixups: 12 extern types -> opaque structs,
+_php_stream bitfield struct -> hand accessors,
+c2rust_bitfields use stripped, zm_startup/shutdown/info
+already pub, no function table, no variadic helpers,
+MINIT per request last after xml; no ini entries, no
+GINIT, no RINIT/RSHUTDOWN in the C module entry).
+System libxml2 already linked (R491). Gen-shim file
+untouched (61 fn); no xmlreader symbol stubbed — link
+resolved everything. Harness adaptations in the MINIT
+call: (1) C runs MINIT once and MSHUTDOWN destroys the
+persistent xmlreader_prop_handlers hash; MINIT re-runs
+per request here, so zm_shutdown_xmlreader runs before
+re-MINIT to destroy the previous hash instead of leaking
+it via zend_hash_init overwrite. (2) MINIT chains
+zend_post_startup_cb to xmlreader_fixup_temporaries;
+the harness never calls zend_post_startup and re-chaining
+per request would make prev point at the fixup itself,
+so the callback is saved/restored around MINIT (non-ZTS
+fixup only re-copies run_time_cache map pointers MINIT's
+memcpy already copied).
+
+No engine gaps found this round. Three local e2e
+assertions updated to oracle-verified new values (php -m
+list, loaded-extensions order, module numbers incl.
+xmlreader #26; function count and getConstants
+categories unchanged) — none weakened. New e2e
+round494_xmlreader_extension in scanner A (698 -> 699,
+B 339 unchanged, backups in tmp/r494; scanner A now
+656,629 lines).
+
+Final: 1127/1127 (A 699/699, B 339/339 in 133.38s).
+First final attempt A 698/699 — R65 server head-size
+flake (single-run 5/5); scanner A re-run 698/699 — R43
+server router-decline flake (single-run 5/5); second
+re-run A 699/699 in 198.24s. First-run numbers recorded,
+not replaced.
+.phpt widened: ext/xmlreader 63 added to
+tools/run-phpt.py EXT_DIRS (local only) and the rest
+chunk; total validated 8,653 (a/b/c 1000, d 944, rest
+3950, pdo 759; offsets 0/1000/2000/3000 asserted), six
+EXIT:0, 2026-12-14 15:17:39-15:22:06 UTC. Oracle 7085
+pass / 272 fail / 1296 skip; rust 7083 / 274; rust-only
+3 (2 lexbor/uriparser + session_regenerate_id_cookie
+CGI, unchanged), oracle-only 1 (proc_open02 oracle-side
+flake; chunk c re-run passes it both sides, oracle
+818/64 vs first-run 817/65), both-fail 271 (7 new
+both-fail xmlreader oom tests). Xmlreader-only run:
+oracle 50/63, rust 50/63 (6 skip), rust-only 0.
+Per-ext rust: standard 3248/3944, spl 785/803, date
+694/709, reflection 531/545, mbstring 410/454, pcre
+160/176, session 247/276, simplexml 154/168, zlib
+146/164, sqlite3 98/104, sockets 92/128, json 90/97,
+pdo_sqlite 90/97, hash 76/86, mysqli 69/492, random
+69/70, xml 59/75, xmlreader 50/63 (= oracle), libxml
+10/32, pdo_mysql 5/170.
+kind-diff 42 measured round-to-round vs R493 (string(N)
+16, truncation 24, oom 0, mail_log 2, unclassified 0,
+build-date 0; chunk pids 5-digit in R493 -> 6-digit in
+R494, so the string(N) items are the pid-digit run
+variable; 32-hex session ids normalised as in R492).
+Against the R487 anchor the same script measures 20
+(pids 6-digit both, string(N) 0).
+Remaining not-yet-covered: 22,804 - 8,653 = 14,151
+(ledger: ext/xmlreader 63 removed; everything else as
+in the R487 ledger). Audit of implemented-area tests
+missing from the set (Zend 5441, tests/ 895, opcache
+1075, uri 335, pdo 135, sapi/cli 125, ctype 49) still
+owed.
+
+## Next round (495): xml family — ext/xmlwriter next
+
+Implement ext/xmlwriter next (last of the xml family;
+then openssl -> curl -> zip -> dom -> gd), same pipeline
+per extension: rebuild oracle with --enable-xmlwriter
+added, register module in correct position (deps libxml;
+adding an ext can re-sort the whole registry/MINIT order
+and renumber — probe, don't assume append), verify
+php -m / --re / --ri / get_loaded_extensions / functions
+/ constants / classes vs oracle (lexbor explicit), add
+ALL .phpt of ext/xmlwriter (52, recount) to the
+comparison, validate chunk counts/offsets, baseline
+1127/1127, scanner A 699 + B 339 protected, new e2e in
+A per extension. Dev symlinks first (loss count 38, last
+R493; a restart may also drop dev headers/llvm-18 until
+the apt replay restores them). Standing blockers:
 lexbor/uriparser (2 rust-only), CGI SAPI
-(session_regenerate_id_cookie rust-only), JIT, live MySQL,
-intl (C++). Audit of implemented-area tests still owed;
-ledger updated each round.
+(session_regenerate_id_cookie rust-only), JIT, live
+MySQL, intl (C++). Audit of implemented-area tests
+still owed; ledger updated each round.
