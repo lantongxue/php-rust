@@ -101,6 +101,7 @@ use php_c2rust_ext::ext_xmlreader_php_xmlreader as xr;
 use php_c2rust_ext::ext_xmlwriter_php_xmlwriter as xw;
 use php_c2rust_ext::ext_openssl_openssl as ossl;
 use php_c2rust_ext::ext_curl_interface as cu;
+use php_c2rust_ext::ext_zip_php_zip as zp;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -342,6 +343,9 @@ const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
 const XML_MODULE_NUMBER: ::core::ffi::c_int = 27;
 const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 28;
 const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 29;
+// Round 498: zip #30 appended last (probed oracle --re numbers;
+// cli_server 30 -> 31, everything else unchanged).
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const URI_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 16;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 15;
@@ -357,7 +361,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 12;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 31;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -2232,6 +2236,10 @@ pub unsafe fn request_startup() {
         xw::xmlwriter_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         xw::xmlwriter_module_entry.module_number = XMLWRITER_MODULE_NUMBER;
+        // Round 498: zip entry (#30), stamped like the others.
+        zp::zip_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        zp::zip_module_entry.module_number = ZIP_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
         ossl::openssl_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2383,6 +2391,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "xmlwriter",
             std::mem::transmute(&raw mut xw::xmlwriter_module_entry),
+        );
+        // Round 498: zip last (deps: pcre Required; probed oracle
+        // get_loaded_extensions: ..., xmlwriter, zip — appended,
+        // nothing re-sorted).
+        registry_add(
+            "zip",
+            std::mem::transmute(&raw mut zp::zip_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -2789,6 +2804,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(xwtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // zip table (10 entries) — insertion order after xmlwriter
+    // (round 498; probed get_defined_functions: zip_* after
+    // xmlwriter_flush, before the dl/cli tail).
+    set_current_module(std::mem::transmute(&raw mut zp::zip_module_entry));
+    let zptable = &raw const zp::ext_functions as *const zp::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(zptable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3759,6 +3788,28 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut xw::xmlwriter_module_entry));
     let result = xw::zm_startup_xmlwriter(0, XMLWRITER_MODULE_NUMBER);
     assert_eq!(result, xw::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 498: zip MINIT, per request, last (deps: pcre
+    // Required; probed ZipArchive is the last declared class, no
+    // module constants/ini entries, no GINIT/RINIT/RSHUTDOWN in
+    // the C module entry). MINIT registers ZipArchive + symbols,
+    // inits the persistent zip_prop_handlers hash, registers the
+    // "zip" stream wrapper (probed last in stream_get_wrappers)
+    // and the Zip Directory/Zip Entry list destructors. C runs
+    // MINIT once and MSHUTDOWN destroys the hash + unregisters
+    // the wrapper; here MINIT re-runs per request, so run
+    // MSHUTDOWN first from the second request on (xmlreader
+    // pattern, round 494) or each request leaks the hash and
+    // the wrapper re-registration is a duplicate.
+    static ZIP_MINIT_DONE: std::sync::atomic::AtomicBool =
+        std::sync::atomic::AtomicBool::new(false);
+    if ZIP_MINIT_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
+        let result = zp::zm_shutdown_zip(0, ZIP_MODULE_NUMBER);
+        assert_eq!(result, zp::SUCCESS);
+    }
+    set_current_module(std::mem::transmute(&raw mut zp::zip_module_entry));
+    let result = zp::zm_startup_zip(0, ZIP_MODULE_NUMBER);
+    assert_eq!(result, zp::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the

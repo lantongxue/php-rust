@@ -30,4 +30,7 @@ fn main() {
     // Round 497: system libcurl for ext/curl (libcurl4-openssl-dev
     // installed via apt; oracle links -lcurl the same way).
     println!("cargo:rustc-link-lib=curl");
+    // Round 498: system libzip for ext/zip (libzip-dev installed
+    // via apt; oracle links -lzip the same way).
+    println!("cargo:rustc-link-lib=zip");
 }

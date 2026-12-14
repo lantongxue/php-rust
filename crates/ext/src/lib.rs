@@ -132,3 +132,5 @@ pub mod ext_curl_interface;
 pub mod ext_curl_multi;
 pub mod ext_curl_share;
 pub mod ext_curl_curl_file;
+pub mod ext_zip_php_zip;
+pub mod ext_zip_zip_stream;

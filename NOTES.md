@@ -10432,3 +10432,146 @@ Standing blockers: lexbor/uriparser (2 rust-only), CGI SAPI
 (session_regenerate_id_cookie rust-only), JIT, live MySQL,
 intl (C++). Audit of implemented-area tests still owed;
 ledger updated each round.
+
+## Round 498 (2026-12-15): ext/zip landed
+
+Dependency solved first: libzip dev was absent (no
+/usr/include/zip.h, no libzip.so); `apt-get install -y
+libzip-dev` installed 1.7.3-1.1ubuntu2 (libzip 1.7.3; .deb
+copies kept in tmp/r498/debs for replay). Both oracle and rust
+link the same system libzip (-lzip). Dev symlinks
+libsqlite3/libonig/libxml2/libssl/libcrypto/libz/libcurl and
+llvm-18 all present at start (loss count 39).
+
+Baseline honesty note: a premature completion notice reported
+the baseline finished (1130/1130) while it was in fact still
+building scanner B, and the tree was modified before it ran;
+that attempt was killed and is NOT counted. The baseline is
+R497's verified final at the same HEAD (832bb65): 1130 tests
+(A 702 + B 339; A rerun 701/702, sole R65 flake, single 5/5).
+
+Oracle rebuilt adding --with-zip to the R497 configure
+(php-src source untouched; oracle bin backed up first).
+php -m: both sides gain zip (rust 29 -> 30 modules, oracle
+30 -> 31, still only lexbor missing). get_loaded_extensions:
+zip appended last (..., xmlwriter, zip); harness registry
+follows it minus lexbor. Module numbers: zip #30, cli_server
+30 -> 31, everything else unchanged (probed --re numbers for
+every module). --re zip / --ri zip byte-identical to oracle
+(10 functions, 0 module constants, ZipArchive class with 102
+class constants incl. LIBZIP_VERSION 1.7.3 from the same
+system lib on both sides; BZIP2 Yes, XZ/ZSTD No, AES Yes);
+all-module --re/--ri diff is only the known version drift
+(oracle 8.5.15-dev vs rust snapshot 8.5.14-dev) plus
+PHP_BINARY; get_defined_functions 1165 -> 1175 both,
+identical order (zip_* after xmlwriter_flush, before the
+dl/cli tail); get_defined_constants categories unchanged (zip
+registers no module constants); get_declared_classes fully
+identical (181 -> 182, ZipArchive last); PDO drivers
+unchanged (mysql, sqlite); stream wrappers gain zip last
+(https,ftps,compress.zlib,php,file,glob,data,http,ftp,zip),
+transports/filters unchanged.
+
+Toolchain: compile_commands.json 452 -> 454 entries (2 zip
+TUs cloned from the curl interface entry, filename replaced
+before directory, verified no curl left in arguments; local,
+not pushed). Transpiled php_zip.c / zip_stream.c (3,910 C
+lines) into crates/ext/src/ext_zip_*.rs (25,978 lines after
+fixups: php_zip 23,249, zip_stream 2,729; extern types ->
+opaque structs, one bitfield struct per TU -> hand accessors,
+c2rust_bitfields use stripped, ext_functions + zm_startup_zip
+/ zm_shutdown_zip / zm_info_zip made pub, no variadic
+helpers, no ini entries in the C module entry). One link gap
+fixed faithfully: php_pcre.h renames php_pcre2_match to the
+system pcre2_match_8 (as in ext_pcre.rs); c2rust emitted the
+unrenamed extern in the zip TU, so #[link_name =
+"pcre2_match_8"] was added — no stub. System libzip linked
+from crates/ext/build.rs. Gen-shim file untouched; no zip
+symbol stubbed — link resolved everything else. Harness: no
+GINIT/ini/RINIT/RSHUTDOWN in the C module entry; function
+table phase 1 after xmlwriter, MINIT per request last
+(registers ZipArchive + symbols, inits the persistent
+zip_prop_handlers hash, registers the "zip" stream wrapper
+and the Zip Directory/Zip Entry list destructors), with
+MSHUTDOWN run before re-MINIT from the second request on
+(xmlreader pattern, round 494) so the hash is destroyed and
+the wrapper unregistered instead of leaking/duplicating.
+
+Local e2e assertions updated to oracle-verified new values
+(php -m list, module-number table incl. zip #30, loaded-
+extensions order, function count 1165 -> 1175, stream
+wrappers array + openssl e2e wrapper string) — none weakened.
+New e2e round498_zip_extension in scanner A (702 -> 703,
+B 339 unchanged, backups in tmp/r498; scanner A now 656,725
+lines; oracle-probed expected output). Its first build failed
+on my own raw-string delimiter clash (the zip:// URL contains
+"#), fixed to r##"..."##.
+
+Final: attempts interrupted by two service restarts are not
+counted (the first dropped libzip/libcurl apt installs and
+the libsqlite3/libonig/libxml2 dev symlinks — loss count 40;
+restored from the kept .deb copies in tmp/r498/debs +
+tmp/r497/debs and ln -sf from the versioned libs, tree
+verified intact; the second killed the final run during the
+scanner A build, libs survived). First clean final run
+1131/1131 (A 703/703, B 339/339), no flake.
+.phpt widened: ext/zip 130 added to tools/run-phpt.py
+EXT_DIRS (local only) and the rest chunk; total validated
+9,256 (a/b/c 1000, d 944, rest 4553, pdo 759; offsets
+0/1000/2000/3000 asserted), six EXIT:0, 2026-12-14
+19:00:46-19:10:25 UTC. Oracle 7642 pass / 286 fail / 1328
+skip; rust 7639 / 289; rust-only 3 (2 lexbor/uriparser +
+session_regenerate_id_cookie CGI, unchanged), oracle-only
+0, both-fail 286 (1 new both-fail: zip bug70322, identical
+output both sides). Zip-only run: oracle 121/130, rust
+121/130 (8 skip), rust-only 0.
+Per-ext rust: standard 3251/3944, spl 785/803, date
+694/709, reflection 532/545, mbstring 410/454, pcre
+160/176, session 247/276, openssl 221/238, curl 157/183,
+simplexml 154/168, zlib 146/164, zip 121/130 (= oracle),
+sqlite3 98/104, sockets 92/128, json 90/97, pdo_sqlite
+90/97, hash 77/86, mysqli 69/492, random 69/70, xml 59/75,
+xmlwriter 52/52, xmlreader 50/63, libxml 10/32, pdo_mysql
+5/170.
+kind-diff 26 measured round-to-round vs R497 (string(N) 0,
+truncation 24, oom 0, mail_log 2, unclassified 0;
+build-date 0; chunk pids 6-digit both rounds; 32-hex
+session ids and mysqli ghsa ephemeral port normalised as in
+R492/R497). Against the R487 anchor the same script measures
+20 (pids 6-digit both, string(N) 0).
+Remaining not-yet-covered: 22,804 - 9,256 = 13,548 (ledger:
+ext/zip 130 removed; everything else as in the R487 ledger).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli
+125, ctype 49) still owed.
+
+## Next round (499): ext/dom next
+
+Implement ext/dom next (then gd), same pipeline per
+extension: rebuild oracle with --enable-dom added, register
+module in correct position (adding an ext can re-sort the
+whole registry/MINIT order and renumber — probe, don't assume
+append), verify php -m / --re / --ri / get_loaded_extensions /
+functions / constants / classes vs oracle (lexbor explicit),
+add ALL .phpt of ext/dom (recount; 928 at R498 close) to the
+comparison, validate chunk counts/offsets, baseline 1131/1131
+(A 703 + B 339 protected), new e2e in A per extension.
+Size warning: dom is big — ~30 C TUs / 21,252 C lines
+(attr.c ... php_dom.c, parentnode/css_selectors.c +
+tree.c) and depends on lexbor (HTML5 parser/serializer,
+selectors-adapted; PHP_ADD_EXTENSION_DEP(dom, lexbor)), which
+is the standing untranslated gap; expect this to take
+multiple rounds (split plan: land the libxml-backed DOM core
+first, measure, then the lexbor-backed HTML5 pieces as far
+as they can go without the bundled lexbor library, recording
+exactly which tests stay rust-only and why). Dependency
+warning for gd after dom: libgd dev is absent at R498 close
+(no /usr/include/gd.h, no libgd.so) — solve reproducibly
+first (apt libgd-dev or equivalent, record exact command; a
+restart may drop apt-installed files and dev symlinks/
+llvm-18, loss count 40, .deb copies kept for replay) and
+link both sides against the same system libgd. Standing
+blockers: lexbor/uriparser (2 rust-only), CGI SAPI
+(session_regenerate_id_cookie rust-only), JIT, live MySQL,
+intl (C++). Audit of implemented-area tests still owed;
+ledger updated each round.
