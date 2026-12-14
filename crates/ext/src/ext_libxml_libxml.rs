@@ -2087,7 +2087,8 @@ pub struct _php_stream {
     pub chunk_size: size_t,
     pub enclosing_stream: *mut _php_stream,
 }
-// Hand-written bitfield accessors (round 491): c2rust-bitfields derive dropped, layout mirrors C.
+// Hand-written bitfield accessors (round 491; storage field
+// corrected round 499 — was c2rust_padding, dom exposed it): c2rust-bitfields derive dropped, layout mirrors C.
 impl _php_stream {
     pub fn is_persistent(&self) -> u16 {
         ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 0) & 1) as u16
@@ -4361,22 +4362,22 @@ pub struct _php_libxml_ref_obj {
 // Hand-written bitfield accessors (round 491): c2rust-bitfields derive dropped, layout mirrors C.
 impl _php_libxml_ref_obj {
     pub fn class_type(&self) -> php_libxml_class_type {
-        ((u16::from_le_bytes(self.c2rust_padding) >> 0) & 255) as php_libxml_class_type
+        ((u16::from_le_bytes(self.class_type_quirks_mode) >> 0) & 255) as php_libxml_class_type
     }
     pub fn set_class_type(&mut self, value: php_libxml_class_type) {
         let value = value as u16;
-        let mut bits = u16::from_le_bytes(self.c2rust_padding);
+        let mut bits = u16::from_le_bytes(self.class_type_quirks_mode);
         bits = (bits & !(255 << 0)) | ((value & 255) << 0);
-        self.c2rust_padding = bits.to_le_bytes();
+        self.class_type_quirks_mode = bits.to_le_bytes();
     }
     pub fn quirks_mode(&self) -> php_libxml_quirks_mode {
-        ((u16::from_le_bytes(self.c2rust_padding) >> 8) & 255) as php_libxml_quirks_mode
+        ((u16::from_le_bytes(self.class_type_quirks_mode) >> 8) & 255) as php_libxml_quirks_mode
     }
     pub fn set_quirks_mode(&mut self, value: php_libxml_quirks_mode) {
         let value = value as u16;
-        let mut bits = u16::from_le_bytes(self.c2rust_padding);
+        let mut bits = u16::from_le_bytes(self.class_type_quirks_mode);
         bits = (bits & !(255 << 8)) | ((value & 255) << 8);
-        self.c2rust_padding = bits.to_le_bytes();
+        self.class_type_quirks_mode = bits.to_le_bytes();
     }
 }
 pub type php_libxml_ref_obj = _php_libxml_ref_obj;

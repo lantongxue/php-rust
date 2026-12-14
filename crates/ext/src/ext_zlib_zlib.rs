@@ -1743,20 +1743,20 @@ pub struct _php_output_buffer {
 // Hand-written bitfield accessors (round 488): c2rust-bitfields derive dropped, layout mirrors C.
 impl _php_output_buffer {
     pub fn free(&self) -> u32 {
-        (u32::from_le_bytes(self.c2rust_padding) >> 0) & 1
+        (u32::from_le_bytes(self.free__reserved) >> 0) & 1
     }
     pub fn set_free(&mut self, value: u32) {
-        let mut bits = u32::from_le_bytes(self.c2rust_padding);
+        let mut bits = u32::from_le_bytes(self.free__reserved);
         bits = (bits & !(1 << 0)) | ((value & 1) << 0);
-        self.c2rust_padding = bits.to_le_bytes();
+        self.free__reserved = bits.to_le_bytes();
     }
     pub fn _reserved(&self) -> u32 {
-        (u32::from_le_bytes(self.c2rust_padding) >> 1) & 2147483647
+        (u32::from_le_bytes(self.free__reserved) >> 1) & 2147483647
     }
     pub fn set__reserved(&mut self, value: u32) {
-        let mut bits = u32::from_le_bytes(self.c2rust_padding);
+        let mut bits = u32::from_le_bytes(self.free__reserved);
         bits = (bits & !(2147483647 << 1)) | ((value & 2147483647) << 1);
-        self.c2rust_padding = bits.to_le_bytes();
+        self.free__reserved = bits.to_le_bytes();
     }
 }
 pub type php_output_buffer = _php_output_buffer;

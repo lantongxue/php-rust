@@ -10575,3 +10575,158 @@ blockers: lexbor/uriparser (2 rust-only), CGI SAPI
 (session_regenerate_id_cookie rust-only), JIT, live MySQL,
 intl (C++). Audit of implemented-area tests still owed;
 ledger updated each round.
+
+## Round 499 (2026-12-15): ext/dom core landed, lexbor split plan
+
+Scoping decision (evidence first): ext/lexbor is 195 C files /
+381,480 lines, of which encoding data tables alone are 312k
+(multi.c 298,309 + single.c 13,748); the rest is core 5,657 /
+css 23,220 / dom interfaces 5,010 / html 20,757 (117 files) /
+url+unicode+punycode 8,243 / ns+tag+ports 406, plus
+php_lexbor.c 80. Landing all of lexbor in one round is not
+coherent, and a core+url slice does not close the uri whatwg
+gap either: url.c/idna.c call lxb_encoding_* utf-8 helpers in
+encode.c/decode.c, which reference the single/multi tables.
+ext/dom is 37 TUs / 24,681 C lines (config.m4 list, incl.
+parentnode/css_selectors.c, parentnode/tree.c and
+lexbor/selectors-adapted/selectors.c 2,307), and only 5 TUs
+call lexbor at all (html5_parser, html_document,
+inner_outer_html_mixin, parentnode/css_selectors,
+selectors-adapted; 41 distinct missing lxb_*/lexbor_* symbols
+after the adapted selectors TU defines its own lxb_selectors_*).
+Decision: option B — land the whole dom extension now
+(libxml-backed core fully working; HTML5 parser/serializer,
+CSS selectors and encoding paths abort loudly in 41 new
+gen-shim stubs, each naming ext/lexbor as untranslated), then
+land lexbor subsystem by subsystem replacing the stubs.
+Repo stays Rust-only; no bundled C is linked.
+
+Baseline 1131/1131 clean first run (A 703 + B 339; dev
+symlinks + llvm-18 intact, loss count stays 40; libcurl dev
+headers had been dropped by a restart and were restored from
+tmp/r497/debs before the oracle rebuild). Oracle rebuilt
+adding --enable-dom (php-src source untouched, oracle bin
+backed up first): php -m oracle 31 -> 32, rust 30 -> 31, still
+only lexbor missing. Adding dom re-sorted the registry/MINIT
+order (probed get_loaded_extensions: Core,date,lexbor,
+openssl,pcre,sqlite3,zlib,ctype,curl,uri,json,hash,SPL,
+mbstring,session,standard,mysqlnd,mysqli,Zend OPcache,PDO,
+pdo_mysql,pdo_sqlite,random,Reflection,libxml,SimpleXML,
+sockets,dom,xml,xmlreader,xmlwriter,zip) and renumbered:
+dom #10, lexbor #9, hash 9->11 and everything after +1
+(zip #31, cli_server 31->32). Harness follows it minus
+lexbor: registry rewritten in probed order, phase-2 MINIT
+blocks moved as units (uri/json/hash/SPL/mbstring, mysqli
+before PDO, SimpleXML before sockets, dom before xml),
+function table phase 1 gains dom after curl (2 functions:
+dom_import_simplexml + Dom\import_simplexml; 1175 -> 1177,
+order otherwise unchanged), dom GINIT in INI_INIT, dom MINIT
+per request with MSHUTDOWN-before-re-MINIT (prop-handler
+hashes). --re dom / --ri dom byte-identical to oracle
+(61 constants, 47 classes; deps libxml+lexbor Required,
+domxml Conflicts); all-module --re/--ri diff is only the
+known version drift + PHP_BINARY; probe (loaded minus
+lexbor, functions, classes 182->229, constant categories,
+PDO drivers, wrappers/transports/filters) identical.
+
+Toolchain: compile_commands.json 454 -> 491 entries (37 dom
+TUs cloned from the simplexml entry, verified no simplexml
+left in arguments; local, not pushed). Transpiled all 37 TUs
+(24,681 C lines) into crates/ext/src/ext_dom_*.rs (165,095
+lines after fixups: extern types -> opaque structs, bitfield
+accessors hand-written with storage-field asserted not
+c2rust_padding, ext_functions + zm_globals_ctor_dom made
+pub). Three TUs needed the established zend_call_stack_position
+stand-in (node, php_dom, xml_serializer); one pointer cast in
+token_list. Two genuine gaps found and fixed faithfully:
+(1) bitfield accessor storage bug from R488/R491/R493 —
+ext_libxml_libxml, ext_simplexml_simplexml and ext_zlib_zlib
+accessed class_type/quirks_mode (and zlib free/_reserved)
+through c2rust_padding instead of the real storage field;
+dom_import_simplexml exposed it (class_type read as MODERN).
+Fixed in all three, audited: no c2rust_padding accessors
+remain. (2) XMLReader::expand threw "requires the DOM
+extension" — xmlreader was transpiled before HAVE_DOM;
+re-transpiled php_xmlreader.c now that php_config.h defines
+HAVE_DOM (10,080 -> 10,438 lines), and php_libxml_post_deactivate
+moved after the resource destroy in the harness tail (C:
+zend_post_deactivate_modules after zend_deactivate), which
+fixes bug61367 open_basedir bypass via stream_close.
+
+Local e2e: stale expectations updated to oracle-verified
+values (loaded order, php -m +dom, module-number table,
+--re json #12, function count 1177, constant categories,
+class sentinels) — none weakened. New e2e
+round499_dom_extension in scanner A (703 -> 704, B 339
+unchanged; A 656,758 lines; oracle-probed output, lexbor
+line asserts false).
+
+Final: first run 1131/1132, sole failure the R65 server
+head-size flake in scanner A (703/704; single 5/5, A rerun
+704/704), first-run number recorded not replaced. Post-fix final
+1132/1132 clean first run (A 704/704, B 339/339).
+.phpt widened: ext/dom 928 added to tools/run-phpt.py
+EXT_DIRS (local only) and the rest chunk; total validated
+10,184 (a/b/c 1000, d 944, rest 5481, pdo 759; offsets
+0/1000/2000/3000 asserted), six EXIT:0, 2026-12-14
+21:29:53-21:40:46 UTC (first chunk run before the
+xmlreader/libxml fixes: rust 8315, rust-only 239; recorded,
+not replaced — the post-fix run is the round result).
+Oracle 8554 pass / 292 fail / 1338 skip; rust 8321 / 525;
+rust-only 233 = 230 dom lexbor-backed tests (HTML5
+parser/serializer, CSS selectors, encoding, inner/outerHTML,
+template/quirks paths aborting in the 41 shims) + the 3 old
+(2 lexbor/uriparser + session CGI); oracle-only 0, both-fail
+292 (5 dom + 1 libxml new both-fail). Dom itself: rust
+653/928, oracle 883/928 (40 skip). Side gains from dom
+landing: libxml 10->24, simplexml 154->161, reflection
+532->535, spl 785->786, xmlreader 50->54 per-ext rust pass.
+Per-ext rust: standard 3251/3944, spl 786/803, date
+694/709, dom 653/928, reflection 535/545, mbstring
+410/454, session 247/276, openssl 221/238, simplexml
+161/168, pcre 160/176, curl 157/183, zlib 146/164, zip
+121/130, sqlite3 98/104, sockets 92/128, json 90/97,
+pdo_sqlite 90/97, hash 77/86, random 69/70, mysqli
+69/492, xml 59/75, xmlreader 54/63, xmlwriter 52/52,
+libxml 24/32, pdo_mysql 5/170.
+kind-diff 22 measured round-to-round vs R498 (string(N) 0,
+truncation 20, oom 0, mail_log 2, unclassified 0; chunk
+pids 6-digit both rounds). Against the R487 anchor the same
+script measures 20.
+Remaining not-yet-covered: 22,804 - 10,184 = 12,620
+(ledger: ext/dom 928 removed; everything else as in the
+R487 ledger).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli
+125, ctype 49) still owed.
+Local test files A 656,758 lines / 704 tests + B 462,195 /
+339, only local, not pushed.
+
+## Next rounds (500+): ext/lexbor subsystems, then gd
+
+Dom programme split (measured sizes; each round replaces
+shim stubs with translated Rust and re-measures dom .phpt):
+R500 lexbor core (16 TUs, 5,657 lines) + ports/memory +
+php_lexbor.c (80) — register the lexbor module (php -m
+closes, registry inserts lexbor after date, MINIT runs
+lexbor_memory_setup with PHP allocators; note the upstream
+php_lexbor_free double-efree, translate faithfully and
+record). R501 lexbor encoding (7 TUs, 318,187 lines, mostly
+generated single/multi data tables — c2rust output size and
+rustc memory are the risk; split data tables from
+encode/decode logic if needed) + url/unicode/punycode
+(8,243 lines) — closes uri whatwg (2 rust-only) and the dom
+encoding shims. R502 lexbor html (117 files, 20,757) + dom
+interfaces (16, 5,010) + ns/tag — closes HTMLDocument
+parse/serialize shims. R503 lexbor css (26, 23,220) —
+closes CSS selector shims; dom programme complete, then gd
+(libgd dev absent: solve reproducibly first, apt libgd-dev,
+.deb copies kept for replay, link both sides against the
+same system libgd). Order may swap R501/R502 if encoding
+tables block. Standing blockers: CGI SAPI
+(session_regenerate_id_cookie rust-only), JIT, live MySQL,
+intl (C++). Audit of implemented-area tests still owed;
+ledger updated each round. Restart may drop apt installs
+(libcurl/libzip dev) + dev symlinks + llvm-18 (loss count
+40, .deb copies in tmp/r497/debs + tmp/r498/debs).
+

@@ -1,3 +1,6 @@
+// Round 499: re-transpiled with HAVE_DOM (oracle rebuilt
+// --enable-dom) so XMLReader::expand() returns DOM nodes
+// instead of throwing "requires the DOM extension".
 #[repr(C)]
 pub struct _IO_wide_data {
     _private: [u8; 0],
@@ -36,6 +39,10 @@ pub struct _xmlBuf {
 }
 #[repr(C)]
 pub struct UConverter {
+    _private: [u8; 0],
+}
+#[repr(C)]
+pub struct _xmlDict {
     _private: [u8; 0],
 }
 #[repr(C)]
@@ -192,6 +199,25 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_8() -> *mut ::core::ffi::c_void;
+    fn _emalloc_56() -> *mut ::core::ffi::c_void;
+    fn _emalloc_16() -> *mut ::core::ffi::c_void;
+    fn _emalloc_24() -> *mut ::core::ffi::c_void;
+    fn _emalloc_32() -> *mut ::core::ffi::c_void;
+    fn _emalloc_40() -> *mut ::core::ffi::c_void;
+    fn _emalloc_64() -> *mut ::core::ffi::c_void;
+    fn _emalloc_80() -> *mut ::core::ffi::c_void;
+    fn _emalloc_96() -> *mut ::core::ffi::c_void;
+    fn _emalloc_112() -> *mut ::core::ffi::c_void;
+    fn _emalloc_128() -> *mut ::core::ffi::c_void;
+    fn _emalloc_160() -> *mut ::core::ffi::c_void;
+    fn _emalloc_192() -> *mut ::core::ffi::c_void;
+    fn _emalloc_224() -> *mut ::core::ffi::c_void;
+    fn _emalloc_256() -> *mut ::core::ffi::c_void;
+    fn _emalloc_320() -> *mut ::core::ffi::c_void;
+    fn _emalloc_448() -> *mut ::core::ffi::c_void;
+    fn _emalloc_512() -> *mut ::core::ffi::c_void;
+    fn _emalloc_640() -> *mut ::core::ffi::c_void;
+    fn _emalloc_768() -> *mut ::core::ffi::c_void;
     fn _emalloc_896() -> *mut ::core::ffi::c_void;
     fn _emalloc_1024() -> *mut ::core::ffi::c_void;
     fn _emalloc_1280() -> *mut ::core::ffi::c_void;
@@ -200,27 +226,8 @@ extern "C" {
     fn _emalloc_2048() -> *mut ::core::ffi::c_void;
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
     fn _emalloc_3072() -> *mut ::core::ffi::c_void;
-    fn _emalloc_16() -> *mut ::core::ffi::c_void;
-    fn _emalloc_64() -> *mut ::core::ffi::c_void;
-    fn _emalloc_80() -> *mut ::core::ffi::c_void;
-    fn _emalloc_96() -> *mut ::core::ffi::c_void;
-    fn _emalloc_112() -> *mut ::core::ffi::c_void;
-    fn _emalloc_160() -> *mut ::core::ffi::c_void;
-    fn _emalloc_192() -> *mut ::core::ffi::c_void;
-    fn _emalloc_224() -> *mut ::core::ffi::c_void;
-    fn _emalloc_256() -> *mut ::core::ffi::c_void;
-    fn _emalloc_320() -> *mut ::core::ffi::c_void;
-    fn _emalloc_384() -> *mut ::core::ffi::c_void;
-    fn _emalloc_448() -> *mut ::core::ffi::c_void;
-    fn _emalloc_512() -> *mut ::core::ffi::c_void;
-    fn _emalloc_24() -> *mut ::core::ffi::c_void;
-    fn _emalloc_32() -> *mut ::core::ffi::c_void;
-    fn _emalloc_640() -> *mut ::core::ffi::c_void;
-    fn _emalloc_768() -> *mut ::core::ffi::c_void;
-    fn _emalloc_40() -> *mut ::core::ffi::c_void;
     fn _emalloc_48() -> *mut ::core::ffi::c_void;
-    fn _emalloc_56() -> *mut ::core::ffi::c_void;
-    fn _emalloc_128() -> *mut ::core::ffi::c_void;
+    fn _emalloc_384() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
@@ -302,6 +309,11 @@ extern "C" {
         enc: xmlCharEncoding,
     ) -> xmlParserInputBufferPtr;
     fn xmlFreeParserInputBuffer(in_0: xmlParserInputBufferPtr);
+    fn xmlDocCopyNode(
+        node: xmlNodePtr,
+        doc: xmlDocPtr,
+        recursive: ::core::ffi::c_int,
+    ) -> xmlNodePtr;
     fn xmlFindCharEncodingHandler(
         name: *const ::core::ffi::c_char,
     ) -> xmlCharEncodingHandlerPtr;
@@ -389,6 +401,7 @@ extern "C" {
         reader: xmlTextReaderPtr,
         prop: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
+    fn xmlTextReaderExpand(reader: xmlTextReaderPtr) -> xmlNodePtr;
     fn xmlTextReaderNext(reader: xmlTextReaderPtr) -> ::core::ffi::c_int;
     fn xmlTextReaderIsValid(reader: xmlTextReaderPtr) -> ::core::ffi::c_int;
     fn xmlTextReaderRelaxNGSetSchema(
@@ -415,6 +428,14 @@ extern "C" {
     static mut xmlFree: xmlFreeFunc;
     fn __xmlDoValidityCheckingDefaultValue() -> *mut ::core::ffi::c_int;
     fn __xmlLoadExtDtdDefaultValue() -> *mut ::core::ffi::c_int;
+    fn xmlCreateURI() -> xmlURIPtr;
+    fn xmlParseURIReference(
+        uri: xmlURIPtr,
+        str: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn xmlURIEscapeStr(str: *const xmlChar, list: *const xmlChar) -> *mut xmlChar;
+    fn xmlFreeURI(uri: xmlURIPtr);
+    fn xmlCanonicPath(path: *const xmlChar) -> *mut xmlChar;
     fn xmlRelaxNGNewParserCtxt(
         URL: *const ::core::ffi::c_char,
     ) -> xmlRelaxNGParserCtxtPtr;
@@ -431,14 +452,12 @@ extern "C" {
     );
     fn xmlRelaxNGParse(ctxt: xmlRelaxNGParserCtxtPtr) -> xmlRelaxNGPtr;
     fn xmlRelaxNGFree(schema: xmlRelaxNGPtr);
-    fn xmlCreateURI() -> xmlURIPtr;
-    fn xmlParseURIReference(
-        uri: xmlURIPtr,
-        str: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn xmlURIEscapeStr(str: *const xmlChar, list: *const xmlChar) -> *mut xmlChar;
-    fn xmlFreeURI(uri: xmlURIPtr);
-    fn xmlCanonicPath(path: *const xmlChar) -> *mut xmlChar;
+    static mut dom_node_class_entry: *mut zend_class_entry;
+    fn php_dom_create_object(
+        obj: xmlNodePtr,
+        return_value: *mut zval,
+        domobj: *mut dom_object,
+    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1857,7 +1876,7 @@ pub struct _php_stream {
     pub chunk_size: size_t,
     pub enclosing_stream: *mut _php_stream,
 }
-// Hand-written bitfield accessors (round 494): c2rust-bitfields derive dropped, layout mirrors C.
+// Hand-written bitfield accessors (round 494, re-transpiled round 499 with HAVE_DOM): c2rust-bitfields derive dropped, layout mirrors C.
 impl _php_stream {
     pub fn is_persistent(&self) -> u16 {
         ((u16::from_le_bytes(self.is_persistent_in_free_eof___exposed_fclose_stdiocast_has_buffered_data_fclose_stdiocast_flush_in_progress_fatal_error) >> 0) & 1) as u16
@@ -2300,6 +2319,269 @@ pub const XML_READER_TYPE_TEXT: C2RustUnnamed_16 = 3;
 pub const XML_READER_TYPE_ATTRIBUTE: C2RustUnnamed_16 = 2;
 pub const XML_READER_TYPE_ELEMENT: C2RustUnnamed_16 = 1;
 pub const XML_READER_TYPE_NONE: C2RustUnnamed_16 = 0;
+pub type dom_object = _dom_object;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _dom_object {
+    pub ptr: *mut ::core::ffi::c_void,
+    pub document: *mut php_libxml_ref_obj,
+    pub prop_handler: *mut HashTable,
+    pub std: zend_object,
+}
+pub type php_libxml_ref_obj = _php_libxml_ref_obj;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _php_libxml_ref_obj {
+    pub ptr: *mut ::core::ffi::c_void,
+    pub doc_props: *mut libxml_doc_props,
+    pub cache_tag: php_libxml_cache_tag,
+    pub private_data: *mut php_libxml_private_data_header,
+    pub handlers: *const php_libxml_document_handlers,
+    pub refcount: ::core::ffi::c_uint,
+    pub class_type_quirks_mode: [u8; 2],
+    pub c2rust_padding: [u8; 2],
+}
+// Hand-written bitfield accessors (round 494, re-transpiled round 499 with HAVE_DOM): c2rust-bitfields derive dropped, layout mirrors C.
+impl _php_libxml_ref_obj {
+    pub fn class_type(&self) -> php_libxml_class_type {
+        ((u16::from_le_bytes(self.class_type_quirks_mode) >> 0) & 255) as php_libxml_class_type
+    }
+    pub fn set_class_type(&mut self, value: php_libxml_class_type) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.class_type_quirks_mode);
+        bits = (bits & !(255 << 0)) | ((value & 255) << 0);
+        self.class_type_quirks_mode = bits.to_le_bytes();
+    }
+    pub fn quirks_mode(&self) -> php_libxml_quirks_mode {
+        ((u16::from_le_bytes(self.class_type_quirks_mode) >> 8) & 255) as php_libxml_quirks_mode
+    }
+    pub fn set_quirks_mode(&mut self, value: php_libxml_quirks_mode) {
+        let value = value as u16;
+        let mut bits = u16::from_le_bytes(self.class_type_quirks_mode);
+        bits = (bits & !(255 << 8)) | ((value & 255) << 8);
+        self.class_type_quirks_mode = bits.to_le_bytes();
+    }
+}
+pub type php_libxml_quirks_mode = ::core::ffi::c_uint;
+pub const PHP_LIBXML_LIMITED_QUIRKS: php_libxml_quirks_mode = 2;
+pub const PHP_LIBXML_QUIRKS: php_libxml_quirks_mode = 1;
+pub const PHP_LIBXML_NO_QUIRKS: php_libxml_quirks_mode = 0;
+pub type php_libxml_class_type = _php_libxml_class_type;
+pub type _php_libxml_class_type = ::core::ffi::c_uint;
+pub const PHP_LIBXML_CLASS_MODERN: _php_libxml_class_type = 2;
+pub const PHP_LIBXML_CLASS_LEGACY: _php_libxml_class_type = 1;
+pub const PHP_LIBXML_CLASS_UNSET: _php_libxml_class_type = 0;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct php_libxml_document_handlers {
+    pub dump_node_to_str: Option<
+        unsafe extern "C" fn(
+            xmlDocPtr,
+            xmlNodePtr,
+            bool,
+            *const ::core::ffi::c_char,
+        ) -> *mut zend_string,
+    >,
+    pub dump_doc_to_str: Option<
+        unsafe extern "C" fn(
+            xmlDocPtr,
+            ::core::ffi::c_int,
+            *const ::core::ffi::c_char,
+        ) -> *mut zend_string,
+    >,
+    pub dump_node_to_file: Option<
+        unsafe extern "C" fn(
+            *const ::core::ffi::c_char,
+            xmlDocPtr,
+            xmlNodePtr,
+            bool,
+            *const ::core::ffi::c_char,
+        ) -> zend_long,
+    >,
+    pub dump_doc_to_file: Option<
+        unsafe extern "C" fn(
+            *const ::core::ffi::c_char,
+            xmlDocPtr,
+            bool,
+            *const ::core::ffi::c_char,
+        ) -> zend_long,
+    >,
+}
+pub type xmlDocPtr = *mut xmlDoc;
+pub type xmlDoc = _xmlDoc;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _xmlDoc {
+    pub _private: *mut ::core::ffi::c_void,
+    pub type_0: xmlElementType,
+    pub name: *mut ::core::ffi::c_char,
+    pub children: *mut _xmlNode,
+    pub last: *mut _xmlNode,
+    pub parent: *mut _xmlNode,
+    pub next: *mut _xmlNode,
+    pub prev: *mut _xmlNode,
+    pub doc: *mut _xmlDoc,
+    pub compression: ::core::ffi::c_int,
+    pub standalone: ::core::ffi::c_int,
+    pub intSubset: *mut _xmlDtd,
+    pub extSubset: *mut _xmlDtd,
+    pub oldNs: *mut _xmlNs,
+    pub version: *const xmlChar,
+    pub encoding: *const xmlChar,
+    pub ids: *mut ::core::ffi::c_void,
+    pub refs: *mut ::core::ffi::c_void,
+    pub URL: *const xmlChar,
+    pub charset: ::core::ffi::c_int,
+    pub dict: *mut _xmlDict,
+    pub psvi: *mut ::core::ffi::c_void,
+    pub parseFlags: ::core::ffi::c_int,
+    pub properties: ::core::ffi::c_int,
+}
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _xmlNs {
+    pub next: *mut _xmlNs,
+    pub type_0: xmlNsType,
+    pub href: *const xmlChar,
+    pub prefix: *const xmlChar,
+    pub _private: *mut ::core::ffi::c_void,
+    pub context: *mut _xmlDoc,
+}
+pub type xmlElementType = xmlNsType;
+pub type xmlNsType = ::core::ffi::c_uint;
+pub const XML_DOCB_DOCUMENT_NODE: xmlNsType = 21;
+pub const XML_XINCLUDE_END: xmlNsType = 20;
+pub const XML_XINCLUDE_START: xmlNsType = 19;
+pub const XML_NAMESPACE_DECL: xmlNsType = 18;
+pub const XML_ENTITY_DECL: xmlNsType = 17;
+pub const XML_ATTRIBUTE_DECL: xmlNsType = 16;
+pub const XML_ELEMENT_DECL: xmlNsType = 15;
+pub const XML_DTD_NODE: xmlNsType = 14;
+pub const XML_HTML_DOCUMENT_NODE: xmlNsType = 13;
+pub const XML_NOTATION_NODE: xmlNsType = 12;
+pub const XML_DOCUMENT_FRAG_NODE: xmlNsType = 11;
+pub const XML_DOCUMENT_TYPE_NODE: xmlNsType = 10;
+pub const XML_DOCUMENT_NODE: xmlNsType = 9;
+pub const XML_COMMENT_NODE: xmlNsType = 8;
+pub const XML_PI_NODE: xmlNsType = 7;
+pub const XML_ENTITY_NODE: xmlNsType = 6;
+pub const XML_ENTITY_REF_NODE: xmlNsType = 5;
+pub const XML_CDATA_SECTION_NODE: xmlNsType = 4;
+pub const XML_TEXT_NODE: xmlNsType = 3;
+pub const XML_ATTRIBUTE_NODE: xmlNsType = 2;
+pub const XML_ELEMENT_NODE: xmlNsType = 1;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _xmlDtd {
+    pub _private: *mut ::core::ffi::c_void,
+    pub type_0: xmlElementType,
+    pub name: *const xmlChar,
+    pub children: *mut _xmlNode,
+    pub last: *mut _xmlNode,
+    pub parent: *mut _xmlDoc,
+    pub next: *mut _xmlNode,
+    pub prev: *mut _xmlNode,
+    pub doc: *mut _xmlDoc,
+    pub notations: *mut ::core::ffi::c_void,
+    pub elements: *mut ::core::ffi::c_void,
+    pub attributes: *mut ::core::ffi::c_void,
+    pub entities: *mut ::core::ffi::c_void,
+    pub ExternalID: *const xmlChar,
+    pub SystemID: *const xmlChar,
+    pub pentities: *mut ::core::ffi::c_void,
+}
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _xmlNode {
+    pub _private: *mut ::core::ffi::c_void,
+    pub type_0: xmlElementType,
+    pub name: *const xmlChar,
+    pub children: *mut _xmlNode,
+    pub last: *mut _xmlNode,
+    pub parent: *mut _xmlNode,
+    pub next: *mut _xmlNode,
+    pub prev: *mut _xmlNode,
+    pub doc: *mut _xmlDoc,
+    pub ns: *mut xmlNs,
+    pub content: *mut xmlChar,
+    pub properties: *mut _xmlAttr,
+    pub nsDef: *mut xmlNs,
+    pub psvi: *mut ::core::ffi::c_void,
+    pub line: ::core::ffi::c_ushort,
+    pub extra: ::core::ffi::c_ushort,
+}
+pub type xmlNs = _xmlNs;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _xmlAttr {
+    pub _private: *mut ::core::ffi::c_void,
+    pub type_0: xmlElementType,
+    pub name: *const xmlChar,
+    pub children: *mut _xmlNode,
+    pub last: *mut _xmlNode,
+    pub parent: *mut _xmlNode,
+    pub next: *mut _xmlAttr,
+    pub prev: *mut _xmlAttr,
+    pub doc: *mut _xmlDoc,
+    pub ns: *mut xmlNs,
+    pub atype: xmlAttributeType,
+    pub psvi: *mut ::core::ffi::c_void,
+}
+pub type xmlAttributeType = ::core::ffi::c_uint;
+pub const XML_ATTRIBUTE_NOTATION: xmlAttributeType = 10;
+pub const XML_ATTRIBUTE_ENUMERATION: xmlAttributeType = 9;
+pub const XML_ATTRIBUTE_NMTOKENS: xmlAttributeType = 8;
+pub const XML_ATTRIBUTE_NMTOKEN: xmlAttributeType = 7;
+pub const XML_ATTRIBUTE_ENTITIES: xmlAttributeType = 6;
+pub const XML_ATTRIBUTE_ENTITY: xmlAttributeType = 5;
+pub const XML_ATTRIBUTE_IDREFS: xmlAttributeType = 4;
+pub const XML_ATTRIBUTE_IDREF: xmlAttributeType = 3;
+pub const XML_ATTRIBUTE_ID: xmlAttributeType = 2;
+pub const XML_ATTRIBUTE_CDATA: xmlAttributeType = 1;
+pub type xmlNodePtr = *mut xmlNode;
+pub type xmlNode = _xmlNode;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct php_libxml_private_data_header {
+    pub dtor: Option<unsafe extern "C" fn(*mut php_libxml_private_data_header) -> ()>,
+    pub ns_hook: Option<
+        unsafe extern "C" fn(*mut php_libxml_private_data_header, xmlNodePtr) -> (),
+    >,
+}
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct php_libxml_cache_tag {
+    pub modification_nr: size_t,
+}
+pub type libxml_doc_props = _libxml_doc_props;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _libxml_doc_props {
+    pub classmap: *mut HashTable,
+    pub formatoutput: bool,
+    pub validateonparse: bool,
+    pub resolveexternals: bool,
+    pub preservewhitespace: bool,
+    pub substituteentities: bool,
+    pub stricterror: bool,
+    pub recover: bool,
+}
+pub type php_libxml_node_object = _php_libxml_node_object;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _php_libxml_node_object {
+    pub node: *mut php_libxml_node_ptr,
+    pub document: *mut php_libxml_ref_obj,
+    pub std: zend_object,
+}
+pub type php_libxml_node_ptr = _php_libxml_node_ptr;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct _php_libxml_node_ptr {
+    pub node: xmlNodePtr,
+    pub refcount: ::core::ffi::c_uint,
+    pub _private: *mut ::core::ffi::c_void,
+}
 pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
 pub type xmlCharEncoding = ::core::ffi::c_int;
 pub const XML_CHAR_ENCODING_ASCII: xmlCharEncoding = 22;
@@ -3818,7 +4100,13 @@ unsafe extern "C" fn _xmlreader_get_relaxNG(
     xmlKeepBlanksDefault(xml_old_blanks_parse);
     return sptr;
 }
-static mut xmlreader_deps: [zend_module_dep; 2] = [
+static mut xmlreader_deps: [zend_module_dep; 3] = [
+    _zend_module_dep {
+        name: b"dom\0" as *const u8 as *const ::core::ffi::c_char,
+        rel: ::core::ptr::null::<::core::ffi::c_char>(),
+        version: ::core::ptr::null::<::core::ffi::c_char>(),
+        type_0: MODULE_DEP_REQUIRED as ::core::ffi::c_uchar,
+    },
     _zend_module_dep {
         name: b"libxml\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5368,20 +5656,81 @@ pub unsafe extern "C" fn zim_XMLReader_expand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut dummy: *mut zval = ::core::ptr::null_mut::<zval>();
+    let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
+    let mut basenode: *mut zval = ::core::ptr::null_mut::<zval>();
+    let mut intern: *mut xmlreader_object = ::core::ptr::null_mut::<xmlreader_object>();
+    let mut node: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
+    let mut nodec: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
+    let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
+    let mut domobj: *mut php_libxml_node_object = ::core::ptr::null_mut::<
+        php_libxml_node_object,
+    >();
+    id = &raw mut (*execute_data).This;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
-        b"|z!\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut dummy,
+        b"|O!\0" as *const u8 as *const ::core::ffi::c_char,
+        &raw mut basenode,
+        dom_node_class_entry,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
     }
-    zend_throw_error(
-        ::core::ptr::null_mut::<zend_class_entry>(),
-        b"XMLReader::expand() requires the DOM extension to be enabled\0" as *const u8
-            as *const ::core::ffi::c_char,
-    );
+    if !basenode.is_null() {
+        domobj = php_libxml_node_fetch_object((*basenode).value.obj as *mut zend_object);
+        if (*domobj).node.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            php_error_docref(
+                ::core::ptr::null::<::core::ffi::c_char>(),
+                E_WARNING,
+                b"Couldn't fetch %s\0" as *const u8 as *const ::core::ffi::c_char,
+                &raw mut (*(*(*(*basenode).value.obj).ce).name).val
+                    as *mut ::core::ffi::c_char,
+            );
+            (*return_value).u1.type_info = IS_FALSE as uint32_t;
+            return;
+        }
+        node = (*(*domobj).node).node as *mut xmlNode;
+        docp = (*node).doc as xmlDocPtr;
+    }
+    intern = php_xmlreader_fetch_object((*id).value.obj as *mut zend_object);
+    if !(*intern).ptr.is_null() {
+        node = xmlTextReaderExpand((*intern).ptr) as *mut xmlNode;
+        if node.is_null() {
+            php_error_docref(
+                ::core::ptr::null::<::core::ffi::c_char>(),
+                E_WARNING,
+                b"An Error Occurred while expanding\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            (*return_value).u1.type_info = IS_FALSE as uint32_t;
+            return;
+        } else {
+            nodec = xmlDocCopyNode(node as xmlNodePtr, docp, 1 as ::core::ffi::c_int)
+                as *mut xmlNode;
+            if nodec.is_null() {
+                php_error_docref(
+                    ::core::ptr::null::<::core::ffi::c_char>(),
+                    E_NOTICE,
+                    b"Cannot expand this node type\0" as *const u8
+                        as *const ::core::ffi::c_char,
+                );
+                (*return_value).u1.type_info = IS_FALSE as uint32_t;
+                return;
+            } else {
+                php_dom_create_object(
+                    nodec as xmlNodePtr,
+                    return_value,
+                    domobj as *mut dom_object,
+                );
+            }
+        }
+    } else {
+        zend_throw_error(
+            ::core::ptr::null_mut::<zend_class_entry>(),
+            b"Data must be loaded before expanding\0" as *const u8
+                as *const ::core::ffi::c_char,
+        );
+        return;
+    };
 }
 static mut prev_zend_post_startup_cb: Option<unsafe extern "C" fn() -> zend_result> = None;
 unsafe extern "C" fn xmlreader_fixup_temporaries() -> zend_result {
@@ -5779,6 +6128,13 @@ pub unsafe extern "C" fn zm_info_xmlreader(mut zend_module: *mut zend_module_ent
     );
     php_info_print_table_end();
 }
+#[inline]
+unsafe extern "C" fn php_libxml_node_fetch_object(
+    mut obj: *mut zend_object,
+) -> *mut php_libxml_node_object {
+    return (obj as *mut ::core::ffi::c_char)
+        .offset(-((*(*obj).handlers).offset as isize)) as *mut php_libxml_node_object;
+}
 pub const PHP_XMLREADER_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
 unsafe extern "C" fn php_xmlreader_fetch_object(
@@ -5787,25 +6143,6 @@ unsafe extern "C" fn php_xmlreader_fetch_object(
     return (obj as *mut ::core::ffi::c_char)
         .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut xmlreader_object;
 }
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const PATH_MAX: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 1 as ::core::ffi::c_long;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 static mut arginfo_class_XMLReader_close: [zend_internal_arg_info; 1] = [_zend_internal_arg_info {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     type_0: zend_type {
@@ -7116,6 +7453,27 @@ unsafe extern "C" fn register_class_XMLReader() -> *mut zend_class_entry {
     zend_string_release(property_xmlLang_name as *mut zend_string);
     return class_entry;
 }
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const PATH_MAX: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
+pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 1 as ::core::ffi::c_long;
+pub const E_NOTICE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 3 as ::core::ffi::c_long;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
     ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
