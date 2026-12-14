@@ -114,3 +114,6 @@ pub mod ext_sockets_multicast;
 pub mod ext_sockets_conversions;
 pub mod ext_sockets_sockaddr_conv;
 pub mod ext_sockets_sendrecvmsg;
+pub mod ext_libxml_libxml;
+pub mod ext_libxml_mime_sniff;
+pub mod ext_libxml_image_svg;

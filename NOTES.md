@@ -9653,23 +9653,107 @@ json 90/97, pdo_sqlite 90/97, hash 76/86, mysqli 69/492, random
 22,804 - 8,315 = 14,489 (ledger: ext/sockets 128 removed;
 everything else as in the R487 ledger).
 
-## Next round (491): xml family — ext/libxml first
 
-Implement the xml family next in the programme order (libxml, xml,
-simplexml, xmlreader, xmlwriter), same pipeline per extension:
-libxml2 headers are present now (verified R489); check system
-libxml2 linking for crates/ext/build.rs, rebuild oracle with
---with-libxml added (then --enable-xml etc. as each lands),
-register modules in correct position (check php_builtin_extensions
-order), verify php -m / --re / --ri / get_loaded_extensions /
-functions / constants vs oracle (lexbor explicit), add ALL .phpt
-of each landed extension (libxml 32, xml 75, simplexml 168,
-xmlreader 63, xmlwriter 52 per R487 ledger, recount each) to the
-comparison, validate chunk counts/offsets, baseline 1123/1123,
-scanner A 695 + B 339 protected, new e2e in A per extension. Dev
-symlinks first (loss count 36, last R488). Standing blockers:
+## Round 491 (2026-12-14): ext/libxml landed
+
+Baseline 1123/1123 clean first run (scanner A 695/695 in 154.44s,
+B 339/339 in 104.38s; dev symlinks present at start).
+Oracle rebuilt adding --with-libxml to the R490 configure
+(php-src source untouched; libxml2-dev headers/lib present,
+2.9.14). php -m: both sides gain libxml (rust 23 modules,
+oracle 24, still only lexbor missing).
+get_loaded_extensions order re-sorted wholesale by libxml's
+standard-Required dep (probed oracle: Core, date, lexbor, pcre,
+sqlite3, zlib, ctype, hash, json, uri, mbstring, SPL, session,
+standard, mysqlnd, Zend OPcache, PDO, pdo_mysql, pdo_sqlite,
+random, Reflection, mysqli, sockets, libxml); harness registry
+reordered to match minus lexbor. Module numbers: libxml #2,
+everything from pcre on +1 (pcre 3 ... uri 23, cli_server 24).
+--re libxml / --ri libxml byte-identical to oracle (28 constants,
+8 functions, LibXMLError, no ini entries); all-module --re/--ri
+diff only known 8.5.14/8.5.15 version drift + lexbor;
+get_defined_functions 999 both, identical order (+8 libxml
+functions after date); get_defined_constants categories and
+full constant list identical (libxml last, standard 394 incl.
+IMAGETYPE_SVG); get_declared_classes fully identical
+(LibXMLError last, 167).
+
+Toolchain: compile_commands.json 434 -> 437 entries (3 libxml
+TUs cloned from the sockets entry + -I/usr/include/libxml2;
+local, not pushed). Transpiled libxml.c (1634 C lines),
+mime_sniff.c (333), image_svg.c (178) into
+crates/ext/src/ext_libxml_*.rs (10,159 + 2,238 + 2,161 lines
+after fixups: extern types -> opaque structs, bitfield structs
+-> hand accessors incl. enum-typed class_type/quirks_mode,
+variadic error helpers switched to the ext crate's hand-written
+SysV VaListImpl, function table phase 1 after date
+(php_builtin order date, libxml, pcre), MINIT per request last
+after sockets, RINIT at the zend_activate_modules site,
+RSHUTDOWN + post-deactivate in request tail, GINIT in harness
+INI_INIT Once). System libxml2 linked from crates/ext/build.rs
+(-lxml2). Gen-shim file untouched (61 fn + 10 statics); no
+libxml symbol stubbed.
+
+Gaps found and fixed faithfully:
+(1) Sorted MINIT order re-sorted again: pdo_mysql MINIT moved
+back to right after PDO (probed PDORow, Pdo\Mysql, Pdo\Sqlite
+and PDO::getAvailableDrivers() = mysql, sqlite), mysqli MINIT
+before sockets (categories mysqli, sockets, libxml).
+(2) IMAGETYPE_SVG landed in Core: ext/standard/image.c registers
+handler constants with basic_functions_module.module_number,
+statically 0 in the translation; harness now stamps the real
+standard number (11) in the registry Once.
+Local e2e assertions updated to oracle-verified new values
+(php -m list, loaded-extensions order, module numbers incl.
+libxml #2/uri #23, getConstants categories, function count
+991 -> 999, PDO drivers order x2, --re standard constants
+393 -> 394) — none weakened. New e2e round491_libxml_extension
+in scanner A (695 -> 696, B 339 unchanged, backups in tmp/r491).
+
+Final: 1124/1124 (A 696/696, B 339/339 in 132.48s). Attempts
+recorded honestly: first final build failed to link — dev
+symlinks libsqlite3/libonig/libxml2 dropped for the 37th time
+(state checked: tree/stash/test files intact, symlinks restored
+with ln -sf, whole group re-run); second attempt A 694/696
+(2 stale assertions above); third attempt A 695/696, sole
+failure R65 server head-size flake (single-run 5/5, scanner A
+full re-run 696/696 in 211.72s). First-run numbers not replaced.
+.phpt widened: ext/libxml 32 added to tools/run-phpt.py EXT_DIRS
+(local only) and the rest chunk; total validated 8,347 (a/b/c
+1000, d 944, rest 3644, pdo 759; offsets 0/1000/2000/3000
+asserted), six EXIT:0, 2026-12-14 13:12:46-13:16:35 UTC.
+Oracle 6815 pass / 255 fail / 1277 skip; rust 6813 / 257;
+rust-only 3 (2 lexbor/uriparser + session_regenerate_id_cookie
+CGI, unchanged), oracle-only 1 (touch_basic.phpt oracle-side
+flake; chunk b re-run oracle 659/25, rust unchanged),
+both-fail 254. Libxml-only run: oracle 6/32, rust 6/32
+(26 skip, mostly needing dom/simplexml/xmlreader), rust-only 0.
+Per-ext rust: standard 3248/3944, spl 783/803, date 694/709,
+reflection 530/545, mbstring 410/454, pcre 160/176, session
+247/276, zlib 146/164, sqlite3 98/104, sockets 92/128,
+json 90/97, pdo_sqlite 90/97, hash 76/86, mysqli 69/492,
+random 69/70, libxml 6/32 (= oracle), pdo_mysql 5/170.
+kind-diff 20 (string(N) 0, truncation 18, oom 0, mail_log 2,
+unclassified 0, build-date 0; chunk pids 6-digit).
+Remaining not-yet-covered: 22,804 - 8,347 = 14,457 (ledger:
+ext/libxml 32 removed; everything else as in the R487 ledger).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli 125,
+ctype 49) still owed.
+
+## Next round (492): xml family — ext/xml next
+
+Implement ext/xml next (then simplexml, xmlreader, xmlwriter),
+same pipeline per extension: rebuild oracle with --enable-xml
+added, register module in correct position (check
+php_builtin_extensions order + deps libxml), verify php -m /
+--re / --ri / get_loaded_extensions / functions / constants /
+classes vs oracle (lexbor explicit), add ALL .phpt of ext/xml
+(75 per R487 ledger, recount) to the comparison, validate chunk
+counts/offsets, baseline 1124/1124, scanner A 696 + B 339
+protected, new e2e in A per extension. Dev symlinks first
+(loss count 37, last R491). Standing blockers:
 lexbor/uriparser (2 rust-only), CGI SAPI
 (session_regenerate_id_cookie rust-only), JIT, live MySQL, intl
-(C++). Audit of implemented-area tests missing from the set (Zend
-5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli 125,
-ctype 49) still owed; ledger updated each round.
+(C++). Audit of implemented-area tests still owed; ledger
+updated each round.

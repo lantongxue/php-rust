@@ -20,4 +20,7 @@ fn main() {
     println!("cargo:rustc-link-lib=z");
     println!("cargo:rustc-link-lib=sqlite3");
     println!("cargo:rustc-link-lib=onig");
+    // Round 491: system libxml2 for ext/libxml (libxml2-dev installed;
+    // oracle links -lxml2 the same way).
+    println!("cargo:rustc-link-lib=xml2");
 }

@@ -94,6 +94,7 @@ use php_c2rust_ext::ext_zlib_zlib as zb;
 use php_c2rust_ext::ext_zlib_zlib_fopen_wrapper as zw;
 use php_c2rust_ext::ext_session_session as sess;
 use php_c2rust_ext::ext_sockets_sockets as sock;
+use php_c2rust_ext::ext_libxml_libxml as lx;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -311,27 +312,28 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 10;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 11;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 7;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 2;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 18;
-const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 11;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 19;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 14;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 22;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 13;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 12;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 9;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 8;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 7;
+const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 3;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 6;
+const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 5;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 4;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -339,7 +341,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 24;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1467,6 +1469,8 @@ pub unsafe fn request_startup() {
         sess::zm_globals_ctor_ps(&raw mut sess::ps_globals);
         // Round 490: sockets GINIT, same rule.
         sock::zm_globals_ctor_sockets(&raw mut sock::sockets_globals);
+        // Round 491: libxml GINIT, same rule.
+        lx::zm_globals_ctor_libxml(&raw mut lx::libxml_globals);
         mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
@@ -2146,6 +2150,16 @@ pub unsafe fn request_startup() {
         sock::sockets_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         sock::sockets_module_entry.module_number = SOCKETS_MODULE_NUMBER;
+        // Round 491: libxml entry (#2), stamped like the others.
+        lx::libxml_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        lx::libxml_module_entry.module_number = LIBXML_MODULE_NUMBER;
+        // Round 491: basic_functions_module (ext/standard) carries
+        // module_number 0 statically; ext/standard/image.c registers
+        // IMAGETYPE_* handler constants with it, so stamp the real
+        // standard number or IMAGETYPE_SVG (registered from the
+        // libxml MINIT via the SVG handler) lands in Core.
+        bf::basic_functions_module.module_number = STANDARD_MODULE_NUMBER;
         // Round 39: registry insertion order is observable through
         // get_loaded_extensions() (the translated zif iterates
         // EG(module_registry) in hash order). C registers in the
@@ -2190,34 +2204,26 @@ pub unsafe fn request_startup() {
             std::mem::transmute(&raw mut js::json_module_entry),
         );
         registry_add(
-            "mbstring",
-            std::mem::transmute(&raw mut mb::mbstring_module_entry),
-        );
-        registry_add(
             "uri",
             std::mem::transmute(&raw mut uri::uri_module_entry),
+        );
+        registry_add(
+            "mbstring",
+            std::mem::transmute(&raw mut mb::mbstring_module_entry),
         );
         registry_add(
             "spl",
             std::mem::transmute(&raw mut spl::spl_module_entry),
         );
-        // Round 489: session after SPL; adding session re-sorted
-        // the oracle's module order (probed get_loaded_extensions:
-        // ..., SPL, session, standard, Zend OPcache, PDO, mysqlnd,
-        // pdo_sqlite, random, Reflection, pdo_mysql, mysqli).
         registry_add(
             "session",
             std::mem::transmute(&raw mut sess::session_module_entry),
         );
         registry_add("standard", standard_module_entry());
-        // Round 22: the key is the lowercased name, not "opcache":
-        // zend_register_module_ex (Zend/zend_API.c) lowercases
-        // module->name for the registry key, and the
-        // ReflectionExtension ctor lowercases its argument before
-        // lookup — so the oracle has no "opcache" extension at
-        // all (extension_loaded('opcache') is false there) and
-        // "Zend OPcache" resolves. The entry's own `name` field
-        // stays "Zend OPcache" (get_loaded_extensions).
+        registry_add(
+            "mysqlnd",
+            std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
+        );
         registry_add(
             "zend opcache",
             std::mem::transmute(&raw mut oc::opcache_module_entry),
@@ -2227,8 +2233,8 @@ pub unsafe fn request_startup() {
             std::mem::transmute(&raw mut pd::pdo_module_entry),
         );
         registry_add(
-            "mysqlnd",
-            std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
+            "pdo_mysql",
+            std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
         );
         registry_add(
             "pdo_sqlite",
@@ -2243,18 +2249,24 @@ pub unsafe fn request_startup() {
             std::mem::transmute(&raw mut rf::reflection_module_entry),
         );
         registry_add(
-            "pdo_mysql",
-            std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
+            "mysqli",
+            std::mem::transmute(&raw mut mi::mysqli_module_entry),
         );
-        // Round 490: sockets before mysqli (probed
-        // get_loaded_extensions: ..., pdo_mysql, sockets, mysqli).
         registry_add(
             "sockets",
             std::mem::transmute(&raw mut sock::sockets_module_entry),
         );
+        // Round 491: libxml last. Adding libxml (deps: standard
+        // Required) re-sorted the oracle's whole registry order
+        // (probed get_loaded_extensions: Core, date, lexbor, pcre,
+        // sqlite3, zlib, ctype, hash, json, uri, mbstring, SPL,
+        // session, standard, mysqlnd, Zend OPcache, PDO,
+        // pdo_mysql, pdo_sqlite, random, Reflection, mysqli,
+        // sockets, libxml); registry insertion below follows it
+        // minus lexbor.
         registry_add(
-            "mysqli",
-            std::mem::transmute(&raw mut mi::mysqli_module_entry),
+            "libxml",
+            std::mem::transmute(&raw mut lx::libxml_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -2403,6 +2415,19 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(dtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // libxml table (8 entries) — insertion order after date
+    // (round 491; php_builtin_extensions order date, libxml, pcre).
+    set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
+    let lxtable = &raw const lx::ext_functions as *const lx::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(lxtable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3358,6 +3383,19 @@ pub unsafe fn request_startup() {
     let result = pd::zm_startup_pdo(0, PDO_MODULE_NUMBER);
     assert_eq!(result, pd::SUCCESS);
     set_current_module(standard_module_entry());
+    // pdo_mysql MINIT, per request (registers the mysql driver
+    // into pdo_driver_hash and the Pdo\Mysql class +
+    // PDO::MYSQL_ATTR_* deprecated constants). Round 491: moved
+    // back to right after the pdo MINIT — adding libxml re-sorted
+    // C's MINIT order again (probed get_declared_classes: ...,
+    // PDORow, Pdo\Mysql, Pdo\Sqlite, ... and
+    // PDO::getAvailableDrivers() = mysql, sqlite). The module
+    // has no function table. current_module is the pdo_mysql
+    // entry.
+    set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
+    let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
+    assert_eq!(result, pm::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 21: pdo_sqlite MINIT, per request, AFTER the pdo MINIT
     // (it registers the sqlite driver into pdo_driver_hash, the
     // Pdo\Sqlite class + the deprecated PDO::SQLITE_* constants).
@@ -3412,32 +3450,29 @@ pub unsafe fn request_startup() {
     // mysqli entry here (the classes/constants attribute to it) —
     // set explicitly below (it used to be set by the table block
     // above, before the round-47 move to phase 1).
-    // pdo_mysql MINIT, per request (registers the mysql driver
-    // into pdo_driver_hash and the Pdo\Mysql class +
-    // PDO::MYSQL_ATTR_* deprecated constants). Round 490: moved
-    // here from right after the pdo MINIT — C's sorted order has
-    // pdo_mysql after Reflection (probed get_declared_classes:
-    // ..., PropertyHookType, Pdo\Mysql, Socket, ...; the full
-    // class-order diff exposed it when sockets landed). The
-    // module has no function table. current_module is the
-    // pdo_mysql entry.
-    set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
-    let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
-    assert_eq!(result, pm::SUCCESS);
-    set_current_module(standard_module_entry());
-    // Round 490: sockets MINIT, per request, before mysqli
-    // (C's sorted order: ..., random, sockets, mysqli — probed
-    // via get_defined_constants categories and Socket/AddressInfo
-    // class position). Registers Socket/AddressInfo classes and
-    // the 243 AF_*/SOCK_*/MSG_* constants; no ini entries.
-    set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
-    let result = sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER);
-    assert_eq!(result, sock::SUCCESS);
+    // Round 491: mysqli MINIT before sockets (adding libxml
+    // re-sorted C's MINIT order: ..., mysqli, sockets, libxml —
+    // probed via get_defined_constants categories and class
+    // positions mysqli_stmt, Socket, AddressInfo, LibXMLError).
     set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
     let result = mi::zm_startup_mysqli(0, MYSQLI_MODULE_NUMBER);
     assert_eq!(result, mi::SUCCESS);
     let result = mi::zm_activate_mysqli(0, 0);
     assert_eq!(result, mi::SUCCESS);
+    // Round 490: sockets MINIT, per request. Registers
+    // Socket/AddressInfo classes and the 243 AF_*/SOCK_*/MSG_*
+    // constants; no ini entries.
+    set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
+    let result = sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER);
+    assert_eq!(result, sock::SUCCESS);
+    // Round 491: libxml MINIT, per request, last (deps: standard
+    // Required; probed LibXMLError is the last declared class and
+    // libxml the last constants category). Registers the 28
+    // LIBXML_* constants + LibXMLError, inits libxml2, registers
+    // the SVG image handler; no ini entries.
+    set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
+    let result = lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER);
+    assert_eq!(result, lx::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the
@@ -7377,6 +7412,10 @@ unsafe fn run_script_inner(
     // by php_hash_environment above).
     let result = sess::zm_activate_session(0, SESSION_MODULE_NUMBER);
     assert_eq!(result, sess::SUCCESS);
+    // Round 491: libxml RINIT, same zend_activate_modules site
+    // (installs the generic error handler + filename IO defaults).
+    let result = lx::zm_activate_libxml(0, LIBXML_MODULE_NUMBER);
+    assert_eq!(result, lx::SUCCESS);
     // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
     // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the
     // symbol table right after request startup, before dispatching
@@ -7801,6 +7840,11 @@ unsafe fn request_tail() {
     // Round 490: sockets RSHUTDOWN (frees strerror_buf, resets
     // last_error) with the other deactivates.
     sock::zm_deactivate_sockets(0, 0);
+    // Round 491: libxml RSHUTDOWN + post-deactivate (dtors the
+    // entity-loader callback, clears error list/buffer, unsets
+    // the generic/structured error handlers).
+    lx::zm_deactivate_libxml(0, 0);
+    lx::php_libxml_post_deactivate();
     OUTPUT_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
     zi::zend_ini_deactivate();
     OUTPUT_ACTIVE.store(true, std::sync::atomic::Ordering::SeqCst);
