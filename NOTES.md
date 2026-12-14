@@ -10275,3 +10275,160 @@ lexbor/uriparser (2 rust-only), CGI SAPI
 (session_regenerate_id_cookie rust-only), JIT, live MySQL,
 intl (C++). Audit of implemented-area tests still owed;
 ledger updated each round.
+
+## Round 497 (2026-12-15): ext/curl landed
+
+Dependency solved first: libcurl dev was absent (no
+/usr/include/x86_64-linux-gnu/curl/curl.h, no libcurl.so);
+`apt-get install -y libcurl4-openssl-dev` installed 8.5.0-2ubuntu10.16
+(libcurl 8.5.0, OpenSSL flavour; a service restart dropped the
+first install, reinstalled and the .deb copies kept in
+tmp/r497/debs for replay). Both oracle and rust link the same
+system libcurl (-lcurl). Dev symlinks libsqlite3/libonig/libxml2/
+libssl/libcrypto/libz and llvm-18 all present at start (loss
+count still 39).
+
+Baseline honesty note: the baseline re-run overlapped the ext
+crate check on the cargo file lock and the tree was modified
+before its scanner A build ran, so that attempt was killed and
+is NOT counted. The baseline is R496's verified final at the
+same HEAD (1565c7b): 1129/1129 (A 701 + B 339).
+
+Oracle rebuilt adding --with-curl to the R496 configure
+(php-src source untouched; oracle bin backed up first).
+php -m: both sides gain curl (rust 28 -> 29 modules, oracle
+29 -> 30, still only lexbor missing). get_loaded_extensions:
+curl inserted after ctype (..., zlib, ctype, curl, hash, ...);
+harness registry follows it minus lexbor. Module numbers:
+curl #8, hash and everything after +1 (xmlwriter 28 -> 29,
+cli_server 29 -> 30), core..ctype unchanged (probed --re
+numbers for every module). --re curl / --ri curl
+byte-identical to oracle (35 functions, 679 constants,
+CurlHandle/CurlMultiHandle/CurlShareHandle/
+CurlSharePersistentHandle/CURLFile/CURLStringFile classes,
+ini curl.cainfo, cURL 8.5.0 / OpenSSL/3.0.13 from the same
+system lib on both sides); all-module --re/--ri diff is only
+the known version drift (oracle 8.5.15-dev vs rust snapshot
+8.5.14-dev; curl itself reports 8.5.15-dev on both, its
+module-entry version froze at transpile time) plus PHP_BINARY;
+get_defined_functions 1130 -> 1165 both, identical order
+(curl_* after ctype_*, before hash_*);
+get_defined_constants categories identical (..., zlib, curl,
+hash, ...); get_declared_classes fully identical (175 -> 181,
+Curl* after DeflateContext, before HashContext);
+PDO::getAvailableDrivers() unchanged (mysql, sqlite);
+stream wrappers/transports/filters unchanged.
+
+Toolchain: compile_commands.json 448 -> 452 entries (4 curl
+TUs cloned from the openssl entry, filename replaced before
+directory, -I/usr/include/x86_64-linux-gnu added after
+libxml2 per the oracle compile line, verified no openssl left
+in arguments; local, not pushed). Transpiled interface.c /
+multi.c / share.c / curl_file.c (4,206 C lines) into
+crates/ext/src/ext_curl_*.rs (32,789 lines after fixups:
+interface 21,749, multi 4,691, share 2,819, curl_file 3,530;
+extern types -> opaque structs, one bitfield struct -> hand
+accessors, c2rust_bitfields use stripped, ext_functions +
+ini_entries made pub, no variadic helpers, REGISTER_INI_ENTRIES
+stripped from the per-request MINIT per the round-20 pattern;
+callbacks — write/header/progress/xferinfo/debug/fnmatch/
+prereq/sshhostkey function pointers into zend callables — are
+the translated C, no stubs). System libcurl linked from
+crates/ext/build.rs. Gen-shim file untouched (61 fn); no curl
+symbol stubbed — link resolved everything. Harness: GINIT
+Once before ini registration (persistent_curlsh hash), ini
+table Once, function table phase 1 after ctype, MINIT per
+request after zlib / before hash (679 constants, 6 classes,
+curl_global_init — idempotent in libcurl 8.5, verified);
+no RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
+(curl_global_cleanup) never called like sockets/session.
+
+Two engine gaps found and fixed faithfully (both pre-existing,
+exposed by curl's local test server):
+(1) cli_server log_line used eprintln!, which panics on EPIPE;
+ext/curl's server.inc closes the server's stderr pipe after
+the banner, so the rust -S server died (exit 101) on the next
+log line and every server-based curl test failed to connect
+(curl-only first run 100/183). C's php_cli_server_logf writes
+via fprintf(stderr) ignoring errors; log_line now writes
+ignoring errors.
+(2) session MINIT chains the rfc1867 upload-progress callback
+(session.c:3057-3058); per-request MINIT re-chained it onto
+itself from the second request on, so any multipart POST to
+the -S server recursed in php_session_rfc1867_callback until
+stack overflow (gdb-confirmed; curl-only run after fix (1):
+145/183, all 12 remaining rust-only were multipart uploads).
+Harness now saves the pre-session callback on first MINIT and
+restores it before every later MINIT (xmlreader post-startup
+pattern, round 494). After both fixes curl-only: oracle
+157/183, rust 157/183 (24 skip: network/external-service
+tests), rust-only 0, both-fail 2 (bug78775, curl_basic_028).
+
+Local e2e assertions updated to oracle-verified new values
+(php -m list, --re json #9 -> #10, module-number table incl.
+curl #8 and +1 renumbering, loaded-extensions order,
+getConstants categories, function count 1130 -> 1165) — none
+weakened; the module-number table was missed in the first
+pass and caught by the final run. New e2e
+round497_curl_extension in scanner A (701 -> 702, B 339
+unchanged, backups in tmp/r497; scanner A now 656,702 lines;
+file:// only, no external network).
+
+Final: first run 1128/1130 (A 700/702: the missed
+module-number table above + the known R65 server head-size
+flake; B 339/339), recorded as-is. After the table fix:
+round31 single pass, R65 single 5/5, scanner A full rerun
+701/702 with sole failure the same R65 parallel flake —
+first-run numbers recorded, not replaced.
+.phpt widened: ext/curl 183 added to tools/run-phpt.py
+EXT_DIRS (local only) and the rest chunk; total validated
+9,126 (a/b/c 1000, d 944, rest 4423, pdo 759; offsets
+0/1000/2000/3000 asserted), six EXIT:0, 2026-12-14
+18:22:39-18:32:01 UTC. Oracle 7521 pass / 285 fail / 1320
+skip; rust 7518 / 288; rust-only 3 (2 lexbor/uriparser +
+session_regenerate_id_cookie CGI, unchanged), oracle-only 0,
+both-fail 285 (2 new both-fail: curl bug78775,
+curl_basic_028). Curl landing also un-skipped and passed
+standard +1 (3250 -> 3251) on both sides.
+Per-ext rust: standard 3251/3944, spl 785/803, date 694/709,
+reflection 532/545, mbstring 410/454, pcre 160/176, session
+247/276, openssl 221/238, curl 157/183 (= oracle), simplexml
+154/168, zlib 146/164, sqlite3 98/104, sockets 92/128, json
+90/97, pdo_sqlite 90/97, hash 77/86, mysqli 69/492, random
+69/70, xml 59/75, xmlwriter 52/52, xmlreader 50/63, libxml
+10/32, pdo_mysql 5/170.
+kind-diff 26 measured round-to-round vs R496 (string(N) 0,
+truncation 24, oom 0, mail_log 2, unclassified 0 after
+normalising the mysqli ghsa fake-server ephemeral port — a
+run variable first paired this round, 12 items, investigated
+before bucketing; build-date 0; chunk pids 6-digit both
+rounds; 32-hex session ids normalised as in R492). Against
+the R487 anchor the same script measures 20 (pids 6-digit
+both, string(N) 0).
+Remaining not-yet-covered: 22,804 - 9,126 = 13,678 (ledger:
+ext/curl 183 removed; everything else as in the R487 ledger).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli
+125, ctype 49) still owed.
+
+## Next round (498): ext/zip next
+
+Implement ext/zip next (then dom -> gd), same pipeline per
+extension: rebuild oracle with --with-zip added, register
+module in correct position (adding an ext can re-sort the
+whole registry/MINIT order and renumber — probe, don't assume
+append), verify php -m / --re / --ri / get_loaded_extensions /
+functions / constants / classes vs oracle (lexbor explicit),
+add ALL .phpt of ext/zip (recount; 130 at R497 close, 2 C TUs:
+php_zip.c, zip_stream.c) to the comparison, validate chunk
+counts/offsets, baseline 1130/1130 modulo the R65 flake
+(A 702 + B 339 protected), new e2e in A per extension.
+Dependency warning: libzip dev is absent at R497 close (no
+/usr/include/zip.h, no libzip.so) — solve reproducibly first
+(apt libzip-dev or equivalent, record exact command; a restart
+may drop apt-installed files and dev symlinks/llvm-18, loss
+count 39) and link both sides against the same system libzip.
+Standing blockers: lexbor/uriparser (2 rust-only), CGI SAPI
+(session_regenerate_id_cookie rust-only), JIT, live MySQL,
+intl (C++). Audit of implemented-area tests still owed;
+ledger updated each round.

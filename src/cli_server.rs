@@ -1385,8 +1385,14 @@ fn log_date() -> String {
 /// Accepted/Closing lines, the Invalid-request lines and the
 /// per-request response lines.
 fn log_line(msg: &str) {
-    eprintln!("[{}] {msg}", log_date());
+    // Round 497: write ignoring errors, like C's fprintf(stderr)
+    // in php_cli_server_logf. eprintln! panics on EPIPE, which
+    // killed the server (exit 101) when the parent closed the
+    // stderr pipe after the banner — ext/curl's server.inc does
+    // exactly that (fclose($pipes[2])), so every curl test using
+    // the local test server failed to connect.
     use std::io::Write as _;
+    let _ = writeln!(std::io::stderr(), "[{}] {msg}", log_date());
     let _ = std::io::stderr().flush();
 }
 

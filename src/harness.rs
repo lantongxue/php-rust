@@ -100,6 +100,7 @@ use php_c2rust_ext::ext_simplexml_simplexml as sx;
 use php_c2rust_ext::ext_xmlreader_php_xmlreader as xr;
 use php_c2rust_ext::ext_xmlwriter_php_xmlwriter as xw;
 use php_c2rust_ext::ext_openssl_openssl as ossl;
+use php_c2rust_ext::ext_curl_interface as cu;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -317,35 +318,38 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 9;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 8;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 10;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 9;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 21;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
+// Round 497: curl #8; hash and everything after renumbered +1
+// (probed oracle --re numbers; core..ctype unchanged).
+const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 13;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 22;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 23;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 25;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 28;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 14;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 18;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 20;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 12;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -353,7 +357,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 11;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 30;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1489,6 +1493,9 @@ pub unsafe fn request_startup() {
         // Round 496: openssl GINIT, same round-33 rule (creates the
         // custom libctx; openssl.libctx on_modify reads it).
         ossl::zm_globals_ctor_openssl(&raw mut ossl::openssl_globals);
+        // Round 497: curl GINIT, same round-33 rule (inits the
+        // persistent_curlsh hash for CurlSharePersistentHandle).
+        cu::zm_globals_ctor_curl(&raw mut cu::curl_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1645,6 +1652,15 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             ossl_ini,
             OPENSSL_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 497: curl table (1 entry: curl.cainfo), Once;
+        // stripped from the per-request MINIT.
+        let cu_ini = &raw const cu::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            cu_ini,
+            CURL_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2152,6 +2168,10 @@ pub unsafe fn request_startup() {
         ct::ctype_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         ct::ctype_module_entry.module_number = CTYPE_MODULE_NUMBER;
+        // Round 497: curl entry (#8), stamped like the others.
+        cu::curl_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        cu::curl_module_entry.module_number = CURL_MODULE_NUMBER;
         oc::opcache_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         oc::opcache_module_entry.module_number = OPCACHE_MODULE_NUMBER;
@@ -2263,6 +2283,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "ctype",
             std::mem::transmute(&raw mut ct::ctype_module_entry),
+        );
+        // Round 497: curl after ctype (probed oracle
+        // get_loaded_extensions: ..., zlib, ctype, curl, hash,
+        // ...; registry follows it minus lexbor).
+        registry_add(
+            "curl",
+            std::mem::transmute(&raw mut cu::curl_module_entry),
         );
         registry_add(
             "hash",
@@ -2573,6 +2600,19 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+
+    // curl table (35 entries) — insertion order after ctype
+    // (round 497; probed curl_* after ctype_*, before hash_*).
+    set_current_module(std::mem::transmute(&raw mut cu::curl_module_entry));
+    let cutable = &raw const cu::ext_functions as *const cu::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(cutable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
 
     // hash table (15 entries) — insertion order #5.
     set_current_module(std::mem::transmute(&raw mut hh::hash_module_entry));
@@ -3131,6 +3171,20 @@ pub unsafe fn request_startup() {
     let result = zb::zm_startup_zlib(0, ZLIB_MODULE_NUMBER);
     assert_eq!(result, zb::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 497: curl MINIT, per request, right after the zlib
+    // MINIT and before hash (probed oracle: constants categories
+    // ..., zlib, curl, hash, ...; CurlHandle/CurlMultiHandle/
+    // CurlShareHandle/CurlSharePersistentHandle/CURLFile/
+    // CURLStringFile after DeflateContext, before HashContext).
+    // Registers the 679 constants + 6 classes and calls
+    // curl_global_init (idempotent in libcurl 8.5, verified);
+    // no RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
+    // (curl_global_cleanup) never called like sockets/session;
+    // ini table registered Once in INI_INIT (stripped).
+    set_current_module(std::mem::transmute(&raw mut cu::curl_module_entry));
+    let result = cu::zm_startup_curl(0, CURL_MODULE_NUMBER);
+    assert_eq!(result, cu::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 46: moved here (after the sqlite3 MINIT) — C's
     // sorted order has hash after sqlite3; it used to run right
     // after the date classes. (No table dependency: the class
@@ -3321,6 +3375,31 @@ pub unsafe fn request_startup() {
     // Registers the _SESSION auto-global, the SessionHandler*
     // interfaces/class and the PHP_SESSION_* constants; ini
     // registration is stripped (table registered Once above).
+    // Round 497: session MINIT chains the rfc1867 upload-progress
+    // callback (session.c:3057-3058: orig = php_rfc1867_callback;
+    // php_rfc1867_callback = php_session_rfc1867_callback). C runs
+    // MINIT once; here it re-runs per request, so from the second
+    // request on orig pointed at the session callback itself and
+    // any multipart POST recursed until stack overflow (found via
+    // ext/curl's local test server receiving multipart uploads;
+    // gdb showed php_session_rfc1867_callback self-recursion).
+    // Save the pre-session callback on first MINIT and restore it
+    // before every later MINIT so the chain is rebuilt from the
+    // same original (NULL) each request — the xmlreader
+    // post-startup save/restore pattern (round 494).
+    static SESSION_RFC1867_ORIG: std::sync::atomic::AtomicUsize =
+        std::sync::atomic::AtomicUsize::new(0);
+    static SESSION_RFC1867_SAVED: std::sync::atomic::AtomicBool =
+        std::sync::atomic::AtomicBool::new(false);
+    if SESSION_RFC1867_SAVED.swap(true, std::sync::atomic::Ordering::SeqCst) {
+        crate::main_rfc1867::php_rfc1867_callback =
+            std::mem::transmute(SESSION_RFC1867_ORIG.load(std::sync::atomic::Ordering::SeqCst));
+    } else {
+        SESSION_RFC1867_ORIG.store(
+            std::mem::transmute(crate::main_rfc1867::php_rfc1867_callback),
+            std::sync::atomic::Ordering::SeqCst,
+        );
+    }
     set_current_module(std::mem::transmute(&raw mut sess::session_module_entry));
     let result = sess::zm_startup_session(0, SESSION_MODULE_NUMBER);
     assert_eq!(result, sess::SUCCESS);

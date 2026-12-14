@@ -128,3 +128,7 @@ pub mod ext_openssl_openssl_backend_v1;
 pub mod ext_openssl_openssl_backend_v3;
 pub mod ext_openssl_openssl_pwhash;
 pub mod ext_openssl_xp_ssl;
+pub mod ext_curl_interface;
+pub mod ext_curl_multi;
+pub mod ext_curl_share;
+pub mod ext_curl_curl_file;
