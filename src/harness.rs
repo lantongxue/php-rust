@@ -93,6 +93,7 @@ use php_c2rust_ext::ext_mbstring_mbstring as mb;
 use php_c2rust_ext::ext_zlib_zlib as zb;
 use php_c2rust_ext::ext_zlib_zlib_fopen_wrapper as zw;
 use php_c2rust_ext::ext_session_session as sess;
+use php_c2rust_ext::ext_sockets_sockets as sock;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -322,7 +323,8 @@ const SPL_MODULE_NUMBER: ::core::ffi::c_int = 11;
 const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 19;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 14;
 const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 22;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 12;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 15;
@@ -337,7 +339,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 23;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1463,6 +1465,8 @@ pub unsafe fn request_startup() {
         zb::zm_globals_ctor_zlib(&raw mut zb::zlib_globals);
         // Round 489: session GINIT (zm_globals_ctor_ps), same rule.
         sess::zm_globals_ctor_ps(&raw mut sess::ps_globals);
+        // Round 490: sockets GINIT, same rule.
+        sock::zm_globals_ctor_sockets(&raw mut sock::sockets_globals);
         mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
@@ -2138,6 +2142,10 @@ pub unsafe fn request_startup() {
         sess::session_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         sess::session_module_entry.module_number = SESSION_MODULE_NUMBER;
+        // Round 490: sockets entry (#21), stamped like the others.
+        sock::sockets_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sock::sockets_module_entry.module_number = SOCKETS_MODULE_NUMBER;
         // Round 39: registry insertion order is observable through
         // get_loaded_extensions() (the translated zif iterates
         // EG(module_registry) in hash order). C registers in the
@@ -2237,6 +2245,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "pdo_mysql",
             std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
+        );
+        // Round 490: sockets before mysqli (probed
+        // get_loaded_extensions: ..., pdo_mysql, sockets, mysqli).
+        registry_add(
+            "sockets",
+            std::mem::transmute(&raw mut sock::sockets_module_entry),
         );
         registry_add(
             "mysqli",
@@ -2552,6 +2566,19 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(sesstable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // sockets table (37 entries) — insertion order after session
+    // (round 490; php_builtin_extensions order ..., session,
+    // sockets, uri; uri has no table).
+    set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
+    let socktable = &raw const sock::ext_functions as *const sock::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(socktable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3331,15 +3358,6 @@ pub unsafe fn request_startup() {
     let result = pd::zm_startup_pdo(0, PDO_MODULE_NUMBER);
     assert_eq!(result, pd::SUCCESS);
     set_current_module(standard_module_entry());
-    // pdo_mysql MINIT, per request, AFTER the pdo MINIT (it
-    // registers the mysql driver into pdo_driver_hash and the
-    // Pdo\Mysql class + PDO::MYSQL_ATTR_* deprecated constants).
-    // The module has no function table. current_module is the
-    // pdo_mysql entry.
-    set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
-    let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
-    assert_eq!(result, pm::SUCCESS);
-    set_current_module(standard_module_entry());
     // Round 21: pdo_sqlite MINIT, per request, AFTER the pdo MINIT
     // (it registers the sqlite driver into pdo_driver_hash, the
     // Pdo\Sqlite class + the deprecated PDO::SQLITE_* constants).
@@ -3394,6 +3412,27 @@ pub unsafe fn request_startup() {
     // mysqli entry here (the classes/constants attribute to it) —
     // set explicitly below (it used to be set by the table block
     // above, before the round-47 move to phase 1).
+    // pdo_mysql MINIT, per request (registers the mysql driver
+    // into pdo_driver_hash and the Pdo\Mysql class +
+    // PDO::MYSQL_ATTR_* deprecated constants). Round 490: moved
+    // here from right after the pdo MINIT — C's sorted order has
+    // pdo_mysql after Reflection (probed get_declared_classes:
+    // ..., PropertyHookType, Pdo\Mysql, Socket, ...; the full
+    // class-order diff exposed it when sockets landed). The
+    // module has no function table. current_module is the
+    // pdo_mysql entry.
+    set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
+    let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
+    assert_eq!(result, pm::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 490: sockets MINIT, per request, before mysqli
+    // (C's sorted order: ..., random, sockets, mysqli — probed
+    // via get_defined_constants categories and Socket/AddressInfo
+    // class position). Registers Socket/AddressInfo classes and
+    // the 243 AF_*/SOCK_*/MSG_* constants; no ini entries.
+    set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
+    let result = sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER);
+    assert_eq!(result, sock::SUCCESS);
     set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
     let result = mi::zm_startup_mysqli(0, MYSQLI_MODULE_NUMBER);
     assert_eq!(result, mi::SUCCESS);
@@ -7759,6 +7798,9 @@ unsafe fn request_tail() {
     // a session is still active warns "Session ini settings
     // cannot be changed when a session is active" at Unknown.
     sess::zm_deactivate_session(0, 0);
+    // Round 490: sockets RSHUTDOWN (frees strerror_buf, resets
+    // last_error) with the other deactivates.
+    sock::zm_deactivate_sockets(0, 0);
     OUTPUT_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
     zi::zend_ini_deactivate();
     OUTPUT_ACTIVE.store(true, std::sync::atomic::Ordering::SeqCst);

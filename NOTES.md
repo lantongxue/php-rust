@@ -9582,19 +9582,93 @@ pdo_mysql 5/170. kind-diff 20. Remaining not-yet-covered:
 22,804 - 8,187 = 14,617 (ledger: ext/session 276 removed;
 everything else as in the R487 ledger).
 
-## Next round (490): ext/sockets
 
-Implement ext/sockets next in the programme order, same pipeline:
-inspect sockets.c + conversions.c/multicast.c/sendrecvmsg.c/
-sockaddr_conv.c TUs, rebuild oracle with --enable-sockets added,
-register module in correct position (check php_builtin_extensions
+## Round 490 (2026-12-14): ext/sockets landed
+
+Baseline 1122/1122 clean first run (scanner A 694/694 in 153.71s,
+B 339/339 in 103.49s; dev symlinks present, loss count still 36).
+Oracle rebuilt adding --enable-sockets to the R489 configure
+(php-src source untouched). php -m: both sides gain sockets (rust
+22 modules, oracle 23, still only lexbor missing).
+get_loaded_extensions order with sockets: Core, date, pcre,
+sqlite3, zlib, ctype, hash, json, (lexbor), mbstring, uri, SPL,
+session, standard, Zend OPcache, PDO, mysqlnd, pdo_sqlite, random,
+Reflection, pdo_mysql, sockets, mysqli. Module numbers: sockets
+#21, uri 21 -> 22, cli_server 22 -> 23. --re sockets / --ri sockets
+byte-identical to oracle (243 constants, Socket/AddressInfo
+classes, no ini entries); get_defined_functions 991 both, identical
+order (+37 socket_* functions); get_defined_constants categories
+identical incl. new sockets category; get_declared_classes fully
+identical after gap (2) below.
+
+Toolchain: compile_commands.json 429 -> 434 entries (5 sockets TUs
+cloned from the session entry; local, not pushed). Transpiled
+sockets.c (3187 C lines), multicast.c (880), conversions.c (1573),
+sockaddr_conv.c (143), sendrecvmsg.c (437) into
+crates/ext/src/ext_sockets_*.rs (21,153 + 2,294 + 5,949 + 1,351 +
+2,195 lines after fixups: extern types -> opaque structs, inner
+attributes and c2rust_bitfields use stripped, function table phase
+1 after session (php_builtin order ..., session, sockets, uri),
+MINIT per request before mysqli, GINIT in harness INI_INIT Once,
+RSHUTDOWN in request tail). No new system lib. Gen-shim file
+untouched; no sockets symbol stubbed.
+
+Gaps found and fixed faithfully:
+(1) conversions.c variadic error helpers used
+::core::ffi::VaListImpl / VaList::as_va_list (stable Rust has
+neither): switched to the ext crate's hand-written SysV VaListImpl
+(crates/ext/src/valist.rs, same pattern as mysqli_exception),
+do_from_to_zval_err taking VaListImpl by value.
+(2) Full get_declared_classes diff exposed a pre-existing order
+gap: harness ran pdo_mysql MINIT right after PDO, putting
+Pdo\Mysql at index 122; oracle sorted order has it after
+Reflection (index 157, before Socket). Moved pdo_mysql MINIT to
+after Reflection / before sockets. This also fixed
+PDO::getAvailableDrivers() order (oracle: sqlite, mysql; harness
+had mysql, sqlite) — two local e2e assertions updated to the
+oracle-verified order. Five further e2e assertions updated for
+sockets landing (php -m list, loaded-extensions order, module
+numbers sockets #21/uri #22, getConstants categories, function
+count 954 -> 991) — none weakened. New e2e
+round490_sockets_extension in scanner A (694 -> 695, B 339
+unchanged, backups in tmp/r490).
+
+Final: 1123/1123 (A 695/695 in 153.92s, B 339/339 in 103.11s).
+First final attempt A 693/695 (the two PDO drivers-order
+assertions above), recorded, not replaced.
+.phpt widened: ext/sockets 128 added to tools/run-phpt.py EXT_DIRS
+(local only) and the rest chunk; total validated 8,315 (a/b/c
+1000, d 944, rest 3612, pdo 759; offsets 0/1000/2000/3000
+asserted), six EXIT:0, 2026-12-14 12:14:36-12:18:04 UTC. Oracle
+6810 pass / 254 fail / 1251 skip; rust 6807 / 257; rust-only 3
+(2 lexbor/uriparser + session_regenerate_id_cookie CGI, unchanged),
+oracle-only 0, both-fail 254 (12 new both-fail sockets tests +
+stream_context_tcp_nodelay_fopen un-skipped by sockets on both
+sides). Sockets-only run: oracle 92/128, rust 92/128, rust-only 0.
+Per-ext rust: standard 3248/3944, spl 783/803, date 694/709,
+reflection 530/545, mbstring 410/454, pcre 160/176, session
+247/276, zlib 146/164, sqlite3 98/104, sockets 92/128 (= oracle),
+json 90/97, pdo_sqlite 90/97, hash 76/86, mysqli 69/492, random
+69/70, pdo_mysql 5/170. kind-diff 20. Remaining not-yet-covered:
+22,804 - 8,315 = 14,489 (ledger: ext/sockets 128 removed;
+everything else as in the R487 ledger).
+
+## Next round (491): xml family — ext/libxml first
+
+Implement the xml family next in the programme order (libxml, xml,
+simplexml, xmlreader, xmlwriter), same pipeline per extension:
+libxml2 headers are present now (verified R489); check system
+libxml2 linking for crates/ext/build.rs, rebuild oracle with
+--with-libxml added (then --enable-xml etc. as each lands),
+register modules in correct position (check php_builtin_extensions
 order), verify php -m / --re / --ri / get_loaded_extensions /
-functions / constants vs oracle (lexbor explicit), add ALL
-ext/sockets .phpt (128 per R487 ledger, recount) to the comparison
-(expected total 8187+128=8315, remaining 14489), validate chunk
-counts/offsets, baseline 1122/1122, scanner A 694 + B 339 protected,
-new sockets e2e in A. Dev symlinks first (loss count 36, last R488).
-Standing blockers: lexbor/uriparser (2 rust-only), CGI SAPI
+functions / constants vs oracle (lexbor explicit), add ALL .phpt
+of each landed extension (libxml 32, xml 75, simplexml 168,
+xmlreader 63, xmlwriter 52 per R487 ledger, recount each) to the
+comparison, validate chunk counts/offsets, baseline 1123/1123,
+scanner A 695 + B 339 protected, new e2e in A per extension. Dev
+symlinks first (loss count 36, last R488). Standing blockers:
+lexbor/uriparser (2 rust-only), CGI SAPI
 (session_regenerate_id_cookie rust-only), JIT, live MySQL, intl
 (C++). Audit of implemented-area tests missing from the set (Zend
 5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli 125,

@@ -109,3 +109,8 @@ pub mod ext_session_mod_files;
 pub mod ext_session_mod_user;
 pub mod ext_session_mod_user_class;
 pub mod ext_session_mod_mm;
+pub mod ext_sockets_sockets;
+pub mod ext_sockets_multicast;
+pub mod ext_sockets_conversions;
+pub mod ext_sockets_sockaddr_conv;
+pub mod ext_sockets_sendrecvmsg;
