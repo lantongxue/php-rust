@@ -90,6 +90,8 @@ use php_c2rust_ext::ext_pdo_mysql_pdo_mysql as pm;
 use php_c2rust_ext::ext_pdo_sqlite_pdo_sqlite as ps;
 use php_c2rust_ext::ext_sqlite3_sqlite3 as sq;
 use php_c2rust_ext::ext_mbstring_mbstring as mb;
+use php_c2rust_ext::ext_zlib_zlib as zb;
+use php_c2rust_ext::ext_zlib_zlib_fopen_wrapper as zw;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -307,24 +309,25 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 9;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 10;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 5;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 7;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 6;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 2;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 10;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 18;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 13;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 19;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 12;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 11;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 14;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 5;
+const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 4;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 17;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 8;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -332,7 +335,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 8;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 21;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1454,6 +1457,8 @@ pub unsafe fn request_startup() {
         // filter_illegal_mode/substchar) that the on_modify
         // handlers then refine.
         sq::zm_globals_ctor_sqlite3(&raw mut sq::sqlite3_globals);
+        // Round 488: zlib GINIT, same round-33 rule.
+        zb::zm_globals_ctor_zlib(&raw mut zb::zlib_globals);
         mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
@@ -1578,6 +1583,15 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             sq_ini,
             SQLITE3_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 488: zlib table (3 entries: output_compression,
+        // output_compression_level, output_handler), Once.
+        let zl_ini = &raw const zb::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            zl_ini,
+            ZLIB_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -1899,6 +1913,19 @@ pub unsafe fn request_startup() {
         Some(bf::php_putenv_destructor as unsafe extern "C" fn(*mut bf::zval)),
         false,
     );
+    // Round 488: "compress.zlib" first. In C the sorted MINIT order
+    // runs ext/zlib before ext/standard, so stream_get_wrappers()
+    // lists compress.zlib ahead of php/file/glob/data/http/ftp
+    // (oracle-probed). The harness registers the standard wrappers
+    // by hand here, before the phase-2 zlib MINIT, so register the
+    // gzip wrapper here too; the MINIT's own registration then
+    // finds it already present and is ignored, like a duplicate
+    // zend_hash_add.
+    let result = ms::php_register_url_stream_wrapper(
+        b"compress.zlib\0".as_ptr() as *const c_char,
+        std::mem::transmute(&raw const zw::php_stream_gzip_wrapper),
+    );
+    assert_eq!(result, ms::SUCCESS);
     // Mirror `zm_startup_basic` (ext/standard/basic_functions.c:344):
     // register the "php" URL wrapper. The full MINIT is not called,
     // so the harness registers it directly — same pattern as the
@@ -2089,6 +2116,9 @@ pub unsafe fn request_startup() {
         sq::sqlite3_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         sq::sqlite3_module_entry.module_number = SQLITE3_MODULE_NUMBER;
+        zb::php_zlib_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        zb::php_zlib_module_entry.module_number = ZLIB_MODULE_NUMBER;
         mb::mbstring_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         mb::mbstring_module_entry.module_number = MBSTRING_MODULE_NUMBER;
@@ -2118,6 +2148,10 @@ pub unsafe fn request_startup() {
         registry_add(
             "sqlite3",
             std::mem::transmute(&raw mut sq::sqlite3_module_entry),
+        );
+        registry_add(
+            "zlib",
+            std::mem::transmute(&raw mut zb::php_zlib_module_entry),
         );
         registry_add(
             "ctype",
@@ -2343,6 +2377,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(ptable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // zlib table (30 entries) — insertion order after sqlite3
+    // (round 488; oracle rebuilt with --with-zlib, php_builtin_extensions
+    // order date, pcre, sqlite3, zlib, ctype, ...).
+    set_current_module(std::mem::transmute(&raw mut zb::php_zlib_module_entry));
+    let zltable = &raw const zb::ext_functions as *const zb::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(zltable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -2827,6 +2875,16 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut sq::sqlite3_module_entry));
     let result = sq::zm_startup_sqlite3(0, SQLITE3_MODULE_NUMBER);
     assert_eq!(result, sq::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 488: zlib MINIT + RINIT, per request (registers the
+    // compress.zlib wrapper, zlib.* filter factory, ob_gzhandler
+    // alias/conflicts, InflateContext/DeflateContext classes and
+    // the 27 ZLIB_*/FORCE_* constants; constants order in the
+    // oracle is date, pcre, sqlite3, zlib, hash). INI entries are
+    // registered Once in INI_INIT (stripped from the MINIT).
+    set_current_module(std::mem::transmute(&raw mut zb::php_zlib_module_entry));
+    let result = zb::zm_startup_zlib(0, ZLIB_MODULE_NUMBER);
+    assert_eq!(result, zb::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 46: moved here (after the sqlite3 MINIT) — C's
     // sorted order has hash after sqlite3; it used to run right
@@ -7217,6 +7275,17 @@ unsafe fn run_script_inner(
     // that warning never suppresses the header — the oracle sends
     // X-Powered-By for it, and now so does the harness (probed).
     let _ = mv::php_hash_environment();
+    // Round 488: zlib RINIT. C runs module RINITs in
+    // zend_activate_modules, right AFTER php_hash_environment
+    // (main.c:1968-1969); the other harness RINITs run earlier in
+    // request_startup, but zlib's must run here: with
+    // zlib.output_compression=1, php_zlib_output_encoding looks up
+    // HTTP_ACCEPT_ENCODING in PG(http_globals)[TRACK_VARS_SERVER],
+    // which is only a real array after php_hash_environment /
+    // auto-global creation (running it in request_startup
+    // segfaulted in zend_hash_str_find on a NULL table).
+    let result = zb::zm_activate_zlib(0, ZLIB_MODULE_NUMBER);
+    assert_eq!(result, zb::SUCCESS);
     // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
     // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the
     // symbol table right after request startup, before dispatching
@@ -7607,9 +7676,6 @@ unsafe fn request_tail() {
     // and the -S server console shows them, like the oracle's
     // line-buffered stdout) and the flag is restored before the
     // flush, whose ob callbacks still write into the capture.
-    OUTPUT_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
-    zi::zend_ini_deactivate();
-    OUTPUT_ACTIVE.store(true, std::sync::atomic::Ordering::SeqCst);
     // Round 9: end output buffering for this request (mirrors
     // RSHUTDOWN's php_output_end_all, main/main.c:2018): flush any
     // buffers the script left open, so the next test starts at ob
@@ -7619,6 +7685,20 @@ unsafe fn request_tail() {
     // handler stack, which php_output_activate rebuilds per request
     // anyway.)
     mo::php_output_end_all();
+    // Round 488: zend_ini_deactivate runs here, AFTER the output
+    // flush, like C (main.c step 9, after step 3 php_output_end_all).
+    // It used to run before the flush (round 17, with the
+    // OUTPUT_ACTIVE flip from round 50 keeping restore warnings out
+    // of the capture); ext/zlib exposed why that is wrong: restoring
+    // zlib.output_compression before the final flush flips
+    // ZLIBG(output_compression) back to its pre-request value, so a
+    // runtime ini_set(...,1) handler saw 0 at FINAL and passed the
+    // output through uncompressed (ob_003), and ini_set(...,0) saw
+    // the restored 1 and compressed anyway (ob_002). The flip stays
+    // so restore warnings still bypass the capture.
+    OUTPUT_ACTIVE.store(false, std::sync::atomic::Ordering::SeqCst);
+    zi::zend_ini_deactivate();
+    OUTPUT_ACTIVE.store(true, std::sync::atomic::Ordering::SeqCst);
     // Round 50: the response is fixed once the buffers are flushed
     // (C shutdown step 3) — nothing after this point
     // (sapi_send_headers, the resource destroy, the RSHUTDOWN
@@ -7684,6 +7764,8 @@ unsafe fn request_tail() {
     // identification + last-used encoding, resets
     // internal_encoding_set.
     mb::zm_deactivate_mbstring(0, 0);
+    // Round 488: mirror PHP_RSHUTDOWN_FUNCTION(zlib).
+    zb::zm_deactivate_zlib(0, 0);
     // Round 14 (rest): mirror RSHUTDOWN's php_deactivate_ticks —
     // clears the tick-function list so one test's registered tick
     // functions don't leak into the next request.

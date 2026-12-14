@@ -278,8 +278,27 @@ extern "C" {
         features: *mut AvifInfoFeatures,
     ) -> AvifInfoStatus;
     static mut basic_functions_module: zend_module_entry;
+    fn _safe_ferealloc(ptr: *mut ::core::ffi::c_void, nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
+    fn _safe_erealloc(ptr: *mut ::core::ffi::c_void, nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
+    fn _php_stream_copy_to_mem(src: *mut php_stream, maxlen: size_t, persistent: bool) -> *mut zend_string;
+    fn free(__ptr: *mut ::core::ffi::c_void);
+    fn uncompress(
+        dest: *mut ::core::ffi::c_uchar,
+        destLen: *mut ::core::ffi::c_ulong,
+        source: *const ::core::ffi::c_uchar,
+        sourceLen: ::core::ffi::c_ulong,
+    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
+pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
+pub const IS_STR_INTERNED: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
+pub const Z_OK: ::core::ffi::c_int = 0;
+pub const Z_MEM_ERROR: ::core::ffi::c_int = -4;
+pub const Z_BUF_ERROR: ::core::ffi::c_int = -5;
+pub const ULONG_MAX: ::core::ffi::c_ulong = ::core::ffi::c_ulong::MAX;
+pub type Bytef = ::core::ffi::c_uchar;
+pub type uLong = ::core::ffi::c_ulong;
+pub type uLongf = ::core::ffi::c_ulong;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
 pub type __int32_t = i32;
@@ -2814,6 +2833,185 @@ unsafe extern "C" fn php_swf_get_bits(
     }
     return result;
 }
+// Round 488: php_handle_swc ported from a fresh c2rust transpile of
+// ext/standard/image.c with HAVE_ZLIB defined (the original translation
+// predates ext/zlib, so the SWC branch was preprocessed out and
+// getimagesize() on compressed SWF only emitted the no-zlib notice).
+unsafe extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
+    return gc_type_info >> GC_FLAGS_SHIFT
+        & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
+}
+unsafe extern "C" fn zend_gc_delref(mut p: *mut zend_refcounted_h) -> uint32_t {
+    (*p).refcount = (*p).refcount.wrapping_sub(1);
+    return (*p).refcount;
+}
+unsafe extern "C" fn zend_string_release_ex(
+    mut s: *mut zend_string,
+    mut persistent: bool,
+) {
+    if zval_gc_flags((*s).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+        if zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t {
+            if persistent {
+                free(s as *mut ::core::ffi::c_void);
+            } else {
+                _efree(s as *mut ::core::ffi::c_void);
+            }
+        }
+    }
+}
+unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfxinfo {
+    let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
+    let mut bits: ::core::ffi::c_long = 0;
+    let mut a: [::core::ffi::c_uchar; 64] = [0; 64];
+    let mut len: ::core::ffi::c_ulong = 64 as ::core::ffi::c_ulong;
+    let mut szlength: ::core::ffi::c_ulong = 0;
+    let mut factor: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+    let mut maxfactor: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+        << 15 as ::core::ffi::c_int;
+    let mut status: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+    let mut b: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
+        ::core::ffi::c_uchar,
+    >();
+    let mut buf: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
+        ::core::ffi::c_uchar,
+    >();
+    let mut bufz: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
+    if _php_stream_seek(stream, 5 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
+        return ::core::ptr::null_mut::<php_gfxinfo>();
+    }
+    if _php_stream_read(
+        stream,
+        &raw mut a as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_char,
+        ::core::mem::size_of::<[::core::ffi::c_uchar; 64]>() as size_t,
+    ) as usize != ::core::mem::size_of::<[::core::ffi::c_uchar; 64]>() as usize
+    {
+        return ::core::ptr::null_mut::<php_gfxinfo>();
+    }
+    b = _ecalloc(1 as size_t, (len as size_t).wrapping_add(1 as size_t))
+        as *mut ::core::ffi::c_uchar;
+    if uncompress(
+        b as *mut Bytef,
+        &raw mut len,
+        &raw mut a as *mut ::core::ffi::c_uchar,
+        ::core::mem::size_of::<[::core::ffi::c_uchar; 64]>() as uLong,
+    ) != Z_OK
+    {
+        if _php_stream_seek(stream, 8 as zend_off_t, 0 as ::core::ffi::c_int) != 0 {
+            _efree(b as *mut ::core::ffi::c_void);
+            return ::core::ptr::null_mut::<php_gfxinfo>();
+        }
+        bufz = _php_stream_copy_to_mem(
+            stream,
+            -(1 as ::core::ffi::c_int) as size_t,
+            0 as ::core::ffi::c_int != 0,
+        );
+        if bufz.is_null() {
+            _efree(b as *mut ::core::ffi::c_void);
+            return ::core::ptr::null_mut::<php_gfxinfo>();
+        }
+        loop {
+            factor <<= 1 as ::core::ffi::c_int;
+            if (*bufz).len > (ULONG_MAX as size_t).wrapping_div(factor as size_t) {
+                status = Z_MEM_ERROR;
+                break;
+            } else {
+                szlength = (*bufz).len.wrapping_mul(factor as size_t)
+                    as ::core::ffi::c_ulong;
+                let mut new_buf: *mut ::core::ffi::c_uchar = (if 1 as ::core::ffi::c_int
+                    != 0
+                {
+                    _safe_ferealloc(
+                        buf as *mut ::core::ffi::c_void,
+                        1 as size_t,
+                        szlength as size_t,
+                        0 as size_t,
+                    )
+                } else {
+                    _safe_erealloc(
+                        buf as *mut ::core::ffi::c_void,
+                        1 as size_t,
+                        szlength as size_t,
+                        0 as size_t,
+                    )
+                }) as *mut ::core::ffi::c_uchar;
+                if new_buf.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    _efree(b as *mut ::core::ffi::c_void);
+                    zend_string_release_ex(
+                        bufz as *mut zend_string,
+                        0 as ::core::ffi::c_int != 0,
+                    );
+                    _efree(buf as *mut ::core::ffi::c_void);
+                    return ::core::ptr::null_mut::<php_gfxinfo>();
+                }
+                buf = new_buf;
+                status = uncompress(
+                    buf as *mut Bytef,
+                    &raw mut szlength,
+                    &raw mut (*bufz).val as *mut ::core::ffi::c_char
+                        as *mut ::core::ffi::c_uchar,
+                    (*bufz).len as uLong,
+                );
+                if !(status == Z_BUF_ERROR && factor < maxfactor) {
+                    break;
+                }
+            }
+        }
+        if !bufz.is_null() {
+            zend_string_release_ex(
+                bufz as *mut zend_string,
+                0 as ::core::ffi::c_int != 0,
+            );
+        }
+        if status == Z_OK {
+            memcpy(
+                b as *mut ::core::ffi::c_void,
+                buf as *const ::core::ffi::c_void,
+                len as size_t,
+            );
+        }
+        if !buf.is_null() {
+            _efree(buf as *mut ::core::ffi::c_void);
+        }
+    }
+    if status == 0 {
+        result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
+            as *mut php_gfxinfo;
+        bits = php_swf_get_bits(b, 0 as ::core::ffi::c_uint, 5 as ::core::ffi::c_uint)
+            as ::core::ffi::c_long;
+        (*result).width = php_swf_get_bits(
+                b,
+                (5 as ::core::ffi::c_long + bits) as ::core::ffi::c_uint,
+                bits as ::core::ffi::c_uint,
+            )
+            .wrapping_sub(
+                php_swf_get_bits(
+                    b,
+                    5 as ::core::ffi::c_uint,
+                    bits as ::core::ffi::c_uint,
+                ),
+            )
+            .wrapping_div(20 as ::core::ffi::c_ulong) as ::core::ffi::c_uint;
+        (*result).height = php_swf_get_bits(
+                b,
+                (5 as ::core::ffi::c_long + 3 as ::core::ffi::c_long * bits)
+                    as ::core::ffi::c_uint,
+                bits as ::core::ffi::c_uint,
+            )
+            .wrapping_sub(
+                php_swf_get_bits(
+                    b,
+                    (5 as ::core::ffi::c_long + 2 as ::core::ffi::c_long * bits)
+                        as ::core::ffi::c_uint,
+                    bits as ::core::ffi::c_uint,
+                ),
+            )
+            .wrapping_div(20 as ::core::ffi::c_ulong) as ::core::ffi::c_uint;
+    } else {
+        result = ::core::ptr::null_mut::<php_gfxinfo>();
+    }
+    _efree(b as *mut ::core::ffi::c_void);
+    return result;
+}
 unsafe extern "C" fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut bits: ::core::ffi::c_long = 0;
@@ -4750,12 +4948,7 @@ unsafe extern "C" fn php_getimagesize_from_stream(
             result = php_handle_swf(stream);
         }
         13 => {
-            php_error_docref(
-                ::core::ptr::null::<::core::ffi::c_char>(),
-                E_NOTICE,
-                b"The image is a compressed SWF file, but you do not have a static version of the zlib extension enabled\0"
-                    as *const u8 as *const ::core::ffi::c_char,
-            );
+            result = php_handle_swc(stream);
         }
         5 => {
             result = php_handle_psd(stream);

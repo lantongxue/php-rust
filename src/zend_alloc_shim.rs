@@ -353,6 +353,35 @@ unsafe fn sapi_header_add_op(
 }
 
 #[no_mangle]
+pub unsafe extern "C" fn sapi_add_header_ex(
+    header_line: *const ::core::ffi::c_char,
+    header_line_len: usize,
+    duplicate: bool,
+    replace: bool,
+) -> ::core::ffi::c_int {
+    // Faithful port of main/SAPI.c sapi_add_header_ex (SAPI.c:644-659),
+    // landed in round 488 for ext/zlib's ob_gzhandler (it sends the
+    // Content-Encoding header through here; the generated abort-stub
+    // killed every output-compression test).
+    let mut ctr: crate::ext_standard_head::sapi_header_line =
+        std::mem::zeroed();
+    ctr.line = header_line;
+    ctr.line_len = header_line_len;
+    let r = sapi_header_op(
+        if replace {
+            crate::ext_standard_head::SAPI_HEADER_REPLACE
+        } else {
+            crate::ext_standard_head::SAPI_HEADER_ADD
+        },
+        &raw mut ctr as *mut ::core::ffi::c_void,
+    );
+    if !duplicate {
+        crate::zend_alloc::_efree(header_line as *mut ::core::ffi::c_void);
+    }
+    r
+}
+
+#[no_mangle]
 pub unsafe extern "C" fn sapi_header_op(
     op: crate::ext_standard_head::sapi_header_op_enum,
     arg: *mut ::core::ffi::c_void,

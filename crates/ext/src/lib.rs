@@ -101,3 +101,6 @@ pub mod ext_mbstring_mb_gpc;
 pub mod ext_mbstring_mbstring;
 pub mod ext_mbstring_php_mbregex;
 pub mod ext_mbstring_php_unicode;
+pub mod ext_zlib_zlib;
+pub mod ext_zlib_zlib_fopen_wrapper;
+pub mod ext_zlib_zlib_filter;

@@ -213,12 +213,6 @@ pub unsafe extern "C" fn php_register_internal_extensions() -> ::core::ffi::c_in
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn sapi_add_header_ex(header_line: *const ::core::ffi::c_char, header_line_len: size_t, duplicate: bool, replace: bool,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: sapi_add_header_ex called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn sapi_deactivate() {
     eprintln!("php-c2rust shim: sapi_deactivate called but main/SAPI.c is not translated yet");
     ::std::process::abort();

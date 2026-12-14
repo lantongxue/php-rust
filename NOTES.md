@@ -9390,3 +9390,115 @@ Baseline **1118/1118** clean on first run (dev symlinks intact, loss count stays
 ## Next round (488): ext/zlib
 
 Implement ext/zlib (zlib.c 1482 lines, zlib_filter.c 430, zlib_fopen_wrapper.c 258 in php-src) via the same c2rust + faithful fixup pipeline as sqlite3/mbstring; system zlib headers/lib present (/usr/include/zlib.h, libz.so). Oracle currently built WITHOUT zlib (configure: --disable-all --enable-cli --without-pear --enable-ctype --with-mysqli=mysqlnd --enable-pdo --with-pdo-mysql=mysqlnd --with-pdo-sqlite --with-sqlite3 --enable-mbstring; php -m oracle = Core, ctype, date, hash, json, lexbor, mbstring, mysqli, mysqlnd, pcre, PDO, pdo_mysql, pdo_sqlite, random, Reflection, SPL, sqlite3, standard, uri, Zend OPcache; rust = same minus lexbor). Rebuild oracle with --with-zlib added (record exact configure), register module in correct php_modules[] position, verify php -m / --re zlib / --ri zlib / get_loaded_extensions / get_defined_functions / getConstants ordering vs oracle (lexbor difference explicit). Add ALL ext/zlib .phpt (164) to comparison, validate new total (expected 7747+164=7911) and chunk counts/offsets explicitly, report pass/fail/skip both sides + rust-only/oracle-only/both-fail + remaining not-yet-covered (expected 15057-164=14893). Baseline 1120/1120; scanner A 692 + B 339 protected as before; new zlib e2e in A. Dev symlinks first (loss count 35). Standing blockers: lexbor/uriparser (2 rust-only), JIT, live MySQL, intl (C++).
+
+## Round 488: ext/zlib landed (2026-12-14)
+
+First extension round under the new programme (zlib -> session -> sockets
+-> xml family -> openssl -> curl -> zip -> dom -> gd; intl C++ shelved).
+Baseline 1120/1120 (R487 final, clean first run). Dev symlinks intact at
+round start (loss count 35); lost a 36th time when a service restart
+interrupted the first final-test attempt (not counted as a result; state
+checked first — stash empty, remote head unchanged at cb97cd0, scanner
+A 656,494 lines/693 tests + B 462,195/339 intact — symlinks restored,
+whole final group rerun).
+
+Oracle rebuilt with --with-zlib added to the previous configure
+(--disable-all --enable-cli --without-pear --enable-ctype
+--with-mysqli=mysqlnd --enable-pdo --with-pdo-mysql=mysqlnd
+--with-pdo-sqlite --with-sqlite3 --enable-mbstring --with-zlib);
+php-src source tree untouched. php -m before: oracle Core, ctype, date,
+hash, json, lexbor, mbstring, mysqli, mysqlnd, pcre, PDO, pdo_mysql,
+pdo_sqlite, random, Reflection, SPL, sqlite3, standard, uri, Zend
+OPcache (rust same minus lexbor); after: both gain zlib (rust still
+minus lexbor only). get_loaded_extensions order: Core, date, pcre,
+sqlite3, zlib (#4), ctype, hash, json, (lexbor), mbstring, uri, SPL,
+standard, mysqlnd, Zend OPcache, PDO, pdo_mysql, pdo_sqlite, random,
+Reflection, mysqli — module numbers from ctype on all +1 (cli_server
+21). --re zlib / --ri zlib byte-identical to oracle; all-module --re/--ri
+diff only the known 8.5.14 vs 8.5.15 version drift; get_defined_functions
+931 both sides, identical order; constants identical except version/
+build-date/PHP_BINARY (IMAGETYPE_SWC now present both sides, see below).
+
+Toolchain: c2rust was missing from PATH and LLVM 18 absent (only llvm-23);
+installed llvm-18-dev/libclang-18-dev/clang-18 via apt and rebuilt the
+patched c2rust 0.22.1 from c2rust-patch/ (copied to tmp, empty [workspace]
+appended to the copies only, TMPDIR in project — /tmp tmpfs filled and
+ld bus-errored before that). compile_commands.json 421 -> 424 entries
+(3 zlib TUs cloned from the sqlite3 entry; local change, not pushed per
+push scope). Transpiled zlib.c (1482 C lines), zlib_filter.c (430),
+zlib_fopen_wrapper.c (258) into crates/ext/src/ext_zlib_*.rs
+(18,599 + 2,587 + 2,033 lines after fixups: extern types -> opaque
+structs, bitfield structs -> hand-written accessors, REGISTER_INI_ENTRIES
+stripped from MINIT per round-20 pattern, ini table + GINIT in harness
+INI_INIT Once, function table in phase 1 after sqlite3, MINIT per request
+after sqlite3, RSHUTDOWN in request tail). System libz already linked by
+crates/ext/build.rs (mysqlnd); gen-shim audit unchanged 62 fn + 10
+statics, no zlib symbol stubbed (deflate/inflate/gz* resolve from libz);
+check-symbols modules 347 -> 350, defined 5403 -> 5430, needed
+3299 -> 3328, missing 463 -> 484 (all libz/libc, resolved at link).
+
+Gaps found by the widened .phpt set and fixed faithfully from C:
+(1) sapi_add_header_ex was a gen-shim abort stub — ob_gzhandler sends
+Content-Encoding through it; implemented in src/zend_alloc_shim.rs per
+main/SAPI.c:644-659, stub removed from the generated file (bug61820,
+ob_004). (2) zlib RINIT placement: running zm_activate_zlib in the
+phase-2 MINIT sequence segfaulted with zlib.output_compression=1
+(php_zlib_output_encoding -> zend_hash_str_find on a NULL
+PG(http_globals)[TRACK_VARS_SERVER] table); C runs module RINITs in
+zend_activate_modules right after php_hash_environment (main.c:1968-1969),
+so the harness now calls it there (008, bug51269, bug60761, ob_001).
+(3) zend_ini_deactivate ran before php_output_end_all in request_tail;
+restoring zlib.output_compression before the final flush flipped
+ZLIBG(output_compression) back, so runtime ini_set(...,1) passed through
+uncompressed (ob_003) and ini_set(...,0) compressed anyway (ob_002);
+moved after the flush per C shutdown order (main.c step 3 vs step 9),
+OUTPUT_ACTIVE flip kept. (4) ext/standard/image.c was translated without
+HAVE_ZLIB: php_handle_swc was preprocessed out and IMAGETYPE_SWC never
+registered; oracle gaining zlib flipped 4 image tests. Ported
+php_handle_swc from a fresh c2rust transpile of image.c with HAVE_ZLIB
+(surgical, current file otherwise untouched) + IMAGETYPE_SWC registration
+after IMAGETYPE_JB2 in basic_functions (standard rust pass 3223 -> 3234).
+(5) compress.zlib wrapper order: stream_get_wrappers lists it first on
+the oracle (sorted MINIT zlib before standard); harness registers it
+before the hand-registered php/file/glob/data/http/ftp wrappers.
+Seven local e2e assertions updated to the oracle-verified new values
+(php -m list, loaded-extensions order/numbers, --re standard constants
+392 -> 393, getConstants categories, function count 901 -> 931,
+wrappers/filters lists, ob_gzhandler now found) — no assertion weakened.
+New e2e round488_zlib_extension in scanner A (692 -> 693, B 339).
+
+Final: 1121/1121 clean (A 693/693 in 146.79s, B 339/339 in 97.94s;
+first attempt restart-killed, recorded above, not replaced).
+.phpt widened: ext/zlib 164 added to tools/run-phpt.py EXT_DIRS (local
+only) and the rest chunk; total validated 7,911 (a/b/c 1000, d 944,
+rest 3208, pdo 759; offsets 0/1000/2000/3000 asserted), six EXIT:0,
+2026-12-14 10:09:37-10:12:35 UTC. Oracle 6456 pass / 215 fail / 1240
+skip; rust 6454 / 217; rust-only 2 (the lexbor/uriparser pair,
+unchanged), oracle-only 0, both-fail 215 (14 new both-fail: 12 zlib
+oom/bug55544/bug65391 + 2 image oom_getimagesize_cws — both sides fail
+identically in kind). Per-ext rust: standard 3234/3944, spl 783/803,
+date 694/709, reflection 530/545, mbstring 410/454, pcre 160/176,
+zlib 146/164 (= oracle pass count), sqlite3 98/104, json 90/97,
+pdo_sqlite 90/97, hash 76/86, mysqli 69/492, random 69/70,
+pdo_mysql 5/170. kind-diff 31 (string(N) 10 — chunk pids 5-digit this
+run vs 6-digit in R487, truncation 18, oom 1, mail_log 2, unclassified
+0, build-date 0; failure entries 434). Remaining not-yet-covered:
+22,804 - 7,911 = 14,893 (ledger: ext/zlib 164 removed; everything else
+as in the R487 ledger).
+
+## Next round (489): ext/session
+
+Implement ext/session next in the programme order, same pipeline:
+inspect session.c + mod_files.c/mod_user.c/mod_mm.c TUs, rebuild oracle
+with --enable-session added (record configure), register module in
+correct position (check php_builtin_extensions order with session),
+verify php -m / --re / --ri / get_loaded_extensions / functions /
+constants vs oracle (lexbor explicit), add ALL ext/session .phpt (276)
+to the comparison (expected total 7911+276=8187, remaining 14617),
+validate chunk counts/offsets, baseline 1121/1121, scanner A 693 + B 339
+protected, new session e2e in A. Dev symlinks first (loss count 36,
+last R488 final attempt). Standing blockers: lexbor/uriparser (2
+rust-only), JIT, live MySQL, intl (C++). Audit of implemented-area
+tests missing from the set (Zend 5441, tests/ 895, opcache 1075, uri
+335, pdo 135, sapi/cli 125, ctype 49) still owed per the full-coverage
+requirement; ledger updated each round.

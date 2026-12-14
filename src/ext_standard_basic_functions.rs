@@ -17467,6 +17467,15 @@ pub unsafe extern "C" fn register_basic_functions_symbols(mut module_number: ::c
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    // Round 488: IMAGETYPE_SWC registers only with HAVE_ZLIB
+    // (basic_functions_arginfo.h); ext/zlib has now landed.
+    zend_register_long_constant(
+        b"IMAGETYPE_SWC\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
+        IMAGE_FILETYPE_SWC as ::core::ffi::c_int as zend_long,
+        (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
+        module_number,
+    );
     zend_register_long_constant(
         b"IMAGETYPE_IFF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
