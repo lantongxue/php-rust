@@ -10128,3 +10128,150 @@ restores them). Standing blockers: lexbor/uriparser
 rust-only), JIT, live MySQL, intl (C++). Audit of
 implemented-area tests still owed; ledger updated each
 round.
+
+## Round 496 (2026-12-15): ext/openssl landed
+
+Baseline 1128/1128 clean first run (scanner A 700/700 in
+195.46s, B 339/339 in 132.18s; dev symlinks
+libsqlite3/libonig/libxml2/libssl/libcrypto, openssl headers
+and llvm-18 all present at start, loss count still 38).
+Oracle rebuilt adding --with-openssl to the R495 configure
+(php-src source untouched; oracle bin backed up first).
+php -m: both sides gain openssl (rust 27 -> 28 modules,
+oracle 28 -> 29, still only lexbor missing).
+get_loaded_extensions: openssl inserted after lexbor
+(Core, date, lexbor, openssl, pcre, ... — a re-sort, not an
+append); harness registry follows it minus lexbor. Module
+numbers: openssl #3, pcre and everything after +1 (xmlwriter
+27 -> 28, cli_server 28 -> 29), core/date/libxml unchanged
+(probed --re numbers for every module). --re openssl /
+--ri openssl byte-identical to oracle (64 functions, 70
+constants, OpenSSLCertificate /
+OpenSSLCertificateSigningRequest / OpenSSLAsymmetricKey
+classes, ini openssl.cafile/capath/libctx, OpenSSL
+3.0.13 30 Jan 2024 from the system lib on both sides);
+all-module --re/--ri diff is only the known version drift
+(oracle 8.5.15-dev vs rust snapshot 8.5.14-dev) and
+PHP_BUILD_DATE, empty after normalising those;
+get_defined_functions 1066 -> 1130 both, identical order
+(+64 openssl_* after libxml_*, before preg_*);
+get_defined_constants categories identical (Core, date,
+openssl, pcre, ..., mysqli, libxml, sockets, xml);
+get_declared_classes fully identical (172 -> 175, OpenSSL*
+after Date*, before SQLite3); PDO::getAvailableDrivers()
+unchanged (mysql, sqlite); stream_get_wrappers identical
+(https, ftps, compress.zlib, php, file, glob, data, http,
+ftp); stream_get_transports identical (tcp, udp, unix, udg,
+ssl, tls, tlsv1.0, tlsv1.1, tlsv1.2, tlsv1.3);
+stream_get_filters unchanged.
+
+Toolchain: compile_commands.json 442 -> 448 entries (6
+openssl TUs cloned from the session entry, filename replaced
+before directory, verified no session left in arguments;
+local, not pushed). Transpiled the 6 TUs (11,778 C lines)
+into crates/ext/src/ext_openssl_*.rs (50,952 lines after
+fixups: openssl 31,885, openssl_backend_common 6,566,
+openssl_backend_v3 4,447, xp_ssl 8,048;
+openssl_backend_v1 and openssl_pwhash are empty TUs under
+OpenSSL 3 / without HAVE_OPENSSL_ARGON2 and kept as 3-line
+comment modules so the TU list mirrors php-src; extern
+types -> opaque structs, _php_stream /
+_php_stream_xport_param / _php_openssl_netstream_data_t
+bitfield structs -> hand accessors with storage-width
+integer ops — the c_uint bitfields and the padding-field
+storage trap needed two fixup corrections, both caught by
+cargo check / inspection, no assertion weakened;
+c2rust_bitfields use stripped, ext_functions + ini_entries
+made pub, one variadic helper php_openssl_check_path_error
+-> local VaListImpl, REGISTER_INI_ENTRIES stripped from the
+per-request MINIT per the round-20 pattern). System
+libssl/libcrypto linked from crates/ext/build.rs (oracle
+links -lssl -lcrypto the same way). Gen-shim file untouched
+(61 fn); no openssl symbol stubbed — link resolved
+everything. Harness: GINIT Once before ini registration
+(custom libctx for openssl.libctx on_modify), ini table
+Once, https/ftps hand-registered before compress.zlib
+(sorted MINIT order, zlib precedent; MINIT duplicate
+ignored), function table phase 1 after libxml, MINIT per
+request after date symbols / before pcre (classes,
+constants, backend init, ssl/tls xport + tcp factory
+override); no RINIT/RSHUTDOWN in the C module entry.
+
+No engine gaps found this round. Local e2e assertions
+updated to oracle-verified new values (php -m list,
+--re json #8 -> #9, module numbers incl. openssl #3 and
++1 renumbering, loaded-extensions order, getConstants
+categories, function count 1066 -> 1130, round80
+wrappers/transports) — none weakened; the first final run
+caught my own string(6) typo for tlsv1.x (7 chars) in the
+round80 expectation. New e2e round496_openssl_extension in
+scanner A (700 -> 701, B 339 unchanged, backups in
+tmp/r496; scanner A now 656,683 lines).
+
+Final: first run 1128/1129 (A 700/701, the tlsv1.x string
+length typo above; B 339/339), recorded as-is. The rerun
+after the fix was interrupted by a service restart (not
+counted; dev symlinks libsqlite3/libonig/libxml2 lost for
+the 39th time and llvm-18 gone, tree verified intact,
+symlinks restored from the versioned libs; libssl/libcrypto
+dev symlinks and openssl headers survived). Post-restart
+full rerun 1128/1129, sole failure the known R65 server
+head-size flake (single run 5/5, scanner A rerun 701/701
+in 242.94s) — first-run numbers recorded, not replaced.
+.phpt widened: ext/openssl 238 added to tools/run-phpt.py
+EXT_DIRS (local only) and the rest chunk; total validated
+8,943 (a/b/c 1000, d 944, rest 4240, pdo 759; offsets
+0/1000/2000/3000 asserted), six EXIT:0, 2026-12-14
+16:49:25-16:56:23 UTC. Oracle 7363 pass / 283 fail / 1297
+skip; rust 7360 / 286; rust-only 3 (2 lexbor/uriparser +
+session_regenerate_id_cookie CGI, unchanged), oracle-only
+0, both-fail 283 (12 new both-fail: openssl bug65538_002,
+bug65698, bug79589, cve-2013-6420; 6 mysqli sha2 ghsa
+tests and standard network bug80067/gh12190 un-skipped by
+openssl's presence / MYSQLND_HAVE_SSL and failing on the
+oracle too). Openssl-only run: oracle 221/238, rust
+221/238 (13 skip), rust-only 0. Openssl landing also
+un-skipped and passed standard +2 (3248 -> 3250) and hash
++1 (76 -> 77) on both sides.
+Per-ext rust: standard 3250/3944, spl 785/803, date
+694/709, reflection 532/545, mbstring 410/454, pcre
+160/176, session 247/276, openssl 221/238 (= oracle),
+simplexml 154/168, zlib 146/164, sqlite3 98/104, sockets
+92/128, json 90/97, pdo_sqlite 90/97, hash 77/86, mysqli
+69/492, random 69/70, xml 59/75, xmlwriter 52/52,
+xmlreader 50/63, libxml 10/32, pdo_mysql 5/170.
+kind-diff 26 measured round-to-round vs R495 (string(N)
+0, truncation 24, oom 0, mail_log 2, unclassified 0,
+build-date 0; chunk pids 6-digit both rounds; 32-hex
+session ids normalised as in R492). Against the R487
+anchor the same script measures 20 (pids 6-digit both,
+string(N) 0).
+Remaining not-yet-covered: 22,804 - 8,943 = 13,861
+(ledger: ext/openssl 238 removed; everything else as in
+the R487 ledger). Audit of implemented-area tests missing
+from the set (Zend 5441, tests/ 895, opcache 1075, uri
+335, pdo 135, sapi/cli 125, ctype 49) still owed.
+
+## Next round (497): ext/curl next
+
+Implement ext/curl next (then zip -> dom -> gd), same
+pipeline per extension: rebuild oracle with --with-curl
+added, register module in correct position (adding an ext
+can re-sort the whole registry/MINIT order and renumber —
+probe, don't assume append), verify php -m / --re / --ri /
+get_loaded_extensions / functions / constants / classes vs
+oracle (lexbor explicit), add ALL .phpt of ext/curl
+(recount; 183 at R496 close, 4 C TUs: interface.c,
+multi.c, share.c, curl_file.c) to the comparison, validate
+chunk counts/offsets, baseline 1129/1129, scanner A 701 +
+B 339 protected, new e2e in A per extension. Dependency
+warning: libcurl dev is absent at R496 close (no
+/usr/include/curl/curl.h, no libcurl.so dev symlink) —
+solve reproducibly first (apt libcurl4-openssl-dev or
+equivalent) and record it; dev symlinks first (loss count
+39, last R496; a restart may also drop dev headers/llvm-18
+until the apt replay restores them). Standing blockers:
+lexbor/uriparser (2 rust-only), CGI SAPI
+(session_regenerate_id_cookie rust-only), JIT, live MySQL,
+intl (C++). Audit of implemented-area tests still owed;
+ledger updated each round.

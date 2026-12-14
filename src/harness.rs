@@ -99,6 +99,7 @@ use php_c2rust_ext::ext_xml_xml as xm;
 use php_c2rust_ext::ext_simplexml_simplexml as sx;
 use php_c2rust_ext::ext_xmlreader_php_xmlreader as xr;
 use php_c2rust_ext::ext_xmlwriter_php_xmlwriter as xw;
+use php_c2rust_ext::ext_openssl_openssl as ossl;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -316,32 +317,35 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 12;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 8;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 7;
-const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 19;
-const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 12;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 22;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 9;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 8;
+const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
+const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 24;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 14;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 18;
-const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 10;
+// Round 496: openssl #3; pcre and everything after renumbered +1
+// (probed oracle --re numbers; core/date/libxml unchanged).
+const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 11;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -349,7 +353,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 29;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1482,6 +1486,9 @@ pub unsafe fn request_startup() {
         // Round 492: xml GINIT (default_encoding = "UTF-8"), same rule.
         xm::zm_globals_ctor_xml(&raw mut xm::xml_globals);
         mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
+        // Round 496: openssl GINIT, same round-33 rule (creates the
+        // custom libctx; openssl.libctx on_modify reads it).
+        ossl::zm_globals_ctor_openssl(&raw mut ossl::openssl_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1629,6 +1636,15 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             mb_ini,
             MBSTRING_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 496: openssl table (3 entries: cafile, capath,
+        // libctx), Once; stripped from the per-request MINIT.
+        let ossl_ini = &raw const ossl::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            ossl_ini,
+            OPENSSL_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -1943,6 +1959,22 @@ pub unsafe fn request_startup() {
         Some(bf::php_putenv_destructor as unsafe extern "C" fn(*mut bf::zval)),
         false,
     );
+    // Round 496: "https"/"ftps" first. In C the sorted MINIT order
+    // runs ext/openssl before ext/zlib/ext/standard, so
+    // stream_get_wrappers() lists https,ftps ahead of compress.zlib
+    // and php/file/glob/data/http/ftp (oracle-probed). Hand-register
+    // here like compress.zlib below; the per-request openssl MINIT's
+    // own registration then finds them present and is ignored.
+    let result = ms::php_register_url_stream_wrapper(
+        b"https\0".as_ptr() as *const c_char,
+        std::mem::transmute(&raw const hfw::php_stream_http_wrapper),
+    );
+    assert_eq!(result, ms::SUCCESS);
+    let result = ms::php_register_url_stream_wrapper(
+        b"ftps\0".as_ptr() as *const c_char,
+        std::mem::transmute(&raw const ffw::php_stream_ftp_wrapper),
+    );
+    assert_eq!(result, ms::SUCCESS);
     // Round 488: "compress.zlib" first. In C the sorted MINIT order
     // runs ext/zlib before ext/standard, so stream_get_wrappers()
     // lists compress.zlib ahead of php/file/glob/data/http/ftp
@@ -2180,6 +2212,10 @@ pub unsafe fn request_startup() {
         xw::xmlwriter_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         xw::xmlwriter_module_entry.module_number = XMLWRITER_MODULE_NUMBER;
+        // Round 496: openssl entry (#3), stamped like the others.
+        ossl::openssl_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        ossl::openssl_module_entry.module_number = OPENSSL_MODULE_NUMBER;
         // Round 491: basic_functions_module (ext/standard) carries
         // module_number 0 statically; ext/standard/image.c registers
         // IMAGETYPE_* handler constants with it, so stamp the real
@@ -2204,6 +2240,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "date",
             std::mem::transmute(&raw mut dt::date_module_entry),
+        );
+        // Round 496: openssl after date (probed oracle
+        // get_loaded_extensions: Core, date, lexbor, openssl, pcre,
+        // ...; registry follows it minus lexbor).
+        registry_add(
+            "openssl",
+            std::mem::transmute(&raw mut ossl::openssl_module_entry),
         );
         registry_add(
             "pcre",
@@ -2474,6 +2517,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(lxtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // openssl table (64 entries) — insertion order after libxml
+    // (round 496; php_builtin_extensions order date, libxml,
+    // openssl, pcre; probed openssl_* after libxml_*, before preg_*).
+    set_current_module(std::mem::transmute(&raw mut ossl::openssl_module_entry));
+    let ossltable = &raw const ossl::ext_functions as *const ossl::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(ossltable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3019,6 +3076,18 @@ pub unsafe fn request_startup() {
     // in insertion order; only the symbols moved up to keep
     // the constant order date, pcre, sqlite3, hash.
     dt::register_php_date_symbols(DATE_MODULE_NUMBER);
+    // Round 496: openssl MINIT, per request, right after the date
+    // symbols and before pcre (probed oracle: constants categories
+    // Core, date, openssl, pcre, ...; OpenSSL* classes after Date*,
+    // before SQLite3). Registers the 3 classes + 70 constants,
+    // backend init, ssl/tls xport transports (+ tcp factory
+    // override) and https/ftps wrappers (already hand-registered
+    // above, duplicate ignored). No RINIT/RSHUTDOWN in the C module
+    // entry; ini table registered Once in INI_INIT (stripped).
+    set_current_module(std::mem::transmute(&raw mut ossl::openssl_module_entry));
+    let result = ossl::zm_startup_openssl(0, OPENSSL_MODULE_NUMBER);
+    assert_eq!(result, ossl::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 46: pcre GINIT + MINIT moved here (right after the
     // date symbols) — the pcre symbols below need it:
     // register_php_pcre_symbols registers PCRE_VERSION from

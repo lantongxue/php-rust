@@ -23,4 +23,8 @@ fn main() {
     // Round 491: system libxml2 for ext/libxml (libxml2-dev installed;
     // oracle links -lxml2 the same way).
     println!("cargo:rustc-link-lib=xml2");
+    // Round 496: system OpenSSL for ext/openssl (libssl-dev installed;
+    // oracle links -lssl -lcrypto the same way).
+    println!("cargo:rustc-link-lib=ssl");
+    println!("cargo:rustc-link-lib=crypto");
 }
