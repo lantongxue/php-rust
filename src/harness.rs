@@ -96,6 +96,7 @@ use php_c2rust_ext::ext_session_session as sess;
 use php_c2rust_ext::ext_sockets_sockets as sock;
 use php_c2rust_ext::ext_libxml_libxml as lx;
 use php_c2rust_ext::ext_xml_xml as xm;
+use php_c2rust_ext::ext_simplexml_simplexml as sx;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -325,10 +326,11 @@ const SPL_MODULE_NUMBER: ::core::ffi::c_int = 12;
 const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 20;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 15;
 const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 24;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 14;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 16;
@@ -343,7 +345,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 26;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -2162,6 +2164,10 @@ pub unsafe fn request_startup() {
         xm::xml_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         xm::xml_module_entry.module_number = XML_MODULE_NUMBER;
+        // Round 493: SimpleXML entry (#22), stamped like the others.
+        sx::simplexml_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sx::simplexml_module_entry.module_number = SIMPLEXML_MODULE_NUMBER;
         // Round 491: basic_functions_module (ext/standard) carries
         // module_number 0 statically; ext/standard/image.c registers
         // IMAGETYPE_* handler constants with it, so stamp the real
@@ -2260,25 +2266,24 @@ pub unsafe fn request_startup() {
             "mysqli",
             std::mem::transmute(&raw mut mi::mysqli_module_entry),
         );
-        registry_add(
-            "sockets",
-            std::mem::transmute(&raw mut sock::sockets_module_entry),
-        );
-        // Round 491: libxml last. Adding libxml (deps: standard
-        // Required) re-sorted the oracle's whole registry order
-        // (probed get_loaded_extensions: Core, date, lexbor, pcre,
-        // sqlite3, zlib, ctype, hash, json, uri, mbstring, SPL,
-        // session, standard, mysqlnd, Zend OPcache, PDO,
-        // pdo_mysql, pdo_sqlite, random, Reflection, mysqli,
-        // sockets, libxml); registry insertion below follows it
-        // minus lexbor.
+        // Round 493: adding SimpleXML (deps: libxml + spl Required)
+        // re-sorted the tail again (probed oracle
+        // get_loaded_extensions: ..., mysqli, libxml, sockets,
+        // SimpleXML, xml); registry insertion follows it minus
+        // lexbor. (R491 libxml had put sockets before libxml;
+        // R492 xml appended last.)
         registry_add(
             "libxml",
             std::mem::transmute(&raw mut lx::libxml_module_entry),
         );
-        // Round 492: xml last (deps: libxml Required; probed oracle
-        // get_loaded_extensions: ..., mysqli, sockets, libxml, xml —
-        // the R491 order plus xml appended, nothing re-sorted).
+        registry_add(
+            "sockets",
+            std::mem::transmute(&raw mut sock::sockets_module_entry),
+        );
+        registry_add(
+            "simplexml",
+            std::mem::transmute(&raw mut sx::simplexml_module_entry),
+        );
         registry_add(
             "xml",
             std::mem::transmute(&raw mut xm::xml_module_entry),
@@ -2606,6 +2611,19 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(sesstable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // simplexml table (3 entries) — insertion order after session
+    // (round 493; probed get_defined_functions: simplexml_* after
+    // session_start, before socket_select).
+    set_current_module(std::mem::transmute(&raw mut sx::simplexml_module_entry));
+    let sxtable = &raw const sx::ext_functions as *const sx::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sxtable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3488,20 +3506,31 @@ pub unsafe fn request_startup() {
     assert_eq!(result, mi::SUCCESS);
     let result = mi::zm_activate_mysqli(0, 0);
     assert_eq!(result, mi::SUCCESS);
+    // Round 493: MINIT tail re-sorted with SimpleXML (probed
+    // classes ..., mysqli_stmt, LibXMLError, Socket, AddressInfo,
+    // SimpleXMLElement, SimpleXMLIterator, XMLParser; constants
+    // categories ..., mysqli, libxml, sockets, xml): libxml now
+    // before sockets.
+    // Round 491: libxml MINIT, per request (deps: standard
+    // Required). Registers the 28 LIBXML_* constants +
+    // LibXMLError, inits libxml2, registers the SVG image
+    // handler; no ini entries.
+    set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
+    let result = lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER);
+    assert_eq!(result, lx::SUCCESS);
     // Round 490: sockets MINIT, per request. Registers
     // Socket/AddressInfo classes and the 243 AF_*/SOCK_*/MSG_*
     // constants; no ini entries.
     set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
     let result = sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER);
     assert_eq!(result, sock::SUCCESS);
-    // Round 491: libxml MINIT, per request, last (deps: standard
-    // Required; probed LibXMLError is the last declared class and
-    // libxml the last constants category). Registers the 28
-    // LIBXML_* constants + LibXMLError, inits libxml2, registers
-    // the SVG image handler; no ini entries.
-    set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
-    let result = lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER);
-    assert_eq!(result, lx::SUCCESS);
+    // Round 493: SimpleXML MINIT, per request (deps: libxml + spl
+    // Required). Registers SimpleXMLElement + SimpleXMLIterator
+    // and the libxml export handler; no constants, no ini
+    // entries, no RINIT/RSHUTDOWN in the C module entry.
+    set_current_module(std::mem::transmute(&raw mut sx::simplexml_module_entry));
+    let result = sx::zm_startup_simplexml(0, SIMPLEXML_MODULE_NUMBER);
+    assert_eq!(result, sx::SUCCESS);
     // Round 492: xml MINIT, per request, last (deps: libxml
     // Required; probed XMLParser is the last declared class and
     // xml the last constants category). Registers XMLParser +

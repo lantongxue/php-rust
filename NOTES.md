@@ -9820,20 +9820,112 @@ Audit of implemented-area tests missing from the set (Zend
 5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli 125,
 ctype 49) still owed.
 
-## Next round (493): xml family — ext/simplexml next
+## Round 493 (2026-12-14): ext/simplexml landed
 
-Implement ext/simplexml next (then xmlreader, xmlwriter), same
-pipeline per extension: rebuild oracle with --enable-simplexml
-added, register module in correct position (check
-php_builtin_extensions order + deps libxml; adding an ext can
-re-sort the whole registry/MINIT order — probe, don't assume
-append), verify php -m / --re / --ri / get_loaded_extensions /
-functions / constants / classes vs oracle (lexbor explicit),
-add ALL .phpt of ext/simplexml (168, recount) to the
-comparison, validate chunk counts/offsets, baseline 1125/1125,
-scanner A 697 + B 339 protected, new e2e in A per extension.
-Dev symlinks first (loss count 37, last R491). Standing
-blockers: lexbor/uriparser (2 rust-only), CGI SAPI
-(session_regenerate_id_cookie rust-only), JIT, live MySQL, intl
-(C++). Audit of implemented-area tests still owed; ledger
-updated each round.
+Baseline: first attempt interrupted by a service restart during
+scanner A (not counted; dev symlinks libsqlite3/libonig/libxml2
+dropped for the 38th time, state checked — tree/stash/test files
+intact — symlinks restored, whole group re-run): 1125/1125 clean
+(scanner A 697/697 in 186.11s, B 339/339 in 126.31s).
+Oracle rebuilt adding --enable-simplexml to the R492 configure
+(php-src source untouched; oracle bin backed up first). The
+restart had also dropped the libxml2/sqlite3/onig dev headers
+and llvm-18 (apt replay restored them mid-round); the first
+oracle configure/make used headers extracted from the local apt
+cache into tmp/r493/devroot via LIBXML/SQLITE/ONIG CFLAGS/LIBS
+overrides and stale .dep files removed, same configure flags
+otherwise. php -m: both sides gain SimpleXML (rust 24 -> 25
+modules, oracle 25 -> 26, still only lexbor missing).
+get_loaded_extensions tail re-sorted again: ..., mysqli,
+libxml, sockets, SimpleXML, xml (R492 was mysqli, sockets,
+libxml, xml); harness registry follows it minus lexbor. Module
+numbers: SimpleXML #22, sockets 22 -> 23, uri 23 -> 24, xml
+24 -> 25, cli_server 25 -> 26, everything else unchanged
+(probed --re numbers). --re simplexml / --ri simplexml
+byte-identical to oracle (3 functions, SimpleXMLElement +
+SimpleXMLIterator, deps libxml + spl, no constants, no ini
+entries); all-module --re/--ri diff empty this round;
+get_defined_functions 1024 both, identical order (+3
+simplexml_* after session_start, before socket_select);
+get_defined_constants categories identical (..., mysqli,
+libxml, sockets, xml — no SimpleXML category);
+get_declared_classes fully identical (..., LibXMLError,
+Socket, AddressInfo, SimpleXMLElement, SimpleXMLIterator,
+XMLParser last, 170); PDO::getAvailableDrivers() unchanged
+(mysql, sqlite).
+
+Toolchain: compile_commands.json 439 -> 440 entries (1
+simplexml TU cloned from the xml entry, filename replaced
+before directory per the R492 bug; local, not pushed).
+Transpiled simplexml.c (2781 C lines) into
+crates/ext/src/ext_simplexml_simplexml.rs (11,157 lines after
+fixups: extern types -> opaque structs, the php_libxml_ref_obj
+bitfield struct -> hand accessors as in R491, c2rust_bitfields
+use stripped, ext_functions made pub, no variadic helpers,
+function table phase 1 after session, MINIT per request after
+sockets / before xml with libxml MINIT moved before sockets to
+match the re-sorted order; no ini entries, no GINIT,
+no RINIT/RSHUTDOWN in the C module entry). System libxml2
+already linked (R491). Gen-shim file untouched (61 fn);
+no simplexml symbol stubbed — link resolved everything.
+
+No engine gaps found this round. Five local e2e assertions
+updated to oracle-verified new values (php -m list, loaded-
+extensions order, module numbers incl. SimpleXML #22 /
+sockets #23 / uri #24 / xml #25, getConstants categories,
+function count 1021 -> 1024) — none weakened. New e2e
+round493_simplexml_extension in scanner A (697 -> 698, B 339
+unchanged, backups in tmp/r493; scanner A now 656,610 lines).
+
+Final: 1126/1126 clean first run (A 698/698 in 194.93s,
+B 339/339 in 132.11s), no flakes.
+.phpt widened: ext/simplexml 168 added to tools/run-phpt.py
+EXT_DIRS (local only) and the rest chunk; total validated
+8,590 (a/b/c 1000, d 944, rest 3887, pdo 759; offsets
+0/1000/2000/3000 asserted), six EXIT:0, 2026-12-14
+14:39:25-14:43:46 UTC. Oracle 7036 pass / 264 fail / 1290
+skip; rust 7033 / 267; rust-only 3 (2 lexbor/uriparser +
+session_regenerate_id_cookie CGI, unchanged), oracle-only 0,
+both-fail 264 (4 new both-fail simplexml oom tests:
+oom_array_cast, oom_json_encode, oom_tostring, oom_xpath).
+Simplexml-only run: oracle 154/168, rust 154/168 (10 skip),
+rust-only 0. Simplexml landing also un-skipped tests
+elsewhere on both sides: libxml 6 -> 10/32, spl 783 -> 785/803,
+reflection 530 -> 531/545.
+Per-ext rust: standard 3248/3944, spl 785/803, date 694/709,
+reflection 531/545, mbstring 410/454, pcre 160/176, session
+247/276, simplexml 154/168 (= oracle), zlib 146/164, sqlite3
+98/104, sockets 92/128, json 90/97, pdo_sqlite 90/97, hash
+76/86, mysqli 69/492, random 69/70, xml 59/75, libxml 10/32,
+pdo_mysql 5/170.
+kind-diff 42 measured round-to-round vs R492 (string(N) 16,
+truncation 24, oom 0, mail_log 2, unclassified 0, build-date
+0; chunk pids 6-digit in R492 -> 5-digit in R493, so the
+string(N) items are the pid-digit run variable; 32-hex session
+ids normalised as in R492). Against the R487 anchor the same
+script measures 30.
+Remaining not-yet-covered: 22,804 - 8,590 = 14,214 (ledger:
+ext/simplexml 168 removed; everything else as in the R487
+ledger). Audit of implemented-area tests missing from the set
+(Zend 5441, tests/ 895, opcache 1075, uri 335, pdo 135,
+sapi/cli 125, ctype 49) still owed.
+
+## Next round (494): xml family — ext/xmlreader next
+
+Implement ext/xmlreader next (then xmlwriter), same pipeline
+per extension: rebuild oracle with --enable-xmlreader added,
+register module in correct position (deps libxml; adding an
+ext can re-sort the whole registry/MINIT order and renumber —
+R493 did both — probe, don't assume append), verify php -m /
+--re / --ri / get_loaded_extensions / functions / constants /
+classes vs oracle (lexbor explicit), add ALL .phpt of
+ext/xmlreader (63, recount) to the comparison, validate chunk
+counts/offsets, baseline 1126/1126, scanner A 698 + B 339
+protected, new e2e in A per extension. Dev symlinks first
+(loss count 38, last R493; a restart may also drop dev
+headers/llvm-18 until the apt replay restores them — cache
+extraction into tmp worked in R493). Standing blockers:
+lexbor/uriparser (2 rust-only), CGI SAPI
+(session_regenerate_id_cookie rust-only), JIT, live MySQL,
+intl (C++). Audit of implemented-area tests still owed;
+ledger updated each round.
