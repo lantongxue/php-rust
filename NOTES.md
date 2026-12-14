@@ -10730,3 +10730,121 @@ ledger updated each round. Restart may drop apt installs
 (libcurl/libzip dev) + dev symlinks + llvm-18 (loss count
 40, .deb copies in tmp/r497/debs + tmp/r498/debs).
 
+## Round 500 (2026-12-15): ext/lexbor core landed, php -m gap closed
+
+Scope per the R499 split plan: lexbor core + ports/memory +
+php_lexbor.c, registering the lexbor module. Counted from
+config.m4 the core is 17 TUs (array_obj, array, avl, bst, conv,
+diyfp, dobject, dtoa, hash, mem, mraw, plog, print, serialize,
+shs, str, strtod; bst_map/in/utils are not in the build list),
+not the 16 estimated in the plan; with php_lexbor.c (80) and
+ports/posix memory.c the round is 19 TUs / 5,243 C lines,
+transpiled into crates/ext/src/ext_lexbor_*.rs (11,586 lines
+after fixups, 182 defined symbols, no duplicates). The R499
+plan's "php_lexbor_free double-efree" note does not match the
+source as read: php_lexbor.c has a single efree(ptr) in
+php_lexbor_free, and the translation preserves exactly that
+(_efree once); if a double-free exists it is via callers, also
+preserved faithfully.
+
+Baseline 1132/1132 clean (A 704 + B 339). One service restart
+interrupted the first baseline run during scanner A and dropped
+the dev symlinks (libsqlite3/libonig/libxml2), llvm-18 and the
+apt dev installs (libcurl/libzip/libxml2 headers) — loss count
+40 -> 41; restored from tmp/r497+tmp/r498 .deb copies, the apt
+cache .debs for llvm-18/libxml2-dev/libonig-dev/libsqlite3-dev,
+and ln -sf from the versioned libs. The interrupted run is not
+counted; the rerun of the already-built binaries is the
+baseline. Oracle already had lexbor (via --enable-dom), no
+rebuild: php -m oracle 32, rust 31 -> 32, now identical.
+lexbor is #9 (probed --re lexbor), filling the gap dom left, so
+no renumbering (cli_server stays 32); registry inserts lexbor
+after date (probed loaded order Core,date,lexbor,openssl,...),
+MINIT per request between date symbols and openssl MINIT (no
+functions/constants/classes/ini entries, no RINIT/RSHUTDOWN/
+MSHUTDOWN; MINIT only runs lexbor_memory_setup with the PHP
+allocators femalloc/safe_ferealloc/fecalloc/efree, idempotent).
+--re/--ri lexbor byte-identical to oracle (Lexbor version
+2.7.0; the fresh transpile carries PHP_VERSION 8.5.15-dev like
+the oracle, other modules still 8.5.14-dev); all-module
+--re/--ri diff is only the known version/build-date/PHP_BINARY
+drift; probe (loaded, functions 1177, classes 229, constant
+categories, PDO drivers, wrappers/transports/filters)
+identical.
+
+Toolchain: compile_commands.json 491 -> 509 entries (19 lexbor
+TUs cloned from the dom entry, verified no dom left in
+arguments; local, not pushed). Fixups: 2 extern types -> opaque
+structs in php_lexbor, zm_startup_lexbor made pub, no bitfield
+structs in core. Two compile fixes, both faithful: print.c
+variadics use the ext crate's hand-written VaListImpl (sockets
+pattern), and LEXBOR_MEM_ALIGN_STEP const cast usize -> c_ulong
+in dobject/str. Gen-shim audit: the 13 core stubs from the R499
+dom section plus 4 older uri-side core stubs (lexbor_array_obj_pop,
+lexbor_mraw_init/destroy, lexbor_str_init_append) removed —
+17 stubs replaced by real implementations; 28 remain in the
+R499 section (css 4, dom interfaces 4, encoding 7, html 11,
+ns/tag 2), plus 22 url/unicode stubs from the uri rounds, all
+explicit abort stubs. No core symbol is stubbed (defined-symbol
+set vs shim-name set disjoint), and core externs resolve only
+to libc + PHP allocators/info functions, none to stubs.
+
+Local e2e: stale expectations updated to oracle-verified values
+(loaded-extensions index list with lexbor at 2, php -m list,
+module-number table +lexbor #9, R499 dom e2e lexbor line
+false -> true) — none weakened. New e2e
+round500_lexbor_extension in scanner A (704 -> 705, B 339
+unchanged; A 656,786 lines; oracle-probed output).
+
+Final: 1133/1133 clean first run (A 705/705, B 339/339), no
+flake. .phpt: no new ext dir (ext/lexbor has 0 tests), full
+chunk run total validated 10,184 (a/b/c 1000, d 944, rest 5481,
+pdo 759; offsets 0/1000/2000/3000 asserted), six EXIT:0,
+2026-12-14 22:24:22-22:35:17 UTC. Oracle 8554 pass / 292 fail /
+1338 skip; rust 8321 / 525 — identical to R499, as expected:
+core alone does not unlock the html/css/encoding paths, which
+still abort in the 28 remaining stubs. rust-only 233 = 230 dom
+lexbor-backed + 2 lexbor/uriparser (uri whatwg, needs
+encoding+url) + session_regenerate_id_cookie CGI; oracle-only
+0, both-fail 292. Dom itself unchanged: rust 653/928, oracle
+883/928. Per-ext rust unchanged from R499 (standard 3251/3944,
+spl 786/803, date 694/709, dom 653/928, reflection 535/545,
+mbstring 410/454, session 247/276, openssl 221/238, simplexml
+161/168, pcre 160/176, curl 157/183, zlib 146/164, zip 121/130,
+sqlite3 98/104, sockets 92/128, json 90/97, pdo_sqlite 90/97,
+hash 77/86, random 69/70, xml 59/75, xmlreader 54/63,
+xmlwriter 52/52, libxml 24/32, mysqli 69/492, pdo_mysql
+5/170).
+kind-diff 42 measured round-to-round vs R499 (string(N) 16 —
+chunk pids 6-digit in R499, 5-digit this round; truncation 24,
+oom 0, mail_log 2, unclassified 0). Against the R487 anchor
+the same script measures 30 (string(N) 10, truncation 18,
+mail_log 2; pids 6-digit at the anchor).
+Remaining not-yet-covered: 22,804 - 10,184 = 12,620 (ledger
+unchanged; ext/lexbor contributes 0 .phpt).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli
+125, ctype 49) still owed.
+Local test files A 656,786 lines / 705 tests + B 462,195 /
+339, only local, not pushed.
+
+## Next round (501): lexbor encoding + url/unicode/punycode
+
+R501 lexbor encoding (7 TUs, 318,187 lines, mostly generated
+single/multi data tables — c2rust output size and rustc memory
+are the risk; split data tables from encode/decode logic if
+needed) + url/unicode/punycode (8,243 lines) — closes uri
+whatwg (2 rust-only) and the 7 dom encoding shims. Then R502
+lexbor html (117 files, 20,757) + dom interfaces (16, 5,010) +
+ns/tag — closes HTMLDocument parse/serialize shims (html 11 +
+dom 4 + ns/tag 2). R503 lexbor css (26, 23,220) — closes the
+4 CSS selector shims; dom programme complete, then gd (libgd
+dev absent: solve reproducibly first, apt libgd-dev, .deb
+copies kept for replay, link both sides against the same
+system libgd). Order may swap R501/R502 if encoding tables
+block. Standing blockers: CGI SAPI (session_regenerate_id_cookie
+rust-only), JIT, live MySQL, intl (C++). Audit of
+implemented-area tests still owed; ledger updated each round.
+Restart may drop apt installs (libcurl/libzip/libxml2 dev) +
+dev symlinks + llvm-18 (loss count 41, .deb copies in
+tmp/r497/debs + tmp/r498/debs + apt cache).

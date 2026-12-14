@@ -51,30 +51,6 @@ pub static mut jit_globals: zend_jit_globals = unsafe { ::core::mem::zeroed() };
 pub static mut language_scanner_globals_0: zend_php_scanner_globals = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void {
-    eprintln!("php-c2rust shim: lexbor_array_obj_pop called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_mraw_destroy(mraw: *mut lexbor_mraw_t, destroy_self: bool) -> *mut lexbor_mraw_t {
-    eprintln!("php-c2rust shim: lexbor_mraw_destroy called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lexbor_mraw_init called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_str_init_append(str: *mut lexbor_str_t, mraw: *mut lexbor_mraw_t, data: *const lxb_char_t, length: size_t,) -> *mut lxb_char_t {
-    eprintln!("php-c2rust shim: lexbor_str_init_append called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t) {
     eprintln!("php-c2rust shim: lxb_unicode_idna_clean called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
@@ -428,7 +404,11 @@ pub unsafe extern "C" fn zend_jit_unprotect() {
 // (HTML5 parser/serializer, CSS selectors, encoding). The dom core
 // is translated; the bundled lexbor library is not yet, so these
 // paths abort loudly instead of silently misbehaving. Replaced
-// subsystem by subsystem in the lexbor rounds.
+// subsystem by subsystem in the lexbor rounds. Round 500: lexbor
+// core landed (crates/ext/src/ext_lexbor_*.rs) and its 13 stubs
+// here plus 4 older uri-side core stubs above were removed; the
+// 28 remaining stubs are css/dom/encoding/html/ns/tag, replaced
+// in rounds 501-503.
 use php_c2rust_ext::ext_dom_html_document::int8_t;
 use php_c2rust_ext::ext_dom_selectors_adapted::lexbor_dobject_t;
 use php_c2rust_ext::ext_dom_html5_parser::lexbor_hash_t;
@@ -450,84 +430,6 @@ use php_c2rust_ext::ext_dom_html_document::lxb_html_document_t;
 use php_c2rust_ext::ext_dom_html_document::lxb_html_encoding_t;
 use php_c2rust_ext::ext_dom_inner_outer_html_mixin::lxb_ns_data_t;
 use php_c2rust_ext::ext_dom_inner_outer_html_mixin::lxb_tag_data_t;
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_destroy(_p0: *mut lexbor_array_obj_t, _p1: bool) -> *mut lexbor_array_obj_t {
-    eprintln!("php-c2rust shim: lexbor_array_obj_destroy called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_init(_p0: *mut lexbor_array_obj_t, _p1: size_t, _p2: size_t) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lexbor_array_obj_init called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_push_wo_cls(_p0: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void {
-    eprintln!("php-c2rust shim: lexbor_array_obj_push_wo_cls called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_dobject_calloc(_p0: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void {
-    eprintln!("php-c2rust shim: lexbor_dobject_calloc called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_dobject_clean(_p0: *mut lexbor_dobject_t) {
-    eprintln!("php-c2rust shim: lexbor_dobject_clean called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
-    eprintln!("php-c2rust shim: lexbor_dobject_create called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_dobject_destroy(_p0: *mut lexbor_dobject_t, _p1: bool) -> *mut lexbor_dobject_t {
-    eprintln!("php-c2rust shim: lexbor_dobject_destroy called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_dobject_init(_p0: *mut lexbor_dobject_t, _p1: size_t, _p2: size_t) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lexbor_dobject_init called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_ncasecmp(_p0: *const lxb_char_t, _p1: *const lxb_char_t, _p2: size_t) -> bool {
-    eprintln!("php-c2rust shim: lexbor_str_data_ncasecmp called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_ncasecmp_contain(_p0: *const lxb_char_t, _p1: size_t, _p2: *const lxb_char_t, _p3: size_t) -> bool {
-    eprintln!("php-c2rust shim: lexbor_str_data_ncasecmp_contain called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_ncmp(_p0: *const lxb_char_t, _p1: *const lxb_char_t, _p2: size_t) -> bool {
-    eprintln!("php-c2rust shim: lexbor_str_data_ncmp called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_ncmp_contain(_p0: *const lxb_char_t, _p1: size_t, _p2: *const lxb_char_t, _p3: size_t) -> bool {
-    eprintln!("php-c2rust shim: lexbor_str_data_ncmp_contain called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_str_data_nlocmp_right(_p0: *const lxb_char_t, _p1: *const lxb_char_t, _p2: size_t) -> bool {
-    eprintln!("php-c2rust shim: lexbor_str_data_nlocmp_right called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_parser_destroy(_p0: *mut lxb_css_parser_t, _p1: bool) -> *mut lxb_css_parser_t {

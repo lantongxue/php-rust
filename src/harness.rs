@@ -103,6 +103,7 @@ use php_c2rust_ext::ext_openssl_openssl as ossl;
 use php_c2rust_ext::ext_curl_interface as cu;
 use php_c2rust_ext::ext_zip_php_zip as zp;
 use php_c2rust_ext::ext_dom_php_dom as dom;
+use php_c2rust_ext::ext_lexbor_php_lexbor as lexb;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -350,6 +351,9 @@ const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 31;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
+// Round 500: lexbor #9 fills the gap dom left (probed oracle
+// --re lexbor; no renumbering, cli_server stays 32).
+const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 9;
 const URI_MODULE_NUMBER: ::core::ffi::c_int = 27;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 17;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 16;
@@ -2250,6 +2254,10 @@ pub unsafe fn request_startup() {
         dom::dom_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         dom::dom_module_entry.module_number = DOM_MODULE_NUMBER;
+        // Round 500: lexbor entry (#9), stamped like the others.
+        lexb::lexbor_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        lexb::lexbor_module_entry.module_number = LEXBOR_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
         ossl::openssl_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2282,6 +2290,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "date",
             std::mem::transmute(&raw mut dt::date_module_entry),
+        );
+        // Round 500: lexbor after date (probed oracle
+        // get_loaded_extensions: Core,date,lexbor,openssl,...).
+        registry_add(
+            "lexbor",
+            std::mem::transmute(&raw mut lexb::lexbor_module_entry),
         );
         registry_add(
             "openssl",
@@ -3156,6 +3170,18 @@ pub unsafe fn request_startup() {
     // in insertion order; only the symbols moved up to keep
     // the constant order date, pcre, sqlite3, hash.
     dt::register_php_date_symbols(DATE_MODULE_NUMBER);
+    // Round 500: lexbor MINIT, per request, right after the date
+    // symbols and before openssl (probed oracle loaded order
+    // Core,date,lexbor,openssl,...). No functions/constants/
+    // classes/ini entries and no RINIT/RSHUTDOWN/MSHUTDOWN in the
+    // C module entry; MINIT only runs lexbor_memory_setup with
+    // the PHP allocators (femalloc/safe_ferealloc/fecalloc/efree),
+    // which is idempotent, so re-running it per request like the
+    // other MINITs is exact.
+    set_current_module(std::mem::transmute(&raw mut lexb::lexbor_module_entry));
+    let result = lexb::zm_startup_lexbor(0, LEXBOR_MODULE_NUMBER);
+    assert_eq!(result, lexb::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 496: openssl MINIT, per request, right after the date
     // symbols and before pcre (probed oracle: constants categories
     // Core, date, openssl, pcre, ...; OpenSSL* classes after Date*,
