@@ -95,6 +95,7 @@ use php_c2rust_ext::ext_zlib_zlib_fopen_wrapper as zw;
 use php_c2rust_ext::ext_session_session as sess;
 use php_c2rust_ext::ext_sockets_sockets as sock;
 use php_c2rust_ext::ext_libxml_libxml as lx;
+use php_c2rust_ext::ext_xml_xml as xm;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -326,6 +327,7 @@ const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 15;
 const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 21;
 const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 22;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 24;
 const URI_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 14;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
@@ -341,7 +343,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 25;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1471,6 +1473,8 @@ pub unsafe fn request_startup() {
         sock::zm_globals_ctor_sockets(&raw mut sock::sockets_globals);
         // Round 491: libxml GINIT, same rule.
         lx::zm_globals_ctor_libxml(&raw mut lx::libxml_globals);
+        // Round 492: xml GINIT (default_encoding = "UTF-8"), same rule.
+        xm::zm_globals_ctor_xml(&raw mut xm::xml_globals);
         mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
@@ -2154,6 +2158,10 @@ pub unsafe fn request_startup() {
         lx::libxml_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         lx::libxml_module_entry.module_number = LIBXML_MODULE_NUMBER;
+        // Round 492: xml entry (#24), stamped like the others.
+        xm::xml_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        xm::xml_module_entry.module_number = XML_MODULE_NUMBER;
         // Round 491: basic_functions_module (ext/standard) carries
         // module_number 0 statically; ext/standard/image.c registers
         // IMAGETYPE_* handler constants with it, so stamp the real
@@ -2267,6 +2275,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "libxml",
             std::mem::transmute(&raw mut lx::libxml_module_entry),
+        );
+        // Round 492: xml last (deps: libxml Required; probed oracle
+        // get_loaded_extensions: ..., mysqli, sockets, libxml, xml —
+        // the R491 order plus xml appended, nothing re-sorted).
+        registry_add(
+            "xml",
+            std::mem::transmute(&raw mut xm::xml_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -2609,6 +2624,20 @@ pub unsafe fn request_startup() {
     );
     assert_eq!(result, api::SUCCESS);
 
+    set_current_module(standard_module_entry());
+
+    // xml table (22 entries) — insertion order after sockets
+    // (round 492; probed get_defined_functions: xml_* after
+    // socket_addrinfo_*, before the dl/cli tail).
+    set_current_module(std::mem::transmute(&raw mut xm::xml_module_entry));
+    let xmltable = &raw const xm::ext_functions as *const xm::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(xmltable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 13: `dl()` is NOT in the standard `ext_functions`
     // table — it is registered by the CLI SAPI itself
@@ -3473,6 +3502,13 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
     let result = lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER);
     assert_eq!(result, lx::SUCCESS);
+    // Round 492: xml MINIT, per request, last (deps: libxml
+    // Required; probed XMLParser is the last declared class and
+    // xml the last constants category). Registers XMLParser +
+    // the 28 XML_* constants; no ini entries, no RINIT/RSHUTDOWN.
+    set_current_module(std::mem::transmute(&raw mut xm::xml_module_entry));
+    let result = xm::zm_startup_xml(0, XML_MODULE_NUMBER);
+    assert_eq!(result, xm::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the

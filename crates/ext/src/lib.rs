@@ -117,3 +117,5 @@ pub mod ext_sockets_sendrecvmsg;
 pub mod ext_libxml_libxml;
 pub mod ext_libxml_mime_sniff;
 pub mod ext_libxml_image_svg;
+pub mod ext_xml_xml;
+pub mod ext_xml_compat;
