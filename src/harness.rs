@@ -98,6 +98,7 @@ use php_c2rust_ext::ext_libxml_libxml as lx;
 use php_c2rust_ext::ext_xml_xml as xm;
 use php_c2rust_ext::ext_simplexml_simplexml as sx;
 use php_c2rust_ext::ext_xmlreader_php_xmlreader as xr;
+use php_c2rust_ext::ext_xmlwriter_php_xmlwriter as xw;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -332,6 +333,7 @@ const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 const XML_MODULE_NUMBER: ::core::ffi::c_int = 25;
 const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 27;
 const URI_MODULE_NUMBER: ::core::ffi::c_int = 24;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 14;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 13;
@@ -347,7 +349,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 28;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -2174,6 +2176,10 @@ pub unsafe fn request_startup() {
         xr::xmlreader_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         xr::xmlreader_module_entry.module_number = XMLREADER_MODULE_NUMBER;
+        // Round 495: xmlwriter entry (#27), stamped like the others.
+        xw::xmlwriter_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        xw::xmlwriter_module_entry.module_number = XMLWRITER_MODULE_NUMBER;
         // Round 491: basic_functions_module (ext/standard) carries
         // module_number 0 statically; ext/standard/image.c registers
         // IMAGETYPE_* handler constants with it, so stamp the real
@@ -2300,6 +2306,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "xmlreader",
             std::mem::transmute(&raw mut xr::xmlreader_module_entry),
+        );
+        // Round 495: xmlwriter last (deps: libxml Required; probed
+        // oracle get_loaded_extensions: ..., xml, xmlreader,
+        // xmlwriter — appended, nothing re-sorted).
+        registry_add(
+            "xmlwriter",
+            std::mem::transmute(&raw mut xw::xmlwriter_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -2665,6 +2678,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(xmltable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // xmlwriter table (42 entries) — insertion order after xml
+    // (round 495; probed get_defined_functions: xmlwriter_* after
+    // xml_parser_get_option, before the dl/cli tail).
+    set_current_module(std::mem::transmute(&raw mut xw::xmlwriter_module_entry));
+    let xwtable = &raw const xw::ext_functions as *const xw::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(xwtable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3576,6 +3603,14 @@ pub unsafe fn request_startup() {
     let result = xr::zm_startup_xmlreader(0, XMLREADER_MODULE_NUMBER);
     assert_eq!(result, xr::SUCCESS);
     crate::zend::zend_post_startup_cb = saved_post_startup_cb;
+    // Round 495: xmlwriter MINIT, per request, last (deps: libxml
+    // Required; probed XMLWriter is the last declared class, no
+    // constants/ini entries, no GINIT/RINIT/RSHUTDOWN/MSHUTDOWN/
+    // post-startup chaining in the C module entry — MINIT only
+    // memcpys object handlers and registers the class).
+    set_current_module(std::mem::transmute(&raw mut xw::xmlwriter_module_entry));
+    let result = xw::zm_startup_xmlwriter(0, XMLWRITER_MODULE_NUMBER);
+    assert_eq!(result, xw::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the

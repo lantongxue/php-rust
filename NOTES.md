@@ -10012,23 +10012,119 @@ missing from the set (Zend 5441, tests/ 895, opcache
 1075, uri 335, pdo 135, sapi/cli 125, ctype 49) still
 owed.
 
-## Next round (495): xml family — ext/xmlwriter next
+## Round 495 (2026-12-14): ext/xmlwriter landed
 
-Implement ext/xmlwriter next (last of the xml family;
-then openssl -> curl -> zip -> dom -> gd), same pipeline
-per extension: rebuild oracle with --enable-xmlwriter
-added, register module in correct position (deps libxml;
-adding an ext can re-sort the whole registry/MINIT order
-and renumber — probe, don't assume append), verify
-php -m / --re / --ri / get_loaded_extensions / functions
-/ constants / classes vs oracle (lexbor explicit), add
-ALL .phpt of ext/xmlwriter (52, recount) to the
-comparison, validate chunk counts/offsets, baseline
-1127/1127, scanner A 699 + B 339 protected, new e2e in
-A per extension. Dev symlinks first (loss count 38, last
-R493; a restart may also drop dev headers/llvm-18 until
-the apt replay restores them). Standing blockers:
-lexbor/uriparser (2 rust-only), CGI SAPI
-(session_regenerate_id_cookie rust-only), JIT, live
-MySQL, intl (C++). Audit of implemented-area tests
-still owed; ledger updated each round.
+Baseline 1127/1127 clean first run (scanner A 699/699 in
+195.36s, B 339/339 in 131.80s; dev symlinks
+libsqlite3/libonig/libxml2, dev headers and llvm-18 all
+present at start, loss count still 38).
+Oracle rebuilt adding --enable-xmlwriter to the R494
+configure (php-src source untouched; oracle bin backed up
+first). php -m: both sides gain xmlwriter (rust 26 -> 27
+modules, oracle 27 -> 28, still only lexbor missing).
+get_loaded_extensions: xmlwriter appended last (..., xml,
+xmlreader, xmlwriter — nothing re-sorted); harness
+registry follows it minus lexbor. Module numbers:
+xmlwriter #27, cli_server 27 -> 28, everything else
+unchanged (probed --re numbers). --re xmlwriter /
+--ri xmlwriter byte-identical to oracle (42 functions,
+XMLWriter class with 42 methods, no constants/properties,
+deps libxml, no ini entries); all-module --re/--ri diff
+is only the known version drift (oracle 8.5.15-dev vs
+rust snapshot 8.5.14-dev, PHP_RELEASE_VERSION/VERSION_ID/
+BUILD_DATE/PHP_BINARY), empty after normalising those;
+get_defined_functions 1066 both, identical order (+42
+xmlwriter_* after xml_parser_get_option, before dl);
+get_defined_constants categories identical (..., mysqli,
+libxml, sockets, xml — no xmlwriter category);
+get_declared_classes fully identical (..., XMLParser,
+XMLReader, XMLWriter last, 172); PDO::getAvailableDrivers()
+unchanged (mysql, sqlite).
+
+Toolchain: compile_commands.json 441 -> 442 entries (1
+xmlwriter TU cloned from the xmlreader entry, filename
+php_xmlwriter.c replaced before directory per the R492
+bug, verified no xmlreader left in arguments; local, not
+pushed). Transpiled php_xmlwriter.c (1081 C lines) into
+crates/ext/src/ext_xmlwriter_php_xmlwriter.rs (14,982
+lines after fixups: 8 extern types -> opaque structs,
+_php_stream bitfield struct -> hand accessors,
+c2rust_bitfields use stripped, ext_functions +
+zm_startup/zm_info_xmlwriter made pub, no variadic
+helpers, function table phase 1 after xml, MINIT per
+request last after xmlreader; no ini entries, no GINIT,
+no RINIT/RSHUTDOWN/MSHUTDOWN/post-startup chaining in
+the C module entry — MINIT only memcpys object handlers
+and registers the class, so no R494-style adaptations
+needed). System libxml2 already linked (R491).
+Gen-shim file untouched (61 fn); no xmlwriter symbol
+stubbed — link resolved everything.
+
+No engine gaps found this round. Four local e2e
+assertions updated to oracle-verified new values (php -m
+list, loaded-extensions order, module numbers incl.
+xmlwriter #27, function count 1024 -> 1066; getConstants
+categories unchanged) — none weakened. New e2e
+round495_xmlwriter_extension in scanner A (699 -> 700,
+B 339 unchanged, backups in tmp/r495; scanner A now
+656,648 lines).
+
+Final: 1128/1128 clean first run (A 700/700 in 200.40s,
+B 339/339 in 140.26s), no flakes.
+.phpt widened: ext/xmlwriter 52 added to
+tools/run-phpt.py EXT_DIRS (local only) and the rest
+chunk; total validated 8,705 (a/b/c 1000, d 944, rest
+4002, pdo 759; offsets 0/1000/2000/3000 asserted), six
+EXIT:0, 2026-12-14 16:04:11-16:08:33 UTC. Oracle 7139
+pass / 271 fail / 1295 skip; rust 7136 / 274; rust-only
+3 (2 lexbor/uriparser + session_regenerate_id_cookie
+CGI, unchanged), oracle-only 0 (R494's proc_open02
+oracle-side flake did not recur), both-fail 271 (no new
+both-fail). Xmlwriter-only run: oracle 52/52, rust
+52/52 (0 skip), rust-only 0. Xmlwriter landing also
+un-skipped one reflection test on both sides
+(531 -> 532/545).
+Per-ext rust: standard 3248/3944, spl 785/803, date
+694/709, reflection 532/545, mbstring 410/454, pcre
+160/176, session 247/276, simplexml 154/168, zlib
+146/164, sqlite3 98/104, sockets 92/128, json 90/97,
+pdo_sqlite 90/97, hash 76/86, mysqli 69/492, random
+69/70, xml 59/75, xmlwriter 52/52 (= oracle), xmlreader
+50/63, libxml 10/32, pdo_mysql 5/170.
+kind-diff 26 measured round-to-round vs R494 (string(N)
+0, truncation 24, oom 0, mail_log 2, unclassified 0,
+build-date 0; chunk pids 6-digit both rounds, so no
+pid-digit string(N) items; 32-hex session ids normalised
+as in R492). Against the R487 anchor the same script
+measures 20 (pids 6-digit both, string(N) 0).
+Remaining not-yet-covered: 22,804 - 8,705 = 14,099
+(ledger: ext/xmlwriter 52 removed; everything else as
+in the R487 ledger). Audit of implemented-area tests
+missing from the set (Zend 5441, tests/ 895, opcache
+1075, uri 335, pdo 135, sapi/cli 125, ctype 49) still
+owed. Xml family complete (libxml/xml/simplexml/
+xmlreader/xmlwriter all landed).
+
+## Next round (496): ext/openssl next
+
+Implement ext/openssl next (then curl -> zip -> dom ->
+gd), same pipeline per extension: rebuild oracle with
+--with-openssl added (openssl headers /usr/include/
+openssl/ssl.h and libssl.so verified present at R495
+close; re-verify at round start), register module in
+correct position (adding an ext can re-sort the whole
+registry/MINIT order and renumber — probe, don't assume
+append; openssl may also affect stream crypto / hash /
+random / session behaviour), verify php -m / --re / --ri
+/ get_loaded_extensions / functions / constants /
+classes vs oracle (lexbor explicit), add ALL .phpt of
+ext/openssl (recount) to the comparison, validate chunk
+counts/offsets, baseline 1128/1128, scanner A 700 +
+B 339 protected, new e2e in A per extension. Dev
+symlinks first (loss count 38, last R493; a restart may
+also drop dev headers/llvm-18 until the apt replay
+restores them). Standing blockers: lexbor/uriparser
+(2 rust-only), CGI SAPI (session_regenerate_id_cookie
+rust-only), JIT, live MySQL, intl (C++). Audit of
+implemented-area tests still owed; ledger updated each
+round.

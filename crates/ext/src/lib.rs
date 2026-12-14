@@ -121,3 +121,4 @@ pub mod ext_xml_xml;
 pub mod ext_xml_compat;
 pub mod ext_simplexml_simplexml;
 pub mod ext_xmlreader_php_xmlreader;
+pub mod ext_xmlwriter_php_xmlwriter;
