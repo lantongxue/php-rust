@@ -110,6 +110,7 @@ use php_c2rust_ext::ext_phar_phar as phar;
 use php_c2rust_ext::ext_iconv_iconv as icv;
 use php_c2rust_ext::ext_tokenizer_tokenizer as tok;
 use php_c2rust_ext::ext_gmp_gmp as gmp;
+use php_c2rust_ext::ext_fileinfo_fileinfo as finfo;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -328,33 +329,33 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 19;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 15;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 28;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 19;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 28;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 22;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 30;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 32;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 35;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 37;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 37;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 38;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
@@ -363,34 +364,37 @@ const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
 const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // Round 504: gd #11 (probed oracle --re gd; hash and everything
 // after renumbered +1, zip 31 -> 32, cli_server 32 -> 33).
-const GD_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const GD_MODULE_NUMBER: ::core::ffi::c_int = 13;
 // Round 513: gmp #13 (probed oracle --re gmp; hash and
 // everything after renumbered +1, cli_server 37 -> 38).
-const GMP_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const GMP_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // Round 508: filter #11 (probed oracle --re filter; gd and
 // everything after renumbered +1, zip 32 -> 33, cli_server
 // 33 -> 34).
-const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 12;
+// Round 514: fileinfo #11 (probed oracle --re fileinfo; filter
+// and everything after renumbered +1, cli_server 38 -> 39).
+const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 11;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 27;
 // Round 511: iconv #14 (probed oracle --re iconv; json and
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
-const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 16;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 32;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 33;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 23;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 18;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -398,7 +402,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 17;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 39;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -2447,6 +2451,10 @@ pub unsafe fn request_startup() {
         filt::filter_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         filt::filter_module_entry.module_number = FILTER_MODULE_NUMBER;
+        // Round 514: fileinfo entry (#11), stamped like the others.
+        finfo::fileinfo_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        finfo::fileinfo_module_entry.module_number = FILEINFO_MODULE_NUMBER;
         // Round 509: Phar entry (#24), stamped like the others.
         phar::phar_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2529,6 +2537,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "json",
             std::mem::transmute(&raw mut js::json_module_entry),
+        );
+        // Round 514: fileinfo between json and filter (probed
+        // oracle get_loaded_extensions: ...,json,fileinfo,
+        // filter,gd,...).
+        registry_add(
+            "fileinfo",
+            std::mem::transmute(&raw mut finfo::fileinfo_module_entry),
         );
         // Round 508: filter between json and gd (probed oracle
         // get_loaded_extensions: ...,json,filter,gd,hash,...).
@@ -2888,6 +2903,21 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(domtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // fileinfo table (6 entries) — insertion order after dom,
+    // before filter (round 514; probed get_defined_functions:
+    // dom\\import_simplexml,finfo_open..mime_content_type,
+    // filter_has_var).
+    set_current_module(std::mem::transmute(&raw mut finfo::fileinfo_module_entry));
+    let finfotable = &raw const finfo::ext_functions as *const finfo::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(finfotable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3594,6 +3624,19 @@ pub unsafe fn request_startup() {
     // constants attribute to json. Restored to standard after.
     set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
     js::zm_startup_json(0, JSON_MODULE_NUMBER);
+    set_current_module(standard_module_entry());
+    // Round 514: fileinfo MINIT (zm_startup_finfo), per request,
+    // between json and filter (probed oracle: finfo class after
+    // JsonException, before Filter\\FilterException; constant
+    // categories ...,json,fileinfo,filter,...). Registers the
+    // finfo class (create_object/free_obj handlers, clone_obj
+    // NULL) and the 11 FILEINFO_* constants; no ini entries, no
+    // GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module entry
+    // (MINIT + MINFO only). Depends on pcre (convert_libmagic_
+    // pattern builds PCRE2 patterns for libmagic regex matches).
+    set_current_module(std::mem::transmute(&raw mut finfo::fileinfo_module_entry));
+    let result = finfo::zm_startup_finfo(0, FILEINFO_MODULE_NUMBER);
+    assert_eq!(result, finfo::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 508: filter MINIT, per request, right after the json
     // MINIT and before gd (probed oracle: Filter\\FilterException

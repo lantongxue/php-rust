@@ -12847,28 +12847,225 @@ ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3,
 ext/skeleton 3, ext/sysvsem 2. README stays slim
 (status numbers only).
 
-## Next round (514): Laravel fileinfo / Symfony
+## Round 514 (2026-12-16): ext/fileinfo landed, Argon2 enabled, Laravel fileinfo/argon2 closed
 
-Laravel is at oracle parity (13,074/13,841 both sides,
-junit diff 0); the remaining 126 are ext/fileinfo 103
-(65 .phpt, the clear next extension — suggest-only in
-composer.json but 103 tests need finfo/mime_content_type),
-Argon2 12 (oracle built without argon2; rebuilding the
-oracle with --with-password-argon2 would move both sides
-together and is worth doing when fileinfo lands),
-ext/intl 9 (C++ blocked), root-can-write 2. Options:
-(a) land ext/fileinfo, re-run Laravel, then Symfony;
-(b) go straight to Symfony (root dep ext-xml only,
-components likely hit intl). Standing blockers: CGI SAPI,
-JIT, live MySQL, intl (C++). Known lifecycle debt:
-residual +4,016 bytes/served-request MM leak,
-persistent-copy malloc leak per served request. README
-stays slim. Restart may drop apt installs (incl. distro
-php-cli, re2c and libgmp-dev) + dev symlinks/headers +
+Baseline honesty first: the round's baseline run was spoiled.
+A premature background-completion notice for the baseline
+process arrived while it was still building, derivation
+started on top of it, and the baseline builds then failed
+rc=101 against the half-edited tree (unresolved
+ext_fileinfo import, then the libmagic shadow-static
+errors). The test binaries that ran were the pre-existing
+R513 ones: 1146/1146 (A 718, B 339, small 89), matching the
+R513 final state, but that is not a clean sequential
+baseline and is not counted as one. Same premature-notice
+pattern hit the oracle make (reported complete with
+fileinfo while still linking); verified by ps/timestamps
+before trusting it. Dev symlinks present at round start
+(loss count stayed 49).
+
+Fileinfo decision: there is no system-libmagic configure
+option. ext/fileinfo/config.m4 only offers
+--disable-fileinfo; the bundled libmagic (19 TUs,
+MAGIC_VERSION 546, embedded database in data_file.c
+included by apprentice.c) is always built. So the oracle
+was rebuilt with --enable-fileinfo (bundled, the default
+when not --disable-all) and the Rust side translates the
+same bundled sources; system libmagic-dev (5.45) was
+therefore not installed — it could only have diverged
+(database, version string 5.46 in --ri, descriptions).
+Argon2: libargon2-dev 0~20190702+dfsg-4build1 installed
+via apt (.deb in tmp/r514/debs; libargon2.so.1 was already
+present, argon2.h was not). Oracle rebuilt adding
+--enable-fileinfo --with-password-argon2 to the R513
+configure base (php-src source untouched, oracle bin
+backed up in tmp/r514; configure rc=0, make -j2 rc=0).
+One trap: ext/standard/password.o did not rebuild when
+php_config.h gained HAVE_ARGON2LIB (dep file does not
+track it), so the first oracle binary had fileinfo but no
+PASSWORD_ARGON2ID; deleting password.o/.lo (build
+artifacts) and re-making fixed it, verified by
+password_hash/verify round-trip. password.c was already
+translated but without argon2 (HAVE_ARGON2LIB undef at
+that transpile), so it was re-transpiled now that the
+define is on, keeping the round-12 hand edit
+(register_password_symbols not called from the Once MINIT;
+harness registers PASSWORD_* per request) and linking
+-largon2 from the root build.rs. PASSWORD_ARGON2I/ID/
+PROVIDER + 3 DEFAULT_* constants appear on both sides
+(--re standard constants 394 -> 400, oracle-verified).
+
+Oracle probe: php -m 38 -> 39 (fileinfo between dom and
+filter); fileinfo is extension #11 (6 functions
+finfo_open..mime_content_type, 11 constants FILEINFO_*,
+final class finfo with __construct/file/buffer/set_flags,
+no ini entries, dep on pcre); filter and everything after
+renumber +1 (filter 11 -> 12, gd 12 -> 13, gmp 13 -> 14,
+hash 14 -> 15, zip 37 -> 38, cli_server 38 -> 39; every
+module number probed via --re). Loaded order
+...,json,fileinfo,filter,gd,...; functions 1351 -> 1357
+(finfo_open after dom\import_simplexml, mime_content_type
+before filter_has_var); classes 239 -> 240 (finfo after
+JsonException, before Filter\FilterException); constant
+categories gain fileinfo after json, before filter; PDO
+drivers, wrappers/transports/filters unchanged.
+
+Transpiled 21 TUs with c2rust (LLVM_CONFIG_PATH=
+/usr/lib/llvm-18/bin/llvm-config, "-D__builtin_assume(x)=",
+-fsanitize=memory): fileinfo.c, php_libmagic.c and the 19
+libmagic/*.c into crates/ext/src/ext_fileinfo_*.rs
+(apptype.c/compress.c are empty on Linux — __EMX__ /
+PHP_FILEINFO_UNCOMPRESS — and translate to 7-line modules,
+kept for TU completeness). compile_commands.json entries
+cloned from the ext/phar/phar.c entry plus
+-Iext/fileinfo/libmagic (local change, not pushed).
+Fixups (tmp/r514/fixup.py + fixup2.py + compact-db.py):
+opaque extern types, bitfield accessors (4 structs),
+ext_functions pub; ::libc::intmax_t/uintmax_t -> i64/u64
+(ext crate has no libc dep); VaListImpl via the ext
+crate's hand-written copy (lexbor precedent), with three
+.as_va_list() sites where the param already is a VaList
+dropped to the plain value; php_pcre2_match link_name ->
+pcre2_match_8 (filter/zip precedent, first link error);
+c2rust hoisted three function-local statics (len/nm/m,
+static const size_t in apprentice.c) to module statics
+that shadow-errored against same-named locals/params —
+renamed apprentice_len/nm/m with use sites in
+run_static_initializers, parse() and apprentice_compile.
+softmagic.c needed a second c2rust pass: magiccheck
+failed to translate (unimplemented __builtin_isunordered,
+then isgreater/isless); re-ran with equivalent macro
+defines (__builtin_isunordered(x,y) as isnan||isnan,
+isgreater/isless as >/ < — same NaN semantics, args are
+plain variables), magiccheck then translated.
+php_magic_database (10113x1024 embedded database):
+c2rust's 10113 transmute entries made rustc release
+codegen of the ext crate not finish in 20+ minutes
+(measured, killed); compacted to one byte-string literal
+transmute of the identical bytes (sha256
+d9545ebe36da3ad435a915022374bd8f0715050e526680ccdc1dfb4b96badb9f,
+verified byte-for-byte against data_file.c literals);
+ext+main php build then took 10m52s. gen-shim audit: no
+magic_*/finfo/argon2 symbol in the generated shim (19 fn,
+unchanged), nothing stubbed. Harness wiring: registry/
+MINIT/function-table between json/dom and filter per the
+probe above; MINIT (zm_startup_finfo) per request
+registers the finfo class (create_object/free_obj,
+clone_obj NULL) and 11 constants; no GINIT/RINIT/
+RSHUTDOWN/MSHUTDOWN/ini in the C module entry. First
+successful php build rc=0 (after the three measured
+build/link fixes above). php -m byte-identical 39=39;
+--re fileinfo and --ri fileinfo byte-identical (libmagic
+5.46 both sides); all-module --re diff is only the known
+version drift (plus Core's PHP_VERSION_ID/PHP_BUILD_DATE/
+PHP_BINARY); all-module --ri identical; probe (loaded
+order, functions 1357, classes 240, constant categories,
+PDO drivers, wrappers/transports/filters) identical
+apart from version strings; functional probe (finfo
+buffer/file/set_flags, mime_content_type path+stream,
+FILEINFO_* constants, Argon2i/id hash/verify/get_info/
+needs_rehash, PASSWORD_*) byte-identical.
+
+fileinfo-only .phpt run: oracle 63/65, rust 63/65
+(1 skip, 1 both-fail oom_cdf_sector_chain, identical
+detail). Full 16-chunk .phpt run (offsets/total asserted
+in merge, sixteen EXIT:0, 2026-12-15 20:22:01-20:39:51
+UTC): set 19,609/22,804, oracle 16604 pass / 355 fail /
+2650 skip, rust 16604 pass / 355 fail, rust-only 1
+(session_regenerate_id_cookie CGI, unchanged),
+oracle-only 1 (Zend/tests/new_oom — oracle timeout under
+parallel load, rust passed; known flake class, first-run
+numbers kept; R513's oracle-only
+runtime_compile_time_binary_operands both-fails this
+round), both-fail 354. (Pass +69 vs R513: fileinfo's 63
+plus 6 standard tests that stopped skipping once Argon2
+exists, both sides alike; skip -5 net, fail +1 fileinfo
+oom.) kind-diff vs R513: 12 measured (truncation 8;
+mail_log 2; unclassified 2, investigated and both-sides
+identical: phar gh20732 embeds the chunk cwd path
+r513 -> r514). kind-diff vs the R487 anchor: 6
+(truncation 4; mail_log 2; unclassified 0).
+
+Laravel re-run, same command both sides
+(<php> -d memory_limit=-1 vendor/bin/phpunit
+-c phpunit.xml.dist --log-junit <file>, clone clean
+before/after, source/tests untouched): oracle and Rust
+both 13,841 tests / 39,946 assertions / 9 errors /
+2 failures / 637 skipped, identical per-test status and
+assertion counts (junit diff 0). Pass 13,193 both sides
+(+119 vs R513: fileinfo 103 + Argon2 12 closed, plus 4
+previously skipped now run and pass; errors 117 -> 9,
+failures 9 -> 2, skipped 641 -> 637). Remaining 11, by
+cause, identical both sides: ext/intl 9 errors (Number
+format/spell/ordinal/plural 6, egulias spoof check 3;
+C++ blocked), root-can-write environment 2 failures
+(FilesystemTest::testIsWritable + testIsReadable).
+Laravel is done except intl/root: every require +
+require-dev platform requirement is now present except
+the suggest-only ftp/apcu/memcached/pcntl/posix/redis,
+which the suite skips without.
+
+Local e2e: stale expectations updated to oracle-verified
+values (php -m list +fileinfo, module-number table incl.
+fileinfo #11 and the +1 renumbering, loaded-extensions
+index list, constant category order, function count
+1351 -> 1357, --re json #16 -> #17, password_algos
+2y -> 2y,argon2i,argon2id, defined(PASSWORD_ARGON2I/ID)
+false -> true) — none weakened. New e2e
+round514_fileinfo_extension in scanner A (718 -> 719,
+B 339 unchanged, B md5 unchanged; A 657,506 lines;
+oracle-probed output). Final first run 1145/1147:
+A 717/719, B 339, small 89, all builds rc=0. The two A
+failures: end_to_end_re_standard_order_round45 (stale
+--re standard constants count 394, missed in the first
+stale pass — 400 with the 6 Argon2 constants,
+oracle-verified) and the new round514 e2e itself
+(__FILE__ is "Command line code" under -r, so
+mime_content_type(__FILE__) failed; rewritten to a temp
+file, re-probed byte-identical on the oracle). Both
+fixed after the final first run; single reruns of both
+pass. First-run numbers kept as measured, not replaced.
+php -m byte-identical, 39=39.
+
+Ledger: 19,609 covered + 3,195 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632,
+ext/intl 537 (C++, blocked), ext/bcmath 170,
+ext/zend_test 159, sapi/fpm 159, ext/ldap 145, ext/ffi 113,
+ext/exif 106, ext/pgsql 106, ext/xsl 86,
+ext/pdo_pgsql 83, sapi/phpdbg 76, ext/pcntl 67,
+ext/ftp 65, ext/dba 63, ext/posix 63,
+ext/odbc 55, ext/calendar 54, ext/pdo_firebird 52,
+ext/tidy 52, ext/snmp 43, ext/com_dotnet 39,
+ext/enchant 34, ext/pdo_dblib 34, ext/sodium 32,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26,
+sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. README stays
+slim (status numbers only).
+
+## Next round (515): Symfony
+
+Laravel is at oracle parity (13,193/13,841 both sides,
+junit diff 0); the remaining 11 are ext/intl 9 (C++
+blocked) and root-can-write 2. Per the 2026-12-15
+framework route, next is Symfony (root dep ext-xml only,
+components likely hit intl — count affected tests first
+and bring the number to the user, never skip silently),
+then WordPress (likely needs a MySQL test database).
+Standing blockers: CGI SAPI, JIT, live MySQL, intl
+(C++). Known lifecycle debt: residual +4,016
+bytes/served-request MM leak, persistent-copy malloc
+leak per served request. README stays slim. Restart may
+drop apt installs (incl. distro php-cli, re2c,
+libgmp-dev and libargon2-dev) + dev symlinks/headers +
 the libheif.pc stub (loss count 49, .deb copies in
 tmp/r497/debs + tmp/r498/debs + tmp/r502/debs +
-tmp/r504/debs + tmp/r509/debs + tmp/r513/debs).
-Composer vendor/ lives in ~/workspace/composer,
-Laravel vendor/ + composer.lock in ~/workspace/laravel
-(both gitignored); bootstrap recipes in the R508 and
-R513 sections above.
+tmp/r504/debs + tmp/r509/debs + tmp/r513/debs +
+tmp/r514/debs). Composer vendor/ lives in
+~/workspace/composer, Laravel vendor/ + composer.lock in
+~/workspace/laravel (both gitignored); bootstrap recipes
+in the R508 and R513 sections above. Note the ext crate
+build is now ~11 minutes (apprentice database literal);
+budget round time accordingly and do not start derivation
+until the baseline process is verifiably finished (ps,
+not just the completion notice — see R514 baseline).
