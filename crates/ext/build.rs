@@ -36,4 +36,8 @@ fn main() {
     // Round 504: system libgd for ext/gd (libgd-dev 2.3.3; oracle
     // rebuilt --enable-gd --with-external-gd links -lgd the same way).
     println!("cargo:rustc-link-lib=gd");
+    // Round 513: system libgmp for ext/gmp (libgmp-dev 6.3.0
+    // installed via apt; oracle rebuilt --with-gmp links -lgmp
+    // the same way).
+    println!("cargo:rustc-link-lib=gmp");
 }

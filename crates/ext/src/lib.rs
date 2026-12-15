@@ -208,3 +208,4 @@ pub mod ext_phar_zip;
 pub mod ext_iconv_iconv;
 pub mod ext_tokenizer_tokenizer;
 pub mod ext_tokenizer_tokenizer_data;
+pub mod ext_gmp_gmp;

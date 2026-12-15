@@ -12688,26 +12688,187 @@ ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
 ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. README stays
 slim (status numbers only).
 
-## Next round (513): Laravel
+## Round 513 (2026-12-16): Laravel compatibility, ext/gmp landed
 
-Composer is closed (default/slow/legacy all at oracle
-parity; remaining intl 11 + environment 6 + 1 both-sides
-slow solver-message failure). Framework route next:
-Laravel (12.x hard dependency ext-tokenizer landed in
-R512; require-dev needs ext-gmp, 99 .phpt, likely the first
-gap). Setup: clone laravel/framework into ~/workspace/
-laravel (not present yet), composer install with the oracle
-to build vendor/ (gitignored, like Composer), then run its
-phpunit suite on oracle and Rust with junit diff, same
-rules (no framework source/test edits, missing dependency
-extensions first). Then Symfony, then WordPress (needs a
-MySQL test database). Standing blockers: CGI SAPI, JIT,
-live MySQL, intl (C++). Known lifecycle debt: residual
-+4,016 bytes/served-request MM leak, persistent-copy malloc
-leak per served request. README stays slim. Restart may
-drop apt installs (incl. distro php-cli and re2c) + dev
-symlinks/headers + the libheif.pc stub (loss count 49,
-.deb copies in tmp/r497/debs + tmp/r498/debs + tmp/r502/
-debs + tmp/r504/debs + tmp/r509/debs). Composer vendor/ +
-phpunit-bridge download live in ~/workspace/composer
-(gitignored); bootstrap recipe in the R508 section above.
+Baseline clean sequential first: 1145/1145 (A 717, B 339,
+small 89), all builds rc=0, dev symlinks present at round
+start (loss count stayed 49). (The previous attempt's
+baseline process was still running when this round started;
+a duplicate started by mistake was killed immediately and
+the original run kept — one clean sequential baseline.)
+
+Laravel 12.x (clone in ~/workspace/laravel, HEAD 73212c4,
+clean before and after; source/tests untouched, vendor/ +
+composer.lock gitignored). Bootstrap: oracle php +
+~/workspace/composer/bin/composer install --no-interaction
+--ignore-platform-req=ext-gmp --ignore-platform-req=
+ext-fileinfo --ignore-platform-req=ext-ftp (no lock file in
+the clone; 134 packages resolved, PHPUnit 12.5.48). The
+first attempt with only ext-gmp ignored failed resolution:
+league/flysystem-local needs ext-fileinfo and
+league/flysystem-ftp needs ext-ftp — both suggest-only in
+Laravel's composer.json but hard requirements of the
+require-dev flysystem packages. Suite: phpunit.xml.dist
+single suite ./tests, 911 *Test.php files, 13,841 tests.
+Exact command both sides, before and after gmp:
+<php> -d memory_limit=-1 vendor/bin/phpunit
+-c phpunit.xml.dist --log-junit <file>.
+
+Laravel before gmp (both sides without ext/gmp): oracle
+13,841 tests / 39,721 assertions / 121 errors / 9 failures /
+641 skipped; Rust 13,841 / 39,720 / 121 / 9 / 641.
+Per-test junit status diff 0; one assertion-count diff
+(DatabaseEloquentModelAttributeCastingTest::
+testAttributesByDefaultDontCacheBooleans, oracle 4 vs Rust
+3, both pass — not reproduced in the after run, where
+assertion counts are identical). Pass 13,070 both sides.
+Remaining 130 (errors+failures), by cause, identical both
+sides: ext/fileinfo missing 103 (finfo class 97 errors +
+mime_content_type 4 errors + 2 StorageFacadeTest
+failures); Argon2 password hashing not supported 12
+(7 errors + 5 failures — the oracle was built without
+argon2, so this is an oracle-build gap, not a Rust gap);
+ext/intl missing 9 (Number format/spell/ordinal 6,
+egulias spoof check 3; C++ blocked); ext/gmp missing 4
+(EloquentModelCustomCastingTest gmp_init); root-can-write
+environment 2 (FilesystemTest::testIsWritable x2).
+
+ext/gmp (99 .phpt, Laravel require-dev) landed via the
+extension template. libgmp.so.10 was present but gmp.h
+missing; apt libgmp-dev 2:6.3.0+dfsg-2ubuntu6.1 +
+libgmpxx4ldbl installed (.deb copies in tmp/r513/debs).
+Oracle rebuilt adding --with-gmp to the R512 configure
+base (php-src source untouched, oracle bin backed up in
+tmp/r513; configure and make -j2 rc=0). Oracle probe:
+php -m 37 -> 38 (gmp between gd and hash); gmp is
+extension #13 (51 functions gmp_init..gmp_binomial,
+9 constants GMP_*, final class GMP with __construct/
+__serialize/__unserialize, no ini entries, no module
+deps); hash and everything after renumber +1 (hash 13 ->
+14, zip 36 -> 37, cli_server 37 -> 38; every module
+number probed via --re). Loaded order ...,gd,gmp,hash,
+iconv,...; functions 1300 -> 1351 (gmp_init after
+imageresolution, gmp_binomial before hash); classes
+238 -> 239 (GMP after GdFont, before HashContext);
+constant categories gain gmp after gd, before hash;
+PDO drivers, wrappers/transports/filters unchanged.
+
+Transpiled gmp.c (1,735 C lines, the only TU) with c2rust
+(LLVM_CONFIG_PATH=/usr/lib/llvm-18/bin/llvm-config,
+"-D__builtin_assume(x)=", -fsanitize=memory) into
+crates/ext/src/ext_gmp_gmp.rs (14,233 Rust lines after
+fixups): extern types -> opaque structs, no bitfield
+structs, ext_functions + zm_globals_ctor_gmp made pub.
+compile_commands.json cloned from the ext/phar/phar.c
+entry (local change, not pushed). gen-shim audit: no gmp
+symbol in the generated shim (19 fn + 10 statics,
+unchanged), nothing stubbed; __gmpz_*/__gmp_rand*/
+__gmp_version resolve to system libgmp (crates/ext/
+build.rs links -lgmp). Harness wiring: GINIT
+(zm_globals_ctor_gmp, mpz_init the three zpp_arg slots)
+Once in INI_INIT after iconv; registry/MINIT between gd
+and hash (constant-category and class order probed
+above); function table after gd / before hash; MINIT
+(zm_startup_gmp) per request — registers the GMP class
+and 9 constants; RSHUTDOWN (zm_deactivate_gmp, clears
+the rand state) in request_tail with the other
+deactivates. No RINIT/MSHUTDOWN in the C module entry.
+First php build rc=0. php -m byte-identical 38=38;
+--re gmp and --ri gmp byte-identical; all-module --re
+diff is only the known version drift (plus Core's
+PHP_VERSION_ID/PHP_BUILD_DATE/PHP_BINARY); probe (loaded
+order, functions 1351, classes 239, constant categories,
+PDO drivers, wrappers/transports/filters) identical;
+functional probe (init/add/mul/div_qr rounding modes/
+pow/fact/gcd/prob_prime, GMP object + serialize round
+trip, operators, export/import, gmp_random_seed/bits,
+GMP_VERSION) byte-identical.
+
+gmp-only .phpt run: oracle 98/99, rust 98/99 (1 skip,
+0 fail either side). Full 16-chunk .phpt run (offsets/
+total asserted in merge, sixteen EXIT:0, 2026-12-15
+18:39:31-18:57:21 UTC): set 19,544/22,804, oracle 16535
+pass / 354 fail / 2655 skip, rust 16535 pass / 354 fail,
+rust-only 1 (session_regenerate_id_cookie CGI,
+unchanged), oracle-only 1 (runtime_compile_time_binary_
+operands — oracle timeout under parallel load, rust
+passed; known flake, first-run numbers kept), both-fail
+353. (Pass +104 vs R512: gmp's 98 plus 6 tests elsewhere
+that stopped skipping once gmp exists — standard +4,
+zend +2 — both sides alike; skip -5 net.) kind-diff vs
+R512: 12 measured (truncation 8; mail_log 2;
+unclassified 2, investigated and both-sides identical:
+phar gh20732 embeds the chunk cwd path r512 -> r513).
+kind-diff vs the R487 anchor: 6 (truncation 4; mail_log
+2; unclassified 0).
+
+Laravel re-run after gmp, same command both sides:
+oracle and Rust both 13,841 tests / 39,736 assertions /
+117 errors / 9 failures / 641 skipped, identical per-test
+status and assertion counts (junit diff 0). Pass 13,074
+both sides (+4: the gmp_init errors cleared). Remaining
+126, by cause, identical both sides: ext/fileinfo 103,
+Argon2 oracle-build gap 12, ext/intl 9 (C++ blocked),
+root-can-write 2. Laravel require + require-dev platform
+requirements are now all present except the suggest-only
+fileinfo/ftp (and apcu/memcached/pcntl/posix/redis,
+which the suite skips without).
+
+Local e2e: stale expectations updated to oracle-verified
+values (php -m list +gmp, module-number table incl. gmp
+#13 and the +1 renumbering, loaded-extensions index list,
+constant category order, function count 1300 -> 1351,
+--re json #15 -> #16) — none weakened. New e2e
+round513_gmp_extension in scanner A (717 -> 718, B 339
+unchanged, B md5 unchanged; A 657,421 lines; oracle-probed
+output). Final first run 1144/1146: A 716/718, B 339,
+small 89. The two A failures: round65 cli-server head-size
+(known parallel flake, NotConnected) and round91
+lt-bcmath-exists (stale expectation missed in the first
+stale pass — function_exists('gmp_init') now true,
+oracle-verified; fixed after the final first run). Single
+reruns of both plus the new gmp e2e all pass. First-run
+numbers kept as measured, not replaced. php -m
+byte-identical, 38=38.
+
+Ledger: 19,544 covered + 3,260 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632,
+ext/intl 537 (C++, blocked), ext/bcmath 170,
+ext/zend_test 159, sapi/fpm 159, ext/ldap 145, ext/ffi 113,
+ext/exif 106, ext/pgsql 106, ext/xsl 86,
+ext/pdo_pgsql 83, sapi/phpdbg 76, ext/pcntl 67,
+ext/fileinfo 65, ext/ftp 65, ext/dba 63, ext/posix 63,
+ext/odbc 55, ext/calendar 54, ext/pdo_firebird 52,
+ext/tidy 52, ext/snmp 43, ext/com_dotnet 39,
+ext/enchant 34, ext/pdo_dblib 34, ext/sodium 32,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26,
+sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3,
+ext/skeleton 3, ext/sysvsem 2. README stays slim
+(status numbers only).
+
+## Next round (514): Laravel fileinfo / Symfony
+
+Laravel is at oracle parity (13,074/13,841 both sides,
+junit diff 0); the remaining 126 are ext/fileinfo 103
+(65 .phpt, the clear next extension — suggest-only in
+composer.json but 103 tests need finfo/mime_content_type),
+Argon2 12 (oracle built without argon2; rebuilding the
+oracle with --with-password-argon2 would move both sides
+together and is worth doing when fileinfo lands),
+ext/intl 9 (C++ blocked), root-can-write 2. Options:
+(a) land ext/fileinfo, re-run Laravel, then Symfony;
+(b) go straight to Symfony (root dep ext-xml only,
+components likely hit intl). Standing blockers: CGI SAPI,
+JIT, live MySQL, intl (C++). Known lifecycle debt:
+residual +4,016 bytes/served-request MM leak,
+persistent-copy malloc leak per served request. README
+stays slim. Restart may drop apt installs (incl. distro
+php-cli, re2c and libgmp-dev) + dev symlinks/headers +
+the libheif.pc stub (loss count 49, .deb copies in
+tmp/r497/debs + tmp/r498/debs + tmp/r502/debs +
+tmp/r504/debs + tmp/r509/debs + tmp/r513/debs).
+Composer vendor/ lives in ~/workspace/composer,
+Laravel vendor/ + composer.lock in ~/workspace/laravel
+(both gitignored); bootstrap recipes in the R508 and
+R513 sections above.
