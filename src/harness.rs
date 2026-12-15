@@ -108,6 +108,7 @@ use php_c2rust_ext::ext_gd_gd as gd;
 use php_c2rust_ext::ext_filter_filter as filt;
 use php_c2rust_ext::ext_phar_phar as phar;
 use php_c2rust_ext::ext_iconv_iconv as icv;
+use php_c2rust_ext::ext_tokenizer_tokenizer as tok;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -347,12 +348,12 @@ const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 32;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 33;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 35;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 36;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
@@ -374,7 +375,11 @@ const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 25;
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
 const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 14;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 31;
+// Round 512: tokenizer #31 (probed oracle --re tokenizer;
+// uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
+// 36 -> 37).
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 32;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 20;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 19;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 22;
@@ -389,7 +394,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 16;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 37;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -2438,6 +2443,10 @@ pub unsafe fn request_startup() {
         icv::iconv_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         icv::iconv_module_entry.module_number = ICONV_MODULE_NUMBER;
+        // Round 512: tokenizer entry (#31), stamped like the others.
+        tok::tokenizer_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        tok::tokenizer_module_entry.module_number = TOKENIZER_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
         ossl::openssl_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2595,6 +2604,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "sockets",
             std::mem::transmute(&raw mut sock::sockets_module_entry),
+        );
+        // Round 512: tokenizer between sockets and dom (probed
+        // oracle get_loaded_extensions: ...,sockets,tokenizer,
+        // dom,xml,...).
+        registry_add(
+            "tokenizer",
+            std::mem::transmute(&raw mut tok::tokenizer_module_entry),
         );
         registry_add(
             "dom",
@@ -3048,6 +3064,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(socktable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // tokenizer table (2 entries) — insertion order after sockets,
+    // before xml (round 512; probed get_defined_functions:
+    // token_get_all,token_name after socket_addrinfo_*,
+    // before xml_parser_create).
+    set_current_module(std::mem::transmute(&raw mut tok::tokenizer_module_entry));
+    let toktable = &raw const tok::ext_functions as *const tok::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(toktable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -4154,6 +4184,16 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
     let result = sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER);
     assert_eq!(result, sock::SUCCESS);
+    // Round 512: tokenizer MINIT (zm_startup_tokenizer), per
+    // request, between sockets and dom (probed oracle: constant
+    // categories ...,sockets,tokenizer,dom,xml; classes
+    // ...,AddressInfo,PhpToken,Dom\\...). Registers the 154
+    // T_*/TOKEN_PARSE constants and PhpToken (Stringable); no
+    // ini entries, no RINIT/RSHUTDOWN/MSHUTDOWN in the C module
+    // entry.
+    set_current_module(std::mem::transmute(&raw mut tok::tokenizer_module_entry));
+    let result = tok::zm_startup_tokenizer(0, TOKENIZER_MODULE_NUMBER);
+    assert_eq!(result, tok::SUCCESS);
     // Round 499: dom MINIT, per request (deps: libxml + lexbor
     // Required, domxml Conflicts — probed --re dom; lexbor is
     // still untranslated, so the lexbor-backed HTML5/selector

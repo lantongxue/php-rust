@@ -12568,3 +12568,146 @@ libheif.pc stub (loss count 49, .deb copies in tmp/r497/debs
 tmp/r509/debs). Composer vendor/ + phpunit-bridge download
 live in ~/workspace/composer (gitignored); bootstrap recipe
 in the R508 section above.
+
+## Round 512 (2026-12-16): Composer slow+legacy closure, ext/tokenizer landed
+
+Baseline clean sequential first: 1144/1144 (A 716, B 339,
+small 89), all builds rc=0, dev symlinks/headers present at
+round start (loss count stayed 49).
+
+Composer slow group (phpunit.xml.dist excludes slow+legacy;
+--group overrides the exclude in PHPUnit 9.6, verified by the
+37 tests actually running; same command both sides,
+<php> -d memory_limit=-1 vendor/bin/.phpunit/phpunit-9.6-0/
+phpunit -c phpunit.xml.dist --group slow --log-junit ...):
+oracle and Rust both 37 tests / 65 assertions / 36 pass /
+1 failure, identical per-test status (junit diff 0).
+Breakdown: VcsRepositoryTest 17, SelfUpdateCommandTest 12
+(phar path, depends on AllFunctionalTest::testBuildPhar),
+AllFunctionalTest 6 (incl. testBuildPhar building
+composer.phar), InstallerTest 1, HttpDownloaderTest 1. The
+single failure is identical on both sides:
+InstallerTest::testSlowIntegration "github-issues-7665.test"
+solver-message diff (expected output lacks the
+symfony/finder[v4.1.x/v4.2.x] conflict conclusions the solver
+now emits) — an upstream/environment difference, not a Rust
+gap; Composer source/tests untouched. Legacy group is a
+single test, InstalledVersionsTest::testGetRawData
+(@group legacy); run explicitly both sides: 1 test /
+1 assertion, pass on both (junit diff 0), with the expected
+legacy-deprecation notice. Composer is now closed on all
+three groups: default 4372/4398 (junit diff 0, remaining
+intl 11 + environment 6), slow 36/37 (1 both-sides solver
+message), legacy 1/1.
+
+ext/tokenizer (55 .phpt, Laravel hard dependency) landed via
+the extension template. Oracle rebuilt adding
+--enable-tokenizer to the R511 configure base (php-src source
+untouched, oracle bin backed up in tmp/r512; configure and
+make -j2 rc=0). Oracle probe: php -m 36 -> 37 (tokenizer
+between standard and uri); tokenizer is extension #31
+(2 functions token_get_all/token_name, 154 constants
+T_*/TOKEN_PARSE=1, class PhpToken implements Stringable, no
+ini entries, no module deps); uri/xml/xmlreader/xmlwriter/
+zip renumber +1 (uri 31 -> 32, zip 35 -> 36, cli_server
+36 -> 37). Loaded order ...,sockets,tokenizer,dom,xml,...;
+functions 1298 -> 1300 (token_get_all/token_name after
+socket_addrinfo_*, before xml_parser_create); classes
+237 -> 238 (PhpToken after AddressInfo, before Dom\\*);
+constant categories gain tokenizer after sockets, before
+dom; PDO drivers, wrappers/transports/filters unchanged.
+
+Transpiled tokenizer.c (583 C lines) and tokenizer_data.c
+(184 C lines) with c2rust (LLVM_CONFIG_PATH=/usr/lib/
+llvm-18/bin/llvm-config, "-D__builtin_assume(x)=",
+-fsanitize=memory) into crates/ext/src/
+ext_tokenizer_tokenizer.rs (6,642 Rust lines after fixups)
+and ext_tokenizer_tokenizer_data.rs (780 lines): extern
+types -> opaque structs, no bitfield structs in either TU,
+ext_functions made pub. compile_commands.json cloned from
+the ext/phar/phar.c entry (local change, not pushed).
+gen-shim audit: no tokenizer symbol in the generated shim
+(19 fn + 10 statics, unchanged), nothing stubbed;
+lex_scan/zendparse/get_token_type_name all resolve to real
+translated definitions. Harness wiring: registry/MINIT
+between sockets and dom (constant-category and class order
+probed above), function table after sockets / before xml,
+MINIT (zm_startup_tokenizer) per request — registers the
+154 constants and PhpToken. No GINIT/RINIT/RSHUTDOWN/
+MSHUTDOWN in the C module entry. First php build rc=0.
+php -m byte-identical 37=37; --re tokenizer and --ri
+tokenizer byte-identical; all-module --re/--ri diff is only
+the known version drift (plus Core's PHP_VERSION_ID/
+PHP_BUILD_DATE/PHP_BINARY); probe (loaded order, functions
+1300, classes 238, constant categories, PDO drivers,
+wrappers/transports/filters) identical; functional probe
+(token_name, token_get_all plain + TOKEN_PARSE, PhpToken::
+tokenize/is/isIgnorable/getTokenName/__toString, parse
+error, inline HTML, __halt_compiler) byte-identical.
+
+tokenizer-only .phpt run: oracle 55/55, rust 55/55 (0 skip,
+0 fail either side). Full 16-chunk .phpt run (offsets/total
+asserted in merge, sixteen EXIT:0, 2026-12-15
+17:09:18-17:27:08 UTC): set 19,445/22,804, oracle 16431
+pass / 354 fail / 2660 skip, rust 16431 pass / 354 fail,
+rust-only 1 (session_regenerate_id_cookie CGI, unchanged),
+oracle-only 1 (runtime_compile_time_binary_operands —
+oracle timeout under parallel load, rust passed; known
+flake, first-run numbers kept), both-fail 353. (Pass +56
+vs R511: tokenizer's 55 plus 1 test elsewhere that stopped
+skipping once tokenizer exists, both sides alike; skip -1
+net.) kind-diff vs R511: 44 measured (string(N) 32 — chunk
+pids 5 -> 6 digits; truncation 8; mail_log 2; unclassified
+2, investigated and both-sides identical: phar gh20732
+embeds the chunk cwd path r511 -> r512). kind-diff vs the
+R487 anchor: 6 (string(N) 0 — chunk pids 6 digits like
+R487; truncation 4; mail_log 2; unclassified 0).
+
+Local e2e: stale expectations updated to oracle-verified
+values (php -m list +tokenizer, module-number table incl.
+tokenizer #31 and the +1 renumbering, loaded-extensions
+index list, constant category order, function count
+1298 -> 1300) — none weakened. New e2e
+round512_tokenizer_extension in scanner A (716 -> 717,
+B 339 unchanged, B md5 unchanged; A 657,337 lines;
+oracle-probed output). Final first run 1145/1145 clean:
+A 717, B 339, small 89. php -m byte-identical, 37=37.
+
+Ledger: 19,445 covered + 3,359 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632,
+ext/intl 537 (C++, blocked), ext/bcmath 170,
+ext/zend_test 159, sapi/fpm 159, ext/ldap 145, ext/ffi 113,
+ext/exif 106, ext/pgsql 106, ext/gmp 99, ext/xsl 86,
+ext/pdo_pgsql 83, sapi/phpdbg 76, ext/pcntl 67,
+ext/fileinfo 65, ext/ftp 65, ext/dba 63, ext/posix 63,
+ext/odbc 55, ext/calendar 54, ext/pdo_firebird 52,
+ext/tidy 52, ext/snmp 43, ext/com_dotnet 39,
+ext/enchant 34, ext/pdo_dblib 34, ext/sodium 32,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. README stays
+slim (status numbers only).
+
+## Next round (513): Laravel
+
+Composer is closed (default/slow/legacy all at oracle
+parity; remaining intl 11 + environment 6 + 1 both-sides
+slow solver-message failure). Framework route next:
+Laravel (12.x hard dependency ext-tokenizer landed in
+R512; require-dev needs ext-gmp, 99 .phpt, likely the first
+gap). Setup: clone laravel/framework into ~/workspace/
+laravel (not present yet), composer install with the oracle
+to build vendor/ (gitignored, like Composer), then run its
+phpunit suite on oracle and Rust with junit diff, same
+rules (no framework source/test edits, missing dependency
+extensions first). Then Symfony, then WordPress (needs a
+MySQL test database). Standing blockers: CGI SAPI, JIT,
+live MySQL, intl (C++). Known lifecycle debt: residual
++4,016 bytes/served-request MM leak, persistent-copy malloc
+leak per served request. README stays slim. Restart may
+drop apt installs (incl. distro php-cli and re2c) + dev
+symlinks/headers + the libheif.pc stub (loss count 49,
+.deb copies in tmp/r497/debs + tmp/r498/debs + tmp/r502/
+debs + tmp/r504/debs + tmp/r509/debs). Composer vendor/ +
+phpunit-bridge download live in ~/workspace/composer
+(gitignored); bootstrap recipe in the R508 section above.

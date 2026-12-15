@@ -10,29 +10,28 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-15，第 511 轮）
+## 当前状态（2026-12-16，第 512 轮）
 
-- 第 511 轮完成：**ext/iconv 落地**（83 个 .phpt，Composer
-  最后一个平台要求）。系统 glibc iconv，10 个函数、4 个常量、
-  convert.iconv.* 流过滤器与 ob_iconv_handler 均与 C 版一致
-  （--re/--ri iconv 逐字节相同）。Composer 默认组仍与 C 版
-  逐测试一致（4372/4398，junit diff 0），
-  check-platform-reqs 全部 success（含 ext-iconv）；剩余
-  失败为 ext/intl 11 个（C++ 阻塞）与环境因素 6 个，
-  两边一致。
-- 本地测试：**1,144 个**（A 716 + B 339 + 小目标 89；
-  基线首跑 1143/1143 全过，终版首跑 1142/1144，两处为
-  首轮 stale 期望漏改、实际输出与 C 版一致，修正后单跑
-  通过，细节见 NOTES）。
-- `php -m`：Rust 版与 C 版 **36 个模块**逐字节相同。
-- .phpt 对比组：**19,390 / 22,804**（php-src 全部 .phpt），
-  未覆盖 **3,414** 个，全部是未实现扩展/SAPI（逐目录台账
-  见 NOTES）。本轮 oracle 与 Rust 均为 16375 通过 / 354
-  失败 / 2661 跳过（oracle 独有 1 个为并行负载下超时抖动）。
+- 第 512 轮完成：**Composer slow/legacy 组闭环 +
+  ext/tokenizer 落地**（55 个 .phpt，Laravel 硬依赖）。
+  Composer slow 组双边 36/37（junit diff 0，唯一失败为
+  双边一致的 solver 消息差异）、legacy 组双边 1/1；
+  加上默认组 4372/4398，Composer 三组全部与 C 版逐测试
+  一致（剩余 intl 11 个 C++ 阻塞、环境因素 6 个）。
+  tokenizer 2 个函数、154 个常量、PhpToken 类均与 C 版
+  一致（--re/--ri tokenizer 逐字节相同）。
+- 本地测试：**1,145 个**（A 717 + B 339 + 小目标 89；
+  基线首跑 1144/1144、终版首跑 1145/1145 均全过）。
+- `php -m`：Rust 版与 C 版 **37 个模块**逐字节相同。
+- .phpt 对比组：**19,445 / 22,804**（php-src 全部 .phpt），
+  未覆盖 **3,359** 个，全部是未实现扩展/SAPI（逐目录台账
+  见 NOTES）。本轮 oracle 与 Rust 均为 16431 通过 / 354
+  失败 / 2660 跳过（oracle 独有 1 个为并行负载下超时抖动）。
 - Rust 独有失败（C 版能过、Rust 版没过）：**1 个**——
   session 的 CGI SAPI 1 个。
-- 下一步：跑 Composer slow 组（phar+iconv 已齐）；或按
-  未覆盖量 soap 632、bcmath 170。intl 为 C++ 单独再议。
+- 下一步：Laravel（硬依赖 tokenizer 已齐，require-dev
+  需 ext-gmp）；其后 Symfony、WordPress。intl 为 C++
+  单独再议。
 
 ## 已落地
 
@@ -41,7 +40,7 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
-xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、zlib、session、sockets、mbstring、
+xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、tokenizer、zlib、session、sockets、mbstring、
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite。
 
 仍阻塞：intl（C++）、JIT、CGI 等其它 SAPI、
