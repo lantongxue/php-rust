@@ -33,4 +33,7 @@ fn main() {
     // Round 498: system libzip for ext/zip (libzip-dev installed
     // via apt; oracle links -lzip the same way).
     println!("cargo:rustc-link-lib=zip");
+    // Round 504: system libgd for ext/gd (libgd-dev 2.3.3; oracle
+    // rebuilt --enable-gd --with-external-gd links -lgd the same way).
+    println!("cargo:rustc-link-lib=gd");
 }

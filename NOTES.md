@@ -11268,3 +11268,177 @@ intl (C++). Ledger updated each round; README stays slim
 (llvm-18/clang-18/libcurl/libzip dev) + dev symlinks (loss
 count 42, .deb copies in tmp/r497/debs + tmp/r498/debs +
 tmp/r502/debs).
+
+## Round 504 (2026-12-15): ext/gd landed, programme order complete
+
+Scope: ext/gd, last extension in the standing order (intl
+excluded, C++). Decision on bundled vs system libgd, from
+config.m4: plain --enable-gd builds the bundled libgd
+(39 TUs / 41,120 C lines, feature flags chosen by hand);
+--with-external-gd links the system libgd and auto-probes
+its formats. Per the R503 plan both sides use the same
+system libgd, so the oracle was rebuilt adding
+--enable-gd --with-external-gd to the R499 configure base
+(php-src source untouched, oracle bin backed up first in
+tmp/r504). No bundled C is linked; the repo stays Rust-only
+plus system-library links, like curl/zip/openssl.
+
+Dependency: libgd dev was absent. `apt-get install -y
+libgd-dev` is blocked on this machine: libgd-dev depends on
+libheif-dev, which pins libheif1 to the Ubuntu version,
+conflicting with the installed custom libheif1
+1.23.3-1+hatch1. Workaround, recorded for replay: the other
+dev deps (libjpeg-dev, libtiff-dev, libvpx-dev,
+libwebp-dev, libxpm-dev; freetype/png/fontconfig/x11/zlib
+already present) installed via apt normally; libgd3
+2.3.3-9ubuntu5 installed with dpkg -i from the downloaded
+.deb; libgd-dev's files (gd*.h headers, libgd.a, gdlib.pc,
+libgd.so symlink) extracted from its .deb into /usr (gd.h
+needs no heif headers; forcing the dpkg dependency instead
+would leave apt broken for later rounds). A minimal local
+libheif.pc (Version 1.23.3) was written because gdlib.pc's
+Requires.private names libheif and pkg-config validates it;
+Libs.private is empty so nothing extra links. .deb copies
+(libgd-dev, libgd3, jpeg/tiff/vpx/webp/xpm dev) kept in
+tmp/r504/debs. Toolchain verified first: llvm-18/clang-18
+present, dev symlinks libsqlite3/libonig/libxml2/libcurl/
+libzip present; but the sqlite3/onig dev headers were gone
+(oracle configure failed on sqlite3 pkg-config), restored
+via apt libsqlite3-dev + libonig-dev — loss count 42 -> 43.
+
+Oracle probe: php -m 32 -> 33 (gd between dom and hash);
+--ri gd: GD headers/library Version 2.3.3, FreeType/JPEG/
+PNG/WBMP/XPM/XBM/WebP/BMP/TGA enabled, no AVIF row
+(configure's gdImageCreateFromAvif run-test failed against
+system libgd 2.3.3, so HAVE_GD_AVIF is off; gd_info AVIF
+Support false, imagetypes() 255). gd is extension #11
+(104 functions, 89 constants, GdImage + GdFont classes,
+ini gd.jpeg_ignore_warning, no module deps); hash and
+everything after renumber +1 (zip 31 -> 32, cli_server
+32 -> 33). Loaded order ...,json,gd,hash,...; functions
+1177 -> 1281 (gd_info right after dom\import_simplexml);
+classes 229 -> 231 (GdImage/GdFont after JsonException,
+before HashContext); constant categories gain gd after
+json; PDO drivers and wrappers/transports/filters
+unchanged.
+
+Transpiled gd.c (4,478 C lines) + gd_compat.c (22) with
+c2rust (LLVM_CONFIG_PATH=/usr/lib/llvm-18/bin/llvm-config,
+"-D__builtin_assume(x)=", -fsanitize=memory) into
+crates/ext/src/ext_gd_gd.rs + ext_gd_gd_compat.rs
+(39,597 Rust lines after fixups; no crate split needed).
+compile_commands.json 705 -> 707 entries (2 gd TUs cloned
+from the zip entry, png/freetype/webp include dirs added
+per the oracle Makefile INCLUDES, verified no zip left in
+arguments; local, not pushed). Fixups: 6 extern types ->
+opaque structs, 1 bitfield struct (_php_stream) -> hand
+accessors on the real storage field, feature/allow lines
+stripped, ext_functions + ini_entries made pub,
+REGISTER_INI_ENTRIES stripped from the per-request MINIT
+(ini table registers Once in harness INI_INIT, round-20
+pattern), and php_gd_error_method passes its core
+::core::ffi::VaList straight to php_verror (c2rust's
+args.as_va_list() does not exist on VaList; declaration and
+definition share the VaList ABI, R503 lesson checked).
+System libgd linked from crates/ext/build.rs (-lgd).
+Gen-shim audit: 113 defined symbols in the new modules, no
+duplicates, overlap with the shim file is empty — no gd
+symbol is stubbed; the 255 externs resolve to libc, the
+translated PHP/Zend surface, and system libgd (124 gd*
+symbols). Harness: registry inserts gd after json, stamp
+#11, function table phase 1 after dom / before hash, MINIT
+per request after json / before hash (registers classes +
+89 constants, gdSetErrorMethod idempotent), ini table Once
+after curl, RSHUTDOWN (gdFontCacheShutdown) in request_tail
+with the other deactivates; no GINIT/RINIT in the C module
+entry, MSHUTDOWN (unregister ini) never called like
+curl/session. --re gd and --ri gd byte-identical to the
+oracle (module version 8.5.15-dev on both, fresh
+transpile); all-module --re/--ri diff is only the known
+version/build-date/PHP_BINARY drift; probe (loaded order,
+functions 1281, classes 231, constant categories, PDO
+drivers, wrappers/transports/filters) identical apart from
+version drift; gd functional probe (gd_info, imagetypes,
+truecolor create/fill/colorat, PNG/JPEG/GIF/WebP encode,
+PNG decode round-trip, font metrics, GdImage constructor
+error) byte-identical, stderr too.
+
+Baseline honesty note: the baseline run was NOT clean
+sequential — it overlapped the apt/oracle/transpile work
+(the completion was misread as finished while scanner A/B
+were still running), and its scanner B build failed
+(BUILD_SCANNER_B_RC=101, contention), so B ran a stale
+pre-existing binary. The binaries that ran were built from
+HEAD aa8daca code (A build rc=0 before the tree changed;
+B stale at the same source), giving 1136 total
+(A 708/708, B 339/339, 16 small targets 89), but it is not
+counted as a clean sequential baseline. The final run
+below was clean sequential with all builds rc=0.
+
+Local e2e: stale expectations updated to oracle-verified
+values (php -m list +gd, --re json #12 -> #13, module-number
+table incl. gd #11 and the +1 renumbering, loaded-extensions
+index list, constant categories +gd, function count
+1177 -> 1281) — none weakened. New e2e round504_gd_extension
+in scanner A (708 -> 709, B 339 unchanged; A 656,913 lines;
+oracle-probed output).
+
+Final: 1137/1137 clean first run (A 709/709, B 339/339,
+16 small targets 89; all three builds rc=0), no flake.
+.phpt widened: ext/gd 340 added to tools/run-phpt.py
+EXT_DIRS (local only) and the rest chunk; gd-only run first:
+oracle 272/340, rust 272/340 (59 skip — mostly
+bundled-GD-only / GD-version-gated tests, same both sides;
+9 both-fail), rust-only 0. Full chunk run total validated
+10,524 (a/b/c 1000, d 944, rest 5821, pdo 759; offsets
+0/1000/2000/3000 asserted), six EXIT:0,
+2026-12-15 03:09:18-03:21:55 UTC. Oracle 8827 pass /
+301 fail / 1396 skip; rust 8826 / 302; rust-only 1 =
+session_regenerate_id_cookie CGI only (unchanged);
+oracle-only 0 (R503's lstat ctime flake gone); both-fail
+301 (9 new, all gd, identical output both sides). Gd
+itself: rust 272/340 = oracle. Standard 3253 -> 3254/3944
+(gd landing un-skipped one standard image test). Per-ext
+rust: standard 3254/3944, spl 786/803, date 694/709, dom
+883/928, reflection 535/545, mbstring 410/454, gd 272/340,
+session 247/276, openssl 221/238, simplexml 161/168, pcre
+160/176, curl 157/183, zlib 146/164, zip 121/130, sqlite3
+98/104, sockets 92/128, json 90/97, pdo_sqlite 90/97,
+hash 77/86, random 69/70, mysqli 69/492, xml 59/75,
+xmlreader 54/63, xmlwriter 52/52, libxml 24/32, pdo_mysql
+5/170.
+kind-diff 26 measured round-to-round vs R503 (string(N) 0
+— chunk pids 6-digit both rounds; truncation 24, mail_log
+2, unclassified 0). Against the R487 anchor the same script
+measures 21 (string(N) 0, truncation 18, oom 1, mail_log
+2), unchanged from R503.
+Remaining not-yet-covered: 22,804 - 10,524 = 12,280
+(ledger: ext/gd 340 removed; everything else as in the
+R487 ledger).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli
+125, ctype 49) still owed — now the next step, the standing
+extension order being complete.
+Local test files A 656,913 lines / 709 tests + B 462,195 /
+339 (B md5 unchanged), only local, not pushed.
+README stays slim (status numbers only): 3,444 bytes /
+71 lines after this round's update.
+
+## Next round (505): implemented-area .phpt audit
+
+The standing extension order (zlib -> session -> sockets ->
+xml family -> openssl -> curl -> zip -> dom -> gd) is
+complete. Next: audit implemented areas whose .phpt are
+still outside the comparison set (Zend 5441, tests/ 895,
+opcache 1075, uri 335, pdo 135, sapi/cli 125, ctype 49 —
+remeasure against the current tree) and bring them in,
+directory by directory, updating the ledger so comparison
+total + not-yet-covered = 22,804. Standing blockers: CGI
+SAPI (session_regenerate_id_cookie rust-only, still the
+only rust-only failure), JIT, live MySQL, intl (C++).
+README stays slim (status numbers only). Restart may drop
+apt installs (llvm-18/clang-18/libcurl/libzip/libgd dev
+files — libgd-dev was extracted, not dpkg-registered, see
+R504; replay from tmp/r504/debs) + dev symlinks/headers
+(loss count 43, .deb copies in tmp/r497/debs +
+tmp/r498/debs + tmp/r502/debs + tmp/r504/debs).

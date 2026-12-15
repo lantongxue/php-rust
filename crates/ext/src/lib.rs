@@ -190,3 +190,5 @@ pub mod ext_lexbor_shs;
 pub mod ext_lexbor_str;
 pub mod ext_lexbor_strtod;
 pub mod ext_lexbor_memory;
+pub mod ext_gd_gd;
+pub mod ext_gd_gd_compat;

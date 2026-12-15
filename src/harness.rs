@@ -104,6 +104,7 @@ use php_c2rust_ext::ext_curl_interface as cu;
 use php_c2rust_ext::ext_zip_php_zip as zp;
 use php_c2rust_ext::ext_dom_php_dom as dom;
 use php_c2rust_ext::ext_lexbor_php_lexbor as lexb;
+use php_c2rust_ext::ext_gd_gd as gd;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -321,47 +322,50 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 15;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 12;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 12;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 23;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 18;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 27;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 28;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 31;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 32;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // Round 500: lexbor #9 fills the gap dom left (probed oracle
 // --re lexbor; no renumbering, cli_server stays 32).
 const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 9;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 19;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 21;
+// Round 504: gd #11 (probed oracle --re gd; hash and everything
+// after renumbered +1, zip 31 -> 32, cli_server 32 -> 33).
+const GD_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 22;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -369,7 +373,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 13;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 33;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1678,6 +1682,15 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 504: gd table (1 entry: gd.jpeg_ignore_warning),
+        // Once; stripped from the per-request MINIT.
+        let gd_ini = &raw const gd::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            gd_ini,
+            GD_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
         // Round 35: cli_server table (sapi/cli/php_cli_server.c:469-471) —
         // one boolean entry, cli_server.color, default "0" (Off).
         // C registers it in PHP_MINIT_FUNCTION(cli_server), which
@@ -2258,6 +2271,10 @@ pub unsafe fn request_startup() {
         lexb::lexbor_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         lexb::lexbor_module_entry.module_number = LEXBOR_MODULE_NUMBER;
+        // Round 504: gd entry (#11), stamped like the others.
+        gd::gd_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        gd::gd_module_entry.module_number = GD_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
         ossl::openssl_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2328,6 +2345,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "json",
             std::mem::transmute(&raw mut js::json_module_entry),
+        );
+        // Round 504: gd after json (probed oracle
+        // get_loaded_extensions: ...,json,gd,hash,...).
+        registry_add(
+            "gd",
+            std::mem::transmute(&raw mut gd::gd_module_entry),
         );
         registry_add(
             "hash",
@@ -2648,6 +2671,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(domtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // gd table (104 entries) — insertion order after dom, before
+    // hash (round 504; probed gd_info after dom\\import_simplexml,
+    // before hash_*).
+    set_current_module(std::mem::transmute(&raw mut gd::gd_module_entry));
+    let gdtable = &raw const gd::ext_functions as *const gd::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(gdtable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3284,6 +3321,20 @@ pub unsafe fn request_startup() {
     // constants attribute to json. Restored to standard after.
     set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
     js::zm_startup_json(0, JSON_MODULE_NUMBER);
+    set_current_module(standard_module_entry());
+    // Round 504: gd MINIT, per request, right after the json
+    // MINIT and before hash (probed oracle: GdImage/GdFont after
+    // JsonException, before HashContext; gd constants category
+    // after json, before hash). Registers the two classes + 89
+    // constants and installs php_gd_error_method via
+    // gdSetErrorMethod (idempotent); ini table registered Once
+    // in INI_INIT (stripped from the MINIT); no GINIT/RINIT in
+    // the C module entry, RSHUTDOWN (gdFontCacheShutdown) runs
+    // in request_tail, MSHUTDOWN (unregister ini) never called
+    // like curl/session.
+    set_current_module(std::mem::transmute(&raw mut gd::gd_module_entry));
+    let result = gd::zm_startup_gd(0, GD_MODULE_NUMBER);
+    assert_eq!(result, gd::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 46: moved here (after the sqlite3 MINIT) — C's
     // sorted order has hash after sqlite3; it used to run right
@@ -8253,6 +8304,9 @@ unsafe fn request_tail() {
     // entity-loader callback, clears error list/buffer, unsets
     // the generic/structured error handlers).
     lx::zm_deactivate_libxml(0, 0);
+    // Round 504: gd RSHUTDOWN (gdFontCacheShutdown, freetype
+    // cache) with the other deactivates.
+    gd::zm_deactivate_gd(0, 0);
     // Round 499: php_libxml_post_deactivate moved after the
     // resource destroy below (C: zend_post_deactivate_modules
     // runs after zend_deactivate destroys resources; resetting

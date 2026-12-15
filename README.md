@@ -10,28 +10,25 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-15，第 503 轮）
+## 当前状态（2026-12-15，第 504 轮）
 
-- 第 503 轮完成：**lexbor css 落地，dom/lexbor 全部闭合**。
-  css 26 个翻译单元（23,220 行 C）译为 72,683 行 Rust，进
-  `crates/lexbor`；最后 4 个 css 选择器桩被真实实现替换，
-  lexbor 桩清零。querySelector/querySelectorAll/matches/closest
-  与无效选择器的 DOMException 报错均与 C 版逐字节一致。
-- 本地测试：**1,136 个**（基线首跑 1135/1135 干净；终版首跑
-  1135/1136，唯一失败为已知 R65 服务器抖动、单跑通过，
-  首跑数字如实记录不替换）。
-- `php -m`：Rust 版与 C 版 **32 个模块**逐字节相同；
-  已加载扩展顺序、函数 1177 个、类 229 个均与 C 版一致。
-- .phpt 对比组：**10,184 / 22,804**（php-src 全部 .phpt），
-  未覆盖 **12,620** 个（逐目录台账见 NOTES）。
-  本轮 oracle 8553 通过 / 293 失败 / 1338 跳过，
-  Rust 8553 通过 / 293 失败；dom 本身 883/928，与 oracle 持平。
+- 第 504 轮完成：**gd 落地**，原定扩展顺序全部完成
+  （intl 为 C++、c2rust 无路径，单独再议）。gd.c/gd_compat.c
+  译入 `crates/ext`，两侧链接同一系统 libgd 2.3.3
+  （FreeType/JPEG/PNG/WebP/XPM 启用，AVIF 未启用）。
+- 本地测试：**1,137 个**（终版首跑 1137/1137 干净；
+  基线 1136 个，基线与后续工作重叠、B 构建失败后用了
+  旧二进制，细节如实记在 NOTES）。
+- `php -m`：Rust 版与 C 版 **33 个模块**逐字节相同；
+  已加载扩展顺序、函数 1281 个、类 231 个均与 C 版一致。
+- .phpt 对比组：**10,524 / 22,804**（php-src 全部 .phpt），
+  未覆盖 **12,280** 个（逐目录台账见 NOTES）。
+  本轮 oracle 8827 通过 / 301 失败 / 1396 跳过，
+  Rust 8826 通过 / 302 失败；gd 本身 272/340，与 oracle 持平。
 - Rust 独有失败（C 版能过、Rust 版没过）：**1 个**——
   session_regenerate_id_cookie，需要 CGI SAPI，本项目只有 CLI。
-  oracle 独有失败 1 个为 oracle 侧 ctime 同秒抖动，单跑双侧均过。
-- 下一步：第 504 轮 gd（libgd dev 当前缺失，先 apt 安装
-  libgd-dev 并留 .deb 副本供重放，两侧链接同一系统 libgd）；
-  其后已实现区域的漏测审计。intl 为 C++、c2rust 无路径，单独再议。
+- 下一步：已实现区域的漏测审计（Zend、tests/、opcache、
+  uri、pdo、sapi/cli、ctype 等尚未纳入对比的原版测试）。
 
 ## 已落地
 
@@ -40,10 +37,10 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
-xmlwriter、openssl、curl、zip、zlib、session、sockets、mbstring、
+xmlwriter、openssl、curl、zip、gd、zlib、session、sockets、mbstring、
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite。
 
-仍阻塞：gd（下一步）、intl（C++）、JIT、CGI 等其它 SAPI、
+仍阻塞：intl（C++）、JIT、CGI 等其它 SAPI、
 live MySQL 成功路径。
 
 ## 构建与测试
