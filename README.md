@@ -10,29 +10,33 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-15，第 507 轮）
+## 当前状态（2026-12-15，第 508 轮）
 
-- 第 507 轮完成：**关闭 gh24777**（最后一个非 CGI 的 rust
-  独有失败）。harness 每请求重跑启动区时，VM 栈页（256 KiB）、
-  编译器 arena、对象存储桶等 per-request 分配从不释放，
-  实测每服务一个请求在 MM 堆上泄漏 341,024 字节；现在
-  server 模式的请求尾部按 C 的 shutdown_executor 非快速路径
-  逐项销毁，泄漏降到每请求 4,016 字节，8 次 heavy 请求后
-  6 MiB 分配正常成功。
-- 本地测试：**1,140 个**（A 712 + B 339 + 小目标 89；
-  基线首跑 1138/1139，R65 服务器头大小测试已知抖动，
-  单跑通过；终版首跑被服务重启打断于 B 中段，重启恢复后
-  重跑 B 与其余小目标，细节见 NOTES）。
-- `php -m`：Rust 版与 C 版 **33 个模块**逐字节相同。
-- .phpt 对比组：**18,579 / 22,804**（php-src 全部 .phpt），
-  未覆盖 **4,225** 个，全部是未实现扩展/SAPI（逐目录台账
-  见 NOTES）。本轮 oracle 15774 通过 / 314 失败 / 2491 跳过，
-  Rust 15773 通过 / 315 失败。
+- 第 508 轮完成：**Composer 兼容启动 + ext/filter 落地**。
+  Composer 硬依赖 ext-filter（此前未实现，其 json-schema
+  依赖调用 filter_var() 直接 fatal）；filter 四个翻译单元
+  已机械翻译并接入。Composer 默认组测试（4398 个）在 Rust
+  版与 C 版逐测试完全一致：4352 通过 / 19 错误 / 18 失败 /
+  9 跳过。剩余失败需要 ext/phar（约 18 个）、ext/intl
+  （11 个，C++ 阻塞）、ext/iconv（平台要求），其余为环境
+  因素（两边一致）。composer.phar 本身因缺 ext-phar 仍
+  不能运行，slow 组（构建 phar 等）未计入。
+- 本地测试：**1,141 个**（A 713 + B 339 + 小目标 89；
+  基线 1140/1140；终版首跑 1140/1141，一个常量分类期望
+  漏更新；修正后重跑 1139/1141，两个 CLI server 已知
+  抖动，单跑均通过，细节见 NOTES）。
+- `php -m`：Rust 版与 C 版 **34 个模块**逐字节相同。
+- .phpt 对比组：**18,710 / 22,804**（php-src 全部 .phpt），
+  未覆盖 **4,094** 个，全部是未实现扩展/SAPI（逐目录台账
+  见 NOTES）。本轮 oracle 15884 通过 / 334 失败 / 2492
+  跳过，Rust 15884 通过 / 334 失败（oracle 独有 1 个为
+  并行负载下超时抖动）。
 - Rust 独有失败（C 版能过、Rust 版没过）：**1 个**——
   session 的 CGI SAPI 1 个。
-- 下一步：按未覆盖量实现下一个扩展（soap 632、phar 597、
-  bcmath 170 的顺序待定；intl 为 C++ 单独再议），或验证
-  Composer 兼容性（其硬依赖 ext-filter 尚未实现）。
+- 下一步：Composer 剩余阻塞按优先级 ext/phar（597 个
+  .phpt，兼解锁 composer.phar 与 slow 组）、ext/iconv
+  （83 个）；或按未覆盖量 soap 632、bcmath 170。intl 为
+  C++ 单独再议。
 
 ## 已落地
 
@@ -41,7 +45,7 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
-xmlwriter、openssl、curl、zip、gd、zlib、session、sockets、mbstring、
+xmlwriter、openssl、curl、zip、gd、filter、zlib、session、sockets、mbstring、
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite。
 
 仍阻塞：intl（C++）、JIT、CGI 等其它 SAPI、

@@ -11857,3 +11857,217 @@ CGI SAPI, JIT, live MySQL, intl. README stays slim. Restart
 may drop apt installs + dev symlinks/headers (loss count 45,
 .deb copies in tmp/r497/debs + tmp/r498/debs + tmp/r502/debs
 + tmp/r504/debs).
+
+## Round 508 (2026-12-15): Composer compatibility start + ext/filter landed
+
+User direction 2026-12-15: make Composer's full test suite pass
+on the Rust build; extensions Composer depends on that are not
+yet implemented take priority. Composer checkout at
+~/workspace/composer HEAD 2664266, clean throughout (vendor/
+is gitignored; no Composer source/test was modified — all
+fixes are in php-rust, faithful to php-src C).
+
+Composer bootstrap: composer.json requires ext-filter, ext-hash,
+ext-json; suggests curl/openssl/zip/zlib (all landed except
+filter). composer.phar itself cannot run on either binary
+("PHP's phar extension is missing" — ext/phar unimplemented),
+and bin/composer needs vendor/. Bootstrap used the distro
+PHP 8.3 (apt php-cli/php-xml/php-mbstring/php-curl/php-zip,
+installed this round) ONLY as a tool: composer.phar install
+from composer.lock (36 packages), then symfony/phpunit-bridge
+simple-phpunit fetched PHPUnit 9.6.39 as packages under
+vendor/bin/.phpunit. All test runs below use the oracle or
+Rust binary directly:
+  <php> -d memory_limit=-1 vendor/bin/.phpunit/phpunit-9.6-0/phpunit -c phpunit.xml.dist
+(memory_limit=-1 because the suite OOMs at the CLI default
+128M around test 610; Composer normally lifts it itself.
+phpunit.xml.dist excludes the slow+legacy groups, so
+AllFunctionalTest (builds composer.phar, integration .test
+files) and SelfUpdateCommandTest's phar path are NOT in these
+counts.)
+
+Composer baseline, measured:
+- Before filter (oracle and Rust both lacked it): oracle
+  4398 tests / 8258 assertions / 3640 pass / 647 errors /
+  102 failures / 9 skipped; Rust identical counts and
+  identical per-test status (junit diff 0). 629 of the 647
+  errors were "Call to undefined function ...filter_var()"
+  (572 in justinrainbow/json-schema, 51 Composer\Util, 5
+  phpunit-bridge, 1 loader). bin/composer --version worked on
+  both; check-platform-reqs fatals in json-schema's
+  UriResolver on filter_var() — filter is a hard blocker, not
+  a formality.
+- Oracle rebuilt with --enable-filter (below), true C
+  baseline: 4398 tests / 9800 assertions / 4352 pass /
+  19 errors / 18 failures / 9 skipped. Remaining 37, by
+  cause: ext/phar missing ~18 (PharData not found x11 errors
+  + TarTest failures, "No archiver found to support tar
+  format" x4; PharArchiverTest/ArchiveManagerTest/
+  ArtifactRepositoryTest/ArchivableFilesFinderTest/TarTest);
+  ext/intl missing 11 (PlatformRepositoryTest intl data set
+  error + 10 InstallerTest solver-fixture failures whose
+  expected lib-icu message assumes intl loaded); environment
+  8 (DiagnoseCommandTest x2, InitCommandTest git config,
+  Bump/Validate write-error tests under root, BitBucket live
+  download SSL). iconv/xdebug/uopz/apcu references in tests
+  are fixture strings/mocks — no failures; but
+  check-platform-reqs reports ext-iconv missing (required by
+  symfony/polyfill-mbstring in vendor).
+- Rust after filter landed: 4398 / 9800 / 4352 pass /
+  19 errors / 18 failures / 9 skipped — identical counts AND
+  identical per-test status vs the oracle (junit diff 0).
+  bin/composer --version and check-platform-reqs work;
+  ext-filter 8.5.15-dev success, ext-iconv still missing.
+  Next Composer blockers in priority order: (1) ext/phar
+  (597 .phpt; blocks composer.phar distribution, the slow
+  group, ~18 default-group tests); (2) ext/intl (537 .phpt,
+  C++ — no c2rust path, 11 tests); (3) ext/iconv (83 .phpt,
+  platform-req only so far). Environment failures are
+  identical on both sides and recorded, not fixed by editing
+  Composer tests.
+
+ext/filter landed via the extension template. Oracle rebuilt
+adding --enable-filter to the R504 configure base (php-src
+source untouched, oracle bin backed up in tmp/r508).
+Toolchain incident first: the round-start check found
+libsqlite3/libonig symlinks present, but libgd.so/gd.h and
+curl headers were gone (restart loss 45 -> 46); the first
+baseline build failed at link (-lgd) and its stale-binary
+run was discarded. Restored libgd-dev files from
+tmp/r504/debs (extracted to /usr, libheif.pc stub rewritten)
++ apt libcurl4-openssl-dev; the OS-intent apt replay held
+the lock for the first ~10 minutes and was waited out, not
+fought. Baseline then clean sequential: 1140/1140
+(A 712, B 339, small 89), all builds rc=0.
+
+Oracle probe: php -m 33 -> 34 (filter between dom and gd);
+filter is extension #11 (7 functions, 56 constants,
+Filter\FilterException + Filter\FilterFailedException, ini
+filter.default/filter.default_flags, no module deps); gd
+and everything after renumber +1 (zip 32 -> 33, cli_server
+33 -> 34). Loaded order ...,json,filter,gd,hash,...;
+functions 1281 -> 1288 (filter_has_var after
+dom\import_simplexml, filter_id before gd_info); classes
+231 -> 233 (the two Filter classes after JsonException,
+before GdImage); constant categories gain filter after
+json; PDO drivers and wrappers/transports/filters unchanged.
+
+Transpiled filter.c (898 C lines) + callback_filter.c (41) +
+logical_filters.c (1117) + sanitizing_filters.c (393) with
+c2rust (LLVM_CONFIG_PATH=/usr/lib/llvm-18/bin/llvm-config,
+"-D__builtin_assume(x)=", -fsanitize=memory) into
+crates/ext/src/ext_filter_*.rs (16,027 Rust lines after
+fixups). compile_commands.json 707 -> 711 entries (4 filter
+TUs cloned from the zip entry, verified no zip left in
+arguments; local, not pushed). Fixups: 20 extern types ->
+opaque structs, feature/allow lines stripped, ext_functions
++ ini_entries made pub, php_filter_init_globals made pub and
+its call + REGISTER_INI_ENTRIES stripped from the per-request
+MINIT (globals ctor runs Once in harness before INI_INIT —
+ini on_modify writes default_filter; ini table registers
+Once in INI_INIT, round-20/33 patterns), private
+zend_call_stack_position stub (same as zend_call_stack.rs),
+and #[link_name="pcre2_match_8"] on php_pcre2_match (the
+bundled-pcre2 rename, mapped like ext_pcre; first link failed
+on the undefined symbol). Gen-shim audit: 35 defined symbols
+in the new modules, no duplicates, overlap with both shim
+files empty — no filter symbol is stubbed. Harness: registry
+inserts filter between json and gd, stamp #11, function
+table phase 1 after dom / before gd, MINIT per request after
+json / before gd (registers 56 constants + 2 classes,
+installs php_sapi_filter via sapi_register_input_filter,
+overriding the default input filter), ini table Once after
+gd, globals ctor Once before ini startup, RSHUTDOWN (dtors
+the raw input arrays) in request_tail with the other
+deactivates; sapi_activate now calls input_filter_init
+(main/SAPI.c:488-490, php_sapi_filter_init resets the raw
+arrays). MSHUTDOWN (unregister ini) never called like
+gd/curl/session. --re filter and --ri filter byte-identical
+to the oracle (module version 8.5.15-dev on both, fresh
+transpile); all-module --re/--ri diff is only the known
+version/build-date drift; probe (loaded order, functions
+1288, classes 233, constant categories, PDO drivers,
+wrappers/transports/filters) identical apart from version
+drift; filter functional probe (validate int/bool/email/
+url/float, sanitize special-chars/number-int, filter_id/list,
+filter_var_array, callback, FILTER_THROW_ON_FAILURE
+exception, ini defaults, filter_has_var/filter_input)
+byte-identical, stderr too. phpinfo Configure Command still
+shows the R36 string on the Rust side (pre-existing drift
+since R488, not changed this round).
+
+Local e2e: stale expectations updated to oracle-verified
+values (php -m list +filter, --re json #13 -> #14, module-
+number table incl. filter #11 and the +1 renumbering,
+loaded-extensions index list, function count 1281 -> 1288,
+constant categories +filter) — none weakened. New e2e
+round508_filter_extension in scanner A (712 -> 713, B 339
+unchanged, B md5 unchanged; A 657,103 lines; oracle-probed
+output). Final first run 1140/1141: A 712/713 — the one
+failure was the constant-category expectation above, missed
+in the first stale pass (actual output already matched the
+oracle probe); fixed to the oracle value and the full final
+rerun measured 1139/1141 (A 711/713 — two CLI-server
+flakes: round65 head-size NotConnected, the known flake,
+and round49 post_max_size empty response; B 339, small 89);
+single reruns of both flakes plus the category test and
+the new filter e2e all pass. First-run numbers kept as
+measured, not replaced.
+
+.phpt widened: ext/filter 131 added to tools/run-phpt.py
+EXT_DIRS (local only) and the rest3 chunk (1427 -> 1558);
+filter-only run first: oracle 109/131, rust 109/131
+(3 skip, 19 both-fail — mostly --GET--/--POST-- sections the
+runner does not feed, identical output both sides),
+rust-only 0. Full 16-chunk run (offsets/total asserted,
+sixteen EXIT:0, 2026-12-15 10:10:55-10:27:52 UTC): set
+18,710/22,804, oracle 15884 pass / 334 fail / 2492 skip,
+rust 15884 pass / 334 fail, rust-only 1
+(session_regenerate_id_cookie CGI, unchanged), oracle-only
+1 (Zend/tests/new_oom.phpt — oracle timed out at 60s under
+parallel load, rust passed; first-run flake recorded, not
+replaced), both-fail 333 (19 new filter + runtime_compile_
+time_binary_operands back to both-fail "Completely failed",
+the known parallel flake; new_oom out of both-fail).
+Filter landing also un-skipped one curl and one pcre test
+(both pass both sides). kind-diff vs R507: 34 measured
+(string(N) 22 — chunk pids 4 -> 6 digits; truncation 8;
+mail_log 2; unclassified 2 — oom_hard_limit file collision
+on both sides, same shape as R506). kind-diff vs the R487
+anchor: 6 (truncation 4, mail_log 2, unclassified 0).
+
+Ledger: 18,710 covered + 4,094 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632,
+ext/phar 597, ext/intl 537 (C++, blocked), ext/bcmath 170,
+ext/zend_test 159, sapi/fpm 159, ext/ldap 145, ext/ffi 113,
+ext/exif 106, ext/pgsql 106, ext/gmp 99, ext/xsl 86,
+ext/iconv 83, ext/pdo_pgsql 83, sapi/phpdbg 76, ext/pcntl
+67, ext/fileinfo 65, ext/ftp 65, ext/dba 63, ext/posix 63,
+ext/odbc 55, ext/tokenizer 55, ext/calendar 54,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/sodium 32, ext/readline 30, ext/bz2 29, ext/pdo_odbc
+26, sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. README stays slim (status numbers only).
+
+## Next round (509): Composer blockers / next extension
+
+Composer default-group suite is at oracle parity (4352/4398
+both sides); the remaining Composer failures need ext/phar
+(~18 tests + phar distribution + slow group), ext/intl
+(11 tests, C++ blocked), ext/iconv (platform-req), or are
+environmental. Options: (a) implement ext/phar (597 .phpt,
+depends on zip/hash already landed; also unblocks running
+composer.phar and the slow group); (b) ext/iconv (83 .phpt,
+small); (c) soap 632 / bcmath 170 by uncovered count.
+Standing blockers: CGI SAPI, JIT, live MySQL, intl.
+Known lifecycle debt: residual +4,016 bytes/served-request
+MM leak, persistent-copy malloc leak per served request,
+ce-cache/map_ptr multi-request collision. README stays
+slim. Restart may drop apt installs (incl. distro php-cli)
++ dev symlinks/headers (loss count 46, .deb copies in
+tmp/r497/debs + tmp/r498/debs + tmp/r502/debs +
+tmp/r504/debs). Composer vendor/ + phpunit-bridge download
+live in ~/workspace/composer (gitignored); bootstrap recipe
+in the R508 section above.

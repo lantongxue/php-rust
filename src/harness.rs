@@ -105,6 +105,7 @@ use php_c2rust_ext::ext_zip_php_zip as zp;
 use php_c2rust_ext::ext_dom_php_dom as dom;
 use php_c2rust_ext::ext_lexbor_php_lexbor as lexb;
 use php_c2rust_ext::ext_gd_gd as gd;
+use php_c2rust_ext::ext_filter_filter as filt;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -323,33 +324,33 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 16;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 13;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 24;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 19;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 28;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 30;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 32;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 33;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
@@ -358,15 +359,19 @@ const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
 const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // Round 504: gd #11 (probed oracle --re gd; hash and everything
 // after renumbered +1, zip 31 -> 32, cli_server 32 -> 33).
-const GD_MODULE_NUMBER: ::core::ffi::c_int = 11;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 28;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 18;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const GD_MODULE_NUMBER: ::core::ffi::c_int = 12;
+// Round 508: filter #11 (probed oracle --re filter; gd and
+// everything after renumbered +1, zip 32 -> 33, cli_server
+// 33 -> 34).
+const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 15;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -374,7 +379,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 34;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1549,6 +1554,12 @@ pub unsafe fn request_startup() {
         cu::zm_globals_ctor_curl(&raw mut cu::curl_globals);
         // Round 499: dom GINIT (suppress_warnings = false), same rule.
         dom::zm_globals_ctor_dom(&raw mut dom::dom_globals);
+        // Round 508: filter globals ctor (php_filter_init_globals,
+        // called from ZEND_INIT_MODULE_GLOBALS in the C MINIT;
+        // stripped from the per-request MINIT), same round-33
+        // rule — before ini registration, whose on_modify handlers
+        // write default_filter/default_filter_flags.
+        filt::php_filter_init_globals(&raw mut filt::filter_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1723,6 +1734,16 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             gd_ini,
             GD_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 508: filter table (2 entries: filter.default,
+        // filter.default_flags), Once; stripped from the
+        // per-request MINIT.
+        let filt_ini = &raw const filt::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            filt_ini,
+            FILTER_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2329,6 +2350,10 @@ pub unsafe fn request_startup() {
         gd::gd_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         gd::gd_module_entry.module_number = GD_MODULE_NUMBER;
+        // Round 508: filter entry (#11), stamped like the others.
+        filt::filter_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        filt::filter_module_entry.module_number = FILTER_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
         ossl::openssl_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2399,6 +2424,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "json",
             std::mem::transmute(&raw mut js::json_module_entry),
+        );
+        // Round 508: filter between json and gd (probed oracle
+        // get_loaded_extensions: ...,json,filter,gd,hash,...).
+        registry_add(
+            "filter",
+            std::mem::transmute(&raw mut filt::filter_module_entry),
         );
         // Round 504: gd after json (probed oracle
         // get_loaded_extensions: ...,json,gd,hash,...).
@@ -2725,6 +2756,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(domtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // filter table (7 entries) — insertion order after dom,
+    // before gd (round 508; probed filter_has_var after
+    // dom\\import_simplexml, filter_id before gd_info).
+    set_current_module(std::mem::transmute(&raw mut filt::filter_module_entry));
+    let filttable = &raw const filt::ext_functions as *const filt::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(filttable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3375,6 +3420,22 @@ pub unsafe fn request_startup() {
     // constants attribute to json. Restored to standard after.
     set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
     js::zm_startup_json(0, JSON_MODULE_NUMBER);
+    set_current_module(standard_module_entry());
+    // Round 508: filter MINIT, per request, right after the json
+    // MINIT and before gd (probed oracle: Filter\\FilterException
+    // + Filter\\FilterFailedException after JsonException, before
+    // GdImage; filter constants category after json, before gd).
+    // Registers 56 constants + the two classes and installs
+    // php_sapi_filter via sapi_register_input_filter (overrides
+    // the default input filter registered Once at startup; the
+    // guard in the shim only rejects mid-execution calls).
+    // Globals ctor + ini table are Once in INI_INIT (stripped
+    // from the MINIT); RSHUTDOWN (dtors the raw input arrays)
+    // runs in request_tail; MSHUTDOWN (unregister ini) never
+    // called like gd/curl/session.
+    set_current_module(std::mem::transmute(&raw mut filt::filter_module_entry));
+    let result = filt::zm_startup_filter(0, FILTER_MODULE_NUMBER);
+    assert_eq!(result, filt::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 504: gd MINIT, per request, right after the json
     // MINIT and before hash (probed oracle: GdImage/GdFont after
@@ -8485,6 +8546,11 @@ unsafe fn request_tail() {
     // Round 504: gd RSHUTDOWN (gdFontCacheShutdown, freetype
     // cache) with the other deactivates.
     gd::zm_deactivate_gd(0, 0);
+    // Round 508: filter RSHUTDOWN (dtors the raw GET/POST/COOKIE/
+    // SERVER/ENV copies filter_input reads) with the other
+    // deactivates, before the ini restore like C's
+    // zend_deactivate_modules.
+    filt::zm_deactivate_filter(0, 0);
     // Round 499: php_libxml_post_deactivate moved after the
     // resource destroy below (C: zend_post_deactivate_modules
     // runs after zend_deactivate destroys resources; resetting

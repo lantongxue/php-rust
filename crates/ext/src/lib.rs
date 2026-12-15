@@ -192,3 +192,7 @@ pub mod ext_lexbor_strtod;
 pub mod ext_lexbor_memory;
 pub mod ext_gd_gd;
 pub mod ext_gd_gd_compat;
+pub mod ext_filter_filter;
+pub mod ext_filter_callback_filter;
+pub mod ext_filter_logical_filters;
+pub mod ext_filter_sanitizing_filters;

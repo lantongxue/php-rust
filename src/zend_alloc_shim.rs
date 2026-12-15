@@ -959,6 +959,16 @@ pub unsafe extern "C" fn sapi_activate() {
     // harness (set_server_request fills cookie_data directly), so
     // the C read_cookies() call is skipped.
     std::ptr::write_bytes(&raw mut (*sg).request_parse_body_context, 0, 1);
+    // Round 508: sapi_activate tail (main/SAPI.c:488-490) — the
+    // registered input filter's init (ext/filter's
+    // php_sapi_filter_init resets the raw input arrays to UNDEF;
+    // the default filter registers None). The harness version
+    // runs it before the POST read below instead of after the
+    // activate callback; nothing between reads the raw arrays.
+    let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
+    if let Some(input_filter_init) = (*module).input_filter_init {
+        input_filter_init();
+    }
     if !(*sg).server_context.is_null() {
         let method = (*sg).request_info.request_method;
         let content_type = (*sg).request_info.content_type;
