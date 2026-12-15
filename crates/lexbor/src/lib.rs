@@ -1,5 +1,6 @@
 #![allow(dead_code, non_camel_case_types, non_snake_case, non_upper_case_globals, unused_assignments, unused_mut)]
 
+pub mod valist;
 pub mod ext_lexbor_encoding;
 pub mod ext_lexbor_encoding_decode;
 pub mod ext_lexbor_encoding_encode;
@@ -23,3 +24,29 @@ pub mod ext_lexbor_dom_interfaces_shadow_root;
 pub mod ext_lexbor_dom_interfaces_text;
 pub mod ext_lexbor_ns;
 pub mod ext_lexbor_tag;
+pub mod ext_lexbor_css_at_rule;
+pub mod ext_lexbor_css_at_rule_state;
+pub mod ext_lexbor_css_blank;
+pub mod ext_lexbor_css_css;
+pub mod ext_lexbor_css_declaration;
+pub mod ext_lexbor_css_log;
+pub mod ext_lexbor_css_parser;
+pub mod ext_lexbor_css_property;
+pub mod ext_lexbor_css_property_state;
+pub mod ext_lexbor_css_rule;
+pub mod ext_lexbor_css_selectors_pseudo_state;
+pub mod ext_lexbor_css_selectors_pseudo;
+pub mod ext_lexbor_css_selectors_selector;
+pub mod ext_lexbor_css_selectors_selectors;
+pub mod ext_lexbor_css_selectors_state;
+pub mod ext_lexbor_css_state;
+pub mod ext_lexbor_css_stylesheet;
+pub mod ext_lexbor_css_syntax_anb;
+pub mod ext_lexbor_css_syntax_parser;
+pub mod ext_lexbor_css_syntax_state;
+pub mod ext_lexbor_css_syntax_syntax;
+pub mod ext_lexbor_css_syntax_token;
+pub mod ext_lexbor_css_syntax_tokenizer;
+pub mod ext_lexbor_css_syntax_tokenizer_error;
+pub mod ext_lexbor_css_unit;
+pub mod ext_lexbor_css_value;

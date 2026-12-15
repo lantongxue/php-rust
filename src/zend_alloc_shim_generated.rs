@@ -170,13 +170,16 @@ pub unsafe extern "C" fn zend_jit_unprotect() {
 // punycode landed (crates/lexbor*); the 7 encoding stubs here and
 // the 22 url/unicode stubs above were removed, leaving 21 stubs
 // (css 4, dom interfaces 4, html 11, ns/tag 2) for rounds 502-503.
+// Round 502: lexbor html + dom interfaces + ns/tag landed
+// (crates/lexbor-html + crates/lexbor), leaving the 4 css stubs.
+// Round 503: lexbor css landed (crates/lexbor); those last 4 stubs
+// are removed, so no lexbor abort stubs remain. The use lines below
+// are now unused leftovers of the stub block, kept to minimise diff
+// churn in this generated file.
 use php_c2rust_ext::ext_dom_html_document::int8_t;
 use php_c2rust_ext::ext_dom_selectors_adapted::lexbor_dobject_t;
 use php_c2rust_ext::ext_dom_html5_parser::lexbor_hash_t;
 use php_c2rust_ext::ext_dom_html_document::lxb_codepoint_t;
-use php_c2rust_ext::ext_dom_css_selectors::lxb_css_parser_t;
-use php_c2rust_ext::ext_dom_css_selectors::lxb_css_selector_list_t;
-use php_c2rust_ext::ext_dom_css_selectors::lxb_css_syntax_tokenizer_t;
 use php_c2rust_ext::ext_dom_html5_parser::lxb_dom_attr_data_t;
 use php_c2rust_ext::ext_dom_html5_parser::lxb_dom_attr_id_t;
 use php_c2rust_ext::ext_dom_html5_parser::lxb_dom_attr_t;
@@ -191,28 +194,4 @@ use php_c2rust_ext::ext_dom_html_document::lxb_html_document_t;
 use php_c2rust_ext::ext_dom_html_document::lxb_html_encoding_t;
 use php_c2rust_ext::ext_dom_inner_outer_html_mixin::lxb_ns_data_t;
 use php_c2rust_ext::ext_dom_inner_outer_html_mixin::lxb_tag_data_t;
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_parser_destroy(_p0: *mut lxb_css_parser_t, _p1: bool) -> *mut lxb_css_parser_t {
-    eprintln!("php-c2rust shim: lxb_css_parser_destroy called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_parser_init(_p0: *mut lxb_css_parser_t, _p1: *mut lxb_css_syntax_tokenizer_t) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_css_parser_init called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_list_destroy_memory(_p0: *mut lxb_css_selector_list_t) {
-    eprintln!("php-c2rust shim: lxb_css_selector_list_destroy_memory called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_parse(_p0: *mut lxb_css_parser_t, _p1: *const lxb_char_t, _p2: size_t) -> *mut lxb_css_selector_list_t {
-    eprintln!("php-c2rust shim: lxb_css_selectors_parse called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
 

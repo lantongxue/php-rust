@@ -11138,3 +11138,133 @@ ledger updated each round. Restart may drop apt installs
 count 42, .deb copies in tmp/r497/debs + tmp/r498/debs +
 tmp/r502/debs; ubuntu.sources now azure-only, cogentco
 mirror dropped in R502).
+
+## Round 503 (2026-12-15): lexbor css landed, dom/lexbor complete
+
+Scope per the R502 plan: lexbor css, 26 TUs from config.m4
+(at_rule, at_rule/state, blank, css, declaration, log, parser,
+property, property/state, rule, selectors/{pseudo_state,pseudo,
+selector,selectors,state}, state, stylesheet,
+syntax/{anb,parser,state,syntax,token,tokenizer,tokenizer/error},
+unit, value), 23,220 C lines. Toolchain verified first:
+llvm-18/clang-18 present, dev symlinks libsqlite3/libonig/
+libxml2/libcurl/libzip all present, loss count still 42
+(.deb copies in tmp/r497 + tmp/r498 + tmp/r502; ubuntu.sources
+azure-only since R502). No apt needed this round.
+
+Transpiled with c2rust (LLVM_CONFIG_PATH=/usr/lib/llvm-18/
+bin/llvm-config, "-D__builtin_assume(x)=", -fsanitize=memory)
+into 72,683 lines of Rust in crates/lexbor (26 modules,
+opt-level 0 / codegen-units 16 as before; no new crate needed,
+crate builds in ~4s). compile_commands.json 679 -> 705 entries
+(26 TUs cloned from the lexbor core entry, verified no template
+TU left in arguments; local, not pushed).
+
+Fixups: nightly feature lines stripped (21 lines; 0 forward-
+declared extern types this time). css/log.c is variadic
+(lxb_css_log_format): c2rust emitted ::core::ffi::VaListImpl,
+which does not exist, so crates/lexbor now carries its own
+valist.rs (124 lines, verbatim copy of crates/ext's, ABI-
+identical 24-byte SysV va_list). First probe then segfaulted on
+invalid selectors only: the css_log extern declarations took
+core::ffi::VaList (C va_list pointer ABI) while the definitions
+in crates/ext ext_lexbor_print take VaListImpl by value
+(24-byte struct); aligning the declarations and call sites to
+the definition ABI fixed it. Gen-shim audit: 774 defined
+symbols in the new modules, no duplicates, overlap with
+existing defined symbols is exactly the 4 css stubs they
+replace (lxb_css_parser_init/destroy, lxb_css_selectors_parse,
+lxb_css_selector_list_destroy_memory); those stubs were
+removed from src/zend_alloc_shim_generated.rs. Lexbor abort
+stubs remaining: 0. The 17 abort stubs left in that file are
+the standing non-lexbor ones (SAPI deactivate/initialize x4,
+php_register_internal_extensions, zend_jit_* x12). No new
+symbol is stubbed; the new modules' 361 externs resolve to
+libc (memcpy/memset), lexbor core/print in crates/ext, and
+each other.
+
+Baseline 1135/1135 clean first run (A 707 + B 339). php -m
+rust = oracle, 32 modules identical before and after;
+--re/--ri lexbor identical. Probe (17 selectors: type/class/
+id/descendant/child/adjacent/sibling/attribute/pseudo-classes
+:first-child/:last-child/:nth-child/:not, selector list,
+namespace *|p, universal; querySelector null, matches,
+closest; 4 invalid selectors raising DOMException with the
+css-log message; loaded order, functions 1177, classes 229)
+byte-identical to the oracle, stderr too. Before the round the
+same probe aborted in the lxb_css_parser_init stub (rc 134).
+
+Local e2e: new round503_lexbor_css in scanner A (707 -> 708,
+B 339 unchanged; A 656,884 lines; oracle-probed output,
+covers querySelectorAll/matches/closest + invalid selector).
+No stale expectations needed updating, none weakened.
+Incident, recorded honestly: the first final scanner-A build
+failed (rc 101) because the e2e PHP code contains "#a", which
+terminated the r#"..."# raw string; the A run in that final
+pass therefore used the stale pre-e2e binary (706/707, R44
+flake) and is discarded, not counted. Fixed to r##"..."##,
+rebuilt A, reran A alone.
+
+Final: 1135/1136 first valid run (16 small targets + B 339
+from the final pass, all clean; A 707/708, sole failure the
+known R65 server head-size flake, NotConnected unwrap, single
+run passes; new e2e passes), first-run number recorded not
+replaced.
+
+.phpt: no new ext dir (ext/lexbor has 0 tests), full chunk
+run total validated 10,184 (a/b/c 1000, d 944, rest 5481,
+pdo 759; offsets 0/1000/2000/3000 asserted), six EXIT:0,
+2026-12-15 02:03:23-02:14:11 UTC. Oracle 8553 pass / 293
+fail / 1338 skip; rust 8508 -> 8553 pass / 293 fail;
+rust-only 46 -> 1 = session_regenerate_id_cookie CGI only
+(all 45 dom rust-only closed); oracle-only 1 =
+lstat_stat_variation16, an oracle-side ctime same-second
+flake (stat1 equals stat2 at ctime; single rerun both sides
+pass, first-run number kept); both-fail 292 (set unchanged
+vs R502). Dom itself: rust 838 -> 883/928, oracle 883/928 —
+dom now matches the oracle exactly. Per-ext rust: standard
+3253/3944, spl 786/803, date 694/709, dom 883/928,
+reflection 535/545, mbstring 410/454, session 247/276,
+openssl 221/238, simplexml 161/168, pcre 160/176, curl
+157/183, zlib 146/164, zip 121/130, sqlite3 98/104, sockets
+92/128, json 90/97, pdo_sqlite 90/97, hash 77/86, random
+69/70, mysqli 69/492, xml 59/75, xmlreader 54/63,
+xmlwriter 52/52, libxml 24/32, pdo_mysql 5/170.
+kind-diff 42 measured round-to-round vs R502 (string(N) 16 —
+chunk pids 5-digit in R502, 6-digit this round; truncation
+24, mail_log 2, unclassified 0). Against the R487 anchor the
+same script measures 21 (string(N) 0, truncation 18, oom 1,
+mail_log 2).
+Remaining not-yet-covered: 22,804 - 10,184 = 12,620
+(ledger unchanged; ext/lexbor contributes 0 .phpt).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli
+125, ctype 49) still owed.
+Local test files A 656,884 lines / 708 tests + B 462,195 /
+339, only local, not pushed.
+
+README slimmed this round at the user's request
+(2026-12-15): 442,777 bytes / 49 very long lines of per-round
+narrative -> 3,738 bytes / 74 lines keeping only current
+progress (status numbers, landed list, build/test, layout,
+pointer to NOTES for history/ledger). Convention going
+forward, also stated in README itself: update only the status
+numbers and next step each round, never append narratives;
+detail stays in NOTES + git history.
+
+## Next round (504): gd
+
+R504 gd — last extension in the standing order. libgd dev is
+absent: solve reproducibly first (apt libgd-dev, .deb copies
+kept in tmp/r504/debs for replay, azure mirror only), rebuild
+the oracle with gd enabled against the same system libgd, and
+link the Rust side against that same libgd. Then the audit of
+implemented-area tests missing from the comparison set
+(Zend/tests/opcache/uri/pdo/sapi-cli/ctype) is owed.
+Standing blockers: CGI SAPI (session_regenerate_id_cookie
+rust-only, now the only rust-only failure), JIT, live MySQL,
+intl (C++). Ledger updated each round; README stays slim
+(status numbers only). Restart may drop apt installs
+(llvm-18/clang-18/libcurl/libzip dev) + dev symlinks (loss
+count 42, .deb copies in tmp/r497/debs + tmp/r498/debs +
+tmp/r502/debs).
