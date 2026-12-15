@@ -10,27 +10,28 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-15，第 509 轮）
+## 当前状态（2026-12-15，第 510 轮）
 
-- 第 509 轮完成：**ext/phar 落地**（Composer 优先级第一）。
-  phar 九个翻译单元（含 re2c 生成的 phar_path_check.c）
-  已机械翻译并接入。Composer 默认组测试（4398 个）在 Rust
-  版与 C 版逐测试完全一致：4372 通过 / 2 错误 / 15 失败 /
-  9 跳过（phar 关闭 20 个）。剩余失败需要 ext/intl
-  （11 个，C++ 阻塞）、ext/iconv（平台要求），其余 6 个为
-  环境因素（两边一致）。composer.phar 本身已能在 Rust 版
-  运行（--version / diagnose 正常）；slow 组（构建 phar
-  等）仍被 phpunit.xml.dist 排除、未计入。
-- 本地测试：**1,142 个**（A 714 + B 339 + 小目标 89；
-  基线 1141/1141；终版首跑 1140/1142，一个 wrappers 期望
-  漏更新 + 一个 CLI server 已知抖动，单跑均通过，细节见
-  NOTES）。
+- 第 510 轮完成：**修复用户报告的 `-S` bug**（优先于
+  ext/iconv）。用户类在内置服务器第 1、2 次请求正常、第 3 次
+  起 fatal「Cannot instantiate interface Countable」。根因：
+  harness 每请求重跑 MINIT 且把 map_ptr 高水位每轮重新保存为
+  恢复基线，基线每请求涨一截，用户类名的缓存槽最终与内部
+  类 Countable 的槽重叠。修复按 C 版生命周期：基线只在首次
+  模块启动结束时捕获一次（对应 global_map_ptr_last），每请求
+  恢复到它并清零永久槽（对应 zend_activate），启动后永久
+  字符串不再分配新槽。最小用例连发 8 次、用户 benchmark
+  副本（小 N）连发 5 次均正常，与 C 版一致；R507 的条件类
+  静态属性同类问题一并关闭。Composer 状态不变（R509：
+  默认组 4372/4398 与 C 版逐测试一致，composer.phar 可运行）。
+- 本地测试：**1,143 个**（A 715 + B 339 + 小目标 89；
+  基线首跑 1141/1142、终版首跑 1142/1143，两次均为已知的
+  CLI server head-size 抖动，单跑通过，细节见 NOTES）。
 - `php -m`：Rust 版与 C 版 **35 个模块**逐字节相同。
 - .phpt 对比组：**19,307 / 22,804**（php-src 全部 .phpt），
   未覆盖 **3,497** 个，全部是未实现扩展/SAPI（逐目录台账
-  见 NOTES）。本轮 oracle 16291 通过 / 354 失败 / 2662
-  跳过，Rust 16292 通过 / 353 失败（oracle 独有 2 个为
-  并行负载下超时抖动）。
+  见 NOTES）。本轮 oracle 与 Rust 均为 16291 通过 / 354
+  失败 / 2662 跳过（oracle 独有 1 个为并行负载下超时抖动）。
 - Rust 独有失败（C 版能过、Rust 版没过）：**1 个**——
   session 的 CGI SAPI 1 个。
 - 下一步：Composer 剩余阻塞 ext/iconv（83 个 .phpt，清

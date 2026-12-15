@@ -3770,6 +3770,19 @@ pub unsafe extern "C" fn zend_post_startup() -> zend_result {
     gc_init();
     return SUCCESS;
 }
+// Round 510 (harness): the two zend_post_startup effects the
+// harness needs without calling zend_post_startup itself (its
+// gc_init / zend_call_stack_init run elsewhere in the harness):
+// startup_done, which makes zend_alloc_ce_cache refuse new slots
+// for permanent interned strings after module startup (a slot
+// allocated then would no longer be valid on the next request),
+// and global_map_ptr_last, the fixed map_ptr high-water mark
+// zend_deactivate's zend_map_ptr_reset restores. The harness
+// calls this once, when its first module-startup region ends.
+pub unsafe fn php_harness_post_startup_map_ptr(base: size_t) {
+    startup_done = true;
+    global_map_ptr_last = base;
+}
 #[no_mangle]
 pub unsafe extern "C" fn zend_shutdown() {
     zend_vm_dtor();

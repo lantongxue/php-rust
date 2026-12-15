@@ -12276,3 +12276,122 @@ copies in tmp/r497/debs + tmp/r498/debs + tmp/r502/debs +
 tmp/r504/debs + tmp/r509/debs). Composer vendor/ +
 phpunit-bridge download live in ~/workspace/composer
 (gitignored); bootstrap recipe in the R508 section above.
+
+## Round 510 (2026-12-15): user-reported -S bug fixed (ce-cache/map_ptr)
+
+User report (priority over ext/iconv): under `php -S`, a user
+class worked on requests 1-2 and fatally resolved to the
+Countable interface from request 3 on ("Cannot instantiate
+interface Countable" at `new Benchmark`, array-benchmark.php
+line 141). Minimal repro confirmed exactly (req1 ok, req2 ok,
+req3+ fatal, persistent); oracle serves indefinitely.
+
+Root cause, measured with temporary instrumentation (removed
+after): the harness re-ran MINIT every request and re-saved
+CG(map_ptr_last) as the restore base at the end of every
+request_startup, so the base grew by the re-run MINITs' map_ptr
+allocations (+6/request: internal classes' static-members /
+mutable-data slots). Worse, the -S module-startup pass allocated
+270 slots (Countable's ce-cache slot is index 6, Stringable's 7)
+before the first request truncated map_ptr_last back to the
+never-saved base 0, so the first request's MINIT re-allocation
+ended at 6 and the user's class name took ce-cache slot 6
+itself — Countable's slot. Request 2 still worked by accident:
+Countable's re-registration refresh was skipped as invalid
+(6 !< 6) and the stale user entry was returned. By request 3
+the grown base (12) made slot 6 valid again, Countable's
+refresh wrote its entry there, and `new Benchmark` resolved to
+Countable. Plainly: state that should die with the request
+(the map_ptr high-water mark) survived and grew, until a user
+class's cache slot collided with an internal class's. This is
+also the R507 conditional class S / Stringable::$n mismatch
+(slot 7, one request later).
+
+Fix, mirroring C's lifecycle (Zend/zend.c): capture the map_ptr
+base ONCE when the first module-startup region ends (C's
+global_map_ptr_last recorded at zend_post_startup, after
+php_module_startup; the capture point is both the -S
+module-startup-only return and the first CLI/lib request's
+per-request boundary), restore map_ptr_last to it at every
+request_startup (zend_deactivate's zend_map_ptr_reset), memset
+the permanent slots at restore (zend_activate's memset,
+zend.c:1335 — the re-run MINITs refresh internal ce-cache
+slots and re-allocate static/mutable slots above the base),
+and set startup_done + global_map_ptr_last via a new
+php_harness_post_startup_map_ptr in zend.rs so
+zend_alloc_ce_cache refuses new slots for permanent interned
+strings after startup, as in C. No end-of-request_startup
+re-save. Files: src/harness.rs, src/zend.rs only.
+
+Verification: minimal script 8/8 served requests ok and
+byte-identical to the oracle (incl. ReflectionClass Benchmark
+/ Countable names); conditional class S with static property
+8/8 (R507 shape closed); implements-Countable, conditional
+Other510 first seen on request 2, and alternating
+defined/absent class probes all match the oracle 8/8. The
+user's array-benchmark.php copied to tmp with small N
+(2000/2 rounds, original untouched, md5 unchanged) served
+5/5 requests complete, no fatal. New e2e
+round510_server_user_class_multi_request in scanner A
+(714 -> 715, B 339 unchanged, B md5 unchanged; A 657,236
+lines; oracle-probed output, 6 consecutive requests asserted).
+
+Baseline clean sequential first: builds rc=0, 1141/1142
+(A 713/714 — round65 head-size NotConnected known flake,
+B 339, small 89). Round start found dev symlinks/headers
+dropped again (loss 47 -> 48, incl. distro php-cli); restored
+from tmp/r497+r498+r502+r504+r509 debs + manual
+libsqlite3/libonig/libxml2 symlinks, then apt libsqlite3-dev /
+libonig-dev / libxml2-dev / php-cli; the first baseline
+attempt's builds then failed at link (-lgd missing, apt
+--fix-broken had removed libgd-dev), its stale-binary run was
+discarded, libgd files re-extracted from tmp/r504/debs, and
+the baseline above is the rebuilt run. Final first run
+1142/1143: A 714/715 (round65 head-size flake again, single
+rerun passes; new e2e passes), B 339, small 89. First-run
+numbers kept as measured. php -m byte-identical, 35=35.
+
+Full 16-chunk .phpt run (offsets/total asserted in merge,
+sixteen EXIT:0, 2026-12-15 14:14:48-14:32:49 UTC): set
+19,307/22,804, oracle 16291 pass / 354 fail / 2662 skip, rust
+16291 pass / 354 fail, rust-only 1
+(session_regenerate_id_cookie CGI, unchanged), oracle-only 1
+(runtime_compile_time_binary_operands — oracle timeout under
+parallel load, rust passed; known flake, first-run numbers
+kept), both-fail 353. kind-diff vs R509: 44 measured
+(string(N) 32 — chunk pids 5 -> 6 digits; truncation 6;
+mail_log 2; unclassified 4, both investigated and both-sides
+identical: phar gh20732 embeds the chunk cwd path
+r509 -> r510, and Zend oom_hard_limit_exceeded_during_
+complilation failed on both sides in both rounds but with a
+missing-require detail in R509 vs the hard-limit detail in
+R510). kind-diff vs the R487 anchor: 6 (string(N) 0 —
+chunk pids back to 6 digits like R487; truncation 4;
+mail_log 2; unclassified 0).
+
+Ledger unchanged: 19,307 covered + 3,497 not yet covered =
+22,804 (no new extension this round; uncovered list as R509).
+README stays slim (status numbers only).
+
+## Next round (511): Composer blockers / next extension
+
+Composer default-group suite is at oracle parity (4372/4398
+both sides, junit diff 0, R509) and composer.phar runs on the
+Rust build; the remaining Composer failures need ext/intl
+(11 tests, C++ blocked), ext/iconv (platform-req), or are
+environmental (6). Options: (a) ext/iconv (83 .phpt, small,
+clears the last Composer platform-req); (b) run the Composer
+slow group now that phar exists (AllFunctionalTest builds
+composer.phar; SelfUpdateCommandTest phar path) and fix what
+it exposes; (c) soap 632 / bcmath 170 by uncovered count.
+Standing blockers: CGI SAPI, JIT, live MySQL, intl. Known
+lifecycle debt: residual +4,016 bytes/served-request MM leak,
+persistent-copy malloc leak per served request (the
+ce-cache/map_ptr multi-request collision is fixed in R510).
+README stays slim. Restart may drop apt installs (incl.
+distro php-cli and re2c) + dev symlinks/headers (loss count
+48, .deb copies in tmp/r497/debs + tmp/r498/debs +
+tmp/r502/debs + tmp/r504/debs + tmp/r509/debs). Composer
+vendor/ + phpunit-bridge download live in ~/workspace/composer
+(gitignored); bootstrap recipe in the R508 section above.
+

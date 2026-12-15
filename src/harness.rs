@@ -1165,7 +1165,41 @@ pub unsafe fn request_startup() {
     // and it is what invalidates previous requests' user-class
     // ce-cache entries (ZSTR_VALID_CE_CACHE checks the index
     // against map_ptr_last).
-    c::compiler_globals.map_ptr_last = *MAP_PTR_LAST_BASE.lock().unwrap();
+    // Round 510: the base is captured ONCE, when the first
+    // module-startup region ends (see the capture at the
+    // per-request boundary below), and never re-saved. The old
+    // save-at-end-of-every-request_startup let it grow by the
+    // per-startup map_ptr allocations (internal classes'
+    // static-members/mutable-data slots, re-allocated by the
+    // re-run MINITs) on every request: measured +6/request under
+    // -S, from a first-request base of 6 — because the server's
+    // module-startup pass had already allocated 270 slots
+    // (Countable's ce-cache slot is index 6) before the first
+    // request truncated map_ptr_last back to the unsaved base 0
+    // and the user's class then took slot 6 itself. Request 2
+    // still worked (Countable's refresh was skipped as invalid,
+    // 6 !< 6, and the stale user entry was returned); by request
+    // 3 the grown base (12) made slot 6 valid again, Countable's
+    // re-registration refreshed it, and `new Benchmark` resolved
+    // to Countable. C never has this: MINIT runs once,
+    // global_map_ptr_last is fixed at zend_post_startup, and
+    // zend_deactivate resets to it. The memset is zend_activate's
+    // (Zend/zend.c:1335): every permanent slot (ce-cache,
+    // static-members and mutable-data pointers) starts each
+    // request cleared; the re-run MINITs below refresh the
+    // internal ce-cache slots and re-allocate the rest above the
+    // base, exactly where the previous request's user-class
+    // slots are truncated away.
+    let map_ptr_base = *MAP_PTR_LAST_BASE.lock().unwrap();
+    c::compiler_globals.map_ptr_last = map_ptr_base;
+    if map_ptr_base != 0 && !c::compiler_globals.map_ptr_real_base.is_null() {
+        std::ptr::write_bytes(
+            (c::compiler_globals.map_ptr_real_base as *mut *mut std::ffi::c_void)
+                .add(z::zend_map_ptr_static_size),
+            0u8,
+            map_ptr_base,
+        );
+    }
     gc_reset();
     c::init_compiler();
     // Mirror zend_startup (Zend/zend.c:1014-1021): malloc the global
@@ -4422,6 +4456,21 @@ pub unsafe fn request_startup() {
     // is per request and must not run at server start. The first
     // request re-enters with the flag clear and runs the whole
     // function; the Onces above skip.
+    // Round 510: capture the fixed map_ptr base the first time a
+    // module-startup region ends — here, which is both the -S
+    // server's module-startup-only return and the first CLI/lib
+    // request's per-request boundary. This is C's
+    // zend_post_startup recording global_map_ptr_last after
+    // php_module_startup; later requests restore to it (top of
+    // this function) and must not move it, however many map_ptr
+    // slots their re-run MINITs allocate above it.
+    {
+        let mut base = MAP_PTR_LAST_BASE.lock().unwrap();
+        if *base == 0 {
+            *base = c::compiler_globals.map_ptr_last;
+            z::php_harness_post_startup_map_ptr(*base);
+        }
+    }
     if MODULE_STARTUP_ONLY.load(std::sync::atomic::Ordering::SeqCst) {
         return;
     }
@@ -4533,13 +4582,14 @@ pub unsafe fn request_startup() {
     } else {
         ea::zend_set_timeout(mm::core_globals.max_input_time, true);
     }
-    // Round 14 (rest): save CG(map_ptr_last) after all the MINITs
-    // above (the zend_activate side of the save/restore pair — see
-    // the restore at the top of this function). Everything allocated
-    // after this point in the request (user classes/functions) gets
-    // truncated away at the next request_startup, so their ce-cache
-    // entries cannot leak into the next request.
-    *MAP_PTR_LAST_BASE.lock().unwrap() = c::compiler_globals.map_ptr_last;
+    // Round 510: no map_ptr save here any more. The base was
+    // captured once at the module-startup boundary above and is
+    // fixed for the process (C's global_map_ptr_last); re-saving
+    // the grown value here was the -S third-request fatal (see
+    // the restore at the top of this function). Everything
+    // allocated above the base in this request (re-run MINIT
+    // slots, user classes/functions) is truncated away by the
+    // next request_startup's restore.
     // Round 16: mirror the end of php_module_startup (which the
     // harness never calls) — php_harness_module_startup_done() used
     // to run here, but round 49 moved it up to the per-request
@@ -4576,10 +4626,15 @@ pub unsafe fn request_startup() {
 // forever and a class name declared in one request (e.g. `class C`
 // in end_to_end_json_minit_classes_constants) kept its cached
 // entry into the next request — `new C()` in a later test returned
-// the stale class (no hooks, "Undefined property"). The save (end
-// of request_startup) / restore (start of request_startup) pair
-// above mirrors C. The value is only touched under the MM guard
-// (request_startup runs inside run_script / the tests' _mm guard).
+// the stale class (no hooks, "Undefined property"). Round 510:
+// the base is captured once at the end of the first
+// module-startup region and restored at every request_startup,
+// mirroring C's fixed global_map_ptr_last (the previous
+// re-save-every-request grew it until a user class's slot
+// collided with an internal class's — `new Benchmark` resolving
+// to Countable from the third -S request on). The value is only
+// touched under the MM guard (request_startup runs inside
+// run_script / the tests' _mm guard).
 static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 
 
