@@ -107,6 +107,7 @@ use php_c2rust_ext::ext_lexbor_php_lexbor as lexb;
 use php_c2rust_ext::ext_gd_gd as gd;
 use php_c2rust_ext::ext_filter_filter as filt;
 use php_c2rust_ext::ext_phar_phar as phar;
+use php_c2rust_ext::ext_iconv_iconv as icv;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -325,33 +326,33 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 17;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 15;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 28;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 31;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 32;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 34;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 35;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
@@ -368,15 +369,19 @@ const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 11;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 30;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 19;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 18;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 22;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 25;
+// Round 511: iconv #14 (probed oracle --re iconv; json and
+// everything after renumbered +1, zip 34 -> 35, cli_server
+// 35 -> 36).
+const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 24;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 16;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -384,7 +389,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 15;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 36;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1605,6 +1610,11 @@ pub unsafe fn request_startup() {
         // builds the persistent mime_types hash and restores the
         // saved orig function handlers (zero on first run).
         phar::zm_globals_ctor_phar(&raw mut phar::phar_globals);
+        // Round 511: iconv GINIT (zm_globals_ctor_iconv), same
+        // round-33 rule — NULLs input/output/internal_encoding
+        // before ini registration, whose on_modify handlers
+        // write them.
+        icv::zm_globals_ctor_iconv(&raw mut icv::iconv_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1789,6 +1799,17 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             filt_ini,
             FILTER_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 511: iconv table (3 entries:
+        // iconv.input_encoding, iconv.output_encoding,
+        // iconv.internal_encoding), Once; stripped from the
+        // per-request MINIT.
+        let ic_ini = &raw const icv::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            ic_ini,
+            ICONV_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2413,6 +2434,10 @@ pub unsafe fn request_startup() {
         phar::phar_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         phar::phar_module_entry.module_number = PHAR_MODULE_NUMBER;
+        // Round 511: iconv entry (#14), stamped like the others.
+        icv::iconv_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        icv::iconv_module_entry.module_number = ICONV_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
         ossl::openssl_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2499,6 +2524,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "hash",
             std::mem::transmute(&raw mut hh::hash_module_entry),
+        );
+        // Round 511: iconv between hash and SPL (probed oracle
+        // get_loaded_extensions: ...,gd,hash,iconv,SPL,
+        // mbstring,...).
+        registry_add(
+            "iconv",
+            std::mem::transmute(&raw mut icv::iconv_module_entry),
         );
         registry_add(
             "spl",
@@ -2866,6 +2898,20 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+
+    // Round 511: iconv table (10 entries) — insertion order
+    // after hash, before json (probed oracle: hash_hkdf,
+    // iconv_strlen..iconv_get_encoding, json_encode).
+    set_current_module(std::mem::transmute(&raw mut icv::iconv_module_entry));
+    let ictable = &raw const icv::ext_functions as *const icv::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(ictable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
 
     // json table (5 entries) — insertion order #6 (the MINIT runs in phase 2 below, sorted order).
     set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
@@ -3554,6 +3600,25 @@ pub unsafe fn request_startup() {
         assert_eq!(result, hh::SUCCESS);
     });
     hh::register_hash_symbols(HASH_MODULE_NUMBER);
+    set_current_module(standard_module_entry());
+    // Round 511: iconv MINIT (zm_startup_miconv), per request,
+    // right after the hash symbols and before pcre (probed
+    // oracle: constant categories ...,gd,hash,iconv,mbstring,
+    // ...; stream filters zlib.*,convert.iconv.*,string.* —
+    // the zlib MINIT ran above and the standard-filters MINIT
+    // runs below, so the convert.iconv.* factory lands between
+    // them; no classes, so class order is unchanged).
+    // Registers the 4 ICONV_* constants, the convert.iconv.*
+    // stream filter factory and the ob_iconv_handler output
+    // handler alias/conflict (re-registered per request like
+    // zlib's ob_gzhandler; the filters hash is re-inited per
+    // request above). GINIT + ini table are Once in INI_INIT
+    // (stripped from the MINIT); no RINIT/RSHUTDOWN in the C
+    // module entry, MSHUTDOWN (unregister factory/ini) never
+    // called like gd/curl/session.
+    set_current_module(std::mem::transmute(&raw mut icv::iconv_module_entry));
+    let result = icv::zm_startup_miconv(0, ICONV_MODULE_NUMBER);
+    assert_eq!(result, icv::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 14: ext/pcre (php_pcre.c) `ext_functions` table (11
     // entries: preg_match/preg_match_all/preg_replace/

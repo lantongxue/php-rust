@@ -10,33 +10,29 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-15，第 510 轮）
+## 当前状态（2026-12-15，第 511 轮）
 
-- 第 510 轮完成：**修复用户报告的 `-S` bug**（优先于
-  ext/iconv）。用户类在内置服务器第 1、2 次请求正常、第 3 次
-  起 fatal「Cannot instantiate interface Countable」。根因：
-  harness 每请求重跑 MINIT 且把 map_ptr 高水位每轮重新保存为
-  恢复基线，基线每请求涨一截，用户类名的缓存槽最终与内部
-  类 Countable 的槽重叠。修复按 C 版生命周期：基线只在首次
-  模块启动结束时捕获一次（对应 global_map_ptr_last），每请求
-  恢复到它并清零永久槽（对应 zend_activate），启动后永久
-  字符串不再分配新槽。最小用例连发 8 次、用户 benchmark
-  副本（小 N）连发 5 次均正常，与 C 版一致；R507 的条件类
-  静态属性同类问题一并关闭。Composer 状态不变（R509：
-  默认组 4372/4398 与 C 版逐测试一致，composer.phar 可运行）。
-- 本地测试：**1,143 个**（A 715 + B 339 + 小目标 89；
-  基线首跑 1141/1142、终版首跑 1142/1143，两次均为已知的
-  CLI server head-size 抖动，单跑通过，细节见 NOTES）。
-- `php -m`：Rust 版与 C 版 **35 个模块**逐字节相同。
-- .phpt 对比组：**19,307 / 22,804**（php-src 全部 .phpt），
-  未覆盖 **3,497** 个，全部是未实现扩展/SAPI（逐目录台账
-  见 NOTES）。本轮 oracle 与 Rust 均为 16291 通过 / 354
-  失败 / 2662 跳过（oracle 独有 1 个为并行负载下超时抖动）。
+- 第 511 轮完成：**ext/iconv 落地**（83 个 .phpt，Composer
+  最后一个平台要求）。系统 glibc iconv，10 个函数、4 个常量、
+  convert.iconv.* 流过滤器与 ob_iconv_handler 均与 C 版一致
+  （--re/--ri iconv 逐字节相同）。Composer 默认组仍与 C 版
+  逐测试一致（4372/4398，junit diff 0），
+  check-platform-reqs 全部 success（含 ext-iconv）；剩余
+  失败为 ext/intl 11 个（C++ 阻塞）与环境因素 6 个，
+  两边一致。
+- 本地测试：**1,144 个**（A 716 + B 339 + 小目标 89；
+  基线首跑 1143/1143 全过，终版首跑 1142/1144，两处为
+  首轮 stale 期望漏改、实际输出与 C 版一致，修正后单跑
+  通过，细节见 NOTES）。
+- `php -m`：Rust 版与 C 版 **36 个模块**逐字节相同。
+- .phpt 对比组：**19,390 / 22,804**（php-src 全部 .phpt），
+  未覆盖 **3,414** 个，全部是未实现扩展/SAPI（逐目录台账
+  见 NOTES）。本轮 oracle 与 Rust 均为 16375 通过 / 354
+  失败 / 2661 跳过（oracle 独有 1 个为并行负载下超时抖动）。
 - Rust 独有失败（C 版能过、Rust 版没过）：**1 个**——
   session 的 CGI SAPI 1 个。
-- 下一步：Composer 剩余阻塞 ext/iconv（83 个 .phpt，清
-  最后的平台要求）、跑 Composer slow 组；或按未覆盖量
-  soap 632、bcmath 170。intl 为 C++ 单独再议。
+- 下一步：跑 Composer slow 组（phar+iconv 已齐）；或按
+  未覆盖量 soap 632、bcmath 170。intl 为 C++ 单独再议。
 
 ## 已落地
 
@@ -45,7 +41,7 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
-xmlwriter、openssl、curl、zip、gd、filter、phar、zlib、session、sockets、mbstring、
+xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、zlib、session、sockets、mbstring、
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite。
 
 仍阻塞：intl（C++）、JIT、CGI 等其它 SAPI、

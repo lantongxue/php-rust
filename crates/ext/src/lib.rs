@@ -205,3 +205,4 @@ pub mod ext_phar_stream;
 pub mod ext_phar_tar;
 pub mod ext_phar_util;
 pub mod ext_phar_zip;
+pub mod ext_iconv_iconv;

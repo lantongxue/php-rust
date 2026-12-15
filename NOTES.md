@@ -12395,3 +12395,176 @@ tmp/r502/debs + tmp/r504/debs + tmp/r509/debs). Composer
 vendor/ + phpunit-bridge download live in ~/workspace/composer
 (gitignored); bootstrap recipe in the R508 section above.
 
+## Round 511 (2026-12-15): ext/iconv landed, Composer last platform-req cleared
+
+Composer priority from R509/R510: ext/iconv (83 .phpt, the last
+Composer platform requirement). Landed via the extension
+template. Baseline clean sequential first: 1143/1143 (A 715,
+B 339, small 89), all builds rc=0, symlinks/headers present
+at round start (loss count stayed 48 then). Oracle rebuilt
+adding --with-iconv to the R509 configure base (php-src
+source untouched, oracle bin backed up in tmp/r511; first
+configure failed on the missing libheif.pc stub for
+gdlib.pc's Requires.private, stub rewritten as in R508,
+then configure rc=0: iconv implementation glibc, errno yes,
+input parameter non-const, //IGNORE no; make -j2 rc=0).
+
+Oracle probe: php -m 35 -> 36 (iconv between hash and json);
+iconv is extension #14 (10 functions, 4 constants
+ICONV_IMPL=glibc / ICONV_VERSION=2.39 /
+ICONV_MIME_DECODE_STRICT=1 /
+ICONV_MIME_DECODE_CONTINUE_ON_ERROR=2, no classes, ini
+iconv.input_encoding/output_encoding/internal_encoding, no
+module deps); json and everything after renumber +1 (zip
+34 -> 35, cli_server 35 -> 36). Loaded order
+...,gd,hash,iconv,SPL,mbstring,...; functions 1288 -> 1298
+(iconv_strlen..iconv_get_encoding after hash_hkdf, before
+json_encode); classes 237 unchanged; constant categories
+gain iconv after hash, before mbstring; PDO drivers and
+wrappers/transports unchanged; stream filters gain
+convert.iconv.* after zlib.*, before string.rot13 (the
+ob_iconv_handler output-handler alias/conflict registers in
+the MINIT).
+
+Transpiled iconv.c (2,703 C lines, the only TU) with c2rust
+(LLVM_CONFIG_PATH=/usr/lib/llvm-18/bin/llvm-config,
+"-D__builtin_assume(x)=", -fsanitize=memory) into
+crates/ext/src/ext_iconv_iconv.rs (10,081 Rust lines after
+fixups: extern types -> opaque structs, 2 bitfield structs
+-> hand-written accessors, ext_functions/ini_entries/
+zm_globals_ctor_iconv made pub, REGISTER_INI_ENTRIES
+stripped from the MINIT per the round-20 pattern).
+compile_commands.json cloned from the ext/phar/phar.c entry
+(local change, not pushed). System glibc iconv needs no
+extra link (iconv/iconv_open/iconv_close/gnu_get_libc_version
+resolve from libc, verified with nm -D); gen-shim audit: no
+iconv symbol in the generated shim (19 fn + 10 statics,
+unchanged), nothing stubbed. Harness wiring: registry/MINIT
+between hash and SPL/pcre (constant categories and the
+convert.iconv.* filter position probed above), function
+table after hash / before json, GINIT Once in INI_INIT
+before ini registration (the on_modify handlers write the
+encoding globals), ini table Once in INI_INIT, MINIT
+(zm_startup_miconv) per request after the hash symbols —
+registers the 4 constants, the convert.iconv.* stream
+filter factory and the ob_iconv_handler alias/conflict
+(re-registered per request like zlib's ob_gzhandler; the
+filters hash is re-inited per request). No RINIT/RSHUTDOWN
+in the C module entry; MSHUTDOWN (unregister factory/ini)
+never called like gd/curl/session. First php build failed
+on the harness alias `ic` colliding with
+ext_standard_incomplete_class; renamed to `icv`, rebuilt
+rc=0. --re iconv and --ri iconv byte-identical to the
+oracle; all-module --re/--ri diff is only the known version
+drift (plus Core's PHP_VERSION_ID/PHP_BUILD_DATE/PHP_BINARY);
+probe (loaded order, functions 1298, classes 237, constant
+categories, PDO drivers, wrappers/transports/filters)
+identical apart from version drift; functional probe
+(iconv/strlen/substr/strpos/strrpos, mime encode/decode/
+headers, get/set encoding incl. the deprecation, stream
+filter, ob_iconv_handler, wrong-encoding warning)
+byte-identical.
+
+iconv-only .phpt run: oracle 79/83, rust 79/83 (4 skip,
+0 fail either side). Mid-round a service restart dropped
+apt installs + dev symlinks/headers again (loss 48 -> 49,
+incl. distro php-cli, llvm-18, libgd/curl/zip dev files and
+the libheif.pc stub) and killed the first full .phpt run at
+9/16 chunks; that run was discarded, the toolchain was
+restored from tmp/r497+r498+r502+r504+r509 debs + manual
+libsqlite3/libonig/libxml2 symlinks + libheif.pc stub (the
+OS-intent apt replay restored php-cli and the sqlite3/onig
+headers; apt --fix-broken removed libgd-dev again, its
+files re-extracted from tmp/r504/debs), and the full run
+was repeated. Full 16-chunk .phpt run (offsets/total
+asserted in merge, sixteen EXIT:0, 2026-12-15
+15:34:17-15:51:41 UTC): set 19,390/22,804, oracle 16375
+pass / 354 fail / 2661 skip, rust 16375 pass / 354 fail,
+rust-only 1 (session_regenerate_id_cookie CGI, unchanged),
+oracle-only 1 (runtime_compile_time_binary_operands —
+oracle timeout under parallel load, rust passed; known
+flake, first-run numbers kept), both-fail 353. (Pass +84
+vs R510: iconv's 79 plus 5 tests elsewhere that stopped
+skipping once iconv exists, both sides alike; skip -1 net.)
+kind-diff vs R510: 44 measured (string(N) 32 — chunk pids
+6 -> 5 digits after the restart; truncation 6; mail_log 2;
+unclassified 4, both investigated and both-sides identical:
+phar gh20732 embeds the chunk cwd path r510 -> r511, and
+Zend oom_hard_limit_exceeded_during_complilation flipped
+back to the missing-require detail on both sides).
+kind-diff vs the R487 anchor: 16 (string(N) 10, truncation
+4, mail_log 2, unclassified 0).
+
+Composer re-run, same command as R508/R509 (phpunit.xml.dist
+excludes slow+legacy, recorded): oracle and Rust both 4398
+tests / 9847 assertions / 4372 pass / 2 errors / 15
+failures / 9 skipped, identical per-test status (junit diff
+0) — unchanged from R509, as iconv was a platform-req only.
+check-platform-reqs now reports ext-iconv 8.5.15-dev
+success on the Rust build (rc=0, all 9 requirements
+success, same as the oracle apart from version drift); the
+last Composer platform requirement is cleared. Remaining
+17, by cause: ext/intl missing 11 (PlatformRepositoryTest
+intl data set error + 10 InstallerTest solver-fixture
+failures, C++ blocked); environment 6, identical both
+sides (DiagnoseCommandTest x2, InitCommandTest git config,
+Bump/Validate write-error tests under root, BitBucket live
+download). The slow group is still excluded by
+phpunit.xml.dist and not in these counts.
+
+Local e2e: stale expectations updated to oracle-verified
+values (php -m list +iconv, module-number table incl. iconv
+#14 and the +1 renumbering, loaded-extensions index list,
+stream filters var_dump +convert.iconv.*, function count
+1288 -> 1298; two more were missed in the first stale pass
+— the round31 hardcoded "#14 json" and the round46 constant
+category order — and fixed after the final first run, actual
+output already matching the oracle probe) — none weakened.
+New e2e round511_iconv_extension in scanner A (715 -> 716,
+B 339 unchanged, B md5 unchanged; A 657,290 lines;
+oracle-probed output). The first final attempt's scanner A
+build failed on a malformed expected string in the new e2e
+(escaping slip in the edit script); its stale-binary run
+was discarded and killed. Final first run 1142/1144: A
+714/716 (the two missed stale expectations above), B 339,
+small 89. Single reruns of both plus the new iconv e2e all
+pass. First-run numbers kept as measured, not replaced.
+php -m byte-identical, 36=36.
+
+Ledger: 19,390 covered + 3,414 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632,
+ext/intl 537 (C++, blocked), ext/bcmath 170,
+ext/zend_test 159, sapi/fpm 159, ext/ldap 145, ext/ffi 113,
+ext/exif 106, ext/pgsql 106, ext/gmp 99, ext/xsl 86,
+ext/pdo_pgsql 83, sapi/phpdbg 76, ext/pcntl 67,
+ext/fileinfo 65, ext/ftp 65, ext/dba 63, ext/posix 63,
+ext/odbc 55, ext/tokenizer 55, ext/calendar 54,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/sodium 32, ext/readline 30, ext/bz2 29, ext/pdo_odbc
+26, sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. README stays slim (status numbers only).
+
+## Next round (512): Composer slow group / next extension
+
+Composer default-group suite is at oracle parity (4372/4398
+both sides, junit diff 0, R509-R511), composer.phar runs on
+the Rust build, and check-platform-reqs is fully green
+(ext-iconv cleared in R511); the remaining Composer
+failures need ext/intl (11 tests, C++ blocked) or are
+environmental (6). Options: (a) run the Composer slow group
+now that phar+iconv exist (AllFunctionalTest builds
+composer.phar; SelfUpdateCommandTest phar path) and fix
+what it exposes; (b) soap 632 / bcmath 170 by uncovered
+count; (c) the intl decision (C++ — hand-port, bind ICU, or
+leave). Standing blockers: CGI SAPI, JIT, live MySQL, intl.
+Known lifecycle debt: residual +4,016 bytes/served-request
+MM leak, persistent-copy malloc leak per served request.
+README stays slim. Restart may drop apt installs (incl.
+distro php-cli and re2c) + dev symlinks/headers + the
+libheif.pc stub (loss count 49, .deb copies in tmp/r497/debs
++ tmp/r498/debs + tmp/r502/debs + tmp/r504/debs +
+tmp/r509/debs). Composer vendor/ + phpunit-bridge download
+live in ~/workspace/composer (gitignored); bootstrap recipe
+in the R508 section above.
