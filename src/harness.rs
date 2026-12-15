@@ -8640,6 +8640,127 @@ unsafe fn request_tail() {
     // across served requests and a huge allocation after
     // heavy requests queued a delayed OOM (gh24777).
     if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        // Round 507: destroy the big per-request executor/compiler
+        // allocations init_executor/init_compiler re-create on
+        // every request_startup, mirroring the non-fast path of
+        // shutdown_executor (Zend/zend_execute_API.c:488-534) +
+        // shutdown_compiler. In C the fast path skips these
+        // because shutdown_memory_manager reclaims the whole
+        // heap; the harness cannot shut the MM down (Once state
+        // points into heap chunks, R506), so each allocation the
+        // next request_startup replaces must be freed here or it
+        // leaks into the heap and pins its chunk. Measured idle
+        // leak before this round: +341,024 bytes/request, of
+        // which the arena chain below is 65,536 and the VM stack
+        // page (16K zvals) 262,144; the rest is the objects
+        // store buckets, included-files/symtable-cache hashes,
+        // handler stacks and friends destroyed here. Server
+        // mode only, like the symbol-table destroy above; the
+        // next request's init_executor/init_compiler re-create
+        // every one of these.
+        crate::zend_execute::zend_vm_stack_destroy();
+        while ea::executor_globals.symtable_cache_ptr
+            > &raw mut ea::executor_globals.symtable_cache
+                as *mut *mut ea::zend_array
+        {
+            ea::executor_globals.symtable_cache_ptr =
+                ea::executor_globals.symtable_cache_ptr.sub(1);
+            let cached = *ea::executor_globals.symtable_cache_ptr;
+            if !cached.is_null() {
+                zend_hash_destroy(std::mem::transmute(cached));
+                crate::zend_alloc::_efree(cached as *mut std::ffi::c_void);
+            }
+        }
+        if !ea::executor_globals.included_files.c2rust_unnamed.arData.is_null() {
+            zend_hash_destroy(std::mem::transmute(
+                &raw mut ea::executor_globals.included_files,
+            ));
+            std::ptr::write_bytes(&raw mut ea::executor_globals.included_files, 0, 1);
+        }
+        crate::zend_stack::zend_stack_destroy(std::mem::transmute(
+            &raw mut ea::executor_globals.user_error_handlers_error_reporting,
+        ));
+        crate::zend_stack::zend_stack_destroy(std::mem::transmute(
+            &raw mut ea::executor_globals.user_error_handlers,
+        ));
+        crate::zend_stack::zend_stack_destroy(std::mem::transmute(
+            &raw mut ea::executor_globals.user_exception_handlers,
+        ));
+        crate::zend_lazy_objects::zend_lazy_objects_destroy(std::mem::transmute(
+            &raw mut ea::executor_globals.lazy_objects_store,
+        ));
+        crate::zend_objects_API::zend_objects_store_destroy(std::mem::transmute(
+            &raw mut ea::executor_globals.objects_store,
+        ));
+        if !ea::executor_globals.in_autoload.is_null() {
+            zend_hash_destroy(std::mem::transmute(ea::executor_globals.in_autoload));
+            crate::zend_alloc::_efree(
+                ea::executor_globals.in_autoload as *mut std::ffi::c_void,
+            );
+            ea::executor_globals.in_autoload = std::ptr::null_mut();
+        }
+        if ea::executor_globals.ht_iterators
+            != &raw mut ea::executor_globals.ht_iterators_slots
+                as *mut ea::HashTableIterator
+        {
+            crate::zend_alloc::_efree(
+                ea::executor_globals.ht_iterators as *mut std::ffi::c_void,
+            );
+            ea::executor_globals.ht_iterators =
+                &raw mut ea::executor_globals.ht_iterators_slots
+                    as *mut ea::HashTableIterator;
+        }
+        ea::executor_globals.ht_iterators_used = 0;
+        if !ea::executor_globals.get_gc_buffer.start.is_null() {
+            crate::zend_alloc::_efree(
+                ea::executor_globals.get_gc_buffer.start as *mut std::ffi::c_void,
+            );
+            ea::executor_globals.get_gc_buffer.start = std::ptr::null_mut();
+            ea::executor_globals.get_gc_buffer.cur = std::ptr::null_mut();
+            ea::executor_globals.get_gc_buffer.end = std::ptr::null_mut();
+        }
+        crate::zend_weakrefs::zend_weakrefs_shutdown();
+        crate::zend_fibers::zend_fiber_shutdown();
+        c::shutdown_compiler();
+        // Round 507: php_request_shutdown step 14
+        // (main/main.c:2075-2078) — destroy the per-request
+        // stream wrapper/filter/error hash copies
+        // (FG(stream_wrappers) etc., lazily copied from the
+        // persistent globals during the request). The harness
+        // never shut them down, so the copies leaked each
+        // served request; the next request re-copies from the
+        // persistent hashes php_init_stream_wrappers rebuilds
+        // in request_startup.
+        ms::php_shutdown_stream_hashes();
+        // Round 507: destroy the compiler arena, like
+        // zend_deactivate -> shutdown_compiler ->
+        // zend_arena_destroy(CG(arena)) (Zend/zend.c:1393,
+        // zend_compile.c). init_compiler creates a fresh 64 KiB
+        // arena block chain on every request_startup and the
+        // harness never destroyed the old one, so each served
+        // request leaked the whole chain into the MM heap:
+        // measured +341,024 bytes of memory_get_usage() per
+        // idle served request, scattered across the heavy
+        // request chunks so they never became empty/cached for
+        // check_limit to free (gh24777). The chain holds this
+        // request's compile/run-time-cache allocations (the
+        // startup region re-registers every internal function
+        // and class with EG(active) set, so their
+        // run_time_cache/mutable-data allocations land in the
+        // arena; the next request re-registers fresh copies, so
+        // nothing reachable after this tail points into it).
+        // Server mode only, like the symbol-table destroy
+        // above: the CLI/e2e in-process flow keeps its
+        // leak-by-design lifecycle. CG(arena) is nulled so a
+        // second tail cannot double-free; init_compiler
+        // re-creates it next request.
+        let mut arena = c::compiler_globals.arena;
+        c::compiler_globals.arena = std::ptr::null_mut();
+        while !arena.is_null() {
+            let prev = (*arena).prev;
+            crate::zend_alloc::_efree(arena as *mut std::ffi::c_void);
+            arena = prev;
+        }
         crate::zend_alloc::zend_mm_trim_cached_chunks();
         // Lift the limit for the next request's startup region:
         // C's module-startup allocations are persistent and do

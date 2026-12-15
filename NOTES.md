@@ -11721,3 +11721,139 @@ Standing blockers: CGI SAPI, JIT, live MySQL, intl. README
 stays slim. Restart may drop apt installs + dev
 symlinks/headers (loss count 43, .deb copies in tmp/r497/debs
 + tmp/r498/debs + tmp/r502/debs + tmp/r504/debs).
+
+## Round 507: gh24777 closed (per-request MM-heap leak 341024 -> 4016)
+
+Baseline (clean sequential, before changes): 1138/1139 first
+run — scanner A 710/711 (end_to_end_cli_server_head_size_round65
+known server flake, NotConnected panic; single rerun passes),
+B 339/339, small 89. php -m 33 = 33 byte-identical.
+Toolchain symlinks present at start; two service restarts
+during the round dropped apt installs + dev symlinks/headers
+(loss count 43 -> 45; restored from tmp/r497+r498+r504 debs
+plus manual libsqlite3/libonig/libxml2 symlinks each time).
+
+Leak measured with a -S probe (memory_limit=16M, idle/heavy/
+big script, memory_get_usage() per served request):
+- Before: idle used grows exactly +341,024 bytes/request
+  (795,064 -> 1,136,088 -> 1,477,112 -> 1,818,136); heavy
+  requests start failing with soft OOM, the 6 MiB allocation
+  after 8 heavy requests fatals (gh24777 shape). Oracle idle
+  used is flat at 413,624 and heavy/big all succeed.
+- Arena destroy alone: +275,488/request (arena chain is one
+  64 KiB block + 512). The bulk is not registration copies:
+  zend_register_functions/class/constant copies are persistent
+  (malloc), but init_executor's VM stack page is 262,144
+  bytes of MM heap re-created every request_startup and never
+  freed, plus objects-store buckets (8,192), included-files/
+  symtable-cache hashes, handler stacks, etc. In C the fast
+  shutdown path skips individual destroys because
+  shutdown_memory_manager reclaims the whole heap; the
+  harness cannot shut the MM down (Once state points into
+  heap chunks, R506), so every allocation the next
+  request_startup replaces leaked and pinned its chunk.
+- After: +4,016 bytes/request idle; 8 heavy requests all
+  answer, big 6 MiB allocation OK, post idle real_size
+  8 MiB (oracle 8 -> 4 -> 2 MiB over three idle requests;
+  rust stays 8 MiB because trim keeps the shutdown average).
+
+Fix (src/harness.rs request_tail, server mode only, like the
+R506 symbol-table destroy): mirror shutdown_executor's
+non-fast path (Zend/zend_execute_API.c:488-534) +
+shutdown_compiler + php_request_shutdown steps 14-15
+(main/main.c:2075-2081) before the R506 chunk trim:
+zend_vm_stack_destroy, symtable-cache hash destroys,
+included_files destroy, user error/exception handler stack
+destroys, lazy-objects destroy, objects-store destroy,
+in_autoload/ht_iterators/get_gc_buffer frees,
+zend_weakrefs_shutdown, zend_fiber_shutdown,
+shutdown_compiler, php_shutdown_stream_hashes, and
+zend_arena_destroy(CG(arena)) chain walk (CG(arena) nulled;
+init_compiler re-creates it). No persistent-registration or
+separate-startup-heap redesign was needed; the startup region
+still re-runs per served request and its persistent copies
+still leak malloc (not MM) per request — recorded, not
+addressed. Residual +4,016 bytes/request MM leak remains
+(unidentified; stream-hash destroy did not change it),
+down from 341,024.
+
+Multi-request probes (rust vs oracle, same script): user
+function/class/constant defined in one request absent in the
+next; WeakReference, Fiber suspend/resume, error handler,
+stream wrapper registration (gone next request),
+include counter, exception — all match oracle. One mismatch
+found and verified PRE-EXISTING on the unpatched binary
+(rebuilt R506 harness, same sequence): class S with a static
+property declared conditionally fails from the 4th served
+request on ("Access to undeclared static property
+Stringable::$n") — a ce-cache/map_ptr slot collision across
+served requests, not an R507 regression; recorded as a known
+multi-request lifecycle bug for a later round.
+
+Targeted: gh24777 passes (also oom_shutdown_function_next_
+request, php_cli_server_005, gh23425). Standalone sapi_cli
+chunk: oracle 111 pass/1 fail/13 skip, rust 110/2 — the extra
+rust fail is upload_2G (oracle passed standalone instead of
+skipping; the chunk process was OOM-killed by the 2G upload);
+in the full parallel run upload_2G skips on both sides as in
+R506 (sapi_cli 110/110, skip 14).
+
+New e2e round507_server_request_memory_lifecycle in scanner
+A (711 -> 712, B 339 unchanged, B md5 unchanged; A 657,071
+lines): -S server, 8 heavy + big under 16M, idle usage growth
+bounded. Final: A 712/712 + small-before-A clean in the first
+final run, which a service restart then interrupted during B
+(loss 45); after restoring libs, B and the remaining small
+targets were rerun clean — total 1140/1140 (A 712, B 339,
+small 89), recorded honestly rather than as one clean run.
+php -m still 33 = 33 byte-identical.
+
+.phpt full 16-chunk run (offsets/total asserted, sixteen
+EXIT:0, 2026-12-15 08:17:08-08:34:05 UTC): set
+18,579/22,804, oracle 15774 pass / 314 fail / 2491 skip,
+rust 15773 pass / 315 fail, rust-only 1, oracle-only 0,
+both-fail 314. Rust-only is now only
+ext/session/tests/session_regenerate_id_cookie.phpt (CGI
+SAPI, known); gh24777 is out, and the R506 oracle-only flake
+(runtime_compile_time_binary_operands) is gone. kind-diff vs
+R506: 34 measured (string(N) 22 — chunk pids went 6 -> 4
+digits across the restarts; truncation 8; mail_log 2;
+oom_hard_limit_exceeded_during_complilation 2, the R506
+parallel file-collision detail vs this round's normal hard
+limit on both sides). kind-diff vs the R487 anchor: 16
+(string(N) 10, truncation 4, mail_log 2, unclassified 0).
+
+Ledger: 18,579 covered + 4,225 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632,
+ext/phar 597, ext/intl 537 (C++, blocked), ext/bcmath 170,
+ext/zend_test 159, sapi/fpm 159, ext/ldap 145, ext/filter
+131, ext/ffi 113, ext/exif 106, ext/pgsql 106, ext/gmp 99,
+ext/xsl 86, ext/iconv 83, ext/pdo_pgsql 83, sapi/phpdbg 76,
+ext/pcntl 67, ext/fileinfo 65, ext/ftp 65, ext/dba 63,
+ext/posix 63, ext/odbc 55, ext/tokenizer 55, ext/calendar
+54, ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/sodium 32, ext/readline 30, ext/bz2 29, ext/pdo_odbc
+26, sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. README stays slim (status numbers only).
+
+## Next round (508): next extension decision / Composer
+
+Rust-only is down to 1 (CGI SAPI). Options: (a) implement the
+next unimplemented extension by uncovered count — soap 632,
+phar 597, bcmath 170; order decision needed (soap/phar are
+large with libxml/zip deps already landed; bcmath is small
+and self-contained); intl still C++-blocked. (b) Composer
+compatibility verification (user direction 2026-12-15):
+Composer hard-depends on ext-filter (unimplemented, 131
+.phpt), ext-hash and ext-json (landed); its tests also touch
+Phar, iconv, intl (optional) — missing extensions Composer
+needs take priority. Known lifecycle debt: residual
++4,016 bytes/served-request MM leak, persistent-copy malloc
+leak per served request, ce-cache/map_ptr multi-request
+collision (class S static probe above). Standing blockers:
+CGI SAPI, JIT, live MySQL, intl. README stays slim. Restart
+may drop apt installs + dev symlinks/headers (loss count 45,
+.deb copies in tmp/r497/debs + tmp/r498/debs + tmp/r502/debs
++ tmp/r504/debs).
