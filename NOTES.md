@@ -11010,3 +11010,131 @@ intl (C++). Audit of implemented-area tests still owed;
 ledger updated each round. Restart may drop apt installs
 (libcurl/libzip dev) + dev symlinks + llvm-18 (loss count 42,
 .deb copies in tmp/r497/debs + tmp/r498/debs).
+
+## Round 502 (2026-12-15): lexbor html + dom interfaces + ns/tag landed
+
+Scope per the R501 split plan: lexbor html (115 TUs from
+config.m4) + dom interfaces (13) + ns/ns.c + tag/tag.c,
+130 TUs, 25,542 C lines. First restored llvm-18: the restart
+had dropped it and the apt cache (loss count 42, unchanged
+this round — dev symlinks libsqlite3/libonig/libxml2/libcurl/
+libzip were all present). apt-get update stalled on the
+mirror.cogentco.com second URI in ubuntu.sources retrying
+large indexes; dropped that URI (backup in tmp/r502, azure
+mirror only) and apt then installed llvm-18 18.1.3 in ~68s.
+c2rust then failed on missing stddef.h: llvm-18 alone does
+not ship clang resource headers, so clang-18 +
+libclang-18-dev were installed too. .deb copies (12 files,
+148M) kept in tmp/r502/debs for replay.
+
+Transpiled with c2rust (LLVM_CONFIG_PATH=/usr/lib/llvm-18/
+bin/llvm-config, "-D__builtin_assume(x)=", -fsanitize=memory)
+into 238,617 lines of Rust. The html TUs include generated
+tables (tokenizer/state.rs 89,366 lines, html/interface.rs
+51,220), so html gets its own crate crates/lexbor-html
+(115 modules, 218,527 lines incl. lib.rs, opt-level 0 /
+codegen-units 16, R501 split pattern); dom interfaces +
+ns/tag (15 modules, 20,090 lines) join crates/lexbor. The
+two crates build in 7.2s at opt-level 0, no OOM. Main crate
+re-exports lexbor-html from src/lib.rs (same link trick).
+compile_commands.json 549 -> 679 entries (130 TUs cloned
+from the lexbor core entry, verified no template TU left in
+arguments; local, not pushed).
+
+Fixups: 588 forward-declared types (lxb_dom_document_css,
+lxb_html_tree, body/head/form element, ...) were emitted as
+nightly extern types with #![feature(extern_types)] module
+attributes; feature lines stripped and each extern type
+replaced by an opaque #[repr(C)] struct with a zero-size
+field (pointer-only use in those TUs, no module also defines
+the full struct). LEXBOR_SWAR_IS_LITTLE_ENDIAN = 1 in
+tokenizer/state (x86_64 little-endian, R501 url pattern).
+LEXBOR_MEM_ALIGN_STEP usize -> c_ulong cast in dom attr and
+character_data. Gen-shim audit: 559 defined symbols in the
+new modules, no duplicates, overlap with existing defined
+symbols is exactly the 17 stubs they replace (html 11 +
+dom-interface 4 + ns/tag 2); those stubs were removed from
+src/zend_alloc_shim_generated.rs. Lexbor abort stubs
+remaining: 4, all css (lxb_css_parser_init/destroy,
+lxb_css_selectors_parse,
+lxb_css_selector_list_destroy_memory), for R503. No new
+symbol is stubbed; the new modules' externs resolve to
+libc, lexbor core/encoding in crates/ext + crates/lexbor,
+and each other (none references the css stubs directly).
+
+Baseline 1133/1134 first run (A 705/706, sole failure the
+known R62 server header-chunk flake, single run passes;
+B 339/339). php -m rust = oracle, 32 modules identical
+before and after. --re/--ri for all modules: only the known
+version/build-date/PHP_BINARY drift. HTMLDocument probe
+(createFromString parse + saveHtml serialize, title/entity,
+implied li/tbody closing, getElementById,
+getElementsByTagName, innerHTML, createElement/appendChild,
+fragment warning text, loaded order, functions 1177,
+classes 229) byte-identical to the oracle, stderr too.
+querySelector still aborts in the css stub, as expected
+until R503.
+
+Local e2e: new round502_lexbor_html_dom in scanner A
+(706 -> 707, B 339 unchanged; A 656,856 lines;
+oracle-probed output). No stale expectations needed
+updating, none weakened.
+
+Final: first run 1134/1135 (A 706/707, sole failure the
+known R44 server router-decline-static-headers flake,
+single run passes; B 339/339; new e2e passes), first-run
+number recorded not replaced.
+
+.phpt: no new ext dir (ext/lexbor has 0 tests), full chunk
+run total validated 10,184 (a/b/c 1000, d 944, rest 5481,
+pdo 759; offsets 0/1000/2000/3000 asserted), six EXIT:0,
+2026-12-15 01:06:49-01:17:43 UTC. Oracle 8554 pass / 292
+fail / 1338 skip; rust 8393 -> 8508 pass / 338 fail;
+rust-only 161 -> 46 = 45 dom + session_regenerate_id_cookie
+CGI; all 45 dom rust-only now abort in the css stub
+(38 in modern/css_selectors, 7 elsewhere that call
+querySelector: getElementsByClassName_cache_invalidation,
+template_participation, Element_outerHTML x2, gh18090,
+gh21486, xml/gh17572 — failure details checked);
+oracle-only 0, both-fail 292 (set unchanged vs R501).
+Dom itself: rust 723 -> 838/928, oracle 883/928. Per-ext
+rust: standard 3253/3944, spl 786/803, date 694/709, dom
+838/928, reflection 535/545, mbstring 410/454, session
+247/276, openssl 221/238, simplexml 161/168, pcre 160/176,
+curl 157/183, zlib 146/164, zip 121/130, sqlite3 98/104,
+sockets 92/128, json 90/97, pdo_sqlite 90/97, hash 77/86,
+random 69/70, mysqli 69/492, xml 59/75, xmlreader 54/63,
+xmlwriter 52/52, libxml 24/32, pdo_mysql 5/170.
+kind-diff 59 measured round-to-round vs R501 (string(N) 17
+— chunk pids 6-digit in R501, 5-digit this round;
+truncation 24, mail_log 2, and 16 dom tests whose rust
+failure detail changed because the abort point moved
+deeper: 15 from lxb_html_encoding_init to
+lxb_css_parser_init, plus gh25118 from the encoding stub
+to a real memory-limit fatal — classified, not
+unclassified). Against the R487 anchor the same script
+measures 31 (string(N) 10, truncation 18, oom 1, mail_log
+2).
+Remaining not-yet-covered: 22,804 - 10,184 = 12,620
+(ledger unchanged; ext/lexbor contributes 0 .phpt).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli
+125, ctype 49) still owed.
+Local test files A 656,856 lines / 707 tests + B 462,195 /
+339, only local, not pushed.
+
+## Next round (503): lexbor css
+
+R503 lexbor css (26 TUs, 23,220 C lines) — closes the 4
+CSS selector shims and the 45 remaining dom rust-only
+tests; dom programme complete, then gd (libgd dev absent:
+solve reproducibly first, apt libgd-dev, .deb copies kept
+for replay, link both sides against the same system
+libgd). Standing blockers: CGI SAPI
+(session_regenerate_id_cookie rust-only), JIT, live MySQL,
+intl (C++). Audit of implemented-area tests still owed;
+ledger updated each round. Restart may drop apt installs
+(llvm-18/clang-18/libcurl/libzip dev) + dev symlinks (loss
+count 42, .deb copies in tmp/r497/debs + tmp/r498/debs +
+tmp/r502/debs; ubuntu.sources now azure-only, cogentco
+mirror dropped in R502).

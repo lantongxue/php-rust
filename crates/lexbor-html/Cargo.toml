@@ -1,0 +1,15 @@
+[package]
+name = "php-c2rust-lexbor-html"
+version = "0.1.0"
+edition = "2021"
+description = "Round-502 lexbor html modules (115 TUs incl. tokenizer/interface generated tables), split out of crates/ext and crates/lexbor so the generated tables fit the build cell"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_lexbor_html"
+path = "src/lib.rs"
+
+# No dependencies: the translated modules only use core/std and talk
+# to the rest of the translation through extern "C" declarations
+# (linker-resolved), like crates/ext.
+[dependencies]

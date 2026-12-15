@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser"]
+members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html"]
 
 [lib]
 name = "php_c2rust"
@@ -35,6 +35,11 @@ php-c2rust-lexbor-unicode = { path = "crates/lexbor-unicode" }
 php-c2rust-lexbor-encoding-multi = { path = "crates/lexbor-encoding-multi" }
 php-c2rust-lexbor-encoding-single = { path = "crates/lexbor-encoding-single" }
 php-c2rust-uriparser = { path = "crates/uriparser" }
+# Round 502: lexbor html (115 TUs, 218k Rust lines incl. tokenizer/
+# interface generated tables) in its own crate at opt-level 0, same
+# split pattern as round 501; dom interfaces + ns/tag join
+# crates/lexbor. Symbols resolve through extern "C".
+php-c2rust-lexbor-html = { path = "crates/lexbor-html" }
 
 [profile.release.package.php-c2rust-lexbor]
 opt-level = 0
@@ -53,5 +58,9 @@ opt-level = 0
 codegen-units = 16
 
 [profile.release.package.php-c2rust-uriparser]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-lexbor-html]
 opt-level = 0
 codegen-units = 16
