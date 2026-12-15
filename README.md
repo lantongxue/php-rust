@@ -10,29 +10,26 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-15，第 505 轮）
+## 当前状态（2026-12-15，第 506 轮）
 
-- 第 505 轮完成：**已实现区域漏测审计**（自第 487 轮欠账）。
-  Zend/tests、tests/、opcache、uri、pdo、sapi/cli、ctype
-  共 8,055 个原版测试全部纳入对比组；修复审计发现的引擎缺口
-  （method_exists 的 Closure::__invoke、$GLOBALS auto-global
-  注册、-F 与 STDIN 共用 stream、CLI path_translated、
-  variance 报错 %s 替换、CLI server 的 Set-Cookie/空 header、
-  非 UTF-8 argv panic）。
-- 本地测试：**1,138 个**（终版首跑 1138/1138 干净；
-  基线首跑 1135/1137，两个已知服务器抖动单跑通过）。
+- 第 506 轮完成：**关闭 R505 的非 CGI rust 独有失败 19/20**。
+  OOM 8 个、GC/fiber 析构 4 个全关；CLI server 8 个关 7 个
+  （poll 事件循环、实际写 header、WORKERS 多进程等），
+  gh24777 因 harness 每请求重跑启动区在堆上泄漏约 340 KB、
+  挤占缓存 chunk 而仍失败，原因见 NOTES。
+- 本地测试：**1,139 个**（终版 1139/1139 干净；首版终跑
+  scanner A 因符号表销毁范围过大 abort，收窄到 server
+  模式后重跑干净，细节见 NOTES）。
 - `php -m`：Rust 版与 C 版 **33 个模块**逐字节相同。
 - .phpt 对比组：**18,579 / 22,804**（php-src 全部 .phpt），
   未覆盖 **4,225** 个，全部是未实现扩展/SAPI（逐目录台账
-  见 NOTES）。本轮 oracle 15774 通过 / 314 失败 / 2491 跳过，
-  Rust 15752 通过 / 336 失败；Zend 本身 5292/5441，
-  opcache 321/1075 与 oracle 持平（754 跳过）。
-- Rust 独有失败（C 版能过、Rust 版没过）：**23 个**
-  （含 2 个并行抖动，单跑通过）：OOM 报错 8 个、GC/fiber
-  析构 4 个、CLI server 并发/生命周期 8 个、session 的
-  CGI SAPI 1 个，逐个原因见 NOTES。
-- 下一步：关闭上述 rust 独有缺口，或按未覆盖量实现下一个
-  扩展（soap 632、phar 597；intl 为 C++ 单独再议）。
+  见 NOTES）。本轮 oracle 15773 通过 / 315 失败 / 2491 跳过，
+  Rust 15772 通过 / 316 失败。
+- Rust 独有失败（C 版能过、Rust 版没过）：**2 个**——
+  session 的 CGI SAPI 1 个、gh24777（上述启动区泄漏）1 个。
+- 下一步：按未覆盖量实现下一个扩展（soap 632、phar 597、
+  bcmath 170 的顺序待定；intl 为 C++ 单独再议），或先修
+  harness 启动区泄漏关闭 gh24777。
 
 ## 已落地
 

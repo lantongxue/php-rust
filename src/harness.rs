@@ -185,6 +185,7 @@ use std::sync::{Mutex, Once};
 
 static ACTIVATE_INTERNED: Once = Once::new();
 static VM_INIT: Once = Once::new();
+static GC_INIT: Once = Once::new();
 static OUTPUT: Mutex<Vec<u8>> = Mutex::new(Vec::new());
 static OUTPUT_STREAMING: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
@@ -1078,8 +1079,23 @@ pub unsafe fn request_startup() {
     } else {
         Some(crate::zend_alloc_shim::sapi_cli_header_handler)
     };
+    // Round 506: in server mode send_headers is the cli-server
+    // one (sapi_cli_server_send_headers, php_cli_server.c:551):
+    // it writes the header block to the client socket at the
+    // first output/flush and returns SAPI_HEADER_SEND_FAILED
+    // when the write fails, so headers_sent() goes back to
+    // false on a reset connection (gh23425). The CLI no-op
+    // reported success without writing anything. The current
+    // client is registered by cli_server.rs per script dispatch
+    // (begin_script_response); with none registered (static /
+    // error dispatch never calls this) it reports success like
+    // C's NULL-client branch.
     shim::sapi_module.send_headers =
-        Some(crate::zend_alloc_shim::sapi_cli_send_headers);
+        if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+            Some(crate::cli_server::sapi_cli_server_send_headers)
+        } else {
+            Some(crate::zend_alloc_shim::sapi_cli_send_headers)
+        };
     // Round 44: the SAPI flush fn, server mode only (see
     // sapi_server_flush in zend_alloc_shim.rs) — C's cli-server
     // SAPI flushes headers on flush() (sapi_cli_server_flush,
@@ -4019,6 +4035,17 @@ pub unsafe fn request_startup() {
     );
     s::startup_scanner();
     VM_INIT.call_once(|| e::zend_vm_init());
+    // Round 506: zend_post_startup calls gc_init() (Zend/zend.c),
+    // which names the internal gc_destructor_fiber function. The
+    // harness never calls zend_post_startup, so the name stayed
+    // NULL and zend_fetch_debug_backtrace treated the destructor
+    // fiber frame as a dummy frame and skipped it — exception
+    // traces from GC destructors lacked the
+    // "[internal function]: gc_destructor_fiber()" frame
+    // (destructors_004, oss-fuzz-471533782-001/002). Once, like
+    // zend_post_startup; interned strings are already activated
+    // by both callers of request_startup.
+    GC_INIT.call_once(|| unsafe { crate::zend_gc::gc_init() });
     // `zend_activate` (Zend/zend.c:1070) calls zend_init_exception_op()
     // after zend_vm_init (1008): it fills EG(exception_op)[0..2] with
     // ZEND_HANDLE_EXCEPTION ops. Without it the throw path sets
@@ -4964,6 +4991,18 @@ unsafe extern "C" fn cli_error_cb(
             (*cg).last_error_file = std::mem::transmute(file_zstr);
             (*cg).last_error_lineno = error_lineno as i32;
         }
+    }
+    // Round 506: mirror php_error_cb's OOM output discard
+    // (main/main.c:1428-1431): while reporting a memory-limit
+    // fatal, discard all output buffers (unless a handler is
+    // running) so buffered content is not flushed ahead of the
+    // fatal. The hand-written mirror lacked it, so ob content
+    // leaked before the "Allowed memory size" fatal
+    // (bug45392, oom_gzpassthru/readgzfile).
+    if crate::zend_alloc::zend_alloc_in_memory_limit_error_reporting()
+        && mo::php_output_get_status() & mo::PHP_OUTPUT_LOCKED == 0
+    {
+        mo::php_output_discard_all();
     }
     // Round 16: mirror php_error_cb (main/main.c) — only display when
     // the type is in EG(error_reporting) (or is a core error). Without
@@ -7110,6 +7149,22 @@ unsafe fn eval_code_unit_full(
     // func_info database.
     let mut retval: e::zval = std::mem::zeroed();
     e::zend_execute(op_array as *mut e::zend_op_array, &mut retval);
+    // Round 506: mirror zend_execute_script (Zend/zend.c:1999-2002) —
+    // a delayed OOM queued by an allocation that crossed the soft
+    // limit is delivered here when no VM interrupt / call check
+    // delivered it during execution (concat/SplFixedArray clone as
+    // the last statement, gzpassthru/simplexml loops that stop on
+    // ZEND_HAS_OOM and return). The harness never delivered it: the
+    // script exited 0 with no fatal and the output buffers flushed
+    // whole. zend_handle_delayed_oom prints the "Allowed memory
+    // size" fatal (discarding output buffers via php_error_cb) and
+    // leaves an unwind-exit exception, which the cli_mode branch
+    // below must report as the fatal it is (exit 255), not as a
+    // plain exit() — track that it fired.
+    let delayed_oom_fired = ea::executor_globals.delayed_oom.state as u32 != 0;
+    if delayed_oom_fired {
+        crate::zend_alloc::zend_handle_delayed_oom();
+    }
     // Round 43: the script's return value (IS_UNDEF when it never
     // returned — throw, exit(), or no return statement). Only the
     // exact `false` matters (the router-decline test); read it now,
@@ -7134,6 +7189,13 @@ unsafe fn eval_code_unit_full(
         let ex_obj = ea::executor_globals.exception;
         if ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
             ea::executor_globals.exception = std::ptr::null_mut();
+            // Round 506: an unwind-exit left by the delayed-OOM
+            // delivery above is a fatal (zend_exception_error
+            // returns FAILURE for it and do_cli exits 255), not an
+            // exit() carrying EG(exit_status).
+            if delayed_oom_fired {
+                return (Some(255), true, false);
+            }
             return (None, true, retval_is_false);
         }
         // Uncaught exception: mirror php_execute_script, which calls
@@ -7449,6 +7511,12 @@ unsafe fn run_script_inner(
     // strip, --ini) must not see a stale true from an earlier
     // request.
     ROUTER_HEADERS_SENT.store(false, std::sync::atomic::Ordering::SeqCst);
+    // Round 506: same reset for SERVER_DISCARD_HEADERS (see its
+    // definition) — set in the Execute arm when a router
+    // declines to a static file, so the request tail's
+    // sapi_send_headers discards instead of writing the router
+    // header block ahead of the static dispatch.
+    SERVER_DISCARD_HEADERS.store(false, std::sync::atomic::Ordering::SeqCst);
     // Round 49: same reset for STARTUP_OUTPUT_SENT (see the
     // X-Powered-By block) — a request with no POST overrun must
     // not inherit a stale true from an earlier request.
@@ -7780,6 +7848,17 @@ unsafe fn run_script_inner(
     // still run with the 8 MiB default limit. Cheap (one
     // /proc/self/maps scan) and idempotent, so per request is fine.
     crate::zend_call_stack::zend_call_stack_init();
+    // Round 506: re-apply the script memory limit in server
+    // mode (the tail lifted it for the startup region — see
+    // request_tail). After the -d loop so PG(memory_limit)
+    // holds the -d value; forced, because real_size may
+    // already exceed it from startup allocations and
+    // zend_set_memory_limit would refuse.
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        crate::zend_alloc::zend_mm_force_memory_limit(
+            mm::core_globals.memory_limit as usize,
+        );
+    }
     // Round 48: mirror php_request_startup's X-Powered-By
     // (main/main.c, translated in main_main.rs:6079): `if
     // (PG(expose_php) && !SG(headers_sent))
@@ -8215,6 +8294,15 @@ unsafe fn run_script_inner(
         )
     };
     ROUTER_DECLINED.store(is_router && declined, std::sync::atomic::Ordering::SeqCst);
+    // Round 506: C's decline-to-static path swaps send_headers
+    // to sapi_cli_server_discard_headers for php_request_shutdown
+    // (php_cli_server.c:2358-2370), so router headers not yet
+    // sent during execution are discarded, never written ahead
+    // of the static dispatch. Mirror with the flag the
+    // cli-server send_headers checks (see SERVER_DISCARD_HEADERS).
+    if declined && matches!(decline, Some(DeclineTarget::Static)) {
+        SERVER_DISCARD_HEADERS.store(true, std::sync::atomic::Ordering::SeqCst);
+    }
     // Round 44: sample SG(headers_sent) at the end of the
     // execute phase (see ROUTER_HEADERS_SENT) — before
     // request_tail() below flushes any ob_start() buffers, whose
@@ -8284,6 +8372,14 @@ unsafe fn request_tail() {
     // then reads "PHP Request Shutdown" instead of "Unknown"
     // (ext/session's RSHUTDOWN flush warnings exposed it).
     ea::executor_globals.flags |= mm::EG_FLAGS_IN_SHUTDOWN as u8;
+    // Round 506: php_request_shutdown resets EG(delayed_oom).state
+    // to NONE at entry (main/main.c:1992) and again at the end
+    // (main.c:2087, after shutdown_memory_manager). The harness
+    // never reset it, so an OOM queued by a shutdown function
+    // leaked into the next request in the same process (the -S
+    // server: the next request's first zend_call_function saw
+    // ZEND_HAS_OOM and unwound — oom_shutdown_function_next_request).
+    ea::executor_globals.delayed_oom.state = ea::ZEND_OOM_STATE_NONE;
     // Round 18: putenv_ht RSHUTDOWN (ext/standard/
     // basic_functions.c, PHP_RSHUTDOWN_FUNCTION(basic):
     // zend_hash_destroy(&BG(putenv_ht))) — the pair of the RINIT
@@ -8498,6 +8594,67 @@ unsafe fn request_tail() {
     // lib-test process) and set vm_interrupt on unrelated code.
     ea::zend_unset_timeout();
     zsig::zend_signal_deactivate();
+    // Round 506: destroy the symbol table, like
+    // zend_shutdown_executor_values' non-fast path
+    // (Zend/zend_execute_API.c:291). Release C takes the fast
+    // path and shutdown_memory_manager reclaims the whole heap
+    // instead; the harness never shuts the MM down (its
+    // per-request rebuild design keeps process state in the
+    // heap), so user variables leaked every request — a served
+    // script's $a of 12000 strings stayed allocated across
+    // requests, real_size grew by chunks per request, and the
+    // fourth heavy request hit the hard limit and killed the
+    // server (gh24777). Destroying the table frees the values
+    // (arrays/strings/superglobals; objects were already
+    // destructed above) so their pages/chunks return to the
+    // allocator and check_limit can free cached chunks. Guarded
+    // on arData and zeroed after, so a tail that runs before
+    // init_executor (startup fatal) or twice cannot double-free;
+    // init_executor re-inits the table next request.
+    // Server mode only: in the CLI/e2e in-process flow the
+    // destroy corrupts the heap over many sequential requests
+    // (probed: scanner A aborts with "zend_mm_heap corrupted"
+    // after ~544 tests; resource/superglobal zvals in the
+    // table outlive the tail's resource-list destroy in ways
+    // the harness's leak-by-design lifecycle relied on). A
+    // served request is a real request boundary, and the
+    // symbol values must be freed there or heavy scripts leak
+    // across requests (gh24777).
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !ea::executor_globals.symbol_table.c2rust_unnamed.arData.is_null()
+    {
+        crate::zend_hash::zend_hash_graceful_reverse_destroy(std::mem::transmute(
+            &raw mut ea::executor_globals.symbol_table,
+        ));
+        std::ptr::write_bytes(&raw mut ea::executor_globals.symbol_table, 0, 1);
+    }
+    // Round 506: in server mode, trim cached MM chunks and
+    // re-apply the memory limit at request end, mirroring
+    // php_request_shutdown step 15 (main/main.c:2083-2092:
+    // shutdown_memory_manager + zend_set_memory_limit). The
+    // full MM shutdown cannot run here (harness Once state
+    // points into heap chunks; the next served request
+    // corrupts — probed), so only shutdown's cached-chunk
+    // trimming runs (zend_alloc::zend_mm_trim_cached_chunks).
+    // Without it real_size stayed at the high-water mark
+    // across served requests and a huge allocation after
+    // heavy requests queued a delayed OOM (gh24777).
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        crate::zend_alloc::zend_mm_trim_cached_chunks();
+        // Lift the limit for the next request's startup region:
+        // C's module-startup allocations are persistent and do
+        // not count against the request limit, while the
+        // harness re-runs its startup region in the MM heap
+        // every served request — with the script's limit still
+        // in force, startup allocations queue a delayed OOM
+        // and RINITs fail (probed: uri RINIT assert after heavy
+        // requests). run_script_inner re-applies
+        // PG(memory_limit) after the -d loop, before execution.
+        crate::zend_alloc::zend_mm_force_memory_limit(usize::MAX);
+    }
+    // Round 506: end-of-shutdown delayed-OOM reset (see the entry
+    // reset above; main/main.c:2087).
+    ea::executor_globals.delayed_oom.state = ea::ZEND_OOM_STATE_NONE;
 }
 // ---------------------------------------------------------------------------
 // Built-in server support (round 19, -S; src/cli_server.rs).
@@ -8754,6 +8911,23 @@ pub static ROUTER_HEADERS_SENT: std::sync::atomic::AtomicBool =
 /// -S server reads it, right after a router dispatch.
 pub fn router_headers_sent() -> bool {
     ROUTER_HEADERS_SENT.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+/// Round 506: whether the cli-server send_headers must discard
+/// instead of writing — C swaps in sapi_cli_server_discard_headers
+/// for php_request_shutdown when a router declines to a static
+/// file (php_cli_server.c:2358-2370), so a silent/ob-buffered
+/// router's headers never reach the wire ahead of the static
+/// dispatch. Set in the Execute arm on a static decline, reset
+/// at the top of run_script_inner; read by
+/// cli_server::sapi_cli_server_send_headers.
+pub static SERVER_DISCARD_HEADERS: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Returns true when send_headers must discard (see
+/// SERVER_DISCARD_HEADERS). Only cli_server.rs reads it.
+pub fn server_discard_headers() -> bool {
+    SERVER_DISCARD_HEADERS.load(std::sync::atomic::Ordering::SeqCst)
 }
 
 /// Round 49: whether any output was written to the capture during

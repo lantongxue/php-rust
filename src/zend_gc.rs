@@ -4060,7 +4060,22 @@ unsafe extern "C" fn zend_gc_check_root_tmpvars() {
     while !ex.is_null() {
         let mut func: *mut zend_function = (*ex).func;
         if !(func.is_null() || !((*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)) {
-            let mut op_num: uint32_t = (*ex).opline.offset_from((*(*ex).func).op_array.opcodes)
+            // Round 506: when a GC destructor threw, the frame's
+            // opline is ZEND_HANDLE_EXCEPTION and the live ranges
+            // must be evaluated at opline_before_exception
+            // (Zend/zend_gc.c zend_gc_check_root_tmpvars /
+            // zend_gc_remove_root_tmpvars). The translation lacked
+            // this, so a live loop tmpvar was not re-rooted after a
+            // throwing GC destructor and leaked (gc_054).
+            let mut opline: *const zend_op = (*ex).opline;
+            if (*opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION {
+                opline = executor_globals.opline_before_exception;
+                if opline.is_null() {
+                    ex = (*ex).prev_execute_data;
+                    continue;
+                }
+            }
+            let mut op_num: uint32_t = opline.offset_from((*(*ex).func).op_array.opcodes)
                 as ::core::ffi::c_long as uint32_t;
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*func).op_array.last_live_range as uint32_t {
@@ -4095,7 +4110,22 @@ unsafe extern "C" fn zend_gc_remove_root_tmpvars() {
     while !ex.is_null() {
         let mut func: *mut zend_function = (*ex).func;
         if !(func.is_null() || !((*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)) {
-            let mut op_num: uint32_t = (*ex).opline.offset_from((*(*ex).func).op_array.opcodes)
+            // Round 506: when a GC destructor threw, the frame's
+            // opline is ZEND_HANDLE_EXCEPTION and the live ranges
+            // must be evaluated at opline_before_exception
+            // (Zend/zend_gc.c zend_gc_check_root_tmpvars /
+            // zend_gc_remove_root_tmpvars). The translation lacked
+            // this, so a live loop tmpvar was not re-rooted after a
+            // throwing GC destructor and leaked (gc_054).
+            let mut opline: *const zend_op = (*ex).opline;
+            if (*opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION {
+                opline = executor_globals.opline_before_exception;
+                if opline.is_null() {
+                    ex = (*ex).prev_execute_data;
+                    continue;
+                }
+            }
+            let mut op_num: uint32_t = opline.offset_from((*(*ex).func).op_array.opcodes)
                 as ::core::ffi::c_long as uint32_t;
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*func).op_array.last_live_range as uint32_t {

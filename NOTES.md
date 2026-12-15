@@ -11585,3 +11585,139 @@ intl still C++-blocked). Standing blockers: CGI SAPI, JIT, live
 MySQL, intl. README stays slim. Restart may drop apt installs +
 dev symlinks/headers (loss count 43, .deb copies in tmp/r497/debs
 + tmp/r498/debs + tmp/r502/debs + tmp/r504/debs).
+
+## Round 506: rust-only gap closure (19/20 closed, gh24777 blocked)
+
+Baseline (clean sequential, before changes): 1138/1138
+(scanner A 710 + B 339 + 16 small targets 89), php -m 33 = 33
+byte-identical. Toolchain symlinks/headers present, no new
+loss (count stays 43). Final: 1139/1139 (A 711 with the new
+round506 e2e, B 339 md5 unchanged, small 89) — but recorded
+honestly: the first final run aborted scanner A
+("zend_mm_heap corrupted" after ~544 tests single-threaded)
+because the new symbol-table destroy ran in every mode; it
+is now server-mode only (see below) and the rerun is clean.
+php -m still 33 = 33 byte-identical.
+
+.phpt full 16-chunk run (offsets/total asserted, sixteen
+EXIT:0): set 18,579/22,804, oracle 15773 pass / 315 fail /
+2491 skip, rust 15772 pass / 316 fail, rust-only 2,
+oracle-only 1, both-fail 314. Rust-only is now only
+ext/session/tests/session_regenerate_id_cookie.phpt (CGI
+SAPI, known) and sapi/cli/tests/gh24777.phpt (blocked,
+below). Oracle-only runtime_compile_time_binary_operands
+is a parallel flake (both pass single-run; it was the R505
+rust-only flake). kind-diff vs R505: 12 measured
+(truncation 8, mail_log 2, gh24777 output-kind change from
+server-death HTTP failure to soft-OOM fatal, and
+oom_hard_limit_exceeded_during_complilation parallel
+file-collision flake — single-run output is the R505 hard
+limit kind on both sides). kind-diff vs the R487 anchor: 4
+(truncation 2, mail_log 2, unclassified 0).
+
+Disposition of the 20 R505 non-CGI rust-only failures:
+
+OOM error/lifetime (8/8 fixed):
+- concat/bug79836_4, oom_SplFixedArray_copy_ctor,
+  simplexml oom_array_cast, zlib oom_gzpassthru +
+  oom_readgzfile: delayed OOM was never delivered when no
+  VM interrupt/call check fired — harness now mirrors
+  zend_execute_script's post-execute zend_handle_delayed_oom
+  (exit 255, not exit()).
+- tests/lang/bug45392 + the zlib pair: cli_error_cb lacked
+  php_error_cb's output-buffer discard while reporting a
+  memory-limit fatal; buffered content leaked ahead of the
+  fatal. Discard added (unless handler locked).
+- gh11189 + gh11189_1: the discard also stops the ob
+  handler running at request-tail flush and appending past
+  the hard limit; plus zend_mm_check_limit now frees cached
+  chunks while over the soft limit before the hard check
+  (Zend/zend_alloc.c loop the translation predated).
+
+GC/fiber destructors (4/4 fixed):
+- fibers/destructors_004, oss-fuzz-471533782-001/002:
+  gc_init() was never called (harness never runs
+  zend_post_startup), so gc_destructor_fiber.function_name
+  stayed NULL and backtraces skipped the frame as a dummy.
+  gc_init now runs Once in request_startup.
+- gc_054: zend_gc_check/remove_root_tmpvars lacked the
+  ZEND_HANDLE_EXCEPTION -> opline_before_exception live
+  range evaluation; a live loop tmpvar was not re-rooted
+  after a throwing GC destructor and leaked.
+
+CLI server concurrency/lifecycle (7/8 fixed):
+- bug73630a, cli_server_fragmented_path,
+  cli_server_persistent_string002: sequential accept/read
+  replaced with a poll event loop + incremental
+  parse_request_buffer (NeedMore/Complete/Fail); complete
+  requests dispatch sequentially, incomplete connections no
+  longer starve later ones. Head 80 KiB limit, chunked and
+  trailer rules preserved in slice form.
+- php_cli_server_005: trailing CR/LF past the body is
+  consumed as next-message leading empty lines (s_start_req)
+  instead of dropping the request; other extra bytes still
+  drop (pipelining rule kept).
+- gh23425: sapi_cli_server_send_headers now writes the
+  header block to the real client socket at first
+  output/flush and returns SEND_FAILED on a short write, so
+  headers_sent() is false after a reset connection.
+  Decline-to-static discards unsent router headers
+  (SERVER_DISCARD_HEADERS, C's discard swap).
+- oom_shutdown_function_next_request: request_tail resets
+  EG(delayed_oom).state at entry and end like
+  php_request_shutdown; a shutdown-function OOM no longer
+  leaks into the next request.
+- php_cli_server_pdeathsig: PHP_CLI_SERVER_WORKERS=N>1
+  forks N workers (master also serves), each worker installs
+  PR_SET_PDEATHSIG=SIGTERM + ppid check; log lines get the
+  [pid] prefix; <=1 prints C's bare stderr line.
+- gh24777 BLOCKED (1 remaining): the allocator fix itself
+  is in (check_limit frees cached chunks; symbol table is
+  destroyed at served-request tail; cached chunks trimmed
+  to the shutdown average; limit lifted for the startup
+  region and re-applied before execution). The server no
+  longer dies — heavy requests answer 200 with a soft OOM
+  fatal — but the final 6 MiB allocation still queues a
+  delayed OOM. Root cause is harness lifecycle, measured:
+  request_startup re-runs the whole module-startup region
+  in the MM heap every served request and leaks ~340 KB of
+  MM allocations per request (function/class/constant
+  registration copies), scattered across the heavy chunks
+  so they never become empty/cached; real_size stays
+  ~18 MiB with no cached chunks for check_limit to free.
+  The full shutdown_memory_manager cannot run (probed:
+  second served request dies — Once state points into heap
+  chunks), and destroying the symbol table outside server
+  mode corrupts the e2e heap (above). Closing this needs
+  the startup region to stop leaking into the request heap
+  (persistent registration or a separate startup heap).
+
+Ledger: 18,579 covered + 4,225 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632,
+ext/phar 597, ext/intl 537 (C++, blocked), ext/bcmath 170,
+ext/zend_test 159, sapi/fpm 159, ext/ldap 145, ext/filter
+131, ext/ffi 113, ext/exif 106, ext/pgsql 106, ext/gmp 99,
+ext/xsl 86, ext/iconv 83, ext/pdo_pgsql 83, sapi/phpdbg 76,
+ext/pcntl 67, ext/fileinfo 65, ext/ftp 65, ext/dba 63,
+ext/posix 63, ext/odbc 55, ext/tokenizer 55, ext/calendar
+54, ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/sodium 32, ext/readline 30, ext/bz2 29, ext/pdo_odbc
+26, sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. README stays slim (status numbers only).
+
+## Next round (507): next extension decision / gh24777 lifecycle
+
+Rust-only is down to 2 (CGI SAPI + gh24777). Options:
+(a) implement the next unimplemented extension by uncovered
+count — soap 632, phar 597, bcmath 170; order decision
+needed (soap/phar are large with libxml/zip deps already
+landed; bcmath is small and self-contained); intl still
+C++-blocked. (b) Fix the harness startup-region leak
+(persistent registration / separate startup heap) to close
+gh24777 and make served-request memory accounting match C.
+Standing blockers: CGI SAPI, JIT, live MySQL, intl. README
+stays slim. Restart may drop apt installs + dev
+symlinks/headers (loss count 43, .deb copies in tmp/r497/debs
++ tmp/r498/debs + tmp/r502/debs + tmp/r504/debs).

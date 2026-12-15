@@ -2146,6 +2146,23 @@ unsafe extern "C" fn zend_mm_check_limit(
                 *did_gc = true_0 != 0;
             }
         }
+        // Round 506: cached chunks are free memory but counted in
+        // real_size — C frees them while over the soft limit before
+        // the hard-limit check (Zend/zend_alloc.c zend_mm_check_limit;
+        // gh24777). The translation predated that loop, so cached
+        // chunks from earlier allocations/requests inflated real_size
+        // and tripped the hard limit (gh11189, gh24777).
+        while gc
+            && !(*heap).cached_chunks.is_null()
+            && ((*heap).limit < (*heap).real_size
+                || add_size > (*heap).limit.wrapping_sub((*heap).real_size))
+        {
+            let p = (*heap).cached_chunks;
+            (*heap).cached_chunks = (*p).next;
+            zend_mm_chunk_free(heap, p as *mut ::core::ffi::c_void, ZEND_MM_CHUNK_SIZE);
+            (*heap).cached_chunks_count -= 1;
+            (*heap).real_size = (*heap).real_size.wrapping_sub(ZEND_MM_CHUNK_SIZE);
+        }
         if !(*heap).fallible
             && add_size > (*heap).hard_limit.wrapping_sub((*heap).real_size)
         {
@@ -6110,6 +6127,60 @@ pub unsafe extern "C" fn shutdown_memory_manager(
     mut full_shutdown: bool,
 ) {
     zend_mm_shutdown(alloc_globals.mm_heap, full_shutdown, silent);
+}
+/// Round 506: the cached-chunk trimming half of
+/// zend_mm_shutdown (Zend/zend_alloc.c:2663-2672), without
+/// reclaiming active allocations: update the average chunk
+/// count from the peak, free cached chunks beyond the
+/// average, and reset the peak to the active chunk count.
+/// php_request_shutdown runs the full shutdown_memory_manager
+/// (main/main.c:2083), which also moves every active chunk
+/// into the cache and reinitializes the heap; the harness
+/// cannot do that in server mode — its per-process Once state
+/// (interned-string table, module registry, ini hash) points
+/// into heap chunks and the next served request corrupts
+/// (probed: second request dies). Trimming only the cached
+/// chunks keeps real_size from staying at the high-water mark
+/// across served requests, which is what gh24777 needs: after
+/// heavy requests the cached chunks are freed down to the
+/// average, so a later huge allocation fits under the limit
+/// (check_limit can also free the rest). Called from the
+/// harness request tail in server mode, followed by
+/// zend_set_memory_limit(PG(memory_limit)) like
+/// php_request_shutdown (main/main.c:2092).
+pub unsafe fn zend_mm_trim_cached_chunks() {
+    let heap = alloc_globals.mm_heap;
+    if heap.is_null() {
+        return;
+    }
+    (*heap).avg_chunks_count =
+        ((*heap).avg_chunks_count + (*heap).peak_chunks_count as f64) / 2.0;
+    while (*heap).cached_chunks_count as f64 + 0.9 > (*heap).avg_chunks_count
+        && !(*heap).cached_chunks.is_null()
+    {
+        let p = (*heap).cached_chunks;
+        (*heap).cached_chunks = (*p).next;
+        zend_mm_chunk_free(heap, p as *mut ::core::ffi::c_void, ZEND_MM_CHUNK_SIZE);
+        (*heap).cached_chunks_count -= 1;
+        (*heap).real_size = (*heap).real_size.wrapping_sub(ZEND_MM_CHUNK_SIZE);
+    }
+    (*heap).peak_chunks_count = (*heap).chunks_count;
+}
+/// Round 506: force the heap soft/hard limit without
+/// zend_set_memory_limit's below-current-usage failure path.
+/// The harness server tail lifts the limit for the next
+/// request's startup region (see harness request_tail) and
+/// re-applies PG(memory_limit) before execution; real_size
+/// may already exceed it from leaked startup allocations, in
+/// which case zend_set_memory_limit would refuse and leave
+/// the script unlimited.
+pub unsafe fn zend_mm_force_memory_limit(memory_limit: usize) {
+    let heap = alloc_globals.mm_heap;
+    if heap.is_null() {
+        return;
+    }
+    (*heap).limit = memory_limit.min(ZEND_MM_LIMIT_MAX);
+    zend_mm_update_hard_limit(heap);
 }
 #[no_mangle]
 pub unsafe extern "C" fn refresh_memory_manager() {

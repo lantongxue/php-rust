@@ -1384,6 +1384,14 @@ fn log_date() -> String {
 /// unbuffered); eprintln! does the same. Used for the banner, the
 /// Accepted/Closing lines, the Invalid-request lines and the
 /// per-request response lines.
+/// Round 506: PHP_CLI_SERVER_WORKERS value (C's
+/// php_cli_server_workers_max, php_cli_server.c:117): 0 when the
+/// env var is absent, the parsed value otherwise. Log lines
+/// carry a "[pid] " prefix when it is > 1
+/// (sapi_cli_server_log_write, php_cli_server.c:790-794).
+static WORKERS_MAX: std::sync::atomic::AtomicI64 =
+    std::sync::atomic::AtomicI64::new(0);
+
 fn log_line(msg: &str) {
     // Round 497: write ignoring errors, like C's fprintf(stderr)
     // in php_cli_server_logf. eprintln! panics on EPIPE, which
@@ -1392,7 +1400,16 @@ fn log_line(msg: &str) {
     // exactly that (fclose($pipes[2])), so every curl test using
     // the local test server failed to connect.
     use std::io::Write as _;
-    let _ = writeln!(std::io::stderr(), "[{}] {msg}", log_date());
+    if WORKERS_MAX.load(std::sync::atomic::Ordering::SeqCst) > 1 {
+        let _ = writeln!(
+            std::io::stderr(),
+            "[{}] [{}] {msg}",
+            std::process::id(),
+            log_date()
+        );
+    } else {
+        let _ = writeln!(std::io::stderr(), "[{}] {msg}", log_date());
+    }
     let _ = std::io::stderr().flush();
 }
 
@@ -1544,6 +1561,65 @@ fn log_response(req: &Request, status: i32, peer: &str, message: Option<&str>) {
         }
     }
     log_line(&line);
+}
+
+/// Round 506: php_cli_server_startup_workers
+/// (php_cli_server.c:2530-2570). PHP_CLI_SERVER_WORKERS=N>1
+/// forks N worker processes; the master keeps serving too
+/// (N+1 processes total, all accepting on the shared
+/// non-blocking listen socket). Each worker installs
+/// PR_SET_PDEATHSIG=SIGTERM and exits if the master already
+/// died (php_cli_server_worker_install_pdeathsig,
+/// php_cli_server.c:2513-2528), so killing the master
+/// terminates the workers (php_cli_server_pdeathsig). A value
+/// <= 1 prints C's bare stderr line and serves single-process.
+/// Called after module startup and bind, before the banner —
+/// C forks in the server ctor (php_cli_server.c:2614) after
+/// php_module_startup, and every process then prints the
+/// banner. Fork failure keeps the workers forked so far
+/// (workers_max = i+1, like C).
+fn startup_workers() {
+    let workers = match std::env::var("PHP_CLI_SERVER_WORKERS") {
+        Ok(v) => v,
+        Err(_) => return,
+    };
+    // ZEND_ATOL is atol: leading whitespace, sign, digits.
+    let s = workers.trim_start();
+    let (sign, digits) = match s.strip_prefix('-') {
+        Some(rest) => (-1i64, rest),
+        None => (1i64, s.strip_prefix('+').unwrap_or(s)),
+    };
+    let mut n: i64 = 0;
+    for b in digits.bytes() {
+        if !b.is_ascii_digit() {
+            break;
+        }
+        n = n.saturating_mul(10).saturating_add((b - b'0') as i64);
+    }
+    let n = sign.saturating_mul(n);
+    WORKERS_MAX.store(n, std::sync::atomic::Ordering::SeqCst);
+    if n <= 1 {
+        eprintln!("number of workers must be larger than 1");
+        return;
+    }
+    let master = unsafe { libc::getpid() };
+    for i in 0..n {
+        let pid = unsafe { libc::fork() };
+        if pid < 0 {
+            WORKERS_MAX.store(i + 1, std::sync::atomic::Ordering::SeqCst);
+            return;
+        }
+        if pid == 0 {
+            // Worker: die with the master.
+            unsafe {
+                libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
+                if libc::getppid() != master {
+                    libc::_exit(1);
+                }
+            }
+            return;
+        }
+    }
 }
 
 pub fn run_server(cfg: ServerConfig) -> i32 {
@@ -1701,6 +1777,10 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     // It also runs run_script_inner's pre-startup setup (MM init,
     // cli_error_cb, interned-strings activation) itself.
     unsafe { crate::harness::server_module_startup() };
+    // Round 506: fork workers here (see startup_workers) — C
+    // forks in the ctor after listen, before the banner, so
+    // every process prints its own banner line.
+    startup_workers();
     print_banner(&ctx.host, ctx.port);
 
     // Round 60: C's do_cli_server runs zend_signal_init() here,
@@ -1722,25 +1802,161 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     // for the error pages — see below).
     unsafe { crate::zend_signal::zend_signal_init() };
 
-    // Sequential accept loop (C's default single process). C logs
-    // one line per connection open ("Accepted") and close
-    // ("Closing", php_cli_server.c:2763, 2031) around whatever the
-    // connection does — a bare probe connection that never sends a
-    // request gets the "unused speculative preconnection" line in
-    // between (see handle_connection).
-    for stream in listener.incoming() {
-        match stream {
-            Ok(s) => {
-                let _ = s.set_nodelay(true);
-                let peer = s
-                    .peer_addr()
-                    .map(|a| a.to_string())
-                    .unwrap_or_default();
-                log_line(&format!("{peer} Accepted"));
-                handle_connection(s, &ctx, &peer);
-                log_line(&format!("{peer} Closing"));
+    // Round 506: poll event loop, like C's
+    // php_cli_server_poller (php_cli_server.c:2763 accept,
+    // 2668 recv_event_read_request). The old sequential
+    // accept/read loop starved every later connection behind
+    // an incomplete first request: an idle or fragmented
+    // first connection blocked the second request until the
+    // test timed out (bug73630a, cli_server_fragmented_path,
+    // cli_server_persistent_string002). Now each connection
+    // buffers its bytes and is parsed incrementally
+    // (parse_request_buffer); a complete request is dispatched
+    // sequentially (PHP execution stays single-process), and
+    // incomplete ones wait while others are serviced. The
+    // listen socket is non-blocking (C sets it so for worker
+    // processes, php_cli_server.c:2604-2612); client sockets
+    // are non-blocking while reading and switched back to
+    // blocking for the dispatch writes. C logs "Accepted" on
+    // accept and "Closing" after dispatch/drop
+    // (php_cli_server.c:2763, 2031); a bare probe connection
+    // gets the speculative-preconnection line in between.
+    let _ = listener.set_nonblocking(true);
+    struct Client {
+        stream: TcpStream,
+        peer: String,
+        buf: Vec<u8>,
+    }
+    let mut clients: Vec<Client> = Vec::new();
+    loop {
+        let mut fds: Vec<libc::pollfd> = Vec::with_capacity(clients.len() + 1);
+        fds.push(libc::pollfd {
+            fd: std::os::unix::io::AsRawFd::as_raw_fd(&listener),
+            events: libc::POLLIN,
+            revents: 0,
+        });
+        for c in &clients {
+            fds.push(libc::pollfd {
+                fd: std::os::unix::io::AsRawFd::as_raw_fd(&c.stream),
+                events: libc::POLLIN,
+                revents: 0,
+            });
+        }
+        let rc = unsafe { libc::poll(fds.as_mut_ptr(), fds.len() as libc::nfds_t, -1) };
+        if rc < 0 {
+            // EINTR (a signal handler ran) or a transient error:
+            // keep serving, like C's poller loop.
+            continue;
+        }
+        // Accept every pending connection.
+        if fds[0].revents & libc::POLLIN != 0 {
+            loop {
+                match listener.accept() {
+                    Ok((s, _)) => {
+                        let _ = s.set_nodelay(true);
+                        let _ = s.set_nonblocking(true);
+                        let peer = s
+                            .peer_addr()
+                            .map(|a| a.to_string())
+                            .unwrap_or_default();
+                        log_line(&format!("{peer} Accepted"));
+                        clients.push(Client {
+                            stream: s,
+                            peer,
+                            buf: Vec::new(),
+                        });
+                    }
+                    Err(_) => break,
+                }
             }
-            Err(_) => continue,
+        }
+        // Service readable clients (indices into the pre-accept
+        // snapshot: fds[1..] correspond to clients[0..snapshot]).
+        let snapshot = fds.len() - 1;
+        let mut i = 0;
+        while i < snapshot && i < clients.len() {
+            let revents = fds[i + 1].revents;
+            if revents & (libc::POLLIN | libc::POLLHUP | libc::POLLERR) == 0 {
+                i += 1;
+                continue;
+            }
+            let mut chunk = [0u8; 16384];
+            let read_result = clients[i].stream.read(&mut chunk);
+            let outcome = match read_result {
+                Ok(0) => {
+                    // EOF: a complete buffered message would
+                    // already have dispatched; NeedMore here is
+                    // EOF before/during the request.
+                    match parse_request_buffer(&clients[i].buf) {
+                        ParseOutcome::Complete(req) => ParseOutcome::Complete(req),
+                        ParseOutcome::Fail(f) => ParseOutcome::Fail(f),
+                        ParseOutcome::NeedMore => ParseOutcome::Fail(
+                            if clients[i].buf.is_empty() {
+                                ReadFail::EofBeforeRequest
+                            } else {
+                                ReadFail::EofDuringRequest
+                            },
+                        ),
+                    }
+                }
+                Ok(n) => {
+                    clients[i].buf.extend_from_slice(&chunk[..n]);
+                    parse_request_buffer(&clients[i].buf)
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+                    i += 1;
+                    continue;
+                }
+                Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {
+                    i += 1;
+                    continue;
+                }
+                Err(e) => ParseOutcome::Fail(ReadFail::Io(errno_string(
+                    e.raw_os_error().unwrap_or(0),
+                ))),
+            };
+            match outcome {
+                ParseOutcome::NeedMore => {
+                    i += 1;
+                }
+                ParseOutcome::Complete(req) => {
+                    let client = clients.remove(i);
+                    let _ = client.stream.set_nonblocking(false);
+                    handle_request(client.stream, &ctx, &client.peer, req);
+                    log_line(&format!("{} Closing", client.peer));
+                    // clients shifted left; fds snapshot indices
+                    // no longer align past i, so restart polling
+                    // (remaining readable clients re-report).
+                    break;
+                }
+                ParseOutcome::Fail(fail) => {
+                    let client = clients.remove(i);
+                    // Round 54: C logs every dropped connection
+                    // (php_cli_server_recv_event_read_request,
+                    // php_cli_server.c:2668-2678).
+                    unsafe { crate::harness::clear_last_error() };
+                    match fail {
+                        ReadFail::EofBeforeRequest => log_line(&format!(
+                            "{} Closed without sending a request; it was probably just an unused speculative preconnection",
+                            client.peer
+                        )),
+                        ReadFail::EofDuringRequest => log_line(&format!(
+                            "{} Invalid request (Unexpected EOF)",
+                            client.peer
+                        )),
+                        ReadFail::Malformed => log_line(&format!(
+                            "{} Invalid request (Malformed HTTP request)",
+                            client.peer
+                        )),
+                        ReadFail::Io(msg) => log_line(&format!(
+                            "{} Invalid request ({msg})",
+                            client.peer
+                        )),
+                    }
+                    log_line(&format!("{} Closing", client.peer));
+                    break;
+                }
+            }
         }
     }
     0
@@ -2208,82 +2424,47 @@ fn parse_request_url(target: &str, version_token: &str) -> Result<(String, Strin
 /// "X-T: 1\rX-U: 2" registers X-T="1" and "-U"="2"), while a
 /// bare LF ends the line on its own. An empty line ends the
 /// trailer section.
-fn read_chunk_line(stream: &mut TcpStream, rest: &mut Vec<u8>) -> Result<Vec<u8>, ReadFail> {
-    loop {
-        let mut j = 0;
-        while j < rest.len() && rest[j] != b'\r' && rest[j] != b'\n' {
-            j += 1;
+/// Round 506: slice versions of the chunk-framing line readers
+/// for the poll event loop: parse from the buffered bytes,
+/// returning None when more bytes are needed (the line, or the
+/// byte skipped after its CR, has not arrived yet).
+/// Trailer line: ends at CR (one byte skipped after it,
+/// whatever it is) or bare LF; empty line ends the trailers.
+fn take_chunk_line(rest: &[u8]) -> Option<(Vec<u8>, usize)> {
+    let mut j = 0;
+    while j < rest.len() && rest[j] != b'\r' && rest[j] != b'\n' {
+        j += 1;
+    }
+    if j >= rest.len() {
+        return None;
+    }
+    if rest[j] == b'\r' {
+        if j + 1 >= rest.len() {
+            return None;
         }
-        if j < rest.len() {
-            if rest[j] == b'\r' {
-                if j + 1 >= rest.len() {
-                    // The byte skipped after the CR has not
-                    // arrived yet; read more before deciding.
-                } else {
-                    let line = rest[..j].to_vec();
-                    rest.drain(..j + 2);
-                    return Ok(line);
-                }
-            } else {
-                let line = rest[..j].to_vec();
-                rest.drain(..j + 1);
-                return Ok(line);
-            }
-        }
-        // Round 65: no size cap here. C counts only head bytes
-        // against PHP_HTTP_MAX_HEADER_SIZE (80 KiB); trailer lines
-        // run with F_TRAILING set, which excludes them from
-        // PARSING_HEADER (php_http_parser.c:198), so a trailer line
-        // of any length is accepted. The old 64 KiB cap was a
-        // round-19 invention with no C counterpart (probed: a 70 KiB
-        // trailer line serves on the oracle).
-        let mut chunk = [0u8; 4096];
-        match stream.read(&mut chunk) {
-            Ok(0) => return Err(ReadFail::EofDuringRequest),
-            Ok(n) => rest.extend_from_slice(&chunk[..n]),
-            Err(e) => return Err(ReadFail::Io(errno_string(e.raw_os_error().unwrap_or(0)))),
-        }
+        Some((rest[..j].to_vec(), j + 2))
+    } else {
+        Some((rest[..j].to_vec(), j + 1))
     }
 }
 
-/// Read one chunk-size line. Unlike a trailer line, a size line
-/// ends ONLY at CR: the size states reject a bare LF outright
-/// (s_chunk_size / s_chunk_size_start error on any non-hex byte
-/// that is not ';' or ' ' — probed: "5\nhello..." drops). After
-/// the CR exactly one more byte is consumed, whatever it is
-/// (s_chunk_size_almost_done is STRICT_CHECK, a no-op — probed:
-/// "5\rXhello..." serves with INPUT="hello").
-fn read_chunk_size_line(stream: &mut TcpStream, rest: &mut Vec<u8>) -> Result<Vec<u8>, ReadFail> {
-    loop {
-        let mut j = 0;
-        while j < rest.len() && rest[j] != b'\r' && rest[j] != b'\n' {
-            j += 1;
-        }
-        if j < rest.len() {
-            if rest[j] == b'\n' {
-                return Err(ReadFail::Malformed);
-            }
-            if j + 1 >= rest.len() {
-                // The byte skipped after the CR has not arrived
-                // yet; read more before deciding.
-            } else {
-                let line = rest[..j].to_vec();
-                rest.drain(..j + 2);
-                return Ok(line);
-            }
-        }
-        // Round 65: no size cap here either. The chunk-size states
-        // are body states, past s_headers_almost_done, so
-        // PARSING_HEADER is false for them (php_http_parser.c:198)
-        // and a chunk extension of any length is accepted (probed:
-        // a 70 KiB extension serves on the oracle).
-        let mut chunk = [0u8; 4096];
-        match stream.read(&mut chunk) {
-            Ok(0) => return Err(ReadFail::EofDuringRequest),
-            Ok(n) => rest.extend_from_slice(&chunk[..n]),
-            Err(e) => return Err(ReadFail::Io(errno_string(e.raw_os_error().unwrap_or(0)))),
-        }
+/// Chunk-size line: ends ONLY at CR (one byte skipped after
+/// it); a bare LF is a parse error (Err).
+fn take_chunk_size_line(rest: &[u8]) -> Result<Option<(Vec<u8>, usize)>, ReadFail> {
+    let mut j = 0;
+    while j < rest.len() && rest[j] != b'\r' && rest[j] != b'\n' {
+        j += 1;
     }
+    if j >= rest.len() {
+        return Ok(None);
+    }
+    if rest[j] == b'\n' {
+        return Err(ReadFail::Malformed);
+    }
+    if j + 1 >= rest.len() {
+        return Ok(None);
+    }
+    Ok(Some((rest[..j].to_vec(), j + 2)))
 }
 
 /// Parse a Content-Length value the way C's http-parser does:
@@ -2429,50 +2610,50 @@ fn parse_http_version(token: &str) -> Option<(u32, u32)> {
 /// Content-Length bytes of body, or a de-chunked body when
 /// Transfer-Encoding: chunked. Returns None on EOF before any
 /// byte (readiness probe) or on a malformed/oversized request.
-fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
-    let mut buf: Vec<u8> = Vec::new();
-    let mut chunk = [0u8; 4096];
+/// Round 506: outcome of parsing the buffered bytes of one
+/// connection in the poll event loop (C's parser is likewise
+/// incremental: php_cli_server_client_read_request is called
+/// per recv and keeps the client until the message completes,
+/// php_cli_server.c:1880-1910). NeedMore keeps the connection
+/// open while other connections are serviced — the sequential
+/// accept/read loop starved every later connection behind an
+/// incomplete first request (bug73630a,
+/// cli_server_fragmented_path, cli_server_persistent_string002).
+enum ParseOutcome {
+    Complete(Request),
+    NeedMore,
+    Fail(ReadFail),
+}
+
+/// Parse one request from the bytes buffered so far: headers
+/// up to the blank line, then exactly Content-Length bytes of
+/// body, or a de-chunked body when Transfer-Encoding: chunked.
+fn parse_request_buffer(buf: &[u8]) -> ParseOutcome {
     // Round 65: C's head limit is PHP_HTTP_MAX_HEADER_SIZE
     // (80*1024, sapi/cli/php_http_parser.h:48): the parser counts
     // every head byte in nread — request line, headers and the
     // terminating CRLF, leading empty lines included — and errors
     // once nread exceeds it (php_http_parser.c:308-311; nread is
     // reset to 0 at s_headers_almost_done, so the body and the
-    // trailers get no budget from it). The old 64 KiB cap was a
-    // round-19 invention with no C counterpart (probed: a 70 KiB
-    // head serves on the oracle, a 100 KiB head drops on both
-    // sides). The check runs on the head length itself once the
-    // blank line is found, and on the buffered length while it is
-    // not — with no blank line yet, everything buffered is head.
-    let (head_lines, head_end) = loop {
-        match stream.read(&mut chunk) {
-            Ok(0) => {
-                return Err(if buf.is_empty() {
-                    ReadFail::EofBeforeRequest
-                } else {
-                    ReadFail::EofDuringRequest
-                })
+    // trailers get no budget from it). The check runs on the head
+    // length itself once the blank line is found, and on the
+    // buffered length while it is not — with no blank line yet,
+    // everything buffered is head (bug73630a's 81920-char path
+    // crosses it before the head completes).
+    let (head_lines, head_end) = match split_head_lines(buf) {
+        Ok(Some((lines, end))) => {
+            if end > 80 * 1024 {
+                return ParseOutcome::Fail(ReadFail::Malformed);
             }
-            Ok(n) => buf.extend_from_slice(&chunk[..n]),
-            Err(e) => {
-                return Err(ReadFail::Io(errno_string(e.raw_os_error().unwrap_or(0))))
-            }
+            (lines, end)
         }
-        match split_head_lines(&buf) {
-            Ok(Some((lines, end))) => {
-                if end > 80 * 1024 {
-                    return Err(ReadFail::Malformed);
-                }
-                break (lines, end);
+        Ok(None) => {
+            if buf.len() > 80 * 1024 {
+                return ParseOutcome::Fail(ReadFail::Malformed);
             }
-            Ok(None) => {
-                if buf.len() > 80 * 1024 {
-                    return Err(ReadFail::Malformed);
-                }
-                continue;
-            }
-            Err(()) => return Err(ReadFail::Malformed),
+            return ParseOutcome::NeedMore;
         }
+        Err(()) => return ParseOutcome::Fail(ReadFail::Malformed),
     };
     let mut lines = head_lines.into_iter();
     // C skips leading empty lines before the request line
@@ -2482,7 +2663,7 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     // here is always the request line.
     let request_line = match lines.next() {
         Some(l) => l,
-        None => return Err(ReadFail::Malformed),
+        None => return ParseOutcome::Fail(ReadFail::Malformed),
     };
     // The request line is scanned with space skipping, not a naive
     // split: C's parser skips spaces before the URL and before the
@@ -2491,16 +2672,16 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     // parse error (the connection is dropped).
     let (method, rest) = match request_line.split_once(' ') {
         Some((m, r)) => (m, r),
-        None => return Err(ReadFail::Malformed),
+        None => return ParseOutcome::Fail(ReadFail::Malformed),
     };
     if method.is_empty() {
-        return Err(ReadFail::Malformed);
+        return ParseOutcome::Fail(ReadFail::Malformed);
     }
     // A method whose first byte is not A-Z is a parse error in C
     // (start_req_method_assign only accepts A-Z) — the connection
     // is dropped with no response (probed: `get`, `gET`).
     if !method.as_bytes()[0].is_ascii_uppercase() {
-        return Err(ReadFail::Malformed);
+        return ParseOutcome::Fail(ReadFail::Malformed);
     }
     let method_implemented = method_is_implemented(method);
     let rest = rest.trim_start_matches(' ');
@@ -2509,7 +2690,7 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
         None => (rest, ""),
     };
     if target.is_empty() {
-        return Err(ReadFail::Malformed);
+        return ParseOutcome::Fail(ReadFail::Malformed);
     }
     // Round 62: the target and the version are parsed together
     // by parse_request_url — C's URL machine runs over the
@@ -2519,7 +2700,10 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     // without a version), the dispatch path, and the URL span
     // itself — which becomes the request target for REQUEST_URI,
     // the access log and error pages (C's request->request_uri).
-    let (target, path, proto_num) = parse_request_url(&target, &version_token)?;
+    let (target, path, proto_num) = match parse_request_url(&target, &version_token) {
+        Ok(v) => v,
+        Err(e) => return ParseOutcome::Fail(e),
+    };
     let version = format!("HTTP/{}.{}", proto_num / 100, proto_num % 100);
     let method = method.to_string();
     // Round 53: a literal NUL byte anywhere in the method token or
@@ -2532,7 +2716,7 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     // a CString::new().unwrap() in set_server_request and killed
     // the whole server process (exit 101) on a NUL in the query.
     if method.contains('\0') || target.contains('\0') {
-        return Err(ReadFail::Malformed);
+        return ParseOutcome::Fail(ReadFail::Malformed);
     }
     let mut headers: Vec<(String, String)> = Vec::new();
     let mut headers_orig: Vec<(String, String)> = Vec::new();
@@ -2583,7 +2767,7 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
             None => (line.as_str(), None),
         };
         if span.is_empty() || !span.bytes().all(is_header_field_token) {
-            return Err(ReadFail::Malformed);
+            return ParseOutcome::Fail(ReadFail::Malformed);
         }
         if let Some(value) = value {
             // Round 36: C joins duplicate header values with ", "
@@ -2617,7 +2801,7 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
                 // (the length stays 0), and a digit-less line
                 // leaves a previous line's value untouched.
                 if !value.bytes().all(|b| b == b' ' || b.is_ascii_digit()) {
-                    return Err(ReadFail::Malformed);
+                    return ParseOutcome::Fail(ReadFail::Malformed);
                 }
                 if value.bytes().any(|b| b.is_ascii_digit()) {
                     last_content_length = Some(value.to_string());
@@ -2669,25 +2853,36 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
     let te_chunked = te_values
         .iter()
         .any(|v| v.trim_end_matches(' ').eq_ignore_ascii_case("chunked"));
-    let mut body: Vec<u8> = buf[head_end..].to_vec();
+    let body_bytes: &[u8] = &buf[head_end..];
+    let body: Vec<u8>;
     if te_chunked {
-        // The body may already be partly in `buf`; the rest is
-        // streamed in as the chunked framing demands. A chunk-size
-        // line ends at CR (one byte skipped after it, whatever it
+        // Round 506: de-chunk from the buffer; incomplete
+        // framing is NeedMore, not a drop. A chunk-size line
+        // ends at CR (one byte skipped after it, whatever it
         // is) — a bare LF in the size line is rejected by C
         // (probed); after the chunk data two bytes are consumed,
-        // whatever they are (probed). A non-hex size, a short read
-        // and EOF before the terminal chunk + trailer terminator
-        // drop the request with no response.
-        let mut rest = std::mem::take(&mut body);
+        // whatever they are (probed).
+        let mut rest: &[u8] = body_bytes;
         let mut decoded: Vec<u8> = Vec::new();
         let mut trailers: Vec<Vec<u8>> = Vec::new();
         loop {
-            let line = read_chunk_size_line(stream, &mut rest)?;
-            let size = parse_chunk_size(&line).ok_or(ReadFail::Malformed)?;
+            let (line, used) = match take_chunk_size_line(rest) {
+                Ok(Some(v)) => v,
+                Ok(None) => return ParseOutcome::NeedMore,
+                Err(e) => return ParseOutcome::Fail(e),
+            };
+            rest = &rest[used..];
+            let size = match parse_chunk_size(&line) {
+                Some(s) => s,
+                None => return ParseOutcome::Fail(ReadFail::Malformed),
+            };
             if size == 0 {
                 loop {
-                    let l = read_chunk_line(stream, &mut rest)?;
+                    let (l, used) = match take_chunk_line(rest) {
+                        Some(v) => v,
+                        None => return ParseOutcome::NeedMore,
+                    };
+                    rest = &rest[used..];
                     if l.is_empty() {
                         break;
                     }
@@ -2696,40 +2891,22 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
                 break;
             }
             // Round 62: after the chunk data exactly two bytes
-            // are consumed, whatever they are — the
-            // s_chunk_data_almost_done / s_chunk_data_done states
-            // are STRICT_CHECK (no-ops), so "helloXX0..." and
-            // "hello\rX0..." both serve with INPUT="hello"
-            // (probed); only a short read / EOF drops the
-            // request. The old "\r\n" check was too strict.
-            let need = size.checked_add(2).ok_or(ReadFail::Malformed)?;
-            while rest.len() < need {
-                let mut chunk = [0u8; 4096];
-                match stream.read(&mut chunk) {
-                    Ok(0) => return Err(ReadFail::EofDuringRequest),
-                    Ok(n) => rest.extend_from_slice(&chunk[..n]),
-                    Err(e) => {
-                        return Err(ReadFail::Io(errno_string(
-                            e.raw_os_error().unwrap_or(0),
-                        )))
-                    }
-                }
+            // are consumed, whatever they are (STRICT_CHECK
+            // no-ops, probed).
+            let need = match size.checked_add(2) {
+                Some(n) => n,
+                None => return ParseOutcome::Fail(ReadFail::Malformed),
+            };
+            if rest.len() < need {
+                return ParseOutcome::NeedMore;
             }
             decoded.extend_from_slice(&rest[..size]);
-            rest.drain(..size + 2);
+            rest = &rest[size + 2..];
         }
         // Round 62: trailers run the same pending machine as
-        // ordinary headers (the parser's F_TRAILING state feeds
-        // the same field/value callbacks), so a colon-less
-        // trailer line's name concatenates with the next
-        // trailer's ("Garbage" + "X-T: 1" registers
-        // "GarbageX-T"="1", probed) — but the pending header
-        // left at on_message_complete is NEVER flushed, so the
-        // last trailer line registers nothing (probed: one
-        // trailer registers none, two register the first, three
-        // the first two). A non-token byte in any trailer name
-        // — including the last line — is still a parse error
-        // (the parser errors while parsing it, before the drop).
+        // ordinary headers, but the pending header left at
+        // on_message_complete is NEVER flushed (probed). A
+        // non-token byte in any trailer name is a parse error.
         let mut pending: Option<(String, Option<String>)> = None;
         for l in &trailers {
             let s = String::from_utf8_lossy(l).into_owned();
@@ -2738,69 +2915,51 @@ fn read_request(stream: &mut TcpStream) -> Result<Request, ReadFail> {
                 None => (s.as_str(), None),
             };
             if span.is_empty() || !span.bytes().all(is_header_field_token) {
-                return Err(ReadFail::Malformed);
+                return ParseOutcome::Fail(ReadFail::Malformed);
             }
             header_field_step(&mut pending, &mut headers, &mut headers_orig, span, value);
         }
-        // on_message_complete drops the pending header: it is
-        // intentionally discarded here, never registered.
         drop(pending);
         // Round 49: bytes past the complete message in the same
-        // recv drop the request (see the Content-Length branch).
-        if !rest.is_empty() {
-            return Err(ReadFail::Malformed);
+        // recv drop the request. Round 506: except trailing
+        // CR/LF, which C's parser consumes as leading empty
+        // lines of the next message (s_start_req), so
+        // nbytes_consumed == nbytes_read and the request is
+        // served (php_cli_server_005, Content-Length form).
+        if !rest.iter().all(|&b| b == b'\r' || b == b'\n') {
+            return ParseOutcome::Fail(ReadFail::Malformed);
         }
         body = decoded;
     } else {
-        // Round 49: a present-but-invalid Content-Length drops the
-        // request (C's parser errors: "abc", "+5", "-1", "5\t5",
-        // empty — all probed); a missing one means an empty body.
-        // The length comes from the LAST raw value, not the joined
-        // "5, 6" entry in `headers`.
+        // Round 49: a present-but-invalid Content-Length drops
+        // the request; a missing one means an empty body. The
+        // length comes from the LAST raw value.
         let content_length: usize = match &last_content_length {
             None => 0,
-            Some(v) => parse_content_length(v).ok_or(ReadFail::Malformed)?,
+            Some(v) => match parse_content_length(v) {
+                Some(n) => n,
+                None => return ParseOutcome::Fail(ReadFail::Malformed),
+            },
         };
-        // Round 49: C does one recv() per read and drops the
-        // request when that recv holds bytes past the complete
-        // message (nbytes_consumed != nbytes_read — probed:
-        // pipelined requests, trailing garbage, and CL:0 + junk
-        // all get no response). Bytes already buffered past the
-        // body, or a body read that over-delivers past the body,
-        // are the same thing here: drop.
-        if body.len() > content_length {
-            return Err(ReadFail::Malformed);
+        if body_bytes.len() < content_length {
+            return ParseOutcome::NeedMore;
         }
-        // The body may already be partly in `buf`; read the rest.
-        // Round 64: EOF before the full Content-Length body drops
-        // the request — C's php_cli_server_client_read_request
-        // returns -1 ("unexpected EOF") on recv()==0 and the
-        // connection is closed without dispatching
-        // (php_cli_server.c:1896-1903, recv_event_read_request
-        // case -1); the old `Ok(0) => break` served the partial
-        // body instead (probed: POST CL:10 + 5 bytes + FIN, GET
-        // CL:10 + 5 bytes + FIN, POST CL:5 + 0 bytes + FIN all
-        // drop on the oracle). A read error drops too, like the
-        // chunked branch and C's recv()<0 path.
-        while body.len() < content_length {
-            match stream.read(&mut chunk) {
-                Ok(0) => return Err(ReadFail::EofDuringRequest),
-                Ok(n) => {
-                    if body.len() + n > content_length {
-                        return Err(ReadFail::Malformed);
-                    }
-                    body.extend_from_slice(&chunk[..n])
-                }
-                Err(e) => {
-                    return Err(ReadFail::Io(errno_string(
-                        e.raw_os_error().unwrap_or(0),
-                    )))
-                }
-            }
+        // Round 49: bytes past the complete message in the same
+        // recv drop the request (pipelined requests, trailing
+        // garbage, CL:0 + junk — probed). Round 506: trailing
+        // CR/LF is the exception (s_start_req consumes it as
+        // leading empty lines of the next message):
+        // php_cli_server_005 sends LF-only headers, an extra
+        // blank line, then the multipart body — the blank
+        // line's LF is the first body byte and the final LF is
+        // past the body. Any other extra byte still drops.
+        let extra = &body_bytes[content_length..];
+        if !extra.iter().all(|&b| b == b'\r' || b == b'\n') {
+            return ParseOutcome::Fail(ReadFail::Malformed);
         }
-        body.truncate(content_length);
+        body = body_bytes[..content_length].to_vec();
     }
-    Ok(Request {
+    ParseOutcome::Complete(Request {
         method,
         target,
         path,
@@ -3117,7 +3276,7 @@ fn send_header_block(
     extra_headers: &[String],
     status_line: Option<&str>,
     suppress_date: bool,
-) {
+) -> bool {
     let mut out = Vec::new();
     match status_line {
         Some(line) => out.extend_from_slice(format!("{line}\r\n").as_bytes()),
@@ -3144,8 +3303,11 @@ fn send_header_block(
         out.extend_from_slice(format!("{line}\r\n").as_bytes());
     }
     out.extend_from_slice(b"\r\n");
-    let _ = stream.write_all(&out);
-    let _ = stream.flush();
+    // Round 506: report whether the whole block reached the
+    // socket — sapi_cli_server_send_headers returns
+    // SAPI_HEADER_SEND_FAILED when send_through writes fewer
+    // bytes than the block (php_cli_server.c:583-588, gh23425).
+    stream.write_all(&out).is_ok() && stream.flush().is_ok()
 }
 
 /// Write one full response: status line + Host/Date/Connection +
@@ -3432,7 +3594,103 @@ fn build_server_vars(
     vars
 }
 
-fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
+/// Round 506: the client whose script is currently executing
+/// (C's SG(server_context) php_cli_server_client). Registered
+/// by handle_request around the script dispatch so
+/// sapi_cli_server_send_headers below can write the header
+/// block to the real socket at the first output/flush, like
+/// C, instead of the harness assembling it after the request.
+/// headers_written mirrors client->headers_written
+/// (php_cli_server.c:180, 585): set even when the write
+/// fails, and the final response then carries the body only.
+struct CurrentClient {
+    stream: TcpStream,
+    version: String,
+    host: Option<String>,
+    headers_written: bool,
+}
+
+static CURRENT_CLIENT: std::sync::Mutex<Option<CurrentClient>> =
+    std::sync::Mutex::new(None);
+
+fn begin_script_response(stream: &TcpStream, req: &Request) {
+    let cloned = match stream.try_clone() {
+        Ok(s) => s,
+        Err(_) => return,
+    };
+    *CURRENT_CLIENT.lock().unwrap() = Some(CurrentClient {
+        stream: cloned,
+        version: req.version.clone(),
+        host: header(&req.headers, "host").map(|h| h.to_string()),
+        headers_written: false,
+    });
+}
+
+/// End the script dispatch's client registration; returns
+/// whether the header block was already written to the socket
+/// during execution (or the tail), in which case the caller
+/// sends the body only.
+fn end_script_response() -> bool {
+    CURRENT_CLIENT
+        .lock()
+        .unwrap()
+        .take()
+        .map(|c| c.headers_written)
+        .unwrap_or(false)
+}
+
+/// Round 506: sapi_cli_server_send_headers
+/// (php_cli_server.c:551-589), wired as sapi_module.send_headers
+/// in server mode (harness.rs). Writes the status line +
+/// essential headers + stored header lines to the current
+/// client socket; returns SAPI_HEADER_SENT_SUCCESSFULLY (1),
+/// or SAPI_HEADER_SEND_FAILED (3) when the write does not
+/// deliver the whole block — sapi_send_headers then resets
+/// SG(headers_sent)=0, so headers_sent() is false after
+/// writing to a reset connection (gh23425). No current client
+/// (C's NULL server_context), no_headers, already-written, or
+/// the decline-to-static discard swap (harness
+/// SERVER_DISCARD_HEADERS) all report success without writing.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_cli_server_send_headers(
+    _sapi_headers: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
+) -> ::core::ffi::c_int {
+    if crate::harness::server_discard_headers() {
+        return 1;
+    }
+    let mut guard = CURRENT_CLIENT.lock().unwrap();
+    let client = match guard.as_mut() {
+        Some(c) => c,
+        None => return 1,
+    };
+    let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
+    if (*sg).request_info.no_headers || client.headers_written {
+        return 1;
+    }
+    let (status, _) = crate::harness::server_response_headers();
+    let headers = crate::harness::server_response_header_lines();
+    let status_line = crate::harness::server_status_line();
+    let suppress_date = crate::harness::server_has_date_header();
+    let version = client.version.clone();
+    let host = client.host.clone();
+    let sent = send_header_block(
+        &mut client.stream,
+        &version,
+        status,
+        host.as_deref(),
+        &headers,
+        status_line.as_deref(),
+        suppress_date,
+    );
+    client.headers_written = true;
+    if sent {
+        1
+    } else {
+        3
+    }
+}
+
+fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
     // Round 54: C clears PG(last_error_*) at the previous request's
     // shutdown (clear_last_error, main/main.c:1755, 2083), so a
     // fatal/parse error never leaks into the next connection's
@@ -3442,35 +3700,6 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
     // dropped request) would skip that clear, so clear here too,
     // at the start of every connection.
     unsafe { crate::harness::clear_last_error() };
-    let req = match read_request(&mut stream) {
-        Ok(r) => r,
-        // Round 54: C logs every dropped connection
-        // (php_cli_server_recv_event_read_request,
-        // php_cli_server.c:2668-2678): a connection that closes
-        // before sending anything is "probably just an unused
-        // speculative preconnection" (the .inc readiness probe
-        // does exactly this), EOF mid-request and socket errors
-        // are "Invalid request (...)", and a parse failure is
-        // "Invalid request (Malformed HTTP request)".
-        Err(ReadFail::EofBeforeRequest) => {
-            log_line(&format!(
-                "{peer} Closed without sending a request; it was probably just an unused speculative preconnection"
-            ));
-            return;
-        }
-        Err(ReadFail::EofDuringRequest) => {
-            log_line(&format!("{peer} Invalid request (Unexpected EOF)"));
-            return;
-        }
-        Err(ReadFail::Malformed) => {
-            log_line(&format!("{peer} Invalid request (Malformed HTTP request)"));
-            return;
-        }
-        Err(ReadFail::Io(msg)) => {
-            log_line(&format!("{peer} Invalid request ({msg})"));
-            return;
-        }
-    };
 
     // Round 62: the request-line URL machine in read_request
     // (parse_request_url) already reduced the target to the
@@ -3557,6 +3786,11 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
     let mut declined_status: i32 = 200;
     let mut declined_headers: Vec<String> = Vec::new();
     let mut declined_headers_sent = false;
+    // Round 506: whether the router's header block was already
+    // written to the socket during execution (see
+    // begin_script_response) — then the static prefix must not
+    // write it again.
+    let mut declined_written = false;
     let mut declined_to_static = false;
     // Round 55: the router's custom status line and Date
     // suppression travel with its header block (see
@@ -3766,6 +4000,11 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
             .iter()
             .map(|(k, v)| (k.as_str(), v.as_str()))
             .collect();
+        // Round 506: register the client so send_headers writes
+        // the header block to the socket at first output/flush
+        // (gh23425); end_script_response below reports whether
+        // it was written.
+        begin_script_response(&stream, &req);
         let (body, _exit_code) = unsafe {
             // Round 38: the served script is a real file on disk, so
             // it compiles through zend_compile_file (like C's
@@ -3839,6 +4078,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
         // it; the send_response writes below all succeed, so they
         // cannot change it.
         sync_server_errno();
+        let headers_written = end_script_response();
         if ctx.router.is_some() && decline_to_static && crate::harness::router_declined() {
             // Round 43: the router declined to a static file —
             // fall through to the static dispatch below with the
@@ -3864,6 +4104,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
             declined_suppress_date =
                 unsafe { crate::harness::server_has_date_header() };
             declined_headers_sent = crate::harness::router_headers_sent();
+            declined_written = headers_written;
             declined_body = body;
             declined_to_static = true;
         } else {
@@ -3876,16 +4117,24 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
             let status_line = unsafe { crate::harness::server_status_line() };
             let suppress_date =
                 unsafe { crate::harness::server_has_date_header() };
-            send_response(
-                &mut stream,
-                &req.version,
-                status,
-                header(&req.headers, "host"),
-                &headers,
-                &body,
-                status_line.as_deref(),
-                suppress_date,
-            );
+            if headers_written {
+                // Round 506: the header block already went to
+                // the socket during execution (or the tail);
+                // send the captured body only.
+                let _ = stream.write_all(&body);
+                let _ = stream.flush();
+            } else {
+                send_response(
+                    &mut stream,
+                    &req.version,
+                    status,
+                    header(&req.headers, "host"),
+                    &headers,
+                    &body,
+                    status_line.as_deref(),
+                    suppress_date,
+                );
+            }
             // Round 53: C logs the dispatch_script 400 for a
             // decline to a NUL target even though the client sees
             // the shutdown 200 (probed: the access log records
@@ -3925,7 +4174,7 @@ fn handle_connection(mut stream: TcpStream, ctx: &Ctx, peer: &str) {
     // sits before the static headers, and the static
     // Content-Length covers the file only).
     if declined_to_static {
-        if declined_headers_sent {
+        if declined_headers_sent && !declined_written {
             send_header_block(
                 &mut stream,
                 &req.version,
