@@ -13069,3 +13069,153 @@ build is now ~11 minutes (apprentice database literal);
 budget round time accordingly and do not start derivation
 until the baseline process is verifiably finished (ps,
 not just the completion notice — see R514 baseline).
+
+## Round 515 (2026-12-16): Symfony compatibility start
+
+No code change this round (docs only); baseline = final =
+R514 state: local tests 1,147 (A 719 + B 339 + small 89,
+not rerun — binary unchanged), php -m 39=39, .phpt set
+19,609/22,804, uncovered 3,195, rust-only 1 (session CGI),
+kind-diff 12 vs R513 / 6 vs R487 anchor. Dev symlinks
+present at round start; a service restart mid-round wiped
+/tmp (first-run junit/logs lost, numbers below are the
+rerun) and dropped the libsqlite3/libonig dev symlinks
+plus libgd3/libzip4t64 (loss count 49 -> 50; symlinks
+recreated, .debs reinstalled from tmp/r504 + tmp/r498).
+Rerun artifacts kept in tmp/r515 (persistent).
+
+Symfony 7.3 branch shallow clone in ~/workspace/symfony
+(HEAD 9493f3e, "Bump Symfony version to 7.3.12", tree
+clean before/after; source/tests untouched, vendor/ +
+composer.lock + .phpunit/ gitignored). Root composer.json
+requires only ext-xml (landed) among extensions;
+component-level requires: Emoji ext-intl, Ldap ext-ldap,
+HtmlSanitizer ext-dom (landed), Messenger Amqp ext-amqp,
+Messenger Redis ext-redis, Notifier KazInfoTeh
+ext-simplexml (landed), Debug/Framework/Security bundles
+ext-xml. Bootstrap: oracle php +
+~/workspace/composer/bin/composer install
+--ignore-platform-req=ext-sodium
+--ignore-platform-req=ext-xsl with
+COMPOSER_POLICY_ADVISORIES_BLOCK=false (advisory blocking
+otherwise rejects predis + symfony/runtime 7.3.x-dev;
+sodium/xsl are require-dev transitive only). Runner:
+./phpunit (simple-phpunit, PHPUnit 9.6.39; composer shim
+on PATH for its bootstrap). Exact command per unit, both
+sides: <php> -d memory_limit=-1 ./phpunit <path>
+--log-junit <file>. Units (248 per side): every
+Component/*/Tests, Bridge/*/Tests, Bundle/*/Tests,
+Security Core/Csrf/Http Tests, Contracts, 110 sub-bridge
+Tests (Mailer/Notifier/Messenger/Translation Bridge/*),
+Cache split per subdir/file (see below), HttpClient split
+per test file (18). Whole-suite single run not used:
+HttpClient alone takes ~11 min on the oracle and the
+Rust whole-component run hit the 900 s timeout.
+
+Results (console totals summed over units with a summary;
+junit testcase counts differ slightly where class-level
+@requires collapses data sets, e.g. Emoji 191 console vs
+10 junit): oracle 46,319 tests / 88,240 assertions /
+411 errors / 65 failures / 2,900 skipped / 8 incomplete
+(pass 42,935); Rust 45,982 tests / 87,386 assertions /
+422 errors / 46 failures / 2,878 skipped / 8 incomplete
+(pass 42,628). The 337-test gap is exactly the three
+HttpClient files that stall on Rust (below). Junit
+per-test diff over 46,027 oracle cases: status diff 45,
+pass assertion-count diff 0. Only 6 of 248 units differ
+at all; every other unit is per-test identical including
+assertion counts. Exit codes identical per unit except
+Console/Dotenv/Mailer (oracle-only flakes, below) and
+the three stalled HttpClient files.
+
+Rust-only diffs (25): (1) HttpFoundation functional
+tests 10 errors — AbstractSessionHandlerTest 8/9 and
+ResponseFunctionalTest cookie 2, all file_get_contents
+against a `php -S` server spawned from PHP_BINARY (the
+Rust binary). Reproduced manually: Rust -S serves
+storage.php fine, but hangs on invalid_regenerate.php
+as the second request (session strict mode +
+validateId + custom handler), after which the server
+answers nothing. (2) HttpClient AmpHttpClientTest 14
+(11 idle-timeout errors + 3 stream failures) and
+HttpClientTraitTest 1 multipart-forward-stream error,
+same local-test-server family. (3) HttpClient
+AsyncDecoratorTraitTest (118 tests), CurlHttpClientTest
+(114) and NativeHttpClientTest (105) stall at 63 tests
+on Rust — AsyncDecorator hit the 900 s timeout, Curl
+and Native were killed after >10 min without progress
+(rc 143, recorded as stalled, junit incomplete).
+Oracle completes all three (errors 3/3/3, failures
+2/1/1, network-environment). This built-in-server hang
+cluster (337 stalled + 25 diffs) is the main
+Symfony-exposed Rust gap; it is one bug family, not 362
+separate failures.
+
+Oracle-only diffs (20, environment flakes in the rerun;
+first pre-restart run had all four units clean, and
+single-unit oracle reruns match Rust exactly): Console
+ProcessHelperTest 11 failures, Mailer
+SendmailTransportTest 2 errors + 2 failures, Process
+4 failures, Dotenv 1 failure. First-run numbers kept
+above, not replaced.
+
+Both-sides identical non-pass, by cause: Cache Adapter
+34 files fatal on both sides (rc 255, no junit) —
+vendor cache/integration-tests dev-master drifted:
+CachePoolTest::$skippedTests is now typed array, the
+7.3 test classes declare it untyped; environment/vendor
+issue, not a Rust gap. Cache non-Adapter units and the
+Adapter files that load ran and match per-test (incl.
+Chain/Filesystem/Pdo adapter errors from the same drift,
+identical both sides). HttpClient network errors
+(oracle 13 errors / 9 failures in 839 tests) mostly
+match on Rust where the file completes.
+
+Blockers quantified (oracle --verbose skip reasons, main
++ extra units excl. HttpClient/Cache; identical count
+pre- and post-restart): ext/intl 1,972 skipped
+(1,967 "Extension intl is required" + 5 MessageFormatter
+class missing) — Bridge-Twig 1,448 (Emoji extension data
+sets), Form 366, String 64, Translation 32, Validator
+26, Emoji 10, Intl 10, Contracts 8, VarDumper 6,
+FrameworkBundle 1, HttpFoundation 1. C++ blocked, needs
+the user's call as before; not skipped silently.
+Other missing extensions: redis 134 (69+65), relay 53,
+ldap 43, pdo_pgsql 38, pcntl 33 (+signal skips),
+mongodb 31, memcached 20, ffi 20, sodium 32
+(16+14+2), zookeeper 15, posix_isatty 14, sysvsem 8,
+bcmath 6 (Serializer NumberNormalizer only — bcmath is
+otherwise unused by Symfony; the Form transformers only
+mention bcmul in a comment), rdkafka 6, dba 2. No
+landable extension blocks a meaningful chunk (largest
+is ldap at 43), so none was landed this round; bcmath
+(170 .phpt) remains the cheapest ledger win and would
+close the 6 Serializer skips.
+
+Ledger unchanged: 19,609 covered + 3,195 not yet
+covered = 22,804 (uncovered list as R514). README stays
+slim (status numbers only).
+
+## Next round (516): fix the built-in-server hang
+
+Symfony is at oracle parity except the -S hang cluster
+(HttpFoundation session functional 10, HttpClient Amp
+14 + Trait 1, three HttpClient files stalling at 63
+tests / 337 cases) and intl 1,972 skipped (C++,
+user's call). Next: reproduce the -S hang minimally
+(invalid_regenerate as second request; HttpClient test
+server stalling after ~63 tests), fix faithfully
+against the C lifecycle, add regression tests, rerun
+HttpFoundation + HttpClient both sides. Then bcmath
+land (170 .phpt, closes Serializer 6) or WordPress per
+the framework route. Standing blockers: CGI SAPI, JIT,
+live MySQL, intl (C++). Known lifecycle debt: residual
++4,016 bytes/served-request MM leak, persistent-copy
+malloc leak per served request. README stays slim.
+Restart may drop apt installs + dev symlinks/headers +
+the libheif.pc stub (loss count 50, .deb copies in
+tmp/r497 + tmp/r498 + tmp/r502 + tmp/r504 + tmp/r509 +
+tmp/r513 + tmp/r514). Vendor dirs: composer in
+~/workspace/composer, laravel in ~/workspace/laravel,
+symfony in ~/workspace/symfony (all gitignored);
+bootstrap recipes in the R508/R513/R515 sections.

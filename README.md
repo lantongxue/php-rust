@@ -10,31 +10,31 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-16，第 514 轮）
+## 当前状态（2026-12-16，第 515 轮）
 
-- 第 514 轮完成：**ext/fileinfo 落地 + Argon2 启用，
-  Laravel 收尾**。fileinfo 无系统 libmagic 配置选项，
-  双边均用内置 libmagic 5.46（含嵌入魔法数据库，21 个
-  翻译单元全量翻译）；Argon2 双边均开
-  （--with-password-argon2，链接系统 libargon2）。
-  Laravel 12.x 全套 13,841 个测试：oracle 与 Rust 均为
-  **13,193 通过 / 9 错误 / 2 失败 / 637 跳过，
-  junit diff 0**（fileinfo 103 + Argon2 12 已关闭）。
-  剩余 11 个双边一致：ext/intl 9（C++ 阻塞）、
-  root 环境 2。fileinfo 6 个函数、11 个常量、finfo 类
-  均与 C 版一致（--re/--ri fileinfo 逐字节相同）。
+- 第 515 轮完成：**Symfony 兼容开局**（无代码改动，
+  文档轮）。Symfony 7.3.12 全套按 248 个单元双边实测：
+  oracle 46,319 个测试 / 通过 42,935，Rust 45,982 /
+  通过 42,628；逐测试 diff 仅 6 个单元不同，其余
+  242 个单元逐测试与断言数完全一致。Rust 独有差异
+  25 个 + HttpClient 三个文件卡死 337 个，同一根因：
+  内置服务器 `-S` 在 session 严格模式/本地测试服务
+  器场景下挂死（已手动复现）。oracle 独有 20 个为
+  环境抖动（单跑复测与 Rust 一致）。ext/intl 跳过
+  **1,972** 个（C++ 阻塞，待定路线）；bcmath 只挡
+  Serializer 6 个、无可落地扩展挡大块，本轮未落地
+  新扩展。
 - 本地测试：**1,147 个**（A 719 + B 339 + 小目标 89；
-  基线被提前完成通知搅乱、如实记录于 NOTES，终版首跑
-  1145/1147——2 个过期期望/新 e2e 写法问题，单跑均过）。
+  本轮无代码改动，未重跑）。
 - `php -m`：Rust 版与 C 版 **39 个模块**逐字节相同。
 - .phpt 对比组：**19,609 / 22,804**（php-src 全部 .phpt），
   未覆盖 **3,195** 个，全部是未实现扩展/SAPI（逐目录台账
-  见 NOTES）。本轮 oracle 与 Rust 均为 16604 通过 / 355
-  失败 / 2650 跳过（oracle 独有 1 个为并行负载下超时抖动）。
+  见 NOTES；本轮未变）。
 - Rust 独有失败（C 版能过、Rust 版没过）：**1 个**——
   session 的 CGI SAPI 1 个。
-- 下一步：Symfony（组件大概率撞 intl，先量化再商量），
-  其后 WordPress。intl 为 C++ 单独再议。
+- 下一步：修内置服务器 `-S` 挂死（Symfony 暴露的
+  主要缺口），其后 bcmath 落地或 WordPress。
+  intl 为 C++ 单独再议（Symfony 跳过 1,972 个）。
 
 ## 已落地
 
