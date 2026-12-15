@@ -12071,3 +12071,208 @@ tmp/r497/debs + tmp/r498/debs + tmp/r502/debs +
 tmp/r504/debs). Composer vendor/ + phpunit-bridge download
 live in ~/workspace/composer (gitignored); bootstrap recipe
 in the R508 section above.
+
+## Round 509 (2026-12-15): ext/phar landed, Composer parity 4372/4398
+
+Composer priority #1 from R508: ext/phar (597 .phpt) blocked
+composer.phar distribution, the slow group and ~18
+default-group tests. Landed via the extension template.
+Oracle rebuilt adding --enable-phar to the R508 configure
+base (php-src source untouched, oracle bin backed up in
+tmp/r509). First make failed: phar_path_check.c is generated
+from phar_path_check.re by re2c, which was not installed
+(configure had RE2C = exit 0); installed re2c 3.1 from a
+.deb saved in tmp/r509/debs, re-ran configure (RE2C = re2c)
+and make -j2 succeeded (PHAR_HAVE_OPENSSL=1, openssl static).
+Baseline clean sequential first: 1141/1141 (A 713, B 339,
+small 89), all builds rc=0, symlinks/headers present at
+round start. Mid-round a service restart dropped apt
+installs + dev symlinks/headers again (loss 46 -> 47,
+incl. distro php-cli, llvm-18, libgd/curl/zip dev files);
+restored from tmp/r497+r498+r502+r504+r509 debs (dpkg -i,
+dep-config errors on a few, files extracted) + manual
+libsqlite3/libonig/libxml2 dev symlinks, then apt
+--fix-broken + php-cli/php-xml/php-mbstring/php-curl/php-zip
++ libsqlite3-dev/libonig-dev/libxml2-dev. The interrupted
+build's result was discarded and rebuilt.
+
+Oracle probe: php -m 34 -> 35 (Phar between pdo_sqlite and
+random alphabetically); Phar is extension #24 (no functions,
+no module constants, 4 classes PharException/Phar/PharData/
+PharFileInfo, ini phar.readonly/phar.require_hash/
+phar.cache_list, deps apc/bz2/openssl/zlib/standard
+Optional + hash/spl Required); random and everything after
+renumber +1 (zip 33 -> 34, cli_server 34 -> 35). Loaded
+order ...,pdo_sqlite,Phar,random,Reflection,...; functions
+1288 unchanged; classes 233 -> 237 (the four Phar classes
+after Pdo\Sqlite, before Random\RandomError); constant
+categories unchanged; PDO drivers unchanged; wrappers gain
+phar between ftp and zip; transports/filters unchanged.
+
+Transpiled 9 TUs with c2rust (LLVM_CONFIG_PATH=
+/usr/lib/llvm-18/bin/llvm-config, "-D__builtin_assume(x)=",
+-fsanitize=memory): the 8 ext/phar/*.c (dirstream,
+func_interceptors, phar, phar_object, stream, tar, util,
+zip; 16,575 C lines) plus re2c-generated phar_path_check.c
+into crates/ext/src/ext_phar_*.rs (72,974 Rust lines after
+fixups; ext crate check rc=0, no split needed).
+compile_commands.json 711 -> 720 entries (9 phar TUs cloned
+from the zip entry, verified no /ext/zip/ left in arguments;
+local, not pushed). Fixups: opaque extern types, feature/
+allow lines stripped, hand-written bitfield accessors
+(R498 pattern, 3 structs x 8 TUs), ini_entries +
+phar_compile_file/phar_resolve_path made pub, ini
+registration stripped from the per-request MINIT, and three
+c2rust type errors fixed faithfully (u32-as-bool cast in
+phar.c, alloca *mut u8 vs *mut c_void in tar.c/zip.c
+signature-entry filename). Gen-shim audit: 175 #[no_mangle]
+defined symbols in the new modules, no duplicates, overlap
+with both shim files empty — no phar symbol is stubbed.
+
+Harness: registry inserts Phar between pdo_sqlite and
+random, stamp #24; no function table (NULL in the C module
+entry); GINIT (zm_globals_ctor_phar, persistent mime_types
+hash) Once in INI_INIT before ini startup; MINIT per
+request after pdo_sqlite / before random (registers the 4
+classes, replaces 22 standard function handlers with the
+phar interceptors — the function table is fresh per request
+so orig handlers are the real ones each time — hooks
+zend_compile_file/zend_resolve_path, registers the phar://
+wrapper). Two adaptations: (1) the compile/resolve hooks
+would chain onto themselves from the second request on and
+the harness wiring section resets both pointers after the
+MINIT phase, so the MINIT block first resets both to the
+base implementations and the wiring section re-installs
+the phar hooks (phar_orig_compile_file/phar_save_resolve_
+path already hold the base pointers); (2) the ini table
+registers Once at the MINIT position, not in INI_INIT:
+phar.cache_list's on_modify loads cached archives at
+STARTUP stage (phar_split_cache_list), which needs the
+module registry and stream wrappers — registering in
+INI_INIT segfaulted on -d phar.cache_list=... (hash lookup
+on the zeroed module_registry), exactly where C's
+REGISTER_INI_ENTRIES runs in the MINIT. cache_list loading
+also graceful-destroys EG(regular_list) and memsets it to
+zero; C's following request startup re-inits it, the
+harness already ran init_compiler, so the harness re-inits
+it when zeroed (heap corruption otherwise). No RINIT in
+the C module entry (request state inits lazily via
+phar_request_initialize); RSHUTDOWN (release intercepted
+flag, destroy fname/alias/persist maps) in request_tail
+with the other deactivates; MSHUTDOWN never called like
+gd/curl/session. --re phar and --ri phar byte-identical to
+the oracle (version 8.5.15-dev both, fresh transpile);
+all-module --re/--ri diff is only the known version drift;
+probe (loaded order, functions 1288, classes 237, constant
+categories, PDO drivers, wrappers/transports/filters)
+identical apart from version drift; functional probe
+(create phar + stub + metadata, phar:// read/include,
+iterator, PharData tar, file_exists/filesize interceptors)
+byte-identical; running a .phar as the main script works
+on both.
+
+Composer re-run, same command as R508 (phpunit.xml.dist
+excludes slow+legacy, recorded): first run after the
+restart loss, with distro php still missing, oracle and
+Rust both 4398 tests / 9840 assertions / 4364 pass /
+2 errors / 23 failures / 9 skipped (junit diff 0) — 8 of
+the failures were "/usr/bin/env: 'php': No such file or
+directory" (ExecCommand, BinaryInstaller x6,
+ProcessExecutor) on both sides. After restoring distro
+php: oracle and Rust both 4398 / 9847 assertions /
+4372 pass / 2 errors / 15 failures / 9 skipped, identical
+per-test status (junit diff 0). Phar closed 20 tests
+(17 errors + 3 TarTest failures: PharArchiverTest,
+ArchiveManagerTest, ArtifactRepositoryTest,
+ArchivableFilesFinderTest, TarTest), pass 4352 -> 4372.
+Remaining 17, by cause: ext/intl missing 11
+(PlatformRepositoryTest intl data set error + 10
+InstallerTest solver-fixture failures, C++ blocked);
+environment 6, identical both sides (DiagnoseCommandTest
+x2, InitCommandTest git config, Bump/Validate write-error
+tests under root, BitBucket live download). composer.phar
+now runs on the Rust build (--version and diagnose OK;
+previously "PHP's phar extension is missing");
+bin/composer --version works, check-platform-reqs still
+reports ext-iconv missing (symfony/polyfill-mbstring).
+Next Composer blockers: (1) ext/iconv (83 .phpt,
+platform-req only so far); (2) ext/intl (537 .phpt, C++,
+11 tests). The slow group (builds composer.phar via
+AllFunctionalTest, SelfUpdateCommandTest phar path) is
+still excluded by phpunit.xml.dist and not in these counts.
+
+Local e2e: stale expectations updated to oracle-verified
+values (php -m list +Phar, module-number table incl. Phar
+#24 and the +1 renumbering, loaded-extensions index list,
+stream wrappers +phar in the openssl/zip tests; the
+round80 streams var_dump wrappers list was missed in the
+first stale pass and fixed after the final first run) —
+none weakened. New e2e round509_phar_extension in scanner A
+(713 -> 714, B 339 unchanged, B md5 unchanged; A 657,142
+lines; oracle-probed output). Final first run 1140/1142: A 712/714 — round65 head-size
+NotConnected (known CLI-server flake) and the round80
+stale wrappers expectation above (actual output already
+matched the oracle probe); B 339, small 89. (The first
+final attempt's builds failed at link, -lgd missing after
+apt --fix-broken removed libgd-dev during the restart-loss
+restore; its stale-binary run was discarded, libgd-dev
+files re-extracted from tmp/r504/debs, builds rc=0.)
+Single reruns of both failures plus the new phar e2e all
+pass. First-run numbers kept as measured, not replaced.
+
+.phpt widened: ext/phar 597 added to tools/run-phpt.py
+EXT_DIRS (local only) and the rest3 chunk (1558 -> 2155);
+phar-only run: oracle 403/597, rust 403/597 (174 skip, 20
+both-fail), rust-only 0 — after the cache_list fixes above
+(first phar-only run was rust 400/597, rust-only 3, all
+cache_list: bug79797, cache_list/copyonwrite4a,
+cached_manifest_1). Full 16-chunk run (offsets/total
+asserted, sixteen EXIT:0, 2026-12-15 12:09:30-12:27:11
+UTC): set 19,307/22,804, oracle 16291 pass / 354 fail /
+2662 skip, rust 16292 pass / 353 fail, rust-only 1
+(session_regenerate_id_cookie CGI, unchanged), oracle-only
+2 (Zend/tests/new_oom.phpt + runtime_compile_time_binary_
+operands.phpt — oracle timeouts under parallel load, rust
+passed; known flakes, first-run numbers kept), both-fail
+352 (20 new phar in, runtime_compile_time_binary_operands
+out). kind-diff vs R508: 30 measured (string(N) 22 — chunk
+pids 6 -> 5 digits; truncation 6; mail_log 2;
+unclassified 0). kind-diff vs the R487 anchor: 16
+(string(N) 10, truncation 4, mail_log 2, unclassified 0).
+
+Ledger: 19,307 covered + 3,497 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632,
+ext/intl 537 (C++, blocked), ext/bcmath 170,
+ext/zend_test 159, sapi/fpm 159, ext/ldap 145, ext/ffi 113,
+ext/exif 106, ext/pgsql 106, ext/gmp 99, ext/xsl 86,
+ext/iconv 83, ext/pdo_pgsql 83, sapi/phpdbg 76, ext/pcntl
+67, ext/fileinfo 65, ext/ftp 65, ext/dba 63, ext/posix 63,
+ext/odbc 55, ext/tokenizer 55, ext/calendar 54,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/sodium 32, ext/readline 30, ext/bz2 29, ext/pdo_odbc
+26, sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. README stays slim (status numbers only).
+
+## Next round (510): Composer blockers / next extension
+
+Composer default-group suite is at oracle parity (4372/4398
+both sides, junit diff 0) and composer.phar runs on the
+Rust build; the remaining Composer failures need ext/intl
+(11 tests, C++ blocked), ext/iconv (platform-req), or are
+environmental (6). Options: (a) ext/iconv (83 .phpt,
+small, clears the last Composer platform-req); (b) run the
+Composer slow group now that phar exists (AllFunctionalTest
+builds composer.phar; SelfUpdateCommandTest phar path) and
+fix what it exposes; (c) soap 632 / bcmath 170 by uncovered
+count. Standing blockers: CGI SAPI, JIT, live MySQL, intl.
+Known lifecycle debt: residual +4,016 bytes/served-request
+MM leak, persistent-copy malloc leak per served request,
+ce-cache/map_ptr multi-request collision. README stays
+slim. Restart may drop apt installs (incl. distro php-cli
+and re2c) + dev symlinks/headers (loss count 47, .deb
+copies in tmp/r497/debs + tmp/r498/debs + tmp/r502/debs +
+tmp/r504/debs + tmp/r509/debs). Composer vendor/ +
+phpunit-bridge download live in ~/workspace/composer
+(gitignored); bootstrap recipe in the R508 section above.

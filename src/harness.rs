@@ -106,6 +106,7 @@ use php_c2rust_ext::ext_dom_php_dom as dom;
 use php_c2rust_ext::ext_lexbor_php_lexbor as lexb;
 use php_c2rust_ext::ext_gd_gd as gd;
 use php_c2rust_ext::ext_filter_filter as filt;
+use php_c2rust_ext::ext_phar_phar as phar;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -329,28 +330,28 @@ const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
 const JSON_MODULE_NUMBER: ::core::ffi::c_int = 14;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 25;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
 const SPL_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 29;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 30;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 31;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 33;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 34;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
@@ -364,7 +365,11 @@ const GD_MODULE_NUMBER: ::core::ffi::c_int = 12;
 // everything after renumbered +1, zip 32 -> 33, cli_server
 // 33 -> 34).
 const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 11;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 29;
+// Round 509: Phar #24 (probed oracle --re phar; random and
+// everything after renumbered +1, zip 33 -> 34, cli_server
+// 34 -> 35).
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 19;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 18;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 21;
@@ -379,7 +384,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 15;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 35;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1560,6 +1565,12 @@ pub unsafe fn request_startup() {
         // rule — before ini registration, whose on_modify handlers
         // write default_filter/default_filter_flags.
         filt::php_filter_init_globals(&raw mut filt::filter_globals);
+        // Round 509: phar GINIT (zm_globals_ctor_phar), same
+        // round-33 rule — before ini registration, whose
+        // phar.cache_list on_modify writes phar_globals; also
+        // builds the persistent mime_types hash and restores the
+        // saved orig function handlers (zero on first run).
+        phar::zm_globals_ctor_phar(&raw mut phar::phar_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1747,6 +1758,16 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 509: the phar ini table is NOT registered here:
+        // phar.cache_list's on_modify (phar_split_cache_list)
+        // loads cached archives at STARTUP stage, which needs
+        // the module registry and stream wrappers — both set up
+        // after INI_INIT in the harness, while in C they precede
+        // the phar MINIT. Registering here segfaulted on
+        // -d phar.cache_list=... (zend_hash_str_exists on the
+        // zeroed module_registry). The table registers Once at
+        // the phar MINIT position in phase 2 instead, exactly
+        // where C's REGISTER_INI_ENTRIES runs.
         // Round 35: cli_server table (sapi/cli/php_cli_server.c:469-471) —
         // one boolean entry, cli_server.color, default "0" (Off).
         // C registers it in PHP_MINIT_FUNCTION(cli_server), which
@@ -2354,6 +2375,10 @@ pub unsafe fn request_startup() {
         filt::filter_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         filt::filter_module_entry.module_number = FILTER_MODULE_NUMBER;
+        // Round 509: Phar entry (#24), stamped like the others.
+        phar::phar_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        phar::phar_module_entry.module_number = PHAR_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
         ossl::openssl_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2477,6 +2502,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "pdo_sqlite",
             std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry),
+        );
+        // Round 509: Phar between pdo_sqlite and random (probed
+        // oracle get_loaded_extensions: ...,pdo_sqlite,Phar,
+        // random,Reflection,...).
+        registry_add(
+            "phar",
+            std::mem::transmute(&raw mut phar::phar_module_entry),
         );
         registry_add(
             "random",
@@ -3894,6 +3926,72 @@ pub unsafe fn request_startup() {
     let result = ps::zm_startup_pdo_sqlite(0, PDO_SQLITE_MODULE_NUMBER);
     assert_eq!(result, ps::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 509: Phar MINIT, per request, right after pdo_sqlite
+    // and before random (probed oracle: PharException/Phar/
+    // PharData/PharFileInfo after Pdo\\Sqlite, before
+    // Random\\RandomError; no functions or module constants, so
+    // function order and constant categories are unchanged;
+    // "phar" wrapper between ftp and zip). MINIT registers the
+    // 4 classes, replaces 22 standard function handlers with the
+    // phar interceptors (function table is fresh per request, so
+    // orig handlers are the real ones each time), hooks
+    // zend_compile_file/zend_resolve_path and registers the
+    // phar:// wrapper (wrappers hash re-inited per request
+    // above). C runs MINIT once; here the compile/resolve hooks
+    // would chain onto themselves from the second request on,
+    // so reset both pointers to the base implementations first
+    // (session/xmlreader save-restore pattern) — the wiring
+    // section below re-installs the phar hooks after it resets
+    // the pointers. Globals ctor + ini table are Once in
+    // INI_INIT / at the MINIT position (stripped from the
+    // MINIT); no RINIT in the C
+    // module entry (request state inits lazily via
+    // phar_request_initialize), RSHUTDOWN runs in request_tail,
+    // MSHUTDOWN (unregister wrapper/ini, restore handlers)
+    // never called like gd/curl/session.
+    {
+        let compile_file_fn: unsafe extern "C" fn(
+            *mut s::zend_file_handle,
+            ::core::ffi::c_int,
+        ) -> *mut s::zend_op_array = s::compile_file;
+        c::zend_compile_file = Some(std::mem::transmute(compile_file_fn));
+        let resolve_fn: unsafe extern "C" fn(
+            *mut mm::zend_string,
+        ) -> *mut mm::zend_string = mm::php_resolve_path_for_zend;
+        z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
+    }
+    // Round 509: phar ini table (3 entries: phar.readonly,
+    // phar.require_hash, phar.cache_list), Once, at the MINIT
+    // position (see the INI_INIT note: cache_list loading needs
+    // the registry + wrappers, both ready here). Stripped from
+    // the translated MINIT like the other tables.
+    static PHAR_INI_INIT: Once = Once::new();
+    PHAR_INI_INIT.call_once(|| unsafe {
+        let phar_ini = &raw const phar::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            phar_ini,
+            PHAR_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 509: phar_split_cache_list (cache_list on_modify,
+        // STARTUP stage) ends by graceful-destroying
+        // EG(regular_list) and memset-ing it to zero — in C the
+        // request startup that follows re-inits it
+        // (init_compiler -> zend_init_rsrc_list), but the harness
+        // already ran init_compiler before the MINIT phase, so
+        // the zeroed table would corrupt the heap on the next
+        // resource registration. Re-init it here when the
+        // cache_list path zeroed it (arData NULL); without a
+        // cache_list the table is untouched and this is a no-op.
+        if ea::executor_globals.regular_list.c2rust_unnamed.arData.is_null() {
+            zl::zend_init_rsrc_list();
+        }
+    });
+    set_current_module(std::mem::transmute(&raw mut phar::phar_module_entry));
+    let result = phar::zm_startup_phar(0, PHAR_MODULE_NUMBER);
+    assert_eq!(result, phar::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 46: moved here (after pdo_sqlite, before the
     // reflection MINIT) — C's sorted order has random after
     // pdo_sqlite; it used to run right after the pcre RINIT.
@@ -4158,6 +4256,24 @@ pub unsafe fn request_startup() {
     let resolve_fn: unsafe extern "C" fn(*mut mm::zend_string) -> *mut mm::zend_string =
         mm::php_resolve_path_for_zend;
     z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
+    // Round 509: the wiring above reset zend_compile_file /
+    // zend_resolve_path to the base implementations, undoing the
+    // phar MINIT hooks installed in phase 2. Re-install them:
+    // phar_orig_compile_file / phar_save_resolve_path already
+    // hold the base pointers (the MINIT block reset the globals
+    // to the base fns before hooking), so this only restores
+    // the outer pointers, exactly C's post-MINIT state.
+    {
+        let phar_compile_fn: unsafe extern "C" fn(
+            *mut phar::zend_file_handle,
+            ::core::ffi::c_int,
+        ) -> *mut phar::zend_op_array = phar::phar_compile_file;
+        c::zend_compile_file = Some(std::mem::transmute(phar_compile_fn));
+        let phar_resolve_fn: unsafe extern "C" fn(
+            *mut phar::zend_string,
+        ) -> *mut phar::zend_string = phar::phar_resolve_path;
+        z::zend_resolve_path = Some(std::mem::transmute(phar_resolve_fn));
+    }
     let execute_ex_fn: unsafe extern "C" fn(*mut e::zend_execute_data) = e::execute_ex;
     ea::zend_execute_ex = Some(std::mem::transmute(execute_ex_fn));
     // Round 17: `gc_collect_cycles` (Zend/zend.c:1006, in
@@ -8551,6 +8667,12 @@ unsafe fn request_tail() {
     // deactivates, before the ini restore like C's
     // zend_deactivate_modules.
     filt::zm_deactivate_filter(0, 0);
+    // Round 509: Phar RSHUTDOWN (releases the intercepted
+    // functions flag, destroys the per-request fname/alias/
+    // persist maps, frees cached_fp/cwd/openssl_privatekey)
+    // with the other deactivates, before the ini restore like
+    // C's zend_deactivate_modules.
+    phar::zm_deactivate_phar(0, 0);
     // Round 499: php_libxml_post_deactivate moved after the
     // resource destroy below (C: zend_post_deactivate_modules
     // runs after zend_deactivate destroys resources; resetting
