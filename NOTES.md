@@ -10848,3 +10848,165 @@ implemented-area tests still owed; ledger updated each round.
 Restart may drop apt installs (libcurl/libzip/libxml2 dev) +
 dev symlinks + llvm-18 (loss count 41, .deb copies in
 tmp/r497/debs + tmp/r498/debs + apt cache).
+
+## Round 501 (2026-12-15): lexbor encoding + url/unicode/punycode landed, uri whatwg/rfc3986 closed
+
+Scope per the R500 split plan: lexbor encoding (7 TUs:
+decode/encode/encoding/multi/range/res/single, 318,187 C lines)
++ url/url.c, unicode/idna.c, unicode/unicode.c,
+punycode/punycode.c (8,243 C lines), 326,430 C lines total.
+unicode.c also includes the generated unicode/res.h
+(206,549 lines), which the plan's size estimate did not count.
+Transpiled with c2rust (LLVM_CONFIG_PATH=/usr/lib/llvm-18/bin/
+llvm-config, "-D__builtin_assume(x)=", -fsanitize=memory) into
+723,234 lines of Rust (after fixups). The data tables are the
+memory risk the plan flagged, so they do not go into
+crates/ext (already 1.1M lines): the logic TUs live in
+crates/lexbor (8 modules, 29,478 lines incl. lib.rs), and each
+big table TU gets its own crate — crates/lexbor-unicode
+(327,740), crates/lexbor-encoding-multi (298,249),
+crates/lexbor-encoding-single (67,767) — all four at
+opt-level 0 / codegen-units 16 via workspace profile overrides
+(data tables do not benefit from optimisation; url/encoding
+logic is not hot). Measured: the four crates build sequentially
+in 1.2s / 5.3s / 4.8s / 0.6s at opt-level 0, no OOM; c2rust
+itself took 15.2s on multi.c and 13.2s on unicode.c. The main
+crate re-exports the four crates from src/lib.rs so their rlibs
+stay on the link line (nothing in Rust names them; uri/dom call
+them through extern "C" — without the re-exports the link fails
+with undefined lxb_url_* symbols). Fixups: no bitfield structs
+in any TU; url.c needed LEXBOR_SWAR_IS_LITTLE_ENDIAN = 1
+(x86_64 little-endian; c2rust emitted a deref of a temporary)
+and the LEXBOR_MEM_ALIGN_STEP usize -> c_ulong cast (R500 core
+pattern). Gen-shim audit: 402 defined symbols in the new
+crates, no duplicates, overlap with existing defined symbols is
+exactly the 29 stubs they replace (7 encoding + 22
+url/unicode); those stubs and their now-unused imports were
+removed from src/zend_alloc_shim_generated.rs. Lexbor abort
+stubs remaining: 21 (css 4, dom interfaces 4, html 11,
+ns/tag 2), for rounds 502-503. No new symbol is stubbed; the
+new crates' externs resolve to libc, the lexbor core in
+crates/ext, and each other.
+
+One genuine wiring gap found and fixed: the first WhatWg\Url
+parse segfaulted because the harness never ran uri RINIT
+(zm_activate_uri -> zm_activate_uri_parser_whatwg initialises
+the lexbor parser/idna/mraw statics) — it was pointless while
+those were abort stubs, so it was never wired. RINIT now runs
+at the zend_activate_modules site in request startup (with
+zlib/session/libxml), and zm_post_zend_deactivate_uri runs in
+request_tail after the resource destroy (C:
+zend_post_deactivate_modules), zeroing the statics for the
+next request in the process.
+
+The .phpt run then showed one of the two old lexbor/uriparser
+rust-only tests still failing: http_redirect_userinfo_whatwg_
+decode closed with lexbor url, but file_get_contents_with_
+custom_uri_parser aborted in uriParseSingleUriExMmA — that one
+is the bundled uriparser (RFC3986), not lexbor. To close both,
+the round also translated ext/uri/uriparser (28 TUs from
+config.m4, 12,893 C lines) into crates/uriparser (22,304 Rust
+lines, opt-level 0, same re-export link trick), replacing the
+16 uri*MmA abort stubs (222 defined symbols, overlap exactly
+those 16). Fixups: wchar_t = i32 (no libc crate), f128 -> u128
+in the UriMemory alignment challenge (same size/alignment,
+values written and freed, never read), and 35 wide-string
+literal temporaries rewritten as byte-string pointers (the
+bytes already encode wchar_t little-endian). The W (unicode)
+variants are kept: the oracle binary contains them too
+(uriparser TUs do not include php_config.h, so URI_NO_UNICODE
+does not apply to them), verified with nm on the oracle.
+compile_commands.json 509 -> 549 entries (11 lexbor + 28
+uriparser TUs cloned from the lexbor core / php_uri entries,
+verified no template TU left in arguments; local, not pushed).
+
+Baseline 1133/1133 clean first run (A 705 + B 339). php -m
+rust = oracle, 32 modules identical before and after.
+--re/--ri for all modules: only the known version/build-date/
+PHP_BINARY drift. Probe (loaded order, functions 1177, classes
+229, constant categories, PDO drivers, wrappers/transports/
+filters) identical. WhatWg/Rfc3986 probe (normalisation,
+IDNA xn--mnchen-3ya.de both directions, base resolution,
+withScheme/withPort, invalid-url exception, parse() null)
+byte-identical to the oracle.
+
+Local e2e: new round501_lexbor_encoding_url_unicode in
+scanner A (705 -> 706, B 339 unchanged; A 656,826 lines;
+oracle-probed output, covers WhatWg + Rfc3986). No stale
+expectations needed updating, none weakened.
+
+Final: first run 1133/1134, sole failure the known R65 server
+head-size flake in scanner A (705/706, NotConnected unwrap;
+single run 5/5 pass, A rerun 706/706), first-run number
+recorded not replaced. A service restart interrupted the first A rerun
+and dropped the dev symlinks (libsqlite3/libonig/libxml2/
+libcurl), libzip and llvm-18 + apt cache — loss count
+41 -> 42; symlinks restored with ln -sf from the versioned
+libs, libzip/libcurl from the tmp/r497+tmp/r498 .deb copies
+(curl headers are at the multiarch path
+/usr/include/x86_64-linux-gnu/curl), llvm-18 not restored (not
+needed to finish the round; R502 must apt-install it before
+c2rust). The interrupted rerun is not counted.
+
+.phpt: no new ext dir (ext/lexbor and ext/uri tests are not in
+the comparison set; uri audit still owed), full chunk run
+total validated 10,184 (a/b/c 1000, d 944, rest 5481, pdo 759;
+offsets 0/1000/2000/3000 asserted), six EXIT:0. First chunk
+run (lexbor only, before uriparser) 2026-12-14
+23:34:42-23:45:35 UTC: rust 8392, rust-only 162. Post-
+uriparser run 2026-12-14 23:51:08 - 2026-12-15 00:02:18 UTC
+is the round result: oracle 8554 pass / 292 fail / 1338 skip;
+rust 8393 / 453 (was 8321/525); rust-only 161 = 160 dom
+(html/css/dom-interface/ns/tag paths still aborting in the 21
+remaining shims) + session_regenerate_id_cookie CGI; both old
+lexbor/uriparser tests closed; oracle-only 0, both-fail 292
+(set unchanged vs R500). Dom itself: rust 653 -> 723/928,
+oracle 883/928 (encoding alone unlocked 70 dom tests whose
+paths only needed lxb_encoding_*); standard 3251 -> 3253/3944
+(the two uri tests). Per-ext rust: standard 3253/3944, spl
+786/803, date 694/709, dom 723/928, reflection 535/545,
+mbstring 410/454, session 247/276, openssl 221/238, simplexml
+161/168, pcre 160/176, curl 157/183, zlib 146/164, zip
+121/130, sqlite3 98/104, sockets 92/128, json 90/97,
+pdo_sqlite 90/97, hash 77/86, random 69/70, mysqli 69/492,
+xml 59/75, xmlreader 54/63, xmlwriter 52/52, libxml 24/32,
+pdo_mysql 5/170.
+kind-diff 170 measured round-to-round vs R500 (string(N) 18 —
+chunk pids 5-digit in R500, 6-digit this round; truncation 24,
+oom 1, mail_log 2, and 125 dom tests whose rust failure detail
+changed because the abort point moved deeper, from
+lxb_encoding_data to lxb_html_encoding_init /
+lxb_html_document_create etc. — classified, not unclassified).
+Against the R487 anchor the same script measures 21
+(string(N) 0, truncation 18, oom 1, mail_log 2; pids 6-digit
+both sides).
+Remaining not-yet-covered: 22,804 - 10,184 = 12,620 (ledger
+unchanged; ext/lexbor contributes 0 .phpt, ext/uri tests still
+outside the set).
+Audit of implemented-area tests missing from the set (Zend
+5441, tests/ 895, opcache 1075, uri 335, pdo 135, sapi/cli
+125, ctype 49) still owed — uri is now fully implemented
+(whatwg + rfc3986 + parse_url), so its 335 tests should join
+the comparison set in that audit.
+Local test files A 656,826 lines / 706 tests + B 462,195 /
+339, only local, not pushed.
+
+## Next round (502): lexbor html + dom interfaces + ns/tag
+
+R502 lexbor html (117 files, 20,757 lines) + dom interfaces
+(16, 5,010) + ns/tag — closes the html 11 + dom-interface 4 +
+ns/tag 2 shims and most of the 160 dom rust-only tests. Note
+html/tokenizer etc. may include generated res tables like
+unicode did; check header sizes first and split crates the
+same way if needed (crates/lexbor at opt-level 0 is the
+pattern). Restore llvm-18 first (restart dropped it and the
+apt cache; loss count 42). Then R503 lexbor css (26, 23,220)
+— closes the 4 CSS selector shims; dom programme complete,
+then gd (libgd dev absent: solve reproducibly first, apt
+libgd-dev, .deb copies kept for replay, link both sides
+against the same system libgd). Standing blockers: CGI SAPI
+(session_regenerate_id_cookie rust-only), JIT, live MySQL,
+intl (C++). Audit of implemented-area tests still owed;
+ledger updated each round. Restart may drop apt installs
+(libcurl/libzip dev) + dev symlinks + llvm-18 (loss count 42,
+.deb copies in tmp/r497/debs + tmp/r498/debs).

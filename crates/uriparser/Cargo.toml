@@ -1,0 +1,13 @@
+[package]
+name = "php-c2rust-uriparser"
+version = "0.1.0"
+edition = "2021"
+description = "Round-501 bundled uriparser (ext/uri/uriparser, 28 TUs) for the RFC3986 uri parser; own crate at opt-level 0 like crates/lexbor"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_uriparser"
+path = "src/lib.rs"
+
+# No dependencies: extern "C" resolution like crates/ext.
+[dependencies]

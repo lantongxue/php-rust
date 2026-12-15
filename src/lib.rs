@@ -212,6 +212,15 @@ pub mod zend_execute_API;
 pub mod zend_float;
 pub mod zend_gc;
 pub mod harness;
+// Round 501: lexbor encoding/url/unicode/punycode live in their own
+// crates (generated data tables; see Cargo.toml). Nothing in Rust
+// names them — the uri/dom modules call them through extern "C" —
+// so re-export them here to keep their rlibs on the link line.
+pub use php_c2rust_lexbor;
+pub use php_c2rust_lexbor_encoding_multi;
+pub use php_c2rust_lexbor_encoding_single;
+pub use php_c2rust_lexbor_unicode;
+pub use php_c2rust_uriparser;
 pub mod cli_server;
 pub mod ps_title;
 pub mod zend_object_handlers;

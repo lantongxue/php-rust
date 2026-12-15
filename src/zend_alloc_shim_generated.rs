@@ -7,25 +7,11 @@
 //! newly translated symbols disappear automatically.
 
 use ::core::ffi::{c_char, c_int, c_uint, c_void};
-use crate::ext_uri_uri_parser_rfc3986::UriBool;
-use crate::ext_uri_uri_parser_rfc3986::UriMemoryManager;
-use crate::ext_uri_uri_parser_rfc3986::UriResolutionOptions;
-use crate::ext_uri_uri_parser_rfc3986::UriUriA;
-use crate::ext_uri_uri_parser_whatwg::lexbor_array_obj_t;
-use crate::ext_uri_uri_parser_whatwg::lexbor_mraw_t;
-use crate::ext_uri_uri_parser_whatwg::lexbor_serialize_cb_f;
-use crate::ext_uri_uri_parser_whatwg::lexbor_str_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_char_t;
 use crate::ext_uri_uri_parser_whatwg::lxb_status_t;
-use crate::ext_uri_uri_parser_whatwg::lxb_unicode_idna_t;
-use crate::ext_uri_uri_parser_whatwg::lxb_url_host_t;
-use crate::ext_uri_uri_parser_whatwg::lxb_url_parser_t;
-use crate::ext_uri_uri_parser_whatwg::lxb_url_t;
 use crate::ext_opcache_zend_accelerator::sapi_globals_struct;
 use crate::ext_opcache_zend_accelerator::sapi_module_struct;
 use crate::ext_opcache_zend_accelerator::size_t;
-use crate::ext_uri_uri_parser_whatwg::uint16_t;
-use crate::ext_uri_uri_parser_whatwg::uint32_t;
 use crate::sccp::zend_function;
 use crate::zend::zend_ini_scanner_globals;
 use crate::ext_opcache_shared_alloc_mmap::zend_jit_globals;
@@ -49,138 +35,6 @@ pub static mut jit_globals: zend_jit_globals = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
 pub static mut language_scanner_globals_0: zend_php_scanner_globals = unsafe { ::core::mem::zeroed() };
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t) {
-    eprintln!("php-c2rust shim: lxb_unicode_idna_clean called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_destroy(idna: *mut lxb_unicode_idna_t, self_destroy: bool,) -> *mut lxb_unicode_idna_t {
-    eprintln!("php-c2rust shim: lxb_unicode_idna_destroy called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_init(idna: *mut lxb_unicode_idna_t) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_unicode_idna_init called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_api_hash_set(url: *mut lxb_url_t, parser: *mut lxb_url_parser_t, hash: *const lxb_char_t, length: size_t,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_api_hash_set called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_api_hostname_set(url: *mut lxb_url_t, parser: *mut lxb_url_parser_t, hostname: *const lxb_char_t, length: size_t,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_api_hostname_set called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_api_password_set(url: *mut lxb_url_t, password: *const lxb_char_t, length: size_t,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_api_password_set called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_api_pathname_set(url: *mut lxb_url_t, parser: *mut lxb_url_parser_t, pathname: *const lxb_char_t, length: size_t,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_api_pathname_set called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_api_port_set(url: *mut lxb_url_t, parser: *mut lxb_url_parser_t, port: *const lxb_char_t, length: size_t,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_api_port_set called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_api_protocol_set(url: *mut lxb_url_t, parser: *mut lxb_url_parser_t, protocol: *const lxb_char_t, length: size_t,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_api_protocol_set called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_api_search_set(url: *mut lxb_url_t, parser: *mut lxb_url_parser_t, search: *const lxb_char_t, length: size_t,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_api_search_set called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_api_username_set(url: *mut lxb_url_t, username: *const lxb_char_t, length: size_t,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_api_username_set called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_clone(mraw: *mut lexbor_mraw_t, url: *const lxb_url_t) -> *mut lxb_url_t {
-    eprintln!("php-c2rust shim: lxb_url_clone called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_destroy(url: *mut lxb_url_t) -> *mut lxb_url_t {
-    eprintln!("php-c2rust shim: lxb_url_destroy called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_parse(parser: *mut lxb_url_parser_t, base_url: *const lxb_url_t, data: *const lxb_char_t, length: size_t,) -> *mut lxb_url_t {
-    eprintln!("php-c2rust shim: lxb_url_parse called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_parser_clean(parser: *mut lxb_url_parser_t) {
-    eprintln!("php-c2rust shim: lxb_url_parser_clean called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_parser_destroy(parser: *mut lxb_url_parser_t, destroy_self: bool,) -> *mut lxb_url_parser_t {
-    eprintln!("php-c2rust shim: lxb_url_parser_destroy called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_parser_init(parser: *mut lxb_url_parser_t, mraw: *mut lexbor_mraw_t) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_parser_init called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_serialize(url: *const lxb_url_t, cb: lexbor_serialize_cb_f, ctx: *mut ::core::ffi::c_void, exclude_fragment: bool,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_serialize called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_serialize_host_ipv4(ipv4: uint32_t, cb: lexbor_serialize_cb_f, ctx: *mut ::core::ffi::c_void,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_serialize_host_ipv4 called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_serialize_host_ipv6(ipv6: *const uint16_t, cb: lexbor_serialize_cb_f, ctx: *mut ::core::ffi::c_void,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_serialize_host_ipv6 called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_serialize_host_unicode(idna: *mut lxb_unicode_idna_t, host: *const lxb_url_host_t, cb: lexbor_serialize_cb_f, ctx: *mut ::core::ffi::c_void,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_serialize_host_unicode called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_url_serialize_idna(idna: *mut lxb_unicode_idna_t, url: *const lxb_url_t, cb: lexbor_serialize_cb_f, ctx: *mut ::core::ffi::c_void, exclude_fragment: bool,) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_url_serialize_idna called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn php_register_internal_extensions() -> ::core::ffi::c_int {
@@ -217,102 +71,6 @@ pub unsafe extern "C" fn sapi_initialize_empty_request() {
 
 #[no_mangle]
 pub static mut sapi_module: sapi_module_struct = unsafe { ::core::mem::zeroed() };
-
-#[no_mangle]
-pub unsafe extern "C" fn uriAddBaseUriExMmA(absoluteDest: *mut UriUriA, relativeSource: *const UriUriA, absoluteBase: *const UriUriA, options: UriResolutionOptions, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriAddBaseUriExMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyUriMmA(destUri: *mut UriUriA, sourceUri: *const UriUriA, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriCopyUriMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriFreeUriMembersMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriFreeUriMembersMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriHasHostA(uri: *const UriUriA) -> UriBool {
-    eprintln!("php-c2rust shim: uriHasHostA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriMakeOwnerMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriMakeOwnerMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriNormalizeSyntaxExMmA(uri: *mut UriUriA, mask: ::core::ffi::c_uint, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriNormalizeSyntaxExMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriParseSingleUriExMmA(uri: *mut UriUriA, first: *const ::core::ffi::c_char, afterLast: *const ::core::ffi::c_char, errorPos: *mut *const ::core::ffi::c_char, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriParseSingleUriExMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriSetFragmentMmA(uri: *mut UriUriA, first: *const ::core::ffi::c_char, afterLast: *const ::core::ffi::c_char, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriSetFragmentMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriSetHostAutoMmA(uri: *mut UriUriA, first: *const ::core::ffi::c_char, afterLast: *const ::core::ffi::c_char, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriSetHostAutoMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriSetPathMmA(uri: *mut UriUriA, first: *const ::core::ffi::c_char, afterLast: *const ::core::ffi::c_char, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriSetPathMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriSetPortTextMmA(uri: *mut UriUriA, first: *const ::core::ffi::c_char, afterLast: *const ::core::ffi::c_char, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriSetPortTextMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriSetQueryMmA(uri: *mut UriUriA, first: *const ::core::ffi::c_char, afterLast: *const ::core::ffi::c_char, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriSetQueryMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriSetSchemeMmA(uri: *mut UriUriA, first: *const ::core::ffi::c_char, afterLast: *const ::core::ffi::c_char, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriSetSchemeMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriSetUserInfoMmA(uri: *mut UriUriA, first: *const ::core::ffi::c_char, afterLast: *const ::core::ffi::c_char, memory: *mut UriMemoryManager,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriSetUserInfoMmA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriToStringA(dest: *mut ::core::ffi::c_char, uri: *const UriUriA, maxChars: ::core::ffi::c_int, charsWritten: *mut ::core::ffi::c_int,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriToStringA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn uriToStringCharsRequiredA(uri: *const UriUriA, charsRequired: *mut ::core::ffi::c_int,) -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: uriToStringCharsRequiredA called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
 
 #[no_mangle]
 pub static mut zend_flf_capacity: size_t = 0;
@@ -408,7 +166,10 @@ pub unsafe extern "C" fn zend_jit_unprotect() {
 // core landed (crates/ext/src/ext_lexbor_*.rs) and its 13 stubs
 // here plus 4 older uri-side core stubs above were removed; the
 // 28 remaining stubs are css/dom/encoding/html/ns/tag, replaced
-// in rounds 501-503.
+// in rounds 501-503. Round 501: lexbor encoding + url/unicode/
+// punycode landed (crates/lexbor*); the 7 encoding stubs here and
+// the 22 url/unicode stubs above were removed, leaving 21 stubs
+// (css 4, dom interfaces 4, html 11, ns/tag 2) for rounds 502-503.
 use php_c2rust_ext::ext_dom_html_document::int8_t;
 use php_c2rust_ext::ext_dom_selectors_adapted::lexbor_dobject_t;
 use php_c2rust_ext::ext_dom_html5_parser::lexbor_hash_t;
@@ -476,48 +237,6 @@ pub unsafe extern "C" fn lxb_dom_element_interface_create(_p0: *mut lxb_dom_docu
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_qualified_name(_p0: *mut lxb_dom_element_t, _p1: *mut size_t) -> *const lxb_char_t {
     eprintln!("php-c2rust shim: lxb_dom_element_qualified_name called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_data(_p0: lxb_encoding_t) -> *const lxb_encoding_data_t {
-    eprintln!("php-c2rust shim: lxb_encoding_data called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_data_by_name(_p0: *const lxb_char_t, _p1: size_t) -> *const lxb_encoding_data_t {
-    eprintln!("php-c2rust shim: lxb_encoding_data_by_name called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_data_by_pre_name(_p0: *const lxb_char_t, _p1: size_t) -> *const lxb_encoding_data_t {
-    eprintln!("php-c2rust shim: lxb_encoding_data_by_pre_name called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_utf_8(_p0: *mut lxb_encoding_decode_t, _p1: *mut *const lxb_char_t, _p2: *const lxb_char_t) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_encoding_decode_utf_8 called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_utf_8_single(_p0: *mut lxb_encoding_decode_t, _p1: *mut *const lxb_char_t, _p2: *const lxb_char_t) -> lxb_codepoint_t {
-    eprintln!("php-c2rust shim: lxb_encoding_decode_utf_8_single called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_2022_jp_eof(_p0: *mut lxb_encoding_encode_t) -> lxb_status_t {
-    eprintln!("php-c2rust shim: lxb_encoding_encode_iso_2022_jp_eof called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_utf_8_single(_p0: *mut lxb_encoding_encode_t, _p1: *mut *mut lxb_char_t, _p2: *const lxb_char_t, _p3: lxb_codepoint_t) -> int8_t {
-    eprintln!("php-c2rust shim: lxb_encoding_encode_utf_8_single called but ext/lexbor is not translated yet (round 499: dom core landed, lexbor-backed HTML5/selector paths pending)");
     ::std::process::abort();
 }
 

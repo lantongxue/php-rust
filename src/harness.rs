@@ -7815,6 +7815,16 @@ unsafe fn run_script_inner(
     // (installs the generic error handler + filename IO defaults).
     let result = lx::zm_activate_libxml(0, LIBXML_MODULE_NUMBER);
     assert_eq!(result, lx::SUCCESS);
+    // Round 501: uri RINIT, same zend_activate_modules site. It
+    // initialises the lexbor whatwg parser/idna/mraw statics
+    // (zm_activate_uri_parser_whatwg); the harness never ran it
+    // while those were abort stubs, so the first WhatWg\Url parse
+    // dereferenced a NULL mraw once the real lexbor url/unicode
+    // landed. The matching post-deactivate runs in request_tail
+    // after the resource destroy, like C's
+    // zend_post_deactivate_modules.
+    let result = uri::zm_activate_uri(0, URI_MODULE_NUMBER);
+    assert_eq!(result, uri::SUCCESS);
     // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
     // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the
     // symbol table right after request startup, before dispatching
@@ -8307,6 +8317,10 @@ unsafe fn request_tail() {
     zend_close_rsrc_list(&raw mut ea::executor_globals.regular_list);
     zend_destroy_rsrc_list(&raw mut ea::executor_globals.regular_list);
     lx::php_libxml_post_deactivate();
+    // Round 501: uri post-deactivate (destroys the lexbor whatwg
+    // parser/idna/mraw statics and zeroes them for the next
+    // request in this process).
+    uri::zm_post_zend_deactivate_uri();
     // Round 14: mirror PHP_RSHUTDOWN_FUNCTION(pcre) — frees the
     // per-request gctx_zmm + the cached subpats tables.
     pc::zm_deactivate_pcre(0, 0);

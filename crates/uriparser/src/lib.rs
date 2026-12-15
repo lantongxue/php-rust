@@ -1,0 +1,31 @@
+#![allow(dead_code, non_camel_case_types, non_snake_case, non_upper_case_globals, unused_assignments, unused_mut)]
+
+pub mod ext_uri_uriparser_uri_common;
+pub mod ext_uri_uriparser_uri_compare;
+pub mod ext_uri_uriparser_uri_copy;
+pub mod ext_uri_uriparser_uri_escape;
+pub mod ext_uri_uriparser_uri_file;
+pub mod ext_uri_uriparser_uri_ip4;
+pub mod ext_uri_uriparser_uri_ip4_base;
+pub mod ext_uri_uriparser_uri_memory;
+pub mod ext_uri_uriparser_uri_normalize;
+pub mod ext_uri_uriparser_uri_normalize_base;
+pub mod ext_uri_uriparser_uri_parse;
+pub mod ext_uri_uriparser_uri_parse_base;
+pub mod ext_uri_uriparser_uri_query;
+pub mod ext_uri_uriparser_uri_recompose;
+pub mod ext_uri_uriparser_uri_resolve;
+pub mod ext_uri_uriparser_uri_set_fragment;
+pub mod ext_uri_uriparser_uri_set_host_auto;
+pub mod ext_uri_uriparser_uri_set_host_common;
+pub mod ext_uri_uriparser_uri_set_host_ip4;
+pub mod ext_uri_uriparser_uri_set_host_ip6;
+pub mod ext_uri_uriparser_uri_set_host_ip_future;
+pub mod ext_uri_uriparser_uri_set_host_reg_name;
+pub mod ext_uri_uriparser_uri_set_path;
+pub mod ext_uri_uriparser_uri_set_port;
+pub mod ext_uri_uriparser_uri_set_query;
+pub mod ext_uri_uriparser_uri_set_scheme;
+pub mod ext_uri_uriparser_uri_set_user_info;
+pub mod ext_uri_uriparser_uri_shorten;
+pub mod ext_uri_uriparser_uri_version;

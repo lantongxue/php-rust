@@ -1,0 +1,15 @@
+[package]
+name = "php-c2rust-lexbor"
+version = "0.1.0"
+edition = "2021"
+description = "Round-501 lexbor encoding/url/unicode/punycode logic modules, split out of crates/ext so the generated data tables (unicode res.h, encoding multi/single) fit the build cell in their own crates"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_lexbor"
+path = "src/lib.rs"
+
+# No dependencies: the translated modules only use core/std and talk
+# to the rest of the translation through extern "C" declarations
+# (linker-resolved), like crates/ext.
+[dependencies]

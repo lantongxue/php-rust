@@ -1,0 +1,349 @@
+extern "C" {
+    fn uriHasHostA(uri: *const UriUriA) -> UriBool;
+    fn uriMakeOwnerMmA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
+    fn uriMakeOwnerMmW(
+        uri: *mut UriUriW,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriCopyRangeAsNeededA(
+        destRange: *mut UriTextRangeA,
+        sourceRange: *const UriTextRangeA,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    fn uriCopyRangeAsNeededW(
+        destRange: *mut UriTextRangeW,
+        sourceRange: *const UriTextRangeW,
+        memory: *mut UriMemoryManager,
+    ) -> UriBool;
+    static mut defaultMemoryManager: UriMemoryManager;
+    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
+}
+pub type UriBool = ::core::ffi::c_int;
+pub type size_t = usize;
+pub type wchar_t = i32;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriIp4Struct {
+    pub data: [::core::ffi::c_uchar; 4],
+}
+pub type UriIp4 = UriIp4Struct;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriIp6Struct {
+    pub data: [::core::ffi::c_uchar; 16],
+}
+pub type UriIp6 = UriIp6Struct;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriMemoryManagerStruct {
+    pub malloc: UriFuncMalloc,
+    pub calloc: UriFuncCalloc,
+    pub realloc: UriFuncRealloc,
+    pub reallocarray: UriFuncReallocarray,
+    pub free: UriFuncFree,
+    pub userData: *mut ::core::ffi::c_void,
+}
+pub type UriFuncFree = Option<
+    unsafe extern "C" fn(*mut UriMemoryManagerStruct, *mut ::core::ffi::c_void) -> (),
+>;
+pub type UriFuncReallocarray = Option<
+    unsafe extern "C" fn(
+        *mut UriMemoryManagerStruct,
+        *mut ::core::ffi::c_void,
+        size_t,
+        size_t,
+    ) -> *mut ::core::ffi::c_void,
+>;
+pub type UriFuncRealloc = Option<
+    unsafe extern "C" fn(
+        *mut UriMemoryManagerStruct,
+        *mut ::core::ffi::c_void,
+        size_t,
+    ) -> *mut ::core::ffi::c_void,
+>;
+pub type UriFuncCalloc = Option<
+    unsafe extern "C" fn(
+        *mut UriMemoryManagerStruct,
+        size_t,
+        size_t,
+    ) -> *mut ::core::ffi::c_void,
+>;
+pub type UriFuncMalloc = Option<
+    unsafe extern "C" fn(*mut UriMemoryManagerStruct, size_t) -> *mut ::core::ffi::c_void,
+>;
+pub type UriMemoryManager = UriMemoryManagerStruct;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriTextRangeStructA {
+    pub first: *const ::core::ffi::c_char,
+    pub afterLast: *const ::core::ffi::c_char,
+}
+pub type UriTextRangeA = UriTextRangeStructA;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriPathSegmentStructA {
+    pub text: UriTextRangeA,
+    pub next: *mut UriPathSegmentStructA,
+    pub reserved: *mut ::core::ffi::c_void,
+}
+pub type UriPathSegmentA = UriPathSegmentStructA;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriHostDataStructA {
+    pub ip4: *mut UriIp4,
+    pub ip6: *mut UriIp6,
+    pub ipFuture: UriTextRangeA,
+}
+pub type UriHostDataA = UriHostDataStructA;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriUriStructA {
+    pub scheme: UriTextRangeA,
+    pub userInfo: UriTextRangeA,
+    pub hostText: UriTextRangeA,
+    pub hostData: UriHostDataA,
+    pub portText: UriTextRangeA,
+    pub pathHead: *mut UriPathSegmentA,
+    pub pathTail: *mut UriPathSegmentA,
+    pub query: UriTextRangeA,
+    pub fragment: UriTextRangeA,
+    pub absolutePath: UriBool,
+    pub owner: UriBool,
+    pub reserved: *mut ::core::ffi::c_void,
+}
+pub type UriUriA = UriUriStructA;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriTextRangeStructW {
+    pub first: *const wchar_t,
+    pub afterLast: *const wchar_t,
+}
+pub type UriTextRangeW = UriTextRangeStructW;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriPathSegmentStructW {
+    pub text: UriTextRangeW,
+    pub next: *mut UriPathSegmentStructW,
+    pub reserved: *mut ::core::ffi::c_void,
+}
+pub type UriPathSegmentW = UriPathSegmentStructW;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriHostDataStructW {
+    pub ip4: *mut UriIp4,
+    pub ip6: *mut UriIp6,
+    pub ipFuture: UriTextRangeW,
+}
+pub type UriHostDataW = UriHostDataStructW;
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct UriUriStructW {
+    pub scheme: UriTextRangeW,
+    pub userInfo: UriTextRangeW,
+    pub hostText: UriTextRangeW,
+    pub hostData: UriHostDataW,
+    pub portText: UriTextRangeW,
+    pub pathHead: *mut UriPathSegmentW,
+    pub pathTail: *mut UriPathSegmentW,
+    pub query: UriTextRangeW,
+    pub fragment: UriTextRangeW,
+    pub absolutePath: UriBool,
+    pub owner: UriBool,
+    pub reserved: *mut ::core::ffi::c_void,
+}
+pub type UriUriW = UriUriStructW;
+pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const URI_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const URI_ERROR_SYNTAX: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
+pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
+pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
+    as ::core::ffi::c_int;
+pub const URI_ERROR_SETPORT_HOST_NOT_SET: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+#[no_mangle]
+pub unsafe extern "C" fn uriIsWellFormedPortA(
+    mut first: *const ::core::ffi::c_char,
+    mut afterLast: *const ::core::ffi::c_char,
+) -> UriBool {
+    if first.is_null() || afterLast.is_null() {
+        return URI_FALSE;
+    }
+    while first < afterLast {
+        match *first.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
+            48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {}
+            _ => return URI_FALSE,
+        }
+        first = first.offset(1);
+    }
+    return URI_TRUE;
+}
+#[no_mangle]
+pub unsafe extern "C" fn uriSetPortTextMmA(
+    mut uri: *mut UriUriA,
+    mut first: *const ::core::ffi::c_char,
+    mut afterLast: *const ::core::ffi::c_char,
+    mut memory: *mut UriMemoryManager,
+) -> ::core::ffi::c_int {
+    if uri.is_null()
+        || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
+            != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
+    {
+        return URI_ERROR_NULL;
+    }
+    if memory.is_null() {
+        memory = &raw mut defaultMemoryManager;
+    } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
+        return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
+    }
+    if !first.is_null() && uriHasHostA(uri) == URI_FALSE {
+        return URI_ERROR_SETPORT_HOST_NOT_SET;
+    }
+    if !first.is_null() && uriIsWellFormedPortA(first, afterLast) == URI_FALSE {
+        return URI_ERROR_SYNTAX;
+    }
+    if (*uri).owner == URI_TRUE && (*uri).portText.first != (*uri).portText.afterLast {
+        (*memory)
+            .free
+            .expect(
+                "non-null function pointer",
+            )(
+            memory as *mut UriMemoryManagerStruct,
+            (*uri).portText.first as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+        );
+    }
+    (*uri).portText.first = ::core::ptr::null::<::core::ffi::c_char>();
+    (*uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+    if first.is_null() {
+        return URI_SUCCESS;
+    }
+    if (*uri).owner == URI_FALSE {
+        let res: ::core::ffi::c_int = uriMakeOwnerMmA(uri, memory) as ::core::ffi::c_int;
+        if res != URI_SUCCESS {
+            return res;
+        }
+    }
+    let mut sourceRange: UriTextRangeA = UriTextRangeStructA {
+        first: ::core::ptr::null::<::core::ffi::c_char>(),
+        afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
+    };
+    sourceRange.first = first;
+    sourceRange.afterLast = afterLast;
+    if uriCopyRangeAsNeededA(&raw mut (*uri).portText, &raw mut sourceRange, memory)
+        == URI_FALSE
+    {
+        return URI_ERROR_MALLOC;
+    }
+    return URI_SUCCESS;
+}
+#[no_mangle]
+pub unsafe extern "C" fn uriSetPortTextA(
+    mut uri: *mut UriUriA,
+    mut first: *const ::core::ffi::c_char,
+    mut afterLast: *const ::core::ffi::c_char,
+) -> ::core::ffi::c_int {
+    return uriSetPortTextMmA(
+        uri,
+        first,
+        afterLast,
+        ::core::ptr::null_mut::<UriMemoryManager>(),
+    );
+}
+#[no_mangle]
+pub unsafe extern "C" fn uriIsWellFormedPortW(
+    mut first: *const wchar_t,
+    mut afterLast: *const wchar_t,
+) -> UriBool {
+    if first.is_null() || afterLast.is_null() {
+        return URI_FALSE;
+    }
+    while first < afterLast {
+        match *first.offset(0 as ::core::ffi::c_int as isize) {
+            48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {}
+            _ => return URI_FALSE,
+        }
+        first = first.offset(1);
+    }
+    return URI_TRUE;
+}
+#[no_mangle]
+pub unsafe extern "C" fn uriSetPortTextMmW(
+    mut uri: *mut UriUriW,
+    mut first: *const wchar_t,
+    mut afterLast: *const wchar_t,
+    mut memory: *mut UriMemoryManager,
+) -> ::core::ffi::c_int {
+    if uri.is_null()
+        || (first == NULL_0 as *const wchar_t) as ::core::ffi::c_int
+            != (afterLast == NULL_0 as *const wchar_t) as ::core::ffi::c_int
+    {
+        return URI_ERROR_NULL;
+    }
+    if memory.is_null() {
+        memory = &raw mut defaultMemoryManager;
+    } else if uriMemoryManagerIsComplete(memory) != URI_TRUE {
+        return URI_ERROR_MEMORY_MANAGER_INCOMPLETE
+    }
+    if !first.is_null() && uriHasHostW(uri) == URI_FALSE {
+        return URI_ERROR_SETPORT_HOST_NOT_SET;
+    }
+    if !first.is_null() && uriIsWellFormedPortW(first, afterLast) == URI_FALSE {
+        return URI_ERROR_SYNTAX;
+    }
+    if (*uri).owner == URI_TRUE && (*uri).portText.first != (*uri).portText.afterLast {
+        (*memory)
+            .free
+            .expect(
+                "non-null function pointer",
+            )(
+            memory as *mut UriMemoryManagerStruct,
+            (*uri).portText.first as *mut wchar_t as *mut ::core::ffi::c_void,
+        );
+    }
+    (*uri).portText.first = ::core::ptr::null::<wchar_t>();
+    (*uri).portText.afterLast = ::core::ptr::null::<wchar_t>();
+    if first.is_null() {
+        return URI_SUCCESS;
+    }
+    if (*uri).owner == URI_FALSE {
+        let res: ::core::ffi::c_int = uriMakeOwnerMmW(uri, memory) as ::core::ffi::c_int;
+        if res != URI_SUCCESS {
+            return res;
+        }
+    }
+    let mut sourceRange: UriTextRangeW = UriTextRangeStructW {
+        first: ::core::ptr::null::<wchar_t>(),
+        afterLast: ::core::ptr::null::<wchar_t>(),
+    };
+    sourceRange.first = first;
+    sourceRange.afterLast = afterLast;
+    if uriCopyRangeAsNeededW(&raw mut (*uri).portText, &raw mut sourceRange, memory)
+        == URI_FALSE
+    {
+        return URI_ERROR_MALLOC;
+    }
+    return URI_SUCCESS;
+}
+#[no_mangle]
+pub unsafe extern "C" fn uriSetPortTextW(
+    mut uri: *mut UriUriW,
+    mut first: *const wchar_t,
+    mut afterLast: *const wchar_t,
+) -> ::core::ffi::c_int {
+    return uriSetPortTextMmW(
+        uri,
+        first,
+        afterLast,
+        ::core::ptr::null_mut::<UriMemoryManager>(),
+    );
+}
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();

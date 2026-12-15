@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/ext"]
+members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser"]
 
 [lib]
 name = "php_c2rust"
@@ -23,3 +23,35 @@ path = "src/bin/php.rs"
 [dependencies]
 libc = "0.2"
 php-c2rust-ext = { path = "crates/ext" }
+# Round 501: lexbor encoding/url/unicode/punycode. The generated data
+# tables (unicode res.h 206,549 C lines, encoding multi.c 298,309,
+# single.c 13,748) translate to ~694k lines of Rust statics; in
+# crates/ext they would push that crate past the build cell, so the
+# logic and each big table TU get their own crate at opt-level 0
+# (data tables do not benefit from optimisation; url/encoding logic
+# is not hot). Symbols resolve through extern "C" like crates/ext.
+php-c2rust-lexbor = { path = "crates/lexbor" }
+php-c2rust-lexbor-unicode = { path = "crates/lexbor-unicode" }
+php-c2rust-lexbor-encoding-multi = { path = "crates/lexbor-encoding-multi" }
+php-c2rust-lexbor-encoding-single = { path = "crates/lexbor-encoding-single" }
+php-c2rust-uriparser = { path = "crates/uriparser" }
+
+[profile.release.package.php-c2rust-lexbor]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-lexbor-unicode]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-lexbor-encoding-multi]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-lexbor-encoding-single]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-uriparser]
+opt-level = 0
+codegen-units = 16
