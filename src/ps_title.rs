@@ -71,7 +71,16 @@ pub const ERR_TOO_LONG: *const c_char = b"Too long\0".as_ptr() as *const c_char;
 /// the title functions report "not initialized", like C's clobber_error
 /// path.
 pub fn save_ps_args() -> Vec<String> {
-    let fallback = || std::env::args().collect::<Vec<String>>();
+    // Round 505: args_os + lossy — std::env::args() panics on a
+    // non-UTF8 argv entry (tests/basic/bug71273.phpt passes an
+    // iso-8859-1 extension_dir). C carries the bytes through; the
+    // bin's argv is Vec<String>, so invalid sequences become
+    // U+FFFD instead of crashing the process.
+    let fallback = || {
+        std::env::args_os()
+            .map(|a| a.to_string_lossy().into_owned())
+            .collect::<Vec<String>>()
+    };
     unsafe {
         if program_invocation_name.is_null() || environ.is_null() {
             return fallback();
@@ -165,9 +174,7 @@ pub fn save_ps_args() -> Vec<String> {
         let owned: Vec<String> = argv_copies
             .iter()
             .map(|c| {
-                c.to_str()
-                    .expect("ps_title: non-UTF8 argv")
-                    .to_string()
+                c.to_string_lossy().into_owned()
             })
             .collect();
         let _ = Box::leak(argv_copies.into_boxed_slice());

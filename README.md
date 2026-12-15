@@ -10,25 +10,29 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-15，第 504 轮）
+## 当前状态（2026-12-15，第 505 轮）
 
-- 第 504 轮完成：**gd 落地**，原定扩展顺序全部完成
-  （intl 为 C++、c2rust 无路径，单独再议）。gd.c/gd_compat.c
-  译入 `crates/ext`，两侧链接同一系统 libgd 2.3.3
-  （FreeType/JPEG/PNG/WebP/XPM 启用，AVIF 未启用）。
-- 本地测试：**1,137 个**（终版首跑 1137/1137 干净；
-  基线 1136 个，基线与后续工作重叠、B 构建失败后用了
-  旧二进制，细节如实记在 NOTES）。
-- `php -m`：Rust 版与 C 版 **33 个模块**逐字节相同；
-  已加载扩展顺序、函数 1281 个、类 231 个均与 C 版一致。
-- .phpt 对比组：**10,524 / 22,804**（php-src 全部 .phpt），
-  未覆盖 **12,280** 个（逐目录台账见 NOTES）。
-  本轮 oracle 8827 通过 / 301 失败 / 1396 跳过，
-  Rust 8826 通过 / 302 失败；gd 本身 272/340，与 oracle 持平。
-- Rust 独有失败（C 版能过、Rust 版没过）：**1 个**——
-  session_regenerate_id_cookie，需要 CGI SAPI，本项目只有 CLI。
-- 下一步：已实现区域的漏测审计（Zend、tests/、opcache、
-  uri、pdo、sapi/cli、ctype 等尚未纳入对比的原版测试）。
+- 第 505 轮完成：**已实现区域漏测审计**（自第 487 轮欠账）。
+  Zend/tests、tests/、opcache、uri、pdo、sapi/cli、ctype
+  共 8,055 个原版测试全部纳入对比组；修复审计发现的引擎缺口
+  （method_exists 的 Closure::__invoke、$GLOBALS auto-global
+  注册、-F 与 STDIN 共用 stream、CLI path_translated、
+  variance 报错 %s 替换、CLI server 的 Set-Cookie/空 header、
+  非 UTF-8 argv panic）。
+- 本地测试：**1,138 个**（终版首跑 1138/1138 干净；
+  基线首跑 1135/1137，两个已知服务器抖动单跑通过）。
+- `php -m`：Rust 版与 C 版 **33 个模块**逐字节相同。
+- .phpt 对比组：**18,579 / 22,804**（php-src 全部 .phpt），
+  未覆盖 **4,225** 个，全部是未实现扩展/SAPI（逐目录台账
+  见 NOTES）。本轮 oracle 15774 通过 / 314 失败 / 2491 跳过，
+  Rust 15752 通过 / 336 失败；Zend 本身 5292/5441，
+  opcache 321/1075 与 oracle 持平（754 跳过）。
+- Rust 独有失败（C 版能过、Rust 版没过）：**23 个**
+  （含 2 个并行抖动，单跑通过）：OOM 报错 8 个、GC/fiber
+  析构 4 个、CLI server 并发/生命周期 8 个、session 的
+  CGI SAPI 1 个，逐个原因见 NOTES。
+- 下一步：关闭上述 rust 独有缺口，或按未覆盖量实现下一个
+  扩展（soap 632、phar 597；intl 为 C++ 单独再议）。
 
 ## 已落地
 

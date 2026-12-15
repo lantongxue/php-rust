@@ -4567,8 +4567,15 @@ pub unsafe extern "C" fn zend_exception_uncaught_error(
 ) -> ! {
     // NOTE (round 3): stable Rust cannot forward variadic arguments;
     // the raw format string is used as the prefix (see header).
+    // Round 505: that lossy version is lifted — VaListImpl exists
+    // (round 4, zend_API.rs), so forward into zend_vstrpprintf like
+    // the C (zend_exceptions.c:1022-1026). The raw-format prefix
+    // printed literal %s in "During inheritance of %s ..." fatals
+    // (Zend exception_during_variance_autoload{,_2},
+    // variance/loading_exception{1,2}).
+    let mut args_impl = crate::zend_API::VaListImpl::from_va_list(args);
     let mut prefix: *mut zend_string =
-        zend_string_init(format, strlen(format), 0 as ::core::ffi::c_int != 0);
+        zend_vstrpprintf(0 as size_t, format, args_impl.as_va_list());
     let mut exception_zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

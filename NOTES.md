@@ -11442,3 +11442,146 @@ files — libgd-dev was extracted, not dpkg-registered, see
 R504; replay from tmp/r504/debs) + dev symlinks/headers
 (loss count 43, .deb copies in tmp/r497/debs +
 tmp/r498/debs + tmp/r502/debs + tmp/r504/debs).
+
+## Round 505 (2026-12-15): implemented-area .phpt audit
+
+Scope: the audit owed since R487. Recounted php-src: 22,804 .phpt
+total (unchanged). Already in the set: 10,524. Implemented areas
+still outside, remeasured: Zend/tests 5,441, tests/ 895,
+ext/opcache/tests 1,075, ext/uri/tests 335, ext/pdo/tests 135,
+sapi/cli/tests 125, ext/ctype/tests 49 — 8,055 total. ALL of them
+were added to tools/run-phpt.py EXT_DIRS (local only) in this round;
+no split was needed. Comparison set 10,524 -> 18,579; not yet
+covered 12,280 -> 4,225, and every remaining uncovered directory is
+an unimplemented extension/SAPI (ledger below).
+
+Runner fixes found by the audit (local tool, not pushed):
+(1) Parallel chunks sharing one flat test_dir (Zend/tests slices)
+deleted each other's transient .run-phpt-<pid>-* files in
+clean_created — first zend/opcache probe showed 73+27 phantom
+rust-only ("Could not open input file") and ~1,270 both-fail.
+clean_created now skips other pids' .run-phpt-* files.
+(2) fatal_error_backtraces=Off added to the runner defaults,
+mirroring run-tests.php ini_overwrites (run-tests.php:275); a
+test's own --INI-- still overrides. Without it every compile fatal
+printed a "Stack trace: #0 {main}" tail the EXPECTF lacks (~980
+zend both-fail in the probe). This also moved 115 pre-R505
+both-fail to pass on both sides (dom 883->887, mbstring 410->433,
+standard 3254->3296, spl 786->789, pcre 160->169, xml 59->65,
+json 90->95, xmlreader 54->61, simplexml 161->164, zlib
+146->153, date 694->695) and exposed 3 OOM tests where the oracle
+now passes and rust does not (below).
+
+Baseline: clean sequential (no overlap, R504 lesson), all three
+builds rc=0. First run 1135/1137: scanner A 707/709 (known server
+flakes end_to_end_cli_server_functions_round36 +
+end_to_end_cli_server_head_size_round65, both pass single-run),
+B 339/339, 16 small targets 89. Toolchain verified first:
+llvm-18/clang present, libsqlite3/libonig symlinks + headers and
+gd.h present — no loss this round (count stays 43). php -m
+rust = oracle, 33 modules byte-identical, before and after.
+
+Engine gaps fixed (all from the new areas, faithful to C):
+- method_exists Closure::__invoke: hand-written length 10 -> 8
+  ("__invoke"), src/zend_builtin_functions.rs; closures/bug52060,
+  bug77627.
+- $GLOBALS auto-global registration missing in the harness's fresh
+  per-request CG(auto_globals) (zend_startup registers it,
+  Zend/zend.c:1068; harness only re-registered the php_variables
+  seven): use($GLOBALS) now compile-errors and foreach-as-$GLOBALS
+  is rejected via zend_try_compile_cv; closures/
+  closure_use_auto_global, restrict_globals/invalid_foreach{,_ref}.
+- -F/-R loop now reads lines through the STDIN php_stream itself
+  (C s_in_process = s_in, php_cli.c:555,1011) instead of std::io,
+  so fread(STDIN) in the -F script sees the shared stream buffer;
+  sapi/cli/tests/010.
+- CLI SG(request_info).path_translated set to realpath(script)
+  (php_cli.c:901-925; server mode untouched): getmyinode/
+  getlastmod/get_current_user no longer always false;
+  sapi/cli/tests/bug61546.
+- zend_exception_uncaught_error forwards its variadic prefix via
+  VaListImpl + zend_vstrpprintf (round-3 lossy raw-format version
+  lifted): "During inheritance of %s ..." now substitutes;
+  exceptions/exception_during_variance_autoload{,_2},
+  type_declarations/variance/loading_exception{1,2}.
+- CLI server: Set-Cookie repeat replaces instead of comma-joining
+  (php_cli_server.c:1694), gh16137_duplicate_headers; empty stored
+  response headers are not emitted (php_cli_server.c:574
+  h->header_len check), bug66830.
+- Non-UTF8 argv no longer panics in ps_title (lossy conversion;
+  C carries bytes, bin argv is Vec<String> — recorded deviation),
+  tests/basic/bug71273.
+
+New e2e round505_implemented_area_audit in scanner A (709 -> 710,
+B 339 unchanged, B md5 unchanged; A 656,938 lines).
+Final: 1138/1138 clean first run (A 710/710, B 339/339, small 89;
+all builds rc=0), no flake.
+
+.phpt full run: 16 chunks (a-d standard 1000/1000/1000/944,
+rest1 2440, rest2 1954, rest3 1427, mysql 759, z0-z4 zend 1000,
+z5 441, opcache 1075, newsmall uri+ctype+pdo+sapi_cli+tests 1539;
+chunk sizes and total asserted in merge), sixteen EXIT:0,
+2026-12-15 04:39:45-04:56:23 UTC. Total validated 18,579.
+Oracle 15,774 pass / 314 fail / 2,491 skip; rust 15,752 / 336.
+rust-only 23, oracle-only 1, both-fail 313.
+Per area (rust/oracle pass): zend 5292/5301 of 5441 (131 skip),
+standard 3296/3296, opcache 321/321 of 1075 (754 skip, JIT tests
+skip or match), tests 715/716 of 895, uri 329/329, sapi_cli
+102/110 of 125, pdo 7/7 of 135 (128 skip, no driver), ctype 48/48;
+pre-R505 areas as listed above, session 249/250 (the CGI
+rust-only), everything else rust = oracle pass count.
+First-run flakes, recorded not replaced: Zend bug70748 +
+runtime_compile_time_binary_operands rust-only and new_oom
+oracle-timeout — all three pass both sides single-run (parallel
+chunk file collision in flat Zend/tests + load). Honest rust-only
+is therefore 21 + session CGI = 22 measured, 20 + CGI excluding
+the two flakes.
+Remaining rust-only, each investigated:
+- OOM message/lifecycle (8): Zend concat/bug79836_4,
+  gh11189{,_1} ("Hard memory limit" vs expected "Allowed memory
+  size"), oom_SplFixedArray_copy_ctor, tests/lang/bug45392,
+  simplexml oom_array_cast, zlib oom_gzpassthru + oom_readgzfile
+  (last three exposed by the backtraces runner fix).
+- GC/fiber destructors (4): fibers/destructors_004,
+  fibers/oss-fuzz-471533782-{001,002} (no gc_destructor_fiber
+  frame / exception chaining), gc_054 (re-root after throwing GC
+  destructor).
+- CLI server concurrency/lifecycle (8): bug73630a,
+  cli_server_fragmented_path, cli_server_persistent_string002
+  (60s timeouts — sequential server does not service a second
+  connection while the first is incomplete), gh24777 +
+  oom_shutdown_function_next_request (memory state across
+  requests), php_cli_server_005 (multipart POST, empty response),
+  php_cli_server_pdeathsig (PHP_CLI_SERVER_WORKERS not
+  implemented), gh23425 (headers_sent after failed header send).
+- session_regenerate_id_cookie: CGI SAPI, unchanged, still the
+  only pre-R505 rust-only.
+kind-diff 10 vs R504 (truncation 8, mail_log 2, string(N) 0,
+unclassified 0); vs the R487 anchor 6 (truncation 4, mail_log 2).
+
+Ledger: 18,579 covered + 4,225 not yet covered = 22,804.
+Uncovered by directory, all unimplemented: ext/soap 632, ext/phar
+597, ext/intl 537 (C++, blocked), ext/bcmath 170, ext/zend_test
+159, sapi/fpm 159, ext/ldap 145, ext/filter 131, ext/ffi 113,
+ext/exif 106, ext/pgsql 106, ext/gmp 99, ext/xsl 86, ext/iconv 83,
+ext/pdo_pgsql 83, sapi/phpdbg 76, ext/pcntl 67, ext/fileinfo 65,
+ext/ftp 65, ext/dba 63, ext/posix 63, ext/odbc 55,
+ext/tokenizer 55, ext/calendar 54, ext/pdo_firebird 52, ext/tidy
+52, ext/snmp 43, ext/com_dotnet 39, ext/enchant 34,
+ext/pdo_dblib 34, ext/sodium 32, ext/readline 30, ext/bz2 29,
+ext/pdo_odbc 26, sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. The implemented-area audit is complete; no
+implemented area is outside the set.
+README stays slim (status numbers only).
+
+## Next round (506): rust-only gap closure / next extension decision
+
+Audit complete. Options: (a) close the 20 non-CGI rust-only gaps
+in groups — OOM messages (8), GC/fiber destructors (4), CLI
+server concurrency/lifecycle (8); (b) implement the next
+unimplemented extension by uncovered count (soap 632, phar 597;
+intl still C++-blocked). Standing blockers: CGI SAPI, JIT, live
+MySQL, intl. README stays slim. Restart may drop apt installs +
+dev symlinks/headers (loss count 43, .deb copies in tmp/r497/debs
++ tmp/r498/debs + tmp/r502/debs + tmp/r504/debs).

@@ -16311,12 +16311,16 @@ pub unsafe extern "C" fn zif_method_exists(
                 /* Returns true for the fake Closure's __invoke */
                 // zend_string_equals_literal_ci(method_name, "__invoke"),
                 // inlined (the macro: equal lengths + zend_binary_strcasecmp == 0).
-                let is_invoke = (*method_name).len == 10 as size_t
+                // Round 505: "__invoke" is 8 bytes, not 10 — the
+                // hand-written length made method_exists($closure,
+                // '__invoke') always false (Zend closures/bug52060,
+                // bug77627).
+                let is_invoke = (*method_name).len == 8 as size_t
                     && zend_binary_strcasecmp(
                         &raw const (*method_name).val as *const ::core::ffi::c_char,
                         (*method_name).len,
                         b"__invoke\0" as *const u8 as *const ::core::ffi::c_char,
-                        10 as size_t,
+                        8 as size_t,
                     ) == 0;
                 (*return_value).u1.type_info = if (*func).common.scope == zend_ce_closure && is_invoke
                 {
@@ -16342,12 +16346,12 @@ pub unsafe extern "C" fn zif_method_exists(
         }
     } else {
         /* Returns true for fake Closure::__invoke */
-        let is_invoke = (*method_name).len == 10 as size_t
+        let is_invoke = (*method_name).len == 8 as size_t
             && zend_binary_strcasecmp(
                 &raw const (*method_name).val as *const ::core::ffi::c_char,
                 (*method_name).len,
                 b"__invoke\0" as *const u8 as *const ::core::ffi::c_char,
-                10 as size_t,
+                8 as size_t,
             ) == 0;
         if ce == zend_ce_closure && is_invoke {
             (*return_value).u1.type_info = IS_TRUE as uint32_t;

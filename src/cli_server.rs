@@ -1857,10 +1857,18 @@ fn add_header(
     value: &str,
 ) {
     let name_lc = name.to_ascii_lowercase();
+    // Round 505: Set-Cookie is the exception in C's save_header
+    // (php_cli_server.c:1694): a repeat replaces the value instead
+    // of comma-joining (gh16137_duplicate_headers).
+    let with_comma = name_lc != "set-cookie";
     let joined = match headers.iter_mut().find(|(n, _)| *n == name_lc) {
         Some(e) => {
-            e.1.push_str(", ");
-            e.1.push_str(value);
+            if with_comma {
+                e.1.push_str(", ");
+                e.1.push_str(value);
+            } else {
+                e.1 = value.to_string();
+            }
             e.1.clone()
         }
         None => {
@@ -3125,6 +3133,14 @@ fn send_header_block(
     }
     out.extend_from_slice(b"Connection: close\r\n");
     for line in extra_headers {
+        // Round 505: C's sapi_cli_server_send_headers appends a
+        // stored header only `if (h->header_len)`
+        // (php_cli_server.c:574) — header(' ') is stored empty
+        // after SAPI.c's trailing-space cut and must not emit a
+        // blank line (bug66830).
+        if line.is_empty() {
+            continue;
+        }
         out.extend_from_slice(format!("{line}\r\n").as_bytes());
     }
     out.extend_from_slice(b"\r\n");

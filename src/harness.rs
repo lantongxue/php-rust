@@ -810,6 +810,18 @@ fn normalize_ini_bool_word(value: &str) -> Option<String> {
 /// registers nothing; php_stream_close is not translated, so this
 /// returns without registering and leaks the opened streams — the
 /// path is unreachable in practice (fds 0/1/2 always exist).
+/// Round 505: C's static s_in_process (php_cli.c:528,555).
+static mut S_IN_PROCESS: *mut ms::php_stream = std::ptr::null_mut();
+
+/// Round 505: php_auto_globals_create_globals (Zend/zend.c:918) —
+/// $GLOBALS is registered as an auto-global but no variable is
+/// created for it; access is handled specially by the compiler.
+unsafe extern "C" fn php_auto_globals_create_globals(
+    _name: *mut c::zend_string,
+) -> bool {
+    false
+}
+
 unsafe fn cli_register_file_handles() {
     let s_in = ms::_php_stream_open_wrapper_ex(
         b"php://stdin\0".as_ptr() as *const c_char,
@@ -846,6 +858,13 @@ unsafe fn cli_register_file_handles() {
     if s_in.is_null() || s_out.is_null() || s_err.is_null() {
         return;
     }
+    // Round 505: C's s_in_process = s_in (php_cli.c:555) — the
+    // PROCESS_STDIN loop reads lines from the SAME php_stream the
+    // STDIN constant exposes, so a -F script's fread(STDIN, ...)
+    // sees the stream buffer the line reader already filled
+    // (sapi/cli/tests/010.phpt). The harness loop used std::io
+    // separately, so the script saw EOF and the loop ran per line.
+    S_IN_PROCESS = s_in;
     // php_stream_to_zval + zend_register_constant, one per handle.
     // The zval/resource/string types are each module's own
     // layout-identical copies — transmute across (established
@@ -1831,6 +1850,25 @@ pub unsafe fn request_startup() {
     // into a fresh one), so a Once registration would be lost on
     // the next request.
     mv::php_startup_auto_globals();
+    // Round 505: zend_startup also registers $GLOBALS as an
+    // auto-global (Zend/zend.c:1068, jit=1, callback above). The
+    // harness's fresh per-request CG(auto_globals) table lost it,
+    // so zend_is_auto_global("GLOBALS") was false and
+    // `function () use ($GLOBALS)` compiled instead of the
+    // "Cannot use auto-global as lexical variable" compile error
+    // (Zend/tests/closures/closure_use_auto_global.phpt).
+    c::zend_register_auto_global(
+        std::mem::transmute::<
+            *mut crate::zend_string::zend_string,
+            *mut c::zend_string,
+        >(crate::zend_string::zend_string_init_interned_request(
+            b"GLOBALS\0".as_ptr() as *const c_char,
+            7,
+            false,
+        )),
+        true,
+        Some(php_auto_globals_create_globals),
+    );
     // Round 12: the 19 math constants (M_E/M_PI/.../INF/NAN) are
     // now registered by `bf::register_basic_functions_symbols(STANDARD_MODULE_NUMBER)` (round 22: was 0, which is Core's)
     // below (the standard extension's generated constants
@@ -7567,6 +7605,25 @@ unsafe fn run_script_inner(
     };
     crate::zend_alloc_shim::CLI_SCRIPT_FILENAME =
         CString::new(script_filename).unwrap().into_raw();
+    // Round 505: C's do_cli sets SG(request_info).path_translated =
+    // translated_path ? translated_path : php_self (php_cli.c:925),
+    // where translated_path is VCWD_REALPATH(script_file) (:901-904).
+    // The harness never set it, so sapi_get_stat() returned NULL and
+    // getmyinode()/getlastmod() were always false in CLI
+    // (sapi/cli/tests/bug61546.phpt; get_current_user too, via
+    // php_statpage). Server mode sets its own translated path in
+    // cli_server dispatch — do not overwrite it here.
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        let path_translated = if script_filename.is_empty() {
+            script_path.to_string()
+        } else {
+            std::fs::canonicalize(script_filename)
+                .map(|p| p.to_string_lossy().into_owned())
+                .unwrap_or_else(|_| script_filename.to_string())
+        };
+        shim::sapi_globals.request_info.path_translated =
+            CString::new(path_translated).unwrap().into_raw();
+    }
     // CLI `-d` overrides (see `run_script_named`). Values pass
     // through normalize_ini_value_fallback first: the C CLI parses
     // -d pairs as ini syntax, so `error_reporting=E_ALL` arrives
@@ -8031,10 +8088,35 @@ unsafe fn run_script_inner(
                         break;
                     }
                     buf.clear();
-                    match lines.read_until(b'\n', &mut buf) {
-                        Ok(0) => break,
-                        Ok(_) => {}
-                        Err(_) => break,
+                    // Round 505: read the line through the STDIN
+                    // php_stream itself (C: php_stream_gets(
+                    // s_in_process, NULL, 0), php_cli.c:1011), not
+                    // std::io — the stream buffer is shared with
+                    // the script's fread(STDIN, ...) (010.phpt).
+                    // std::io remains the fallback when no CLI
+                    // handles were registered (lib-test path).
+                    if !S_IN_PROCESS.is_null() {
+                        let mut line_len: usize = 0;
+                        let line = ms::_php_stream_get_line(
+                            S_IN_PROCESS,
+                            std::ptr::null_mut(),
+                            0,
+                            &raw mut line_len,
+                        );
+                        if line.is_null() {
+                            break;
+                        }
+                        buf.extend_from_slice(std::slice::from_raw_parts(
+                            line as *const u8,
+                            line_len,
+                        ));
+                        crate::zend_alloc::_efree(line as *mut ::core::ffi::c_void);
+                    } else {
+                        match lines.read_until(b'\n', &mut buf) {
+                            Ok(0) => break,
+                            Ok(_) => {}
+                            Err(_) => break,
+                        }
                     }
                     while matches!(buf.last(), Some(b'\n') | Some(b'\r')) {
                         buf.pop();
