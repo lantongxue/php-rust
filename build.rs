@@ -57,6 +57,12 @@ fn main() {
     // LD_LIBRARY_PATH (propagates to every final binary/test binary
     // that depends on this crate, like the fcontext objects below).
     println!("cargo:rustc-link-arg=-Wl,-rpath,{}", pcre2_lib.display());
+    // Round 519 (H6): export the Zend/PHP internal symbol surface
+    // in .dynsym like the C build (-rdynamic via libtool), so real
+    // shared extensions (e.g. PHPStan turbo .so, which needs
+    // mul_function) can load. Measured before: oracle 5,396 dynsym
+    // symbols, php-rust 0.
+    println!("cargo:rustc-link-arg=-Wl,--export-dynamic");
     println!("cargo:rerun-if-changed={}", pcre2_so.display());
 
     let manifest_dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());

@@ -2859,7 +2859,7 @@ pub unsafe extern "C" fn zm_startup_intl(
     // Round 518 stage 1 ABSENT: NumberFormatter registrar not yet translated.
     // Round 518 stage 1 ABSENT: IntlListFormatter registrar not yet translated.
     normalizer_register_Normalizer_class();
-    // Round 518 stage 1 ABSENT: Locale registrar not yet translated.
+    locale_register_Locale_class(); // Round 519 stage 2
     // Round 518 stage 1 ABSENT: MessageFormatter registrar not yet translated.
     // Round 518 stage 1 ABSENT: IntlDateFormatter registrar not yet translated.
     // Round 518 stage 1 ABSENT: IntlDatePatternGenerator registrar not yet translated.
@@ -2920,8 +2920,7 @@ pub unsafe extern "C" fn zm_deactivate_intl(
 ) -> zend_result {
     intl_globals.current_collator = ::core::ptr::null_mut::<UCollator>();
     if !intl_globals.grapheme_iterator.is_null() {
-        // Round 518 stage 1 ABSENT: grapheme_close_global_iterator
-        // (grapheme group not yet translated; iterator always NULL).
+        grapheme_close_global_iterator();
         intl_globals.grapheme_iterator = ::core::ptr::null_mut::<UBreakIterator>();
     }
     intl_error_reset(::core::ptr::null_mut::<intl_error>());
@@ -3046,7 +3045,7 @@ static mut arginfo_normalizer_get_raw_decomposition: [zend_internal_arg_info; 3]
     },
     default_value: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 3];
-pub static mut ext_functions: [zend_function_entry; 8] = [_zend_function_entry {
+pub static mut ext_functions: [zend_function_entry; 42] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
     arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -3054,7 +3053,7 @@ pub static mut ext_functions: [zend_function_entry; 8] = [_zend_function_entry {
     flags: 0,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 8];
+}; 42];
 unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3629,6 +3628,516 @@ unsafe extern "C" fn run_static_initializers() {
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_strlen\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_strlen
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRLEN
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_strpos\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_strpos
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRPOS
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_stripos\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_stripos
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRIPOS
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_strrpos\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_strrpos
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRRPOS
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_strripos\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_strripos
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRRIPOS
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_substr\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_substr
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_SUBSTR
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_strstr\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_strstr
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRSTR
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_stristr\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_stristr
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STRISTR
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_str_split\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_str_split
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_STR_SPLIT
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_levenshtein\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_levenshtein
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_LEVENSHTEIN
+                as *const _zend_internal_arg_info,
+            num_args: 6 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"grapheme_extract\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_grapheme_extract
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_GRAPHEME_EXTRACT
+                as *const _zend_internal_arg_info,
+            num_args: 5 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"idn_to_ascii\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_idn_to_ascii
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_IDN_TO_ASCII
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"idn_to_utf8\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_idn_to_utf8
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_IDN_TO_UTF8
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_default\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_default
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DEFAULT
+                as *const _zend_internal_arg_info,
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_set_default\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_set_default
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_SET_DEFAULT
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_primary_language\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_primary_language
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_PRIMARY_LANGUAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_script\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_script
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_SCRIPT
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_region\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_region
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_REGION
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_keywords\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_keywords
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_KEYWORDS
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_display_script\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_display_script
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_SCRIPT
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_display_region\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_display_region
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_REGION
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_display_name\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_display_name
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_NAME
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_display_language\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_display_language
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_LANGUAGE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_display_variant\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_display_variant
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_DISPLAY_VARIANT
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_compose\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_compose
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_COMPOSE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_parse\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_parse
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_PARSE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_get_all_variants\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_get_all_variants
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_GET_ALL_VARIANTS
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_filter_matches\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_filter_matches
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_FILTER_MATCHES
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_canonicalize\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_canonicalize
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_CANONICALIZE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_lookup\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_lookup
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_LOOKUP
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_accept_from_http\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_accept_from_http
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_ACCEPT_FROM_HTTP
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_is_right_to_left\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_is_right_to_left
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_IS_RIGHT_TO_LEFT
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_add_likely_subtags\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_add_likely_subtags
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_ADD_LIKELY_SUBTAGS
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"locale_minimize_subtags\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_locale_minimize_subtags
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_MINIMIZE_SUBTAGS
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
             frameless_function_infos: ::core::ptr::null::<
                 zend_frameless_function_info,

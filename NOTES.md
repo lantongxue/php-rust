@@ -13777,3 +13777,157 @@ bcmath/sodium (H3), pcntl+posix (H4), pdo_pgsql
 (H5), WordPress. Standing gaps: intl absent
 20 classes/180 functions, CGI SAPI, JIT, preload,
 live MySQL. README stays slim.
+
+## Round 519 (2026-12-16): intl stage 2 + H6 symbol export
+
+Continued from a partial tree left by a worker lost to a
+restart drain (HEAD 81efdab, stage-2 files + build.rs
+export-dynamic already present, intl-only + probe already
+run); assessed and kept, not discarded.
+
+### H6 (ecosystem sweep wave 2): Zend symbol export surface
+
+Problem: php-rust exported no Zend internal symbols in
+.dynsym, so the real PHPStan turbo .so failed to load
+(undefined symbol: mul_function), its startup Warning
+polluted Rector JSON output (2 rust-only failures).
+Measured scope before: oracle 5,396 defined dynsym
+symbols, php-rust 0 (5,395 missing in the recorded diff;
+tmp/r519/symbol-diff.txt). Fix, contained: build.rs adds
+-Wl,--export-dynamic (the C build's -rdynamic equivalent),
+so every #[no_mangle] Zend/PHP symbol is exported.
+After: rust 20,284 defined dynsym symbols (incl. Rust
+symbols), oracle symbols still missing 848
+(tmp/r519/symbol-missing-after.txt), composed mostly of
+absent-intl surface (467 C++-mangled icu_74/intl symbols,
+195 zim_/zif_ of absent intl classes/functions, intl
+ce_ptr/handlers/object helpers) plus bundled-library
+internals the oracle statically links but php-rust links
+shared (pcre2_*_8, OnigSyntax*, gdFont*, mb_*_avx2,
+crc32_pclmul_*, php_pcre2_* wrappers, php_odbc_*,
+sapi/cli helpers, __bss_start/_edata/_end/environ).
+Those remaining 848 are recorded scope, not silently
+claimed: a .so needing one of them will still fail to
+load until that surface lands (intl stages shrink it).
+Second contained fix found by acceptance: turbo then
+loaded and extension_loaded was true, but its 9
+PHPStanTurbo classes were absent (worker fatal
+PHPStanTurbo\\Runtime not found) because upstream loads
+ini extensions with start_now=0 and runs MINIT via
+zend_startup_modules iterating module_registry, while
+the harness starts builtin modules manually and never
+iterates the registry. php_load_php_extension_cb now
+passes start_now=1 (MINIT+RINIT at load; dl() temporary
+modules already started). Acceptance measured:
+- turbo .so loads with no Warning, extension_loaded
+  true, ReflectionExtension lists the same 9 classes
+  as oracle (Runtime, DecoratedLazyReason,
+  IdentityCallback, NativeClosure,
+  ObjectShapeReasonDecorator, ObjectTypeCallback,
+  StaticTypeCallbacks, GeneralizeCallback,
+  NativeCallback).
+- Rector RectorTest::testParallelTimeoutReportsError
+  LimitOnlyWhenReached: first runs under .phpt-chunk CPU
+  contention timed out / worker-fatal before the MINIT
+  fix (recorded, not replaced); final run OK (2 tests,
+  6 assertions), JSON output clean.
+- sweep_probe .so still loads, function works.
+
+### intl stage 2: grapheme + idn + Locale
+
+Hand-translated C++ -> Rust binding ICU 74 C API (same
+method deviation as stage 1; no ext/intl C++ compiled):
+grapheme/grapheme_string.cpp + grapheme_util.cpp
+(11 functions: grapheme_strlen/strpos/stripos/strrpos/
+strripos/substr/strstr/stristr/str_split/levenshtein/
+extract), idn/idn.cpp (idn_to_ascii/idn_to_utf8),
+locale/locale_class.cpp + locale_methods.cpp (Locale
+class, 21 methods, 10 class constants, and the 21
+locale_* functions), plus stage2 common/arginfo.
+New files in crates/intl (5,207 lines); php_intl wiring
++519 lines. Present now: classes 3/22 (Normalizer,
+Locale, IntlException; Locale methods/constants
+identical to oracle --re), functions 41/187 (7 stage 1
++ grapheme 11 + idn 2 + locale 21), constants 170/170.
+Absent (explicit, not stubbed; abort stubs 0; ABSENT
+registrar comments updated):
+  classes 19/22: Collator,NumberFormatter,IntlListFormatter,MessageFormatter,IntlDateFormatter,IntlDatePatternGenerator,ResourceBundle,Transliterator,IntlTimeZone,IntlCalendar,IntlGregorianCalendar,Spoofchecker,IntlIterator,IntlBreakIterator,IntlRuleBasedBreakIterator,IntlCodePointBreakIterator,IntlPartsIterator,UConverter,IntlChar
+  functions 146/187: intlcal_create_instance,intlcal_get_keyword_values_for_locale,intlcal_get_now,intlcal_get_available_locales,intlcal_get,intlcal_get_time,intlcal_set_time,intlcal_add,intlcal_set_time_zone,intlcal_after,intlcal_before,intlcal_set,intlcal_roll,intlcal_clear,intlcal_field_difference,intlcal_get_actual_maximum,intlcal_get_actual_minimum,intlcal_get_day_of_week_type,intlcal_get_first_day_of_week,intlcal_get_least_maximum,intlcal_get_greatest_minimum,intlcal_get_locale,intlcal_get_maximum,intlcal_get_minimal_days_in_first_week,intlcal_set_minimal_days_in_first_week,intlcal_get_minimum,intlcal_get_time_zone,intlcal_get_type,intlcal_get_weekend_transition,intlcal_in_daylight_time,intlcal_is_lenient,intlcal_is_set,intlcal_is_equivalent_to,intlcal_is_weekend,intlcal_set_first_day_of_week,intlcal_set_lenient,intlcal_get_repeated_wall_time_option,intlcal_equals,intlcal_get_skipped_wall_time_option,intlcal_set_repeated_wall_time_option,intlcal_set_skipped_wall_time_option,intlcal_from_date_time,intlcal_to_date_time,intlcal_get_error_code,intlcal_get_error_message,intlgregcal_create_instance,intlgregcal_set_gregorian_change,intlgregcal_get_gregorian_change,intlgregcal_is_leap_year,collator_create,collator_compare,collator_get_attribute,collator_set_attribute,collator_get_strength,collator_set_strength,collator_sort,collator_sort_with_sort_keys,collator_asort,collator_get_locale,collator_get_error_code,collator_get_error_message,collator_get_sort_key,datefmt_create,datefmt_get_datetype,datefmt_get_timetype,datefmt_get_calendar,datefmt_set_calendar,datefmt_get_timezone_id,datefmt_get_calendar_object,datefmt_get_timezone,datefmt_set_timezone,datefmt_set_pattern,datefmt_get_pattern,datefmt_get_locale,datefmt_set_lenient,datefmt_is_lenient,datefmt_format,datefmt_format_object,datefmt_parse,datefmt_localtime,datefmt_get_error_code,datefmt_get_error_message,numfmt_create,numfmt_format,numfmt_parse,numfmt_format_currency,numfmt_parse_currency,numfmt_set_attribute,numfmt_get_attribute,numfmt_set_text_attribute,numfmt_get_text_attribute,numfmt_set_symbol,numfmt_get_symbol,numfmt_set_pattern,numfmt_get_pattern,numfmt_get_locale,numfmt_get_error_code,numfmt_get_error_message,msgfmt_create,msgfmt_format,msgfmt_format_message,msgfmt_parse,msgfmt_parse_message,msgfmt_set_pattern,msgfmt_get_pattern,msgfmt_get_locale,msgfmt_get_error_code,msgfmt_get_error_message,resourcebundle_create,resourcebundle_get,resourcebundle_count,resourcebundle_locales,resourcebundle_get_error_code,resourcebundle_get_error_message,intltz_count_equivalent_ids,intltz_create_default,intltz_create_enumeration,intltz_create_time_zone,intltz_create_time_zone_id_enumeration,intltz_from_date_time_zone,intltz_get_canonical_id,intltz_get_display_name,intltz_get_dst_savings,intltz_get_equivalent_id,intltz_get_error_code,intltz_get_error_message,intltz_get_gmt,intltz_get_id,intltz_get_offset,intltz_get_raw_offset,intltz_get_region,intltz_get_tz_data_version,intltz_get_unknown,intltz_get_windows_id,intltz_get_id_for_windows_id,intltz_has_same_rules,intltz_to_date_time_zone,intltz_use_daylight_time,intltz_get_iana_id,transliterator_create,transliterator_create_from_rules,transliterator_list_ids,transliterator_create_inverse,transliterator_transliterate,transliterator_get_error_code,transliterator_get_error_message
+Probe tmp/r519/probe.php (grapheme/idn/locale incl.
+errors, ValueErrors, display names, compose/parse/
+filter/lookup/accept/rtl/likely/minimize): oracle vs
+rust byte-identical. php -m byte-identical to oracle
+(40 modules).
+
+### Verification
+
+Baseline (given/recorded before continuation): 1,150
+total, A 722 + B 339 + small 89; php -m 40; .phpt set
+20,146/22,804, uncovered 2,658, rust-only 478,
+kind-diff 8, anchor 6, env-loss count 56.
+Environment: restart drain lost libzip/libgd runtime
+and libargon2/libgmp dev symlinks (loss 57); restored
+from tmp/r498+r504+r513+r514 debs extracted to
+/tmp/r519libs (LD_LIBRARY_PATH/LIBRARY_PATH) plus apt
+replay restoring zip/gd runtime; sqlite3/onig dev
+symlinks present in /lib. First final build failed
+linking -largon2/-lgmp (recorded), then succeeded.
+Final first run: BUILD_PHP_RC=0, BUILD16_RC=101
+(test_zend_round6 does not compile since the R518
+standard-crate split: ext_standard_array moved;
+small binaries therefore stale, same caveat as R518,
+89 passed), scanner A/B rebuilt RC0 opt-level 0
+codegen-units 64 -j1. A 722/723 (1 stale expectation:
+function count 1364 -> measured 1398; corrected in
+local A, single rerun of that test + round519 e2e
+both ok), B 339/339, small 89; total passed
+1,150/1,151 first run. +1 e2e
+round519_intl_stage2_grapheme_idn_locale in A only
+(incl. nm -D mul_function export assertion); B
+byte-identical (md5 81f9e1ac... unchanged).
+Intl-only (pre-H6-MINIT binary): 537 total, oracle
+486 pass / 2 fail / 49 skip, rust 79 pass / 409 fail;
+final binary in full run: rust 81 pass / 407 fail
+(locale_compose_locale + _errors, heap-corrupted/
+empty on the earlier binary, pass on final).
+Full .phpt comparison, 16 chunks all EXIT:0, run
+twice (pre/post H6 MINIT fix; final numbers kept):
+set 20,146/22,804, uncovered 2,658, oracle 17,092
+pass / 357 fail / 2,697 skip, rust 16,685 pass /
+764 fail / 0 notrun, rust-only 408 (= intl absent
+405 + cross-ext intl deps Zend bug78770 IntlChar +
+date bug-gh11600 IntlDateFormatter + session CGI 1),
+oracle-only 1 (Zend runtime_compile_time_binary_
+operands, both-fail in R518 and in the pre-H6 run;
+oracle-side flake this run), both-fail 356.
+Rust-only fell 478 -> 408 (70 intl tests closed by
+stage 2, in=[] out=70 vs R518; no old-area
+regression). kind-diff vs R518: 50 total, 18
+excluding string(N) 32 (truncation 8, mail_log 2,
+unclassified 8 = 6 intl detail changes from stage-2
+progress + phar gh20732 chunk-cwd x2 sides; recorded
+in tmp/r519/kinddiff2.log); vs R487 anchor: 10
+total, 6 excluding Build Date 4 (truncation 4,
+mail_log 2), same anchor composition as R518.
+Symfony String UnicodeStringTest both sides: oracle
+765 tests OK (3 skipped); rust 765 tests, 23 errors,
+3 skipped, all 23 = Class "Transliterator" not found
+(R518: 757 tests, 465 errors + 1 failure, grapheme
+undefined; grapheme blocker closed, Transliterator
+is the remaining String blocker).
+
+## Next round (520): intl stage 3
+
+Suggested: Collator + NumberFormatter +
+MessageFormatter (formatter/msgfmt/collator .phpt
+groups + Symfony String Transliterator is separate),
+or Transliterator+UConverter+IntlChar first if
+Symfony String closure is prioritised; then
+calendar/timezone/dateformat (largest groups),
+breakiter/resourcebundle/spoofchecker/listformatter.
+Then bcmath/sodium (H3), pcntl+posix (H4),
+pdo_pgsql (H5), WordPress. Standing gaps: intl
+absent 19 classes/146 functions, 848 oracle dynsym
+symbols still unexported (mostly absent intl),
+test_zend_round6 compile break since R518 split,
+CGI SAPI, JIT, preload, live MySQL. README slim.

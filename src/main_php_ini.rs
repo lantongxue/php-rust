@@ -2629,10 +2629,18 @@ unsafe extern "C" fn php_ini_parser_cb(
     };
 }
 unsafe extern "C" fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
+    // Round 519 (H6): start_now=1. Upstream passes 0 and runs the
+    // DL module's MINIT/RINIT later via zend_startup_modules /
+    // php_request_startup iterating module_registry; the harness
+    // starts its builtin modules manually and never iterates the
+    // registry, so a DL module's MINIT (class/constant
+    // registration, e.g. PHPStan turbo's PHPStanTurbo\\Runtime)
+    // never ran even though the module loaded and its function
+    // table registered. Starting now runs MINIT+RINIT at load.
     php_load_extension(
         *(arg as *mut *mut ::core::ffi::c_char),
         MODULE_PERSISTENT,
-        0 as ::core::ffi::c_int,
+        1 as ::core::ffi::c_int,
     );
 }
 unsafe extern "C" fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_void) {
