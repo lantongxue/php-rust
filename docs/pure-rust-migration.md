@@ -101,5 +101,14 @@ constant-time equality. The backend matched 144 legacy libargon2 fixtures
 (including Argon2i, Argon2id, v16 and v19), plus malformed or noncanonical
 encoding checks. The RustCrypto dependency has its own platform optimizations;
 this checkpoint does not claim all transitive Rust code is free of unsafe.
-The Zend password callbacks and native `-largon2` link remain unchanged until
-runtime integration and differential testing.
+The Zend password callbacks now delegate to this backend, and the Linux PHP
+executable no longer links `libargon2`. A release build and both directions
+of password-hash interchange with the pinned PHP C reference passed. All five
+official Argon2 PHPTs passed in the candidate with none skipped.
+
+The paired Linux Rust regression run reported 542 passes and the same 16
+scanner failures on both the frozen baseline and the candidate. Both had
+the same stale round6 import at the time of the paired runs; correcting that
+import separately restored six passing tests without changing assertions.
+These checks do not certify all PHP PHPT coverage or a complete
+Windows/macOS runtime.
