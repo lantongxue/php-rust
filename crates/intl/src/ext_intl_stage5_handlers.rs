@@ -1333,7 +1333,7 @@ pub struct zend_object_iterator_funcs_layout {
     >,
 }
 
-unsafe extern "C" fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
+pub unsafe extern "C" fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*zoi).current);
@@ -1347,7 +1347,7 @@ unsafe extern "C" fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layou
     // zend_object_iterator_dtor... upstream zoi_with_current_dtor
     // does not efree; the std object free does.
 }
-unsafe extern "C" fn zoi_with_current_valid(iter: *mut zend_object_iterator_layout) -> i32 {
+pub unsafe extern "C" fn zoi_with_current_valid(iter: *mut zend_object_iterator_layout) -> i32 {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff == IS_UNDEF {
         FAILURE
@@ -1355,13 +1355,13 @@ unsafe extern "C" fn zoi_with_current_valid(iter: *mut zend_object_iterator_layo
         SUCCESS
     }
 }
-unsafe extern "C" fn zoi_with_current_get_current_data(
+pub unsafe extern "C" fn zoi_with_current_get_current_data(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut zval {
     let zoi = iter as *mut zoi_with_current_layout;
     &raw mut (*zoi).current
 }
-unsafe extern "C" fn zoi_with_current_invalidate_current(
+pub unsafe extern "C" fn zoi_with_current_invalidate_current(
     iter: *mut zend_object_iterator_layout,
 ) {
     let zoi = iter as *mut zoi_with_current_layout;
@@ -1370,7 +1370,7 @@ unsafe extern "C" fn zoi_with_current_invalidate_current(
         (*zoi).current.u1 = IS_UNDEF;
     }
 }
-unsafe extern "C" fn zoi_with_current_get_gc(
+pub unsafe extern "C" fn zoi_with_current_get_gc(
     iter: *mut zend_object_iterator_layout,
     table: *mut *mut zval,
     n: *mut i32,
@@ -1381,7 +1381,7 @@ unsafe extern "C" fn zoi_with_current_get_gc(
     ::core::ptr::null_mut()
 }
 
-unsafe fn iterator_fetch_no_check(object: *mut zval) -> *mut intl_object_layout {
+pub unsafe fn iterator_fetch_no_check(object: *mut zval) -> *mut intl_object_layout {
     (obj_of_zval(object) as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
 }
 
@@ -1489,7 +1489,7 @@ unsafe extern "C" fn intliterator_get_gc(
         n,
     )
 }
-unsafe extern "C" fn intliterator_create_object(
+pub unsafe extern "C" fn intliterator_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(INTL_OBJECT_SIZE, INTL_OBJECT_ZO_OFFSET, ce);
@@ -1688,4 +1688,10 @@ pub unsafe extern "C" fn zim_IntlIterator_valid(
     }
     let iter = (*ii).handle as *mut zend_object_iterator_layout;
     retval_bool(return_value, zoi_with_current_valid(iter) == SUCCESS);
+}
+
+/// Accessor for IntlPartsIterator registration (stage 6):
+/// subclass shares IntlIterator handlers.
+pub unsafe fn intliterator_handlers_ptr() -> *const zend_object_handlers {
+    &raw const INTLITERATOR_HANDLERS
 }

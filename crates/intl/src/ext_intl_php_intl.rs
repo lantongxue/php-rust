@@ -2868,23 +2868,23 @@ pub unsafe extern "C" fn zm_startup_intl(
     locale_register_Locale_class(); // Round 519 stage 2
     msgformat_register_class(); // Round 521 stage 4
     dateformat_register_IntlDateFormatter_class(); // Round 522 stage 5
-    // Round 518 stage 1 ABSENT: IntlDatePatternGenerator registrar not yet translated.
-    // Round 518 stage 1 ABSENT: ResourceBundle registrar not yet translated.
+    dateformat_register_IntlDatePatternGenerator_class(); // Round 523 stage 6
+    resourcebundle_register_class(); // Round 523 stage 6
     transliterator_register_Transliterator_class(); // Round 520 stage 3
     timezone_register_IntlTimeZone_class(); // Round 522 stage 5
     calendar_register_IntlCalendar_class(); // Round 522 stage 5
-    // Round 518 stage 1 ABSENT: Spoofchecker registrar not yet translated.
+    spoofchecker_register_Spoofchecker_class(); // Round 523 stage 6
     IntlException_ce_ptr = register_class_IntlException(zend_ce_exception);
     (*IntlException_ce_ptr).c2rust_unnamed_0.create_object = (*zend_ce_exception)
         .c2rust_unnamed_0
         .create_object;
     intl_register_common_symbols(module_number);
     intl_register_intliterator_class(); // Round 522 stage 5
-    // Round 518 stage 1 ABSENT: IntlBreakIterator/IntlRuleBasedBreakIterator/IntlCodePointBreakIterator registrar not yet translated.
-    // Round 518 stage 1 ABSENT: IntlPartsIterator registrar not yet translated.
+    breakiterator_register_BreakIterator_class(); // Round 523 stage 6
+    breakiterator_register_IntlPartsIterator_class(); // Round 523 stage 6
     intl_error_init(::core::ptr::null_mut::<intl_error>());
-    // Round 518 stage 1 ABSENT: UConverter registrar not yet translated.
-    // Round 518 stage 1 ABSENT: IntlChar registrar not yet translated.
+    php_converter_minit(type_0, module_number); // Round 523 stage 6
+    php_uchar_minit(type_0, module_number); // Round 523 stage 6
     return SUCCESS;
 }
 pub const EXPLICIT_CLEANUP_ENV_VAR: [::core::ffi::c_char; 22] = unsafe {
@@ -3052,7 +3052,7 @@ static mut arginfo_normalizer_get_raw_decomposition: [zend_internal_arg_info; 3]
     },
     default_value: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 3];
-pub static mut ext_functions: [zend_function_entry; 182] = [_zend_function_entry {
+pub static mut ext_functions: [zend_function_entry; 188] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
     arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -3060,7 +3060,7 @@ pub static mut ext_functions: [zend_function_entry; 182] = [_zend_function_entry
     flags: 0,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 182];
+}; 188];
 unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5854,6 +5854,90 @@ unsafe extern "C" fn run_static_initializers() {
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_create\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_create as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_CREATE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_get\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_count\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_count as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_COUNT
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_locales\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_locales as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_LOCALES
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_code as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_message as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
             frameless_function_infos: ::core::ptr::null::<
                 zend_frameless_function_info,
