@@ -243,6 +243,19 @@ fn output_write(bytes: &[u8]) {
         let _ = lock.flush();
         return;
     }
+    // Round 516: in server mode the ub_write goes to the
+    // client socket once the headers are written, like C's
+    // sapi_cli_server_ub_write — that is how a disconnected
+    // client is noticed (php_handle_aborted_connection) and
+    // an infinite echo+flush loop terminates instead of
+    // wedging the single-threaded server (see
+    // cli_server::server_ub_write). The capture keeps only
+    // the unsent remainder.
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && crate::cli_server::server_ub_write(bytes)
+    {
+        return;
+    }
     OUTPUT.lock().unwrap().extend_from_slice(bytes);
     if OUTPUT_STREAMING.load(std::sync::atomic::Ordering::SeqCst) {
         use std::io::Write;
@@ -1177,6 +1190,13 @@ pub unsafe fn request_startup() {
     // request's die()/exit() (which never sets it — it stays 0
     // unless exit(N) sets it).
     ea::executor_globals.exit_status = 0;
+    // Round 516: reset PG(connection_status) per request
+    // (php_request_startup, main/main.c:1927:
+    // PG(connection_status) = PHP_CONNECTION_NORMAL). Without
+    // it an aborted connection (see cli_server::server_ub_write)
+    // would leave connection_aborted() true for every later
+    // request in the long-lived server.
+    mm::core_globals.connection_status = mm::PHP_CONNECTION_NORMAL as i16;
     // Round 14 (rest): truncate CG(map_ptr_last) to the saved
     // post-startup value (see MAP_PTR_LAST_BASE below) — this is
     // C's zend_deactivate restoring the zend_activate-saved value,
@@ -3831,6 +3851,25 @@ pub unsafe fn request_startup() {
         *mut spl::_zend_string,
     ) -> *mut spl::_zend_class_entry = spl::spl_perform_autoload;
     ea::zend_autoload = std::mem::transmute(Some(spl_autoload));
+    // Round 516: SPL RINIT (`zm_activate_spl`, ext/spl/php_spl.c:
+    // spl_autoload_extensions/functions = NULL) — the harness
+    // never ran it, and request_tail never ran the matching
+    // RSHUTDOWN either, so the autoload stack leaked across
+    // requests in a long-lived process. Under -S every served
+    // request that included Composer's autoloader prepended a
+    // fresh loader on top of the previous requests' stale ones
+    // (their callable objects/class entries belong to dead
+    // requests); once a later request autoloaded a class the
+    // earlier ones had not, spl_perform_autoload walked into a
+    // stale entry and the server segfaulted in
+    // zend_is_callable_at_frame via spl_autoload_unregister
+    // (Symfony HttpFoundation session fixtures: empty_destroys
+    // then invalid_regenerate; HttpClient test server dying
+    // after ~63 tests). C clears the stack at every request
+    // boundary: RINIT here, RSHUTDOWN in request_tail with the
+    // other deactivates.
+    let result = spl::zm_activate_spl(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, spl::SUCCESS);
     // Round 46: mbstring MINIT moved here (right after the json
     // MINIT) — the mbstring symbols below need it:
     // register_mbstring_symbols registers MB_ONIGURUMA_VERSION
@@ -8900,6 +8939,14 @@ unsafe fn request_tail() {
     // a session is still active warns "Session ini settings
     // cannot be changed when a session is active" at Unknown.
     sess::zm_deactivate_session(0, 0);
+    // Round 516: SPL RSHUTDOWN (destroys the autoload-function
+    // hash + extensions string) with the other deactivates,
+    // before the ini restore like C's zend_deactivate_modules.
+    // The harness never ran it, so registered autoloaders
+    // leaked into the next request of a long-lived -S server
+    // and eventually segfaulted it (see zm_activate_spl in
+    // request_startup).
+    spl::zm_deactivate_spl(0, 0);
     // Round 490: sockets RSHUTDOWN (frees strerror_buf, resets
     // last_error) with the other deactivates.
     sock::zm_deactivate_sockets(0, 0);
@@ -9488,6 +9535,14 @@ pub static SERVER_DISCARD_HEADERS: std::sync::atomic::AtomicBool =
 /// SERVER_DISCARD_HEADERS). Only cli_server.rs reads it.
 pub fn server_discard_headers() -> bool {
     SERVER_DISCARD_HEADERS.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+/// Round 516: php_handle_aborted_connection (main/main.c:2761,
+/// translated in main_main.rs) for cli_server::server_ub_write
+/// — marks PG(connection_status) aborted, disables output,
+/// and bails out of the script unless ignore_user_abort.
+pub unsafe fn handle_aborted_connection() {
+    mm::php_handle_aborted_connection();
 }
 
 /// Round 49: whether any output was written to the capture during

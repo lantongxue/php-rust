@@ -3608,6 +3608,11 @@ struct CurrentClient {
     version: String,
     host: Option<String>,
     headers_written: bool,
+    // Round 516: the client connection aborted mid-request
+    // (a body write failed); further ub_writes are dropped,
+    // like C's php_output_set_status(PHP_OUTPUT_DISABLED)
+    // after php_handle_aborted_connection.
+    aborted: bool,
 }
 
 static CURRENT_CLIENT: std::sync::Mutex<Option<CurrentClient>> =
@@ -3623,6 +3628,7 @@ fn begin_script_response(stream: &TcpStream, req: &Request) {
         version: req.version.clone(),
         host: header(&req.headers, "host").map(|h| h.to_string()),
         headers_written: false,
+        aborted: false,
     });
 }
 
@@ -3637,6 +3643,57 @@ fn end_script_response() -> bool {
         .take()
         .map(|c| c.headers_written)
         .unwrap_or(false)
+}
+
+/// Round 516: sapi_cli_server_ub_write (php_cli_server.c:519)
+/// — C writes the response body to the client socket as the
+/// output layer produces it (php_cli_server_client_send_through,
+/// php_cli_server.c:1915); a failed send calls
+/// php_handle_aborted_connection (main/main.c:2761), which
+/// marks the connection aborted, disables output, and bails
+/// out of the script unless ignore_user_abort is on. The
+/// harness captured the whole body and sent it after the
+/// request, so a client that disconnected mid-request was
+/// never noticed: Symfony HttpClient's /max-duration and
+/// /timeout-long endpoints (echo + flush in an infinite loop,
+/// client times out and disconnects) kept the single-threaded
+/// server busy forever and every later request idle-timed-out
+/// (Amp 11 idle-timeout errors, AsyncDecorator/Curl/Native
+/// stalling). Mirror C: once the header block is on the wire,
+/// write each ub_write chunk straight to the socket instead
+/// of the capture (the capture then holds only the unsent
+/// remainder, which the dispatch sends as before — router
+/// decline included); on a write error, run the translated
+/// php_handle_aborted_connection. Returns true when the chunk
+/// was handled here (sent, or dropped after an abort), false
+/// when the caller must capture it (no current client,
+/// headers not written yet, or the decline-to-static header
+/// discard is in effect for the request tail).
+pub fn server_ub_write(bytes: &[u8]) -> bool {
+    if crate::harness::server_discard_headers() {
+        return false;
+    }
+    let failed = {
+        let mut guard = CURRENT_CLIENT.lock().unwrap();
+        let client = match guard.as_mut() {
+            Some(c) if c.headers_written => c,
+            _ => return false,
+        };
+        if client.aborted {
+            return true;
+        }
+        if client.stream.write_all(bytes).is_ok() && client.stream.flush().is_ok() {
+            return true;
+        }
+        client.aborted = true;
+        true
+    };
+    if failed {
+        // No locks held: php_handle_aborted_connection bails
+        // out (longjmp) when ignore_user_abort is off.
+        unsafe { crate::harness::handle_aborted_connection() };
+    }
+    true
 }
 
 /// Round 506: sapi_cli_server_send_headers

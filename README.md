@@ -10,31 +10,41 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-16，第 515 轮）
+## 当前状态（2026-12-16，第 516 轮）
 
-- 第 515 轮完成：**Symfony 兼容开局**（无代码改动，
-  文档轮）。Symfony 7.3.12 全套按 248 个单元双边实测：
-  oracle 46,319 个测试 / 通过 42,935，Rust 45,982 /
-  通过 42,628；逐测试 diff 仅 6 个单元不同，其余
-  242 个单元逐测试与断言数完全一致。Rust 独有差异
-  25 个 + HttpClient 三个文件卡死 337 个，同一根因：
-  内置服务器 `-S` 在 session 严格模式/本地测试服务
-  器场景下挂死（已手动复现）。oracle 独有 20 个为
-  环境抖动（单跑复测与 Rust 一致）。ext/intl 跳过
-  **1,972** 个（C++ 阻塞，待定路线）；bcmath 只挡
-  Serializer 6 个、无可落地扩展挡大块，本轮未落地
-  新扩展。
-- 本地测试：**1,147 个**（A 719 + B 339 + 小目标 89；
-  本轮无代码改动，未重跑）。
+- 第 516 轮完成：**修掉内置服务器 `-S` 挂死簇**
+  （Symfony 第 515 轮暴露）。两个根因，都是长驻进程的
+  请求间状态没按 C 版生命周期清理：一是 autoload 栈
+  （按需加载类的函数列表）从不清理，Composer 的
+  loader 在每个请求上叠加旧请求的失效条目，session
+  严格模式 fixture 第二请求 segfault；二是响应 body
+  只进捕获缓冲、从不真写 socket，客户端断开永不被
+  发现，`/max-duration` 这类无限 echo+flush 请求把
+  单线程服务器永久卡住。修复：每请求跑 SPL
+  RINIT/RSHUTDOWN；headers 写出后 body 直写 socket，
+  写失败走 `php_handle_aborted_connection`。
+- Symfony 重跑 HttpFoundation + HttpClient 双边：
+  **逐测试完全一致**（console 双边各 2,572 个测试 /
+  5,030 断言 / 通过 2,395 / errors 13 / failures 9 /
+  skipped 155，均为环境性；junit 2,555 cases diff 0）。
+  第 515 轮的 HttpFoundation 10 errors、Amp 14 + Trait 1、
+  三个 HttpClient 文件卡死的 337 个全部关闭。
+  ext/intl 仍跳过 **1,972** 个（C++ 阻塞，待定路线）。
+- 本地测试：**1,148 个**（A 720 + B 339 + 小目标 89；
+  基线 1,147 → final 1,148，新增 -S 多请求回归 1 个）。
 - `php -m`：Rust 版与 C 版 **39 个模块**逐字节相同。
 - .phpt 对比组：**19,609 / 22,804**（php-src 全部 .phpt），
   未覆盖 **3,195** 个，全部是未实现扩展/SAPI（逐目录台账
-  见 NOTES；本轮未变）。
-- Rust 独有失败（C 版能过、Rust 版没过）：**1 个**——
-  session 的 CGI SAPI 1 个。
-- 下一步：修内置服务器 `-S` 挂死（Symfony 暴露的
-  主要缺口），其后 bcmath 落地或 WordPress。
-  intl 为 C++ 单独再议（Symfony 跳过 1,972 个）。
+  见 NOTES；本轮未变）。oracle 通过 16,605 / 失败 354 /
+  跳过 2,650；Rust 通过 16,603 / 失败 356（首跑含
+  1 个并行抖动，单跑 chunk 通过，首跑数字保留）。
+- Rust 独有失败（C 版能过、Rust 版没过）：首跑 **2 个**
+  ——session 的 CGI SAPI 1 个 + 上述并行抖动 1 个
+  （`runtime_compile_time_binary_operands`，chunk 单跑
+  通过）。
+- 下一步：bcmath 落地（170 个 .phpt，关 Serializer
+  6 个跳过）或 WordPress。intl 为 C++ 单独再议
+  （Symfony 跳过 1,972 个）。
 
 ## 已落地
 

@@ -13219,3 +13219,155 @@ tmp/r513 + tmp/r514). Vendor dirs: composer in
 ~/workspace/composer, laravel in ~/workspace/laravel,
 symfony in ~/workspace/symfony (all gitignored);
 bootstrap recipes in the R508/R513/R515 sections.
+
+## Round 516 (2026-12-16): fix the built-in-server hang cluster
+
+Two root causes, both long-lived-process request-boundary
+lifecycle gaps; neither was session itself.
+
+(1) The SPL autoload stack leaked across requests. The
+harness ran neither SPL RINIT (zm_activate_spl) nor
+RSHUTDOWN (zm_deactivate_spl), so every served request that
+included Composer's autoloader prepended a fresh loader on
+top of previous requests' stale ones, whose callable
+objects/class entries belong to dead requests. Minimal
+repro: empty_destroys.php (few classes) then
+invalid_regenerate.php (NativeSessionStorage, session
+strict mode + validateId + custom handler, Cookie
+sid=123abc) — the server segfaulted (signal 11, gdb:
+zend_is_callable_at_frame <- spl_autoload_unregister <-
+spl_perform_autoload <- class_exists) and answered nothing
+after, the reported "hang". Storage-first orders worked;
+any few-class-first then more-class order crashed.
+Standalone check: spl_autoload_functions() in request 2
+still listed request 1's closure (oracle: empty). Fix:
+zm_activate_spl in request_startup after the SPL sub-MINITs,
+zm_deactivate_spl in request_tail with the other
+deactivates, like C's zend_activate/deactivate_modules.
+
+(2) The response body was never written to the socket
+during execution. Only the header block went out at first
+output/flush (R506); the body sat in the capture until the
+request ended, so a disconnected client was never noticed.
+Symfony HttpClient's /max-duration and /timeout-long
+endpoints (ignore_user_abort(false), echo + flush in an
+infinite loop, client times out and disconnects) wedged
+the single-threaded server forever; every later request
+idle-timed-out (Amp 11 idle-timeout errors + 3 stream
+failures, AsyncDecorator/Curl/Native stalling). Minimal
+repro vs oracle: GET /max-duration, disconnect, then
+GET / — oracle answers, Rust timed out on every later
+request. Fix, mirroring sapi_cli_server_ub_write
+(php_cli_server.c:519) + php_cli_server_client_send_through
+(:1915): once headers are written, each ub_write chunk
+goes straight to the client socket (cli_server::
+server_ub_write, called from harness output_write in
+server mode); the capture keeps only the unsent remainder,
+so final-send and router-decline paths are unchanged. A
+write error runs the translated
+php_handle_aborted_connection (main/main.c:2761: marks
+connection aborted, disables output, bails out unless
+ignore_user_abort). PG(connection_status) is now reset
+per request (main.c:1927), so connection_aborted() does
+not leak into later requests.
+
+Regression e2e round516_server_autoload_stack_multi_request
+in scanner A (719 -> 720, B 339 unchanged, B md5
+unchanged): Composer-like loader (register bootstrap
+autoloader, unregister it, register the real one), strict-
+mode custom session handler with validateId, alternating
+few-class/more-class requests, 70 further requests (past
+the HttpClient stall point), idle-connection + delayed
+response, and a client-abort infinite echo+flush request
+followed by normal requests. Expected bodies probed on
+the oracle, byte-identical.
+
+Baseline (clean sequential, before changes): 1,147
+(A 719 + B 339 + small 89), all builds rc=0 — after
+restoring dev symlinks a restart had dropped (loss count
+50 -> 51: libargon2/libgd/libgmp .so links from
+tmp/r514 + tmp/r504 + tmp/r513 debs; the first baseline
+build failed linking and its stale-binary run was
+discarded, not counted). Final: 1,148 (A 720 + B 339 +
+small 89), all builds rc=0, first run clean. A mid-round
+service restart dropped symlinks again (loss 51 -> 52:
+sqlite3/onig/argon2/gd/gmp/zip, then curl/xml2 found at
+final build; restored from tmp/r497 + tmp/r498 + tmp/r504
++ tmp/r513 + tmp/r514 debs + manual ln for
+sqlite3/onig/xml2; the failed final build's run was
+discarded and final rerun clean). php -m byte-identical,
+39=39.
+
+Symfony rerun, HttpFoundation + HttpClient both sides
+(same command per unit as R515: <php> -d memory_limit=-1
+./phpunit <path> --log-junit <file>; HttpFoundation whole,
+HttpClient per test file, 18 files; clone clean,
+source/tests untouched): console totals identical both
+sides — 2,572 tests / 5,030 assertions / 13 errors /
+9 failures / 155 skipped (pass 2,395); junit 2,555 cases
+both sides, status diff 0, pass assertion-count diff 0,
+only-oracle 0, only-rust 0. HttpFoundation 1,733/3,164/
+110 skipped both sides (the 10 session/cookie errors
+closed); AmpHttpClientTest 105/262/3 errors/6 skipped
+both sides (14 rust-only closed); AsyncDecorator 118,
+Curl 114, Native 105 all complete (the 337 stalled cases
+closed) and match the oracle per test. Remaining
+13 errors / 9 failures are identical both sides
+(network/proxy environment: hatch-egress-proxy resolve
+errors etc.). First rerun attempt (autoload fix only,
+before the abort fix) is recorded honestly: HttpFoundation
+already identical, Amp still 14 errors/3 failures,
+AsyncDecorator hit the 900 s timeout at ~113/118, Curl
+was stopped when the abort root cause was confirmed;
+logs kept in tmp/r516/symfony/first-run/.
+
+.phpt comparison (16 chunks, all EXIT:0, merge asserted
+19,609; 2026-12-16 01:22:37-01:42:27 UTC): set
+19,609/22,804, oracle 16,605 pass / 354 fail / 2,650
+skip, rust 16,603 pass / 356 fail, rust-only 2
+(session_regenerate_id_cookie CGI, unchanged; plus
+Zend/tests/runtime_compile_time_binary_operands
+"Completely failed" — parallel-load flake class, z4 chunk
+single rerun EXIT:0 with rust 966 pass / 2 fail =
+oracle, first-run numbers kept), oracle-only 0 (R514's
+new_oom oracle timeout did not recur), both-fail 354.
+kind-diff vs R514: 11 (truncation 6; mail_log 2;
+unclassified 3, investigated: phar gh20732 x2 sides embed
+the chunk cwd path r514 -> r516, both-sides identical;
+oom_hard_limit_exceeded_during_complilation rust detail
+changed from a require warning to the hard-limit message,
+still both-fail). kind-diff vs the R487 anchor: 6
+(truncation 4; mail_log 2; unclassified 0). (string(N)/
+Build Date run-variable categories excluded from the
+kind-diff total as in prior rounds; raw script totals
+47 vs R514 / 20 vs anchor include them, inflated by the
+chunk pid digit count changing 6 -> 5.)
+
+Ledger unchanged: 19,609 covered + 3,195 not yet
+covered = 22,804 (uncovered list as R514). README stays
+slim (status numbers only).
+
+## Next round (517): bcmath or WordPress
+
+Symfony is at oracle parity in the rerun units
+(HttpFoundation + HttpClient per-test identical); the
+whole-suite R515 numbers stand with the -S cluster
+closed (rust-only 25 + 337 stalled all in those units).
+intl 1,972 skipped (C++, user's call). Next per the
+framework route: bcmath land (170 .phpt, closes
+Serializer 6 skips; cheapest ledger win) or WordPress
+(likely needs a MySQL test database — live MySQL success
+path is a known unverified area). Standing blockers:
+CGI SAPI, JIT, live MySQL, intl (C++). Known lifecycle
+debt: residual +4,016 bytes/served-request MM leak,
+persistent-copy malloc leak per served request, served-
+request RSS growth under autoloader-heavy scripts.
+README stays slim. Restart may drop apt installs + dev
+symlinks/headers + the libheif.pc stub (loss count 52,
+.deb copies in tmp/r497 + tmp/r498 + tmp/r502 + tmp/r504
++ tmp/r509 + tmp/r513 + tmp/r514; sqlite3/onig/xml2
+dev links restored by manual ln -sf to the runtime .so).
+Vendor dirs: composer in ~/workspace/composer, laravel
+in ~/workspace/laravel, symfony in ~/workspace/symfony
+(all gitignored); bootstrap recipes in the R508/R513/
+R515 sections.
