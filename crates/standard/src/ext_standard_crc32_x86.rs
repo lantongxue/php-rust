@@ -7,6 +7,8 @@
 
 pub type X86_CRC32_TYPE = core::ffi::c_uint;
 pub type zend_result = core::ffi::c_int;
+// The Zend initialization harness imports this ABI status constant.
+pub const SUCCESS: zend_result = 0;
 
 #[no_mangle]
 pub extern "C" fn crc32_sse42_pclmul_update(
@@ -33,7 +35,7 @@ pub extern "C" fn zm_startup_crc32_x86_intrin(
     _type: core::ffi::c_int,
     _module_number: core::ffi::c_int,
 ) -> zend_result {
-    0
+    SUCCESS
 }
 
 #[cfg(test)]
@@ -42,7 +44,8 @@ mod tests {
 
     #[test]
     fn callers_keep_all_input_for_scalar_crc() {
-        assert_eq!(zm_startup_crc32_x86_intrin(0, 0), 0);
+        assert_eq!(SUCCESS, 0);
+        assert_eq!(zm_startup_crc32_x86_intrin(0, 0), SUCCESS);
         for kind in 0..3 {
             let mut crc = 0x1234_5678;
             let input = [255; 512];
