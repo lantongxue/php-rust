@@ -39,17 +39,21 @@ fn activate_interned_strings() {
 }
 
 #[test]
-fn cpuinfo_startup_detects_sse2() {
-    unsafe {
-        // Idempotent: the second call is a no-op (cpuinfo.initialized).
-        cpu::zend_cpu_startup();
-        cpu::zend_cpu_startup();
-        // SSE2 is mandatory on x86-64; every CPUID path must report it.
-        assert_ne!(
-            cpu::zend_cpu_supports(cpu::ZEND_CPU_FEATURE_SSE2),
-            0,
-            "zend_cpu_supports(SSE2) must be nonzero on x86-64"
-        );
+fn cpuinfo_startup_reports_architecture_features() {
+    // Repeated startup must not change the feature snapshot.
+    cpu::zend_cpu_startup();
+    let sse2 = cpu::zend_cpu_supports(cpu::ZEND_CPU_FEATURE_SSE2);
+    cpu::zend_cpu_startup();
+    assert_eq!(cpu::zend_cpu_supports(cpu::ZEND_CPU_FEATURE_SSE2), sse2);
+
+    #[cfg(target_arch = "x86_64")]
+    assert_ne!(sse2, 0, "SSE2 is mandatory on x86-64");
+
+    #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+    {
+        assert_eq!(sse2, 0);
+        assert_eq!(cpu::zend_cpu_supports_sse42(), 0);
+        assert_eq!(cpu::zend_cpu_supports_avx2(), 0);
     }
 }
 

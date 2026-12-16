@@ -78,126 +78,83 @@ pub const ZEND_CPU_EBX_MASK: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 30 as ::core::ffi::c_int;
 pub const ZEND_CPU_EDX_MASK: ::core::ffi::c_uint =
     (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
-static mut cpuinfo: zend_cpu_info = _zend_cpu_info {
-    eax: 0 as uint32_t,
-    ebx: 0,
-    ecx: 0,
-    edx: 0,
-    initialized: 0,
-};
-unsafe extern "C" fn __zend_cpuid(
-    mut func: uint32_t,
-    mut subfunc: uint32_t,
-    mut cpuinfo_0: *mut zend_cpu_info,
-) {
-    // Faithful replacement for the inline-asm CPUID in
-    // Zend/zend_cpuinfo.c: stable `core::arch::x86_64::__cpuid_count`
-    // runs the same instruction (verified to compile and run on
-    // Rust 1.99).
-    let r = ::core::arch::x86_64::__cpuid_count(func, subfunc);
-    (*cpuinfo_0).eax = r.eax;
-    (*cpuinfo_0).ebx = r.ebx;
-    (*cpuinfo_0).ecx = r.ecx;
-    (*cpuinfo_0).edx = r.edx;
+
+// An immutable initialized snapshot retains Zend's feature-mask ABI without a
+// mutable global or an x86 instruction on other architectures.
+#[derive(Default)]
+struct FeatureBits {
+    ebx: u32,
+    ecx: u32,
+    edx: u32,
 }
-unsafe extern "C" fn get_xcr0_eax() -> ::core::ffi::c_uint {
-    // Faithful replacement for the xgetbv .byte sequence in
-    // Zend/zend_cpuinfo.c: stable `core::arch::x86_64::_xgetbv(0)`
-    // returns the 64-bit XCR0; the C code returns only EAX (low 32
-    // bits). Verified to compile and run on Rust 1.99.
-    ::core::arch::x86_64::_xgetbv(0) as ::core::ffi::c_uint
+
+static CPU_INFO: std::sync::OnceLock<FeatureBits> = std::sync::OnceLock::new();
+
+#[cfg(target_arch = "x86")]
+use core::arch::x86::__cpuid_count;
+#[cfg(target_arch = "x86_64")]
+use core::arch::x86_64::__cpuid_count;
+
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+fn detect_cpu() -> FeatureBits {
+    let max_leaf = __cpuid_count(0, 0).eax;
+    if max_leaf == 0 {
+        return FeatureBits::default();
+    }
+    let basic = __cpuid_count(1, 0);
+    let mut bits = FeatureBits {
+        ebx: if max_leaf >= 7 { __cpuid_count(7, 0).ebx } else { 0 },
+        ecx: basic.ecx,
+        edx: basic.edx,
+    };
+    // The standard detector includes OSXSAVE/XCR0 availability.
+    if !std::arch::is_x86_feature_detected!("avx") {
+        bits.ecx &= !ZEND_CPU_FEATURE_AVX;
+        bits.ebx &= !(ZEND_CPU_FEATURE_AVX2 & !(ZEND_CPU_EBX_MASK as u32));
+    }
+    bits
 }
-unsafe extern "C" fn is_avx_supported() -> bool {
-    if cpuinfo.ecx & ZEND_CPU_FEATURE_AVX as ::core::ffi::c_int as uint32_t == 0 {
-        return 0 as ::core::ffi::c_int != 0;
-    }
-    if cpuinfo.ecx & ZEND_CPU_FEATURE_OSXSAVE as ::core::ffi::c_int as uint32_t == 0 {
-        return 0 as ::core::ffi::c_int != 0;
-    }
-    if get_xcr0_eax() & 0x6 as ::core::ffi::c_uint != 0x6 as ::core::ffi::c_uint {
-        return 0 as ::core::ffi::c_int != 0;
-    }
-    return 1 as ::core::ffi::c_int != 0;
+
+#[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+fn detect_cpu() -> FeatureBits {
+    // Zend's masks in this ABI describe x86-specific CPUID bits.
+    FeatureBits::default()
 }
+
 #[no_mangle]
-pub unsafe extern "C" fn zend_cpu_startup() {
-    if cpuinfo.initialized == 0 {
-        let mut ebx: zend_cpu_info = _zend_cpu_info {
-            eax: 0,
-            ebx: 0,
-            ecx: 0,
-            edx: 0,
-            initialized: 0,
-        };
-        let mut max_feature: ::core::ffi::c_int = 0;
-        cpuinfo.initialized = 1 as uint32_t;
-        __zend_cpuid(0 as uint32_t, 0 as uint32_t, &raw mut cpuinfo);
-        max_feature = cpuinfo.eax as ::core::ffi::c_int;
-        if max_feature == 0 as ::core::ffi::c_int {
-            return;
-        }
-        __zend_cpuid(1 as uint32_t, 0 as uint32_t, &raw mut cpuinfo);
-        if max_feature >= 7 as ::core::ffi::c_int {
-            __zend_cpuid(7 as uint32_t, 0 as uint32_t, &raw mut ebx);
-            cpuinfo.ebx = ebx.ebx;
-        } else {
-            cpuinfo.ebx = 0 as uint32_t;
-        }
-        if !is_avx_supported() {
-            cpuinfo.ecx &= !(ZEND_CPU_FEATURE_AVX as ::core::ffi::c_int) as uint32_t;
-            cpuinfo.ebx &=
-                !(ZEND_CPU_FEATURE_AVX2 as ::core::ffi::c_int & !ZEND_CPU_EBX_MASK) as uint32_t;
-        }
-    }
+pub extern "C" fn zend_cpu_startup() {
+    CPU_INFO.get_or_init(detect_cpu);
 }
+
 #[no_mangle]
-pub unsafe extern "C" fn zend_cpu_supports(mut feature: zend_cpu_feature) -> ::core::ffi::c_int {
-    if feature as ::core::ffi::c_uint & ZEND_CPU_EDX_MASK != 0 {
-        return (cpuinfo.edx & (feature as uint32_t & !(ZEND_CPU_EDX_MASK as uint32_t)))
-            as ::core::ffi::c_int;
-    } else if feature as ::core::ffi::c_uint & ZEND_CPU_EBX_MASK as ::core::ffi::c_uint != 0 {
-        return (cpuinfo.ebx & (feature as uint32_t & !ZEND_CPU_EBX_MASK as uint32_t))
-            as ::core::ffi::c_int;
+pub extern "C" fn zend_cpu_supports(feature: zend_cpu_feature) -> ::core::ffi::c_int {
+    let Some(bits) = CPU_INFO.get() else {
+        return 0;
+    };
+    let value = if feature & ZEND_CPU_EDX_MASK != 0 {
+        bits.edx & (feature & !ZEND_CPU_EDX_MASK)
+    } else if feature & ZEND_CPU_EBX_MASK as u32 != 0 {
+        bits.ebx & (feature & !(ZEND_CPU_EBX_MASK as u32))
     } else {
-        return (cpuinfo.ecx & feature as uint32_t) as ::core::ffi::c_int;
+        bits.ecx & feature
+    };
+    value as ::core::ffi::c_int
+}
+
+macro_rules! zend_x86_detector {
+    ($name:ident, $feature:tt) => {
+        #[no_mangle]
+        pub extern "C" fn $name() -> ::core::ffi::c_int {
+            #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+            { std::arch::is_x86_feature_detected!($feature).into() }
+            #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+            { 0 }
+        }
     };
 }
 
-// Hand-written (round 11): c2rust cannot translate
-// `__builtin_cpu_init` / `__builtin_cpu_supports` in
-// Zend/zend_cpuinfo.h, so the header's `zend_cpu_supports_sse42`
-// (used by crc32_x86.c's MINIT) has no translated definition.
-// Same CPUID approach as the private copy in
-// ext_standard_string.rs (round 7): CPUID.1:ECX bit 20 is SSE4.2,
-// via the stable `__cpuid_count` intrinsic. Exported here (the
-// cpuinfo module is its natural home) so the crc32_x86 module's
-// extern decl links; the string module keeps its private copy.
-#[no_mangle]
-pub unsafe extern "C" fn zend_cpu_supports_sse42() -> ::core::ffi::c_int {
-    let cpuid = ::core::arch::x86_64::__cpuid_count(1, 0);
-    ((cpuid.ecx >> 20) & 1) as ::core::ffi::c_int
-}
-
-// Hand-written (round 11, base64.c): the other four `static inline`
-// helpers in Zend/zend_cpuinfo.h — `zend_cpu_supports_ssse3`,
-// `_avx2`, `_avx512`, `_avx512_vbmi` — are also untranslatable
-// (`__builtin_cpu_init`), and base64.c's MINIT calls all four.
-// `std::arch::is_x86_feature_detected!` is the faithful stable-Rust
-// equivalent of the header's `__builtin_cpu_supports("...")`
-// (it does the same OS-support checks, e.g. XCR0 for AVX/AVX512).
-#[no_mangle]
-pub unsafe extern "C" fn zend_cpu_supports_ssse3() -> ::core::ffi::c_int {
-    ::std::arch::is_x86_feature_detected!("ssse3") as ::core::ffi::c_int
-}
-#[no_mangle]
-pub unsafe extern "C" fn zend_cpu_supports_avx2() -> ::core::ffi::c_int {
-    ::std::arch::is_x86_feature_detected!("avx2") as ::core::ffi::c_int
-}
-#[no_mangle]
-pub unsafe extern "C" fn zend_cpu_supports_avx512() -> ::core::ffi::c_int {
-    ::std::arch::is_x86_feature_detected!("avx512f") as ::core::ffi::c_int
-}
-#[no_mangle]
-pub unsafe extern "C" fn zend_cpu_supports_avx512_vbmi() -> ::core::ffi::c_int {
-    ::std::arch::is_x86_feature_detected!("avx512vbmi") as ::core::ffi::c_int
-}
+zend_x86_detector!(zend_cpu_supports_sse42, "sse4.2");
+zend_x86_detector!(zend_cpu_supports_ssse3, "ssse3");
+zend_x86_detector!(zend_cpu_supports_avx2, "avx2");
+zend_x86_detector!(zend_cpu_supports_avx512, "avx512f");
+zend_x86_detector!(zend_cpu_supports_avx512_vbmi, "avx512vbmi");
