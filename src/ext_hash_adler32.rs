@@ -971,7 +971,7 @@ pub unsafe extern "C" fn PHP_ADLER32Init(
     mut context: *mut PHP_ADLER32_CTX,
     mut args: *mut HashTable,
 ) {
-    (*context).state = 1 as uint32_t;
+    (*context).state = php_hash_algorithms::ADLER32_INIT;
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_ADLER32Update(
@@ -979,45 +979,22 @@ pub unsafe extern "C" fn PHP_ADLER32Update(
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    let mut s: [uint32_t; 2] = [0; 2];
-    s[0 as ::core::ffi::c_int as usize] = (*context).state & 0xffff as uint32_t;
-    s[1 as ::core::ffi::c_int as usize] =
-        (*context).state >> 16 as ::core::ffi::c_int & 0xffff as uint32_t;
-    let mut i: size_t = 0 as size_t;
-    while i < len {
-        s[0 as ::core::ffi::c_int as usize] =
-            s[0 as ::core::ffi::c_int as usize].wrapping_add(*input.offset(i as isize) as uint32_t);
-        s[1 as ::core::ffi::c_int as usize] =
-            s[1 as ::core::ffi::c_int as usize].wrapping_add(s[0 as ::core::ffi::c_int as usize]);
-        if s[1 as ::core::ffi::c_int as usize] >= 0x7fffffff as uint32_t {
-            s[0 as ::core::ffi::c_int as usize] =
-                s[0 as ::core::ffi::c_int as usize].wrapping_rem(65521 as uint32_t);
-            s[1 as ::core::ffi::c_int as usize] =
-                s[1 as ::core::ffi::c_int as usize].wrapping_rem(65521 as uint32_t);
-        }
-        i = i.wrapping_add(1);
-    }
-    s[0 as ::core::ffi::c_int as usize] =
-        s[0 as ::core::ffi::c_int as usize].wrapping_rem(65521 as uint32_t);
-    s[1 as ::core::ffi::c_int as usize] =
-        s[1 as ::core::ffi::c_int as usize].wrapping_rem(65521 as uint32_t);
-    (*context).state = s[0 as ::core::ffi::c_int as usize]
-        .wrapping_add(s[1 as ::core::ffi::c_int as usize] << 16 as ::core::ffi::c_int);
+    // The Zend hash callback provides a readable input buffer of this length.
+    let input = if len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(input, len)
+    };
+    (*context).state = php_hash_algorithms::adler32_update((*context).state, input);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_ADLER32Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_ADLER32_CTX,
 ) {
-    *digest.offset(0 as ::core::ffi::c_int as isize) =
-        ((*context).state >> 24 as ::core::ffi::c_int & 0xff as uint32_t) as ::core::ffi::c_uchar;
-    *digest.offset(1 as ::core::ffi::c_int as isize) =
-        ((*context).state >> 16 as ::core::ffi::c_int & 0xff as uint32_t) as ::core::ffi::c_uchar;
-    *digest.offset(2 as ::core::ffi::c_int as isize) =
-        ((*context).state >> 8 as ::core::ffi::c_int & 0xff as uint32_t) as ::core::ffi::c_uchar;
-    *digest.offset(3 as ::core::ffi::c_int as isize) =
-        ((*context).state & 0xff as uint32_t) as ::core::ffi::c_uchar;
-    (*context).state = 0 as uint32_t;
+    let bytes = (*context).state.to_be_bytes();
+    ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+    (*context).state = 0;
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_ADLER32Copy(
@@ -1046,7 +1023,7 @@ pub static mut php_hash_adler32_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 pub const PHP_ADLER32_SPEC: [::core::ffi::c_char; 3] =
-    unsafe { ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"l.\0") };
+    [b'l' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
 unsafe extern "C" fn run_static_initializers() {
     php_hash_adler32_ops = {
         let mut init = _php_hash_ops {

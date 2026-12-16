@@ -21,6 +21,7 @@ name = "php"
 path = "src/bin/php.rs"
 
 [dependencies]
+php-hash-algorithms = { path = "crates/hash-algorithms" }
 libc = "0.2"
 php-c2rust-ext = { path = "crates/ext" }
 # Round 501: lexbor encoding/url/unicode/punycode. The generated data

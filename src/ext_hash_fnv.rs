@@ -1057,12 +1057,13 @@ pub unsafe extern "C" fn PHP_FNV132Update(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    (*context).state = fnv_32_buf(
-        input as *mut ::core::ffi::c_void,
-        inputLen,
-        (*context).state,
-        0 as ::core::ffi::c_int,
-    );
+    // The Zend hash callback provides a readable input buffer of this length.
+    let input = if inputLen == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(input, inputLen)
+    };
+    (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_FNV1a32Update(
@@ -1070,25 +1071,23 @@ pub unsafe extern "C" fn PHP_FNV1a32Update(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    (*context).state = fnv_32_buf(
-        input as *mut ::core::ffi::c_void,
-        inputLen,
-        (*context).state,
-        1 as ::core::ffi::c_int,
-    );
+    // The Zend hash callback provides a readable input buffer of this length.
+    let input = if inputLen == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(input, inputLen)
+    };
+    (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_FNV132Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_FNV132_CTX,
 ) {
-    let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut c: *mut ::core::ffi::c_uchar = &raw mut (*context).state as *mut ::core::ffi::c_uchar;
-    i = 0 as ::core::ffi::c_int;
-    while i < 4 as ::core::ffi::c_int {
-        *digest.offset(i as isize) = *c.offset((3 as ::core::ffi::c_int - i) as isize);
-        i += 1;
-    }
+    // Preserve the legacy callback's reversed native-byte representation.
+    let mut bytes = (*context).state.to_ne_bytes();
+    bytes.reverse();
+    ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_FNV164Init(
@@ -1103,12 +1102,13 @@ pub unsafe extern "C" fn PHP_FNV164Update(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    (*context).state = fnv_64_buf(
-        input as *mut ::core::ffi::c_void,
-        inputLen,
-        (*context).state,
-        0 as ::core::ffi::c_int,
-    );
+    // The Zend hash callback provides a readable input buffer of this length.
+    let input = if inputLen == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(input, inputLen)
+    };
+    (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_FNV1a64Update(
@@ -1116,84 +1116,32 @@ pub unsafe extern "C" fn PHP_FNV1a64Update(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    (*context).state = fnv_64_buf(
-        input as *mut ::core::ffi::c_void,
-        inputLen,
-        (*context).state,
-        1 as ::core::ffi::c_int,
-    );
+    // The Zend hash callback provides a readable input buffer of this length.
+    let input = if inputLen == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(input, inputLen)
+    };
+    (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_FNV164Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_FNV164_CTX,
 ) {
-    let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut c: *mut ::core::ffi::c_uchar = &raw mut (*context).state as *mut ::core::ffi::c_uchar;
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        *digest.offset(i as isize) = *c.offset((7 as ::core::ffi::c_int - i) as isize);
-        i += 1;
-    }
-}
-unsafe extern "C" fn fnv_32_buf(
-    mut buf: *mut ::core::ffi::c_void,
-    mut len: size_t,
-    mut hval: uint32_t,
-    mut alternate: ::core::ffi::c_int,
-) -> uint32_t {
-    let mut bp: *mut ::core::ffi::c_uchar = buf as *mut ::core::ffi::c_uchar;
-    let mut be: *mut ::core::ffi::c_uchar = bp.offset(len as isize);
-    if alternate == 0 as ::core::ffi::c_int {
-        while bp < be {
-            hval = hval.wrapping_mul(PHP_FNV_32_PRIME);
-            let fresh0 = bp;
-            bp = bp.offset(1);
-            hval ^= *fresh0 as uint32_t;
-        }
-    } else {
-        while bp < be {
-            let fresh1 = bp;
-            bp = bp.offset(1);
-            hval ^= *fresh1 as uint32_t;
-            hval = hval.wrapping_mul(PHP_FNV_32_PRIME);
-        }
-    }
-    return hval;
-}
-unsafe extern "C" fn fnv_64_buf(
-    mut buf: *mut ::core::ffi::c_void,
-    mut len: size_t,
-    mut hval: uint64_t,
-    mut alternate: ::core::ffi::c_int,
-) -> uint64_t {
-    let mut bp: *mut ::core::ffi::c_uchar = buf as *mut ::core::ffi::c_uchar;
-    let mut be: *mut ::core::ffi::c_uchar = bp.offset(len as isize);
-    if alternate == 0 as ::core::ffi::c_int {
-        while bp < be {
-            hval = hval.wrapping_mul(PHP_FNV_64_PRIME);
-            let fresh2 = bp;
-            bp = bp.offset(1);
-            hval ^= *fresh2 as uint64_t;
-        }
-    } else {
-        while bp < be {
-            let fresh3 = bp;
-            bp = bp.offset(1);
-            hval ^= *fresh3 as uint64_t;
-            hval = hval.wrapping_mul(PHP_FNV_64_PRIME);
-        }
-    }
-    return hval;
+    // Preserve the legacy callback's reversed native-byte representation.
+    let mut bytes = (*context).state.to_ne_bytes();
+    bytes.reverse();
+    ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
 }
 pub const PHP_FNV1_32_INIT: uint32_t = 0x811c9dc5 as ::core::ffi::c_uint as uint32_t;
 pub const PHP_FNV_32_PRIME: uint32_t = 0x1000193 as ::core::ffi::c_int as uint32_t;
 pub const PHP_FNV1_64_INIT: uint64_t = 0xcbf29ce484222325 as ::core::ffi::c_ulonglong as uint64_t;
 pub const PHP_FNV_64_PRIME: uint64_t = 0x100000001b3 as ::core::ffi::c_ulonglong as uint64_t;
 pub const PHP_FNV132_SPEC: [::core::ffi::c_char; 3] =
-    unsafe { ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"l.\0") };
+    [b'l' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
 pub const PHP_FNV164_SPEC: [::core::ffi::c_char; 3] =
-    unsafe { ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"q.\0") };
+    [b'q' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
 unsafe extern "C" fn run_static_initializers() {
     php_hash_fnv132_ops = {
         let mut init = _php_hash_ops {

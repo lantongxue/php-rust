@@ -998,48 +998,26 @@ pub unsafe extern "C" fn PHP_JOAATUpdate(
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
-    (*context).state = joaat_buf(
-        input as *mut ::core::ffi::c_void,
-        inputLen,
-        (*context).state,
-    );
+    // The Zend hash callback provides a readable input buffer of this length.
+    let input = if inputLen == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(input, inputLen)
+    };
+    (*context).state = php_hash_algorithms::joaat_update((*context).state, input);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_JOAATFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_JOAAT_CTX,
 ) {
-    let mut hval: uint32_t = (*context).state;
-    hval = hval.wrapping_add(hval << 3 as ::core::ffi::c_int);
-    hval ^= hval >> 11 as ::core::ffi::c_int;
-    hval = hval.wrapping_add(hval << 15 as ::core::ffi::c_int);
-    let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut c: *mut ::core::ffi::c_uchar = &raw mut hval as *mut ::core::ffi::c_uchar;
-    i = 0 as ::core::ffi::c_int;
-    while i < 4 as ::core::ffi::c_int {
-        *digest.offset(i as isize) = *c.offset((3 as ::core::ffi::c_int - i) as isize);
-        i += 1;
-    }
-    (*context).state = 0 as uint32_t;
-}
-unsafe extern "C" fn joaat_buf(
-    mut buf: *mut ::core::ffi::c_void,
-    mut len: size_t,
-    mut hval: uint32_t,
-) -> uint32_t {
-    let mut i: size_t = 0;
-    let mut input: *mut ::core::ffi::c_uchar = buf as *mut ::core::ffi::c_uchar;
-    i = 0 as size_t;
-    while i < len {
-        hval = hval.wrapping_add(*input.offset(i as isize) as uint32_t);
-        hval = hval.wrapping_add(hval << 10 as ::core::ffi::c_int);
-        hval ^= hval >> 6 as ::core::ffi::c_int;
-        i = i.wrapping_add(1);
-    }
-    return hval;
+    let mut bytes = php_hash_algorithms::joaat_finalize((*context).state).to_ne_bytes();
+    bytes.reverse();
+    ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+    (*context).state = 0;
 }
 pub const PHP_JOAAT_SPEC: [::core::ffi::c_char; 3] =
-    unsafe { ::core::mem::transmute::<[u8; 3], [::core::ffi::c_char; 3]>(*b"l.\0") };
+    [b'l' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
 unsafe extern "C" fn run_static_initializers() {
     php_hash_joaat_ops = {
         let mut init = _php_hash_ops {

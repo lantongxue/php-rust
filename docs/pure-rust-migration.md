@@ -23,8 +23,15 @@ into any new Rust implementation crate.
 `php-hash-algorithms` implements Adler-32, FNV-1/FNV-1a (32 and 64 bits)
 and Jenkins one-at-a-time digest state transitions without unsafe or C
 dependencies. Unit tests cover known outputs, binary/chunked input, and the
-Adler-32 accumulator bound. Registration, Zend callbacks, and the rest of the
-runtime still depend on the legacy ABI at this checkpoint.
+Adler-32 accumulator bound. The runtime's existing Adler-32, FNV and JOAAT
+callbacks now delegate to the safe crate. The unsafe slice construction and
+writing to the caller's digest buffer remain in the legacy callbacks, with
+their same signatures, registration, context layouts, and serialization.
+
+An isolated differential harness exercised the old and new callback bodies
+for six algorithms, ten input lengths, and four chunk sizes (240 matching
+cases). It compared intermediate state, digest output and final context state;
+this is not a whole-PHP integration run.
 
 ## Compatibility gates
 
