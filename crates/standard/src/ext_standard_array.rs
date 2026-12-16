@@ -1853,11 +1853,10 @@ pub type php_array_find_result = ::core::ffi::c_int;
 pub const PHP_ARRAY_FIND_SOME: php_array_find_result = 1;
 pub const PHP_ARRAY_FIND_NONE: php_array_find_result = 0;
 pub const PHP_ARRAY_FIND_EXCEPTION: php_array_find_result = -1;
-pub const INT64_MIN: ::core::ffi::c_long =
-    -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
-pub const ZEND_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
+pub const INT64_MIN: i64 = i64::MIN;
+pub const INT64_MAX: i64 = i64::MAX;
+pub const ZEND_LONG_MAX: zend_long = INT64_MAX;
+pub const ZEND_LONG_MIN: zend_long = INT64_MIN;
 pub const _ZEND_TYPE_MASK: ::core::ffi::c_uint =
     ((1 as ::core::ffi::c_uint) << 25 as ::core::ffi::c_int).wrapping_sub(1 as ::core::ffi::c_uint);
 pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

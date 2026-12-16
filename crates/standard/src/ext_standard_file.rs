@@ -2310,9 +2310,9 @@ pub struct _php_meta_tags_data {
     pub in_meta: ::core::ffi::c_int,
 }
 pub type php_meta_tags_data = _php_meta_tags_data;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
+pub const INT64_MAX: i64 = i64::MAX;
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
+pub const ZEND_LONG_MAX: zend_long = INT64_MAX;
 pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -4647,7 +4647,7 @@ pub unsafe extern "C" fn zif_file_put_contents(
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
-                        b"content truncated from %zu to %ld bytes\0" as *const u8
+                        b"content truncated from %zu to %lld bytes\0" as *const u8
                             as *const ::core::ffi::c_char,
                         len,
                         ZEND_LONG_MAX,
@@ -10187,8 +10187,8 @@ pub unsafe extern "C" fn zif_fgetcsv(
     } else if len < 0 as zend_long || len > ZEND_LONG_MAX as zend_long - 1 as zend_long {
         zend_argument_value_error(
             2 as uint32_t,
-            b"must be between 0 and %ld\0" as *const u8 as *const ::core::ffi::c_char,
-            ZEND_LONG_MAX - 1 as ::core::ffi::c_long,
+            b"must be between 0 and %lld\0" as *const u8 as *const ::core::ffi::c_char,
+            ZEND_LONG_MAX - 1,
         );
         return;
     }

@@ -1875,11 +1875,10 @@ pub struct C2RustUnnamed_16 {
 }
 pub type php_basic_globals = _php_basic_globals;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
-pub const INT64_MIN: ::core::ffi::c_long =
-    -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
-pub const ZEND_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
+pub const INT64_MIN: i64 = i64::MIN;
+pub const INT64_MAX: i64 = i64::MAX;
+pub const ZEND_LONG_MAX: zend_long = INT64_MAX;
+pub const ZEND_LONG_MIN: zend_long = INT64_MIN;
 pub const SIZEOF_ZEND_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_atomic_load_acquire_32(mut ptr: *const uint32_t) -> uint32_t {

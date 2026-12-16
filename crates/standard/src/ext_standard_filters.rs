@@ -1513,7 +1513,7 @@ pub struct C2RustUnnamed_16 {
     pub ops: *const php_stream_filter_ops,
     pub factory: *const php_stream_filter_factory,
 }
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: size_t = size_t::MAX;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zval_get_type(mut pz: *const zval) -> uint8_t {

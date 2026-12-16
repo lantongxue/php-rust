@@ -1673,8 +1673,8 @@ pub struct lconv {
     pub int_p_sign_posn: ::core::ffi::c_char,
     pub int_n_sign_posn: ::core::ffi::c_char,
 }
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
-pub const ZEND_SIZE_MAX: ::core::ffi::c_ulong = SIZE_MAX;
+pub const SIZE_MAX: size_t = size_t::MAX;
+pub const ZEND_SIZE_MAX: size_t = SIZE_MAX;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

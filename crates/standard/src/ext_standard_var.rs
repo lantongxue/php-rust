@@ -1794,9 +1794,8 @@ pub struct php_serialize_data {
 pub type php_basic_globals = _php_basic_globals;
 pub type php_serialize_data_t = *mut php_serialize_data;
 pub type php_unserialize_data_t = *mut php_unserialize_data;
-pub const INT64_MIN: ::core::ffi::c_long =
-    -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;
-pub const ZEND_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
+pub const INT64_MIN: i64 = i64::MIN;
+pub const ZEND_LONG_MIN: zend_long = INT64_MIN;
 pub const _ZEND_TYPE_MASK: ::core::ffi::c_uint =
     ((1 as ::core::ffi::c_uint) << 25 as ::core::ffi::c_int).wrapping_sub(1 as ::core::ffi::c_uint);
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

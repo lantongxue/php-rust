@@ -3262,10 +3262,10 @@ unsafe extern "C" fn php_stream_http_response_headers_parse(
                 strtoull(ptr, &raw mut endptr, 10 as ::core::ffi::c_int) as size_t;
             if !endptr.is_null() && *endptr == 0 {
                 (*header_info).file_size =
-                    if parsed < 9223372036854775807 as ::core::ffi::c_long as size_t {
+                    if parsed < i64::MAX as size_t {
                         parsed
                     } else {
-                        9223372036854775807 as ::core::ffi::c_long as size_t
+                        i64::MAX as size_t
                     };
                 if !context.is_null() && !(*context).notifier.is_null() {
                     php_stream_notification_notify(
