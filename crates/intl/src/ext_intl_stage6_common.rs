@@ -426,12 +426,12 @@ pub unsafe fn handler_set_read_dimension(
 ) {
     (*handlers).rest[3] = f as *mut ::core::ffi::c_void;
 }
-/// handlers.count_elements (rest[14])
+/// handlers.count_elements (rest[15]; rest[14] is cast_object)
 pub unsafe fn handler_set_count_elements(
     handlers: *mut zend_object_handlers,
     f: unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut i64) -> i32,
 ) {
-    (*handlers).rest[14] = f as *mut ::core::ffi::c_void;
+    (*handlers).rest[15] = f as *mut ::core::ffi::c_void;
 }
 /// ce->get_iterator @392
 pub unsafe fn ce_set_get_iterator(

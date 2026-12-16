@@ -1395,7 +1395,7 @@ pub unsafe extern "C" fn zif_datefmt_format_object(
             (millis, clone)
         } else if instanceof_ce(ce, php_date_get_interface_ce()) {
             let Some((millis, zone_id)) =
-                datetime_decompose(obj, ::core::ptr::null_mut())
+                datetime_decompose(obj, ::core::ptr::null_mut(), true)
             else {
                 retval_bool(return_value, false);
                 return;

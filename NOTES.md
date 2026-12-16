@@ -14472,3 +14472,87 @@ redis-server incl. cluster/sentinel), H3 sodium/
 H4 pcntl+posix/H5 pdo_pgsql/H8 calendar+exif/H9
 ldap batch, bcmath/WordPress. Standing gaps: CGI
 SAPI, JIT, preload, live MySQL. README slim.
+
+## Round 524 (2026-12-17): intl acceptance retests + 2 fixes
+
+Acceptance retests on the R523 snapshot (afa742e),
+oracle vs rust, junit per-test diff (ecosystem-sweep
+projects/scripts, frameworks unmodified). First run
+rust-only: CakePHP 1/10,007
+(DateTimeTest::testI18nFormatWithOffsetTimezone),
+Yii2 5/9,629 (FormatterDateTest::
+testIntlTimezoneInput datasets), Magento 10/26,182
+(CurrencySymbol/TranslatedLists/Setup Lists),
+CodeIgniter4 0/9,427, Faker 0/2,462,
+PhpSpreadsheet 0/23,295 (kind-diff 1:
+ServerTest oracle-skipped/rust-pass), Composer
+intl files 0/94, Symfony Intl 0/204. Two contained
+intl bugs, fixed faithfully:
+(1) ResourceBundle count_elements handler was
+written into the cast_object slot (handlers rest[14]
+instead of rest[15]), so (bool)$rb was false and
+count() broken (Magento 10).
+(2) IntlDateFormatter::format() converted the
+DateTime zone; upstream intl_zval_to_millis passes
+tz=NULL, so abbreviation zones (CEST) must not
+fail. datetime_decompose gained want_tz: format()
+path false, formatObject() true (oracle-probed:
+formatObject with CEST still returns false).
+Files: crates/intl/src/ext_intl_stage5_common.rs,
+ext_intl_stage5_dateformatter.rs,
+ext_intl_stage6_common.rs. +1 e2e
+round524_intl_acceptance_fixes in scanner A
+(A 728; B byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875).
+
+Fix reruns (rust vs same oracle junit): CakePHP
+rust-only 0 (oracle-only 1 ConsoleInputTest::
+testDataAvailable flake), Yii2 rust-only 1
+(ServeControllerTest::testDefaultValues, port 8080
+taken in chunk run; isolated rerun both sides
+OK 1/1), Magento rust-only 0/26,182 (both-fail
+74). Symfony intl-blocked scope (1,972 skipped in
+R515: Bridge-Twig 1,448, Form 366, String 64,
+Translation 32, Validator 26, Emoji 10, Intl 10,
+Contracts 8 via Translation, VarDumper 6,
+FrameworkBundle 1, HttpFoundation 1) rerun as
+whole components both sides, all rust-only 0:
+Bridge-Twig 1,776, Form 4,779, String 2,628,
+Validator 5,272, Emoji 191, Intl 204, Translation
+568 (both-fail 1), VarDumper 445 junit (456
+phpunit, both-fail 1), HttpFoundation RequestTest
+412, FrameworkBundle SluggerLocaleAwareTest 1;
+Symfony total 16,276 junit, rust-only 0.
+Acceptance verdict: intl complete and accepted;
+H7 closed.
+
+Baseline (R523): tests 1,155/1,155 (A 727, B 339,
+small 89), .phpt rust-only 6. Final: builds RC=0
+(php + 16 small + scanner A/B; restart had dropped
+libzip/libgd runtime libs, restored via
+ecosystem-sweep/libs on LD_LIBRARY_PATH, first
+final attempt rc=127 recorded, not counted);
+tests **1,156/1,156** (A 728, B 339, small 89).
+Full .phpt, set 20,146/22,804, uncovered 2,658,
+16 chunks EXIT:0, merge totals asserted: oracle
+17,085 pass / 364 fail / 2,697 skip, rust 17,080 /
+369 / 0 notrun, rust-only 6 (unchanged: 5 intl
+oom + session_regenerate_id_cookie), oracle-only
+1 (runtime_compile_time_binary_operands flake),
+both-fail 363 (356 + 7 proc_open/curl_upkeep
+parallel flakes, both sides). kind-diff vs R523:
+9 (truncation 4, mail_log 2, unclassified 3 =
+phar gh20732 chunk-cwd x2 + dateformat_variant3
+truncation shift); vs R487 anchor 16 (string(N)
+10, mail_log 2, Build Date 4, unclassified 0).
+refactor/pure-rust not touched; main only.
+
+## Next round (525): phpredis
+
+phpredis (~/workspace/phpredis, pure C ~39,208
+lines, c2rust path, own PHP test suite, needs real
+redis-server incl. cluster/sentinel; PECL, not in
+the 22,804 ledger). Then H3 sodium / H4
+pcntl+posix / H5 pdo_pgsql / H8 calendar+exif /
+H9 ldap batch, bcmath/WordPress. Standing gaps:
+CGI SAPI, JIT, preload, live MySQL. README slim.

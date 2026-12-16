@@ -10,42 +10,36 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-17，第 523 轮）
+## 当前状态（2026-12-17，第 524 轮）
 
-- 第 523 轮完成：**ext/intl stage 6 落地，intl
-  全部完成**。ResourceBundle（+6 个函数）、
-  IntlDatePatternGenerator、Spoofchecker、
-  IntlBreakIterator/IntlRuleBasedBreakIterator/
-  IntlCodePointBreakIterator/IntlPartsIterator、
-  UConverter、IntlChar 忠实手写翻译成 Rust、绑系统
-  ICU 74 的 C 接口（ures_*/udatpg_*/uspoof_*/
-  ubrk_*/utext_*/ucnv_*/u_*，不原样编译链接
-  ext/intl 的 C/C++；getRules 从编译规则头读回
-  规则源、CodePoint 迭代器以 UText 重实现等方法
-  差异在 NOTES 如实记录）。
+- 第 524 轮完成：**intl 验收复测通过**。CakePHP
+  10,007 / CodeIgniter 4 9,427 / Yii2 9,629 /
+  Faker 2,462 / PhpSpreadsheet 23,295 / Magento
+  26,182 / Composer intl 94 / Symfony 被挡 1,972
+  所在组件 16,276（junit 口径），与 C 版逐测试
+  对比 Rust 独有失败均为 0（Yii2 另有 1 个 8080
+  端口被占抖动，单跑双边通过）。复测暴露并修复
+  2 个 intl bug：ResourceBundle 的 count_elements
+  handler 写错槽位（(bool)$rb 为 false）、
+  IntlDateFormatter::format() 不应转换 DateTime
+  时区（CEST 等缩写时区误失败）。
 - intl 现有面：`php -m` 40 个模块与 C 版逐字节
   相同；类 **22/22**，函数 **187/187**，常量
   170/170，无缺席面（无静默 stub）。
   `--re intl` 与 C 版逐字节相同。
-- 本地测试：基线 1,153/1,154（A 725/726，
-  round65 服务器并行抖动首跑如实记录）；终跑
-  首跑 A 726/727（函数总数期望 1538 未更新，
-  修正为 1544 后 A 重跑 727/727）、B 339/339、
-  小目标 89，合计 **1,155/1,155**。新增 intl
-  stage 6 e2e 1 个在 A。
+- 本地测试：基线 1,155/1,155；终跑
+  **1,156/1,156**（A 728、B 339、小目标 89，
+  新增 intl 验收 e2e 1 个在 A）。
 - .phpt 对比组：**20,146 / 22,804**，未覆盖
-  **2,658**。oracle 通过 17,093 / 失败 356 /
-  跳过 2,697；Rust 通过 17,087 / 失败 362。
-  intl 单独：oracle 486/2/49，Rust 481 通过 /
-  7 失败（stage 6 关闭 93 个；7 = 既有 5 个
-  oom + 2 个双边同失败）。
+  **2,658**。oracle 通过 17,085 / 失败 364 /
+  跳过 2,697；Rust 通过 17,080 / 失败 369
+  （双边同增 7 个 proc_open/curl 并行抖动，
+  首跑如实记录）。
 - Rust 独有失败（C 版能过、Rust 版没过）：**6
-  个**（100→6）= intl oom 5 + session 老缺口 1；
-  oracle 独有 0 个。
-- 下一步：intl 验收复测（CakePHP/CodeIgniter 4/
-  Yii2 + Faker/PhpSpreadsheet/Symfony intl 组与
-  被挡 1,972/Magento/Composer intl），其后
-  phpredis、H3/H4/H5/H8/H9 扩展批、
+  个**（不变）= intl oom 5 + session 老缺口 1；
+  oracle 独有 1 个（已知抖动）。
+- 下一步：phpredis（PECL，c2rust 路径，需真实
+  redis-server），其后 H3/H4/H5/H8/H9 扩展批、
   bcmath/WordPress。
 
 ## 已落地

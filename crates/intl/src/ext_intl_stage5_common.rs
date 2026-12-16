@@ -1052,6 +1052,7 @@ pub unsafe fn convert_to_datetimezone(
 pub unsafe fn datetime_decompose(
     obj: *mut ::core::ffi::c_void,
     err: *mut intl_error_layout,
+    want_tz: bool,
 ) -> Option<(f64, String)> {
     let ce = ce_of_object(obj);
     // php_date_obj: time@-8 relative to std
@@ -1112,7 +1113,11 @@ pub unsafe fn datetime_decompose(
     let us = *(time_ptr.add(48) as *const i64);
     let millis = retval.value.lval as f64 * 1000.0 + (us / 1000) as f64;
     let is_localtime = *(time_ptr.add(228) as *const u32);
-    let zone_id = if is_localtime == 0 {
+    // Upstream intl_zval_to_millis passes tz=NULL: no zone
+    // conversion (abbreviation zones like CEST must not fail).
+    let zone_id = if !want_tz {
+        String::new()
+    } else if is_localtime == 0 {
         "GMT".to_string()
     } else {
         let zone_type = *(time_ptr.add(232) as *const u32) as i32;
@@ -1179,7 +1184,7 @@ pub unsafe fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
             let obj = obj_of_zval(z);
             let ce = ce_of_object(obj);
             if instanceof_ce(ce, php_date_get_interface_ce()) {
-                match datetime_decompose(obj, err) {
+                match datetime_decompose(obj, err, false) {
                     Some((millis, _)) => millis,
                     None => f64::NAN,
                 }
