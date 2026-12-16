@@ -6171,7 +6171,7 @@ unsafe extern "C" fn lxb_url_ipv4_parse(
         256 as ::core::ffi::c_int as uint64_t,
         65536 as ::core::ffi::c_int as uint64_t,
         16777216 as ::core::ffi::c_int as uint64_t,
-        4294967296 as ::core::ffi::c_long as uint64_t,
+        1u64 << 32,
         0 as ::core::ffi::c_int as uint64_t,
     ];
     if data >= end {

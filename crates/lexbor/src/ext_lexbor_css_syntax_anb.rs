@@ -1305,4 +1305,4 @@ pub unsafe extern "C" fn lxb_css_syntax_anb_serialize_char(
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
 }
-pub const __LONG_MAX__: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
+pub const __LONG_MAX__: ::core::ffi::c_long = ::core::ffi::c_long::MAX;

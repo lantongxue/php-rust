@@ -7354,4 +7354,4 @@ pub unsafe extern "C" fn lxb_css_property_state_text_decoration(
     }
     return lxb_css_parser_success(parser);
 }
-pub const __LONG_MAX__: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
+pub const __LONG_MAX__: ::core::ffi::c_long = ::core::ffi::c_long::MAX;
