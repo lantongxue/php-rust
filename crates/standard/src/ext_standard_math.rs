@@ -1085,11 +1085,10 @@ pub const _ISdigit: C2RustUnnamed_15 = 2048;
 pub const _ISalpha: C2RustUnnamed_15 = 1024;
 pub const _ISlower: C2RustUnnamed_15 = 512;
 pub const _ISupper: C2RustUnnamed_15 = 256;
-pub const INT64_MIN: ::core::ffi::c_long =
-    -(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
-pub const ZEND_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
+pub const INT64_MIN: i64 = i64::MIN;
+pub const INT64_MAX: i64 = i64::MAX;
+pub const ZEND_LONG_MAX: zend_long = INT64_MAX;
+pub const ZEND_LONG_MIN: zend_long = INT64_MIN;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
@@ -2063,14 +2062,12 @@ pub unsafe extern "C" fn zif_abs(
     }
     match zval_get_type(value) as ::core::ffi::c_int {
         IS_LONG => {
-            if ((*value).value.lval == -(9223372036854775807 as zend_long) - 1 as zend_long)
+            if ((*value).value.lval == ZEND_LONG_MIN)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 let mut __z_0: *mut zval = return_value;
-                (*__z_0).value.dval = -((-(9223372036854775807 as ::core::ffi::c_long)
-                    - 1 as ::core::ffi::c_long)
-                    as ::core::ffi::c_double);
+                (*__z_0).value.dval = -(ZEND_LONG_MIN as f64);
                 (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
                 return;
             } else {
@@ -4703,8 +4700,8 @@ pub unsafe extern "C" fn _php_math_basetozval(
             s = s.offset(2 as ::core::ffi::c_int as isize);
         }
     }
-    cutoff = (ZEND_LONG_MAX / base as ::core::ffi::c_long) as zend_long;
-    cutlim = (ZEND_LONG_MAX % base as ::core::ffi::c_long) as ::core::ffi::c_int;
+    cutoff = (ZEND_LONG_MAX / base as zend_long) as zend_long;
+    cutlim = (ZEND_LONG_MAX % base as zend_long) as ::core::ffi::c_int;
     while s < e {
         let fresh19 = s;
         s = s.offset(1);
@@ -5731,27 +5728,28 @@ pub unsafe extern "C" fn _php_math_number_format_long(
     mut thousand_sep: *const ::core::ffi::c_char,
     mut thousand_sep_len: size_t,
 ) -> *mut zend_string {
-    static mut powers: [zend_ulong; 20] = [
-        1 as ::core::ffi::c_int as zend_ulong,
-        10 as ::core::ffi::c_int as zend_ulong,
-        100 as ::core::ffi::c_int as zend_ulong,
-        1000 as ::core::ffi::c_int as zend_ulong,
-        10000 as ::core::ffi::c_int as zend_ulong,
-        100000 as ::core::ffi::c_int as zend_ulong,
-        1000000 as ::core::ffi::c_int as zend_ulong,
-        10000000 as ::core::ffi::c_int as zend_ulong,
-        100000000 as ::core::ffi::c_int as zend_ulong,
-        1000000000 as ::core::ffi::c_int as zend_ulong,
-        10000000000 as ::core::ffi::c_long as zend_ulong,
-        100000000000 as ::core::ffi::c_long as zend_ulong,
-        1000000000000 as ::core::ffi::c_long as zend_ulong,
-        10000000000000 as ::core::ffi::c_long as zend_ulong,
-        100000000000000 as ::core::ffi::c_long as zend_ulong,
-        1000000000000000 as ::core::ffi::c_long as zend_ulong,
-        10000000000000000 as ::core::ffi::c_long as zend_ulong,
-        100000000000000000 as ::core::ffi::c_long as zend_ulong,
-        1000000000000000000 as ::core::ffi::c_long as zend_ulong,
-        10000000000000000000 as ::core::ffi::c_ulong,
+    // Zend integers are 64-bit even where the C long is only 32-bit.
+    const powers: [zend_ulong; 20] = [
+        1,
+        10,
+        100,
+        1000,
+        10000,
+        100000,
+        1000000,
+        10000000,
+        100000000,
+        1000000000,
+        10000000000,
+        100000000000,
+        1000000000000,
+        10000000000000,
+        100000000000000,
+        1000000000000000,
+        10000000000000000,
+        100000000000000000,
+        1000000000000000000,
+        10000000000000000000,
     ];
     let mut is_negative: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut tmpnum: zend_ulong = 0;
@@ -5794,11 +5792,8 @@ pub unsafe extern "C" fn _php_math_number_format_long(
             is_negative = 0 as ::core::ffi::c_int;
         }
     }
-    tmpbuf = zend_strpprintf(
-        0 as size_t,
-        b"%lu\0" as *const u8 as *const ::core::ffi::c_char,
-        tmpnum,
-    );
+    let digits = tmpnum.to_string();
+    tmpbuf = zend_string_init(digits.as_ptr().cast(), digits.len(), false);
     reslen = (*tmpbuf).len;
     if !thousand_sep.is_null() {
         reslen = zend_safe_addmult(
@@ -6102,10 +6097,9 @@ pub unsafe extern "C" fn zif_number_format(
             if (((*num).value.dval >= 4503599627370496.0f64
                 || (*num).value.dval <= -4503599627370496.0f64)
                 && !((*num).value.dval
-                    >= 9223372036854775807 as ::core::ffi::c_long as ::core::ffi::c_double
+                    >= ZEND_LONG_MAX as f64
                     || (*num).value.dval
-                        < (-(9223372036854775807 as ::core::ffi::c_long) - 1 as ::core::ffi::c_long)
-                            as ::core::ffi::c_double)) as ::core::ffi::c_int
+                        < ZEND_LONG_MIN as f64)) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {

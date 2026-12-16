@@ -69,3 +69,10 @@ The build date now uses portable Rust with UTC and supports
 normal build still requires the original native libraries and Linux Zend
 fiber assembly. The runtime also contains generated Linux/CPU ABI assumptions;
 a green portable-crate test is not evidence that the complete PHP CLI runs.
+
+The SHA-512 core and integer number formatting now use fixed-width Rust
+values rather than routing 64-bit values through the target's C `long`.
+Both changed modules type-check for Windows x64 and Apple Silicon macOS.
+On Linux, 60 SHA-512 comparisons matched the previous implementation and
+Python's hashlib. This check exercises SHA-512 itself, not the full PHP
+`crypt()` path; the existing PHP integration tests remain a separate gate.
