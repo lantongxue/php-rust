@@ -20,7 +20,9 @@ pub use ::core::arch::x86_64::{
 // `__loadu_si256` / `__storeu_si256` structs. The unaligned vector types
 // are the aligned `__m128i` / `__m256i` (imported from core::arch::x86_64
 // above) for these pointer-cast uses.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m128i_u = __m128i;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m256i_u = __m256i;
 
 extern "C" {
@@ -64,6 +66,7 @@ pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type size_t = usize;
 pub type zend_ulong = uint64_t;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __storeu_si128 {
@@ -271,11 +274,13 @@ pub type output_function_t = Option<
 pub type filter_flush_t =
     Option<unsafe extern "C" fn(*mut mbfl_convert_filter) -> ::core::ffi::c_int>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __loadu_si256 {
     pub __v: __m256i_u,
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __storeu_si256 {
@@ -503,35 +508,13 @@ static mut utf16be_to_wchar_ptr: mb_to_wchar_fn = None;
 static mut wchar_to_utf16be_ptr: mb_from_wchar_fn = None;
 static mut utf16le_to_wchar_ptr: mb_to_wchar_fn = None;
 static mut wchar_to_utf16le_ptr: mb_from_wchar_fn = None;
-// `zend_cpu_supports_avx2` failed to translate (Unimplemented builtin
-// `__builtin_cpu_init` in Zend/zend_cpuinfo.h). Hand-written (round 36),
-// mirroring `__builtin_cpu_supports("avx2")`: CPUID.7:EBX bit 5 (AVX2) +
-// CPUID.1:ECX bit 27 (OSXSAVE) + XCR0[2:1] (XMM+YMM state). Same
-// stable-intrinsic approach as round 7's `zend_cpu_supports_sse42` in
-// ext_standard_string.rs. Private per TU (the inline lives in a header,
-// so every TU has its own copy).
-#[inline(always)]
-unsafe fn zend_cpu_supports_avx2() -> ::core::ffi::c_int {
-    let cpuid7 = ::core::arch::x86_64::__cpuid_count(7, 0);
-    if cpuid7.ebx & (1 << 5) == 0 {
-        return 0;
-    }
-    let cpuid1 = ::core::arch::x86_64::__cpuid_count(1, 0);
-    if cpuid1.ecx & (1 << 27) == 0 {
-        return 0;
-    }
-    if ::core::arch::x86_64::_xgetbv(0) & 0x6 != 0x6 {
-        return 0;
-    }
-    1
-}
-
 // `mb_utf16be_to_wchar_avx2` / `mb_utf16le_to_wchar_avx2` failed to
 // translate (Unimplemented builtin `__builtin_ia32_extract128i256`).
 // Hand-written scalar fallbacks (round 36): they delegate to the
 // translated `_default` implementations — behavior-identical conversion,
 // no AVX2. Same deliberate-scalar-fallback precedent as round 11's
 // base64 AVX512 entry points.
+#[cfg(target_arch = "x86_64")]
 unsafe extern "C" fn mb_utf16be_to_wchar_avx2(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -542,6 +525,7 @@ unsafe extern "C" fn mb_utf16be_to_wchar_avx2(
     return mb_utf16be_to_wchar_default(in_0, in_len, buf, bufsize, state);
 }
 
+#[cfg(target_arch = "x86_64")]
 unsafe extern "C" fn mb_utf16le_to_wchar_avx2(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
@@ -600,7 +584,8 @@ unsafe extern "C" fn mb_wchar_to_utf16le(
 }
 #[no_mangle]
 pub unsafe extern "C" fn init_convert_utf16() {
-    if zend_cpu_supports_avx2() != 0 {
+    #[cfg(target_arch = "x86_64")]
+    if std::arch::is_x86_feature_detected!("avx2") {
         utf16be_to_wchar_ptr = Some(
             mb_utf16be_to_wchar_avx2
                 as unsafe extern "C" fn(
@@ -629,7 +614,9 @@ pub unsafe extern "C" fn init_convert_utf16() {
             mb_wchar_to_utf16le_avx2
                 as unsafe extern "C" fn(*mut uint32_t, size_t, *mut mb_convert_buf, bool) -> (),
         ) as mb_from_wchar_fn;
-    } else {
+        return;
+    }
+    {
         utf16be_to_wchar_ptr = Some(
             mb_utf16be_to_wchar_default
                 as unsafe extern "C" fn(
@@ -1824,6 +1811,7 @@ unsafe extern "C" fn mb_wchar_to_utf16le_default(
     (*buf).out = out;
     (*buf).limit = limit;
 }
+#[cfg(target_arch = "x86_64")]
 unsafe extern "C" fn mb_wchar_to_utf16be_avx2(
     mut in_0: *mut uint32_t,
     mut len: size_t,
@@ -1999,6 +1987,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_avx2(
         mb_wchar_to_utf16be_default(in_0, len, buf, end);
     }
 }
+#[cfg(target_arch = "x86_64")]
 unsafe extern "C" fn mb_wchar_to_utf16le_avx2(
     mut in_0: *mut uint32_t,
     mut len: size_t,

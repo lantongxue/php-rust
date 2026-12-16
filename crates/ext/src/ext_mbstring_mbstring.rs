@@ -26,7 +26,9 @@ pub use ::core::arch::x86_64::{
 // `__loadu_si256` / `__storeu_si256` structs. The unaligned vector types
 // are the aligned `__m128i` / `__m256i` (imported from core::arch::x86_64
 // above) for these pointer-cast uses.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m128i_u = __m128i;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m256i_u = __m256i;
 
 extern "C" {
@@ -690,6 +692,7 @@ pub struct zend_atomic_bool_s {
     pub value: bool,
 }
 pub type zend_atomic_bool = zend_atomic_bool_s;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __loadu_si128 {
@@ -2673,6 +2676,7 @@ pub struct _zend_mbstring_globals {
 }
 pub type zend_mb_regex_globals = _zend_mb_regex_globals;
 pub type pcre2_code_8 = pcre2_real_code_8;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __loadu_si256 {
@@ -6210,7 +6214,6 @@ pub unsafe extern "C" fn zm_startup_mbstring(
                 ) -> *mut ::core::ffi::c_char,
         ),
     );
-    init_check_utf8();
     init_convert_utf16();
     return SUCCESS;
 }
@@ -7953,12 +7956,14 @@ pub unsafe extern "C" fn zif_mb_str_split(
 // zero sums the 16 unsigned bytes into two 16-bit lanes; the two
 // lanes are extracted and added. SSE2 is x86_64 baseline, so no
 // target_feature attribute is needed.
+#[cfg(target_arch = "x86_64")]
 #[inline(always)]
 unsafe fn _mm_sum_epu8(v: __m128i) -> u32 {
     let vsum = _mm_sad_epu8(v, _mm_setzero_si128());
     (_mm_cvtsi128_si32(vsum) + _mm_extract_epi16::<4>(vsum)) as u32
 }
 
+#[cfg(target_arch = "x86_64")]
 unsafe extern "C" fn mb_fast_strlen_utf8(
     mut p: *mut ::core::ffi::c_uchar,
     mut len: size_t,
@@ -7998,6 +8003,12 @@ unsafe extern "C" fn mb_fast_strlen_utf8(
         }
     }
     return len;
+}
+#[cfg(not(target_arch = "x86_64"))]
+unsafe extern "C" fn mb_fast_strlen_utf8(p: *mut ::core::ffi::c_uchar, len: size_t) -> size_t {
+    // The caller has already checked the UTF-8 validity flag.
+    let bytes = std::slice::from_raw_parts(p, len);
+    bytes.iter().filter(|&&byte| byte & 0xc0 != 0x80).count()
 }
 unsafe extern "C" fn mb_get_strlen(
     mut string: *mut zend_string,
@@ -16917,33 +16928,6 @@ pub unsafe extern "C" fn php_mb_check_encoding(
     }
     return true_0 != 0;
 }
-static mut check_utf8_ptr: Option<unsafe extern "C" fn(*mut zend_string) -> bool> = None;
-unsafe extern "C" fn mb_fast_check_utf8(mut str: *mut zend_string) -> bool {
-    return check_utf8_ptr.expect("non-null function pointer")(str);
-}
-// `zend_cpu_supports_avx2` failed to translate (Unimplemented builtin
-// `__builtin_cpu_init` in Zend/zend_cpuinfo.h). Hand-written (round 36),
-// mirroring `__builtin_cpu_supports("avx2")`: CPUID.7:EBX bit 5 (AVX2) +
-// CPUID.1:ECX bit 27 (OSXSAVE) + XCR0[2:1] (XMM+YMM state). Same
-// stable-intrinsic approach as round 7's `zend_cpu_supports_sse42` in
-// ext_standard_string.rs. Private per TU (the inline lives in a header,
-// so every TU has its own copy).
-#[inline(always)]
-unsafe fn zend_cpu_supports_avx2() -> ::core::ffi::c_int {
-    let cpuid7 = ::core::arch::x86_64::__cpuid_count(7, 0);
-    if cpuid7.ebx & (1 << 5) == 0 {
-        return 0;
-    }
-    let cpuid1 = ::core::arch::x86_64::__cpuid_count(1, 0);
-    if cpuid1.ecx & (1 << 27) == 0 {
-        return 0;
-    }
-    if ::core::arch::x86_64::_xgetbv(0) & 0x6 != 0x6 {
-        return 0;
-    }
-    1
-}
-
 // `zend_call_stack_position` failed to translate (Unimplemented builtin
 // `__builtin_frame_address`). Private stub, same as round 3's
 // `zend_object_handlers.rs` / round 6's `ext_standard_array.rs` / round
@@ -16957,83 +16941,12 @@ unsafe extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
     &slot as *const u8 as *mut ::core::ffi::c_void
 }
 
-// `mb_fast_check_utf8_default` and `mb_fast_check_utf8_avx2` failed to
-// translate (SSE2/AVX2 vector bodies: Unimplemented builtin
-// `__builtin_ia32_psrldqi128_byteshift`). Hand-written scalar equivalents
-// (round 36): both answer the same question — "is this string valid
-// UTF-8?" (`mb_check_str_encoding` returns the result directly) — and a
-// scalar validator gives the identical bool for every input: it rejects
-// 0x80-0xC1/0xF5-0xFF lead bytes, overlong forms, surrogates, code points
-// > U+10FFFF and truncated sequences (the scan covers len+1 bytes,
-// including the terminating NUL, like the vector version, so a
-// multi-byte character cut off at the end of the string is caught). Same
-// deliberate-scalar-fallback precedent as round 11's base64 AVX512 entry
-// points.
-unsafe extern "C" fn mb_fast_check_utf8_scalar(mut str: *mut zend_string) -> bool {
-    let len = (*str).len;
-    let bytes = std::slice::from_raw_parts(
-        &raw const (*str).val as *const u8,
-        len.wrapping_add(1),
-    );
-    let mut i: usize = 0;
-    while i < bytes.len() {
-        let b = bytes[i];
-        if b < 0x80 {
-            i += 1;
-            continue;
-        }
-        let (need, min_cp): (usize, u32) = match b {
-            0xC2..=0xDF => (1, 0x80),
-            0xE0..=0xEF => (2, 0x800),
-            0xF0..=0xF4 => (3, 0x10000),
-            _ => return false,
-        };
-        if i + need >= bytes.len() {
-            return false;
-        }
-        let mut cp: u32 = (b as u32) & (0x7F >> (need + 1));
-        let mut j: usize = 1;
-        while j <= need {
-            let c = bytes[i + j];
-            if c & 0xC0 != 0x80 {
-                return false;
-            }
-            cp = (cp << 6) | ((c & 0x3F) as u32);
-            j += 1;
-        }
-        if cp < min_cp {
-            return false;
-        }
-        if (0xD800..0xE000).contains(&cp) {
-            return false;
-        }
-        if cp > 0x10FFFF {
-            return false;
-        }
-        i += need + 1;
-    }
-    true
+// zend_string owns a contiguous byte buffer of its declared length.
+unsafe extern "C" fn mb_fast_check_utf8(str: *mut zend_string) -> bool {
+    let bytes = std::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len);
+    std::str::from_utf8(bytes).is_ok()
 }
 
-unsafe extern "C" fn mb_fast_check_utf8_default(mut str: *mut zend_string) -> bool {
-    return mb_fast_check_utf8_scalar(str);
-}
-
-unsafe extern "C" fn mb_fast_check_utf8_avx2(mut str: *mut zend_string) -> bool {
-    return mb_fast_check_utf8_scalar(str);
-}
-
-unsafe extern "C" fn init_check_utf8() {
-    if zend_cpu_supports_avx2() != 0 {
-        check_utf8_ptr =
-            Some(mb_fast_check_utf8_avx2 as unsafe extern "C" fn(*mut zend_string) -> bool)
-                as Option<unsafe extern "C" fn(*mut zend_string) -> bool>;
-    } else {
-        check_utf8_ptr =
-            Some(mb_fast_check_utf8_default as unsafe extern "C" fn(*mut zend_string) -> bool)
-                as Option<unsafe extern "C" fn(*mut zend_string) -> bool>;
-    };
-}
 pub const BAD_BYTE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const OVERLONG_2BYTE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const _1BYTE: ::core::ffi::c_int = BAD_BYTE | OVERLONG_2BYTE;
