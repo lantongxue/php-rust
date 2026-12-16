@@ -1,6 +1,6 @@
 //! Round-518 ext/intl modules of the php-c2rust translation.
 //!
-//! Stages 1-2: core C TUs c2rust-translated (php_intl,
+//! Stages 1-3: core C TUs c2rust-translated (php_intl,
 //! intl_convert, intl_error, common/common_error); C++ parts
 //! hand-translated (intl_convertcpp, common/common_enum
 //! constants, collator symbols, normalizer class + normalize),
@@ -28,3 +28,6 @@ pub mod ext_intl_grapheme_grapheme_string;
 pub mod ext_intl_idn_idn;
 pub mod ext_intl_locale_locale_methods;
 pub mod ext_intl_locale_locale_class;
+pub mod ext_intl_stage3_common;
+pub mod ext_intl_transliterator;
+pub mod ext_intl_collator_methods;

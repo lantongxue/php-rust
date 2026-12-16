@@ -4,7 +4,10 @@
 // replaced by explicit ABSENT comments in zm_startup_intl,
 // ext_functions trimmed to the 7 stage-1 functions and the
 // other 180 functions' arginfo trimmed with them (absent, not
-// stubbed; full list in NOTES R518).
+// stubbed; full list in NOTES R518). Round 519 stage 2 added
+// grapheme/idn/locale (41 functions); round 520 stage 3 adds
+// Collator + Transliterator (61 functions, 5/22 classes);
+// absent 17 classes / 126 functions listed in NOTES R520.
 #[repr(C)]
 pub struct _zend_unserialize_data {
     _private: [u8; 0],
@@ -2864,7 +2867,7 @@ pub unsafe extern "C" fn zm_startup_intl(
     // Round 518 stage 1 ABSENT: IntlDateFormatter registrar not yet translated.
     // Round 518 stage 1 ABSENT: IntlDatePatternGenerator registrar not yet translated.
     // Round 518 stage 1 ABSENT: ResourceBundle registrar not yet translated.
-    // Round 518 stage 1 ABSENT: Transliterator registrar not yet translated.
+    transliterator_register_Transliterator_class(); // Round 520 stage 3
     // Round 518 stage 1 ABSENT: IntlTimeZone registrar not yet translated.
     // Round 518 stage 1 ABSENT: IntlCalendar/IntlGregorianCalendar registrar not yet translated.
     // Round 518 stage 1 ABSENT: Spoofchecker registrar not yet translated.
@@ -3045,7 +3048,7 @@ static mut arginfo_normalizer_get_raw_decomposition: [zend_internal_arg_info; 3]
     },
     default_value: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 3];
-pub static mut ext_functions: [zend_function_entry; 42] = [_zend_function_entry {
+pub static mut ext_functions: [zend_function_entry; 62] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
     arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -3053,7 +3056,7 @@ pub static mut ext_functions: [zend_function_entry; 42] = [_zend_function_entry 
     flags: 0,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 42];
+}; 62];
 unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3565,6 +3568,201 @@ unsafe extern "C" fn run_static_initializers() {
         },
     ];
     ext_functions = [
+        _zend_function_entry {
+            fname: b"collator_create\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_create
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_CREATE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_compare\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_compare
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_COMPARE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_get_attribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_get_attribute
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ATTRIBUTE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_set_attribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_set_attribute
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SET_ATTRIBUTE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_get_strength\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_get_strength
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_STRENGTH
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_set_strength\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_set_strength
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SET_STRENGTH
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_sort\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_sort
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_sort_with_sort_keys\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_sort_with_sort_keys
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT_WITH_SORT_KEYS
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_asort\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_asort
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_SORT
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_get_locale
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_LOCALE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_get_error_code
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_get_error_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_ERROR_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"collator_get_sort_key\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_collator_get_sort_key
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_collator_collator_class::ARGINFO_COLLATOR_GET_SORT_KEY
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
         _zend_function_entry {
             fname: b"intl_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -4191,6 +4389,111 @@ unsafe extern "C" fn run_static_initializers() {
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"transliterator_create\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_transliterator_create
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"transliterator_create_from_rules\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_transliterator_create_from_rules
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE_FROM_RULES
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"transliterator_list_ids\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_transliterator_list_ids
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_LIST_IDS
+                as *const _zend_internal_arg_info,
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"transliterator_create_inverse\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_transliterator_create_inverse
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_CREATE_INVERSE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"transliterator_transliterate\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_transliterator_transliterate
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_TRANSLITERATE
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"transliterator_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_transliterator_get_error_code
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"transliterator_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_transliterator_get_error_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_transliterator::ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
             frameless_function_infos: ::core::ptr::null::<
                 zend_frameless_function_info,

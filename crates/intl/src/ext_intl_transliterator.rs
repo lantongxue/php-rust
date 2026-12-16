@@ -1,0 +1,1147 @@
+// Round 520 stage 3: hand translation of
+// ext/intl/transliterator/transliterator_class.c +
+// transliterator_methods.c + transliterator_arginfo.h +
+// the transliterator_* arginfo in php_intl_arginfo.h.
+// Upstream is C binding ICU utrans_*; translated to Rust,
+// ICU 74 C API bound (utrans_*_74 / uenum_*_74), ext/intl
+// C/C++ never compiled/linked as-is.
+
+use crate::ext_intl_stage2_common::*;
+use crate::ext_intl_stage3_common::*;
+
+#[repr(C)]
+pub struct UTransliterator {
+    _private: [u8; 0],
+}
+#[repr(C)]
+pub struct UEnumeration {
+    _private: [u8; 0],
+}
+
+const TRANSLITERATOR_FORWARD: i64 = 0; // UTRANS_FORWARD
+const TRANSLITERATOR_REVERSE: i64 = 1; // UTRANS_REVERSE
+const E_WARNING: i32 = 1 << 1;
+
+extern "C" {
+    #[link_name = "utrans_openU_74"]
+    fn utrans_openU(
+        id: *const u16,
+        id_len: i32,
+        dir: i32,
+        rules: *const u16,
+        rules_len: i32,
+        parse_error: *mut UParseError,
+        status: *mut UErrorCode,
+    ) -> *mut UTransliterator;
+    #[link_name = "utrans_openInverse_74"]
+    fn utrans_openInverse(
+        trans: *const UTransliterator,
+        status: *mut UErrorCode,
+    ) -> *mut UTransliterator;
+    #[link_name = "utrans_openIDs_74"]
+    fn utrans_openIDs(status: *mut UErrorCode) -> *mut UEnumeration;
+    #[link_name = "utrans_clone_74"]
+    fn utrans_clone(
+        trans: *const UTransliterator,
+        status: *mut UErrorCode,
+    ) -> *mut UTransliterator;
+    #[link_name = "utrans_close_74"]
+    fn utrans_close(trans: *mut UTransliterator);
+    #[link_name = "utrans_getUnicodeID_74"]
+    fn utrans_getUnicodeID(trans: *const UTransliterator, length: *mut i32) -> *const u16;
+    #[link_name = "utrans_transUChars_74"]
+    fn utrans_transUChars(
+        trans: *const UTransliterator,
+        text: *mut u16,
+        text_length: *mut i32,
+        text_capacity: i32,
+        start: i32,
+        limit: *mut i32,
+        status: *mut UErrorCode,
+    );
+    #[link_name = "uenum_unext_74"]
+    fn uenum_unext(
+        en: *mut UEnumeration,
+        result_length: *mut i32,
+        status: *mut UErrorCode,
+    ) -> *const u16;
+    #[link_name = "uenum_close_74"]
+    fn uenum_close(en: *mut UEnumeration);
+}
+
+#[no_mangle]
+pub static mut Transliterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
+#[no_mangle]
+pub static mut Transliterator_handlers: zend_object_handlers = zend_object_handlers {
+    offset: 0,
+    _pad: 0,
+    free_obj: None,
+    dtor_obj: None,
+    clone_obj: None,
+    rest: [::core::ptr::null_mut(); 22],
+};
+
+/// transliterator_object_construct()
+unsafe fn transliterator_object_construct(
+    object: *mut zval,
+    utrans: *mut UTransliterator,
+    status: *mut UErrorCode,
+) -> i32 {
+    let to = fetch_intl_object(object);
+    // assignment must happen before any return with failure
+    (*to).handle = utrans as *mut ::core::ffi::c_void;
+    let mut ustr_id_len: i32 = 0;
+    let ustr_id = utrans_getUnicodeID(utrans, &raw mut ustr_id_len);
+    let u8str = intl_convert_utf16_to_utf8(ustr_id, ustr_id_len, status);
+    if u8str.is_null() {
+        return FAILURE;
+    }
+    let mut tmp = zval {
+        value: zend_value { str_0: u8str },
+        u1: IS_STRING_EX,
+        u2: 0,
+    };
+    zend_update_property(
+        Transliterator_ce_ptr,
+        (*object).value.ptr,
+        b"id\0".as_ptr() as *const ::core::ffi::c_char,
+        2,
+        &raw mut tmp,
+    );
+    // GC_DELREF(u8str)
+    zend_string_release_ex(u8str, false);
+    SUCCESS
+}
+
+unsafe fn transliterator_object_init(to: *mut intl_object_layout) {
+    if to.is_null() {
+        return;
+    }
+    intl_error_init(err_ptr(to));
+}
+unsafe fn transliterator_object_destroy(to: *mut intl_object_layout) {
+    if to.is_null() {
+        return;
+    }
+    if !(*to).handle.is_null() {
+        utrans_close((*to).handle as *mut UTransliterator);
+        (*to).handle = ::core::ptr::null_mut();
+    }
+    intl_error_reset(err_ptr(to) as *mut intl_error);
+}
+unsafe extern "C" fn transliterator_objects_free(object: *mut ::core::ffi::c_void) {
+    let to = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
+    zend_object_std_dtor(zo_ptr(to));
+    transliterator_object_destroy(to);
+}
+unsafe extern "C" fn transliterator_object_create(
+    ce: *mut zend_class_entry,
+) -> *mut ::core::ffi::c_void {
+    let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
+    zend_object_std_init(zo_ptr(intern), ce);
+    object_properties_init(zo_ptr(intern), ce);
+    transliterator_object_init(intern);
+    zo_ptr(intern)
+}
+unsafe extern "C" fn transliterator_clone_obj(
+    object: *mut ::core::ffi::c_void,
+) -> *mut ::core::ffi::c_void {
+    let to_orig = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
+    let ce = *((object as *const u8).add(16) as *const *mut zend_class_entry);
+    let ret_val = (*Transliterator_ce_ptr).create_object.expect("create_object")(ce);
+    let to_new = (ret_val as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
+    zend_objects_clone_members(zo_ptr(to_new), zo_ptr(to_orig));
+    if !(*to_orig).handle.is_null() {
+        let mut error: UErrorCode = U_ZERO_ERROR;
+        let utrans = utrans_clone((*to_orig).handle as *const UTransliterator, &raw mut error);
+        if error > 0 {
+            if !utrans.is_null() {
+                transliterator_object_destroy(to_new);
+            }
+            zend_throw_error(
+                ::core::ptr::null_mut(),
+                b"Failed to clone Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+            );
+        } else {
+            (*to_new).handle = utrans as *mut ::core::ffi::c_void;
+        }
+    } else {
+        zend_throw_error(
+            ::core::ptr::null_mut(),
+            b"Cannot clone uninitialized Transliterator\0".as_ptr()
+                as *const ::core::ffi::c_char,
+        );
+    }
+    ret_val
+}
+
+/// TRANSLITERATOR_METHOD_FETCH_OBJECT with unconstructed check;
+/// returns null after throwing.
+unsafe fn fetch_checked(object: *mut zval) -> *mut intl_object_layout {
+    let to = fetch_and_reset(object);
+    if (*to).handle.is_null() {
+        zend_throw_error(
+            ::core::ptr::null_mut(),
+            b"Found unconstructed transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        );
+        return ::core::ptr::null_mut();
+    }
+    to
+}
+
+/// create_transliterator() helper from transliterator_methods.c
+unsafe fn create_transliterator(
+    str_id: *const ::core::ffi::c_char,
+    str_id_len: usize,
+    direction: i64,
+    object: *mut zval,
+) -> i32 {
+    let mut ustr_id: *mut u16 = ::core::ptr::null_mut();
+    let mut ustr_id_len: i32 = 0;
+    let mut parse_error: UParseError = ::core::mem::zeroed();
+    intl_error_reset(::core::ptr::null_mut());
+    if direction != TRANSLITERATOR_FORWARD && direction != TRANSLITERATOR_REVERSE {
+        zend_argument_value_error(
+            2,
+            b"must be either Transliterator::FORWARD or Transliterator::REVERSE\0".as_ptr()
+                as *const ::core::ffi::c_char,
+        );
+        return FAILURE;
+    }
+    object_init_ex(object, Transliterator_ce_ptr);
+    let to = fetch_and_reset(object);
+    intl_convert_utf8_to_utf16(
+        &raw mut ustr_id,
+        &raw mut ustr_id_len,
+        str_id,
+        str_id_len,
+        err_code_ptr(to),
+    );
+    if err_code(to) > 0 {
+        intl_error_set_code(::core::ptr::null_mut(), err_code(to));
+        intl_error_set_custom_msg(
+            ::core::ptr::null_mut(),
+            b"String conversion of id to UTF-16 failed\0".as_ptr()
+                as *const ::core::ffi::c_char,
+        );
+        zval_ptr_dtor(object);
+        return FAILURE;
+    }
+    let utrans = utrans_openU(
+        ustr_id,
+        ustr_id_len,
+        direction as i32,
+        ::core::ptr::null(),
+        -1,
+        &raw mut parse_error,
+        err_code_ptr(to),
+    );
+    if !ustr_id.is_null() {
+        _efree(ustr_id as *mut ::core::ffi::c_void);
+    }
+    if err_code(to) > 0 {
+        let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+        intl_error_set_code(::core::ptr::null_mut(), err_code(to));
+        zend_spprintf(
+            &raw mut buf,
+            0,
+            b"unable to open ICU transliterator with id \"%s\"\0".as_ptr()
+                as *const ::core::ffi::c_char,
+            str_id,
+        );
+        if buf.is_null() {
+            intl_error_set_custom_msg(
+                ::core::ptr::null_mut(),
+                b"unable to open ICU transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+            );
+        } else {
+            intl_error_set_custom_msg(::core::ptr::null_mut(), buf);
+            _efree(buf as *mut ::core::ffi::c_void);
+        }
+        zval_ptr_dtor(object);
+        return FAILURE;
+    }
+    transliterator_object_construct(object, utrans, err_code_ptr(to));
+    if err_code(to) > 0 {
+        intl_error_set_code(::core::ptr::null_mut(), err_code(to));
+        intl_error_set_custom_msg(
+            ::core::ptr::null_mut(),
+            b"internal constructor call failed\0".as_ptr() as *const ::core::ffi::c_char,
+        );
+        zval_ptr_dtor(object);
+        return FAILURE;
+    }
+    SUCCESS
+}
+
+/// INTL_METHOD_CHECK_STATUS_OR_NULL equivalent; true = failed
+/// (return_value already set to null, object destroyed).
+unsafe fn check_status_or_null(
+    to: *mut intl_object_layout,
+    msg: &[u8],
+    return_value: *mut zval,
+) -> bool {
+    intl_error_set_code(::core::ptr::null_mut(), err_code(to));
+    if err_code(to) > 0 {
+        intl_errors_set_custom_msg(err_ptr(to), msg.as_ptr() as *const ::core::ffi::c_char);
+        zval_ptr_dtor(return_value);
+        retval_null(return_value);
+        return true;
+    }
+    false
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zif_transliterator_create(
+    execute_data: *mut zend_execute_data,
+    return_value: *mut zval,
+) {
+    let mut str_id: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+    let mut str_id_len: usize = 0;
+    let mut direction: i64 = TRANSLITERATOR_FORWARD;
+    intl_error_reset(::core::ptr::null_mut());
+    if zend_parse_parameters(
+        num_args(execute_data),
+        b"s|l\0".as_ptr() as *const ::core::ffi::c_char,
+        &raw mut str_id,
+        &raw mut str_id_len,
+        &raw mut direction,
+    ) == FAILURE
+    {
+        return;
+    }
+    let res = create_transliterator(str_id, str_id_len, direction, return_value);
+    if res == FAILURE {
+        retval_null(return_value);
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zif_transliterator_create_from_rules(
+    execute_data: *mut zend_execute_data,
+    return_value: *mut zval,
+) {
+    let mut str_rules: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+    let mut str_rules_len: usize = 0;
+    let mut ustr_rules: *mut u16 = ::core::ptr::null_mut();
+    let mut ustr_rules_len: i32 = 0;
+    let mut direction: i64 = TRANSLITERATOR_FORWARD;
+    let mut parse_error: UParseError = ::core::mem::zeroed();
+    let id: [u16; 13] = [
+        0x52, 0x75, 0x6C, 0x65, 0x73, 0x54, 0x72, 0x61, 0x6E, 0x73, 0x50, 0x48, 0x50,
+    ]; // RulesTransPHP
+    intl_error_reset(::core::ptr::null_mut());
+    if zend_parse_parameters(
+        num_args(execute_data),
+        b"s|l\0".as_ptr() as *const ::core::ffi::c_char,
+        &raw mut str_rules,
+        &raw mut str_rules_len,
+        &raw mut direction,
+    ) == FAILURE
+    {
+        return;
+    }
+    if direction != TRANSLITERATOR_FORWARD && direction != TRANSLITERATOR_REVERSE {
+        zend_argument_value_error(
+            2,
+            b"must be either Transliterator::FORWARD or Transliterator::REVERSE\0".as_ptr()
+                as *const ::core::ffi::c_char,
+        );
+        return;
+    }
+    object_init_ex(return_value, Transliterator_ce_ptr);
+    let to = fetch_and_reset(return_value);
+    intl_convert_utf8_to_utf16(
+        &raw mut ustr_rules,
+        &raw mut ustr_rules_len,
+        str_rules,
+        str_rules_len,
+        err_code_ptr(to),
+    );
+    if check_status_or_null(
+        to,
+        b"String conversion of rules to UTF-16 failed\0",
+        return_value,
+    ) {
+        return;
+    }
+    let utrans = utrans_openU(
+        id.as_ptr(),
+        13,
+        direction as i32,
+        ustr_rules,
+        ustr_rules_len,
+        &raw mut parse_error,
+        err_code_ptr(to),
+    );
+    if !ustr_rules.is_null() {
+        _efree(ustr_rules as *mut ::core::ffi::c_void);
+    }
+    intl_error_set_code(::core::ptr::null_mut(), err_code(to));
+    if err_code(to) > 0 {
+        let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+        let parse_error_str = intl_parse_error_to_string(&raw mut parse_error);
+        zend_spprintf(
+            &raw mut msg,
+            0,
+            b"unable to create ICU transliterator from rules (%s)\0".as_ptr()
+                as *const ::core::ffi::c_char,
+            if !parse_error_str.s.is_null() {
+                zstr_val(parse_error_str.s)
+            } else {
+                b"\0".as_ptr() as *mut ::core::ffi::c_char
+            },
+        );
+        // smart_str_free(&parse_error_str)
+        if !parse_error_str.s.is_null() {
+            zend_string_release_ex(parse_error_str.s, false);
+        }
+        if !msg.is_null() {
+            intl_errors_set_custom_msg(err_ptr(to), msg);
+            _efree(msg as *mut ::core::ffi::c_void);
+        }
+        zval_ptr_dtor(return_value);
+        retval_null(return_value);
+        return;
+    }
+    transliterator_object_construct(return_value, utrans, err_code_ptr(to));
+    check_status_or_null(to, b"internal constructor call failed\0", return_value);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zif_transliterator_create_inverse(
+    execute_data: *mut zend_execute_data,
+    return_value: *mut zval,
+) {
+    let mut object: *mut zval = ::core::ptr::null_mut();
+    intl_error_reset(::core::ptr::null_mut());
+    if zend_parse_method_parameters(
+        num_args(execute_data),
+        this_ptr(execute_data),
+        b"O\0".as_ptr() as *const ::core::ffi::c_char,
+        &raw mut object,
+        Transliterator_ce_ptr,
+    ) == FAILURE
+    {
+        return;
+    }
+    let to_orig = fetch_checked(object);
+    if to_orig.is_null() {
+        return;
+    }
+    object_init_ex(return_value, Transliterator_ce_ptr);
+    let to = fetch_and_reset(return_value);
+    let utrans = utrans_openInverse(
+        (*to_orig).handle as *const UTransliterator,
+        err_code_ptr(to),
+    );
+    if check_status_or_null(
+        to,
+        b"could not create inverse ICU transliterator\0",
+        return_value,
+    ) {
+        return;
+    }
+    transliterator_object_construct(return_value, utrans, err_code_ptr(to));
+    check_status_or_null(to, b"internal constructor call failed\0", return_value);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zif_transliterator_list_ids(
+    execute_data: *mut zend_execute_data,
+    return_value: *mut zval,
+) {
+    let mut status: UErrorCode = U_ZERO_ERROR;
+    intl_error_reset(::core::ptr::null_mut());
+    if zend_parse_parameters(
+        num_args(execute_data),
+        b"\0".as_ptr() as *const ::core::ffi::c_char,
+    ) == FAILURE
+    {
+        return;
+    }
+    let en = utrans_openIDs(&raw mut status);
+    // INTL_CHECK_STATUS(status, ...)
+    intl_error_set_code(::core::ptr::null_mut(), status);
+    if status > 0 {
+        intl_error_set_custom_msg(
+            ::core::ptr::null_mut(),
+            b"Failed to obtain registered transliterators\0".as_ptr()
+                as *const ::core::ffi::c_char,
+        );
+        retval_bool(return_value, false);
+        return;
+    }
+    array_init(return_value);
+    loop {
+        let mut elem_len: i32 = 0;
+        let elem = uenum_unext(en, &raw mut elem_len, &raw mut status);
+        if elem.is_null() {
+            break;
+        }
+        let el = intl_convert_utf16_to_utf8(elem, elem_len, &raw mut status);
+        if el.is_null() {
+            break;
+        }
+        add_next_index_str(return_value, el);
+    }
+    uenum_close(en);
+    intl_error_set_code(::core::ptr::null_mut(), status);
+    if status > 0 {
+        zend_array_destroy((*return_value).value.arr);
+        retval_bool(return_value, false);
+        intl_error_set_custom_msg(
+            ::core::ptr::null_mut(),
+            b"Failed to build array of registered transliterators\0".as_ptr()
+                as *const ::core::ffi::c_char,
+        );
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zif_transliterator_transliterate(
+    execute_data: *mut zend_execute_data,
+    return_value: *mut zval,
+) {
+    let mut str_: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+    let mut str_len: usize = 0;
+    let mut ustr: *mut u16 = ::core::ptr::null_mut();
+    let mut uresult: *mut u16 = ::core::ptr::null_mut();
+    let mut ustr_len: i32 = 0;
+    let mut start: i64 = 0;
+    let mut limit: i64 = -1;
+    let mut success = false;
+    let mut tmp_object = zval {
+        value: zend_value { lval: 0 },
+        u1: IS_UNDEF,
+        u2: 0,
+    };
+    intl_error_reset(::core::ptr::null_mut());
+    let this = this_ptr(execute_data);
+    let is_method = !this.is_null();
+    let mut object: *mut zval;
+    if !is_method {
+        // Z_PARAM_OBJ_OF_CLASS_OR_STR(arg1_obj, Transliterator_ce_ptr, arg1_str)
+        // zend_parse_parameters format equivalent: "O!s" is not
+        // equivalent; use the dedicated parse via "z" then manual
+        // type check mirroring Z_PARAM_OBJ_OF_CLASS_OR_STR.
+        let mut arg1: *mut zval = ::core::ptr::null_mut();
+        if zend_parse_parameters(
+            num_args(execute_data),
+            b"zs|ll\0".as_ptr() as *const ::core::ffi::c_char,
+            &raw mut arg1,
+            &raw mut str_,
+            &raw mut str_len,
+            &raw mut start,
+            &raw mut limit,
+        ) == FAILURE
+        {
+            return;
+        }
+        let arg1 = zval_deref(arg1);
+        // Z_PARAM_OBJ_OF_CLASS_OR_STR: non-Transliterator values
+        // fall through to zend_parse_arg_str (coercive string
+        // conversion, incl. Stringable objects).
+        let mut coerced: *mut zend_string = ::core::ptr::null_mut();
+        if (*arg1).u1 & 0xff != IS_STRING
+            && !((*arg1).u1 & 0xff == IS_OBJECT
+                && instanceof_transliterator(
+                    *(((*arg1).value.ptr as *const u8).add(16)
+                        as *const *mut zend_class_entry),
+                ))
+        {
+            match (*arg1).u1 & 0xff {
+                IS_OBJECT => {
+                    let zo = (*arg1).value.ptr;
+                    let handlers = *((zo as *const u8).add(24) as *const *const u8);
+                    let cast_object: Option<
+                        unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut zval, i32) -> i32,
+                    > = ::core::mem::transmute(*(handlers.add(144) as *const usize));
+                    let mut tmp = zval {
+                        value: zend_value { lval: 0 },
+                        u1: IS_NULL,
+                        u2: 0,
+                    };
+                    let ok = match cast_object {
+                        Some(f) => f(zo, &raw mut tmp, IS_STRING as i32) == SUCCESS,
+                        None => false,
+                    };
+                    if ok && tmp.u1 & 0xff == IS_STRING {
+                        coerced = tmp.value.str_0;
+                    } else {
+                        zval_ptr_dtor(&raw mut tmp);
+                        if !eg_exception().is_null() {
+                            return;
+                        }
+                    }
+                }
+                IS_LONG | 5 /* IS_DOUBLE */ | IS_TRUE | IS_FALSE | IS_NULL => {
+                    coerced = zval_get_string(arg1);
+                }
+                _ => {}
+            }
+            if coerced.is_null() {
+                zend_argument_type_error(
+                    1,
+                    b"must be of type Transliterator|string, %s given\0".as_ptr()
+                        as *const ::core::ffi::c_char,
+                    zend_zval_type_name(arg1),
+                );
+                return;
+            }
+        }
+        if (*arg1).u1 & 0xff == IS_STRING || !coerced.is_null() {
+            let arg1_str = if !coerced.is_null() {
+                coerced
+            } else {
+                (*arg1).value.str_0
+            };
+            object = &raw mut tmp_object;
+            let res = create_transliterator(zstr_val(arg1_str), zstr_len(arg1_str), TRANSLITERATOR_FORWARD, object);
+            if res == FAILURE {
+                if eg_exception().is_null() {
+                    let message = intl_error_get_message(::core::ptr::null_mut());
+                    php_error_docref(
+                        ::core::ptr::null(),
+                        E_WARNING,
+                        b"Could not create transliterator with ID \"%s\" (%s)\0".as_ptr()
+                            as *const ::core::ffi::c_char,
+                        zstr_val(arg1_str),
+                        zstr_val(message),
+                    );
+                    zend_string_free(message);
+                }
+                tmp_object.u1 = IS_UNDEF;
+                if !coerced.is_null() {
+                    zend_string_release_ex(coerced, false);
+                }
+                retval_bool(return_value, false);
+                return;
+            }
+            if !coerced.is_null() {
+                zend_string_release_ex(coerced, false);
+            }
+        } else if (*arg1).u1 & 0xff == IS_OBJECT
+            && instanceof_transliterator(
+                *(((*arg1).value.ptr as *const u8).add(16) as *const *mut zend_class_entry),
+            )
+        {
+            zval_obj_copy(&raw mut tmp_object, (*arg1).value.ptr);
+            object = &raw mut tmp_object;
+        } else {
+            // Z_PARAM_OBJ_OF_CLASS_OR_STR failure
+            zend_argument_type_error(
+                1,
+                b"must be of type Transliterator|string, %s given\0".as_ptr()
+                    as *const ::core::ffi::c_char,
+                zend_zval_type_name(arg1),
+            );
+            return;
+        }
+    } else {
+        object = this;
+        if zend_parse_parameters(
+            num_args(execute_data),
+            b"s|ll\0".as_ptr() as *const ::core::ffi::c_char,
+            &raw mut str_,
+            &raw mut str_len,
+            &raw mut start,
+            &raw mut limit,
+        ) == FAILURE
+        {
+            return;
+        }
+    }
+    if limit < -1 {
+        zend_argument_value_error(
+            if is_method { 3 } else { 4 },
+            b"must be greater than or equal to -1\0".as_ptr() as *const ::core::ffi::c_char,
+        );
+        zval_ptr_dtor(&raw mut tmp_object);
+        return;
+    }
+    if start < 0 {
+        zend_argument_value_error(
+            if is_method { 2 } else { 3 },
+            b"must be greater than or equal to 0\0".as_ptr() as *const ::core::ffi::c_char,
+        );
+        zval_ptr_dtor(&raw mut tmp_object);
+        return;
+    }
+    if limit != -1 && start > limit {
+        zend_argument_value_error(
+            if is_method { 2 } else { 3 },
+            b"must be less than or equal to argument #%d ($end)\0".as_ptr()
+                as *const ::core::ffi::c_char,
+            if is_method { 3 } else { 4 },
+        );
+        zval_ptr_dtor(&raw mut tmp_object);
+        return;
+    }
+    let to = fetch_checked(object);
+    if to.is_null() {
+        zval_ptr_dtor(&raw mut tmp_object);
+        return;
+    }
+    intl_convert_utf8_to_utf16(
+        &raw mut ustr,
+        &raw mut ustr_len,
+        str_,
+        str_len,
+        err_code_ptr(to),
+    );
+    // INTL_METHOD_CHECK_STATUS_OR_GOTO(to, msg, cleanup_object)
+    intl_error_set_code(::core::ptr::null_mut(), err_code(to));
+    if err_code(to) > 0 {
+        intl_errors_set_custom_msg(
+            err_ptr(to),
+            b"String conversion of string to UTF-16 failed\0".as_ptr()
+                as *const ::core::ffi::c_char,
+        );
+        retval_bool(return_value, false);
+        zval_ptr_dtor(&raw mut tmp_object);
+        return;
+    }
+    if start > ustr_len as i64 || (limit != -1 && limit > ustr_len as i64) {
+        let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
+        zend_spprintf(
+            &raw mut msg,
+            0,
+            b"Neither \"start\" nor the \"end\" arguments can exceed the number of UTF-16 code units (in this case, %d)\0"
+                .as_ptr() as *const ::core::ffi::c_char,
+            ustr_len,
+        );
+        if !msg.is_null() {
+            intl_errors_set(err_ptr(to), U_ILLEGAL_ARGUMENT_ERROR, msg);
+            _efree(msg as *mut ::core::ffi::c_void);
+        }
+        // goto cleanup (success = 0)
+        if !ustr.is_null() {
+            _efree(ustr as *mut ::core::ffi::c_void);
+        }
+        retval_bool(return_value, false);
+        zval_ptr_dtor(&raw mut tmp_object);
+        return;
+    }
+    uresult = _safe_emalloc(ustr_len as usize, 2, 2) as *mut u16;
+    let mut capacity: i32 = ustr_len + 1;
+    let mut uresult_len: i32;
+    loop {
+        let mut temp_limit: i32 = if limit == -1 { ustr_len } else { limit as i32 };
+        ::core::ptr::copy_nonoverlapping(ustr, uresult, ustr_len as usize);
+        uresult_len = ustr_len;
+        utrans_transUChars(
+            (*to).handle as *const UTransliterator,
+            uresult,
+            &raw mut uresult_len,
+            capacity,
+            start as i32,
+            &raw mut temp_limit,
+            err_code_ptr(to),
+        );
+        if err_code(to) == U_BUFFER_OVERFLOW_ERROR {
+            _efree(uresult as *mut ::core::ffi::c_void);
+            uresult = _safe_emalloc(uresult_len as usize, 2, 2) as *mut u16;
+            capacity = uresult_len + 1;
+            intl_error_reset(err_ptr(to) as *mut intl_error);
+        } else if err_code(to) == U_STRING_NOT_TERMINATED_WARNING {
+            uresult = _safe_erealloc(
+                uresult as *mut ::core::ffi::c_void,
+                uresult_len as usize,
+                2,
+                2,
+            ) as *mut u16;
+            intl_error_reset(err_ptr(to) as *mut intl_error);
+            break;
+        } else if err_code(to) > 0 {
+            intl_error_set_code(::core::ptr::null_mut(), err_code(to));
+            intl_errors_set_custom_msg(
+                err_ptr(to),
+                b"transliteration failed\0".as_ptr() as *const ::core::ffi::c_char,
+            );
+            if !ustr.is_null() {
+                _efree(ustr as *mut ::core::ffi::c_void);
+            }
+            if !uresult.is_null() {
+                _efree(uresult as *mut ::core::ffi::c_void);
+            }
+            retval_bool(return_value, false);
+            zval_ptr_dtor(&raw mut tmp_object);
+            return;
+        } else {
+            break;
+        }
+    }
+    *uresult.add(uresult_len as usize) = 0;
+    success = true;
+    if !ustr.is_null() {
+        _efree(ustr as *mut ::core::ffi::c_void);
+    }
+    if success {
+        // INTL_METHOD_RETVAL_UTF8(to, uresult, uresult_len, 1)
+        let u8str = intl_convert_utf16_to_utf8(uresult, uresult_len, err_code_ptr(to));
+        _efree(uresult as *mut ::core::ffi::c_void);
+        intl_error_set_code(::core::ptr::null_mut(), err_code(to));
+        if err_code(to) > 0 {
+            intl_errors_set_custom_msg(
+                err_ptr(to),
+                b"Error converting value to UTF-8\0".as_ptr() as *const ::core::ffi::c_char,
+            );
+            retval_bool(return_value, false);
+        } else {
+            retval_str(return_value, u8str);
+        }
+    }
+    zval_ptr_dtor(&raw mut tmp_object);
+}
+
+extern "C" {
+    fn zend_zval_type_name(zv: *mut zval) -> *const ::core::ffi::c_char;
+}
+
+/// instanceof_function(ce, Transliterator_ce_ptr) via parent
+/// chain (ce->parent at offset 16).
+unsafe fn instanceof_transliterator(mut ce: *mut zend_class_entry) -> bool {
+    while !ce.is_null() {
+        if ce == Transliterator_ce_ptr {
+            return true;
+        }
+        ce = *((ce as *const u8).add(16) as *const *mut zend_class_entry);
+    }
+    false
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zim_Transliterator___construct(
+    _execute_data: *mut zend_execute_data,
+    _return_value: *mut zval,
+) {
+    zend_throw_exception(
+        ::core::ptr::null_mut(),
+        b"An object of this type cannot be created with the new operator.\0".as_ptr()
+            as *const ::core::ffi::c_char,
+        0,
+    );
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zif_transliterator_get_error_code(
+    execute_data: *mut zend_execute_data,
+    return_value: *mut zval,
+) {
+    let mut object: *mut zval = ::core::ptr::null_mut();
+    intl_error_reset(::core::ptr::null_mut());
+    if zend_parse_method_parameters(
+        num_args(execute_data),
+        this_ptr(execute_data),
+        b"O\0".as_ptr() as *const ::core::ffi::c_char,
+        &raw mut object,
+        Transliterator_ce_ptr,
+    ) == FAILURE
+    {
+        return;
+    }
+    let to = fetch_intl_object(object);
+    retval_long(return_value, err_code(to) as i64);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zif_transliterator_get_error_message(
+    execute_data: *mut zend_execute_data,
+    return_value: *mut zval,
+) {
+    let mut object: *mut zval = ::core::ptr::null_mut();
+    intl_error_reset(::core::ptr::null_mut());
+    if zend_parse_method_parameters(
+        num_args(execute_data),
+        this_ptr(execute_data),
+        b"O\0".as_ptr() as *const ::core::ffi::c_char,
+        &raw mut object,
+        Transliterator_ce_ptr,
+    ) == FAILURE
+    {
+        return;
+    }
+    let to = fetch_intl_object(object);
+    let message = intl_error_get_message(err_ptr(to));
+    retval_str(return_value, message);
+}
+
+// ---- arginfo (transliterator_arginfo.h + php_intl_arginfo.h) ----
+
+pub static mut ARGINFO_CLASS_TRANSLITERATOR___CONSTRUCT: [zend_internal_arg_info; 1] =
+    [arg_info(0usize as *const ::core::ffi::c_char, 0, ::core::ptr::null())];
+pub static mut ARGINFO_CLASS_TRANSLITERATOR_CREATE: [zend_internal_arg_info; 3] = [
+    arg_info_obj(
+        1usize as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_NULL | TENTATIVE,
+        ::core::ptr::null(),
+    ),
+    arg_info(b"id\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
+    arg_info(
+        b"direction\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        b"Transliterator::FORWARD\0".as_ptr() as *const ::core::ffi::c_char,
+    ),
+];
+pub static mut ARGINFO_CLASS_TRANSLITERATOR_CREATEFROMRULES: [zend_internal_arg_info; 3] = [
+    arg_info_obj(
+        1usize as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_NULL | TENTATIVE,
+        ::core::ptr::null(),
+    ),
+    arg_info(b"rules\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
+    arg_info(
+        b"direction\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        b"Transliterator::FORWARD\0".as_ptr() as *const ::core::ffi::c_char,
+    ),
+];
+pub static mut ARGINFO_CLASS_TRANSLITERATOR_CREATEINVERSE: [zend_internal_arg_info; 1] =
+    [arg_info_obj(
+        0usize as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_NULL | TENTATIVE,
+        ::core::ptr::null(),
+    )];
+pub static mut ARGINFO_CLASS_TRANSLITERATOR_LISTIDS: [zend_internal_arg_info; 1] = [arg_info(
+    0usize as *const ::core::ffi::c_char,
+    MAY_BE_ARRAY | MAY_BE_FALSE | TENTATIVE,
+    ::core::ptr::null(),
+)];
+pub static mut ARGINFO_CLASS_TRANSLITERATOR_TRANSLITERATE: [zend_internal_arg_info; 4] = [
+    arg_info(
+        1usize as *const ::core::ffi::c_char,
+        MAY_BE_STRING | MAY_BE_FALSE | TENTATIVE,
+        ::core::ptr::null(),
+    ),
+    arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
+    arg_info(
+        b"start\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        b"0\0".as_ptr() as *const ::core::ffi::c_char,
+    ),
+    arg_info(
+        b"end\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        b"-1\0".as_ptr() as *const ::core::ffi::c_char,
+    ),
+];
+pub static mut ARGINFO_CLASS_TRANSLITERATOR_GETERRORCODE: [zend_internal_arg_info; 1] =
+    [arg_info(
+        0usize as *const ::core::ffi::c_char,
+        MAY_BE_LONG | TENTATIVE,
+        ::core::ptr::null(),
+    )];
+pub static mut ARGINFO_CLASS_TRANSLITERATOR_GETERRORMESSAGE: [zend_internal_arg_info; 1] =
+    [arg_info(
+        0usize as *const ::core::ffi::c_char,
+        MAY_BE_STRING | TENTATIVE,
+        ::core::ptr::null(),
+    )];
+
+static mut CLASS_TRANSLITERATOR_METHODS: [zend_function_entry; 9] = [
+    method_entry(
+        b"__construct\0",
+        Some(zim_Transliterator___construct),
+        &raw const ARGINFO_CLASS_TRANSLITERATOR___CONSTRUCT as *const zend_internal_arg_info,
+        0,
+        ZEND_ACC_PRIVATE | ZEND_ACC_FINAL,
+    ),
+    method_entry(
+        b"create\0",
+        Some(zif_transliterator_create),
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATE as *const zend_internal_arg_info,
+        2,
+        ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
+    ),
+    method_entry(
+        b"createFromRules\0",
+        Some(zif_transliterator_create_from_rules),
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATEFROMRULES
+            as *const zend_internal_arg_info,
+        2,
+        ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
+    ),
+    method_entry(
+        b"createInverse\0",
+        Some(zif_transliterator_create_inverse),
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_CREATEINVERSE as *const zend_internal_arg_info,
+        0,
+        ZEND_ACC_PUBLIC,
+    ),
+    method_entry(
+        b"listIDs\0",
+        Some(zif_transliterator_list_ids),
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_LISTIDS as *const zend_internal_arg_info,
+        0,
+        ZEND_ACC_PUBLIC | ZEND_ACC_STATIC,
+    ),
+    method_entry(
+        b"transliterate\0",
+        Some(zif_transliterator_transliterate),
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_TRANSLITERATE as *const zend_internal_arg_info,
+        3,
+        ZEND_ACC_PUBLIC,
+    ),
+    method_entry(
+        b"getErrorCode\0",
+        Some(zif_transliterator_get_error_code),
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_GETERRORCODE as *const zend_internal_arg_info,
+        0,
+        ZEND_ACC_PUBLIC,
+    ),
+    method_entry(
+        b"getErrorMessage\0",
+        Some(zif_transliterator_get_error_message),
+        &raw const ARGINFO_CLASS_TRANSLITERATOR_GETERRORMESSAGE
+            as *const zend_internal_arg_info,
+        0,
+        ZEND_ACC_PUBLIC,
+    ),
+    method_entry_end(),
+];
+
+// Procedural arginfo (php_intl_arginfo.h, non-tentative returns)
+pub static mut ARGINFO_TRANSLITERATOR_CREATE: [zend_internal_arg_info; 3] = [
+    arg_info_obj(
+        1usize as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_NULL,
+        ::core::ptr::null(),
+    ),
+    arg_info(b"id\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
+    arg_info(
+        b"direction\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        b"Transliterator::FORWARD\0".as_ptr() as *const ::core::ffi::c_char,
+    ),
+];
+pub static mut ARGINFO_TRANSLITERATOR_CREATE_FROM_RULES: [zend_internal_arg_info; 3] = [
+    arg_info_obj(
+        1usize as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_NULL,
+        ::core::ptr::null(),
+    ),
+    arg_info(b"rules\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
+    arg_info(
+        b"direction\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        b"Transliterator::FORWARD\0".as_ptr() as *const ::core::ffi::c_char,
+    ),
+];
+pub static mut ARGINFO_TRANSLITERATOR_LIST_IDS: [zend_internal_arg_info; 1] = [arg_info(
+    0usize as *const ::core::ffi::c_char,
+    MAY_BE_ARRAY | MAY_BE_FALSE,
+    ::core::ptr::null(),
+)];
+pub static mut ARGINFO_TRANSLITERATOR_CREATE_INVERSE: [zend_internal_arg_info; 2] = [
+    arg_info_obj(
+        1usize as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_NULL,
+        ::core::ptr::null(),
+    ),
+    arg_info_obj(
+        b"transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char, 0,
+        ::core::ptr::null(),
+    ),
+];
+pub static mut ARGINFO_TRANSLITERATOR_TRANSLITERATE: [zend_internal_arg_info; 5] = [
+    arg_info(
+        2usize as *const ::core::ffi::c_char,
+        MAY_BE_STRING | MAY_BE_FALSE,
+        ::core::ptr::null(),
+    ),
+    arg_info_obj(
+        b"transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_STRING,
+        ::core::ptr::null(),
+    ),
+    arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
+    arg_info(
+        b"start\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        b"0\0".as_ptr() as *const ::core::ffi::c_char,
+    ),
+    arg_info(
+        b"end\0".as_ptr() as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        b"-1\0".as_ptr() as *const ::core::ffi::c_char,
+    ),
+];
+pub static mut ARGINFO_TRANSLITERATOR_GET_ERROR_CODE: [zend_internal_arg_info; 2] = [
+    arg_info(
+        1usize as *const ::core::ffi::c_char,
+        MAY_BE_LONG,
+        ::core::ptr::null(),
+    ),
+    arg_info_obj(
+        b"transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char, 0,
+        ::core::ptr::null(),
+    ),
+];
+pub static mut ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE: [zend_internal_arg_info; 2] = [
+    arg_info(
+        1usize as *const ::core::ffi::c_char,
+        MAY_BE_STRING,
+        ::core::ptr::null(),
+    ),
+    arg_info_obj(
+        b"transliterator\0".as_ptr() as *const ::core::ffi::c_char,
+        b"Transliterator\0".as_ptr() as *const ::core::ffi::c_char, 0,
+        ::core::ptr::null(),
+    ),
+];
+
+unsafe fn register_class_transliterator() -> *mut zend_class_entry {
+    let class_entry = register_internal_class(
+        b"Transliterator\0",
+        &raw const CLASS_TRANSLITERATOR_METHODS as *const zend_function_entry,
+        ZEND_ACC_NOT_SERIALIZABLE,
+    );
+    declare_long_const(class_entry, b"FORWARD\0", TRANSLITERATOR_FORWARD);
+    declare_long_const(class_entry, b"REVERSE\0", TRANSLITERATOR_REVERSE);
+    // public readonly string $id
+    let mut default_value = zval {
+        value: zend_value { lval: 0 },
+        u1: IS_UNDEF,
+        u2: 0,
+    };
+    zend_declare_typed_property(
+        class_entry,
+        zend_string_init(b"id\0".as_ptr() as *const ::core::ffi::c_char, 2, true),
+        &raw mut default_value,
+        (ZEND_ACC_PUBLIC | ZEND_ACC_READONLY) as ::core::ffi::c_int,
+        ::core::ptr::null_mut(),
+        zend_type {
+            ptr: ::core::ptr::null_mut(),
+            type_mask: MAY_BE_STRING,
+            _pad: 0,
+        },
+    );
+    class_entry
+}
+
+/// transliterator_register_Transliterator_class()
+#[no_mangle]
+pub unsafe extern "C" fn transliterator_register_Transliterator_class() {
+    Transliterator_ce_ptr = register_class_transliterator();
+    (*Transliterator_ce_ptr).create_object = Some(transliterator_object_create);
+    (*Transliterator_ce_ptr).default_object_handlers =
+        &raw const Transliterator_handlers as *const ::core::ffi::c_void;
+    ::core::ptr::copy_nonoverlapping(
+        &raw const std_object_handlers,
+        &raw mut Transliterator_handlers,
+        1,
+    );
+    Transliterator_handlers.offset = INTL_OBJECT_ZO_OFFSET as i32;
+    Transliterator_handlers.free_obj = Some(transliterator_objects_free);
+    Transliterator_handlers.clone_obj = Some(transliterator_clone_obj);
+}

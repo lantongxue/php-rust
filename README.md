@@ -10,53 +10,43 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-16，第 519 轮）
+## 当前状态（2026-12-16，第 520 轮）
 
-- 第 519 轮完成：**ext/intl stage 2 落地 + H6 符号
-  导出修复**。intl 的 grapheme（11 个函数）、idn
-  （2 个）、Locale 类（21 方法 + 10 类常量）与
-  locale_*（21 个）忠实手写翻译成 Rust、绑系统
-  ICU 74 的 C 接口（不原样编译链接 ext/intl 的
-  C++，方法差异同 stage 1 如实记录）。
+- 第 520 轮完成：**ext/intl stage 3 落地**。
+  Transliterator（7 个函数）与 Collator
+  （13 个函数）忠实手写翻译成 Rust、绑系统
+  ICU 74 的 C 接口（utrans_*/ucol_*，不原样
+  编译链接 ext/intl 的 C/C++，方法差异同
+  stage 1 如实记录）。
 - intl 现有面：`php -m` 40 个模块与 C 版逐字节
-  相同；类 3/22（Normalizer、Locale、
-  IntlException），函数 41/187，常量 170/170。
-  缺席面明确列在 NOTES：19 个类、146 个函数未
-  注册（无静默 stub）。grapheme/idn/locale 探针
-  与 C 版逐字节相同。
-- H6（生态扫测第二波交接）：php-rust 此前不导出
-  Zend 内部符号，真实共享扩展（如 PHPStan turbo
-  .so）因 `mul_function` 未定义加载失败并污染
-  Rector 的 JSON 输出。现已用 `--export-dynamic`
-  导出符号面，并修复 ini 加载的扩展不跑 MINIT
-  的问题；turbo .so 正常加载、9 个
-  PHPStanTurbo 类与 C 版一致，Rector 相关 2 个
-  测试转绿。C 版 5,396 个导出符号中仍有 848 个
-  未导出（多为尚未落地的 intl 面与静态链接库
-  内部符号），范围如实记录在 NOTES。
-- 本地测试：基线 1,150；终跑首跑 **1,150 通过 /
-  1,151**（A 722/723 + B 339 + 小目标 89；A 的
-  1 个失败是函数计数旧期望 1364→实测 1398，
-  修正后单跑确认；小目标构建因 R518 拆分后
-  test_zend_round6 编译失败、用旧二进制，如实
-  记录）。新增 intl stage 2 e2e 1 个在 A。
+  相同；类 5/22（Collator、Normalizer、Locale、
+  Transliterator、IntlException），函数 61/187，
+  常量 170/170。缺席面明确列在 NOTES：17 个类、
+  126 个函数未注册（无静默 stub）。
+  Transliterator/Collator 探针与 `--re intl`
+  对应段与 C 版逐字节相同。
+- 本地测试：基线 1,151/1,151；终跑首跑
+  **1,150 通过 / 1,152**（A 722/724 + B 339 +
+  小目标 89；A 的 2 个失败是本地 e2e 旧期望/
+  转义，修正后定向重跑 3/3 通过，合计 1,152）。
+  R518 起 test_zend_round6 编译失败已在本地
+  修复（小目标本轮全新构建）。新增 intl
+  stage 3 e2e 1 个在 A。
 - .phpt 对比组：**20,146 / 22,804**，未覆盖
-  **2,658**。oracle 通过 17,092 / 失败 357 /
-  跳过 2,697；Rust 通过 16,685 / 失败 764。
-  intl 单独：oracle 486/2/49，Rust 81 通过 /
-  407 失败。
-- Rust 独有失败（C 版能过、Rust 版没过）：**408
-  个**（478→408，stage 2 关闭 70 个 intl 测试，
-  无旧区域退步）= intl 缺席面 405 + 跨扩展 intl
-  依赖 2 + session CGI 老缺口 1；oracle 独有 1
-  个（oracle 侧抖动）。
-- Symfony String UnicodeStringTest：oracle 765
-  个全过（3 跳过）；Rust 765 个、23 个错误，
-  全部是 Transliterator 类缺席（R518 时 465 个
-  错误卡 grapheme，现已关闭）。
-- 下一步：intl stage 3（Collator/NumberFormatter/
-  MessageFormatter，或先 Transliterator 关闭
-  Symfony String）；其后 bcmath/sodium、
+  **2,658**。oracle 通过 17,090 / 失败 359 /
+  跳过 2,697；Rust 通过 16,729 / 失败 720。
+  intl 单独：oracle 486/2/49，Rust 128 通过 /
+  360 失败（stage 3 关闭 47 个）。
+- Rust 独有失败（C 版能过、Rust 版没过）：**362
+  个**（408→362）= intl 缺席面 358 + 跨扩展
+  intl 依赖 2 + session CGI 老缺口 1 +
+  socket_send 并行抖动 1；oracle 独有 1 个。
+- Symfony String UnicodeStringTest：oracle 与
+  Rust 均为 765 个全过、911 断言、3 跳过；
+  R519 的 23 个 Transliterator 错误已关闭。
+- 下一步：intl stage 4（NumberFormatter +
+  MessageFormatter，其后 calendar/timezone/
+  dateformat、breakiter 等）；其后 bcmath/sodium、
   pcntl+posix、pdo_pgsql、WordPress。
 
 ## 已落地
@@ -68,9 +58,9 @@ uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
 xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、tokenizer、gmp、fileinfo、zlib、session、sockets、mbstring、
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite、
-intl（stage 1-2：Normalizer/Locale/IntlException、grapheme/idn/locale 函数、170 常量）。
+intl（stage 1-3：Normalizer/Locale/IntlException/Transliterator/Collator、grapheme/idn/locale 函数、170 常量）。
 
-仍阻塞：intl 其余 19 类/146 函数（分阶段手写翻译）、JIT、
+仍阻塞：intl 其余 17 类/126 函数（分阶段手写翻译）、JIT、
 preload、CGI 等其它 SAPI、live MySQL 成功路径。
 
 ## 构建与测试

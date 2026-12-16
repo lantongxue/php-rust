@@ -13931,3 +13931,105 @@ absent 19 classes/146 functions, 848 oracle dynsym
 symbols still unexported (mostly absent intl),
 test_zend_round6 compile break since R518 split,
 CGI SAPI, JIT, preload, live MySQL. README slim.
+
+## Round 520 (2026-12-16): intl stage 3 — Transliterator + Collator
+
+Transliterator (7 functions) and Collator (13
+functions) landed: upstream ext/intl C sources
+(transliterator.c / collator*.c, ICU C API utrans_*/
+ucol_*) hand-translated to Rust binding system ICU 74
+C API (*_74 symbols); no ext/intl C/C++ compiled or
+linked as-is. New files
+crates/intl/src/ext_intl_stage3_common.rs (shared
+object/class plumbing), ext_intl_transliterator.rs,
+ext_intl_collator_methods.rs; collator class file
+rewritten from stage-1 symbols-only to full class
+(24 typed constants, 14 methods, uncloneable);
+Transliterator public readonly string $id, private
+final __construct, NOT_SERIALIZABLE, clone via
+utrans_clone. ext_functions 41 -> 61 entries in
+oracle-subset order. transliterator_transliterate
+arg1 accepts Transliterator (incl. subclass) or
+coercive string conversion incl. Stringable
+cast_object, mirroring Z_PARAM_OBJ_OF_CLASS_OR_STR.
+Intl surface now: classes 5/22 (Collator, Normalizer,
+Locale, Transliterator, IntlException), functions
+61/187, constants 170/170, php -m 40 modules
+byte-identical to oracle. Collator and Transliterator
+--re intl sections byte-identical to oracle; function
+list order-preserving subset of oracle. Probe
+(Transliterator create/id/transliterate/rules/inverse/
+listIDs/errors, Collator compare/sort/asort/
+sortWithSortKeys/getSortKey/attributes/locale, clone
+behaviour, long-locale IntlException) byte-identical
+oracle vs rust (tmp/r520/probe-*.txt).
+
+Absent (no silent stubs): classes 17/22:
+NumberFormatter, IntlListFormatter, MessageFormatter,
+IntlDateFormatter, IntlDatePatternGenerator,
+ResourceBundle, IntlTimeZone, IntlCalendar,
+IntlGregorianCalendar, Spoofchecker, IntlIterator,
+IntlBreakIterator, IntlRuleBasedBreakIterator,
+IntlCodePointBreakIterator, IntlPartsIterator,
+UConverter, IntlChar. functions 126/187: intlcal_create_instance,intlcal_get_keyword_values_for_locale,intlcal_get_now,intlcal_get_available_locales,intlcal_get,intlcal_get_time,intlcal_set_time,intlcal_add,intlcal_set_time_zone,intlcal_after,intlcal_before,intlcal_set,intlcal_roll,intlcal_clear,intlcal_field_difference,intlcal_get_actual_maximum,intlcal_get_actual_minimum,intlcal_get_day_of_week_type,intlcal_get_first_day_of_week,intlcal_get_least_maximum,intlcal_get_greatest_minimum,intlcal_get_locale,intlcal_get_maximum,intlcal_get_minimal_days_in_first_week,intlcal_set_minimal_days_in_first_week,intlcal_get_minimum,intlcal_get_time_zone,intlcal_get_type,intlcal_get_weekend_transition,intlcal_in_daylight_time,intlcal_is_lenient,intlcal_is_set,intlcal_is_equivalent_to,intlcal_is_weekend,intlcal_set_first_day_of_week,intlcal_set_lenient,intlcal_get_repeated_wall_time_option,intlcal_equals,intlcal_get_skipped_wall_time_option,intlcal_set_repeated_wall_time_option,intlcal_set_skipped_wall_time_option,intlcal_from_date_time,intlcal_to_date_time,intlcal_get_error_code,intlcal_get_error_message,intlgregcal_create_instance,intlgregcal_set_gregorian_change,intlgregcal_get_gregorian_change,intlgregcal_is_leap_year,datefmt_create,datefmt_get_datetype,datefmt_get_timetype,datefmt_get_calendar,datefmt_set_calendar,datefmt_get_timezone_id,datefmt_get_calendar_object,datefmt_get_timezone,datefmt_set_timezone,datefmt_set_pattern,datefmt_get_pattern,datefmt_get_locale,datefmt_set_lenient,datefmt_is_lenient,datefmt_format,datefmt_format_object,datefmt_parse,datefmt_localtime,datefmt_get_error_code,datefmt_get_error_message,numfmt_create,numfmt_format,numfmt_parse,numfmt_format_currency,numfmt_parse_currency,numfmt_set_attribute,numfmt_get_attribute,numfmt_set_text_attribute,numfmt_get_text_attribute,numfmt_set_symbol,numfmt_get_symbol,numfmt_set_pattern,numfmt_get_pattern,numfmt_get_locale,numfmt_get_error_code,numfmt_get_error_message,msgfmt_create,msgfmt_format,msgfmt_format_message,msgfmt_parse,msgfmt_parse_message,msgfmt_set_pattern,msgfmt_get_pattern,msgfmt_get_locale,msgfmt_get_error_code,msgfmt_get_error_message,resourcebundle_create,resourcebundle_get,resourcebundle_count,resourcebundle_locales,resourcebundle_get_error_code,resourcebundle_get_error_message,intltz_count_equivalent_ids,intltz_create_default,intltz_create_enumeration,intltz_create_time_zone,intltz_create_time_zone_id_enumeration,intltz_from_date_time_zone,intltz_get_canonical_id,intltz_get_display_name,intltz_get_dst_savings,intltz_get_equivalent_id,intltz_get_error_code,intltz_get_error_message,intltz_get_gmt,intltz_get_id,intltz_get_offset,intltz_get_raw_offset,intltz_get_region,intltz_get_tz_data_version,intltz_get_unknown,intltz_get_windows_id,intltz_get_id_for_windows_id,intltz_has_same_rules,intltz_to_date_time_zone,intltz_use_daylight_time,intltz_get_iana_id
+
+Baseline (clean sequential, splits opt0 -j1,
+toolchain loss 57 restored via /tmp/r519libs):
+BUILD_PHP_RC=0, BUILD16_RC=101 (small targets fail
+only on test_zend_round6: unresolved import
+php_c2rust::ext_standard_array since R518 split),
+A/B builds RC=0; tests 1,151/1,151 (A 723, B 339,
+small 89 incl. stale round6 binary). Contained local
+fix (not pushed): tests/test_zend_round6.rs import
+-> php_c2rust_standard::ext_standard_array; final
+BUILD16_RC=0, small targets fresh-built.
+Final first run: builds all RC=0; A 722/724 (2 local
+e2e expectation fixes: round518 Collator-absent
+booleans now true, round520 e2e string-continuation
+escaping; corrected to oracle-measured values,
+targeted rerun 3/3 ok incl. round519), B 339/339,
+small 89; total 1,150/1,152 first run, 1,152 after
+local e2e correction. +1 e2e
+round520_intl_stage3_transliterator_collator in A
+only (A now 724); B byte-identical (md5
+81f9e1ac7afef016cfd2b3cc0a734875 unchanged).
+
+Intl-only .phpt: 537 total, oracle 486 pass / 2 fail /
+49 skip, rust 128 pass / 360 fail (R519: 81/407;
++47 closed by stage 3).
+Full .phpt comparison, set 20,146/22,804, uncovered
+2,658: first 16-chunk run interrupted by runtime
+restart mid-run (loss 58: /tmp libs + sqlite3/onig
+dev symlinks gone; restored from local debs to
+/tmp/r519libs, symlinks recreated); 11 chunks
+EXIT:0 complete, 5 chunks (b, rest1, rest2, rest3,
+newsmall) rerun EXIT:0, merge totals asserted.
+Oracle 17,090 pass / 359 fail / 2,697 skip (R519
+17,092/357; socket_send + session_regenerate_id_
+cookie both-fail this run, parallel flakes), rust
+16,729 pass / 720 fail / 0 notrun, rust-only 362
+(408 -> 362: 47 intl closed, +1 socket_send flake;
+= intl absent 358 + cross-ext intl deps Zend
+bug78770 IntlChar + date bug-gh11600
+IntlDateFormatter + session CGI 1 + socket_send 1),
+oracle-only 1 (Zend runtime_compile_time_binary_
+operands), both-fail 358. kind-diff vs R519: 44
+total, 12 excluding string(N) 32 (truncation 8,
+mail_log 2, unclassified 2 = phar gh20732 chunk-cwd
+x2 sides); vs R487 anchor: 20 total (string(N) 10,
+truncation 4, mail_log 2, Build Date 4, unclassified
+0).
+Symfony String UnicodeStringTest both sides: oracle
+765 tests OK, 911 assertions, 3 skipped; rust
+identical 765/911/3, RC=0. The 23 Transliterator
+errors are closed.
+
+## Next round (521): intl stage 4
+
+Suggested: NumberFormatter + MessageFormatter, then
+calendar/timezone/dateformat (largest groups),
+breakiter/resourcebundle/spoofchecker/listformatter/
+uconverter/uchar. Then bcmath/sodium (H3),
+pcntl+posix (H4), pdo_pgsql (H5), WordPress.
+Standing gaps: intl absent 17 classes/126 functions,
+CGI SAPI, JIT, preload, live MySQL. README slim.
