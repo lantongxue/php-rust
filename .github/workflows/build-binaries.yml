@@ -1,55 +1,93 @@
 name: Build binaries
 
-# Manual trigger only: run from the Actions tab (Run workflow).
-# Builds the `php` binary (src/bin/php.rs) on Linux, Windows and macOS
-# and uploads one artifact per OS.
-#
-# Status:
-# - Linux (ubuntu-24.04, x86_64) is the working target: it mirrors the
-#   local build (php-src checked out as a sibling dir, PCRE2 10.44 built
-#   from source into ~/.local/pcre2, system libsqlite3/libonig/zlib).
-# - Windows and macOS are experimental (continue-on-error): build.rs
-#   currently hardcodes the x86_64 SysV ELF fcontext asm pair
-#   (make/jump_x86_64_sysv_elf_gas.S) and asserts
-#   $HOME/.local/pcre2/lib/libpcre2-8.so, so those jobs fail until
-#   build.rs is ported to the per-platform asm variants in
-#   php-src/Zend/asm (x86_64_ms_pe, x86_64_sysv_macho, arm64_aapcs)
-#   and to a portable PCRE2 lookup. They stay in the matrix so the
-#   port can be validated from the Actions tab as soon as it lands.
-# - macOS runs on macos-15: GitHub retired the macos-14 image on
-#   2026-11-02, and jobs targeting it are cancelled before they start
-#   with "The configuration 'macos-14-arm64-us-default' is not
-#   supported" (run 47768348802).
-# - The php-src ref below MUST be the full 40-char SHA: actions/checkout
-#   treats anything shorter as a branch/tag name and fetches
-#   +refs/heads/<ref>* — the 8-char short SHA fc925de6 failed every
-#   checkout (run 47768348802, ubuntu + windows) with git exit 1.
-
+# Run this existing workflow manually and select the refactor/pure-rust branch.
+# Portable tests produce no PHP executable. Type-check is diagnostic only.
+# Native Windows/macOS runtime builds are still being ported; their failures
+# must remain visible. Only upload binaries after a successful runtime smoke test.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: What to run
+        type: choice
+        default: portable
+        options:
+          - portable
+          - type-check
+          - runtime
 
 permissions:
   contents: read
 
 jobs:
+  portable:
+    if: inputs.mode != 'runtime'
+    name: Safe crates (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.0
+      - name: Test safe hash algorithms
+        run: cargo test --locked -p php-hash-algorithms
+      - name: Test portable build-date formatting
+        shell: bash
+        run: |
+          dir=$(mktemp -d)
+          rustc --edition=2021 --test build_support/build_date.rs -o "$dir/build-date-tests${{ matrix.os == 'windows-2022' && '.exe' || '' }}"
+          "$dir/build-date-tests${{ matrix.os == 'windows-2022' && '.exe' || '' }}"
+
+  native-diagnostics:
+    if: inputs.mode == 'type-check'
+    name: Native PHP type check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15]
+    env:
+      PHP_C2RUST_LINKLESS_CHECK: '1'
+      CARGO_TERM_COLOR: never
+      RUSTFLAGS: '-A warnings'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.0
+      - name: Type-check PHP, without producing a binary
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo check --locked -j 1 --bin php 2>&1 | tee native-typecheck.log
+      - name: Upload compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-typecheck-${{ matrix.os }}
+          path: native-typecheck.log
+
   build:
+    if: inputs.mode == 'runtime'
     name: build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.experimental }}
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: ubuntu-24.04
-            experimental: false
             php_bin: php
             artifact: php-linux-x86_64
           - os: windows-2022
-            experimental: true
             php_bin: php.exe
             artifact: php-windows-x86_64
           - os: macos-15
-            experimental: true
             php_bin: php
             artifact: php-macos-arm64
     steps:
@@ -65,7 +103,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: php/php-src
-          ref: fc925de68d3a098b44f02b37b366277012096e43 # PHP 8.5.14-dev, the commit the translation tracks (full SHA — see header)
+          ref: fc925de68d3a098b44f02b37b366277012096e43 # PHP 8.5.14-dev; keep the exact 40-character commit
           fetch-depth: 1
           path: php-src
 
@@ -78,7 +116,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential pkg-config libsqlite3-dev libonig-dev zlib1g-dev
+          sudo apt-get install -y build-essential pkg-config libsqlite3-dev libonig-dev zlib1g-dev libargon2-dev libxml2-dev libssl-dev libcurl4-openssl-dev libzip-dev libgd-dev libgmp-dev libicu-dev
 
       - name: Install system libraries (macOS)
         if: runner.os == 'macOS'
@@ -105,7 +143,7 @@ jobs:
 
       - name: Build release binary
         working-directory: php-c2rust
-        run: cargo build --release --locked --bin php
+        run: cargo build --release --locked -j 1 --bin php
 
       - name: Smoke test
         working-directory: php-c2rust

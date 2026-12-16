@@ -46,3 +46,26 @@ PCRE2, ICU, OpenSSL and other native libraries, uses the external Zend fiber
 assembly, or executes generated unsafe Zend/runtime code. Those are separate
 migration surfaces; record unresolved compatibility and performance differences
 explicitly rather than replacing libraries with behavior-changing stubs.
+
+## Windows and macOS build checkpoints
+
+Use **Actions → Build binaries → Run workflow**, select
+`refactor/pure-rust`, then choose a mode:
+
+| Mode | What it runs |
+| --- | --- |
+| `portable` | Runs the safe hash crate and build-date tests on Linux x86_64, Windows x64, and Apple Silicon macOS. Does not produce PHP binaries. |
+| `type-check` | Also type-checks the complete PHP crate on native Windows and macOS runners without root native linker inputs. Failures stay red and compiler logs are downloadable. |
+| `runtime` | Attempts the normal release builds and CLI smoke tests. Only uploads a PHP binary for jobs that actually build and pass the smoke test. Windows and macOS are not supported yet by the translated runtime. |
+
+The default branch already has this workflow path with the manual trigger.
+Select the refactor branch to see and use its changes; the default branch was
+not changed to deploy this checkpoint.
+
+The build date now uses portable Rust with UTC and supports
+`SOURCE_DATE_EPOCH` for reproducing the build stamp. For diagnostics only,
+`PHP_C2RUST_LINKLESS_CHECK=1` skips the root native linker setup during
+`cargo check`; do not use it for `cargo build` or release packaging. The
+normal build still requires the original native libraries and Linux Zend
+fiber assembly. The runtime also contains generated Linux/CPU ABI assumptions;
+a green portable-crate test is not evidence that the complete PHP CLI runs.

@@ -32,8 +32,23 @@
 
 use std::path::PathBuf;
 use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+#[path = "build_support/build_date.rs"]
+mod build_date;
 
 fn main() {
+    emit_build_date();
+
+    // This mode is only for `cargo check` cross-platform diagnostics.
+    // It omits native linker inputs, so it must never be used to make binaries.
+    println!("cargo:rerun-if-env-changed=PHP_C2RUST_LINKLESS_CHECK");
+    if std::env::var_os("PHP_C2RUST_LINKLESS_CHECK").as_deref()
+        == Some(std::ffi::OsStr::new("1"))
+    {
+        return;
+    }
+
     // Round 22: PCRE2 10.44 from ~/.local/pcre2 (see header comment).
     // The .so symlink must exist or -lpcre2-8 fails to resolve.
     let home = std::env::var("HOME").expect("HOME must be set to find ~/.local/pcre2");
@@ -94,39 +109,22 @@ fn main() {
         println!("cargo:rustc-link-arg={}", obj.display());
     }
 
-    // Round 29: C's `php_build_date` is `__DATE__ " " __TIME__` — the
-    // date/time main.c was compiled (main/main.c:105). The c2rust
-    // transpile froze the transpile-time date ("Dec  1 2026 18:30:25"),
-    // so phpinfo() and the PHP_BUILD_DATE constant reported a stale
-    // date — the only output difference left in the 150 both-fail
-    // .phpt tests (phpinfo2, phpinfo-header-anchors). Emit the
-    // current build time in exactly the __DATE__/__TIME__ shape
-    // ("Mmm dd yyyy HH:MM:SS", 20 chars, day space-padded) so
-    // main_main.rs can use it. `LC_ALL=C` pins the English month
-    // abbreviation. `rerun-if-changed=src` makes the date refresh
-    // whenever the crate rebuilds (without it cargo would reuse the
-    // cached env value from the first build after this change).
-    let date_out = Command::new("date")
-        .env("LC_ALL", "C")
-        .arg("+%b %e %Y %H:%M:%S")
-        .output()
-        .expect("failed to run `date` for PHP_C2RUST_BUILD_DATE");
-    assert!(
-        date_out.status.success(),
-        "`date` failed while computing PHP_C2RUST_BUILD_DATE"
-    );
-    let build_date = String::from_utf8(date_out.stdout)
-        .expect("`date` output was not UTF-8")
-        .trim_end_matches(['\n', '\r'])
-        .to_string();
-    assert_eq!(
-        build_date.len(),
-        20,
-        "PHP_C2RUST_BUILD_DATE must be exactly 20 chars (\"Mmm dd yyyy HH:MM:SS\"), got {build_date:?}"
-    );
-    println!("cargo:rustc-env=PHP_C2RUST_BUILD_DATE={build_date}");
+}
+
+fn emit_build_date() {
+    println!("cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH");
+    let seconds = match std::env::var("SOURCE_DATE_EPOCH") {
+        Ok(value) => value.parse::<u64>().expect("SOURCE_DATE_EPOCH must be nonnegative Unix seconds"),
+        Err(std::env::VarError::NotPresent) => SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("system clock is before the Unix epoch")
+            .as_secs(),
+        Err(error) => panic!("invalid SOURCE_DATE_EPOCH: {error}"),
+    };
+    let date = build_date::format_utc(seconds).expect("cannot format PHP_BUILD_DATE");
+    println!("cargo:rustc-env=PHP_C2RUST_BUILD_DATE={date}");
     println!(
         "cargo:rerun-if-changed={}",
-        manifest_dir.join("src").display()
+        PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").unwrap()).join("src").display()
     );
 }
