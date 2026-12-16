@@ -1,0 +1,14 @@
+[package]
+name = "php-c2rust-standard"
+version = "0.1.0"
+edition = "2021"
+description = "ext/standard modules split out of the main crate in round 518 so its rustc stays inside the 6 GiB build cell"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_standard"
+path = "src/lib.rs"
+
+[dependencies]
+
+libc = "0.2"

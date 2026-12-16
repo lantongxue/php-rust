@@ -4017,7 +4017,7 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
                 // the same result. Without it the first Basic-auth
                 // request panics the server ("non-null function
                 // pointer") and the connection is refused.
-                let _ = crate::ext_standard_base64::zm_startup_base64_intrin(0, 0);
+                let _ = php_c2rust_standard::ext_standard_base64::zm_startup_base64_intrin(0, 0);
                 crate::main_main::php_handle_auth_data(
                     auth_c
                         .as_ref()

@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html"]
+members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard"]
 
 [lib]
 name = "php_c2rust"
@@ -40,6 +40,15 @@ php-c2rust-uriparser = { path = "crates/uriparser" }
 # split pattern as round 501; dom interfaces + ns/tag join
 # crates/lexbor. Symbols resolve through extern "C".
 php-c2rust-lexbor-html = { path = "crates/lexbor-html" }
+# Round 518: ext/intl stage 1 in its own crate (see
+# crates/intl/src/lib.rs: adding it to crates/ext pushed the
+# main crate's rustc past the 6 GiB build cell), opt-level 0
+# like the lexbor splits.
+php-c2rust-intl = { path = "crates/intl" }
+# Round 518: ext/date+timelib split out of the main crate
+# (547k lines) for the same build-cell reason.
+php-c2rust-date = { path = "crates/date" }
+php-c2rust-standard = { path = "crates/standard" }
 
 [profile.release.package.php-c2rust-lexbor]
 opt-level = 0
@@ -62,5 +71,17 @@ opt-level = 0
 codegen-units = 16
 
 [profile.release.package.php-c2rust-lexbor-html]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-intl]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-date]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-standard]
 opt-level = 0
 codegen-units = 16

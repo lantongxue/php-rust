@@ -40,7 +40,7 @@ use crate::zend as z;
 use crate::main_spprintf as sp;
 use crate::main_ticks as mt;
 use crate::main_main as mm;
-use crate::ext_standard_php_fopen_wrapper as fw;
+use php_c2rust_standard::ext_standard_php_fopen_wrapper as fw;
 
 // Round 18: the fatal-error bailout. Each module declares the libc
 // setjmp entry itself (same pattern as the opcache translation);
@@ -80,8 +80,8 @@ extern "C" {
 // callbacks and re-run pcre deactivation — so the tail is guarded.
 static TAIL_ENTERED: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
-use crate::ext_standard_http_fopen_wrapper as hfw;
-use crate::ext_standard_ftp_fopen_wrapper as ffw;
+use php_c2rust_standard::ext_standard_http_fopen_wrapper as hfw;
+use php_c2rust_standard::ext_standard_ftp_fopen_wrapper as ffw;
 use crate::ext_uri_php_uri as uri;
 use php_c2rust_ext::ext_mysqli_mysqli as mi;
 use php_c2rust_ext::ext_mysqlnd_php_mysqlnd as mn;
@@ -111,40 +111,41 @@ use php_c2rust_ext::ext_iconv_iconv as icv;
 use php_c2rust_ext::ext_tokenizer_tokenizer as tok;
 use php_c2rust_ext::ext_gmp_gmp as gmp;
 use php_c2rust_ext::ext_fileinfo_fileinfo as finfo;
+use php_c2rust_intl::ext_intl_php_intl as intl;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
 use crate::ext_opcache_zend_accelerator as accel;
-use crate::ext_date as dt;
+use php_c2rust_date::ext_date as dt;
 use crate::main_php_ini as ini;
 use crate::zend_ini as zi;
 use crate::zend_signal as zsig;
 use crate::main_output as mo;
 use crate::zend_alloc_shim_generated as shim;
 use crate::ext_standard_basic_functions as bf;
-use crate::ext_standard_dir as dr;
+use php_c2rust_standard::ext_standard_dir as dr;
 use crate::main_streams_userspace as mus;
-use crate::ext_standard_exec as exc;
-use crate::ext_standard_password as pw;
-use crate::ext_standard_assert as ast;
-use crate::ext_standard_filters as sf;
-use crate::ext_standard_user_filters as uf;
-use crate::ext_standard_incomplete_class as ic;
-use crate::ext_standard_dl as dlm;
-use crate::ext_standard_proc_open as po;
-use crate::ext_standard_file as ef;
-use crate::ext_standard_browscap as bc;
+use php_c2rust_standard::ext_standard_exec as exc;
+use php_c2rust_standard::ext_standard_password as pw;
+use php_c2rust_standard::ext_standard_assert as ast;
+use php_c2rust_standard::ext_standard_filters as sf;
+use php_c2rust_standard::ext_standard_user_filters as uf;
+use php_c2rust_standard::ext_standard_incomplete_class as ic;
+use php_c2rust_standard::ext_standard_dl as dlm;
+use php_c2rust_standard::ext_standard_proc_open as po;
+use php_c2rust_standard::ext_standard_file as ef;
+use php_c2rust_standard::ext_standard_browscap as bc;
 use crate::main_streams as ms;
 use crate::main_streams_plain_wrapper as mpw;
 use crate::main_streams_memory as msm;
-use crate::ext_standard_math as em;
+use php_c2rust_standard::ext_standard_math as em;
 use crate::main_content_types as mct;
 use crate::main_variables as mv;
 use crate::zend_list as zl;
 use crate::ext_standard_string as ss;
-use crate::ext_standard_image as ei;
-use crate::ext_standard_url_scanner_ex as us;
-use crate::ext_standard_var as ev;
+use php_c2rust_standard::ext_standard_image as ei;
+use php_c2rust_standard::ext_standard_url_scanner_ex as us;
+use php_c2rust_standard::ext_standard_var as ev;
 use crate::main_fopen_wrappers as mfw;
 use crate::main_streams_glob_wrapper as mgw;
 use crate::ext_hash_hash as hh;
@@ -343,33 +344,33 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 20;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 18;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 15;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 29;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 20;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 23;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 30;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 31;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 33;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 35;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 36;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 37;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 37;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 38;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 39;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
@@ -392,23 +393,26 @@ const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 11;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 28;
 // Round 511: iconv #14 (probed oracle --re iconv; json and
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
 const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 16;
+// Round 518: intl #17 (probed oracle --re intl; json and
+// everything after renumbered +1, cli_server 39 -> 40).
+const INTL_MODULE_NUMBER: ::core::ffi::c_int = 17;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 33;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 22;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 27;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 19;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -416,7 +420,7 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 18;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 39;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 40;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1607,6 +1611,11 @@ pub unsafe fn request_startup() {
         // round-33 rule — mpz_init the three zpp_arg slots;
         // no ini entries read them, but the functions do.
         gmp::zm_globals_ctor_gmp(&raw mut gmp::gmp_globals);
+        // Round 518: intl GINIT (zm_globals_ctor_intl, memset 0),
+        // same round-33 rule — before ini registration, whose
+        // on_modify handlers write default_locale/error_level/
+        // use_exceptions.
+        intl::zm_globals_ctor_intl(&raw mut intl::intl_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1784,6 +1793,16 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             ic_ini,
             ICONV_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 518: intl table (3 entries: intl.default_locale,
+        // intl.error_level, intl.use_exceptions), Once; stripped
+        // from the per-request MINIT.
+        let intl_ini = &raw const intl::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            intl_ini,
+            INTL_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2424,6 +2443,10 @@ pub unsafe fn request_startup() {
         tok::tokenizer_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         tok::tokenizer_module_entry.module_number = TOKENIZER_MODULE_NUMBER;
+        // Round 518: intl entry (#17), stamped like the others.
+        intl::intl_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        intl::intl_module_entry.module_number = INTL_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
         ossl::openssl_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2530,6 +2553,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "iconv",
             std::mem::transmute(&raw mut icv::iconv_module_entry),
+        );
+        // Round 518: intl between iconv and SPL (probed oracle
+        // get_loaded_extensions: ...,iconv,intl,SPL,mbstring,...).
+        registry_add(
+            "intl",
+            std::mem::transmute(&raw mut intl::intl_module_entry),
         );
         registry_add(
             "spl",
@@ -2942,6 +2971,24 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(ictable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 518: intl table (stage 1: 7 entries —
+    // intl_get_error_code/intl_get_error_message/intl_is_failure/
+    // intl_error_name + normalizer_normalize/
+    // normalizer_is_normalized/normalizer_get_raw_decomposition;
+    // the other 180 oracle functions are absent, listed in
+    // NOTES R518, not stubbed) — insertion order after iconv,
+    // before json.
+    set_current_module(std::mem::transmute(&raw mut intl::intl_module_entry));
+    let intltable = &raw const intl::ext_functions as *const intl::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(intltable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3695,6 +3742,20 @@ pub unsafe fn request_startup() {
     let result = icv::zm_startup_miconv(0, ICONV_MODULE_NUMBER);
     assert_eq!(result, icv::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 518: intl MINIT (zm_startup_intl), per request, right
+    // after the iconv MINIT (probed oracle: constant categories
+    // ...,iconv,intl,mbstring,...; classes Normalizer +
+    // IntlException in stage 1, the other 20 classes absent —
+    // see NOTES R518). Registers the 170 constants (27 php_intl
+    // + 2 ULOC + 141 U_*), Normalizer and IntlException, and
+    // inits the global error. GINIT + ini table are Once in
+    // INI_INIT (stripped from the MINIT); RSHUTDOWN
+    // (zm_deactivate_intl, resets the global error) runs in
+    // request_tail; MSHUTDOWN never called like gd/curl/session.
+    set_current_module(std::mem::transmute(&raw mut intl::intl_module_entry));
+    let result = intl::zm_startup_intl(0, INTL_MODULE_NUMBER);
+    assert_eq!(result, intl::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 14: ext/pcre (php_pcre.c) `ext_functions` table (11
     // entries: preg_match/preg_match_all/preg_replace/
     // preg_replace_callback/preg_replace_callback_array/preg_filter/
@@ -4376,10 +4437,10 @@ pub unsafe fn request_startup() {
     // functions could not be translated — c2rust lacks
     // __builtin_ia32_pclmulqdq128), so crc32() still goes through
     // the scalar table loop with identical results.
-    let result = crate::ext_standard_crc32_x86::zm_startup_crc32_x86_intrin(0, STANDARD_MODULE_NUMBER);
+    let result = php_c2rust_standard::ext_standard_crc32_x86::zm_startup_crc32_x86_intrin(0, STANDARD_MODULE_NUMBER);
     assert_eq!(
         result,
-        crate::ext_standard_crc32_x86::SUCCESS
+        php_c2rust_standard::ext_standard_crc32_x86::SUCCESS
     );
     // Same for the base64-intrin submodule MINIT
     // (`zm_startup_base64_intrin`, ext/standard/base64.c,
@@ -4390,10 +4451,10 @@ pub unsafe fn request_startup() {
     // functions could not be translated), so results are identical
     // on any CPU. Without it the encode/decode function pointers
     // stay None and base64_encode() panics.
-    let result = crate::ext_standard_base64::zm_startup_base64_intrin(0, STANDARD_MODULE_NUMBER);
+    let result = php_c2rust_standard::ext_standard_base64::zm_startup_base64_intrin(0, STANDARD_MODULE_NUMBER);
     assert_eq!(
         result,
-        crate::ext_standard_base64::SUCCESS
+        php_c2rust_standard::ext_standard_base64::SUCCESS
     );
     s::startup_scanner();
     VM_INIT.call_once(|| e::zend_vm_init());
@@ -8995,6 +9056,10 @@ unsafe fn request_tail() {
     // Round 513: gmp RSHUTDOWN (clears the rand state if
     // gmp_random_* initialized it) with the other deactivates.
     gmp::zm_deactivate_gmp(0, 0);
+    // Round 518: intl RSHUTDOWN (zm_deactivate_intl: clears
+    // current_collator/grapheme_iterator, resets global error)
+    // with the other deactivates, before the ini restore.
+    intl::zm_deactivate_intl(0, 0);
     // Round 508: filter RSHUTDOWN (dtors the raw GET/POST/COOKIE/
     // SERVER/ENV copies filter_input reads) with the other
     // deactivates, before the ini restore like C's
@@ -9939,5 +10004,5 @@ pub unsafe fn server_response_header_lines() -> Vec<String> {
 /// listed it in the following request. Deactivate is a no-op when
 /// openlog was never called, so this is safe for every request.
 pub unsafe fn server_after_request() {
-    crate::ext_standard_syslog::zm_deactivate_syslog(0, 0);
+    php_c2rust_standard::ext_standard_syslog::zm_deactivate_syslog(0, 0);
 }

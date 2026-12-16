@@ -1,0 +1,23 @@
+//! Round-518 ext/intl modules of the php-c2rust translation.
+//!
+//! Stage 1: core C TUs c2rust-translated (php_intl,
+//! intl_convert, intl_error, common/common_error); C++ parts
+//! hand-translated (intl_convertcpp, common/common_enum
+//! constants, collator symbols, normalizer class + normalize),
+//! binding ICU 74 via its C API. Absent classes/functions are
+//! listed in NOTES R518, not stubbed.
+//!
+//! Own crate (like the lexbor splits): adding these modules to
+//! crates/ext pushed the main crate's rustc past the 6 GiB
+//! build cell (measured OOM, RSS 5.2 GiB); intl will also grow
+//! by ~20k upstream lines in later stages.
+
+pub mod ext_intl_php_intl;
+pub mod ext_intl_intl_convert;
+pub mod ext_intl_intl_convertcpp;
+pub mod ext_intl_intl_error;
+pub mod ext_intl_common_common_error;
+pub mod ext_intl_common_common_enum;
+pub mod ext_intl_collator_collator_class;
+pub mod ext_intl_normalizer_normalizer_class;
+pub mod ext_intl_normalizer_normalizer_normalize;

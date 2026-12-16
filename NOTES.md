@@ -13586,3 +13586,194 @@ pdo_pgsql (H5) after intl/bcmath, WordPress. Standing
 gaps: CGI SAPI, JIT (explicit jit=tracing degrades to
 disabled), preload (explicit warning + skip), live MySQL,
 intl (R518+). README stays slim.
+
+## Round 518 (2026-12-16): ext/intl stage 1
+
+User decision: ext/intl C/C++ must be translated to Rust;
+do not compile/link ext/intl C++ as-is. Binding system
+ICU 74 via its C API is allowed, like other system
+libraries. Method deviation from pure c2rust recorded
+here and in README (slim, current status only).
+
+### What landed
+
+New crate crates/intl (php-c2rust-intl, opt-level 0,
+codegen-units 16; build.rs links icuuc/icui18n):
+- c2rust core C TUs: php_intl.c (4,419 lines after
+  stage-1 fixups), intl_convert.c (936), intl_error.c
+  (2,174), common/common_error.c (1,895).
+- Hand-translated C++: intl_convertcpp.cpp (137),
+  common/common_enum.cpp constants (261),
+  collator/collator_class.c symbols (98),
+  normalizer/normalizer_class.cpp + arginfo (300),
+  normalizer/normalizer_normalize.cpp (546, ICU
+  unorm2_*_74 C API).
+- Module wired in harness: intl #17 between iconv and
+  json (php -m 40 modules, byte-identical to oracle
+  --enable-intl), ini table + globals ctor Once,
+  function table 7 entries after iconv/before json,
+  MINIT after iconv, RSHUTDOWN in request_tail.
+  Module numbers >=17 shifted +1.
+- Present: classes 2/22 (Normalizer, IntlException);
+  functions 7/187 (intl_get_error_code,
+  intl_get_error_message, intl_is_failure,
+  intl_error_name, normalizer_normalize,
+  normalizer_is_normalized,
+  normalizer_get_raw_decomposition); constants
+  170/170 (27 php_intl + 2 ULOC + 141 U_*, order and
+  values identical to oracle --re, incl. deprecated
+  U_MULTIPLE_DECIMAL_SEPERATORS attribute/notice);
+  ini 3/3; --ri intl identical to oracle (ICU 74.2,
+  ICU Data 74.2, TZData 2023c, Unicode 15.1).
+- Absent (explicit, not stubbed; abort stubs 0):
+  classes 20/22: Collator,NumberFormatter,IntlListFormatter,Locale,MessageFormatter,IntlDateFormatter,IntlDatePatternGenerator,ResourceBundle,Transliterator,IntlTimeZone,IntlCalendar,IntlGregorianCalendar,Spoofchecker,IntlIterator,IntlBreakIterator,IntlRuleBasedBreakIterator,IntlCodePointBreakIterator,IntlPartsIterator,UConverter,IntlChar
+  functions 180/187: intlcal_create_instance,intlcal_get_keyword_values_for_locale,intlcal_get_now,intlcal_get_available_locales,intlcal_get,intlcal_get_time,intlcal_set_time,intlcal_add,intlcal_set_time_zone,intlcal_after,intlcal_before,intlcal_set,intlcal_roll,intlcal_clear,intlcal_field_difference,intlcal_get_actual_maximum,intlcal_get_actual_minimum,intlcal_get_day_of_week_type,intlcal_get_first_day_of_week,intlcal_get_least_maximum,intlcal_get_greatest_minimum,intlcal_get_locale,intlcal_get_maximum,intlcal_get_minimal_days_in_first_week,intlcal_set_minimal_days_in_first_week,intlcal_get_minimum,intlcal_get_time_zone,intlcal_get_type,intlcal_get_weekend_transition,intlcal_in_daylight_time,intlcal_is_lenient,intlcal_is_set,intlcal_is_equivalent_to,intlcal_is_weekend,intlcal_set_first_day_of_week,intlcal_set_lenient,intlcal_get_repeated_wall_time_option,intlcal_equals,intlcal_get_skipped_wall_time_option,intlcal_set_repeated_wall_time_option,intlcal_set_skipped_wall_time_option,intlcal_from_date_time,intlcal_to_date_time,intlcal_get_error_code,intlcal_get_error_message,intlgregcal_create_instance,intlgregcal_set_gregorian_change,intlgregcal_get_gregorian_change,intlgregcal_is_leap_year,collator_create,collator_compare,collator_get_attribute,collator_set_attribute,collator_get_strength,collator_set_strength,collator_sort,collator_sort_with_sort_keys,collator_asort,collator_get_locale,collator_get_error_code,collator_get_error_message,collator_get_sort_key,datefmt_create,datefmt_get_datetype,datefmt_get_timetype,datefmt_get_calendar,datefmt_set_calendar,datefmt_get_timezone_id,datefmt_get_calendar_object,datefmt_get_timezone,datefmt_set_timezone,datefmt_set_pattern,datefmt_get_pattern,datefmt_get_locale,datefmt_set_lenient,datefmt_is_lenient,datefmt_format,datefmt_format_object,datefmt_parse,datefmt_localtime,datefmt_get_error_code,datefmt_get_error_message,numfmt_create,numfmt_format,numfmt_parse,numfmt_format_currency,numfmt_parse_currency,numfmt_set_attribute,numfmt_get_attribute,numfmt_set_text_attribute,numfmt_get_text_attribute,numfmt_set_symbol,numfmt_get_symbol,numfmt_set_pattern,numfmt_get_pattern,numfmt_get_locale,numfmt_get_error_code,numfmt_get_error_message,grapheme_strlen,grapheme_strpos,grapheme_stripos,grapheme_strrpos,grapheme_strripos,grapheme_substr,grapheme_strstr,grapheme_stristr,grapheme_str_split,grapheme_levenshtein,grapheme_extract,idn_to_ascii,idn_to_utf8,locale_get_default,locale_set_default,locale_get_primary_language,locale_get_script,locale_get_region,locale_get_keywords,locale_get_display_script,locale_get_display_region,locale_get_display_name,locale_get_display_language,locale_get_display_variant,locale_compose,locale_parse,locale_get_all_variants,locale_filter_matches,locale_canonicalize,locale_lookup,locale_accept_from_http,locale_is_right_to_left,locale_add_likely_subtags,locale_minimize_subtags,msgfmt_create,msgfmt_format,msgfmt_format_message,msgfmt_parse,msgfmt_parse_message,msgfmt_set_pattern,msgfmt_get_pattern,msgfmt_get_locale,msgfmt_get_error_code,msgfmt_get_error_message,resourcebundle_create,resourcebundle_get,resourcebundle_count,resourcebundle_locales,resourcebundle_get_error_code,resourcebundle_get_error_message,intltz_count_equivalent_ids,intltz_create_default,intltz_create_enumeration,intltz_create_time_zone,intltz_create_time_zone_id_enumeration,intltz_from_date_time_zone,intltz_get_canonical_id,intltz_get_display_name,intltz_get_dst_savings,intltz_get_equivalent_id,intltz_get_error_code,intltz_get_error_message,intltz_get_gmt,intltz_get_id,intltz_get_offset,intltz_get_raw_offset,intltz_get_region,intltz_get_tz_data_version,intltz_get_unknown,intltz_get_windows_id,intltz_get_id_for_windows_id,intltz_has_same_rules,intltz_to_date_time_zone,intltz_use_daylight_time,intltz_get_iana_id,transliterator_create,transliterator_create_from_rules,transliterator_list_ids,transliterator_create_inverse,transliterator_transliterate,transliterator_get_error_code,transliterator_get_error_message
+  Absent registrars are explicit ABSENT comments in
+  zm_startup_intl; ext_functions trimmed 188 -> 8
+  entries and 139 absent arginfo declarations +
+  assignments trimmed with them (php_intl 21,134 ->
+  4,527 lines at trim time); Deprecated attributes
+  for absent intlcal_set/intlgregcal_create_instance
+  removed from register_php_intl_symbols (they
+  dereferenced unregistered functions and segfaulted
+  startup; found by temporary DBG instrumentation,
+  removed after).
+
+### Build-cell splits (measured necessity)
+
+Adding intl modules to crates/ext pushed the main
+crate rustc to RSS 5.2 GiB and repeated OOM in the
+6 GiB cell (build logs tmp/r518/build-php-*.log;
+codegen-units/opt-level/cap-lints variants all OOM).
+Fix, same pattern as lexbor splits: intl in its own
+crate; ext/date+timelib (13 modules, 547,123 lines)
+split to crates/date; 64 ext/standard modules
+(331,582 lines; head/basic_functions/string/info stay
+in main for type references) split to
+crates/standard (libc dep for one module). All
+opt-level 0 / codegen-units 16. After splits main
+rustc RSS ~2.2 GiB and cargo build --release -j1
+--bin php succeeds in ~4 min. No Cargo profile
+changes beyond the three new package profiles.
+Moved files are byte-identical translations; only
+lib.rs/harness/cli_server path references changed.
+
+### Verification
+
+Baseline: NOT clean. Sequential baseline build steps
+all OOM/RC101 (BUILD16/BUILD_SCANNER_A/B), then
+pre-existing binaries ran A 721/721, B 339/339,
+small 89, total 1,149. Recorded as stale-binary
+baseline, not a clean rebuilt baseline.
+Final first run: BUILD16_RC=101 (small-target build
+OOM; small binaries stale), scanner A/B rebuilt
+RC0. A 716/722, B 339/339, small 89; total passed
+1,144/1,150. A failures: 5 stale expectations after
+intl landed (php -m list, loaded-extensions order,
+constants category order, function count
+1357->1364, json extension #17->#18) + round518
+e2e string(25)->string(24) typo in my expectation
+(oracle probed 24) + known server flake
+end_to_end_cli_server_head_size_round65. Expectations
+corrected in local A only; single reruns confirm
+(first-run numbers kept). +1 e2e
+round518_intl_stage1_normalizer in A only; B
+byte-identical (md5 81f9e1ac... unchanged).
+php -m byte-identical to oracle intl -m (40);
+--ri identical; --re stage surface: 170 constants
+identical, 2 classes, 7 functions (oracle 22/187).
+Probe (tmp/r518/probe.php) oracle vs rust identical
+except Collator/collator_create presence.
+
+.phpt: oracle rebuilt --enable-intl (configure flags
+only, php-src source untouched; pre-intl binary saved
+tmp/r518/oracle-pre-intl-php; oracle left WITH intl
+because the widened set requires it). Intl-only:
+537 total, oracle 486 pass / 2 fail / 49 skip, rust
+11 pass / 477 fail / 0 notrun. Per-prefix disposition
+(total / rust_fail / nonfail; nonfail = pass+skip):
+calendar: total 68 rust_fail 68 nonfail 0
+bug: total 67 rust_fail 60 nonfail 7
+timezone: total 51 rust_fail 47 nonfail 4
+dateformat: total 45 rust_fail 33 nonfail 12
+locale: total 39 rust_fail 32 nonfail 7
+msgfmt: total 34 rust_fail 32 nonfail 2
+breakiter: total 23 rust_fail 20 nonfail 3
+formatter: total 21 rust_fail 16 nonfail 5
+grapheme: total 20 rust_fail 19 nonfail 1
+uconverter: total 19 rust_fail 18 nonfail 1
+collator: total 18 rust_fail 16 nonfail 2
+gh: total 17 rust_fail 17 nonfail 0
+resourcebundle: total 14 rust_fail 13 nonfail 1
+transliterator: total 13 rust_fail 13 nonfail 0
+spoofchecker: total 11 rust_fail 11 nonfail 0
+rbbiter: total 10 rust_fail 6 nonfail 4
+listformatter: total 9 rust_fail 9 nonfail 0
+gregoriancalendar: total 8 rust_fail 8 nonfail 0
+intl: total 7 rust_fail 2 nonfail 5
+oom: total 7 rust_fail 7 nonfail 0
+datepatterngenerator: total 5 rust_fail 4 nonfail 1
+idn: total 4 rust_fail 4 nonfail 0
+regression: total 4 rust_fail 4 nonfail 0
+cpbi: total 3 rust_fail 3 nonfail 0
+datefmt: total 3 rust_fail 3 nonfail 0
+normalizer: total 3 rust_fail 0 nonfail 3
+deprecated: total 2 rust_fail 1 nonfail 1
+intltz: total 2 rust_fail 2 nonfail 0
+intliterator: total 1 rust_fail 1 nonfail 0
+badargs: total 1 rust_fail 0 nonfail 1
+clone: total 1 rust_fail 1 nonfail 0
+currencies: total 1 rust_fail 1 nonfail 0
+rounding: total 1 rust_fail 1 nonfail 0
+ini: total 1 rust_fail 1 nonfail 0
+intlchar: total 1 rust_fail 1 nonfail 0
+numfmt: total 1 rust_fail 1 nonfail 0
+parsetocalendar: total 1 rust_fail 1 nonfail 0
+basic: total 1 rust_fail 1 nonfail 0
+TOTAL 537 477 60
+
+Full comparison 16 chunks all EXIT:0
+(2026-12-16 07:05:36-07:28:04 UTC, merge asserted
+20,146): set 20,146/22,804, uncovered 2,658
+(20,146+2,658=22,804), oracle 17,092 pass / 357
+fail / 2,697 skip, rust 16,614 pass / 835 fail /
+0 notrun, rust-only 478 (= intl absent 475 +
+cross-ext intl deps Zend bug78770 IntlChar +
+date bug-gh11600 IntlDateFormatter + session CGI
+1), oracle-only 0, both-fail 357. The rust-only
+jump is newly covered stage-1 debt, not old-area
+regression. kind-diff vs R517: 8 excluding
+string(N)/Build Date (truncation 4, mail_log 2,
+unclassified 2 = phar gh20732 x2 sides, chunk cwd);
+vs R487 anchor: 6 (truncation 4, mail_log 2).
+
+Symfony/Composer probe: Symfony String
+UnicodeStringTest oracle 765 tests OK (3 skipped);
+rust 757 tests, 465 errors + 1 failure, almost all
+grapheme_* undefined (443 mentions) — Normalizer
+alone does not shrink Symfony intl skips; grapheme
+is the blocker. Composer: extension_loaded(intl)
+now true both sides; no Normalizer use in Composer
+src/tests found, no shrink claimed.
+
+Environment: dev-package/symlink loss 55 (llvm/clang
+for c2rust, restored from tmp/r502 debs, dpkg rc=1
+dependency errors but libs/headers unpacked) and 56
+(mid-round restart; libzip/gd/gmp/curl/argon2 debs
+restored tmp/r497+r498+r504+r513+r514, manual
+ln -sf sqlite3/onig/xml2). ICU dev present
+throughout (74.2).
+
+## Next round (519): intl stage 2
+
+Suggested from measured disposition + Symfony probe:
+grapheme (19 .phpt, Symfony String blocker) + idn
+(4) + Locale (39 locale + display functions), then
+Collator/NumberFormatter/MessageFormatter, then
+calendar/timezone/dateformat (largest .phpt groups),
+breakiter/uconverter/uchar/transliterator/
+resourcebundle/spoofchecker/listformatter. Then
+bcmath/sodium (H3), pcntl+posix (H4), pdo_pgsql
+(H5), WordPress. Standing gaps: intl absent
+20 classes/180 functions, CGI SAPI, JIT, preload,
+live MySQL. README stays slim.

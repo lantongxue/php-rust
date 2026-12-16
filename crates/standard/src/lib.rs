@@ -1,0 +1,70 @@
+//! ext/standard modules split out of the main crate in round
+//! 518 (same build-cell reason as crates/date; head,
+//! basic_functions, string and info stay in the main crate
+//! because harness/zend_alloc_shim reference their types).
+//! Symbols resolve through extern "C".
+
+pub mod ext_standard_array;
+pub mod ext_standard_assert;
+pub mod ext_standard_base64;
+pub mod ext_standard_browscap;
+pub mod ext_standard_crc32;
+pub mod ext_standard_crc32_x86;
+pub mod ext_standard_credits;
+pub mod ext_standard_crypt;
+pub mod ext_standard_crypt_blowfish;
+pub mod ext_standard_crypt_freesec;
+pub mod ext_standard_crypt_sha256;
+pub mod ext_standard_crypt_sha512;
+pub mod ext_standard_css;
+pub mod ext_standard_datetime;
+pub mod ext_standard_dir;
+pub mod ext_standard_dl;
+pub mod ext_standard_dns;
+pub mod ext_standard_exec;
+pub mod ext_standard_file;
+pub mod ext_standard_filestat;
+pub mod ext_standard_filters;
+pub mod ext_standard_flock_compat;
+pub mod ext_standard_formatted_print;
+pub mod ext_standard_fsock;
+pub mod ext_standard_ftok;
+pub mod ext_standard_ftp_fopen_wrapper;
+pub mod ext_standard_hrtime;
+pub mod ext_standard_html;
+pub mod ext_standard_http;
+pub mod ext_standard_http_fopen_wrapper;
+pub mod ext_standard_image;
+pub mod ext_standard_incomplete_class;
+pub mod ext_standard_iptc;
+pub mod ext_standard_levenshtein;
+pub mod ext_standard_libavifinfo_avifinfo;
+pub mod ext_standard_link;
+pub mod ext_standard_mail;
+pub mod ext_standard_math;
+pub mod ext_standard_md5;
+pub mod ext_standard_metaphone;
+pub mod ext_standard_microtime;
+pub mod ext_standard_net;
+pub mod ext_standard_pack;
+pub mod ext_standard_pageinfo;
+pub mod ext_standard_password;
+pub mod ext_standard_php_crypt_r;
+pub mod ext_standard_php_fopen_wrapper;
+pub mod ext_standard_proc_open;
+pub mod ext_standard_quot_print;
+pub mod ext_standard_scanf;
+pub mod ext_standard_sha1;
+pub mod ext_standard_soundex;
+pub mod ext_standard_streamsfuncs;
+pub mod ext_standard_strnatcmp;
+pub mod ext_standard_syslog;
+pub mod ext_standard_type;
+pub mod ext_standard_uniqid;
+pub mod ext_standard_url;
+pub mod ext_standard_url_scanner_ex;
+pub mod ext_standard_user_filters;
+pub mod ext_standard_uuencode;
+pub mod ext_standard_var;
+pub mod ext_standard_var_unserializer;
+pub mod ext_standard_versioning;
