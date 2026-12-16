@@ -140,7 +140,7 @@ extern "C" {
         size: size_t,
         copy_size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_mm_delayed_error_or_panic(delay: bool, format: *const ::core::ffi::c_char, args: *const u64, nargs: ::core::ffi::c_int);
+    fn zend_mm_delayed_error_or_panic(delay: bool, format: *const ::core::ffi::c_char, ...);
     fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
@@ -2077,8 +2077,9 @@ pub unsafe extern "C" fn zend_hash_check_size(mut nSize: uint32_t, mut fallible:
             fallible,
             b"Possible integer overflow in memory allocation (%u * %zu + %zu)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            overflow_args.as_ptr(),
-            3,
+            overflow_args[0] as ::core::ffi::c_uint,
+            overflow_args[1] as size_t,
+            overflow_args[2] as size_t,
         );
         return 0 as uint32_t;
     }
@@ -4759,8 +4760,9 @@ pub unsafe extern "C" fn zend_hash_packed_fgrow(
             fallible,
             b"Possible integer overflow in memory allocation (%u * %zu + %zu)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            overflow_args.as_ptr(),
-            3,
+            overflow_args[0] as ::core::ffi::c_uint,
+            overflow_args[1] as size_t,
+            overflow_args[2] as size_t,
         );
         return FAILURE;
     }
@@ -8204,8 +8206,9 @@ pub unsafe extern "C" fn zend_hash_do_fresize(
             fallible,
             b"Possible integer overflow in memory allocation (%u * %zu + %zu)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            overflow_args.as_ptr(),
-            3,
+            overflow_args[0] as ::core::ffi::c_uint,
+            overflow_args[1] as size_t,
+            overflow_args[2] as size_t,
         );
         return FAILURE;
     }
