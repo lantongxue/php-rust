@@ -134,7 +134,7 @@ fn ini_startup_register_lookup() {
     }
 }
 
-use php_c2rust::ext_standard_array as arr;
+use php_c2rust_standard::ext_standard_array as arr;
 use php_c2rust::zend_execute_API as eapi;
 use php_c2rust::zend_hash::{_zend_new_array, zend_hash_index_add_new, zend_hash_num_elements};
 use php_c2rust::zend_variables::zval_ptr_dtor;
