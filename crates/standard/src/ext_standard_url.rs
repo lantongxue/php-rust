@@ -13,6 +13,7 @@ pub use ::core::arch::x86_64::{
 // __m128i_u is the unaligned 128-bit vector type from emmintrin.h
 // (typedef __m128i __m128i_u); c2rust skipped the typedef as an
 // alias of the already-imported __m128i (same as zend_operators.rs).
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m128i_u = __m128i;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -305,11 +306,13 @@ pub type FILE = _IO_FILE;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
 pub type zend_off_t = int64_t;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __loadu_si128 {
     pub __v: __m128i_u,
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __storeu_si128 {
@@ -3583,7 +3586,8 @@ unsafe extern "C" fn php_url_encode_impl(
     let mut to_init: *const ::core::ffi::c_uchar = to;
     from = s as *mut ::core::ffi::c_uchar;
     end = (s as *mut ::core::ffi::c_uchar).offset(len as isize);
-    while from.offset(16 as ::core::ffi::c_int as isize) < end {
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+    while end.offset_from(from) > 16 {
         let mut mask: __m128i = _mm_setzero_si128();
         let mut bits: uint32_t = 0;
         let _A: __m128i =
@@ -3698,7 +3702,7 @@ unsafe extern "C" fn php_url_encode_impl(
             *fresh14 = c;
         }
     }
-    return to.offset_from(to_init) as ::core::ffi::c_long as size_t;
+    return to.offset_from(to_init) as size_t;
 }
 #[inline(always)]
 unsafe extern "C" fn php_url_encode_helper(

@@ -1,6 +1,6 @@
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
-    __m128i, __m256i, _mm_add_epi8, _mm_madd_epi16, _mm_mulhi_epu16, _mm_mullo_epi16,
+    __m128i, __m256i, __m512i, _mm_add_epi8, _mm_madd_epi16, _mm_mulhi_epu16, _mm_mullo_epi16,
     _mm_sub_epi8, _mm_subs_epu8, _mm_and_si128, _mm_or_si128, _mm_srli_epi32,
     _mm_cmpeq_epi8, _mm_cmpgt_epi8, _mm_loadu_si128, _mm_set_epi32, _mm_set_epi8,
     _mm_set1_epi32, _mm_set1_epi8, _mm_setr_epi8, _mm_storeu_si128, _mm_movemask_epi8,
@@ -43,8 +43,11 @@ pub use ::core::arch::x86_64::{
 
 // c2rust skipped the emmintrin.h typedefs (vector types);
 // the landed SSSE3/AVX2 code uses the _u spellings.
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m128i_u = __m128i;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m256i_u = __m256i;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub type __m512i_u = __m512i;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -162,11 +165,13 @@ pub type uint64_t = __uint64_t;
 pub type uintptr_t = usize;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __loadu_si128 {
     pub __v: __m128i_u,
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __storeu_si128 {
@@ -1107,21 +1112,25 @@ pub const Z_EXPECTED_BOOL: _zend_expected_type = 2;
 pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_expected_type = _zend_expected_type;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __loadu_si256 {
     pub __v: __m256i_u,
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __storeu_si256 {
     pub __v: __m256i_u,
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __loadu_si512 {
     pub __v: __m512i_u,
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[derive(Copy, Clone)]
 #[repr(C, packed)]
 pub struct __storeu_si512 {
@@ -2502,6 +2511,19 @@ pub unsafe extern "C" fn php_base64_decode_ex(
     return php_base64_decode_ex_ptr
         .expect("non-null function pointer")(str, length, strict);
 }
+#[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+#[no_mangle]
+pub unsafe extern "C" fn zm_startup_base64_intrin(
+    _type: ::core::ffi::c_int,
+    _module_number: ::core::ffi::c_int,
+) -> zend_result {
+    // The same scalar implementations used when x86 SIMD is unavailable.
+    php_base64_encode_ptr = Some(php_base64_encode_default);
+    php_base64_decode_ex_ptr = Some(php_base64_decode_ex_default);
+    SUCCESS
+}
+
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[no_mangle]
 pub unsafe extern "C" fn zm_startup_base64_intrin(
     mut type_0: ::core::ffi::c_int,
@@ -2707,6 +2729,7 @@ pub unsafe extern "C" fn zm_startup_base64_intrin(
     }
     return SUCCESS;
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
 unsafe extern "C" fn php_base64_encode_avx2_reshuffle(mut in_0: __m256i) -> __m256i {
     let mut t0: __m256i = _mm256_setzero_si256();
@@ -2756,6 +2779,7 @@ unsafe extern "C" fn php_base64_encode_avx2_reshuffle(mut in_0: __m256i) -> __m2
     t3 = _mm256_mullo_epi16(t2, _mm256_set1_epi32(0x1000010 as ::core::ffi::c_int));
     return _mm256_or_si256(t1, t3);
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
 unsafe extern "C" fn php_base64_encode_avx2_translate(mut in_0: __m256i) -> __m256i {
     let mut lut: __m256i = _mm256_setzero_si256();
@@ -2800,6 +2824,7 @@ unsafe extern "C" fn php_base64_encode_avx2_translate(mut in_0: __m256i) -> __m2
     indices = _mm256_sub_epi8(indices, mask);
     return _mm256_add_epi8(in_0, _mm256_shuffle_epi8(lut, indices));
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
 unsafe extern "C" fn php_base64_encode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
     let mut t0: __m128i = _mm_setzero_si128();
@@ -2833,6 +2858,7 @@ unsafe extern "C" fn php_base64_encode_ssse3_reshuffle(mut in_0: __m128i) -> __m
     t3 = _mm_mullo_epi16(t2, _mm_set1_epi32(0x1000010 as ::core::ffi::c_int));
     return _mm_or_si128(t1, t3);
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
 unsafe extern "C" fn php_base64_encode_ssse3_translate(mut in_0: __m128i) -> __m128i {
     let mut mask: __m128i = _mm_setzero_si128();
@@ -2860,6 +2886,7 @@ unsafe extern "C" fn php_base64_encode_ssse3_translate(mut in_0: __m128i) -> __m
     indices = _mm_sub_epi8(indices, mask);
     return _mm_add_epi8(in_0, _mm_shuffle_epi8(lut, indices));
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
 #[no_mangle]
 pub unsafe extern "C" fn php_base64_encode_avx2(
@@ -2927,6 +2954,7 @@ pub unsafe extern "C" fn php_base64_encode_avx2(
         ) as ::core::ffi::c_long as size_t;
     return result;
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
 #[no_mangle]
 pub unsafe extern "C" fn php_base64_encode_ssse3(
@@ -2964,6 +2992,7 @@ pub unsafe extern "C" fn php_base64_encode_ssse3(
         ) as ::core::ffi::c_long as size_t;
     return result;
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
 unsafe extern "C" fn php_base64_decode_avx2_reshuffle(mut in_0: __m256i) -> __m256i {
     let mut merge_ab_and_bc: __m256i = _mm256_setzero_si256();
@@ -3027,6 +3056,7 @@ unsafe extern "C" fn php_base64_decode_avx2_reshuffle(mut in_0: __m256i) -> __m2
         ),
     );
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
 unsafe extern "C" fn php_base64_decode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
     let mut merge_ab_and_bc: __m128i = _mm_setzero_si128();
@@ -3058,6 +3088,7 @@ unsafe extern "C" fn php_base64_decode_ssse3_reshuffle(mut in_0: __m128i) -> __m
         ),
     );
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
 #[no_mangle]
 pub unsafe extern "C" fn php_base64_decode_ex_avx2(
@@ -3235,6 +3266,7 @@ pub unsafe extern "C" fn php_base64_decode_ex_avx2(
     (*result).len = outl;
     return result;
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
 #[no_mangle]
 pub unsafe extern "C" fn php_base64_decode_ex_ssse3(

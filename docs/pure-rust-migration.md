@@ -76,3 +76,12 @@ Both changed modules type-check for Windows x64 and Apple Silicon macOS.
 On Linux, 60 SHA-512 comparisons matched the previous implementation and
 Python's hashlib. This check exercises SHA-512 itself, not the full PHP
 `crypt()` path; the existing PHP integration tests remain a separate gate.
+
+On non-x86 targets Base64 and URL encoding now select their existing
+scalar routines rather than compiling x86 intrinsics. The old CRC32 SIMD
+dispatcher never processed any bytes, so its compatibility symbols now
+directly preserve that scalar fallback contract without mutable dispatch
+state. All three changed modules type-check on Windows x64 and Apple Silicon
+macOS. On Linux, 52 URL-encoding comparisons matched the legacy SIMD path,
+and the CRC32 fallback contract passed its unit test. Other translated
+modules still need a native portability audit.
