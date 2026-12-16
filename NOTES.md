@@ -14169,14 +14169,180 @@ snapshot R519 framework 29,985 + Psalm 1,315,
 rust-only 1,911 all intl, non-intl 0, H6 retest
 closed.
 
-## Next round (522): intl stage 5 — IntlDateFormatter first
+## Round 522 (2026-12-16): intl stage 5 — IntlDateFormatter + IntlCalendar/IntlGregorianCalendar/IntlTimeZone/IntlIterator
 
-Suggested per H7: IntlDateFormatter with its
-IntlCalendar/IntlGregorianCalendar/IntlTimeZone
-dependencies (largest remaining groups), then
-breakiter/resourcebundle/spoofchecker/uconverter/
-uchar/datepatterngenerator. Then bcmath/sodium (H3)
-with calendar+exif (H8) batch assessment, pcntl+posix
-(H4), pdo_pgsql (H5), WordPress. Standing gaps: intl
-absent 14 classes/100 functions, CGI SAPI, JIT,
-preload, live MySQL. README slim.
+IntlDateFormatter (20 functions), IntlCalendar (44),
+IntlGregorianCalendar (4), IntlTimeZone (26) and
+IntlIterator landed (H7 top priority): upstream
+ext/intl dateformat/*, calendar/*, timezone/* and the
+IntlIterator class hand-translated to Rust binding
+system ICU 74 C API (udat_*/ucal_*/uenum_*); no
+ext/intl C/C++ compiled or linked as-is. New files
+crates/intl/src/ext_intl_stage5_common.rs (ICU
+bindings, object layouts, timezone-id helpers,
+ext/date interop), ext_intl_stage5_arginfo.rs
+(generated from upstream arginfo headers; 201
+arginfos, method tables 26/48/6/22/5),
+ext_intl_stage5_handlers.rs (IntlTimeZone +
+IntlIterator), ext_intl_stage5_calendar.rs
+(IntlCalendar + IntlGregorianCalendar),
+ext_intl_stage5_dateformatter.rs. ext_functions
+87 -> 181 entries in php_intl.stub.php order (only
+the 6 resourcebundle_* absent). Deprecated
+intlcal_set / intlgregcal_create_instance carry
+#[Deprecated(since: '8.4', message: ...)] attributes
+like upstream. MessageFormatter's IntlCalendar date
+branch (unreachable while the class was absent) now
+live; zval_get_long delegates to the engine so float
+overflow warnings match; parseToCalendar offset uses
+real zval_try_get_long semantics.
+
+Method deviations (recorded, behaviour probed
+against oracle): IntlTimeZone holds a boxed zone-ID
+string instead of an ICU TimeZone object;
+normalisation is ucal_open + ucal_getTimeZoneID,
+offsets/DST/equivalent/region/canonical/Windows/
+IANA/display-name derived from ucal_* queries
+(hasSameRules = same canonical system ID or
+identical custom ID, measured). IntlCalendar holds a
+real UCalendar; equals() measured as same-instant
+only (across zone/locale/calendar-type/lenient);
+Calendar::set(y,m,d[,h,min[,sec]]) emulated
+field-by-field (5-arg clears SECOND/MILLISECOND so
+isSet(SECOND) is false until a get()). Formatter
+adoption equivalent: a cloned UCalendar with the
+chosen zone set is handed to udat_setCalendar (ICU
+clones again), so getCalendarObject/getTimeZoneId/
+format observe the same calendar+zone pair; bogus
+locale check approximated by the single-char/ISO3
+rule. IntlIterator implements Iterator (not extends)
+with upstream index quirks; get_gc delegates to the
+wrapping object so object<->iterator cycles collect.
+
+Intl surface now: classes 13/22 (previous 8 +
+IntlDateFormatter, IntlCalendar,
+IntlGregorianCalendar, IntlTimeZone, IntlIterator),
+functions 181/187, constants 170/170, php -m 40
+modules byte-identical to oracle. --re intl diff vs
+oracle: only the absent classes/functions and the
+Classes [13] count line. Probe (~220 cases:
+timezone normalisation/offsets/equivalent/region/
+canonical/display/enumerations/debug/clone,
+calendar fields/add/roll/limits/Buddhist/keyword/
+equals/from-to DateTime/Gregorian, formatter
+format/parse/localtime/array/pattern/calendar
+object/setTZ/setCalendar/formatObject/errors,
+iterator manual sequence) identical oracle vs rust
+except two time-dependent millisecond values
+(tmp/r522/probe-*.txt).
+
+Absent (no silent stubs): classes 9/22:
+IntlDatePatternGenerator, ResourceBundle,
+Spoofchecker, IntlBreakIterator,
+IntlRuleBasedBreakIterator,
+IntlCodePointBreakIterator, IntlPartsIterator,
+UConverter, IntlChar. functions 6/187:
+resourcebundle_create, resourcebundle_count,
+resourcebundle_get, resourcebundle_get_error_code,
+resourcebundle_get_error_message,
+resourcebundle_locales.
+
+Toolchain: dev symlinks missing at round start
+(loss 60; R521 recorded 59), restored as root
+(sqlite3/onig/xml2/curl/gmp/argon2 symlinks,
+libzip/libgd copied from /tmp/r519libs, ldconfig).
+Service restarted mid-round: symlinks and
+/tmp/r519libs lost again, restored the same way
+(libs recopied from ~/workspace/ecosystem-sweep/
+libs). refactor/pure-rust is another person's
+de-C/unsafe branch: not checked out/merged/rebased/
+pushed/based on; work stays on main.
+
+Baseline clean sequential: 1,153/1,153 (A 725 in
+521s, B 339 in 367s, small 89). Final first run:
+**1,154/1,154** (A 726 in 714s, B 339 in 492s,
+small 89; all build RC=0). +1 e2e
+round522_intl_stage5_dateformatter_calendar_timezone
+in A only (A now 726; round519/520/521 count
+expectations 87/8 -> 181/13, IntlDateFormatter-
+absent booleans now true, function total 1444 ->
+1538); B byte-identical (md5
+81f9e1ac7afef016cfd2b3cc0a734875 unchanged).
+
+Intl-only .phpt: 537 total, oracle 486 pass / 2 fail
+/ 49 skip, rust 388 pass / 100 fail (R521: 202/286;
++186 closed by stage 5; remaining 100 = 92 absent
+class surface [IntlBreakIterator 23, UConverter 22,
+Spoofchecker 13, ResourceBundle 13,
+IntlRuleBasedBreakIterator 9, IntlChar 8,
+IntlDatePatternGenerator 4] + gh17469 UConverter +
+5 pre-existing oom + 2 oracle-fail tests whose rust
+output matches oracle).
+Full .phpt comparison, set 20,146/22,804, uncovered
+2,658: all 16 chunks EXIT:0, merge totals asserted.
+Oracle 17,092 pass / 357 fail / 2,697 skip (R521
+17,087/362; 6 proc_open both-fail flakes passed on
+oracle this run, 1 oracle-only flake
+runtime_compile_time_binary_operands), rust 16,993
+pass / 456 fail / 0 notrun, rust-only 100
+(287 -> 100: 186 intl + date bug-gh11600 closed,
+in=[]; = intl absent 98 + Zend bug78770 IntlChar 1
++ session_regenerate_id_cookie 1), oracle-only 1,
+both-fail 356. kind-diff vs R521: 12 total
+(string(N) 1, truncation 4, mail_log 2,
+unclassified 5 = 3 absent-class progression
+IntlDateFormatter -> Spoofchecker/
+IntlRuleBasedBreakIterator/dateformat both-fail +
+phar gh20732 chunk-cwd x2 sides); vs R487 anchor:
+18 total (string(N) 10, truncation 2, mail_log 2,
+Build Date 4, unclassified 0).
+
+Framework date probe (direct, both sides RC=0,
+byte-identical): Symfony
+DateTimeToLocalizedStringTransformer transform/
+reverseTransform in en/de_DE/fr_FR/ja_JP + pattern
+with UTC->America/New_York; Laravel Carbon
+translatedFormat + isoFormat('LLLL') in en/de/fr/
+zh_CN (tmp/r522/framework-date-*.txt). Note:
+Symfony Form date test files under the local
+PHPUnit 12 give identical results on the R521
+snapshot and current binary (34 tests, 34 errors +
+34 skipped on the transformer file; setUpBeforeClass
+interaction, pre-existing, not stage 5); oracle
+34/2 errors. Revisit with Symfony's own phpunit
+bridge when intl completes.
+
+Sweep wave-4 record (snapshot R521, recorded here
+per handoff): 10 projects, 86,897 tests, rust-only
+2,865 all Magento unlanded intl (IntlDateFormatter
+2,800 + dataset 52 + ResourceBundle 11 +
+IntlTimeZone 2); rest identical or blocked both
+sides; Psalm +724 with 1 rust-only IntlChar wording,
+cumulative 11,337/42,463. Four waves: 41 projects,
+284,515 tests, rust-only 4,782 of which 4,777 intl,
+non-intl 5 fixed (H1/H2/H6). H7 DateFormatter was
+the biggest unlock (this stage); Magento joins the
+intl acceptance retest list (CakePHP/CodeIgniter 4/
+Yii2/Faker/PhpSpreadsheet/Symfony/Magento). H4:
+Nextcloud posix site-unusable. H3 sodium:
+phpMyAdmin only suggests it. H9 ldap: Joomla
+transitive hard-require, 10 both-side errors, add
+to batch. Queue: intl -> phpredis -> H3/H4/H5/H8/H9
+-> bcmath/WordPress.
+
+## Next round (523): intl stage 6 — remaining small groups
+
+Suggested: ResourceBundle (last 6 functions) +
+IntlDatePatternGenerator, then Spoofchecker,
+breakiter family (IntlBreakIterator/
+IntlRuleBasedBreakIterator/
+IntlCodePointBreakIterator/IntlPartsIterator),
+UConverter, IntlChar; intl completion then
+acceptance retests (CakePHP/CodeIgniter 4/Yii2 +
+Faker/PhpSpreadsheet/Symfony intl group/Magento,
+Composer intl, Symfony blocked 1,972). Then
+phpredis, H3 sodium/H4 pcntl+posix/H5 pdo_pgsql/H8
+calendar+exif/H9 ldap batch assessment,
+bcmath/WordPress. Standing gaps: intl absent 9
+classes/6 functions, CGI SAPI, JIT, preload, live
+MySQL. README slim.

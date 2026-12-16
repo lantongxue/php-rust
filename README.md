@@ -10,52 +10,47 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-16，第 521 轮）
+## 当前状态（2026-12-16，第 522 轮）
 
-- 第 521 轮完成：**ext/intl stage 4 落地**。
-  NumberFormatter（16 个函数）、MessageFormatter
-  （10 个函数）、IntlListFormatter 忠实手写翻译
-  成 Rust、绑系统 ICU 74 的 C 接口
-  （unum_*/umsg_*/ulistfmt_*，不原样编译链接
-  ext/intl 的 C/C++；MessageFormatter 的方法差异
-  ——具名/缺失参数重写为紧凑编号模式后调
-  umsg_vformat、parse 用 unum_*/udat_* 子格式
-  解析器翻译——在 NOTES 如实记录）。
+- 第 522 轮完成：**ext/intl stage 5 落地**。
+  IntlDateFormatter（20 个函数）、IntlCalendar
+  （44）、IntlGregorianCalendar（4）、IntlTimeZone
+  （26）、IntlIterator 忠实手写翻译成 Rust、绑系统
+  ICU 74 的 C 接口（udat_*/ucal_*/uenum_*，不原样
+  编译链接 ext/intl 的 C/C++；时区以 ID 字符串持有、
+  formatter calendar 采用等价物等方法差异在 NOTES
+  如实记录）。
 - intl 现有面：`php -m` 40 个模块与 C 版逐字节
-  相同；类 8/22（Collator、Normalizer、Locale、
-  Transliterator、IntlException、NumberFormatter、
-  MessageFormatter、IntlListFormatter），函数
-  87/187，常量 170/170。缺席面明确列在 NOTES：
-  14 个类、100 个函数未注册（无静默 stub）。
-  三个新类的探针与 `--re intl` 对应段与 C 版
-  逐字节相同。
-- 本地测试：基线 1,152/1,152；终跑首跑
-  **1,152 通过 / 1,153**（A 724/725 + B 339 +
-  小目标 89；A 的 1 个失败是本地 e2e 函数总数
-  旧期望 1418，修正为 1444 后定向重跑 4/4
-  通过，合计 1,153）。新增 intl stage 4 e2e
-  1 个在 A。
+  相同；类 13/22，函数 181/187，常量 170/170。
+  缺席面明确列在 NOTES：9 个类、6 个函数
+  （resourcebundle_*）未注册（无静默 stub）。
+  `--re intl` 与 C 版的差异只有缺席面与类计数行。
+- 本地测试：基线 1,153/1,153；终跑首跑
+  **1,154/1,154**（A 726 + B 339 + 小目标 89）。
+  新增 intl stage 5 e2e 1 个在 A。
 - .phpt 对比组：**20,146 / 22,804**，未覆盖
-  **2,658**。oracle 通过 17,087 / 失败 362 /
-  跳过 2,697；Rust 通过 16,800 / 失败 649。
-  intl 单独：oracle 486/2/49，Rust 202 通过 /
-  286 失败（stage 4 关闭 74 个；286 中 280 个
-  为缺席类/函数面，余 6 个为既有 oom/gh17469）。
-- Rust 独有失败（C 版能过、Rust 版没过）：**287
-  个**（362→287）= intl 缺席面 284 + 跨扩展
-  intl 依赖 2 + session 老缺口 1；oracle 独有
-  0 个。
-- Symfony Translation：IntlFormatterTest 8/8、
-  MessageFormatterTest 3/3、TranslatorTest
-  162/162，oracle 与 Rust 双边一致全过。
-- 下一步：intl stage 5 优先 IntlDateFormatter
-  （含 calendar/timezone 依赖，扫测 H7 影响面
-  最大），其后 breakiter/resourcebundle/
-  spoofchecker/uconverter/uchar；再 bcmath/
-  sodium（H3）、calendar+exif（H8）、pcntl+posix
-  （H4）、pdo_pgsql（H5）、WordPress。intl 落地后
-  以 CakePHP/CodeIgniter 4/Yii2 + Faker/
-  PhpSpreadsheet/Symfony intl 组复测验收。
+  **2,658**。oracle 通过 17,092 / 失败 357 /
+  跳过 2,697；Rust 通过 16,993 / 失败 456。
+  intl 单独：oracle 486/2/49，Rust 388 通过 /
+  100 失败（stage 5 关闭 186 个；100 中 92 个为
+  缺席类面，余为既有 oom/gh17469 与 2 个双边
+  同失败）。
+- Rust 独有失败（C 版能过、Rust 版没过）：**100
+  个**（287→100）= intl 缺席面 98 + 跨扩展
+  IntlChar 依赖 1 + session 老缺口 1；oracle 独有
+  1 个（抖动）。
+- 框架日期探针：Symfony
+  DateTimeToLocalizedStringTransformer 四语言
+  transform/reverseTransform + Laravel Carbon
+  translatedFormat/isoFormat 四语言，oracle 与
+  Rust 双边逐字节相同。
+- 下一步：intl stage 6 收尾其余小类
+  （ResourceBundle/IntlDatePatternGenerator/
+  Spoofchecker/breakiter 家族/UConverter/
+  IntlChar），intl 完成后以 CakePHP/CodeIgniter 4/
+  Yii2 + Faker/PhpSpreadsheet/Symfony/Magento 复测
+  验收；其后 phpredis、H3/H4/H5/H8/H9 扩展批、
+  bcmath/WordPress。
 
 ## 已落地
 
@@ -66,9 +61,9 @@ uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
 xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、tokenizer、gmp、fileinfo、zlib、session、sockets、mbstring、
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite、
-intl（stage 1-4：Normalizer/Locale/IntlException/Transliterator/Collator/NumberFormatter/MessageFormatter/IntlListFormatter、grapheme/idn/locale 函数、170 常量）。
+intl（stage 1-5：Normalizer/Locale/IntlException/Transliterator/Collator/NumberFormatter/MessageFormatter/IntlListFormatter/IntlDateFormatter/IntlCalendar/IntlGregorianCalendar/IntlTimeZone/IntlIterator、grapheme/idn/locale 函数、170 常量）。
 
-仍阻塞：intl 其余 14 类/100 函数（分阶段手写翻译）、JIT、
+仍阻塞：intl 其余 9 类/6 函数（分阶段手写翻译）、JIT、
 preload、CGI 等其它 SAPI、live MySQL 成功路径。
 
 ## 构建与测试
