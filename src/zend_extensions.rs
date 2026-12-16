@@ -1522,14 +1522,14 @@ unsafe extern "C" fn zend_extension_message_dispatcher(
     mut num_args: ::core::ffi::c_int,
     mut args: ::core::ffi::VaList,
 ) {
-    let mut args = VaListImpl::from_va_list(args);
+    let mut args = args;
     let mut message: ::core::ffi::c_int = 0;
     let mut arg: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     if (*extension).message_handler.is_none() || num_args != 2 as ::core::ffi::c_int {
         return;
     }
-    message = args.arg::<::core::ffi::c_int>();
-    arg = args.arg::<*mut ::core::ffi::c_void>();
+    message = args.next_arg::<::core::ffi::c_int>();
+    arg = args.next_arg::<*mut ::core::ffi::c_void>();
     (*extension)
         .message_handler
         .expect("non-null function pointer")(message, arg);
@@ -2038,61 +2038,3 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 // ---------------------------------------------------------------------------
 // Fixups (hand-written, round 5).
 // ---------------------------------------------------------------------------
-
-// SysV AMD64 va_list, by value (24 bytes). Same hand-written struct as
-// rounds 4 (zend_API) and 5 (zend_ast, zend_ptr_stack, zend_llist); see
-// fixup-zend_API.py for the verification notes. x86_64 SysV-specific.
-#[repr(C)]
-pub struct VaListImpl {
-    gp_offset: u32,
-    fp_offset: u32,
-    overflow_arg_area: *mut ::core::ffi::c_void,
-    reg_save_area: *mut ::core::ffi::c_void,
-}
-
-fn va_list_align_up(x: usize, a: usize) -> usize {
-    (x + a - 1) & !(a - 1)
-}
-
-impl VaListImpl {
-    pub unsafe fn from_va_list(ap: ::core::ffi::VaList<'_>) -> VaListImpl {
-        ::std::mem::transmute(ap)
-    }
-
-    pub unsafe fn as_va_list(&mut self) -> ::core::ffi::VaList<'_> {
-        ::std::mem::transmute_copy(self)
-    }
-
-    pub unsafe fn arg<T: 'static>(&mut self) -> T {
-        let size = ::std::mem::size_of::<T>();
-        assert!(
-            size <= 8,
-            "php-c2rust VaListImpl::arg: type larger than 8 bytes is unsupported"
-        );
-        let is_fp = ::std::any::TypeId::of::<T>() == ::std::any::TypeId::of::<f64>()
-            || ::std::any::TypeId::of::<T>() == ::std::any::TypeId::of::<f32>();
-        if is_fp {
-            if self.fp_offset + 16 <= 48 + 16 * 16 {
-                let ptr =
-                    (self.reg_save_area as *mut u8).add(self.fp_offset as usize) as *const T;
-                self.fp_offset += 16;
-                return ::std::ptr::read_unaligned(ptr);
-            }
-            let ovf = va_list_align_up(self.overflow_arg_area as usize, 8);
-            self.overflow_arg_area = (ovf + 8) as *mut ::core::ffi::c_void;
-            return ::std::ptr::read_unaligned(ovf as *const T);
-        }
-        if self.gp_offset < 48 {
-            let ptr = (self.reg_save_area as *mut u8).add(self.gp_offset as usize);
-            self.gp_offset += 8;
-            let mut out = ::std::mem::MaybeUninit::<T>::uninit();
-            ::std::ptr::copy_nonoverlapping(ptr, out.as_mut_ptr() as *mut u8, size);
-            return out.assume_init();
-        }
-        let ovf = va_list_align_up(self.overflow_arg_area as usize, 8);
-        self.overflow_arg_area = (ovf + 8) as *mut ::core::ffi::c_void;
-        let mut out = ::std::mem::MaybeUninit::<T>::uninit();
-        ::std::ptr::copy_nonoverlapping(ovf as *const u8, out.as_mut_ptr() as *mut u8, size);
-        out.assume_init()
-    }
-}
