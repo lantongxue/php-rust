@@ -33,8 +33,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: 1.99.0
-      - name: Test safe hash algorithms
-        run: cargo test --locked -p php-hash-algorithms
+      - name: Test safe hash and password crates
+        run: cargo test --locked -p php-hash-algorithms -p php-password-kdf
       - name: Test portable build-date formatting
         shell: bash
         run: |

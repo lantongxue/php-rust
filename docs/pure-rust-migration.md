@@ -54,7 +54,7 @@ Use **Actions → Build binaries → Run workflow**, select
 
 | Mode | What it runs |
 | --- | --- |
-| `portable` | Runs the safe hash crate and build-date tests on Linux x86_64, Windows x64, and Apple Silicon macOS. Does not produce PHP binaries. |
+| `portable` | Runs the safe hash and password crates and build-date tests on Linux x86_64, Windows x64, and Apple Silicon macOS. Does not produce PHP binaries. |
 | `type-check` | Also type-checks the complete PHP crate on native Windows and macOS runners without root native linker inputs. Failures stay red and compiler logs are downloadable. |
 | `runtime` | Attempts the normal release builds and CLI smoke tests. Only uploads a PHP binary for jobs that actually build and pass the smoke test. Windows and macOS are not supported yet by the translated runtime. |
 
@@ -93,3 +93,13 @@ Zend callbacks still own the raw pointer-to-slice and digest-copy boundaries.
 There were 260 matching CRC comparisons against the unmodified round-521
 PHP executable (streaming and one-shot, including empty and binary data);
 both changed adapter modules type-checked for Windows x64 and Apple Silicon.
+
+The independent `php-password-kdf` crate now exercises a RustCrypto Argon2
+backend with no native C library dependency. Its code forbids unsafe, uses
+fallible allocation for the Argon2 block buffer, and compares tags with
+constant-time equality. The backend matched 144 legacy libargon2 fixtures
+(including Argon2i, Argon2id, v16 and v19), plus malformed or noncanonical
+encoding checks. The RustCrypto dependency has its own platform optimizations;
+this checkpoint does not claim all transitive Rust code is free of unsafe.
+The Zend password callbacks and native `-largon2` link remain unchanged until
+runtime integration and differential testing.
