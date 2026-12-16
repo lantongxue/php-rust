@@ -1,0 +1,8 @@
+[package]
+name = "php-hash-algorithms"
+version = "0.1.0"
+edition = "2021"
+description = "Safe Rust implementations of built-in PHP hash algorithms"
+license = "PHP-3.01"
+
+[dependencies]
