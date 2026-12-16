@@ -781,9 +781,9 @@ pub unsafe extern "C" fn file_magwarn1(
     mut f: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut va: crate::valist::VaListImpl;
-    va = crate::valist::VaListImpl::from_va_list(args.clone());
-    file_vmagwarn(f, va.as_va_list());
+    let mut va: ::core::ffi::VaList<'_>;
+    va = args.clone();
+    file_vmagwarn(f, va.clone());
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_magwarn(
@@ -791,9 +791,9 @@ pub unsafe extern "C" fn file_magwarn(
     mut f: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut va: crate::valist::VaListImpl;
-    va = crate::valist::VaListImpl::from_va_list(args.clone());
-    file_vmagwarn(f, va.as_va_list());
+    let mut va: ::core::ffi::VaList<'_>;
+    va = args.clone();
+    file_vmagwarn(f, va.clone());
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_fmtvarint(

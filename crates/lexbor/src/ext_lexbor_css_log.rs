@@ -15,19 +15,16 @@ extern "C" {
     fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    // Round 503: the definitions in crates/ext ext_lexbor_print take
-    // VaListImpl by value (24-byte struct), not core::ffi::VaList
-    // (C va_list pointer ABI); declaring VaList here segfaulted the
-    // invalid-selector error path. Match the definition ABI.
+    // Match the Rust VaList ABI used by the definitions in the ext crate.
     fn lexbor_vprintf_size(
         format: *const ::core::ffi::c_char,
-        va: crate::valist::VaListImpl,
+        va: ::core::ffi::VaList<'_>,
     ) -> size_t;
     fn lexbor_vsprintf(
         dst: *mut lxb_char_t,
         size: size_t,
         format: *const ::core::ffi::c_char,
-        va: crate::valist::VaListImpl,
+        va: ::core::ffi::VaList<'_>,
     ) -> size_t;
     fn lexbor_serialize_length_cb(
         data: *const lxb_char_t,
@@ -357,8 +354,8 @@ pub unsafe extern "C" fn lxb_css_log_format(
     let mut msg: *mut lxb_css_log_message_t = ::core::ptr::null_mut::<
         lxb_css_log_message_t,
     >();
-    let mut va: crate::valist::VaListImpl;
-    va = crate::valist::VaListImpl::from_va_list(args.clone());
+    let mut va: ::core::ffi::VaList<'_>;
+    va = args.clone();
     psize = lexbor_vprintf_size(format, va);
     if psize == LXB_PRINT_ERROR {
         return ::core::ptr::null_mut::<lxb_css_log_message_t>();
@@ -367,7 +364,7 @@ pub unsafe extern "C" fn lxb_css_log_format(
     if msg.is_null() {
         return ::core::ptr::null_mut::<lxb_css_log_message_t>();
     }
-    va = crate::valist::VaListImpl::from_va_list(args.clone());
+    va = args.clone();
     lexbor_vsprintf((*msg).text.data, psize, format, va);
     (*msg).text.length = psize;
     return msg;

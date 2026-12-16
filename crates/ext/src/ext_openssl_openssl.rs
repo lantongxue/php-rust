@@ -1,4 +1,3 @@
-use crate::valist::VaListImpl;
 #[repr(C)]
 pub struct _IO_wide_data {
     _private: [u8; 0],
@@ -5280,17 +5279,17 @@ unsafe extern "C" fn php_openssl_check_path_error(
     mut format: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut va: VaListImpl;
+    let mut va: ::core::ffi::VaList<'_>;
     let mut arg_name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
-    va = VaListImpl::from_va_list(args.clone());
+    va = args.clone();
     if type_0 == E_ERROR {
         zend_argument_error_variadic(
             zend_ce_value_error,
             arg_num,
             format,
-            va.as_va_list(),
+            va.clone(),
         );
     } else {
         arg_name = get_active_function_arg_name(arg_num);
@@ -5299,7 +5298,7 @@ unsafe extern "C" fn php_openssl_check_path_error(
             arg_name,
             type_0,
             format,
-            va.as_va_list(),
+            va.clone(),
         );
     };
 }

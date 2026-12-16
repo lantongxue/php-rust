@@ -1,4 +1,3 @@
-use crate::valist::VaListImpl;
 extern "C" {
 
 
@@ -993,10 +992,10 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut arg: VaListImpl;
+    let mut arg: ::core::ffi::VaList<'_>;
     let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    arg = VaListImpl::from_va_list(args.clone());
-    zend_vspprintf(&raw mut message, 0 as size_t, format, arg.as_va_list());
+    arg = args.clone();
+    zend_vspprintf(&raw mut message, 0 as size_t, format, arg.clone());
     if mysqli_globals.report_mode & MYSQLI_REPORT_STRICT as zend_long == 0 {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),

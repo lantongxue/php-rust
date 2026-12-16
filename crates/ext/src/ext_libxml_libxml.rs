@@ -1,4 +1,3 @@
-use crate::valist::VaListImpl;
 #[repr(C)]
 pub struct _IO_wide_data {
     _private: [u8; 0],
@@ -6485,7 +6484,7 @@ unsafe extern "C" fn php_libxml_internal_error_handler_ex(
     mut error_type: php_libxml_error_level,
     mut ctx: *mut ::core::ffi::c_void,
     mut msg: *const ::core::ffi::c_char,
-    mut ap: VaListImpl,
+    mut ap: ::core::ffi::VaList<'_>,
     mut line: ::core::ffi::c_int,
     mut column: ::core::ffi::c_int,
 ) {
@@ -6503,7 +6502,7 @@ unsafe extern "C" fn php_libxml_internal_error_handler_ex(
         &raw mut buf,
         0 as size_t,
         msg,
-        ap.as_va_list(),
+        ap.clone(),
     );
     let mut len_iter: size_t = len;
     while len_iter != 0
@@ -6565,7 +6564,7 @@ pub unsafe extern "C" fn php_libxml_error_handler_va(
     mut error_type: php_libxml_error_level,
     mut ctx: *mut ::core::ffi::c_void,
     mut msg: *const ::core::ffi::c_char,
-    mut ap: VaListImpl,
+    mut ap: ::core::ffi::VaList<'_>,
 ) {
     let mut line: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut column: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6881,8 +6880,8 @@ pub unsafe extern "C" fn php_libxml_pretend_ctx_error_ex(
     mut msg: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut args_0: VaListImpl;
-    args_0 = VaListImpl::from_va_list(args.clone());
+    let mut args_0: ::core::ffi::VaList<'_>;
+    args_0 = args.clone();
     php_libxml_internal_error_handler_ex(
         PHP_LIBXML_CTX_ERROR,
         NULL_1,
@@ -6905,8 +6904,8 @@ pub unsafe extern "C" fn php_libxml_ctx_error(
     mut msg: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut args_0: VaListImpl;
-    args_0 = VaListImpl::from_va_list(args.clone());
+    let mut args_0: ::core::ffi::VaList<'_>;
+    args_0 = args.clone();
     php_libxml_error_handler_va(PHP_LIBXML_CTX_ERROR, ctx, msg, args_0);
 }
 #[no_mangle]
@@ -6915,8 +6914,8 @@ pub unsafe extern "C" fn php_libxml_ctx_warning(
     mut msg: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut args_0: VaListImpl;
-    args_0 = VaListImpl::from_va_list(args.clone());
+    let mut args_0: ::core::ffi::VaList<'_>;
+    args_0 = args.clone();
     php_libxml_error_handler_va(PHP_LIBXML_CTX_WARNING, ctx, msg, args_0);
 }
 unsafe extern "C" fn php_libxml_structured_error_handler(
@@ -6936,8 +6935,8 @@ pub unsafe extern "C" fn php_libxml_error_handler(
     mut msg: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut args_0: VaListImpl;
-    args_0 = VaListImpl::from_va_list(args.clone());
+    let mut args_0: ::core::ffi::VaList<'_>;
+    args_0 = args.clone();
     php_libxml_error_handler_va(PHP_LIBXML_ERROR, ctx, msg, args_0);
 }
 #[no_mangle]

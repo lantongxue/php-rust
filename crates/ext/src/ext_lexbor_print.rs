@@ -1,4 +1,3 @@
-use crate::valist::VaListImpl;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -35,15 +34,15 @@ pub unsafe extern "C" fn lexbor_printf_size(
     mut args: ...
 ) -> size_t {
     let mut ret: size_t = 0;
-    let mut va: VaListImpl;
-    va = VaListImpl::from_va_list(args.clone());
+    let mut va: ::core::ffi::VaList<'_>;
+    va = args.clone();
     ret = lexbor_vprintf_size(format, va);
     return ret;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_vprintf_size(
     mut format: *const ::core::ffi::c_char,
-    mut va: VaListImpl,
+    mut va: ::core::ffi::VaList<'_>,
 ) -> size_t {
     let mut c: ::core::ffi::c_char = 0;
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -69,7 +68,7 @@ pub unsafe extern "C" fn lexbor_vprintf_size(
                         .wrapping_add(1 as size_t);
                 }
                 115 => {
-                    cdata = va.arg::<*const ::core::ffi::c_char>();
+                    cdata = va.next_arg::<*const ::core::ffi::c_char>();
                     size = size
                         .wrapping_add(
                             (format.offset_from(begin) as ::core::ffi::c_long as size_t)
@@ -77,7 +76,7 @@ pub unsafe extern "C" fn lexbor_vprintf_size(
                         );
                 }
                 83 => {
-                    str = va.arg::<*mut lexbor_str_t>();
+                    str = va.next_arg::<*mut lexbor_str_t>();
                     size = size
                         .wrapping_add(
                             (format.offset_from(begin) as ::core::ffi::c_long as size_t)
@@ -110,8 +109,8 @@ pub unsafe extern "C" fn lexbor_sprintf(
     mut args: ...
 ) -> size_t {
     let mut ret: size_t = 0;
-    let mut va: VaListImpl;
-    va = VaListImpl::from_va_list(args.clone());
+    let mut va: ::core::ffi::VaList<'_>;
+    va = args.clone();
     ret = lexbor_vsprintf(dst, size, format, va);
     return ret;
 }
@@ -120,7 +119,7 @@ pub unsafe extern "C" fn lexbor_vsprintf(
     mut dst: *mut lxb_char_t,
     mut size: size_t,
     mut format: *const ::core::ffi::c_char,
-    mut va: VaListImpl,
+    mut va: ::core::ffi::VaList<'_>,
 ) -> size_t {
     let mut c: ::core::ffi::c_char = 0;
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -165,7 +164,7 @@ pub unsafe extern "C" fn lexbor_vsprintf(
                         size,
                     );
                     dst = dst.offset(size as isize);
-                    cdata = va.arg::<*const ::core::ffi::c_char>();
+                    cdata = va.next_arg::<*const ::core::ffi::c_char>();
                     size = strlen(cdata);
                     if (end.offset_from(dst) as ::core::ffi::c_long as size_t) < size {
                         return end.offset_from(dst) as ::core::ffi::c_long as size_t;
@@ -188,7 +187,7 @@ pub unsafe extern "C" fn lexbor_vsprintf(
                         size,
                     );
                     dst = dst.offset(size as isize);
-                    str = va.arg::<*mut lexbor_str_t>();
+                    str = va.next_arg::<*mut lexbor_str_t>();
                     if (end.offset_from(dst) as ::core::ffi::c_long as size_t)
                         < (*str).length
                     {

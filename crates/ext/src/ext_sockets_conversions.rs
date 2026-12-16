@@ -1,4 +1,3 @@
-use crate::valist::VaListImpl;
 #[repr(C)]
 pub struct _IO_wide_data {
     _private: [u8; 0],
@@ -2607,7 +2606,7 @@ unsafe extern "C" fn do_from_to_zval_err(
     mut keys: *mut zend_llist,
     mut what_conv: *const ::core::ffi::c_char,
     mut fmt: *const ::core::ffi::c_char,
-    mut ap: VaListImpl,
+    mut ap: ::core::ffi::VaList<'_>,
 ) {
     let mut path: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -2639,7 +2638,7 @@ unsafe extern "C" fn do_from_to_zval_err(
         (*path.s).len = (*path.s).len.wrapping_sub(3 as size_t);
     }
     smart_str_0(&raw mut path);
-    user_msg_size = zend_vspprintf(&raw mut user_msg, 0 as size_t, fmt, ap.as_va_list())
+    user_msg_size = zend_vspprintf(&raw mut user_msg, 0 as size_t, fmt, ap.clone())
         as ::core::ffi::c_int;
     (*err).has_error = 1 as ::core::ffi::c_int;
     (*err).level = E_WARNING;
@@ -2670,8 +2669,8 @@ unsafe extern "C" fn do_from_zval_err(
     mut fmt: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut ap: VaListImpl;
-    ap = VaListImpl::from_va_list(args.clone());
+    let mut ap: ::core::ffi::VaList<'_>;
+    ap = args.clone();
     do_from_to_zval_err(
         &raw mut (*ctx).err,
         &raw mut (*ctx).keys,
@@ -2685,8 +2684,8 @@ unsafe extern "C" fn do_to_zval_err(
     mut fmt: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut ap: VaListImpl;
-    ap = VaListImpl::from_va_list(args.clone());
+    let mut ap: ::core::ffi::VaList<'_>;
+    ap = args.clone();
     do_from_to_zval_err(
         &raw mut (*ctx).err,
         &raw mut (*ctx).keys,

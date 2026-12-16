@@ -9,13 +9,11 @@
 //! this crate depends on nothing in the main crate (the translated
 //! modules talk to the rest of the translation through extern "C"
 //! declarations, resolved by the linker), and the main crate's
-//! harness depends on this crate. The only former cross-crate
-//! reference, `crate::zend_API::VaListImpl`, is replaced by the
-//! local `valist` module below (a verbatim copy).
+//! harness depends on this crate. Use the compiler-provided `VaList`
+//! to handle C variadic arguments without mirroring a platform ABI.
 //!
 //! New extension modules land here, not in the main crate.
 
-pub mod valist;
 pub mod ext_mysqli_mysqli;
 pub mod ext_mysqli_mysqli_api;
 pub mod ext_mysqli_mysqli_driver;

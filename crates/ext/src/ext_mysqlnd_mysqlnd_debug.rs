@@ -1,4 +1,3 @@
-use crate::valist::VaListImpl;
 extern "C" {
 
 
@@ -1885,7 +1884,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
     let mut message_line: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut message_line_len: ::core::ffi::c_uint = 0;
-    let mut args_0: VaListImpl;
+    let mut args_0: ::core::ffi::VaList<'_>;
     let mut flags: ::core::ffi::c_uint = (*self_0).flags;
     let mut pid_buffer: [::core::ffi::c_char; 10] = [0; 10];
     let mut time_buffer: [::core::ffi::c_char; 30] = [0; 30];
@@ -1992,8 +1991,8 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
         level_buffer[(::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
             .wrapping_sub(1 as usize) as usize] = '\0' as i32 as ::core::ffi::c_char;
     }
-    args_0 = VaListImpl::from_va_list(args.clone());
-    zend_vspprintf(&raw mut buffer, 0 as size_t, format, args_0.as_va_list());
+    args_0 = args.clone();
+    zend_vspprintf(&raw mut buffer, 0 as size_t, format, args_0.clone());
     message_line_len = zend_spprintf(
         &raw mut message_line,
         0 as size_t,

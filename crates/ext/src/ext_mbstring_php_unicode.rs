@@ -1,4 +1,3 @@
-use crate::valist::VaListImpl;
 extern "C" {
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
@@ -554,10 +553,10 @@ pub unsafe extern "C" fn php_unicode_is_prop(
     mut args: ...
 ) -> bool {
     let mut result: bool = false_0 != 0;
-    let mut va: VaListImpl;
-    va = VaListImpl::from_va_list(args.clone());
+    let mut va: ::core::ffi::VaList<'_>;
+    va = args.clone();
     loop {
-        let mut prop: ::core::ffi::c_int = va.arg::<::core::ffi::c_int>();
+        let mut prop: ::core::ffi::c_int = va.next_arg::<::core::ffi::c_int>();
         if prop < 0 as ::core::ffi::c_int {
             break;
         }

@@ -2332,9 +2332,9 @@ pub unsafe extern "C" fn file_printf(
     mut args: ...
 ) -> ::core::ffi::c_int {
     let mut rv: ::core::ffi::c_int = 0;
-    let mut ap: crate::valist::VaListImpl;
-    ap = crate::valist::VaListImpl::from_va_list(args.clone());
-    rv = file_vprintf(ms, fmt, ap.as_va_list());
+    let mut ap: ::core::ffi::VaList<'_>;
+    ap = args.clone();
+    rv = file_vprintf(ms, fmt, ap.clone());
     return rv;
 }
 unsafe extern "C" fn file_error_core(
@@ -2376,9 +2376,9 @@ pub unsafe extern "C" fn file_error(
     mut f: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut va: crate::valist::VaListImpl;
-    va = crate::valist::VaListImpl::from_va_list(args.clone());
-    file_error_core(ms, error, f, va.as_va_list(), 0 as size_t);
+    let mut va: ::core::ffi::VaList<'_>;
+    va = args.clone();
+    file_error_core(ms, error, f, va.clone(), 0 as size_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_magerror(
@@ -2386,9 +2386,9 @@ pub unsafe extern "C" fn file_magerror(
     mut f: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut va: crate::valist::VaListImpl;
-    va = crate::valist::VaListImpl::from_va_list(args.clone());
-    file_error_core(ms, 0 as ::core::ffi::c_int, f, va.as_va_list(), (*ms).line);
+    let mut va: ::core::ffi::VaList<'_>;
+    va = args.clone();
+    file_error_core(ms, 0 as ::core::ffi::c_int, f, va.clone(), (*ms).line);
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_oomem(mut ms: *mut magic_set, mut len: size_t) {

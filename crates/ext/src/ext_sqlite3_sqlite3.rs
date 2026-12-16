@@ -1,4 +1,3 @@
-use crate::valist::VaListImpl;
 extern "C" {
 
 
@@ -3858,10 +3857,10 @@ unsafe extern "C" fn php_sqlite3_error(
     mut format: *const ::core::ffi::c_char,
     mut args: ...
 ) {
-    let mut arg: VaListImpl;
+    let mut arg: ::core::ffi::VaList<'_>;
     let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    arg = VaListImpl::from_va_list(args.clone());
-    zend_vspprintf(&raw mut message, 0 as size_t, format, arg.as_va_list());
+    arg = args.clone();
+    zend_vspprintf(&raw mut message, 0 as size_t, format, arg.clone());
     if !db_obj.is_null() && (*db_obj).exception as ::core::ffi::c_int != 0 {
         zend_throw_exception(php_sqlite3_exception_ce, message, errcode as zend_long);
     } else {
