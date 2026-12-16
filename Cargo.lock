@@ -152,6 +152,7 @@ name = "php-c2rust-standard"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-password-kdf",
  "php-hash-algorithms",
 ]
 

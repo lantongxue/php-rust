@@ -230,38 +230,6 @@ extern "C" {
         size: size_t,
         should_throw: bool,
     ) -> zend_result;
-    fn argon2_hash(
-        t_cost: uint32_t,
-        m_cost: uint32_t,
-        parallelism: uint32_t,
-        pwd: *const ::core::ffi::c_void,
-        pwdlen: size_t,
-        salt: *const ::core::ffi::c_void,
-        saltlen: size_t,
-        hash: *mut ::core::ffi::c_void,
-        hashlen: size_t,
-        encoded: *mut ::core::ffi::c_char,
-        encodedlen: size_t,
-        type_0: argon2_type,
-        version: uint32_t,
-    ) -> ::core::ffi::c_int;
-    fn argon2_verify(
-        encoded: *const ::core::ffi::c_char,
-        pwd: *const ::core::ffi::c_void,
-        pwdlen: size_t,
-        type_0: argon2_type,
-    ) -> ::core::ffi::c_int;
-    fn argon2_error_message(
-        error_code: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn argon2_encodedlen(
-        t_cost: uint32_t,
-        m_cost: uint32_t,
-        parallelism: uint32_t,
-        saltlen: uint32_t,
-        hashlen: uint32_t,
-        type_0: argon2_type,
-    ) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2689,20 +2657,47 @@ unsafe extern "C" fn php_password_argon2_needs_rehash(
     return new_time_cost != time_cost || new_memory_cost != memory_cost
         || new_threads != threads;
 }
-unsafe extern "C" fn php_password_argon2_hash(
+// SAFETY: both pointers must be live Zend strings with len readable bytes.
+// The callback cannot return a view into those allocations.
+unsafe fn with_password_bytes<R>(
+    first: *const zend_string,
+    second: *const zend_string,
+    use_bytes: impl FnOnce(&[u8], &[u8]) -> R,
+) -> R {
+    unsafe {
+        let first = ::core::slice::from_raw_parts((&raw const (*first).val).cast(), (*first).len);
+        let second = ::core::slice::from_raw_parts((&raw const (*second).val).cast(), (*second).len);
+        use_bytes(first, second)
+    }
+}
+
+fn argon2_compat_error(error: php_password_kdf::Error) -> &'static ::core::ffi::CStr {
+    use php_password_kdf::{Error, ParameterError};
+    match error {
+        Error::Allocation => c"Memory allocation error",
+        Error::Parameters(ParameterError::MemoryTooLittle) => c"Memory cost is too small",
+        Error::Parameters(ParameterError::MemoryTooMuch) => c"Memory cost is too large",
+        Error::Parameters(ParameterError::TimeTooSmall) => c"Time cost is too small",
+        Error::Parameters(ParameterError::ThreadsTooFew) => c"Too few lanes",
+        Error::Parameters(ParameterError::ThreadsTooMany) => c"Too many lanes",
+        Error::Parameters(ParameterError::PwdTooLong) => c"Password is too long",
+        Error::Parameters(ParameterError::SaltTooShort) => c"Salt is too short",
+        Error::Parameters(ParameterError::SaltTooLong) => c"Salt is too long",
+        Error::Parameters(ParameterError::OutputTooShort) => c"Output is too short",
+        Error::Parameters(ParameterError::OutputTooLong) => c"Output is too long",
+        _ => c"Encoding failed",
+    }
+}
+unsafe fn php_password_argon2_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
-    mut type_0: argon2_type,
+    variant: php_password_kdf::Variant,
 ) -> *mut zend_string {
     let mut option_buffer: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut salt: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut out: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut encoded: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut time_cost: size_t = PHP_PASSWORD_ARGON2_TIME_COST as size_t;
     let mut memory_cost: size_t = PHP_PASSWORD_ARGON2_MEMORY_COST as size_t;
     let mut threads: size_t = PHP_PASSWORD_ARGON2_THREADS as size_t;
-    let mut encoded_len: size_t = 0;
-    let mut status: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if !options.is_null()
         && {
             option_buffer = zend_hash_str_find(
@@ -2716,41 +2711,8 @@ unsafe extern "C" fn php_password_argon2_hash(
     {
         memory_cost = zval_get_long(option_buffer) as size_t;
     }
-    if memory_cost
-        > (if (0xffffffff as ::core::ffi::c_ulong)
-            < (1 as ::core::ffi::c_ulong)
-                << (if (32 as usize)
-                    < (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                        .wrapping_mul(8 as usize)
-                        .wrapping_sub(10 as usize)
-                        .wrapping_sub(1 as usize)
-                {
-                    32 as usize
-                } else {
-                    (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                        .wrapping_mul(8 as usize)
-                        .wrapping_sub(10 as usize)
-                        .wrapping_sub(1 as usize)
-                })
-        {
-            0xffffffff as ::core::ffi::c_uint as size_t
-        } else {
-            (1 as size_t)
-                << (if (32 as usize)
-                    < (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                        .wrapping_mul(8 as usize)
-                        .wrapping_sub(10 as usize)
-                        .wrapping_sub(1 as usize)
-                {
-                    32 as usize
-                } else {
-                    (::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                        .wrapping_mul(8 as usize)
-                        .wrapping_sub(10 as usize)
-                        .wrapping_sub(1 as usize)
-                })
-        }) || memory_cost < ARGON2_MIN_MEMORY as size_t
-    {
+    let max_memory = (u32::MAX as usize).min(1usize << (usize::BITS - 11).min(32));
+    if memory_cost > max_memory || memory_cost < ARGON2_MIN_MEMORY as size_t {
         zend_value_error(
             b"Memory cost is outside of allowed memory range\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2805,68 +2767,41 @@ unsafe extern "C" fn php_password_argon2_hash(
     if salt.is_null() {
         return ::core::ptr::null_mut::<zend_string>();
     }
-    out = zend_string_alloc(32 as size_t, 0 as ::core::ffi::c_int != 0)
-        as *mut zend_string;
-    encoded_len = argon2_encodedlen(
-        time_cost as uint32_t,
-        memory_cost as uint32_t,
-        threads as uint32_t,
-        (*salt).len as uint32_t,
-        (*out).len as uint32_t,
-        type_0,
-    );
-    encoded = zend_string_alloc(
-        encoded_len.wrapping_sub(1 as size_t),
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    status = argon2_hash(
-        time_cost as uint32_t,
-        memory_cost as uint32_t,
-        threads as uint32_t,
-        &raw const (*password).val as *const ::core::ffi::c_char
-            as *const ::core::ffi::c_void,
-        (*password).len,
-        &raw mut (*salt).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        (*salt).len,
-        &raw mut (*out).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-        (*out).len,
-        &raw mut (*encoded).val as *mut ::core::ffi::c_char,
-        encoded_len,
-        type_0,
-        ARGON2_VERSION_NUMBER as ::core::ffi::c_int as uint32_t,
-    );
-    zend_string_release_ex(out as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    zend_string_release_ex(salt as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    if status != ARGON2_OK as ::core::ffi::c_int {
-        zend_string_efree(encoded as *mut zend_string);
-        zend_value_error(
-            b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-            argon2_error_message(status),
-        );
-        return ::core::ptr::null_mut::<zend_string>();
+    let cost = php_password_kdf::Cost {
+        memory: memory_cost as u32,
+        time: time_cost as u32,
+        lanes: threads as u32,
+    };
+    let encoded = unsafe {
+        with_password_bytes(password, salt, |password, salt| {
+            php_password_kdf::encode(variant, cost, password, salt)
+        })
+    };
+    zend_string_release_ex(salt, false);
+    match encoded {
+        Ok(encoded) => zend_string_init(encoded.as_ptr().cast(), encoded.len(), false),
+        Err(error) => {
+            let message = argon2_compat_error(error);
+            zend_value_error(c"%s".as_ptr(), message.as_ptr());
+            ::core::ptr::null_mut()
+        }
     }
-    *(&raw mut (*encoded).val as *mut ::core::ffi::c_char)
-        .offset((*encoded).len as isize) = 0 as ::core::ffi::c_char;
-    return encoded;
 }
 unsafe extern "C" fn php_password_argon2i_verify(
-    mut password: *const zend_string,
-    mut hash: *const zend_string,
+    password: *const zend_string,
+    hash: *const zend_string,
 ) -> bool {
-    return ARGON2_OK as ::core::ffi::c_int
-        == argon2_verify(
-            &raw const (*hash).val as *const ::core::ffi::c_char,
-            &raw const (*password).val as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            (*password).len,
-            Argon2_i,
-        );
+    unsafe {
+        with_password_bytes(password, hash, |password, hash| {
+            php_password_kdf::verify(php_password_kdf::Variant::I, password, hash)
+        })
+    }
 }
 unsafe extern "C" fn php_password_argon2i_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {
-    return php_password_argon2_hash(password, options, Argon2_i);
+    return php_password_argon2_hash(password, options, php_password_kdf::Variant::I);
 }
 #[no_mangle]
 pub static mut php_password_algo_argon2i: php_password_algo = unsafe {
@@ -2898,23 +2833,20 @@ pub static mut php_password_algo_argon2i: php_password_algo = unsafe {
     }
 };
 unsafe extern "C" fn php_password_argon2id_verify(
-    mut password: *const zend_string,
-    mut hash: *const zend_string,
+    password: *const zend_string,
+    hash: *const zend_string,
 ) -> bool {
-    return ARGON2_OK as ::core::ffi::c_int
-        == argon2_verify(
-            &raw const (*hash).val as *const ::core::ffi::c_char,
-            &raw const (*password).val as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            (*password).len,
-            Argon2_id,
-        );
+    unsafe {
+        with_password_bytes(password, hash, |password, hash| {
+            php_password_kdf::verify(php_password_kdf::Variant::Id, password, hash)
+        })
+    }
 }
 unsafe extern "C" fn php_password_argon2id_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {
-    return php_password_argon2_hash(password, options, Argon2_id);
+    return php_password_argon2_hash(password, options, php_password_kdf::Variant::Id);
 }
 #[no_mangle]
 pub static mut php_password_algo_argon2id: php_password_algo = unsafe {

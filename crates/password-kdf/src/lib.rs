@@ -1,6 +1,7 @@
 //! Password-hash data and memory handling, independent of the Zend ABI.
 #![forbid(unsafe_code)]
 
+pub use argon2::Error as ParameterError;
 use argon2::{Algorithm, Argon2, Block, Params, Version};
 use base64ct::{Base64Unpadded, Encoding};
 use subtle::ConstantTimeEq;

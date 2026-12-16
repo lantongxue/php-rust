@@ -13,3 +13,4 @@ path = "src/lib.rs"
 
 libc = "0.2"
 php-hash-algorithms = { path = "../hash-algorithms" }
+php-password-kdf = { path = "../password-kdf" }

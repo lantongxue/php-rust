@@ -61,13 +61,6 @@ fn main() {
     );
     println!("cargo:rustc-link-search=native={}", pcre2_lib.display());
     println!("cargo:rustc-link-lib=pcre2-8");
-    // Round 514: system libargon2 for ext/standard/password.c
-    // (libargon2-dev 20190702 installed via apt, .deb in
-    // tmp/r514/debs; oracle rebuilt --with-password-argon2
-    // links -largon2 the same way). HAVE_ARGON2LIB in the
-    // re-transpiled password module needs argon2_hash/verify/
-    // encodedlen/error_message.
-    println!("cargo:rustc-link-lib=argon2");
     // Bake the library dir into the binary so it runs without
     // LD_LIBRARY_PATH (propagates to every final binary/test binary
     // that depends on this crate, like the fcontext objects below).

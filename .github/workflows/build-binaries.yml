@@ -116,7 +116,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential pkg-config libsqlite3-dev libonig-dev zlib1g-dev libargon2-dev libxml2-dev libssl-dev libcurl4-openssl-dev libzip-dev libgd-dev libgmp-dev libicu-dev
+          sudo apt-get install -y build-essential pkg-config libsqlite3-dev libonig-dev zlib1g-dev libxml2-dev libssl-dev libcurl4-openssl-dev libzip-dev libgd-dev libgmp-dev libicu-dev
 
       - name: Install system libraries (macOS)
         if: runner.os == 'macOS'
