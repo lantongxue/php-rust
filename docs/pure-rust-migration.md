@@ -85,3 +85,11 @@ state. All three changed modules type-check on Windows x64 and Apple Silicon
 macOS. On Linux, 52 URL-encoding comparisons matched the legacy SIMD path,
 and the CRC32 fallback contract passed its unit test. Other translated
 modules still need a native portability audit.
+
+The safe hash crate now also owns the three CRC-32 kernels. It generates
+their immutable lookup tables from the polynomials at compile time, replacing
+four mutable generated tables across the hash and standard extensions.
+Zend callbacks still own the raw pointer-to-slice and digest-copy boundaries.
+There were 260 matching CRC comparisons against the unmodified round-521
+PHP executable (streaming and one-shot, including empty and binary data);
+both changed adapter modules type-checked for Windows x64 and Apple Silicon.

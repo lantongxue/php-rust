@@ -1,6 +1,8 @@
 //! Slice-based, incremental algorithms. The Zend ABI stays in the caller.
 #![forbid(unsafe_code)]
 
+pub mod crc;
+
 pub const ADLER32_INIT: u32 = 1;
 pub const FNV32_INIT: u32 = 0x811c_9dc5;
 pub const FNV64_INIT: u64 = 0xcbf2_9ce4_8422_2325;
