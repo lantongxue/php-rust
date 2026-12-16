@@ -13371,3 +13371,218 @@ Vendor dirs: composer in ~/workspace/composer, laravel
 in ~/workspace/laravel, symfony in ~/workspace/symfony
 (all gitignored); bootstrap recipes in the R508/R513/
 R515 sections.
+## Round 517 (2026-12-16): OPcache actually starts (sweep H1/H2); intl inventory + oracle probe, stage 1 = R518
+
+Priority insert from ecosystem sweep wave 1 (report
+~/workspace/ecosystem-sweep/REPORT.md): H1 OPcache CLI not
+started + H2 PHPStan 128M crash before intl translation
+proper. H1 consumed the round's implementation budget, so
+intl stage 1 is R518 (inventory + oracle target probe below,
+no intl Rust code yet — not rushed).
+
+### H1 root cause (plain) and fix
+
+The harness never actually started OPcache. It registered
+the ini entries and function table by hand, hand-set the
+"Opcode Caching is disabled for CLI" failure reason, and
+registered a fake hook-less Zend extension entry; it never
+ran the real module MINIT / extension startup / post-startup
+sequence (zend_jit_init was an abort stub and hooking
+zend_compile_file was feared to break run_script). So
+accel_startup_ok stayed false even with
+opcache.enable_cli=1, and the API correctly reported "not
+properly started". Same under -S, where the oracle starts
+OPcache by default (cli-server is not plain CLI for the
+enable_cli check) and Rust did not.
+
+Fix (harness.rs + accelerator wrappers + JIT lifecycle):
+- Removed the fake extension registration and hand-registered
+  ini table; real start_accel_extension +
+  zend_startup_extensions run once (OPCACHE_STARTUP Once,
+  before module-startup boundary so -S starts it before
+  listening), then the zend_post_startup_cb
+  (accel_post_startup) is dispatched and cleared manually
+  (full zend_post_startup would redo gc/call-stack setup the
+  harness owns elsewhere).
+- Hand-written JIT lifecycle in zend_alloc_shim.rs
+  (init memsets jit_globals; activate/deactivate/restart/
+  shutdown/protect/unprotect/startup no-ops) replacing 8
+  abort stubs; compiling entry points (zend_jit_op_array
+  etc.) stay abort stubs so a leaked jit on=1 stays loud.
+  Explicit opcache.jit=tracing degrades to disabled via the
+  existing zend_jit_check_support FAILURE (measured:
+  oracle jit enabled/on/kind5, Rust enabled=false/on=false/
+  kind5/buffer 0 — recorded divergence, JIT untranslated).
+- Per-request re-arm (function table + compile hooks are
+  rebuilt/reset every request): persistent_compile_file /
+  stream-open / resolve-path hooks, chdir override
+  (accel_override_chdir), file-function overrides,
+  accel_extension_activate, zm_activate_zend_accelerator;
+  request_tail runs accel_deactivate +
+  accel_post_deactivate. First-request double-install guard:
+  post_startup already installed chdir/file overrides on the
+  same table, re-saving the accel handler as orig recursed
+  (stack overflow measured on chdir) — skip when handler is
+  already the accel one.
+- compile_file_primary now compiles through the
+  zend_compile_file pointer (C php_execute_script does), so
+  the primary script is cached/optimized and phar:// main
+  scripts see the phar hook.
+- Preload: explicit degradation, not a crash. Real preload
+  runs a full php_request_startup/shutdown cycle inside
+  module startup; measured segfault in
+  zend_activate_modules over the harness registry. Before
+  this round preload was silently ignored (accelerator
+  never started). Now: stderr warning "opcache.preload is
+  not supported in this build yet, preloading skipped",
+  directive nulled for accel_finish_startup, cache keeps
+  working; ini_get still reports the value,
+  preload_statistics absent (oracle has it) — recorded gap.
+
+Measured vs oracle (identical): enable_cli=1
+compile_file/is_script_cached/get_status enabled all
+bool(true); default CLI get_status bool(false),
+enable_cli "0"; enable=0+enable_cli=1 bool(false);
+--ri "Zend OPcache" head identical default and enable_cli;
+php -m 39=39 byte-identical; status scripts/hits/misses,
+invalidate, reset, chdir, file_override
+file_exists/is_file/is_readable identical; -S three
+requests [true,0,1,1] [true,1,1,1] [true,2,1,1] identical
+both sides (after file_update_protection age; fresh-file
+first requests miss both sides).
+
+Twig H1 tests (FilesystemTest
+testLoadSkipsTheFileCheckWhenOpcacheHasTheFile +
+testLoadChecksTheFileWhenBytecodeInvalidationIsForced):
+oracle 2/2, Rust 2/2. H1 closed.
+
+### H2 disposition: closed, same root
+
+Carbon PHPStan fixture (tests/PHPStan/project.neon, level 0,
+default configured 128M worker limit): oracle [OK] No
+errors, Rust [OK] No errors (was: worker crash at 128M,
+passed from 160M). No separate memory work needed; the
+unstarted accelerator was the difference. Logs
+tmp/r517/carbon-phpstan-{oracle,rust}.log,
+twig-{oracle,rust}.log.
+
+### Sweep queue recorded
+
+H3 sodium around bcmath (hard-blocks phpMyAdmin/Magento;
+~5,273 lines, 32 .phpt, libsodium runtime present, dev
+headers absent). H4 pcntl+posix after intl, before
+soap/xsl/ftp (67+63 .phpt). H5 pdo_pgsql after intl/bcmath
+(Doctrine DBAL suite startup).
+
+### intl inventory + oracle target probe (stage 1 = R518)
+
+User decision stands: ext/intl C++ must be translated to
+Rust (hand-translation, faithful), ICU 74 system library
+bound via its C API like other system libs; no compiling/
+linking ext/intl C++ as-is. Method deviation from pure
+c2rust recorded here and in README.
+
+Inventory (~/workspace/php-src/ext/intl, measured):
+34 C++ files / 10,497 lines, 37 C files / 9,288 lines,
+68 headers / 11,605 lines, total 31,390. (Not only 3 C
+TUs: php_intl.c/intl_convert.c/intl_error.c are the core,
+many groups are also C and c2rust-able in later stages.)
+537 .phpt (tests 519, listformatter 9, uchar 5,
+formatter 2, locale 2). Stub surface: php_intl.stub.php
+187 functions / 27 constants / IntlException; classes
+Collator, IntlBreakIterator, IntlCalendar, IntlChar (59
+methods, 666 constants), IntlCodePointBreakIterator,
+IntlDateFormatter, IntlDatePatternGenerator,
+IntlException, IntlGregorianCalendar, IntlIterator,
+IntlPartsIterator, IntlRuleBasedBreakIterator,
+IntlTimeZone, Locale, MessageFormatter, Normalizer
+(3 static methods), NumberFormatter, ResourceBundle,
+Spoofchecker, Transliterator, UConverter,
+IntlListFormatter; common 141 U_* constants.
+
+Oracle rebuilt --enable-intl (php-src source untouched;
+configure flags only), probed, then pre-intl oracle binary
+restored from tmp/r517/php-oracle-before (md5
+a8193dfefff353431d4ace39b4f95b48 both) so the .phpt
+comparison below is same-oracle as R516. Target surface:
+php -m gains intl between iconv and json (40 modules,
+line 13 of -m output); extension #17, version 8.5.15-dev;
+--ri intl: ICU 74.2, ICU Data 74.2, TZData 2023c,
+Unicode 15.1; ini intl.default_locale (no value),
+intl.error_level 0, intl.use_exceptions Off; 187
+functions, 170 constants, 22 classes (probe order:
+Collator, NumberFormatter, IntlListFormatter, Normalizer,
+Locale, MessageFormatter, IntlDateFormatter,
+IntlDatePatternGenerator, ResourceBundle, Transliterator,
+IntlTimeZone, IntlCalendar, IntlGregorianCalendar,
+Spoofchecker, IntlException, IntlIterator,
+IntlBreakIterator, IntlRuleBasedBreakIterator,
+IntlCodePointBreakIterator, IntlPartsIterator,
+UConverter, IntlChar); loaded-extension order and full
+--re intl (6,377 lines) in tmp/r517/{probe-oracle-intl,
+re-intl,ri-intl,php-m-oracle-intl}.txt. Normalizer probed:
+NFC of e+combining acute = single codepoint, isNormalized
+false on decomposed, getRawDecomposition returns the
+decomposed form; IntlException carries code; default
+locale en_US_POSIX in this environment.
+
+R518 plan: c2rust core C TUs (php_intl.c, intl_convert.c,
+intl_error.c, common/common_error.c), hand-translate
+intl_convertcpp.cpp equivalents + common constants +
+registrar layer, ICU C API bindings via crates/ext
+build.rs (icuuc/icui18n), land loadable module at correct
+php -m position with ini/IntlException/error functions/
+constants + Normalizer first; absent classes/functions
+listed explicitly (no silent stubs); widen all 537 intl
+.phpt into the set (19,609 -> 20,146, uncovered
+3,195 -> 2,658) with per-class disposition; Symfony/
+Composer intl shrink probe.
+
+### Verification
+
+Baseline (clean sequential, HEAD 5a6838e): A 720 + B 339 +
+small 89 = 1,148 passed, 0 failed.
+Final: A 720 passed + 1 failed of 721 (new e2e
+round517_opcache_cli_enable passes; the failure is
+end_to_end_cli_error_display_headers_sent_round52,
+served-warning body empty — parallel server-test flake
+class, single rerun passes in 0.24s; first-run numbers
+kept), B 339, small 89. Total passed 1,148 of 1,149.
+php -m 39=39 byte-identical.
+
+.phpt comparison (16 chunks, all EXIT:0, merge asserted
+19,609; 2026-12-16 03:05:23-03:23:14 UTC): set
+19,609/22,804, oracle 16,604 pass / 355 fail / 2,650
+skip, rust 16,604 pass / 355 fail, rust-only 1
+(session_regenerate_id_cookie CGI, unchanged),
+oracle-only 1 (runtime_compile_time_binary_operands —
+the R516 rust-side flake landed on the oracle this time),
+both-fail 354. kind-diff vs R516: 12 excluding
+string(N)/Build Date run-variable categories
+(truncation 8, mail_log 2, unclassified 2 = phar gh20732
+x2 sides embedding chunk cwd r516 -> r517, both-sides
+identical); vs R487 anchor: 6 (truncation 4, mail_log 2,
+unclassified 0). Ledger unchanged: 19,609 covered +
+3,195 not yet covered = 22,804.
+
+Environment: dev-package/symlink loss 53 (oracle intl
+configure) and 54 (mid-round restart; libzip/libgd etc.
+gone, binary would not load) — restored from saved debs
+(tmp/r497+r498+r504+r513+r514+r517/debs + apt cache),
+manual ln -sf sqlite3/onig/xml2/heif, libheif.pc stub
+recreated. apt-get update/install was too slow and was
+killed; dpkg of cached debs sufficed (some dependency
+configuration errors, headers/.pc unpacked; libsqlite3-dev
+version skew vs installed runtime noted). gdb not
+available after restart (apt cache cleared); preload crash
+localized by temporary eprintln instrumentation, removed
+after (main_main.rs restored from git, no diff).
+
+## Next round (518): intl stage 1
+
+As planned above. Then bcmath/sodium (H3) around each
+other, pcntl+posix (H4) after intl before soap/xsl/ftp,
+pdo_pgsql (H5) after intl/bcmath, WordPress. Standing
+gaps: CGI SAPI, JIT (explicit jit=tracing degrades to
+disabled), preload (explicit warning + skip), live MySQL,
+intl (R518+). README stays slim.

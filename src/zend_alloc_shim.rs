@@ -2158,6 +2158,66 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 }
 
 // ---------------------------------------------------------------------------
+// JIT lifecycle entry points (ext/opcache/jit/zend_jit.c, round 517) —
+// FAITHFUL no-ops for a build whose JIT never runs, hand-written.
+//
+// Round 517 starts the real accelerator (accel_startup /
+// accel_post_startup / RINIT), which calls these unconditionally:
+// zend_jit_init from accel_startup, zend_jit_activate from the RINIT,
+// zend_jit_deactivate from accel_deactivate, zend_jit_restart on a
+// cache restart, zend_jit_shutdown from accel_shutdown, and
+// zend_jit_protect/unprotect around SHM class persistence (guarded by
+// jit_globals.on there). The JIT compiler itself stays untranslated
+// (round-22 assessment: DynASM + fixed-register ABI), and
+// zend_jit_check_support above reports FAILURE, which makes
+// accel_post_startup clear JIT_G(enabled)/JIT_G(on) before any JIT
+// buffer is reserved — so every caller here is on a path where C with
+// JIT disabled does nothing observable either: zend_jit_init is just
+// the globals ctor (memset; the trace-cache init has no observable
+// state while the JIT is off), and activate/deactivate/restart/
+// shutdown/protect/unprotect only touch JIT buffers/handlers that do
+// not exist. zend_jit_startup is unreachable for the same reason (it
+// needs JIT_G(enabled) && a reserved buffer); it is a no-op rather
+// than an abort so a future caller change degrades to "JIT off"
+// instead of killing the process. The compiling entry points
+// (zend_jit_op_array/script/blacklist_function/save_restart_point)
+// stay gen-shim abort stubs: reaching one would mean JIT_G(on) leaked
+// true, which must stay loud.
+// ---------------------------------------------------------------------------
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_init() {
+    // zend_jit_globals_ctor (zend_jit.c:3701): memset + trace caches.
+    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
+    ::core::ptr::write_bytes(jg, 0, 1);
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_activate() {}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_deactivate() {}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_restart() {}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_shutdown() {}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_protect() {}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_unprotect() {}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_startup(
+    _jit_buffer: *mut ::core::ffi::c_void,
+    _size: usize,
+    _reattached: bool,
+) {
+}
+
+// ---------------------------------------------------------------------------
 // `sapi_getenv` (main/SAPI.c:1046, round 16) — FAITHFUL, hand-written.
 //
 // The C:

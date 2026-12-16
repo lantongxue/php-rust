@@ -8028,7 +8028,7 @@ unsafe extern "C" fn zend_accel_inheritance_cache_find(
     }
     return ::core::ptr::null_mut::<zend_inheritance_cache_entry>();
 }
-unsafe extern "C" fn persistent_stream_open_function(
+pub unsafe extern "C" fn persistent_stream_open_function(
     mut handle: *mut zend_file_handle,
 ) -> zend_result {
     if !accel_globals.cache_persistent_script.is_null() {
@@ -8053,7 +8053,7 @@ unsafe extern "C" fn persistent_stream_open_function(
     }
     return accelerator_orig_zend_stream_open_function.expect("non-null function pointer")(handle);
 }
-unsafe extern "C" fn persistent_zend_resolve_path(
+pub unsafe extern "C" fn persistent_zend_resolve_path(
     mut filename: *mut zend_string,
 ) -> *mut zend_string {
     if !file_cache_only && accel_globals.accelerator_enabled as ::core::ffi::c_int != 0 {
@@ -12798,6 +12798,43 @@ unsafe extern "C" fn accel_activate() {
             accel_globals.preloaded_internal_run_time_cache_size,
         );
     }
+}
+// Round 517 (harness): the harness rebuilds the function table every
+// request, so the chdir override accel_post_startup installs once in
+// C must be re-installed per request (same reason phar re-installs
+// its handlers). This mirrors the post_startup snippet exactly:
+// save the current (fresh) chdir handler as orig_chdir and replace
+// it with zif_accel_chdir. No-op unless the accelerator started.
+#[no_mangle]
+pub unsafe extern "C" fn accel_override_chdir() {
+    if !accel_globals.enabled || !accel_startup_ok {
+        return;
+    }
+    let func = zend_hash_str_find_ptr(
+        compiler_globals.function_table,
+        b"chdir\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
+    ) as *mut zend_function;
+    if !func.is_null() && (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
+        // On the first request accel_post_startup already installed
+        // the override on this same table; re-saving it as
+        // orig_chdir would make zif_accel_chdir call itself.
+        let accel_handler =
+            Some(zif_accel_chdir as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> ())
+                as zif_handler;
+        if (*func).internal_function.handler != accel_handler {
+            orig_chdir = (*func).internal_function.handler;
+            (*func).internal_function.handler = accel_handler;
+        }
+    }
+}
+
+// Round 517 (harness): per-script extension activate hook
+// (accel_activate above), exposed for the harness's request startup;
+// C runs it via zend_activate_extensions in zend_activate.
+#[no_mangle]
+pub unsafe extern "C" fn accel_extension_activate() {
+    accel_activate();
 }
 static mut opcache_extension_entry: zend_extension = unsafe {
     _zend_extension {

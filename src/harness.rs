@@ -114,6 +114,7 @@ use php_c2rust_ext::ext_fileinfo_fileinfo as finfo;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
+use crate::ext_opcache_zend_accelerator as accel;
 use crate::ext_date as dt;
 use crate::main_php_ini as ini;
 use crate::zend_ini as zi;
@@ -1292,66 +1293,20 @@ pub unsafe fn request_startup() {
         // crash. Nothing frees it in tests (process lifetime).
         z::zend_version_info = libc::strdup(z::ZEND_CORE_VERSION_INFO.as_ptr());
         z::zend_version_info_length = 57;
-        // Round 22: the OPcache version-info line. In C,
-        // php_module_startup (main/main.c:2395) calls
-        // zend_startup_extensions(), which runs each Zend
-        // extension's startup and then zend_append_version_info
-        // (Zend/zend_extensions.c:199). OPcache's startup
-        // (accel_startup) returns SUCCESS even when it disables
-        // itself for CLI, so the line is appended even though
-        // opcache never starts. The harness never runs
-        // accel_startup (zend_jit_init is an abort stub), so the
-        // append is done directly with a hand-built entry carrying
-        // the translated opcache_extension_entry's fields
-        // (ext/opcache/ZendAccelerator.c:5340): name
-        // "Zend OPcache", version PHP_VERSION, author
-        // "Zend Technologies", copyright "Copyright (c)", URL
-        // "http://www.zend.com/". The URL is what
-        // _zend_extension_string prints as "<...>" (ext/reflection/
-        // php_reflection.c:1411) — without it `--rz "Zend OPcache"`
-        // lost the `<http://www.zend.com/>` tail (round 31).
-        let mut ext: z::zend_extension = std::mem::zeroed();
-        ext.name = b"Zend OPcache\0".as_ptr() as *const c_char;
-        ext.version = mm::PHP_VERSION.as_ptr();
-        ext.author = b"Zend Technologies\0".as_ptr() as *const c_char;
-        ext.URL = b"http://www.zend.com/\0".as_ptr() as *const c_char;
-        ext.copyright = b"Copyright (c)\0".as_ptr() as *const c_char;
-        z::zend_append_version_info(&raw const ext);
-        // Round 31: register the same hand-built entry in
-        // `zend_extensions` (zend_register_extension,
-        // Zend/zend_extensions.c), so `get_loaded_extensions(true)`
-        // returns ["Zend OPcache"], `ReflectionZendExtension("Zend
-        // OPcache")` constructs, and `-m` prints the [Zend Modules]
-        // section — C registers it at module startup
-        // (ext/opcache/ZendAccelerator.c: accel_startup calls
-        // zend_register_extension; zend_startup_extensions() then
-        // runs its startup hook). The mechanism
-        // (`zend_startup_extensions_mechanism`, Zend/zend.c:
-        // zend_startup) inits the llist with the right element size
-        // + persistent flag; the harness never called it, so the
-        // list sat zero-sized (size 0) and
-        // `zend_llist_add_element` would have copied 0 bytes.
-        // `zend_register_extension` copies the struct into the list
-        // (the stack-local `ext` above may die), and its
-        // NEW_EXTENSION dispatch walks the still-empty list (a
-        // no-op). Every hook in the entry is NULL, and every list
-        // walk (executor EXT_STMT/FCALL handlers, activator /
-        // deactivator, add_zendext_info) NULL-checks before
-        // calling, so registration is inert for execution. The
-        // list is never destroyed (the harness never calls
-        // zend_shutdown_extensions), so the entry persists across
-        // requests; the Once keeps registration to one.
+        // Round 517: the OPcache Zend-extension entry is the real
+        // translated one now. C registers it in the module MINIT
+        // (zm_startup_zend_accelerator -> start_accel_extension) and
+        // zend_startup_extensions() then runs accel_startup +
+        // zend_append_version_info; the harness does both in the
+        // OPCACHE_STARTUP Once at the end of the module-startup
+        // region below (it needs the module registry, the ini
+        // system and the compile/resolve/stream pointers wired).
+        // Rounds 22/31 hand-built a hook-less entry here because
+        // accel_startup would have called the zend_jit_init abort
+        // stub; the JIT lifecycle entry points are faithful no-ops
+        // now (zend_alloc_shim.rs), so only the list mechanism
+        // (zend_startup, Zend/zend.c:959) is set up here.
         ze::zend_startup_extensions_mechanism();
-        // Per-module struct copies: the pointer needs a transmute
-        // (same pattern as the printf wiring — zend.rs's and
-        // zend_extensions.rs's `_zend_extension` are distinct Rust
-        // types with identical layout).
-        ze::zend_register_extension(
-            std::mem::transmute::<*mut z::zend_extension, *mut ze::zend_extension>(
-                &raw mut ext,
-            ),
-            std::ptr::null_mut(),
-        );
     });
     // Round 19: main/main.c:2365 sets zuv.html_errors = 1
     // unconditionally in php_module_startup (it is never synced
@@ -1690,36 +1645,18 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
-        // Round 15: opcache table (ext/opcache/zend_accelerator_module.c)
-        // — registers the 54 opcache.* directives into
-        // ZCG(accel_directives) so opcache_get_configuration() reports
-        // the C defaults. The extension itself is NOT started (no
-        // zm_startup_opcache): accel_startup would call zend_jit_init
-        // (an abort stub while the JIT TUs are untranslated) and hook
-        // zend_compile_file, which would break run_script.
-        // accel_startup_ok stays false, so the API functions return
-        // false exactly like the C oracle with opcache.enable_cli=0.
-        let oc_ini = &raw const oc::ini_entries as *const zi::zend_ini_entry_def;
-        let result = zi::zend_register_ini_entries_ex(
-            oc_ini,
-            OPCACHE_MODULE_NUMBER,
-            crate::zend::MODULE_PERSISTENT,
-        );
-        assert_eq!(result, zi::SUCCESS);
-        // Round 22: the CLI-disabled outcome of accel_startup
-        // (ext/opcache/ZendAccelerator.c:3409-3413): with
-        // opcache.enable_cli=0 on a CLI SAPI it sets
-        // accel_startup_ok = false and calls
-        // zps_startup_failure("Opcode Caching is disabled for CLI",
-        // ...), which sets zps_api_failure_reason — the string the
-        // MINFO (zend_accel_info) prints as its "Startup Failed"
-        // row. The harness never runs accel_startup (it would call
-        // zend_jit_init, an abort stub), so the outcome is set
-        // directly here, next to the opcache ini table. The string
-        // is a byte literal: zps_api_failure_reason is a
-        // `*const c_char` the MINFO only reads.
-        crate::ext_opcache_zend_accelerator::zps_api_failure_reason =
-            b"Opcode Caching is disabled for CLI\0".as_ptr() as *const c_char;
+        // Round 517: the opcache ini table is NOT registered here
+        // any more. In C, accel_startup registers it
+        // (zend_accel_register_ini_entries) after accel_globals_ctor
+        // + zend_jit_init, so the on_modify handlers write into
+        // freshly-constructed globals and read php.ini/-d values
+        // from configuration_hash. Registering it here (round 15)
+        // left accel_globals zeroed-but-written and, worse, the
+        // accelerator itself never started: opcache.enable_cli=1
+        // still reported "has not been properly started" (ecosystem
+        // sweep H1, Twig). The OPCACHE_STARTUP Once below runs the
+        // real sequence; nothing between here and there reads an
+        // opcache.* entry.
         // Round 16: date table (ext/date/php_date.c, 5 entries +
         // terminator: date.timezone/date.default_latitude/
         // date.default_longitude/date.sunset_zenith/
@@ -4624,6 +4561,97 @@ pub unsafe fn request_startup() {
         let result = opt::zend_optimizer_startup();
         assert_eq!(result, opt::SUCCESS);
     });
+    // Round 517: start the real OPcache accelerator (ecosystem
+    // sweep H1: opcache.enable_cli=1 left it "not properly started",
+    // Twig cache tests; under -S it was likewise never up, while the
+    // oracle runs it by default there). Mirror C's sequence
+    // (main/main.c:2387-2428): the module MINIT registers the Zend
+    // extension (zm_startup_zend_accelerator ->
+    // start_accel_extension), zend_startup_extensions() runs
+    // accel_startup (globals ctor, zend_jit_init no-op, ini table
+    // registration reading configuration_hash, the enable_cli CLI
+    // check, zend_post_startup_cb = accel_post_startup), then
+    // zend_post_startup() dispatches accel_post_startup (SHM,
+    // compile/stream/resolve hooks over the phar hooks installed by
+    // the wiring above, chdir/file-function overrides, blacklist,
+    // SHM interned strings, preload, inheritance-cache hooks).
+    // Only the cb dispatch of zend_post_startup is mirrored: its
+    // gc_init/zend_call_stack_init/startup_done/global_map_ptr_last
+    // effects already live elsewhere in the harness (round 510).
+    // Once per process, at the end of the module-startup region:
+    // the registry, ini system, function table and compile pointers
+    // accel_startup/post_startup need are all up, and the -S
+    // server's module-startup-only pass runs it before listening,
+    // like C. With opcache.enable_cli=0 on the CLI (the default)
+    // accel_startup takes the zps_startup_failure path and nothing
+    // is hooked — byte-for-byte the old behaviour, now produced by
+    // the real code instead of the round-22 hand-set failure reason.
+    static OPCACHE_STARTUP: Once = Once::new();
+    OPCACHE_STARTUP.call_once(|| unsafe {
+        accel::start_accel_extension();
+        ze::zend_startup_extensions();
+        // Round 517: preloading is not supported yet. The real
+        // accel_finish_startup_preload runs a full
+        // php_request_startup/php_request_shutdown cycle inside
+        // module startup; the harness lifecycle is not that cycle
+        // (zend_activate_modules over the harness registry
+        // segfaults — measured), and before this round the preload
+        // directive was silently ignored because the accelerator
+        // never started. Keep the cache, drop the preload with an
+        // explicit warning instead of crashing: null the directive
+        // accel_finish_startup checks (ini_get still reports the
+        // configured value; opcache_get_status has no
+        // preload_statistics — recorded gap, NOTES).
+        if !accel::accel_globals.accel_directives.preload.is_null()
+            && *accel::accel_globals.accel_directives.preload != 0
+        {
+            eprintln!(
+                "Zend OPcache: opcache.preload is not supported in this build yet, preloading skipped"
+            );
+            accel::accel_globals.accel_directives.preload = std::ptr::null_mut();
+        }
+        if let Some(cb) = z::zend_post_startup_cb {
+            z::zend_post_startup_cb = None;
+            let result = cb();
+            assert_eq!(result, z::SUCCESS);
+        }
+    });
+    // Round 517: per-request accelerator re-arm. C installs the
+    // hooks once at post_startup and runs the RINIT per request;
+    // the harness rebuilds the function table and resets the
+    // compile/resolve/stream pointers (wiring above) every request,
+    // so when the accelerator is up the outer hooks and the
+    // chdir/file-function overrides must be re-installed on the
+    // fresh table (the accelerator_orig_* pointers saved at
+    // post_startup still hold the phar/base implementations, which
+    // is exactly the chain C has). Then the RINIT
+    // (zm_activate_zend_accelerator: request_time, restart check,
+    // SHM reader enter, pcre-cache reset) and the extension
+    // activate hook, in C's zend_activate order (extensions first,
+    // then module RINITs — accel_activate only memsets the preload
+    // run-time cache, so the order is unobservable here).
+    if accel::accel_startup_ok {
+        unsafe {
+            let compile_fn: unsafe extern "C" fn(
+                *mut accel::zend_file_handle,
+                ::core::ffi::c_int,
+            ) -> *mut accel::zend_op_array = accel::persistent_compile_file;
+            c::zend_compile_file = Some(std::mem::transmute(compile_fn));
+            let stream_open_fn: unsafe extern "C" fn(
+                *mut accel::zend_file_handle,
+            ) -> accel::zend_result = accel::persistent_stream_open_function;
+            z::zend_stream_open_function = Some(std::mem::transmute(stream_open_fn));
+            let resolve_fn: unsafe extern "C" fn(
+                *mut accel::zend_string,
+            ) -> *mut accel::zend_string = accel::persistent_zend_resolve_path;
+            z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
+            accel::accel_override_chdir();
+            oc::zend_accel_override_file_functions();
+            accel::accel_extension_activate();
+            let result = accel::zm_activate_zend_accelerator(0, OPCACHE_MODULE_NUMBER);
+            assert_eq!(result, accel::SUCCESS);
+        }
+    }
     // Round 68: mirror the end of C's php_module_startup
     // (main/main.c:2426-2497): `module_initialized = true`, then the
     // deprecated/removed-directive check ("Check for deprecated
@@ -7032,12 +7060,19 @@ unsafe fn compile_file_primary(
             std::mem::transmute(zend_string_init(cpath.as_ptr(), path.len(), false));
     }
     fh.primary_script = true;
-    let op_array = s::compile_file(&mut fh, s::ZEND_REQUIRE);
+    // Round 517: compile through the zend_compile_file pointer,
+    // like C's php_execute_script — with OPcache up the primary
+    // script is cached/optimized too (and phar's hook sees a
+    // phar:// main script); the direct s::compile_file call
+    // bypassed both hooks. The pointer is wired in
+    // request_startup (base -> phar -> persistent when started).
+    let compile = c::zend_compile_file.expect("zend_compile_file wired");
+    let op_array = compile(std::mem::transmute(&mut fh), s::ZEND_REQUIRE);
     // The scanner module's extern declaration of this fn is private;
     // call the public definition in zend_stream.rs instead (same
     // function, same layout — the handle pointer is transmuted).
     zs::zend_destroy_file_handle(std::mem::transmute(&mut fh));
-    Some(std::mem::transmute(op_array))
+    Some(op_array)
 }
 
 /// Round 40: compile bytes through the translated `zend_compile_file`
@@ -8971,6 +9006,18 @@ unsafe fn request_tail() {
     // with the other deactivates, before the ini restore like
     // C's zend_deactivate_modules.
     phar::zm_deactivate_phar(0, 0);
+    // Round 517: OPcache post-deactivate (accel_post_deactivate,
+    // the module entry's post_deactivate_func: release the cached
+    // cwd string, discard a bailout-left pending-ce cache, safe-
+    // unlock SHM, counted/accelerator_enabled = false) plus the
+    // extension deactivate hook (accel_deactivate -> JIT no-op).
+    // C runs post-deactivate after zend_deactivate destroys
+    // resources; the cwd string is request-allocated and the SHM
+    // unlock must happen before the next request's RINIT reader-
+    // enter, both satisfied here with the other deactivates. The
+    // function itself no-ops when the accelerator never started.
+    accel::accel_deactivate();
+    accel::accel_post_deactivate();
     // Round 499: php_libxml_post_deactivate moved after the
     // resource destroy below (C: zend_post_deactivate_modules
     // runs after zend_deactivate destroys resources; resetting

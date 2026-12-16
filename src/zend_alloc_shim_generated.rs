@@ -85,44 +85,14 @@ pub static mut zend_flf_functions: *mut *mut zend_function = ::core::ptr::null_m
 pub static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void = ::core::ptr::null_mut();
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_activate() {
-    eprintln!("php-c2rust shim: zend_jit_activate called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_blacklist_function(op_array: *mut zend_op_array) {
     eprintln!("php-c2rust shim: zend_jit_blacklist_function called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_deactivate() {
-    eprintln!("php-c2rust shim: zend_jit_deactivate called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_init() {
-    eprintln!("php-c2rust shim: zend_jit_init called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_op_array(op_array: *mut zend_op_array, script: *mut zend_script,) -> ::core::ffi::c_int {
     eprintln!("php-c2rust shim: zend_jit_op_array called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_protect() {
-    eprintln!("php-c2rust shim: zend_jit_protect called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_restart() {
-    eprintln!("php-c2rust shim: zend_jit_restart called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();
 }
 
@@ -139,25 +109,8 @@ pub unsafe extern "C" fn zend_jit_script(script: *mut zend_script) -> ::core::ff
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_shutdown() {
-    eprintln!("php-c2rust shim: zend_jit_shutdown called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool) {
-    eprintln!("php-c2rust shim: zend_jit_startup called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub static mut zend_jit_startup_ok: bool = false;
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_unprotect() {
-    eprintln!("php-c2rust shim: zend_jit_unprotect called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
 // Round 499: abort-stubs for the ext/lexbor symbols ext/dom calls
 // (HTML5 parser/serializer, CSS selectors, encoding). The dom core
 // is translated; the bundled lexbor library is not yet, so these

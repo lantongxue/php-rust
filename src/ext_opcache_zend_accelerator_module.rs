@@ -3751,10 +3751,18 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function;
         if !old_function.is_null() {
-            orig_file_exists = (*old_function).internal_function.handler;
-            (*old_function).internal_function.handler = Some(
+            // Round 517 (harness): the function table is rebuilt per
+            // request and this override re-runs on it; on the first
+            // request accel_post_startup already installed it, and
+            // re-saving the accel handler as the original would make
+            // it call itself. Skip when already installed.
+            let accel_handler = Some(
                 accel_file_exists as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
             ) as zif_handler;
+            if (*old_function).internal_function.handler != accel_handler {
+                orig_file_exists = (*old_function).internal_function.handler;
+                (*old_function).internal_function.handler = accel_handler;
+            }
         }
         old_function = zend_hash_str_find_ptr(
             compiler_globals.function_table,
@@ -3763,10 +3771,18 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function;
         if !old_function.is_null() {
-            orig_is_file = (*old_function).internal_function.handler;
-            (*old_function).internal_function.handler = Some(
+            // Round 517 (harness): the function table is rebuilt per
+            // request and this override re-runs on it; on the first
+            // request accel_post_startup already installed it, and
+            // re-saving the accel handler as the original would make
+            // it call itself. Skip when already installed.
+            let accel_handler = Some(
                 accel_is_file as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
             ) as zif_handler;
+            if (*old_function).internal_function.handler != accel_handler {
+                orig_is_file = (*old_function).internal_function.handler;
+                (*old_function).internal_function.handler = accel_handler;
+            }
         }
         old_function = zend_hash_str_find_ptr(
             compiler_globals.function_table,
@@ -3775,10 +3791,18 @@ pub unsafe extern "C" fn zend_accel_override_file_functions() {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function;
         if !old_function.is_null() {
-            orig_is_readable = (*old_function).internal_function.handler;
-            (*old_function).internal_function.handler = Some(
+            // Round 517 (harness): the function table is rebuilt per
+            // request and this override re-runs on it; on the first
+            // request accel_post_startup already installed it, and
+            // re-saving the accel handler as the original would make
+            // it call itself. Skip when already installed.
+            let accel_handler = Some(
                 accel_is_readable as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
             ) as zif_handler;
+            if (*old_function).internal_function.handler != accel_handler {
+                orig_is_readable = (*old_function).internal_function.handler;
+                (*old_function).internal_function.handler = accel_handler;
+            }
         }
     }
 }
