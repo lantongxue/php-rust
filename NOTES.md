@@ -14033,3 +14033,150 @@ uconverter/uchar. Then bcmath/sodium (H3),
 pcntl+posix (H4), pdo_pgsql (H5), WordPress.
 Standing gaps: intl absent 17 classes/126 functions,
 CGI SAPI, JIT, preload, live MySQL. README slim.
+
+## Round 521 (2026-12-16): intl stage 4 — NumberFormatter + MessageFormatter + IntlListFormatter
+
+NumberFormatter (16 functions), MessageFormatter (10
+functions) and IntlListFormatter landed: upstream
+ext/intl formatter/*.c and listformatter/*.c (C, ICU
+unum_*/ulistfmt_*) and msgformat/*.cpp (C++, ICU
+MessageFormat) hand-translated to Rust binding system
+ICU 74 C API (*_74 symbols); no ext/intl C/C++ compiled
+or linked as-is. New files
+crates/intl/src/ext_intl_stage4_common.rs (shared
+check-status/utf8/arg helpers),
+ext_intl_numberformatter.rs (83 typed constants incl.
+deprecated TYPE_CURRENCY with #[Deprecated(since:
+'8.3')] attribute, 17 methods, clone via unum_clone,
+NOT_SERIALIZABLE), ext_intl_listformatter.rs (final,
+NO_DYNAMIC_PROPERTIES, uncloneable, 6 constants),
+ext_intl_messageformatter.rs (112-byte object,
+orig_format + tz_set, clone via umsg_clone,
+NOT_SERIALIZABLE). ext_functions 61 -> 87 entries in
+oracle-subset order (numfmt_* after intl_error_name,
+msgfmt_* after locale_minimize_subtags).
+
+Method deviation (MessageFormatter): the object holds a
+real UMessageFormat (umsg_open/clone/applyPattern/
+getLocale) so pattern syntax errors, locale and
+clone/setPattern state semantics are ICU's own.
+Formatting mirrors msgformat_helpers.cpp conversion
+(types re-derived from the current pattern per argument
+for __toString re-entrancy; named integer = int64,
+numbered = int32 range errors; date via
+intl_zval_to_millis DateTimeInterface branch,
+IntlCalendar branch unreachable while absent), then
+rewrites named/missing arguments to a compact numbered
+pattern (missing -> quoted literal "{name}", named
+integer outside int32 and NUL-containing plain strings
+-> quoted literals) and calls umsg_vformat with a
+fabricated SysV x86_64 va_list (the C API supports only
+numbered arguments). PHP default timezone is frozen at
+first format (upstream tz_set subformat caching; frozen
+zone name kept in the arg_types field, upstream's
+arg-type cache, since types are recomputed) and applied
+as ICU default timezone around the temporary formatter.
+Parsing is translated from MessageFormat::parse
+semantics with unum_*/udat_* subformat parsers
+(umsg_vparse's string convention is unsafe): named
+arguments U_ARGUMENT_TYPE_MISMATCH, plural/select/
+selectordinal U_MESSAGE_PARSE_ERROR, choice branch
+literal match yielding its limit, gaps filled with 0,
+duplicate last-wins, trailing text ignored.
+
+Intl surface now: classes 8/22 (Collator, Normalizer,
+Locale, Transliterator, IntlException,
+NumberFormatter, MessageFormatter, IntlListFormatter),
+functions 87/187, constants 170/170, php -m 40 modules
+byte-identical to oracle. NumberFormatter/
+MessageFormatter/IntlListFormatter --re intl sections
+and all 26 new function sections byte-identical to
+oracle; function list order-preserving subset. Probe
+(~110 cases: format/parse/currency/attributes/symbols/
+pattern/locale/errors/clone/unconstructed, named/
+mixed/missing/plural/select/choice/selectordinal/date
+timezone/DateTime/re-entrant/parse cases, list types/
+widths/errors) byte-identical oracle vs rust
+(tmp/r521/probe-*.txt).
+
+Absent (no silent stubs): classes 14/22:
+IntlDateFormatter, IntlDatePatternGenerator,
+ResourceBundle, IntlTimeZone, IntlCalendar,
+IntlGregorianCalendar, Spoofchecker, IntlIterator,
+IntlBreakIterator, IntlRuleBasedBreakIterator,
+IntlCodePointBreakIterator, IntlPartsIterator,
+UConverter, IntlChar. functions 100/187: intlcal_create_instance,intlcal_get_keyword_values_for_locale,intlcal_get_now,intlcal_get_available_locales,intlcal_get,intlcal_get_time,intlcal_set_time,intlcal_add,intlcal_set_time_zone,intlcal_after,intlcal_before,intlcal_set,intlcal_roll,intlcal_clear,intlcal_field_difference,intlcal_get_actual_maximum,intlcal_get_actual_minimum,intlcal_get_day_of_week_type,intlcal_get_first_day_of_week,intlcal_get_least_maximum,intlcal_get_greatest_minimum,intlcal_get_locale,intlcal_get_maximum,intlcal_get_minimal_days_in_first_week,intlcal_set_minimal_days_in_first_week,intlcal_get_minimum,intlcal_get_time_zone,intlcal_get_type,intlcal_get_weekend_transition,intlcal_in_daylight_time,intlcal_is_lenient,intlcal_is_set,intlcal_is_equivalent_to,intlcal_is_weekend,intlcal_set_first_day_of_week,intlcal_set_lenient,intlcal_get_repeated_wall_time_option,intlcal_equals,intlcal_get_skipped_wall_time_option,intlcal_set_repeated_wall_time_option,intlcal_set_skipped_wall_time_option,intlcal_from_date_time,intlcal_to_date_time,intlcal_get_error_code,intlcal_get_error_message,intlgregcal_create_instance,intlgregcal_set_gregorian_change,intlgregcal_get_gregorian_change,intlgregcal_is_leap_year,datefmt_create,datefmt_get_datetype,datefmt_get_timetype,datefmt_get_calendar,datefmt_set_calendar,datefmt_get_timezone_id,datefmt_get_calendar_object,datefmt_get_timezone,datefmt_set_timezone,datefmt_set_pattern,datefmt_get_pattern,datefmt_get_locale,datefmt_set_lenient,datefmt_is_lenient,datefmt_format,datefmt_format_object,datefmt_parse,datefmt_localtime,datefmt_get_error_code,datefmt_get_error_message,resourcebundle_create,resourcebundle_get,resourcebundle_count,resourcebundle_locales,resourcebundle_get_error_code,resourcebundle_get_error_message,intltz_count_equivalent_ids,intltz_create_default,intltz_create_enumeration,intltz_create_time_zone,intltz_create_time_zone_id_enumeration,intltz_from_date_time_zone,intltz_get_canonical_id,intltz_get_display_name,intltz_get_dst_savings,intltz_get_equivalent_id,intltz_get_error_code,intltz_get_error_message,intltz_get_gmt,intltz_get_id,intltz_get_offset,intltz_get_raw_offset,intltz_get_region,intltz_get_tz_data_version,intltz_get_unknown,intltz_get_windows_id,intltz_get_id_for_windows_id,intltz_has_same_rules,intltz_to_date_time_zone,intltz_use_daylight_time,intltz_get_iana_id
+
+Baseline (clean sequential, splits opt0 -j1): builds
+all RC=0; tests 1,152/1,152 (A 724, B 339, small 89).
+Toolchain loss 59 mid-round (runtime restart: /tmp
+libs + sqlite3/onig/xml2/curl/gmp/argon2 dev symlinks
+gone, libzip/libgd runtime libs gone); restored
+/tmp/r519libs from ecosystem-sweep libs copy +
+recreated dev symlinks, oracle/rust binaries verified
+ldd-clean before continuing. Final first run: builds
+all RC=0; A 724/725 (1 local e2e function-count
+expectation 1418 -> 1444 for +26 functions, corrected
+to measured value, targeted rerun 4/4 ok incl.
+round519/520/521), B 339/339, small 89; total
+1,152/1,153 first run, 1,153 after local e2e
+correction. +1 e2e
+round521_intl_stage4_number_message_list_formatter in
+A only (A now 725; round519/520 count expectations
+61/5 -> 87/8, NumberFormatter-absent booleans now
+true); B byte-identical (md5
+81f9e1ac7afef016cfd2b3cc0a734875 unchanged).
+
+Intl-only .phpt: 537 total, oracle 486 pass / 2 fail /
+49 skip, rust 202 pass / 286 fail (R520: 128/360;
++74 closed by stage 4; remaining 286 = 280 absent
+class/function surface + 5 oom + gh17469, all
+pre-existing).
+Full .phpt comparison, set 20,146/22,804, uncovered
+2,658: all 16 chunks EXIT:0, merge totals asserted.
+Oracle 17,087 pass / 362 fail / 2,697 skip (R520
+17,090/359; 4 proc_open both-fail flakes this run),
+rust 16,800 pass / 649 fail / 0 notrun, rust-only 287
+(362 -> 287: 74 intl closed + socket_send flake out,
+in=[]; = intl absent 284 + cross-ext intl deps Zend
+bug78770 IntlChar + date bug-gh11600
+IntlDateFormatter + session_regenerate_id_cookie 1),
+oracle-only 0, both-fail 362. kind-diff vs R520: 41
+total (string(N) 32, truncation 4, mail_log 2,
+unclassified 3 = bug81019 absent-class change
+NumberFormatter -> IntlDateFormatter + phar gh20732
+chunk-cwd x2 sides); vs R487 anchor: 20 total
+(string(N) 10, truncation 4, mail_log 2, Build Date
+4, unclassified 0).
+Symfony Translation both sides: IntlFormatterTest
+8/8 (11 assertions), MessageFormatterTest 3/3,
+TranslatorTest 162/162 (201 assertions), oracle and
+rust identical, RC=0.
+
+Sweep wave-3 scheduling input recorded: H7 intl
+impact order IntlDateFormatter biggest (CakePHP
+460+324, CodeIgniter 127, Yii 181+56) >
+MessageFormatter (CI ~253, Cake 76) >
+transliterator_* 232 (R520 landed) > NumberFormatter
+104 > IntlCalendar CI 77. Stage 4 Number+Message
+aligns; NEXT stage 5 must prioritise IntlDateFormatter
+(+ calendar/timezone dependencies) before remaining
+small groups. Acceptance after intl: retest
+Cake/CI/Yii + Faker/PhpSpreadsheet/Symfony intl. H8
+calendar+exif small batch-assess with H3 sodium. H4
+pcntl+posix (Workerman Feature hard-requires). Wave-3
+snapshot R519 framework 29,985 + Psalm 1,315,
+rust-only 1,911 all intl, non-intl 0, H6 retest
+closed.
+
+## Next round (522): intl stage 5 — IntlDateFormatter first
+
+Suggested per H7: IntlDateFormatter with its
+IntlCalendar/IntlGregorianCalendar/IntlTimeZone
+dependencies (largest remaining groups), then
+breakiter/resourcebundle/spoofchecker/uconverter/
+uchar/datepatterngenerator. Then bcmath/sodium (H3)
+with calendar+exif (H8) batch assessment, pcntl+posix
+(H4), pdo_pgsql (H5), WordPress. Standing gaps: intl
+absent 14 classes/100 functions, CGI SAPI, JIT,
+preload, live MySQL. README slim.

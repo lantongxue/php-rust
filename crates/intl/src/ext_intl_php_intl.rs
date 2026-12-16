@@ -7,7 +7,9 @@
 // stubbed; full list in NOTES R518). Round 519 stage 2 added
 // grapheme/idn/locale (41 functions); round 520 stage 3 adds
 // Collator + Transliterator (61 functions, 5/22 classes);
-// absent 17 classes / 126 functions listed in NOTES R520.
+// round 521 stage 4 adds NumberFormatter + MessageFormatter +
+// IntlListFormatter (87 functions, 8/22 classes); absent
+// 14 classes / 100 functions listed in NOTES R521.
 #[repr(C)]
 pub struct _zend_unserialize_data {
     _private: [u8; 0],
@@ -2859,11 +2861,11 @@ pub unsafe extern "C" fn zm_startup_intl(
     // harness registers ini_entries Once in INI_INIT.
     register_php_intl_symbols(module_number);
     collator_register_Collator_symbols(module_number);
-    // Round 518 stage 1 ABSENT: NumberFormatter registrar not yet translated.
-    // Round 518 stage 1 ABSENT: IntlListFormatter registrar not yet translated.
+    formatter_register_class(); // Round 521 stage 4
+    listformatter_register_class(); // Round 521 stage 4
     normalizer_register_Normalizer_class();
     locale_register_Locale_class(); // Round 519 stage 2
-    // Round 518 stage 1 ABSENT: MessageFormatter registrar not yet translated.
+    msgformat_register_class(); // Round 521 stage 4
     // Round 518 stage 1 ABSENT: IntlDateFormatter registrar not yet translated.
     // Round 518 stage 1 ABSENT: IntlDatePatternGenerator registrar not yet translated.
     // Round 518 stage 1 ABSENT: ResourceBundle registrar not yet translated.
@@ -3048,7 +3050,7 @@ static mut arginfo_normalizer_get_raw_decomposition: [zend_internal_arg_info; 3]
     },
     default_value: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 3];
-pub static mut ext_functions: [zend_function_entry; 62] = [_zend_function_entry {
+pub static mut ext_functions: [zend_function_entry; 88] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
     arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -3056,7 +3058,7 @@ pub static mut ext_functions: [zend_function_entry; 62] = [_zend_function_entry 
     flags: 0,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 62];
+}; 88];
 unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3833,6 +3835,246 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
         _zend_function_entry {
+            fname: b"numfmt_create\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_create
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_CREATE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_format\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_format
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_FORMAT
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_parse
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_PARSE
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_format_currency\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_format_currency
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_FORMAT_CURRENCY
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_parse_currency\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_parse_currency
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_PARSE_CURRENCY
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_set_attribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_set_attribute
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_ATTRIBUTE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_get_attribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_get_attribute
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ATTRIBUTE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_set_text_attribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_set_text_attribute
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_TEXT_ATTRIBUTE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_get_text_attribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_get_text_attribute
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_TEXT_ATTRIBUTE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_set_symbol\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_set_symbol
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_SYMBOL
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_get_symbol\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_get_symbol
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_SYMBOL
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_set_pattern
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_SET_PATTERN
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_get_pattern
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_PATTERN
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_get_locale
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_LOCALE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_get_error_code
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"numfmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_numfmt_get_error_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_numberformatter::ARGINFO_NUMFMT_GET_ERROR_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
             fname: b"grapheme_strlen\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_grapheme_strlen
@@ -4334,6 +4576,156 @@ unsafe extern "C" fn run_static_initializers() {
                     as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
             ),
             arg_info: &raw const crate::ext_intl_stage2_arginfo::ARGINFO_LOCALE_MINIMIZE_SUBTAGS
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_create\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_create
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_CREATE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_format\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_format
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_FORMAT
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_format_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_format_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_FORMAT_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_parse
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_PARSE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_parse_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_parse_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_PARSE_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_set_pattern
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_SET_PATTERN
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_get_pattern
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_PATTERN
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_get_locale
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_LOCALE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_get_error_code
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"msgfmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_msgfmt_get_error_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_messageformatter::ARGINFO_MSGFMT_GET_ERROR_MESSAGE
                 as *const _zend_internal_arg_info,
             num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
