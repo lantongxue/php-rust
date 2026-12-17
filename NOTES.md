@@ -14968,3 +14968,103 @@ service on this machine). Absent surface:
 igbinary/msgpack/phpser serializers (separate PECL
 extensions). Standing gaps: CGI SAPI, JIT, preload,
 live MySQL. README slim.
+
+## Round 529 (2026-12-17): bcmath landed
+
+Inventory: ext/bcmath 24 C TUs (bcmath.c 1,921 lines +
+libbcmath/src 23 files 3,111 lines; 5,032 C lines),
+170 .phpt. All 24 TUs c2rust-translated into crates/ext
+(16,180 Rust lines incl. fixups). Oracle rebuilt with
+its original configure options plus --enable-bcmath,
+no php-src modification. Surface (probed --re/--ri,
+byte-identical oracle vs rust): bcmath #7, 14 functions
+(bcadd..bcround), 1 class BcMath\Number (final readonly,
+Stringable, virtual value/scale), 0 constants, 1 ini
+(bcmath.scale, PHP_INI_ALL, default 0), no deps,
+version 8.5.15-dev. 50 modules, redis last #49,
+cli_server 50; calendar..zip +1. get_loaded_extensions
+order (...,zlib,bcmath,calendar,ctype,...), all 1,931
+internal functions (bcadd..bcround between
+inflate_get_read_len and cal_days_in_month), 279
+declared classes (BcMath\Number between DeflateContext
+and CurlHandle) and constant categories (no bcmath
+category) byte-identical (dump probe). Fixups: opaque
+extern types; __m128i_u typedef in convert/str2num
+(after ext_mbstring_mbstring); zend_safe_address
+inline asm (c2rust_asm_casts, not a dependency) in
+libbcmath init replaced by checked arithmetic (after
+ext_pcre); BC_POW_10_LUT u64->size_t casts in div;
+ini registration stripped from the per-request MINIT
+(table Once in INI_INIT, GINIT before ini registration:
+bc_precision=0, arena NULL, bc_init_numbers allocates
+the persistent _zero_/_one_/_two_). gen-shim audit: no
+bcmath/bc_ symbol in either shim file, nothing stubbed.
+MINIT per request between zlib and calendar; no
+RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
+(unregister ini) never called like gd/curl. bcscale()
+ini sync and per-request restore probed identical
+(--repeat 3 both sides).
+
+Its 170 .phpt join the comparison set: 168 pass /
+1 both-fail (gh17398, memory-limit EXPECTF, identical
+both sides) / 1 skip, 0 rust-only in the new area.
+Set widened 20,802 -> 20,972/22,804, uncovered
+2,002 -> 1,832.
+
+Toolchain: service restarts interrupted the round
+three times. (1) During baseline scanner A: builds all
+RC=0 before it, libsqlite3/libonig dev symlinks
+dropped; baseline tests rerun whole on the pre-change
+binaries with the local tmp/r528+tmp/r527 libs on
+LD_LIBRARY_PATH. (2) During the phpt rerun chunks:
+PostgreSQL/slapd and the libpq.so.5 system symlink
+dropped; PG re-initdb'd from a /tmp copy of the r528
+root (nobody cannot traverse the home tree after the
+restart), slapd restarted from the r528 config/data,
+libpq.so.5 symlink restored. (3) libzip.so.4 was
+missing during the first rest3 rerun (pcntl_exec_2
+child could not load it); present again afterwards
+and rest3 rerun whole. refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0; first attempt interrupted by restart during A,
+tests rerun whole): 1,161/1,161 (A 733, B 339,
+small 89). First final: builds all RC=0, A 732/734
+(2 stale expectations corrected to oracle-measured
+values: function_exists('bcadd') false -> true,
+internal function count 1917 -> 1931), B 339,
+small 89. A rebuilt and rerun whole: 734/734.
+Final total **1,162/1,162** (A 734 incl. +1 e2e
+round529_bcmath_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+Full .phpt, set 20,972/22,804, uncovered 1,832:
+first run all 16 chunks EXIT:0, merge totals
+asserted, oracle 17,915 pass / 367 fail / 2,690
+skip, rust 17,904 / 378 / 0 notrun, rust-only 12
+(5 intl oom + 7 proc_open/pcntl_exec children dying
+on the dropped libpq.so.5 symlink, environment not
+engine). Symlink restored and chunks a-d + rest3
+rerun (all EXIT:0; rest3 twice, see toolchain note):
+final merged oracle 17,915 / 367 / 2,690, rust
+17,911 / 371 / 0 notrun, rust-only 5 (intl oom x5,
+unchanged vs R528), oracle-only 1 (bug54514),
+both-fail 366 (in: bcmath gh17398; out:
+runtime_compile_time oracle-only flake passed).
+kind-diff vs R528: 47 (string(N) 31, truncation 8,
+mail_log 2, unclassified 6 = exif bug68113-mb pid
+x2 sides + phar gh20732 chunk-cwd x2 sides +
+open_basedir_linkinfo int 99->97 x2 sides); vs R487
+anchor: 10 (truncation 4, mail_log 2, Build Date 4,
+unclassified 0).
+
+## Next round (530): WordPress
+
+bcmath landed; the H1-H10 handoff list stays fully
+closed and the extension queue from R526-R528 is
+done. Next: WordPress (test suite expected to need
+a MySQL test database; live MySQL success path still
+unverified, no MySQL service on this machine).
+Absent surface: igbinary/msgpack/phpser serializers
+(separate PECL extensions). Standing gaps: CGI SAPI,
+JIT, preload, live MySQL. README slim.
