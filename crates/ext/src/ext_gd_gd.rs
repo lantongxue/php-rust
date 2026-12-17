@@ -2742,9 +2742,9 @@ pub struct php_gd_stream_ctx {
     pub buf: [::core::ffi::c_uchar; 8192],
 }
 pub type gdCropMode = ::core::ffi::c_uint;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
+pub const INT64_MAX: i64 = i64::MAX;
 pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
+pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
 pub const M_PI: ::core::ffi::c_double = 3.14159265358979323846f64;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -21802,9 +21802,9 @@ pub unsafe extern "C" fn zif_imagescale(
             if tmp_w > ZEND_LONG_MAX as zend_long / src_y as zend_long {
                 zend_argument_value_error(
                     2 as uint32_t,
-                    b"must be less than or equal to %ld\0" as *const u8
+                    b"must be less than or equal to %lld\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    (ZEND_LONG_MAX / src_y) as zend_long,
+                    (ZEND_LONG_MAX / src_y as zend_long) as ::core::ffi::c_longlong,
                 );
                 return;
             }
@@ -21814,9 +21814,9 @@ pub unsafe extern "C" fn zif_imagescale(
             if tmp_h > ZEND_LONG_MAX as zend_long / src_x as zend_long {
                 zend_argument_value_error(
                     3 as uint32_t,
-                    b"must be less than or equal to %ld\0" as *const u8
+                    b"must be less than or equal to %lld\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    (ZEND_LONG_MAX / src_x) as zend_long,
+                    (ZEND_LONG_MAX / src_x as zend_long) as ::core::ffi::c_longlong,
                 );
                 return;
             }
@@ -24991,7 +24991,7 @@ pub const PHP_VERSION: [::core::ffi::c_char; 11] = unsafe {
     ::core::mem::transmute::<[u8; 11], [::core::ffi::c_char; 11]>(*b"8.5.15-dev\0")
 };
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-pub const __LONG_MAX__: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
+pub const __LONG_MAX__: ::core::ffi::c_long = ::core::ffi::c_long::MAX;
 unsafe extern "C" fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {

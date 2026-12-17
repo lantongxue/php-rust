@@ -1303,8 +1303,8 @@ pub struct ancillary_reg_entry {
     pub from_array: Option<from_zval_write_field>,
     pub to_array: Option<to_zval_read_field>,
 }
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
+pub const INT64_MAX: i64 = i64::MAX;
+pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
@@ -1968,7 +1968,7 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
     }
     if (*entry).var_el_size > 0 as socklen_t {
         let mut _rem_size: size_t = (ZEND_LONG_MAX
-            - (*entry).size as ::core::ffi::c_long) as size_t;
+            - (*entry).size as zend_long) as size_t;
         let mut n_max: size_t = _rem_size.wrapping_div((*entry).var_el_size as size_t);
         let mut size: size_t = ((*entry).size as zend_long
             + n * (*entry).var_el_size as zend_long) as size_t;
