@@ -40,4 +40,8 @@ fn main() {
     // installed via apt; oracle rebuilt --with-gmp links -lgmp
     // the same way).
     println!("cargo:rustc-link-lib=gmp");
+    // Round 527: system libsodium for ext/sodium (libsodium-dev
+    // 1.0.18 via apt .deb in tmp/r527/debs; oracle rebuilt
+    // --with-sodium links -lsodium the same way).
+    println!("cargo:rustc-link-lib=sodium");
 }

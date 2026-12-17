@@ -210,6 +210,18 @@ pub mod ext_tokenizer_tokenizer;
 pub mod ext_pcntl_pcntl;
 pub mod ext_pcntl_php_signal;
 pub mod ext_posix_posix;
+// Round 527: sodium (2 TUs) + calendar (8 TUs) + exif (1 TU).
+pub mod ext_sodium_libsodium;
+pub mod ext_sodium_sodium_pwhash;
+pub mod ext_calendar_calendar;
+pub mod ext_calendar_cal_unix;
+pub mod ext_calendar_dow;
+pub mod ext_calendar_easter;
+pub mod ext_calendar_french;
+pub mod ext_calendar_gregor;
+pub mod ext_calendar_jewish;
+pub mod ext_calendar_julian;
+pub mod ext_exif_exif;
 pub mod ext_tokenizer_tokenizer_data;
 pub mod ext_gmp_gmp;
 pub mod ext_fileinfo_fileinfo;

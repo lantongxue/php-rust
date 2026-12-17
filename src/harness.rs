@@ -115,6 +115,9 @@ use php_c2rust_intl::ext_intl_php_intl as intl;
 use php_c2rust_redis::ext_redis_redis as redis;
 use php_c2rust_ext::ext_pcntl_pcntl as pcntl;
 use php_c2rust_ext::ext_posix_posix as posix;
+use php_c2rust_ext::ext_sodium_libsodium as sodium;
+use php_c2rust_ext::ext_calendar_calendar as cal;
+use php_c2rust_ext::ext_exif_exif as exif;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -347,75 +350,75 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 22;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 18;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 18;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 31;
-const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 8;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
-const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
+const CURL_MODULE_NUMBER: ::core::ffi::c_int = 9;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 32;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 33;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 37;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 38;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 39;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 40;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 41;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 42;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 43;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 41;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 44;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
-const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
+const DOM_MODULE_NUMBER: ::core::ffi::c_int = 11;
 // Round 500: lexbor #9 fills the gap dom left (probed oracle
 // --re lexbor; no renumbering, cli_server stays 32).
-const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 9;
+const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // Round 504: gd #11 (probed oracle --re gd; hash and everything
 // after renumbered +1, zip 31 -> 32, cli_server 32 -> 33).
-const GD_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const GD_MODULE_NUMBER: ::core::ffi::c_int = 16;
 // Round 513: gmp #13 (probed oracle --re gmp; hash and
 // everything after renumbered +1, cli_server 37 -> 38).
-const GMP_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const GMP_MODULE_NUMBER: ::core::ffi::c_int = 17;
 // Round 508: filter #11 (probed oracle --re filter; gd and
 // everything after renumbered +1, zip 32 -> 33, cli_server
 // 33 -> 34).
-const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 15;
 // Round 514: fileinfo #11 (probed oracle --re fileinfo; filter
 // and everything after renumbered +1, cli_server 38 -> 39).
-const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 31;
 // Round 511: iconv #14 (probed oracle --re iconv; json and
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
-const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 19;
 // Round 518: intl #17 (probed oracle --re intl; json and
 // everything after renumbered +1, cli_server 39 -> 40).
-const INTL_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const INTL_MODULE_NUMBER: ::core::ffi::c_int = 20;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 36;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 37;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 23;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 22;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 39;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 40;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 12;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -431,10 +434,20 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 19;
 // is default-on upstream but --disable-all had turned it off).
 // PDO/pdo_mysql/pdo_sqlite/Phar renumber +1, random..zip +2,
 // redis 40 -> 42, cli_server 41 -> 43.
-const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 30;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 42;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 43;
+const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 32;
+// Round 527: calendar #7, exif #13, sodium #38 (probed oracle
+// --re; oracle rebuilt --with-sodium --enable-calendar
+// --enable-exif). Adding exif re-sorted the dependency order:
+// mbstring 19 -> 12 (exif's optional mbstring dep), and the
+// loaded/MINIT order moved mbstring+SPL before fileinfo and
+// libxml before mysqlnd (see the registry/phase moves below).
+// redis 42 -> 45, cli_server 43 -> 46.
+const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 7;
+const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 45;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 46;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1660,6 +1673,11 @@ pub unsafe fn request_startup() {
         // has ini entries (probed --ri: support row only).
         pcntl::zm_globals_ctor_pcntl(&raw mut pcntl::pcntl_globals);
         posix::zm_globals_ctor_posix(&raw mut posix::posix_globals);
+        // Round 527: exif GINIT (NULLs the six encoding pointers +
+        // tag_table_cache), same round-33 rule — before ini
+        // registration, whose OnUpdateEncode/Decode handlers write
+        // the defaults. calendar/sodium have no globals/ini.
+        exif::zm_globals_ctor_exif(&raw mut exif::exif_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1855,6 +1873,17 @@ pub unsafe fn request_startup() {
         // Once; stripped from the per-request MINIT. No GINIT in
         // the C module entry (globals are the salt buffer only,
         // filled by MINIT) and no on_modify handlers.
+        // Round 527: exif table (6 entries: exif.encode_unicode,
+        // decode_unicode_motorola/intel, encode_jis,
+        // decode_jis_motorola/intel), Once; stripped from the
+        // per-request MINIT.
+        let exif_ini = &raw const exif::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            exif_ini,
+            EXIF_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
         let redis_ini = &raw const redis::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
             redis_ini,
@@ -2476,6 +2505,17 @@ pub unsafe fn request_startup() {
         posix::posix_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         posix::posix_module_entry.module_number = POSIX_MODULE_NUMBER;
+        // Round 527: calendar (#7) + exif (#13) + sodium (#38)
+        // entries, stamped like the others.
+        cal::calendar_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        cal::calendar_module_entry.module_number = CALENDAR_MODULE_NUMBER;
+        exif::exif_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        exif::exif_module_entry.module_number = EXIF_MODULE_NUMBER;
+        sodium::sodium_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sodium::sodium_module_entry.module_number = SODIUM_MODULE_NUMBER;
         // Round 499: dom entry (#10), stamped like the others.
         dom::dom_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2571,6 +2611,12 @@ pub unsafe fn request_startup() {
             "zlib",
             std::mem::transmute(&raw mut zb::php_zlib_module_entry),
         );
+        // Round 527: calendar between zlib and ctype (probed
+        // oracle get_loaded_extensions).
+        registry_add(
+            "calendar",
+            std::mem::transmute(&raw mut cal::calendar_module_entry),
+        );
         registry_add(
             "ctype",
             std::mem::transmute(&raw mut ct::ctype_module_entry),
@@ -2586,6 +2632,18 @@ pub unsafe fn request_startup() {
         registry_add(
             "json",
             std::mem::transmute(&raw mut js::json_module_entry),
+        );
+        // Round 527: mbstring + SPL between json and fileinfo
+        // (adding exif re-sorted the dependency order; probed
+        // oracle get_loaded_extensions: ...,json,mbstring,SPL,
+        // fileinfo,...).
+        registry_add(
+            "mbstring",
+            std::mem::transmute(&raw mut mb::mbstring_module_entry),
+        );
+        registry_add(
+            "spl",
+            std::mem::transmute(&raw mut spl::spl_module_entry),
         );
         // Round 514: fileinfo between json and filter (probed
         // oracle get_loaded_extensions: ...,json,fileinfo,
@@ -2630,18 +2688,16 @@ pub unsafe fn request_startup() {
             std::mem::transmute(&raw mut intl::intl_module_entry),
         );
         registry_add(
-            "spl",
-            std::mem::transmute(&raw mut spl::spl_module_entry),
-        );
-        registry_add(
-            "mbstring",
-            std::mem::transmute(&raw mut mb::mbstring_module_entry),
-        );
-        registry_add(
             "session",
             std::mem::transmute(&raw mut sess::session_module_entry),
         );
         registry_add("standard", standard_module_entry());
+        // Round 527: libxml between standard and mysqlnd (the
+        // exif re-sort; probed oracle get_loaded_extensions).
+        registry_add(
+            "libxml",
+            std::mem::transmute(&raw mut lx::libxml_module_entry),
+        );
         registry_add(
             "mysqlnd",
             std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
@@ -2694,9 +2750,11 @@ pub unsafe fn request_startup() {
             "reflection",
             std::mem::transmute(&raw mut rf::reflection_module_entry),
         );
+        // Round 527: exif between Reflection and SimpleXML
+        // (probed oracle get_loaded_extensions).
         registry_add(
-            "libxml",
-            std::mem::transmute(&raw mut lx::libxml_module_entry),
+            "exif",
+            std::mem::transmute(&raw mut exif::exif_module_entry),
         );
         registry_add(
             "simplexml",
@@ -2705,6 +2763,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "sockets",
             std::mem::transmute(&raw mut sock::sockets_module_entry),
+        );
+        // Round 527: sodium between sockets and tokenizer
+        // (probed oracle get_loaded_extensions).
+        registry_add(
+            "sodium",
+            std::mem::transmute(&raw mut sodium::sodium_module_entry),
         );
         // Round 512: tokenizer between sockets and dom (probed
         // oracle get_loaded_extensions: ...,sockets,tokenizer,
@@ -2946,6 +3010,21 @@ pub unsafe fn request_startup() {
     assert_eq!(result, api::SUCCESS);
     set_current_module(standard_module_entry());
 
+    // Round 527: calendar table (18 entries) — insertion order
+    // after zlib, before ctype (probed get_defined_functions:
+    // inflate_get_read_len, cal_days_in_month..unixtojd,
+    // ctype_alnum).
+    set_current_module(std::mem::transmute(&raw mut cal::calendar_module_entry));
+    let caltable = &raw const cal::ext_functions as *const cal::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(caltable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
     // ctype table (11 entries) — insertion order #4; the table IS the registration (no MINIT).
     set_current_module(std::mem::transmute(&raw mut ct::ctype_module_entry));
     let ctable = &raw const ct::ext_functions as *const ct::zend_function_entry;
@@ -2978,6 +3057,37 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(domtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 527: mbstring table (65 entries) moved here, after
+    // dom and before exif/fileinfo (the exif re-sort; probed
+    // get_defined_functions: dom\\import_simplexml, mb_language..
+    // mb_regex_set_options, exif_tagname). The MINIT + symbols
+    // run in phase 2 below.
+    set_current_module(std::mem::transmute(&raw mut mb::mbstring_module_entry));
+    let mbtable = &raw const mb::ext_functions as *const mb::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(mbtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 527: exif table (4 entries) — insertion order after
+    // mbstring, before fileinfo (probed get_defined_functions:
+    // mb_regex_set_options, exif_tagname, exif_read_data,
+    // exif_thumbnail, exif_imagetype, finfo_open).
+    set_current_module(std::mem::transmute(&raw mut exif::exif_module_entry));
+    let exiftable = &raw const exif::ext_functions as *const exif::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(exiftable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3095,18 +3205,14 @@ pub unsafe fn request_startup() {
     );
     assert_eq!(result, api::SUCCESS);
 
-    // mbstring table (66 entries) — insertion order #7 (the MINIT + symbols run in phase 2 below).
-    set_current_module(std::mem::transmute(&raw mut mb::mbstring_module_entry));
-    let mbtable = &raw const mb::ext_functions as *const mb::zend_function_entry;
-    let result = api::zend_register_functions(
-        std::ptr::null_mut(),
-        std::mem::transmute(mbtable),
-        std::ptr::null_mut(),
-        crate::zend::MODULE_PERSISTENT,
-    );
-    assert_eq!(result, api::SUCCESS);
+    // Round 527: restore the standard entry before its table.
+    // The mbstring table used to sit between json and standard
+    // and restored it; moving mbstring after dom (the exif
+    // re-sort) left EG(current_module) = json here, so every
+    // standard function attributed to json (7 rust-only .phpt:
+    // reflection 013/019/getExtension(Name),
+    // get_extension_funcs_basic, bug61116, sapi 004).
     set_current_module(standard_module_entry());
-
     // Mirror `zend_register_module_ex` (Zend/zend_API.c:2695) for the
     // standard module: register the generated `ext_functions[]` table
     // (ext/standard/basic_functions.c, round 7) in the global
@@ -3250,6 +3356,22 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+
+    // Round 527: sodium table (104 entries) — insertion order
+    // after sockets, before tokenizer (probed
+    // get_defined_functions: socket_addrinfo_explain,
+    // sodium_crypto_aead_aes256gcm_is_available..
+    // sodium_crypto_scalarmult_base, token_get_all).
+    set_current_module(std::mem::transmute(&raw mut sodium::sodium_module_entry));
+    let sodiumtable = &raw const sodium::ext_functions as *const sodium::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sodiumtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
 
     // tokenizer table (2 entries) — insertion order after sockets,
     // before xml (round 512; probed get_defined_functions:
@@ -3697,6 +3819,15 @@ pub unsafe fn request_startup() {
     let result = zb::zm_startup_zlib(0, ZLIB_MODULE_NUMBER);
     assert_eq!(result, zb::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 527: calendar MINIT, per request, between zlib and
+    // curl (probed oracle constant categories ...,zlib,calendar,
+    // curl,...). Registers the 21 CAL_* constants; no classes,
+    // no ini entries, no RINIT/RSHUTDOWN/MSHUTDOWN in the C
+    // module entry.
+    set_current_module(std::mem::transmute(&raw mut cal::calendar_module_entry));
+    let result = cal::zm_startup_calendar(0, CALENDAR_MODULE_NUMBER);
+    assert_eq!(result, cal::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 497: curl MINIT, per request, right after the zlib
     // MINIT and before hash (probed oracle: constants categories
     // ..., zlib, curl, hash, ...; CurlHandle/CurlMultiHandle/
@@ -3745,6 +3876,100 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
     js::zm_startup_json(0, JSON_MODULE_NUMBER);
     set_current_module(standard_module_entry());
+    // Round 527: SPL sub-MINITs + mbstring MINIT/symbols moved
+    // here, after json and before fileinfo (the exif re-sort;
+    // probed oracle classes JsonException, LogicException..
+    // MultipleIterator, finfo; constant categories ...,json,
+    // mbstring,fileinfo,...). The block below is the round-14/46
+    // code moved as a unit; SPL needs php_json_serializable_ce
+    // from the json MINIT above, which still precedes it.
+    // Round 14: ext/spl (php_spl.c) — the 8 sub-MINITs (the table
+    // runs in phase 1 above), each registering its classes — per request like
+    // the date/hash/random classes (the class table is rebuilt
+    // per request; the handler-struct memcpy/offset/free_obj
+    // setup inside each MINIT is idempotent). C order from
+    // zm_startup_spl: exceptions, iterators, array, directory,
+    // dllist, heap, fixedarray, observer. They need
+    // EG(current_module) (set above), zend_ce_exception /
+    // zend_ce_iterator / zend_ce_aggregate / zend_ce_arrayaccess /
+    // zend_ce_serializable / zend_ce_countable / zend_ce_stringable
+    // (all from the default-classes sequence above) and
+    // php_json_serializable_ce (from the json MINIT above —
+    // SplFixedArray's parent list needs it). The top-level
+    // zm_startup_spl is NOT called (it would only re-run the
+    // sub-MINITs above); its one other job, `zend_autoload =
+    // spl_perform_autoload`, is done directly below so `new
+    // UndefinedClass` dispatches to the SPL autoloader (the two
+    // `zend_string`/`zend_class_entry` types are layout-identical
+    // but distinct per TU, so the fn pointer is transmuted).
+    // Round 16: current_module is the spl entry for the
+    // sub-MINITs — set explicitly below (round 47: the table
+    // that used to set it moved to phase 1 above).
+    set_current_module(std::mem::transmute(&raw mut spl::spl_module_entry));
+    let result = se::zm_startup_spl_exceptions(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, se::SUCCESS);
+    let result = si::zm_startup_spl_iterators(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, si::SUCCESS);
+    let result = sa::zm_startup_spl_array(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, sa::SUCCESS);
+    let result = sd::zm_startup_spl_directory(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, sd::SUCCESS);
+    let result = sdl::zm_startup_spl_dllist(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, sdl::SUCCESS);
+    let result = sh::zm_startup_spl_heap(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, sh::SUCCESS);
+    let result = sfa::zm_startup_spl_fixedarray(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, sfa::SUCCESS);
+    let result = so::zm_startup_spl_observer(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, so::SUCCESS);
+    set_current_module(standard_module_entry());
+    // (fn item is zero-sized — coerce to a fn pointer first.)
+    let spl_autoload: unsafe extern "C" fn(
+        *mut spl::_zend_string,
+        *mut spl::_zend_string,
+    ) -> *mut spl::_zend_class_entry = spl::spl_perform_autoload;
+    ea::zend_autoload = std::mem::transmute(Some(spl_autoload));
+    // Round 516: SPL RINIT (`zm_activate_spl`, ext/spl/php_spl.c:
+    // spl_autoload_extensions/functions = NULL) — the harness
+    // never ran it, and request_tail never ran the matching
+    // RSHUTDOWN either, so the autoload stack leaked across
+    // requests in a long-lived process. Under -S every served
+    // request that included Composer's autoloader prepended a
+    // fresh loader on top of the previous requests' stale ones
+    // (their callable objects/class entries belong to dead
+    // requests); once a later request autoloaded a class the
+    // earlier ones had not, spl_perform_autoload walked into a
+    // stale entry and the server segfaulted in
+    // zend_is_callable_at_frame via spl_autoload_unregister
+    // (Symfony HttpFoundation session fixtures: empty_destroys
+    // then invalid_regenerate; HttpClient test server dying
+    // after ~63 tests). C clears the stack at every request
+    // boundary: RINIT here, RSHUTDOWN in request_tail with the
+    // other deactivates.
+    let result = spl::zm_activate_spl(0, SPL_MODULE_NUMBER);
+    assert_eq!(result, spl::SUCCESS);
+    // Round 46: mbstring MINIT moved here (right after the json
+    // MINIT) — the mbstring symbols below need it:
+    // register_mbstring_symbols registers MB_ONIGURUMA_VERSION
+    // from `php_mb_oniguruma_version`, which is all zeros until
+    // zm_startup_mb_regex (called by this MINIT) runs onig_init()
+    // + snprintf with the onig version ("6.9.9"). Running the
+    // symbols before the MINIT registered it as "" (the --re
+    // mbstring diff in the R46 probe battery). The MINIT needs
+    // no function table (sapi_register_treat_data/post_entries,
+    // zm_startup_mb_regex, zend_multibyte_set_functions only).
+    // The RINIT stays with the table below; this also matches
+    // C's sorted MINIT order (json, mbstring, uri).
+    static MBSTRING_INIT: Once = Once::new();
+    MBSTRING_INIT.call_once(|| unsafe {
+        let result = mb::zm_startup_mbstring(0, MBSTRING_MODULE_NUMBER);
+        assert_eq!(result, mb::SUCCESS);
+    });
+    // Round 46: mbstring symbols moved here — C's sorted order
+    // has mbstring after json; they run right after the mbstring
+    // MINIT above (see there: MB_ONIGURUMA_VERSION needs it).
+    // The mbstring table + RINIT stay below.
+    mb::register_mbstring_symbols(MBSTRING_MODULE_NUMBER);
     // Round 514: fileinfo MINIT (zm_startup_finfo), per request,
     // between json and filter (probed oracle: finfo class after
     // JsonException, before Filter\\FilterException; constant
@@ -3919,93 +4144,6 @@ pub unsafe fn request_startup() {
     // zm_startup_random is NOT called (it would only re-run the
     // class registration above). Round 16: current_module is the
     // random entry for the table (phase 1 above) + classes.
-    // Round 14: ext/spl (php_spl.c) — the 8 sub-MINITs (the table
-    // runs in phase 1 above), each registering its classes — per request like
-    // the date/hash/random classes (the class table is rebuilt
-    // per request; the handler-struct memcpy/offset/free_obj
-    // setup inside each MINIT is idempotent). C order from
-    // zm_startup_spl: exceptions, iterators, array, directory,
-    // dllist, heap, fixedarray, observer. They need
-    // EG(current_module) (set above), zend_ce_exception /
-    // zend_ce_iterator / zend_ce_aggregate / zend_ce_arrayaccess /
-    // zend_ce_serializable / zend_ce_countable / zend_ce_stringable
-    // (all from the default-classes sequence above) and
-    // php_json_serializable_ce (from the json MINIT above —
-    // SplFixedArray's parent list needs it). The top-level
-    // zm_startup_spl is NOT called (it would only re-run the
-    // sub-MINITs above); its one other job, `zend_autoload =
-    // spl_perform_autoload`, is done directly below so `new
-    // UndefinedClass` dispatches to the SPL autoloader (the two
-    // `zend_string`/`zend_class_entry` types are layout-identical
-    // but distinct per TU, so the fn pointer is transmuted).
-    // Round 16: current_module is the spl entry for the
-    // sub-MINITs — set explicitly below (round 47: the table
-    // that used to set it moved to phase 1 above).
-    set_current_module(std::mem::transmute(&raw mut spl::spl_module_entry));
-    let result = se::zm_startup_spl_exceptions(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, se::SUCCESS);
-    let result = si::zm_startup_spl_iterators(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, si::SUCCESS);
-    let result = sa::zm_startup_spl_array(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, sa::SUCCESS);
-    let result = sd::zm_startup_spl_directory(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, sd::SUCCESS);
-    let result = sdl::zm_startup_spl_dllist(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, sdl::SUCCESS);
-    let result = sh::zm_startup_spl_heap(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, sh::SUCCESS);
-    let result = sfa::zm_startup_spl_fixedarray(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, sfa::SUCCESS);
-    let result = so::zm_startup_spl_observer(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, so::SUCCESS);
-    set_current_module(standard_module_entry());
-    // (fn item is zero-sized — coerce to a fn pointer first.)
-    let spl_autoload: unsafe extern "C" fn(
-        *mut spl::_zend_string,
-        *mut spl::_zend_string,
-    ) -> *mut spl::_zend_class_entry = spl::spl_perform_autoload;
-    ea::zend_autoload = std::mem::transmute(Some(spl_autoload));
-    // Round 516: SPL RINIT (`zm_activate_spl`, ext/spl/php_spl.c:
-    // spl_autoload_extensions/functions = NULL) — the harness
-    // never ran it, and request_tail never ran the matching
-    // RSHUTDOWN either, so the autoload stack leaked across
-    // requests in a long-lived process. Under -S every served
-    // request that included Composer's autoloader prepended a
-    // fresh loader on top of the previous requests' stale ones
-    // (their callable objects/class entries belong to dead
-    // requests); once a later request autoloaded a class the
-    // earlier ones had not, spl_perform_autoload walked into a
-    // stale entry and the server segfaulted in
-    // zend_is_callable_at_frame via spl_autoload_unregister
-    // (Symfony HttpFoundation session fixtures: empty_destroys
-    // then invalid_regenerate; HttpClient test server dying
-    // after ~63 tests). C clears the stack at every request
-    // boundary: RINIT here, RSHUTDOWN in request_tail with the
-    // other deactivates.
-    let result = spl::zm_activate_spl(0, SPL_MODULE_NUMBER);
-    assert_eq!(result, spl::SUCCESS);
-    // Round 46: mbstring MINIT moved here (right after the json
-    // MINIT) — the mbstring symbols below need it:
-    // register_mbstring_symbols registers MB_ONIGURUMA_VERSION
-    // from `php_mb_oniguruma_version`, which is all zeros until
-    // zm_startup_mb_regex (called by this MINIT) runs onig_init()
-    // + snprintf with the onig version ("6.9.9"). Running the
-    // symbols before the MINIT registered it as "" (the --re
-    // mbstring diff in the R46 probe battery). The MINIT needs
-    // no function table (sapi_register_treat_data/post_entries,
-    // zm_startup_mb_regex, zend_multibyte_set_functions only).
-    // The RINIT stays with the table below; this also matches
-    // C's sorted MINIT order (json, mbstring, uri).
-    static MBSTRING_INIT: Once = Once::new();
-    MBSTRING_INIT.call_once(|| unsafe {
-        let result = mb::zm_startup_mbstring(0, MBSTRING_MODULE_NUMBER);
-        assert_eq!(result, mb::SUCCESS);
-    });
-    // Round 46: mbstring symbols moved here — C's sorted order
-    // has mbstring after json; they run right after the mbstring
-    // MINIT above (see there: MB_ONIGURUMA_VERSION needs it).
-    // The mbstring table + RINIT stay below.
-    mb::register_mbstring_symbols(MBSTRING_MODULE_NUMBER);
     // Round 489: session MINIT, per request, right after SPL
     // (C's sorted order: SPL, session, standard — probed via
     // get_loaded_extensions / get_defined_constants categories).
@@ -4209,6 +4347,18 @@ pub unsafe fn request_startup() {
     assert_eq!(result, dr::SUCCESS);
     let result = mus::zm_startup_user_streams(0, STANDARD_MODULE_NUMBER);
     assert_eq!(result, mus::SUCCESS);
+    // Round 527: libxml MINIT moved here, after standard and
+    // before mysqlnd (the exif re-sort; probed oracle classes
+    // ...,standard classes, LibXMLError, mysqli_sql_exception,..;
+    // constant categories ...,standard,libxml,mysqli,...).
+    // Round 491: libxml MINIT, per request (deps: standard
+    // Required). Registers the 28 LIBXML_* constants +
+    // LibXMLError, inits libxml2, registers the SVG image
+    // handler; no ini entries.
+    set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
+    let result = lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER);
+    assert_eq!(result, lx::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 20: mysqlnd + mysqli + PDO + pdo_mysql. C startup
     // order is mysqlnd first (mysqli/pdo_mysql depend on it),
     // then mysqli, pdo, pdo_mysql.
@@ -4424,18 +4574,18 @@ pub unsafe fn request_startup() {
     let result = rf::zm_startup_reflection(0, REFLECTION_MODULE_NUMBER);
     assert_eq!(result, rf::SUCCESS);
     set_current_module(standard_module_entry());
-    // Round 493: MINIT tail re-sorted with SimpleXML (probed
-    // classes ..., mysqli_stmt, LibXMLError, Socket, AddressInfo,
-    // SimpleXMLElement, SimpleXMLIterator, XMLParser; constants
-    // categories ..., mysqli, libxml, sockets, xml): libxml now
-    // before sockets.
-    // Round 491: libxml MINIT, per request (deps: standard
-    // Required). Registers the 28 LIBXML_* constants +
-    // LibXMLError, inits libxml2, registers the SVG image
-    // handler; no ini entries.
-    set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
-    let result = lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER);
-    assert_eq!(result, lx::SUCCESS);
+    // Round 527: exif MINIT, per request, between Reflection
+    // and SimpleXML (probed oracle constant categories
+    // ...,random,exif,sockets,...; no classes). Registers the
+    // EXIF_USE_MBSTRING constant (USE_MBSTRING reads the module
+    // registry for mbstring, present); ini table Once in
+    // INI_INIT (stripped from the MINIT); no RINIT/RSHUTDOWN in
+    // the C module entry, MSHUTDOWN (unregister ini + destroy
+    // the tag-table cache) never called like gd/curl/session.
+    set_current_module(std::mem::transmute(&raw mut exif::exif_module_entry));
+    let result = exif::zm_startup_exif(0, EXIF_MODULE_NUMBER);
+    assert_eq!(result, exif::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 493: SimpleXML MINIT, per request (deps: libxml + spl
     // Required). Registers SimpleXMLElement + SimpleXMLIterator
     // and the libxml export handler; no constants, no ini
@@ -4449,6 +4599,23 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
     let result = sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER);
     assert_eq!(result, sock::SUCCESS);
+    // Round 527: sodium MINIT, per request, between sockets and
+    // tokenizer (probed oracle classes ...,AddressInfo,
+    // SodiumException, PhpToken,...; constant categories
+    // ...,sockets,sodium,tokenizer,...). sodium_init() is
+    // idempotent (returns 1 when already initialised, only <0
+    // fails); registers SodiumException (create_object clears
+    // backtrace args) + the 94 SODIUM_* constants. The
+    // password-hash sub-MINIT finds standard's argon2i already
+    // registered (--with-password-argon2) and returns without
+    // registering its own, exactly like the oracle. No ini
+    // entries, no RINIT/RSHUTDOWN in the C module entry,
+    // MSHUTDOWN (randombytes_close) never called like
+    // gd/curl/session.
+    set_current_module(std::mem::transmute(&raw mut sodium::sodium_module_entry));
+    let result = sodium::zm_startup_sodium(0, SODIUM_MODULE_NUMBER);
+    assert_eq!(result, sodium::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 512: tokenizer MINIT (zm_startup_tokenizer), per
     // request, between sockets and dom (probed oracle: constant
     // categories ...,sockets,tokenizer,dom,xml; classes

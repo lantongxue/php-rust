@@ -10,34 +10,29 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-17，第 526 轮）
+## 当前状态（2026-12-17，第 527 轮）
 
-- 第 526 轮完成：**pcntl + posix 落地**（H4，3 个
-  C 文件 c2rust 翻译进 `crates/ext`）。pcntl 29 函数 /
-  129 常量 / 1 类（Pcntl\QosClass），posix 41 函数 /
-  43 常量；`php -m` 43 个模块（pcntl #25、posix #30、
-  redis 末位 #42），`--re/--ri` 与 C 版逐字节相同，
-  fork/waitpid/信号分发探针一致。两扩展 130 个
-  .phpt 全部纳入对比：双边均为通过 108 / 跳过 22 /
-  失败 0。Nextcloud 的 posix 硬挡已解除。
-- 同轮修复 **H10 堆损坏**（Psalm EndToEnd 3 例
-  子进程 `free(): invalid size` 退出 6）：根因是
-  harness 从未调用 `gc_globals_ctor`，`gc_protected`
-  初值错误；`zend.enable_gc=0` 启动时（Psalm 重启
-  的临时 ini 携带此值）GC 根缓冲区为空却仍写入。
-  按 C 顺序在 ini 注册前调用 ctor 后，Psalm 三例
-  验收 3/3 通过，回归 e2e 已加。另修复 basic
-  RSHUTDOWN 未清 `last_http_headers`（gh25693）。
-- 本地测试：基线 1,157/1,157；终跑
-  **1,159/1,159**（A 731、B 339、小目标 89，
-  新增 pcntl/posix 与 H10 e2e 各 1 个在 A）。
-- .phpt 对比组：**20,276 / 22,804**，未覆盖
-  **2,528**。oracle 通过 17,257 / 失败 362 /
-  跳过 2,657；Rust 通过 17,255 / 失败 364。
+- 第 527 轮完成：**sodium + calendar + exif 落地**
+  （H3+H8，11 个 C 文件 c2rust 翻译进 `crates/ext`，
+  系统 libsodium 1.0.18 两边同绑）。sodium #38
+  104 函数 / 94 常量 / SodiumException，calendar
+  #7 18 函数 / 21 常量，exif #13 4 函数 / 1 常量 /
+  6 ini；`php -m` 46 个模块（redis 末位 #45），
+  三扩展 `--re/--ri` 与 C 版逐字节相同，函数/类/
+  常量类别顺序全表一致。加入 exif 后依赖排序变化
+  （mbstring/SPL/libxml 位置前移）已按 oracle 对齐。
+- 三扩展 192 个 .phpt 全部纳入对比：sodium
+  31 通过 / 1 跳过，calendar 48 / 6，exif 100 通过 /
+  6 双边同失败，Rust 独有失败 0（新增部分）。
+- 本地测试：基线 1,159/1,159；终跑
+  **1,160/1,160**（A 732、B 339、小目标 89，
+  新增 sodium/calendar/exif e2e 1 个在 A）。
+- .phpt 对比组：**20,468 / 22,804**，未覆盖
+  **2,336**。oracle 通过 17,437 / 失败 367 /
+  跳过 2,664；Rust 通过 17,433 / 失败 371。
 - Rust 独有失败（C 版能过、Rust 版没过）：**5
-  个** = intl oom 5；oracle 独有 3 个（已知抖动）。
-- 下一步：H3 sodium / H5 pdo_pgsql / H8
-  calendar+exif / H9 ldap 扩展批，其后
+  个** = intl oom 5（与上轮相同）；oracle 独有 1 个。
+- 下一步：H5 pdo_pgsql / H9 ldap，其后
   bcmath/WordPress。
 
 ## 已落地
@@ -51,7 +46,9 @@ xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、tokenizer、gmp�
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite、
 intl（stage 1-6 全部完成：22 类/187 函数/170 常量，含 ResourceBundle/Spoofchecker/breakiter 家族/UConverter/IntlChar）、
 redis（PECL phpredis 6.3.0RC1：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）、
-pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）。
+pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）、
+sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常量）、
+exif（4 函数/1 常量/6 ini）。
 
 仍阻塞：JIT、
 preload、CGI 等其它 SAPI、live MySQL 成功路径。

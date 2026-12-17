@@ -14765,3 +14765,106 @@ bcmath/WordPress. Absent surface: igbinary/msgpack/
 phpser serializers (separate PECL extensions).
 Standing gaps: CGI SAPI, JIT, preload, live MySQL.
 README slim.
+
+## Round 527 (2026-12-17): H3 sodium + H8 calendar+exif landed
+
+Inventory: ext/sodium 2 C TUs (libsodium.c 3,925 +
+sodium_pwhash.c 187 lines), ext/calendar 8 C TUs
+(2,410 lines), ext/exif 1 C TU (5,075 lines); 11 TUs
+c2rust-translated into crates/ext (49,266 Rust lines).
+System libsodium 1.0.18 both sides (libsodium-dev
+1.0.18-1ubuntu0.24.04.1 .deb in tmp/r527/debs, headers
+in tmp/r527/root; crates/ext/build.rs links -lsodium).
+Oracle rebuilt with its original configure options plus
+--with-sodium --enable-calendar --enable-exif, no
+php-src modification. Surfaces (probed --re/--ri,
+byte-identical oracle vs rust for all three):
+sodium #38 (104 functions, 94 constants,
+SodiumException, 0 ini; --ri libsodium headers/library
+1.0.18), calendar #7 (18 functions, 21 constants,
+0 classes, 0 ini), exif #13 (4 functions, 1 constant
+EXIF_USE_MBSTRING, 6 ini entries, mbstring multibyte
+decoding enabled). 46 modules, redis last #45,
+cli_server 46. get_loaded_extensions order, all 1,740
+internal functions, 271 declared classes and 30
+constant categories byte-identical (dump probe).
+Fixups: opaque extern types, bitfield accessors,
+VaListImpl, exif ini registration stripped from the
+per-request MINIT (table Once in INI_INIT, GINIT
+before ini registration). gen-shim audit: no
+sodium/calendar/exif symbol in the shim, nothing
+stubbed. New TU version strings read 8.5.15-dev
+(current php-src) on both sides; older modules still
+8.5.14-dev, as before.
+
+Adding exif re-sorted the dependency order (its
+optional mbstring dep): mbstring module #19 -> #12,
+loaded/MINIT order moved mbstring+SPL before fileinfo
+and libxml before mysqlnd; harness registry, function
+tables and MINIT phases moved to the probed oracle
+positions and every module number renumbered
+(calendar 7, ctype 8, curl 9, lexbor 10, dom 11,
+mbstring 12, exif 13, fileinfo 14, filter 15, gd 16,
+gmp 17, hash 18, iconv 19, intl 20, json 21,
+standard 22, SPL 23, mysqlnd 24, mysqli 25,
+Zend OPcache 26, pcntl 27, PDO 28, pdo_mysql 29,
+pdo_sqlite 30, Phar 31, posix 32, random 33,
+Reflection 34, session 35, SimpleXML 36, sockets 37,
+sodium 38, tokenizer 39, uri 40, xml 41,
+xmlreader 42, xmlwriter 43, zip 44, redis 45).
+Bug found by the first full .phpt run: moving the
+mbstring function table after dom dropped the
+set_current_module(standard) restore it used to carry,
+so every standard function attributed to json
+(7 rust-only: reflection 013/019/
+ReflectionFunction_getExtension(Name),
+get_extension_funcs_basic, bug61116, sapi/cli 004).
+Restored before the standard table; probe and the
+rerun confirm standard attribution.
+
+Their 192 .phpt join the comparison set: sodium
+31 pass / 1 skip, calendar 48 / 6, exif 100 pass /
+6 both-fail (bug68113, bug68113-mb, bug72094,
+bug72603, bug72618, bug77563, identical both sides),
+0 rust-only in the new area. Set widened
+20,276 -> 20,468/22,804, uncovered 2,528 -> 2,336.
+H3 and H8 closed.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,159/1,159 (A 731, B 339, small 89).
+First final: A 728/732 (4 stale module-table
+expectations, corrected to oracle-measured values),
+full .phpt rust-only 12 (5 intl oom + the 7 standard-
+attribution above, since fixed). Final2 was
+interrupted by a service restart during the phpt
+rest2 chunk (A 728/732 incl. 2 stale expectations
+since corrected + head_size/nul server flakes;
+partial chunk jsons kept in
+tmp/r527/phpt-r527-final2partial, not counted).
+Final3 (builds all RC=0): A 731/732 (sole failure
+the stale module-number list in modes_round31,
+corrected to the oracle numbers above), B 339,
+small 89; A rebuilt and rerun whole: 732/732.
+Final total **1,160/1,160** (A 732 incl. +1 e2e
+round527_sodium_calendar_exif_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89). Full .phpt, set 20,468/22,804, uncovered
+2,336: all 16 chunks EXIT:0, merge totals asserted.
+Oracle 17,437 pass / 367 fail / 2,664 skip, rust
+17,433 / 371 / 0 notrun, rust-only 5 (intl oom x5,
+unchanged vs R526), oracle-only 1 (bug54514),
+both-fail 366 (in: 6 exif + phar bug13727, the
+latter oracle-only in R526). kind-diff vs R526: 9
+(string(N) 1, truncation 4, mail_log 2, unclassified
+2 = phar gh20732 chunk-cwd x2 sides); vs R487
+anchor: 20 (string(N) 10, truncation 4, mail_log 2,
+Build Date 4, unclassified 0).
+refactor/pure-rust not touched; main only.
+
+## Next round (528): H5 pdo_pgsql / H9 ldap batch
+
+sodium+calendar+exif landed (H3+H8 closed). Next:
+H5 pdo_pgsql, H9 ldap, then bcmath/WordPress.
+Absent surface: igbinary/msgpack/phpser serializers
+(separate PECL extensions). Standing gaps: CGI SAPI,
+JIT, preload, live MySQL. README slim.
