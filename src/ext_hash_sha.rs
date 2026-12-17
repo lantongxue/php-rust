@@ -1607,136 +1607,6 @@ pub unsafe extern "C" fn PHP_SHA256Final(
         ::core::mem::size_of::<PHP_SHA256_CTX>() as size_t,
     );
 }
-static mut SHA512_K: [uint64_t; 128] = [
-    0x428a2f98d728ae22 as ::core::ffi::c_long as uint64_t,
-    0x7137449123ef65cd as ::core::ffi::c_long as uint64_t,
-    0xb5c0fbcfec4d3b2f as ::core::ffi::c_ulong,
-    0xe9b5dba58189dbbc as ::core::ffi::c_ulong,
-    0x3956c25bf348b538 as ::core::ffi::c_long as uint64_t,
-    0x59f111f1b605d019 as ::core::ffi::c_long as uint64_t,
-    0x923f82a4af194f9b as ::core::ffi::c_ulong,
-    0xab1c5ed5da6d8118 as ::core::ffi::c_ulong,
-    0xd807aa98a3030242 as ::core::ffi::c_ulong,
-    0x12835b0145706fbe as ::core::ffi::c_long as uint64_t,
-    0x243185be4ee4b28c as ::core::ffi::c_long as uint64_t,
-    0x550c7dc3d5ffb4e2 as ::core::ffi::c_long as uint64_t,
-    0x72be5d74f27b896f as ::core::ffi::c_long as uint64_t,
-    0x80deb1fe3b1696b1 as ::core::ffi::c_ulong,
-    0x9bdc06a725c71235 as ::core::ffi::c_ulong,
-    0xc19bf174cf692694 as ::core::ffi::c_ulong,
-    0xe49b69c19ef14ad2 as ::core::ffi::c_ulong,
-    0xefbe4786384f25e3 as ::core::ffi::c_ulong,
-    0xfc19dc68b8cd5b5 as ::core::ffi::c_long as uint64_t,
-    0x240ca1cc77ac9c65 as ::core::ffi::c_long as uint64_t,
-    0x2de92c6f592b0275 as ::core::ffi::c_long as uint64_t,
-    0x4a7484aa6ea6e483 as ::core::ffi::c_long as uint64_t,
-    0x5cb0a9dcbd41fbd4 as ::core::ffi::c_long as uint64_t,
-    0x76f988da831153b5 as ::core::ffi::c_long as uint64_t,
-    0x983e5152ee66dfab as ::core::ffi::c_ulong,
-    0xa831c66d2db43210 as ::core::ffi::c_ulong,
-    0xb00327c898fb213f as ::core::ffi::c_ulong,
-    0xbf597fc7beef0ee4 as ::core::ffi::c_ulong,
-    0xc6e00bf33da88fc2 as ::core::ffi::c_ulong,
-    0xd5a79147930aa725 as ::core::ffi::c_ulong,
-    0x6ca6351e003826f as ::core::ffi::c_long as uint64_t,
-    0x142929670a0e6e70 as ::core::ffi::c_long as uint64_t,
-    0x27b70a8546d22ffc as ::core::ffi::c_long as uint64_t,
-    0x2e1b21385c26c926 as ::core::ffi::c_long as uint64_t,
-    0x4d2c6dfc5ac42aed as ::core::ffi::c_long as uint64_t,
-    0x53380d139d95b3df as ::core::ffi::c_long as uint64_t,
-    0x650a73548baf63de as ::core::ffi::c_long as uint64_t,
-    0x766a0abb3c77b2a8 as ::core::ffi::c_long as uint64_t,
-    0x81c2c92e47edaee6 as ::core::ffi::c_ulong,
-    0x92722c851482353b as ::core::ffi::c_ulong,
-    0xa2bfe8a14cf10364 as ::core::ffi::c_ulong,
-    0xa81a664bbc423001 as ::core::ffi::c_ulong,
-    0xc24b8b70d0f89791 as ::core::ffi::c_ulong,
-    0xc76c51a30654be30 as ::core::ffi::c_ulong,
-    0xd192e819d6ef5218 as ::core::ffi::c_ulong,
-    0xd69906245565a910 as ::core::ffi::c_ulong,
-    0xf40e35855771202a as ::core::ffi::c_ulong,
-    0x106aa07032bbd1b8 as ::core::ffi::c_long as uint64_t,
-    0x19a4c116b8d2d0c8 as ::core::ffi::c_long as uint64_t,
-    0x1e376c085141ab53 as ::core::ffi::c_long as uint64_t,
-    0x2748774cdf8eeb99 as ::core::ffi::c_long as uint64_t,
-    0x34b0bcb5e19b48a8 as ::core::ffi::c_long as uint64_t,
-    0x391c0cb3c5c95a63 as ::core::ffi::c_long as uint64_t,
-    0x4ed8aa4ae3418acb as ::core::ffi::c_long as uint64_t,
-    0x5b9cca4f7763e373 as ::core::ffi::c_long as uint64_t,
-    0x682e6ff3d6b2b8a3 as ::core::ffi::c_long as uint64_t,
-    0x748f82ee5defb2fc as ::core::ffi::c_long as uint64_t,
-    0x78a5636f43172f60 as ::core::ffi::c_long as uint64_t,
-    0x84c87814a1f0ab72 as ::core::ffi::c_ulong,
-    0x8cc702081a6439ec as ::core::ffi::c_ulong,
-    0x90befffa23631e28 as ::core::ffi::c_ulong,
-    0xa4506cebde82bde9 as ::core::ffi::c_ulong,
-    0xbef9a3f7b2c67915 as ::core::ffi::c_ulong,
-    0xc67178f2e372532b as ::core::ffi::c_ulong,
-    0xca273eceea26619c as ::core::ffi::c_ulong,
-    0xd186b8c721c0c207 as ::core::ffi::c_ulong,
-    0xeada7dd6cde0eb1e as ::core::ffi::c_ulong,
-    0xf57d4f7fee6ed178 as ::core::ffi::c_ulong,
-    0x6f067aa72176fba as ::core::ffi::c_long as uint64_t,
-    0xa637dc5a2c898a6 as ::core::ffi::c_long as uint64_t,
-    0x113f9804bef90dae as ::core::ffi::c_long as uint64_t,
-    0x1b710b35131c471b as ::core::ffi::c_long as uint64_t,
-    0x28db77f523047d84 as ::core::ffi::c_long as uint64_t,
-    0x32caab7b40c72493 as ::core::ffi::c_long as uint64_t,
-    0x3c9ebe0a15c9bebc as ::core::ffi::c_long as uint64_t,
-    0x431d67c49c100d4c as ::core::ffi::c_long as uint64_t,
-    0x4cc5d4becb3e42b6 as ::core::ffi::c_long as uint64_t,
-    0x597f299cfc657e2a as ::core::ffi::c_long as uint64_t,
-    0x5fcb6fab3ad6faec as ::core::ffi::c_long as uint64_t,
-    0x6c44198c4a475817 as ::core::ffi::c_long as uint64_t,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-];
 unsafe extern "C" fn SHAEncode64(
     mut output: *mut ::core::ffi::c_uchar,
     mut input: *mut uint64_t,
@@ -1773,156 +1643,20 @@ unsafe extern "C" fn SHAEncode64(
         j = j.wrapping_add(8 as ::core::ffi::c_uint);
     }
 }
-unsafe extern "C" fn SHADecode64(
-    mut output: *mut uint64_t,
-    mut input: *const ::core::ffi::c_uchar,
-    mut len: ::core::ffi::c_uint,
-) {
-    let mut i: ::core::ffi::c_uint = 0;
-    let mut j: ::core::ffi::c_uint = 0;
-    i = 0 as ::core::ffi::c_uint;
-    j = 0 as ::core::ffi::c_uint;
-    while j < len {
-        *output.offset(i as isize) =
-            *input.offset(j.wrapping_add(7 as ::core::ffi::c_uint) as isize) as uint64_t
-                | (*input.offset(j.wrapping_add(6 as ::core::ffi::c_uint) as isize) as uint64_t)
-                    << 8 as ::core::ffi::c_int
-                | (*input.offset(j.wrapping_add(5 as ::core::ffi::c_uint) as isize) as uint64_t)
-                    << 16 as ::core::ffi::c_int
-                | (*input.offset(j.wrapping_add(4 as ::core::ffi::c_uint) as isize) as uint64_t)
-                    << 24 as ::core::ffi::c_int
-                | (*input.offset(j.wrapping_add(3 as ::core::ffi::c_uint) as isize) as uint64_t)
-                    << 32 as ::core::ffi::c_int
-                | (*input.offset(j.wrapping_add(2 as ::core::ffi::c_uint) as isize) as uint64_t)
-                    << 40 as ::core::ffi::c_int
-                | (*input.offset(j.wrapping_add(1 as ::core::ffi::c_uint) as isize) as uint64_t)
-                    << 48 as ::core::ffi::c_int
-                | (*input.offset(j as isize) as uint64_t) << 56 as ::core::ffi::c_int;
-        i = i.wrapping_add(1);
-        j = j.wrapping_add(8 as ::core::ffi::c_uint);
-    }
-}
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA384InitArgs(
     mut context: *mut PHP_SHA384_CTX,
     mut args: *mut HashTable,
 ) {
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint64_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    (*context).state[0 as ::core::ffi::c_int as usize] =
-        0xcbbb9d5dc1059ed8 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[1 as ::core::ffi::c_int as usize] = 0x629a292a367cd507 as uint64_t;
-    (*context).state[2 as ::core::ffi::c_int as usize] =
-        0x9159015a3070dd17 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[3 as ::core::ffi::c_int as usize] = 0x152fecd8f70e5939 as uint64_t;
-    (*context).state[4 as ::core::ffi::c_int as usize] = 0x67332667ffc00b31 as uint64_t;
-    (*context).state[5 as ::core::ffi::c_int as usize] =
-        0x8eb44a8768581511 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[6 as ::core::ffi::c_int as usize] =
-        0xdb0c2e0d64f98fa7 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[7 as ::core::ffi::c_int as usize] = 0x47b5481dbefa4fa4 as uint64_t;
+    (*context).count = [0; 2];
+    (*context).state = php_hash_algorithms::sha512::SHA384_IV;
 }
-unsafe extern "C" fn SHA512Transform(
-    mut state: *mut uint64_t,
-    mut block: *const ::core::ffi::c_uchar,
-) {
-    let mut a: uint64_t = *state.offset(0 as ::core::ffi::c_int as isize);
-    let mut b: uint64_t = *state.offset(1 as ::core::ffi::c_int as isize);
-    let mut c: uint64_t = *state.offset(2 as ::core::ffi::c_int as isize);
-    let mut d: uint64_t = *state.offset(3 as ::core::ffi::c_int as isize);
-    let mut e: uint64_t = *state.offset(4 as ::core::ffi::c_int as isize);
-    let mut f: uint64_t = *state.offset(5 as ::core::ffi::c_int as isize);
-    let mut g: uint64_t = *state.offset(6 as ::core::ffi::c_int as isize);
-    let mut h: uint64_t = *state.offset(7 as ::core::ffi::c_int as isize);
-    let mut x: [uint64_t; 16] = [0; 16];
-    let mut T1: uint64_t = 0;
-    let mut T2: uint64_t = 0;
-    let mut W: [uint64_t; 80] = [0; 80];
-    let mut i: ::core::ffi::c_int = 0;
-    SHADecode64(
-        &raw mut x as *mut uint64_t,
-        block as *const ::core::ffi::c_uchar,
-        128 as ::core::ffi::c_uint,
-    );
-    i = 0 as ::core::ffi::c_int;
-    while i < 16 as ::core::ffi::c_int {
-        W[i as usize] = x[i as usize];
-        i += 1;
-    }
-    i = 16 as ::core::ffi::c_int;
-    while i < 80 as ::core::ffi::c_int {
-        W[i as usize] = ((W[(i - 2 as ::core::ffi::c_int) as usize] >> 19 as ::core::ffi::c_int
-            | W[(i - 2 as ::core::ffi::c_int) as usize]
-                << 64 as ::core::ffi::c_int - 19 as ::core::ffi::c_int)
-            ^ (W[(i - 2 as ::core::ffi::c_int) as usize] >> 61 as ::core::ffi::c_int
-                | W[(i - 2 as ::core::ffi::c_int) as usize]
-                    << 64 as ::core::ffi::c_int - 61 as ::core::ffi::c_int)
-            ^ W[(i - 2 as ::core::ffi::c_int) as usize] >> 6 as ::core::ffi::c_int)
-            .wrapping_add(W[(i - 7 as ::core::ffi::c_int) as usize])
-            .wrapping_add(
-                (W[(i - 15 as ::core::ffi::c_int) as usize] >> 1 as ::core::ffi::c_int
-                    | W[(i - 15 as ::core::ffi::c_int) as usize]
-                        << 64 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
-                    ^ (W[(i - 15 as ::core::ffi::c_int) as usize] >> 8 as ::core::ffi::c_int
-                        | W[(i - 15 as ::core::ffi::c_int) as usize]
-                            << 64 as ::core::ffi::c_int - 8 as ::core::ffi::c_int)
-                    ^ W[(i - 15 as ::core::ffi::c_int) as usize] >> 7 as ::core::ffi::c_int,
-            )
-            .wrapping_add(W[(i - 16 as ::core::ffi::c_int) as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 80 as ::core::ffi::c_int {
-        T1 = h
-            .wrapping_add(
-                (e >> 14 as ::core::ffi::c_int
-                    | e << 64 as ::core::ffi::c_int - 14 as ::core::ffi::c_int)
-                    ^ (e >> 18 as ::core::ffi::c_int
-                        | e << 64 as ::core::ffi::c_int - 18 as ::core::ffi::c_int)
-                    ^ (e >> 41 as ::core::ffi::c_int
-                        | e << 64 as ::core::ffi::c_int - 41 as ::core::ffi::c_int),
-            )
-            .wrapping_add(e & f ^ !e & g)
-            .wrapping_add(SHA512_K[i as usize])
-            .wrapping_add(W[i as usize]);
-        T2 = ((a >> 28 as ::core::ffi::c_int
-            | a << 64 as ::core::ffi::c_int - 28 as ::core::ffi::c_int)
-            ^ (a >> 34 as ::core::ffi::c_int
-                | a << 64 as ::core::ffi::c_int - 34 as ::core::ffi::c_int)
-            ^ (a >> 39 as ::core::ffi::c_int
-                | a << 64 as ::core::ffi::c_int - 39 as ::core::ffi::c_int))
-            .wrapping_add(a & b ^ a & c ^ b & c);
-        h = g;
-        g = f;
-        f = e;
-        e = d.wrapping_add(T1);
-        d = c;
-        c = b;
-        b = a;
-        a = T1.wrapping_add(T2);
-        i += 1;
-    }
-    let ref mut fresh8 = *state.offset(0 as ::core::ffi::c_int as isize);
-    *fresh8 = (*fresh8).wrapping_add(a);
-    let ref mut fresh9 = *state.offset(1 as ::core::ffi::c_int as isize);
-    *fresh9 = (*fresh9).wrapping_add(b);
-    let ref mut fresh10 = *state.offset(2 as ::core::ffi::c_int as isize);
-    *fresh10 = (*fresh10).wrapping_add(c);
-    let ref mut fresh11 = *state.offset(3 as ::core::ffi::c_int as isize);
-    *fresh11 = (*fresh11).wrapping_add(d);
-    let ref mut fresh12 = *state.offset(4 as ::core::ffi::c_int as isize);
-    *fresh12 = (*fresh12).wrapping_add(e);
-    let ref mut fresh13 = *state.offset(5 as ::core::ffi::c_int as isize);
-    *fresh13 = (*fresh13).wrapping_add(f);
-    let ref mut fresh14 = *state.offset(6 as ::core::ffi::c_int as isize);
-    *fresh14 = (*fresh14).wrapping_add(g);
-    let ref mut fresh15 = *state.offset(7 as ::core::ffi::c_int as isize);
-    *fresh15 = (*fresh15).wrapping_add(h);
-    explicit_bzero(
-        &raw mut x as *mut uint64_t as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<[uint64_t; 16]>() as size_t,
-    );
+unsafe extern "C" fn SHA512Transform(state: *mut uint64_t, block: *const ::core::ffi::c_uchar) {
+    let mut words = [0u64; 80];
+    let state = &mut *state.cast::<[u64; 8]>();
+    let block = &*block.cast::<[u8; 128]>();
+    php_hash_algorithms::sha512::compress(state, block, &mut words);
+    explicit_bzero(words.as_mut_ptr().cast(), ::core::mem::size_of_val(&words));
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA384Update(
@@ -2080,59 +1814,24 @@ pub unsafe extern "C" fn PHP_SHA512InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
 ) {
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint64_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    (*context).state[0 as ::core::ffi::c_int as usize] = 0x6a09e667f3bcc908 as uint64_t;
-    (*context).state[1 as ::core::ffi::c_int as usize] =
-        0xbb67ae8584caa73b as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[2 as ::core::ffi::c_int as usize] = 0x3c6ef372fe94f82b as uint64_t;
-    (*context).state[3 as ::core::ffi::c_int as usize] =
-        0xa54ff53a5f1d36f1 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[4 as ::core::ffi::c_int as usize] = 0x510e527fade682d1 as uint64_t;
-    (*context).state[5 as ::core::ffi::c_int as usize] =
-        0x9b05688c2b3e6c1f as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[6 as ::core::ffi::c_int as usize] = 0x1f83d9abfb41bd6b as uint64_t;
-    (*context).state[7 as ::core::ffi::c_int as usize] = 0x5be0cd19137e2179 as uint64_t;
+    (*context).count = [0; 2];
+    (*context).state = php_hash_algorithms::sha512::SHA512_IV;
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA512_256InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
 ) {
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint64_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    (*context).state[0 as ::core::ffi::c_int as usize] = 0x22312194fc2bf72c as uint64_t;
-    (*context).state[1 as ::core::ffi::c_int as usize] =
-        0x9f555fa3c84c64c2 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[2 as ::core::ffi::c_int as usize] = 0x2393b86b6f53b151 as uint64_t;
-    (*context).state[3 as ::core::ffi::c_int as usize] =
-        0x963877195940eabd as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[4 as ::core::ffi::c_int as usize] =
-        0x96283ee2a88effe3 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[5 as ::core::ffi::c_int as usize] =
-        0xbe5e1e2553863992 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[6 as ::core::ffi::c_int as usize] = 0x2b0199fc2c85b8aa as uint64_t;
-    (*context).state[7 as ::core::ffi::c_int as usize] = 0xeb72ddc81c52ca2 as uint64_t;
+    (*context).count = [0; 2];
+    (*context).state = php_hash_algorithms::sha512::SHA512_256_IV;
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA512_224InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
 ) {
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint64_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    (*context).state[0 as ::core::ffi::c_int as usize] =
-        0x8c3d37c819544da2 as ::core::ffi::c_ulong as uint64_t;
-    (*context).state[1 as ::core::ffi::c_int as usize] = 0x73e1996689dcd4d6 as uint64_t;
-    (*context).state[2 as ::core::ffi::c_int as usize] = 0x1dfab7ae32ff9c82 as uint64_t;
-    (*context).state[3 as ::core::ffi::c_int as usize] = 0x679dd514582f9fcf as uint64_t;
-    (*context).state[4 as ::core::ffi::c_int as usize] = 0xf6d2b697bd44da8 as uint64_t;
-    (*context).state[5 as ::core::ffi::c_int as usize] = 0x77e36f7304c48942 as uint64_t;
-    (*context).state[6 as ::core::ffi::c_int as usize] = 0x3f9d85a86a1d36c8 as uint64_t;
-    (*context).state[7 as ::core::ffi::c_int as usize] = 0x1112e6ad91d692a1 as uint64_t;
+    (*context).count = [0; 2];
+    (*context).state = php_hash_algorithms::sha512::SHA512_224_IV;
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA512Update(

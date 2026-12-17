@@ -7,6 +7,7 @@ pub mod md4;
 pub mod md5;
 pub mod sha1;
 pub mod sha256;
+pub mod sha512;
 
 pub const ADLER32_INIT: u32 = 1;
 pub const FNV32_INIT: u32 = 0x811c_9dc5;
