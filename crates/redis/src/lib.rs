@@ -10,10 +10,7 @@
 //! are separate PECL extensions, not enabled). Own crate at
 //! opt-level 0 like crates/intl: ~213k Rust lines would push
 //! crates/ext past the 6 GiB build cell. Symbols resolve through
-//! extern "C" like the other split crates; the only local helper
-//! is the valist copy (verbatim from crates/ext).
-
-pub mod valist;
+//! extern "C" like the other split crates.
 pub mod ext_redis_redis;
 pub mod ext_redis_redis_commands;
 pub mod ext_redis_library;

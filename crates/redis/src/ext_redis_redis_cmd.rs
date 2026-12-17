@@ -2487,7 +2487,6 @@ unsafe extern "C" fn redis_cmd_vfmt(
     mut fmt: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
 ) -> *mut RedisCmd {
-    let mut ap = crate::valist::VaListImpl::from_va_list(ap);
     let mut ret: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
     let mut len: size_t = 0;
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -2497,32 +2496,32 @@ unsafe extern "C" fn redis_cmd_vfmt(
     while *fmt != 0 {
         match *fmt as ::core::ffi::c_int {
             115 => {
-                str = ap.arg::<*mut ::core::ffi::c_char>();
-                len = ap.arg::<size_t>();
+                str = ap.next_arg::<*mut ::core::ffi::c_char>();
+                len = ap.next_arg::<size_t>();
                 redis_cmd_cat_str(ret, str, len);
             }
             83 => {
-                redis_cmd_cat_zstr(ret, ap.arg::<*mut zend_string>());
+                redis_cmd_cat_zstr(ret, ap.next_arg::<*mut zend_string>());
             }
             107 => {
-                str = ap.arg::<*mut ::core::ffi::c_char>();
-                len = ap.arg::<size_t>();
+                str = ap.next_arg::<*mut ::core::ffi::c_char>();
+                len = ap.next_arg::<size_t>();
                 redis_cmd_cat_key_str(ret, str, len);
             }
             75 => {
-                redis_cmd_cat_key_zstr(ret, ap.arg::<*mut zend_string>());
+                redis_cmd_cat_key_zstr(ret, ap.next_arg::<*mut zend_string>());
             }
             118 => {
-                redis_cmd_cat_zval(ret, ap.arg::<*mut zval>());
+                redis_cmd_cat_zval(ret, ap.next_arg::<*mut zval>());
             }
             102 | 70 => {
-                redis_cmd_cat_double(ret, ap.arg::<::core::ffi::c_double>());
+                redis_cmd_cat_double(ret, ap.next_arg::<::core::ffi::c_double>());
             }
             105 | 100 => {
-                redis_cmd_cat_long(ret, ap.arg::<::core::ffi::c_int>() as zend_long);
+                redis_cmd_cat_long(ret, ap.next_arg::<::core::ffi::c_int>() as zend_long);
             }
             108 | 76 => {
-                redis_cmd_cat_long(ret, ap.arg::<zend_long>());
+                redis_cmd_cat_long(ret, ap.next_arg::<zend_long>());
             }
             _ => {}
         }
@@ -2537,11 +2536,7 @@ pub unsafe extern "C" fn redis_cmd_fmt(
     mut fmt: *const ::core::ffi::c_char,
     mut args: ...
 ) -> *mut RedisCmd {
-    let mut ret: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
-    let mut ap: crate::valist::VaListImpl;
-    ap = crate::valist::VaListImpl::from_va_list(args.clone());
-    ret = redis_cmd_vfmt(redis_sock, kw, strlen(kw), fmt, ap.as_va_list());
-    return ret;
+    redis_cmd_vfmt(redis_sock, kw, strlen(kw), fmt, args.clone())
 }
 #[no_mangle]
 pub unsafe extern "C" fn redis_cmd_fmt_ex(
@@ -2551,11 +2546,7 @@ pub unsafe extern "C" fn redis_cmd_fmt_ex(
     mut fmt: *const ::core::ffi::c_char,
     mut args: ...
 ) -> *mut RedisCmd {
-    let mut ret: *mut RedisCmd = ::core::ptr::null_mut::<RedisCmd>();
-    let mut ap: crate::valist::VaListImpl;
-    ap = crate::valist::VaListImpl::from_va_list(args.clone());
-    ret = redis_cmd_vfmt(redis_sock, kw, kw_len, fmt, ap.as_va_list());
-    return ret;
+    redis_cmd_vfmt(redis_sock, kw, kw_len, fmt, args.clone())
 }
 #[no_mangle]
 pub unsafe extern "C" fn redis_cmd_set_ctx_ex(
