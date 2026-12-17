@@ -118,6 +118,9 @@ use php_c2rust_ext::ext_posix_posix as posix;
 use php_c2rust_ext::ext_sodium_libsodium as sodium;
 use php_c2rust_ext::ext_calendar_calendar as cal;
 use php_c2rust_ext::ext_exif_exif as exif;
+use php_c2rust_ext::ext_pdo_pgsql_pdo_pgsql as pdopg;
+use php_c2rust_ext::ext_ldap_ldap as ldap;
+use php_c2rust_ext::ext_pgsql_pgsql as pgsql;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -350,33 +353,33 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
 const JSON_MODULE_NUMBER: ::core::ffi::c_int = 21;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 18;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 36;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 8;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 9;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 23;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 35;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 36;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 37;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 37;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 39;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 40;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 41;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 42;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 43;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 44;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 45;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 46;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 44;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 47;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 11;
@@ -399,7 +402,7 @@ const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 34;
 // Round 511: iconv #14 (probed oracle --re iconv; json and
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
@@ -410,13 +413,13 @@ const INTL_MODULE_NUMBER: ::core::ffi::c_int = 20;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 39;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 40;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 28;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 42;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 43;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 32;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
 const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 12;
 // Round 35: the cli_server module number. C's own number for it is
@@ -434,8 +437,8 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 12;
 // is default-on upstream but --disable-all had turned it off).
 // PDO/pdo_mysql/pdo_sqlite/Phar renumber +1, random..zip +2,
 // redis 40 -> 42, cli_server 41 -> 43.
-const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 35;
 // Round 527: calendar #7, exif #13, sodium #38 (probed oracle
 // --re; oracle rebuilt --with-sodium --enable-calendar
 // --enable-exif). Adding exif re-sorted the dependency order:
@@ -445,9 +448,18 @@ const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 32;
 // redis 42 -> 45, cli_server 43 -> 46.
 const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 7;
 const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 13;
-const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 38;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 45;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 46;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 41;
+// Round 528: ldap #22, pdo_pgsql #31, pgsql #33 (probed oracle
+// --re; oracle rebuilt --with-pdo-pgsql --with-pgsql --with-ldap
+// --with-ldap-sasl, libpq 16.16 + OpenLDAP 2.6.10 both sides).
+// standard..mysqli +1 (ldap), pcntl/PDO/pdo_mysql +1,
+// pdo_sqlite +2, Phar..zip +3, redis 45 -> 48, cli_server
+// 46 -> 49. 49 modules.
+const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 49;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1678,6 +1690,13 @@ pub unsafe fn request_startup() {
         // registration, whose OnUpdateEncode/Decode handlers write
         // the defaults. calendar/sodium have no globals/ini.
         exif::zm_globals_ctor_exif(&raw mut exif::exif_globals);
+        // Round 528: ldap GINIT (num_links = 0) + pgsql GINIT
+        // (memset, persistent connections hash, 10 type-regex
+        // strings), same round-33 rule — before ini registration,
+        // whose on_modify handlers write max_links/allow_persistent
+        // etc. pdo_pgsql has no globals/ini.
+        ldap::zm_globals_ctor_ldap(&raw mut ldap::ldap_globals);
+        pgsql::zm_globals_ctor_pgsql(&raw mut pgsql::pgsql_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1881,6 +1900,25 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             exif_ini,
             EXIF_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 528: ldap table (1 entry: ldap.max_links) +
+        // pgsql table (6 entries: pgsql.allow_persistent,
+        // max_persistent, max_links, auto_reset_persistent,
+        // ignore_notice, log_notice), Once; stripped from the
+        // per-request MINITs.
+        let ldap_ini = &raw const ldap::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            ldap_ini,
+            LDAP_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        let pgsql_ini = &raw const pgsql::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            pgsql_ini,
+            PGSQL_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2516,6 +2554,17 @@ pub unsafe fn request_startup() {
         sodium::sodium_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         sodium::sodium_module_entry.module_number = SODIUM_MODULE_NUMBER;
+        // Round 528: ldap (#22) + pdo_pgsql (#31) + pgsql (#33)
+        // entries, stamped like the others.
+        ldap::ldap_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        ldap::ldap_module_entry.module_number = LDAP_MODULE_NUMBER;
+        pdopg::pdo_pgsql_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        pdopg::pdo_pgsql_module_entry.module_number = PDO_PGSQL_MODULE_NUMBER;
+        pgsql::pgsql_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        pgsql::pgsql_module_entry.module_number = PGSQL_MODULE_NUMBER;
         // Round 499: dom entry (#10), stamped like the others.
         dom::dom_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2691,6 +2740,12 @@ pub unsafe fn request_startup() {
             "session",
             std::mem::transmute(&raw mut sess::session_module_entry),
         );
+        // Round 528: ldap between session and standard (probed
+        // oracle get_loaded_extensions).
+        registry_add(
+            "ldap",
+            std::mem::transmute(&raw mut ldap::ldap_module_entry),
+        );
         registry_add("standard", standard_module_entry());
         // Round 527: libxml between standard and mysqlnd (the
         // exif re-sort; probed oracle get_loaded_extensions).
@@ -2725,9 +2780,20 @@ pub unsafe fn request_startup() {
             "pdo_mysql",
             std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
         );
+        // Round 528: pdo_pgsql between pdo_mysql and pdo_sqlite,
+        // pgsql between pdo_sqlite and Phar (probed oracle
+        // get_loaded_extensions).
+        registry_add(
+            "pdo_pgsql",
+            std::mem::transmute(&raw mut pdopg::pdo_pgsql_module_entry),
+        );
         registry_add(
             "pdo_sqlite",
             std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry),
+        );
+        registry_add(
+            "pgsql",
+            std::mem::transmute(&raw mut pgsql::pgsql_module_entry),
         );
         // Round 509: Phar between pdo_sqlite and random (probed
         // oracle get_loaded_extensions: ...,pdo_sqlite,Phar,
@@ -3205,6 +3271,20 @@ pub unsafe fn request_startup() {
     );
     assert_eq!(result, api::SUCCESS);
 
+    // Round 528: ldap table (56 entries) — insertion order after
+    // json, before standard (probed get_defined_functions:
+    // json_last_error_msg, ldap_connect..ldap_parse_exop,
+    // set_time_limit).
+    set_current_module(std::mem::transmute(&raw mut ldap::ldap_module_entry));
+    let ldaptable = &raw const ldap::ext_functions as *const ldap::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(ldaptable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
     // Round 527: restore the standard entry before its table.
     // The mbstring table used to sit between json and standard
     // and restored it; moving mbstring after dom (the exif
@@ -3292,6 +3372,21 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+
+    // Round 528: pgsql table (121 entries) — insertion order
+    // after PDO, before posix (probed get_defined_functions:
+    // pdo_drivers, pg_connect..pg_socket_poll, posix_kill).
+    // pdo_pgsql has no function table (NULL in the module entry).
+    set_current_module(std::mem::transmute(&raw mut pgsql::pgsql_module_entry));
+    let pgsqltable = &raw const pgsql::ext_functions as *const pgsql::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(pgsqltable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
 
     // Round 526: posix table (41 entries) — insertion order
     // after PDO, before random (probed get_defined_functions:
@@ -4179,6 +4274,21 @@ pub unsafe fn request_startup() {
     let result = sess::zm_startup_session(0, SESSION_MODULE_NUMBER);
     assert_eq!(result, sess::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 528: ldap MINIT, per request, between session and
+    // standard (probed oracle classes ...,SessionHandler,
+    // LDAP\\Connection/Result/ResultEntry, __PHP_Incomplete_Class;
+    // constant categories ...,session,ldap,standard,...).
+    // Registers the 3 classes + 96 constants; ini table Once in
+    // INI_INIT (stripped from the MINIT); RINIT
+    // (zm_activate_ldap: tls_newctx = true) runs with the other
+    // RINITs below; no RSHUTDOWN in the C module entry,
+    // MSHUTDOWN (unregister ini) never called like gd/curl.
+    // type = MODULE_PERSISTENT: the MINIT stores it into
+    // ldap_module_entry.type, which --re prints as <persistent>.
+    set_current_module(std::mem::transmute(&raw mut ldap::ldap_module_entry));
+    let result = ldap::zm_startup_ldap(crate::zend::MODULE_PERSISTENT, LDAP_MODULE_NUMBER);
+    assert_eq!(result, ldap::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 46: moved here (right after SPL) — C's sorted MINIT
     // order has standard after mbstring and before PDO; it used
     // to run after mbstring at the end of the module
@@ -4452,6 +4562,18 @@ pub unsafe fn request_startup() {
     let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
     assert_eq!(result, pm::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 528: pdo_pgsql MINIT, per request, between pdo_mysql
+    // and pdo_sqlite (probed oracle classes ...,Pdo\\Mysql,
+    // Pdo\\Pgsql, Pdo\\Sqlite,...; PDO::getAvailableDrivers() =
+    // mysql, pgsql, sqlite). Registers Pdo\\Pgsql (103 class
+    // constants incl. the deprecated PDO::PGSQL_* aliases) and
+    // the pgsql driver into the per-request driver hash; no
+    // functions, no module constants, no ini entries, no
+    // RINIT/RSHUTDOWN in the C module entry.
+    set_current_module(std::mem::transmute(&raw mut pdopg::pdo_pgsql_module_entry));
+    let result = pdopg::zm_startup_pdo_pgsql(0, PDO_PGSQL_MODULE_NUMBER);
+    assert_eq!(result, pdopg::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 21: pdo_sqlite MINIT, per request, AFTER the pdo MINIT
     // (it registers the sqlite driver into pdo_driver_hash, the
     // Pdo\Sqlite class + the deprecated PDO::SQLITE_* constants).
@@ -4460,6 +4582,22 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry));
     let result = ps::zm_startup_pdo_sqlite(0, PDO_SQLITE_MODULE_NUMBER);
     assert_eq!(result, ps::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 528: pgsql MINIT, per request, between pdo_sqlite
+    // and Phar (probed oracle classes ...,Pdo\\Sqlite,
+    // PgSql\\Connection/Result/Lob, PharException; constant
+    // categories ...,pcntl,pgsql,posix,...). Registers the 3
+    // classes, the 75 PGSQL_* constants and the persistent-link
+    // list destructor; ini table Once in INI_INIT (stripped from
+    // the MINIT); RINIT (default_link/num_links reset, field/table
+    // oid hashes) runs with the other RINITs below, RSHUTDOWN
+    // (release default link, destroy oid hashes, rollback
+    // persistent transactions) in request_tail; MSHUTDOWN
+    // (unregister ini, destroy connections hash + regexes) never
+    // called like gd/curl/session.
+    set_current_module(std::mem::transmute(&raw mut pgsql::pgsql_module_entry));
+    let result = pgsql::zm_startup_pgsql(0, PGSQL_MODULE_NUMBER);
+    assert_eq!(result, pgsql::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 509: Phar MINIT, per request, right after pdo_sqlite
     // and before random (probed oracle: PharException/Phar/
@@ -8895,6 +9033,14 @@ unsafe fn run_script_inner(
     // (installs the generic error handler + filename IO defaults).
     let result = lx::zm_activate_libxml(0, LIBXML_MODULE_NUMBER);
     assert_eq!(result, lx::SUCCESS);
+    // Round 528: ldap RINIT (tls_newctx = true, needed before
+    // first connect and after TLS option changes) + pgsql RINIT
+    // (default_link = NULL, num_links = num_persistent, field/
+    // table oid hashes init), same zend_activate_modules site.
+    let result = ldap::zm_activate_ldap(0, LDAP_MODULE_NUMBER);
+    assert_eq!(result, ldap::SUCCESS);
+    let result = pgsql::zm_activate_pgsql(0, PGSQL_MODULE_NUMBER);
+    assert_eq!(result, pgsql::SUCCESS);
     // Round 501: uri RINIT, same zend_activate_modules site. It
     // initialises the lexbor whatwg parser/idna/mraw statics
     // (zm_activate_uri_parser_whatwg); the harness never ran it
@@ -9400,6 +9546,12 @@ unsafe fn request_tail() {
     // zend_deactivate_modules.
     pcntl::zm_deactivate_pcntl(0, 0);
     posix::zm_deactivate_posix(0, 0);
+    // Round 528: pgsql RSHUTDOWN (release default link, destroy
+    // field/table oid hashes, rollback persistent transactions)
+    // with the other deactivates, before the ini restore like
+    // C's zend_deactivate_modules. ldap/pdo_pgsql have no
+    // RSHUTDOWN in their C module entries.
+    pgsql::zm_deactivate_pgsql(0, 0);
     // Round 508: filter RSHUTDOWN (dtors the raw GET/POST/COOKIE/
     // SERVER/ENV copies filter_input reads) with the other
     // deactivates, before the ini restore like C's

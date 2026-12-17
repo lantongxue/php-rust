@@ -44,4 +44,13 @@ fn main() {
     // 1.0.18 via apt .deb in tmp/r527/debs; oracle rebuilt
     // --with-sodium links -lsodium the same way).
     println!("cargo:rustc-link-lib=sodium");
+    // Round 528: system libpq 16.16 for ext/pdo_pgsql + ext/pgsql
+    // and OpenLDAP 2.6.10 (+ Cyrus SASL) for ext/ldap (libpq-dev /
+    // libldap-dev .debs in tmp/r528/debs; oracle rebuilt
+    // --with-pdo-pgsql --with-pgsql --with-ldap --with-ldap-sasl
+    // links -lpq -lldap -llber -lsasl2 the same way).
+    println!("cargo:rustc-link-lib=pq");
+    println!("cargo:rustc-link-lib=ldap");
+    println!("cargo:rustc-link-lib=lber");
+    println!("cargo:rustc-link-lib=sasl2");
 }

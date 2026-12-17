@@ -14868,3 +14868,103 @@ H5 pdo_pgsql, H9 ldap, then bcmath/WordPress.
 Absent surface: igbinary/msgpack/phpser serializers
 (separate PECL extensions). Standing gaps: CGI SAPI,
 JIT, preload, live MySQL. README slim.
+
+## Round 528 (2026-12-17): H5 pdo_pgsql + H9 ldap + pgsql landed
+
+Inventory: ext/pdo_pgsql 4 C TUs (pdo_pgsql.c 221 +
+pgsql_driver.c 1,522 + pgsql_statement.c 972 +
+pgsql_sql_parser.c 551, the last re2c-generated),
+ext/ldap ldap.c 4,350, ext/pgsql pgsql.c 6,461;
+14,077 C lines, 6 TUs c2rust-translated into
+crates/ext (82,012 Rust lines). System libpq 16.16 +
+OpenLDAP 2.6.10 (+ Cyrus SASL) both sides (.debs in
+tmp/r528/debs, headers in tmp/r528/root; crates/ext/
+build.rs links -lpq -lldap -llber -lsasl2). Oracle
+rebuilt with its original configure options plus
+--with-pdo-pgsql --with-pgsql --with-ldap
+--with-ldap-sasl, no php-src modification. Surfaces
+(probed --re/--ri, byte-identical oracle vs rust for
+all three): ldap #22 (56 functions, 96 constants,
+LDAP\Connection/Result/ResultEntry, 1 ini
+ldap.max_links), pdo_pgsql #31 (0 functions,
+Pdo\Pgsql, 0 ini, PDO drivers mysql/pgsql/sqlite),
+pgsql #33 (121 functions, 75 constants,
+PgSql\Connection/Result/Lob, 6 ini). 49 modules,
+redis last #48, cli_server 49. get_loaded_extensions
+order, all 1,917 internal functions, 278 declared
+classes and constant categories byte-identical (dump
+probe). Fixups: opaque extern types, bitfield
+accessors, VaListImpl; ldap/pgsql ini registration
+stripped from the per-request MINIT (tables Once in
+INI_INIT, GINIT before ini registration); pdo_pgsql
+has no globals/ini. New TU version strings read
+8.5.15-dev (current php-src) on both sides; older
+modules still 8.5.14-dev, as before.
+Live servers both sides: PostgreSQL 16.16 on
+127.0.0.1:5432 (db test) + OpenLDAP slapd 2.6.10 on
+ldap://127.0.0.1:389 and ldaps://127.0.0.1:636
+(dc=my-domain,dc=com, TLS cert for ldap_start_tls);
+the live e2e probe (pg_connect/query_params/fetch,
+Pdo\Pgsql prepare/getPid/escapeIdentifier, ldap
+bind/read/escape) is byte-identical oracle vs rust.
+Bug found by the new-area .phpt run: 2 rust-only
+(pdopgsql_setNoticeCallback_gc_statement/teardown) —
+upstream pdo_dbh_free_storage sets dbh->is_closed=1
+(non-persistent) before the rollback and pdo_pgsql's
+notice handler checks it; the round-20 translation
+predated it, so the ROLLBACK notice fired into the
+GC-collected callback. Fixed in ext_pdo_pdo_dbh.rs;
+rerun passes both.
+Their 334 .phpt join the comparison set: pdo_pgsql
+79 pass / 4 skip, ldap 134 pass / 1 both-fail
+(ldap_sasl_bind_error, identical both sides) /
+10 skip, pgsql 93 pass / 13 skip; 0 rust-only in the
+new area. Set widened 20,468 -> 20,802/22,804,
+uncovered 2,336 -> 2,002. H5 and H9 closed; the
+H1-H10 handoff list is now fully closed.
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,160/1,160 (A 732, B 339, small 89).
+The round was interrupted by a service restart
+after the fix above (servers and the libsqlite3/
+libonig/libzip/libgd/libpq dev symlinks dropped;
+restored, PG re-initdb'd) and resumed from the
+partial tree without discarding it. First final:
+A 729/733 (3 stale expectations corrected to
+oracle-measured values: function count 1740 -> 1917,
+PDO drivers [mysql,sqlite] -> [mysql,pgsql,sqlite]
+x2; plus the known cli_server head_size R65 flake),
+B 339, small 89. A rebuilt and rerun whole: 733/733.
+Final total **1,161/1,161** (A 733 incl. +1 e2e
+round528_pdo_pgsql_ldap_pgsql_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+Full .phpt, set 20,802/22,804, uncovered 2,002:
+first run all 16 chunks EXIT:0, merge totals
+asserted, oracle 17,746 pass / 367 fail / 2,689
+skip, rust 17,736 / 377 / 0 notrun, rust-only 12
+(5 intl oom + 7 proc_open/pcntl_exec children dying
+on the dropped libzip.so.4 symlink, environment not
+engine). Symlinks restored and chunks a-d + rest3
+rerun (all EXIT:0): final merged oracle 17,746 /
+367 / 2,689, rust 17,743 / 370 / 0 notrun,
+rust-only 5 (intl oom x5, unchanged vs R527),
+oracle-only 2 (runtime_compile_time + bug54514
+known flakes), both-fail 365 (in: ldap_sasl_bind_
+error; out: curl_upkeep_001 + phar bug13727).
+kind-diff vs R527: 23 (string(N) 13, truncation 4,
+mail_log 2, unclassified 4 = exif bug68113-mb pid
+x2 sides + phar gh20732 chunk-cwd x2 sides);
+vs R487 anchor: 18 (string(N) 8, truncation 4,
+mail_log 2, Build Date 4, unclassified 0).
+refactor/pure-rust not touched; main only.
+
+## Next round (529): bcmath / WordPress
+
+pdo_pgsql+ldap+pgsql landed (H5+H9 closed, H1-H10
+all closed). Next: bcmath, then WordPress (test
+suite expected to need a MySQL test database; live
+MySQL success path still unverified, no MySQL
+service on this machine). Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions). Standing gaps: CGI SAPI, JIT, preload,
+live MySQL. README slim.

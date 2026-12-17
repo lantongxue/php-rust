@@ -10,30 +10,31 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-17，第 527 轮）
+## 当前状态（2026-12-17，第 528 轮）
 
-- 第 527 轮完成：**sodium + calendar + exif 落地**
-  （H3+H8，11 个 C 文件 c2rust 翻译进 `crates/ext`，
-  系统 libsodium 1.0.18 两边同绑）。sodium #38
-  104 函数 / 94 常量 / SodiumException，calendar
-  #7 18 函数 / 21 常量，exif #13 4 函数 / 1 常量 /
-  6 ini；`php -m` 46 个模块（redis 末位 #45），
-  三扩展 `--re/--ri` 与 C 版逐字节相同，函数/类/
-  常量类别顺序全表一致。加入 exif 后依赖排序变化
-  （mbstring/SPL/libxml 位置前移）已按 oracle 对齐。
-- 三扩展 192 个 .phpt 全部纳入对比：sodium
-  31 通过 / 1 跳过，calendar 48 / 6，exif 100 通过 /
-  6 双边同失败，Rust 独有失败 0（新增部分）。
-- 本地测试：基线 1,159/1,159；终跑
-  **1,160/1,160**（A 732、B 339、小目标 89，
-  新增 sodium/calendar/exif e2e 1 个在 A）。
-- .phpt 对比组：**20,468 / 22,804**，未覆盖
-  **2,336**。oracle 通过 17,437 / 失败 367 /
-  跳过 2,664；Rust 通过 17,433 / 失败 371。
+- 第 528 轮完成：**pdo_pgsql + ldap + pgsql 落地**
+  （H5+H9，6 个 C 文件 c2rust 翻译进 `crates/ext`，
+  系统 libpq 16.16 + OpenLDAP 2.6.10 两边同绑；
+  真实 PostgreSQL + slapd 双边实测）。ldap #22
+  56 函数 / 96 常量 / 3 类 / 1 ini，pdo_pgsql #31
+  Pdo\Pgsql（PDO 驱动 mysql/pgsql/sqlite），pgsql
+  #33 121 函数 / 75 常量 / 3 类 / 6 ini；`php -m`
+  49 个模块（redis 末位 #48），三扩展 `--re/--ri`
+  与 C 版逐字节相同，函数/类/常量类别顺序全表一致。
+  H1–H10 交接清单至此全部闭合。
+- 三扩展 334 个 .phpt 全部纳入对比：pdo_pgsql
+  79 通过 / 4 跳过，ldap 134 通过 / 1 双边同失败 /
+  10 跳过，pgsql 93 通过 / 13 跳过，Rust 独有
+  失败 0（新增部分）。
+- 本地测试：基线 1,160/1,160；终跑
+  **1,161/1,161**（A 733、B 339、小目标 89，
+  新增 pdo_pgsql/ldap/pgsql e2e 1 个在 A）。
+- .phpt 对比组：**20,802 / 22,804**，未覆盖
+  **2,002**。oracle 通过 17,746 / 失败 367 /
+  跳过 2,689；Rust 通过 17,743 / 失败 370。
 - Rust 独有失败（C 版能过、Rust 版没过）：**5
-  个** = intl oom 5（与上轮相同）；oracle 独有 1 个。
-- 下一步：H5 pdo_pgsql / H9 ldap，其后
-  bcmath/WordPress。
+  个** = intl oom 5（与上轮相同）；oracle 独有 2 个。
+- 下一步：bcmath，其后 WordPress。
 
 ## 已落地
 
@@ -48,7 +49,8 @@ intl（stage 1-6 全部完成：22 类/187 函数/170 常量，含 ResourceBundl
 redis（PECL phpredis 6.3.0RC1：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）、
 pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）、
 sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常量）、
-exif（4 函数/1 常量/6 ini）。
+exif（4 函数/1 常量/6 ini）、ldap（56 函数/96 常量/3 类/1 ini）、
+pdo_pgsql（Pdo\Pgsql）、pgsql（121 函数/75 常量/3 类/6 ini）。
 
 仍阻塞：JIT、
 preload、CGI 等其它 SAPI、live MySQL 成功路径。

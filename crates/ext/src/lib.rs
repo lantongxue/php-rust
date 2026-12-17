@@ -222,6 +222,14 @@ pub mod ext_calendar_gregor;
 pub mod ext_calendar_jewish;
 pub mod ext_calendar_julian;
 pub mod ext_exif_exif;
+// Round 528: pdo_pgsql (3 C TUs + re2c-generated sql parser) +
+// ldap (1 TU) + pgsql (1 TU).
+pub mod ext_pdo_pgsql_pdo_pgsql;
+pub mod ext_pdo_pgsql_pgsql_driver;
+pub mod ext_pdo_pgsql_pgsql_statement;
+pub mod ext_pdo_pgsql_pgsql_sql_parser;
+pub mod ext_ldap_ldap;
+pub mod ext_pgsql_pgsql;
 pub mod ext_tokenizer_tokenizer_data;
 pub mod ext_gmp_gmp;
 pub mod ext_fileinfo_fileinfo;
