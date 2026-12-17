@@ -131,8 +131,6 @@ extern "C" {
     ) -> *mut php_stream_filter;
     fn deflate(strm: z_streamp, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn deflateEnd(strm: z_streamp) -> ::core::ffi::c_int;
-    fn inflate(strm: z_streamp, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn inflateEnd(strm: z_streamp) -> ::core::ffi::c_int;
     fn deflateInit2_(
         strm: z_streamp,
         level: ::core::ffi::c_int,
@@ -140,12 +138,6 @@ extern "C" {
         windowBits: ::core::ffi::c_int,
         memLevel: ::core::ffi::c_int,
         strategy: ::core::ffi::c_int,
-        version: *const ::core::ffi::c_char,
-        stream_size: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn inflateInit2_(
-        strm: z_streamp,
-        windowBits: ::core::ffi::c_int,
         version: *const ::core::ffi::c_char,
         stream_size: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
@@ -1722,6 +1714,7 @@ pub type php_zlib_filter_data = _php_zlib_filter_data;
 #[repr(C)]
 pub struct _php_zlib_filter_data {
     pub strm: z_stream,
+    inflate_stream: ::core::mem::MaybeUninit<zlib_rs::c_api::z_stream>,
     pub inbuf: *mut ::core::ffi::c_uchar,
     pub inbuf_len: size_t,
     pub outbuf: *mut ::core::ffi::c_uchar,
@@ -1804,6 +1797,17 @@ unsafe extern "C" fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
         _efree(address);
     };
 }
+// The filter owns the stream until its destructor; bucket pointers stay live
+// for the duration of each call into the decoder.
+unsafe fn run_inflate_filter(
+    stream: *mut zlib_rs::c_api::z_stream,
+    flush: zlib_rs::InflateFlush,
+) -> ::core::ffi::c_int {
+    match unsafe { zlib_rs::inflate::InflateStream::from_stream_mut(stream) } {
+        Some(state) => (unsafe { zlib_rs::inflate::inflate(state, flush) }) as ::core::ffi::c_int,
+        None => zlib_rs::ReturnCode::StreamError as ::core::ffi::c_int,
+    }
+}
 unsafe extern "C" fn php_zlib_inflate_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
@@ -1825,6 +1829,7 @@ unsafe extern "C" fn php_zlib_inflate_filter(
         return PSFS_ERR_FATAL;
     }
     data = (*thisfilter).abstract_0.value.ptr as *mut php_zlib_filter_data;
+    let decoder = (*data).inflate_stream.as_mut_ptr();
     while !(*buckets_in).head.is_null() {
         let mut bin: size_t = 0 as size_t;
         let mut desired: size_t = 0;
@@ -1843,42 +1848,44 @@ unsafe extern "C" fn php_zlib_inflate_filter(
                 desired = (*data).inbuf_len;
             }
             memcpy(
-                (*data).strm.next_in as *mut ::core::ffi::c_void,
+                (*decoder).next_in as *mut ::core::ffi::c_void,
                 (*bucket).buf.offset(bin as isize) as *const ::core::ffi::c_void,
                 desired,
             );
-            (*data).strm.avail_in = desired as uInt;
-            status = inflate(
-                &raw mut (*data).strm,
-                if flags & PSFS_FLAG_FLUSH_CLOSE != 0 { Z_FINISH } else { Z_SYNC_FLUSH },
-            );
+            (*decoder).avail_in = desired as uInt;
+            let flush = if flags & PSFS_FLAG_FLUSH_CLOSE != 0 {
+                zlib_rs::InflateFlush::Finish
+            } else {
+                zlib_rs::InflateFlush::SyncFlush
+            };
+            status = run_inflate_filter(decoder, flush);
             if status == Z_STREAM_END {
-                inflateEnd(&raw mut (*data).strm);
+                zlib_rs::inflate::end(&mut (*data).inflate_stream);
                 (*data).finished = '\u{1}' as i32 != 0;
                 exit_status = PSFS_PASS_ON;
             } else if status != Z_OK && status != Z_BUF_ERROR {
                 php_stream_bucket_delref(bucket);
-                (*data).strm.next_in = (*data).inbuf as *mut Bytef;
-                (*data).strm.avail_in = 0 as uInt;
+                (*decoder).next_in = (*data).inbuf as *mut Bytef;
+                (*decoder).avail_in = 0 as uInt;
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_NOTICE,
                     b"zlib: %s\0" as *const u8 as *const ::core::ffi::c_char,
-                    zError(status),
+                    zlib_rs::ReturnCode::from(status).error_message(),
                 );
                 return PSFS_ERR_FATAL;
             }
-            desired = desired.wrapping_sub((*data).strm.avail_in as size_t);
-            (*data).strm.next_in = (*data).inbuf as *mut Bytef;
-            (*data).strm.avail_in = 0 as uInt;
+            desired = desired.wrapping_sub((*decoder).avail_in as size_t);
+            (*decoder).next_in = (*data).inbuf as *mut Bytef;
+            (*decoder).avail_in = 0 as uInt;
             bin = bin.wrapping_add(desired);
-            if ((*data).strm.avail_out as size_t) < (*data).outbuf_len {
+            if ((*decoder).avail_out as size_t) < (*data).outbuf_len {
                 let mut out_bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<
                     php_stream_bucket,
                 >();
                 let mut bucketlen: size_t = (*data)
                     .outbuf_len
-                    .wrapping_sub((*data).strm.avail_out as size_t);
+                    .wrapping_sub((*decoder).avail_out as size_t);
                 out_bucket = php_stream_bucket_new(
                     stream,
                     _estrndup((*data).outbuf as *mut ::core::ffi::c_char, bucketlen),
@@ -1887,8 +1894,8 @@ unsafe extern "C" fn php_zlib_inflate_filter(
                     0 as uint8_t,
                 );
                 php_stream_bucket_append(buckets_out, out_bucket);
-                (*data).strm.avail_out = (*data).outbuf_len as uInt;
-                (*data).strm.next_out = (*data).outbuf as *mut Bytef;
+                (*decoder).avail_out = (*data).outbuf_len as uInt;
+                (*decoder).next_out = (*data).outbuf as *mut Bytef;
                 exit_status = PSFS_PASS_ON;
             }
         }
@@ -1902,11 +1909,11 @@ unsafe extern "C" fn php_zlib_inflate_filter(
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 as ::core::ffi::c_int as ::core::ffi::c_long == 0
         {
-            status = inflate(&raw mut (*data).strm, Z_FINISH);
-            if ((*data).strm.avail_out as size_t) < (*data).outbuf_len {
+            status = run_inflate_filter(decoder, zlib_rs::InflateFlush::Finish);
+            if ((*decoder).avail_out as size_t) < (*data).outbuf_len {
                 let mut bucketlen_0: size_t = (*data)
                     .outbuf_len
-                    .wrapping_sub((*data).strm.avail_out as size_t);
+                    .wrapping_sub((*decoder).avail_out as size_t);
                 bucket = php_stream_bucket_new(
                     stream,
                     _estrndup((*data).outbuf as *mut ::core::ffi::c_char, bucketlen_0),
@@ -1915,8 +1922,8 @@ unsafe extern "C" fn php_zlib_inflate_filter(
                     0 as uint8_t,
                 );
                 php_stream_bucket_append(buckets_out, bucket);
-                (*data).strm.avail_out = (*data).outbuf_len as uInt;
-                (*data).strm.next_out = (*data).outbuf as *mut Bytef;
+                (*decoder).avail_out = (*data).outbuf_len as uInt;
+                (*decoder).next_out = (*data).outbuf as *mut Bytef;
                 exit_status = PSFS_PASS_ON;
             }
         }
@@ -1931,7 +1938,7 @@ unsafe extern "C" fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filte
         let mut data: *mut php_zlib_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_zlib_filter_data;
         if !(*data).finished {
-            inflateEnd(&raw mut (*data).strm);
+            zlib_rs::inflate::end(&mut (*data).inflate_stream);
         }
         if (*data).persistent != 0 {
             free((*data).inbuf as *mut ::core::ffi::c_void);
@@ -2394,12 +2401,20 @@ unsafe extern "C" fn php_zlib_filter_create(
             }
         }
         (*data).finished = '\0' as i32 != 0;
-        status = inflateInit2_(
-            &raw mut (*data).strm,
-            windowBits,
-            ZLIB_VERSION.as_ptr(),
-            ::core::mem::size_of::<z_stream>() as ::core::ffi::c_int,
-        );
+        (*data).persistent = persistent.into();
+        let decoder = (*data).inflate_stream.write(zlib_rs::c_api::z_stream {
+            next_in: (*data).inbuf,
+            next_out: (*data).outbuf,
+            avail_out: (*data).outbuf_len as uInt,
+            data_type: Z_ASCII,
+            opaque: data.cast(),
+            zalloc: Some(php_zlib_alloc),
+            zfree: Some(php_zlib_free),
+            ..zlib_rs::c_api::z_stream::default()
+        });
+        status = zlib_rs::inflate::init(decoder, zlib_rs::InflateConfig {
+            window_bits: windowBits,
+        }) as ::core::ffi::c_int;
         fops = &raw const php_zlib_inflate_ops;
     } else if strcasecmp(
         filtername,
