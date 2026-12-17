@@ -3040,37 +3040,32 @@ unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend
 }
 #[inline(always)]
 unsafe extern "C" fn fast_long_increment_function(mut op1: *mut zval) {
-    let mut lresult: ::core::ffi::c_long = 0;
-    let (fresh0, fresh1) = (*op1)
+    let (lresult, overflow) = (*op1)
         .value
         .lval
-        .overflowing_add(1 as ::core::ffi::c_int as ::core::ffi::c_long);
-    *&raw mut lresult = fresh0;
-    if fresh1 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        .overflowing_add(1);
+    if overflow {
         let mut __z: *mut zval = op1;
         (*__z).value.dval =
-            9223372036854775807 as ::core::ffi::c_long as ::core::ffi::c_double + 1.0f64;
+            zend_long::MAX as f64 + 1.0f64;
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     } else {
-        (*op1).value.lval = lresult as zend_long;
+        (*op1).value.lval = lresult;
     };
 }
 #[inline(always)]
 unsafe extern "C" fn fast_long_decrement_function(mut op1: *mut zval) {
-    let mut lresult: ::core::ffi::c_long = 0;
-    let (fresh2, fresh3) = (*op1)
+    let (lresult, overflow) = (*op1)
         .value
         .lval
-        .overflowing_sub(1 as ::core::ffi::c_int as ::core::ffi::c_long);
-    *&raw mut lresult = fresh2;
-    if fresh3 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        .overflowing_sub(1);
+    if overflow {
         let mut __z: *mut zval = op1;
-        (*__z).value.dval = (-(9223372036854775807 as ::core::ffi::c_long)
-            - 1 as ::core::ffi::c_long) as ::core::ffi::c_double
+        (*__z).value.dval = zend_long::MIN as f64
             - 1.0f64;
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     } else {
-        (*op1).value.lval = lresult as zend_long;
+        (*op1).value.lval = lresult;
     };
 }
 #[inline(always)]
@@ -3079,17 +3074,15 @@ unsafe extern "C" fn fast_long_add_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    let mut lresult: ::core::ffi::c_long = 0;
-    let (fresh4, fresh5) = (*op1).value.lval.overflowing_add((*op2).value.lval);
-    *&raw mut lresult = fresh4;
-    if fresh5 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    let (lresult, overflow) = (*op1).value.lval.overflowing_add((*op2).value.lval);
+    if overflow {
         let mut __z: *mut zval = result;
         (*__z).value.dval =
             (*op1).value.lval as ::core::ffi::c_double + (*op2).value.lval as ::core::ffi::c_double;
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     } else {
         let mut __z_0: *mut zval = result;
-        (*__z_0).value.lval = lresult as zend_long;
+        (*__z_0).value.lval = lresult;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     };
 }
@@ -3099,17 +3092,15 @@ unsafe extern "C" fn fast_long_sub_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    let mut lresult: ::core::ffi::c_long = 0;
-    let (fresh6, fresh7) = (*op1).value.lval.overflowing_sub((*op2).value.lval);
-    *&raw mut lresult = fresh6;
-    if fresh7 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    let (lresult, overflow) = (*op1).value.lval.overflowing_sub((*op2).value.lval);
+    if overflow {
         let mut __z: *mut zval = result;
         (*__z).value.dval =
             (*op1).value.lval as ::core::ffi::c_double - (*op2).value.lval as ::core::ffi::c_double;
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     } else {
         let mut __z_0: *mut zval = result;
-        (*__z_0).value.lval = lresult as zend_long;
+        (*__z_0).value.lval = lresult;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     };
 }
@@ -29541,7 +29532,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
                 result = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
-                let mut __tmpvar: ::core::ffi::c_long = 0;
+                let mut __tmpvar: zend_long = 0;
                 let (fresh237, fresh238) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
                 *&raw mut __tmpvar = fresh237;
                 overflow = fresh238 as zend_long;
@@ -47659,7 +47650,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
                 result = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
-                let mut __tmpvar: ::core::ffi::c_long = 0;
+                let mut __tmpvar: zend_long = 0;
                 let (fresh235, fresh236) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
                 *&raw mut __tmpvar = fresh235;
                 overflow = fresh236 as zend_long;
@@ -48894,7 +48885,7 @@ unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
         as *mut zval;
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    let mut __tmpvar: ::core::ffi::c_long = 0;
+    let mut __tmpvar: zend_long = 0;
     let (fresh20, fresh21) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
     *&raw mut __tmpvar = fresh20;
     overflow = fresh21 as zend_long;
@@ -50068,7 +50059,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
                 result = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
-                let mut __tmpvar: ::core::ffi::c_long = 0;
+                let mut __tmpvar: zend_long = 0;
                 let (fresh233, fresh234) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
                 *&raw mut __tmpvar = fresh233;
                 overflow = fresh234 as zend_long;
@@ -51093,7 +51084,7 @@ unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    let mut __tmpvar: ::core::ffi::c_long = 0;
+    let mut __tmpvar: zend_long = 0;
     let (fresh18, fresh19) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
     *&raw mut __tmpvar = fresh18;
     overflow = fresh19 as zend_long;
