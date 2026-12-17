@@ -278,3 +278,11 @@ pub mod ext_fileinfo_libmagic_magic;
 pub mod ext_fileinfo_libmagic_print;
 pub mod ext_fileinfo_libmagic_readcdf;
 pub mod ext_fileinfo_libmagic_softmagic;
+// Round 531: ext/soap (7 C TUs, oracle rebuilt --enable-soap).
+pub mod ext_soap_soap;
+pub mod ext_soap_php_encoding;
+pub mod ext_soap_php_http;
+pub mod ext_soap_php_packet_soap;
+pub mod ext_soap_php_schema;
+pub mod ext_soap_php_sdl;
+pub mod ext_soap_php_xml;

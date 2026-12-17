@@ -15173,3 +15173,122 @@ ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
 multisite/ajax groups. Absent surface: igbinary/msgpack/
 phpser serializers (separate PECL extensions). Standing
 gaps: CGI/FPM/phpdbg SAPIs, JIT, preload. README slim.
+
+## Round 531 (2026-12-17): ext/soap landed
+
+Inventory: ext/soap 7 C TUs (soap.c 4,745 + php_encoding.c
+3,761 + php_sdl.c 3,605 + php_schema.c 2,643 + php_http.c
+1,642 + php_packet_soap.c 454 + php_xml.c 363 = 17,213 C
+lines), 632 .phpt. All 7 TUs c2rust-translated into
+crates/ext (82,187 Rust lines incl. fixups). Oracle rebuilt
+with its original configure options plus --enable-soap, no
+php-src modification; oracle also builds php-cgi, so the
+soap tests needing CGI/server fail identically on both
+sides under the runner (recorded below, not excluded).
+Surface (probed --re/--ri, byte-identical oracle vs rust):
+soap #41, 2 functions (use_soap_error_handler,
+is_soap_fault), 8 classes (SoapClient, SoapVar, SoapServer,
+SoapFault, SoapParam, SoapHeader, Soap\Url, Soap\Sdl),
+81 constants, 5 ini (soap.wsdl_cache_*), deps date+libxml
+Required, session Optional, version 8.5.15-dev. 51
+modules, redis last #50, cli_server 51; sockets..zip +1.
+get_loaded_extensions order (...,SimpleXML,soap,sockets,
+sodium,...), all 1,933 internal functions
+(use_soap_error_handler/is_soap_fault between
+simplexml_import_dom and socket_select), 287 declared
+classes and constant categories (...,exif,soap,sockets,...)
+byte-identical (dump probe). Fixups: opaque extern types,
+bitfield accessors (soap/http); GINIT (php_soap_init_globals)
++ ini table Once in INI_INIT, stripped from the per-request
+MINIT (RINIT resets per-request globals, mem_cache/
+decode_depth persist); php_soap_prepare_globals +
+soap_lang_en Once-guarded in the MINIT; soap_error_handler
+re-installed per request, old handler captured only when
+the current handler is not already the soap one (server
+mode does not reset zend_error_cb between requests).
+gen-shim audit: no soap symbol in either shim file, nothing
+stubbed; link clean against system libxml2 (already linked
+since R491).
+Bug found by the expanded .phpt set: arginfo_zpp_mismatch
+(+strict) rust-only. After a SoapFault bailout
+(SoapClient::__construct(null) in nonWSDL mode), the next
+TypeError became a fatal and warnings lost their location:
+locals live across __sigsetjmp/longjmp in
+SOAP_CLIENT/SERVER_BEGIN/END_CODE (_old_handler,
+_old_error_code/object/version, _old_in_compilation,
+_old_current_execute_data, _old_stack_top, _bailout, and
+__orig_bailout at plain zend_try sites) were kept in
+registers that siglongjmp clobbers, so END_CODE restored
+garbage in_compilation/current_execute_data. Fixed in the
+fixup by forcing stack slots and volatile-reading them
+after the setjmp (C volatile-local equivalent); minimal
+repro and both arginfo tests then pass, soap e2e unchanged.
+
+Its 632 .phpt join the comparison set: 609 pass /
+12 both-fail (GHSA-4646, SoapServer handle_non_existing_
+WSDL x2, bug69137, bug76348, dtd_named_like_root,
+server011/012, soapaction_empty_body x4 — CGI/server
+environment, identical both sides) / 11 skip, 0 rust-only
+in the new area. Set widened 20,972 -> 21,604/22,804,
+uncovered 1,832 -> 1,200 (21,604 + 1,200 = 22,804).
+
+Toolchain: service restarts interrupted the .phpt run
+three times (libsqlite3/libonig/libzip/libgd/libpq dev and
+runtime symlinks dropped, PostgreSQL/slapd down, /tmp
+cleared). First full run: 15/16 chunks EXIT:0, rest3
+killed mid-run at exif (partial json 3,316/4,452);
+symlinks restored (libpq/libzip/libgd/libldap/liblber/
+libsasl2/libsodium re-pointed at ~/.local/php-rust-libs),
+PG re-started from a /tmp copy of the r528 root+pgdata
+(nobody cannot traverse the home tree), slapd restarted,
+rest3 rerun whole. First merged: oracle 18,501 pass /
+403 fail / 2,700 skip, rust 18,481 / 423, rust-only 29
+(5 intl oom + 2 arginfo soap bug above + 14 curl + 6
+proc_open + zip bug40228 + pcntl_exec_2, the last 22
+children dying on dropped libpq/libzip symlinks /
+curl server startup in the restart window). After the
+volatile fix and symlink restore, chunks a-d + rest2 +
+rest3 + z0 rerun (one rerun batch itself killed by a
+restart before any chunk finished; rest3 then rerun
+alone, then a-d/rest2/z0): final merged oracle 18,525 /
+379 / 2,700, rust 18,521 / 383 / 0 notrun, rust-only 5
+(intl oom x5, unchanged vs R529), oracle-only 1
+(bug54514), both-fail 378 (in: 12 soap; out: 0).
+kind-diff vs R529: 35 (string(N) 21, truncation 8,
+mail_log 2, unclassified 4 = exif bug68113-mb pid x2
+sides + phar gh20732 chunk-cwd x2 sides); vs R487 anchor:
+14 (string(N) 4, truncation 4, mail_log 2, Build Date 4,
+unclassified 0). refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,162/1,162 (A 734, B 339, small 89). First final:
+A 734/735 (1 stale expectation corrected to the
+oracle-measured constant-category order with soap), B 339,
+small 89; A rebuilt and rerun whole: 735/735. After the
+volatile fix, final rebuilt whole: A 734/735 (known
+cli_server head_size R65 flake), rerun A 733/735 (R65 +
+cli_server router_decline R44 flake; both pass single-run),
+rerun A whole: 735/735. Final total **1,163/1,163**
+(A 735 incl. +1 e2e round531_soap_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+
+## Next round (532): largest uncovered extension / WP groups
+
+soap landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 1,200 by area:
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113, ext/xsl 86,
+sapi/phpdbg 76, ext/ftp 65, ext/dba 63, ext/odbc 55,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi
+25, ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/xsl or ext/ftp (largest landable uncovered
+extensions; zend_test/fpm/phpdbg are test/SAPI surfaces)
+or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions). Standing gaps: CGI/FPM/phpdbg SAPIs, JIT,
+preload. README slim.

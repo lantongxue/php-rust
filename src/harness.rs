@@ -122,6 +122,7 @@ use php_c2rust_ext::ext_pdo_pgsql_pdo_pgsql as pdopg;
 use php_c2rust_ext::ext_ldap_ldap as ldap;
 use php_c2rust_ext::ext_pgsql_pgsql as pgsql;
 use php_c2rust_ext::ext_bcmath_bcmath as bcmath;
+use php_c2rust_ext::ext_soap_soap as soap;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -370,17 +371,17 @@ const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 38;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 28;
 const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 39;
 const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 40;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 41;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 42;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 45;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 46;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 47;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 46;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 47;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 48;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 49;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 12;
@@ -414,8 +415,8 @@ const INTL_MODULE_NUMBER: ::core::ffi::c_int = 21;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 43;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 44;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 44;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 45;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 27;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 30;
@@ -449,7 +450,7 @@ const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 36;
 // redis 42 -> 45, cli_server 43 -> 46.
 const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 14;
-const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 42;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 43;
 // Round 528: ldap #22, pdo_pgsql #31, pgsql #33 (probed oracle
 // --re; oracle rebuilt --with-pdo-pgsql --with-pgsql --with-ldap
 // --with-ldap-sasl, libpq 16.16 + OpenLDAP 2.6.10 both sides).
@@ -459,13 +460,18 @@ const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 42;
 const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 32;
 const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 49;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 50;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 50;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 51;
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
 // cli_server 49 -> 50. 50 modules.
 const BCMATH_MODULE_NUMBER: ::core::ffi::c_int = 7;
+// Round 531: soap #41 (probed oracle --re; oracle rebuilt
+// --enable-soap, 2 functions, 8 classes, 81 constants, 5 ini).
+// sockets..zip +1, redis 49 -> 50, cli_server 50 -> 51.
+// 51 modules.
+const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 41;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1710,6 +1716,12 @@ pub unsafe fn request_startup() {
         // bc_precision. Once only: re-running it would leak and
         // replace the persistent numbers.
         bcmath::zm_globals_ctor_bcmath(&raw mut bcmath::bcmath_globals);
+        // Round 531: soap GINIT (php_soap_init_globals: typemap/
+        // error_code/sdl/encoding NULL, soap_version SOAP_1_1,
+        // mem_cache NULL, decode_depth 0), same round-33 rule —
+        // before ini registration, whose OnUpdate handlers write
+        // cache_enabled/cache_dir/cache_ttl/cache_mode/cache_limit.
+        soap::php_soap_init_globals(&raw mut soap::soap_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1941,6 +1953,15 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             bcmath_ini,
             BCMATH_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 531: soap table (5 entries: soap.wsdl_cache_*),
+        // Once; stripped from the per-request MINIT.
+        let soap_ini = &raw const soap::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            soap_ini,
+            SOAP_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2540,6 +2561,10 @@ pub unsafe fn request_startup() {
         sx::simplexml_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         sx::simplexml_module_entry.module_number = SIMPLEXML_MODULE_NUMBER;
+        // Round 531: soap entry (#41), stamped like the others.
+        soap::soap_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        soap::soap_module_entry.module_number = SOAP_MODULE_NUMBER;
         // Round 494: xmlreader entry (#26), stamped like the others.
         xr::xmlreader_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2858,6 +2883,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "simplexml",
             std::mem::transmute(&raw mut sx::simplexml_module_entry),
+        );
+        // Round 531: soap between SimpleXML and sockets (probed
+        // oracle get_loaded_extensions).
+        registry_add(
+            "soap",
+            std::mem::transmute(&raw mut soap::soap_module_entry),
         );
         registry_add(
             "sockets",
@@ -3481,6 +3512,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(sxtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // Round 531: soap table (2 entries) — insertion order after
+    // simplexml, before sockets (probed get_defined_functions:
+    // use_soap_error_handler,is_soap_fault between
+    // simplexml_import_dom and socket_select).
+    set_current_module(std::mem::transmute(&raw mut soap::soap_module_entry));
+    let soaptable = &raw const soap::ext_functions as *const soap::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(soaptable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -4791,6 +4836,22 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut sx::simplexml_module_entry));
     let result = sx::zm_startup_simplexml(0, SIMPLEXML_MODULE_NUMBER);
     assert_eq!(result, sx::SUCCESS);
+    // Round 531: soap MINIT, per request, between SimpleXML and
+    // sockets (probed oracle classes ...,SimpleXMLIterator,
+    // SoapClient,SoapVar,SoapServer,SoapFault,SoapParam,
+    // SoapHeader,Soap\\Url,Soap\\Sdl,Socket,...; constant
+    // categories ...,exif,soap,sockets,...). Registers the 8
+    // classes + 81 constants and installs soap_error_handler
+    // (old handler captured unless already installed);
+    // php_soap_prepare_globals + soap_lang_en are Once-guarded
+    // in the translation, GINIT/ini Once in INI_INIT (stripped
+    // from the MINIT), RINIT below. MSHUTDOWN (destroy the
+    // persistent hashes/mem_cache, restore error handler,
+    // unregister ini) never called like gd/curl/session.
+    set_current_module(std::mem::transmute(&raw mut soap::soap_module_entry));
+    let result = soap::zm_startup_soap(0, SOAP_MODULE_NUMBER);
+    assert_eq!(result, soap::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 490: sockets MINIT, per request. Registers
     // Socket/AddressInfo classes and the 243 AF_*/SOCK_*/MSG_*
     // constants; no ini entries.
@@ -9101,6 +9162,12 @@ unsafe fn run_script_inner(
     assert_eq!(result, ldap::SUCCESS);
     let result = pgsql::zm_activate_pgsql(0, PGSQL_MODULE_NUMBER);
     assert_eq!(result, pgsql::SUCCESS);
+    // Round 531: soap RINIT (typemap/use_soap_error_handler/
+    // error_code/error_object/sdl/soap_version/encoding/
+    // class_map/features/ref_map reset; mem_cache and
+    // decode_depth persist), same zend_activate_modules site.
+    let result = soap::zm_activate_soap(0, SOAP_MODULE_NUMBER);
+    assert_eq!(result, soap::SUCCESS);
     // Round 501: uri RINIT, same zend_activate_modules site. It
     // initialises the lexbor whatwg parser/idna/mraw statics
     // (zm_activate_uri_parser_whatwg); the harness never ran it

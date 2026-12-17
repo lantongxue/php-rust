@@ -10,34 +10,28 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-17，第 530 轮）
+## 当前状态（2026-12-17，第 531 轮）
 
-- 第 530 轮完成：**WordPress 兼容起步**（框架路线
-  最后一站）。WordPress/WordPress 浅克隆
-  `bee3ab4`（7.3-alpha-66050，无测试套件），套件跑
-  wordpress-develop 浅克隆 `b4b6035`
-  （7.3-alpha-65762-src）；未改 WP 源码/测试。
-- 本机无 MySQL 服务：MariaDB 10.11.14 的 .deb 下载
-  解包到本地实例（127.0.0.1:3307，测试库
-  wordpress_test）；mysqli/PDO mysql 实连双边一致，
-  live MySQL 成功路径就此验证。
-- WP 缺失扩展实测：imagick/ftp/ssh2/gettext 等双边
-  均无（C 版也没有，WP 可选路径双边同跳过）；
-  exif/intl 等已落地。不阻塞，未新增扩展。
-- WP PHPUnit 套件（默认组，16 chunk + autosave
-  单独跑，逐测试 junit 对比）：共 34,490 个测试，
-  C 版通过 34,330 / 跳过 149 / 失败 10 / 错误 1；
-  Rust 版通过 34,329 / 跳过 149 / 失败 11 / 错误 1。
-  Rust 独有失败 1 个经干净单文件复跑确认是跨轮
-  残留目录污染（双边同过），非引擎 bug；双边同
-  失败 11 个为环境/构建资产问题。本轮无代码改动。
-- 本地测试与 .phpt 台账沿用第 529 轮实测：
-  **1,162/1,162**（A 734、B 339、小目标 89），
-  `php -m` 50 个模块；.phpt 对比组
-  **20,972 / 22,804**，未覆盖 **1,832**，Rust 独有
-  失败 **5** 个（intl 内存耗尽）。
-- 下一步：ext/soap（未覆盖最大块，632 个 .phpt）
-  或 WP multisite/ajax 测试组。框架路线
+- 第 531 轮完成：**ext/soap 落地**（7 个 C 翻译单元
+  机械翻译进 crates/ext；C 版 oracle 加 `--enable-soap`
+  重建）。soap #41：2 函数、8 类（SoapClient/SoapVar/
+  SoapServer/SoapFault/SoapParam/SoapHeader/Soap\\Url/
+  Soap\\Sdl）、81 常量、5 ini；`php -m` 51 个模块，
+  `--re soap`/`--ri soap` 与 C 版逐字节一致。
+- 修复一个新暴露的真 bug：SoapFault bailout 后
+  setjmp/longjmp 跨越的局部变量被寄存器破坏，导致
+  下一个 TypeError 变 fatal；改 volatile 读写后
+  arginfo_zpp_mismatch 双边通过。
+- 本地测试 **1,163/1,163**（A 735、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。soap 的 632 个
+  .phpt 全部纳入对比：609 过 / 12 双边同失败
+  （CGI/server 环境）/ 11 跳过，新区 Rust 独有失败 0。
+- .phpt 对比组 **21,604 / 22,804**，未覆盖 **1,200**，
+  Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
+  18,525 过 / 379 失败 / 2,700 跳过，Rust 版
+  18,521 / 383。
+- 下一步：ext/xsl 或 ext/ftp（未覆盖中可落地的最大
+  扩展），或 WP multisite/ajax 测试组。框架路线
   Composer → Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
@@ -55,7 +49,8 @@ pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）�
 sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常量）、
 exif（4 函数/1 常量/6 ini）、ldap（56 函数/96 常量/3 类/1 ini）、
 pdo_pgsql（Pdo\Pgsql）、pgsql（121 函数/75 常量/3 类/6 ini）、
-bcmath（14 函数/BcMath\Number/1 ini）。
+bcmath（14 函数/BcMath\Number/1 ini）、
+soap（2 函数/8 类/81 常量/5 ini）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。
