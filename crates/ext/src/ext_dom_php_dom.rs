@@ -3302,11 +3302,10 @@ pub type xmlDtd = _xmlDtd;
 pub type xmlFreeFunc = Option<unsafe extern "C" fn(*mut ::core::ffi::c_void) -> ()>;
 pub type htmlDocPtr = xmlDocPtr;
 pub type C2RustUnnamed_17 = ::core::ffi::c_uint;
-pub const INT64_MIN: ::core::ffi::c_long = -(9223372036854775807 as ::core::ffi::c_long)
-    - 1 as ::core::ffi::c_long;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
-pub const ZEND_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
+pub const INT64_MIN: i64 = i64::MIN;
+pub const INT64_MAX: i64 = i64::MAX;
+pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
+pub const ZEND_LONG_MIN: zend_long = zend_long::MIN;
 pub const _ZEND_TYPE_NULLABLE_BIT: ::core::ffi::c_uint = 0x2 as ::core::ffi::c_uint;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

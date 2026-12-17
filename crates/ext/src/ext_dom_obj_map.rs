@@ -1348,8 +1348,8 @@ pub struct dom_node_idx_pair {
     pub node: xmlNodePtr,
     pub index: zend_long,
 }
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
+pub const INT64_MAX: i64 = i64::MAX;
+pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

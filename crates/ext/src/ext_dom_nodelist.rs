@@ -1384,11 +1384,10 @@ pub union C2RustUnnamed_17 {
     pub lval: zend_long,
     pub str_0: *mut zend_string,
 }
-pub const INT64_MIN: ::core::ffi::c_long = -(9223372036854775807 as ::core::ffi::c_long)
-    - 1 as ::core::ffi::c_long;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
-pub const ZEND_LONG_MIN: ::core::ffi::c_long = INT64_MIN;
+pub const INT64_MIN: i64 = i64::MIN;
+pub const INT64_MAX: i64 = i64::MAX;
+pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
+pub const ZEND_LONG_MIN: zend_long = zend_long::MIN;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_DOUBLE: ::core::ffi::c_int = 5;
