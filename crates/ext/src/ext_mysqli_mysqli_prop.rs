@@ -3194,8 +3194,8 @@ pub struct _zend_mysqli_globals {
     pub rollback_on_cached_plink: bool,
 }
 pub type zend_mysqli_globals = _zend_mysqli_globals;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
+pub const INT64_MAX: i64 = i64::MAX;
+pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

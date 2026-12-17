@@ -3649,7 +3649,7 @@ pub struct st_mnd_object_factory_xetters {
     pub get: Option<unsafe extern "C" fn() -> *mut st_mysqlnd_object_factory_methods>,
     pub set: Option<unsafe extern "C" fn(*mut st_mysqlnd_object_factory_methods) -> ()>,
 }
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: size_t = size_t::MAX;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
