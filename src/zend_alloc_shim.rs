@@ -860,10 +860,12 @@ pub unsafe extern "C" fn sapi_send_headers() -> ::core::ffi::c_int {
 // calls it for REQUEST_TIME_FLOAT, so the first $_SERVER access
 // aborted the process (found while wiring $argv/$_SERVER). Caches the
 // value in SG(global_request_time) — sapi_activate resets it to 0
-// per request, so the time is taken once per request. Falls back to
-// gettimeofday, then time(0), when the SAPI provides no
-// get_request_time hook (the CLI SAPI doesn't).
+// per request, so the time is taken once per request. Uses Rust's system clock
+// when the SAPI provides no get_request_time hook (as in CLI).
 // ---------------------------------------------------------------------------
+#[path = "request_clock.rs"]
+mod request_clock;
+
 #[no_mangle]
 pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
@@ -877,14 +879,8 @@ pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
             &raw mut (*sg).global_request_time,
         ) != 0
     {
-        // No hook (or it failed): gettimeofday, else time(0).
-        let mut tp: libc::timeval = std::mem::zeroed();
-        if libc::gettimeofday(&mut tp, std::ptr::null_mut()) == 0 {
-            (*sg).global_request_time =
-                tp.tv_sec as f64 + tp.tv_usec as f64 / 1_000_000.0;
-        } else {
-            (*sg).global_request_time = libc::time(std::ptr::null_mut()) as f64;
-        }
+        (*sg).global_request_time =
+            request_clock::unix_seconds_at_micros(std::time::SystemTime::now());
     }
     (*sg).global_request_time
 }
