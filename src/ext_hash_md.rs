@@ -15,17 +15,6 @@ pub struct _zend_serialize_data {
 }
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
     fn php_hash_copy(
         ops: *const ::core::ffi::c_void,
         orig_context: *const ::core::ffi::c_void,
@@ -985,14 +974,7 @@ pub type php_hash_update_func_t = Option<
 >;
 pub type php_hash_init_func_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_MD2_CTX {
-    pub state: [::core::ffi::c_uchar; 48],
-    pub checksum: [::core::ffi::c_uchar; 16],
-    pub buffer: [::core::ffi::c_uchar; 16],
-    pub in_buffer: ::core::ffi::c_uchar,
-}
+pub type PHP_MD2_CTX = php_hash_algorithms::md2::Md2Context;
 pub type PHP_MD4_CTX = php_hash_algorithms::md4::Md4Context;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1087,391 +1069,34 @@ pub unsafe extern "C" fn PHP_MD4Final(
     // Zend reserves 16 output bytes.
     unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-static mut MD2_S: [::core::ffi::c_uchar; 256] = [
-    41 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    46 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    67 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    201 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    162 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    216 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    124 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    61 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    54 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    84 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    161 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    236 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    240 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    6 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    19 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    98 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    167 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    5 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    243 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    192 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    199 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    115 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    140 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    152 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    147 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    43 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    217 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    188 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    76 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    130 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    202 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    30 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    155 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    87 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    60 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    253 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    212 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    224 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    22 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    103 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    66 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    111 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    24 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    138 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    23 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    229 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    18 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    190 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    78 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    196 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    214 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    218 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    158 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    222 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    73 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    160 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    251 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    245 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    142 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    187 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    47 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    238 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    122 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    169 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    104 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    121 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    145 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    21 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    178 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    7 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    63 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    148 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    194 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    16 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    137 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    11 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    34 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    95 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    33 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    128 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    127 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    93 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    154 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    90 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    144 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    50 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    39 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    53 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    62 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    204 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    231 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    191 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    247 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    151 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    3 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    255 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    25 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    48 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    179 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    72 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    165 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    181 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    209 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    215 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    94 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    146 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    42 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    172 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    86 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    170 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    198 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    79 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    184 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    56 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    210 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    150 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    164 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    125 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    182 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    118 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    252 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    107 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    226 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    156 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    116 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    4 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    241 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    69 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    157 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    112 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    89 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    100 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    113 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    135 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    32 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    134 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    91 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    207 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    101 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    230 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    45 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    168 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    2 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    27 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    96 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    37 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    173 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    174 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    176 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    185 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    246 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    28 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    70 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    97 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    105 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    52 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    64 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    126 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    15 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    85 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    71 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    163 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    35 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    221 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    81 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    175 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    58 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    195 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    92 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    249 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    206 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    186 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    197 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    234 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    38 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    44 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    83 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    13 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    110 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    133 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    40 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    132 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    9 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    211 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    223 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    205 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    244 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    65 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    129 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    77 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    82 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    106 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    220 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    55 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    200 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    108 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    193 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    171 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    250 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    36 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    225 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    123 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    8 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    12 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    189 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    177 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    74 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    120 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    136 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    149 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    139 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    227 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    99 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    232 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    109 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    233 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    203 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    213 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    254 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    59 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    29 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    57 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    242 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    239 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    183 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    14 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    102 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    88 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    208 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    228 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    166 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    119 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    114 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    248 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    235 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    117 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    75 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    10 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    49 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    68 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    80 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    180 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    143 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    237 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    31 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    26 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    219 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    153 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    141 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    51 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    159 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    17 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    131 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    20 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-];
 #[no_mangle]
-pub unsafe extern "C" fn PHP_MD2InitArgs(mut context: *mut PHP_MD2_CTX, mut args: *mut HashTable) {
-    memset(
-        context as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<PHP_MD2_CTX>() as size_t,
-    );
+pub unsafe extern "C" fn PHP_MD2InitArgs(context: *mut PHP_MD2_CTX, _args: *mut HashTable) {
+    // Zend provides writable storage for the C-layout context.
+    unsafe { context.write(PHP_MD2_CTX::new()) };
 }
-unsafe extern "C" fn MD2_Transform(
-    mut context: *mut PHP_MD2_CTX,
-    mut block: *const ::core::ffi::c_uchar,
-) {
-    let mut i: ::core::ffi::c_uchar = 0;
-    let mut j: ::core::ffi::c_uchar = 0;
-    let mut t: ::core::ffi::c_uchar = 0 as ::core::ffi::c_uchar;
-    i = 0 as ::core::ffi::c_uchar;
-    while (i as ::core::ffi::c_int) < 16 as ::core::ffi::c_int {
-        (*context).state[(16 as ::core::ffi::c_int + i as ::core::ffi::c_int) as usize] =
-            *block.offset(i as isize);
-        (*context).state[(32 as ::core::ffi::c_int + i as ::core::ffi::c_int) as usize] =
-            ((*context).state[(16 as ::core::ffi::c_int + i as ::core::ffi::c_int) as usize]
-                as ::core::ffi::c_int
-                ^ (*context).state[i as usize] as ::core::ffi::c_int)
-                as ::core::ffi::c_uchar;
-        i = i.wrapping_add(1);
-    }
-    i = 0 as ::core::ffi::c_uchar;
-    while (i as ::core::ffi::c_int) < 18 as ::core::ffi::c_int {
-        j = 0 as ::core::ffi::c_uchar;
-        while (j as ::core::ffi::c_int) < 48 as ::core::ffi::c_int {
-            (*context).state[j as usize] = ((*context).state[j as usize] as ::core::ffi::c_int
-                ^ MD2_S[t as usize] as ::core::ffi::c_int)
-                as ::core::ffi::c_uchar;
-            t = (*context).state[j as usize];
-            j = j.wrapping_add(1);
-        }
-        t = (t as ::core::ffi::c_int + i as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-        i = i.wrapping_add(1);
-    }
-    t = (*context).checksum[15 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_uchar;
-    while (i as ::core::ffi::c_int) < 16 as ::core::ffi::c_int {
-        (*context).checksum[i as usize] = ((*context).checksum[i as usize] as ::core::ffi::c_int
-            ^ MD2_S[(*block.offset(i as isize) as ::core::ffi::c_int ^ t as ::core::ffi::c_int)
-                as usize] as ::core::ffi::c_int)
-            as ::core::ffi::c_uchar;
-        t = (*context).checksum[i as usize];
-        i = i.wrapping_add(1);
-    }
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MD2Update(
-    mut context: *mut PHP_MD2_CTX,
-    mut buf: *const ::core::ffi::c_uchar,
-    mut len: size_t,
+    context: *mut PHP_MD2_CTX,
+    input: *const ::core::ffi::c_uchar,
+    input_len: size_t,
 ) {
-    let mut p: *const ::core::ffi::c_uchar = buf;
-    let mut e: *const ::core::ffi::c_uchar = buf.offset(len as isize);
-    if (*context).in_buffer != 0 {
-        if ((*context).in_buffer as size_t).wrapping_add(len) < 16 as size_t {
-            memcpy(
-                (&raw mut (*context).buffer as *mut ::core::ffi::c_uchar)
-                    .offset((*context).in_buffer as ::core::ffi::c_int as isize)
-                    as *mut ::core::ffi::c_void,
-                p as *const ::core::ffi::c_void,
-                len,
-            );
-            (*context).in_buffer = ((*context).in_buffer as ::core::ffi::c_int
-                + len as ::core::ffi::c_char as ::core::ffi::c_int)
-                as ::core::ffi::c_uchar;
-            return;
-        }
-        memcpy(
-            (&raw mut (*context).buffer as *mut ::core::ffi::c_uchar)
-                .offset((*context).in_buffer as ::core::ffi::c_int as isize)
-                as *mut ::core::ffi::c_void,
-            p as *const ::core::ffi::c_void,
-            (16 as ::core::ffi::c_int - (*context).in_buffer as ::core::ffi::c_int) as size_t,
-        );
-        MD2_Transform(
-            context,
-            &raw mut (*context).buffer as *mut ::core::ffi::c_uchar,
-        );
-        p = p.offset(
-            (16 as ::core::ffi::c_int - (*context).in_buffer as ::core::ffi::c_int) as isize,
-        );
-        (*context).in_buffer = 0 as ::core::ffi::c_uchar;
+    if input_len == 0 {
+        return;
     }
-    while p.offset(16 as ::core::ffi::c_int as isize) <= e {
-        MD2_Transform(context, p);
-        p = p.offset(16 as ::core::ffi::c_int as isize);
-    }
-    if p < e {
-        memcpy(
-            &raw mut (*context).buffer as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-            p as *const ::core::ffi::c_void,
-            e.offset_from(p) as ::core::ffi::c_long as size_t,
-        );
-        (*context).in_buffer =
-            e.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_char as ::core::ffi::c_uchar;
-    }
+    // Zend supplies a live context and a disjoint readable input range.
+    let bytes = unsafe { ::core::slice::from_raw_parts(input, input_len) };
+    unsafe { (&mut *context).update(bytes) };
 }
+
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MD2Final(
-    mut output: *mut ::core::ffi::c_uchar,
-    mut context: *mut PHP_MD2_CTX,
+    output: *mut ::core::ffi::c_uchar,
+    context: *mut PHP_MD2_CTX,
 ) {
-    memset(
-        (&raw mut (*context).buffer as *mut ::core::ffi::c_uchar)
-            .offset((*context).in_buffer as ::core::ffi::c_int as isize)
-            as *mut ::core::ffi::c_void,
-        16 as ::core::ffi::c_int - (*context).in_buffer as ::core::ffi::c_int,
-        (16 as ::core::ffi::c_int - (*context).in_buffer as ::core::ffi::c_int) as size_t,
-    );
-    MD2_Transform(
-        context,
-        &raw mut (*context).buffer as *mut ::core::ffi::c_uchar,
-    );
-    MD2_Transform(
-        context,
-        &raw mut (*context).checksum as *mut ::core::ffi::c_uchar,
-    );
-    memcpy(
-        output as *mut ::core::ffi::c_void,
-        &raw mut (*context).state as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_void,
-        16 as size_t,
-    );
+    let digest = unsafe { (&mut *context).finalize() };
+    // Zend reserves 16 bytes for the digest.
+    unsafe { ::core::ptr::copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
 }
 unsafe extern "C" fn php_md2_unserialize(
     mut hash: *mut php_hashcontext_object,
@@ -1485,8 +1110,7 @@ unsafe extern "C" fn php_md2_unserialize(
             r = php_hash_unserialize_spec(hash, zv, PHP_MD2_SPEC.as_ptr());
             r as ::core::ffi::c_int == HASH_SPEC_SUCCESS as ::core::ffi::c_int
         }
-        && ((*ctx).in_buffer as usize)
-            < ::core::mem::size_of::<[::core::ffi::c_uchar; 16]>() as usize
+        && (*ctx).has_valid_buffer_len()
     {
         return HASH_SPEC_SUCCESS;
     }
