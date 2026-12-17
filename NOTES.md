@@ -14674,12 +14674,93 @@ bug54514), both-fail 358. kind-diff vs R524: 16
 anchor: 18 (string(N) 8, truncation 4, mail_log 2,
 Build Date 4, unclassified 0).
 
-## Next round (526): H3 sodium / H4 pcntl+posix batch
+## Round 526: H4 pcntl+posix landed, H10 heap corruption fixed
 
-phpredis landed and suite-identical to the oracle
-(593/149/1 both sides, 1 shared timing failure).
-Next: H3 sodium, H4 pcntl+posix, H5 pdo_pgsql,
-H8 calendar+exif, H9 ldap batch, then
+H4: ext/pcntl (pcntl.c + php_signal.c) and ext/posix
+(posix.c), 3 C TUs c2rust-translated into crates/ext
+(23,998 Rust lines). Oracle rebuilt with its original
+configure options plus --enable-pcntl --enable-posix
+(posix is default-on upstream but --disable-all had
+turned it off), no php-src modification. pcntl #25
+(29 functions, 129 constants, Pcntl\QosClass, 0 ini),
+posix #30 (41 functions, 43 constants, 0 classes,
+0 ini); 43 modules, redis last at 42, cli_server 43.
+Function-table insertion, MINIT (per request), pcntl
+RINIT (tick function pcntl_signal_dispatch +
+php_signal_table hash, after ticks wiring) and both
+RSHUTDOWNs wired at the probed oracle positions;
+zend_interrupt_function chain via the MINIT. php -m,
+--re pcntl (393 lines) / --re posix (336), --ri both,
+probe (fork/waitpid/signal dispatch/posix_kill) all
+byte-identical oracle vs rust. Their 130 .phpt join
+the comparison set: pcntl 52 pass / 15 skip, posix
+56 pass / 7 skip, 0 fail either side. Set widened
+20,146 -> 20,276/22,804, uncovered 2,658 -> 2,528.
+Nextcloud's posix hard block and Psalm/PHPStan's
+pcntl+posix suggested deps are now covered.
+
+Also fixed, exposed by gh25693 (only reachable once
+pcntl landed, its SKIPIF needs pcntl_fork/posix_kill):
+basic RSHUTDOWN's last_http_headers clear was never
+wired in the harness, so a user stream wrapper's
+stream_close at request end saw the headers instead
+of null, and they leaked into the next request.
+Wired in request_tail before the resource list close,
+like C's zend_deactivate_modules order.
+
+H10 (Psalm EndToEnd heap corruption, free(): invalid
+size, exit 6): root cause was not Psalm or autoloaders.
+Psalm restarts itself (XdebugHandler) with a tmp ini
+dumped from ini_get_all; the parent had called
+gc_disable(), so the tmp ini carries zend.enable_gc=0
+and the restarted process starts with GC disabled.
+The harness never called gc_globals_ctor (main/main.c
+php_module_startup, before zend_startup/ini), so the
+translated static's zero-init stood in: gc_protected
+false instead of true. Default enable_gc=1 masked it
+(ini on_modify gc_enable(true) allocates the root
+buffer, gc_reset clears protected). With enable_gc=0
+buf stayed NULL with protected=false; Psalm's early
+gc_collect_cycles() -> gc_compact set first_unused=1,
+and the next gc_possible_root wrote the root into
+buf[1] of a perealloc(NULL, 0) allocation. Minimal
+repro: php -n -d zend.enable_gc=0 with
+gc_collect_cycles() then cycle creation segfaulted;
+oracle clean. Fix: call gc_globals_ctor() in INI_INIT
+before ini registration, C order. Regression e2e
+round526_h10_gc_disabled_at_startup in scanner A
+(oracle-probed output). Acceptance: the 3 Psalm
+EndToEnd cases (DestructiveAutoloader,
+SuicidalAutoloader, GlobalOfAConfiguredClass) pass
+3/3 on the fixed binary (previously exit 6).
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,157/1,157 (A 729, B 339, small 89).
+Final (builds all RC=0; first final attempts were
+interrupted by service restarts / a libzip.so.4
+symlink loss and discarded, stale expectations for
+the module table corrected to oracle-measured values
+along the way): **1,159/1,159** (A 731 incl. +1
+pcntl/posix e2e +1 H10 e2e, B 339 byte-identical
+md5 81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+Full .phpt, set 20,276/22,804, uncovered 2,528:
+all 16 chunks EXIT:0, merge totals asserted.
+Oracle 17,257 pass / 362 fail / 2,657 skip, rust
+17,255 / 364 / 0 notrun, rust-only 5 (intl oom x5;
+touch_basic passed this run), oracle-only 3
+(runtime_compile_time + bug54514 known flakes +
+phar bug13727), both-fail 359. kind-diff vs R525:
+17 (string(N) 9, truncation 4, mail_log 2,
+unclassified 2 = phar gh20732 chunk-cwd x2 sides);
+vs R487 anchor: 20 (string(N) 10, truncation 4,
+mail_log 2, Build Date 4, unclassified 0).
+refactor/pure-rust not touched; main only.
+
+## Next round (527): H3 sodium / H5 pdo_pgsql batch
+
+pcntl+posix landed (H4 closed) and H10 fixed with
+Psalm EndToEnd 3/3 acceptance. Next: H3 sodium,
+H5 pdo_pgsql, H8 calendar+exif, H9 ldap batch, then
 bcmath/WordPress. Absent surface: igbinary/msgpack/
 phpser serializers (separate PECL extensions).
 Standing gaps: CGI SAPI, JIT, preload, live MySQL.

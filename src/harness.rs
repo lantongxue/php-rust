@@ -113,6 +113,8 @@ use php_c2rust_ext::ext_gmp_gmp as gmp;
 use php_c2rust_ext::ext_fileinfo_fileinfo as finfo;
 use php_c2rust_intl::ext_intl_php_intl as intl;
 use php_c2rust_redis::ext_redis_redis as redis;
+use php_c2rust_ext::ext_pcntl_pcntl as pcntl;
+use php_c2rust_ext::ext_posix_posix as posix;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -350,28 +352,28 @@ const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
 const JSON_MODULE_NUMBER: ::core::ffi::c_int = 18;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 15;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 31;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
 const SPL_MODULE_NUMBER: ::core::ffi::c_int = 21;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 32;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 31;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 32;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 35;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 36;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 37;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 39;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 40;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 39;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 41;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 10;
@@ -394,7 +396,7 @@ const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 11;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 29;
 // Round 511: iconv #14 (probed oracle --re iconv; json and
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
@@ -405,13 +407,13 @@ const INTL_MODULE_NUMBER: ::core::ffi::c_int = 17;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 37;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 22;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 27;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 28;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
 const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 19;
 // Round 35: the cli_server module number. C's own number for it is
@@ -424,8 +426,15 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 19;
 // Round 525: redis #40 (probed oracle --re redis with the shared
 // phpredis build loaded; get_loaded_extensions lists redis last,
 // after zip). cli_server moves 40 -> 41 (unobservable, see above).
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 40;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 41;
+// Round 526: pcntl #25 and posix #30 (probed oracle --re pcntl /
+// --re posix; oracle rebuilt --enable-pcntl --enable-posix, posix
+// is default-on upstream but --disable-all had turned it off).
+// PDO/pdo_mysql/pdo_sqlite/Phar renumber +1, random..zip +2,
+// redis 40 -> 42, cli_server 41 -> 43.
+const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 42;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 43;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1547,6 +1556,23 @@ pub unsafe fn request_startup() {
         // per-request reset below still governs runtime values;
         // this only covers the registration window, like C.
         ea::executor_globals.error_reporting = z::E_ALL & !z::E_NOTICE;
+        // Round 526 (H10): gc_globals_ctor (main/main.c:2266,
+        // php_module_startup, before zend_startup and any ini
+        // registration). The harness never called it, so the
+        // translated static's zero-init stood in for the ctor:
+        // gc_protected=false instead of true. With the default
+        // zend.enable_gc=1 the ini on_modify gc_enable(true)
+        // allocated the root buffer and gc_reset cleared
+        // protected, masking it. With zend.enable_gc=0 (Psalm's
+        // restart dumps gc_disable()'s state into its tmp ini, so
+        // the restarted process starts that way) buf stayed NULL
+        // with protected=false: gc_collect_cycles() -> gc_compact
+        // set first_unused=1, and the next gc_possible_root wrote
+        // the root into buf[1] of a perealloc(NULL, 0) allocation
+        // — heap corruption (free(): invalid size, exit 6) in
+        // Psalm's EndToEnd subprocesses. C keeps gc_protected=1
+        // while buf is NULL, so possible roots return early.
+        crate::zend_gc::gc_globals_ctor();
         // Round 33: mysqlnd + mysqli GINITs run FIRST, before any
         // ini registration below. C runs GINITs at module startup,
         // before MINIT registers the ini entries — and registration
@@ -1629,6 +1655,11 @@ pub unsafe fn request_startup() {
         // JSON_G(encode_max_depth)) and every array/object lost
         // its closing bracket to the depth check.
         js::zm_globals_ctor_json(&raw mut js::json_globals);
+        // Round 526: pcntl GINIT (memset 0) + posix GINIT
+        // (last_error = 0), same round-33 rule. Neither module
+        // has ini entries (probed --ri: support row only).
+        pcntl::zm_globals_ctor_pcntl(&raw mut pcntl::pcntl_globals);
+        posix::zm_globals_ctor_posix(&raw mut posix::posix_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -2432,10 +2463,19 @@ pub unsafe fn request_startup() {
         zp::zip_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         zp::zip_module_entry.module_number = ZIP_MODULE_NUMBER;
-        // Round 525: redis entry (#40), stamped like the others.
+        // Round 525: redis entry (#42 since round 526), stamped
+        // like the others.
         redis::redis_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         redis::redis_module_entry.module_number = REDIS_MODULE_NUMBER;
+        // Round 526: pcntl (#25) + posix (#30) entries, stamped
+        // like the others.
+        pcntl::pcntl_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        pcntl::pcntl_module_entry.module_number = PCNTL_MODULE_NUMBER;
+        posix::posix_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        posix::posix_module_entry.module_number = POSIX_MODULE_NUMBER;
         // Round 499: dom entry (#10), stamped like the others.
         dom::dom_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2614,6 +2654,13 @@ pub unsafe fn request_startup() {
             "zend opcache",
             std::mem::transmute(&raw mut oc::opcache_module_entry),
         );
+        // Round 526: pcntl between Zend OPcache and PDO (probed
+        // oracle get_loaded_extensions: ...,Zend OPcache,pcntl,
+        // PDO,...; 43 modules with redis last).
+        registry_add(
+            "pcntl",
+            std::mem::transmute(&raw mut pcntl::pcntl_module_entry),
+        );
         registry_add(
             "pdo",
             std::mem::transmute(&raw mut pd::pdo_module_entry),
@@ -2632,6 +2679,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "phar",
             std::mem::transmute(&raw mut phar::phar_module_entry),
+        );
+        // Round 526: posix between Phar and random (probed oracle
+        // get_loaded_extensions: ...,Phar,posix,random,...).
+        registry_add(
+            "posix",
+            std::mem::transmute(&raw mut posix::posix_module_entry),
         );
         registry_add(
             "random",
@@ -3110,6 +3163,19 @@ pub unsafe fn request_startup() {
     );
     assert_eq!(result, api::SUCCESS);
 
+    // Round 526: pcntl table (29 entries) — insertion order
+    // after opcache, before PDO (probed get_defined_functions).
+    set_current_module(std::mem::transmute(&raw mut pcntl::pcntl_module_entry));
+    let pcntltable = &raw const pcntl::ext_functions as *const pcntl::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(pcntltable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
     // PDO table (pdo_drivers, 1 entry) — insertion order #12 (the MINIT runs in phase 2 below).
     set_current_module(std::mem::transmute(&raw mut pd::pdo_module_entry));
     let pdtable = &raw const pd::ext_functions as *const pd::zend_function_entry;
@@ -3120,6 +3186,20 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+
+    // Round 526: posix table (41 entries) — insertion order
+    // after PDO, before random (probed get_defined_functions:
+    // pdo_drivers, posix_kill..posix_fpathconf, lcg_value).
+    set_current_module(std::mem::transmute(&raw mut posix::posix_module_entry));
+    let posixtable = &raw const posix::ext_functions as *const posix::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(posixtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
 
     // random table (9 entries) — insertion order #13 (classes/symbols/RINIT run in phase 2 below).
     set_current_module(std::mem::transmute(&raw mut rr::random_module_entry));
@@ -4184,6 +4264,21 @@ pub unsafe fn request_startup() {
     assert_eq!(result, mi::SUCCESS);
     let result = mi::zm_activate_mysqli(0, 0);
     assert_eq!(result, mi::SUCCESS);
+    // Round 526: pcntl MINIT, per request, between mysqli and
+    // PDO (probed oracle: Pcntl\\QosClass between mysqli_stmt and
+    // PDOException; constant categories ...,mysqli,pcntl,posix,
+    // random,...). Registers QosClass + the 129 constants and
+    // chains zend_interrupt_function to pcntl_interrupt_function
+    // (orig captured once inside the MINIT — the harness re-runs
+    // it per request). No ini entries. The RINIT
+    // (zm_activate_pcntl: tick function + signal-table hash)
+    // runs after the ticks wiring below, since
+    // php_add_tick_function needs the tick list initialised;
+    // RSHUTDOWN runs in request_tail.
+    set_current_module(std::mem::transmute(&raw mut pcntl::pcntl_module_entry));
+    let result = pcntl::zm_startup_pcntl(0, PCNTL_MODULE_NUMBER);
+    assert_eq!(result, pcntl::SUCCESS);
+    set_current_module(standard_module_entry());
     // PDO MINIT (the pdo_drivers table runs in phase 1 above), per request: the
     // MINIT inits the sqlstate error table + the driver hash,
     // registers PDOException/PDO/PDOStatement/PDORow + the PDO_*
@@ -4281,6 +4376,15 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut phar::phar_module_entry));
     let result = phar::zm_startup_phar(0, PHAR_MODULE_NUMBER);
     assert_eq!(result, phar::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 526: posix MINIT, per request, between phar and
+    // random (probed oracle constant categories ...,pcntl,posix,
+    // random,...). Registers the 43 POSIX_* constants; no
+    // classes, no ini entries, no RINIT in the C module entry;
+    // RSHUTDOWN (last_error = 0) runs in request_tail.
+    set_current_module(std::mem::transmute(&raw mut posix::posix_module_entry));
+    let result = posix::zm_startup_posix(0, POSIX_MODULE_NUMBER);
+    assert_eq!(result, posix::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 46: moved here (after pdo_sqlite, before the
     // reflection MINIT) — C's sorted order has random after
@@ -4616,6 +4720,16 @@ pub unsafe fn request_startup() {
     });
     let run_ticks_fn: unsafe extern "C" fn(::core::ffi::c_int) = mt::php_run_ticks;
     z::zend_ticks_function = Some(std::mem::transmute(run_ticks_fn));
+    // Round 526: pcntl RINIT (zm_activate_pcntl), per request,
+    // right after the ticks wiring: it registers
+    // pcntl_signal_dispatch as a tick function (php_add_tick_
+    // function needs PG(tick_functions) initialised by
+    // php_startup_ticks above; request_tail's
+    // php_deactivate_ticks clears the list each request, like
+    // C's RSHUTDOWN pair) and inits the php_signal_table hash +
+    // async_signals/last_error/num_signals globals.
+    let result = pcntl::zm_activate_pcntl(0, PCNTL_MODULE_NUMBER);
+    assert_eq!(result, pcntl::SUCCESS);
     // (Round 19: the zend_printf_to_smart_str /
     // zend_printf_to_smart_string wiring that used to live here
     // moved up above the php_init_config Once — php_init_config
@@ -9112,6 +9226,13 @@ unsafe fn request_tail() {
     // current_collator/grapheme_iterator, resets global error)
     // with the other deactivates, before the ini restore.
     intl::zm_deactivate_intl(0, 0);
+    // Round 526: pcntl RSHUTDOWN (reset handled signals to
+    // SIG_DFL, destroy the signal table, free pending-signal
+    // queue) + posix RSHUTDOWN (last_error = 0) with the other
+    // deactivates, before the ini restore like C's
+    // zend_deactivate_modules.
+    pcntl::zm_deactivate_pcntl(0, 0);
+    posix::zm_deactivate_posix(0, 0);
     // Round 508: filter RSHUTDOWN (dtors the raw GET/POST/COOKIE/
     // SERVER/ENV copies filter_input reads) with the other
     // deactivates, before the ini restore like C's
@@ -9183,6 +9304,20 @@ unsafe fn request_tail() {
     // even without an explicit fclose()). After the flush above:
     // destructors may have written to streams.
     bf::php_free_shutdown_functions();
+    // Round 526: basic RSHUTDOWN's last_http_headers clear
+    // (ext/standard/basic_functions.c PHP_RSHUTDOWN_FUNCTION(basic):
+    // zval_ptr_dtor(&BG(last_http_headers))) runs inside C's
+    // zend_deactivate_modules, BEFORE shutdown_executor closes the
+    // resource list — so a user stream wrapper's stream_close at
+    // request end sees http_get_last_response_headers() === null
+    // (gh25693, only reachable once pcntl landed: its SKIPIF needs
+    // pcntl_fork/posix_kill). The harness scattered the rest of
+    // basic RSHUTDOWN (putenv_ht above) but never this line, and
+    // the headers also leaked into the next request.
+    crate::zend_variables::zval_ptr_dtor(
+        &raw mut bf::basic_globals.last_http_headers as *mut _,
+    );
+    bf::basic_globals.last_http_headers.u1.type_info = z::IS_UNDEF as u32;
     // Round 18: close the regular resource list, then destroy it
     // (zend_deactivate: shutdown_executor's zend_close_rsrc_list,
     // then zend_destroy_rsrc_list). The close MUST come first: it
