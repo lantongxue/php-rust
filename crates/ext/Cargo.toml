@@ -15,3 +15,5 @@ path = "src/lib.rs"
 # particular they do NOT depend on the main php-c2rust crate — that
 # would be circular (the main crate's harness depends on this crate).
 [dependencies]
+# The pinned low-level API accepts Zend allocator callbacks.
+zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }

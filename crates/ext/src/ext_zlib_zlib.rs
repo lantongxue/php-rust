@@ -4779,8 +4779,8 @@ unsafe extern "C" fn php_zlib_encode(
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[inline]
-unsafe extern "C" fn php_zlib_inflate_rounds(
-    mut Z: *mut z_stream,
+unsafe fn php_zlib_inflate_rounds(
+    stream: &mut zlib_rs::c_api::z_stream,
     mut max: size_t,
     mut buf: *mut *mut ::core::ffi::c_char,
     mut len: *mut size_t,
@@ -4796,10 +4796,10 @@ unsafe extern "C" fn php_zlib_inflate_rounds(
     };
     *buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     *len = 0 as size_t;
-    buffer.size = if max != 0 && max < (*Z).avail_in as size_t {
+    buffer.size = if max != 0 && max < stream.avail_in as size_t {
         max
     } else {
-        (*Z).avail_in as size_t
+        stream.avail_in as size_t
     };
     loop {
         if max != 0 && max <= buffer.used
@@ -4826,20 +4826,26 @@ unsafe extern "C" fn php_zlib_inflate_rounds(
         } else {
             buffer.data = buffer.aptr;
             buffer.free = buffer.size.wrapping_sub(buffer.used);
-            (*Z).avail_out = buffer.free as uInt;
-            (*Z).next_out = (buffer.data as *mut Bytef).offset(buffer.used as isize);
-            status = inflate(Z as z_streamp, Z_NO_FLUSH);
+            stream.avail_out = buffer.free as uInt;
+            stream.next_out = (buffer.data as *mut Bytef).offset(buffer.used as isize);
+            // The stream belongs to zlib-rs and its input and output
+            // pointers remain valid for this call.
+            status = match zlib_rs::inflate::InflateStream::from_stream_mut(stream) {
+                Some(state) => zlib_rs::inflate::inflate(state, zlib_rs::InflateFlush::NoFlush)
+                    as ::core::ffi::c_int,
+                None => zlib_rs::ReturnCode::StreamError as ::core::ffi::c_int,
+            };
             buffer.used = buffer
                 .used
-                .wrapping_add(buffer.free.wrapping_sub((*Z).avail_out as size_t));
-            buffer.free = (*Z).avail_out as size_t;
+                .wrapping_add(buffer.free.wrapping_sub(stream.avail_out as size_t));
+            buffer.free = stream.avail_out as size_t;
             buffer.size = buffer
                 .size
                 .wrapping_add(
                     (buffer.size >> 3 as ::core::ffi::c_int).wrapping_add(1 as size_t),
                 );
         }
-        if !((Z_BUF_ERROR == status || Z_OK == status && (*Z).avail_in != 0)
+        if !((Z_BUF_ERROR == status || Z_OK == status && stream.avail_in != 0)
             && {
                 round += 1;
                 round < 100 as ::core::ffi::c_int
@@ -4865,90 +4871,56 @@ unsafe extern "C" fn php_zlib_inflate_rounds(
     return status;
 }
 unsafe extern "C" fn php_zlib_decode(
-    mut in_buf: *const ::core::ffi::c_char,
-    mut in_len: size_t,
-    mut out_buf: *mut *mut ::core::ffi::c_char,
-    mut out_len: *mut size_t,
+    in_buf: *const ::core::ffi::c_char,
+    in_len: size_t,
+    out_buf: *mut *mut ::core::ffi::c_char,
+    out_len: *mut size_t,
     mut encoding: ::core::ffi::c_int,
-    mut max_len: size_t,
+    max_len: size_t,
 ) -> ::core::ffi::c_int {
-    let mut status: ::core::ffi::c_int = Z_DATA_ERROR;
-    let mut Z: z_stream = z_stream_s {
-        next_in: ::core::ptr::null_mut::<Bytef>(),
-        avail_in: 0,
-        total_in: 0,
-        next_out: ::core::ptr::null_mut::<Bytef>(),
-        avail_out: 0,
-        total_out: 0,
-        msg: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-        state: ::core::ptr::null_mut::<internal_state>(),
-        zalloc: None,
-        zfree: None,
-        opaque: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-        data_type: 0,
-        adler: 0,
-        reserved: 0,
-    };
-    memset(
-        &raw mut Z as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<z_stream>() as size_t,
-    );
-    Z.zalloc = Some(php_zlib_alloc as unsafe extern "C" fn(voidpf, uInt, uInt) -> voidpf)
-        as alloc_func;
-    Z.zfree = Some(php_zlib_free as unsafe extern "C" fn(voidpf, voidpf) -> ())
-        as free_func;
+    use ::core::mem::MaybeUninit;
+    use zlib_rs::{c_api::z_stream as RustStream, InflateConfig, ReturnCode};
+
+    let mut status = ReturnCode::DataError;
     if in_len != 0 {
-        let mut current_block_10: u64;
         loop {
-            status = inflateInit2_(
-                &raw mut Z,
-                encoding,
-                ZLIB_VERSION.as_ptr(),
-                ::core::mem::size_of::<z_stream>() as ::core::ffi::c_int,
-            );
-            if !(Z_OK == status) {
-                current_block_10 = 12800627514080957624;
+            // Keep compression-state allocation and output buffers on the
+            // Zend heap, so memory_limit still accounts for both.
+            let mut storage = MaybeUninit::new(RustStream {
+                zalloc: Some(php_zlib_alloc),
+                zfree: Some(php_zlib_free),
+                ..RustStream::default()
+            });
+            let stream = storage.assume_init_mut();
+            status = zlib_rs::inflate::init(stream, InflateConfig { window_bits: encoding });
+            if status != ReturnCode::Ok {
                 break;
             }
-            Z.next_in = in_buf as *mut Bytef;
-            Z.avail_in = in_len.wrapping_add(1 as size_t) as uInt;
-            status = php_zlib_inflate_rounds(&raw mut Z, max_len, out_buf, out_len);
+
+            // Zend string storage includes a trailing NUL; the C path also
+            // included it in avail_in for the last inflate round.
+            stream.next_in = in_buf.cast();
+            stream.avail_in = in_len.wrapping_add(1) as uInt;
+            status = ReturnCode::from(php_zlib_inflate_rounds(stream, max_len, out_buf, out_len));
+            zlib_rs::inflate::end(&mut storage);
             match status {
-                Z_STREAM_END => {
-                    inflateEnd(&raw mut Z);
-                    return SUCCESS as ::core::ffi::c_int;
-                }
-                Z_DATA_ERROR => {
-                    if !(PHP_ZLIB_ENCODING_ANY == encoding) {
-                        current_block_10 = 12209867499936983673;
-                        break;
-                    }
-                    inflateEnd(&raw mut Z);
+                ReturnCode::StreamEnd => return SUCCESS as ::core::ffi::c_int,
+                ReturnCode::DataError if encoding == PHP_ZLIB_ENCODING_ANY => {
                     encoding = PHP_ZLIB_ENCODING_RAW;
                 }
-                _ => {
-                    current_block_10 = 12209867499936983673;
-                    break;
-                }
+                _ => break,
             }
-        }
-        match current_block_10 {
-            12209867499936983673 => {
-                inflateEnd(&raw mut Z);
-            }
-            _ => {}
         }
     }
-    *out_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    *out_len = 0 as size_t;
+    *out_buf = ::core::ptr::null_mut();
+    *out_len = 0;
     php_error_docref(
-        ::core::ptr::null::<::core::ffi::c_char>(),
+        ::core::ptr::null(),
         E_WARNING,
-        b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-        zError(status),
+        c"%s".as_ptr(),
+        status.error_message(),
     );
-    return FAILURE as ::core::ffi::c_int;
+    FAILURE as ::core::ffi::c_int
 }
 unsafe extern "C" fn php_zlib_cleanup_ob_gzhandler_mess() {
     if !zlib_globals.ob_gzhandler.is_null() {
