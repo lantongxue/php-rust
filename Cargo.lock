@@ -21,6 +21,7 @@ dependencies = [
  "php-c2rust-lexbor-encoding-single",
  "php-c2rust-lexbor-html",
  "php-c2rust-lexbor-unicode",
+ "php-c2rust-redis",
  "php-c2rust-standard",
  "php-c2rust-uriparser",
 ]
@@ -55,6 +56,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-lexbor-unicode"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-redis"
 version = "0.1.0"
 
 [[package]]

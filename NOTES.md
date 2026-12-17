@@ -14556,3 +14556,131 @@ the 22,804 ledger). Then H3 sodium / H4
 pcntl+posix / H5 pdo_pgsql / H8 calendar+exif /
 H9 ldap batch, bcmath/WordPress. Standing gaps:
 CGI SAPI, JIT, preload, live MySQL. README slim.
+
+## Round 525 (2026-12-17): phpredis landed (PECL redis)
+
+Inventory (~/workspace/phpredis @ 4b2f460, unmodified;
+build/test in tmp/r525/phpredis-build copy): 12 C files
+27,824 lines + headers 11,384 = 39,208; version
+6.3.0RC1; 7 classes (Redis, RedisArray, RedisCluster,
+RedisClusterException, RedisSentinel, RedisException,
+RedisBlessScanIterator), 0 functions, 36 ini entries.
+Configure: session + json serializers default-on;
+lzf/zstd/lz4 compression enabled (CI flags); igbinary/
+msgpack/phpser are separate PECL extensions, NOT
+enabled — the suite skips their tests when the
+SERIALIZER_* constants are undefined (absent surface,
+recorded, no silent stubs; same on both sides).
+LZF is phpredis's bundled liblzf submodule
+(fb25820, lzf_c.c/lzf_d.c) compiled into the oracle
+and c2rust-translated into the crate; zstd/lz4 bind
+system libzstd/liblz4 (headers from apt debs in
+tmp/r525/debs, like redis-server 7.0.15 + redis-tools,
+libllvm18/libclang for c2rust, autoconf/m4 for phpize;
+all recorded in tmp/r525/apt-download.log).
+
+Oracle: phpize shared build against the C oracle
+(tmp prefix of symlinks into php-src + prefix-patched
+phpize/php-config copies; php-src source untouched),
+loaded with -d extension=redis.so. php -m gains redis
+(41 modules, between random and Reflection in -m
+order, last in get_loaded_extensions, extension #40,
+deps json+session Required). Servers per upstream
+.github/scripts/start-servers.sh: standalone
+6379-6382, unix socket, high ports 32767-32770, TLS
+6378, cluster 7000-7005 (3 masters + 3 replicas),
+sentinel 26379-26380, ACL user phpredis. Oracle
+suite baseline (run-tests.sh, per suite
+pass/skip/fail): Redis 270/49/1, RedisArray 58/0/0,
+RedisCluster 252/100/0, RedisSentinel 13/0/0;
+total 593/149/1 of 743. The 1 failure is
+testSession_defaultLockRetryCount, a timing bound
+(1.28s vs <=1.25s on this loaded box; isolated rerun
+fails the same way on the oracle).
+
+Landing: all 12 phpredis TUs + 2 liblzf TUs c2rust-
+translated from the oracle build's compile commands
+into new crates/redis (opt-level 0, codegen-units 16;
+214,747 Rust lines incl. lib.rs/valist/build.rs).
+Fixups: opaque extern types, bitfield accessors,
+VaListImpl for redis_cmd_fmt, ini registration
+stripped from the per-request MINIT (table registered
+Once in INI_INIT), MINIT-once side effects guarded
+(srand/salt, redis/rediscluster session save
+handlers, list destructors). Harness: redis #40
+registry-last after zip, MINIT per request after zip
+(classes in oracle order), cli_server module number
+40 -> 41 (unobservable). gen-shim audit: no redis
+symbol in the shim (0 hits), nothing stubbed.
+php -m / --ri redis / --re redis (6,284 lines)
+byte-identical oracle vs rust; probe identical.
+
+Bug found by the suite (pre-existing, not redis):
+json GINIT was never called in the harness, so
+JSON_G(encode_max_depth) stayed 0; json_encode()
+passes depth explicitly and hid it, but phpredis's
+JSON serializer calls php_json_encode(), and every
+array/object lost its closing bracket (3 rust-only
+suite failures: testSerializerJSON,
+testCompressedSerialization, testUnserialize).
+Fixed faithfully: zm_globals_ctor_json made pub and
+called Once in INI_INIT with the other GINITs.
+
+Rust suite (same servers, per-test diff vs oracle):
+Redis 270/49/1, RedisArray 58/0/0, RedisCluster
+252/100/0, RedisSentinel 13/0/0 — identical counts,
+per-test diff empty; the same timing test fails on
+both sides (rust 1.47s full-suite, 1.31s isolated).
+PECL redis is not in the 22,804 .phpt ledger; its
+suite is recorded here separately (743 tests).
+
+Toolchain: dev symlinks for sqlite3/onig present as
+versioned libs only; first baseline build failed
+linking -lxml2/-lcurl (restart loss), restored as
+local symlinks in tmp/r525/libs (plus argon2/gd/gmp/
+zip/ssl/crypto/icu/z/zstd/lz4); stale-binary baseline
+attempt discarded. Service restarts mid-round killed
+the redis servers (restarted, cluster config kept)
+and the first final run during scanner B (rerun as
+final2). refactor/pure-rust not touched; main only.
+
+Baseline clean sequential: builds RC=0; 1,155/1,156
+(A 727/728, sole failure round65 CLI-server head-size
+known flake, recorded as-is; B 339, small 89).
+Final first run: A 727/729 (2 stale module-table
+expectations, round31 -m list + round39
+get_loaded_extensions order; corrected to
+oracle-measured values), then killed by restart
+during B. Final2: builds all RC=0, tests
+**1,157/1,157** (A 729 incl. +1 e2e
+round525_phpredis_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+Full .phpt, set 20,146/22,804, uncovered 2,658
+(unchanged; oracle run with redis.so loaded so both
+sides carry the same 41 modules): all 16 chunks
+EXIT:0, merge totals asserted. First merge had 7
+oracle-only proc_open failures from the oracle
+wrapper script's unexpanded ~ in subprocesses;
+wrapper fixed to an absolute path and the 5 affected
+chunks (standard a-d + newsmall) rerun EXIT:0.
+Final totals: oracle 17,088 pass / 360 fail / 2,698
+skip, rust 17,084 / 364 / 0 notrun, rust-only 6
+(5 intl oom + touch_basic known flake;
+session_regenerate_id_cookie passed this run),
+oracle-only 2 (runtime_compile_time flake +
+bug54514), both-fail 358. kind-diff vs R524: 16
+(string(N) 8, truncation 4, mail_log 2, unclassified
+2 = phar gh20732 chunk-cwd x2 sides); vs R487
+anchor: 18 (string(N) 8, truncation 4, mail_log 2,
+Build Date 4, unclassified 0).
+
+## Next round (526): H3 sodium / H4 pcntl+posix batch
+
+phpredis landed and suite-identical to the oracle
+(593/149/1 both sides, 1 shared timing failure).
+Next: H3 sodium, H4 pcntl+posix, H5 pdo_pgsql,
+H8 calendar+exif, H9 ldap batch, then
+bcmath/WordPress. Absent surface: igbinary/msgpack/
+phpser serializers (separate PECL extensions).
+Standing gaps: CGI SAPI, JIT, preload, live MySQL.
+README slim.

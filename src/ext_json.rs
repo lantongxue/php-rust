@@ -1978,7 +1978,7 @@ pub unsafe extern "C" fn zm_startup_json(
     register_json_symbols(module_number);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
+pub unsafe extern "C" fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
     (*json_globals_0).encoder_depth = 0 as ::core::ffi::c_int;
     (*json_globals_0).error_code = PHP_JSON_ERROR_NONE;
     (*json_globals_0).encode_max_depth = PHP_JSON_PARSER_DEFAULT_DEPTH;
