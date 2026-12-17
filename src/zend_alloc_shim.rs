@@ -225,15 +225,12 @@ unsafe fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::
     } else {
         b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
     };
-    let mimetype_len = libc::strlen(mimetype) as u32;
+    let mimetype_bytes = std::ffi::CStr::from_ptr(mimetype).to_bytes();
+    let mimetype_len = mimetype_bytes.len() as u32;
     let charset_len = libc::strlen(charset) as u32;
     let content_type: *mut ::core::ffi::c_char;
     if *charset != 0
-        && libc::strncasecmp(
-            mimetype,
-            b"text/\0" as *const u8 as *const ::core::ffi::c_char,
-            5,
-        ) == 0
+        && mimetype_bytes.get(..5).is_some_and(|prefix| prefix.eq_ignore_ascii_case(b"text/"))
     {
         // "; charset=" is 10 bytes; len counts the string without NUL.
         *len_out = mimetype_len + 10 + charset_len;
@@ -550,11 +547,8 @@ pub unsafe extern "C" fn sapi_header_op(
 
     // Check the header for a few cases that we have special support for.
     if header_line_len >= 5
-        && libc::strncasecmp(
-            header_line,
-            b"HTTP/\0" as *const u8 as *const ::core::ffi::c_char,
-            5,
-        ) == 0
+        && std::slice::from_raw_parts(header_line.cast::<u8>(), 5)
+            .eq_ignore_ascii_case(b"HTTP/")
     {
         sapi_update_response_code(sapi_extract_response_code(header_line));
         if !(*sg).sapi_headers.http_status_line.is_null() {
@@ -568,10 +562,11 @@ pub unsafe extern "C" fn sapi_header_op(
         let colon_offset = libc::strchr(header_line, b':' as ::core::ffi::c_int);
         if !colon_offset.is_null() {
             *colon_offset = 0;
-            if libc::strcasecmp(
-                header_line,
-                b"Content-Type\0" as *const u8 as *const ::core::ffi::c_char,
-            ) == 0
+            // HTTP field names use ASCII case folding, independent of the process locale.
+            // strchr located the colon inside the same validated header buffer.
+            let name_len = colon_offset.offset_from(header_line) as usize;
+            let header_name = std::slice::from_raw_parts(header_line.cast::<u8>(), name_len);
+            if header_name.eq_ignore_ascii_case(b"Content-Type")
             {
                 let mut ptr = colon_offset.offset(1);
                 let mut mimetype: *mut ::core::ffi::c_char =
@@ -618,10 +613,7 @@ pub unsafe extern "C" fn sapi_header_op(
                 }
                 crate::zend_alloc::_efree(mimetype as *mut ::core::ffi::c_void);
                 (*sg).sapi_headers.send_default_content_type = 0;
-            } else if libc::strcasecmp(
-                header_line,
-                b"Content-Length\0" as *const u8 as *const ::core::ffi::c_char,
-            ) == 0
+            } else if header_name.eq_ignore_ascii_case(b"Content-Length")
             {
                 // The script cannot reasonably know the size of the
                 // message body after compression, so disable
@@ -642,10 +634,7 @@ pub unsafe extern "C" fn sapi_header_op(
                     crate::zend_ini::ZEND_INI_STAGE_RUNTIME,
                 );
                 crate::zend_string::zend_string_release(key);
-            } else if libc::strcasecmp(
-                header_line,
-                b"Location\0" as *const u8 as *const ::core::ffi::c_char,
-            ) == 0
+            } else if header_name.eq_ignore_ascii_case(b"Location")
             {
                 if ((*sg).sapi_headers.http_response_code < 300
                     || (*sg).sapi_headers.http_response_code > 399)
@@ -669,10 +658,7 @@ pub unsafe extern "C" fn sapi_header_op(
                         sapi_update_response_code(302);
                     }
                 }
-            } else if libc::strcasecmp(
-                header_line,
-                b"WWW-Authenticate\0" as *const u8 as *const ::core::ffi::c_char,
-            ) == 0
+            } else if header_name.eq_ignore_ascii_case(b"WWW-Authenticate")
             {
                 sapi_update_response_code(401);
             }
