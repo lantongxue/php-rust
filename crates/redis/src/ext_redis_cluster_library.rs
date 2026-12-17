@@ -2422,9 +2422,9 @@ unsafe extern "C" fn atof(
 ) -> ::core::ffi::c_double {
     return strtod(__nptr, NULL as *mut *mut ::core::ffi::c_char);
 }
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
+pub const INT64_MAX: i64 = i64::MAX;
 pub const EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
+pub const ZEND_LONG_MAX: zend_long = zend_long::MAX;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
