@@ -34,7 +34,7 @@ jobs:
         with:
           toolchain: 1.99.0
       - name: Test safe hash and password crates
-        run: cargo test --locked -p php-hash-algorithms -p php-password-kdf
+        run: cargo test --locked -p php-hash-algorithms -p php-password-kdf -p php-random-algorithms
       - name: Test portable build-date formatting
         shell: bash
         run: |

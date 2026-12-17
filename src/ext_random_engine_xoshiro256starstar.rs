@@ -1087,76 +1087,7 @@ unsafe extern "C" fn php_random_engine_from_obj(
     return (object as *mut ::core::ffi::c_char).offset(-(16 as ::core::ffi::c_ulong as isize))
         as *mut php_random_engine;
 }
-#[inline]
-unsafe extern "C" fn splitmix64(mut seed: *mut uint64_t) -> uint64_t {
-    let mut r: uint64_t = 0;
-    *seed = (*seed as ::core::ffi::c_ulonglong)
-        .wrapping_add(0x9e3779b97f4a7c15 as ::core::ffi::c_ulonglong) as uint64_t
-        as uint64_t;
-    r = *seed;
-    r = ((r ^ r >> 30 as ::core::ffi::c_int) as ::core::ffi::c_ulonglong)
-        .wrapping_mul(0xbf58476d1ce4e5b9 as ::core::ffi::c_ulonglong) as uint64_t;
-    r = ((r ^ r >> 27 as ::core::ffi::c_int) as ::core::ffi::c_ulonglong)
-        .wrapping_mul(0x94d049bb133111eb as ::core::ffi::c_ulonglong) as uint64_t;
-    return r ^ r >> 31 as ::core::ffi::c_int;
-}
-#[inline]
-unsafe extern "C" fn rotl(x: uint64_t, mut k: ::core::ffi::c_int) -> uint64_t {
-    return x << k | x >> 64 as ::core::ffi::c_int - k;
-}
-#[inline]
-unsafe extern "C" fn generate_state(
-    mut s: *mut php_random_status_state_xoshiro256starstar,
-) -> uint64_t {
-    let r: uint64_t = (rotl(
-        (*s).state[1 as ::core::ffi::c_int as usize].wrapping_mul(5 as uint64_t),
-        7 as ::core::ffi::c_int,
-    ) as uint64_t)
-        .wrapping_mul(9 as uint64_t);
-    let t: uint64_t = (*s).state[1 as ::core::ffi::c_int as usize] << 17 as ::core::ffi::c_int;
-    (*s).state[2 as ::core::ffi::c_int as usize] ^= (*s).state[0 as ::core::ffi::c_int as usize];
-    (*s).state[3 as ::core::ffi::c_int as usize] ^= (*s).state[1 as ::core::ffi::c_int as usize];
-    (*s).state[1 as ::core::ffi::c_int as usize] ^= (*s).state[2 as ::core::ffi::c_int as usize];
-    (*s).state[0 as ::core::ffi::c_int as usize] ^= (*s).state[3 as ::core::ffi::c_int as usize];
-    (*s).state[2 as ::core::ffi::c_int as usize] ^= t;
-    (*s).state[3 as ::core::ffi::c_int as usize] = rotl(
-        (*s).state[3 as ::core::ffi::c_int as usize],
-        45 as ::core::ffi::c_int,
-    );
-    return r;
-}
-#[inline]
-unsafe extern "C" fn jump(
-    mut state: *mut php_random_status_state_xoshiro256starstar,
-    mut jmp: *const uint64_t,
-) {
-    let mut s0: uint64_t = 0 as uint64_t;
-    let mut s1: uint64_t = 0 as uint64_t;
-    let mut s2: uint64_t = 0 as uint64_t;
-    let mut s3: uint64_t = 0 as uint64_t;
-    let mut i: uint32_t = 0 as uint32_t;
-    while i < 4 as uint32_t {
-        let mut j: uint32_t = 0 as uint32_t;
-        while j < 64 as uint32_t {
-            if *jmp.offset(i as isize) as ::core::ffi::c_ulonglong
-                & (1 as ::core::ffi::c_ulonglong) << j
-                != 0
-            {
-                s0 ^= (*state).state[0 as ::core::ffi::c_int as usize];
-                s1 ^= (*state).state[1 as ::core::ffi::c_int as usize];
-                s2 ^= (*state).state[2 as ::core::ffi::c_int as usize];
-                s3 ^= (*state).state[3 as ::core::ffi::c_int as usize];
-            }
-            generate_state(state);
-            j = j.wrapping_add(1);
-        }
-        i = i.wrapping_add(1);
-    }
-    (*state).state[0 as ::core::ffi::c_int as usize] = s0;
-    (*state).state[1 as ::core::ffi::c_int as usize] = s1;
-    (*state).state[2 as ::core::ffi::c_int as usize] = s2;
-    (*state).state[3 as ::core::ffi::c_int as usize] = s3;
-}
+use php_random_algorithms::xoshiro256starstar;
 #[inline]
 #[no_mangle]
 pub unsafe extern "C" fn php_random_xoshiro256starstar_seed256(
@@ -1166,32 +1097,18 @@ pub unsafe extern "C" fn php_random_xoshiro256starstar_seed256(
     mut s2: uint64_t,
     mut s3: uint64_t,
 ) {
-    (*state).state[0 as ::core::ffi::c_int as usize] = s0;
-    (*state).state[1 as ::core::ffi::c_int as usize] = s1;
-    (*state).state[2 as ::core::ffi::c_int as usize] = s2;
-    (*state).state[3 as ::core::ffi::c_int as usize] = s3;
+    (*state).state = [s0, s1, s2, s3];
 }
 #[inline]
 unsafe extern "C" fn php_random_xoshiro256starstar_seed64(
     mut state: *mut php_random_status_state_xoshiro256starstar,
     mut seed: uint64_t,
 ) {
-    let mut s: [uint64_t; 4] = [0; 4];
-    s[0 as ::core::ffi::c_int as usize] = splitmix64(&raw mut seed);
-    s[1 as ::core::ffi::c_int as usize] = splitmix64(&raw mut seed);
-    s[2 as ::core::ffi::c_int as usize] = splitmix64(&raw mut seed);
-    s[3 as ::core::ffi::c_int as usize] = splitmix64(&raw mut seed);
-    php_random_xoshiro256starstar_seed256(
-        state,
-        s[0 as ::core::ffi::c_int as usize],
-        s[1 as ::core::ffi::c_int as usize],
-        s[2 as ::core::ffi::c_int as usize],
-        s[3 as ::core::ffi::c_int as usize],
-    );
+    (*state).state = xoshiro256starstar::seed64(seed);
 }
 unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     return _php_random_result {
-        result: generate_state(state as *mut php_random_status_state_xoshiro256starstar),
+        result: xoshiro256starstar::next(&mut (*state.cast::<php_random_status_state_xoshiro256starstar>()).state),
         size: ::core::mem::size_of::<uint64_t>() as size_t,
     };
 }
@@ -1307,25 +1224,13 @@ pub static mut php_random_algo_xoshiro256starstar: php_random_algo = unsafe {
 pub unsafe extern "C" fn php_random_xoshiro256starstar_jump(
     mut state: *mut php_random_status_state_xoshiro256starstar,
 ) {
-    static mut jmp: [uint64_t; 4] = [
-        0x180ec6d33cfd0aba as ::core::ffi::c_long as uint64_t,
-        0xd5a61266f0c9392c as ::core::ffi::c_ulong,
-        0xa9582618e03fc9aa as ::core::ffi::c_ulong,
-        0x39abdc4529b1661c as ::core::ffi::c_long as uint64_t,
-    ];
-    jump(state, &raw const jmp as *const uint64_t);
+    xoshiro256starstar::jump(&mut (*state).state);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_random_xoshiro256starstar_jump_long(
     mut state: *mut php_random_status_state_xoshiro256starstar,
 ) {
-    static mut jmp: [uint64_t; 4] = [
-        0x76e15d3efefdcbbf as ::core::ffi::c_long as uint64_t,
-        0xc5004e441c522fb3 as ::core::ffi::c_ulong,
-        0x77710069854ee241 as ::core::ffi::c_long as uint64_t,
-        0x39109bb02acbe635 as ::core::ffi::c_long as uint64_t,
-    ];
-    jump(state, &raw const jmp as *const uint64_t);
+    xoshiro256starstar::jump_long(&mut (*state).state);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_Random_Engine_Xoshiro256StarStar_jump(

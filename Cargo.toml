@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/hash-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis"]
+members = [".", "crates/hash-algorithms", "crates/random-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis"]
 
 [lib]
 name = "php_c2rust"
@@ -22,6 +22,7 @@ path = "src/bin/php.rs"
 
 [dependencies]
 php-hash-algorithms = { path = "crates/hash-algorithms" }
+php-random-algorithms = { path = "crates/random-algorithms" }
 libc = "0.2"
 php-c2rust-ext = { path = "crates/ext" }
 # Round 501: lexbor encoding/url/unicode/punycode. The generated data

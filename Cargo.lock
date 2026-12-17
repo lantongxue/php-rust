@@ -114,6 +114,7 @@ dependencies = [
  "php-c2rust-standard",
  "php-c2rust-uriparser",
  "php-hash-algorithms",
+ "php-random-algorithms",
 ]
 
 [[package]]
@@ -184,6 +185,10 @@ dependencies = [
  "subtle",
  "zeroize",
 ]
+
+[[package]]
+name = "php-random-algorithms"
+version = "0.1.0"
 
 [[package]]
 name = "subtle"

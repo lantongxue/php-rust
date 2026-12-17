@@ -1,0 +1,6 @@
+[package]
+name = "php-random-algorithms"
+version = "0.1.0"
+edition = "2021"
+license = "PHP-3.01"
+description = "Portable deterministic algorithms for PHP's Random engines"
