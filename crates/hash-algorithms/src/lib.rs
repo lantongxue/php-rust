@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 pub mod crc;
+pub mod md5;
 pub mod sha1;
 
 pub const ADLER32_INIT: u32 = 1;
