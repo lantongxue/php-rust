@@ -616,7 +616,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: usize = usize::MAX;
 pub const LEXBOR_STR_RES_SLIP: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 #[inline]
 unsafe extern "C" fn lexbor_sbst_entry_static_find(
