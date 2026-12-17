@@ -22,8 +22,7 @@ pub union C2RustUnnamed {
     pub d: ::core::ffi::c_double,
     pub u64_0: uint64_t,
 }
-pub const UINT64_MAX: ::core::ffi::c_ulong = 18446744073709551615
-    as ::core::ffi::c_ulong;
+pub const UINT64_MAX: uint64_t = uint64_t::MAX;
 pub const LEXBOR_DBL_SIGNIFICAND_SIZE: ::core::ffi::c_int = 52 as ::core::ffi::c_int;
 pub const LEXBOR_DBL_EXPONENT_BIAS: ::core::ffi::c_int = 0x3ff as ::core::ffi::c_int
     + LEXBOR_DBL_SIGNIFICAND_SIZE;
@@ -174,7 +173,7 @@ unsafe extern "C" fn lexbor_strtod_read_uint64(
     e = p.offset(length as isize);
     while p < e
         && value
-            <= (UINT64_MAX as uint64_t)
+            <= UINT64_MAX
                 .wrapping_div(10 as uint64_t)
                 .wrapping_sub(1 as uint64_t)
     {

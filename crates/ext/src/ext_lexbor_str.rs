@@ -118,7 +118,7 @@ pub const LEXBOR_MEM_ALIGN_STEP: ::core::ffi::c_ulong = ::core::mem::size_of::<
 >() as ::core::ffi::c_ulong;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: size_t = size_t::MAX;
 #[inline]
 unsafe extern "C" fn lexbor_mraw_data_size(
     mut data: *mut ::core::ffi::c_void,
@@ -2815,7 +2815,7 @@ pub unsafe extern "C" fn lexbor_str_check_size(
     mut plus_len: size_t,
 ) -> *mut lxb_char_t {
     let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    if (*str).length > (SIZE_MAX as size_t).wrapping_sub(plus_len) {
+    if (*str).length > SIZE_MAX.wrapping_sub(plus_len) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
     if (*str).length.wrapping_add(plus_len) <= lexbor_str_size(str) {
@@ -2847,7 +2847,7 @@ pub unsafe extern "C" fn lexbor_str_append(
         ::core::ffi::c_void,
     >();
     if (*str).length
-        > (SIZE_MAX as size_t).wrapping_sub(length.wrapping_add(1 as size_t))
+        > SIZE_MAX.wrapping_sub(length.wrapping_add(1 as size_t))
     {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
@@ -2886,7 +2886,7 @@ pub unsafe extern "C" fn lexbor_str_append_before(
         ::core::ffi::c_void,
     >();
     if (*str).length
-        > (SIZE_MAX as size_t).wrapping_sub(length.wrapping_add(1 as size_t))
+        > SIZE_MAX.wrapping_sub(length.wrapping_add(1 as size_t))
     {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
@@ -2928,7 +2928,7 @@ pub unsafe extern "C" fn lexbor_str_append_one(
     let mut tmp: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    if (*str).length > (SIZE_MAX as size_t).wrapping_sub(2 as size_t) {
+    if (*str).length > SIZE_MAX.wrapping_sub(2 as size_t) {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
     if (*str).length.wrapping_add(2 as size_t) > lexbor_str_size(str) {
@@ -2961,7 +2961,7 @@ pub unsafe extern "C" fn lexbor_str_append_lowercase(
         ::core::ffi::c_void,
     >();
     if (*str).length
-        > (SIZE_MAX as size_t).wrapping_sub(length.wrapping_add(1 as size_t))
+        > SIZE_MAX.wrapping_sub(length.wrapping_add(1 as size_t))
     {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }
@@ -3004,7 +3004,7 @@ pub unsafe extern "C" fn lexbor_str_append_with_rep_null_chars(
         ::core::ffi::c_void,
     >();
     if (*str).length
-        > (SIZE_MAX as size_t).wrapping_sub(length.wrapping_add(1 as size_t))
+        > SIZE_MAX.wrapping_sub(length.wrapping_add(1 as size_t))
     {
         return ::core::ptr::null_mut::<lxb_char_t>();
     }

@@ -359,4 +359,4 @@ pub unsafe extern "C" fn lexbor_conv_dec_to_hex(
 pub const LONG_MAX: ::core::ffi::c_long = __LONG_MAX__;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const __LONG_MAX__: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
+pub const __LONG_MAX__: ::core::ffi::c_long = ::core::ffi::c_long::MAX;

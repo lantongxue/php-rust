@@ -60,7 +60,7 @@ pub const LEXBOR_MEM_ALIGN_STEP: usize = ::core::mem::size_of::<
     *mut ::core::ffi::c_void,
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: size_t = size_t::MAX;
 #[inline]
 unsafe extern "C" fn lexbor_mem_current_length(mut mem: *mut lexbor_mem_t) -> size_t {
     return (*(*mem).chunk).length;
@@ -176,7 +176,7 @@ pub unsafe extern "C" fn lexbor_mem_chunk_init(
 ) -> *mut uint8_t {
     length = lexbor_mem_align(length);
     if length > (*mem).chunk_min_size {
-        if (*mem).chunk_min_size > (SIZE_MAX as size_t).wrapping_sub(length) {
+        if (*mem).chunk_min_size > SIZE_MAX.wrapping_sub(length) {
             (*chunk).size = length;
         } else {
             (*chunk).size = length.wrapping_add((*mem).chunk_min_size);
@@ -235,7 +235,7 @@ pub unsafe extern "C" fn lexbor_mem_alloc(
     }
     length = lexbor_mem_align(length);
     if (*(*mem).chunk).length.wrapping_add(length) > (*(*mem).chunk).size {
-        if (SIZE_MAX as size_t).wrapping_sub((*mem).chunk_length) == 0 as size_t {
+        if SIZE_MAX.wrapping_sub((*mem).chunk_length) == 0 as size_t {
             return NULL;
         }
         (*(*mem).chunk).next = lexbor_mem_chunk_make(mem, length);

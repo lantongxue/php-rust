@@ -150,7 +150,7 @@ pub const LEXBOR_MEM_ALIGN_STEP: usize = ::core::mem::size_of::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: size_t = size_t::MAX;
 #[inline]
 unsafe extern "C" fn lexbor_mem_align(mut size: size_t) -> size_t {
     return if size.wrapping_rem(LEXBOR_MEM_ALIGN_STEP) != 0 as size_t {
@@ -315,7 +315,7 @@ unsafe extern "C" fn lexbor_mraw_mem_alloc(
     }
     if (*(*mem).chunk).length.wrapping_add(length) > (*(*mem).chunk).size {
         let mut chunk: *mut lexbor_mem_chunk_t = (*mem).chunk;
-        if (SIZE_MAX as size_t).wrapping_sub((*mem).chunk_length) == 0 as size_t {
+        if SIZE_MAX.wrapping_sub((*mem).chunk_length) == 0 as size_t {
             return NULL;
         }
         if (*chunk).length == 0 as size_t {

@@ -51,7 +51,7 @@ pub struct lexbor_array_t {
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: size_t = size_t::MAX;
 #[inline]
 unsafe extern "C" fn lexbor_array_get(
     mut array: *mut lexbor_array_t,
@@ -130,7 +130,7 @@ pub unsafe extern "C" fn lexbor_array_expand(
         *mut ::core::ffi::c_void,
     >();
     let mut new_size: size_t = 0;
-    if (*array).length > (SIZE_MAX as size_t).wrapping_sub(up_to) {
+    if (*array).length > SIZE_MAX.wrapping_sub(up_to) {
         return ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     }
     new_size = (*array).length.wrapping_add(up_to);
