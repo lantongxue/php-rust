@@ -226,7 +226,9 @@ pub mod ext_hash_sha3;
 pub mod ext_hash_sha3_keccakhash;
 pub mod ext_hash_sha3_keccakp1600_opt64;
 pub mod ext_hash_sha3_keccaksponge;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub mod ext_hash_sha_ni;
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 pub mod ext_hash_sha_sse2;
 pub mod ext_hash_snefru;
 pub mod ext_hash_tiger;

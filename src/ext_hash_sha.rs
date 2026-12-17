@@ -39,13 +39,16 @@ extern "C" {
     fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
     fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
     fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn SHA256_Transform_sse2(
         state: *mut uint32_t,
         block: *const uint8_t,
         W: *mut uint32_t,
         S: *mut uint32_t,
     );
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn SHA256_Transform_shani(state: *mut uint32_t, block: *const uint8_t);
+    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn zend_cpu_supports(feature: zend_cpu_feature) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
@@ -1308,72 +1311,6 @@ pub static mut php_hash_sha224_ops: php_hash_ops = _php_hash_ops {
     c2rust_padding: [0; 7],
     context_align: 0,
 };
-static mut SHA256_K: [uint32_t; 64] = [
-    0x428a2f98 as ::core::ffi::c_int as uint32_t,
-    0x71374491 as ::core::ffi::c_int as uint32_t,
-    0xb5c0fbcf as ::core::ffi::c_uint,
-    0xe9b5dba5 as ::core::ffi::c_uint,
-    0x3956c25b as ::core::ffi::c_int as uint32_t,
-    0x59f111f1 as ::core::ffi::c_int as uint32_t,
-    0x923f82a4 as ::core::ffi::c_uint,
-    0xab1c5ed5 as ::core::ffi::c_uint,
-    0xd807aa98 as ::core::ffi::c_uint,
-    0x12835b01 as ::core::ffi::c_int as uint32_t,
-    0x243185be as ::core::ffi::c_int as uint32_t,
-    0x550c7dc3 as ::core::ffi::c_int as uint32_t,
-    0x72be5d74 as ::core::ffi::c_int as uint32_t,
-    0x80deb1fe as ::core::ffi::c_uint,
-    0x9bdc06a7 as ::core::ffi::c_uint,
-    0xc19bf174 as ::core::ffi::c_uint,
-    0xe49b69c1 as ::core::ffi::c_uint,
-    0xefbe4786 as ::core::ffi::c_uint,
-    0xfc19dc6 as ::core::ffi::c_int as uint32_t,
-    0x240ca1cc as ::core::ffi::c_int as uint32_t,
-    0x2de92c6f as ::core::ffi::c_int as uint32_t,
-    0x4a7484aa as ::core::ffi::c_int as uint32_t,
-    0x5cb0a9dc as ::core::ffi::c_int as uint32_t,
-    0x76f988da as ::core::ffi::c_int as uint32_t,
-    0x983e5152 as ::core::ffi::c_uint,
-    0xa831c66d as ::core::ffi::c_uint,
-    0xb00327c8 as ::core::ffi::c_uint,
-    0xbf597fc7 as ::core::ffi::c_uint,
-    0xc6e00bf3 as ::core::ffi::c_uint,
-    0xd5a79147 as ::core::ffi::c_uint,
-    0x6ca6351 as ::core::ffi::c_int as uint32_t,
-    0x14292967 as ::core::ffi::c_int as uint32_t,
-    0x27b70a85 as ::core::ffi::c_int as uint32_t,
-    0x2e1b2138 as ::core::ffi::c_int as uint32_t,
-    0x4d2c6dfc as ::core::ffi::c_int as uint32_t,
-    0x53380d13 as ::core::ffi::c_int as uint32_t,
-    0x650a7354 as ::core::ffi::c_int as uint32_t,
-    0x766a0abb as ::core::ffi::c_int as uint32_t,
-    0x81c2c92e as ::core::ffi::c_uint,
-    0x92722c85 as ::core::ffi::c_uint,
-    0xa2bfe8a1 as ::core::ffi::c_uint,
-    0xa81a664b as ::core::ffi::c_uint,
-    0xc24b8b70 as ::core::ffi::c_uint,
-    0xc76c51a3 as ::core::ffi::c_uint,
-    0xd192e819 as ::core::ffi::c_uint,
-    0xd6990624 as ::core::ffi::c_uint,
-    0xf40e3585 as ::core::ffi::c_uint,
-    0x106aa070 as ::core::ffi::c_int as uint32_t,
-    0x19a4c116 as ::core::ffi::c_int as uint32_t,
-    0x1e376c08 as ::core::ffi::c_int as uint32_t,
-    0x2748774c as ::core::ffi::c_int as uint32_t,
-    0x34b0bcb5 as ::core::ffi::c_int as uint32_t,
-    0x391c0cb3 as ::core::ffi::c_int as uint32_t,
-    0x4ed8aa4a as ::core::ffi::c_int as uint32_t,
-    0x5b9cca4f as ::core::ffi::c_int as uint32_t,
-    0x682e6ff3 as ::core::ffi::c_int as uint32_t,
-    0x748f82ee as ::core::ffi::c_int as uint32_t,
-    0x78a5636f as ::core::ffi::c_int as uint32_t,
-    0x84c87814 as ::core::ffi::c_uint,
-    0x8cc70208 as ::core::ffi::c_uint,
-    0x90befffa as ::core::ffi::c_uint,
-    0xa4506ceb as ::core::ffi::c_uint,
-    0xbef9a3f7 as ::core::ffi::c_uint,
-    0xc67178f2 as ::core::ffi::c_uint,
-];
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA256InitArgs(
     mut context: *mut PHP_SHA256_CTX,
@@ -1394,6 +1331,7 @@ pub unsafe extern "C" fn PHP_SHA256InitArgs(
     (*context).state[6 as ::core::ffi::c_int as usize] = 0x1f83d9ab as uint32_t;
     (*context).state[7 as ::core::ffi::c_int as usize] = 0x5be0cd19 as uint32_t;
 }
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 unsafe extern "C" fn SHA256Transform(
     mut state: *mut uint32_t,
     mut block: *const ::core::ffi::c_uchar,
@@ -1416,6 +1354,13 @@ unsafe extern "C" fn SHA256Transform(
         &raw mut tmp32 as *mut uint32_t as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<[uint32_t; 72]>() as size_t,
     );
+}
+#[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
+unsafe extern "C" fn SHA256Transform(state: *mut uint32_t, block: *const ::core::ffi::c_uchar) {
+    // These private callers supply a full block and the context's eight words.
+    unsafe {
+        php_hash_algorithms::sha256::compress(&mut *state.cast::<[u32; 8]>(), &*block.cast::<[u8; 64]>());
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_SHA224InitArgs(
