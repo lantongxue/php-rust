@@ -112,6 +112,7 @@ use php_c2rust_ext::ext_tokenizer_tokenizer as tok;
 use php_c2rust_ext::ext_gmp_gmp as gmp;
 use php_c2rust_ext::ext_fileinfo_fileinfo as finfo;
 use php_c2rust_intl::ext_intl_php_intl as intl;
+use php_c2rust_redis::ext_redis_redis as redis;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -420,7 +421,11 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 19;
 // consistent within the harness: the same number is passed when
 // registering the cli_server ini entries, so
 // getINIEntries("cli_server") and the phpinfo section find them.
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 40;
+// Round 525: redis #40 (probed oracle --re redis with the shared
+// phpredis build loaded; get_loaded_extensions lists redis last,
+// after zip). cli_server moves 40 -> 41 (unobservable, see above).
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 40;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 41;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1616,6 +1621,14 @@ pub unsafe fn request_startup() {
         // on_modify handlers write default_locale/error_level/
         // use_exceptions.
         intl::zm_globals_ctor_intl(&raw mut intl::intl_globals);
+        // Round 525: json GINIT (zm_globals_ctor_json), same
+        // round-33 rule. It was never called before: json_encode()
+        // passes its depth explicitly, so encode_max_depth
+        // staying 0 was invisible until phpredis's JSON serializer
+        // called php_json_encode() (which reads
+        // JSON_G(encode_max_depth)) and every array/object lost
+        // its closing bracket to the depth check.
+        js::zm_globals_ctor_json(&raw mut js::json_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1803,6 +1816,18 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             intl_ini,
             INTL_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 525: redis table (36 entries: redis.arrays.*,
+        // redis.clusters.*, redis.pconnect.*, redis.session.*),
+        // Once; stripped from the per-request MINIT. No GINIT in
+        // the C module entry (globals are the salt buffer only,
+        // filled by MINIT) and no on_modify handlers.
+        let redis_ini = &raw const redis::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            redis_ini,
+            REDIS_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2407,6 +2432,10 @@ pub unsafe fn request_startup() {
         zp::zip_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         zp::zip_module_entry.module_number = ZIP_MODULE_NUMBER;
+        // Round 525: redis entry (#40), stamped like the others.
+        redis::redis_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        redis::redis_module_entry.module_number = REDIS_MODULE_NUMBER;
         // Round 499: dom entry (#10), stamped like the others.
         dom::dom_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2650,6 +2679,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "zip",
             std::mem::transmute(&raw mut zp::zip_module_entry),
+        );
+        // Round 525: redis last (probed oracle-with-phpredis
+        // get_loaded_extensions: ...,zip,redis; the shared
+        // extension loads after every static module).
+        registry_add(
+            "redis",
+            std::mem::transmute(&raw mut redis::redis_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -4400,6 +4436,22 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut zp::zip_module_entry));
     let result = zp::zm_startup_zip(0, ZIP_MODULE_NUMBER);
     assert_eq!(result, zp::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 525: redis MINIT, per request, after zip (probed
+    // oracle-with-phpredis declared classes: ...,ZipArchive,
+    // Redis,RedisArray,RedisCluster,RedisClusterException,
+    // RedisSentinel,RedisException,RedisBlessScanIterator; deps
+    // json + session Required). Registers the 7 classes and the
+    // redis/rediscluster session save handlers; ini table
+    // registered Once in INI_INIT (stripped from the MINIT), and
+    // the MINIT-once side effects (srand/salt, save handlers,
+    // list destructors) are guarded inside zm_startup_redis
+    // against this per-request re-run. No functions, no module
+    // constants, no GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C
+    // module entry (MINIT + MINFO only).
+    set_current_module(std::mem::transmute(&raw mut redis::redis_module_entry));
+    let result = redis::zm_startup_redis(0, REDIS_MODULE_NUMBER);
+    assert_eq!(result, redis::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the

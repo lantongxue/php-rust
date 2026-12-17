@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/hash-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard"]
+members = [".", "crates/hash-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis"]
 
 [lib]
 name = "php_c2rust"
@@ -50,6 +50,9 @@ php-c2rust-intl = { path = "crates/intl" }
 # (547k lines) for the same build-cell reason.
 php-c2rust-date = { path = "crates/date" }
 php-c2rust-standard = { path = "crates/standard" }
+# Round 525: phpredis (PECL redis) in its own crate (see
+# crates/redis/src/lib.rs), opt-level 0 like the intl split.
+php-c2rust-redis = { path = "crates/redis" }
 
 [profile.release.package.php-c2rust-lexbor]
 opt-level = 0
@@ -84,5 +87,9 @@ opt-level = 0
 codegen-units = 16
 
 [profile.release.package.php-c2rust-standard]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-redis]
 opt-level = 0
 codegen-units = 16

@@ -184,6 +184,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn spoofchecker_register_Spoofchecker_class();
     fn intl_register_common_symbols(module_number: ::core::ffi::c_int);
+    fn intl_register_intliterator_class();
     fn u_cleanup_74();
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
@@ -2866,23 +2867,24 @@ pub unsafe extern "C" fn zm_startup_intl(
     normalizer_register_Normalizer_class();
     locale_register_Locale_class(); // Round 519 stage 2
     msgformat_register_class(); // Round 521 stage 4
-    // Round 518 stage 1 ABSENT: IntlDateFormatter registrar not yet translated.
-    // Round 518 stage 1 ABSENT: IntlDatePatternGenerator registrar not yet translated.
-    // Round 518 stage 1 ABSENT: ResourceBundle registrar not yet translated.
+    dateformat_register_IntlDateFormatter_class(); // Round 522 stage 5
+    dateformat_register_IntlDatePatternGenerator_class(); // Round 523 stage 6
+    resourcebundle_register_class(); // Round 523 stage 6
     transliterator_register_Transliterator_class(); // Round 520 stage 3
-    // Round 518 stage 1 ABSENT: IntlTimeZone registrar not yet translated.
-    // Round 518 stage 1 ABSENT: IntlCalendar/IntlGregorianCalendar registrar not yet translated.
-    // Round 518 stage 1 ABSENT: Spoofchecker registrar not yet translated.
+    timezone_register_IntlTimeZone_class(); // Round 522 stage 5
+    calendar_register_IntlCalendar_class(); // Round 522 stage 5
+    spoofchecker_register_Spoofchecker_class(); // Round 523 stage 6
     IntlException_ce_ptr = register_class_IntlException(zend_ce_exception);
     (*IntlException_ce_ptr).c2rust_unnamed_0.create_object = (*zend_ce_exception)
         .c2rust_unnamed_0
         .create_object;
     intl_register_common_symbols(module_number);
-    // Round 518 stage 1 ABSENT: IntlBreakIterator/IntlRuleBasedBreakIterator/IntlCodePointBreakIterator registrar not yet translated.
-    // Round 518 stage 1 ABSENT: IntlPartsIterator registrar not yet translated.
+    intl_register_intliterator_class(); // Round 522 stage 5
+    breakiterator_register_BreakIterator_class(); // Round 523 stage 6
+    breakiterator_register_IntlPartsIterator_class(); // Round 523 stage 6
     intl_error_init(::core::ptr::null_mut::<intl_error>());
-    // Round 518 stage 1 ABSENT: UConverter registrar not yet translated.
-    // Round 518 stage 1 ABSENT: IntlChar registrar not yet translated.
+    php_converter_minit(type_0, module_number); // Round 523 stage 6
+    php_uchar_minit(type_0, module_number); // Round 523 stage 6
     return SUCCESS;
 }
 pub const EXPLICIT_CLEANUP_ENV_VAR: [::core::ffi::c_char; 22] = unsafe {
@@ -3050,7 +3052,7 @@ static mut arginfo_normalizer_get_raw_decomposition: [zend_internal_arg_info; 3]
     },
     default_value: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 3];
-pub static mut ext_functions: [zend_function_entry; 88] = [_zend_function_entry {
+pub static mut ext_functions: [zend_function_entry; 188] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
     arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -3058,7 +3060,7 @@ pub static mut ext_functions: [zend_function_entry; 88] = [_zend_function_entry 
     flags: 0,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 88];
+}; 188];
 unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3277,11 +3279,47 @@ unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
-    // Round 518 stage 1 ABSENT: Deprecated attributes for
-    // intlcal_set / intlgregcal_create_instance (functions
-    // absent in stage 1; upstream register_php_intl_symbols
-    // adds them via zend_add_function_attribute on the
-    // registered functions).
+    // Round 522 stage 5: Deprecated attributes for
+    // intlcal_set / intlgregcal_create_instance (upstream
+    // register_php_intl_symbols).
+    for (fname, msg) in [
+        (
+            &b"intlcal_set\0"[..],
+            &b"use IntlCalendar::set(), IntlCalendar::setDate(), or IntlCalendar::setDateTime() instead\0"[..],
+        ),
+        (
+            b"intlgregcal_create_instance\0",
+            b"use IntlGregorianCalendar::__construct(), IntlGregorianCalendar::createFromDate(), or IntlGregorianCalendar::createFromDateTime() instead\0",
+        ),
+    ] {
+        let func = zend_hash_str_find_ptr(
+            compiler_globals.function_table,
+            fname.as_ptr() as *const ::core::ffi::c_char,
+            fname.len() - 1,
+        ) as *mut zend_function;
+        if !func.is_null() {
+            let attr = zend_add_function_attribute(
+                func,
+                *zend_known_strings
+                    .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize),
+                2,
+            );
+            (*attr).args[0].value.value.str_0 =
+                *zend_known_strings.offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize);
+            (*attr).args[0].value.u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
+            (*attr).args[0].name =
+                *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize);
+            let arg1 = &raw mut (*attr).args as *mut zend_attribute_arg;
+            (*arg1.add(1)).value.value.str_0 = zend_string_init(
+                msg.as_ptr() as *const ::core::ffi::c_char,
+                msg.len() - 1,
+                true,
+            );
+            (*arg1.add(1)).value.u1.type_info = IS_STRING_EX as uint32_t;
+            (*arg1.add(1)).name =
+                *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize);
+        }
+    }
 }
 unsafe extern "C" fn register_class_IntlException(
     mut class_entry_Exception: *mut zend_class_entry,
@@ -3571,6 +3609,741 @@ unsafe extern "C" fn run_static_initializers() {
     ];
     ext_functions = [
         _zend_function_entry {
+            fname: b"intlcal_create_instance\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_create_instance
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_CREATE_INSTANCE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_keyword_values_for_locale\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_keyword_values_for_locale
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_KEYWORD_VALUES_FOR_LOCALE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_now\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_now
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_NOW
+                as *const _zend_internal_arg_info,
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_available_locales\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_available_locales
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_AVAILABLE_LOCALES
+                as *const _zend_internal_arg_info,
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_time\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_time
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TIME
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_set_time\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_set_time
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_TIME
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_add\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_add
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_ADD
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_set_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_set_time_zone
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_TIME_ZONE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_after\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_after
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_AFTER
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_before\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_before
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_BEFORE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_set\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_set
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET
+                as *const _zend_internal_arg_info,
+            num_args: 7 as uint32_t,
+            flags: 2048 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_roll\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_roll
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_ROLL
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_clear\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_clear
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_CLEAR
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_field_difference\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_field_difference
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_FIELD_DIFFERENCE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_actual_maximum\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_actual_maximum
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ACTUAL_MAXIMUM
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_actual_minimum\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_actual_minimum
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ACTUAL_MINIMUM
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_day_of_week_type\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_day_of_week_type
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_DAY_OF_WEEK_TYPE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_first_day_of_week\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_first_day_of_week
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_FIRST_DAY_OF_WEEK
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_least_maximum\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_least_maximum
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_LEAST_MAXIMUM
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_greatest_minimum\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_greatest_minimum
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_GREATEST_MINIMUM
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_locale
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_LOCALE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_maximum\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_maximum
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MAXIMUM
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_minimal_days_in_first_week\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_minimal_days_in_first_week
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MINIMAL_DAYS_IN_FIRST_WEEK
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_set_minimal_days_in_first_week\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_set_minimal_days_in_first_week
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_MINIMAL_DAYS_IN_FIRST_WEEK
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_minimum\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_minimum
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_MINIMUM
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_time_zone
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TIME_ZONE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_type\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_type
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_TYPE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_weekend_transition\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_weekend_transition
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_WEEKEND_TRANSITION
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_in_daylight_time\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_in_daylight_time
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IN_DAYLIGHT_TIME
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_is_lenient\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_is_lenient
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_LENIENT
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_is_set\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_is_set
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_SET
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_is_equivalent_to\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_is_equivalent_to
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_EQUIVALENT_TO
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_is_weekend\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_is_weekend
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_IS_WEEKEND
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_set_first_day_of_week\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_set_first_day_of_week
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_FIRST_DAY_OF_WEEK
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_set_lenient\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_set_lenient
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_LENIENT
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_repeated_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_repeated_wall_time_option
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_REPEATED_WALL_TIME_OPTION
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_equals\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_equals
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_EQUALS
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_skipped_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_skipped_wall_time_option
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_SKIPPED_WALL_TIME_OPTION
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_set_repeated_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_set_repeated_wall_time_option
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_REPEATED_WALL_TIME_OPTION
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_set_skipped_wall_time_option\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_set_skipped_wall_time_option
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_SET_SKIPPED_WALL_TIME_OPTION
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_from_date_time\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_from_date_time
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_FROM_DATE_TIME
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_to_date_time\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_to_date_time
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_TO_DATE_TIME
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_error_code
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlcal_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlcal_get_error_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLCAL_GET_ERROR_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlgregcal_create_instance\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlgregcal_create_instance
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_CREATE_INSTANCE
+                as *const _zend_internal_arg_info,
+            num_args: 6 as uint32_t,
+            flags: 2048 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlgregcal_set_gregorian_change\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlgregcal_set_gregorian_change
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_SET_GREGORIAN_CHANGE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlgregcal_get_gregorian_change\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlgregcal_get_gregorian_change
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_GET_GREGORIAN_CHANGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intlgregcal_is_leap_year\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intlgregcal_is_leap_year
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLGREGCAL_IS_LEAP_YEAR
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
             fname: b"collator_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_collator_create
@@ -3828,6 +4601,306 @@ unsafe extern "C" fn run_static_initializers() {
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_create\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_create
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_CREATE
+                as *const _zend_internal_arg_info,
+            num_args: 6 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_datetype\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_datetype
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_DATETYPE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_timetype\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_timetype
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMETYPE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_calendar\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_calendar
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_CALENDAR
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_set_calendar\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_set_calendar
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_CALENDAR
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_timezone_id\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_timezone_id
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMEZONE_ID
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_calendar_object\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_calendar_object
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_CALENDAR_OBJECT
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_timezone\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_timezone
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_TIMEZONE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_set_timezone\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_set_timezone
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_TIMEZONE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_set_pattern\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_set_pattern
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_PATTERN
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_pattern\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_pattern
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_PATTERN
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_locale\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_locale
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_LOCALE
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_set_lenient\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_set_lenient
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_SET_LENIENT
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_is_lenient\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_is_lenient
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_IS_LENIENT
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_format\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_format
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_FORMAT
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_format_object\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_format_object
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_FORMAT_OBJECT
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_parse\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_parse
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_PARSE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_localtime\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_localtime
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_LOCALTIME
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_error_code
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"datefmt_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_datefmt_get_error_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_DATEFMT_GET_ERROR_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
             flags: 0 as uint32_t,
             frameless_function_infos: ::core::ptr::null::<
                 zend_frameless_function_info,
@@ -4788,6 +5861,465 @@ unsafe extern "C" fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
         _zend_function_entry {
+            fname: b"resourcebundle_create\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_create as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_CREATE
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_get\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_count\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_count as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_COUNT
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_locales\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_locales as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_LOCALES
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_code as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resourcebundle_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                ::core::mem::transmute(crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_message as *const ()),
+            ),
+            arg_info: &raw const crate::ext_intl_stage6_arginfo::ARGINFO_RESOURCEBUNDLE_GET_ERROR_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_count_equivalent_ids\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_count_equivalent_ids
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_COUNT_EQUIVALENT_IDS
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_create_default\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_create_default
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_DEFAULT
+                as *const _zend_internal_arg_info,
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_create_enumeration\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_create_enumeration
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_ENUMERATION
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_create_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_create_time_zone
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_TIME_ZONE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_create_time_zone_id_enumeration\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_create_time_zone_id_enumeration
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_CREATE_TIME_ZONE_ID_ENUMERATION
+                as *const _zend_internal_arg_info,
+            num_args: 3 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_from_date_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_from_date_time_zone
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_FROM_DATE_TIME_ZONE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_canonical_id\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_canonical_id
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_CANONICAL_ID
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_display_name\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_display_name
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_DISPLAY_NAME
+                as *const _zend_internal_arg_info,
+            num_args: 4 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_dst_savings\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_dst_savings
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_DST_SAVINGS
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_equivalent_id\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_equivalent_id
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_EQUIVALENT_ID
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_error_code\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_error_code
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ERROR_CODE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_error_message\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_error_message
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ERROR_MESSAGE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_gmt\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_gmt
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_GMT
+                as *const _zend_internal_arg_info,
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_id\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_id
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ID
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_offset\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_offset
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_OFFSET
+                as *const _zend_internal_arg_info,
+            num_args: 5 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_raw_offset\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_raw_offset
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_RAW_OFFSET
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_region\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_region
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_REGION
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_tz_data_version\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_tz_data_version
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_TZ_DATA_VERSION
+                as *const _zend_internal_arg_info,
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_unknown\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_unknown
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_UNKNOWN
+                as *const _zend_internal_arg_info,
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_windows_id\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_windows_id
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_WINDOWS_ID
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_id_for_windows_id\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_id_for_windows_id
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_ID_FOR_WINDOWS_ID
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_has_same_rules\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_has_same_rules
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_HAS_SAME_RULES
+                as *const _zend_internal_arg_info,
+            num_args: 2 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_to_date_time_zone\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_to_date_time_zone
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_TO_DATE_TIME_ZONE
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_use_daylight_time\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_use_daylight_time
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_USE_DAYLIGHT_TIME
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"intltz_get_iana_id\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zif_intltz_get_iana_id
+                    as unsafe extern "C" fn(*mut zend_execute_data, *mut zval) -> (),
+            ),
+            arg_info: &raw const crate::ext_intl_stage5_arginfo::ARGINFO_INTLTZ_GET_IANA_ID
+                as *const _zend_internal_arg_info,
+            num_args: 1 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
             fname: b"transliterator_create\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
                 zif_transliterator_create
@@ -4896,8 +6428,8 @@ unsafe extern "C" fn run_static_initializers() {
             fname: ::core::ptr::null::<::core::ffi::c_char>(),
             handler: None,
             arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
+            num_args: 0,
+            flags: 0,
             frameless_function_infos: ::core::ptr::null::<
                 zend_frameless_function_info,
             >(),

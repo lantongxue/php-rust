@@ -2,8 +2,8 @@
 // msgformat.cpp, msgformat_class.cpp, msgformat_data.cpp,
 // msgformat_attr.cpp, msgformat_format.cpp, msgformat_parse.cpp,
 // msgformat_helpers.cpp + common/common_date.cpp
-// intl_zval_to_millis (DateTimeInterface branch; IntlCalendar
-// is still absent) + msgformat_arginfo.h arginfo.
+// intl_zval_to_millis (DateTimeInterface + IntlCalendar
+// branches; calendar landed in stage 5) + arginfo.
 //
 // Upstream is C++ binding ICU MessageFormat. Translated to
 // Rust binding the ICU 74 C API: the object holds a real
@@ -984,9 +984,27 @@ unsafe fn intl_zval_to_millis(
                 // timelib_time.us (microseconds) at offset 48.
                 let us = *(time_ptr.add(48) as *const i64);
                 ts as f64 * 1000.0 + (us / 1000) as f64
+            } else if !ce.is_null()
+                && crate::ext_intl_stage5_common::instanceof_ce(
+                    ce,
+                    crate::ext_intl_stage5_handlers::calendar_ce(),
+                )
+            {
+                // Calendar_object: handle (UCalendar*) at zo-8.
+                let handle = *(obj.sub(8) as *const *mut crate::ext_intl_stage5_common::UCalendar);
+                if handle.is_null() {
+                    intl_errors_set(err, U_ILLEGAL_ARGUMENT_ERROR, b"IntlCalendar object is not properly constructed\0".as_ptr() as *const ::core::ffi::c_char);
+                    *err_code = U_ILLEGAL_ARGUMENT_ERROR;
+                    return 0.0;
+                }
+                let mut status: UErrorCode = U_ZERO_ERROR;
+                let rv = crate::ext_intl_stage5_common::ucal_getMillis(handle, &raw mut status);
+                if status > 0 {
+                    intl_errors_set(err, status, b"call to internal Calendar::getTime() has failed\0".as_ptr() as *const ::core::ffi::c_char);
+                    *err_code = status;
+                }
+                rv
             } else {
-                // IntlCalendar branch: class still absent, so no
-                // object can take it; message is upstream's.
                 intl_errors_set(err, U_ILLEGAL_ARGUMENT_ERROR, b"invalid object type for date/time (only IntlCalendar and DateTimeInterface permitted)\0".as_ptr() as *const ::core::ffi::c_char);
                 *err_code = U_ILLEGAL_ARGUMENT_ERROR;
                 0.0

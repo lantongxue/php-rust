@@ -14,7 +14,8 @@ pub const ZEND_ACC_NO_DYNAMIC_PROPERTIES: u32 = 1 << 13;
 
 extern "C" {
     pub fn intl_errors_reset(err: *mut intl_error_layout);
-    pub fn zval_get_long_func(op: *mut zval) -> i64;
+    pub fn zval_get_long_func(op: *mut zval, is_strict: bool) -> i64;
+    pub fn zval_try_get_long(op: *mut zval, failed: *mut bool) -> i64;
     pub fn zval_get_double_func(op: *mut zval) -> f64;
     pub fn convert_to_double(op: *mut zval);
     pub fn zend_try_assign_typed_ref_str(
@@ -93,13 +94,15 @@ pub unsafe fn fetch_constructed(
     intern
 }
 
-/// zval_get_long() inline equivalent.
+/// zval_get_long() inline equivalent: delegate to the engine
+/// so float overflow warnings / implicit-conversion
+/// deprecations match upstream exactly.
 pub unsafe fn zval_get_long(op: *mut zval) -> i64 {
     let op = zval_deref(op);
-    match (*op).u1 & 0xff {
-        IS_LONG => (*op).value.lval,
-        5 => f64::from_bits((*op).value.lval as u64) as i64, // IS_DOUBLE
-        _ => zval_get_long_func(op),
+    if (*op).u1 & 0xff == IS_LONG {
+        (*op).value.lval
+    } else {
+        zval_get_long_func(op, false)
     }
 }
 /// zval_get_double() inline equivalent.

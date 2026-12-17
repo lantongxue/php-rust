@@ -14169,14 +14169,518 @@ snapshot R519 framework 29,985 + Psalm 1,315,
 rust-only 1,911 all intl, non-intl 0, H6 retest
 closed.
 
-## Next round (522): intl stage 5 — IntlDateFormatter first
+## Round 522 (2026-12-16): intl stage 5 — IntlDateFormatter + IntlCalendar/IntlGregorianCalendar/IntlTimeZone/IntlIterator
 
-Suggested per H7: IntlDateFormatter with its
-IntlCalendar/IntlGregorianCalendar/IntlTimeZone
-dependencies (largest remaining groups), then
-breakiter/resourcebundle/spoofchecker/uconverter/
-uchar/datepatterngenerator. Then bcmath/sodium (H3)
-with calendar+exif (H8) batch assessment, pcntl+posix
-(H4), pdo_pgsql (H5), WordPress. Standing gaps: intl
-absent 14 classes/100 functions, CGI SAPI, JIT,
-preload, live MySQL. README slim.
+IntlDateFormatter (20 functions), IntlCalendar (44),
+IntlGregorianCalendar (4), IntlTimeZone (26) and
+IntlIterator landed (H7 top priority): upstream
+ext/intl dateformat/*, calendar/*, timezone/* and the
+IntlIterator class hand-translated to Rust binding
+system ICU 74 C API (udat_*/ucal_*/uenum_*); no
+ext/intl C/C++ compiled or linked as-is. New files
+crates/intl/src/ext_intl_stage5_common.rs (ICU
+bindings, object layouts, timezone-id helpers,
+ext/date interop), ext_intl_stage5_arginfo.rs
+(generated from upstream arginfo headers; 201
+arginfos, method tables 26/48/6/22/5),
+ext_intl_stage5_handlers.rs (IntlTimeZone +
+IntlIterator), ext_intl_stage5_calendar.rs
+(IntlCalendar + IntlGregorianCalendar),
+ext_intl_stage5_dateformatter.rs. ext_functions
+87 -> 181 entries in php_intl.stub.php order (only
+the 6 resourcebundle_* absent). Deprecated
+intlcal_set / intlgregcal_create_instance carry
+#[Deprecated(since: '8.4', message: ...)] attributes
+like upstream. MessageFormatter's IntlCalendar date
+branch (unreachable while the class was absent) now
+live; zval_get_long delegates to the engine so float
+overflow warnings match; parseToCalendar offset uses
+real zval_try_get_long semantics.
+
+Method deviations (recorded, behaviour probed
+against oracle): IntlTimeZone holds a boxed zone-ID
+string instead of an ICU TimeZone object;
+normalisation is ucal_open + ucal_getTimeZoneID,
+offsets/DST/equivalent/region/canonical/Windows/
+IANA/display-name derived from ucal_* queries
+(hasSameRules = same canonical system ID or
+identical custom ID, measured). IntlCalendar holds a
+real UCalendar; equals() measured as same-instant
+only (across zone/locale/calendar-type/lenient);
+Calendar::set(y,m,d[,h,min[,sec]]) emulated
+field-by-field (5-arg clears SECOND/MILLISECOND so
+isSet(SECOND) is false until a get()). Formatter
+adoption equivalent: a cloned UCalendar with the
+chosen zone set is handed to udat_setCalendar (ICU
+clones again), so getCalendarObject/getTimeZoneId/
+format observe the same calendar+zone pair; bogus
+locale check approximated by the single-char/ISO3
+rule. IntlIterator implements Iterator (not extends)
+with upstream index quirks; get_gc delegates to the
+wrapping object so object<->iterator cycles collect.
+
+Intl surface now: classes 13/22 (previous 8 +
+IntlDateFormatter, IntlCalendar,
+IntlGregorianCalendar, IntlTimeZone, IntlIterator),
+functions 181/187, constants 170/170, php -m 40
+modules byte-identical to oracle. --re intl diff vs
+oracle: only the absent classes/functions and the
+Classes [13] count line. Probe (~220 cases:
+timezone normalisation/offsets/equivalent/region/
+canonical/display/enumerations/debug/clone,
+calendar fields/add/roll/limits/Buddhist/keyword/
+equals/from-to DateTime/Gregorian, formatter
+format/parse/localtime/array/pattern/calendar
+object/setTZ/setCalendar/formatObject/errors,
+iterator manual sequence) identical oracle vs rust
+except two time-dependent millisecond values
+(tmp/r522/probe-*.txt).
+
+Absent (no silent stubs): classes 9/22:
+IntlDatePatternGenerator, ResourceBundle,
+Spoofchecker, IntlBreakIterator,
+IntlRuleBasedBreakIterator,
+IntlCodePointBreakIterator, IntlPartsIterator,
+UConverter, IntlChar. functions 6/187:
+resourcebundle_create, resourcebundle_count,
+resourcebundle_get, resourcebundle_get_error_code,
+resourcebundle_get_error_message,
+resourcebundle_locales.
+
+Toolchain: dev symlinks missing at round start
+(loss 60; R521 recorded 59), restored as root
+(sqlite3/onig/xml2/curl/gmp/argon2 symlinks,
+libzip/libgd copied from /tmp/r519libs, ldconfig).
+Service restarted mid-round: symlinks and
+/tmp/r519libs lost again, restored the same way
+(libs recopied from ~/workspace/ecosystem-sweep/
+libs). refactor/pure-rust is another person's
+de-C/unsafe branch: not checked out/merged/rebased/
+pushed/based on; work stays on main.
+
+Baseline clean sequential: 1,153/1,153 (A 725 in
+521s, B 339 in 367s, small 89). Final first run:
+**1,154/1,154** (A 726 in 714s, B 339 in 492s,
+small 89; all build RC=0). +1 e2e
+round522_intl_stage5_dateformatter_calendar_timezone
+in A only (A now 726; round519/520/521 count
+expectations 87/8 -> 181/13, IntlDateFormatter-
+absent booleans now true, function total 1444 ->
+1538); B byte-identical (md5
+81f9e1ac7afef016cfd2b3cc0a734875 unchanged).
+
+Intl-only .phpt: 537 total, oracle 486 pass / 2 fail
+/ 49 skip, rust 388 pass / 100 fail (R521: 202/286;
++186 closed by stage 5; remaining 100 = 92 absent
+class surface [IntlBreakIterator 23, UConverter 22,
+Spoofchecker 13, ResourceBundle 13,
+IntlRuleBasedBreakIterator 9, IntlChar 8,
+IntlDatePatternGenerator 4] + gh17469 UConverter +
+5 pre-existing oom + 2 oracle-fail tests whose rust
+output matches oracle).
+Full .phpt comparison, set 20,146/22,804, uncovered
+2,658: all 16 chunks EXIT:0, merge totals asserted.
+Oracle 17,092 pass / 357 fail / 2,697 skip (R521
+17,087/362; 6 proc_open both-fail flakes passed on
+oracle this run, 1 oracle-only flake
+runtime_compile_time_binary_operands), rust 16,993
+pass / 456 fail / 0 notrun, rust-only 100
+(287 -> 100: 186 intl + date bug-gh11600 closed,
+in=[]; = intl absent 98 + Zend bug78770 IntlChar 1
++ session_regenerate_id_cookie 1), oracle-only 1,
+both-fail 356. kind-diff vs R521: 12 total
+(string(N) 1, truncation 4, mail_log 2,
+unclassified 5 = 3 absent-class progression
+IntlDateFormatter -> Spoofchecker/
+IntlRuleBasedBreakIterator/dateformat both-fail +
+phar gh20732 chunk-cwd x2 sides); vs R487 anchor:
+18 total (string(N) 10, truncation 2, mail_log 2,
+Build Date 4, unclassified 0).
+
+Framework date probe (direct, both sides RC=0,
+byte-identical): Symfony
+DateTimeToLocalizedStringTransformer transform/
+reverseTransform in en/de_DE/fr_FR/ja_JP + pattern
+with UTC->America/New_York; Laravel Carbon
+translatedFormat + isoFormat('LLLL') in en/de/fr/
+zh_CN (tmp/r522/framework-date-*.txt). Note:
+Symfony Form date test files under the local
+PHPUnit 12 give identical results on the R521
+snapshot and current binary (34 tests, 34 errors +
+34 skipped on the transformer file; setUpBeforeClass
+interaction, pre-existing, not stage 5); oracle
+34/2 errors. Revisit with Symfony's own phpunit
+bridge when intl completes.
+
+Sweep wave-4 record (snapshot R521, recorded here
+per handoff): 10 projects, 86,897 tests, rust-only
+2,865 all Magento unlanded intl (IntlDateFormatter
+2,800 + dataset 52 + ResourceBundle 11 +
+IntlTimeZone 2); rest identical or blocked both
+sides; Psalm +724 with 1 rust-only IntlChar wording,
+cumulative 11,337/42,463. Four waves: 41 projects,
+284,515 tests, rust-only 4,782 of which 4,777 intl,
+non-intl 5 fixed (H1/H2/H6). H7 DateFormatter was
+the biggest unlock (this stage); Magento joins the
+intl acceptance retest list (CakePHP/CodeIgniter 4/
+Yii2/Faker/PhpSpreadsheet/Symfony/Magento). H4:
+Nextcloud posix site-unusable. H3 sodium:
+phpMyAdmin only suggests it. H9 ldap: Joomla
+transitive hard-require, 10 both-side errors, add
+to batch. Queue: intl -> phpredis -> H3/H4/H5/H8/H9
+-> bcmath/WordPress.
+
+## Next round (523): intl stage 6 — remaining small groups
+
+Suggested: ResourceBundle (last 6 functions) +
+IntlDatePatternGenerator, then Spoofchecker,
+breakiter family (IntlBreakIterator/
+IntlRuleBasedBreakIterator/
+IntlCodePointBreakIterator/IntlPartsIterator),
+UConverter, IntlChar; intl completion then
+acceptance retests (CakePHP/CodeIgniter 4/Yii2 +
+Faker/PhpSpreadsheet/Symfony intl group/Magento,
+Composer intl, Symfony blocked 1,972). Then
+phpredis, H3 sodium/H4 pcntl+posix/H5 pdo_pgsql/H8
+calendar+exif/H9 ldap batch assessment,
+bcmath/WordPress. Standing gaps: intl absent 9
+classes/6 functions, CGI SAPI, JIT, preload, live
+MySQL. README slim.
+
+## Round 523 (2026-12-17): intl stage 6 — ResourceBundle + IntlDatePatternGenerator + Spoofchecker + breakiter family + UConverter + IntlChar (intl complete)
+
+Remaining 9 classes / 6 functions landed: upstream
+ext/intl resourcebundle/*, dateformat/
+datepatterngenerator_*, spoofchecker/*,
+breakiterator/*, converter/converter.c and
+uchar/uchar.cpp hand-translated to Rust binding
+system ICU 74 C API (ures_*/udatpg_*/uspoof_*/
+uset_*/ubrk_*/utext_*/ucnv_*/u_*/ublock_*); no
+ext/intl C/C++ compiled or linked as-is. New files
+crates/intl/src/ext_intl_stage6_common.rs (ICU
+bindings, fcall layouts, handler/const helpers),
+ext_intl_stage6_arginfo.rs (generated from upstream
+arginfo headers; 132 arginfos, method tables
+ResourceBundle 8, IntlBreakIterator 22,
+IntlRuleBasedBreakIterator 5,
+IntlCodePointBreakIterator 1, IntlPartsIterator 2,
+UConverter 19, Spoofchecker 7,
+IntlDatePatternGenerator 3, IntlChar 59),
+ext_intl_stage6_consts.rs (generated constant
+tables in stub order, oracle values: Spoofchecker
+19, IntlBreakIterator 19, IntlPartsIterator 3,
+UConverter 41, IntlChar 664 int + UNICODE_VERSION
+"15.1" + NO_NUMERIC_VALUE float = 666),
+ext_intl_stage6_handlers.rs (ResourceBundle + 6
+resourcebundle_* functions, IntlDatePatternGenerator,
+Spoofchecker), ext_intl_stage6_breakiterator.rs,
+ext_intl_stage6_converter.rs,
+ext_intl_stage6_uchar.rs. ext_functions 182 -> 188
+entries (6 resourcebundle_* after
+normalizer_get_raw_decomposition, stub order);
+registrars inserted at upstream MINIT positions.
+stage5_handlers iterator helpers exported for
+IntlPartsIterator (extends IntlIterator).
+
+Method deviations (recorded, behaviour probed
+against oracle): factory break iterators are ICU
+RuleBasedBreakIterators, so they get the
+IntlRuleBasedBreakIterator class like upstream's
+dynamic dispatch; getRules() has no ubrk_*
+equivalent, rule source read back from the compiled
+binary-rules header (fRuleSource offset/length at
+bytes 40/44), same normalised source ICU returns;
+CodePointBreakIterator reimplemented over a UText
+exactly as codepointiterator_internal.cpp;
+compare approximated as kind + binary-rules/text +
+position (RBBI) / utext_equals (CodePoint), probed;
+getLocale maps ICU C "root" to C++ Locale "" ;
+IntlDatePatternGenerator bogus-locale measured as
+language subtag >= 12 chars (ULOC_LANG_CAPACITY;
+single-char/unknown languages not bogus, correcting
+the stage-5 approximation for this class);
+UConverter callbacks only installed for subclasses
+(upstream short-circuit), dispatch through resolved
+toUCallback/fromUCallback caches with convert_depth
+reentrancy guards; IntlChar codepoint conversion
+replicates U8_NEXT exactly-one semantics incl.
+second-byte range restrictions. IntlPartsIterator::
+getRuleStatus on a CodePoint backing reproduces the
+upstream fatal "Couldn't find implementation for
+method IntlCodePointBreakIterator::getrulestatus".
+
+Intl surface now complete: classes 22/22,
+functions 187/187, constants 170/170, php -m 40
+modules byte-identical to oracle, --re intl
+byte-identical to oracle (6,377 lines). Probe
+(tmp/r523/probe.php, all 9 classes) identical
+oracle vs rust; locale-bogus probe identical.
+Absent: none (no silent stubs).
+
+Toolchain: dev symlinks present at round start
+(loss count stayed 60); service restart mid-round
+wiped /tmp/r519libs and the argon2/gd/gmp dev
+symlinks (loss 61), restored as local symlinks in
+tmp/r523/libs -> system versioned libraries.
+refactor/pure-rust not touched; work on main only.
+
+Baseline clean sequential: 1,153/1,154 (A 725/726
+in 737s, sole failure round65 CLI-server head-size
+parallel flake, recorded as-is; B 339 in 488s,
+small 89). Final: builds all RC=0; first run
+A 726/727 (stale function-count expectation 1538
+in round47 test, actual 1544 with the 6 new
+functions; corrected and A rerun 727/727 in 743s,
+not substituted silently), B 339/339 in 518s,
+small 89; total **1,155/1,155**. +1 e2e
+round523_intl_stage6_resourcebundle_breakiterator_
+converter_uchar in A only (A now 727;
+round519-522 count expectations 181/13 -> 187/22,
+ResourceBundle-absent booleans now true); B
+byte-identical (md5
+81f9e1ac7afef016cfd2b3cc0a734875 unchanged).
+
+Intl-only .phpt: 537 total, oracle 486 pass / 2
+fail / 49 skip, rust 481 pass / 7 fail (R522:
+388/100; +93 closed by stage 6; remaining 7 =
+5 pre-existing oom + 2 oracle-fail tests whose
+rust output matches oracle; intl rust-only = the
+5 oom).
+Full .phpt comparison, set 20,146/22,804,
+uncovered 2,658: all 16 chunks EXIT:0, merge
+totals asserted. Oracle 17,093 pass / 356 fail /
+2,697 skip (R522 17,092/357; runtime_compile_time
+oracle-only flake passed), rust 17,087 pass / 362
+fail / 0 notrun, rust-only 6 (100 -> 6: 94 intl
+closed incl. Zend bug78770 IntlChar + gh17469,
+in=[]; = 5 intl oom + session_regenerate_id_
+cookie 1), oracle-only 0, both-fail 356.
+kind-diff vs R522: 8 total (truncation 4,
+mail_log 2, unclassified 2 = phar gh20732
+chunk-cwd x2 sides); vs R487 anchor: 20 total
+(string(N) 10, truncation 4, mail_log 2,
+Build Date 4, unclassified 0).
+
+## Next round (524): intl acceptance retests, then phpredis
+
+intl complete (22/22, 187/187). Acceptance
+retests: CakePHP/CodeIgniter 4/Yii2 +
+Faker/PhpSpreadsheet/Symfony intl group + blocked
+1,972/Magento/Composer intl (11). Then phpredis
+(~/workspace/phpredis, C, c2rust path, needs real
+redis-server incl. cluster/sentinel), H3 sodium/
+H4 pcntl+posix/H5 pdo_pgsql/H8 calendar+exif/H9
+ldap batch, bcmath/WordPress. Standing gaps: CGI
+SAPI, JIT, preload, live MySQL. README slim.
+
+## Round 524 (2026-12-17): intl acceptance retests + 2 fixes
+
+Acceptance retests on the R523 snapshot (afa742e),
+oracle vs rust, junit per-test diff (ecosystem-sweep
+projects/scripts, frameworks unmodified). First run
+rust-only: CakePHP 1/10,007
+(DateTimeTest::testI18nFormatWithOffsetTimezone),
+Yii2 5/9,629 (FormatterDateTest::
+testIntlTimezoneInput datasets), Magento 10/26,182
+(CurrencySymbol/TranslatedLists/Setup Lists),
+CodeIgniter4 0/9,427, Faker 0/2,462,
+PhpSpreadsheet 0/23,295 (kind-diff 1:
+ServerTest oracle-skipped/rust-pass), Composer
+intl files 0/94, Symfony Intl 0/204. Two contained
+intl bugs, fixed faithfully:
+(1) ResourceBundle count_elements handler was
+written into the cast_object slot (handlers rest[14]
+instead of rest[15]), so (bool)$rb was false and
+count() broken (Magento 10).
+(2) IntlDateFormatter::format() converted the
+DateTime zone; upstream intl_zval_to_millis passes
+tz=NULL, so abbreviation zones (CEST) must not
+fail. datetime_decompose gained want_tz: format()
+path false, formatObject() true (oracle-probed:
+formatObject with CEST still returns false).
+Files: crates/intl/src/ext_intl_stage5_common.rs,
+ext_intl_stage5_dateformatter.rs,
+ext_intl_stage6_common.rs. +1 e2e
+round524_intl_acceptance_fixes in scanner A
+(A 728; B byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875).
+
+Fix reruns (rust vs same oracle junit): CakePHP
+rust-only 0 (oracle-only 1 ConsoleInputTest::
+testDataAvailable flake), Yii2 rust-only 1
+(ServeControllerTest::testDefaultValues, port 8080
+taken in chunk run; isolated rerun both sides
+OK 1/1), Magento rust-only 0/26,182 (both-fail
+74). Symfony intl-blocked scope (1,972 skipped in
+R515: Bridge-Twig 1,448, Form 366, String 64,
+Translation 32, Validator 26, Emoji 10, Intl 10,
+Contracts 8 via Translation, VarDumper 6,
+FrameworkBundle 1, HttpFoundation 1) rerun as
+whole components both sides, all rust-only 0:
+Bridge-Twig 1,776, Form 4,779, String 2,628,
+Validator 5,272, Emoji 191, Intl 204, Translation
+568 (both-fail 1), VarDumper 445 junit (456
+phpunit, both-fail 1), HttpFoundation RequestTest
+412, FrameworkBundle SluggerLocaleAwareTest 1;
+Symfony total 16,276 junit, rust-only 0.
+Acceptance verdict: intl complete and accepted;
+H7 closed.
+
+Baseline (R523): tests 1,155/1,155 (A 727, B 339,
+small 89), .phpt rust-only 6. Final: builds RC=0
+(php + 16 small + scanner A/B; restart had dropped
+libzip/libgd runtime libs, restored via
+ecosystem-sweep/libs on LD_LIBRARY_PATH, first
+final attempt rc=127 recorded, not counted);
+tests **1,156/1,156** (A 728, B 339, small 89).
+Full .phpt, set 20,146/22,804, uncovered 2,658,
+16 chunks EXIT:0, merge totals asserted: oracle
+17,085 pass / 364 fail / 2,697 skip, rust 17,080 /
+369 / 0 notrun, rust-only 6 (unchanged: 5 intl
+oom + session_regenerate_id_cookie), oracle-only
+1 (runtime_compile_time_binary_operands flake),
+both-fail 363 (356 + 7 proc_open/curl_upkeep
+parallel flakes, both sides). kind-diff vs R523:
+9 (truncation 4, mail_log 2, unclassified 3 =
+phar gh20732 chunk-cwd x2 + dateformat_variant3
+truncation shift); vs R487 anchor 16 (string(N)
+10, mail_log 2, Build Date 4, unclassified 0).
+refactor/pure-rust not touched; main only.
+
+## Next round (525): phpredis
+
+phpredis (~/workspace/phpredis, pure C ~39,208
+lines, c2rust path, own PHP test suite, needs real
+redis-server incl. cluster/sentinel; PECL, not in
+the 22,804 ledger). Then H3 sodium / H4
+pcntl+posix / H5 pdo_pgsql / H8 calendar+exif /
+H9 ldap batch, bcmath/WordPress. Standing gaps:
+CGI SAPI, JIT, preload, live MySQL. README slim.
+
+## Round 525 (2026-12-17): phpredis landed (PECL redis)
+
+Inventory (~/workspace/phpredis @ 4b2f460, unmodified;
+build/test in tmp/r525/phpredis-build copy): 12 C files
+27,824 lines + headers 11,384 = 39,208; version
+6.3.0RC1; 7 classes (Redis, RedisArray, RedisCluster,
+RedisClusterException, RedisSentinel, RedisException,
+RedisBlessScanIterator), 0 functions, 36 ini entries.
+Configure: session + json serializers default-on;
+lzf/zstd/lz4 compression enabled (CI flags); igbinary/
+msgpack/phpser are separate PECL extensions, NOT
+enabled — the suite skips their tests when the
+SERIALIZER_* constants are undefined (absent surface,
+recorded, no silent stubs; same on both sides).
+LZF is phpredis's bundled liblzf submodule
+(fb25820, lzf_c.c/lzf_d.c) compiled into the oracle
+and c2rust-translated into the crate; zstd/lz4 bind
+system libzstd/liblz4 (headers from apt debs in
+tmp/r525/debs, like redis-server 7.0.15 + redis-tools,
+libllvm18/libclang for c2rust, autoconf/m4 for phpize;
+all recorded in tmp/r525/apt-download.log).
+
+Oracle: phpize shared build against the C oracle
+(tmp prefix of symlinks into php-src + prefix-patched
+phpize/php-config copies; php-src source untouched),
+loaded with -d extension=redis.so. php -m gains redis
+(41 modules, between random and Reflection in -m
+order, last in get_loaded_extensions, extension #40,
+deps json+session Required). Servers per upstream
+.github/scripts/start-servers.sh: standalone
+6379-6382, unix socket, high ports 32767-32770, TLS
+6378, cluster 7000-7005 (3 masters + 3 replicas),
+sentinel 26379-26380, ACL user phpredis. Oracle
+suite baseline (run-tests.sh, per suite
+pass/skip/fail): Redis 270/49/1, RedisArray 58/0/0,
+RedisCluster 252/100/0, RedisSentinel 13/0/0;
+total 593/149/1 of 743. The 1 failure is
+testSession_defaultLockRetryCount, a timing bound
+(1.28s vs <=1.25s on this loaded box; isolated rerun
+fails the same way on the oracle).
+
+Landing: all 12 phpredis TUs + 2 liblzf TUs c2rust-
+translated from the oracle build's compile commands
+into new crates/redis (opt-level 0, codegen-units 16;
+214,747 Rust lines incl. lib.rs/valist/build.rs).
+Fixups: opaque extern types, bitfield accessors,
+VaListImpl for redis_cmd_fmt, ini registration
+stripped from the per-request MINIT (table registered
+Once in INI_INIT), MINIT-once side effects guarded
+(srand/salt, redis/rediscluster session save
+handlers, list destructors). Harness: redis #40
+registry-last after zip, MINIT per request after zip
+(classes in oracle order), cli_server module number
+40 -> 41 (unobservable). gen-shim audit: no redis
+symbol in the shim (0 hits), nothing stubbed.
+php -m / --ri redis / --re redis (6,284 lines)
+byte-identical oracle vs rust; probe identical.
+
+Bug found by the suite (pre-existing, not redis):
+json GINIT was never called in the harness, so
+JSON_G(encode_max_depth) stayed 0; json_encode()
+passes depth explicitly and hid it, but phpredis's
+JSON serializer calls php_json_encode(), and every
+array/object lost its closing bracket (3 rust-only
+suite failures: testSerializerJSON,
+testCompressedSerialization, testUnserialize).
+Fixed faithfully: zm_globals_ctor_json made pub and
+called Once in INI_INIT with the other GINITs.
+
+Rust suite (same servers, per-test diff vs oracle):
+Redis 270/49/1, RedisArray 58/0/0, RedisCluster
+252/100/0, RedisSentinel 13/0/0 — identical counts,
+per-test diff empty; the same timing test fails on
+both sides (rust 1.47s full-suite, 1.31s isolated).
+PECL redis is not in the 22,804 .phpt ledger; its
+suite is recorded here separately (743 tests).
+
+Toolchain: dev symlinks for sqlite3/onig present as
+versioned libs only; first baseline build failed
+linking -lxml2/-lcurl (restart loss), restored as
+local symlinks in tmp/r525/libs (plus argon2/gd/gmp/
+zip/ssl/crypto/icu/z/zstd/lz4); stale-binary baseline
+attempt discarded. Service restarts mid-round killed
+the redis servers (restarted, cluster config kept)
+and the first final run during scanner B (rerun as
+final2). refactor/pure-rust not touched; main only.
+
+Baseline clean sequential: builds RC=0; 1,155/1,156
+(A 727/728, sole failure round65 CLI-server head-size
+known flake, recorded as-is; B 339, small 89).
+Final first run: A 727/729 (2 stale module-table
+expectations, round31 -m list + round39
+get_loaded_extensions order; corrected to
+oracle-measured values), then killed by restart
+during B. Final2: builds all RC=0, tests
+**1,157/1,157** (A 729 incl. +1 e2e
+round525_phpredis_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+Full .phpt, set 20,146/22,804, uncovered 2,658
+(unchanged; oracle run with redis.so loaded so both
+sides carry the same 41 modules): all 16 chunks
+EXIT:0, merge totals asserted. First merge had 7
+oracle-only proc_open failures from the oracle
+wrapper script's unexpanded ~ in subprocesses;
+wrapper fixed to an absolute path and the 5 affected
+chunks (standard a-d + newsmall) rerun EXIT:0.
+Final totals: oracle 17,088 pass / 360 fail / 2,698
+skip, rust 17,084 / 364 / 0 notrun, rust-only 6
+(5 intl oom + touch_basic known flake;
+session_regenerate_id_cookie passed this run),
+oracle-only 2 (runtime_compile_time flake +
+bug54514), both-fail 358. kind-diff vs R524: 16
+(string(N) 8, truncation 4, mail_log 2, unclassified
+2 = phar gh20732 chunk-cwd x2 sides); vs R487
+anchor: 18 (string(N) 8, truncation 4, mail_log 2,
+Build Date 4, unclassified 0).
+
+## Next round (526): H3 sodium / H4 pcntl+posix batch
+
+phpredis landed and suite-identical to the oracle
+(593/149/1 both sides, 1 shared timing failure).
+Next: H3 sodium, H4 pcntl+posix, H5 pdo_pgsql,
+H8 calendar+exif, H9 ldap batch, then
+bcmath/WordPress. Absent surface: igbinary/msgpack/
+phpser serializers (separate PECL extensions).
+Standing gaps: CGI SAPI, JIT, preload, live MySQL.
+README slim.
