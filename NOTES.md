@@ -15068,3 +15068,108 @@ unverified, no MySQL service on this machine).
 Absent surface: igbinary/msgpack/phpser serializers
 (separate PECL extensions). Standing gaps: CGI SAPI,
 JIT, preload, live MySQL. README slim.
+
+## Round 530 (2026-12-17): WordPress compatibility start
+
+Roadmap last framework. WordPress/WordPress cloned shallow
+to ~/workspace/wordpress at bee3ab434d9ec5495d7b3b1aa473a28a75a9f710
+(2026-12-17, $wp_version 7.3-alpha-66050); that repo is the
+built release tree and carries no test suite, so the suite
+ran from WordPress/wordpress-develop cloned shallow to
+~/workspace/wordpress-develop at
+b4b603556bd42ad197d912012215d738bfb530b1 (2026-12-17,
+7.3-alpha-65762-src). No WP source or test modified;
+wp-tests-config.php created locally from the sample
+(outside this repo, gitignored there), and a test-generated
+qunit fixture change was reverted afterwards, tree clean.
+
+MySQL test DB: no server on the machine, so MariaDB
+10.11.14 debs were apt-downloaded to tmp/r530/debs
+(mariadb-server-core, mariadb-client-core, mariadb-common,
+libmariadb3, galera-4, libaio1t64, liburing2, libsnappy1v5,
+liblz4-1, libzstd1, libnuma1, libpcre2-8-0), extracted to
+tmp/r530/root, mariadb-install-db into tmp/r530/data, and
+mariadbd run locally on 127.0.0.1:3307 (socket
+tmp/r530/run/mysqld.sock, db wordpress_test, user wp).
+Live MySQL success path verified on both sides before the
+suite: mysqli connect/server_info/query and PDO mysql
+query byte-identical oracle vs rust (10.11.14-MariaDB),
+closing the standing live-MySQL unverified gap for the
+mysqli/pdo_mysql path WP uses. PHPUnit 9.6.39 +
+yoast/phpunit-polyfills 1.1.5 installed in a side tools
+dir (tmp/r530/tools), WP tree untouched.
+
+Missing-extension inventory, empirical: every
+extension_loaded() name in WP src+tests probed on both
+sides. Present both: mbstring, openssl, sodium, sockets,
+fileinfo, iconv, zlib, xmlreader, xml, pcre, mysqlnd,
+hash, gd, plus exif and intl (landed R527/R518) and
+mysqli/pdo_mysql/bcmath/gmp/curl/zip/dom/simplexml/
+ctype/tokenizer/json. Absent both sides (oracle too, so
+WP optional paths skip identically): imagick, ftp, ssh2,
+gettext, xdiff, Tidy, suhosin, libsodium (old name).
+No missing extension blocks WP; none landed this round.
+
+Suite run: default phpunit.xml.dist groups (ajax,
+ms-files, ms-required, external-http and
+html-api-web-platform-tests excluded by the config;
+multisite suite not run), 16 chunks by contiguous file
+blocks over the 1,677 test files plus the
+restapi-autosave suite separately last, same chunking
+both sides, junit per chunk, test-by-test diff.
+Oracle: 34,490 tests, 4,606,649 assertions, 34,330 pass /
+149 skipped / 10 failures / 1 error / 85 warnings /
+1 risky. Rust: 34,490 tests, 4,606,651 assertions,
+34,329 pass / 149 skipped / 11 failures / 1 error /
+85 warnings. Junit unique-name diff (34,147 names; the
+343 difference is duplicate testcase names in the junit
+output): rust-only 1, oracle-only 1, both-fail 11,
+skip-diff 0, no test present on only one side.
+Both single-side items are cross-run contamination, not
+engine bugs, verified by clean single-file reruns:
+rust-only Tests_Theme_ThemeDir::test_broken_themes saw
+empty themes/foo + themes/foo-themes dirs left by the
+oracle chunk's test_theme_dir_slashes failure (both-fail
+in chunk context; the file alone passes 10/10, 95
+assertions, identical both sides after removing the
+dirs); oracle-only Db_DbDelta_Test::test_creating_a_table
+(risky, table already exists) came from an aborted
+preliminary chunk run of this round. Both-fail 11 are
+environment/build state identical both sides: font
+collection JSON tests x6, wp_http_validate_url x3 (DNS
+environment), script-modules dist file missing x1 (npm
+build assets absent from src), test_theme_dir_slashes
+x1 (chunk-context theme-directory state).
+No contained engine bug found, no php-rust code change
+this round, so no baseline/final local run and no full
+.phpt rerun: R529 numbers stand (tests 1,162/1,162,
+A 734 + B 339, php -m 50 modules, .phpt set
+20,972/22,804, uncovered 1,832, rust-only 5, kind-diff
+47, anchor 10). A service restart after rust chunk15
+dropped MariaDB and the libsqlite3/libonig dev symlinks
+(plus libzip/libgd/libpq runtime symlinks); MariaDB was
+restarted from the same datadir, symlinks restored /
+LD_LIBRARY_PATH pointed at ~/.local/php-rust-libs, and
+the rust autosave suite then ran clean (43/43, same as
+oracle). refactor/pure-rust not touched; main only.
+
+## Next round (531): largest uncovered extension / WP groups
+
+WordPress start done: suite essentially at oracle parity
+(34,329 vs 34,330 pass, the 1 difference verified
+contamination). Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group; optional imagick/ftp/gettext absent
+both sides. .phpt uncovered 1,832 by area: ext/soap 632,
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113, ext/xsl 86,
+sapi/phpdbg 76, ext/ftp 65, ext/dba 63, ext/odbc 55,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi
+25, ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/soap (largest uncovered block) or the WP
+multisite/ajax groups. Absent surface: igbinary/msgpack/
+phpser serializers (separate PECL extensions). Standing
+gaps: CGI/FPM/phpdbg SAPIs, JIT, preload. README slim.

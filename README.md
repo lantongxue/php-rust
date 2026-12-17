@@ -10,27 +10,35 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-17，第 529 轮）
+## 当前状态（2026-12-17，第 530 轮）
 
-- 第 529 轮完成：**bcmath 落地**（24 个 C 文件
-  c2rust 翻译进 `crates/ext`：bcmath.c + libbcmath
-  23 个文件）。bcmath #7，14 函数 / BcMath\Number
-  类 / 0 常量 / 1 ini（bcmath.scale）；`php -m`
-  50 个模块（redis 末位 #49），`--re/--ri bcmath`
-  与 C 版逐字节相同，函数/类/常量类别顺序全表一致。
-- bcmath 170 个 .phpt 全部纳入对比：168 通过 /
-  1 双边同失败（gh17398 内存耗尽）/ 1 跳过，
-  Rust 独有失败 0（新增部分）。
-- 本地测试：基线 1,161/1,161；终跑
-  **1,162/1,162**（A 734、B 339、小目标 89，
-  新增 bcmath e2e 1 个在 A）。
-- .phpt 对比组：**20,972 / 22,804**，未覆盖
-  **1,832**。oracle 通过 17,915 / 失败 367 /
-  跳过 2,690；Rust 通过 17,911 / 失败 371。
-- Rust 独有失败（C 版能过、Rust 版没过）：**5
-  个** = intl oom 5（与上轮相同）；oracle 独有 1 个。
-- 下一步：WordPress（测试套件通常需要 MySQL
-  测试库，本机暂无 MySQL 服务）。
+- 第 530 轮完成：**WordPress 兼容起步**（框架路线
+  最后一站）。WordPress/WordPress 浅克隆
+  `bee3ab4`（7.3-alpha-66050，无测试套件），套件跑
+  wordpress-develop 浅克隆 `b4b6035`
+  （7.3-alpha-65762-src）；未改 WP 源码/测试。
+- 本机无 MySQL 服务：MariaDB 10.11.14 的 .deb 下载
+  解包到本地实例（127.0.0.1:3307，测试库
+  wordpress_test）；mysqli/PDO mysql 实连双边一致，
+  live MySQL 成功路径就此验证。
+- WP 缺失扩展实测：imagick/ftp/ssh2/gettext 等双边
+  均无（C 版也没有，WP 可选路径双边同跳过）；
+  exif/intl 等已落地。不阻塞，未新增扩展。
+- WP PHPUnit 套件（默认组，16 chunk + autosave
+  单独跑，逐测试 junit 对比）：共 34,490 个测试，
+  C 版通过 34,330 / 跳过 149 / 失败 10 / 错误 1；
+  Rust 版通过 34,329 / 跳过 149 / 失败 11 / 错误 1。
+  Rust 独有失败 1 个经干净单文件复跑确认是跨轮
+  残留目录污染（双边同过），非引擎 bug；双边同
+  失败 11 个为环境/构建资产问题。本轮无代码改动。
+- 本地测试与 .phpt 台账沿用第 529 轮实测：
+  **1,162/1,162**（A 734、B 339、小目标 89），
+  `php -m` 50 个模块；.phpt 对比组
+  **20,972 / 22,804**，未覆盖 **1,832**，Rust 独有
+  失败 **5** 个（intl 内存耗尽）。
+- 下一步：ext/soap（未覆盖最大块，632 个 .phpt）
+  或 WP multisite/ajax 测试组。框架路线
+  Composer → Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
 
@@ -50,7 +58,7 @@ pdo_pgsql（Pdo\Pgsql）、pgsql（121 函数/75 常量/3 类/6 ini）、
 bcmath（14 函数/BcMath\Number/1 ini）。
 
 仍阻塞：JIT、
-preload、CGI 等其它 SAPI、live MySQL 成功路径。
+preload、CGI/FPM/phpdbg 等其它 SAPI。
 
 ## 构建与测试
 
