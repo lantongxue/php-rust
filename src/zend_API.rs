@@ -14683,6 +14683,7 @@ static INIT_ARRAY: [unsafe extern "C" fn(); 1] = [run_static_initializers];
 // value type in C and callers routinely va_copy it (e.g.
 // ap_php_vasprintf probes the size with a copy, then formats with the
 // original), so the Rust mirror must be copyable too.
+#[cfg(not(all(target_arch = "aarch64", target_vendor = "apple")))]
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct VaListImpl {
@@ -14692,10 +14693,12 @@ pub struct VaListImpl {
     reg_save_area: *mut ::core::ffi::c_void,
 }
 
+#[cfg(not(all(target_arch = "aarch64", target_vendor = "apple")))]
 fn va_list_align_up(x: usize, a: usize) -> usize {
     (x + a - 1) & !(a - 1)
 }
 
+#[cfg(not(all(target_arch = "aarch64", target_vendor = "apple")))]
 impl VaListImpl {
     pub unsafe fn from_va_list(ap: ::core::ffi::VaList<'_>) -> VaListImpl {
         ::std::mem::transmute(ap)
@@ -14783,6 +14786,68 @@ impl VaListImpl {
             -value
         } else {
             value
+        }
+    }
+}
+
+// On Apple's AArch64 ABI a va_list is a pointer and C long double
+// uses the same representation and calling convention as double.
+// Keep the established x87 long-double decoder on SysV AMD64.
+#[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+#[repr(transparent)]
+#[derive(Clone)]
+pub struct VaListImpl<'a>(::core::ffi::VaList<'a>);
+
+#[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+impl<'a> VaListImpl<'a> {
+    pub unsafe fn from_va_list(ap: ::core::ffi::VaList<'a>) -> Self {
+        Self(ap)
+    }
+
+    pub unsafe fn as_va_list(&mut self) -> ::core::ffi::VaList<'a> {
+        self.0.clone()
+    }
+
+    pub unsafe fn arg<T: apple_va_arg::Arg>(&mut self) -> T {
+        unsafe { T::next(&mut self.0) }
+    }
+
+    pub unsafe fn arg_long_double(&mut self) -> f64 {
+        unsafe { self.0.next_arg() }
+    }
+}
+
+// Rust's generic VaArgSafe trait is unstable even though next_arg itself
+// is stable. Provide only the concrete C-promoted types used here.
+#[cfg(all(target_arch = "aarch64", target_vendor = "apple"))]
+mod apple_va_arg {
+    use core::ffi::VaList;
+
+    pub trait Arg: Sized {
+        unsafe fn next(args: &mut VaList<'_>) -> Self;
+    }
+
+    macro_rules! scalar_args {
+        ($($t:ty),+ $(,)?) => {
+            $(impl Arg for $t {
+                unsafe fn next(args: &mut VaList<'_>) -> Self {
+                    unsafe { args.next_arg::<$t>() }
+                }
+            })+
+        };
+    }
+
+    scalar_args!(i32, i64, isize, u32, u64, usize, f64);
+
+    impl<T> Arg for *mut T {
+        unsafe fn next(args: &mut VaList<'_>) -> Self {
+            unsafe { args.next_arg::<Self>() }
+        }
+    }
+
+    impl<T> Arg for *const T {
+        unsafe fn next(args: &mut VaList<'_>) -> Self {
+            unsafe { args.next_arg::<Self>() }
         }
     }
 }
