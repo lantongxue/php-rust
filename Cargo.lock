@@ -152,8 +152,8 @@ name = "php-c2rust-standard"
 version = "0.1.0"
 dependencies = [
  "libc",
- "php-password-kdf",
  "php-hash-algorithms",
+ "php-password-kdf",
 ]
 
 [[package]]
@@ -163,6 +163,9 @@ version = "0.1.0"
 [[package]]
 name = "php-hash-algorithms"
 version = "0.1.0"
+dependencies = [
+ "zeroize",
+]
 
 [[package]]
 name = "php-password-kdf"
