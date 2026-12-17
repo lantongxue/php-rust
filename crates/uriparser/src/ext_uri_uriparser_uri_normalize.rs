@@ -194,7 +194,7 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: usize = usize::MAX;
 #[no_mangle]
 pub unsafe extern "C" fn uriPreventLeakageA(
     mut uri: *mut UriUriA,

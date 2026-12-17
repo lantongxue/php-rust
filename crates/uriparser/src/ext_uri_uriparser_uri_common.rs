@@ -158,7 +158,7 @@ pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const URI_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: usize = usize::MAX;
 #[no_mangle]
 pub static mut uriSafeToPointToA: *const ::core::ffi::c_char = b"X\0" as *const u8
     as *const ::core::ffi::c_char;

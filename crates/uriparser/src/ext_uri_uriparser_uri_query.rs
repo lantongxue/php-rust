@@ -111,7 +111,7 @@ pub const URI_ERROR_RANGE_INVALID: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: usize = usize::MAX;
 #[no_mangle]
 pub unsafe extern "C" fn uriComposeQueryCharsRequiredA(
     mut queryList: *const UriQueryListA,

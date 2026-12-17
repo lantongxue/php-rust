@@ -114,7 +114,7 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_OUTPUT_TOO_LARGE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const URI_ERROR_TOSTRING_TOO_LONG: ::core::ffi::c_int = URI_ERROR_OUTPUT_TOO_LARGE;
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
-pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+pub const SIZE_MAX: usize = usize::MAX;
 #[no_mangle]
 pub unsafe extern "C" fn uriToStringCharsRequiredA(
     mut uri: *const UriUriA,
