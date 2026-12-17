@@ -10,28 +10,24 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-17，第 531 轮）
+## 当前状态（2026-12-17，第 532 轮）
 
-- 第 531 轮完成：**ext/soap 落地**（7 个 C 翻译单元
-  机械翻译进 crates/ext；C 版 oracle 加 `--enable-soap`
-  重建）。soap #41：2 函数、8 类（SoapClient/SoapVar/
-  SoapServer/SoapFault/SoapParam/SoapHeader/Soap\\Url/
-  Soap\\Sdl）、81 常量、5 ini；`php -m` 51 个模块，
-  `--re soap`/`--ri soap` 与 C 版逐字节一致。
-- 修复一个新暴露的真 bug：SoapFault bailout 后
-  setjmp/longjmp 跨越的局部变量被寄存器破坏，导致
-  下一个 TypeError 变 fatal；改 volatile 读写后
-  arginfo_zpp_mismatch 双边通过。
-- 本地测试 **1,163/1,163**（A 735、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。soap 的 632 个
-  .phpt 全部纳入对比：609 过 / 12 双边同失败
-  （CGI/server 环境）/ 11 跳过，新区 Rust 独有失败 0。
-- .phpt 对比组 **21,604 / 22,804**，未覆盖 **1,200**，
+- 第 532 轮完成：**ext/xsl 落地**（2 个 C 翻译单元
+  机械翻译进 crates/ext；C 版 oracle 加 `--with-xsl`
+  重建，libxslt 1.1.39 + libexslt 0.8.21）。xsl #49：
+  0 函数、1 类（XSLTProcessor，13 方法）、14 常量、
+  0 ini；`php -m` 52 个模块，`--re xsl`/`--ri xsl`
+  与 C 版逐字节一致。
+- 本地测试 **1,164/1,164**（A 736、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。xsl 的 86 个
+  .phpt 全部纳入对比：83 过 / 1 双边同失败 /
+  2 跳过，新区 Rust 独有失败 0。
+- .phpt 对比组 **21,690 / 22,804**，未覆盖 **1,114**，
   Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
-  18,525 过 / 379 失败 / 2,700 跳过，Rust 版
-  18,521 / 383。
-- 下一步：ext/xsl 或 ext/ftp（未覆盖中可落地的最大
-  扩展），或 WP multisite/ajax 测试组。框架路线
+  18,608 过 / 381 失败 / 2,701 跳过，Rust 版
+  18,605 / 384。
+- 下一步：ext/ftp（未覆盖中可落地的最大扩展），
+  或 WP multisite/ajax 测试组。框架路线
   Composer → Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
@@ -50,7 +46,8 @@ sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常�
 exif（4 函数/1 常量/6 ini）、ldap（56 函数/96 常量/3 类/1 ini）、
 pdo_pgsql（Pdo\Pgsql）、pgsql（121 函数/75 常量/3 类/6 ini）、
 bcmath（14 函数/BcMath\Number/1 ini）、
-soap（2 函数/8 类/81 常量/5 ini）。
+soap（2 函数/8 类/81 常量/5 ini）、
+xsl（XSLTProcessor/14 常量）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。

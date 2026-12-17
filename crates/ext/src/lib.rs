@@ -286,3 +286,6 @@ pub mod ext_soap_php_packet_soap;
 pub mod ext_soap_php_schema;
 pub mod ext_soap_php_sdl;
 pub mod ext_soap_php_xml;
+// Round 532: ext/xsl (2 C TUs, oracle rebuilt --with-xsl).
+pub mod ext_xsl_php_xsl;
+pub mod ext_xsl_xsltprocessor;

@@ -53,4 +53,10 @@ fn main() {
     println!("cargo:rustc-link-lib=ldap");
     println!("cargo:rustc-link-lib=lber");
     println!("cargo:rustc-link-lib=sasl2");
+    // Round 532: system libxslt 1.1.39 + libexslt 0.8.21 for
+    // ext/xsl (libxslt1-dev .deb in tmp/r532/debs, extracted to
+    // tmp/r532/root; oracle rebuilt --with-xsl links -lexslt
+    // -lxslt the same way; runtime .so.1/.so.0 are system).
+    println!("cargo:rustc-link-lib=xslt");
+    println!("cargo:rustc-link-lib=exslt");
 }

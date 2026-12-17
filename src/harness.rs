@@ -123,6 +123,7 @@ use php_c2rust_ext::ext_ldap_ldap as ldap;
 use php_c2rust_ext::ext_pgsql_pgsql as pgsql;
 use php_c2rust_ext::ext_bcmath_bcmath as bcmath;
 use php_c2rust_ext::ext_soap_soap as soap;
+use php_c2rust_ext::ext_xsl_php_xsl as xsl;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -381,7 +382,7 @@ const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 47;
 const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 48;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 49;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 50;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 12;
@@ -460,8 +461,8 @@ const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 43;
 const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 32;
 const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 50;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 52;
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
@@ -472,6 +473,11 @@ const BCMATH_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // sockets..zip +1, redis 49 -> 50, cli_server 50 -> 51.
 // 51 modules.
 const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 41;
+// Round 532: xsl #49 (probed oracle --re; oracle rebuilt
+// --with-xsl, 0 functions, XSLTProcessor, 14 constants, 0 ini,
+// deps libxml+dom Required). zip 49 -> 50, redis 50 -> 51,
+// cli_server 51 -> 52. 52 modules.
+const XSL_MODULE_NUMBER: ::core::ffi::c_int = 49;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -2573,6 +2579,10 @@ pub unsafe fn request_startup() {
         xw::xmlwriter_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         xw::xmlwriter_module_entry.module_number = XMLWRITER_MODULE_NUMBER;
+        // Round 532: xsl entry (#49), stamped like the others.
+        xsl::xsl_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        xsl::xsl_module_entry.module_number = XSL_MODULE_NUMBER;
         // Round 498: zip entry (#30), stamped like the others.
         zp::zip_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2922,6 +2932,12 @@ pub unsafe fn request_startup() {
         registry_add(
             "xmlwriter",
             std::mem::transmute(&raw mut xw::xmlwriter_module_entry),
+        );
+        // Round 532: xsl between xmlwriter and zip (probed
+        // oracle get_loaded_extensions).
+        registry_add(
+            "xsl",
+            std::mem::transmute(&raw mut xsl::xsl_module_entry),
         );
         registry_add(
             "zip",
@@ -4944,6 +4960,20 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut xw::xmlwriter_module_entry));
     let result = xw::zm_startup_xmlwriter(0, XMLWRITER_MODULE_NUMBER);
     assert_eq!(result, xw::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 532: xsl MINIT, per request, between xmlwriter and
+    // zip (probed oracle classes ...,XMLWriter,XSLTProcessor,
+    // ZipArchive,...; constant categories ...,xml,xsl:14, the
+    // xmlreader/xmlwriter/zip categories being empty). Registers
+    // XSLTProcessor + 14 constants; no functions/ini/GINIT/RINIT
+    // in the C module entry. exsltRegisterAll +
+    // xsltRegisterExtModuleFunction x2 + xsltSetGenericErrorFunc
+    // are Once-guarded in the translation (process-global
+    // libxslt registrations); MSHUTDOWN never called like
+    // soap/gd.
+    set_current_module(std::mem::transmute(&raw mut xsl::xsl_module_entry));
+    let result = xsl::zm_startup_xsl(0, XSL_MODULE_NUMBER);
+    assert_eq!(result, xsl::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 498: zip MINIT, per request, last (deps: pcre
     // Required; probed ZipArchive is the last declared class, no

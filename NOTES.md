@@ -15292,3 +15292,108 @@ or the WP multisite/ajax groups. Absent surface:
 igbinary/msgpack/phpser serializers (separate PECL
 extensions). Standing gaps: CGI/FPM/phpdbg SAPIs, JIT,
 preload. README slim.
+
+## Round 532 (2026-12-17): ext/xsl landed
+
+Inventory: ext/xsl 2 C TUs (php_xsl.c 357 +
+xsltprocessor.c 872 = 1,229 C lines), 86 .phpt. Both TUs
+c2rust-translated into crates/ext (10,857 Rust lines incl.
+fixups). libxslt dev headers were absent system-wide
+(runtime libxslt.so.1/libexslt.so.0 present); libxslt1-dev
++ libxslt1.1 1.1.39 debs apt-downloaded to tmp/r532/debs,
+extracted to tmp/r532/root (headers incl. libexslt,
+libxslt.so/libexslt.so dev symlinks, pkgconfig prefix
+rewritten to tmp/r532/root/usr), dev symlinks also in
+~/.local/php-rust-libs for restart recovery. Oracle rebuilt
+with its original configure options plus --with-xsl
+(PKG_CONFIG_PATH tmp/r532/pkgconfig first), no php-src
+modification; HAVE_XSL + HAVE_XSL_EXSLT both defined.
+Surface (probed --re/--ri, byte-identical oracle vs rust):
+xsl #49, 0 functions, 1 class (XSLTProcessor, 13 methods,
+4 properties), 14 constants (XSL_CLONE_*/XSL_SECPREF_*,
+LIBXSLT_VERSION 10139 / "1.1.39", LIBEXSLT_VERSION 821 /
+"0.8.21"), 0 ini, deps libxml+dom Required, version
+8.5.15-dev. 52 modules, redis last #51, cli_server 52;
+zip/redis/cli_server +1. get_loaded_extensions order
+(...,xmlreader,xmlwriter,xsl,zip,redis), all 1,933
+internal functions (unchanged, xsl adds none), 288 declared
+classes (...,XMLWriter,XSLTProcessor,ZipArchive,...) and
+constant categories (...,dom,xml,xsl:14) byte-identical
+(dump probe); php -m identical both sides (52 modules).
+Fixups: opaque extern types, bitfield accessors, variadic
+VaListImpl for xsl_libxslt_error_handler; no GINIT/ini/
+RINIT in the C module entry, MINIT per request between
+xmlwriter and zip; exsltRegisterAll +
+xsltRegisterExtModuleFunction x2 (php:function /
+php:functionString) + xsltSetGenericErrorFunc Once-guarded
+in the translation (process-global libxslt registrations;
+MSHUTDOWN never called like soap/gd). gen-shim audit: no
+xsl symbol in either shim file, nothing stubbed; link
+-lexslt -lxslt via crates/ext/build.rs (runtime
+libxslt.so.1/libexslt.so.0 are system libraries).
+
+Its 86 .phpt join the comparison set: 83 pass /
+1 both-fail (xslt009 stream-wrapper document(), identical
+both sides) / 2 skip, 0 rust-only in the new area. Set
+widened 21,604 -> 21,690/22,804, uncovered 1,200 -> 1,114
+(21,690 + 1,114 = 22,804).
+
+Toolchain: service restarts interrupted the round twice
+(libsqlite3/libonig dev symlinks dropped, PostgreSQL/slapd
+down, /tmp cleared). (1) Before the .phpt run: symlinks
+re-pointed into ~/.local/php-rust-libs, PG re-started from
+a /tmp copy of the r528 root+pgdata, slapd restarted from
+the r528 config/data. (2) Mid first .phpt run (only
+opcache chunk EXIT:0, partial jsons); servers restored the
+same way and the full 16 chunks rerun whole. First merged:
+oracle 18,607 pass / 382 fail / 2,701 skip, rust 18,596 /
+393, rust-only 13 (5 intl oom + pcntl_exec_2 + 6 proc_open
+children dying on dropped libpq.so.5/libzip.so.4 runtime
+symlinks + touch_basic known flake), oracle-only 2
+(bug54514 + runtime_compile_time oracle-only flake),
+both-fail 380. libpq.so.5 system symlink restored to
+~/.local/php-rust-libs, ~/.local added to the rerun
+LD_LIBRARY_PATH, chunks a-d + rest3 rerun whole: final
+merged oracle 18,608 / 381 / 2,701, rust 18,605 / 384 /
+0 notrun, rust-only 5 (intl oom x5, unchanged vs R531),
+oracle-only 2 (bug54514, runtime_compile_time flake),
+both-fail 379 (in: xslt009; out: 0). kind-diff vs R531:
+43 (string(N) 31, truncation 4, mail_log 2, unclassified
+6 = exif bug68113-mb pid x2 sides + phar gh20732
+chunk-cwd x2 sides + open_basedir_linkinfo int x2 sides);
+vs R487 anchor: 20 (string(N) 10, truncation 4, mail_log
+2, Build Date 4, unclassified 0). refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,163/1,163 (A 735, B 339, small 89). First final:
+A 734/736 (1 stale expectation corrected to the
+oracle-measured constant-category order with xsl last +
+known cli_server head_size R65 flake), B 339, small 89;
+A rebuilt and rerun whole: 735/736 (R65 flake
+again; passes single-run, as does round532_xsl_landing),
+rerun A whole: 736/736. Final total
+**1,164/1,164** (A 736 incl. +1 e2e round532_xsl_landing,
+B 339 byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+
+## Next round (533): largest uncovered extension / WP groups
+
+xsl landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 1,114 by area:
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113,
+sapi/phpdbg 76, ext/ftp 65, ext/dba 63, ext/odbc 55,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi
+25, ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/ftp (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, ffi next by
+size) or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
