@@ -2716,35 +2716,13 @@ unsafe extern "C" fn XXH_mult64to128(
     r128.high64 = (product >> 64 as ::core::ffi::c_int) as xxh_u64 as XXH64_hash_t;
     return r128;
 }
-unsafe extern "C" fn XXH3_mul128_fold64(mut lhs: xxh_u64, mut rhs: xxh_u64) -> xxh_u64 {
-    let mut product: XXH_NAMESPACEXXH128_hash_t = XXH_mult64to128(lhs, rhs);
-    return product.low64 as xxh_u64 ^ product.high64 as xxh_u64;
-}
+use php_hash_algorithms::xxh3::{
+    avalanche as XXH3_avalanche, fold_product as XXH3_mul128_fold64, rrmxmx as XXH3_rrmxmx,
+};
+
 #[inline(always)]
-unsafe extern "C" fn XXH_xorshift64(mut v64: xxh_u64, mut shift: ::core::ffi::c_int) -> xxh_u64 {
-    return v64 ^ v64 >> shift;
-}
-unsafe extern "C" fn XXH3_avalanche(mut h64: xxh_u64) -> XXH64_hash_t {
-    h64 = XXH_xorshift64(h64, 37 as ::core::ffi::c_int);
-    h64 = (h64 as ::core::ffi::c_ulonglong)
-        .wrapping_mul(0x165667919e3779f9 as ::core::ffi::c_ulonglong) as xxh_u64
-        as xxh_u64;
-    h64 = XXH_xorshift64(h64, 32 as ::core::ffi::c_int);
-    return h64 as XXH64_hash_t;
-}
-unsafe extern "C" fn XXH3_rrmxmx(mut h64: xxh_u64, mut len: xxh_u64) -> XXH64_hash_t {
-    h64 = (h64 as ::core::ffi::c_ulong
-        ^ (h64.rotate_left(49 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32)
-            ^ h64.rotate_left(24 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32)))
-        as xxh_u64;
-    h64 = (h64 as ::core::ffi::c_ulonglong)
-        .wrapping_mul(0x9fb21c651e98df25 as ::core::ffi::c_ulonglong) as xxh_u64
-        as xxh_u64;
-    h64 ^= (h64 >> 35 as ::core::ffi::c_int).wrapping_add(len);
-    h64 = (h64 as ::core::ffi::c_ulonglong)
-        .wrapping_mul(0x9fb21c651e98df25 as ::core::ffi::c_ulonglong) as xxh_u64
-        as xxh_u64;
-    return XXH_xorshift64(h64, 28 as ::core::ffi::c_int) as XXH64_hash_t;
+fn XXH_xorshift64(value: u64, shift: u32) -> u64 {
+    value ^ (value >> shift)
 }
 #[inline(always)]
 unsafe extern "C" fn XXH3_len_1to3_64b(
@@ -3913,11 +3891,11 @@ unsafe extern "C" fn XXH3_len_4to8_128b(
         .high64
         .wrapping_add(m128.low64 << 1 as ::core::ffi::c_int);
     m128.low64 ^= m128.high64 >> 3 as ::core::ffi::c_int;
-    m128.low64 = XXH_xorshift64(m128.low64 as xxh_u64, 35 as ::core::ffi::c_int) as XXH64_hash_t;
+    m128.low64 = XXH_xorshift64(m128.low64 as xxh_u64, 35) as XXH64_hash_t;
     m128.low64 = (m128.low64 as ::core::ffi::c_ulonglong)
         .wrapping_mul(0x9fb21c651e98df25 as ::core::ffi::c_ulonglong)
         as XXH64_hash_t as XXH64_hash_t;
-    m128.low64 = XXH_xorshift64(m128.low64 as xxh_u64, 28 as ::core::ffi::c_int) as XXH64_hash_t;
+    m128.low64 = XXH_xorshift64(m128.low64 as xxh_u64, 28) as XXH64_hash_t;
     m128.high64 = XXH3_avalanche(m128.high64 as xxh_u64);
     return m128;
 }
