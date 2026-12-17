@@ -2414,6 +2414,38 @@ pub struct _php_zlib_context {
     pub std: zend_object,
 }
 pub type php_zlib_context = _php_zlib_context;
+// InflateContext owns a Rust stream. DeflateContext and the compression
+// handlers continue to own the original C z_stream.
+#[repr(C)]
+struct RustInflateContext {
+    stream: ::core::mem::MaybeUninit<zlib_rs::c_api::z_stream>,
+    inflateDict: *mut ::core::ffi::c_char,
+    status: ::core::ffi::c_int,
+    inflateDictlen: size_t,
+    uncounted_dict_input: ::core::ffi::c_ulong,
+    std: zend_object,
+}
+
+unsafe fn with_rust_inflate(
+    stream: *mut zlib_rs::c_api::z_stream,
+    f: impl FnOnce(&mut zlib_rs::inflate::InflateStream<'_>) -> zlib_rs::ReturnCode,
+) -> ::core::ffi::c_int {
+    match unsafe { zlib_rs::inflate::InflateStream::from_stream_mut(stream) } {
+        Some(state) => f(state) as ::core::ffi::c_int,
+        None => zlib_rs::ReturnCode::StreamError as ::core::ffi::c_int,
+    }
+}
+
+unsafe fn rust_inflate_dictionary(
+    stream: *mut zlib_rs::c_api::z_stream,
+    dict: *const u8,
+    len: usize,
+) -> ::core::ffi::c_int {
+    // The caller owns the initialized dictionary and passes a non-null pointer.
+    let slice = unsafe { ::core::slice::from_raw_parts(dict, len) };
+    unsafe { with_rust_inflate(stream, |state| zlib_rs::inflate::set_dictionary(state, slice)) }
+}
+
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _zend_zlib_globals {
@@ -4082,17 +4114,22 @@ static mut inflate_context_object_handlers: zend_object_handlers = _zend_object_
 #[inline]
 unsafe extern "C" fn inflate_context_from_obj(
     mut obj: *mut zend_object,
-) -> *mut php_zlib_context {
+) -> *mut RustInflateContext {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(176 as ::core::ffi::c_ulong as isize)) as *mut php_zlib_context;
+        .sub(::core::mem::offset_of!(RustInflateContext, std)) as *mut RustInflateContext;
 }
 unsafe extern "C" fn inflate_context_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    let mut intern: *mut php_zlib_context = zend_object_alloc(
-        ::core::mem::size_of::<php_zlib_context>() as size_t,
+    let mut intern: *mut RustInflateContext = zend_object_alloc(
+        ::core::mem::size_of::<RustInflateContext>() as size_t,
         class_type,
-    ) as *mut php_zlib_context;
+    ) as *mut RustInflateContext;
+    (*intern).stream.write(zlib_rs::c_api::z_stream::default());
+    (*intern).inflateDict = ::core::ptr::null_mut();
+    (*intern).inflateDictlen = 0;
+    (*intern).uncounted_dict_input = 0;
+    (*intern).status = Z_OK;
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
@@ -4108,11 +4145,11 @@ unsafe extern "C" fn inflate_context_get_constructor(
     return ::core::ptr::null_mut::<zend_function>();
 }
 unsafe extern "C" fn inflate_context_free_obj(mut object: *mut zend_object) {
-    let mut intern: *mut php_zlib_context = inflate_context_from_obj(object);
+    let mut intern: *mut RustInflateContext = inflate_context_from_obj(object);
     if !(*intern).inflateDict.is_null() {
         _efree((*intern).inflateDict as *mut ::core::ffi::c_void);
     }
-    inflateEnd(&raw mut (*intern).Z);
+    zlib_rs::inflate::end(&mut (*intern).stream);
     zend_object_std_dtor(&raw mut (*intern).std);
 }
 #[no_mangle]
@@ -14294,7 +14331,7 @@ pub unsafe extern "C" fn zif_inflate_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut ctx: *mut php_zlib_context = ::core::ptr::null_mut::<php_zlib_context>();
+    let mut ctx: *mut RustInflateContext = ::core::ptr::null_mut::<RustInflateContext>();
     let mut encoding: zend_long = 0;
     let mut window: zend_long = 15 as zend_long;
     let mut dict: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -14352,10 +14389,11 @@ pub unsafe extern "C" fn zif_inflate_init(
     }
     object_init_ex(return_value, inflate_context_ce);
     ctx = inflate_context_from_obj((*return_value).value.obj as *mut zend_object);
-    (*ctx).Z.zalloc = Some(
+    let stream = (*ctx).stream.as_mut_ptr();
+    (*stream).zalloc = Some(
         php_zlib_alloc as unsafe extern "C" fn(voidpf, uInt, uInt) -> voidpf,
     ) as alloc_func;
-    (*ctx).Z.zfree = Some(php_zlib_free as unsafe extern "C" fn(voidpf, voidpf) -> ())
+    (*stream).zfree = Some(php_zlib_free as unsafe extern "C" fn(voidpf, voidpf) -> ())
         as free_func;
     (*ctx).inflateDict = dict;
     (*ctx).inflateDictlen = dictlen;
@@ -14366,12 +14404,10 @@ pub unsafe extern "C" fn zif_inflate_init(
     } else {
         encoding -= 15 as zend_long - window;
     }
-    if inflateInit2_(
-        &raw mut (*ctx).Z,
-        encoding as ::core::ffi::c_int,
-        ZLIB_VERSION.as_ptr(),
-        ::core::mem::size_of::<z_stream>() as ::core::ffi::c_int,
-    ) != Z_OK
+    if zlib_rs::inflate::init(
+        &mut *stream,
+        zlib_rs::InflateConfig { window_bits: encoding as ::core::ffi::c_int },
+    ) != zlib_rs::ReturnCode::Ok
     {
         zval_ptr_dtor(return_value as *mut zval);
         php_error_docref(
@@ -14384,11 +14420,7 @@ pub unsafe extern "C" fn zif_inflate_init(
         return;
     }
     if orig_encoding == PHP_ZLIB_ENCODING_RAW as zend_long && dictlen > 0 as size_t {
-        match inflateSetDictionary(
-            &raw mut (*ctx).Z,
-            (*ctx).inflateDict as *mut Bytef,
-            (*ctx).inflateDictlen as uInt,
-        ) {
+        match rust_inflate_dictionary(stream, (*ctx).inflateDict.cast(), (*ctx).inflateDictlen as uInt as usize) {
             Z_OK => {
                 _efree((*ctx).inflateDict as *mut ::core::ffi::c_void);
                 (*ctx).inflateDict = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -14413,7 +14445,7 @@ unsafe extern "C" fn php_zlib_inflate_grow(
     mut out: *mut *mut zend_string,
     mut buffer_used: size_t,
     mut chunk_size: size_t,
-    mut Z: *mut z_stream,
+    mut Z: *mut zlib_rs::c_api::z_stream,
 ) -> bool {
     let mut grown: *mut zend_string = zend_string_fextend(
         *out,
@@ -14444,7 +14476,7 @@ pub unsafe extern "C" fn zif_inflate_add(
     let mut buffer_used: size_t = 0 as size_t;
     let mut CHUNK_SIZE: size_t = 8192 as size_t;
     let mut res: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut ctx: *mut php_zlib_context = ::core::ptr::null_mut::<php_zlib_context>();
+    let mut ctx: *mut RustInflateContext = ::core::ptr::null_mut::<RustInflateContext>();
     let mut flush_type: zend_long = Z_SYNC_FLUSH as zend_long;
     let mut status: ::core::ffi::c_int = 0;
     if SUCCESS as ::core::ffi::c_int
@@ -14461,6 +14493,7 @@ pub unsafe extern "C" fn zif_inflate_add(
         return;
     }
     ctx = inflate_context_from_obj((*res).value.obj as *mut zend_object);
+    let stream = (*ctx).stream.as_mut_ptr();
     match flush_type {
         0 | 1 | 2 | 3 | 5 | 4 => {}
         _ => {
@@ -14474,7 +14507,8 @@ pub unsafe extern "C" fn zif_inflate_add(
     }
     if (*ctx).status == Z_STREAM_END {
         (*ctx).status = Z_OK;
-        inflateReset(&raw mut (*ctx).Z);
+        with_rust_inflate(stream, zlib_rs::inflate::reset);
+        (*ctx).uncounted_dict_input = 0;
     }
     if in_len <= 0 as size_t && flush_type != Z_FINISH as zend_long {
         let mut __z: *mut zval = return_value;
@@ -14487,24 +14521,31 @@ pub unsafe extern "C" fn zif_inflate_add(
         if in_len > CHUNK_SIZE { in_len } else { CHUNK_SIZE },
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    (*ctx).Z.next_in = in_buf as *mut Bytef;
-    (*ctx).Z.next_out = &raw mut (*out).val as *mut ::core::ffi::c_char as *mut Bytef;
-    (*ctx).Z.avail_in = in_len as uInt;
-    (*ctx).Z.avail_out = (*out).len as uInt;
+    (*stream).next_in = in_buf.cast();
+    (*stream).next_out = &raw mut (*out).val as *mut ::core::ffi::c_char as *mut Bytef;
+    (*stream).avail_in = in_len as uInt;
+    (*stream).avail_out = (*out).len as uInt;
+    // C inflate accepts PARTIAL and FULL flush but treats them like
+    // ordinary streaming input. Preserve FINISH and BLOCK exactly.
+    let rust_flush = match flush_type as ::core::ffi::c_int {
+        1 | 3 => zlib_rs::InflateFlush::NoFlush,
+        value => zlib_rs::InflateFlush::try_from(value).unwrap(),
+    };
     loop {
-        status = inflate(&raw mut (*ctx).Z, flush_type as ::core::ffi::c_int);
-        buffer_used = (*out).len.wrapping_sub((*ctx).Z.avail_out as size_t);
+        let input_before = (*stream).total_in;
+        status = with_rust_inflate(stream, |state| zlib_rs::inflate::inflate(state, rust_flush));
+        buffer_used = (*out).len.wrapping_sub((*stream).avail_out as size_t);
         (*ctx).status = status;
         match status {
             Z_OK => {
-                if !((*ctx).Z.avail_out == 0 as uInt) {
+                if !((*stream).avail_out == 0 as uInt) {
                     break;
                 }
                 if !php_zlib_inflate_grow(
                     &raw mut out,
                     buffer_used,
                     CHUNK_SIZE,
-                    &raw mut (*ctx).Z,
+                    stream,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return;
@@ -14515,7 +14556,7 @@ pub unsafe extern "C" fn zif_inflate_add(
             }
             Z_BUF_ERROR => {
                 if !(flush_type == Z_FINISH as zend_long
-                    && (*ctx).Z.avail_out == 0 as uInt)
+                    && (*stream).avail_out == 0 as uInt)
                 {
                     break;
                 }
@@ -14523,19 +14564,20 @@ pub unsafe extern "C" fn zif_inflate_add(
                     &raw mut out,
                     buffer_used,
                     CHUNK_SIZE,
-                    &raw mut (*ctx).Z,
+                    stream,
                 ) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     return;
                 }
             }
             Z_NEED_DICT => {
+                // Native zlib returns directly from DICT before accounting for
+                // input consumed by this call. Keep the Rust decoder's count
+                // intact, but exclude those bytes from the PHP-visible count.
+                (*ctx).uncounted_dict_input = (*ctx).uncounted_dict_input
+                    .wrapping_add((*stream).total_in.wrapping_sub(input_before));
                 if !(*ctx).inflateDict.is_null() {
-                    match inflateSetDictionary(
-                        &raw mut (*ctx).Z,
-                        (*ctx).inflateDict as *mut Bytef,
-                        (*ctx).inflateDictlen as uInt,
-                    ) {
+                    match rust_inflate_dictionary(stream, (*ctx).inflateDict.cast(), (*ctx).inflateDictlen as uInt as usize) {
                         Z_OK => {
                             _efree((*ctx).inflateDict as *mut ::core::ffi::c_void);
                             (*ctx).inflateDict = ::core::ptr::null_mut::<
@@ -14616,7 +14658,7 @@ pub unsafe extern "C" fn zif_inflate_get_status(
     mut return_value: *mut zval,
 ) {
     let mut res: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut ctx: *mut php_zlib_context = ::core::ptr::null_mut::<php_zlib_context>();
+    let mut ctx: *mut RustInflateContext = ::core::ptr::null_mut::<RustInflateContext>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
@@ -14637,7 +14679,7 @@ pub unsafe extern "C" fn zif_inflate_get_read_len(
     mut return_value: *mut zval,
 ) {
     let mut res: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut ctx: *mut php_zlib_context = ::core::ptr::null_mut::<php_zlib_context>();
+    let mut ctx: *mut RustInflateContext = ::core::ptr::null_mut::<RustInflateContext>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
@@ -14649,7 +14691,9 @@ pub unsafe extern "C" fn zif_inflate_get_read_len(
     }
     ctx = inflate_context_from_obj((*res).value.obj as *mut zend_object);
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = (*ctx).Z.total_in as zend_long;
+    (*__z).value.lval = (*(*ctx).stream.as_ptr())
+        .total_in
+        .wrapping_sub((*ctx).uncounted_dict_input) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -15144,7 +15188,7 @@ pub unsafe extern "C" fn zm_startup_zlib(
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    inflate_context_object_handlers.offset = 176 as ::core::ffi::c_ulong
+    inflate_context_object_handlers.offset = ::core::mem::offset_of!(RustInflateContext, std)
         as ::core::ffi::c_int;
     inflate_context_object_handlers.free_obj = Some(
         inflate_context_free_obj as unsafe extern "C" fn(*mut zend_object) -> (),
