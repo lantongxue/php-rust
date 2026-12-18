@@ -15951,3 +15951,156 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 538 (2026-12-18): ext/pdo_firebird landed
+
+Inventory: ext/pdo_firebird 3 C TUs (pdo_firebird.c 114,
+firebird_driver.c 1,475, firebird_statement.c 971 C lines)
+plus pdo_firebird_utils.cpp (91 C++ lines), 52 .phpt. The
+3 C TUs c2rust-translated into crates/ext (2,489 + 5,094 +
+5,028 Rust lines incl. fixups); the C++ TU hand-translated
+faithfully (intl precedent, method difference recorded
+here and in README): fb_get_client_version / fb_encode_time
+/ fb_encode_date via the Firebird C++ interface vtable
+(IMaster getUtilInterface index 11, IUtil encodeDate 9 /
+encodeTime 10 / getClientVersion 12, layout from
+IdlFbInterfaces.h). With the Firebird 3.0.11 client both
+sides (FB_API_VER 30) the fb_decode_time_tz /
+fb_decode_timestamp_tz wrappers and every call site of the
+three utils functions are compiled out by their
+`#if FB_API_VER >= 40` guard in C and likewise absent /
+uncalled here, exactly as in the oracle build. One honest
+fixup: ISC_STATUS (intptr_t) cast to zend_long at the
+zend_throw_exception_ex call (implicit in C). Oracle
+rebuilt with its original configure options plus
+--with-pdo-firebird=<tmp/r538/root/usr>, no php-src
+modification; firebird-dev + libfbclient2 +
+firebird3.0-server/-server-core/-common/-utils +
+libtommath1, all 3.0.11.33703.ds4-2ubuntu2 (libtommath1
+1.2.1-2build1), .debs downloaded to tmp/r538/debs and
+extracted to tmp/r538/root (no system install; Firebird
+client dev was absent). First configure failed
+(libfbclient needs libtommath.so.1); libtommath1 .deb
+added and configure rerun clean. Surface (probed
+--re/--ri, byte-identical oracle vs rust): PDO_Firebird
+#35, 0 functions, 1 class (Pdo\Firebird, 85 class
+constants incl. inherited + 8 own), 0 module constants,
+0 ini, dep pdo Required, version 8.5.15-dev, client
+LI-V6.3.11.33703 Firebird 3.0, Firebird API version 30.
+58 modules, redis last #57, cli_server 58;
+pdo_mysql..zip +1. get_loaded_extensions order
+(...,PDO,PDO_Firebird,pdo_mysql,...), all 2,056 internal
+functions (unchanged), 300 declared classes
+(...,PDORow,Pdo\Firebird,Pdo\Mysql,...) and constant
+categories (unchanged, no module constants)
+byte-identical (dump probe modulo the known
+8.5.14/8.5.15 version drift on older modules); php -m
+identical both sides (58 modules);
+PDO::getAvailableDrivers() = firebird, mysql, pgsql,
+sqlite both sides. gen-shim audit: no firebird/isc_/fb_
+symbol in either shim file, nothing stubbed; link
+-lfbclient via crates/ext/build.rs. No ini table, no
+globals/GINIT in C. MINIT per request between PDO and
+pdo_mysql (registers the deprecated PDO::FB_ATTR_*
+aliases, the firebird driver into the per-request driver
+hash, Pdo\Firebird with create_object = pdo_dbh_new,
+SIGG(check) = 0, driver-specific CE); no RINIT/RSHUTDOWN
+in the C module entry; MSHUTDOWN (unregister driver)
+never called like the other PDO drivers.
+
+Live Firebird: embedded mode from the extracted server
+debs. fbhome assembled at tmp/r538/fbhome (plugins, intl,
+UDF, firebird.msg, confs from etc/firebird/3.0) and
+symlinked into /usr/lib/x86_64-linux-gnu/firebird/3.0 and
+/etc/firebird/3.0 (the Debian client hardcodes those
+roots and ignores the FIREBIRD env var; system symlinks
+libfbclient.so.2 + libtommath.so.1 added for explicit-env
+children). Database tmp/r538/db/test.fdb created with
+isql-fb (SYSDBA/phpfi); DSN
+firebird:dbname=<abs path>/test.fdb. Live e2e identical
+both sides: Pdo\Firebird connect, driver name, create
+table, prepared insert + rowCount, fetchAll assoc with
+date, transaction rollback count, ATTR_DATE_FORMAT
+setAttribute reformatting the fetched date.
+
+Its 52 .phpt join the comparison set (live embedded DB,
+PDO_FIREBIRD_TEST_DSN/USER/PASS set both sides):
+47 pass / 1 both-fail / 4 skip, 0 rust-only in the new
+area. The both-fail is gh17383 (wrong-password /
+invalid-host exception codes): embedded mode without a
+security database rejects with 335544421 "connection
+rejected by remote interface" identically on both sides,
+where the test expects a networked server's
+335544721/335544472. Skips: common.phpt (no --FILE--),
+dialect_1 (DSN has no dialect=1), fb4_datatypes +
+fb4_datatypes_params (API version < 40). Set widened
+22,038 -> 22,090/22,804, uncovered 766 -> 714
+(22,090 + 714 = 22,804).
+
+Toolchain: a service restart interrupted the first .phpt
+chunk run (14 of 16 chunks done, rest2/rest3 killed) and
+dropped the system runtime symlinks libzip.so.4,
+libgd.so.3, libpq.so.5, libodbc.so.2,
+libtokyocabinet.so.9, libtidy.so.5deb1, libfbclient.so.2,
+libtommath.so.1, the firebird root symlinks, plus the
+PG/LDAP servers; all restored (libodbc.so.2 also added to
+~/.local/php-rust-libs, it was missing there), servers
+restarted, chunk run rerun whole. First merged .phpt run
+(the rerun): oracle 18,953 pass / 413 fail / 2,724 skip,
+rust 18,950 / 416 / 0 notrun, rust-only 5 (intl oom x5
+unchanged; the 7 symlink-proc_open rust-only of the R537
+first run are gone with the system symlinks in place),
+oracle-only 2 (bug54514 + xml oom_xml_parse_attributes,
+which passes both sides on an xml-only rerun: 66/75 both,
+0 fail), both-fail 411 (in: 1 = gh17383; out: 0).
+kind-diff vs R537: 12 (string(N) 3, truncation 4,
+mail_log 2, unclassified 3 = Zend oom_hard_limit oracle
+side + phar gh20732 chunk-cwd x2 sides). The first
+kinddiff run compared the R538 tree against itself
+(anchor paths mis-derived) and reported 0; discarded,
+anchors fixed to R537 vs R538 and rerun for the 12 above.
+refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,169/1,169 (A 741, B 339, small 89), first run, no
+flake. First final: A 725/742 (16 stale expectations
+corrected to oracle-measured values: php -m +PDO_Firebird,
+loaded-extension order +PDO_Firebird at 35 with 36..57
+renumbered, PDO drivers +firebird in 3 tests, module
+count 57 -> 58 and landing-e2e indices >=35 +1 in the
+R525-R537 e2es; round538_pdo_firebird_landing itself
+passed; plus the known cli_server head_size R65 flake),
+B 339, small 89. A rebuilt and rerun whole: 740/742
+(end_to_end_cli_modes_round31 still stale — its --re
+module-number table needed PDO_Firebird #35 inserted and
+pdo_mysql..redis +1 — plus the head_size flake again;
+both pass single-run after the table fix). A rerun whole
+a third time for the final number: that run was killed
+early by a second service restart (which again dropped
+the system runtime/firebird symlinks; restored, remote
+head rechecked still R537, nothing pushed); A rebuilt
+opt-level=0/codegen-units=64, both single-runs rechecked
+pass, and the whole-A rerun then completed 742/742.
+Final total **1,170/1,170** (A 742 incl. +1 e2e
+round538_pdo_firebird_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (539): largest uncovered extension / WP groups
+
+pdo_firebird landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 714 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/snmp 43, ext/com_dotnet 39, ext/enchant 34,
+ext/pdo_dblib 34, ext/readline 30, ext/bz2 29,
+ext/pdo_odbc 26, sapi/cgi 25, ext/gettext 20,
+ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. Next:
+ext/snmp (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces) or the WP
+multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

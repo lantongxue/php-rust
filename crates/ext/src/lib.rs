@@ -332,3 +332,13 @@ pub mod main_php_odbc_utils;
 // --with-tidy=<tmp/r537/root/usr>, libtidy 5.6.0 .debs
 // libtidy-dev + libtidy5deb1 in tmp/r537/debs).
 pub mod ext_tidy_tidy;
+// Round 538: ext/pdo_firebird (3 C TUs c2rust-translated +
+// pdo_firebird_utils.cpp hand-translated, FB_API_VER 30 so the
+// tz wrappers are compiled out both sides; oracle rebuilt
+// --with-pdo-firebird=<tmp/r538/root/usr>, Firebird 3.0.11
+// .debs firebird-dev + libfbclient2 + libtommath1 in
+// tmp/r538/debs).
+pub mod ext_pdo_firebird_pdo_firebird;
+pub mod ext_pdo_firebird_firebird_driver;
+pub mod ext_pdo_firebird_firebird_statement;
+pub mod ext_pdo_firebird_pdo_firebird_utils;

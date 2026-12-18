@@ -10,25 +10,29 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-18，第 537 轮）
+## 当前状态（2026-12-18，第 538 轮）
 
-- 第 537 轮完成：**ext/tidy 落地**（1 个 C 翻译单元
-  机械翻译进 crates/ext；C 版 oracle 加 `--with-tidy`
-  重建，libtidy 5.6.0 .deb 解包在本地）。tidy #48：
-  24 函数、2 类（tidy、tidyNode）、161 常量、2 ini；
-  `php -m` 57 个模块，`--re tidy`/`--ri tidy` 与 C 版
-  逐字节一致。
-- 本地测试 **1,169/1,169**（A 741、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。tidy 的 52 个
-  .phpt 全部纳入对比：51 过 / 0 双边同失败 / 1 跳过，
-  新区 Rust 独有失败 0。
-- .phpt 对比组 **22,038 / 22,804**，未覆盖 **766**，
-  Rust 独有失败 **5** 个（intl 内存耗尽；首跑另有
-  7 个缺系统软链的环境抖动，补链后单跑全过）；C 版
-  18,907 过 / 411 失败 / 2,720 跳过，Rust 版
-  18,896 / 422（首跑口径）。
-- 下一步：ext/pdo_firebird（未覆盖中可落地的最大
-  扩展），或 WP multisite/ajax 测试组。框架路线
+- 第 538 轮完成：**ext/pdo_firebird 落地**（3 个 C 翻译
+  单元机械翻译进 crates/ext，C++ 的
+  pdo_firebird_utils.cpp 按 intl 先例忠实手写翻译、绑
+  Firebird C++ 接口 vtable；C 版 oracle 加
+  `--with-pdo-firebird` 重建，Firebird 3.0.11 客户端
+  .deb 解包在本地，嵌入式活库双边实测）。PDO_Firebird
+  #35：0 函数、1 类（Pdo\Firebird）、0 模块常量、0 ini；
+  `php -m` 58 个模块，`--re PDO_Firebird`/
+  `--ri PDO_Firebird` 与 C 版逐字节一致，
+  `PDO::getAvailableDrivers()` =
+  firebird/mysql/pgsql/sqlite 双边一致。
+- 本地测试 **1,170/1,170**（A 742、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。pdo_firebird 的 52 个
+  .phpt 全部纳入对比（嵌入式 Firebird 活库）：
+  47 过 / 1 双边同失败 / 4 跳过，新区 Rust 独有失败 0。
+- .phpt 对比组 **22,090 / 22,804**，未覆盖 **714**，
+  Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
+  18,953 过 / 413 失败 / 2,724 跳过，Rust 版
+  18,950 / 416。
+- 下一步：ext/snmp（未覆盖中可落地的最大扩展），或
+  WP multisite/ajax 测试组。框架路线
   Composer → Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
@@ -53,7 +57,8 @@ ftp（36 函数/FTP\Connection/11 常量，含 FTPS）、
 dba（15 函数/Dba\Connection/2 常量/1 ini，11 个 handler）、
 ffi（5 类/2 ini，libffi 回调与 preload）、
 odbc（48 函数/Odbc\Connection+Odbc\Result/57 常量/7 ini，unixODBC）、
-tidy（24 函数/tidy+tidyNode/161 常量/2 ini，libtidy 5.6.0）。
+tidy（24 函数/tidy+tidyNode/161 常量/2 ini，libtidy 5.6.0）、
+pdo_firebird（Pdo\Firebird，Firebird 3.0.11 客户端，utils.cpp 手写翻译）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。

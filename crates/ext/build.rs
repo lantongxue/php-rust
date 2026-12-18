@@ -93,4 +93,13 @@ fn main() {
     // way; LIBRARY_PATH/LD_LIBRARY_PATH carry the extracted
     // lib dir).
     println!("cargo:rustc-link-lib=tidy");
+    // Round 538: libfbclient (Firebird 3.0.11) for
+    // ext/pdo_firebird (firebird-dev + libfbclient2 +
+    // libtommath1 .debs in tmp/r538/debs, extracted to
+    // tmp/r538/root; oracle rebuilt
+    // --with-pdo-firebird=<tmp/r538/root/usr> links -lfbclient
+    // the same way; LIBRARY_PATH/LD_LIBRARY_PATH carry the
+    // extracted lib dir, system symlinks libfbclient.so.2 +
+    // libtommath.so.1 for explicit-env children).
+    println!("cargo:rustc-link-lib=fbclient");
 }
