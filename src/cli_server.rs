@@ -38,6 +38,9 @@
 
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
+
+#[path = "cli_server_readiness.rs"]
+mod readiness;
 use std::path::{Path, PathBuf};
 
 const PHP_VERSION: &str = "8.5.14-dev";
@@ -1840,27 +1843,13 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
     }
     let mut clients: Vec<Client> = Vec::new();
     loop {
-        let mut fds: Vec<libc::pollfd> = Vec::with_capacity(clients.len() + 1);
-        fds.push(libc::pollfd {
-            fd: std::os::unix::io::AsRawFd::as_raw_fd(&listener),
-            events: libc::POLLIN,
-            revents: 0,
-        });
-        for c in &clients {
-            fds.push(libc::pollfd {
-                fd: std::os::unix::io::AsRawFd::as_raw_fd(&c.stream),
-                events: libc::POLLIN,
-                revents: 0,
-            });
-        }
-        let rc = unsafe { libc::poll(fds.as_mut_ptr(), fds.len() as libc::nfds_t, -1) };
-        if rc < 0 {
+        let Some(ready) = readiness::wait(&listener, clients.iter().map(|c| &c.stream)) else {
             // EINTR (a signal handler ran) or a transient error:
             // keep serving, like C's poller loop.
             continue;
-        }
+        };
         // Accept every pending connection.
-        if fds[0].revents & libc::POLLIN != 0 {
+        if ready.listener() {
             loop {
                 match listener.accept() {
                     Ok((s, _)) => {
@@ -1882,12 +1871,11 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
             }
         }
         // Service readable clients (indices into the pre-accept
-        // snapshot: fds[1..] correspond to clients[0..snapshot]).
-        let snapshot = fds.len() - 1;
+        // snapshot, before the newly accepted clients were appended).
+        let snapshot = ready.client_count();
         let mut i = 0;
         while i < snapshot && i < clients.len() {
-            let revents = fds[i + 1].revents;
-            if revents & (libc::POLLIN | libc::POLLHUP | libc::POLLERR) == 0 {
+            if !ready.client(i) {
                 i += 1;
                 continue;
             }
