@@ -125,6 +125,7 @@ version = "0.1.0"
 name = "php-c2rust-ext"
 version = "0.1.0"
 dependencies = [
+ "php-calendar-algorithms",
  "zlib-rs",
 ]
 
@@ -167,6 +168,10 @@ dependencies = [
 
 [[package]]
 name = "php-c2rust-uriparser"
+version = "0.1.0"
+
+[[package]]
+name = "php-calendar-algorithms"
 version = "0.1.0"
 
 [[package]]

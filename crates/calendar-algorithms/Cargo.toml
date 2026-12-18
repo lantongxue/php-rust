@@ -1,0 +1,6 @@
+[package]
+name = "php-calendar-algorithms"
+version = "0.1.0"
+edition = "2021"
+description = "Safe Rust date arithmetic for PHP's Calendar extension"
+license = "PHP-3.01"

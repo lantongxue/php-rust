@@ -9,11 +9,9 @@ license = "PHP-3.01"
 name = "php_c2rust_ext"
 path = "src/lib.rs"
 
-# No dependencies: the translated modules only use core/std and talk
-# to the rest of the translation through extern "C" declarations
-# (linker-resolved), plus the local valist module below. In
-# particular they do NOT depend on the main php-c2rust crate — that
-# would be circular (the main crate's harness depends on this crate).
+# Pure algorithm crates may be dependencies. Do not depend on the main
+# php-c2rust crate: its harness depends on this crate.
 [dependencies]
+php-calendar-algorithms = { path = "../calendar-algorithms" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }

@@ -1,3 +1,4 @@
+use php_calendar_algorithms::gregorian_to_sdn;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -21,11 +22,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn GregorianToSdn(
-        year: ::core::ffi::c_int,
-        month: ::core::ffi::c_int,
-        day: ::core::ffi::c_int,
-    ) -> zend_long;
     fn time(__timer: *mut time_t) -> time_t;
     fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
 }
@@ -1013,11 +1009,11 @@ pub unsafe extern "C" fn zif_unixtojd(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = GregorianToSdn(
+    (*__z).value.lval = gregorian_to_sdn(
         (*ta).tm_year + 1900 as ::core::ffi::c_int,
         (*ta).tm_mon + 1 as ::core::ffi::c_int,
         (*ta).tm_mday,
-    );
+    ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]

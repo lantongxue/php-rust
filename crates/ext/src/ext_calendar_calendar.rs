@@ -1,3 +1,4 @@
+use php_calendar_algorithms::{day_of_week, gregorian_to_sdn, sdn_to_gregorian};
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -128,17 +129,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn SdnToGregorian(
-        sdn: zend_long,
-        pYear: *mut ::core::ffi::c_int,
-        pMonth: *mut ::core::ffi::c_int,
-        pDay: *mut ::core::ffi::c_int,
-    );
-    fn GregorianToSdn(
-        year: ::core::ffi::c_int,
-        month: ::core::ffi::c_int,
-        day: ::core::ffi::c_int,
-    ) -> zend_long;
     static MonthNameShort: [*const ::core::ffi::c_char; 13];
     static MonthNameLong: [*const ::core::ffi::c_char; 13];
     fn SdnToJulian(
@@ -180,7 +170,6 @@ extern "C" {
         inputDay: ::core::ffi::c_int,
     ) -> zend_long;
     static FrenchMonthName: [*const ::core::ffi::c_char; 14];
-    fn DayOfWeek(sdn: zend_long) -> ::core::ffi::c_int;
     static DayNameShort: [*const ::core::ffi::c_char; 7];
     static DayNameLong: [*const ::core::ffi::c_char; 7];
     fn zif_easter_date(execute_data: *mut zend_execute_data, return_value: *mut zval);
@@ -1124,33 +1113,47 @@ pub const CAL_FRENCH: cal_name_type_t = 3;
 pub const CAL_JEWISH: cal_name_type_t = 2;
 pub const CAL_JULIAN: cal_name_type_t = 1;
 pub const CAL_GREGORIAN: cal_name_type_t = 0;
-pub type cal_to_jd_func_t = Option<
-    unsafe extern "C" fn(
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-        ::core::ffi::c_int,
-    ) -> zend_long,
->;
 #[derive(Copy, Clone)]
-#[repr(C)]
-pub struct cal_entry_t {
-    pub name: *const ::core::ffi::c_char,
-    pub symbol: *const ::core::ffi::c_char,
-    pub to_jd: cal_to_jd_func_t,
-    pub from_jd: cal_from_jd_func_t,
-    pub num_months: ::core::ffi::c_int,
-    pub max_days_in_month: ::core::ffi::c_int,
-    pub month_name_short: *const *const ::core::ffi::c_char,
-    pub month_name_long: *const *const ::core::ffi::c_char,
+struct CalendarEntry {
+    name: *const ::core::ffi::c_char,
+    symbol: *const ::core::ffi::c_char,
+    conversion: Conversion,
+    num_months: i32,
+    max_days_in_month: i32,
+    month_name_short: *const *const ::core::ffi::c_char,
+    month_name_long: *const *const ::core::ffi::c_char,
 }
-pub type cal_from_jd_func_t = Option<
-    unsafe extern "C" fn(
-        zend_long,
-        *mut ::core::ffi::c_int,
-        *mut ::core::ffi::c_int,
-        *mut ::core::ffi::c_int,
-    ) -> (),
->;
+
+#[derive(Copy, Clone)]
+enum Conversion {
+    Gregorian,
+    Legacy {
+        to_day: unsafe extern "C" fn(i32, i32, i32) -> zend_long,
+        from_day: unsafe extern "C" fn(zend_long, *mut i32, *mut i32, *mut i32),
+    },
+}
+
+impl CalendarEntry {
+    fn to_jd(&self, year: i32, month: i32, day: i32) -> zend_long {
+        match self.conversion {
+            Conversion::Gregorian => gregorian_to_sdn(year, month, day).unwrap_or(0),
+            // These callbacks are private and only point to the existing calendar implementations.
+            Conversion::Legacy { to_day, .. } => unsafe { to_day(year, month, day) },
+        }
+    }
+
+    fn from_jd(&self, serial_day: zend_long) -> (i32, i32, i32) {
+        match self.conversion {
+            Conversion::Gregorian => sdn_to_gregorian(serial_day).unwrap_or_default(),
+            Conversion::Legacy { from_day, .. } => {
+                let (mut year, mut month, mut day) = (0, 0, 0);
+                // The three distinct local outputs remain valid throughout the callback.
+                unsafe { from_day(serial_day, &mut year, &mut month, &mut day) };
+                (year, month, day)
+            }
+        }
+    }
+}
 pub type cal_name_type_t = ::core::ffi::c_uint;
 pub type C2RustUnnamed_15 = ::core::ffi::c_uint;
 pub type C2RustUnnamed_16 = ::core::ffi::c_uint;
@@ -1615,28 +1618,12 @@ unsafe extern "C" fn zend_string_init(
         as ::core::ffi::c_char;
     return ret;
 }
-static mut cal_conversion_table: [cal_entry_t; 4] = unsafe {
+static mut cal_conversion_table: [CalendarEntry; 4] = unsafe {
     [
-        cal_entry_t {
+        CalendarEntry {
             name: b"Gregorian\0" as *const u8 as *const ::core::ffi::c_char,
             symbol: b"CAL_GREGORIAN\0" as *const u8 as *const ::core::ffi::c_char,
-            to_jd: Some(
-                GregorianToSdn
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                    ) -> zend_long,
-            ),
-            from_jd: Some(
-                SdnToGregorian
-                    as unsafe extern "C" fn(
-                        zend_long,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_int,
-                    ) -> (),
-            ),
+            conversion: Conversion::Gregorian,
             num_months: 12 as ::core::ffi::c_int,
             max_days_in_month: 31 as ::core::ffi::c_int,
             month_name_short: &raw const MonthNameShort
@@ -1644,26 +1631,10 @@ static mut cal_conversion_table: [cal_entry_t; 4] = unsafe {
             month_name_long: &raw const MonthNameLong
                 as *const *const ::core::ffi::c_char,
         },
-        cal_entry_t {
+        CalendarEntry {
             name: b"Julian\0" as *const u8 as *const ::core::ffi::c_char,
             symbol: b"CAL_JULIAN\0" as *const u8 as *const ::core::ffi::c_char,
-            to_jd: Some(
-                JulianToSdn
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                    ) -> zend_long,
-            ),
-            from_jd: Some(
-                SdnToJulian
-                    as unsafe extern "C" fn(
-                        zend_long,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_int,
-                    ) -> (),
-            ),
+            conversion: Conversion::Legacy { to_day: JulianToSdn, from_day: SdnToJulian },
             num_months: 12 as ::core::ffi::c_int,
             max_days_in_month: 31 as ::core::ffi::c_int,
             month_name_short: &raw const MonthNameShort
@@ -1671,26 +1642,10 @@ static mut cal_conversion_table: [cal_entry_t; 4] = unsafe {
             month_name_long: &raw const MonthNameLong
                 as *const *const ::core::ffi::c_char,
         },
-        cal_entry_t {
+        CalendarEntry {
             name: b"Jewish\0" as *const u8 as *const ::core::ffi::c_char,
             symbol: b"CAL_JEWISH\0" as *const u8 as *const ::core::ffi::c_char,
-            to_jd: Some(
-                JewishToSdn
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                    ) -> zend_long,
-            ),
-            from_jd: Some(
-                SdnToJewish
-                    as unsafe extern "C" fn(
-                        zend_long,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_int,
-                    ) -> (),
-            ),
+            conversion: Conversion::Legacy { to_day: JewishToSdn, from_day: SdnToJewish },
             num_months: 13 as ::core::ffi::c_int,
             max_days_in_month: 30 as ::core::ffi::c_int,
             month_name_short: &raw const JewishMonthNameLeap
@@ -1698,26 +1653,10 @@ static mut cal_conversion_table: [cal_entry_t; 4] = unsafe {
             month_name_long: &raw const JewishMonthNameLeap
                 as *const *const ::core::ffi::c_char,
         },
-        cal_entry_t {
+        CalendarEntry {
             name: b"French\0" as *const u8 as *const ::core::ffi::c_char,
             symbol: b"CAL_FRENCH\0" as *const u8 as *const ::core::ffi::c_char,
-            to_jd: Some(
-                FrenchToSdn
-                    as unsafe extern "C" fn(
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                        ::core::ffi::c_int,
-                    ) -> zend_long,
-            ),
-            from_jd: Some(
-                SdnToFrench
-                    as unsafe extern "C" fn(
-                        zend_long,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_int,
-                        *mut ::core::ffi::c_int,
-                    ) -> (),
-            ),
+            conversion: Conversion::Legacy { to_day: FrenchToSdn, from_day: SdnToFrench },
             num_months: 13 as ::core::ffi::c_int,
             max_days_in_month: 30 as ::core::ffi::c_int,
             month_name_short: &raw const FrenchMonthName
@@ -1805,9 +1744,9 @@ unsafe extern "C" fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zv
         u2: C2RustUnnamed { next: 0 },
     };
     let mut i: ::core::ffi::c_int = 0;
-    let mut calendar: *const cal_entry_t = ::core::ptr::null::<cal_entry_t>();
-    calendar = (&raw const cal_conversion_table as *const cal_entry_t)
-        .offset(cal as isize) as *const cal_entry_t;
+    let mut calendar: *const CalendarEntry = ::core::ptr::null::<CalendarEntry>();
+    calendar = (&raw const cal_conversion_table as *const CalendarEntry)
+        .offset(cal as isize) as *const CalendarEntry;
     let mut __arr: *mut zend_array = if 0 != 0 {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -1957,7 +1896,7 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
     let mut cal: zend_long = 0;
     let mut month: zend_long = 0;
     let mut year: zend_long = 0;
-    let mut calendar: *const cal_entry_t = ::core::ptr::null::<cal_entry_t>();
+    let mut calendar: *const CalendarEntry = ::core::ptr::null::<CalendarEntry>();
     let mut sdn_start: zend_long = 0;
     let mut sdn_next: zend_long = 0;
     if zend_parse_parameters(
@@ -1999,13 +1938,10 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
         );
         return;
     }
-    calendar = (&raw const cal_conversion_table as *const cal_entry_t)
-        .offset(cal as isize) as *const cal_entry_t;
+    calendar = (&raw const cal_conversion_table as *const CalendarEntry)
+        .offset(cal as isize) as *const CalendarEntry;
     sdn_start = (*calendar)
-        .to_jd
-        .expect(
-            "non-null function pointer",
-        )(
+        .to_jd(
         year as ::core::ffi::c_int,
         month as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
@@ -2015,10 +1951,7 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
         return;
     }
     sdn_next = (*calendar)
-        .to_jd
-        .expect(
-            "non-null function pointer",
-        )(
+        .to_jd(
         year as ::core::ffi::c_int,
         (1 as zend_long + month) as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
@@ -2026,20 +1959,14 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
     if sdn_next == 0 as zend_long {
         if year == -(1 as ::core::ffi::c_int) as zend_long {
             sdn_next = (*calendar)
-                .to_jd
-                .expect(
-                    "non-null function pointer",
-                )(
+                .to_jd(
                 1 as ::core::ffi::c_int,
                 1 as ::core::ffi::c_int,
                 1 as ::core::ffi::c_int,
             );
         } else {
             sdn_next = (*calendar)
-                .to_jd
-                .expect(
-                    "non-null function pointer",
-                )(
+                .to_jd(
                 (year + 1 as zend_long) as ::core::ffi::c_int,
                 1 as ::core::ffi::c_int,
                 1 as ::core::ffi::c_int,
@@ -2122,10 +2049,7 @@ pub unsafe extern "C" fn zif_cal_to_jd(
     }
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = cal_conversion_table[cal as usize]
-        .to_jd
-        .expect(
-            "non-null function pointer",
-        )(
+        .to_jd(
         year as ::core::ffi::c_int,
         month as ::core::ffi::c_int,
         day as ::core::ffi::c_int,
@@ -2143,7 +2067,7 @@ pub unsafe extern "C" fn zif_cal_from_jd(
     let mut day: ::core::ffi::c_int = 0;
     let mut year: ::core::ffi::c_int = 0;
     let mut dow: ::core::ffi::c_int = 0;
-    let mut calendar: *const cal_entry_t = ::core::ptr::null::<cal_entry_t>();
+    let mut calendar: *const CalendarEntry = ::core::ptr::null::<CalendarEntry>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"ll\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2160,8 +2084,8 @@ pub unsafe extern "C" fn zif_cal_from_jd(
         );
         return;
     }
-    calendar = (&raw const cal_conversion_table as *const cal_entry_t)
-        .offset(cal as isize) as *const cal_entry_t;
+    calendar = (&raw const cal_conversion_table as *const CalendarEntry)
+        .offset(cal as isize) as *const CalendarEntry;
     let mut __arr: *mut zend_array = if 0 != 0 {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -2174,11 +2098,7 @@ pub unsafe extern "C" fn zif_cal_from_jd(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    (*calendar)
-        .from_jd
-        .expect(
-            "non-null function pointer",
-        )(jd, &raw mut year, &raw mut month, &raw mut day);
+    (year, month, day) = (*calendar).from_jd(jd);
     add_assoc_str(
         return_value,
         b"date\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2208,7 +2128,7 @@ pub unsafe extern "C" fn zif_cal_from_jd(
     if cal != CAL_JEWISH as ::core::ffi::c_int as zend_long
         || year > 0 as ::core::ffi::c_int
     {
-        dow = DayOfWeek(jd);
+        dow = i32::from(day_of_week(jd));
         add_assoc_long(
             return_value,
             b"dow\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2303,7 +2223,7 @@ pub unsafe extern "C" fn zif_jdtogregorian(
     {
         return;
     }
-    SdnToGregorian(julday, &raw mut year, &raw mut month, &raw mut day);
+    (year, month, day) = sdn_to_gregorian(julday).unwrap_or_default();
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_strpprintf(
         0 as size_t,
@@ -2334,11 +2254,11 @@ pub unsafe extern "C" fn zif_gregoriantojd(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = GregorianToSdn(
+    (*__z).value.lval = gregorian_to_sdn(
         year as ::core::ffi::c_int,
         month as ::core::ffi::c_int,
         day as ::core::ffi::c_int,
-    );
+    ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -2673,7 +2593,7 @@ pub unsafe extern "C" fn zif_jddayofweek(
     {
         return;
     }
-    day = DayOfWeek(julday);
+    day = i32::from(day_of_week(julday));
     daynamel = DayNameLong[day as usize];
     daynames = DayNameShort[day as usize];
     match mode {
@@ -2733,7 +2653,7 @@ pub unsafe extern "C" fn zif_jdmonthname(
     }
     match mode {
         1 => {
-            SdnToGregorian(julday, &raw mut year, &raw mut month, &raw mut day);
+            (year, month, day) = sdn_to_gregorian(julday).unwrap_or_default();
             monthname = MonthNameLong[month as usize];
         }
         2 => {
@@ -2764,7 +2684,7 @@ pub unsafe extern "C" fn zif_jdmonthname(
             monthname = FrenchMonthName[month as usize];
         }
         0 | _ => {
-            SdnToGregorian(julday, &raw mut year, &raw mut month, &raw mut day);
+            (year, month, day) = sdn_to_gregorian(julday).unwrap_or_default();
             monthname = MonthNameShort[month as usize];
         }
     }
