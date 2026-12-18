@@ -1,4 +1,4 @@
-use php_calendar_algorithms::hebrew::{hebrew_to_sdn, sdn_to_hebrew};
+use php_calendar_algorithms::hebrew::{hebrew_number, hebrew_to_sdn, sdn_to_hebrew};
 use php_calendar_algorithms::french::{french_to_sdn, sdn_to_french};
 use php_calendar_algorithms::julian::{julian_to_sdn, sdn_to_julian};
 use php_calendar_algorithms::{day_of_week, gregorian_to_sdn, sdn_to_gregorian};
@@ -19,10 +19,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_strpprintf(
         max_len: size_t,
@@ -75,11 +71,6 @@ extern "C" {
         ...
     );
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn _emalloc_448() -> *mut ::core::ffi::c_void;
     fn _emalloc_112() -> *mut ::core::ffi::c_void;
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
@@ -1633,14 +1624,6 @@ static mut cal_conversion_table: [CalendarEntry; 4] = unsafe {
         },
     ]
 };
-static mut alef_bet: [::core::ffi::c_char; 25] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 25],
-        [::core::ffi::c_char; 25],
-    >(
-        *b"0\xE0\xE1\xE2\xE3\xE4\xE5\xE6\xE7\xE8\xE9\xEB\xEC\xEE\xF0\xF1\xF2\xF4\xF6\xF7\xF8\xF9\xFA\0\0",
-    )
-};
 pub const CAL_JEWISH_ADD_ALAFIM_GERESH: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const CAL_JEWISH_ADD_ALAFIM: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const CAL_JEWISH_ADD_GERESHAYIM: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
@@ -2283,91 +2266,6 @@ pub unsafe extern "C" fn zif_juliantojd(
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn heb_number_to_chars(
-    mut n: ::core::ffi::c_int,
-    mut fl: ::core::ffi::c_int,
-    mut ret: *mut *mut ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_char {
-    let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut old: [::core::ffi::c_char; 18] = [0; 18];
-    let mut endofalafim: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    endofalafim = &raw mut old as *mut ::core::ffi::c_char;
-    p = endofalafim;
-    if n > 9999 as ::core::ffi::c_int || n < 1 as ::core::ffi::c_int {
-        *ret = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        return ::core::ptr::null_mut::<::core::ffi::c_char>();
-    }
-    if n / 1000 as ::core::ffi::c_int != 0 {
-        *p = alef_bet[(n / 1000 as ::core::ffi::c_int) as usize];
-        p = p.offset(1);
-        if CAL_JEWISH_ADD_ALAFIM_GERESH & fl != 0 {
-            *p = '\'' as i32 as ::core::ffi::c_char;
-            p = p.offset(1);
-        }
-        if CAL_JEWISH_ADD_ALAFIM & fl != 0 {
-            strcpy(
-                p,
-                b" \xE0\xEC\xF4\xE9\xED \0" as *const u8 as *const ::core::ffi::c_char,
-            );
-            p = p.offset(7 as ::core::ffi::c_int as isize);
-        }
-        endofalafim = p;
-        n = n % 1000 as ::core::ffi::c_int;
-    }
-    while n >= 400 as ::core::ffi::c_int {
-        *p = alef_bet[22 as ::core::ffi::c_int as usize];
-        p = p.offset(1);
-        n -= 400 as ::core::ffi::c_int;
-    }
-    if n >= 100 as ::core::ffi::c_int {
-        *p = alef_bet[(18 as ::core::ffi::c_int + n / 100 as ::core::ffi::c_int)
-            as usize];
-        p = p.offset(1);
-        n = n % 100 as ::core::ffi::c_int;
-    }
-    if n == 15 as ::core::ffi::c_int || n == 16 as ::core::ffi::c_int {
-        *p = alef_bet[9 as ::core::ffi::c_int as usize];
-        p = p.offset(1);
-        *p = alef_bet[(n - 9 as ::core::ffi::c_int) as usize];
-        p = p.offset(1);
-    } else {
-        if n >= 10 as ::core::ffi::c_int {
-            *p = alef_bet[(9 as ::core::ffi::c_int + n / 10 as ::core::ffi::c_int)
-                as usize];
-            p = p.offset(1);
-            n = n % 10 as ::core::ffi::c_int;
-        }
-        if n > 0 as ::core::ffi::c_int {
-            *p = alef_bet[n as usize];
-            p = p.offset(1);
-        }
-    }
-    if CAL_JEWISH_ADD_GERESHAYIM & fl != 0 {
-        match p.offset_from(endofalafim) as ::core::ffi::c_long {
-            0 => {}
-            1 => {
-                *p = '\'' as i32 as ::core::ffi::c_char;
-                p = p.offset(1);
-            }
-            _ => {
-                *p = *p.offset(-(1 as ::core::ffi::c_int as isize));
-                *p.offset(-(1 as ::core::ffi::c_int as isize)) = '"' as i32
-                    as ::core::ffi::c_char;
-                p = p.offset(1);
-            }
-        }
-    }
-    *p = '\0' as i32 as ::core::ffi::c_char;
-    *ret = _estrndup(
-        &raw mut old as *mut ::core::ffi::c_char,
-        (p.offset_from(&raw mut old as *mut ::core::ffi::c_char) as ::core::ffi::c_long
-            + 1 as ::core::ffi::c_long) as size_t,
-    );
-    p = *ret;
-    return p;
-}
 #[no_mangle]
 pub unsafe extern "C" fn zif_jdtojewish(
     mut execute_data: *mut zend_execute_data,
@@ -2379,12 +2277,6 @@ pub unsafe extern "C" fn zif_jdtojewish(
     let mut year: ::core::ffi::c_int = 0;
     let mut month: ::core::ffi::c_int = 0;
     let mut day: ::core::ffi::c_int = 0;
-    let mut dayp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    let mut yearp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"l|bl\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2416,11 +2308,20 @@ pub unsafe extern "C" fn zif_jdtojewish(
             );
             return;
         }
+        // These owned C strings remain live through formatting. Month metadata
+        // and allocation of the final Zend string are unchanged.
+        let bytes = |n: i32| {
+            hebrew_number(n as usize, fl as u32)
+                .and_then(|value| std::ffi::CString::new(value).ok())
+        };
+        let (Some(day_text), Some(year_text)) = (bytes(day), bytes(year)) else {
+            return;
+        };
         let mut __z_0: *mut zval = return_value;
         let mut __s_0: *mut zend_string = zend_strpprintf(
             0 as size_t,
             b"%s %s %s\0" as *const u8 as *const ::core::ffi::c_char,
-            heb_number_to_chars(day, fl as ::core::ffi::c_int, &raw mut dayp),
+            day_text.as_ptr(),
             *if monthsPerYear[((year - 1 as ::core::ffi::c_int)
                 % 19 as ::core::ffi::c_int) as usize] == 13 as ::core::ffi::c_int
             {
@@ -2429,16 +2330,10 @@ pub unsafe extern "C" fn zif_jdtojewish(
                 &raw const JewishMonthHebName as *const *const ::core::ffi::c_char
             }
                 .offset(month as isize),
-            heb_number_to_chars(year, fl as ::core::ffi::c_int, &raw mut yearp),
+            year_text.as_ptr(),
         );
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-        if !dayp.is_null() {
-            _efree(dayp as *mut ::core::ffi::c_void);
-        }
-        if !yearp.is_null() {
-            _efree(yearp as *mut ::core::ffi::c_void);
-        }
     };
 }
 #[no_mangle]

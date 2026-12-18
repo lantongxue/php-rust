@@ -122,6 +122,48 @@ pub fn sdn_to_hebrew(serial: i64) -> Option<(i32, i32, i32)> {
     None
 }
 
+const HEBREW_LETTERS: &[u8; 23] = b"0\xe0\xe1\xe2\xe3\xe4\xe5\xe6\xe7\xe8\xe9\xeb\xec\xee\xf0\xf1\xf2\xf4\xf6\xf7\xf8\xf9\xfa";
+
+/// Formats a positive number as ISO-8859-8, without a trailing NUL.
+pub fn hebrew_number(mut n: usize, flags: u32) -> Option<Vec<u8>> {
+    if !(1..=9999).contains(&n) {
+        return None;
+    }
+    let mut bytes = Vec::with_capacity(18);
+    if n >= 1000 {
+        bytes.push(HEBREW_LETTERS[n / 1000]);
+        if flags & 2 != 0 { bytes.push(b'\''); }
+        if flags & 4 != 0 { bytes.extend_from_slice(b" \xe0\xec\xf4\xe9\xed "); }
+        n %= 1000;
+    }
+    let suffix = bytes.len();
+    while n >= 400 {
+        bytes.push(HEBREW_LETTERS[22]);
+        n -= 400;
+    }
+    if n >= 100 {
+        bytes.push(HEBREW_LETTERS[18 + n / 100]);
+        n %= 100;
+    }
+    if n == 15 || n == 16 {
+        bytes.extend_from_slice(&[HEBREW_LETTERS[9], HEBREW_LETTERS[n - 9]]);
+    } else {
+        if n >= 10 {
+            bytes.push(HEBREW_LETTERS[9 + n / 10]);
+            n %= 10;
+        }
+        if n > 0 { bytes.push(HEBREW_LETTERS[n]); }
+    }
+    if flags & 8 != 0 {
+        match bytes.len() - suffix {
+            0 => (),
+            1 => bytes.push(b'\''),
+            _ => bytes.insert(bytes.len() - 1, b'"'),
+        }
+    }
+    Some(bytes)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -186,5 +228,14 @@ mod tests {
             let (y, m, d) = sdn_to_hebrew(serial).unwrap();
             assert_eq!(hebrew_to_sdn(y, m, d), Some(serial));
         }
+    }
+
+    #[test]
+    fn hebrew_numbers_preserve_thousands_and_punctuation() {
+        assert_eq!(hebrew_number(0, 14), None);
+        assert_eq!(hebrew_number(10_000, 14), None);
+        assert_eq!(hebrew_number(15, 8).as_deref(), Some(&b"\xe8\"\xe5"[..]));
+        assert_eq!(hebrew_number(16, 8).as_deref(), Some(&b"\xe8\"\xe6"[..]));
+        assert_eq!(hebrew_number(1000, 14).as_deref(), Some(&b"\xe0' \xe0\xec\xf4\xe9\xed "[..]));
     }
 }
