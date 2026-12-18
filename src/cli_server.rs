@@ -1578,6 +1578,7 @@ fn log_response(req: &Request, status: i32, peer: &str, message: Option<&str>) {
 /// php_module_startup, and every process then prints the
 /// banner. Fork failure keeps the workers forked so far
 /// (workers_max = i+1, like C).
+#[cfg(unix)]
 fn startup_workers() {
     let workers = match std::env::var("PHP_CLI_SERVER_WORKERS") {
         Ok(v) => v,
@@ -1602,6 +1603,7 @@ fn startup_workers() {
         eprintln!("number of workers must be larger than 1");
         return;
     }
+    #[cfg(target_os = "linux")]
     let master = unsafe { libc::getpid() };
     for i in 0..n {
         let pid = unsafe { libc::fork() };
@@ -1610,7 +1612,8 @@ fn startup_workers() {
             return;
         }
         if pid == 0 {
-            // Worker: die with the master.
+            // Linux workers keep the existing parent-death behavior.
+            #[cfg(target_os = "linux")]
             unsafe {
                 libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
                 if libc::getppid() != master {
@@ -1619,6 +1622,14 @@ fn startup_workers() {
             }
             return;
         }
+    }
+}
+
+#[cfg(not(unix))]
+fn startup_workers() {
+    // Match PHP's non-forking path even when the value is empty or nonnumeric.
+    if std::env::var_os("PHP_CLI_SERVER_WORKERS").is_some() {
+        eprintln!("forking is not supported on this platform");
     }
 }
 
