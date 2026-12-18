@@ -1,3 +1,9 @@
+// The format strings below need a static, NUL-terminated status message.
+fn rust_zlib_error_message(status: ::core::ffi::c_int) -> *const ::core::ffi::c_char {
+    zlib_rs::ReturnCode::try_from_c_int(status)
+        .map_or(c"".as_ptr(), |code| code.error_message())
+}
+
 #[repr(C)]
 pub struct _IO_wide_data {
     _private: [u8; 0],
@@ -377,7 +383,6 @@ extern "C" {
         version: *const ::core::ffi::c_char,
         stream_size: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zError(_: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn php_stream_gzopen(
         wrapper: *mut php_stream_wrapper,
         path: *const ::core::ffi::c_char,
@@ -4811,7 +4816,7 @@ unsafe extern "C" fn php_zlib_encode(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_WARNING,
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-        zError(status),
+        rust_zlib_error_message(status),
     );
     return ::core::ptr::null_mut::<zend_string>();
 }
@@ -14627,7 +14632,7 @@ pub unsafe extern "C" fn zif_inflate_add(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
                     b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                    zError(status),
+                    rust_zlib_error_message(status),
                 );
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
@@ -15004,7 +15009,7 @@ pub unsafe extern "C" fn zif_deflate_add(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
                 b"zlib error (%s)\0" as *const u8 as *const ::core::ffi::c_char,
-                zError(status),
+                rust_zlib_error_message(status),
             );
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
