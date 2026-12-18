@@ -46,13 +46,6 @@ extern "C" {
         magic: zend_long,
         zv: *const zval,
     ) -> hash_spec_result;
-    fn PMurHash32_Process(
-        ph1: *mut uint32_t,
-        pcarry: *mut uint32_t,
-        key: *const ::core::ffi::c_void,
-        len: ::core::ffi::c_int,
-    );
-    fn PMurHash32_Result(h1: uint32_t, carry: uint32_t, total_length: uint32_t) -> uint32_t;
     fn PMurHash128x64_Process(
         ph: *mut uint64_t,
         pcarry: *mut uint64_t,
@@ -1113,19 +1106,21 @@ pub unsafe extern "C" fn PHP_MURMUR3AUpdate(
     mut len: size_t,
 ) {
     (*ctx).len = ((*ctx).len as size_t).wrapping_add(len) as uint32_t as uint32_t;
-    PMurHash32_Process(
-        &raw mut (*ctx).h,
-        &raw mut (*ctx).carry,
-        in_0 as *const ::core::ffi::c_void,
-        len as ::core::ffi::c_int,
-    );
+    let input = if len == 0 {
+        &[]
+    } else {
+        // Zend provides a readable hash update buffer for the duration of this callback.
+        ::core::slice::from_raw_parts(in_0, len)
+    };
+    ((*ctx).h, (*ctx).carry) =
+        php_hash_algorithms::murmur3a::update((*ctx).h, (*ctx).carry, input);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_MURMUR3AFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_MURMUR3A_CTX,
 ) {
-    (*ctx).h = PMurHash32_Result((*ctx).h, (*ctx).carry, (*ctx).len);
+    (*ctx).h = php_hash_algorithms::murmur3a::finish((*ctx).h, (*ctx).carry, (*ctx).len);
     *digest.offset(0 as ::core::ffi::c_int as isize) =
         ((*ctx).h >> 24 as ::core::ffi::c_int & 0xff as uint32_t) as ::core::ffi::c_uchar;
     *digest.offset(1 as ::core::ffi::c_int as isize) =

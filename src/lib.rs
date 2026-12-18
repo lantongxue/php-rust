@@ -218,7 +218,6 @@ pub mod ext_hash_haval;
 pub mod ext_hash_joaat;
 pub mod ext_hash_md;
 pub mod ext_hash_murmur;
-pub mod ext_hash_murmur_pmurhash;
 pub mod ext_hash_murmur_pmurhash128;
 pub mod ext_hash_ripemd;
 pub mod ext_hash_sha;

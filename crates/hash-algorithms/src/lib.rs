@@ -109,3 +109,5 @@ mod tests {
         assert_eq!(adler32_update(u32::MAX, &input), expected);
     }
 }
+
+pub mod murmur3a;
