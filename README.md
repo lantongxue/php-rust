@@ -10,26 +10,29 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-18，第 535 轮）
+## 当前状态（2026-12-18，第 536 轮）
 
-- 第 535 轮完成：**ext/ffi 落地**（2 个 C 翻译单元机械
-  翻译进 crates/ext；C 版 oracle 加 `--with-ffi` 重建，
-  系统 libffi，含 ffi_closure 回调、结构体传参、
-  ffi.preload 与 long double）。FFI #16：0 函数、5 类
-  （FFI、FFI\Exception、FFI\ParserException、FFI\CData、
-  FFI\CType）、0 模块常量、2 ini；`php -m` 55 个模块，
-  `--re FFI`/`--ri FFI` 与 C 版逐字节一致。
-- 本地测试 **1,167/1,167**（A 739、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。ffi 的 113 个
-  .phpt 全部纳入对比：98 过 / 0 双边同失败 /
-  15 跳过，新区 Rust 独有失败 0。
-- .phpt 对比组 **21,931 / 22,804**，未覆盖 **873**，
-  Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
-  18,825 过 / 389 失败 / 2,717 跳过，Rust 版
-  18,821 / 393。
-- 下一步：ext/odbc（未覆盖中可落地的最大扩展），
-  或 WP multisite/ajax 测试组。框架路线
-  Composer → Laravel → Symfony → WordPress 已走完。
+- 第 536 轮完成：**ext/odbc 落地**（2 个 ext C 翻译单元
+  + main/php_odbc_utils.c 机械翻译进 crates/ext；C 版
+  oracle 加 `--with-unixODBC` 重建，unixODBC 2.3.12 +
+  sqliteodbc 驱动实连双边跑）。odbc #31：48 函数、2 类
+  （Odbc\Connection、Odbc\Result）、57 常量、7 ini；
+  `php -m` 56 个模块，`--re odbc`/`--ri odbc` 与 C 版
+  逐字节一致。
+- 本地测试 **1,168/1,168**（A 740、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。odbc 的 55 个
+  .phpt 全部纳入对比：31 过 / 22 双边同失败（SQLite
+  驱动与 MySQL 方言测试不合，双边一致）/ 2 跳过，
+  新区 Rust 独有失败 0。
+- .phpt 对比组 **21,986 / 22,804**，未覆盖 **818**，
+  Rust 独有失败 **5** 个（intl 内存耗尽；首跑另有
+  1 个重启丢软链的环境抖动，单跑通过）；C 版
+  18,856 过 / 411 失败 / 2,719 跳过，Rust 版
+  18,851 / 416。
+- 下一步：ext/pdo_firebird 或 ext/tidy（未覆盖中可
+  落地的最大扩展），或 WP multisite/ajax 测试组。
+  框架路线 Composer → Laravel → Symfony → WordPress
+  已走完。
 
 ## 已落地
 
@@ -51,7 +54,8 @@ soap（2 函数/8 类/81 常量/5 ini）、
 xsl（XSLTProcessor/14 常量）、
 ftp（36 函数/FTP\Connection/11 常量，含 FTPS）、
 dba（15 函数/Dba\Connection/2 常量/1 ini，11 个 handler）、
-ffi（5 类/2 ini，libffi 回调与 preload）。
+ffi（5 类/2 ini，libffi 回调与 preload）、
+odbc（48 函数/Odbc\Connection+Odbc\Result/57 常量/7 ini，unixODBC）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。

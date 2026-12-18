@@ -79,4 +79,11 @@ fn main() {
     // --with-ffi links -lffi the same way (pkg-config libffi,
     // headers in /usr/include/x86_64-linux-gnu/ffi.h).
     println!("cargo:rustc-link-lib=ffi");
+    // Round 536: unixODBC 2.3.12 driver manager for ext/odbc
+    // (.debs in tmp/r536/debs, extracted to tmp/r536/root;
+    // oracle rebuilt --with-unixODBC=<tmp/r536/root/usr> links
+    // -lodbc the same way; LIBRARY_PATH/LD_LIBRARY_PATH carry
+    // the extracted lib dir, system symlink libodbc.so.2
+    // restored for explicit-env children).
+    println!("cargo:rustc-link-lib=odbc");
 }

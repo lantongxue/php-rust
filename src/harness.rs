@@ -127,6 +127,7 @@ use php_c2rust_ext::ext_xsl_php_xsl as xsl;
 use php_c2rust_ext::ext_ftp_php_ftp as ftp;
 use php_c2rust_ext::ext_dba_dba as dba;
 use php_c2rust_ext::ext_ffi_ffi as ffi;
+use php_c2rust_ext::ext_odbc_php_odbc as odbc;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -364,28 +365,28 @@ const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
 const JSON_MODULE_NUMBER: ::core::ffi::c_int = 25;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 22;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 40;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 41;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 10;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
 const SPL_MODULE_NUMBER: ::core::ffi::c_int = 28;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 41;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 31;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 42;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 43;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 45;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 42;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 43;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 44;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 46;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 49;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 50;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 50;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 52;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 53;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 54;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 13;
@@ -408,7 +409,7 @@ const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 17;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 39;
 // Round 511: iconv #14 (probed oracle --re iconv; json and
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
@@ -419,13 +420,13 @@ const INTL_MODULE_NUMBER: ::core::ffi::c_int = 24;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 47;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 49;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 33;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 37;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
 const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // Round 35: the cli_server module number. C's own number for it is
@@ -443,8 +444,8 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // is default-on upstream but --disable-all had turned it off).
 // PDO/pdo_mysql/pdo_sqlite/Phar renumber +1, random..zip +2,
 // redis 40 -> 42, cli_server 41 -> 43.
-const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 32;
-const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 39;
+const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 40;
 // Round 527: calendar #7, exif #13, sodium #38 (probed oracle
 // --re; oracle rebuilt --with-sodium --enable-calendar
 // --enable-exif). Adding exif re-sorted the dependency order:
@@ -454,7 +455,7 @@ const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 39;
 // redis 42 -> 45, cli_server 43 -> 46.
 const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 46;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 47;
 // Round 528: ldap #22, pdo_pgsql #31, pgsql #33 (probed oracle
 // --re; oracle rebuilt --with-pdo-pgsql --with-pgsql --with-ldap
 // --with-ldap-sasl, libpq 16.16 + OpenLDAP 2.6.10 both sides).
@@ -462,10 +463,10 @@ const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 46;
 // pdo_sqlite +2, Phar..zip +3, redis 45 -> 48, cli_server
 // 46 -> 49. 49 modules.
 const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 35;
-const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 37;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 54;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 55;
+const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 55;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 56;
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
@@ -475,12 +476,12 @@ const BCMATH_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // --enable-soap, 2 functions, 8 classes, 81 constants, 5 ini).
 // sockets..zip +1, redis 49 -> 50, cli_server 50 -> 51.
 // 51 modules.
-const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 44;
+const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 45;
 // Round 532: xsl #49 (probed oracle --re; oracle rebuilt
 // --with-xsl, 0 functions, XSLTProcessor, 14 constants, 0 ini,
 // deps libxml+dom Required). zip 49 -> 50, redis 50 -> 51,
 // cli_server 51 -> 52. 52 modules.
-const XSL_MODULE_NUMBER: ::core::ffi::c_int = 52;
+const XSL_MODULE_NUMBER: ::core::ffi::c_int = 53;
 // Round 533: ftp #17 (probed oracle --re; oracle rebuilt
 // --enable-ftp, 36 functions, FTP\Connection, 11 constants,
 // 0 ini, FTPS enabled via openssl). gd..zip +1, redis
@@ -499,6 +500,12 @@ const DBA_MODULE_NUMBER: ::core::ffi::c_int = 11;
 // ffi.enable/ffi.preload). fileinfo..zip +1, redis 53 -> 54,
 // cli_server 54 -> 55. 55 modules.
 const FFI_MODULE_NUMBER: ::core::ffi::c_int = 16;
+// Round 536: odbc #31 (probed oracle --re odbc; oracle rebuilt
+// --with-unixODBC, unixODBC 2.3.12, 48 functions, 2 classes
+// Odbc\Connection + Odbc\Result, 57 constants, 7 ini).
+// opcache..zip +1, redis 54 -> 55, cli_server 55 -> 56.
+// 56 modules.
+const ODBC_MODULE_NUMBER: ::core::ffi::c_int = 31;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1761,6 +1768,14 @@ pub unsafe fn request_startup() {
         // write restriction/preload. Once only: re-running it
         // would re-init the types hash.
         ffi::zm_globals_ctor_ffi(&raw mut ffi::ffi_globals);
+        // Round 536: odbc GINIT (num_persistent = 0, persistent
+        // connections hash), same round-33 rule — before ini
+        // registration, whose OnUpdateBool/OnUpdateLong write
+        // allow_persistent/max_persistent/max_links/defaultlrl/
+        // defaultbinmode/check_persistent/default_cursortype.
+        // Once only: re-running it would re-init the hash and
+        // drop live persistent connections.
+        odbc::zm_globals_ctor_odbc(&raw mut odbc::odbc_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1967,6 +1982,17 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             ffi_ini,
             FFI_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 536: odbc table (7 entries: odbc.allow_persistent,
+        // max_persistent, max_links, defaultlrl, defaultbinmode,
+        // check_persistent, default_cursortype), Once; stripped
+        // from the per-request MINIT.
+        let odbc_ini = &raw const odbc::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            odbc_ini,
+            ODBC_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2714,6 +2740,11 @@ pub unsafe fn request_startup() {
         ffi::ffi_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         ffi::ffi_module_entry.module_number = FFI_MODULE_NUMBER;
+        // Round 536: odbc entry (#31), stamped like the others
+        // (the MINIT itself writes type = type_0, as ldap's does).
+        odbc::odbc_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        odbc::odbc_module_entry.module_number = ODBC_MODULE_NUMBER;
         // Round 509: Phar entry (#24), stamped like the others.
         phar::phar_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2911,6 +2942,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "mysqli",
             std::mem::transmute(&raw mut mi::mysqli_module_entry),
+        );
+        // Round 536: odbc between mysqli and Zend OPcache
+        // (probed oracle get_loaded_extensions: ...,mysqli,odbc,
+        // Zend OPcache,pcntl,...).
+        registry_add(
+            "odbc",
+            std::mem::transmute(&raw mut odbc::odbc_module_entry),
         );
         registry_add(
             "zend opcache",
@@ -3536,6 +3574,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(mitable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // Round 536: odbc table (48 entries), insertion order
+    // after mysqli, before opcache (probed oracle
+    // get_defined_functions: ...,mysqli_refresh,odbc_close_all,
+    // ...,odbc_connection_string_quote,opcache_reset,...).
+    set_current_module(std::mem::transmute(&raw mut odbc::odbc_module_entry));
+    let odbctable = &raw const odbc::ext_functions as *const odbc::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(odbctable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -4804,6 +4856,24 @@ pub unsafe fn request_startup() {
     assert_eq!(result, mi::SUCCESS);
     let result = mi::zm_activate_mysqli(0, 0);
     assert_eq!(result, mi::SUCCESS);
+    // Round 536: odbc MINIT + RINIT, per request, between
+    // mysqli and pcntl (probed oracle classes ...,mysqli_stmt,
+    // Odbc\\Connection,Odbc\\Result,Pcntl\\QosClass,...). MINIT
+    // registers the persistent-link list destructor, the 57
+    // constants and the 2 classes; ini table registered Once
+    // in INI_INIT (stripped), GINIT Once there too. RINIT
+    // (num_links = num_persistent, laststate/lasterrormsg
+    // cleared) runs right after, like mysqli's; RSHUTDOWN is
+    // a no-op in C and is not called.
+    set_current_module(std::mem::transmute(&raw mut odbc::odbc_module_entry));
+    // MODULE_PERSISTENT as type: the MINIT writes it into
+    // odbc_module_entry.type (like ldap), and Reflection
+    // prints <persistent> from it.
+    let result = odbc::zm_startup_odbc(crate::zend::MODULE_PERSISTENT, ODBC_MODULE_NUMBER);
+    assert_eq!(result, odbc::SUCCESS);
+    let result = odbc::zm_activate_odbc(0, ODBC_MODULE_NUMBER);
+    assert_eq!(result, odbc::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 526: pcntl MINIT, per request, between mysqli and
     // PDO (probed oracle: Pcntl\\QosClass between mysqli_stmt and
     // PDOException; constant categories ...,mysqli,pcntl,posix,

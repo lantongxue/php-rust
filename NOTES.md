@@ -15736,3 +15736,98 @@ surface: igbinary/msgpack/phpser serializers (separate
 PECL extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 536 (2026-12-18): ext/odbc landed
+
+Inventory: ext/odbc 2 C TUs (php_odbc.c 3,412 +
+odbc_utils.c 68) plus main/php_odbc_utils.c (123) =
+3,603 C lines, 55 .phpt. All 3 TUs c2rust-translated
+into crates/ext (19,967 Rust lines incl. fixups;
+main_php_odbc_utils is the shared main/ TU, not a
+duplicate). Oracle rebuilt with its original configure
+options plus --with-unixODBC=<tmp/r536/root/usr>, no
+php-src modification; unixODBC 2.3.12 + libsqliteodbc
+0.99991 .debs downloaded to tmp/r536/debs and extracted
+to tmp/r536/root (no system install). A live SQLite3
+ODBC driver is wired both sides via tmp/r536/odbc
+(ODBCSYSINI/ODBCINI, DSN myodbc3 -> SQLite3 :memory:),
+so the suite runs against a real driver, not skip-only.
+Surface (probed --re/--ri, byte-identical oracle vs
+rust): odbc #31, 48 functions, 2 classes
+(Odbc\Connection, Odbc\Result), 57 constants, 7 ini,
+version 8.5.15-dev, ODBC_TYPE=unixODBC. 56 modules,
+redis last #55. get_loaded_extensions order
+(...,mysqli,odbc,Zend OPcache,...), all 2,032 internal
+functions, 297 declared classes and constant categories
+byte-identical (dump probe); php -m identical both
+sides (56 modules). gen-shim audit: no odbc symbol in
+either shim file, nothing stubbed; link -lodbc via
+crates/ext/build.rs. Live e2e identical both sides:
+odbc_connect via driver string, create/insert/select,
+fetch_array/row/result, field name/type, data_source,
+autocommit, connection-string quote helpers, and the
+Odbc\Connection direct-construction Error.
+
+Its 55 .phpt join the comparison set: 31 pass /
+22 both-fail / 2 skip, 0 rust-only in the new area.
+The 22 both-fails are driver-dialect mismatches
+identical on both sides (tests written for MySQL ODBC
+issuing DATABASE/MAX/VARBINARY/SET syntax that the
+SQLite driver rejects with the same S1000 warnings, and
+SQLColumnPrivileges IM001 not supported by the driver).
+Set widened 21,931 -> 21,986/22,804, uncovered
+873 -> 818 (21,986 + 818 = 22,804).
+
+Toolchain: a service restart killed the round worker
+mid-chunk-run (15 of 16 chunks done, rest3 interrupted
+at bcmath) and dropped the PG/LDAP servers plus the
+system runtime symlinks libzip.so.4, libgd.so.3,
+libpq.so.5, libtokyocabinet.so.9 (libodbc.so.2 added);
+all restored, rest3 rerun whole sequentially. First
+merged .phpt run: oracle 18,856 pass / 411 fail /
+2,719 skip, rust 18,851 / 416 / 0 notrun, rust-only 6
+(intl oom x5 unchanged + pcntl_exec_2, whose explicit-env
+child could not load libzip.so.4 after the restart;
+passes single-run after symlink restore, so steady-state
+rust-only is 5), oracle-only 1 (bug54514), both-fail 410
+(in: 22 = the odbc dialect fails; out: 0). kind-diff vs
+R535: 24 (string(N) 11, truncation 6, mail_log 2,
+unclassified 5 = exif bug68113-mb pid x2 sides + phar
+gh20732 chunk-cwd x2 sides + Zend oom_hard_limit oracle
+side); vs R487 anchor not rerun this round (kinddiff
+script anchors at R535). refactor/pure-rust not touched;
+main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,167/1,167 (A 739, B 339, small 89). First
+final: A 738/740 (2 stale expectations corrected to
+oracle-measured values: getConstants category order
++odbc after mysqli, internal function count 1,984 ->
+2,032), B 339, small 89. A rebuilt and rerun whole:
+739/740 twice (known cli_server head_size R65 flake,
+passes single-run both times). A rerun whole a third
+time for the final number: 740/740.
+Final total **1,168/1,168** (A 740 incl. +1 e2e
+round536_odbc_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (537): largest uncovered extension / WP groups
+
+odbc landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 818 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26,
+sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3,
+ext/skeleton 3, ext/sysvsem 2. Next: ext/pdo_firebird
+or ext/tidy (largest landable uncovered extensions;
+zend_test/fpm/phpdbg are test/SAPI surfaces) or the WP
+multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

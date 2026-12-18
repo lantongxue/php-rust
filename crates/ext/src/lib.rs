@@ -322,3 +322,9 @@ pub mod ext_dba_libinifile_inifile;
 // system libffi 3.4.6, ffi.h in the multiarch include dir).
 pub mod ext_ffi_ffi;
 pub mod ext_ffi_ffi_parser;
+// Round 536: ext/odbc (2 C TUs + main/php_odbc_utils.c;
+// oracle rebuilt --with-unixODBC=<tmp/r536/root/usr>,
+// unixODBC 2.3.12 .debs in tmp/r536/debs).
+pub mod ext_odbc_php_odbc;
+pub mod ext_odbc_odbc_utils;
+pub mod main_php_odbc_utils;
