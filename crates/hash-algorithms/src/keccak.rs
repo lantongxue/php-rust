@@ -101,3 +101,25 @@ pub fn extract_bytes(lanes: &[u64; 25], offset: usize, bytes: &mut [u8]) -> bool
     }
     true
 }
+
+pub fn initialized_lanes() -> [u64; 25] {
+    std::array::from_fn(|lane| if COMPLEMENT_MASK & (1 << lane) != 0 { u64::MAX } else { 0 })
+}
+
+pub fn overwrite_bytes(lanes: &mut [u64; 25], offset: usize, bytes: &[u8]) -> bool {
+    if offset.checked_add(bytes.len()).map_or(true, |end| end > STATE_BYTES) {
+        return false;
+    }
+    for (at, &byte) in (offset..).zip(bytes) {
+        let lane = at / 8;
+        let shift = 8 * (at % 8);
+        let encoded = if COMPLEMENT_MASK & (1 << lane) != 0 { !byte } else { byte };
+        lanes[lane] = (lanes[lane] & !(0xffu64 << shift)) | (u64::from(encoded) << shift);
+    }
+    true
+}
+
+pub fn zero_prefix(lanes: &mut [u64; 25], count: usize) -> bool {
+    let zeros = [0u8; STATE_BYTES];
+    zeros.get(..count).map_or(false, |prefix| overwrite_bytes(lanes, 0, prefix))
+}
