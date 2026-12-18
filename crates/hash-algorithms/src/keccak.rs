@@ -136,3 +136,114 @@ pub fn extract_xor(lanes: &[u64; 25], offset: usize, bytes: &mut [u8]) -> bool {
     }
     true
 }
+
+// The legacy ABI stores complemented native-endian lanes in a byte array.
+fn store_sponge_lanes(state: &mut [u8; STATE_BYTES], lanes: &[u64; 25]) {
+    for (bytes, lane) in state.chunks_exact_mut(8).zip(lanes) {
+        bytes.copy_from_slice(&lane.to_ne_bytes());
+    }
+}
+
+fn sponge_byte_rate(rate_bits: u32) -> Option<usize> {
+    match rate_bits {
+        8..=1600 if rate_bits % 8 == 0 => Some((rate_bits / 8) as usize),
+        _ => None,
+    }
+}
+
+/// Initialize the serialized state for the 24-round sponge.
+pub fn sponge24_initialize(rate_bits: u32, capacity_bits: u32) -> Option<[u8; STATE_BYTES]> {
+    if rate_bits.wrapping_add(capacity_bits) != 1600 {
+        return None;
+    }
+    sponge_byte_rate(rate_bits)?;
+    let mut state = [0; STATE_BYTES];
+    store_sponge_lanes(&mut state, &initialized_lanes());
+    Some(state)
+}
+
+/// Absorb into a legacy-layout sponge and return its next byte cursor.
+/// Invalid rates and cursors leave the state unchanged.
+pub fn sponge24_absorb(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    mut input: &[u8],
+) -> Option<u32> {
+    let rate = sponge_byte_rate(rate_bits)?;
+    let mut index = usize::try_from(byte_index).ok()?;
+    if index >= rate {
+        return None;
+    }
+    if input.is_empty() {
+        return Some(byte_index);
+    }
+    let mut lanes = std::array::from_fn(|lane| {
+        let start = lane * 8;
+        u64::from_ne_bytes(state[start..start + 8].try_into().expect("eight-byte lane"))
+    });
+    if index != 0 {
+        let take = (rate - index).min(input.len());
+        let _ = add_bytes(&mut lanes, index, &input[..take]);
+        index += take;
+        input = &input[take..];
+        if index == rate {
+            permute_complemented(&mut lanes);
+            index = 0;
+        }
+    }
+    if input.len() >= rate {
+        if rate % 8 == 0 {
+            let consumed = absorb_complemented(&mut lanes, rate / 8, input);
+            input = &input[consumed..];
+        } else {
+            let mut blocks = input.chunks_exact(rate);
+            for block in &mut blocks {
+                let _ = add_bytes(&mut lanes, 0, block);
+                permute_complemented(&mut lanes);
+            }
+            input = blocks.remainder();
+        }
+    }
+    if !input.is_empty() {
+        let _ = add_bytes(&mut lanes, index, input);
+        index += input.len();
+    }
+    store_sponge_lanes(state, &lanes);
+    Some(index as u32)
+}
+
+#[cfg(test)]
+mod sponge24_tests {
+    use super::{sponge24_absorb, sponge24_initialize};
+
+    #[test]
+    fn chunking_preserves_serialized_state_and_cursor() {
+        let bytes: Vec<u8> = (0..611).map(|n| (n % 251) as u8).collect();
+        for rate in [8, 72, 576, 1088, 1600] {
+            let mut whole = sponge24_initialize(rate, 1600 - rate).unwrap();
+            let mut split = whole;
+            let expected = sponge24_absorb(&mut whole, rate, 0, &bytes);
+            let mut index = 0;
+            for part in bytes.chunks(17) {
+                assert_eq!(sponge24_absorb(&mut split, rate, index, &[]), Some(index));
+                index = sponge24_absorb(&mut split, rate, index, part).unwrap();
+            }
+            assert_eq!(Some(index), expected);
+            assert_eq!(split, whole);
+        }
+    }
+
+    #[test]
+    fn invalid_rate_or_cursor_does_not_change_state() {
+        assert_eq!(sponge24_initialize(0, 1600), None);
+        assert_eq!(sponge24_initialize(7, 1593), None);
+        assert_eq!(sponge24_initialize(1088, 500), None);
+
+        let mut state = sponge24_initialize(1088, 512).unwrap();
+        let before = state;
+        assert_eq!(sponge24_absorb(&mut state, 0, 0, b"input"), None);
+        assert_eq!(sponge24_absorb(&mut state, 1088, 136, b"input"), None);
+        assert_eq!(state, before);
+    }
+}
