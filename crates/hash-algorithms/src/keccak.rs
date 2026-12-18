@@ -75,3 +75,29 @@ pub fn absorb_complemented(lanes: &mut [u64; 25], lane_count: usize, input: &[u8
     for lane in COMPLEMENTED { lanes[lane] = !lanes[lane]; }
     consumed
 }
+
+const STATE_BYTES: usize = 200;
+const COMPLEMENT_MASK: u32 =
+    (1 << 1) | (1 << 2) | (1 << 8) | (1 << 12) | (1 << 17) | (1 << 20);
+
+pub fn add_bytes(lanes: &mut [u64; 25], offset: usize, bytes: &[u8]) -> bool {
+    if offset.checked_add(bytes.len()).map_or(true, |end| end > STATE_BYTES) {
+        return false;
+    }
+    for (index, &byte) in (offset..).zip(bytes) {
+        lanes[index / 8] ^= u64::from(byte) << (8 * (index % 8));
+    }
+    true
+}
+
+pub fn extract_bytes(lanes: &[u64; 25], offset: usize, bytes: &mut [u8]) -> bool {
+    if offset.checked_add(bytes.len()).map_or(true, |end| end > STATE_BYTES) {
+        return false;
+    }
+    for (index, byte) in (offset..).zip(bytes) {
+        let lane = index / 8;
+        let stored = (lanes[lane] >> (8 * (index % 8))) as u8;
+        *byte = if (COMPLEMENT_MASK >> lane) & 1 == 0 { stored } else { !stored };
+    }
+    true
+}

@@ -66,116 +66,47 @@ pub unsafe extern "C" fn KeccakP1600_Initialize(mut state: *mut ::core::ffi::c_v
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_AddBytesInLane(
-    mut state: *mut ::core::ffi::c_void,
-    mut lanePosition: ::core::ffi::c_uint,
-    mut data: *const ::core::ffi::c_uchar,
-    mut offset: ::core::ffi::c_uint,
-    mut length: ::core::ffi::c_uint,
+    state: *mut ::core::ffi::c_void,
+    lanePosition: ::core::ffi::c_uint,
+    data: *const ::core::ffi::c_uchar,
+    offset: ::core::ffi::c_uint,
+    length: ::core::ffi::c_uint,
 ) {
-    let mut lane: UINT64 = 0;
-    if length == 0 as ::core::ffi::c_uint {
+    if lanePosition >= 25 || offset > 8 || length > 8 - offset {
         return;
     }
-    if length == 1 as ::core::ffi::c_uint {
-        lane = *data.offset(0 as ::core::ffi::c_int as isize) as UINT64;
-    } else {
-        lane = 0 as UINT64;
-        memcpy(
-            &raw mut lane as *mut ::core::ffi::c_void,
-            data as *const ::core::ffi::c_void,
-            length as size_t,
-        );
-    }
-    lane <<= offset.wrapping_mul(8 as ::core::ffi::c_uint);
-    *(state as *mut UINT64).offset(lanePosition as isize) ^= lane;
+    unsafe { KeccakP1600_AddBytes(state, data, 8 * lanePosition + offset, length) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_AddLanes(
-    mut state: *mut ::core::ffi::c_void,
-    mut data: *const ::core::ffi::c_uchar,
-    mut laneCount: ::core::ffi::c_uint,
+    state: *mut ::core::ffi::c_void,
+    data: *const ::core::ffi::c_uchar,
+    laneCount: ::core::ffi::c_uint,
 ) {
-    let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    while i.wrapping_add(8 as ::core::ffi::c_uint) <= laneCount {
-        *(state as *mut UINT64).offset(i.wrapping_add(0 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(0 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(1 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(1 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(2 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(2 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(3 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(3 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(4 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(4 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(5 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(5 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(6 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(6 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(7 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(7 as ::core::ffi::c_uint) as isize);
-        i = i.wrapping_add(8 as ::core::ffi::c_uint);
-    }
-    while i.wrapping_add(4 as ::core::ffi::c_uint) <= laneCount {
-        *(state as *mut UINT64).offset(i.wrapping_add(0 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(0 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(1 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(1 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(2 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(2 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(3 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(3 as ::core::ffi::c_uint) as isize);
-        i = i.wrapping_add(4 as ::core::ffi::c_uint);
-    }
-    while i.wrapping_add(2 as ::core::ffi::c_uint) <= laneCount {
-        *(state as *mut UINT64).offset(i.wrapping_add(0 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(0 as ::core::ffi::c_uint) as isize);
-        *(state as *mut UINT64).offset(i.wrapping_add(1 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(1 as ::core::ffi::c_uint) as isize);
-        i = i.wrapping_add(2 as ::core::ffi::c_uint);
-    }
-    if i < laneCount {
-        *(state as *mut UINT64).offset(i.wrapping_add(0 as ::core::ffi::c_uint) as isize) ^=
-            *(data as *mut UINT64).offset(i.wrapping_add(0 as ::core::ffi::c_uint) as isize);
+    if laneCount <= 25 {
+        unsafe { KeccakP1600_AddBytes(state, data, 0, 8 * laneCount) };
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_AddBytes(
-    mut state: *mut ::core::ffi::c_void,
-    mut data: *const ::core::ffi::c_uchar,
-    mut offset: ::core::ffi::c_uint,
-    mut length: ::core::ffi::c_uint,
+    state: *mut ::core::ffi::c_void,
+    data: *const ::core::ffi::c_uchar,
+    offset: ::core::ffi::c_uint,
+    length: ::core::ffi::c_uint,
 ) {
-    if offset == 0 as ::core::ffi::c_uint {
-        KeccakP1600_AddLanes(state, data, length.wrapping_div(8 as ::core::ffi::c_uint));
-        KeccakP1600_AddBytesInLane(
-            state,
-            length.wrapping_div(8 as ::core::ffi::c_uint),
-            data.offset(
-                length
-                    .wrapping_div(8 as ::core::ffi::c_uint)
-                    .wrapping_mul(8 as ::core::ffi::c_uint) as isize,
-            ),
-            0 as ::core::ffi::c_uint,
-            length.wrapping_rem(8 as ::core::ffi::c_uint),
-        );
-    } else {
-        let mut _sizeLeft: ::core::ffi::c_uint = length;
-        let mut _lanePosition: ::core::ffi::c_uint = offset.wrapping_div(8 as ::core::ffi::c_uint);
-        let mut _offsetInLane: ::core::ffi::c_uint = offset.wrapping_rem(8 as ::core::ffi::c_uint);
-        let mut _curData: *const ::core::ffi::c_uchar = data;
-        while _sizeLeft > 0 as ::core::ffi::c_uint {
-            let mut _bytesInLane: ::core::ffi::c_uint =
-                (8 as ::core::ffi::c_uint).wrapping_sub(_offsetInLane);
-            if _bytesInLane > _sizeLeft {
-                _bytesInLane = _sizeLeft;
-            }
-            KeccakP1600_AddBytesInLane(state, _lanePosition, _curData, _offsetInLane, _bytesInLane);
-            _sizeLeft = _sizeLeft.wrapping_sub(_bytesInLane);
-            _lanePosition = _lanePosition.wrapping_add(1);
-            _offsetInLane = 0 as ::core::ffi::c_uint;
-            _curData = _curData.offset(_bytesInLane as isize);
-        }
-    };
+    if length == 0 || offset > 200 || length > 200 - offset {
+        return;
+    }
+    let len = length as usize;
+    // Snapshot both inputs before writing state; the algorithm receives no
+    // references into caller-owned storage. Neither address needs alignment.
+    let p = state.cast::<[u64; 25]>();
+    let mut lanes = unsafe { p.read_unaligned() };
+    let mut input = [0u8; 200];
+    unsafe { std::ptr::copy_nonoverlapping(data, input.as_mut_ptr(), len) };
+    if php_hash_algorithms::keccak::add_bytes(&mut lanes, offset as usize, &input[..len]) {
+        unsafe { p.write_unaligned(lanes) };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_OverwriteBytesInLane(
@@ -363,111 +294,44 @@ pub unsafe extern "C" fn KeccakP1600_Permute_12rounds(state: *mut ::core::ffi::c
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractBytesInLane(
-    mut state: *const ::core::ffi::c_void,
-    mut lanePosition: ::core::ffi::c_uint,
-    mut data: *mut ::core::ffi::c_uchar,
-    mut offset: ::core::ffi::c_uint,
-    mut length: ::core::ffi::c_uint,
+    state: *const ::core::ffi::c_void,
+    lanePosition: ::core::ffi::c_uint,
+    data: *mut ::core::ffi::c_uchar,
+    offset: ::core::ffi::c_uint,
+    length: ::core::ffi::c_uint,
 ) {
-    let mut lane: UINT64 = *(state as *mut UINT64).offset(lanePosition as isize);
-    if lanePosition == 1 as ::core::ffi::c_uint
-        || lanePosition == 2 as ::core::ffi::c_uint
-        || lanePosition == 8 as ::core::ffi::c_uint
-        || lanePosition == 12 as ::core::ffi::c_uint
-        || lanePosition == 17 as ::core::ffi::c_uint
-        || lanePosition == 20 as ::core::ffi::c_uint
-    {
-        lane = !lane;
+    if lanePosition >= 25 || offset > 8 || length > 8 - offset {
+        return;
     }
-    let mut lane1: [UINT64; 1] = [0; 1];
-    lane1[0 as ::core::ffi::c_int as usize] = lane;
-    memcpy(
-        data as *mut ::core::ffi::c_void,
-        (&raw mut lane1 as *mut UINT64 as *mut UINT8).offset(offset as isize)
-            as *const ::core::ffi::c_void,
-        length as size_t,
-    );
+    unsafe { KeccakP1600_ExtractBytes(state, data, 8 * lanePosition + offset, length) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractLanes(
-    mut state: *const ::core::ffi::c_void,
-    mut data: *mut ::core::ffi::c_uchar,
-    mut laneCount: ::core::ffi::c_uint,
+    state: *const ::core::ffi::c_void,
+    data: *mut ::core::ffi::c_uchar,
+    laneCount: ::core::ffi::c_uint,
 ) {
-    memcpy(
-        data as *mut ::core::ffi::c_void,
-        state,
-        laneCount.wrapping_mul(8 as ::core::ffi::c_uint) as size_t,
-    );
-    if laneCount > 1 as ::core::ffi::c_uint {
-        *(data as *mut UINT64).offset(1 as ::core::ffi::c_int as isize) =
-            !*(data as *mut UINT64).offset(1 as ::core::ffi::c_int as isize);
-        if laneCount > 2 as ::core::ffi::c_uint {
-            *(data as *mut UINT64).offset(2 as ::core::ffi::c_int as isize) =
-                !*(data as *mut UINT64).offset(2 as ::core::ffi::c_int as isize);
-            if laneCount > 8 as ::core::ffi::c_uint {
-                *(data as *mut UINT64).offset(8 as ::core::ffi::c_int as isize) =
-                    !*(data as *mut UINT64).offset(8 as ::core::ffi::c_int as isize);
-                if laneCount > 12 as ::core::ffi::c_uint {
-                    *(data as *mut UINT64).offset(12 as ::core::ffi::c_int as isize) =
-                        !*(data as *mut UINT64).offset(12 as ::core::ffi::c_int as isize);
-                    if laneCount > 17 as ::core::ffi::c_uint {
-                        *(data as *mut UINT64).offset(17 as ::core::ffi::c_int as isize) =
-                            !*(data as *mut UINT64).offset(17 as ::core::ffi::c_int as isize);
-                        if laneCount > 20 as ::core::ffi::c_uint {
-                            *(data as *mut UINT64).offset(20 as ::core::ffi::c_int as isize) =
-                                !*(data as *mut UINT64).offset(20 as ::core::ffi::c_int as isize);
-                        }
-                    }
-                }
-            }
-        }
+    if laneCount <= 25 {
+        unsafe { KeccakP1600_ExtractBytes(state, data, 0, 8 * laneCount) };
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractBytes(
-    mut state: *const ::core::ffi::c_void,
-    mut data: *mut ::core::ffi::c_uchar,
-    mut offset: ::core::ffi::c_uint,
-    mut length: ::core::ffi::c_uint,
+    state: *const ::core::ffi::c_void,
+    data: *mut ::core::ffi::c_uchar,
+    offset: ::core::ffi::c_uint,
+    length: ::core::ffi::c_uint,
 ) {
-    if offset == 0 as ::core::ffi::c_uint {
-        KeccakP1600_ExtractLanes(state, data, length.wrapping_div(8 as ::core::ffi::c_uint));
-        KeccakP1600_ExtractBytesInLane(
-            state,
-            length.wrapping_div(8 as ::core::ffi::c_uint),
-            data.offset(
-                length
-                    .wrapping_div(8 as ::core::ffi::c_uint)
-                    .wrapping_mul(8 as ::core::ffi::c_uint) as isize,
-            ),
-            0 as ::core::ffi::c_uint,
-            length.wrapping_rem(8 as ::core::ffi::c_uint),
-        );
-    } else {
-        let mut _sizeLeft: ::core::ffi::c_uint = length;
-        let mut _lanePosition: ::core::ffi::c_uint = offset.wrapping_div(8 as ::core::ffi::c_uint);
-        let mut _offsetInLane: ::core::ffi::c_uint = offset.wrapping_rem(8 as ::core::ffi::c_uint);
-        let mut _curData: *mut ::core::ffi::c_uchar = data;
-        while _sizeLeft > 0 as ::core::ffi::c_uint {
-            let mut _bytesInLane: ::core::ffi::c_uint =
-                (8 as ::core::ffi::c_uint).wrapping_sub(_offsetInLane);
-            if _bytesInLane > _sizeLeft {
-                _bytesInLane = _sizeLeft;
-            }
-            KeccakP1600_ExtractBytesInLane(
-                state,
-                _lanePosition,
-                _curData,
-                _offsetInLane,
-                _bytesInLane,
-            );
-            _sizeLeft = _sizeLeft.wrapping_sub(_bytesInLane);
-            _lanePosition = _lanePosition.wrapping_add(1);
-            _offsetInLane = 0 as ::core::ffi::c_uint;
-            _curData = _curData.offset(_bytesInLane as isize);
-        }
-    };
+    if length == 0 || offset > 200 || length > 200 - offset {
+        return;
+    }
+    let len = length as usize;
+    // Snapshot first: no shared Rust reference to state survives the write.
+    let lanes = unsafe { state.cast::<[u64; 25]>().read_unaligned() };
+    let mut output = [0u8; 200];
+    if php_hash_algorithms::keccak::extract_bytes(&lanes, offset as usize, &mut output[..len]) {
+        unsafe { std::ptr::copy_nonoverlapping(output.as_ptr(), data, len) };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytesInLane(
