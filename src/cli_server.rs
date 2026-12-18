@@ -1497,6 +1497,28 @@ fn errno_string(errno: i32) -> String {
     }
 }
 
+/// Windows socket errors are system errors, not CRT errno values.
+#[cfg(windows)]
+fn windows_socket_error(error: &std::io::Error) -> String {
+    let mut message = error.to_string();
+    if let Some(code) = error.raw_os_error() {
+        let suffix = format!(" (os error {code})");
+        if message.ends_with(&suffix) {
+            message.truncate(message.len() - suffix.len());
+        }
+    }
+    message
+        .trim_end_matches(['\r', '\n'])
+        .to_owned()
+}
+
+fn socket_read_error(error: &std::io::Error) -> String {
+    #[cfg(windows)]
+    return windows_socket_error(error);
+    #[cfg(not(windows))]
+    return errno_string(error.raw_os_error().unwrap_or(0));
+}
+
 /// The current tracked server errno as a strerror string, for an
 /// error page's log suffix.
 fn server_errno_string() -> String {
@@ -1701,6 +1723,9 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
             // with the host bracketed only when it contains ':' (IPv6).
             // Rust's io::Error Display appends "(os error N)"; C's errstr is
             // the bare strerror text, so look it up directly.
+            #[cfg(windows)]
+            let reason = windows_socket_error(&e);
+            #[cfg(not(windows))]
             let reason = match e.raw_os_error() {
                 Some(errno) => unsafe {
                     let ptr = libc::strerror(errno);
@@ -1910,9 +1935,7 @@ pub fn run_server(cfg: ServerConfig) -> i32 {
                     i += 1;
                     continue;
                 }
-                Err(e) => ParseOutcome::Fail(ReadFail::Io(errno_string(
-                    e.raw_os_error().unwrap_or(0),
-                ))),
+                Err(e) => ParseOutcome::Fail(ReadFail::Io(socket_read_error(&e))),
             };
             match outcome {
                 ParseOutcome::NeedMore => {
