@@ -6,6 +6,7 @@
 // the above copyright and this permission statement are retained in all
 // copies. THERE IS NO WARRANTY - USE AT YOUR OWN RISK.
 
+pub mod easter;
 pub mod french;
 pub mod hebrew;
 pub mod julian;

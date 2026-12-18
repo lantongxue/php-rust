@@ -979,13 +979,6 @@ unsafe extern "C" fn _cal_easter(
         tm_zone: ::core::ptr::null::<::core::ffi::c_char>(),
     };
     let mut year: zend_long = 0;
-    let mut golden: zend_long = 0;
-    let mut solar: zend_long = 0;
-    let mut lunar: zend_long = 0;
-    let mut pfm: zend_long = 0;
-    let mut dom: zend_long = 0;
-    let mut tmp: zend_long = 0;
-    let mut easter: zend_long = 0;
     let mut result: zend_long = 0;
     let mut method: zend_long = CAL_EASTER_DEFAULT as zend_long;
     let max_year: zend_long = (ZEND_LONG_MAX / 5 as ::core::ffi::c_long) as zend_long
@@ -1049,46 +1042,9 @@ unsafe extern "C" fn _cal_easter(
         );
         return;
     }
-    golden = year % 19 as zend_long + 1 as zend_long;
-    if year <= 1582 as zend_long && method != CAL_EASTER_ALWAYS_GREGORIAN as zend_long
-        || year >= 1583 as zend_long && year <= 1752 as zend_long
-            && method != CAL_EASTER_ROMAN as zend_long
-            && method != CAL_EASTER_ALWAYS_GREGORIAN as zend_long
-        || method == CAL_EASTER_ALWAYS_JULIAN as zend_long
-    {
-        dom = (year + year / 4 as zend_long + 5 as zend_long) % 7 as zend_long;
-        if dom < 0 as zend_long {
-            dom += 7 as zend_long;
-        }
-        pfm = (3 as zend_long - 11 as zend_long * golden - 7 as zend_long)
-            % 30 as zend_long;
-        if pfm < 0 as zend_long {
-            pfm += 30 as zend_long;
-        }
-    } else {
-        dom = (year + year / 4 as zend_long - year / 100 as zend_long
-            + year / 400 as zend_long) % 7 as zend_long;
-        if dom < 0 as zend_long {
-            dom += 7 as zend_long;
-        }
-        solar = (year - 1600 as zend_long) / 100 as zend_long
-            - (year - 1600 as zend_long) / 400 as zend_long;
-        lunar = (year - 1400 as zend_long) / 100 as zend_long * 8 as zend_long
-            / 25 as zend_long;
-        pfm = (3 as zend_long - 11 as zend_long * golden + solar - lunar)
-            % 30 as zend_long;
-        if pfm < 0 as zend_long {
-            pfm += 30 as zend_long;
-        }
-    }
-    if pfm == 29 as zend_long || pfm == 28 as zend_long && golden > 11 as zend_long {
-        pfm -= 1;
-    }
-    tmp = (4 as zend_long - pfm - dom) % 7 as zend_long;
-    if tmp < 0 as zend_long {
-        tmp += 7 as zend_long;
-    }
-    easter = pfm + tmp + 1 as zend_long;
+    let Some(easter) = php_calendar_algorithms::easter::easter_days(year, method) else {
+        return;
+    };
     if gm {
         te.tm_isdst = -(1 as ::core::ffi::c_int);
         te.tm_year = (year - 1900 as zend_long) as ::core::ffi::c_int;
