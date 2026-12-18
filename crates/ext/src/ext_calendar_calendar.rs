@@ -1,3 +1,4 @@
+use php_calendar_algorithms::julian::{julian_to_sdn, sdn_to_julian};
 use php_calendar_algorithms::{day_of_week, gregorian_to_sdn, sdn_to_gregorian};
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
@@ -131,17 +132,6 @@ extern "C" {
     fn php_info_print_table_end();
     static MonthNameShort: [*const ::core::ffi::c_char; 13];
     static MonthNameLong: [*const ::core::ffi::c_char; 13];
-    fn SdnToJulian(
-        sdn: zend_long,
-        pYear: *mut ::core::ffi::c_int,
-        pMonth: *mut ::core::ffi::c_int,
-        pDay: *mut ::core::ffi::c_int,
-    );
-    fn JulianToSdn(
-        year: ::core::ffi::c_int,
-        month: ::core::ffi::c_int,
-        day: ::core::ffi::c_int,
-    ) -> zend_long;
     fn SdnToJewish(
         sdn: zend_long,
         pYear: *mut ::core::ffi::c_int,
@@ -1127,6 +1117,7 @@ struct CalendarEntry {
 #[derive(Copy, Clone)]
 enum Conversion {
     Gregorian,
+    Julian,
     Legacy {
         to_day: unsafe extern "C" fn(i32, i32, i32) -> zend_long,
         from_day: unsafe extern "C" fn(zend_long, *mut i32, *mut i32, *mut i32),
@@ -1137,6 +1128,7 @@ impl CalendarEntry {
     fn to_jd(&self, year: i32, month: i32, day: i32) -> zend_long {
         match self.conversion {
             Conversion::Gregorian => gregorian_to_sdn(year, month, day).unwrap_or(0),
+            Conversion::Julian => julian_to_sdn(year, month, day).unwrap_or(0),
             // These callbacks are private and only point to the existing calendar implementations.
             Conversion::Legacy { to_day, .. } => unsafe { to_day(year, month, day) },
         }
@@ -1145,6 +1137,7 @@ impl CalendarEntry {
     fn from_jd(&self, serial_day: zend_long) -> (i32, i32, i32) {
         match self.conversion {
             Conversion::Gregorian => sdn_to_gregorian(serial_day).unwrap_or_default(),
+            Conversion::Julian => sdn_to_julian(serial_day).unwrap_or_default(),
             Conversion::Legacy { from_day, .. } => {
                 let (mut year, mut month, mut day) = (0, 0, 0);
                 // The three distinct local outputs remain valid throughout the callback.
@@ -1634,7 +1627,7 @@ static mut cal_conversion_table: [CalendarEntry; 4] = unsafe {
         CalendarEntry {
             name: b"Julian\0" as *const u8 as *const ::core::ffi::c_char,
             symbol: b"CAL_JULIAN\0" as *const u8 as *const ::core::ffi::c_char,
-            conversion: Conversion::Legacy { to_day: JulianToSdn, from_day: SdnToJulian },
+            conversion: Conversion::Julian,
             num_months: 12 as ::core::ffi::c_int,
             max_days_in_month: 31 as ::core::ffi::c_int,
             month_name_short: &raw const MonthNameShort
@@ -2278,7 +2271,7 @@ pub unsafe extern "C" fn zif_jdtojulian(
     {
         return;
     }
-    SdnToJulian(julday, &raw mut year, &raw mut month, &raw mut day);
+    (year, month, day) = sdn_to_julian(julday).unwrap_or_default();
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_strpprintf(
         0 as size_t,
@@ -2309,11 +2302,11 @@ pub unsafe extern "C" fn zif_juliantojd(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = JulianToSdn(
+    (*__z).value.lval = julian_to_sdn(
         year as ::core::ffi::c_int,
         month as ::core::ffi::c_int,
         day as ::core::ffi::c_int,
-    );
+    ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 unsafe extern "C" fn heb_number_to_chars(
@@ -2657,11 +2650,11 @@ pub unsafe extern "C" fn zif_jdmonthname(
             monthname = MonthNameLong[month as usize];
         }
         2 => {
-            SdnToJulian(julday, &raw mut year, &raw mut month, &raw mut day);
+            (year, month, day) = sdn_to_julian(julday).unwrap_or_default();
             monthname = MonthNameShort[month as usize];
         }
         3 => {
-            SdnToJulian(julday, &raw mut year, &raw mut month, &raw mut day);
+            (year, month, day) = sdn_to_julian(julday).unwrap_or_default();
             monthname = MonthNameLong[month as usize];
         }
         4 => {
