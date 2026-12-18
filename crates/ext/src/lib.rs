@@ -289,3 +289,7 @@ pub mod ext_soap_php_xml;
 // Round 532: ext/xsl (2 C TUs, oracle rebuilt --with-xsl).
 pub mod ext_xsl_php_xsl;
 pub mod ext_xsl_xsltprocessor;
+// Round 533: ext/ftp (2 C TUs, oracle rebuilt --enable-ftp,
+// FTPS via the already-landed openssl).
+pub mod ext_ftp_ftp;
+pub mod ext_ftp_php_ftp;

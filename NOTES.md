@@ -15397,3 +15397,115 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 533 (2026-12-18): ext/ftp landed
+
+Inventory: ext/ftp 2 C TUs (ftp.c 2,265 + php_ftp.c 1,359
+= 3,624 C lines), 65 .phpt. Both TUs c2rust-translated
+into crates/ext (18,045 Rust lines incl. fixups). Oracle
+rebuilt with its original configure options plus
+--enable-ftp, no php-src modification; openssl was already
+in the configure line, so HAVE_FTP_SSL is defined and FTPS
+is enabled both sides (ftp_ssl_connect present, --ri ftp
+"FTPS support => enabled"). The ftp:// and ftps:// stream
+wrappers are standard's ftp_fopen_wrapper.c, already
+registered; stream_get_wrappers identical both sides.
+Surface (probed --re/--ri, byte-identical oracle vs rust):
+ftp #17, 36 functions (ftp_connect..ftp_get_option),
+1 class (final FTP\Connection, 0 methods), 11 constants,
+0 ini, no deps, version 8.5.15-dev. 53 modules, redis
+last #52, cli_server 53; gd..zip +1. get_loaded_extensions
+order (...,fileinfo,filter,ftp,gd,...), all 1,969 internal
+functions (ftp_* between filter_id and gd_info), 289
+declared classes (...,Filter\FilterFailedException,
+FTP\Connection,GdImage,...) and constant categories
+(...,filter,ftp:11,gd,...) byte-identical (dump probe);
+php -m identical both sides (53 modules). Fixups: opaque
+extern types, bitfield accessors, pub ext_functions; no
+GINIT/ini/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
+entry, MINIT per request between filter and gd (registers
+FTP\Connection create_object/get_constructor/free_obj
+handlers + 11 constants). gen-shim audit: no ftp symbol
+in either shim file, nothing stubbed; link clean against
+system OpenSSL (already linked since R496).
+
+Its 65 .phpt join the comparison set: 60 pass /
+5 both-fail (bug37799, bug39583, bug39583-2,
+ftp_connect_001, ftp_ssl_connect_error — identical
+output both sides, runner EXPECTF/environment) / 0 skip,
+0 rust-only in the new area. The suite spins its own FTP
+server in-process (tests/server.inc, pcntl_fork +
+stream_socket_server, incl. AUTH TLS with cert.pem), so
+no external FTP server was needed and both sides got the
+same chance. Set widened 21,690 -> 21,755/22,804,
+uncovered 1,114 -> 1,049 (21,755 + 1,049 = 22,804).
+
+Toolchain: two service restarts interrupted the round
+(libsqlite3/libonig dev symlinks + libzip/libgd/libpq
+runtime symlinks dropped, PostgreSQL/slapd down, /tmp
+cleared, llvm-18 and gd dev .pc files gone). (1) Baseline
+first attempt OOM-killed (SIGKILL in php-c2rust-ext)
+while an unrelated php-rust-r532 worktree build ran in
+parallel; second attempt killed by the restart; third
+clean sequential: 1,164/1,164. Servers restored (PG from
+a /tmp copy of the r528 root+pgdata, slapd from the r528
+config/data). Oracle configure first failed on gdlib
+pkg-config (libjpeg/xpm/libtiff-4/libwebp/libsharpyuv
+dev .pc files dropped by the restart; apt-get update
+stalled on the mirror and was killed): minimal .pc files
+written to tmp/r533/pkgconfig with dpkg runtime versions
+and dev symlinks in ~/.local/php-rust-libs, prepended to
+PKG_CONFIG_PATH; configure+make then clean. c2rust used
+the r493 devroot llvm-18 (LLVM_CONFIG_PATH + clang
+resource include) since system llvm-18 was dropped.
+First merged .phpt run: oracle 18,668 pass / 386 fail /
+2,701 skip, rust 18,658 / 396, rust-only 12 (5 intl oom
++ 6 proc_open + pcntl_exec_2 children dying on the
+dropped libzip.so.4 system runtime symlink — proc_open
+tests pass an explicit env, losing LD_LIBRARY_PATH),
+oracle-only 2 (bug54514, runtime_compile_time flake),
+both-fail 384. System runtime symlinks libzip.so.4 /
+libgd.so.3 / libpq.so.5 restored to the ~/.local copies,
+chunks a-d + rest3 rerun whole: final merged oracle
+18,668 / 386 / 2,701, rust 18,665 / 389 / 0 notrun,
+rust-only 5 (intl oom x5, unchanged vs R532),
+oracle-only 2, both-fail 384 (in: 5 ftp; out: 0).
+kind-diff vs R532: 47 (string(N) 33, truncation 8,
+mail_log 2, unclassified 4 = exif bug68113-mb pid x2
+sides + phar gh20732 chunk-cwd x2 sides); vs R487
+anchor: 10 (string(N) 0, truncation 4, mail_log 2,
+Build Date 4, unclassified 0). refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,164/1,164 (A 736, B 339, small 89). First
+final: A 730/737 (6 stale expectations corrected to
+oracle-measured values: json #22 -> #23, constant
+categories +ftp, loaded-extension indices +1 in the
+R526/R527/R528/R531 landing e2es; plus known cli_server
+head_size R65 flake), B 339, small 89. A rebuilt and
+rerun whole: 737/737. Final total **1,165/1,165**
+(A 737 incl. +1 e2e round533_ftp_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+
+## Next round (534): largest uncovered extension / WP groups
+
+ftp landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 1,049 by area:
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113,
+sapi/phpdbg 76, ext/dba 63, ext/odbc 55,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi
+25, ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/dba (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, ffi next by
+size) or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
