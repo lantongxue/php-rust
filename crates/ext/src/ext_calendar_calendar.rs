@@ -1,3 +1,4 @@
+use php_calendar_algorithms::french::{french_to_sdn, sdn_to_french};
 use php_calendar_algorithms::julian::{julian_to_sdn, sdn_to_julian};
 use php_calendar_algorithms::{day_of_week, gregorian_to_sdn, sdn_to_gregorian};
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -148,17 +149,6 @@ extern "C" {
     static JewishMonthHebName: [*const ::core::ffi::c_char; 14];
     static JewishMonthHebNameLeap: [*const ::core::ffi::c_char; 14];
     static monthsPerYear: [::core::ffi::c_int; 19];
-    fn SdnToFrench(
-        sdn: zend_long,
-        pYear: *mut ::core::ffi::c_int,
-        pMonth: *mut ::core::ffi::c_int,
-        pDay: *mut ::core::ffi::c_int,
-    );
-    fn FrenchToSdn(
-        inputYear: ::core::ffi::c_int,
-        inputMonth: ::core::ffi::c_int,
-        inputDay: ::core::ffi::c_int,
-    ) -> zend_long;
     static FrenchMonthName: [*const ::core::ffi::c_char; 14];
     static DayNameShort: [*const ::core::ffi::c_char; 7];
     static DayNameLong: [*const ::core::ffi::c_char; 7];
@@ -1118,6 +1108,7 @@ struct CalendarEntry {
 enum Conversion {
     Gregorian,
     Julian,
+    French,
     Legacy {
         to_day: unsafe extern "C" fn(i32, i32, i32) -> zend_long,
         from_day: unsafe extern "C" fn(zend_long, *mut i32, *mut i32, *mut i32),
@@ -1129,6 +1120,7 @@ impl CalendarEntry {
         match self.conversion {
             Conversion::Gregorian => gregorian_to_sdn(year, month, day).unwrap_or(0),
             Conversion::Julian => julian_to_sdn(year, month, day).unwrap_or(0),
+            Conversion::French => french_to_sdn(year, month, day).unwrap_or(0),
             // These callbacks are private and only point to the existing calendar implementations.
             Conversion::Legacy { to_day, .. } => unsafe { to_day(year, month, day) },
         }
@@ -1138,6 +1130,7 @@ impl CalendarEntry {
         match self.conversion {
             Conversion::Gregorian => sdn_to_gregorian(serial_day).unwrap_or_default(),
             Conversion::Julian => sdn_to_julian(serial_day).unwrap_or_default(),
+            Conversion::French => sdn_to_french(serial_day).unwrap_or_default(),
             Conversion::Legacy { from_day, .. } => {
                 let (mut year, mut month, mut day) = (0, 0, 0);
                 // The three distinct local outputs remain valid throughout the callback.
@@ -1649,7 +1642,7 @@ static mut cal_conversion_table: [CalendarEntry; 4] = unsafe {
         CalendarEntry {
             name: b"French\0" as *const u8 as *const ::core::ffi::c_char,
             symbol: b"CAL_FRENCH\0" as *const u8 as *const ::core::ffi::c_char,
-            conversion: Conversion::Legacy { to_day: FrenchToSdn, from_day: SdnToFrench },
+            conversion: Conversion::French,
             num_months: 13 as ::core::ffi::c_int,
             max_days_in_month: 30 as ::core::ffi::c_int,
             month_name_short: &raw const FrenchMonthName
@@ -2525,7 +2518,7 @@ pub unsafe extern "C" fn zif_jdtofrench(
     {
         return;
     }
-    SdnToFrench(julday, &raw mut year, &raw mut month, &raw mut day);
+    (year, month, day) = sdn_to_french(julday).unwrap_or_default();
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_strpprintf(
         0 as size_t,
@@ -2556,11 +2549,11 @@ pub unsafe extern "C" fn zif_frenchtojd(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = FrenchToSdn(
+    (*__z).value.lval = french_to_sdn(
         year as ::core::ffi::c_int,
         month as ::core::ffi::c_int,
         day as ::core::ffi::c_int,
-    );
+    ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -2673,7 +2666,7 @@ pub unsafe extern "C" fn zif_jdmonthname(
             };
         }
         5 => {
-            SdnToFrench(julday, &raw mut year, &raw mut month, &raw mut day);
+            (year, month, day) = sdn_to_french(julday).unwrap_or_default();
             monthname = FrenchMonthName[month as usize];
         }
         0 | _ => {
