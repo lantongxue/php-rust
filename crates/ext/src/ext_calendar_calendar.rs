@@ -1,4 +1,4 @@
-use php_calendar_algorithms::hebrew::hebrew_to_sdn;
+use php_calendar_algorithms::hebrew::{hebrew_to_sdn, sdn_to_hebrew};
 use php_calendar_algorithms::french::{french_to_sdn, sdn_to_french};
 use php_calendar_algorithms::julian::{julian_to_sdn, sdn_to_julian};
 use php_calendar_algorithms::{day_of_week, gregorian_to_sdn, sdn_to_gregorian};
@@ -134,12 +134,6 @@ extern "C" {
     fn php_info_print_table_end();
     static MonthNameShort: [*const ::core::ffi::c_char; 13];
     static MonthNameLong: [*const ::core::ffi::c_char; 13];
-    fn SdnToJewish(
-        sdn: zend_long,
-        pYear: *mut ::core::ffi::c_int,
-        pMonth: *mut ::core::ffi::c_int,
-        pDay: *mut ::core::ffi::c_int,
-    );
     static JewishMonthName: [*const ::core::ffi::c_char; 14];
     static JewishMonthNameLeap: [*const ::core::ffi::c_char; 14];
     static JewishMonthHebName: [*const ::core::ffi::c_char; 14];
@@ -1123,12 +1117,7 @@ impl CalendarEntry {
             Conversion::Gregorian => sdn_to_gregorian(serial_day).unwrap_or_default(),
             Conversion::Julian => sdn_to_julian(serial_day).unwrap_or_default(),
             Conversion::French => sdn_to_french(serial_day).unwrap_or_default(),
-            Conversion::Jewish => {
-                let (mut year, mut month, mut day) = (0, 0, 0);
-                // The three distinct local outputs remain valid throughout the callback.
-                unsafe { SdnToJewish(serial_day, &mut year, &mut month, &mut day) };
-                (year, month, day)
-            }
+            Conversion::Jewish => sdn_to_hebrew(serial_day).unwrap_or_default(),
         }
     }
 }
@@ -2406,7 +2395,7 @@ pub unsafe extern "C" fn zif_jdtojewish(
     {
         return;
     }
-    SdnToJewish(julday, &raw mut year, &raw mut month, &raw mut day);
+    (year, month, day) = sdn_to_hebrew(julday).unwrap_or_default();
     if !heb {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_strpprintf(
@@ -2640,7 +2629,7 @@ pub unsafe extern "C" fn zif_jdmonthname(
             monthname = MonthNameLong[month as usize];
         }
         4 => {
-            SdnToJewish(julday, &raw mut year, &raw mut month, &raw mut day);
+            (year, month, day) = sdn_to_hebrew(julday).unwrap_or_default();
             monthname = if year > 0 as ::core::ffi::c_int {
                 *if monthsPerYear[((year - 1 as ::core::ffi::c_int)
                     % 19 as ::core::ffi::c_int) as usize] == 13 as ::core::ffi::c_int

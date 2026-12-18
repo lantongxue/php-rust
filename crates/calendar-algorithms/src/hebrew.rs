@@ -83,6 +83,45 @@ pub fn hebrew_to_sdn(year: i32, month: i32, day: i32) -> Option<i64> {
     })
 }
 
+const LAST_HEBREW_SDN: i64 = 324_542_846;
+
+/// Returns the canonical date for a day in PHP's supported reverse range.
+pub fn sdn_to_hebrew(serial: i64) -> Option<(i32, i32, i32)> {
+    if !(HEBREW_EPOCH + 1..=LAST_HEBREW_SDN).contains(&serial) {
+        return None;
+    }
+    let days = serial - HEBREW_EPOCH;
+    // Estimate using the exact mean year over a 19-year cycle, then
+    // correct using postponed starts of the adjacent years.
+    let elapsed_years = (days - 1) * 19 * HALAKIM_PER_DAY / HALAKIM_PER_METONIC_CYCLE;
+    let mut year = i32::try_from(elapsed_years).ok()? + 1;
+    let mut start = i64::from(new_year(year)?);
+    while days < start {
+        year -= 1;
+        start = i64::from(new_year(year)?);
+    }
+    let mut end = i64::from(new_year(year + 1)?);
+    while days >= end {
+        year += 1;
+        start = end;
+        end = i64::from(new_year(year + 1)?);
+    }
+    let length = end - start;
+    let leap = length >= 383;
+    let heshvan = if matches!(length, 355 | 385) { 30 } else { 29 };
+    let kislev = if matches!(length, 353 | 383) { 29 } else { 30 };
+    let first_adar = if leap { 30 } else { 0 };
+    let months = [30, heshvan, kislev, 29, 30, first_adar, 29, 30, 29, 30, 29, 30, 29];
+    let mut offset = days - start;
+    for (month, length) in (1..=13).zip(months) {
+        if offset < length {
+            return Some((year, month, i32::try_from(offset + 1).ok()?));
+        }
+        offset -= length;
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -125,5 +164,27 @@ mod tests {
         assert_eq!(hebrew_to_sdn(i32::MAX - 2, 1, 1), Some(-1_617_090_478));
         assert_eq!(hebrew_to_sdn(i32::MAX - 1, 1, 1), None);
         assert_eq!(hebrew_to_sdn(0, 1, 1), None);
+    }
+
+    #[test]
+    fn reverse_honors_historical_limits_and_canonical_adar() {
+        assert_eq!(sdn_to_hebrew(347_997), None);
+        assert_eq!(sdn_to_hebrew(347_998), Some((1, 1, 1)));
+        assert_eq!(sdn_to_hebrew(LAST_HEBREW_SDN), Some((887_605, 12, 13)));
+        assert_eq!(sdn_to_hebrew(LAST_HEBREW_SDN + 1), None);
+        assert_eq!(sdn_to_hebrew(i64::MAX), None);
+        for (y, m, canonical) in [(5783, 6, 7), (5783, 7, 7), (5784, 6, 6), (5784, 7, 7)] {
+            assert_eq!(hebrew_to_sdn(y, m, 1).and_then(sdn_to_hebrew), Some((y, canonical, 1)));
+        }
+    }
+
+    #[test]
+    fn reverse_round_trips_three_complete_cycles() {
+        let start = hebrew_to_sdn(5758, 1, 1).unwrap();
+        let end = hebrew_to_sdn(5758 + 3 * 19, 1, 1).unwrap();
+        for serial in start..end {
+            let (y, m, d) = sdn_to_hebrew(serial).unwrap();
+            assert_eq!(hebrew_to_sdn(y, m, d), Some(serial));
+        }
     }
 }
