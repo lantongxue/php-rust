@@ -205,6 +205,57 @@ pub mod ext_phar_util;
 pub mod ext_phar_zip;
 pub mod ext_iconv_iconv;
 pub mod ext_tokenizer_tokenizer;
+#[cfg(unix)]
+pub mod ext_pcntl_pcntl;
+#[cfg(unix)]
+pub mod ext_pcntl_php_signal;
+#[cfg(unix)]
+pub mod ext_posix_posix;
+// Round 527: sodium (2 TUs) + calendar (8 TUs) + exif (1 TU).
+pub mod ext_sodium_libsodium;
+pub mod ext_sodium_sodium_pwhash;
+pub mod ext_calendar_calendar;
+pub mod ext_calendar_cal_unix;
+pub mod ext_calendar_dow;
+pub mod ext_calendar_easter;
+pub mod ext_calendar_french;
+pub mod ext_calendar_gregor;
+pub mod ext_calendar_jewish;
+pub mod ext_calendar_julian;
+pub mod ext_exif_exif;
+// Round 528: pdo_pgsql (3 C TUs + re2c-generated sql parser) +
+// ldap (1 TU) + pgsql (1 TU).
+pub mod ext_pdo_pgsql_pdo_pgsql;
+pub mod ext_pdo_pgsql_pgsql_driver;
+pub mod ext_pdo_pgsql_pgsql_statement;
+pub mod ext_pdo_pgsql_pgsql_sql_parser;
+pub mod ext_ldap_ldap;
+pub mod ext_pgsql_pgsql;
+// Round 529: bcmath (bcmath.c + 23 libbcmath TUs).
+pub mod ext_bcmath_bcmath;
+pub mod ext_bcmath_libbcmath_src_add;
+pub mod ext_bcmath_libbcmath_src_compare;
+pub mod ext_bcmath_libbcmath_src_convert;
+pub mod ext_bcmath_libbcmath_src_div;
+pub mod ext_bcmath_libbcmath_src_divmod;
+pub mod ext_bcmath_libbcmath_src_doaddsub;
+pub mod ext_bcmath_libbcmath_src_floor_or_ceil;
+pub mod ext_bcmath_libbcmath_src_long2num;
+pub mod ext_bcmath_libbcmath_src_init;
+pub mod ext_bcmath_libbcmath_src_int2num;
+pub mod ext_bcmath_libbcmath_src_nearzero;
+pub mod ext_bcmath_libbcmath_src_neg;
+pub mod ext_bcmath_libbcmath_src_num2long;
+pub mod ext_bcmath_libbcmath_src_num2str;
+pub mod ext_bcmath_libbcmath_src_raise;
+pub mod ext_bcmath_libbcmath_src_raisemod;
+pub mod ext_bcmath_libbcmath_src_recmul;
+pub mod ext_bcmath_libbcmath_src_rmzero;
+pub mod ext_bcmath_libbcmath_src_round;
+pub mod ext_bcmath_libbcmath_src_sqrt;
+pub mod ext_bcmath_libbcmath_src_str2num;
+pub mod ext_bcmath_libbcmath_src_sub;
+pub mod ext_bcmath_libbcmath_src_zero;
 pub mod ext_tokenizer_tokenizer_data;
 pub mod ext_gmp_gmp;
 pub mod ext_fileinfo_fileinfo;
@@ -228,3 +279,14 @@ pub mod ext_fileinfo_libmagic_magic;
 pub mod ext_fileinfo_libmagic_print;
 pub mod ext_fileinfo_libmagic_readcdf;
 pub mod ext_fileinfo_libmagic_softmagic;
+// Round 531: ext/soap (7 C TUs, oracle rebuilt --enable-soap).
+pub mod ext_soap_soap;
+pub mod ext_soap_php_encoding;
+pub mod ext_soap_php_http;
+pub mod ext_soap_php_packet_soap;
+pub mod ext_soap_php_schema;
+pub mod ext_soap_php_sdl;
+pub mod ext_soap_php_xml;
+// Round 532: ext/xsl (2 C TUs, oracle rebuilt --with-xsl).
+pub mod ext_xsl_php_xsl;
+pub mod ext_xsl_xsltprocessor;

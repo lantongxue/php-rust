@@ -14674,13 +14674,726 @@ bug54514), both-fail 358. kind-diff vs R524: 16
 anchor: 18 (string(N) 8, truncation 4, mail_log 2,
 Build Date 4, unclassified 0).
 
-## Next round (526): H3 sodium / H4 pcntl+posix batch
+## Round 526: H4 pcntl+posix landed, H10 heap corruption fixed
 
-phpredis landed and suite-identical to the oracle
-(593/149/1 both sides, 1 shared timing failure).
-Next: H3 sodium, H4 pcntl+posix, H5 pdo_pgsql,
-H8 calendar+exif, H9 ldap batch, then
+H4: ext/pcntl (pcntl.c + php_signal.c) and ext/posix
+(posix.c), 3 C TUs c2rust-translated into crates/ext
+(23,998 Rust lines). Oracle rebuilt with its original
+configure options plus --enable-pcntl --enable-posix
+(posix is default-on upstream but --disable-all had
+turned it off), no php-src modification. pcntl #25
+(29 functions, 129 constants, Pcntl\QosClass, 0 ini),
+posix #30 (41 functions, 43 constants, 0 classes,
+0 ini); 43 modules, redis last at 42, cli_server 43.
+Function-table insertion, MINIT (per request), pcntl
+RINIT (tick function pcntl_signal_dispatch +
+php_signal_table hash, after ticks wiring) and both
+RSHUTDOWNs wired at the probed oracle positions;
+zend_interrupt_function chain via the MINIT. php -m,
+--re pcntl (393 lines) / --re posix (336), --ri both,
+probe (fork/waitpid/signal dispatch/posix_kill) all
+byte-identical oracle vs rust. Their 130 .phpt join
+the comparison set: pcntl 52 pass / 15 skip, posix
+56 pass / 7 skip, 0 fail either side. Set widened
+20,146 -> 20,276/22,804, uncovered 2,658 -> 2,528.
+Nextcloud's posix hard block and Psalm/PHPStan's
+pcntl+posix suggested deps are now covered.
+
+Also fixed, exposed by gh25693 (only reachable once
+pcntl landed, its SKIPIF needs pcntl_fork/posix_kill):
+basic RSHUTDOWN's last_http_headers clear was never
+wired in the harness, so a user stream wrapper's
+stream_close at request end saw the headers instead
+of null, and they leaked into the next request.
+Wired in request_tail before the resource list close,
+like C's zend_deactivate_modules order.
+
+H10 (Psalm EndToEnd heap corruption, free(): invalid
+size, exit 6): root cause was not Psalm or autoloaders.
+Psalm restarts itself (XdebugHandler) with a tmp ini
+dumped from ini_get_all; the parent had called
+gc_disable(), so the tmp ini carries zend.enable_gc=0
+and the restarted process starts with GC disabled.
+The harness never called gc_globals_ctor (main/main.c
+php_module_startup, before zend_startup/ini), so the
+translated static's zero-init stood in: gc_protected
+false instead of true. Default enable_gc=1 masked it
+(ini on_modify gc_enable(true) allocates the root
+buffer, gc_reset clears protected). With enable_gc=0
+buf stayed NULL with protected=false; Psalm's early
+gc_collect_cycles() -> gc_compact set first_unused=1,
+and the next gc_possible_root wrote the root into
+buf[1] of a perealloc(NULL, 0) allocation. Minimal
+repro: php -n -d zend.enable_gc=0 with
+gc_collect_cycles() then cycle creation segfaulted;
+oracle clean. Fix: call gc_globals_ctor() in INI_INIT
+before ini registration, C order. Regression e2e
+round526_h10_gc_disabled_at_startup in scanner A
+(oracle-probed output). Acceptance: the 3 Psalm
+EndToEnd cases (DestructiveAutoloader,
+SuicidalAutoloader, GlobalOfAConfiguredClass) pass
+3/3 on the fixed binary (previously exit 6).
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,157/1,157 (A 729, B 339, small 89).
+Final (builds all RC=0; first final attempts were
+interrupted by service restarts / a libzip.so.4
+symlink loss and discarded, stale expectations for
+the module table corrected to oracle-measured values
+along the way): **1,159/1,159** (A 731 incl. +1
+pcntl/posix e2e +1 H10 e2e, B 339 byte-identical
+md5 81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+Full .phpt, set 20,276/22,804, uncovered 2,528:
+all 16 chunks EXIT:0, merge totals asserted.
+Oracle 17,257 pass / 362 fail / 2,657 skip, rust
+17,255 / 364 / 0 notrun, rust-only 5 (intl oom x5;
+touch_basic passed this run), oracle-only 3
+(runtime_compile_time + bug54514 known flakes +
+phar bug13727), both-fail 359. kind-diff vs R525:
+17 (string(N) 9, truncation 4, mail_log 2,
+unclassified 2 = phar gh20732 chunk-cwd x2 sides);
+vs R487 anchor: 20 (string(N) 10, truncation 4,
+mail_log 2, Build Date 4, unclassified 0).
+refactor/pure-rust not touched; main only.
+
+## Next round (527): H3 sodium / H5 pdo_pgsql batch
+
+pcntl+posix landed (H4 closed) and H10 fixed with
+Psalm EndToEnd 3/3 acceptance. Next: H3 sodium,
+H5 pdo_pgsql, H8 calendar+exif, H9 ldap batch, then
 bcmath/WordPress. Absent surface: igbinary/msgpack/
 phpser serializers (separate PECL extensions).
 Standing gaps: CGI SAPI, JIT, preload, live MySQL.
+README slim.
+
+## Round 527 (2026-12-17): H3 sodium + H8 calendar+exif landed
+
+Inventory: ext/sodium 2 C TUs (libsodium.c 3,925 +
+sodium_pwhash.c 187 lines), ext/calendar 8 C TUs
+(2,410 lines), ext/exif 1 C TU (5,075 lines); 11 TUs
+c2rust-translated into crates/ext (49,266 Rust lines).
+System libsodium 1.0.18 both sides (libsodium-dev
+1.0.18-1ubuntu0.24.04.1 .deb in tmp/r527/debs, headers
+in tmp/r527/root; crates/ext/build.rs links -lsodium).
+Oracle rebuilt with its original configure options plus
+--with-sodium --enable-calendar --enable-exif, no
+php-src modification. Surfaces (probed --re/--ri,
+byte-identical oracle vs rust for all three):
+sodium #38 (104 functions, 94 constants,
+SodiumException, 0 ini; --ri libsodium headers/library
+1.0.18), calendar #7 (18 functions, 21 constants,
+0 classes, 0 ini), exif #13 (4 functions, 1 constant
+EXIF_USE_MBSTRING, 6 ini entries, mbstring multibyte
+decoding enabled). 46 modules, redis last #45,
+cli_server 46. get_loaded_extensions order, all 1,740
+internal functions, 271 declared classes and 30
+constant categories byte-identical (dump probe).
+Fixups: opaque extern types, bitfield accessors,
+VaListImpl, exif ini registration stripped from the
+per-request MINIT (table Once in INI_INIT, GINIT
+before ini registration). gen-shim audit: no
+sodium/calendar/exif symbol in the shim, nothing
+stubbed. New TU version strings read 8.5.15-dev
+(current php-src) on both sides; older modules still
+8.5.14-dev, as before.
+
+Adding exif re-sorted the dependency order (its
+optional mbstring dep): mbstring module #19 -> #12,
+loaded/MINIT order moved mbstring+SPL before fileinfo
+and libxml before mysqlnd; harness registry, function
+tables and MINIT phases moved to the probed oracle
+positions and every module number renumbered
+(calendar 7, ctype 8, curl 9, lexbor 10, dom 11,
+mbstring 12, exif 13, fileinfo 14, filter 15, gd 16,
+gmp 17, hash 18, iconv 19, intl 20, json 21,
+standard 22, SPL 23, mysqlnd 24, mysqli 25,
+Zend OPcache 26, pcntl 27, PDO 28, pdo_mysql 29,
+pdo_sqlite 30, Phar 31, posix 32, random 33,
+Reflection 34, session 35, SimpleXML 36, sockets 37,
+sodium 38, tokenizer 39, uri 40, xml 41,
+xmlreader 42, xmlwriter 43, zip 44, redis 45).
+Bug found by the first full .phpt run: moving the
+mbstring function table after dom dropped the
+set_current_module(standard) restore it used to carry,
+so every standard function attributed to json
+(7 rust-only: reflection 013/019/
+ReflectionFunction_getExtension(Name),
+get_extension_funcs_basic, bug61116, sapi/cli 004).
+Restored before the standard table; probe and the
+rerun confirm standard attribution.
+
+Their 192 .phpt join the comparison set: sodium
+31 pass / 1 skip, calendar 48 / 6, exif 100 pass /
+6 both-fail (bug68113, bug68113-mb, bug72094,
+bug72603, bug72618, bug77563, identical both sides),
+0 rust-only in the new area. Set widened
+20,276 -> 20,468/22,804, uncovered 2,528 -> 2,336.
+H3 and H8 closed.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,159/1,159 (A 731, B 339, small 89).
+First final: A 728/732 (4 stale module-table
+expectations, corrected to oracle-measured values),
+full .phpt rust-only 12 (5 intl oom + the 7 standard-
+attribution above, since fixed). Final2 was
+interrupted by a service restart during the phpt
+rest2 chunk (A 728/732 incl. 2 stale expectations
+since corrected + head_size/nul server flakes;
+partial chunk jsons kept in
+tmp/r527/phpt-r527-final2partial, not counted).
+Final3 (builds all RC=0): A 731/732 (sole failure
+the stale module-number list in modes_round31,
+corrected to the oracle numbers above), B 339,
+small 89; A rebuilt and rerun whole: 732/732.
+Final total **1,160/1,160** (A 732 incl. +1 e2e
+round527_sodium_calendar_exif_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89). Full .phpt, set 20,468/22,804, uncovered
+2,336: all 16 chunks EXIT:0, merge totals asserted.
+Oracle 17,437 pass / 367 fail / 2,664 skip, rust
+17,433 / 371 / 0 notrun, rust-only 5 (intl oom x5,
+unchanged vs R526), oracle-only 1 (bug54514),
+both-fail 366 (in: 6 exif + phar bug13727, the
+latter oracle-only in R526). kind-diff vs R526: 9
+(string(N) 1, truncation 4, mail_log 2, unclassified
+2 = phar gh20732 chunk-cwd x2 sides); vs R487
+anchor: 20 (string(N) 10, truncation 4, mail_log 2,
+Build Date 4, unclassified 0).
+refactor/pure-rust not touched; main only.
+
+## Next round (528): H5 pdo_pgsql / H9 ldap batch
+
+sodium+calendar+exif landed (H3+H8 closed). Next:
+H5 pdo_pgsql, H9 ldap, then bcmath/WordPress.
+Absent surface: igbinary/msgpack/phpser serializers
+(separate PECL extensions). Standing gaps: CGI SAPI,
+JIT, preload, live MySQL. README slim.
+
+## Round 528 (2026-12-17): H5 pdo_pgsql + H9 ldap + pgsql landed
+
+Inventory: ext/pdo_pgsql 4 C TUs (pdo_pgsql.c 221 +
+pgsql_driver.c 1,522 + pgsql_statement.c 972 +
+pgsql_sql_parser.c 551, the last re2c-generated),
+ext/ldap ldap.c 4,350, ext/pgsql pgsql.c 6,461;
+14,077 C lines, 6 TUs c2rust-translated into
+crates/ext (82,012 Rust lines). System libpq 16.16 +
+OpenLDAP 2.6.10 (+ Cyrus SASL) both sides (.debs in
+tmp/r528/debs, headers in tmp/r528/root; crates/ext/
+build.rs links -lpq -lldap -llber -lsasl2). Oracle
+rebuilt with its original configure options plus
+--with-pdo-pgsql --with-pgsql --with-ldap
+--with-ldap-sasl, no php-src modification. Surfaces
+(probed --re/--ri, byte-identical oracle vs rust for
+all three): ldap #22 (56 functions, 96 constants,
+LDAP\Connection/Result/ResultEntry, 1 ini
+ldap.max_links), pdo_pgsql #31 (0 functions,
+Pdo\Pgsql, 0 ini, PDO drivers mysql/pgsql/sqlite),
+pgsql #33 (121 functions, 75 constants,
+PgSql\Connection/Result/Lob, 6 ini). 49 modules,
+redis last #48, cli_server 49. get_loaded_extensions
+order, all 1,917 internal functions, 278 declared
+classes and constant categories byte-identical (dump
+probe). Fixups: opaque extern types, bitfield
+accessors, VaListImpl; ldap/pgsql ini registration
+stripped from the per-request MINIT (tables Once in
+INI_INIT, GINIT before ini registration); pdo_pgsql
+has no globals/ini. New TU version strings read
+8.5.15-dev (current php-src) on both sides; older
+modules still 8.5.14-dev, as before.
+Live servers both sides: PostgreSQL 16.16 on
+127.0.0.1:5432 (db test) + OpenLDAP slapd 2.6.10 on
+ldap://127.0.0.1:389 and ldaps://127.0.0.1:636
+(dc=my-domain,dc=com, TLS cert for ldap_start_tls);
+the live e2e probe (pg_connect/query_params/fetch,
+Pdo\Pgsql prepare/getPid/escapeIdentifier, ldap
+bind/read/escape) is byte-identical oracle vs rust.
+Bug found by the new-area .phpt run: 2 rust-only
+(pdopgsql_setNoticeCallback_gc_statement/teardown) —
+upstream pdo_dbh_free_storage sets dbh->is_closed=1
+(non-persistent) before the rollback and pdo_pgsql's
+notice handler checks it; the round-20 translation
+predated it, so the ROLLBACK notice fired into the
+GC-collected callback. Fixed in ext_pdo_pdo_dbh.rs;
+rerun passes both.
+Their 334 .phpt join the comparison set: pdo_pgsql
+79 pass / 4 skip, ldap 134 pass / 1 both-fail
+(ldap_sasl_bind_error, identical both sides) /
+10 skip, pgsql 93 pass / 13 skip; 0 rust-only in the
+new area. Set widened 20,468 -> 20,802/22,804,
+uncovered 2,336 -> 2,002. H5 and H9 closed; the
+H1-H10 handoff list is now fully closed.
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,160/1,160 (A 732, B 339, small 89).
+The round was interrupted by a service restart
+after the fix above (servers and the libsqlite3/
+libonig/libzip/libgd/libpq dev symlinks dropped;
+restored, PG re-initdb'd) and resumed from the
+partial tree without discarding it. First final:
+A 729/733 (3 stale expectations corrected to
+oracle-measured values: function count 1740 -> 1917,
+PDO drivers [mysql,sqlite] -> [mysql,pgsql,sqlite]
+x2; plus the known cli_server head_size R65 flake),
+B 339, small 89. A rebuilt and rerun whole: 733/733.
+Final total **1,161/1,161** (A 733 incl. +1 e2e
+round528_pdo_pgsql_ldap_pgsql_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+Full .phpt, set 20,802/22,804, uncovered 2,002:
+first run all 16 chunks EXIT:0, merge totals
+asserted, oracle 17,746 pass / 367 fail / 2,689
+skip, rust 17,736 / 377 / 0 notrun, rust-only 12
+(5 intl oom + 7 proc_open/pcntl_exec children dying
+on the dropped libzip.so.4 symlink, environment not
+engine). Symlinks restored and chunks a-d + rest3
+rerun (all EXIT:0): final merged oracle 17,746 /
+367 / 2,689, rust 17,743 / 370 / 0 notrun,
+rust-only 5 (intl oom x5, unchanged vs R527),
+oracle-only 2 (runtime_compile_time + bug54514
+known flakes), both-fail 365 (in: ldap_sasl_bind_
+error; out: curl_upkeep_001 + phar bug13727).
+kind-diff vs R527: 23 (string(N) 13, truncation 4,
+mail_log 2, unclassified 4 = exif bug68113-mb pid
+x2 sides + phar gh20732 chunk-cwd x2 sides);
+vs R487 anchor: 18 (string(N) 8, truncation 4,
+mail_log 2, Build Date 4, unclassified 0).
+refactor/pure-rust not touched; main only.
+
+## Next round (529): bcmath / WordPress
+
+pdo_pgsql+ldap+pgsql landed (H5+H9 closed, H1-H10
+all closed). Next: bcmath, then WordPress (test
+suite expected to need a MySQL test database; live
+MySQL success path still unverified, no MySQL
+service on this machine). Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions). Standing gaps: CGI SAPI, JIT, preload,
+live MySQL. README slim.
+
+## Round 529 (2026-12-17): bcmath landed
+
+Inventory: ext/bcmath 24 C TUs (bcmath.c 1,921 lines +
+libbcmath/src 23 files 3,111 lines; 5,032 C lines),
+170 .phpt. All 24 TUs c2rust-translated into crates/ext
+(16,180 Rust lines incl. fixups). Oracle rebuilt with
+its original configure options plus --enable-bcmath,
+no php-src modification. Surface (probed --re/--ri,
+byte-identical oracle vs rust): bcmath #7, 14 functions
+(bcadd..bcround), 1 class BcMath\Number (final readonly,
+Stringable, virtual value/scale), 0 constants, 1 ini
+(bcmath.scale, PHP_INI_ALL, default 0), no deps,
+version 8.5.15-dev. 50 modules, redis last #49,
+cli_server 50; calendar..zip +1. get_loaded_extensions
+order (...,zlib,bcmath,calendar,ctype,...), all 1,931
+internal functions (bcadd..bcround between
+inflate_get_read_len and cal_days_in_month), 279
+declared classes (BcMath\Number between DeflateContext
+and CurlHandle) and constant categories (no bcmath
+category) byte-identical (dump probe). Fixups: opaque
+extern types; __m128i_u typedef in convert/str2num
+(after ext_mbstring_mbstring); zend_safe_address
+inline asm (c2rust_asm_casts, not a dependency) in
+libbcmath init replaced by checked arithmetic (after
+ext_pcre); BC_POW_10_LUT u64->size_t casts in div;
+ini registration stripped from the per-request MINIT
+(table Once in INI_INIT, GINIT before ini registration:
+bc_precision=0, arena NULL, bc_init_numbers allocates
+the persistent _zero_/_one_/_two_). gen-shim audit: no
+bcmath/bc_ symbol in either shim file, nothing stubbed.
+MINIT per request between zlib and calendar; no
+RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
+(unregister ini) never called like gd/curl. bcscale()
+ini sync and per-request restore probed identical
+(--repeat 3 both sides).
+
+Its 170 .phpt join the comparison set: 168 pass /
+1 both-fail (gh17398, memory-limit EXPECTF, identical
+both sides) / 1 skip, 0 rust-only in the new area.
+Set widened 20,802 -> 20,972/22,804, uncovered
+2,002 -> 1,832.
+
+Toolchain: service restarts interrupted the round
+three times. (1) During baseline scanner A: builds all
+RC=0 before it, libsqlite3/libonig dev symlinks
+dropped; baseline tests rerun whole on the pre-change
+binaries with the local tmp/r528+tmp/r527 libs on
+LD_LIBRARY_PATH. (2) During the phpt rerun chunks:
+PostgreSQL/slapd and the libpq.so.5 system symlink
+dropped; PG re-initdb'd from a /tmp copy of the r528
+root (nobody cannot traverse the home tree after the
+restart), slapd restarted from the r528 config/data,
+libpq.so.5 symlink restored. (3) libzip.so.4 was
+missing during the first rest3 rerun (pcntl_exec_2
+child could not load it); present again afterwards
+and rest3 rerun whole. refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0; first attempt interrupted by restart during A,
+tests rerun whole): 1,161/1,161 (A 733, B 339,
+small 89). First final: builds all RC=0, A 732/734
+(2 stale expectations corrected to oracle-measured
+values: function_exists('bcadd') false -> true,
+internal function count 1917 -> 1931), B 339,
+small 89. A rebuilt and rerun whole: 734/734.
+Final total **1,162/1,162** (A 734 incl. +1 e2e
+round529_bcmath_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+Full .phpt, set 20,972/22,804, uncovered 1,832:
+first run all 16 chunks EXIT:0, merge totals
+asserted, oracle 17,915 pass / 367 fail / 2,690
+skip, rust 17,904 / 378 / 0 notrun, rust-only 12
+(5 intl oom + 7 proc_open/pcntl_exec children dying
+on the dropped libpq.so.5 symlink, environment not
+engine). Symlink restored and chunks a-d + rest3
+rerun (all EXIT:0; rest3 twice, see toolchain note):
+final merged oracle 17,915 / 367 / 2,690, rust
+17,911 / 371 / 0 notrun, rust-only 5 (intl oom x5,
+unchanged vs R528), oracle-only 1 (bug54514),
+both-fail 366 (in: bcmath gh17398; out:
+runtime_compile_time oracle-only flake passed).
+kind-diff vs R528: 47 (string(N) 31, truncation 8,
+mail_log 2, unclassified 6 = exif bug68113-mb pid
+x2 sides + phar gh20732 chunk-cwd x2 sides +
+open_basedir_linkinfo int 99->97 x2 sides); vs R487
+anchor: 10 (truncation 4, mail_log 2, Build Date 4,
+unclassified 0).
+
+## Next round (530): WordPress
+
+bcmath landed; the H1-H10 handoff list stays fully
+closed and the extension queue from R526-R528 is
+done. Next: WordPress (test suite expected to need
+a MySQL test database; live MySQL success path still
+unverified, no MySQL service on this machine).
+Absent surface: igbinary/msgpack/phpser serializers
+(separate PECL extensions). Standing gaps: CGI SAPI,
+JIT, preload, live MySQL. README slim.
+
+## Round 530 (2026-12-17): WordPress compatibility start
+
+Roadmap last framework. WordPress/WordPress cloned shallow
+to ~/workspace/wordpress at bee3ab434d9ec5495d7b3b1aa473a28a75a9f710
+(2026-12-17, $wp_version 7.3-alpha-66050); that repo is the
+built release tree and carries no test suite, so the suite
+ran from WordPress/wordpress-develop cloned shallow to
+~/workspace/wordpress-develop at
+b4b603556bd42ad197d912012215d738bfb530b1 (2026-12-17,
+7.3-alpha-65762-src). No WP source or test modified;
+wp-tests-config.php created locally from the sample
+(outside this repo, gitignored there), and a test-generated
+qunit fixture change was reverted afterwards, tree clean.
+
+MySQL test DB: no server on the machine, so MariaDB
+10.11.14 debs were apt-downloaded to tmp/r530/debs
+(mariadb-server-core, mariadb-client-core, mariadb-common,
+libmariadb3, galera-4, libaio1t64, liburing2, libsnappy1v5,
+liblz4-1, libzstd1, libnuma1, libpcre2-8-0), extracted to
+tmp/r530/root, mariadb-install-db into tmp/r530/data, and
+mariadbd run locally on 127.0.0.1:3307 (socket
+tmp/r530/run/mysqld.sock, db wordpress_test, user wp).
+Live MySQL success path verified on both sides before the
+suite: mysqli connect/server_info/query and PDO mysql
+query byte-identical oracle vs rust (10.11.14-MariaDB),
+closing the standing live-MySQL unverified gap for the
+mysqli/pdo_mysql path WP uses. PHPUnit 9.6.39 +
+yoast/phpunit-polyfills 1.1.5 installed in a side tools
+dir (tmp/r530/tools), WP tree untouched.
+
+Missing-extension inventory, empirical: every
+extension_loaded() name in WP src+tests probed on both
+sides. Present both: mbstring, openssl, sodium, sockets,
+fileinfo, iconv, zlib, xmlreader, xml, pcre, mysqlnd,
+hash, gd, plus exif and intl (landed R527/R518) and
+mysqli/pdo_mysql/bcmath/gmp/curl/zip/dom/simplexml/
+ctype/tokenizer/json. Absent both sides (oracle too, so
+WP optional paths skip identically): imagick, ftp, ssh2,
+gettext, xdiff, Tidy, suhosin, libsodium (old name).
+No missing extension blocks WP; none landed this round.
+
+Suite run: default phpunit.xml.dist groups (ajax,
+ms-files, ms-required, external-http and
+html-api-web-platform-tests excluded by the config;
+multisite suite not run), 16 chunks by contiguous file
+blocks over the 1,677 test files plus the
+restapi-autosave suite separately last, same chunking
+both sides, junit per chunk, test-by-test diff.
+Oracle: 34,490 tests, 4,606,649 assertions, 34,330 pass /
+149 skipped / 10 failures / 1 error / 85 warnings /
+1 risky. Rust: 34,490 tests, 4,606,651 assertions,
+34,329 pass / 149 skipped / 11 failures / 1 error /
+85 warnings. Junit unique-name diff (34,147 names; the
+343 difference is duplicate testcase names in the junit
+output): rust-only 1, oracle-only 1, both-fail 11,
+skip-diff 0, no test present on only one side.
+Both single-side items are cross-run contamination, not
+engine bugs, verified by clean single-file reruns:
+rust-only Tests_Theme_ThemeDir::test_broken_themes saw
+empty themes/foo + themes/foo-themes dirs left by the
+oracle chunk's test_theme_dir_slashes failure (both-fail
+in chunk context; the file alone passes 10/10, 95
+assertions, identical both sides after removing the
+dirs); oracle-only Db_DbDelta_Test::test_creating_a_table
+(risky, table already exists) came from an aborted
+preliminary chunk run of this round. Both-fail 11 are
+environment/build state identical both sides: font
+collection JSON tests x6, wp_http_validate_url x3 (DNS
+environment), script-modules dist file missing x1 (npm
+build assets absent from src), test_theme_dir_slashes
+x1 (chunk-context theme-directory state).
+No contained engine bug found, no php-rust code change
+this round, so no baseline/final local run and no full
+.phpt rerun: R529 numbers stand (tests 1,162/1,162,
+A 734 + B 339, php -m 50 modules, .phpt set
+20,972/22,804, uncovered 1,832, rust-only 5, kind-diff
+47, anchor 10). A service restart after rust chunk15
+dropped MariaDB and the libsqlite3/libonig dev symlinks
+(plus libzip/libgd/libpq runtime symlinks); MariaDB was
+restarted from the same datadir, symlinks restored /
+LD_LIBRARY_PATH pointed at ~/.local/php-rust-libs, and
+the rust autosave suite then ran clean (43/43, same as
+oracle). refactor/pure-rust not touched; main only.
+
+## Next round (531): largest uncovered extension / WP groups
+
+WordPress start done: suite essentially at oracle parity
+(34,329 vs 34,330 pass, the 1 difference verified
+contamination). Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group; optional imagick/ftp/gettext absent
+both sides. .phpt uncovered 1,832 by area: ext/soap 632,
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113, ext/xsl 86,
+sapi/phpdbg 76, ext/ftp 65, ext/dba 63, ext/odbc 55,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi
+25, ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/soap (largest uncovered block) or the WP
+multisite/ajax groups. Absent surface: igbinary/msgpack/
+phpser serializers (separate PECL extensions). Standing
+gaps: CGI/FPM/phpdbg SAPIs, JIT, preload. README slim.
+
+## Round 531 (2026-12-17): ext/soap landed
+
+Inventory: ext/soap 7 C TUs (soap.c 4,745 + php_encoding.c
+3,761 + php_sdl.c 3,605 + php_schema.c 2,643 + php_http.c
+1,642 + php_packet_soap.c 454 + php_xml.c 363 = 17,213 C
+lines), 632 .phpt. All 7 TUs c2rust-translated into
+crates/ext (82,187 Rust lines incl. fixups). Oracle rebuilt
+with its original configure options plus --enable-soap, no
+php-src modification; oracle also builds php-cgi, so the
+soap tests needing CGI/server fail identically on both
+sides under the runner (recorded below, not excluded).
+Surface (probed --re/--ri, byte-identical oracle vs rust):
+soap #41, 2 functions (use_soap_error_handler,
+is_soap_fault), 8 classes (SoapClient, SoapVar, SoapServer,
+SoapFault, SoapParam, SoapHeader, Soap\Url, Soap\Sdl),
+81 constants, 5 ini (soap.wsdl_cache_*), deps date+libxml
+Required, session Optional, version 8.5.15-dev. 51
+modules, redis last #50, cli_server 51; sockets..zip +1.
+get_loaded_extensions order (...,SimpleXML,soap,sockets,
+sodium,...), all 1,933 internal functions
+(use_soap_error_handler/is_soap_fault between
+simplexml_import_dom and socket_select), 287 declared
+classes and constant categories (...,exif,soap,sockets,...)
+byte-identical (dump probe). Fixups: opaque extern types,
+bitfield accessors (soap/http); GINIT (php_soap_init_globals)
++ ini table Once in INI_INIT, stripped from the per-request
+MINIT (RINIT resets per-request globals, mem_cache/
+decode_depth persist); php_soap_prepare_globals +
+soap_lang_en Once-guarded in the MINIT; soap_error_handler
+re-installed per request, old handler captured only when
+the current handler is not already the soap one (server
+mode does not reset zend_error_cb between requests).
+gen-shim audit: no soap symbol in either shim file, nothing
+stubbed; link clean against system libxml2 (already linked
+since R491).
+Bug found by the expanded .phpt set: arginfo_zpp_mismatch
+(+strict) rust-only. After a SoapFault bailout
+(SoapClient::__construct(null) in nonWSDL mode), the next
+TypeError became a fatal and warnings lost their location:
+locals live across __sigsetjmp/longjmp in
+SOAP_CLIENT/SERVER_BEGIN/END_CODE (_old_handler,
+_old_error_code/object/version, _old_in_compilation,
+_old_current_execute_data, _old_stack_top, _bailout, and
+__orig_bailout at plain zend_try sites) were kept in
+registers that siglongjmp clobbers, so END_CODE restored
+garbage in_compilation/current_execute_data. Fixed in the
+fixup by forcing stack slots and volatile-reading them
+after the setjmp (C volatile-local equivalent); minimal
+repro and both arginfo tests then pass, soap e2e unchanged.
+
+Its 632 .phpt join the comparison set: 609 pass /
+12 both-fail (GHSA-4646, SoapServer handle_non_existing_
+WSDL x2, bug69137, bug76348, dtd_named_like_root,
+server011/012, soapaction_empty_body x4 — CGI/server
+environment, identical both sides) / 11 skip, 0 rust-only
+in the new area. Set widened 20,972 -> 21,604/22,804,
+uncovered 1,832 -> 1,200 (21,604 + 1,200 = 22,804).
+
+Toolchain: service restarts interrupted the .phpt run
+three times (libsqlite3/libonig/libzip/libgd/libpq dev and
+runtime symlinks dropped, PostgreSQL/slapd down, /tmp
+cleared). First full run: 15/16 chunks EXIT:0, rest3
+killed mid-run at exif (partial json 3,316/4,452);
+symlinks restored (libpq/libzip/libgd/libldap/liblber/
+libsasl2/libsodium re-pointed at ~/.local/php-rust-libs),
+PG re-started from a /tmp copy of the r528 root+pgdata
+(nobody cannot traverse the home tree), slapd restarted,
+rest3 rerun whole. First merged: oracle 18,501 pass /
+403 fail / 2,700 skip, rust 18,481 / 423, rust-only 29
+(5 intl oom + 2 arginfo soap bug above + 14 curl + 6
+proc_open + zip bug40228 + pcntl_exec_2, the last 22
+children dying on dropped libpq/libzip symlinks /
+curl server startup in the restart window). After the
+volatile fix and symlink restore, chunks a-d + rest2 +
+rest3 + z0 rerun (one rerun batch itself killed by a
+restart before any chunk finished; rest3 then rerun
+alone, then a-d/rest2/z0): final merged oracle 18,525 /
+379 / 2,700, rust 18,521 / 383 / 0 notrun, rust-only 5
+(intl oom x5, unchanged vs R529), oracle-only 1
+(bug54514), both-fail 378 (in: 12 soap; out: 0).
+kind-diff vs R529: 35 (string(N) 21, truncation 8,
+mail_log 2, unclassified 4 = exif bug68113-mb pid x2
+sides + phar gh20732 chunk-cwd x2 sides); vs R487 anchor:
+14 (string(N) 4, truncation 4, mail_log 2, Build Date 4,
+unclassified 0). refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,162/1,162 (A 734, B 339, small 89). First final:
+A 734/735 (1 stale expectation corrected to the
+oracle-measured constant-category order with soap), B 339,
+small 89; A rebuilt and rerun whole: 735/735. After the
+volatile fix, final rebuilt whole: A 734/735 (known
+cli_server head_size R65 flake), rerun A 733/735 (R65 +
+cli_server router_decline R44 flake; both pass single-run),
+rerun A whole: 735/735. Final total **1,163/1,163**
+(A 735 incl. +1 e2e round531_soap_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+
+## Next round (532): largest uncovered extension / WP groups
+
+soap landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 1,200 by area:
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113, ext/xsl 86,
+sapi/phpdbg 76, ext/ftp 65, ext/dba 63, ext/odbc 55,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi
+25, ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/xsl or ext/ftp (largest landable uncovered
+extensions; zend_test/fpm/phpdbg are test/SAPI surfaces)
+or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions). Standing gaps: CGI/FPM/phpdbg SAPIs, JIT,
+preload. README slim.
+
+## Round 532 (2026-12-17): ext/xsl landed
+
+Inventory: ext/xsl 2 C TUs (php_xsl.c 357 +
+xsltprocessor.c 872 = 1,229 C lines), 86 .phpt. Both TUs
+c2rust-translated into crates/ext (10,857 Rust lines incl.
+fixups). libxslt dev headers were absent system-wide
+(runtime libxslt.so.1/libexslt.so.0 present); libxslt1-dev
++ libxslt1.1 1.1.39 debs apt-downloaded to tmp/r532/debs,
+extracted to tmp/r532/root (headers incl. libexslt,
+libxslt.so/libexslt.so dev symlinks, pkgconfig prefix
+rewritten to tmp/r532/root/usr), dev symlinks also in
+~/.local/php-rust-libs for restart recovery. Oracle rebuilt
+with its original configure options plus --with-xsl
+(PKG_CONFIG_PATH tmp/r532/pkgconfig first), no php-src
+modification; HAVE_XSL + HAVE_XSL_EXSLT both defined.
+Surface (probed --re/--ri, byte-identical oracle vs rust):
+xsl #49, 0 functions, 1 class (XSLTProcessor, 13 methods,
+4 properties), 14 constants (XSL_CLONE_*/XSL_SECPREF_*,
+LIBXSLT_VERSION 10139 / "1.1.39", LIBEXSLT_VERSION 821 /
+"0.8.21"), 0 ini, deps libxml+dom Required, version
+8.5.15-dev. 52 modules, redis last #51, cli_server 52;
+zip/redis/cli_server +1. get_loaded_extensions order
+(...,xmlreader,xmlwriter,xsl,zip,redis), all 1,933
+internal functions (unchanged, xsl adds none), 288 declared
+classes (...,XMLWriter,XSLTProcessor,ZipArchive,...) and
+constant categories (...,dom,xml,xsl:14) byte-identical
+(dump probe); php -m identical both sides (52 modules).
+Fixups: opaque extern types, bitfield accessors, variadic
+VaListImpl for xsl_libxslt_error_handler; no GINIT/ini/
+RINIT in the C module entry, MINIT per request between
+xmlwriter and zip; exsltRegisterAll +
+xsltRegisterExtModuleFunction x2 (php:function /
+php:functionString) + xsltSetGenericErrorFunc Once-guarded
+in the translation (process-global libxslt registrations;
+MSHUTDOWN never called like soap/gd). gen-shim audit: no
+xsl symbol in either shim file, nothing stubbed; link
+-lexslt -lxslt via crates/ext/build.rs (runtime
+libxslt.so.1/libexslt.so.0 are system libraries).
+
+Its 86 .phpt join the comparison set: 83 pass /
+1 both-fail (xslt009 stream-wrapper document(), identical
+both sides) / 2 skip, 0 rust-only in the new area. Set
+widened 21,604 -> 21,690/22,804, uncovered 1,200 -> 1,114
+(21,690 + 1,114 = 22,804).
+
+Toolchain: service restarts interrupted the round twice
+(libsqlite3/libonig dev symlinks dropped, PostgreSQL/slapd
+down, /tmp cleared). (1) Before the .phpt run: symlinks
+re-pointed into ~/.local/php-rust-libs, PG re-started from
+a /tmp copy of the r528 root+pgdata, slapd restarted from
+the r528 config/data. (2) Mid first .phpt run (only
+opcache chunk EXIT:0, partial jsons); servers restored the
+same way and the full 16 chunks rerun whole. First merged:
+oracle 18,607 pass / 382 fail / 2,701 skip, rust 18,596 /
+393, rust-only 13 (5 intl oom + pcntl_exec_2 + 6 proc_open
+children dying on dropped libpq.so.5/libzip.so.4 runtime
+symlinks + touch_basic known flake), oracle-only 2
+(bug54514 + runtime_compile_time oracle-only flake),
+both-fail 380. libpq.so.5 system symlink restored to
+~/.local/php-rust-libs, ~/.local added to the rerun
+LD_LIBRARY_PATH, chunks a-d + rest3 rerun whole: final
+merged oracle 18,608 / 381 / 2,701, rust 18,605 / 384 /
+0 notrun, rust-only 5 (intl oom x5, unchanged vs R531),
+oracle-only 2 (bug54514, runtime_compile_time flake),
+both-fail 379 (in: xslt009; out: 0). kind-diff vs R531:
+43 (string(N) 31, truncation 4, mail_log 2, unclassified
+6 = exif bug68113-mb pid x2 sides + phar gh20732
+chunk-cwd x2 sides + open_basedir_linkinfo int x2 sides);
+vs R487 anchor: 20 (string(N) 10, truncation 4, mail_log
+2, Build Date 4, unclassified 0). refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,163/1,163 (A 735, B 339, small 89). First final:
+A 734/736 (1 stale expectation corrected to the
+oracle-measured constant-category order with xsl last +
+known cli_server head_size R65 flake), B 339, small 89;
+A rebuilt and rerun whole: 735/736 (R65 flake
+again; passes single-run, as does round532_xsl_landing),
+rerun A whole: 736/736. Final total
+**1,164/1,164** (A 736 incl. +1 e2e round532_xsl_landing,
+B 339 byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+
+## Next round (533): largest uncovered extension / WP groups
+
+xsl landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 1,114 by area:
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113,
+sapi/phpdbg 76, ext/ftp 65, ext/dba 63, ext/odbc 55,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi
+25, ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/ftp (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, ffi next by
+size) or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.

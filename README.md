@@ -10,39 +10,25 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-17，第 525 轮）
+## 当前状态（2026-12-17，第 532 轮）
 
-- 第 525 轮完成：**phpredis 落地**（PECL redis
-  6.3.0RC1，12 个 C 文件 + 自带 liblzf 2 个，
-  c2rust 翻译进新 crate `crates/redis`）。
-  session + json 序列化、lzf/zstd/lz4 压缩；
-  igbinary/msgpack/phpser 是独立 PECL 扩展，
-  未启用（缺席面如实记录，套件对应测试双边
-  同跳过）。`php -m` 41 个模块（redis 为
-  #40），`--ri/--re redis` 与 C 版逐字节相同，
-  7 类 / 0 函数 / 36 个 ini 项。
-- phpredis 自带套件（真实 redis-server 7.0.15，
-  单机/TLS/集群/哨兵全套）与 C 版逐测试对比：
-  双边均为通过 593 / 跳过 149 / 失败 1（共
-  743），逐测试差异为 0；唯一失败是双边同犯
-  的 session 锁重试计时界（本机负载下超界）。
-  PECL 不计入 22,804 台账，单独记录。
-  套件还暴露并修复一个既有 bug：json GINIT
-  从未被 harness 调用，php_json_encode() 的
-  深度上限为 0，数组/对象 JSON 丢闭合括号。
-- 本地测试：基线 1,155/1,156（1 个已知服务器
-  抖动）；终跑 **1,157/1,157**（A 729、B 339、
-  小目标 89，新增 phpredis e2e 1 个在 A）。
-- .phpt 对比组：**20,146 / 22,804**，未覆盖
-  **2,658**（不变）。oracle 通过 17,088 /
-  失败 360 / 跳过 2,698；Rust 通过 17,084 /
-  失败 364。
-- Rust 独有失败（C 版能过、Rust 版没过）：**6
-  个** = intl oom 5 + touch_basic 已知抖动 1；
-  oracle 独有 2 个（已知抖动）。
-- 下一步：H3 sodium / H4 pcntl+posix / H5
-  pdo_pgsql / H8 calendar+exif / H9 ldap 扩展
-  批，其后 bcmath/WordPress。
+- 第 532 轮完成：**ext/xsl 落地**（2 个 C 翻译单元
+  机械翻译进 crates/ext；C 版 oracle 加 `--with-xsl`
+  重建，libxslt 1.1.39 + libexslt 0.8.21）。xsl #49：
+  0 函数、1 类（XSLTProcessor，13 方法）、14 常量、
+  0 ini；`php -m` 52 个模块，`--re xsl`/`--ri xsl`
+  与 C 版逐字节一致。
+- 本地测试 **1,164/1,164**（A 736、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。xsl 的 86 个
+  .phpt 全部纳入对比：83 过 / 1 双边同失败 /
+  2 跳过，新区 Rust 独有失败 0。
+- .phpt 对比组 **21,690 / 22,804**，未覆盖 **1,114**，
+  Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
+  18,608 过 / 381 失败 / 2,701 跳过，Rust 版
+  18,605 / 384。
+- 下一步：ext/ftp（未覆盖中可落地的最大扩展），
+  或 WP multisite/ajax 测试组。框架路线
+  Composer → Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
 
@@ -54,10 +40,17 @@ dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
 xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、tokenizer、gmp、fileinfo、zlib、session、sockets、mbstring、
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite、
 intl（stage 1-6 全部完成：22 类/187 函数/170 常量，含 ResourceBundle/Spoofchecker/breakiter 家族/UConverter/IntlChar）、
-redis（PECL phpredis 6.3.0RC1：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）。
+redis（PECL phpredis 6.3.0RC1：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）、
+pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）、
+sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常量）、
+exif（4 函数/1 常量/6 ini）、ldap（56 函数/96 常量/3 类/1 ini）、
+pdo_pgsql（Pdo\Pgsql）、pgsql（121 函数/75 常量/3 类/6 ini）、
+bcmath（14 函数/BcMath\Number/1 ini）、
+soap（2 函数/8 类/81 常量/5 ini）、
+xsl（XSLTProcessor/14 常量）。
 
 仍阻塞：JIT、
-preload、CGI 等其它 SAPI、live MySQL 成功路径。
+preload、CGI/FPM/phpdbg 等其它 SAPI。
 
 ## 构建与测试
 

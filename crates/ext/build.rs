@@ -40,4 +40,23 @@ fn main() {
     // installed via apt; oracle rebuilt --with-gmp links -lgmp
     // the same way).
     println!("cargo:rustc-link-lib=gmp");
+    // Round 527: system libsodium for ext/sodium (libsodium-dev
+    // 1.0.18 via apt .deb in tmp/r527/debs; oracle rebuilt
+    // --with-sodium links -lsodium the same way).
+    println!("cargo:rustc-link-lib=sodium");
+    // Round 528: system libpq 16.16 for ext/pdo_pgsql + ext/pgsql
+    // and OpenLDAP 2.6.10 (+ Cyrus SASL) for ext/ldap (libpq-dev /
+    // libldap-dev .debs in tmp/r528/debs; oracle rebuilt
+    // --with-pdo-pgsql --with-pgsql --with-ldap --with-ldap-sasl
+    // links -lpq -lldap -llber -lsasl2 the same way).
+    println!("cargo:rustc-link-lib=pq");
+    println!("cargo:rustc-link-lib=ldap");
+    println!("cargo:rustc-link-lib=lber");
+    println!("cargo:rustc-link-lib=sasl2");
+    // Round 532: system libxslt 1.1.39 + libexslt 0.8.21 for
+    // ext/xsl (libxslt1-dev .deb in tmp/r532/debs, extracted to
+    // tmp/r532/root; oracle rebuilt --with-xsl links -lexslt
+    // -lxslt the same way; runtime .so.1/.so.0 are system).
+    println!("cargo:rustc-link-lib=xslt");
+    println!("cargo:rustc-link-lib=exslt");
 }

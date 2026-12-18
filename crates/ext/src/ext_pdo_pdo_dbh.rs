@@ -7191,6 +7191,15 @@ unsafe extern "C" fn pdo_dbh_free_storage(mut std: *mut zend_object) {
     if dbh.is_null() {
         return;
     }
+    // Round 528: upstream pdo_dbh_free_storage sets
+    // dbh->is_closed = 1 (non-persistent) before the rollback;
+    // the round-20 translation predates it. pdo_pgsql's notice
+    // handler checks is_closed, so without this the ROLLBACK
+    // notice fired into the (GC-collected) notice callback
+    // (pdopgsql_setNoticeCallback_gc_*).
+    if !(*dbh).is_persistent() {
+        (*dbh).set_is_closed(true);
+    }
     if !(*dbh).driver_data.is_null()
         && !(*dbh).methods.is_null()
         && (*(*dbh).methods).rollback.is_some()
