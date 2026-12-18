@@ -130,6 +130,7 @@ use php_c2rust_ext::ext_ffi_ffi as ffi;
 use php_c2rust_ext::ext_odbc_php_odbc as odbc;
 use php_c2rust_ext::ext_tidy_tidy as tidy;
 use php_c2rust_ext::ext_pdo_firebird_pdo_firebird as pdofb;
+use php_c2rust_ext::ext_snmp_snmp as snmp;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -378,17 +379,17 @@ const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 43;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 32;
 const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 44;
 const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 45;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 47;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 48;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 52;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 53;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 54;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 53;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 54;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 55;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 56;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 57;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 13;
@@ -422,8 +423,8 @@ const INTL_MODULE_NUMBER: ::core::ffi::c_int = 24;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 50;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 52;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 29;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 34;
@@ -457,7 +458,7 @@ const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 41;
 // redis 42 -> 45, cli_server 43 -> 46.
 const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 49;
 // Round 528: ldap #22, pdo_pgsql #31, pgsql #33 (probed oracle
 // --re; oracle rebuilt --with-pdo-pgsql --with-pgsql --with-ldap
 // --with-ldap-sasl, libpq 16.16 + OpenLDAP 2.6.10 both sides).
@@ -467,8 +468,8 @@ const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 48;
 const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 37;
 const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 39;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 57;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 58;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 58;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 59;
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
@@ -478,12 +479,12 @@ const BCMATH_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // --enable-soap, 2 functions, 8 classes, 81 constants, 5 ini).
 // sockets..zip +1, redis 49 -> 50, cli_server 50 -> 51.
 // 51 modules.
-const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 46;
+const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 47;
 // Round 532: xsl #49 (probed oracle --re; oracle rebuilt
 // --with-xsl, 0 functions, XSLTProcessor, 14 constants, 0 ini,
 // deps libxml+dom Required). zip 49 -> 50, redis 50 -> 51,
 // cli_server 51 -> 52. 52 modules.
-const XSL_MODULE_NUMBER: ::core::ffi::c_int = 55;
+const XSL_MODULE_NUMBER: ::core::ffi::c_int = 56;
 // Round 533: ftp #17 (probed oracle --re; oracle rebuilt
 // --enable-ftp, 36 functions, FTP\Connection, 11 constants,
 // 0 ini, FTPS enabled via openssl). gd..zip +1, redis
@@ -512,13 +513,18 @@ const ODBC_MODULE_NUMBER: ::core::ffi::c_int = 31;
 // --with-tidy, libtidy 5.6.0, 24 functions, 2 classes
 // tidy + tidyNode, 161 constants, 2 ini). tokenizer..zip +1,
 // redis 55 -> 56, cli_server 56 -> 57. 57 modules.
-const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 49;
+const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 50;
 // Round 538: PDO_Firebird #35 (probed oracle --re PDO_Firebird;
 // oracle rebuilt --with-pdo-firebird, Firebird 3.0.11 client,
 // 0 functions, 1 class Pdo\Firebird, 0 module constants, 0 ini,
 // dep pdo Required). pdo_mysql..zip +1, redis 56 -> 57,
 // cli_server 57 -> 58. 58 modules.
 const PDO_FIREBIRD_MODULE_NUMBER: ::core::ffi::c_int = 35;
+// Round 539: snmp #46 (probed oracle --re snmp; oracle rebuilt
+// --with-snmp, net-snmp 5.9.4.pre2, 24 functions, 2 classes
+// SNMP + SNMPException, 21 constants, 0 ini, dep spl Required).
+// soap..zip +1, redis 57 -> 58, cli_server 58 -> 59. 59 modules.
+const SNMP_MODULE_NUMBER: ::core::ffi::c_int = 46;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1789,6 +1795,12 @@ pub unsafe fn request_startup() {
         // Once only: re-running it would re-init the hash and
         // drop live persistent connections.
         odbc::zm_globals_ctor_odbc(&raw mut odbc::odbc_globals);
+        // Round 539: snmp GINIT (valueretrieval =
+        // SNMP_VALUE_LIBRARY), same round-33 rule. No ini
+        // entries (probed --ri: NET-SNMP support/version rows
+        // only). Once only: C has no RINIT, so a value set by
+        // snmp_set_valueretrieval persists across requests.
+        snmp::zm_globals_ctor_snmp(&raw mut snmp::snmp_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -2681,6 +2693,10 @@ pub unsafe fn request_startup() {
         soap::soap_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         soap::soap_module_entry.module_number = SOAP_MODULE_NUMBER;
+        // Round 539: snmp entry (#46), stamped like the others.
+        snmp::snmp_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        snmp::snmp_module_entry.module_number = SNMP_MODULE_NUMBER;
         // Round 494: xmlreader entry (#26), stamped like the others.
         xr::xmlreader_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -3053,6 +3069,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "simplexml",
             std::mem::transmute(&raw mut sx::simplexml_module_entry),
+        );
+        // Round 539: snmp between SimpleXML and soap (probed
+        // oracle get_loaded_extensions: ...,SimpleXML,snmp,soap,
+        // sockets,...; php -m same order).
+        registry_add(
+            "snmp",
+            std::mem::transmute(&raw mut snmp::snmp_module_entry),
         );
         // Round 531: soap between SimpleXML and sockets (probed
         // oracle get_loaded_extensions).
@@ -3737,6 +3760,20 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(sxtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // Round 539: snmp table (24 entries) — insertion order after
+    // simplexml, before soap (probed get_defined_functions:
+    // snmpget..snmp_read_mib between simplexml_import_dom and
+    // use_soap_error_handler).
+    set_current_module(std::mem::transmute(&raw mut snmp::snmp_module_entry));
+    let snmptable = &raw const snmp::ext_functions as *const snmp::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(snmptable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -5157,6 +5194,20 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut sx::simplexml_module_entry));
     let result = sx::zm_startup_simplexml(0, SIMPLEXML_MODULE_NUMBER);
     assert_eq!(result, sx::SUCCESS);
+    // Round 539: snmp MINIT, per request, between SimpleXML and
+    // soap (probed oracle classes ...,SimpleXMLIterator,SNMP,
+    // SNMPException,SoapClient,...; constant categories
+    // ...,exif,snmp,soap,sockets,...). init_snmp("snmpapp") +
+    // shutdown_snmp_logging + log handler, object handlers,
+    // SNMP (create_object, property handlers) + SNMPException
+    // (extends spl RuntimeException) + 21 constants; GINIT Once
+    // in INI_INIT, no ini, no RINIT/RSHUTDOWN in the C module
+    // entry; MSHUTDOWN (snmp_shutdown + destroy properties
+    // hash) never called like the other extensions.
+    set_current_module(std::mem::transmute(&raw mut snmp::snmp_module_entry));
+    let result = snmp::zm_startup_snmp(0, SNMP_MODULE_NUMBER);
+    assert_eq!(result, snmp::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 531: soap MINIT, per request, between SimpleXML and
     // sockets (probed oracle classes ...,SimpleXMLIterator,
     // SoapClient,SoapVar,SoapServer,SoapFault,SoapParam,

@@ -342,3 +342,9 @@ pub mod ext_pdo_firebird_pdo_firebird;
 pub mod ext_pdo_firebird_firebird_driver;
 pub mod ext_pdo_firebird_firebird_statement;
 pub mod ext_pdo_firebird_pdo_firebird_utils;
+// Round 539: ext/snmp (1 C TU; oracle rebuilt --with-snmp via
+// pkg-config netsnmp, net-snmp 5.9.4 .debs libsnmp-dev +
+// libsnmp40t64 + libnetsnmptrapd40t64 + snmpd + libsnmp-base +
+// snmp-mibs-downloader + smistrip/libsmi2t64 in tmp/r539/debs,
+// extracted to tmp/r539/root).
+pub mod ext_snmp_snmp;

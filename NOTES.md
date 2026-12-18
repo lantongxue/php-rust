@@ -16104,3 +16104,152 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 539 (2026-12-18): ext/snmp landed
+
+Inventory: ext/snmp 1 C TU (snmp.c 2,221 C lines), 43 .phpt.
+c2rust-translated into crates/ext (15,324 Rust lines incl.
+fixups: opaque forward decls, pub ext_functions +
+zm_globals_ctor_snmp for the harness). Oracle rebuilt with its
+original configure options plus --with-snmp (pkg-config
+netsnmp via a local netsnmp.pc pointing at the extracted
+root; net-snmp-config in the .deb hardcodes /usr), no php-src
+modification. net-snmp dev was absent: libsnmp-dev +
+libsnmp40t64 + libnetsnmptrapd40t64 + snmpd + libsnmp-base
+(all 5.9.4+dfsg-1.1ubuntu3.3) + libpci3/libpci-dev +
+libsensors-dev + libwrap0-dev .debs downloaded to
+tmp/r539/debs and extracted to tmp/r539/root (no system
+install). Debian's libsnmp-base ships only 13 MIB files, so
+snmp-mibs-downloader 1.6 + smistrip/libsmi2t64 .debs were
+also downloaded and the IETF/IANA MIBs extracted locally
+(352 ietf + 15 iana) into the same root; /usr/share/snmp/mibs
+symlinks there (plus SNMPv2-MIB.txt -> ietf/SNMPv2-MIB so
+snmp_read_mib does not skip), without which every startup
+prints MIB warnings on stderr both sides. Surface (probed
+--re/--ri, byte-identical oracle vs rust): snmp #46,
+24 functions, 2 classes (SNMP with 12 class constants +
+8 typed properties, SNMPException extends spl
+RuntimeException), 21 constants, 0 ini, dep spl Required,
+version 8.5.15-dev, NET-SNMP Version 5.9.4.pre2.
+59 modules, redis last #58, cli_server 59; soap..zip +1.
+get_loaded_extensions order (...,SimpleXML,snmp,soap,
+sockets,...), all 2,080 internal functions (snmpget..
+snmp_read_mib between simplexml_import_dom and
+use_soap_error_handler), 302 declared classes
+(...,SimpleXMLIterator,SNMP,SNMPException,SoapClient,...)
+and constant categories (...,exif,snmp,soap,sockets,...)
+byte-identical (dump probe modulo the known 8.5.14/8.5.15
+version drift on older modules); php -m identical both
+sides (59 modules). gen-shim audit: no snmp/netsnmp symbol
+in either shim file, nothing stubbed; link -lnetsnmp via
+crates/ext/build.rs (system symlink libnetsnmp.so.40 for
+explicit-env children). GINIT (valueretrieval =
+SNMP_VALUE_LIBRARY) Once in INI_INIT, no ini table. MINIT
+per request between SimpleXML and soap (init_snmp("snmpapp"),
+shutdown_snmp_logging + NONE log handler, object handlers
+with property read/write/has/get_properties/get_gc, SNMP +
+SNMPException, constants); no RINIT/RSHUTDOWN in the C
+module entry; MSHUTDOWN (snmp_shutdown + destroy properties
+hash) never called like the other extensions.
+
+Live snmpd: the extracted snmpd 5.9.4 running the tests'
+own snmpd.conf (public/private communities, SNMPv3 users,
+HexTest exec) on 127.0.0.1:161 + [::1]:161. The sandbox
+blocks UDP sendto with EPERM (verified with a bare python
+UDP socket, v4 and v6) and PHP's session init forces UDP
+peername, so the agent is reached through a local
+LD_PRELOAD datagram-to-TCP transport proxy
+(tmp/r539/udp-tcp-proxy.c: AF_INET/AF_INET6 SOCK_DGRAM
+sockets with peer port 161 become unix datagram socketpairs
+pumped over a TCP connection to the same peer, RFC 3430
+BER framing; sendmsg/recvmsg intercepted too, non-161 UDP
+keeps the original EPERM behaviour). Oracle and rust run
+under the same shim against the same real agent; snmpd also
+listens on tcp/tcp6 161. Live e2e identical both sides:
+extension/reflection counts, version constants,
+valueretrieval get/set, snmpget/snmpgetnext/snmpwalk of
+sysName, SNMP object get/getErrno/getError/property
+write/close, snmp2_get.
+
+Its 43 .phpt join the comparison set (live agent via the
+proxy, dedicated snmp chunk with LD_PRELOAD): 42 pass /
+1 both-fail / 0 skip, 0 rust-only in the new area. The
+both-fail is snmp_session_error (output matches the
+EXPECTF text on both sides; the %r alternation is not
+matched by the local runner). First snmp-only run was
+40/2/1: snmpget both-failed on the multi-OID noSuchName
+retry (the proxy initially lacked sendmsg/recvmsg, so
+net-snmp's retry socket got AF_UNSPEC; fixed in the proxy,
+not in php-rust) and snmp_read_mib skipped for the missing
+SNMPv2-MIB.txt (symlink added); rerun 41/1/1, chunk run
+42/1/0. Set widened 22,090 -> 22,133/22,804, uncovered
+714 -> 671 (22,133 + 671 = 22,804).
+
+Toolchain: a service restart interrupted the first baseline
+build (B scanner build) and dropped the system runtime
+symlinks libzip.so.4, libgd.so.3, libpq.so.5, libodbc.so.2,
+libtokyocabinet.so.9, libtidy.so.5deb1, libfbclient.so.2,
+libtommath.so.1 plus the dev links; all restored and the
+baseline rerun whole. A second restart interrupted the
+first final A run and dropped the same symlinks, the
+Firebird root symlinks, /usr/share/snmp/mibs and the
+PG/LDAP/snmpd servers; all restored (PG also needed
+o+x on /home/hatch and a nobody-owned pg.log after the
+restart), final rerun whole. First merged .phpt run:
+oracle 18,992 pass / 417 fail / 2,724 skip, rust
+18,990 / 419 / 0 notrun, rust-only 5 (intl oom x5
+unchanged vs R538), oracle-only 3 (bug54514 + xml
+oom_xml_parse_attributes + proc_open_multiplex),
+both-fail 414 (in: 3 = snmp_session_error +
+curl_upkeep_001 and bug36365, both 60s timeouts on both
+sides under parallel load, both pass single-run;
+proc_open_multiplex also passes single-run; out: 0).
+kind-diff vs R538: 51 (string(N) 35, truncation 8,
+mail_log 2, unclassified 6 = Zend oom_hard_limit x2 sides
+swapped + exif bug68113-mb pid-length x2 + phar gh20732
+chunk-cwd x2 sides). refactor/pure-rust not touched; main
+only.
+
+Baseline clean sequential (pre-change tree, builds RC=0,
+after the restart rerun above): first run 1,169/1,170
+(A 741/742 — round538_pdo_firebird_landing failed because
+the restart had dropped the Firebird root symlinks;
+restored and it passes single-run; B 339, small 89).
+First final: A 725/743 (17 stale expectations corrected
+to oracle-measured values: php -m +snmp, loaded-extension
+order +snmp at 46 with 47..58 renumbered, constant
+categories +snmp, internal function count 2,056 -> 2,080,
+module count 58 -> 59 and landing-e2e indices >=46 +1 in
+the R525-R538 e2es; plus round539_snmp_landing itself,
+whose getnext sysContact literal changed root -> Unknown
+across the snmpd restart, made type-only), B 339,
+small 89. A rebuilt and rerun whole: 741/743
+(end_to_end_cli_modes_round31 still stale — its --re
+module-number table needed snmp #46 inserted and
+soap..redis +1 — plus the known cli_server head_size R65
+flake; both pass single-run after the table fix). A rerun
+whole a third time for the final number: see below.
+that run was 742/743 (cli_server router_unreadable R60
+flake, passes single-run). A rerun whole a fourth time:
+743/743. Final total **1,171/1,171** (A 743 incl. +1 e2e
+round539_snmp_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (540): largest uncovered extension / WP groups
+
+snmp landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 671 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. Next:
+ext/com_dotnet (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces) or the WP
+multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

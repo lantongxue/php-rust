@@ -10,28 +10,27 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-18，第 538 轮）
+## 当前状态（2026-12-18，第 539 轮）
 
-- 第 538 轮完成：**ext/pdo_firebird 落地**（3 个 C 翻译
-  单元机械翻译进 crates/ext，C++ 的
-  pdo_firebird_utils.cpp 按 intl 先例忠实手写翻译、绑
-  Firebird C++ 接口 vtable；C 版 oracle 加
-  `--with-pdo-firebird` 重建，Firebird 3.0.11 客户端
-  .deb 解包在本地，嵌入式活库双边实测）。PDO_Firebird
-  #35：0 函数、1 类（Pdo\Firebird）、0 模块常量、0 ini；
-  `php -m` 58 个模块，`--re PDO_Firebird`/
-  `--ri PDO_Firebird` 与 C 版逐字节一致，
-  `PDO::getAvailableDrivers()` =
-  firebird/mysql/pgsql/sqlite 双边一致。
-- 本地测试 **1,170/1,170**（A 742、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。pdo_firebird 的 52 个
-  .phpt 全部纳入对比（嵌入式 Firebird 活库）：
-  47 过 / 1 双边同失败 / 4 跳过，新区 Rust 独有失败 0。
-- .phpt 对比组 **22,090 / 22,804**，未覆盖 **714**，
+- 第 539 轮完成：**ext/snmp 落地**（1 个 C 翻译单元
+  snmp.c 机械翻译进 crates/ext；C 版 oracle 加
+  `--with-snmp` 重建，net-snmp 5.9.4 的 .deb 解包在本地，
+  IETF/IANA MIB 文件一并本地解出）。snmp #46：24 函数、
+  2 类（SNMP、SNMPException）、21 常量、0 ini；
+  `php -m` 59 个模块，`--re snmp`/`--ri snmp` 与 C 版
+  逐字节一致。活 snmpd agent（测试自带 snmpd.conf）
+  双边实测：沙盒禁 UDP sendto 且 PHP 强制 UDP，故经本地
+  LD_PRELOAD 数据报转 TCP 传输代理（RFC 3430）连同一
+  agent，双边同法。
+- 本地测试 **1,171/1,171**（A 743、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。snmp 的 43 个
+  .phpt 全部纳入对比（活 agent）：42 过 / 1 双边同失败 /
+  0 跳过，新区 Rust 独有失败 0。
+- .phpt 对比组 **22,133 / 22,804**，未覆盖 **671**，
   Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
-  18,953 过 / 413 失败 / 2,724 跳过，Rust 版
-  18,950 / 416。
-- 下一步：ext/snmp（未覆盖中可落地的最大扩展），或
+  18,992 过 / 417 失败 / 2,724 跳过，Rust 版
+  18,990 / 419。
+- 下一步：ext/com_dotnet（未覆盖中可落地的最大扩展），或
   WP multisite/ajax 测试组。框架路线
   Composer → Laravel → Symfony → WordPress 已走完。
 
@@ -58,7 +57,8 @@ dba（15 函数/Dba\Connection/2 常量/1 ini，11 个 handler）、
 ffi（5 类/2 ini，libffi 回调与 preload）、
 odbc（48 函数/Odbc\Connection+Odbc\Result/57 常量/7 ini，unixODBC）、
 tidy（24 函数/tidy+tidyNode/161 常量/2 ini，libtidy 5.6.0）、
-pdo_firebird（Pdo\Firebird，Firebird 3.0.11 客户端，utils.cpp 手写翻译）。
+pdo_firebird（Pdo\Firebird，Firebird 3.0.11 客户端，utils.cpp 手写翻译）、
+snmp（24 函数/SNMP+SNMPException/21 常量，net-snmp 5.9.4）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。

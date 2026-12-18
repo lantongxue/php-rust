@@ -102,4 +102,12 @@ fn main() {
     // extracted lib dir, system symlinks libfbclient.so.2 +
     // libtommath.so.1 for explicit-env children).
     println!("cargo:rustc-link-lib=fbclient");
+    // Round 539: libnetsnmp (net-snmp 5.9.4) for ext/snmp
+    // (libsnmp-dev + libsnmp40t64 .debs in tmp/r539/debs,
+    // extracted to tmp/r539/root; oracle rebuilt --with-snmp
+    // via a local netsnmp.pc links -lnetsnmp the same way;
+    // LIBRARY_PATH/LD_LIBRARY_PATH carry the extracted lib dir,
+    // system symlink libnetsnmp.so.40 for explicit-env
+    // children).
+    println!("cargo:rustc-link-lib=netsnmp");
 }
