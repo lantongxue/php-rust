@@ -17,7 +17,11 @@ const ROT: [u32; 25] = [
 ];
 
 pub fn permute(lanes: &mut [u64; 25]) {
-    for rc in ROUND {
+    permute_from(lanes, 0);
+}
+
+fn permute_from(lanes: &mut [u64; 25], first: usize) {
+    for &rc in &ROUND[first..] {
         let columns: [u64; 5] = std::array::from_fn(|x| {
             lanes[x] ^ lanes[x + 5] ^ lanes[x + 10] ^ lanes[x + 15] ^ lanes[x + 20]
         });
@@ -43,10 +47,16 @@ pub fn permute(lanes: &mut [u64; 25]) {
 }
 
 pub fn permute_complemented(lanes: &mut [u64; 25]) {
+    assert!(permute_n_complemented(lanes, 24));
+}
+
+pub fn permute_n_complemented(lanes: &mut [u64; 25], rounds: usize) -> bool {
+    let Some(first) = 24usize.checked_sub(rounds) else { return false; };
     const COMPLEMENTED: [usize; 6] = [1, 2, 8, 12, 17, 20];
     for lane in COMPLEMENTED { lanes[lane] = !lanes[lane]; }
-    permute(lanes);
+    permute_from(lanes, first);
     for lane in COMPLEMENTED { lanes[lane] = !lanes[lane]; }
+    true
 }
 
 pub fn absorb_complemented(lanes: &mut [u64; 25], lane_count: usize, input: &[u8]) -> usize {
