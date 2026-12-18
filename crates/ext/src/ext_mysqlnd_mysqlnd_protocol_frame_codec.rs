@@ -22,12 +22,6 @@ extern "C" {
         source: *const Bytef,
         sourceLen: uLong,
     ) -> ::core::ffi::c_int;
-    fn uncompress(
-        dest: *mut Bytef,
-        destLen: *mut uLongf,
-        source: *const Bytef,
-        sourceLen: uLong,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -3990,20 +3984,45 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_read_compressed_packet_from_stream_and_
     return retval;
 }
 unsafe extern "C" fn mysqlnd_mysqlnd_pfc_decode_pub(
-    mut uncompressed_data: *mut zend_uchar,
+    uncompressed_data: *mut zend_uchar,
     uncompressed_data_len: size_t,
     compressed_data: *const zend_uchar,
     compressed_data_len: size_t,
 ) -> enum_func_status {
-    let mut error: ::core::ffi::c_int = 0;
-    let mut tmp_complen: uLongf = uncompressed_data_len as uLongf;
     DBG_ENTER(b"mysqlnd_pfc::decode\0" as *const u8 as *const ::core::ffi::c_char);
-    error = uncompress(
-        uncompressed_data as *mut Bytef,
-        &raw mut tmp_complen,
-        compressed_data as *const Bytef,
-        compressed_data_len as uLong,
-    );
+
+    // Keep the previous zlib length widths; received frame lengths are at most 24 bits.
+    let output_len = uncompressed_data_len as uLongf as usize;
+    let input_len = compressed_data_len as uLong as usize;
+    if output_len > isize::MAX as usize
+        || input_len > isize::MAX as usize
+        || (output_len != 0 && uncompressed_data.is_null())
+        || (input_len != 0 && compressed_data.is_null())
+    {
+        return FAIL;
+    }
+
+    // The frame reader owns distinct allocations for input and output. Only the input
+    // has been initialized by the network read; don't make a mutable [u8] of output.
+    let (input, output) = unsafe {
+        let input = if input_len == 0 {
+            &[]
+        } else {
+            ::core::slice::from_raw_parts(compressed_data, input_len)
+        };
+        let output = if output_len == 0 {
+            &mut []
+        } else {
+            ::core::slice::from_raw_parts_mut(
+                uncompressed_data.cast::<::core::mem::MaybeUninit<u8>>(),
+                output_len,
+            )
+        };
+        (input, output)
+    };
+    let (decoded, status) = zlib_rs::inflate::uncompress(output, input, Default::default());
+    let tmp_complen = decoded.len() as uLongf;
+    let error = status as ::core::ffi::c_int;
     DBG_INF_FMT(
         b"compressed data: decomp_len=%lu compressed_size=%zu\0" as *const u8
             as *const ::core::ffi::c_char,
