@@ -1,0 +1,67 @@
+// Keccak-p[1600, 24], following the step ordering in FIPS 202.
+// The separate adapter preserves PHP's existing complemented-lane layout.
+const ROUND: [u64; 24] = [
+    0x0000000000000001, 0x0000000000008082, 0x800000000000808a, 0x8000000080008000,
+    0x000000000000808b, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
+    0x000000000000008a, 0x0000000000000088, 0x0000000080008009, 0x000000008000000a,
+    0x000000008000808b, 0x800000000000008b, 0x8000000000008089, 0x8000000000008003,
+    0x8000000000008002, 0x8000000000000080, 0x000000000000800a, 0x800000008000000a,
+    0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008,
+];
+const ROT: [u32; 25] = [
+     0,  1, 62, 28, 27,
+    36, 44,  6, 55, 20,
+     3, 10, 43, 25, 39,
+    41, 45, 15, 21,  8,
+    18,  2, 61, 56, 14,
+];
+
+pub fn permute(lanes: &mut [u64; 25]) {
+    for rc in ROUND {
+        let columns: [u64; 5] = std::array::from_fn(|x| {
+            lanes[x] ^ lanes[x + 5] ^ lanes[x + 10] ^ lanes[x + 15] ^ lanes[x + 20]
+        });
+        let theta: [u64; 5] = std::array::from_fn(|x| {
+            columns[(x + 4) % 5] ^ columns[(x + 1) % 5].rotate_left(1)
+        });
+        let mut moved = [0; 25];
+        for y in 0..5 {
+            for x in 0..5 {
+                let i = x + 5 * y;
+                moved[y + 5 * ((2 * x + 3 * y) % 5)] =
+                    (lanes[i] ^ theta[x]).rotate_left(ROT[i]);
+            }
+        }
+        for y in 0..5 {
+            for x in 0..5 {
+                lanes[x + 5 * y] = moved[x + 5 * y]
+                    ^ ((!moved[(x + 1) % 5 + 5 * y]) & moved[(x + 2) % 5 + 5 * y]);
+            }
+        }
+        lanes[0] ^= rc;
+    }
+}
+
+pub fn permute_complemented(lanes: &mut [u64; 25]) {
+    const COMPLEMENTED: [usize; 6] = [1, 2, 8, 12, 17, 20];
+    for lane in COMPLEMENTED { lanes[lane] = !lanes[lane]; }
+    permute(lanes);
+    for lane in COMPLEMENTED { lanes[lane] = !lanes[lane]; }
+}
+
+pub fn absorb_complemented(lanes: &mut [u64; 25], lane_count: usize, input: &[u8]) -> usize {
+    if !(1..=25).contains(&lane_count) { return 0; }
+    const COMPLEMENTED: [usize; 6] = [1, 2, 8, 12, 17, 20];
+    let block_len = lane_count * 8;
+    let blocks = input.chunks_exact(block_len);
+    let consumed = input.len() - blocks.remainder().len();
+    for lane in COMPLEMENTED { lanes[lane] = !lanes[lane]; }
+    for block in blocks {
+        for (lane, chunk) in lanes.iter_mut().zip(block.chunks_exact(8)) {
+            *lane ^= u64::from_le_bytes(chunk.try_into().expect("an exact 8-byte lane"));
+        }
+        permute(lanes);
+    }
+    for lane in COMPLEMENTED { lanes[lane] = !lanes[lane]; }
+    consumed
+}

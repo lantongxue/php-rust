@@ -111,3 +111,5 @@ mod tests {
 }
 
 pub mod murmur3a;
+
+pub mod keccak;
