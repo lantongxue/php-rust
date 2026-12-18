@@ -128,6 +128,7 @@ use php_c2rust_ext::ext_ftp_php_ftp as ftp;
 use php_c2rust_ext::ext_dba_dba as dba;
 use php_c2rust_ext::ext_ffi_ffi as ffi;
 use php_c2rust_ext::ext_odbc_php_odbc as odbc;
+use php_c2rust_ext::ext_tidy_tidy as tidy;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -381,12 +382,12 @@ const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 50;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 51;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 52;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 52;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 53;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 54;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 55;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 13;
@@ -420,8 +421,8 @@ const INTL_MODULE_NUMBER: ::core::ffi::c_int = 24;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 48;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 49;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 49;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 50;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 29;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 34;
@@ -465,8 +466,8 @@ const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 47;
 const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 36;
 const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 38;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 55;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 56;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 56;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 57;
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
@@ -481,7 +482,7 @@ const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 45;
 // --with-xsl, 0 functions, XSLTProcessor, 14 constants, 0 ini,
 // deps libxml+dom Required). zip 49 -> 50, redis 50 -> 51,
 // cli_server 51 -> 52. 52 modules.
-const XSL_MODULE_NUMBER: ::core::ffi::c_int = 53;
+const XSL_MODULE_NUMBER: ::core::ffi::c_int = 54;
 // Round 533: ftp #17 (probed oracle --re; oracle rebuilt
 // --enable-ftp, 36 functions, FTP\Connection, 11 constants,
 // 0 ini, FTPS enabled via openssl). gd..zip +1, redis
@@ -506,6 +507,11 @@ const FFI_MODULE_NUMBER: ::core::ffi::c_int = 16;
 // opcache..zip +1, redis 54 -> 55, cli_server 55 -> 56.
 // 56 modules.
 const ODBC_MODULE_NUMBER: ::core::ffi::c_int = 31;
+// Round 537: tidy #48 (probed oracle --re tidy; oracle rebuilt
+// --with-tidy, libtidy 5.6.0, 24 functions, 2 classes
+// tidy + tidyNode, 161 constants, 2 ini). tokenizer..zip +1,
+// redis 55 -> 56, cli_server 56 -> 57. 57 modules.
+const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 48;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1996,6 +2002,17 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 537: tidy table (2 entries: tidy.default_config,
+        // tidy.clean_output), Once; stripped from the
+        // per-request MINIT. No GINIT in C (globals zero-init:
+        // default_config NULL, clean_output false).
+        let tidy_ini = &raw const tidy::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            tidy_ini,
+            TIDY_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
         // Round 525: redis table (36 entries: redis.arrays.*,
         // redis.clusters.*, redis.pconnect.*, redis.session.*),
         // Once; stripped from the per-request MINIT. No GINIT in
@@ -2745,6 +2762,10 @@ pub unsafe fn request_startup() {
         odbc::odbc_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         odbc::odbc_module_entry.module_number = ODBC_MODULE_NUMBER;
+        // Round 537: tidy entry (#48), stamped like the others.
+        tidy::tidy_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        tidy::tidy_module_entry.module_number = TIDY_MODULE_NUMBER;
         // Round 509: Phar entry (#24), stamped like the others.
         phar::phar_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -3030,6 +3051,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "sodium",
             std::mem::transmute(&raw mut sodium::sodium_module_entry),
+        );
+        // Round 537: tidy between sodium and tokenizer
+        // (probed oracle get_loaded_extensions: ...,sodium,tidy,
+        // tokenizer,dom,...).
+        registry_add(
+            "tidy",
+            std::mem::transmute(&raw mut tidy::tidy_module_entry),
         );
         // Round 512: tokenizer between sockets and dom (probed
         // oracle get_loaded_extensions: ...,sockets,tokenizer,
@@ -3733,6 +3761,21 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(sodiumtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 537: tidy table (24 entries) — insertion order
+    // after sodium, before tokenizer (probed oracle
+    // get_defined_functions: ...,sodium_crypto_scalarmult_base,
+    // tidy_parse_string..tidy_get_body, token_get_all).
+    set_current_module(std::mem::transmute(&raw mut tidy::tidy_module_entry));
+    let tidytable = &raw const tidy::ext_functions as *const tidy::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(tidytable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -5119,6 +5162,22 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut sodium::sodium_module_entry));
     let result = sodium::zm_startup_sodium(0, SODIUM_MODULE_NUMBER);
     assert_eq!(result, sodium::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 537: tidy MINIT, per request, between sodium and
+    // tokenizer (probed oracle classes ...,SodiumException,
+    // tidy,tidyNode,PhpToken,...; constant categories
+    // ...,sodium,tidy,tokenizer,...). MINIT sets the libtidy
+    // allocator callbacks to emalloc/erealloc/efree, registers
+    // the tidy/tidyNode classes (clone_obj NULL, cast handlers,
+    // free_obj), the 161 TIDY_* constants and the
+    // ob_tidyhandler output-handler alias; ini table Once in
+    // INI_INIT (stripped). RINIT (clean_output handler start)
+    // runs at the zend_activate_modules site below, RSHUTDOWN
+    // (clean_output = INI_ORIG_BOOL) in request_tail, MSHUTDOWN
+    // (unregister ini) never called like gd/curl/session.
+    set_current_module(std::mem::transmute(&raw mut tidy::tidy_module_entry));
+    let result = tidy::zm_startup_tidy(0, TIDY_MODULE_NUMBER);
+    assert_eq!(result, tidy::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 512: tokenizer MINIT (zm_startup_tokenizer), per
     // request, between sockets and dom (probed oracle: constant
@@ -9437,6 +9496,11 @@ unsafe fn run_script_inner(
     // zend_post_deactivate_modules.
     let result = uri::zm_activate_uri(0, URI_MODULE_NUMBER);
     assert_eq!(result, uri::SUCCESS);
+    // Round 537: tidy RINIT (starts the ob_tidyhandler output
+    // handler when tidy.clean_output is on), same
+    // zend_activate_modules site.
+    let result = tidy::zm_activate_tidy(0, TIDY_MODULE_NUMBER);
+    assert_eq!(result, tidy::SUCCESS);
     // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
     // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the
     // symbol table right after request startup, before dispatching
@@ -9953,6 +10017,10 @@ unsafe fn request_tail() {
     // with the other deactivates, before the ini restore like
     // C's zend_deactivate_modules.
     phar::zm_deactivate_phar(0, 0);
+    // Round 537: tidy RSHUTDOWN (clean_output restored to
+    // INI_ORIG_BOOL) with the other deactivates, before the
+    // ini restore like C's zend_deactivate_modules.
+    tidy::zm_deactivate_tidy(0, 0);
     // Round 517: OPcache post-deactivate (accel_post_deactivate,
     // the module entry's post_deactivate_func: release the cached
     // cwd string, discard a bailout-left pending-ce cache, safe-

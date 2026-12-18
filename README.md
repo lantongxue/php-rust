@@ -10,29 +10,26 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-18，第 536 轮）
+## 当前状态（2026-12-18，第 537 轮）
 
-- 第 536 轮完成：**ext/odbc 落地**（2 个 ext C 翻译单元
-  + main/php_odbc_utils.c 机械翻译进 crates/ext；C 版
-  oracle 加 `--with-unixODBC` 重建，unixODBC 2.3.12 +
-  sqliteodbc 驱动实连双边跑）。odbc #31：48 函数、2 类
-  （Odbc\Connection、Odbc\Result）、57 常量、7 ini；
-  `php -m` 56 个模块，`--re odbc`/`--ri odbc` 与 C 版
+- 第 537 轮完成：**ext/tidy 落地**（1 个 C 翻译单元
+  机械翻译进 crates/ext；C 版 oracle 加 `--with-tidy`
+  重建，libtidy 5.6.0 .deb 解包在本地）。tidy #48：
+  24 函数、2 类（tidy、tidyNode）、161 常量、2 ini；
+  `php -m` 57 个模块，`--re tidy`/`--ri tidy` 与 C 版
   逐字节一致。
-- 本地测试 **1,168/1,168**（A 740、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。odbc 的 55 个
-  .phpt 全部纳入对比：31 过 / 22 双边同失败（SQLite
-  驱动与 MySQL 方言测试不合，双边一致）/ 2 跳过，
+- 本地测试 **1,169/1,169**（A 741、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。tidy 的 52 个
+  .phpt 全部纳入对比：51 过 / 0 双边同失败 / 1 跳过，
   新区 Rust 独有失败 0。
-- .phpt 对比组 **21,986 / 22,804**，未覆盖 **818**，
+- .phpt 对比组 **22,038 / 22,804**，未覆盖 **766**，
   Rust 独有失败 **5** 个（intl 内存耗尽；首跑另有
-  1 个重启丢软链的环境抖动，单跑通过）；C 版
-  18,856 过 / 411 失败 / 2,719 跳过，Rust 版
-  18,851 / 416。
-- 下一步：ext/pdo_firebird 或 ext/tidy（未覆盖中可
-  落地的最大扩展），或 WP multisite/ajax 测试组。
-  框架路线 Composer → Laravel → Symfony → WordPress
-  已走完。
+  7 个缺系统软链的环境抖动，补链后单跑全过）；C 版
+  18,907 过 / 411 失败 / 2,720 跳过，Rust 版
+  18,896 / 422（首跑口径）。
+- 下一步：ext/pdo_firebird（未覆盖中可落地的最大
+  扩展），或 WP multisite/ajax 测试组。框架路线
+  Composer → Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
 
@@ -55,7 +52,8 @@ xsl（XSLTProcessor/14 常量）、
 ftp（36 函数/FTP\Connection/11 常量，含 FTPS）、
 dba（15 函数/Dba\Connection/2 常量/1 ini，11 个 handler）、
 ffi（5 类/2 ini，libffi 回调与 preload）、
-odbc（48 函数/Odbc\Connection+Odbc\Result/57 常量/7 ini，unixODBC）。
+odbc（48 函数/Odbc\Connection+Odbc\Result/57 常量/7 ini，unixODBC）、
+tidy（24 函数/tidy+tidyNode/161 常量/2 ini，libtidy 5.6.0）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。

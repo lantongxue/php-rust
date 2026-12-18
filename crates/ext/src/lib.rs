@@ -328,3 +328,7 @@ pub mod ext_ffi_ffi_parser;
 pub mod ext_odbc_php_odbc;
 pub mod ext_odbc_odbc_utils;
 pub mod main_php_odbc_utils;
+// Round 537: ext/tidy (1 C TU; oracle rebuilt
+// --with-tidy=<tmp/r537/root/usr>, libtidy 5.6.0 .debs
+// libtidy-dev + libtidy5deb1 in tmp/r537/debs).
+pub mod ext_tidy_tidy;

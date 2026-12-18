@@ -86,4 +86,11 @@ fn main() {
     // the extracted lib dir, system symlink libodbc.so.2
     // restored for explicit-env children).
     println!("cargo:rustc-link-lib=odbc");
+    // Round 537: libtidy 5.6.0 for ext/tidy (libtidy-dev +
+    // libtidy5deb1 .debs in tmp/r537/debs, extracted to
+    // tmp/r537/root; oracle rebuilt
+    // --with-tidy=<tmp/r537/root/usr> links -ltidy the same
+    // way; LIBRARY_PATH/LD_LIBRARY_PATH carry the extracted
+    // lib dir).
+    println!("cargo:rustc-link-lib=tidy");
 }

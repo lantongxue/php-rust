@@ -15831,3 +15831,123 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 537 (2026-12-18): ext/tidy landed
+
+Inventory: ext/tidy 1 C TU (tidy.c 1,625 C lines), 52
+.phpt. The TU c2rust-translated into crates/ext (13,331
+Rust lines incl. fixups). Oracle rebuilt with its
+original configure options plus
+--with-tidy=<tmp/r537/root/usr>, no php-src modification;
+libtidy-dev + libtidy5deb1 2:5.6.0-11ubuntu2 .debs
+downloaded to tmp/r537/debs and extracted to
+tmp/r537/root (no system install; libtidy dev was
+absent). Surface (probed --re/--ri, byte-identical
+oracle vs rust): tidy #48, 24 functions, 2 classes
+(tidy, tidyNode), 161 constants, 2 ini
+(tidy.default_config, tidy.clean_output), version
+8.5.15-dev, libTidy 5.6.0 / release 2017/11/25.
+57 modules, redis last #56, cli_server 57;
+tokenizer..zip +1. get_loaded_extensions order
+(...,sodium,tidy,tokenizer,dom,...), all 2,056
+internal functions (tidy_parse_string after
+sodium_crypto_scalarmult_base, token_get_all after
+tidy_get_body), 299 declared classes (...,SodiumException,
+tidy,tidyNode,PhpToken,...) and constant categories
+(...,sodium,tidy,tokenizer,...) byte-identical (dump
+probe modulo the known 8.5.14/8.5.15 version drift on
+older modules); php -m identical both sides
+(57 modules). gen-shim audit: no tidy symbol in either
+shim file, nothing stubbed; link -ltidy via
+crates/ext/build.rs. ini table Once in INI_INIT
+(stripped from the per-request MINIT), no GINIT in C
+(globals zero-init), MINIT per request between sodium
+and tokenizer (libtidy allocator callbacks set to
+emalloc/erealloc/efree, classes + constants +
+ob_tidyhandler alias), RINIT (clean_output handler
+start) at the zend_activate_modules site, RSHUTDOWN
+(clean_output = INI_ORIG_BOOL) in request_tail,
+MSHUTDOWN (unregister ini) never called. Live e2e
+identical both sides: parse_string with config,
+status/error/warning counts, get_output, getopt,
+get_body node tree, repair_string, tidy object
+parseString/cleanRepair/(string) cast, and
+tidy.clean_output=1 plus ob_start("ob_tidyhandler")
+both cleaning output identically.
+
+libqdbm check (flagged in R536): the
+~/.local/php-rust-libs/libqdbm.so symlink chain was
+broken (tmp/r534/root/usr/lib/x86_64-linux-gnu/
+libqdbm.so -> ../../libqdbm.so, a nonexistent path).
+It did not affect dba: qdbm is not a configured dba
+handler on either side (11 handlers both sides,
+identical, before and after), and the Rust binary does
+not link libqdbm. Fixed anyway: ~/.local libqdbm.so
+and libqdbm.so.14 now point directly at
+tmp/r534/root/usr/lib/libqdbm.so.14.14.0, dba handler
+count re-verified 11/11 both sides.
+
+Its 52 .phpt join the comparison set: 51 pass /
+0 both-fail / 1 skip, 0 rust-only in the new area.
+Set widened 21,986 -> 22,038/22,804, uncovered
+818 -> 766 (22,038 + 766 = 22,804).
+
+Toolchain: the first baseline php build was
+OOM-killed (SIGKILL, RC=101) and discarded; a service
+restart then interrupted the baseline rerun and
+dropped the system runtime symlinks libzip.so.4,
+libgd.so.3, libpq.so.5, libodbc.so.2,
+libtokyocabinet.so.9 plus the PG/LDAP servers; all
+restored and the baseline rerun whole. A second
+service restart interrupted the first .phpt chunk run
+(3 of 16 chunks done) and dropped the same symlinks
+and servers again; restored, chunk run rerun whole.
+First merged .phpt run: oracle 18,907 pass / 411 fail /
+2,720 skip, rust 18,896 / 422 / 0 notrun, rust-only 12
+(intl oom x5 unchanged vs R536 + pcntl_exec_2 and 6
+standard proc_open tests whose explicit-env children
+could not load libtidy.so.5deb1 — the new runtime
+soname had no system symlink; symlink added and all
+7 pass single-run, so steady-state rust-only is 5),
+oracle-only 1 (bug54514), both-fail 410 (in: 0;
+out: 0). kind-diff vs R536: 39 (string(N) 25,
+truncation 8, mail_log 2, unclassified 4 = Zend
+oom_hard_limit oracle side + pcntl_exec_2 libtidy
+loader message + phar gh20732 chunk-cwd x2 sides).
+refactor/pure-rust not touched; main only.
+
+Baseline (pre-change tree, builds RC=0 after the
+OOM/restart reruns above): first run 1,167/1,168
+(A 739/740 — known cli_server head_size R65 flake,
+passes single-run; B 339, small 89). First final:
+A 726/741 (15 stale expectations corrected to
+oracle-measured values: php -m +tidy, constant
+categories +tidy, internal function count
+2,032 -> 2,056, loaded-extension order +tidy at 48,
+module numbers >=48 +1 with tidy #48, landing-e2e
+indices and module count 56 -> 57 in the R525-R536
+e2es; round537_tidy_landing itself passed), B 339,
+small 89. A rebuilt and rerun whole: 741/741.
+Final total **1,169/1,169** (A 741 incl. +1 e2e
+round537_tidy_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (538): largest uncovered extension / WP groups
+
+tidy landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 766 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/pdo_firebird 52, ext/snmp 43, ext/com_dotnet 39,
+ext/enchant 34, ext/pdo_dblib 34, ext/readline 30,
+ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/pdo_firebird (largest landable uncovered
+extension; zend_test/fpm/phpdbg are test/SAPI surfaces)
+or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
