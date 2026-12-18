@@ -1,12 +1,10 @@
+use php_calendar_algorithms::hebrew::{cycle_molad, tishri_first};
 pub type __int64_t = i64;
 pub type __uint64_t = u64;
 pub type int64_t = __int64_t;
 pub type uint64_t = __uint64_t;
 pub type zend_long = int64_t;
 pub type zend_ulong = uint64_t;
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
-pub const HALAKIM_PER_HOUR: ::core::ffi::c_int = 1080 as ::core::ffi::c_int;
 pub const HALAKIM_PER_DAY: ::core::ffi::c_int = 25920 as ::core::ffi::c_int;
 pub const HALAKIM_PER_LUNAR_CYCLE: ::core::ffi::c_int = 29 as ::core::ffi::c_int
     * HALAKIM_PER_DAY + 13753 as ::core::ffi::c_int;
@@ -14,17 +12,6 @@ pub const HALAKIM_PER_METONIC_CYCLE: ::core::ffi::c_int = HALAKIM_PER_LUNAR_CYCL
     * (12 as ::core::ffi::c_int * 19 as ::core::ffi::c_int + 7 as ::core::ffi::c_int);
 pub const JEWISH_SDN_OFFSET: ::core::ffi::c_int = 347997 as ::core::ffi::c_int;
 pub const JEWISH_SDN_MAX: ::core::ffi::c_long = 324542846 as ::core::ffi::c_long;
-pub const NEW_MOON_OF_CREATION: ::core::ffi::c_int = 31524 as ::core::ffi::c_int;
-pub const SUNDAY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const MONDAY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const TUESDAY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub const WEDNESDAY: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-pub const FRIDAY: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-pub const NOON: ::core::ffi::c_int = 18 as ::core::ffi::c_int * HALAKIM_PER_HOUR;
-pub const AM3_11_20: ::core::ffi::c_int = 9 as ::core::ffi::c_int * HALAKIM_PER_HOUR
-    + 204 as ::core::ffi::c_int;
-pub const AM9_32_43: ::core::ffi::c_int = 15 as ::core::ffi::c_int * HALAKIM_PER_HOUR
-    + 589 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut monthsPerYear: [::core::ffi::c_int; 19] = [
     12 as ::core::ffi::c_int,
@@ -136,100 +123,6 @@ pub static mut JewishMonthHebName: [*const ::core::ffi::c_char; 14] = [
     b"\xE0\xE1\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE0\xEC\xE5\xEC\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-unsafe extern "C" fn Tishri1(
-    mut metonicYear: ::core::ffi::c_int,
-    mut moladDay: zend_long,
-    mut moladHalakim: zend_long,
-) -> zend_long {
-    let mut tishri1: zend_long = 0;
-    let mut dow: ::core::ffi::c_int = 0;
-    let mut leapYear: ::core::ffi::c_int = 0;
-    let mut lastWasLeapYear: ::core::ffi::c_int = 0;
-    tishri1 = moladDay;
-    dow = (tishri1 % 7 as zend_long) as ::core::ffi::c_int;
-    leapYear = (metonicYear == 2 as ::core::ffi::c_int
-        || metonicYear == 5 as ::core::ffi::c_int
-        || metonicYear == 7 as ::core::ffi::c_int
-        || metonicYear == 10 as ::core::ffi::c_int
-        || metonicYear == 13 as ::core::ffi::c_int
-        || metonicYear == 16 as ::core::ffi::c_int
-        || metonicYear == 18 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    lastWasLeapYear = (metonicYear == 3 as ::core::ffi::c_int
-        || metonicYear == 6 as ::core::ffi::c_int
-        || metonicYear == 8 as ::core::ffi::c_int
-        || metonicYear == 11 as ::core::ffi::c_int
-        || metonicYear == 14 as ::core::ffi::c_int
-        || metonicYear == 17 as ::core::ffi::c_int
-        || metonicYear == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    if moladHalakim >= NOON as zend_long
-        || leapYear == 0 && dow == TUESDAY && moladHalakim >= AM3_11_20 as zend_long
-        || lastWasLeapYear != 0 && dow == MONDAY
-            && moladHalakim >= AM9_32_43 as zend_long
-    {
-        tishri1 += 1;
-        dow += 1;
-        if dow == 7 as ::core::ffi::c_int {
-            dow = 0 as ::core::ffi::c_int;
-        }
-    }
-    if dow == WEDNESDAY || dow == FRIDAY || dow == SUNDAY {
-        tishri1 += 1;
-    }
-    return tishri1;
-}
-unsafe extern "C" fn MoladOfMetonicCycle(
-    mut metonicCycle: ::core::ffi::c_int,
-    mut pMoladDay: *mut zend_long,
-    mut pMoladHalakim: *mut zend_long,
-) {
-    let mut r1: zend_ulong = 0;
-    let mut r2: zend_ulong = 0;
-    let mut d1: zend_ulong = 0;
-    let mut d2: zend_ulong = 0;
-    let mut chk: zend_long = 0;
-    r1 = NEW_MOON_OF_CREATION as zend_ulong;
-    chk = metonicCycle as zend_long;
-    if chk
-        > (ZEND_LONG_MAX as zend_long - NEW_MOON_OF_CREATION as zend_long)
-            / (HALAKIM_PER_METONIC_CYCLE & 0xffff as ::core::ffi::c_int) as zend_long
-    {
-        *pMoladDay = 0 as zend_long;
-        *pMoladHalakim = 0 as zend_long;
-        return;
-    }
-    r1 = r1
-        .wrapping_add(
-            (chk
-                * (HALAKIM_PER_METONIC_CYCLE & 0xffff as ::core::ffi::c_int)
-                    as zend_long) as zend_ulong,
-        );
-    if chk as zend_ulong
-        > (ZEND_LONG_MAX as zend_ulong)
-            .wrapping_sub(r1 >> 16 as ::core::ffi::c_int)
-            .wrapping_div(
-                (HALAKIM_PER_METONIC_CYCLE >> 16 as ::core::ffi::c_int
-                    & 0xffff as ::core::ffi::c_int) as zend_ulong,
-            )
-    {
-        *pMoladDay = 0 as zend_long;
-        *pMoladHalakim = 0 as zend_long;
-        return;
-    }
-    r2 = r1 >> 16 as ::core::ffi::c_int;
-    r2 = r2
-        .wrapping_add(
-            (chk
-                * (HALAKIM_PER_METONIC_CYCLE >> 16 as ::core::ffi::c_int
-                    & 0xffff as ::core::ffi::c_int) as zend_long) as zend_ulong,
-        );
-    d2 = r2.wrapping_div(HALAKIM_PER_DAY as zend_ulong);
-    r2 = r2.wrapping_sub(d2.wrapping_mul(HALAKIM_PER_DAY as zend_ulong));
-    r1 = r2 << 16 as ::core::ffi::c_int | r1 & 0xffff as zend_ulong;
-    d1 = r1.wrapping_div(HALAKIM_PER_DAY as zend_ulong);
-    r1 = r1.wrapping_sub(d1.wrapping_mul(HALAKIM_PER_DAY as zend_ulong));
-    *pMoladDay = (d2 << 16 as ::core::ffi::c_int | d1) as zend_long;
-    *pMoladHalakim = r1 as zend_long;
-}
 unsafe extern "C" fn FindTishriMolad(
     mut inputDay: zend_long,
     mut pMetonicCycle: *mut ::core::ffi::c_int,
@@ -243,7 +136,7 @@ unsafe extern "C" fn FindTishriMolad(
     let mut metonicYear: ::core::ffi::c_int = 0;
     metonicCycle = ((inputDay + 310 as zend_long) / 6940 as zend_long)
         as ::core::ffi::c_int;
-    MoladOfMetonicCycle(metonicCycle, &raw mut moladDay, &raw mut moladHalakim);
+    (moladDay, moladHalakim) = u32::try_from(metonicCycle).map(cycle_molad).unwrap_or_default();
     while moladDay < inputDay - 6940 as zend_long + 310 as zend_long {
         metonicCycle += 1;
         moladHalakim += HALAKIM_PER_METONIC_CYCLE as zend_long;
@@ -277,12 +170,12 @@ unsafe extern "C" fn FindStartOfYear(
 ) {
     *pMetonicCycle = (year - 1 as ::core::ffi::c_int) / 19 as ::core::ffi::c_int;
     *pMetonicYear = (year - 1 as ::core::ffi::c_int) % 19 as ::core::ffi::c_int;
-    MoladOfMetonicCycle(*pMetonicCycle, pMoladDay, pMoladHalakim);
+    (*pMoladDay, *pMoladHalakim) = u32::try_from(*pMetonicCycle).map(cycle_molad).unwrap_or_default();
     *pMoladHalakim
         += (HALAKIM_PER_LUNAR_CYCLE * yearOffset[*pMetonicYear as usize]) as zend_long;
     *pMoladDay += *pMoladHalakim / HALAKIM_PER_DAY as zend_long;
     *pMoladHalakim = *pMoladHalakim % HALAKIM_PER_DAY as zend_long;
-    *pTishri1 = Tishri1(*pMetonicYear, *pMoladDay, *pMoladHalakim) as ::core::ffi::c_int;
+    *pTishri1 = tishri_first(*pMetonicYear, *pMoladDay, *pMoladHalakim).unwrap_or(0) as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn SdnToJewish(
@@ -313,7 +206,7 @@ pub unsafe extern "C" fn SdnToJewish(
         &raw mut day,
         &raw mut halakim,
     );
-    tishri1 = Tishri1(metonicYear, day, halakim) as ::core::ffi::c_int;
+    tishri1 = tishri_first(metonicYear, day, halakim).unwrap_or(0) as ::core::ffi::c_int;
     if inputDay >= tishri1 as zend_long {
         *pYear = metonicCycle * 19 as ::core::ffi::c_int + metonicYear
             + 1 as ::core::ffi::c_int;
@@ -334,11 +227,11 @@ pub unsafe extern "C" fn SdnToJewish(
                 as zend_long;
         day += halakim / HALAKIM_PER_DAY as zend_long;
         halakim = halakim % HALAKIM_PER_DAY as zend_long;
-        tishri1After = Tishri1(
+        tishri1After = tishri_first(
             (metonicYear + 1 as ::core::ffi::c_int) % 19 as ::core::ffi::c_int,
             day,
             halakim,
-        ) as ::core::ffi::c_int;
+        ).unwrap_or(0) as ::core::ffi::c_int;
     } else {
         *pYear = metonicCycle * 19 as ::core::ffi::c_int + metonicYear;
         if inputDay >= (tishri1 - 177 as ::core::ffi::c_int) as zend_long {
@@ -411,7 +304,7 @@ pub unsafe extern "C" fn SdnToJewish(
                 &raw mut day,
                 &raw mut halakim,
             );
-            tishri1 = Tishri1(metonicYear, day, halakim) as ::core::ffi::c_int;
+            tishri1 = tishri_first(metonicYear, day, halakim).unwrap_or(0) as ::core::ffi::c_int;
         }
     }
     yearLength = tishri1After - tishri1;
@@ -485,11 +378,11 @@ pub unsafe extern "C" fn JewishToSdn(
                     as zend_long;
             moladDay += moladHalakim / HALAKIM_PER_DAY as zend_long;
             moladHalakim = moladHalakim % HALAKIM_PER_DAY as zend_long;
-            tishri1After = Tishri1(
+            tishri1After = tishri_first(
                 (metonicYear + 1 as ::core::ffi::c_int) % 19 as ::core::ffi::c_int,
                 moladDay,
                 moladHalakim,
-            ) as ::core::ffi::c_int;
+            ).unwrap_or(0) as ::core::ffi::c_int;
             yearLength = tishri1After - tishri1;
             if yearLength == 355 as ::core::ffi::c_int
                 || yearLength == 385 as ::core::ffi::c_int
