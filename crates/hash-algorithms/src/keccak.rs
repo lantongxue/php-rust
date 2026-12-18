@@ -123,3 +123,16 @@ pub fn zero_prefix(lanes: &mut [u64; 25], count: usize) -> bool {
     let zeros = [0u8; STATE_BYTES];
     zeros.get(..count).map_or(false, |prefix| overwrite_bytes(lanes, 0, prefix))
 }
+
+/// XOR the logical state range into an existing buffer.
+pub fn extract_xor(lanes: &[u64; 25], offset: usize, bytes: &mut [u8]) -> bool {
+    let mut logical = [0u8; STATE_BYTES];
+    let Some(state) = logical.get_mut(..bytes.len()) else { return false; };
+    if !extract_bytes(lanes, offset, state) {
+        return false;
+    }
+    for (byte, mask) in bytes.iter_mut().zip(state) {
+        *byte ^= *mask;
+    }
+    true
+}
