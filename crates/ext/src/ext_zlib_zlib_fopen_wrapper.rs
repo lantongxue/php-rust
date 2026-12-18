@@ -1734,6 +1734,184 @@ pub static mut php_stream_gzio_ops: php_stream_ops = unsafe {
         ),
     }
 };
+#[cfg(unix)]
+struct RustGzipStream {
+    reader: crate::gzip_reader::Reader,
+    inner: *mut php_stream,
+}
+
+#[cfg(unix)]
+unsafe extern "C" fn rust_gzip_read(
+    stream: *mut php_stream, dst: *mut ::core::ffi::c_char, len: usize,
+) -> ssize_t {
+    if len == 0 { return 0; }
+    if dst.is_null() || len > isize::MAX as usize { return -1; }
+    // PHP supplies writable output storage, which need not have been initialized.
+    let out = unsafe {
+        ::core::slice::from_raw_parts_mut(dst.cast::<::core::mem::MaybeUninit<u8>>(), len)
+    };
+    let state = unsafe { &mut *(*stream).abstract_0.cast::<RustGzipStream>() };
+    let mut read = 0;
+    for chunk in out.chunks_mut(i32::MAX as usize) {
+        let n = state.reader.read(chunk);
+        if state.reader.eof() {
+            unsafe { (*stream).set_eof(1); }
+        }
+        match n {
+            Ok(n) => {
+                read += n;
+                if state.reader.eof() { break; }
+            }
+            Err(e) => {
+                if let crate::gzip_reader::Failure::Io(Some(errno)) = e {
+                    if unsafe { (*stream).flags } & PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t == 0 {
+                        unsafe {
+                            php_error_docref(
+                                ::core::ptr::null(), E_NOTICE,
+                                c"Read of %zu bytes failed with errno=%d %s".as_ptr(),
+                                chunk.len(), errno, strerror(errno),
+                            );
+                        }
+                    }
+                }
+                return -1;
+            }
+        }
+    }
+    read as ssize_t
+}
+
+#[cfg(unix)]
+unsafe extern "C" fn rust_gzip_seek(
+    stream: *mut php_stream, offset: zend_off_t, whence: ::core::ffi::c_int,
+    newoffs: *mut zend_off_t,
+) -> ::core::ffi::c_int {
+    let relative = match whence {
+        0 => false,
+        1 => true,
+        SEEK_END => {
+            unsafe {
+                php_error_docref(
+                    ::core::ptr::null(), E_WARNING,
+                    c"SEEK_END is not supported".as_ptr(),
+                );
+            }
+            return -1;
+        }
+        _ => return -1,
+    };
+    let state = unsafe { &mut *(*stream).abstract_0.cast::<RustGzipStream>() };
+    match state.reader.seek(offset as i64, relative) {
+        Some(pos) => {
+            unsafe { *newoffs = pos as zend_off_t; }
+            0
+        }
+        None => -1,
+    }
+}
+
+#[cfg(unix)]
+unsafe extern "C" fn rust_gzip_close(
+    stream: *mut php_stream, close_handle: ::core::ffi::c_int,
+) -> ::core::ffi::c_int {
+    use std::os::fd::IntoRawFd;
+    // The abstract state was allocated by Box::into_raw in try_open_rust_gzip.
+    let state = unsafe { Box::from_raw((*stream).abstract_0.cast::<RustGzipStream>()) };
+    let RustGzipStream { reader, inner } = *state;
+    let (file, incomplete) = reader.into_file();
+    let fd = file.into_raw_fd();
+    if close_handle == 0 {
+        // Match the existing stream destructor's preserve-handle behavior.
+        return EOF;
+    }
+    let status = if unsafe { close(fd) } != 0 { Z_ERRNO }
+        else if incomplete { -5 } else { Z_OK };
+    unsafe { _php_stream_free(inner, PHP_STREAM_FREE_CLOSE); }
+    status
+}
+
+#[cfg(unix)]
+unsafe extern "C" fn rust_gzip_write(
+    stream: *mut php_stream, _: *const ::core::ffi::c_char, _: usize,
+) -> ssize_t {
+    let state = unsafe { &*(*stream).abstract_0.cast::<RustGzipStream>() };
+    if state.reader.failed() { -1 } else { 0 }
+}
+
+#[cfg(unix)]
+unsafe extern "C" fn rust_gzip_flush(_: *mut php_stream) -> ::core::ffi::c_int {
+    -2 // Z_STREAM_ERROR: flush is not supported by read-only zlib files.
+}
+
+#[cfg(unix)]
+unsafe extern "C" fn rust_gzip_set_option(
+    stream: *mut php_stream, option: ::core::ffi::c_int, value: ::core::ffi::c_int,
+    ptrparam: *mut ::core::ffi::c_void,
+) -> ::core::ffi::c_int {
+    let state = unsafe { &*(*stream).abstract_0.cast::<RustGzipStream>() };
+    match option {
+        PHP_STREAM_OPTION_LOCKING | PHP_STREAM_OPTION_META_DATA_API => unsafe {
+            (*(*state.inner).ops).set_option.expect("non-null function pointer")(
+                state.inner, option, value, ptrparam,
+            )
+        },
+        _ => PHP_STREAM_OPTION_RETURN_NOTIMPL,
+    }
+}
+
+#[cfg(unix)]
+static mut RUST_GZIP_OPS: php_stream_ops = _php_stream_ops {
+    write: Some(rust_gzip_write),
+    read: Some(rust_gzip_read),
+    close: Some(rust_gzip_close),
+    flush: Some(rust_gzip_flush),
+    label: c"ZLIB".as_ptr(),
+    seek: Some(rust_gzip_seek),
+    cast: None,
+    stat: None,
+    set_option: Some(rust_gzip_set_option),
+};
+
+/// The caller retains ownership of fd on fallback. On success the stream owns
+/// it; a failed PHP allocation returns it to the legacy backend.
+#[cfg(unix)]
+unsafe fn try_open_rust_gzip(
+    fd: ::core::ffi::c_int, mode: *const ::core::ffi::c_char, inner: *mut php_stream,
+    context: *mut php_stream_context,
+) -> Option<*mut php_stream> {
+    use std::{fs::File, io::Seek, mem::ManuallyDrop, os::fd::{FromRawFd, IntoRawFd}};
+    if fd < 0 || !matches!(unsafe { ::std::ffi::CStr::from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
+        return None;
+    }
+    if !context.is_null() && !unsafe {
+        php_stream_context_get_option(context, c"zlib".as_ptr(), c"level".as_ptr())
+    }.is_null() {
+        return None;
+    }
+    // fd is a freshly duplicated descriptor. Until mode/source checks succeed
+    // it remains the caller's and must not be closed on fallback.
+    let mut file = ManuallyDrop::new(unsafe { File::from_raw_fd(fd) });
+    if !file.metadata().ok()?.is_file() {
+        return None;
+    }
+    let start = file.stream_position().ok()?;
+    let state = Box::into_raw(Box::new(RustGzipStream {
+        reader: crate::gzip_reader::Reader::new(ManuallyDrop::into_inner(file), start),
+        inner,
+    }));
+    let stream = unsafe {
+        _php_stream_alloc(&raw const RUST_GZIP_OPS, state.cast(), ::core::ptr::null(), mode)
+    };
+    if stream.is_null() {
+        let state = unsafe { Box::from_raw(state) };
+        let (file, _) = state.reader.into_file();
+        let _ = file.into_raw_fd();
+        return None;
+    }
+    unsafe { (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t; }
+    Some(stream)
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn php_stream_gzopen(
     mut wrapper: *mut php_stream_wrapper,
@@ -1792,6 +1970,10 @@ pub unsafe extern "C" fn php_stream_gzopen(
             ) as ::core::ffi::c_int
         {
             let mut gz_fd: ::core::ffi::c_int = dup(fd as ::core::ffi::c_int);
+            #[cfg(unix)]
+            if let Some(reader) = try_open_rust_gzip(gz_fd, mode, innerstream, context) {
+                return reader;
+            }
             self_0 = (if 0 != 0 {
                 if ::core::mem::size_of::<php_gz_stream_data_t>() as usize <= 8 as usize
                 {

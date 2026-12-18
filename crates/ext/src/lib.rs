@@ -101,6 +101,8 @@ pub mod ext_mbstring_php_mbregex;
 pub mod ext_mbstring_php_unicode;
 pub mod ext_zlib_zlib;
 pub mod ext_zlib_zlib_fopen_wrapper;
+#[cfg(unix)]
+mod gzip_reader;
 pub mod ext_zlib_zlib_filter;
 pub mod ext_session_session;
 pub mod ext_session_mod_files;
