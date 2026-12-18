@@ -15615,3 +15615,124 @@ surface: igbinary/msgpack/phpser serializers (separate
 PECL extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 535 (2026-12-18): ext/ffi landed
+
+Inventory: ext/ffi 2 C TUs (ffi.c 7,968 + ffi_parser.c
+3,675 = 11,643 C lines), 113 .phpt. Both TUs
+c2rust-translated into crates/ext (46,445 Rust lines incl.
+fixups, plus a 295-line local f128 module, see below).
+Oracle rebuilt with its original configure options plus
+--with-ffi, no php-src modification; system libffi is
+present (libffi.so.8 + libffi.so, headers in the multiarch
+/usr/include/x86_64-linux-gnu/ffi.h, pkg-config libffi),
+so no .deb download was needed. HAVE_FFI and
+HAVE_LONG_DOUBLE are defined by that configure, and the
+translation was taken after it so both sides compile the
+same surface. Surface (probed --re/--ri, byte-identical
+oracle vs rust): FFI #16, 0 functions, 5 classes (FFI,
+FFI\Exception, FFI\ParserException, FFI\CData,
+FFI\CType), 0 module constants, 2 ini (ffi.enable=preload,
+ffi.preload), version 8.5.15-dev. 55 modules, redis last
+#54, cli_server 55; fileinfo..zip +1. get_loaded_extensions
+order (...,mbstring,SPL,FFI,fileinfo,...), all 1,984
+internal functions, 295 declared classes
+(...,MultipleIterator,FFI\Exception,FFI\ParserException,
+FFI,FFI\CData,FFI\CType,finfo,...) and constant
+categories byte-identical (dump probe); php -m identical
+both sides (55 modules). Fixups: opaque extern types, pub
+ini_entries/GINIT, alloca branch casts, and the long
+double surface: c2rust emits ::f128/::num_traits for C
+long double, replaced by a local crates/ext/src/f128.rs
+mirroring the x86_64 SysV storage exactly (80-bit x87
+extended in 16 bytes, align 16) with arithmetic,
+comparisons and int/double conversions through fld/fstp,
+plus a strtold wrapper that stores the st(0) result like
+a C caller. GINIT (persistent predefined-types hash)
+before ini registration, ini table Once in INI_INIT
+(stripped from the per-request MINIT), MINIT per request
+between SPL and fileinfo with the xmlreader-style
+zend_post_startup_cb save/restore (ffi_fixup_temporaries
+only re-copies run_time_cache pointers the MINIT memcpy
+already copied), RSHUTDOWN (destroys callbacks/weak_types
+hashes) in request_tail. ffi.preload runs Once-guarded
+in the MINIT (C MINIT runs once) and presents the C MINIT
+environment to zend_ffi_load by clearing
+EG(objects_store).object_buckets for the preload call:
+without that, the harness's already-initialized store
+made preload create a real zend_object that the caller
+efreed, leaving a dangling bucket that segfaulted in
+zend_call_destructors (302/303 first run). gen-shim audit:
+no ffi symbol in either shim file, nothing stubbed; link
+-lffi via crates/ext/build.rs. Callbacks work end to end
+(PHP closure as qsort comparator through ffi_closure,
+probed identical to the oracle, as are cdef calls into
+libm/libc, arrays, structs and long double CData).
+
+Its 113 .phpt join the comparison set: 98 pass /
+0 both-fail / 15 skip, 0 rust-only in the new area
+(preload/opcache/root skips identical both sides; the
+ffi.preload 302/303 pass). Set widened 21,818 ->
+21,931/22,804, uncovered 986 -> 873 (21,931 + 873 =
+22,804).
+
+Toolchain: a service restart interrupted the baseline
+during scanner B (builds all RC=0, A 738/738 and 9 small
+targets done); the remaining 8 targets were resumed on
+the same binaries (B 339 + 44 small), baseline total
+1,166/1,166 (A 738, B 339, small 89). Servers were down
+after the restart and restored (PG + slapd); the dropped
+libpq.so.5/libtokyocabinet.so.9 system runtime symlinks
+were restored before the .phpt run. One php rebuild was
+OOM-killed while an unrelated parallel cargo build ran;
+waited for it to finish and rebuilt sequentially RC=0.
+First merged .phpt run: oracle 18,825 pass / 389 fail /
+2,717 skip, rust 18,821 / 393 / 0 notrun, rust-only 5
+(intl oom x5, unchanged vs R534), oracle-only 1
+(bug54514), both-fail 388 (in: 0; out: 0). kind-diff vs
+R534: 47 (string(N) 33, truncation 8, mail_log 2,
+unclassified 4 = exif bug68113-mb pid x2 sides + phar
+gh20732 chunk-cwd x2 sides); vs R487 anchor: 10
+(string(N) 0, truncation 4, mail_log 2, Build Date 4,
+unclassified 0). refactor/pure-rust not touched; main
+only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0, restart-resumed as above): 1,166/1,166 (A 738,
+B 339, small 89). First final: A 728/739 (11 stale
+expectations corrected to oracle-measured values:
+php -m +FFI, module numbers >=16 +1 with FFI #16
+(json #24 -> #25), loaded-extension order +FFI at 16,
+landing-e2e indices and module count 54 -> 55 in the
+R525-R534 e2es; round535_ffi_landing itself passed),
+B 339, small 89. A rebuilt and rerun whole was
+interrupted by a second service restart at 400 ok +
+1 fail (the json #25 fix not yet in), servers/symlinks
+restored again, A rebuilt and rerun whole: 737/739
+(modes_round31 --re name case ffi -> FFI, plus the
+known cli_server head_size R65 flake; both pass
+single-run). A rebuilt and rerun whole again for the
+final number. Final total **1,167/1,167** (A 739 incl.
++1 e2e round535_ffi_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (536): largest uncovered extension / WP groups
+
+ffi landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 873 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/odbc 55, ext/pdo_firebird 52, ext/tidy 52,
+ext/snmp 43, ext/com_dotnet 39, ext/enchant 34,
+ext/pdo_dblib 34, ext/readline 30, ext/bz2 29,
+ext/pdo_odbc 26, sapi/cgi 25, ext/gettext 20,
+ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. Next:
+ext/odbc (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, pdo_firebird
+next by size) or the WP multisite/ajax groups. Absent
+surface: igbinary/msgpack/phpser serializers (separate
+PECL extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

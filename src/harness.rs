@@ -126,6 +126,7 @@ use php_c2rust_ext::ext_soap_soap as soap;
 use php_c2rust_ext::ext_xsl_php_xsl as xsl;
 use php_c2rust_ext::ext_ftp_php_ftp as ftp;
 use php_c2rust_ext::ext_dba_dba as dba;
+use php_c2rust_ext::ext_ffi_ffi as ffi;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -358,33 +359,33 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 27;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 24;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 22;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 39;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 40;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 10;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 40;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 30;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 41;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 42;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 44;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 41;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 42;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 43;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 45;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 48;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 49;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 50;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 49;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 50;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 51;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 52;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 53;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 13;
@@ -393,38 +394,38 @@ const DOM_MODULE_NUMBER: ::core::ffi::c_int = 13;
 const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 12;
 // Round 504: gd #11 (probed oracle --re gd; hash and everything
 // after renumbered +1, zip 31 -> 32, cli_server 32 -> 33).
-const GD_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const GD_MODULE_NUMBER: ::core::ffi::c_int = 20;
 // Round 513: gmp #13 (probed oracle --re gmp; hash and
 // everything after renumbered +1, cli_server 37 -> 38).
-const GMP_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const GMP_MODULE_NUMBER: ::core::ffi::c_int = 21;
 // Round 508: filter #11 (probed oracle --re filter; gd and
 // everything after renumbered +1, zip 32 -> 33, cli_server
 // 33 -> 34).
-const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 18;
 // Round 514: fileinfo #11 (probed oracle --re fileinfo; filter
 // and everything after renumbered +1, cli_server 38 -> 39).
-const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 16;
+const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 17;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 37;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 38;
 // Round 511: iconv #14 (probed oracle --re iconv; json and
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
-const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 23;
 // Round 518: intl #17 (probed oracle --re intl; json and
 // everything after renumbered +1, cli_server 39 -> 40).
-const INTL_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const INTL_MODULE_NUMBER: ::core::ffi::c_int = 24;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 46;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 47;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 28;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 32;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 33;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 47;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 30;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 36;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
 const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // Round 35: the cli_server module number. C's own number for it is
@@ -442,8 +443,8 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // is default-on upstream but --disable-all had turned it off).
 // PDO/pdo_mysql/pdo_sqlite/Phar renumber +1, random..zip +2,
 // redis 40 -> 42, cli_server 41 -> 43.
-const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 31;
-const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 38;
+const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 39;
 // Round 527: calendar #7, exif #13, sodium #38 (probed oracle
 // --re; oracle rebuilt --with-sodium --enable-calendar
 // --enable-exif). Adding exif re-sorted the dependency order:
@@ -453,18 +454,18 @@ const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 38;
 // redis 42 -> 45, cli_server 43 -> 46.
 const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 15;
-const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 45;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 46;
 // Round 528: ldap #22, pdo_pgsql #31, pgsql #33 (probed oracle
 // --re; oracle rebuilt --with-pdo-pgsql --with-pgsql --with-ldap
 // --with-ldap-sasl, libpq 16.16 + OpenLDAP 2.6.10 both sides).
 // standard..mysqli +1 (ldap), pcntl/PDO/pdo_mysql +1,
 // pdo_sqlite +2, Phar..zip +3, redis 45 -> 48, cli_server
 // 46 -> 49. 49 modules.
-const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 25;
-const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 34;
-const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 36;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 53;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 54;
+const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 26;
+const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 37;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 54;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 55;
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
@@ -474,17 +475,17 @@ const BCMATH_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // --enable-soap, 2 functions, 8 classes, 81 constants, 5 ini).
 // sockets..zip +1, redis 49 -> 50, cli_server 50 -> 51.
 // 51 modules.
-const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 43;
+const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 44;
 // Round 532: xsl #49 (probed oracle --re; oracle rebuilt
 // --with-xsl, 0 functions, XSLTProcessor, 14 constants, 0 ini,
 // deps libxml+dom Required). zip 49 -> 50, redis 50 -> 51,
 // cli_server 51 -> 52. 52 modules.
-const XSL_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const XSL_MODULE_NUMBER: ::core::ffi::c_int = 52;
 // Round 533: ftp #17 (probed oracle --re; oracle rebuilt
 // --enable-ftp, 36 functions, FTP\Connection, 11 constants,
 // 0 ini, FTPS enabled via openssl). gd..zip +1, redis
 // 51 -> 52, cli_server 52 -> 53. 53 modules.
-const FTP_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const FTP_MODULE_NUMBER: ::core::ffi::c_int = 19;
 // Round 534: dba #11 (probed oracle --re; oracle rebuilt
 // --enable-dba, 15 functions, Dba\\Connection, 2 constants,
 // 1 ini dba.default_handler, handlers gdbm dbm ndbm cdb
@@ -492,6 +493,12 @@ const FTP_MODULE_NUMBER: ::core::ffi::c_int = 18;
 // lexbor..zip +1, redis 52 -> 53, cli_server 53 -> 54.
 // 54 modules.
 const DBA_MODULE_NUMBER: ::core::ffi::c_int = 11;
+// Round 535: FFI #16 (probed oracle --re FFI; oracle rebuilt
+// --with-ffi, 0 functions, 5 classes FFI/Exception/
+// ParserException/CData/CType, 0 module constants, 2 ini
+// ffi.enable/ffi.preload). fileinfo..zip +1, redis 53 -> 54,
+// cli_server 54 -> 55. 55 modules.
+const FFI_MODULE_NUMBER: ::core::ffi::c_int = 16;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -1748,6 +1755,12 @@ pub unsafe fn request_startup() {
         // OnUpdateDefaultHandler writes default_handler/
         // default_hptr.
         dba::zm_globals_ctor_dba(&raw mut dba::dba_globals);
+        // Round 535: ffi GINIT (memset + persistent predefined-
+        // types hash), same round-33 rule — before ini
+        // registration, whose OnUpdateFFIEnable/OnUpdateString
+        // write restriction/preload. Once only: re-running it
+        // would re-init the types hash.
+        ffi::zm_globals_ctor_ffi(&raw mut ffi::ffi_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -1944,6 +1957,16 @@ pub unsafe fn request_startup() {
         let result = zi::zend_register_ini_entries_ex(
             dba_ini,
             DBA_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 535: ffi table (2 entries: ffi.enable,
+        // ffi.preload), Once; stripped from the per-request
+        // MINIT.
+        let ffi_ini = &raw const ffi::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            ffi_ini,
+            FFI_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2687,6 +2710,10 @@ pub unsafe fn request_startup() {
         finfo::fileinfo_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         finfo::fileinfo_module_entry.module_number = FILEINFO_MODULE_NUMBER;
+        // Round 535: ffi entry (#16), stamped like the others.
+        ffi::ffi_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        ffi::ffi_module_entry.module_number = FFI_MODULE_NUMBER;
         // Round 509: Phar entry (#24), stamped like the others.
         phar::phar_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2804,6 +2831,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "spl",
             std::mem::transmute(&raw mut spl::spl_module_entry),
+        );
+        // Round 535: FFI between SPL and fileinfo (probed
+        // oracle get_loaded_extensions: ...,mbstring,SPL,FFI,
+        // fileinfo,...).
+        registry_add(
+            "ffi",
+            std::mem::transmute(&raw mut ffi::ffi_module_entry),
         );
         // Round 514: fileinfo between json and filter (probed
         // oracle get_loaded_extensions: ...,json,fileinfo,
@@ -4276,6 +4310,28 @@ pub unsafe fn request_startup() {
     // MINIT above (see there: MB_ONIGURUMA_VERSION needs it).
     // The mbstring table + RINIT stay below.
     mb::register_mbstring_symbols(MBSTRING_MODULE_NUMBER);
+    // Round 535: ffi MINIT, per request, between SPL/mbstring
+    // and fileinfo (probed oracle classes ...,MultipleIterator,
+    // FFI\\Exception,FFI\\ParserException,FFI,FFI\\CData,
+    // FFI\\CType,finfo,...; no module constants/functions).
+    // Registers the 5 classes + handler structs, copies the
+    // non-static new/cast/type method entries, sets is_cli and
+    // runs ffi.preload (Once-guarded in the translation; C
+    // MINIT runs once). Like xmlreader, MINIT chains
+    // zend_post_startup_cb to ffi_fixup_temporaries; save/
+    // restore around MINIT so per-request re-chaining cannot
+    // make prev point at the fixup itself (the fixup only
+    // re-copies run_time_cache map pointers the MINIT memcpy
+    // already copied, plus observer temporaries). ini table
+    // registered Once in INI_INIT (stripped), GINIT Once there
+    // too; RSHUTDOWN (destroys callbacks/weak_types hashes)
+    // runs in request_tail; no MSHUTDOWN in the C entry.
+    let saved_post_startup_cb = crate::zend::zend_post_startup_cb;
+    set_current_module(std::mem::transmute(&raw mut ffi::ffi_module_entry));
+    let result = ffi::zm_startup_ffi(0, FFI_MODULE_NUMBER);
+    assert_eq!(result, ffi::SUCCESS);
+    crate::zend::zend_post_startup_cb = saved_post_startup_cb;
+    set_current_module(standard_module_entry());
     // Round 514: fileinfo MINIT (zm_startup_finfo), per request,
     // between json and filter (probed oracle: finfo class after
     // JsonException, before Filter\\FilterException; constant
@@ -9812,6 +9868,10 @@ unsafe fn request_tail() {
     // C's zend_deactivate_modules. ldap/pdo_pgsql have no
     // RSHUTDOWN in their C module entries.
     pgsql::zm_deactivate_pgsql(0, 0);
+    // Round 535: ffi RSHUTDOWN (destroys the callbacks and
+    // weak_types hashes) with the other deactivates, before
+    // the ini restore like C's zend_deactivate_modules.
+    ffi::zm_deactivate_ffi(0, 0);
     // Round 508: filter RSHUTDOWN (dtors the raw GET/POST/COOKIE/
     // SERVER/ENV copies filter_input reads) with the other
     // deactivates, before the ini restore like C's

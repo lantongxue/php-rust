@@ -74,4 +74,9 @@ fn main() {
     println!("cargo:rustc-link-lib=db-5.3");
     println!("cargo:rustc-link-lib=tokyocabinet");
     println!("cargo:rustc-link-lib=lmdb");
+    // Round 535: system libffi (ffi_closure_alloc/ffi_prep_cif/
+    // ffi_call trampolines) for ext/ffi; oracle rebuilt
+    // --with-ffi links -lffi the same way (pkg-config libffi,
+    // headers in /usr/include/x86_64-linux-gnu/ffi.h).
+    println!("cargo:rustc-link-lib=ffi");
 }

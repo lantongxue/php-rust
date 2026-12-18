@@ -16,6 +16,8 @@
 //! New extension modules land here, not in the main crate.
 
 pub mod valist;
+// Round 535: local long-double (x87 80-bit) type for ext/ffi.
+pub mod f128;
 pub mod ext_mysqli_mysqli;
 pub mod ext_mysqli_mysqli_api;
 pub mod ext_mysqli_mysqli_driver;
@@ -316,3 +318,7 @@ pub mod ext_dba_libcdb_cdb_make;
 pub mod ext_dba_libcdb_uint32;
 pub mod ext_dba_libflatfile_flatfile;
 pub mod ext_dba_libinifile_inifile;
+// Round 535: ext/ffi (2 C TUs; oracle rebuilt --with-ffi,
+// system libffi 3.4.6, ffi.h in the multiarch include dir).
+pub mod ext_ffi_ffi;
+pub mod ext_ffi_ffi_parser;
