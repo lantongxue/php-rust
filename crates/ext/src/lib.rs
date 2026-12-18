@@ -293,3 +293,26 @@ pub mod ext_xsl_xsltprocessor;
 // FTPS via the already-landed openssl).
 pub mod ext_ftp_ftp;
 pub mod ext_ftp_php_ftp;
+// Round 534: ext/dba (14 C TUs + 5 bundled-lib TUs;
+// oracle rebuilt --enable-dba with gdbm/dbm/ndbm/db4/db1/
+// tcadb/lmdb + bundled cdb/inifile/flatfile; qdbm and
+// db2/db3 excluded both sides, config.m4 conflicts).
+pub mod ext_dba_dba;
+pub mod ext_dba_dba_cdb;
+pub mod ext_dba_dba_db1;
+pub mod ext_dba_dba_db2;
+pub mod ext_dba_dba_db3;
+pub mod ext_dba_dba_db4;
+pub mod ext_dba_dba_dbm;
+pub mod ext_dba_dba_flatfile;
+pub mod ext_dba_dba_gdbm;
+pub mod ext_dba_dba_inifile;
+pub mod ext_dba_dba_lmdb;
+pub mod ext_dba_dba_ndbm;
+pub mod ext_dba_dba_qdbm;
+pub mod ext_dba_dba_tcadb;
+pub mod ext_dba_libcdb_cdb;
+pub mod ext_dba_libcdb_cdb_make;
+pub mod ext_dba_libcdb_uint32;
+pub mod ext_dba_libflatfile_flatfile;
+pub mod ext_dba_libinifile_inifile;

@@ -59,4 +59,19 @@ fn main() {
     // -lxslt the same way; runtime .so.1/.so.0 are system).
     println!("cargo:rustc-link-lib=xslt");
     println!("cargo:rustc-link-lib=exslt");
+    // Round 534: system gdbm 1.23 (+ compat dbm/ndbm), Berkeley
+    // DB 5.3.28 (db4 + db1 emulation), Tokyo Cabinet 1.4.48
+    // (tcadb) and LMDB 0.9.31 for ext/dba (.debs in
+    // tmp/r534/debs, extracted to tmp/r534/root; oracle rebuilt
+    // --enable-dba --with-gdbm/--with-dbm/--with-ndbm/--with-db4/
+    // --with-db1/--with-tcadb/--with-lmdb links -lgdbm -ldbm
+    // -lndbm -ldb-5.3 -ltokyocabinet -llmdb the same way;
+    // libdbm/libndbm are symlinks to libgdbm_compat in the
+    // extracted root and ~/.local/php-rust-libs).
+    println!("cargo:rustc-link-lib=gdbm");
+    println!("cargo:rustc-link-lib=dbm");
+    println!("cargo:rustc-link-lib=ndbm");
+    println!("cargo:rustc-link-lib=db-5.3");
+    println!("cargo:rustc-link-lib=tokyocabinet");
+    println!("cargo:rustc-link-lib=lmdb");
 }

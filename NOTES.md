@@ -15509,3 +15509,109 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 534 (2026-12-18): ext/dba landed
+
+Inventory: ext/dba 14 C TUs + 5 bundled-lib TUs
+(libcdb cdb/cdb_make/uint32, libflatfile, libinifile;
+5,622 C lines), 63 .phpt. All 19 TUs c2rust-translated
+into crates/ext (42,783 Rust lines incl. fixups; the
+db2/db3/qdbm TUs translate to near-empty files because
+their handler macros are off, exactly as the oracle
+compiles them). Oracle rebuilt with its original
+configure options plus --enable-dba
+--with-gdbm/--with-dbm/--with-ndbm/--with-db4/--with-db1
+--with-tcadb/--with-lmdb, no php-src modification;
+missing dev libraries came from apt-get download .debs
+in tmp/r534/debs extracted to tmp/r534/root (gdbm 1.23
++ compat, Berkeley DB 5.3.28, Tokyo Cabinet 1.4.48,
+LMDB 0.9.31, qdbm 1.8.78 downloaded but unused).
+Handlers exposed identically on both sides (11):
+gdbm dbm ndbm cdb cdb_make db1 db4 inifile flatfile
+tcadb lmdb. Excluded both sides, never stubbed: qdbm
+(config.m4: cannot combine --with-gdbm with
+--with-qdbm) and db2/db3 (cannot combine with db4;
+db1 is db4's 1.85 emulation). Surface (probed --re/--ri,
+byte-identical oracle vs rust): dba #11, 15 functions
+(dba_popen..dba_handlers), 1 class (final
+Dba\Connection), 2 constants (DBA_LMDB_*), 1 ini
+(dba.default_handler=flatfile), version 8.5.15-dev.
+54 modules, redis last #53, cli_server 54; lexbor..zip
++1. get_loaded_extensions order (...,curl,dba,uri,...),
+all 1,984 internal functions, declared classes and
+constant categories (...,curl,dba:2,json,...)
+byte-identical (dump probe); php -m identical both
+sides (54 modules). Fixups: opaque extern types,
+bitfield accessors, pub ext_functions, atomic_store
+stable equivalent. GINIT before ini registration
+(OnUpdateDefaultHandler writes default_handler/hptr),
+ini table Once in INI_INIT, MINIT per request between
+curl and uri. gen-shim audit: no dba symbol in either
+shim file, nothing stubbed; link clean against
+-lgdbm -ldbm -lndbm -ldb-5.3 -ltokyocabinet -llmdb.
+
+Its 63 .phpt join the comparison set: 56 pass /
+3 both-fail (dba_dbm, dba_ndbm — identical TypeError
+output both sides; gh24641 — identical BDB0004
+message) / 4 skip, 0 rust-only in the new area.
+Set widened 21,755 -> 21,818/22,804, uncovered
+1,049 -> 986 (21,818 + 986 = 22,804).
+
+Toolchain: the round was interrupted by a service
+restart after the php binary, --re/--ri/dump parity,
+e2e probes, the dba-only .phpt run and 11 of 16 chunks
+were done; a parallel phpinfo-identifier agent had
+also overwritten same-name scripts in tmp/r534 during
+baseline (WARNING-overwritten-scripts.md), but the
+baseline logs were complete and coherent (all builds
+RC=0, 1,165/1,165) and were kept. On resume: dev
+symlinks verified in ~/.local/php-rust-libs, servers
+restored (PG + slapd), php rebuilt RC=0, missing
+chunks b/rest1/rest2/rest3/newsmall rerun whole.
+First merged .phpt run: oracle 18,725 pass / 389 fail /
+2,704 skip, rust 18,714 / 400, rust-only 12 (5 intl
+oom + 6 proc_open + pcntl_exec_2 children dying on
+dropped system runtime symlinks libzip.so.4/libpq.so.5
+— proc_open tests pass an explicit env, losing
+LD_LIBRARY_PATH), oracle-only 1 (bug54514), both-fail
+388. System runtime symlinks libpq.so.5 /
+libtokyocabinet.so.9 restored, chunks a-d + rest3
+rerun whole: final merged oracle 18,725 / 389 / 2,704,
+rust 18,721 / 393 / 0 notrun, rust-only 5 (intl oom
+x5, unchanged vs R533), oracle-only 1, both-fail 388
+(in: 3 dba + pgsql 80_bug14383 both-sides environment;
+out: 0). kind-diff vs R533: 47 (string(N) 33,
+truncation 8, mail_log 2, unclassified 4 = exif
+bug68113-mb pid x2 sides + phar gh20732 chunk-cwd x2
+sides). refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,165/1,165 (A 737, B 339, small 89). First
+final: A 736/738 (2 stale expectations corrected to
+oracle-measured values: json #23 -> #24, constant
+categories +dba), B 339, small 89. A rebuilt and
+rerun whole: 738/738. Final total **1,166/1,166**
+(A 738 incl. +1 e2e round534_dba_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+
+## Next round (535): largest uncovered extension / WP groups
+
+dba landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 986 by area:
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113,
+sapi/phpdbg 76, ext/odbc 55, ext/pdo_firebird 52,
+ext/tidy 52, ext/snmp 43, ext/com_dotnet 39,
+ext/enchant 34, ext/pdo_dblib 34, ext/readline 30,
+ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/ffi (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, odbc next
+by size) or the WP multisite/ajax groups. Absent
+surface: igbinary/msgpack/phpser serializers (separate
+PECL extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

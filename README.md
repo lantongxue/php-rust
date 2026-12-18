@@ -10,23 +10,25 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-18，第 533 轮）
+## 当前状态（2026-12-18，第 534 轮）
 
-- 第 533 轮完成：**ext/ftp 落地**（2 个 C 翻译单元
-  机械翻译进 crates/ext；C 版 oracle 加 `--enable-ftp`
-  重建，FTPS 走已落地的 openssl）。ftp #17：
-  36 函数、1 类（FTP\Connection）、11 常量、
-  0 ini；`php -m` 53 个模块，`--re ftp`/`--ri ftp`
+- 第 534 轮完成：**ext/dba 落地**（14 个 C 翻译单元
+  + 5 个自带库单元机械翻译进 crates/ext；C 版 oracle
+  加 `--enable-dba` 及 gdbm/dbm/ndbm/db4/db1/tcadb/lmdb
+  handler 重建，qdbm 与 db2/db3 因 config.m4 冲突双边
+  同排除、不做桩）。dba #11：15 函数、1 类
+  （Dba\Connection）、2 常量、1 ini、11 个 handler
+  双边一致；`php -m` 54 个模块，`--re dba`/`--ri dba`
   与 C 版逐字节一致。
-- 本地测试 **1,165/1,165**（A 737、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。ftp 的 65 个
-  .phpt 全部纳入对比：60 过 / 5 双边同失败 /
-  0 跳过，新区 Rust 独有失败 0。
-- .phpt 对比组 **21,755 / 22,804**，未覆盖 **1,049**，
+- 本地测试 **1,166/1,166**（A 738、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。dba 的 63 个
+  .phpt 全部纳入对比：56 过 / 3 双边同失败 /
+  4 跳过，新区 Rust 独有失败 0。
+- .phpt 对比组 **21,818 / 22,804**，未覆盖 **986**，
   Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
-  18,668 过 / 386 失败 / 2,701 跳过，Rust 版
-  18,665 / 389。
-- 下一步：ext/dba（未覆盖中可落地的最大扩展），
+  18,725 过 / 389 失败 / 2,704 跳过，Rust 版
+  18,721 / 393。
+- 下一步：ext/ffi（未覆盖中可落地的最大扩展），
   或 WP multisite/ajax 测试组。框架路线
   Composer → Laravel → Symfony → WordPress 已走完。
 
@@ -48,7 +50,8 @@ pdo_pgsql（Pdo\Pgsql）、pgsql（121 函数/75 常量/3 类/6 ini）、
 bcmath（14 函数/BcMath\Number/1 ini）、
 soap（2 函数/8 类/81 常量/5 ini）、
 xsl（XSLTProcessor/14 常量）、
-ftp（36 函数/FTP\Connection/11 常量，含 FTPS）。
+ftp（36 函数/FTP\Connection/11 常量，含 FTPS）、
+dba（15 函数/Dba\Connection/2 常量/1 ini，11 个 handler）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。
