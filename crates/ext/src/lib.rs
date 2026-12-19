@@ -363,3 +363,10 @@ pub mod ext_enchant_enchant;
 pub mod ext_pdo_dblib_pdo_dblib;
 pub mod ext_pdo_dblib_dblib_driver;
 pub mod ext_pdo_dblib_dblib_stmt;
+// Round 542: ext/readline (2 C TUs c2rust-translated; oracle
+// rebuilt --with-readline=<tmp/r542/root/usr>, GNU readline
+// 8.2 .debs libreadline-dev + libreadline8t64 + libncurses-dev
+// + libtinfo6 in tmp/r542/debs, extracted to tmp/r542/root;
+// NOT libedit, both sides).
+pub mod ext_readline_readline;
+pub mod ext_readline_readline_cli;

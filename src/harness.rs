@@ -133,6 +133,8 @@ use php_c2rust_ext::ext_pdo_firebird_pdo_firebird as pdofb;
 use php_c2rust_ext::ext_snmp_snmp as snmp;
 use php_c2rust_ext::ext_enchant_enchant as enchant;
 use php_c2rust_ext::ext_pdo_dblib_pdo_dblib as pdodblib;
+use php_c2rust_ext::ext_readline_readline as readline;
+use php_c2rust_ext::ext_readline_readline_cli as readline_cli;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -289,7 +291,58 @@ fn output_write(bytes: &[u8]) {
     }
 }
 
+/// Round 542: the CLI shell callbacks (sapi/cli/cli.h
+/// cli_shell_callbacks_t, php_cli.c:110-114). ext/readline's
+/// MINIT installs readline_shell_write/ub_write/run into this
+/// struct through dlsym(RTLD_DEFAULT,
+/// "php_cli_get_shell_callbacks") — the binary is linked
+/// --export-dynamic (build.rs), so the #[no_mangle] getter
+/// below is found exactly like C's. Layout mirrors the
+/// translated cli_shell_callbacks_t in
+/// ext_readline_readline_cli.rs.
+#[repr(C)]
+pub struct CliShellCallbacks {
+    pub cli_shell_write:
+        Option<unsafe extern "C" fn(*const c_char, usize) -> usize>,
+    pub cli_shell_ub_write:
+        Option<unsafe extern "C" fn(*const c_char, usize) -> usize>,
+    pub cli_shell_run: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
+}
+
+pub static mut CLI_SHELL_CALLBACKS: CliShellCallbacks = CliShellCallbacks {
+    cli_shell_write: None,
+    cli_shell_ub_write: None,
+    cli_shell_run: None,
+};
+
+#[no_mangle]
+pub unsafe extern "C" fn php_cli_get_shell_callbacks() -> *mut CliShellCallbacks {
+    &raw mut CLI_SHELL_CALLBACKS
+}
+
 unsafe extern "C" fn capture_write(s: *const c_char, len: usize) -> usize {
+    // Round 542: C's sapi_cli_ub_write / sapi_cli_single_write
+    // (php_cli.c:246-290): the ub_write callback runs first
+    // (readline's records php_last_char and returns -1, so the
+    // write proceeds; a non-(-1) return replaces it), then the
+    // write callback runs as a side effect (cli.pager capture /
+    // prompt_str capture) before the bytes go to stdout. The
+    // callbacks are installed by readline's MINIT on every CLI
+    // request, interactive or not (probed: -d cli.pager=...
+    // duplicates -r output through the pager on the oracle).
+    // Gated off in server mode: C's cli-server ub_write never
+    // calls them.
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) && len > 0 {
+        if let Some(ub) = CLI_SHELL_CALLBACKS.cli_shell_ub_write {
+            let wrote = ub(s, len);
+            if wrote != usize::MAX {
+                return wrote;
+            }
+        }
+        if let Some(write) = CLI_SHELL_CALLBACKS.cli_shell_write {
+            write(s, len);
+        }
+    }
     let bytes = unsafe { std::slice::from_raw_parts(s as *const u8, len) };
     output_write(bytes);
     len
@@ -371,27 +424,33 @@ const JSON_MODULE_NUMBER: ::core::ffi::c_int = 26;
 const HASH_MODULE_NUMBER: ::core::ffi::c_int = 23;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
 const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 44;
+// Round 542: readline #45 (probed oracle --re readline; oracle
+// rebuilt --with-readline, GNU readline 8.2, 13 functions,
+// 1 constant READLINE_LIB, 2 ini cli.pager/cli.prompt).
+// Reflection..zip +1, redis 60 -> 61, cli_server 61 -> 62.
+// 62 modules.
+const READLINE_MODULE_NUMBER: ::core::ffi::c_int = 45;
 const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 9;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
 const CURL_MODULE_NUMBER: ::core::ffi::c_int = 10;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
 const SPL_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 45;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 46;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 33;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 46;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 47;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 50;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 47;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 51;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 55;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 56;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 57;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 56;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 57;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 58;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 59;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 60;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 13;
@@ -425,8 +484,8 @@ const INTL_MODULE_NUMBER: ::core::ffi::c_int = 25;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 53;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 54;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 54;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 55;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 31;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 35;
@@ -460,7 +519,7 @@ const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 43;
 // redis 42 -> 45, cli_server 43 -> 46.
 const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 8;
 const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 52;
 // Round 528: ldap #22, pdo_pgsql #31, pgsql #33 (probed oracle
 // --re; oracle rebuilt --with-pdo-pgsql --with-pgsql --with-ldap
 // --with-ldap-sasl, libpq 16.16 + OpenLDAP 2.6.10 both sides).
@@ -470,8 +529,8 @@ const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 51;
 const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 27;
 const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 39;
 const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 41;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 60;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 61;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 61;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 62;
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
@@ -481,12 +540,12 @@ const BCMATH_MODULE_NUMBER: ::core::ffi::c_int = 7;
 // --enable-soap, 2 functions, 8 classes, 81 constants, 5 ini).
 // sockets..zip +1, redis 49 -> 50, cli_server 50 -> 51.
 // 51 modules.
-const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 49;
+const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 50;
 // Round 532: xsl #49 (probed oracle --re; oracle rebuilt
 // --with-xsl, 0 functions, XSLTProcessor, 14 constants, 0 ini,
 // deps libxml+dom Required). zip 49 -> 50, redis 50 -> 51,
 // cli_server 51 -> 52. 52 modules.
-const XSL_MODULE_NUMBER: ::core::ffi::c_int = 58;
+const XSL_MODULE_NUMBER: ::core::ffi::c_int = 59;
 // Round 533: ftp #17 (probed oracle --re; oracle rebuilt
 // --enable-ftp, 36 functions, FTP\Connection, 11 constants,
 // 0 ini, FTPS enabled via openssl). gd..zip +1, redis
@@ -515,7 +574,7 @@ const ODBC_MODULE_NUMBER: ::core::ffi::c_int = 32;
 // --with-tidy, libtidy 5.6.0, 24 functions, 2 classes
 // tidy + tidyNode, 161 constants, 2 ini). tokenizer..zip +1,
 // redis 55 -> 56, cli_server 56 -> 57. 57 modules.
-const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 52;
+const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 53;
 // Round 538: PDO_Firebird #35 (probed oracle --re PDO_Firebird;
 // oracle rebuilt --with-pdo-firebird, Firebird 3.0.11 client,
 // 0 functions, 1 class Pdo\Firebird, 0 module constants, 0 ini,
@@ -526,7 +585,7 @@ const PDO_FIREBIRD_MODULE_NUMBER: ::core::ffi::c_int = 37;
 // --with-snmp, net-snmp 5.9.4.pre2, 24 functions, 2 classes
 // SNMP + SNMPException, 21 constants, 0 ini, dep spl Required).
 // soap..zip +1, redis 57 -> 58, cli_server 58 -> 59. 59 modules.
-const SNMP_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const SNMP_MODULE_NUMBER: ::core::ffi::c_int = 49;
 // Round 540: enchant #14 (probed oracle --re enchant; oracle
 // rebuilt --with-enchant, libenchant 2.3.3, 25 functions,
 // 2 classes EnchantBroker + EnchantDictionary, 3 constants,
@@ -2113,6 +2172,23 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 542: readline table (2 entries: cli.pager,
+        // cli.prompt), Once; stripped from the per-request
+        // MINIT. cli_readline_init_globals runs first (C's
+        // ZEND_INIT_MODULE_GLOBALS in the cli_readline MINIT)
+        // so the OnUpdateString handlers write into
+        // initialised globals.
+        readline_cli::cli_readline_init_globals(
+            &raw mut readline_cli::cli_readline_globals,
+        );
+        let readline_ini =
+            &raw const readline_cli::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            readline_ini,
+            READLINE_MODULE_NUMBER,
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
         // Round 509: the phar ini table is NOT registered here:
         // phar.cache_list's on_modify (phar_split_cache_list)
         // loads cached archives at STARTUP stage, which needs
@@ -2643,6 +2719,10 @@ pub unsafe fn request_startup() {
         rr::random_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         rr::random_module_entry.module_number = RANDOM_MODULE_NUMBER;
+        // Round 542: readline entry (#45), stamped like the others.
+        readline::readline_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        readline::readline_module_entry.module_number = READLINE_MODULE_NUMBER;
         ct::ctype_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         ct::ctype_module_entry.module_number = CTYPE_MODULE_NUMBER;
@@ -3098,6 +3178,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "random",
             std::mem::transmute(&raw mut rr::random_module_entry),
+        );
+        // Round 542: readline between random and Reflection
+        // (probed oracle get_loaded_extensions: ...,random,
+        // readline,Reflection,...; php -m same).
+        registry_add(
+            "readline",
+            std::mem::transmute(&raw mut readline::readline_module_entry),
         );
         registry_add(
             "reflection",
@@ -3792,6 +3879,21 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(rtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
+    // Round 542: readline table (13 entries) — insertion order
+    // after random, before session (probed
+    // get_defined_functions: readline..readline_on_new_line
+    // between random_int and session_name).
+    set_current_module(std::mem::transmute(&raw mut readline::readline_module_entry));
+    let readlinetable =
+        &raw const readline::ext_functions as *const readline::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(readlinetable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -5237,6 +5339,21 @@ pub unsafe fn request_startup() {
     let result = rr::zm_activate_random(0, 0);
     assert_eq!(result, rr::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 542: readline MINIT, per request, between random
+    // and Reflection (probed oracle constant categories
+    // ...,random,readline,exif,...). using_history() +
+    // READLINE_LIB constant + the cli_readline MINIT, which
+    // installs the shell callbacks through
+    // dlsym(php_cli_get_shell_callbacks) — globals init + ini
+    // registration are stripped from it and run Once in
+    // INI_INIT; RSHUTDOWN (dtor the completion/callback zvals,
+    // rl_callback_handler_remove) runs in request_tail;
+    // MSHUTDOWN (unregister ini + clear callbacks) never
+    // called like the other extensions.
+    set_current_module(std::mem::transmute(&raw mut readline::readline_module_entry));
+    let result = readline::zm_startup_readline(0, READLINE_MODULE_NUMBER);
+    assert_eq!(result, readline::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 46: moved here (after random, before the mysqli
     // MINIT) — C's sorted order has Reflection after random; it
     // used to run right after SPL.
@@ -6140,6 +6257,32 @@ pub unsafe fn run_script_stdin(
 /// (php_execute_script_ex, unless SAPI_OPTION_NO_CHDIR) while the
 /// router dispatch sets NO_CHDIR and keeps the launch cwd; the
 /// CLI's `-f` path passes false (do_cli always sets NO_CHDIR).
+/// Round 542: `php -a` — one request running the readline
+/// interactive shell (see CliRunMode::Interactive). `filename`
+/// is php_self (the -f/positional file when one was opened, else
+/// "Standard input code"); C opens the file but never executes
+/// it in interactive mode (probed).
+pub unsafe fn run_interactive_shell(
+    filename: &str,
+    ini: &[(&str, &str)],
+    argv: &[String],
+) -> (Vec<u8>, i32) {
+    run_script_inner(
+        "",
+        filename,
+        ini,
+        true,
+        argv,
+        CliRunMode::Interactive,
+        false,
+        None,
+        None,
+        false,
+        None,
+        false,
+    )
+}
+
 pub unsafe fn run_script_file(
     code: &str,
     filename: &str,
@@ -6226,6 +6369,11 @@ enum CliRunMode<'a> {
         file: Option<(String, String)>,
         end: Option<String>,
     },
+    /// Round 542: `php -a` (interactive shell, php_cli.c:874-960):
+    /// banner, cli_register_file_handles (in the shared setup),
+    /// then cli_shell_callbacks.cli_shell_run() — readline's
+    /// readline_shell_run — inside the request.
+    Interactive,
 }
 
 /// Round 31: `php -l` — lint each source in ONE request (C's
@@ -9904,6 +10052,25 @@ unsafe fn run_script_inner(
             ea::executor_globals.bailout = __orig_bailout;
             return (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status);
         }
+        CliRunMode::Interactive => {
+            // C prints the banner in do_cli after the param check
+            // and module startup, before php_request_startup
+            // (php_cli.c:874-877); the harness startup warnings
+            // have already streamed by here, so the order matches
+            // (probed: startup warning, then banner, then prompt).
+            print!("Interactive shell\n\n");
+            use std::io::Write;
+            let _ = std::io::stdout().flush();
+            let rc = match CLI_SHELL_CALLBACKS.cli_shell_run {
+                Some(run) => run(),
+                // Unreachable: readline's MINIT installs it every
+                // request; the bin only selects this mode with -a.
+                None => 1,
+            };
+            request_tail();
+            ea::executor_globals.bailout = __orig_bailout;
+            return (OUTPUT.lock().unwrap().clone(), rc);
+        }
         CliRunMode::Execute => {}
     }
 
@@ -10197,6 +10364,10 @@ unsafe fn request_tail() {
     // deactivates, before the ini restore like C's
     // zend_deactivate_modules.
     pdodblib::zm_deactivate_pdo_dblib(0, 0);
+    // Round 542: readline RSHUTDOWN (dtor _readline_completion
+    // and, when set, rl_callback_handler_remove + dtor
+    // _prepped_callback) with the other deactivates.
+    readline::zm_deactivate_readline(0, 0);
     // Round 517: OPcache post-deactivate (accel_post_deactivate,
     // the module entry's post_deactivate_func: release the cached
     // cwd string, discard a bailout-left pending-ce cache, safe-

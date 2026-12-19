@@ -126,4 +126,14 @@ fn main() {
     // the extracted lib dir, system symlink libsybdb.so.5 for
     // explicit-env children).
     println!("cargo:rustc-link-lib=sybdb");
+    // Round 542: GNU libreadline 8.2 (+ libncurses/libtinfo
+    // tgetent) for ext/readline (libreadline-dev +
+    // libreadline8t64 + libncurses-dev + libtinfo6 .debs in
+    // tmp/r542/debs, extracted to tmp/r542/root; oracle rebuilt
+    // --with-readline=<tmp/r542/root/usr> links -lreadline
+    // -lncurses the same way, DT_NEEDED libreadline.so.8 +
+    // libtinfo.so.6; LIBRARY_PATH/LD_LIBRARY_PATH carry the
+    // extracted lib dir, runtime libreadline.so.8 is system).
+    println!("cargo:rustc-link-lib=readline");
+    println!("cargo:rustc-link-lib=ncurses");
 }

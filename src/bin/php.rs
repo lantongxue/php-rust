@@ -1158,6 +1158,14 @@ struct ScanC {
     /// reads empty paths. The file paths, -S addr, -d pairs and
     /// -c path survive (opened/applied before the zeroing).
     hide_argv: bool,
+    /// Round 542: -a interactive shell (php_cli.c:681-694):
+    /// readline is landed, so -a sets this instead of the old
+    /// param_error; a second -a is a no-op, -a after a non-
+    /// STANDARD mode conflicts, and -r/-B/-E after -a conflict
+    /// (php_cli.c:746/774/788) while -R/-F/-f/-l/-s/-w do not
+    /// check it (bug-compatible: the mode then wins and only
+    /// the banner prints).
+    interactive: bool,
 }
 
 fn scan_a(argv: &[String], prog: &str) -> Result<ScanA, ExitCode> {
@@ -1240,6 +1248,7 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
         positionals: vec![],
         ended_by_dashdash: false,
         hide_argv: false,
+        interactive: false,
     };
     // Round 32: -B/-R/-F/-E set the PROCESS_STDIN mode in C
     // (php_cli.c:754-793), with the exact conflict rules: -B/-E
@@ -1251,14 +1260,17 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
     loop {
         match g.next(argv) {
             NextOpt::Opt(OptCode::Short(b'a'), _) => {
-                // No readline in this build: always the error
-                // (php_cli.c:560). The loop CONTINUES after a
-                // param_error — a later error overwrites it
-                // (probed: `-a -r x -r y` -> "You can use -r
-                // only once.", `-r x -r y -a` -> the -a message).
-                out.param_error = Some(
-                    "Interactive shell (-a) requires the readline extension.\n".to_string(),
-                );
+                // Round 542: readline landed (php_cli.c:681-694).
+                // The loop CONTINUES after a param_error — a
+                // later error overwrites it (probed: `-a -r x
+                // -r y` -> conflict, `-r x -a` -> conflict).
+                if !out.interactive {
+                    if out.mode != Mode::Standard {
+                        out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
+                    } else {
+                        out.interactive = true;
+                    }
+                }
             }
             NextOpt::Opt(OptCode::Short(b'C'), _)
             | NextOpt::Opt(OptCode::Short(b'q'), _)
@@ -1280,7 +1292,7 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
                     } else {
                         out.exec_begin = Some(v);
                     }
-                } else if out.mode != Mode::Standard {
+                } else if out.mode != Mode::Standard || out.interactive {
                     out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
                 } else {
                     out.mode = Mode::ProcessStdin;
@@ -1325,7 +1337,7 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
                     } else {
                         out.exec_end = Some(v);
                     }
-                } else if out.mode != Mode::Standard {
+                } else if out.mode != Mode::Standard || out.interactive {
                     out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
                 } else {
                     out.mode = Mode::ProcessStdin;
@@ -1350,7 +1362,7 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
             NextOpt::Opt(OptCode::Short(b'r'), Some(v)) => {
                 if out.mode == Mode::CliDirect {
                     out.param_error = Some("You can use -r only once.\n".to_string());
-                } else if out.mode != Mode::Standard {
+                } else if out.mode != Mode::Standard || out.interactive {
                     out.param_error = Some(PARAM_MODE_CONFLICT.to_string());
                 } else {
                     out.mode = Mode::CliDirect;
@@ -1617,6 +1629,16 @@ fn main() -> ExitCode {
     // startup_then_open_failed) and the pre-check before the
     // --repeat markers.
     let run_once = || -> ExitCode {
+        // Round 542: C prints the interactive banner whenever
+        // -a was accepted, even when a later -l/-s/--rf/-R mode
+        // wins the dispatch (php_cli.c:874-877, probed). The
+        // Standard+interactive arm prints it inside the harness
+        // request (after startup warnings); here it precedes the
+        // mode dispatch.
+        if c.interactive && c.mode != Mode::Standard {
+            print!("Interactive shell\n\n");
+            let _ = std::io::stdout().flush();
+        }
         match c.mode.clone() {
         Mode::CliDirect => {
             // -H zeroes the -r code (a pointer into argv) before
@@ -1906,6 +1928,39 @@ fn main() -> ExitCode {
         Mode::Standard => {
             let (file, argv) =
                 mode_file(&c.script_file, &c.positionals, c.ended_by_dashdash);
+            if c.interactive {
+                // Round 542: -a shell (php_cli.c:959-960). A file
+                // is opened (missing -> banner, then Could not
+                // open, rc 1, probed) but never executed; php_self
+                // is the file, else "Standard input code".
+                if let Some(f) = &file {
+                    if read_script_file_bytes(f).is_err() {
+                        if !startup_done.get() {
+                            startup_done.set(true);
+                            if run_module_startup(&ini, &argv) == ExitCode::from(1) {
+                                return ExitCode::from(1);
+                            }
+                        }
+                        print!("Interactive shell\n\n");
+                        let _ = std::io::stdout().flush();
+                        return open_failed(f);
+                    }
+                }
+                let filename = file
+                    .clone()
+                    .unwrap_or_else(|| "Standard input code".to_string());
+                let argv = if file.is_some() {
+                    argv
+                } else {
+                    let mut argv = vec!["Standard input code".to_string()];
+                    argv.extend_from_slice(&c.positionals);
+                    argv
+                };
+                let (_out, rc) = unsafe {
+                    harness::run_interactive_shell(&filename, &ini_refs(&ini), &argv)
+                };
+                return ExitCode::from(rc as u8);
+            }
             match file {
                 Some(f) => {
                     let code = match read_script_file_bytes(&f) {

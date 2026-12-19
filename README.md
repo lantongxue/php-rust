@@ -10,29 +10,28 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-19，第 541 轮）
+## 当前状态（2026-12-19，第 542 轮）
 
-- 第 541 轮完成：**ext/pdo_dblib 落地**（3 个 C 翻译单元
-  pdo_dblib.c/dblib_driver.c/dblib_stmt.c 机械翻译进
-  crates/ext，PDO_DBLIB_FLAVOUR="freetds"；C 版 oracle 加
-  `--with-pdo-dblib` 重建，FreeTDS 1.3.17 的 .deb
-  （freetds-dev/libsybdb5 等）解包在本地，双边同链
-  libsybdb）。pdo_dblib #36：0 函数、1 类 Pdo\Dblib
-  （7 个类常量）、0 模块常量、0 ini，依赖 pdo；
-  `php -m` 61 个模块，`--re pdo_dblib`/`--ri pdo_dblib`
-  与 C 版逐字节一致，PDO::getAvailableDrivers() 双边同为
-  dblib/firebird/mysql/pgsql/sqlite。本地无 SQL Server/
-  Sybase 服务器：连 127.0.0.1:1433 双边同报同一
-  PDOException，服务器相关 .phpt 双边同跳过并如实记录。
-- 本地测试 **1,173/1,173**（A 745、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。pdo_dblib 的 34 个
-  .phpt 全部纳入对比：1 过 / 0 失败 / 33 双边同跳过，
-  新区 Rust 独有失败 0。
-- .phpt 对比组 **22,201 / 22,804**，未覆盖 **603**，
-  Rust 独有失败 **7** 个（intl 内存耗尽 5 + 并行抖动
-  2，单跑均过）；C 版 19,026 过 / 416 失败 / 2,759
-  跳过，Rust 版 19,022 / 420。
-- 下一步：ext/readline（未覆盖中可落地的最大扩展），或
+- 第 542 轮完成：**ext/readline 落地**（2 个 C 翻译单元
+  readline.c/readline_cli.c 机械翻译进 crates/ext；C 版
+  oracle 加 `--with-readline` 重建，GNU readline 8.2 的
+  .deb（libreadline-dev/libreadline8t64/libncurses-dev
+  等）解包在本地，双边同链 libreadline+libncurses，
+  不用 libedit）。readline #45：13 函数、1 常量
+  READLINE_LIB、2 ini（cli.pager/cli.prompt）；
+  `php -m` 62 个模块，`--re readline`/`--ri readline`
+  与 C 版逐字节一致。交互 shell 一并落地：`-a` 横幅/
+  提示符/求值/`#ini=value`/`cli.pager` 均与 C 版实测
+  一致（pager 对非交互输出同样生效，双边同）。
+- 本地测试 **1,174/1,174**（A 746、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。readline 的 30 个
+  .phpt 全部纳入对比：23 过 / 0 失败 / 7 双边同跳过
+  （libedit 专用测试），新区 Rust 独有失败 0。
+- .phpt 对比组 **22,231 / 22,804**，未覆盖 **573**，
+  Rust 独有失败 **5** 个（intl 内存耗尽类）；C 版
+  19,054 过 / 414 失败 / 2,763 跳过，Rust 版
+  19,050 / 418。
+- 下一步：ext/bz2（未覆盖中可落地的最大扩展），或
   WP multisite/ajax 测试组。框架路线
   Composer → Laravel → Symfony → WordPress 已走完。
 
@@ -62,7 +61,8 @@ tidy（24 函数/tidy+tidyNode/161 常量/2 ini，libtidy 5.6.0）、
 pdo_firebird（Pdo\Firebird，Firebird 3.0.11 客户端，utils.cpp 手写翻译）、
 snmp（24 函数/SNMP+SNMPException/21 常量，net-snmp 5.9.4）、
 enchant（25 函数/EnchantBroker+EnchantDictionary/3 常量，libenchant 2.3.3）、
-pdo_dblib（Pdo\Dblib，FreeTDS 1.3.17 libsybdb，无本地服务器时双边同跳过）。
+pdo_dblib（Pdo\Dblib，FreeTDS 1.3.17 libsybdb，无本地服务器时双边同跳过）、
+readline（13 函数/READLINE_LIB/cli.pager+cli.prompt，GNU readline 8.2，含 -a 交互 shell）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。

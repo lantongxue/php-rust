@@ -16525,3 +16525,128 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 542 (2026-12-19): ext/readline landed
+
+Inventory: ext/readline 2 C TUs (readline.c 619 +
+readline_cli.c 811 = 1,430 C lines), 30 .phpt.
+c2rust-translated into crates/ext (7,774 Rust lines incl.
+fixups: opaque forward decls, pub ext_functions/ini_entries/
+cli_readline_init_globals, REGISTER_INI_ENTRIES +
+globals-init stripped from the per-request cli_readline
+MINIT). Compile flags carry -Wno-strict-prototypes exactly
+as config.m4 sets it. Oracle rebuilt with its original
+configure options plus
+--with-readline=<tmp/r542/root/usr> (the extracted root
+needs a usr/lib/libreadline.so symlink because
+PHP_LIBDIR=lib while the .deb puts the library in
+lib/x86_64-linux-gnu), no php-src modification. GNU
+readline dev was absent: libreadline-dev + libreadline8t64
+(8.2-4build1) + libncurses-dev + libtinfo6 (6.4) .debs
+downloaded to tmp/r542/debs and extracted to tmp/r542/root
+(no system install; libtinfo-dev is virtual, provided by
+libncurses-dev). GNU readline chosen over libedit on both
+sides (READLINE_LIB="readline", HAVE_LIBREADLINE +
+HAVE_RL_CALLBACK_READ_CHAR/RL_ON_NEW_LINE/
+RL_COMPLETION_MATCHES/HISTORY_LIST/ERASE_EMPTY_LINE all 1);
+both sides link -lreadline -lncurses via crates/ext/build.rs
+(oracle DT_NEEDED libreadline.so.8 + libtinfo.so.6, rust
+the same). Surface (probed --re/--ri, byte-identical oracle
+vs rust): readline #45, 13 functions, 0 classes, 1 constant
+(READLINE_LIB), 2 ini (cli.pager, cli.prompt), no deps,
+version 8.5.15-dev, --ri "Readline library => 8.2". 62
+modules, redis last #61, cli_server 62; Reflection..zip +1
+(17 module numbers renumbered). get_loaded_extensions order
+(...,random,readline,Reflection,...), all 2,118 internal
+functions (readline..readline_on_new_line between
+random_int and session_name), 305 declared classes and
+constant categories (...,random,readline,exif,...)
+byte-identical (dump probe); php -m identical both sides
+(62 modules). gen-shim audit: no readline/rl_*/history
+symbol in either shim file, nothing stubbed. ini table +
+cli_readline_init_globals Once in INI_INIT, MINIT per
+request between random and Reflection (using_history,
+READLINE_LIB, cli_readline MINIT installing the shell
+callbacks through dlsym(RTLD_DEFAULT,
+"php_cli_get_shell_callbacks") — the harness now exports
+that getter + the cli_shell_callbacks_t struct, the binary
+already links --export-dynamic), RSHUTDOWN in request_tail
+(dtor completion/callback zvals, rl_callback_handler_remove),
+MSHUTDOWN never called. Interactive CLI interplay: -a runs
+the shell (banner after startup warnings, prompt/eval,
+#ini=value, cli.pager capture in capture_write mirroring
+sapi_cli_ub_write/single_write — pager also applies to
+non-interactive output, probed both sides), -a/-r and
+-a/-B/-E conflict either order, -R/-F/-f/-l/-s/-w do not
+check interactive (banner still prints, mode wins), a file
+with -a is opened (missing: banner then Could not open,
+rc 1) but never executed; all probed against the oracle.
+Live e2e identical both sides: extension/reflection
+counts, READLINE_LIB, history add/list/clear/write/read,
+readline_info library_version/readline_name, completion
+function, callback handler remove, redisplay/on_new_line,
+plus the -a shell through stdin in the local e2e.
+
+Its 30 .phpt join the comparison set: 23 pass / 0 fail /
+7 both-skip (the libedit-only tests), 0 rust-only in the
+new area. Set widened 22,201 -> 22,231/22,804, uncovered
+603 -> 573 (22,231 + 573 = 22,804; com_dotnet 39
+Windows-only remains inside the 573).
+
+Toolchain: two service restarts interrupted this round
+(first merged .phpt run, then the final A rebuild), each
+dropping the system runtime/dev symlinks, the Firebird
+root symlinks, the enchant provider/dict links, the snmp
+MIB links and the PG/LDAP/snmpd servers; all restored and
+the interrupted runs rerun whole. First merged .phpt run
+(enchant dict links still missing after the restart, so
+enchant skipped 24 both sides instead of 2): oracle 19,031
+pass / 415 fail / 2,785 skip, rust 19,027 / 419 / 0 notrun,
+rust-only 5 (intl oom x5, unchanged vs R541 steady),
+oracle-only 1 (bug54514), both-fail 414. rest3 rerun after
+restoring the enchant links: oracle 19,054 / 414 / 2,763,
+rust 19,050 / 418, rust-only 5 (intl oom x5), oracle-only
+1 (bug54514), both-fail 413 (in: 1, out: 1 vs R541).
+kind-diff vs R541: 38 (string(N) 25, truncation 4,
+mail_log 2, unclassified 7 = Zend oom_hard_limit
+oracle-side + exif bug68113-mb pid-length x2 + phar
+gh20732 chunk-cwd x2 + open_basedir_linkinfo x2).
+refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,173/1,173 (A 745, B 339, small 89). First final: A
+724/746 (22 stale expectations corrected to
+oracle-measured values: php -m +readline, loaded-extension
+order +readline at 45 with 45..60 renumbered, constant
+categories +readline, internal function count 2,105 ->
+2,118, module count 61 -> 62 and landing-e2e indices >=45
++1 in the R525-R541 e2es, modes31 --re/module-number table
++readline #45, and the -a cases in options31/process32
+now running the shell / conflicting instead of the old
+"requires the readline extension" error — the stale -a
+child also hung on inherited stdin and was killed), B
+339, small 89. A rebuilt and rerun whole three times:
+745/746, 745/746 (known cli_server head_size R65 flake
+both times, passes single-run 5/5), then 746/746. Final total
+**1,174/1,174** (A 746 incl. +1 e2e
+round542_readline_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (543): largest uncovered extension / WP groups
+
+readline landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 573 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/com_dotnet 39 (Windows-only, no Linux build either
+side), ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. Next: ext/bz2 (largest landable uncovered
+extension; zend_test/fpm/phpdbg are test/SAPI surfaces,
+com_dotnet Windows-only) or the WP multisite/ajax groups.
+Absent surface: igbinary/msgpack/phpser serializers
+(separate PECL extensions), apcu/imagick (PECL, sweep
+candidates). Standing gaps: CGI/FPM/phpdbg SAPIs, JIT,
+preload. README slim.
