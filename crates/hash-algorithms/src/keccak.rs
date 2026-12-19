@@ -203,7 +203,7 @@ pub fn sponge12_absorb(
     sponge_absorb::<true>(state, rate_bits, byte_index, input)
 }
 
-fn permute_sponge_absorb<const TWELVE_ROUNDS: bool>(lanes: &mut [u64; 25]) {
+fn permute_sponge<const TWELVE_ROUNDS: bool>(lanes: &mut [u64; 25]) {
     if TWELVE_ROUNDS {
         let _ = permute_n_complemented(lanes, 12);
     } else {
@@ -232,7 +232,7 @@ fn sponge_absorb<const TWELVE_ROUNDS: bool>(
         index += take;
         input = &input[take..];
         if index == rate {
-            permute_sponge_absorb::<TWELVE_ROUNDS>(&mut lanes);
+            permute_sponge::<TWELVE_ROUNDS>(&mut lanes);
             index = 0;
         }
     }
@@ -244,7 +244,7 @@ fn sponge_absorb<const TWELVE_ROUNDS: bool>(
             let mut blocks = input.chunks_exact(rate);
             for block in &mut blocks {
                 let _ = add_bytes(&mut lanes, 0, block);
-                permute_sponge_absorb::<TWELVE_ROUNDS>(&mut lanes);
+                permute_sponge::<TWELVE_ROUNDS>(&mut lanes);
             }
             input = blocks.remainder();
         }
@@ -257,17 +257,64 @@ fn sponge_absorb<const TWELVE_ROUNDS: bool>(
     Some(index as u32)
 }
 
-fn sponge24_pad_lanes(lanes: &mut [u64; 25], rate: usize, index: usize, suffix: u8) {
-    let _ = add_bytes(lanes, index, &[suffix]);
-    if suffix & 0x80 != 0 && index == rate - 1 {
-        permute_complemented(lanes);
-    }
-    let _ = add_bytes(lanes, rate - 1, &[0x80]);
-    permute_complemented(lanes);
+/// Apply a nonzero delimiter and pad the absorbing sponge.
+pub fn sponge24_pad(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    suffix: u8,
+) -> bool {
+    sponge_pad::<false>(state, rate_bits, byte_index, suffix)
+}
+
+/// Read output bytes, applying the default delimiter on the first call,
+/// even when the first requested output is empty. Returns the next cursor.
+/// The writer also permits output slots backed by uninitialized ABI storage.
+pub fn sponge24_squeeze<T>(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    squeezing: bool,
+    output: &mut [T],
+    write: impl FnMut(&mut T, u8),
+) -> Option<u32> {
+    sponge_squeeze::<false, T>(state, rate_bits, byte_index, squeezing, output, write)
 }
 
 /// Apply a nonzero delimiter and pad the absorbing sponge.
-pub fn sponge24_pad(
+pub fn sponge12_pad(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    suffix: u8,
+) -> bool {
+    sponge_pad::<true>(state, rate_bits, byte_index, suffix)
+}
+
+/// Read output bytes, applying the default delimiter on the first call,
+/// even when the first requested output is empty. Returns the next cursor.
+/// The writer also permits output slots backed by uninitialized ABI storage.
+pub fn sponge12_squeeze<T>(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    squeezing: bool,
+    output: &mut [T],
+    write: impl FnMut(&mut T, u8),
+) -> Option<u32> {
+    sponge_squeeze::<true, T>(state, rate_bits, byte_index, squeezing, output, write)
+}
+
+fn sponge_pad_lanes<const TWELVE_ROUNDS: bool>(lanes: &mut [u64; 25], rate: usize, index: usize, suffix: u8) {
+    let _ = add_bytes(lanes, index, &[suffix]);
+    if suffix & 0x80 != 0 && index == rate - 1 {
+        permute_sponge::<TWELVE_ROUNDS>(lanes);
+    }
+    let _ = add_bytes(lanes, rate - 1, &[0x80]);
+    permute_sponge::<TWELVE_ROUNDS>(lanes);
+}
+
+fn sponge_pad<const TWELVE_ROUNDS: bool>(
     state: &mut [u8; STATE_BYTES],
     rate_bits: u32,
     byte_index: u32,
@@ -279,15 +326,12 @@ pub fn sponge24_pad(
         return false;
     }
     let mut lanes = load_sponge_lanes(state);
-    sponge24_pad_lanes(&mut lanes, rate, index, suffix);
+    sponge_pad_lanes::<TWELVE_ROUNDS>(&mut lanes, rate, index, suffix);
     store_sponge_lanes(state, &lanes);
     true
 }
 
-/// Read output bytes, applying the default delimiter on the first call,
-/// even when the first requested output is empty. Returns the next cursor.
-/// The writer also permits output slots backed by uninitialized ABI storage.
-pub fn sponge24_squeeze<T>(
+fn sponge_squeeze<const TWELVE_ROUNDS: bool, T>(
     state: &mut [u8; STATE_BYTES],
     rate_bits: u32,
     byte_index: u32,
@@ -305,12 +349,12 @@ pub fn sponge24_squeeze<T>(
     }
     let mut lanes = load_sponge_lanes(state);
     if !squeezing {
-        sponge24_pad_lanes(&mut lanes, rate, index, 0x01);
+        sponge_pad_lanes::<TWELVE_ROUNDS>(&mut lanes, rate, index, 0x01);
         index = 0;
     }
     while !output.is_empty() {
         if index == rate {
-            permute_complemented(&mut lanes);
+            permute_sponge::<TWELVE_ROUNDS>(&mut lanes);
             index = 0;
         }
         let count = (rate - index).min(output.len());
@@ -407,6 +451,28 @@ mod sponge24_tests {
             assert_eq!(sponge24_absorb(&mut c, rate, 0, &data), Some(cursor));
             assert_ne!(a, c);
         }
+    }
+
+
+    #[test]
+    fn twelve_round_output_can_resume_at_a_block_boundary() {
+        use super::{sponge12_absorb, sponge12_initialize, sponge12_pad, sponge12_squeeze};
+        let mut split = sponge12_initialize(1344, 256).unwrap();
+        let index = sponge12_absorb(&mut split, 1344, 0, &[0x72; 167]).unwrap();
+        let before = split;
+        assert!(!sponge12_pad(&mut split, 1344, index, 0));
+        assert_eq!(split, before);
+        assert!(sponge12_pad(&mut split, 1344, index, 0xff));
+        let mut whole = split;
+        let mut a = [0; 338];
+        let mut b = [0; 338];
+        let p = sponge12_squeeze(&mut split, 1344, 0, true, &mut a[..168], store_byte).unwrap();
+        assert_eq!(p, 168);
+        assert_eq!(sponge12_squeeze(&mut split, 1344, p, true, &mut [], store_byte), Some(p));
+        assert_eq!(sponge12_squeeze(&mut split, 1344, p, true, &mut a[168..], store_byte), Some(2));
+        assert_eq!(sponge12_squeeze(&mut whole, 1344, 0, true, &mut b, store_byte), Some(2));
+        assert_eq!(a, b);
+        assert_eq!(split, whole);
     }
 
 }
