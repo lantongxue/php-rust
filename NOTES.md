@@ -16253,3 +16253,140 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 540 (2026-12-19): ext/enchant landed; com_dotnet disposition
+
+Inventory: ext/enchant 1 C TU (enchant.c 841 C lines), 34 .phpt.
+c2rust-translated into crates/ext (6,772 Rust lines incl.
+fixups: opaque forward decls, pub ext_functions for the
+harness). Oracle rebuilt with its original configure options
+plus --with-enchant (pkg-config enchant-2 via a local
+enchant-2.pc pointing at the extracted root), no php-src
+modification. libenchant-2 dev was absent: libenchant-2-dev +
+libenchant-2-2 (2.3.3-2build2) + hunspell-en-us
+(1:2020.12.07-2) + libhunspell-1.7-0 (1.7.2) + libaspell15
+(0.60.8.1) .debs downloaded to tmp/r540/debs and extracted to
+tmp/r540/root (no system install). Enchant needs provider
+plugins + dictionaries at runtime: the extracted
+enchant-2 provider dir (aspell/hspell/hunspell .so), the
+enchant.ordering config dir and the hunspell en_US dictionary
+dir are symlinked into /usr/lib/x86_64-linux-gnu/enchant-2,
+/usr/share/enchant-2 and /usr/share/hunspell (plus
+libenchant-2.so.2/libaspell.so.15 runtime symlinks for
+explicit-env children), so oracle and rust load the same
+providers and the same en_US hunspell dictionary; without
+libaspell15 the aspell provider printed a glib plugin-load
+warning on stderr both sides. Surface (probed --re/--ri,
+byte-identical oracle vs rust): enchant #14, 25 functions,
+2 classes (final EnchantBroker + EnchantDictionary, no
+methods), 3 constants (ENCHANT_MYSPELL/ENCHANT_ISPELL
+deprecated, LIBENCHANT_VERSION 2.3.3), 0 ini, no deps,
+version 8.5.15-dev. 60 modules, redis last #59, cli_server
+60; mbstring..zip +1 (46 module numbers renumbered).
+get_loaded_extensions order (...,uri,json,enchant,mbstring,
+SPL,...), all 2,105 internal functions
+(enchant_broker_init..enchant_dict_describe between
+dom\import_simplexml and mb_language), 304 declared classes
+(...,JsonException,EnchantBroker,EnchantDictionary,
+LogicException,...) and constant categories
+(...,json,enchant,mbstring,...) byte-identical (dump probe);
+php -m identical both sides (60 modules). gen-shim audit: no
+enchant symbol in either shim file, nothing stubbed; link
+-lenchant-2 via crates/ext/build.rs. No GINIT, no ini table,
+no RINIT/RSHUTDOWN/MSHUTDOWN in the C module entry. MINIT
+per request between json and SPL (object handlers with
+free_obj, both classes, 3 constants). Live e2e identical
+both sides: extension/reflection counts, LIBENCHANT_VERSION,
+broker describe (aspell/hspell/hunspell), list_dicts en_US
+via hunspell, dict_exists, request_dict, dict_describe,
+check/suggest/quick_check on hello/helllo, add/remove
+session word, request_dict xx_YY false.
+
+com_dotnet disposition (explicit, not silently dropped):
+ext/com_dotnet (39 .phpt) is Windows-only — the tree has
+config.w32 only, no config.m4, and the C sources bind the
+Windows COM/OLE APIs — so it cannot be built on the Linux
+oracle or in the Rust build either side. Its 39 tests stay
+in the uncovered count with reason: Windows-only extension,
+no Linux build either side. It is not counted as landable
+in the queue below.
+
+Its 34 .phpt join the comparison set: 32 pass / 0 fail /
+2 both-skip (libenchant v1-only dict-path tests), 0
+rust-only in the new area. Set widened 22,133 ->
+22,167/22,804, uncovered 671 -> 637 (22,167 + 637 =
+22,804; com_dotnet 39 remains inside the 637).
+
+Toolchain: three service restarts interrupted this round
+(first baseline build, first merged .phpt run at rest3
+4,886/4,972, final B run), each dropping the system
+runtime/dev symlinks and the PG/LDAP/snmpd servers; all
+restored (incl. firebird root symlinks and, after the
+merged run exposed it, libtokyocabinet.so.9 for
+explicit-env proc_open children) and the interrupted runs
+rerun whole. First merged .phpt run: oracle 19,027 pass /
+414 fail / 2,726 skip, rust 19,015 / 426 / 0 notrun,
+rust-only 13 (intl oom x5 unchanged vs R539, plus
+pcntl_exec_2 + bug60120 + proc_open01 + bug46024 from the
+missing libtokyocabinet.so.9 symlink, proc_open_array,
+proc_open_bug60120 60s timeout, proc_open_bug64438 pipe
+ordering, socket_send broken pipe — all under parallel
+load / restart symlink loss), oracle-only 1 (bug54514),
+both-fail 413. Rerun of chunks b/c/d/rest2/rest3 after
+restoring symlinks: rust-only 7 (intl x5 + curl bug45161
+60s timeout + bug46024 aspell plugin warning in an
+explicit-env child); libaspell.so.15 symlink added and
+c/rest2 rerun: oracle 19,028 / 413 / 2,726, rust 19,024 /
+417, rust-only 5 (intl oom x5, unchanged), oracle-only 1
+(bug54514), both-fail 412 (in: 0, out: 2 vs R539 =
+proc_open_multiplex + oom_xml_parse_attributes now
+passing/flaking the other way). kind-diff vs R539: 52
+(string(N) 35, truncation 4, mail_log 2, Build Date 4,
+unclassified 7 = Zend oom_hard_limit oracle-side +
+exif bug68113-mb pid-length x2 + phar gh20732 chunk-cwd
+x2 + open_basedir_linkinfo x2). refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0,
+after the first restart rerun above): first run
+1,169/1,171 (A 741/743 — round538_pdo_firebird_landing
+failed because the restart had dropped the Firebird root
+symlinks, restored and it passes single-run, plus the
+known cli_server head_size R65 flake, passes single-run;
+B 339, small 89). First final attempt: A build OOM-killed
+(SIGKILL) because a curl bug45161 timeout had orphaned a
+2.3 GiB php -S responder; killed it and reran whole:
+A 726/744 (18 stale expectations corrected to
+oracle-measured values: php -m +enchant, loaded-extension
+order +enchant at 14 with 14..58 renumbered, constant
+categories +enchant, internal function count 2,080 ->
+2,105, module count 59 -> 60 and landing-e2e indices >=14
++1 in the R525-R539 e2es, modes31 --re json #25 -> #26 and
+its module-number table +enchant #14), B interrupted by
+the third restart. A rebuilt and rerun whole after the
+stale fixes: 743/744 (cli_server head_size R65 flake,
+passes single-run); A rerun whole a third time: 744/744.
+Final total **1,172/1,172** (A 744 incl. +1 e2e
+round540_enchant_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (541): largest uncovered extension / WP groups
+
+enchant landed; com_dotnet recorded Windows-only (above).
+Framework roadmap (Composer, Laravel, Symfony, WordPress)
+complete. Remaining WP surface not run: multisite suite,
+ajax/ms-files/ms-required groups, external-http group.
+.phpt uncovered 637 by area: ext/zend_test 159, sapi/fpm
+159, sapi/phpdbg 76, ext/com_dotnet 39 (Windows-only, no
+Linux build either side), ext/pdo_dblib 34, ext/readline
+30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. Next: ext/pdo_dblib (largest landable
+uncovered extension; zend_test/fpm/phpdbg are test/SAPI
+surfaces, com_dotnet Windows-only) or the WP
+multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

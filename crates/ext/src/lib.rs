@@ -348,3 +348,10 @@ pub mod ext_pdo_firebird_pdo_firebird_utils;
 // snmp-mibs-downloader + smistrip/libsmi2t64 in tmp/r539/debs,
 // extracted to tmp/r539/root).
 pub mod ext_snmp_snmp;
+// Round 540: ext/enchant (1 C TU; oracle rebuilt --with-enchant
+// via pkg-config enchant-2, libenchant 2.3.3 .debs
+// libenchant-2-dev + libenchant-2-2 + hunspell-en-us +
+// libhunspell-1.7-0 + libaspell15 in tmp/r540/debs, extracted
+// to tmp/r540/root; provider/ordering/hunspell-dict dirs
+// symlinked into /usr so both sides load the same providers).
+pub mod ext_enchant_enchant;

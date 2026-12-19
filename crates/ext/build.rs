@@ -110,4 +110,12 @@ fn main() {
     // system symlink libnetsnmp.so.40 for explicit-env
     // children).
     println!("cargo:rustc-link-lib=netsnmp");
+    // Round 540: libenchant-2 2.3.3 for ext/enchant
+    // (libenchant-2-dev + libenchant-2-2 .debs in
+    // tmp/r540/debs, extracted to tmp/r540/root; oracle rebuilt
+    // --with-enchant via a local enchant-2.pc links
+    // -lenchant-2 the same way; LIBRARY_PATH/LD_LIBRARY_PATH
+    // carry the extracted lib dir, system symlink
+    // libenchant-2.so.2 for explicit-env children).
+    println!("cargo:rustc-link-lib=enchant-2");
 }
