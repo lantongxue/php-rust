@@ -7,22 +7,6 @@
     unused_mut
 )]
 #![feature(raw_ref_op)]
-extern "C" {
-    fn KeccakP1600_Initialize(state: *mut ::core::ffi::c_void);
-    fn KeccakP1600_AddBytes(
-        state: *mut ::core::ffi::c_void,
-        data: *const ::core::ffi::c_uchar,
-        offset: ::core::ffi::c_uint,
-        length: ::core::ffi::c_uint,
-    );
-    fn KeccakP1600_Permute_12rounds(state: *mut ::core::ffi::c_void);
-    fn KeccakP1600_ExtractBytes(
-        state: *const ::core::ffi::c_void,
-        data: *mut ::core::ffi::c_uchar,
-        offset: ::core::ffi::c_uint,
-        length: ::core::ffi::c_uint,
-    );
-}
 pub type size_t = usize;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -200,90 +184,57 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeSqueeze(
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_12rounds_Sponge(
-    mut rate: ::core::ffi::c_uint,
-    mut capacity: ::core::ffi::c_uint,
-    mut input: *const ::core::ffi::c_uchar,
-    mut inputByteLen: size_t,
-    mut suffix: ::core::ffi::c_uchar,
-    mut output: *mut ::core::ffi::c_uchar,
-    mut outputByteLen: size_t,
+    rate: ::core::ffi::c_uint,
+    capacity: ::core::ffi::c_uint,
+    input: *const ::core::ffi::c_uchar,
+    input_len: size_t,
+    suffix: ::core::ffi::c_uchar,
+    output: *mut ::core::ffi::c_uchar,
+    output_len: size_t,
 ) -> ::core::ffi::c_int {
-    let mut state: [::core::ffi::c_uchar; 200] = [0; 200];
-    let mut partialBlock: ::core::ffi::c_uint = 0;
-    let mut curInput: *const ::core::ffi::c_uchar = input;
-    let mut curOutput: *mut ::core::ffi::c_uchar = output;
-    let mut rateInBytes: ::core::ffi::c_uint = rate.wrapping_div(8 as ::core::ffi::c_uint);
-    if rate.wrapping_add(capacity) != SnP_width_0 as ::core::ffi::c_uint {
-        return 1 as ::core::ffi::c_int;
+    use php_hash_algorithms::keccak::{
+        sponge12_absorb, sponge12_initialize, sponge12_pad, sponge12_squeeze,
+    };
+
+    if suffix == 0 {
+        return 1;
     }
-    if rate <= 0 as ::core::ffi::c_uint
-        || rate > SnP_width_0 as ::core::ffi::c_uint
-        || rate.wrapping_rem(8 as ::core::ffi::c_uint) != 0 as ::core::ffi::c_uint
-    {
-        return 1 as ::core::ffi::c_int;
+    let Some(mut state) = sponge12_initialize(rate, capacity) else {
+        return 1;
+    };
+    let next = {
+        let message = if input_len == 0 {
+            &[]
+        } else {
+            // The caller supplies initialized readable data.
+            unsafe { ::core::slice::from_raw_parts(input, input_len) }
+        };
+        sponge12_absorb(&mut state, rate, 0, message)
+    };
+    let Some(next) = next else {
+        return 1;
+    };
+    if !sponge12_pad(&mut state, rate, next, suffix) {
+        return 1;
     }
-    if suffix as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        return 1 as ::core::ffi::c_int;
+    // Input is no longer borrowed: one-shot callers may reuse its memory
+    // for output. Output storage need not already contain initialized bytes.
+    let dest = if output_len == 0 {
+        &mut []
+    } else {
+        unsafe {
+            ::core::slice::from_raw_parts_mut(
+                output.cast::<::core::mem::MaybeUninit<u8>>(),
+                output_len,
+            )
+        }
+    };
+    if sponge12_squeeze(&mut state, rate, 0, true, dest, |slot, byte| {
+        slot.write(byte);
+    }).is_none() {
+        return 1;
     }
-    KeccakP1600_Initialize(&raw mut state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void);
-    while inputByteLen >= rateInBytes as size_t {
-        KeccakP1600_AddBytes(
-            &raw mut state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-            curInput,
-            0 as ::core::ffi::c_uint,
-            rateInBytes,
-        );
-        KeccakP1600_Permute_12rounds(
-            &raw mut state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        );
-        curInput = curInput.offset(rateInBytes as isize);
-        inputByteLen = inputByteLen.wrapping_sub(rateInBytes as size_t);
-    }
-    partialBlock = inputByteLen as ::core::ffi::c_uint;
-    KeccakP1600_AddBytes(
-        &raw mut state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        curInput,
-        0 as ::core::ffi::c_uint,
-        partialBlock,
-    );
-    let ref mut fresh4 =
-        *(&raw mut state as *mut ::core::ffi::c_uchar).offset(partialBlock as isize);
-    *fresh4 =
-        (*fresh4 as ::core::ffi::c_int ^ suffix as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-    if suffix as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int
-        && partialBlock == rateInBytes.wrapping_sub(1 as ::core::ffi::c_uint)
-    {
-        KeccakP1600_Permute_12rounds(
-            &raw mut state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        );
-    }
-    let ref mut fresh5 = *(&raw mut state as *mut ::core::ffi::c_uchar)
-        .offset(rateInBytes.wrapping_sub(1 as ::core::ffi::c_uint) as isize);
-    *fresh5 = (*fresh5 as ::core::ffi::c_int ^ 0x80 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-    KeccakP1600_Permute_12rounds(
-        &raw mut state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-    );
-    while outputByteLen > rateInBytes as size_t {
-        KeccakP1600_ExtractBytes(
-            &raw mut state as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_void,
-            curOutput,
-            0 as ::core::ffi::c_uint,
-            rateInBytes,
-        );
-        KeccakP1600_Permute_12rounds(
-            &raw mut state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        );
-        curOutput = curOutput.offset(rateInBytes as isize);
-        outputByteLen = outputByteLen.wrapping_sub(rateInBytes as size_t);
-    }
-    partialBlock = outputByteLen as ::core::ffi::c_uint;
-    KeccakP1600_ExtractBytes(
-        &raw mut state as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_void,
-        curOutput,
-        0 as ::core::ffi::c_uint,
-        partialBlock,
-    );
-    return 0 as ::core::ffi::c_int;
+    0
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_12rounds_SpongeInitialize(
