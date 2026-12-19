@@ -10,6 +10,7 @@ pub mod easter;
 pub mod french;
 pub mod hebrew;
 pub mod julian;
+pub mod unix;
 
 const GREGORIAN_OFFSET: i64 = 32_045;
 const CENTURY_TICKS: i64 = 146_097;

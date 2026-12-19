@@ -1,4 +1,4 @@
-use php_calendar_algorithms::gregorian_to_sdn;
+use php_calendar_algorithms::{gregorian_to_sdn, unix};
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -954,12 +954,8 @@ pub struct tm {
     pub tm_gmtoff: ::core::ffi::c_long,
     pub tm_zone: *const ::core::ffi::c_char,
 }
-pub const INT64_MAX: ::core::ffi::c_long = 9223372036854775807 as ::core::ffi::c_long;
-pub const ZEND_LONG_MAX: ::core::ffi::c_long = INT64_MAX;
-pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
+pub const IS_FALSE: ::core::ffi::c_int = 2;
 pub const IS_LONG: ::core::ffi::c_int = 4;
-pub const SECS_PER_DAY: ::core::ffi::c_int = 24 as ::core::ffi::c_int
-    * 3600 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn zif_unixtojd(
     mut execute_data: *mut zend_execute_data,
@@ -1018,35 +1014,26 @@ pub unsafe extern "C" fn zif_unixtojd(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_jdtounix(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
+    execute_data: *mut zend_execute_data,
+    return_value: *mut zval,
 ) {
-    let mut uday: zend_long = 0;
-    if zend_parse_parameters(
-        (*execute_data).This.u2.num_args,
-        b"l\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw mut uday,
-    ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
+    let mut day: zend_long = 0;
+    if zend_parse_parameters((*execute_data).This.u2.num_args, c"l".as_ptr(), &raw mut day)
+        == FAILURE
     {
         return;
     }
-    if uday < 2440588 as zend_long
-        || uday - 2440588 as zend_long
-            > ZEND_LONG_MAX as zend_long / SECS_PER_DAY as zend_long
-    {
-        zend_value_error(
-            b"jday must be between 2440588 and %ld\0" as *const u8
-                as *const ::core::ffi::c_char,
-            ZEND_LONG_MAX / SECS_PER_DAY as ::core::ffi::c_long
-                + 2440588 as ::core::ffi::c_long,
+    let Some(timestamp) = unix::julian_day_to_timestamp(day) else {
+        let message = format!(
+            "jday must be between {} and {}\0",
+            unix::UNIX_EPOCH_JULIAN_DAY,
+            unix::MAX_TIMESTAMP_JULIAN_DAY,
         );
+        zend_value_error(c"%s".as_ptr(), message.as_ptr().cast::<::core::ffi::c_char>());
         return;
-    }
-    uday -= 2440588 as zend_long;
-    let mut __z: *mut zval = return_value;
-    (*__z).value.lval = uday
-        * (24 as ::core::ffi::c_int * 3600 as ::core::ffi::c_int) as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    };
+    (*return_value).value.lval = timestamp;
+    (*return_value).u1.type_info = IS_LONG as uint32_t;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
