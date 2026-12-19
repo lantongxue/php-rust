@@ -140,4 +140,10 @@ fn main() {
     // libbz2.so dev present; oracle rebuilt --with-bz2 links
     // -lbz2 the same way).
     println!("cargo:rustc-link-lib=bz2");
+    // Round 544: unixODBC 2.3.12 driver manager for
+    // ext/pdo_odbc (same R536 extracted root as ext/odbc;
+    // oracle rebuilt --with-pdo-odbc=unixODBC links -lodbc
+    // the same way; LIBRARY_PATH/LD_LIBRARY_PATH carry the
+    // extracted lib dir).
+    println!("cargo:rustc-link-lib=odbc");
 }

@@ -16738,3 +16738,129 @@ surface: igbinary/msgpack/phpser serializers (separate
 PECL extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 544 (2026-12-20): ext/pdo_odbc landed
+
+ext/pdo_odbc's 3 C TUs (pdo_odbc.c, odbc_driver.c,
+odbc_stmt.c; 1,769 C lines) mechanically c2rust-translated
+into crates/ext (11,548 Rust lines incl. fixups: opaque
+forward decls + hand-written bitfield accessors, no
+visibility fixups needed). Oracle rebuilt with its original
+configure options plus --with-pdo-odbc=unixODBC, no php-src
+modification; pkg-config resolves through a local
+tmp/r544/pkgconfig/odbc.pc (prefix rewritten) to the R536
+unixODBC 2.3.12 extracted root, whose sqliteodbc driver
+(libsqliteodbc 0.99991) is live on both sides. Transpile
+defines match the oracle php_config.h exactly
+(PDO_ODBC_TYPE="unixODBC", HAVE_SQL_H/SQLEXT_H/SQLTYPES_H/
+SQLUCODE_H; HAVE_SQLUNIX_H undef both sides). Both sides
+link -lodbc via crates/ext/build.rs (already linked for
+ext/odbc since R536; R544 adds its own literal). Surface
+(probed --re/--ri, byte-identical oracle vs rust):
+PDO_ODBC #40, 0 functions, 1 class Pdo\Odbc (5 own class
+constants + deprecated PDO::ODBC_* aliases), 1 constant
+(PDO_ODBC_TYPE="unixODBC"), 0 ini, dep pdo Required,
+version 8.5.15-dev, --ri "PDO Driver for ODBC (unixODBC)
+=> enabled / ODBC Connection Pooling => Enabled, strict
+matching". 64 modules, redis last #63, cli_server 64;
+pdo_pgsql..zip renumbered +1 (24 module numbers).
+get_loaded_extensions order (...,pdo_mysql,PDO_ODBC,
+pdo_pgsql,...), all 2,128 internal functions (unchanged),
+306 declared classes (Pdo\Odbc between Pdo\Mysql and
+Pdo\Pgsql), constant categories (...,odbc,pcntl,PDO_ODBC,
+pgsql,...) and PDO::getAvailableDrivers() (dblib,
+firebird, mysql, odbc, pgsql, sqlite) byte-identical
+(dump probe); php -m identical both sides (64 modules).
+gen-shim audit: no pdo_odbc symbol in either shim file,
+nothing stubbed. MINIT per request between pdo_mysql and
+pdo_pgsql (driver registration into the per-request hash,
+pdo_odbc.connection_pooling cfg_get_string + SQLSetEnvAttr
+pooling, PDO_ODBC_TYPE + aliases + Pdo\Odbc); no
+RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
+(unregister driver) never called like the other PDO
+drivers. Live e2e identical both sides through the
+sqliteodbc driver: extension/reflection counts, drivers
+list, constants, Pdo\Odbc :memory: connect, CREATE/INSERT/
+prepared SELECT with positional and named params,
+transaction rollback, autocommit attribute, plain PDO
+connect, bad-driver PDOException, and the identical
+IM001 exceptions for lastInsertId()/quote() (driver does
+not support either).
+
+Its 26 .phpt join the comparison set: 18 pass / 5
+both-fail / 3 both-skip, 0 rust-only in the new area.
+Live DSN both sides: PDO_ODBC_TEST_DSN=
+odbc:Driver=SQLite3;Database=<tmp/r544/pdo_odbc_test.db>
+(file DB, reconnect tests need persistence across
+connections; ODBCSYSINI/ODBCINI from tmp/r536/odbc).
+Both-fail are sqlite-driver vs MSSQL-oriented
+expectations, identical both sides (bug44643, bug80783,
+gh23443, long_columns, max_columns); skips are common.phpt
+(no --FILE--), bug80783a (fails with unixODBC), gh16450
+(MS Access). Runner: pdo_odbc tests are the only ones in
+the tree with a relative require
+('ext/pdo/tests/pdo_test.inc', 16 files) and five pass a
+relative common.phpt path to PDOTest::test_factory; both
+resolve under run-tests.php because it chdirs to
+TEST_PHP_SRCDIR, so tools/run-phpt.py mirrors that for
+pdo_odbc only (include_path=.:php-src plus child cwd=
+php-src, cwd snapshot/clean applied there). Set widened
+22,260 -> 22,286/22,804, uncovered 544 -> 518 (22,286 +
+518 = 22,804; com_dotnet 39 Windows-only remains inside
+the 518).
+
+Toolchain: a service restart interrupted the first merged
+.phpt run during rest3 (other 15 chunks complete; rest3
+stopped at 5,006/5,091, readline/bz2/pdo_odbc unrun),
+dropping the system symlinks, the enchant provider/dict
+links and the PG/LDAP/snmpd servers, and resetting
+/home/hatch traverse permission (postgres as nobody could
+not start until chmod o+x). All restored (enchant-2
+provider dir, hunspell/enchant-2/aspell share dirs
+relinked) and rest3 rerun whole; one resume attempt
+launched two colliding rest3 runners (a syntax-error
+orphan plus a second runner whose run_chunk had lost its
+--oracle/--rust-cmd line to a script edit), both killed
+and discarded before the clean rerun. First complete
+merged .phpt run: oracle 19,111 pass / 426 fail / 2,749
+skip, rust 19,107 / 430 / 0 notrun, rust-only 5 (intl oom
+x5, unchanged vs R543 steady; bug36365 passed this run),
+oracle-only 1 (bug54514), both-fail 425 (in: 5 = the
+pdo_odbc sqlite-driver both-fails above, out: 0 vs R543).
+kind-diff vs R543: 53 (string(N) 37, truncation 8,
+mail_log 2, unclassified 6 = Zend oom_hard_limit
+oracle-side file race x2 + exif bug68113-mb pid-length x2
++ phar gh20732 chunk-cwd x2). refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,175/1,175 (A 747, B 339, small 89). Final clean
+sequential first run: **1,176/1,176** (A 748 incl. +1 e2e
+round544_pdo_odbc_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89). Stale
+expectations corrected to oracle-measured values before
+the final run: php -m +PDO_ODBC, loaded-extension order
++PDO_ODBC at 40 with 40..62 renumbered, modes31
+module-number table +PDO_ODBC #40, constant categories
++PDO_ODBC, PDO drivers arrays +odbc (5 places), landing
+e2e indices >=40 +1 and module count 63 -> 64 in the
+R525-R543 e2es.
+
+## Next round (545): largest uncovered extension / WP groups
+
+pdo_odbc landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 518 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/com_dotnet 39 (Windows-only, no Linux build either
+side), sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3,
+ext/skeleton 3, ext/sysvsem 2. Next: sapi/cgi (largest
+landable uncovered area; zend_test/fpm/phpdbg are
+test/SAPI surfaces, com_dotnet Windows-only) or
+ext/gettext, or the WP multisite/ajax groups. Absent
+surface: igbinary/msgpack/phpser serializers (separate
+PECL extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

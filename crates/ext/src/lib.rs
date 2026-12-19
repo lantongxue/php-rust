@@ -375,3 +375,11 @@ pub mod ext_readline_readline_cli;
 // /usr/include/bzlib.h + libbz2.so).
 pub mod ext_bz2_bz2;
 pub mod ext_bz2_bz2_filter;
+// Round 544: ext/pdo_odbc (3 C TUs c2rust-translated,
+// PDO_ODBC_TYPE="unixODBC"; oracle rebuilt
+// --with-pdo-odbc=unixODBC via local tmp/r544/pkgconfig/odbc.pc
+// pointing at the R536 unixODBC 2.3.12 root, sqliteodbc
+// driver live both sides).
+pub mod ext_pdo_odbc_pdo_odbc;
+pub mod ext_pdo_odbc_odbc_driver;
+pub mod ext_pdo_odbc_odbc_stmt;
