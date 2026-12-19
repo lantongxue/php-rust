@@ -355,3 +355,11 @@ pub mod ext_snmp_snmp;
 // to tmp/r540/root; provider/ordering/hunspell-dict dirs
 // symlinked into /usr so both sides load the same providers).
 pub mod ext_enchant_enchant;
+// Round 541: ext/pdo_dblib (3 C TUs c2rust-translated,
+// PDO_DBLIB_FLAVOUR="freetds"; oracle rebuilt
+// --with-pdo-dblib=<tmp/r541/root/usr>, FreeTDS 1.3.17 .debs
+// freetds-dev + libsybdb5 + libct4 + freetds-common in
+// tmp/r541/debs, extracted to tmp/r541/root).
+pub mod ext_pdo_dblib_pdo_dblib;
+pub mod ext_pdo_dblib_dblib_driver;
+pub mod ext_pdo_dblib_dblib_stmt;

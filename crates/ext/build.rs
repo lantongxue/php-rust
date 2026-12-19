@@ -118,4 +118,12 @@ fn main() {
     // carry the extracted lib dir, system symlink
     // libenchant-2.so.2 for explicit-env children).
     println!("cargo:rustc-link-lib=enchant-2");
+    // Round 541: libsybdb (FreeTDS 1.3.17) for ext/pdo_dblib
+    // (freetds-dev + libsybdb5 .debs in tmp/r541/debs,
+    // extracted to tmp/r541/root; oracle rebuilt
+    // --with-pdo-dblib=<tmp/r541/root/usr> links -lsybdb only,
+    // no -lct either side; LIBRARY_PATH/LD_LIBRARY_PATH carry
+    // the extracted lib dir, system symlink libsybdb.so.5 for
+    // explicit-env children).
+    println!("cargo:rustc-link-lib=sybdb");
 }

@@ -10,27 +10,29 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-19，第 540 轮）
+## 当前状态（2026-12-19，第 541 轮）
 
-- 第 540 轮完成：**ext/enchant 落地**（1 个 C 翻译单元
-  enchant.c 机械翻译进 crates/ext；C 版 oracle 加
-  `--with-enchant` 重建，libenchant 2.3.3 的 .deb 解包在
-  本地，aspell/hspell/hunspell provider 与 hunspell en_US
-  词典双边同法加载）。enchant #14：25 函数、2 类
-  （EnchantBroker、EnchantDictionary）、3 常量、0 ini；
-  `php -m` 60 个模块，`--re enchant`/`--ri enchant` 与
-  C 版逐字节一致。ext/com_dotnet（39 个 .phpt）为
-  Windows-only（只有 config.w32、无 config.m4），Linux
-  双边都无法构建，明确记为未覆盖并注明原因，不静默丢弃。
-- 本地测试 **1,172/1,172**（A 744、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。enchant 的 34 个
-  .phpt 全部纳入对比：32 过 / 0 失败 / 2 双边同跳过，
+- 第 541 轮完成：**ext/pdo_dblib 落地**（3 个 C 翻译单元
+  pdo_dblib.c/dblib_driver.c/dblib_stmt.c 机械翻译进
+  crates/ext，PDO_DBLIB_FLAVOUR="freetds"；C 版 oracle 加
+  `--with-pdo-dblib` 重建，FreeTDS 1.3.17 的 .deb
+  （freetds-dev/libsybdb5 等）解包在本地，双边同链
+  libsybdb）。pdo_dblib #36：0 函数、1 类 Pdo\Dblib
+  （7 个类常量）、0 模块常量、0 ini，依赖 pdo；
+  `php -m` 61 个模块，`--re pdo_dblib`/`--ri pdo_dblib`
+  与 C 版逐字节一致，PDO::getAvailableDrivers() 双边同为
+  dblib/firebird/mysql/pgsql/sqlite。本地无 SQL Server/
+  Sybase 服务器：连 127.0.0.1:1433 双边同报同一
+  PDOException，服务器相关 .phpt 双边同跳过并如实记录。
+- 本地测试 **1,173/1,173**（A 745、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。pdo_dblib 的 34 个
+  .phpt 全部纳入对比：1 过 / 0 失败 / 33 双边同跳过，
   新区 Rust 独有失败 0。
-- .phpt 对比组 **22,167 / 22,804**，未覆盖 **637**，
-  Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
-  19,028 过 / 413 失败 / 2,726 跳过，Rust 版
-  19,024 / 417。
-- 下一步：ext/pdo_dblib（未覆盖中可落地的最大扩展），或
+- .phpt 对比组 **22,201 / 22,804**，未覆盖 **603**，
+  Rust 独有失败 **7** 个（intl 内存耗尽 5 + 并行抖动
+  2，单跑均过）；C 版 19,026 过 / 416 失败 / 2,759
+  跳过，Rust 版 19,022 / 420。
+- 下一步：ext/readline（未覆盖中可落地的最大扩展），或
   WP multisite/ajax 测试组。框架路线
   Composer → Laravel → Symfony → WordPress 已走完。
 
@@ -59,7 +61,8 @@ odbc（48 函数/Odbc\Connection+Odbc\Result/57 常量/7 ini，unixODBC）、
 tidy（24 函数/tidy+tidyNode/161 常量/2 ini，libtidy 5.6.0）、
 pdo_firebird（Pdo\Firebird，Firebird 3.0.11 客户端，utils.cpp 手写翻译）、
 snmp（24 函数/SNMP+SNMPException/21 常量，net-snmp 5.9.4）、
-enchant（25 函数/EnchantBroker+EnchantDictionary/3 常量，libenchant 2.3.3）。
+enchant（25 函数/EnchantBroker+EnchantDictionary/3 常量，libenchant 2.3.3）、
+pdo_dblib（Pdo\Dblib，FreeTDS 1.3.17 libsybdb，无本地服务器时双边同跳过）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。

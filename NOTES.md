@@ -16390,3 +16390,138 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 541 (2026-12-19): ext/pdo_dblib landed
+
+Inventory: ext/pdo_dblib 3 C TUs (pdo_dblib.c 246 +
+dblib_driver.c 658 + dblib_stmt.c 531 = 1,435 C lines),
+34 .phpt. c2rust-translated into crates/ext (8,741 Rust
+lines incl. fixups: opaque forward decls, bitfield
+accessors, pub zm_globals_ctor_dblib for the harness GINIT).
+Compile flags carry -DPDO_DBLIB_FLAVOUR="freetds" exactly
+as config.m4 sets it. Oracle rebuilt with its original
+configure options plus
+--with-pdo-dblib=<tmp/r541/root/usr> (the extracted root
+needs a usr/lib/libsybdb.so symlink because PHP_LIBDIR=lib
+while the .deb puts the library in lib/x86_64-linux-gnu),
+no php-src modification. FreeTDS dev was absent:
+freetds-dev + libsybdb5 + libct4 + freetds-common
+(1.3.17+ds-2build3) .debs downloaded to tmp/r541/debs and
+extracted to tmp/r541/root (no system install); runtime
+symlinks libsybdb.so.5/libct.so.4 in /usr/lib for
+explicit-env children. Both sides link -lsybdb only (the
+oracle does not link -lct either; verified with ldd), via
+crates/ext/build.rs. Surface (probed --re/--ri,
+byte-identical oracle vs rust): pdo_dblib #36, 0
+functions, 1 class (Pdo\Dblib extends PDO, 7 class
+constants ATTR_* 1000..1006, no methods of its own; the
+deprecated PDO::DBLIB_ATTR_* aliases are also registered),
+0 module constants, 0 ini, dep pdo Required, version
+8.5.15-dev. 61 modules, redis last #60, cli_server 61;
+PDO_Firebird..zip +1 (25 module numbers renumbered).
+get_loaded_extensions order (...,PDO,pdo_dblib,
+PDO_Firebird,pdo_mysql,...), all 2,105 internal functions
+(unchanged), 305 declared classes (...,PDORow,Pdo\Dblib,
+Pdo\Firebird,...) and constant categories (unchanged, no
+pdo_dblib category) byte-identical (dump probe); php -m
+identical both sides (61 modules).
+PDO::getAvailableDrivers() = dblib, firebird, mysql,
+pgsql, sqlite both sides. gen-shim audit: no dblib/sybdb
+symbol in either shim file, nothing stubbed. GINIT once
+in the harness (memset 0 + err.sqlstate points at the
+globals sqlstate buffer, round-33 rule), MINIT per
+request between PDO and PDO_Firebird (deprecated aliases,
+dbinit(), Pdo\Dblib, driver registration,
+dberrhandle/dbmsghandle), RSHUTDOWN in request_tail
+(frees the globals error strings), MSHUTDOWN never called
+like the other PDO drivers. Live situation: no SQL
+Server/Sybase server is available locally, recorded
+honestly and never excluded — connects to
+127.0.0.1:1433 fail with the identical PDOException
+"SQLSTATE[HY000] Unable to connect: Adaptive Server is
+unavailable or does not exist (127.0.0.1) (severity 9)"
+both sides (PDO, Pdo\Dblib and PDO::connect paths, e2e
+byte-identical). The tests' default DSN host=localhost
+stalls ~9s per connect (DNS/IPv6) vs 0.14s for
+127.0.0.1, so the chunk run sets the tests' own
+PDO_DBLIB_TEST_DSN env to dblib:host=127.0.0.1;port=1433
+for both sides identically; skip behaviour is unchanged.
+
+Its 34 .phpt join the comparison set: 1 pass / 0 fail /
+33 both-skip (32 need a live server and skip in SKIPIF
+via getDbConnection, common.phpt is a REDIRECTTEST with
+no --FILE-- for the local runner), 0 rust-only in the
+new area. Set widened 22,167 -> 22,201/22,804,
+uncovered 637 -> 603 (22,201 + 603 = 22,804; com_dotnet
+39 Windows-only remains inside the 603).
+
+Toolchain: two service restarts interrupted this round
+(first oracle make, then the merged .phpt run after
+13/17 chunks, then the final A rerun at 462/745), each
+dropping the system runtime/dev symlinks, the Firebird
+root symlinks (/usr/lib/x86_64-linux-gnu/firebird/3.0 +
+/etc/firebird/3.0), the enchant provider/dict links and
+the PG/LDAP/snmpd servers; llvm-18 was also gone after
+the first restart (only llvm-23 present), restored for
+c2rust by extracting the cached llvm-18 .debs from
+/var/cache/apt/archives into tmp/r541/llvm-root and
+pointing transpile.py there. All restored and the
+interrupted runs rerun whole (oracle configure+make,
+rest1/rest2/rest3/newsmall chunks, final A). Two rerun
+script derivations were themselves faulty and discarded
+before use as evidence: one dropped the --oracle/
+--rust-cmd lines from the run_chunk function (rust_notrun
+chunk, killed), one left a stray snmp line (syntax
+error, no chunk ran); a duplicated exec also spawned a
+second identical chunk set once, killed before it could
+write results. First merged .phpt run (rest3 rerun after
+restoring the Firebird root symlinks, which the restart
+had dropped and which had made 40 pdo_firebird tests
+both-fail): oracle 19,026 pass / 416 fail / 2,759 skip,
+rust 19,022 / 420 / 0 notrun, rust-only 7 (intl oom x5
+unchanged vs R540, plus Zend concat_003 and standard
+password_hash rust-timeout under parallel load; both
+pass single-run), oracle-only 3 (bug54514 +
+proc_open_multiplex + streams bug70198, parallel-load
+flakes), both-fail 413 (in: 1, out: 0 vs R540).
+kind-diff vs R540: 28 (string(N) 15, truncation 4,
+mail_log 2, unclassified 7 = Zend oom_hard_limit
+rust-side + exif bug68113-mb pid-length x2 + phar
+gh20732 chunk-cwd x2 + open_basedir_linkinfo x2).
+refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,172/1,172 (A 744, B 339, small 89). First
+final: A 725/745 (19 stale expectations corrected to
+oracle-measured values: php -m +pdo_dblib, loaded-
+extension order +pdo_dblib at 36 with 36..59 renumbered,
+PDO driver list +dblib first in four tests, module count
+60 -> 61 and landing-e2e indices >=36 +1 in the
+R525-R540 e2es, modes31 module-number table +pdo_dblib
+#36 with 36..59 +1; plus the known cli_server head_size
+R65 flake), B 339, small 89. A rebuilt and rerun whole:
+interrupted by the second restart at 462/745 (head_size
+flake again), restored and rerun whole a third time:
+745/745. Final total **1,173/1,173** (A 745 incl. +1
+e2e round541_pdo_dblib_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (542): largest uncovered extension / WP groups
+
+pdo_dblib landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 603 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/com_dotnet 39 (Windows-only, no Linux build either
+side), ext/readline 30, ext/bz2 29, ext/pdo_odbc 26,
+sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3,
+ext/skeleton 3, ext/sysvsem 2. Next: ext/readline
+(largest landable uncovered extension; zend_test/fpm/
+phpdbg are test/SAPI surfaces, com_dotnet Windows-only)
+or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
