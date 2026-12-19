@@ -14,6 +14,8 @@
 //!
 //! New extension modules land here, not in the main crate.
 
+// Round 535: local long-double (x87 80-bit) type for ext/ffi.
+pub mod f128;
 pub mod ext_mysqli_mysqli;
 pub mod ext_mysqli_mysqli_api;
 pub mod ext_mysqli_mysqli_driver;
@@ -291,3 +293,67 @@ pub mod ext_soap_php_xml;
 // Round 532: ext/xsl (2 C TUs, oracle rebuilt --with-xsl).
 pub mod ext_xsl_php_xsl;
 pub mod ext_xsl_xsltprocessor;
+// Round 533: ext/ftp (2 C TUs, oracle rebuilt --enable-ftp,
+// FTPS via the already-landed openssl).
+pub mod ext_ftp_ftp;
+pub mod ext_ftp_php_ftp;
+// Round 534: ext/dba (14 C TUs + 5 bundled-lib TUs;
+// oracle rebuilt --enable-dba with gdbm/dbm/ndbm/db4/db1/
+// tcadb/lmdb + bundled cdb/inifile/flatfile; qdbm and
+// db2/db3 excluded both sides, config.m4 conflicts).
+pub mod ext_dba_dba;
+pub mod ext_dba_dba_cdb;
+pub mod ext_dba_dba_db1;
+pub mod ext_dba_dba_db2;
+pub mod ext_dba_dba_db3;
+pub mod ext_dba_dba_db4;
+pub mod ext_dba_dba_dbm;
+pub mod ext_dba_dba_flatfile;
+pub mod ext_dba_dba_gdbm;
+pub mod ext_dba_dba_inifile;
+pub mod ext_dba_dba_lmdb;
+pub mod ext_dba_dba_ndbm;
+pub mod ext_dba_dba_qdbm;
+pub mod ext_dba_dba_tcadb;
+pub mod ext_dba_libcdb_cdb;
+pub mod ext_dba_libcdb_cdb_make;
+pub mod ext_dba_libcdb_uint32;
+pub mod ext_dba_libflatfile_flatfile;
+pub mod ext_dba_libinifile_inifile;
+// Round 535: ext/ffi (2 C TUs; oracle rebuilt --with-ffi,
+// system libffi 3.4.6, ffi.h in the multiarch include dir).
+pub mod ext_ffi_ffi;
+pub mod ext_ffi_ffi_parser;
+// Round 536: ext/odbc (2 C TUs + main/php_odbc_utils.c;
+// oracle rebuilt --with-unixODBC=<tmp/r536/root/usr>,
+// unixODBC 2.3.12 .debs in tmp/r536/debs).
+pub mod ext_odbc_php_odbc;
+pub mod ext_odbc_odbc_utils;
+pub mod main_php_odbc_utils;
+// Round 537: ext/tidy (1 C TU; oracle rebuilt
+// --with-tidy=<tmp/r537/root/usr>, libtidy 5.6.0 .debs
+// libtidy-dev + libtidy5deb1 in tmp/r537/debs).
+pub mod ext_tidy_tidy;
+// Round 538: ext/pdo_firebird (3 C TUs c2rust-translated +
+// pdo_firebird_utils.cpp hand-translated, FB_API_VER 30 so the
+// tz wrappers are compiled out both sides; oracle rebuilt
+// --with-pdo-firebird=<tmp/r538/root/usr>, Firebird 3.0.11
+// .debs firebird-dev + libfbclient2 + libtommath1 in
+// tmp/r538/debs).
+pub mod ext_pdo_firebird_pdo_firebird;
+pub mod ext_pdo_firebird_firebird_driver;
+pub mod ext_pdo_firebird_firebird_statement;
+pub mod ext_pdo_firebird_pdo_firebird_utils;
+// Round 539: ext/snmp (1 C TU; oracle rebuilt --with-snmp via
+// pkg-config netsnmp, net-snmp 5.9.4 .debs libsnmp-dev +
+// libsnmp40t64 + libnetsnmptrapd40t64 + snmpd + libsnmp-base +
+// snmp-mibs-downloader + smistrip/libsmi2t64 in tmp/r539/debs,
+// extracted to tmp/r539/root).
+pub mod ext_snmp_snmp;
+// Round 540: ext/enchant (1 C TU; oracle rebuilt --with-enchant
+// via pkg-config enchant-2, libenchant 2.3.3 .debs
+// libenchant-2-dev + libenchant-2-2 + hunspell-en-us +
+// libhunspell-1.7-0 + libaspell15 in tmp/r540/debs, extracted
+// to tmp/r540/root; provider/ordering/hunspell-dict dirs
+// symlinked into /usr so both sides load the same providers).
+pub mod ext_enchant_enchant;

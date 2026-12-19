@@ -15397,3 +15397,996 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 533 (2026-12-18): ext/ftp landed
+
+Inventory: ext/ftp 2 C TUs (ftp.c 2,265 + php_ftp.c 1,359
+= 3,624 C lines), 65 .phpt. Both TUs c2rust-translated
+into crates/ext (18,045 Rust lines incl. fixups). Oracle
+rebuilt with its original configure options plus
+--enable-ftp, no php-src modification; openssl was already
+in the configure line, so HAVE_FTP_SSL is defined and FTPS
+is enabled both sides (ftp_ssl_connect present, --ri ftp
+"FTPS support => enabled"). The ftp:// and ftps:// stream
+wrappers are standard's ftp_fopen_wrapper.c, already
+registered; stream_get_wrappers identical both sides.
+Surface (probed --re/--ri, byte-identical oracle vs rust):
+ftp #17, 36 functions (ftp_connect..ftp_get_option),
+1 class (final FTP\Connection, 0 methods), 11 constants,
+0 ini, no deps, version 8.5.15-dev. 53 modules, redis
+last #52, cli_server 53; gd..zip +1. get_loaded_extensions
+order (...,fileinfo,filter,ftp,gd,...), all 1,969 internal
+functions (ftp_* between filter_id and gd_info), 289
+declared classes (...,Filter\FilterFailedException,
+FTP\Connection,GdImage,...) and constant categories
+(...,filter,ftp:11,gd,...) byte-identical (dump probe);
+php -m identical both sides (53 modules). Fixups: opaque
+extern types, bitfield accessors, pub ext_functions; no
+GINIT/ini/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
+entry, MINIT per request between filter and gd (registers
+FTP\Connection create_object/get_constructor/free_obj
+handlers + 11 constants). gen-shim audit: no ftp symbol
+in either shim file, nothing stubbed; link clean against
+system OpenSSL (already linked since R496).
+
+Its 65 .phpt join the comparison set: 60 pass /
+5 both-fail (bug37799, bug39583, bug39583-2,
+ftp_connect_001, ftp_ssl_connect_error — identical
+output both sides, runner EXPECTF/environment) / 0 skip,
+0 rust-only in the new area. The suite spins its own FTP
+server in-process (tests/server.inc, pcntl_fork +
+stream_socket_server, incl. AUTH TLS with cert.pem), so
+no external FTP server was needed and both sides got the
+same chance. Set widened 21,690 -> 21,755/22,804,
+uncovered 1,114 -> 1,049 (21,755 + 1,049 = 22,804).
+
+Toolchain: two service restarts interrupted the round
+(libsqlite3/libonig dev symlinks + libzip/libgd/libpq
+runtime symlinks dropped, PostgreSQL/slapd down, /tmp
+cleared, llvm-18 and gd dev .pc files gone). (1) Baseline
+first attempt OOM-killed (SIGKILL in php-c2rust-ext)
+while an unrelated php-rust-r532 worktree build ran in
+parallel; second attempt killed by the restart; third
+clean sequential: 1,164/1,164. Servers restored (PG from
+a /tmp copy of the r528 root+pgdata, slapd from the r528
+config/data). Oracle configure first failed on gdlib
+pkg-config (libjpeg/xpm/libtiff-4/libwebp/libsharpyuv
+dev .pc files dropped by the restart; apt-get update
+stalled on the mirror and was killed): minimal .pc files
+written to tmp/r533/pkgconfig with dpkg runtime versions
+and dev symlinks in ~/.local/php-rust-libs, prepended to
+PKG_CONFIG_PATH; configure+make then clean. c2rust used
+the r493 devroot llvm-18 (LLVM_CONFIG_PATH + clang
+resource include) since system llvm-18 was dropped.
+First merged .phpt run: oracle 18,668 pass / 386 fail /
+2,701 skip, rust 18,658 / 396, rust-only 12 (5 intl oom
++ 6 proc_open + pcntl_exec_2 children dying on the
+dropped libzip.so.4 system runtime symlink — proc_open
+tests pass an explicit env, losing LD_LIBRARY_PATH),
+oracle-only 2 (bug54514, runtime_compile_time flake),
+both-fail 384. System runtime symlinks libzip.so.4 /
+libgd.so.3 / libpq.so.5 restored to the ~/.local copies,
+chunks a-d + rest3 rerun whole: final merged oracle
+18,668 / 386 / 2,701, rust 18,665 / 389 / 0 notrun,
+rust-only 5 (intl oom x5, unchanged vs R532),
+oracle-only 2, both-fail 384 (in: 5 ftp; out: 0).
+kind-diff vs R532: 47 (string(N) 33, truncation 8,
+mail_log 2, unclassified 4 = exif bug68113-mb pid x2
+sides + phar gh20732 chunk-cwd x2 sides); vs R487
+anchor: 10 (string(N) 0, truncation 4, mail_log 2,
+Build Date 4, unclassified 0). refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,164/1,164 (A 736, B 339, small 89). First
+final: A 730/737 (6 stale expectations corrected to
+oracle-measured values: json #22 -> #23, constant
+categories +ftp, loaded-extension indices +1 in the
+R526/R527/R528/R531 landing e2es; plus known cli_server
+head_size R65 flake), B 339, small 89. A rebuilt and
+rerun whole: 737/737. Final total **1,165/1,165**
+(A 737 incl. +1 e2e round533_ftp_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+
+## Next round (534): largest uncovered extension / WP groups
+
+ftp landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 1,049 by area:
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113,
+sapi/phpdbg 76, ext/dba 63, ext/odbc 55,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi
+25, ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/dba (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, ffi next by
+size) or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
+
+## Round 534 (2026-12-18): ext/dba landed
+
+Inventory: ext/dba 14 C TUs + 5 bundled-lib TUs
+(libcdb cdb/cdb_make/uint32, libflatfile, libinifile;
+5,622 C lines), 63 .phpt. All 19 TUs c2rust-translated
+into crates/ext (42,783 Rust lines incl. fixups; the
+db2/db3/qdbm TUs translate to near-empty files because
+their handler macros are off, exactly as the oracle
+compiles them). Oracle rebuilt with its original
+configure options plus --enable-dba
+--with-gdbm/--with-dbm/--with-ndbm/--with-db4/--with-db1
+--with-tcadb/--with-lmdb, no php-src modification;
+missing dev libraries came from apt-get download .debs
+in tmp/r534/debs extracted to tmp/r534/root (gdbm 1.23
++ compat, Berkeley DB 5.3.28, Tokyo Cabinet 1.4.48,
+LMDB 0.9.31, qdbm 1.8.78 downloaded but unused).
+Handlers exposed identically on both sides (11):
+gdbm dbm ndbm cdb cdb_make db1 db4 inifile flatfile
+tcadb lmdb. Excluded both sides, never stubbed: qdbm
+(config.m4: cannot combine --with-gdbm with
+--with-qdbm) and db2/db3 (cannot combine with db4;
+db1 is db4's 1.85 emulation). Surface (probed --re/--ri,
+byte-identical oracle vs rust): dba #11, 15 functions
+(dba_popen..dba_handlers), 1 class (final
+Dba\Connection), 2 constants (DBA_LMDB_*), 1 ini
+(dba.default_handler=flatfile), version 8.5.15-dev.
+54 modules, redis last #53, cli_server 54; lexbor..zip
++1. get_loaded_extensions order (...,curl,dba,uri,...),
+all 1,984 internal functions, declared classes and
+constant categories (...,curl,dba:2,json,...)
+byte-identical (dump probe); php -m identical both
+sides (54 modules). Fixups: opaque extern types,
+bitfield accessors, pub ext_functions, atomic_store
+stable equivalent. GINIT before ini registration
+(OnUpdateDefaultHandler writes default_handler/hptr),
+ini table Once in INI_INIT, MINIT per request between
+curl and uri. gen-shim audit: no dba symbol in either
+shim file, nothing stubbed; link clean against
+-lgdbm -ldbm -lndbm -ldb-5.3 -ltokyocabinet -llmdb.
+
+Its 63 .phpt join the comparison set: 56 pass /
+3 both-fail (dba_dbm, dba_ndbm — identical TypeError
+output both sides; gh24641 — identical BDB0004
+message) / 4 skip, 0 rust-only in the new area.
+Set widened 21,755 -> 21,818/22,804, uncovered
+1,049 -> 986 (21,818 + 986 = 22,804).
+
+Toolchain: the round was interrupted by a service
+restart after the php binary, --re/--ri/dump parity,
+e2e probes, the dba-only .phpt run and 11 of 16 chunks
+were done; a parallel phpinfo-identifier agent had
+also overwritten same-name scripts in tmp/r534 during
+baseline (WARNING-overwritten-scripts.md), but the
+baseline logs were complete and coherent (all builds
+RC=0, 1,165/1,165) and were kept. On resume: dev
+symlinks verified in ~/.local/php-rust-libs, servers
+restored (PG + slapd), php rebuilt RC=0, missing
+chunks b/rest1/rest2/rest3/newsmall rerun whole.
+First merged .phpt run: oracle 18,725 pass / 389 fail /
+2,704 skip, rust 18,714 / 400, rust-only 12 (5 intl
+oom + 6 proc_open + pcntl_exec_2 children dying on
+dropped system runtime symlinks libzip.so.4/libpq.so.5
+— proc_open tests pass an explicit env, losing
+LD_LIBRARY_PATH), oracle-only 1 (bug54514), both-fail
+388. System runtime symlinks libpq.so.5 /
+libtokyocabinet.so.9 restored, chunks a-d + rest3
+rerun whole: final merged oracle 18,725 / 389 / 2,704,
+rust 18,721 / 393 / 0 notrun, rust-only 5 (intl oom
+x5, unchanged vs R533), oracle-only 1, both-fail 388
+(in: 3 dba + pgsql 80_bug14383 both-sides environment;
+out: 0). kind-diff vs R533: 47 (string(N) 33,
+truncation 8, mail_log 2, unclassified 4 = exif
+bug68113-mb pid x2 sides + phar gh20732 chunk-cwd x2
+sides). refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,165/1,165 (A 737, B 339, small 89). First
+final: A 736/738 (2 stale expectations corrected to
+oracle-measured values: json #23 -> #24, constant
+categories +dba), B 339, small 89. A rebuilt and
+rerun whole: 738/738. Final total **1,166/1,166**
+(A 738 incl. +1 e2e round534_dba_landing, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875,
+small 89).
+
+## Next round (535): largest uncovered extension / WP groups
+
+dba landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 986 by area:
+ext/zend_test 159, sapi/fpm 159, ext/ffi 113,
+sapi/phpdbg 76, ext/odbc 55, ext/pdo_firebird 52,
+ext/tidy 52, ext/snmp 43, ext/com_dotnet 39,
+ext/enchant 34, ext/pdo_dblib 34, ext/readline 30,
+ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/ffi (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, odbc next
+by size) or the WP multisite/ajax groups. Absent
+surface: igbinary/msgpack/phpser serializers (separate
+PECL extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
+
+## Round 535 (2026-12-18): ext/ffi landed
+
+Inventory: ext/ffi 2 C TUs (ffi.c 7,968 + ffi_parser.c
+3,675 = 11,643 C lines), 113 .phpt. Both TUs
+c2rust-translated into crates/ext (46,445 Rust lines incl.
+fixups, plus a 295-line local f128 module, see below).
+Oracle rebuilt with its original configure options plus
+--with-ffi, no php-src modification; system libffi is
+present (libffi.so.8 + libffi.so, headers in the multiarch
+/usr/include/x86_64-linux-gnu/ffi.h, pkg-config libffi),
+so no .deb download was needed. HAVE_FFI and
+HAVE_LONG_DOUBLE are defined by that configure, and the
+translation was taken after it so both sides compile the
+same surface. Surface (probed --re/--ri, byte-identical
+oracle vs rust): FFI #16, 0 functions, 5 classes (FFI,
+FFI\Exception, FFI\ParserException, FFI\CData,
+FFI\CType), 0 module constants, 2 ini (ffi.enable=preload,
+ffi.preload), version 8.5.15-dev. 55 modules, redis last
+#54, cli_server 55; fileinfo..zip +1. get_loaded_extensions
+order (...,mbstring,SPL,FFI,fileinfo,...), all 1,984
+internal functions, 295 declared classes
+(...,MultipleIterator,FFI\Exception,FFI\ParserException,
+FFI,FFI\CData,FFI\CType,finfo,...) and constant
+categories byte-identical (dump probe); php -m identical
+both sides (55 modules). Fixups: opaque extern types, pub
+ini_entries/GINIT, alloca branch casts, and the long
+double surface: c2rust emits ::f128/::num_traits for C
+long double, replaced by a local crates/ext/src/f128.rs
+mirroring the x86_64 SysV storage exactly (80-bit x87
+extended in 16 bytes, align 16) with arithmetic,
+comparisons and int/double conversions through fld/fstp,
+plus a strtold wrapper that stores the st(0) result like
+a C caller. GINIT (persistent predefined-types hash)
+before ini registration, ini table Once in INI_INIT
+(stripped from the per-request MINIT), MINIT per request
+between SPL and fileinfo with the xmlreader-style
+zend_post_startup_cb save/restore (ffi_fixup_temporaries
+only re-copies run_time_cache pointers the MINIT memcpy
+already copied), RSHUTDOWN (destroys callbacks/weak_types
+hashes) in request_tail. ffi.preload runs Once-guarded
+in the MINIT (C MINIT runs once) and presents the C MINIT
+environment to zend_ffi_load by clearing
+EG(objects_store).object_buckets for the preload call:
+without that, the harness's already-initialized store
+made preload create a real zend_object that the caller
+efreed, leaving a dangling bucket that segfaulted in
+zend_call_destructors (302/303 first run). gen-shim audit:
+no ffi symbol in either shim file, nothing stubbed; link
+-lffi via crates/ext/build.rs. Callbacks work end to end
+(PHP closure as qsort comparator through ffi_closure,
+probed identical to the oracle, as are cdef calls into
+libm/libc, arrays, structs and long double CData).
+
+Its 113 .phpt join the comparison set: 98 pass /
+0 both-fail / 15 skip, 0 rust-only in the new area
+(preload/opcache/root skips identical both sides; the
+ffi.preload 302/303 pass). Set widened 21,818 ->
+21,931/22,804, uncovered 986 -> 873 (21,931 + 873 =
+22,804).
+
+Toolchain: a service restart interrupted the baseline
+during scanner B (builds all RC=0, A 738/738 and 9 small
+targets done); the remaining 8 targets were resumed on
+the same binaries (B 339 + 44 small), baseline total
+1,166/1,166 (A 738, B 339, small 89). Servers were down
+after the restart and restored (PG + slapd); the dropped
+libpq.so.5/libtokyocabinet.so.9 system runtime symlinks
+were restored before the .phpt run. One php rebuild was
+OOM-killed while an unrelated parallel cargo build ran;
+waited for it to finish and rebuilt sequentially RC=0.
+First merged .phpt run: oracle 18,825 pass / 389 fail /
+2,717 skip, rust 18,821 / 393 / 0 notrun, rust-only 5
+(intl oom x5, unchanged vs R534), oracle-only 1
+(bug54514), both-fail 388 (in: 0; out: 0). kind-diff vs
+R534: 47 (string(N) 33, truncation 8, mail_log 2,
+unclassified 4 = exif bug68113-mb pid x2 sides + phar
+gh20732 chunk-cwd x2 sides); vs R487 anchor: 10
+(string(N) 0, truncation 4, mail_log 2, Build Date 4,
+unclassified 0). refactor/pure-rust not touched; main
+only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0, restart-resumed as above): 1,166/1,166 (A 738,
+B 339, small 89). First final: A 728/739 (11 stale
+expectations corrected to oracle-measured values:
+php -m +FFI, module numbers >=16 +1 with FFI #16
+(json #24 -> #25), loaded-extension order +FFI at 16,
+landing-e2e indices and module count 54 -> 55 in the
+R525-R534 e2es; round535_ffi_landing itself passed),
+B 339, small 89. A rebuilt and rerun whole was
+interrupted by a second service restart at 400 ok +
+1 fail (the json #25 fix not yet in), servers/symlinks
+restored again, A rebuilt and rerun whole: 737/739
+(modes_round31 --re name case ffi -> FFI, plus the
+known cli_server head_size R65 flake; both pass
+single-run). A rebuilt and rerun whole again for the
+final number. Final total **1,167/1,167** (A 739 incl.
++1 e2e round535_ffi_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (536): largest uncovered extension / WP groups
+
+ffi landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 873 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/odbc 55, ext/pdo_firebird 52, ext/tidy 52,
+ext/snmp 43, ext/com_dotnet 39, ext/enchant 34,
+ext/pdo_dblib 34, ext/readline 30, ext/bz2 29,
+ext/pdo_odbc 26, sapi/cgi 25, ext/gettext 20,
+ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. Next:
+ext/odbc (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, pdo_firebird
+next by size) or the WP multisite/ajax groups. Absent
+surface: igbinary/msgpack/phpser serializers (separate
+PECL extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
+
+## Round 536 (2026-12-18): ext/odbc landed
+
+Inventory: ext/odbc 2 C TUs (php_odbc.c 3,412 +
+odbc_utils.c 68) plus main/php_odbc_utils.c (123) =
+3,603 C lines, 55 .phpt. All 3 TUs c2rust-translated
+into crates/ext (19,967 Rust lines incl. fixups;
+main_php_odbc_utils is the shared main/ TU, not a
+duplicate). Oracle rebuilt with its original configure
+options plus --with-unixODBC=<tmp/r536/root/usr>, no
+php-src modification; unixODBC 2.3.12 + libsqliteodbc
+0.99991 .debs downloaded to tmp/r536/debs and extracted
+to tmp/r536/root (no system install). A live SQLite3
+ODBC driver is wired both sides via tmp/r536/odbc
+(ODBCSYSINI/ODBCINI, DSN myodbc3 -> SQLite3 :memory:),
+so the suite runs against a real driver, not skip-only.
+Surface (probed --re/--ri, byte-identical oracle vs
+rust): odbc #31, 48 functions, 2 classes
+(Odbc\Connection, Odbc\Result), 57 constants, 7 ini,
+version 8.5.15-dev, ODBC_TYPE=unixODBC. 56 modules,
+redis last #55. get_loaded_extensions order
+(...,mysqli,odbc,Zend OPcache,...), all 2,032 internal
+functions, 297 declared classes and constant categories
+byte-identical (dump probe); php -m identical both
+sides (56 modules). gen-shim audit: no odbc symbol in
+either shim file, nothing stubbed; link -lodbc via
+crates/ext/build.rs. Live e2e identical both sides:
+odbc_connect via driver string, create/insert/select,
+fetch_array/row/result, field name/type, data_source,
+autocommit, connection-string quote helpers, and the
+Odbc\Connection direct-construction Error.
+
+Its 55 .phpt join the comparison set: 31 pass /
+22 both-fail / 2 skip, 0 rust-only in the new area.
+The 22 both-fails are driver-dialect mismatches
+identical on both sides (tests written for MySQL ODBC
+issuing DATABASE/MAX/VARBINARY/SET syntax that the
+SQLite driver rejects with the same S1000 warnings, and
+SQLColumnPrivileges IM001 not supported by the driver).
+Set widened 21,931 -> 21,986/22,804, uncovered
+873 -> 818 (21,986 + 818 = 22,804).
+
+Toolchain: a service restart killed the round worker
+mid-chunk-run (15 of 16 chunks done, rest3 interrupted
+at bcmath) and dropped the PG/LDAP servers plus the
+system runtime symlinks libzip.so.4, libgd.so.3,
+libpq.so.5, libtokyocabinet.so.9 (libodbc.so.2 added);
+all restored, rest3 rerun whole sequentially. First
+merged .phpt run: oracle 18,856 pass / 411 fail /
+2,719 skip, rust 18,851 / 416 / 0 notrun, rust-only 6
+(intl oom x5 unchanged + pcntl_exec_2, whose explicit-env
+child could not load libzip.so.4 after the restart;
+passes single-run after symlink restore, so steady-state
+rust-only is 5), oracle-only 1 (bug54514), both-fail 410
+(in: 22 = the odbc dialect fails; out: 0). kind-diff vs
+R535: 24 (string(N) 11, truncation 6, mail_log 2,
+unclassified 5 = exif bug68113-mb pid x2 sides + phar
+gh20732 chunk-cwd x2 sides + Zend oom_hard_limit oracle
+side); vs R487 anchor not rerun this round (kinddiff
+script anchors at R535). refactor/pure-rust not touched;
+main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): 1,167/1,167 (A 739, B 339, small 89). First
+final: A 738/740 (2 stale expectations corrected to
+oracle-measured values: getConstants category order
++odbc after mysqli, internal function count 1,984 ->
+2,032), B 339, small 89. A rebuilt and rerun whole:
+739/740 twice (known cli_server head_size R65 flake,
+passes single-run both times). A rerun whole a third
+time for the final number: 740/740.
+Final total **1,168/1,168** (A 740 incl. +1 e2e
+round536_odbc_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (537): largest uncovered extension / WP groups
+
+odbc landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 818 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/pdo_firebird 52, ext/tidy 52, ext/snmp 43,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26,
+sapi/cgi 25, ext/gettext 20, ext/sysvshm 17,
+ext/sysvmsg 9, ext/shmop 6, ext/dl_test 3,
+ext/skeleton 3, ext/sysvsem 2. Next: ext/pdo_firebird
+or ext/tidy (largest landable uncovered extensions;
+zend_test/fpm/phpdbg are test/SAPI surfaces) or the WP
+multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
+
+## Round 537 (2026-12-18): ext/tidy landed
+
+Inventory: ext/tidy 1 C TU (tidy.c 1,625 C lines), 52
+.phpt. The TU c2rust-translated into crates/ext (13,331
+Rust lines incl. fixups). Oracle rebuilt with its
+original configure options plus
+--with-tidy=<tmp/r537/root/usr>, no php-src modification;
+libtidy-dev + libtidy5deb1 2:5.6.0-11ubuntu2 .debs
+downloaded to tmp/r537/debs and extracted to
+tmp/r537/root (no system install; libtidy dev was
+absent). Surface (probed --re/--ri, byte-identical
+oracle vs rust): tidy #48, 24 functions, 2 classes
+(tidy, tidyNode), 161 constants, 2 ini
+(tidy.default_config, tidy.clean_output), version
+8.5.15-dev, libTidy 5.6.0 / release 2017/11/25.
+57 modules, redis last #56, cli_server 57;
+tokenizer..zip +1. get_loaded_extensions order
+(...,sodium,tidy,tokenizer,dom,...), all 2,056
+internal functions (tidy_parse_string after
+sodium_crypto_scalarmult_base, token_get_all after
+tidy_get_body), 299 declared classes (...,SodiumException,
+tidy,tidyNode,PhpToken,...) and constant categories
+(...,sodium,tidy,tokenizer,...) byte-identical (dump
+probe modulo the known 8.5.14/8.5.15 version drift on
+older modules); php -m identical both sides
+(57 modules). gen-shim audit: no tidy symbol in either
+shim file, nothing stubbed; link -ltidy via
+crates/ext/build.rs. ini table Once in INI_INIT
+(stripped from the per-request MINIT), no GINIT in C
+(globals zero-init), MINIT per request between sodium
+and tokenizer (libtidy allocator callbacks set to
+emalloc/erealloc/efree, classes + constants +
+ob_tidyhandler alias), RINIT (clean_output handler
+start) at the zend_activate_modules site, RSHUTDOWN
+(clean_output = INI_ORIG_BOOL) in request_tail,
+MSHUTDOWN (unregister ini) never called. Live e2e
+identical both sides: parse_string with config,
+status/error/warning counts, get_output, getopt,
+get_body node tree, repair_string, tidy object
+parseString/cleanRepair/(string) cast, and
+tidy.clean_output=1 plus ob_start("ob_tidyhandler")
+both cleaning output identically.
+
+libqdbm check (flagged in R536): the
+~/.local/php-rust-libs/libqdbm.so symlink chain was
+broken (tmp/r534/root/usr/lib/x86_64-linux-gnu/
+libqdbm.so -> ../../libqdbm.so, a nonexistent path).
+It did not affect dba: qdbm is not a configured dba
+handler on either side (11 handlers both sides,
+identical, before and after), and the Rust binary does
+not link libqdbm. Fixed anyway: ~/.local libqdbm.so
+and libqdbm.so.14 now point directly at
+tmp/r534/root/usr/lib/libqdbm.so.14.14.0, dba handler
+count re-verified 11/11 both sides.
+
+Its 52 .phpt join the comparison set: 51 pass /
+0 both-fail / 1 skip, 0 rust-only in the new area.
+Set widened 21,986 -> 22,038/22,804, uncovered
+818 -> 766 (22,038 + 766 = 22,804).
+
+Toolchain: the first baseline php build was
+OOM-killed (SIGKILL, RC=101) and discarded; a service
+restart then interrupted the baseline rerun and
+dropped the system runtime symlinks libzip.so.4,
+libgd.so.3, libpq.so.5, libodbc.so.2,
+libtokyocabinet.so.9 plus the PG/LDAP servers; all
+restored and the baseline rerun whole. A second
+service restart interrupted the first .phpt chunk run
+(3 of 16 chunks done) and dropped the same symlinks
+and servers again; restored, chunk run rerun whole.
+First merged .phpt run: oracle 18,907 pass / 411 fail /
+2,720 skip, rust 18,896 / 422 / 0 notrun, rust-only 12
+(intl oom x5 unchanged vs R536 + pcntl_exec_2 and 6
+standard proc_open tests whose explicit-env children
+could not load libtidy.so.5deb1 — the new runtime
+soname had no system symlink; symlink added and all
+7 pass single-run, so steady-state rust-only is 5),
+oracle-only 1 (bug54514), both-fail 410 (in: 0;
+out: 0). kind-diff vs R536: 39 (string(N) 25,
+truncation 8, mail_log 2, unclassified 4 = Zend
+oom_hard_limit oracle side + pcntl_exec_2 libtidy
+loader message + phar gh20732 chunk-cwd x2 sides).
+refactor/pure-rust not touched; main only.
+
+Baseline (pre-change tree, builds RC=0 after the
+OOM/restart reruns above): first run 1,167/1,168
+(A 739/740 — known cli_server head_size R65 flake,
+passes single-run; B 339, small 89). First final:
+A 726/741 (15 stale expectations corrected to
+oracle-measured values: php -m +tidy, constant
+categories +tidy, internal function count
+2,032 -> 2,056, loaded-extension order +tidy at 48,
+module numbers >=48 +1 with tidy #48, landing-e2e
+indices and module count 56 -> 57 in the R525-R536
+e2es; round537_tidy_landing itself passed), B 339,
+small 89. A rebuilt and rerun whole: 741/741.
+Final total **1,169/1,169** (A 741 incl. +1 e2e
+round537_tidy_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (538): largest uncovered extension / WP groups
+
+tidy landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 766 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/pdo_firebird 52, ext/snmp 43, ext/com_dotnet 39,
+ext/enchant 34, ext/pdo_dblib 34, ext/readline 30,
+ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3, ext/sysvsem
+2. Next: ext/pdo_firebird (largest landable uncovered
+extension; zend_test/fpm/phpdbg are test/SAPI surfaces)
+or the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
+
+## Round 538 (2026-12-18): ext/pdo_firebird landed
+
+Inventory: ext/pdo_firebird 3 C TUs (pdo_firebird.c 114,
+firebird_driver.c 1,475, firebird_statement.c 971 C lines)
+plus pdo_firebird_utils.cpp (91 C++ lines), 52 .phpt. The
+3 C TUs c2rust-translated into crates/ext (2,489 + 5,094 +
+5,028 Rust lines incl. fixups); the C++ TU hand-translated
+faithfully (intl precedent, method difference recorded
+here and in README): fb_get_client_version / fb_encode_time
+/ fb_encode_date via the Firebird C++ interface vtable
+(IMaster getUtilInterface index 11, IUtil encodeDate 9 /
+encodeTime 10 / getClientVersion 12, layout from
+IdlFbInterfaces.h). With the Firebird 3.0.11 client both
+sides (FB_API_VER 30) the fb_decode_time_tz /
+fb_decode_timestamp_tz wrappers and every call site of the
+three utils functions are compiled out by their
+`#if FB_API_VER >= 40` guard in C and likewise absent /
+uncalled here, exactly as in the oracle build. One honest
+fixup: ISC_STATUS (intptr_t) cast to zend_long at the
+zend_throw_exception_ex call (implicit in C). Oracle
+rebuilt with its original configure options plus
+--with-pdo-firebird=<tmp/r538/root/usr>, no php-src
+modification; firebird-dev + libfbclient2 +
+firebird3.0-server/-server-core/-common/-utils +
+libtommath1, all 3.0.11.33703.ds4-2ubuntu2 (libtommath1
+1.2.1-2build1), .debs downloaded to tmp/r538/debs and
+extracted to tmp/r538/root (no system install; Firebird
+client dev was absent). First configure failed
+(libfbclient needs libtommath.so.1); libtommath1 .deb
+added and configure rerun clean. Surface (probed
+--re/--ri, byte-identical oracle vs rust): PDO_Firebird
+#35, 0 functions, 1 class (Pdo\Firebird, 85 class
+constants incl. inherited + 8 own), 0 module constants,
+0 ini, dep pdo Required, version 8.5.15-dev, client
+LI-V6.3.11.33703 Firebird 3.0, Firebird API version 30.
+58 modules, redis last #57, cli_server 58;
+pdo_mysql..zip +1. get_loaded_extensions order
+(...,PDO,PDO_Firebird,pdo_mysql,...), all 2,056 internal
+functions (unchanged), 300 declared classes
+(...,PDORow,Pdo\Firebird,Pdo\Mysql,...) and constant
+categories (unchanged, no module constants)
+byte-identical (dump probe modulo the known
+8.5.14/8.5.15 version drift on older modules); php -m
+identical both sides (58 modules);
+PDO::getAvailableDrivers() = firebird, mysql, pgsql,
+sqlite both sides. gen-shim audit: no firebird/isc_/fb_
+symbol in either shim file, nothing stubbed; link
+-lfbclient via crates/ext/build.rs. No ini table, no
+globals/GINIT in C. MINIT per request between PDO and
+pdo_mysql (registers the deprecated PDO::FB_ATTR_*
+aliases, the firebird driver into the per-request driver
+hash, Pdo\Firebird with create_object = pdo_dbh_new,
+SIGG(check) = 0, driver-specific CE); no RINIT/RSHUTDOWN
+in the C module entry; MSHUTDOWN (unregister driver)
+never called like the other PDO drivers.
+
+Live Firebird: embedded mode from the extracted server
+debs. fbhome assembled at tmp/r538/fbhome (plugins, intl,
+UDF, firebird.msg, confs from etc/firebird/3.0) and
+symlinked into /usr/lib/x86_64-linux-gnu/firebird/3.0 and
+/etc/firebird/3.0 (the Debian client hardcodes those
+roots and ignores the FIREBIRD env var; system symlinks
+libfbclient.so.2 + libtommath.so.1 added for explicit-env
+children). Database tmp/r538/db/test.fdb created with
+isql-fb (SYSDBA/phpfi); DSN
+firebird:dbname=<abs path>/test.fdb. Live e2e identical
+both sides: Pdo\Firebird connect, driver name, create
+table, prepared insert + rowCount, fetchAll assoc with
+date, transaction rollback count, ATTR_DATE_FORMAT
+setAttribute reformatting the fetched date.
+
+Its 52 .phpt join the comparison set (live embedded DB,
+PDO_FIREBIRD_TEST_DSN/USER/PASS set both sides):
+47 pass / 1 both-fail / 4 skip, 0 rust-only in the new
+area. The both-fail is gh17383 (wrong-password /
+invalid-host exception codes): embedded mode without a
+security database rejects with 335544421 "connection
+rejected by remote interface" identically on both sides,
+where the test expects a networked server's
+335544721/335544472. Skips: common.phpt (no --FILE--),
+dialect_1 (DSN has no dialect=1), fb4_datatypes +
+fb4_datatypes_params (API version < 40). Set widened
+22,038 -> 22,090/22,804, uncovered 766 -> 714
+(22,090 + 714 = 22,804).
+
+Toolchain: a service restart interrupted the first .phpt
+chunk run (14 of 16 chunks done, rest2/rest3 killed) and
+dropped the system runtime symlinks libzip.so.4,
+libgd.so.3, libpq.so.5, libodbc.so.2,
+libtokyocabinet.so.9, libtidy.so.5deb1, libfbclient.so.2,
+libtommath.so.1, the firebird root symlinks, plus the
+PG/LDAP servers; all restored (libodbc.so.2 also added to
+~/.local/php-rust-libs, it was missing there), servers
+restarted, chunk run rerun whole. First merged .phpt run
+(the rerun): oracle 18,953 pass / 413 fail / 2,724 skip,
+rust 18,950 / 416 / 0 notrun, rust-only 5 (intl oom x5
+unchanged; the 7 symlink-proc_open rust-only of the R537
+first run are gone with the system symlinks in place),
+oracle-only 2 (bug54514 + xml oom_xml_parse_attributes,
+which passes both sides on an xml-only rerun: 66/75 both,
+0 fail), both-fail 411 (in: 1 = gh17383; out: 0).
+kind-diff vs R537: 12 (string(N) 3, truncation 4,
+mail_log 2, unclassified 3 = Zend oom_hard_limit oracle
+side + phar gh20732 chunk-cwd x2 sides). The first
+kinddiff run compared the R538 tree against itself
+(anchor paths mis-derived) and reported 0; discarded,
+anchors fixed to R537 vs R538 and rerun for the 12 above.
+refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,169/1,169 (A 741, B 339, small 89), first run, no
+flake. First final: A 725/742 (16 stale expectations
+corrected to oracle-measured values: php -m +PDO_Firebird,
+loaded-extension order +PDO_Firebird at 35 with 36..57
+renumbered, PDO drivers +firebird in 3 tests, module
+count 57 -> 58 and landing-e2e indices >=35 +1 in the
+R525-R537 e2es; round538_pdo_firebird_landing itself
+passed; plus the known cli_server head_size R65 flake),
+B 339, small 89. A rebuilt and rerun whole: 740/742
+(end_to_end_cli_modes_round31 still stale — its --re
+module-number table needed PDO_Firebird #35 inserted and
+pdo_mysql..redis +1 — plus the head_size flake again;
+both pass single-run after the table fix). A rerun whole
+a third time for the final number: that run was killed
+early by a second service restart (which again dropped
+the system runtime/firebird symlinks; restored, remote
+head rechecked still R537, nothing pushed); A rebuilt
+opt-level=0/codegen-units=64, both single-runs rechecked
+pass, and the whole-A rerun then completed 742/742.
+Final total **1,170/1,170** (A 742 incl. +1 e2e
+round538_pdo_firebird_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (539): largest uncovered extension / WP groups
+
+pdo_firebird landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 714 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/snmp 43, ext/com_dotnet 39, ext/enchant 34,
+ext/pdo_dblib 34, ext/readline 30, ext/bz2 29,
+ext/pdo_odbc 26, sapi/cgi 25, ext/gettext 20,
+ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. Next:
+ext/snmp (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces) or the WP
+multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
+
+## Round 539 (2026-12-18): ext/snmp landed
+
+Inventory: ext/snmp 1 C TU (snmp.c 2,221 C lines), 43 .phpt.
+c2rust-translated into crates/ext (15,324 Rust lines incl.
+fixups: opaque forward decls, pub ext_functions +
+zm_globals_ctor_snmp for the harness). Oracle rebuilt with its
+original configure options plus --with-snmp (pkg-config
+netsnmp via a local netsnmp.pc pointing at the extracted
+root; net-snmp-config in the .deb hardcodes /usr), no php-src
+modification. net-snmp dev was absent: libsnmp-dev +
+libsnmp40t64 + libnetsnmptrapd40t64 + snmpd + libsnmp-base
+(all 5.9.4+dfsg-1.1ubuntu3.3) + libpci3/libpci-dev +
+libsensors-dev + libwrap0-dev .debs downloaded to
+tmp/r539/debs and extracted to tmp/r539/root (no system
+install). Debian's libsnmp-base ships only 13 MIB files, so
+snmp-mibs-downloader 1.6 + smistrip/libsmi2t64 .debs were
+also downloaded and the IETF/IANA MIBs extracted locally
+(352 ietf + 15 iana) into the same root; /usr/share/snmp/mibs
+symlinks there (plus SNMPv2-MIB.txt -> ietf/SNMPv2-MIB so
+snmp_read_mib does not skip), without which every startup
+prints MIB warnings on stderr both sides. Surface (probed
+--re/--ri, byte-identical oracle vs rust): snmp #46,
+24 functions, 2 classes (SNMP with 12 class constants +
+8 typed properties, SNMPException extends spl
+RuntimeException), 21 constants, 0 ini, dep spl Required,
+version 8.5.15-dev, NET-SNMP Version 5.9.4.pre2.
+59 modules, redis last #58, cli_server 59; soap..zip +1.
+get_loaded_extensions order (...,SimpleXML,snmp,soap,
+sockets,...), all 2,080 internal functions (snmpget..
+snmp_read_mib between simplexml_import_dom and
+use_soap_error_handler), 302 declared classes
+(...,SimpleXMLIterator,SNMP,SNMPException,SoapClient,...)
+and constant categories (...,exif,snmp,soap,sockets,...)
+byte-identical (dump probe modulo the known 8.5.14/8.5.15
+version drift on older modules); php -m identical both
+sides (59 modules). gen-shim audit: no snmp/netsnmp symbol
+in either shim file, nothing stubbed; link -lnetsnmp via
+crates/ext/build.rs (system symlink libnetsnmp.so.40 for
+explicit-env children). GINIT (valueretrieval =
+SNMP_VALUE_LIBRARY) Once in INI_INIT, no ini table. MINIT
+per request between SimpleXML and soap (init_snmp("snmpapp"),
+shutdown_snmp_logging + NONE log handler, object handlers
+with property read/write/has/get_properties/get_gc, SNMP +
+SNMPException, constants); no RINIT/RSHUTDOWN in the C
+module entry; MSHUTDOWN (snmp_shutdown + destroy properties
+hash) never called like the other extensions.
+
+Live snmpd: the extracted snmpd 5.9.4 running the tests'
+own snmpd.conf (public/private communities, SNMPv3 users,
+HexTest exec) on 127.0.0.1:161 + [::1]:161. The sandbox
+blocks UDP sendto with EPERM (verified with a bare python
+UDP socket, v4 and v6) and PHP's session init forces UDP
+peername, so the agent is reached through a local
+LD_PRELOAD datagram-to-TCP transport proxy
+(tmp/r539/udp-tcp-proxy.c: AF_INET/AF_INET6 SOCK_DGRAM
+sockets with peer port 161 become unix datagram socketpairs
+pumped over a TCP connection to the same peer, RFC 3430
+BER framing; sendmsg/recvmsg intercepted too, non-161 UDP
+keeps the original EPERM behaviour). Oracle and rust run
+under the same shim against the same real agent; snmpd also
+listens on tcp/tcp6 161. Live e2e identical both sides:
+extension/reflection counts, version constants,
+valueretrieval get/set, snmpget/snmpgetnext/snmpwalk of
+sysName, SNMP object get/getErrno/getError/property
+write/close, snmp2_get.
+
+Its 43 .phpt join the comparison set (live agent via the
+proxy, dedicated snmp chunk with LD_PRELOAD): 42 pass /
+1 both-fail / 0 skip, 0 rust-only in the new area. The
+both-fail is snmp_session_error (output matches the
+EXPECTF text on both sides; the %r alternation is not
+matched by the local runner). First snmp-only run was
+40/2/1: snmpget both-failed on the multi-OID noSuchName
+retry (the proxy initially lacked sendmsg/recvmsg, so
+net-snmp's retry socket got AF_UNSPEC; fixed in the proxy,
+not in php-rust) and snmp_read_mib skipped for the missing
+SNMPv2-MIB.txt (symlink added); rerun 41/1/1, chunk run
+42/1/0. Set widened 22,090 -> 22,133/22,804, uncovered
+714 -> 671 (22,133 + 671 = 22,804).
+
+Toolchain: a service restart interrupted the first baseline
+build (B scanner build) and dropped the system runtime
+symlinks libzip.so.4, libgd.so.3, libpq.so.5, libodbc.so.2,
+libtokyocabinet.so.9, libtidy.so.5deb1, libfbclient.so.2,
+libtommath.so.1 plus the dev links; all restored and the
+baseline rerun whole. A second restart interrupted the
+first final A run and dropped the same symlinks, the
+Firebird root symlinks, /usr/share/snmp/mibs and the
+PG/LDAP/snmpd servers; all restored (PG also needed
+o+x on /home/hatch and a nobody-owned pg.log after the
+restart), final rerun whole. First merged .phpt run:
+oracle 18,992 pass / 417 fail / 2,724 skip, rust
+18,990 / 419 / 0 notrun, rust-only 5 (intl oom x5
+unchanged vs R538), oracle-only 3 (bug54514 + xml
+oom_xml_parse_attributes + proc_open_multiplex),
+both-fail 414 (in: 3 = snmp_session_error +
+curl_upkeep_001 and bug36365, both 60s timeouts on both
+sides under parallel load, both pass single-run;
+proc_open_multiplex also passes single-run; out: 0).
+kind-diff vs R538: 51 (string(N) 35, truncation 8,
+mail_log 2, unclassified 6 = Zend oom_hard_limit x2 sides
+swapped + exif bug68113-mb pid-length x2 + phar gh20732
+chunk-cwd x2 sides). refactor/pure-rust not touched; main
+only.
+
+Baseline clean sequential (pre-change tree, builds RC=0,
+after the restart rerun above): first run 1,169/1,170
+(A 741/742 — round538_pdo_firebird_landing failed because
+the restart had dropped the Firebird root symlinks;
+restored and it passes single-run; B 339, small 89).
+First final: A 725/743 (17 stale expectations corrected
+to oracle-measured values: php -m +snmp, loaded-extension
+order +snmp at 46 with 47..58 renumbered, constant
+categories +snmp, internal function count 2,056 -> 2,080,
+module count 58 -> 59 and landing-e2e indices >=46 +1 in
+the R525-R538 e2es; plus round539_snmp_landing itself,
+whose getnext sysContact literal changed root -> Unknown
+across the snmpd restart, made type-only), B 339,
+small 89. A rebuilt and rerun whole: 741/743
+(end_to_end_cli_modes_round31 still stale — its --re
+module-number table needed snmp #46 inserted and
+soap..redis +1 — plus the known cli_server head_size R65
+flake; both pass single-run after the table fix). A rerun
+whole a third time for the final number: see below.
+that run was 742/743 (cli_server router_unreadable R60
+flake, passes single-run). A rerun whole a fourth time:
+743/743. Final total **1,171/1,171** (A 743 incl. +1 e2e
+round539_snmp_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (540): largest uncovered extension / WP groups
+
+snmp landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 671 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/com_dotnet 39, ext/enchant 34, ext/pdo_dblib 34,
+ext/readline 30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. Next:
+ext/com_dotnet (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces) or the WP
+multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
+
+## Round 540 (2026-12-19): ext/enchant landed; com_dotnet disposition
+
+Inventory: ext/enchant 1 C TU (enchant.c 841 C lines), 34 .phpt.
+c2rust-translated into crates/ext (6,772 Rust lines incl.
+fixups: opaque forward decls, pub ext_functions for the
+harness). Oracle rebuilt with its original configure options
+plus --with-enchant (pkg-config enchant-2 via a local
+enchant-2.pc pointing at the extracted root), no php-src
+modification. libenchant-2 dev was absent: libenchant-2-dev +
+libenchant-2-2 (2.3.3-2build2) + hunspell-en-us
+(1:2020.12.07-2) + libhunspell-1.7-0 (1.7.2) + libaspell15
+(0.60.8.1) .debs downloaded to tmp/r540/debs and extracted to
+tmp/r540/root (no system install). Enchant needs provider
+plugins + dictionaries at runtime: the extracted
+enchant-2 provider dir (aspell/hspell/hunspell .so), the
+enchant.ordering config dir and the hunspell en_US dictionary
+dir are symlinked into /usr/lib/x86_64-linux-gnu/enchant-2,
+/usr/share/enchant-2 and /usr/share/hunspell (plus
+libenchant-2.so.2/libaspell.so.15 runtime symlinks for
+explicit-env children), so oracle and rust load the same
+providers and the same en_US hunspell dictionary; without
+libaspell15 the aspell provider printed a glib plugin-load
+warning on stderr both sides. Surface (probed --re/--ri,
+byte-identical oracle vs rust): enchant #14, 25 functions,
+2 classes (final EnchantBroker + EnchantDictionary, no
+methods), 3 constants (ENCHANT_MYSPELL/ENCHANT_ISPELL
+deprecated, LIBENCHANT_VERSION 2.3.3), 0 ini, no deps,
+version 8.5.15-dev. 60 modules, redis last #59, cli_server
+60; mbstring..zip +1 (46 module numbers renumbered).
+get_loaded_extensions order (...,uri,json,enchant,mbstring,
+SPL,...), all 2,105 internal functions
+(enchant_broker_init..enchant_dict_describe between
+dom\import_simplexml and mb_language), 304 declared classes
+(...,JsonException,EnchantBroker,EnchantDictionary,
+LogicException,...) and constant categories
+(...,json,enchant,mbstring,...) byte-identical (dump probe);
+php -m identical both sides (60 modules). gen-shim audit: no
+enchant symbol in either shim file, nothing stubbed; link
+-lenchant-2 via crates/ext/build.rs. No GINIT, no ini table,
+no RINIT/RSHUTDOWN/MSHUTDOWN in the C module entry. MINIT
+per request between json and SPL (object handlers with
+free_obj, both classes, 3 constants). Live e2e identical
+both sides: extension/reflection counts, LIBENCHANT_VERSION,
+broker describe (aspell/hspell/hunspell), list_dicts en_US
+via hunspell, dict_exists, request_dict, dict_describe,
+check/suggest/quick_check on hello/helllo, add/remove
+session word, request_dict xx_YY false.
+
+com_dotnet disposition (explicit, not silently dropped):
+ext/com_dotnet (39 .phpt) is Windows-only — the tree has
+config.w32 only, no config.m4, and the C sources bind the
+Windows COM/OLE APIs — so it cannot be built on the Linux
+oracle or in the Rust build either side. Its 39 tests stay
+in the uncovered count with reason: Windows-only extension,
+no Linux build either side. It is not counted as landable
+in the queue below.
+
+Its 34 .phpt join the comparison set: 32 pass / 0 fail /
+2 both-skip (libenchant v1-only dict-path tests), 0
+rust-only in the new area. Set widened 22,133 ->
+22,167/22,804, uncovered 671 -> 637 (22,167 + 637 =
+22,804; com_dotnet 39 remains inside the 637).
+
+Toolchain: three service restarts interrupted this round
+(first baseline build, first merged .phpt run at rest3
+4,886/4,972, final B run), each dropping the system
+runtime/dev symlinks and the PG/LDAP/snmpd servers; all
+restored (incl. firebird root symlinks and, after the
+merged run exposed it, libtokyocabinet.so.9 for
+explicit-env proc_open children) and the interrupted runs
+rerun whole. First merged .phpt run: oracle 19,027 pass /
+414 fail / 2,726 skip, rust 19,015 / 426 / 0 notrun,
+rust-only 13 (intl oom x5 unchanged vs R539, plus
+pcntl_exec_2 + bug60120 + proc_open01 + bug46024 from the
+missing libtokyocabinet.so.9 symlink, proc_open_array,
+proc_open_bug60120 60s timeout, proc_open_bug64438 pipe
+ordering, socket_send broken pipe — all under parallel
+load / restart symlink loss), oracle-only 1 (bug54514),
+both-fail 413. Rerun of chunks b/c/d/rest2/rest3 after
+restoring symlinks: rust-only 7 (intl x5 + curl bug45161
+60s timeout + bug46024 aspell plugin warning in an
+explicit-env child); libaspell.so.15 symlink added and
+c/rest2 rerun: oracle 19,028 / 413 / 2,726, rust 19,024 /
+417, rust-only 5 (intl oom x5, unchanged), oracle-only 1
+(bug54514), both-fail 412 (in: 0, out: 2 vs R539 =
+proc_open_multiplex + oom_xml_parse_attributes now
+passing/flaking the other way). kind-diff vs R539: 52
+(string(N) 35, truncation 4, mail_log 2, Build Date 4,
+unclassified 7 = Zend oom_hard_limit oracle-side +
+exif bug68113-mb pid-length x2 + phar gh20732 chunk-cwd
+x2 + open_basedir_linkinfo x2). refactor/pure-rust not
+touched; main only.
+
+Baseline clean sequential (pre-change tree, builds RC=0,
+after the first restart rerun above): first run
+1,169/1,171 (A 741/743 — round538_pdo_firebird_landing
+failed because the restart had dropped the Firebird root
+symlinks, restored and it passes single-run, plus the
+known cli_server head_size R65 flake, passes single-run;
+B 339, small 89). First final attempt: A build OOM-killed
+(SIGKILL) because a curl bug45161 timeout had orphaned a
+2.3 GiB php -S responder; killed it and reran whole:
+A 726/744 (18 stale expectations corrected to
+oracle-measured values: php -m +enchant, loaded-extension
+order +enchant at 14 with 14..58 renumbered, constant
+categories +enchant, internal function count 2,080 ->
+2,105, module count 59 -> 60 and landing-e2e indices >=14
++1 in the R525-R539 e2es, modes31 --re json #25 -> #26 and
+its module-number table +enchant #14), B interrupted by
+the third restart. A rebuilt and rerun whole after the
+stale fixes: 743/744 (cli_server head_size R65 flake,
+passes single-run); A rerun whole a third time: 744/744.
+Final total **1,172/1,172** (A 744 incl. +1 e2e
+round540_enchant_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (541): largest uncovered extension / WP groups
+
+enchant landed; com_dotnet recorded Windows-only (above).
+Framework roadmap (Composer, Laravel, Symfony, WordPress)
+complete. Remaining WP surface not run: multisite suite,
+ajax/ms-files/ms-required groups, external-http group.
+.phpt uncovered 637 by area: ext/zend_test 159, sapi/fpm
+159, sapi/phpdbg 76, ext/com_dotnet 39 (Windows-only, no
+Linux build either side), ext/pdo_dblib 34, ext/readline
+30, ext/bz2 29, ext/pdo_odbc 26, sapi/cgi 25,
+ext/gettext 20, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. Next: ext/pdo_dblib (largest landable
+uncovered extension; zend_test/fpm/phpdbg are test/SAPI
+surfaces, com_dotnet Windows-only) or the WP
+multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

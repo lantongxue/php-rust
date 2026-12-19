@@ -2472,9 +2472,9 @@ fn end_to_end_pdo_quote_paths() {
 #[test]
 fn end_to_end_pdo_available_drivers() {
     unsafe {
-        // The upstream PgSQL integration registers its PDO driver between MySQL and SQLite.
+        // Exercise the full PDO registry, including the upstream Firebird driver.
         let out = run_script("<?php var_dump(PDO::getAvailableDrivers());");
-        assert_eq!(out, b"array(3) {\n  [0]=>\n  string(5) \"mysql\"\n  [1]=>\n  string(5) \"pgsql\"\n  [2]=>\n  string(6) \"sqlite\"\n}\n");
+        assert_eq!(out, b"array(4) {\n  [0]=>\n  string(8) \"firebird\"\n  [1]=>\n  string(5) \"mysql\"\n  [2]=>\n  string(5) \"pgsql\"\n  [3]=>\n  string(6) \"sqlite\"\n}\n");
     }
 }
 
@@ -2506,7 +2506,7 @@ fn end_to_end_pdo_sqlite_memory() {
         let out = run_script("<?php var_dump(PDO::getAvailableDrivers()); $db = new PDO(\"sqlite::memory:\"); $db->exec(\"CREATE TABLE t(a INTEGER, b TEXT)\"); $db->exec(\"INSERT INTO t VALUES (42, 'hello')\"); var_dump($db->query(\"SELECT a, b FROM t\")->fetchAll()); var_dump($db->quote(\"a'b\")); var_dump($db->query(\"SELECT 1+1\")->fetchColumn());");
         assert_eq!(
             out,
-            b"array(3) {\n  [0]=>\n  string(5) \"mysql\"\n  [1]=>\n  string(5) \"pgsql\"\n  [2]=>\n  string(6) \"sqlite\"\n}\narray(1) {\n  [0]=>\n  array(4) {\n    [\"a\"]=>\n    int(42)\n    [0]=>\n    int(42)\n    [\"b\"]=>\n    string(5) \"hello\"\n    [1]=>\n    string(5) \"hello\"\n  }\n}\nstring(6) \"'a''b'\"\nint(2)\n"
+            b"array(4) {\n  [0]=>\n  string(8) \"firebird\"\n  [1]=>\n  string(5) \"mysql\"\n  [2]=>\n  string(5) \"pgsql\"\n  [3]=>\n  string(6) \"sqlite\"\n}\narray(1) {\n  [0]=>\n  array(4) {\n    [\"a\"]=>\n    int(42)\n    [0]=>\n    int(42)\n    [\"b\"]=>\n    string(5) \"hello\"\n    [1]=>\n    string(5) \"hello\"\n  }\n}\nstring(6) \"'a''b'\"\nint(2)\n"
         );
         let out = run_script("<?php $db = new PDO(\"sqlite::memory:\"); $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); $db->exec(\"CREATE TABLE u(x)\"); $s = $db->prepare(\"INSERT INTO u VALUES (?)\"); $s->execute([7]); var_dump($db->query(\"SELECT x FROM u\")->fetchAll(PDO::FETCH_ASSOC)); try { $db->query(\"SELECT * FROM nope\"); } catch (PDOException $e) { echo \"EX: \", $e->getMessage(), \"\\n\"; }");
         assert_eq!(
