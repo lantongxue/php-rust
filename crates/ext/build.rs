@@ -136,4 +136,8 @@ fn main() {
     // extracted lib dir, runtime libreadline.so.8 is system).
     println!("cargo:rustc-link-lib=readline");
     println!("cargo:rustc-link-lib=ncurses");
+    // Round 543: system libbz2 1.0.8 for ext/bz2 (bzlib.h +
+    // libbz2.so dev present; oracle rebuilt --with-bz2 links
+    // -lbz2 the same way).
+    println!("cargo:rustc-link-lib=bz2");
 }

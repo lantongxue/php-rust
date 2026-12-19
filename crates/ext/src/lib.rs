@@ -370,3 +370,8 @@ pub mod ext_pdo_dblib_dblib_stmt;
 // NOT libedit, both sides).
 pub mod ext_readline_readline;
 pub mod ext_readline_readline_cli;
+// Round 543: ext/bz2 (2 C TUs c2rust-translated; oracle
+// rebuilt --with-bz2, system libbz2 1.0.8 dev present
+// /usr/include/bzlib.h + libbz2.so).
+pub mod ext_bz2_bz2;
+pub mod ext_bz2_bz2_filter;

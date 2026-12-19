@@ -16650,3 +16650,91 @@ Absent surface: igbinary/msgpack/phpser serializers
 (separate PECL extensions), apcu/imagick (PECL, sweep
 candidates). Standing gaps: CGI/FPM/phpdbg SAPIs, JIT,
 preload. README slim.
+
+## Round 543 (2026-12-19): ext/bz2 landed
+
+ext/bz2's 2 C TUs (bz2.c, bz2_filter.c) mechanically
+c2rust-translated into crates/ext (7,647 Rust lines incl.
+fixups). Oracle rebuilt with its original configure options
+plus --with-bz2, no php-src modification; system libbz2
+1.0.8 dev present, both sides link -lbz2 via
+crates/ext/build.rs. Surface (probed --re/--ri,
+byte-identical oracle vs rust): bz2 #8, 10 functions
+(bzopen..bzdecompress), 0 classes, 0 constants, 0 ini,
+version 8.5.15-dev, --ri "BZip2 Version => 1.0.8,
+13-Jul-2019", stream wrapper compress.bzip2:// and stream
+filters bzip2.decompress/bzip2.compress. 63 modules, redis
+last #62, cli_server 63; calendar..zip renumbered +1.
+get_loaded_extensions order (...,bcmath,bz2,calendar,...),
+all 2,128 internal functions (bzopen..bzdecompress between
+bcround and cal_days_in_month), 305 declared classes and
+constant categories byte-identical (dump probe); php -m
+identical both sides (63 modules). gen-shim audit: no
+bz2/BZ2 symbol in either shim file, nothing stubbed.
+php_stream_bzip2_wrapper registered in the harness stream
+wrapper table before MINIT so the per-request bz2 MINIT
+finds it; MINIT per request between bcmath and calendar.
+Live e2e identical both sides: extension/reflection
+counts, bzcompress/bzdecompress round-trip and error code,
+bzopen/bzwrite/bzflush/bzread/bzerrno/bzerrstr/bzerror/
+bzclose, compress.bzip2:// read, bzip2.compress and
+bzip2.decompress filters, wrapper/filter lists.
+
+Its 29 .phpt join the comparison set: 26 pass / 1
+both-fail (bug72447) / 2 both-skip, 0 rust-only in the new
+area. Set widened 22,231 -> 22,260/22,804, uncovered
+573 -> 544 (22,260 + 544 = 22,804; com_dotnet 39
+Windows-only remains inside the 544).
+
+Toolchain: service restarts interrupted this round three
+times (final A runs, then the merged .phpt run twice),
+each dropping the system runtime/dev symlinks, the
+enchant provider/dict links, the snmp MIB links and the
+PG/LDAP/snmpd servers; all restored and the interrupted
+runs rerun whole. One resumed chunk batch ran with the
+MIB links still missing (every test failed both sides on
+MIB stderr warnings) and was discarded and rerun whole
+after relinking the IETF/IANA MIBs into the local mibs
+dir. First merged .phpt run: oracle 19,094 pass / 421
+fail / 2,745 skip, rust 19,089 / 426 / 0 notrun,
+rust-only 6 (intl oom x5 unchanged vs R542 steady, plus
+standard bug36365 rust-timeout: leftover 70k-file testdir
+from a killed run plus the 60s timeout under parallel
+load; single-run both sides int(70002) in ~5s, steady
+rust-only 5), oracle-only 1 (bug54514), both-fail 420
+(in: 7 = bz2 bug72447 + pcntl_exec_2 + bug60120 +
+proc_open01 + bug46024 + proc_open_bug60120 +
+proc_open_bug64438 parallel proc_open flakes, out: 0 vs
+R542). kind-diff vs R542: 45 (string(N) 25, truncation 4,
+mail_log 2, unclassified 4 = exif bug68113-mb pid-length
+x2 + phar gh20732 chunk-cwd x2, rest register_argc_argv /
+bug54514 lines). refactor/pure-rust not touched; main
+only.
+
+Baseline clean sequential (pre-change tree, builds RC=0):
+1,174/1,174 (A 746, B 339, small 89). First final: A
+interrupted by restart (rc 101 after 4 tests), B 339,
+small 89. A rerun whole: 746/747 three times (known
+cli_server head_size R65 flake each time), then 747/747.
+Final total **1,175/1,175** (A 747 incl. +1 e2e
+round543_bz2_landing, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+## Next round (544): largest uncovered extension / WP groups
+
+bz2 landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 544 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/com_dotnet 39 (Windows-only, no Linux build either
+side), ext/pdo_odbc 26, sapi/cgi 25, ext/gettext 20,
+ext/sysvshm 17, ext/sysvmsg 9, ext/shmop 6,
+ext/dl_test 3, ext/skeleton 3, ext/sysvsem 2. Next:
+ext/pdo_odbc (largest landable uncovered extension;
+zend_test/fpm/phpdbg are test/SAPI surfaces, com_dotnet
+Windows-only) or the WP multisite/ajax groups. Absent
+surface: igbinary/msgpack/phpser serializers (separate
+PECL extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

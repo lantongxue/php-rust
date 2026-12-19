@@ -10,29 +10,26 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-19，第 542 轮）
+## 当前状态（2026-12-19，第 543 轮）
 
-- 第 542 轮完成：**ext/readline 落地**（2 个 C 翻译单元
-  readline.c/readline_cli.c 机械翻译进 crates/ext；C 版
-  oracle 加 `--with-readline` 重建，GNU readline 8.2 的
-  .deb（libreadline-dev/libreadline8t64/libncurses-dev
-  等）解包在本地，双边同链 libreadline+libncurses，
-  不用 libedit）。readline #45：13 函数、1 常量
-  READLINE_LIB、2 ini（cli.pager/cli.prompt）；
-  `php -m` 62 个模块，`--re readline`/`--ri readline`
-  与 C 版逐字节一致。交互 shell 一并落地：`-a` 横幅/
-  提示符/求值/`#ini=value`/`cli.pager` 均与 C 版实测
-  一致（pager 对非交互输出同样生效，双边同）。
-- 本地测试 **1,174/1,174**（A 746、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。readline 的 30 个
-  .phpt 全部纳入对比：23 过 / 0 失败 / 7 双边同跳过
-  （libedit 专用测试），新区 Rust 独有失败 0。
-- .phpt 对比组 **22,231 / 22,804**，未覆盖 **573**，
-  Rust 独有失败 **5** 个（intl 内存耗尽类）；C 版
-  19,054 过 / 414 失败 / 2,763 跳过，Rust 版
-  19,050 / 418。
-- 下一步：ext/bz2（未覆盖中可落地的最大扩展），或
-  WP multisite/ajax 测试组。框架路线
+- 第 543 轮完成：**ext/bz2 落地**（2 个 C 翻译单元
+  bz2.c/bz2_filter.c 机械翻译进 crates/ext；C 版
+  oracle 加 `--with-bz2` 重建，双边同链系统
+  libbz2 1.0.8）。bz2 #8：10 函数、0 常量、0 ini，
+  含 compress.bzip2:// wrapper 与 bzip2.compress/
+  bzip2.decompress stream filter；`php -m` 63 个
+  模块，`--re bz2`/`--ri bz2` 与 C 版逐字节一致。
+- 本地测试 **1,175/1,175**（A 747、B 339、小目标
+  89；首跑抖动如实记录在 NOTES）。bz2 的 29 个
+  .phpt 全部纳入对比：26 过 / 1 双边同失败 /
+  2 双边同跳过，新区 Rust 独有失败 0。
+- .phpt 对比组 **22,260 / 22,804**，未覆盖 **544**，
+  Rust 独有失败首跑 **6** 个（intl 内存耗尽 5 +
+  bug36365 并行超时抖动，单跑通过）；C 版
+  19,094 过 / 421 失败 / 2,745 跳过，Rust 版
+  19,089 / 426。
+- 下一步：ext/pdo_odbc（未覆盖中可落地的最大扩展），
+  或 WP multisite/ajax 测试组。框架路线
   Composer → Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
@@ -62,7 +59,8 @@ pdo_firebird（Pdo\Firebird，Firebird 3.0.11 客户端，utils.cpp 手写翻译
 snmp（24 函数/SNMP+SNMPException/21 常量，net-snmp 5.9.4）、
 enchant（25 函数/EnchantBroker+EnchantDictionary/3 常量，libenchant 2.3.3）、
 pdo_dblib（Pdo\Dblib，FreeTDS 1.3.17 libsybdb，无本地服务器时双边同跳过）、
-readline（13 函数/READLINE_LIB/cli.pager+cli.prompt，GNU readline 8.2，含 -a 交互 shell）。
+readline（13 函数/READLINE_LIB/cli.pager+cli.prompt，GNU readline 8.2，含 -a 交互 shell）、
+bz2（10 函数，compress.bzip2:// wrapper + bzip2 stream filter，libbz2 1.0.8）。
 
 仍阻塞：JIT、
 preload、CGI/FPM/phpdbg 等其它 SAPI。
