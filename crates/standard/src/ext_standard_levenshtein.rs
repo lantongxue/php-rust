@@ -887,110 +887,58 @@ pub type zend_object_clone_obj_t =
 pub type zend_object_dtor_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub type zend_object_free_obj_t = Option<unsafe extern "C" fn(*mut zend_object) -> ()>;
 pub const IS_LONG: ::core::ffi::c_int = 4;
-unsafe extern "C" fn reference_levdist(
-    mut string1: *const zend_string,
-    mut string2: *const zend_string,
-    mut cost_ins: zend_long,
-    mut cost_rep: zend_long,
-    mut cost_del: zend_long,
-    mut result: *mut zend_long,
+#[path = "levenshtein_core.rs"]
+mod levenshtein_core;
+
+unsafe fn reference_levdist(
+    string1: *const zend_string,
+    string2: *const zend_string,
+    cost_ins: zend_long,
+    cost_rep: zend_long,
+    cost_del: zend_long,
+    result: *mut zend_long,
 ) -> bool {
-    let mut p1: *mut zend_long = ::core::ptr::null_mut::<zend_long>();
-    let mut p2: *mut zend_long = ::core::ptr::null_mut::<zend_long>();
-    let mut tmp: *mut zend_long = ::core::ptr::null_mut::<zend_long>();
-    let mut c0: zend_long = 0;
-    let mut c1: zend_long = 0;
-    let mut c2: zend_long = 0;
-    let mut i1: size_t = 0;
-    let mut i2: size_t = 0;
-    if (*string1).len == 0 as size_t {
-        *result = (*string2).len.wrapping_mul(cost_ins as size_t) as zend_long;
-        return true_0 != 0;
-    }
-    if (*string2).len == 0 as size_t {
-        *result = (*string1).len.wrapping_mul(cost_del as size_t) as zend_long;
-        return true_0 != 0;
-    }
-    if (*string1).len < (*string2).len && cost_ins == cost_rep && cost_rep == cost_del {
-        let mut tmp_0: *const zend_string = string1;
-        string1 = string2;
-        string2 = tmp_0;
-    }
-    p1 = (if 1 as ::core::ffi::c_int != 0 {
-        _safe_femalloc(
-            (*string2).len.wrapping_add(1 as size_t),
-            ::core::mem::size_of::<zend_long>() as size_t,
-            0 as size_t,
+    use levenshtein_core::{distance, Costs};
+
+    let bytes = |string: *const zend_string| {
+        ::core::slice::from_raw_parts(
+            ::core::ptr::addr_of!((*string).val).cast::<u8>(),
+            (*string).len,
         )
-    } else {
-        _safe_emalloc(
-            (*string2).len.wrapping_add(1 as size_t),
-            ::core::mem::size_of::<zend_long>() as size_t,
-            0 as size_t,
-        )
-    }) as *mut zend_long;
-    if p1.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return false_0 != 0;
+    };
+    let (left, right) = (bytes(string1), bytes(string2));
+    let costs = Costs { insert: cost_ins, replace: cost_rep, delete: cost_del };
+    if let Some(value) = costs.empty_distance(left, right) {
+        *result = value;
+        return true;
     }
-    p2 = (if 1 as ::core::ffi::c_int != 0 {
-        _safe_femalloc(
-            (*string2).len.wrapping_add(1 as size_t),
-            ::core::mem::size_of::<zend_long>() as size_t,
-            0 as size_t,
-        )
-    } else {
-        _safe_emalloc(
-            (*string2).len.wrapping_add(1 as size_t),
-            ::core::mem::size_of::<zend_long>() as size_t,
-            0 as size_t,
-        )
-    }) as *mut zend_long;
-    if p2.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        _efree(p1 as *mut ::core::ffi::c_void);
-        return false_0 != 0;
+    let (left, right) = costs.order_inputs(left, right);
+    let columns = right.len() + 1;
+    let row_size = ::core::mem::size_of::<zend_long>();
+    let first = _safe_femalloc(columns, row_size, 0).cast::<zend_long>();
+    if first.is_null() {
+        return false;
     }
-    i2 = 0 as size_t;
-    while i2 <= (*string2).len {
-        *p1.offset(i2 as isize) = i2.wrapping_mul(cost_ins as size_t) as zend_long;
-        i2 = i2.wrapping_add(1);
+    let second = _safe_femalloc(columns, row_size, 0).cast::<zend_long>();
+    if second.is_null() {
+        _efree(first.cast());
+        return false;
     }
-    i1 = 0 as size_t;
-    while i1 < (*string1).len {
-        *p2.offset(0 as ::core::ffi::c_int as isize) =
-            *p1.offset(0 as ::core::ffi::c_int as isize) + cost_del;
-        i2 = 0 as size_t;
-        while i2 < (*string2).len {
-            c0 = *p1.offset(i2 as isize)
-                + (if *(&raw const (*string1).val as *const ::core::ffi::c_char).offset(i1 as isize)
-                    as ::core::ffi::c_int
-                    == *(&raw const (*string2).val as *const ::core::ffi::c_char)
-                        .offset(i2 as isize) as ::core::ffi::c_int
-                {
-                    0 as zend_long
-                } else {
-                    cost_rep
-                });
-            c1 = *p1.offset(i2.wrapping_add(1 as size_t) as isize) + cost_del;
-            if c1 < c0 {
-                c0 = c1;
-            }
-            c2 = *p2.offset(i2 as isize) + cost_ins;
-            if c2 < c0 {
-                c0 = c2;
-            }
-            *p2.offset(i2.wrapping_add(1 as size_t) as isize) = c0;
-            i2 = i2.wrapping_add(1);
-        }
-        tmp = p1;
-        p1 = p2;
-        p2 = tmp;
-        i1 = i1.wrapping_add(1);
-    }
-    c0 = *p1.offset((*string2).len as isize);
-    _efree(p1 as *mut ::core::ffi::c_void);
-    _efree(p2 as *mut ::core::ffi::c_void);
-    *result = c0;
-    return true_0 != 0;
+    // Zend allocates raw storage. Initialize it before creating Rust slices.
+    // The rows belong to independent allocations and never alias the inputs.
+    first.write_bytes(0, columns);
+    second.write_bytes(0, columns);
+    let value = distance(
+        left,
+        right,
+        costs,
+        ::core::slice::from_raw_parts_mut(first, columns),
+        ::core::slice::from_raw_parts_mut(second, columns),
+    );
+    _efree(first.cast());
+    _efree(second.cast());
+    *result = value;
+    true
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_levenshtein(
