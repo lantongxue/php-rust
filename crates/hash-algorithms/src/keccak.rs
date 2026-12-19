@@ -164,6 +164,15 @@ fn sponge_byte_rate(rate_bits: u32) -> Option<usize> {
 
 /// Initialize the serialized state for the 24-round sponge.
 pub fn sponge24_initialize(rate_bits: u32, capacity_bits: u32) -> Option<[u8; STATE_BYTES]> {
+    sponge_initialize(rate_bits, capacity_bits)
+}
+
+/// Initialize the serialized state for the 12-round sponge.
+pub fn sponge12_initialize(rate_bits: u32, capacity_bits: u32) -> Option<[u8; STATE_BYTES]> {
+    sponge_initialize(rate_bits, capacity_bits)
+}
+
+fn sponge_initialize(rate_bits: u32, capacity_bits: u32) -> Option<[u8; STATE_BYTES]> {
     if rate_bits.wrapping_add(capacity_bits) != 1600 {
         return None;
     }
@@ -176,6 +185,33 @@ pub fn sponge24_initialize(rate_bits: u32, capacity_bits: u32) -> Option<[u8; ST
 /// Absorb into a legacy-layout sponge and return its next byte cursor.
 /// Invalid rates and cursors leave the state unchanged.
 pub fn sponge24_absorb(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    input: &[u8],
+) -> Option<u32> {
+    sponge_absorb::<false>(state, rate_bits, byte_index, input)
+}
+
+/// Absorb with the 12-round permutation and return the next byte cursor.
+pub fn sponge12_absorb(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    input: &[u8],
+) -> Option<u32> {
+    sponge_absorb::<true>(state, rate_bits, byte_index, input)
+}
+
+fn permute_sponge_absorb<const TWELVE_ROUNDS: bool>(lanes: &mut [u64; 25]) {
+    if TWELVE_ROUNDS {
+        let _ = permute_n_complemented(lanes, 12);
+    } else {
+        permute_complemented(lanes);
+    }
+}
+
+fn sponge_absorb<const TWELVE_ROUNDS: bool>(
     state: &mut [u8; STATE_BYTES],
     rate_bits: u32,
     byte_index: u32,
@@ -196,19 +232,19 @@ pub fn sponge24_absorb(
         index += take;
         input = &input[take..];
         if index == rate {
-            permute_complemented(&mut lanes);
+            permute_sponge_absorb::<TWELVE_ROUNDS>(&mut lanes);
             index = 0;
         }
     }
     if input.len() >= rate {
-        if rate % 8 == 0 {
+        if !TWELVE_ROUNDS && rate % 8 == 0 {
             let consumed = absorb_complemented(&mut lanes, rate / 8, input);
             input = &input[consumed..];
         } else {
             let mut blocks = input.chunks_exact(rate);
             for block in &mut blocks {
                 let _ = add_bytes(&mut lanes, 0, block);
-                permute_complemented(&mut lanes);
+                permute_sponge_absorb::<TWELVE_ROUNDS>(&mut lanes);
             }
             input = blocks.remainder();
         }
@@ -350,6 +386,27 @@ mod sponge24_tests {
         assert_eq!(sponge24_squeeze(&mut whole, 1088, 0, true, &mut b, store_byte), Some(1));
         assert_eq!(a, b);
         assert_eq!(split, whole);
+    }
+
+
+    #[test]
+    fn twelve_round_split_absorb_agrees_with_its_whole_input_path() {
+        use super::{sponge12_absorb, sponge12_initialize};
+        let data = [0x5a; 337];
+        for rate in [8, 72, 1088, 1344, 1600] {
+            let mut a = sponge12_initialize(rate, 1600 - rate).unwrap();
+            let mut b = a;
+            let mut c = a;
+            let cursor = sponge12_absorb(&mut a, rate, 0, &data).unwrap();
+            let mut next = 0;
+            for part in data.chunks(31) {
+                next = sponge12_absorb(&mut b, rate, next, part).unwrap();
+            }
+            assert_eq!(next, cursor);
+            assert_eq!(a, b);
+            assert_eq!(sponge24_absorb(&mut c, rate, 0, &data), Some(cursor));
+            assert_ne!(a, c);
+        }
     }
 
 }
