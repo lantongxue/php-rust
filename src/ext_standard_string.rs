@@ -8748,60 +8748,33 @@ pub unsafe extern "C" fn php_stristr(
 ) -> *mut ::core::ffi::c_char {
     return zend_memnistr(s, t, t_len, s.offset(s_len as isize)) as *mut ::core::ffi::c_char;
 }
-unsafe extern "C" fn php_strspn_strcspn_common(
-    mut haystack: *const ::core::ffi::c_char,
-    mut characters: *const ::core::ffi::c_char,
-    mut haystack_end: *const ::core::ffi::c_char,
-    mut characters_end: *const ::core::ffi::c_char,
-    mut must_match: bool,
+#[path = "byte_span_core.rs"]
+mod byte_span_core;
+
+unsafe fn php_strspn_strcspn_common(
+    haystack: *const ::core::ffi::c_char,
+    characters: *const ::core::ffi::c_char,
+    haystack_end: *const ::core::ffi::c_char,
+    characters_end: *const ::core::ffi::c_char,
+    must_match: bool,
 ) -> size_t {
-    if characters_end.offset_from(characters) as ::core::ffi::c_long == 1 as ::core::ffi::c_long {
-        let mut ptr: *const ::core::ffi::c_char = haystack;
-        while ptr < haystack_end
-            && (*ptr as ::core::ffi::c_int == *characters as ::core::ffi::c_int)
-                as ::core::ffi::c_int
-                == must_match as ::core::ffi::c_int
-        {
-            ptr = ptr.offset(1);
-        }
-        return ptr.offset_from(haystack) as ::core::ffi::c_long as size_t;
+    if haystack == haystack_end {
+        return 0;
     }
-    let mut table: [bool; 256] = [false; 256];
-    memset(
-        &raw mut table as *mut bool as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        64 as size_t,
-    );
-    memset(
-        (&raw mut table as *mut bool).offset(64 as ::core::ffi::c_int as isize)
-            as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        64 as size_t,
-    );
-    memset(
-        (&raw mut table as *mut bool).offset(128 as ::core::ffi::c_int as isize)
-            as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        64 as size_t,
-    );
-    memset(
-        (&raw mut table as *mut bool).offset(192 as ::core::ffi::c_int as isize)
-            as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        64 as size_t,
-    );
-    while characters < characters_end {
-        table[*characters as ::core::ffi::c_uchar as usize] = true_0 != 0;
-        characters = characters.offset(1);
+
+    // SAFETY: each nonempty range is part of one initialized byte buffer.
+    // Equal endpoints can describe an empty range without valid storage.
+    unsafe {
+        let haystack_len = haystack_end.offset_from(haystack) as usize;
+        let haystack = ::core::slice::from_raw_parts(haystack.cast::<u8>(), haystack_len);
+        let mask = if characters == characters_end {
+            &[]
+        } else {
+            let len = characters_end.offset_from(characters) as usize;
+            ::core::slice::from_raw_parts(characters.cast::<u8>(), len)
+        };
+        byte_span_core::prefix_len(haystack, mask, must_match)
     }
-    let mut ptr_0: *const ::core::ffi::c_char = haystack;
-    while ptr_0 < haystack_end
-        && table[*ptr_0 as ::core::ffi::c_uchar as usize] as ::core::ffi::c_int
-            == must_match as ::core::ffi::c_int
-    {
-        ptr_0 = ptr_0.offset(1);
-    }
-    return ptr_0.offset_from(haystack) as ::core::ffi::c_long as size_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_strspn(
