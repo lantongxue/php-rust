@@ -12954,225 +12954,78 @@ pub unsafe extern "C" fn zif_ucwords(
         }
     }
 }
+#[path = "byte_map_core.rs"]
+mod byte_map_core;
+
+unsafe fn php_byte_translation(
+    from: *const ::core::ffi::c_char,
+    to: *const ::core::ffi::c_char,
+    len: size_t,
+) -> byte_map_core::Translation {
+    // SAFETY: callers supply two readable mappings of the same nonzero length.
+    unsafe {
+        byte_map_core::Translation::new(
+            ::core::slice::from_raw_parts(from.cast::<u8>(), len),
+            ::core::slice::from_raw_parts(to.cast::<u8>(), len),
+        )
+    }
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn php_strtr(
-    mut str: *mut ::core::ffi::c_char,
-    mut len: size_t,
-    mut str_from: *const ::core::ffi::c_char,
-    mut str_to: *const ::core::ffi::c_char,
-    mut trlen: size_t,
+    str: *mut ::core::ffi::c_char,
+    len: size_t,
+    str_from: *const ::core::ffi::c_char,
+    str_to: *const ::core::ffi::c_char,
+    trlen: size_t,
 ) -> *mut ::core::ffi::c_char {
-    let mut i: size_t = 0;
-    if (trlen < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if len == 0 || trlen == 0 {
         return str;
-    } else if trlen == 1 as size_t {
-        let mut ch_from: ::core::ffi::c_char = *str_from;
-        let mut ch_to: ::core::ffi::c_char = *str_to;
-        i = 0 as size_t;
-        while i < len {
-            if *str.offset(i as isize) as ::core::ffi::c_int == ch_from as ::core::ffi::c_int {
-                *str.offset(i as isize) = ch_to;
-            }
-            i = i.wrapping_add(1);
-        }
-    } else {
-        let mut xlat: [::core::ffi::c_uchar; 256] = [0; 256];
-        memset(
-            &raw mut xlat as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-            0 as ::core::ffi::c_int,
-            ::core::mem::size_of::<[::core::ffi::c_uchar; 256]>() as size_t,
-        );
-        i = 0 as size_t;
-        while i < trlen {
-            xlat[*str_from.offset(i as isize) as ::core::ffi::c_uchar as size_t as usize] =
-                (*str_to.offset(i as isize) as ::core::ffi::c_int
-                    - *str_from.offset(i as isize) as ::core::ffi::c_int)
-                    as ::core::ffi::c_uchar;
-            i = i.wrapping_add(1);
-        }
-        i = 0 as size_t;
-        while i < len {
-            let ref mut fresh21 = *str.offset(i as isize);
-            *fresh21 = (*fresh21 as ::core::ffi::c_int
-                + xlat[*str.offset(i as isize) as ::core::ffi::c_uchar as size_t as usize]
-                    as ::core::ffi::c_int) as ::core::ffi::c_char;
-            i = i.wrapping_add(1);
-        }
     }
-    return str;
+
+    // Snapshot the mapping first: a caller may use bytes from the same buffer.
+    let mapping = unsafe { php_byte_translation(str_from, str_to, trlen) };
+    // SAFETY: the caller provides writable, initialized string bytes.
+    mapping.translate_in_place(unsafe { ::core::slice::from_raw_parts_mut(str.cast::<u8>(), len) });
+    str
 }
+
 unsafe extern "C" fn php_strtr_ex(
-    mut str: *mut zend_string,
-    mut str_from: *const ::core::ffi::c_char,
-    mut str_to: *const ::core::ffi::c_char,
-    mut trlen: size_t,
+    str: *mut zend_string,
+    str_from: *const ::core::ffi::c_char,
+    str_to: *const ::core::ffi::c_char,
+    trlen: size_t,
 ) -> *mut zend_string {
-    let mut new_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut i: size_t = 0;
-    if (trlen < 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return zend_string_copy(str as *mut zend_string) as *mut zend_string;
-    } else if trlen == 1 as size_t {
-        let mut ch_from: ::core::ffi::c_char = *str_from;
-        let mut ch_to: ::core::ffi::c_char = *str_to;
-        let mut output: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        let mut input: *mut ::core::ffi::c_char = &raw mut (*str).val as *mut ::core::ffi::c_char;
-        let mut len: size_t = (*str).len;
-        if (*str).len >= ::core::mem::size_of::<__m128i>() as usize {
-            let mut search: __m128i = _mm_set1_epi8(ch_from);
-            let mut delta: __m128i = _mm_set1_epi8(
-                (ch_to as ::core::ffi::c_int - ch_from as ::core::ffi::c_int)
-                    as ::core::ffi::c_char,
-            );
-            loop {
-                let mut src: __m128i = _mm_loadu_si128(input as *mut __m128i);
-                let mut mask: __m128i = _mm_cmpeq_epi8(src, search);
-                if _mm_movemask_epi8(mask) != 0 {
-                    new_str = zend_string_alloc((*str).len, 0 as ::core::ffi::c_int != 0)
-                        as *mut zend_string;
-                    memcpy(
-                        &raw mut (*new_str).val as *mut ::core::ffi::c_char
-                            as *mut ::core::ffi::c_void,
-                        &raw mut (*str).val as *mut ::core::ffi::c_char
-                            as *const ::core::ffi::c_void,
-                        input.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
-                            as ::core::ffi::c_long as size_t,
-                    );
-                    output = (&raw mut (*new_str).val as *mut ::core::ffi::c_char).offset(
-                        input.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
-                            as ::core::ffi::c_long as isize,
-                    );
-                    _mm_storeu_si128(
-                        output as *mut __m128i_u,
-                        _mm_add_epi8(src, _mm_and_si128(mask, delta)),
-                    );
-                    input = input.offset(::core::mem::size_of::<__m128i>() as usize as isize);
-                    output = output.offset(::core::mem::size_of::<__m128i>() as usize as isize);
-                    len = (len as ::core::ffi::c_ulong).wrapping_sub(
-                        ::core::mem::size_of::<__m128i>() as usize as ::core::ffi::c_ulong,
-                    ) as size_t as size_t;
-                    while len >= ::core::mem::size_of::<__m128i>() as usize {
-                        src = _mm_loadu_si128(input as *mut __m128i);
-                        mask = _mm_cmpeq_epi8(src, search);
-                        _mm_storeu_si128(
-                            output as *mut __m128i_u,
-                            _mm_add_epi8(src, _mm_and_si128(mask, delta)),
-                        );
-                        input = input.offset(::core::mem::size_of::<__m128i>() as usize as isize);
-                        output = output.offset(::core::mem::size_of::<__m128i>() as usize as isize);
-                        len =
-                            (len as ::core::ffi::c_ulong)
-                                .wrapping_sub(::core::mem::size_of::<__m128i>() as usize
-                                    as ::core::ffi::c_ulong) as size_t
-                                as size_t;
-                    }
-                    while len > 0 as size_t {
-                        *output = (if *input as ::core::ffi::c_int == ch_from as ::core::ffi::c_int
-                        {
-                            ch_to as ::core::ffi::c_int
-                        } else {
-                            *input as ::core::ffi::c_int
-                        }) as ::core::ffi::c_char;
-                        input = input.offset(1);
-                        output = output.offset(1);
-                        len = len.wrapping_sub(1);
-                    }
-                    *output = 0 as ::core::ffi::c_char;
-                    return new_str;
-                }
-                input = input.offset(::core::mem::size_of::<__m128i>() as usize as isize);
-                len =
-                    (len as ::core::ffi::c_ulong).wrapping_sub(::core::mem::size_of::<__m128i>()
-                        as usize
-                        as ::core::ffi::c_ulong) as size_t as size_t;
-                if !(len >= ::core::mem::size_of::<__m128i>() as usize) {
-                    break;
-                }
-            }
-        }
-        while len > 0 as size_t {
-            if *input as ::core::ffi::c_int == ch_from as ::core::ffi::c_int {
-                new_str =
-                    zend_string_alloc((*str).len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-                memcpy(
-                    &raw mut (*new_str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-                    &raw mut (*str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-                    input.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
-                        as ::core::ffi::c_long as size_t,
-                );
-                output = (&raw mut (*new_str).val as *mut ::core::ffi::c_char).offset(
-                    input.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
-                        as ::core::ffi::c_long as isize,
-                );
-                *output = ch_to;
-                input = input.offset(1);
-                output = output.offset(1);
-                len = len.wrapping_sub(1);
-                while len > 0 as size_t {
-                    *output = (if *input as ::core::ffi::c_int == ch_from as ::core::ffi::c_int {
-                        ch_to as ::core::ffi::c_int
-                    } else {
-                        *input as ::core::ffi::c_int
-                    }) as ::core::ffi::c_char;
-                    input = input.offset(1);
-                    output = output.offset(1);
-                    len = len.wrapping_sub(1);
-                }
-                *output = 0 as ::core::ffi::c_char;
-                return new_str;
-            }
-            input = input.offset(1);
-            len = len.wrapping_sub(1);
-        }
-    } else {
-        let mut xlat: [::core::ffi::c_uchar; 256] = [0; 256];
-        memset(
-            &raw mut xlat as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-            0 as ::core::ffi::c_int,
-            ::core::mem::size_of::<[::core::ffi::c_uchar; 256]>() as size_t,
-        );
-        i = 0 as size_t;
-        while i < trlen {
-            xlat[*str_from.offset(i as isize) as ::core::ffi::c_uchar as size_t as usize] =
-                (*str_to.offset(i as isize) as ::core::ffi::c_int
-                    - *str_from.offset(i as isize) as ::core::ffi::c_int)
-                    as ::core::ffi::c_uchar;
-            i = i.wrapping_add(1);
-        }
-        i = 0 as size_t;
-        while i < (*str).len {
-            if xlat[*(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize)
-                as ::core::ffi::c_uchar as size_t as usize]
-                != 0
-            {
-                new_str =
-                    zend_string_alloc((*str).len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-                memcpy(
-                    &raw mut (*new_str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-                    &raw mut (*str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-                    i,
-                );
-                loop {
-                    *(&raw mut (*new_str).val as *mut ::core::ffi::c_char).offset(i as isize) =
-                        (*(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize)
-                            as ::core::ffi::c_int
-                            + xlat[*(&raw mut (*str).val as *mut ::core::ffi::c_char)
-                                .offset(i as isize)
-                                as ::core::ffi::c_uchar as size_t
-                                as usize] as ::core::ffi::c_int)
-                            as ::core::ffi::c_char;
-                    i = i.wrapping_add(1);
-                    if !(i < (*str).len) {
-                        break;
-                    }
-                }
-                *(&raw mut (*new_str).val as *mut ::core::ffi::c_char).offset(i as isize) =
-                    0 as ::core::ffi::c_char;
-                return new_str;
-            }
-            i = i.wrapping_add(1);
-        }
+    // SAFETY: Zend owns the initialized input bytes throughout the call.
+    let len = unsafe { (*str).len };
+    if len == 0 || trlen == 0 {
+        return unsafe { zend_string_copy(str) };
     }
-    return zend_string_copy(str as *mut zend_string) as *mut zend_string;
+    let mapping = unsafe { php_byte_translation(str_from, str_to, trlen) };
+    let input = unsafe {
+        ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len)
+    };
+    let Some(first) = mapping.first_replacement(input) else {
+        return unsafe { zend_string_copy(str) };
+    };
+
+    // SAFETY: allocation supplies distinct storage for len bytes and the NUL.
+    // Treat it as MaybeUninit until the complete output has been written.
+    let result = unsafe { zend_string_alloc(len, false) };
+    let output = unsafe {
+        ::core::slice::from_raw_parts_mut(
+            (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
+            len + 1,
+        )
+    };
+    for (destination, &byte) in output[..first].iter_mut().zip(&input[..first]) {
+        destination.write(byte);
+    }
+    for (destination, &byte) in output[first..len].iter_mut().zip(&input[first..]) {
+        destination.write(mapping.map(byte));
+    }
+    output[len].write(0);
+    result
 }
 unsafe extern "C" fn php_strtr_array_ex(
     mut return_value: *mut zval,
