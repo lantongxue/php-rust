@@ -90,14 +90,18 @@ pub fn add_bytes(lanes: &mut [u64; 25], offset: usize, bytes: &[u8]) -> bool {
     true
 }
 
+fn logical_state_byte(lanes: &[u64; 25], index: usize) -> u8 {
+    let lane = index / 8;
+    let stored = (lanes[lane] >> (8 * (index % 8))) as u8;
+    if (COMPLEMENT_MASK >> lane) & 1 == 0 { stored } else { !stored }
+}
+
 pub fn extract_bytes(lanes: &[u64; 25], offset: usize, bytes: &mut [u8]) -> bool {
     if offset.checked_add(bytes.len()).map_or(true, |end| end > STATE_BYTES) {
         return false;
     }
     for (index, byte) in (offset..).zip(bytes) {
-        let lane = index / 8;
-        let stored = (lanes[lane] >> (8 * (index % 8))) as u8;
-        *byte = if (COMPLEMENT_MASK >> lane) & 1 == 0 { stored } else { !stored };
+        *byte = logical_state_byte(lanes, index);
     }
     true
 }
@@ -138,6 +142,13 @@ pub fn extract_xor(lanes: &[u64; 25], offset: usize, bytes: &mut [u8]) -> bool {
 }
 
 // The legacy ABI stores complemented native-endian lanes in a byte array.
+fn load_sponge_lanes(state: &[u8; STATE_BYTES]) -> [u64; 25] {
+    std::array::from_fn(|lane| {
+        let start = lane * 8;
+        u64::from_ne_bytes(state[start..start + 8].try_into().expect("eight-byte lane"))
+    })
+}
+
 fn store_sponge_lanes(state: &mut [u8; STATE_BYTES], lanes: &[u64; 25]) {
     for (bytes, lane) in state.chunks_exact_mut(8).zip(lanes) {
         bytes.copy_from_slice(&lane.to_ne_bytes());
@@ -178,10 +189,7 @@ pub fn sponge24_absorb(
     if input.is_empty() {
         return Some(byte_index);
     }
-    let mut lanes = std::array::from_fn(|lane| {
-        let start = lane * 8;
-        u64::from_ne_bytes(state[start..start + 8].try_into().expect("eight-byte lane"))
-    });
+    let mut lanes = load_sponge_lanes(state);
     if index != 0 {
         let take = (rate - index).min(input.len());
         let _ = add_bytes(&mut lanes, index, &input[..take]);
@@ -213,9 +221,77 @@ pub fn sponge24_absorb(
     Some(index as u32)
 }
 
+fn sponge24_pad_lanes(lanes: &mut [u64; 25], rate: usize, index: usize, suffix: u8) {
+    let _ = add_bytes(lanes, index, &[suffix]);
+    if suffix & 0x80 != 0 && index == rate - 1 {
+        permute_complemented(lanes);
+    }
+    let _ = add_bytes(lanes, rate - 1, &[0x80]);
+    permute_complemented(lanes);
+}
+
+/// Apply a nonzero delimiter and pad the absorbing sponge.
+pub fn sponge24_pad(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    suffix: u8,
+) -> bool {
+    let Some(rate) = sponge_byte_rate(rate_bits) else { return false; };
+    let Ok(index) = usize::try_from(byte_index) else { return false; };
+    if index >= rate || suffix == 0 {
+        return false;
+    }
+    let mut lanes = load_sponge_lanes(state);
+    sponge24_pad_lanes(&mut lanes, rate, index, suffix);
+    store_sponge_lanes(state, &lanes);
+    true
+}
+
+/// Read output bytes, applying the default delimiter on the first call,
+/// even when the first requested output is empty. Returns the next cursor.
+/// The writer also permits output slots backed by uninitialized ABI storage.
+pub fn sponge24_squeeze<T>(
+    state: &mut [u8; STATE_BYTES],
+    rate_bits: u32,
+    byte_index: u32,
+    squeezing: bool,
+    mut output: &mut [T],
+    mut write: impl FnMut(&mut T, u8),
+) -> Option<u32> {
+    let rate = sponge_byte_rate(rate_bits)?;
+    let mut index = usize::try_from(byte_index).ok()?;
+    if index > rate || (!squeezing && index == rate) {
+        return None;
+    }
+    if squeezing && output.is_empty() {
+        return Some(byte_index);
+    }
+    let mut lanes = load_sponge_lanes(state);
+    if !squeezing {
+        sponge24_pad_lanes(&mut lanes, rate, index, 0x01);
+        index = 0;
+    }
+    while !output.is_empty() {
+        if index == rate {
+            permute_complemented(&mut lanes);
+            index = 0;
+        }
+        let count = (rate - index).min(output.len());
+        let (head, tail) = output.split_at_mut(count);
+        for (at, slot) in (index..).zip(head) {
+            write(slot, logical_state_byte(&lanes, at));
+        }
+        index += count;
+        output = tail;
+    }
+    store_sponge_lanes(state, &lanes);
+    Some(index as u32)
+}
+
 #[cfg(test)]
 mod sponge24_tests {
-    use super::{sponge24_absorb, sponge24_initialize};
+    use super::{sponge24_absorb, sponge24_initialize, sponge24_pad, sponge24_squeeze};
 
     #[test]
     fn chunking_preserves_serialized_state_and_cursor() {
@@ -246,4 +322,34 @@ mod sponge24_tests {
         assert_eq!(sponge24_absorb(&mut state, 1088, 136, b"input"), None);
         assert_eq!(state, before);
     }
+
+    fn store_byte(slot: &mut u8, byte: u8) { *slot = byte; }
+
+    #[test]
+    fn empty_first_squeeze_applies_the_default_suffix() {
+        let mut implicit = sponge24_initialize(1088, 512).unwrap();
+        let index = sponge24_absorb(&mut implicit, 1088, 0, b"test").unwrap();
+        let mut explicit = implicit;
+        assert!(sponge24_pad(&mut explicit, 1088, index, 0x01));
+        assert_eq!(sponge24_squeeze(&mut implicit, 1088, index, false, &mut [], store_byte), Some(0));
+        assert_eq!(implicit, explicit);
+    }
+
+    #[test]
+    fn split_output_keeps_the_full_block_cursor_until_more_is_requested() {
+        let mut split = sponge24_initialize(1088, 512).unwrap();
+        let index = sponge24_absorb(&mut split, 1088, 0, &[0x5a; 135]).unwrap();
+        assert!(sponge24_pad(&mut split, 1088, index, 0x81));
+        let mut whole = split;
+        let mut a = [0; 273];
+        let mut b = [0; 273];
+        let index = sponge24_squeeze(&mut split, 1088, 0, true, &mut a[..136], store_byte).unwrap();
+        assert_eq!(index, 136);
+        assert_eq!(sponge24_squeeze(&mut split, 1088, index, true, &mut [], store_byte), Some(136));
+        assert_eq!(sponge24_squeeze(&mut split, 1088, index, true, &mut a[136..], store_byte), Some(1));
+        assert_eq!(sponge24_squeeze(&mut whole, 1088, 0, true, &mut b, store_byte), Some(1));
+        assert_eq!(a, b);
+        assert_eq!(split, whole);
+    }
+
 }

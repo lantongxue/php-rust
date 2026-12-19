@@ -201,104 +201,57 @@ pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorb(
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_SpongeAbsorbLastFewBits(
-    mut instance: *mut KeccakWidth1600_SpongeInstance,
-    mut delimitedData: ::core::ffi::c_uchar,
+    instance: *mut KeccakWidth1600_SpongeInstance,
+    suffix: ::core::ffi::c_uchar,
 ) -> ::core::ffi::c_int {
-    let mut rateInBytes: ::core::ffi::c_uint =
-        (*instance).rate.wrapping_div(8 as ::core::ffi::c_uint);
-    if delimitedData as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        return 1 as ::core::ffi::c_int;
+    if suffix == 0 {
+        return 1;
     }
-    if (*instance).squeezing != 0 {
-        return 1 as ::core::ffi::c_int;
+    let instance = unsafe { &mut *instance };
+    if instance.squeezing != 0 || !php_hash_algorithms::keccak::sponge24_pad(
+        &mut instance.state,
+        instance.rate,
+        instance.byteIOIndex,
+        suffix,
+    ) {
+        return 1;
     }
-    let ref mut fresh2 = *(&raw mut (*instance).state as *mut ::core::ffi::c_uchar)
-        .offset((*instance).byteIOIndex as isize);
-    *fresh2 = (*fresh2 as ::core::ffi::c_int ^ delimitedData as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    if delimitedData as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int
-        && (*instance).byteIOIndex == rateInBytes.wrapping_sub(1 as ::core::ffi::c_uint)
-    {
-        KeccakP1600_Permute_24rounds(
-            &raw mut (*instance).state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        );
-    }
-    let ref mut fresh3 = *(&raw mut (*instance).state as *mut ::core::ffi::c_uchar)
-        .offset(rateInBytes.wrapping_sub(1 as ::core::ffi::c_uint) as isize);
-    *fresh3 = (*fresh3 as ::core::ffi::c_int ^ 0x80 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-    KeccakP1600_Permute_24rounds(
-        &raw mut (*instance).state as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-    );
-    (*instance).byteIOIndex = 0 as ::core::ffi::c_uint;
-    (*instance).squeezing = 1 as ::core::ffi::c_int;
-    return 0 as ::core::ffi::c_int;
+    instance.byteIOIndex = 0;
+    instance.squeezing = 1;
+    0
 }
+
 #[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_SpongeSqueeze(
-    mut instance: *mut KeccakWidth1600_SpongeInstance,
-    mut data: *mut ::core::ffi::c_uchar,
-    mut dataByteLen: size_t,
+    instance: *mut KeccakWidth1600_SpongeInstance,
+    data: *mut ::core::ffi::c_uchar,
+    data_byte_len: size_t,
 ) -> ::core::ffi::c_int {
-    let mut i: size_t = 0;
-    let mut j: size_t = 0;
-    let mut partialBlock: ::core::ffi::c_uint = 0;
-    let mut rateInBytes: ::core::ffi::c_uint =
-        (*instance).rate.wrapping_div(8 as ::core::ffi::c_uint);
-    let mut curData: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
-    if (*instance).squeezing == 0 {
-        KeccakWidth1600_SpongeAbsorbLastFewBits(instance, 0x1 as ::core::ffi::c_uchar);
-    }
-    i = 0 as size_t;
-    curData = data;
-    while i < dataByteLen {
-        if (*instance).byteIOIndex == rateInBytes
-            && dataByteLen.wrapping_sub(i) >= rateInBytes as size_t
-        {
-            j = dataByteLen.wrapping_sub(i);
-            while j >= rateInBytes as size_t {
-                KeccakP1600_Permute_24rounds(
-                    &raw mut (*instance).state as *mut ::core::ffi::c_uchar
-                        as *mut ::core::ffi::c_void,
-                );
-                KeccakP1600_ExtractBytes(
-                    &raw mut (*instance).state as *mut ::core::ffi::c_uchar
-                        as *const ::core::ffi::c_void,
-                    curData,
-                    0 as ::core::ffi::c_uint,
-                    rateInBytes,
-                );
-                curData = curData.offset(rateInBytes as isize);
-                j = j.wrapping_sub(rateInBytes as size_t);
-            }
-            i = dataByteLen.wrapping_sub(j);
-        } else {
-            if (*instance).byteIOIndex == rateInBytes {
-                KeccakP1600_Permute_24rounds(
-                    &raw mut (*instance).state as *mut ::core::ffi::c_uchar
-                        as *mut ::core::ffi::c_void,
-                );
-                (*instance).byteIOIndex = 0 as ::core::ffi::c_uint;
-            }
-            if dataByteLen.wrapping_sub(i)
-                > rateInBytes.wrapping_sub((*instance).byteIOIndex) as size_t
-            {
-                partialBlock = rateInBytes.wrapping_sub((*instance).byteIOIndex);
-            } else {
-                partialBlock = dataByteLen.wrapping_sub(i) as ::core::ffi::c_uint;
-            }
-            i = i.wrapping_add(partialBlock as size_t);
-            KeccakP1600_ExtractBytes(
-                &raw mut (*instance).state as *mut ::core::ffi::c_uchar
-                    as *const ::core::ffi::c_void,
-                curData,
-                (*instance).byteIOIndex,
-                partialBlock,
-            );
-            curData = curData.offset(partialBlock as isize);
-            (*instance).byteIOIndex = (*instance).byteIOIndex.wrapping_add(partialBlock);
+    let instance = unsafe { &mut *instance };
+    let output = if data_byte_len == 0 {
+        &mut []
+    } else {
+        // The caller supplies writable (not necessarily initialized) storage,
+        // disjoint from the context.
+        unsafe {
+            ::core::slice::from_raw_parts_mut(data.cast::<::core::mem::MaybeUninit<u8>>(), data_byte_len)
         }
+    };
+    let Some(next) = php_hash_algorithms::keccak::sponge24_squeeze(
+        &mut instance.state,
+        instance.rate,
+        instance.byteIOIndex,
+        instance.squeezing != 0,
+        output,
+        |slot, byte| { slot.write(byte); },
+    ) else {
+        return 1;
+    };
+    instance.byteIOIndex = next;
+    if instance.squeezing == 0 {
+        instance.squeezing = 1;
     }
-    return 0 as ::core::ffi::c_int;
+    0
 }
 #[no_mangle]
 pub unsafe extern "C" fn KeccakWidth1600_12rounds_Sponge(
