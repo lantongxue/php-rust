@@ -1462,46 +1462,16 @@ unsafe extern "C" fn toupper(mut __c: ::core::ffi::c_int) -> ::core::ffi::c_int 
         __c
     };
 }
+#[path = "soundex_core.rs"]
+mod soundex_core;
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_soundex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut i: size_t = 0;
-    let mut _small: size_t = 0;
     let mut str_len: size_t = 0;
-    let mut code: size_t = 0;
-    let mut last: size_t = 0;
-    let mut soundex: [::core::ffi::c_char; 5] = [0; 5];
-    static mut soundex_table: [::core::ffi::c_char; 26] = [
-        0 as ::core::ffi::c_int as ::core::ffi::c_char,
-        '1' as i32 as ::core::ffi::c_char,
-        '2' as i32 as ::core::ffi::c_char,
-        '3' as i32 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_int as ::core::ffi::c_char,
-        '1' as i32 as ::core::ffi::c_char,
-        '2' as i32 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_int as ::core::ffi::c_char,
-        0 as ::core::ffi::c_int as ::core::ffi::c_char,
-        '2' as i32 as ::core::ffi::c_char,
-        '2' as i32 as ::core::ffi::c_char,
-        '4' as i32 as ::core::ffi::c_char,
-        '5' as i32 as ::core::ffi::c_char,
-        '5' as i32 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_int as ::core::ffi::c_char,
-        '1' as i32 as ::core::ffi::c_char,
-        '2' as i32 as ::core::ffi::c_char,
-        '6' as i32 as ::core::ffi::c_char,
-        '2' as i32 as ::core::ffi::c_char,
-        '3' as i32 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_int as ::core::ffi::c_char,
-        '1' as i32 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_int as ::core::ffi::c_char,
-        '2' as i32 as ::core::ffi::c_char,
-        0 as ::core::ffi::c_int as ::core::ffi::c_char,
-        '2' as i32 as ::core::ffi::c_char,
-    ];
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -1566,67 +1536,15 @@ pub unsafe extern "C" fn zif_soundex(
         }
         return;
     }
-    last = -(1 as ::core::ffi::c_int) as size_t;
-    i = 0 as size_t;
-    _small = 0 as size_t;
-    while i < str_len && _small < 4 as size_t {
-        code = ({
-            let mut __res: ::core::ffi::c_int = 0;
-            if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
-                    let mut __c: ::core::ffi::c_int =
-                        *str.offset(i as isize) as ::core::ffi::c_uchar as ::core::ffi::c_int;
-                    __res =
-                        (if __c < -(128 as ::core::ffi::c_int) || __c > 255 as ::core::ffi::c_int {
-                            __c as __int32_t
-                        } else {
-                            *(*__ctype_toupper_loc()).offset(__c as isize)
-                        }) as ::core::ffi::c_int;
-                } else {
-                    __res = toupper(
-                        *str.offset(i as isize) as ::core::ffi::c_uchar as ::core::ffi::c_int
-                    );
-                }
-            } else {
-                __res = *(*__ctype_toupper_loc()).offset(*str.offset(i as isize)
-                    as ::core::ffi::c_uchar
-                    as ::core::ffi::c_int
-                    as isize) as ::core::ffi::c_int;
-            }
-            __res
-        }) as size_t;
-        if code >= 'A' as i32 as size_t && code <= 'Z' as i32 as size_t {
-            if _small == 0 as size_t {
-                let fresh0 = _small;
-                _small = _small.wrapping_add(1);
-                soundex[fresh0 as usize] = code as ::core::ffi::c_char;
-                last = soundex_table[code.wrapping_sub('A' as i32 as size_t) as usize] as size_t;
-            } else {
-                code = soundex_table[code.wrapping_sub('A' as i32 as size_t) as usize] as size_t;
-                if code != last {
-                    if code != 0 as size_t {
-                        let fresh1 = _small;
-                        _small = _small.wrapping_add(1);
-                        soundex[fresh1 as usize] = code as ::core::ffi::c_char;
-                    }
-                    last = code;
-                }
-            }
-        }
-        i = i.wrapping_add(1);
-    }
-    while _small < 4 as size_t {
-        let fresh2 = _small;
-        _small = _small.wrapping_add(1);
-        soundex[fresh2 as usize] = '0' as i32 as ::core::ffi::c_char;
-    }
-    soundex[_small as usize] = '\0' as i32 as ::core::ffi::c_char;
-    let mut __z_0: *mut zval = return_value;
-    let mut __s: *mut zend_string = zend_string_init(
-        &raw mut soundex as *mut ::core::ffi::c_char,
-        _small,
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
+    let input = if str_len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(str.cast::<u8>(), str_len)
+    };
+    // PHP uses the active LC_CTYPE locale, not ASCII-only uppercasing.
+    let key = soundex_core::encode(input.iter().map(|&byte| toupper(i32::from(byte))));
+    let __z_0 = return_value;
+    let __s = zend_string_init(key.as_ptr().cast(), key.len(), false);
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
