@@ -1427,6 +1427,14 @@ fn scan_c(argv: &[String]) -> Result<ScanC, ExitCode> {
 }
 
 fn main() -> ExitCode {
+    let rc = main_inner();
+    // Round 549: shared-module MSHUTDOWN at process exit
+    // (C php_module_shutdown), after output printing.
+    unsafe { harness::shared_module_shutdown() };
+    rc
+}
+
+fn main_inner() -> ExitCode {
     // Round 36: `save_ps_args` FIRST, before any arg parsing — C's
     // main (sapi/cli/php_cli.c:1239) does the same. The original argv
     // memory becomes the process-title buffer, and std::env::args()

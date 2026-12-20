@@ -17314,3 +17314,141 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: FastCGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 549: ext/zend_test landed (shared cdylib crate)
+
+Mechanism: zend_test is built shared upstream
+(--enable-zend-test=shared; all 159 .phpt load it via
+--EXTENSIONS--), so it does not join the php binary. Its
+6 C TUs (test.c 2096, fiber.c 357, iterators.c 121,
+object_handlers.c 357, observer.c 460,
+zend_mm_custom_handlers.c 180 lines) were mechanically
+c2rust-translated with COMPILE_DL_ZEND_TEST so
+ZEND_GET_MODULE emits get_module, as six modules of one
+cdylib crate crates/zend_test (40,656 Rust lines incl. a
+valist copy). Build: `cargo build --release -j1 -p
+php-c2rust-zend-test` produces
+target/release/libzend_test.so; install/copy as
+zend_test.so into extension_dir (the .so is not pushed).
+Host Zend/PHP symbols stay undefined and resolve from the
+loading php binary (--export-dynamic, round 519), exactly
+like a C shared extension. Oracle: the same 6 TUs gcc-built
+shared against the php-src headers (source unmodified) as
+oracle-ext/zend_test.so. Fixups beyond the round-548 set:
+nightly atomic_store_seqcst -> stable
+AtomicBool::from_ptr (3 sites, main-crate precedent) and
+the header static-inline zend_call_stack_position c2rust
+left undefined (local stack-slot stand-in, round 6/8
+precedent). gen-shim audit: no zend_test symbol in either
+shim file, nothing stubbed.
+
+Surface (probed --re/--ri byte-identical oracle vs rust,
+module #69 both sides with the oracle's redis.so loaded):
+version 0.1.0, 72 functions, 36 classes, 32 ini entries
+(zend_test.* incl. observer.* and
+zend_mm_custom_handlers.enabled), 5 constants. Live e2e
+byte-identical both sides (observer begin/end nesting
+over user + internal calls, reflection counts).
+
+Host fixes the new tests exposed (all genuine lifecycle
+gaps, none stubbed):
+1. Observer fcall handlers never fired: the harness
+   mirrored zend_observer_startup but never
+   zend_observer_post_startup (main/main.c:2418), so
+   zend_observer_fcall_op_array_extension stayed -1.
+   Now Once at the end of the module-startup region,
+   followed by zend_init_internal_run_time_cache
+   (main.c:2421) and a reset of the fresh block;
+   zend_observer_startup is Once-guarded (per-request
+   re-runs wiped the registered list), and zend_activate's
+   zend_reset_internal_run_time_cache +
+   zend_observer_activate run per request
+   (Zend/zend.c:1338).
+2. First internal call inside a user function segfaulted:
+   the harness runs init_executor (EG(active)=1) before
+   the MINIT region where C has EG(active)=0, so
+   zend_register_functions took its runtime branch and
+   gave every internal function a 0-byte arena
+   run_time_cache (reserved size was 0 before any
+   observer registered) instead of NULL;
+   zend_init_internal_run_time_cache then skipped them
+   all and the observer handler slot read whatever the
+   compiler later wrote over that heap address. The
+   Once now force-assigns every internal function a slot
+   from the allocated block (sized by the same count).
+   Later requests re-register with a non-zero reserved
+   size, so their arena slots are real.
+3. Observer end handlers after a fatal were missing:
+   request_tail now runs php_request_shutdown step 0
+   (main/main.c:2002, zend_observer_fcall_end_all with
+   EG(current_execute_data) nulled) before shutdown
+   functions.
+4. Shared-module MSHUTDOWN never ran: new
+   zend_shutdown_shared_modules (zend_API.rs) walks the
+   registry in reverse at process exit for started,
+   persistent, dlopen-handled modules (MSHUTDOWN +
+   globals_dtor, module_destructor order), called by
+   both bins after output printing; builtins
+   (harness-mirrored) and temporary dl() modules
+   (round 548 cleanup) are skipped. gh8575's
+   "[zend_test] MSHUTDOWN" stderr line now prints.
+
+Runner (local-only tools/run-phpt.py): zend_test dir;
+per-side extension_dir + extension=zend_test.so like
+skeleton; observer EXPECTF embeds the test filename
+('%s%eobserver_basic_%d.php'), which the runner's pid
+prefix broke on BOTH sides (32 both-fail artifacts,
+oracle 127/159); zend_test tests now run as <stem>.php
+in place like run-tests.php (single chunk runs the dir),
+giving the true oracle baseline 156 pass / 3 fail / 0
+skip. Their 159 .phpt join the comparison set: rust
+155 pass / 4 fail, rust-only 1 (observer_preload: the
+recorded preload gap, warning + class-not-found),
+both-fail 3 (observer_declarations_file_cache opcache
+file_cache env, optimizer_register_pass empty both
+sides, system_id_reinitialization --PHPDBG-- section
+the runner does not drive). Set widened 22,371 ->
+22,530/22,804, uncovered 433 -> 274 (22,530 + 274 =
+22,804): sapi/fpm 159, sapi/phpdbg 76, com_dotnet 39
+(Windows-only, no Linux build either side).
+
+Toolchain incidents, recorded: baseline clean first run
+1,180/1,180 (A 752, B 339, small 89). The first merged
+.phpt chunk run was killed by a service restart ~16 min
+in (3 of 16 chunks done, symlinks/servers dropped);
+restored via tmp/r549/restore.sh and the whole chunk set
+reran. Merged .phpt first complete run: oracle 19,485
+pass / 306 fail / 2,739 skip, rust 19,480 / 311 / 0
+notrun, rust-only 7 first-run (intl oom x5 steady +
+xml oom_xml_parse_attributes parallel flake, single-run
+xml chunk 66/66 pass, + observer_preload; steady 6),
+oracle-only 2 (bug54514 + sockets socket_send parallel
+flake), both-fail 304. Final clean sequential first
+run: 1,180/1,181 (A 752/753: cli_server head_size R65
+known flake, single-run passes together with the new
+round549_zend_test_landing e2e; B 339 byte-identical
+md5 81f9e1ac7afef016cfd2b3cc0a734875; small 89).
+Steady 1,181/1,181. refactor/pure-rust not touched;
+main only. Push scope: Cargo.toml, Cargo.lock,
+crates/zend_test/{Cargo.toml,src/*.rs}, src/harness.rs,
+src/zend_API.rs, src/bin/php.rs, src/bin/php-cgi.rs,
+README, NOTES.
+
+## Next round (550): fpm, phpdbg, or WP groups
+
+zend_test landed as a shared cdylib; every extension
+.phpt in php-src is now covered. Framework roadmap
+(Composer, Laravel, Symfony, WordPress) complete.
+Remaining WP surface not run: multisite suite,
+ajax/ms-files/ms-required groups, external-http group.
+.phpt uncovered 274 by area: sapi/fpm 159, sapi/phpdbg
+76, ext/com_dotnet 39 (Windows-only, no Linux build
+either side). Next: sapi/fpm (largest uncovered area;
+plain CGI landed round 547, the FastCGI accept loop is
+the recorded gap it shares), sapi/phpdbg, or the WP
+multisite/ajax groups; phpinfo Rust identifier and H11
+exit-code remain queued mainline items. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: FastCGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

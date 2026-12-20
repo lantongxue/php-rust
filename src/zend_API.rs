@@ -9397,6 +9397,53 @@ pub unsafe extern "C" fn zend_deactivate_modules() {
 // is zend_post_deactivate_modules' tail cleanup, called by
 // the harness when EG(full_tables_cleanup) is set (dl() sets
 // it, ext/standard/dl.c).
+// Round 549: process-exit MSHUTDOWN for shared (dlopen'd)
+// modules. C runs every module's MSHUTDOWN in module_destructor
+// (zend_API.c) during zend_shutdown; the harness mirrors builtin
+// lifecycles by hand and never called any MSHUTDOWN, so a shared
+// extension's shutdown output/cleanup never ran (ext/zend_test
+// gh8575: "[zend_test] MSHUTDOWN" on stderr). Scope to modules
+// with a dlopen handle that started and are persistent:
+// builtins (handle NULL, harness-mirrored) and temporary dl()
+// modules (already cleaned per request, round 548) are skipped.
+// Reverse registry order, like zend_hash_destroy's reverse walk
+// in C. Called by the php/php-cgi bins at process exit, after
+// output is printed, so stderr ordering matches C.
+pub unsafe fn zend_shutdown_shared_modules() {
+    let ht: *mut HashTable = &raw mut module_registry;
+    if (*ht).c2rust_unnamed.arData.is_null() {
+        return;
+    }
+    let mut idx: uint32_t = (*ht).nNumUsed;
+    while idx > 0 {
+        idx -= 1;
+        let bucket = (*ht).c2rust_unnamed.arData.offset(idx as isize);
+        let zv = &raw mut (*bucket).val as *mut zval;
+        if zval_get_type(zv) as ::core::ffi::c_int == 0 {
+            continue;
+        }
+        let module = (*zv).value.ptr as *mut zend_module_entry;
+        if module.is_null()
+            || (*module).handle.is_null()
+            || (*module).module_started == 0
+            || (*module).type_0 as ::core::ffi::c_int == MODULE_TEMPORARY
+        {
+            continue;
+        }
+        if let Some(f) = (*module).module_shutdown_func {
+            f(
+                (*module).type_0 as ::core::ffi::c_int,
+                (*module).module_number,
+            );
+        }
+        if (*module).globals_size != 0 {
+            if let Some(dtor) = (*module).globals_dtor {
+                dtor((*module).globals_ptr);
+            }
+        }
+        (*module).module_started = 0;
+    }
+}
 pub unsafe fn zend_deactivate_temporary_modules() {
     let ht: *mut HashTable = &raw mut module_registry;
     let mut idx: uint32_t = (*ht).nNumUsed;

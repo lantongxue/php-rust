@@ -1573,7 +1573,24 @@ pub unsafe fn request_startup() {
     // lists and set both observer extensions to -1. Without this the
     // extension stays 0 (its C zero-initial value) and zend_execute
     // takes the observer path with a garbage handler pointer.
-    ob::zend_observer_startup();
+    // Round 549: Once-guarded — C runs it once at module startup;
+    // re-running it per request wiped the fcall observer list a
+    // shared extension's MINIT registered (ext/zend_test) and reset
+    // the extension handles zend_observer_post_startup froze.
+    static OBSERVER_STARTUP: Once = Once::new();
+    OBSERVER_STARTUP.call_once(|| unsafe {
+        ob::zend_observer_startup();
+    });
+    // Round 549: zend_activate's observer steps (Zend/zend.c:1338):
+    // clear the internal run_time_cache (observer handler slots
+    // start NULL each request; the block pemalloc'd by
+    // zend_init_internal_run_time_cache is not zeroed) and reset
+    // the current observed frame. Both no-ops until an observer
+    // registers.
+    unsafe {
+        ze::zend_reset_internal_run_time_cache();
+        ob::zend_observer_activate();
+    }
     // Mirror zend_startup (Zend/zend.c:1017-1065): malloc + init the
     // global constants table, register TRUE/FALSE/NULL etc. Without
     // this, init_executor() segfaults on EG(zend_constants)->nNumUsed.
@@ -6354,6 +6371,95 @@ pub unsafe fn request_startup() {
     // accel_startup takes the zps_startup_failure path and nothing
     // is hooked — byte-for-byte the old behaviour, now produced by
     // the real code instead of the round-22 hand-set failure reason.
+    // Round 549: freeze the observer fcall_init list
+    // (zend_observer_post_startup, Zend/zend_observer.c; C calls it
+    // in php_module_startup after zend_startup_modules /
+    // zend_startup_extensions, main/main.c:2418). The harness
+    // mirrored zend_observer_startup (round 21) but never the
+    // post_startup, so zend_observer_fcall_op_array_extension
+    // stayed -1 and no fcall observer ever fired — invisible until
+    // ext/zend_test landed as a shared cdylib this round and its
+    // observer_* suite (59 tests) showed begin/end handlers
+    // registered in MINIT (start_now load, round 519) never
+    // running, while fiber observers (separate lists, no
+    // post_startup gate) fired. Once per process like C: it
+    // allocates the op_array/internal-function extension handles
+    // and bumps every internal function's T by one for the
+    // prev_observed_frame slot; with no observer registered it is
+    // a no-op, so non-observer runs are unchanged.
+    static OBSERVER_POST_STARTUP: Once = Once::new();
+    OBSERVER_POST_STARTUP.call_once(|| unsafe {
+        ob::zend_observer_post_startup();
+        // C's next step (main/main.c:2421): allocate the internal
+        // functions' run_time_cache the observer handler slots live
+        // in. Without it the first observed internal call
+        // (array_sum in the probe) segfaulted reading its handler
+        // slot; a no-op when no internal-function extension handle
+        // was allocated.
+        ze::zend_init_internal_run_time_cache();
+        // The harness runs init_executor (EG(active)=1) before the
+        // MINIT region, where C has EG(active)=0 until
+        // zend_activate. zend_register_functions therefore took
+        // its runtime branch and gave every internal function an
+        // arena run_time_cache of the then-reserved size — 0 bytes
+        // before any observer registered — instead of NULL, so
+        // zend_init_internal_run_time_cache above skipped them all
+        // (non-NULL) and the observer handler slot read whatever
+        // the compiler later wrote over that heap address
+        // (segfault on the first internal call inside a user
+        // function; measured). Force-assign every internal
+        // function a slot from the block init just allocated
+        // (sized by the same function count, so capacity holds),
+        // mirroring the C assignment loop without its NULL check.
+        // Later requests re-register internal functions with the
+        // reserved size already non-zero, so their arena slots
+        // are real and this Once does not run again.
+        if !c::compiler_globals.internal_run_time_cache.is_null() {
+            let rt_size = ze::zend_internal_run_time_cache_reserved_size();
+            let mut ptr = c::compiler_globals.internal_run_time_cache as *mut u8;
+            let end = ptr.add(c::compiler_globals.internal_run_time_cache_size as usize);
+            let mut assign = |table: *mut h::HashTable, ptr: &mut *mut u8| {
+                if table.is_null() || (*table).c2rust_unnamed.arData.is_null() {
+                    return;
+                }
+                for i in 0..(*table).nNumUsed as isize {
+                    let bucket = (*table).c2rust_unnamed.arData.offset(i);
+                    if (*bucket).val.u1.type_info == z::IS_UNDEF as u32 {
+                        continue;
+                    }
+                    let zif = (*bucket).val.value.ptr as *mut api::zend_internal_function;
+                    if zif.is_null() || (*zif).type_0 != 1 {
+                        continue;
+                    }
+                    assert!((*ptr).add(rt_size) <= end, "internal RTC overflow");
+                    (*zif).run_time_cache__ptr = *ptr as *mut *mut std::ffi::c_void;
+                    *ptr = (*ptr).add(rt_size);
+                }
+            };
+            assign(
+                std::mem::transmute(c::compiler_globals.function_table),
+                &mut ptr,
+            );
+            let classes: *mut h::HashTable =
+                std::mem::transmute(c::compiler_globals.class_table);
+            if !classes.is_null() && !(*classes).c2rust_unnamed.arData.is_null() {
+                for i in 0..(*classes).nNumUsed as isize {
+                    let bucket = (*classes).c2rust_unnamed.arData.offset(i);
+                    if (*bucket).val.u1.type_info == z::IS_UNDEF as u32 {
+                        continue;
+                    }
+                    let ce = (*bucket).val.value.ptr as *mut api::zend_class_entry;
+                    if !ce.is_null() {
+                        assign(&raw mut (*ce).function_table as *mut h::HashTable, &mut ptr);
+                    }
+                }
+            }
+        }
+        // First request: zend_activate's reset (above) ran before
+        // this allocation existed, so clear the fresh block here;
+        // later requests reset at the activate site.
+        ze::zend_reset_internal_run_time_cache();
+    });
     static OPCACHE_STARTUP: Once = Once::new();
     OPCACHE_STARTUP.call_once(|| unsafe {
         accel::start_accel_extension();
@@ -6798,6 +6904,15 @@ pub unsafe fn run_interactive_shell(
         None,
         false,
     )
+}
+
+/// Round 549: process-exit MSHUTDOWN for shared modules (see
+/// zend_API::zend_shutdown_shared_modules). The php/php-cgi bins
+/// call this after main's work and output printing, mirroring
+/// C's php_module_shutdown at process exit; lib-test callers
+/// never call it (their process runs many requests).
+pub unsafe fn shared_module_shutdown() {
+    api::zend_shutdown_shared_modules();
 }
 
 pub unsafe fn run_script_file(
@@ -10783,6 +10898,17 @@ unsafe fn request_tail() {
     // its own bailout; a fatal inside one lands in
     // run_script_inner's catch, which re-calls this tail — the
     // TAIL_ENTERED guard above makes that a no-op.
+    // Round 549: php_request_shutdown step 0 (main/main.c:2002) —
+    // fire observer end handlers still open after a bailout
+    // (fatal/exit inside observed frames), before shutdown
+    // functions. The harness tail never called it, so
+    // ext/zend_test's observer_error_* end tags were missing
+    // after fatals. EG(current_execute_data) is nulled first,
+    // like C (it points into the bailed-out stack).
+    if ob::zend_observer_fcall_op_array_extension != -1 {
+        ea::executor_globals.current_execute_data = std::ptr::null_mut();
+        ob::zend_observer_fcall_end_all();
+    }
     bf::php_call_shutdown_functions();
     // Round 18: a shutdown function that throws (php_request_shutdown
     // step 1, main/main.c:2006) is NOT wrapped in a zend_try in C, so

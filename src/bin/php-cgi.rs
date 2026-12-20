@@ -271,6 +271,14 @@ impl Scan {
 }
 
 fn main() -> ExitCode {
+    let rc = main_inner();
+    // Round 549: shared-module MSHUTDOWN at process exit
+    // (C php_module_shutdown), after output printing.
+    unsafe { php_c2rust::harness::shared_module_shutdown() };
+    rc
+}
+
+fn main_inner() -> ExitCode {
     // cgi_main.c main: SIGPIPE ignored (aborted connections are
     // reported through php_handle_aborted_connection instead).
     unsafe {
