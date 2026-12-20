@@ -2637,10 +2637,22 @@ unsafe extern "C" fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void
     // registration, e.g. PHPStan turbo's PHPStanTurbo\\Runtime)
     // never ran even though the module loaded and its function
     // table registered. Starting now runs MINIT+RINIT at load.
+    // Round 550: under the real startup path (phpdbg) C's
+    // order applies: php_ini_register_extensions only
+    // registers the DL module, zend_startup_modules runs its
+    // MINIT after the internal modules (starting now crashed
+    // zend_test's MINIT on unregistered SPL interfaces).
+    extern "C" {
+        static PHP_C2RUST_REAL_STARTUP: bool;
+    }
     php_load_extension(
         *(arg as *mut *mut ::core::ffi::c_char),
         MODULE_PERSISTENT,
-        1 as ::core::ffi::c_int,
+        if PHP_C2RUST_REAL_STARTUP {
+            0 as ::core::ffi::c_int
+        } else {
+            1 as ::core::ffi::c_int
+        },
     );
 }
 unsafe extern "C" fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_void) {

@@ -10,47 +10,51 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-21，第 549 轮）
+## 当前状态（2026-12-21，第 550 轮）
 
-- 第 549 轮完成：**ext/zend_test 落地**——上游
-  `--enable-zend-test=shared`，不进 php 二进制；6 个
-  C 翻译单元（test/fiber/iterators/object_handlers/
-  observer/zend_mm_custom_handlers）机械翻译为独立
-  cdylib crate（`crates/zend_test`，40,656 行），经
-  `get_module` 由 `extension=` 加载，宿主符号从加载方
-  二进制解析，与 C 共享扩展同一机制。72 函数、36 类、
-  32 ini、5 常量、版本 0.1.0；--re/--ri 与 C 版
-  oracle 逐字节一致。本轮还补齐宿主 observer 生命周期：
-  此前 harness 从未调用
-  `zend_observer_post_startup`（observer begin/end
-  handler 注册了却从不触发）、内部函数 run_time_cache
-  分配/清零、fatal 后 end handler 收尾
-  （`zend_observer_fcall_end_all`）、共享模块进程退出
-  MSHUTDOWN，现均按 C 顺序接线。
-- 本地测试 **1,181**（A 753、B 339、小目标 89；
-  首跑 1,180/1,181，R65 cli_server head_size 已知
-  并行抖动，单跑通过，稳态 1,181/1,181）。
-  zend_test 159 个 .phpt 全部纳入对比：C 版
-  156 过 / 3 失败 / 0 跳过，Rust 版 155 / 4，新区
-  Rust 独有失败 1（observer_preload，preload 未实现
-  的既有差距）；双边同失败 3（phpdbg 节、optimizer
-  pass 注册、opcache file_cache 环境）。
-- .phpt 对比组 **22,530 / 22,804**，未覆盖
-  **274**，Rust 独有失败首跑 **7** 个（intl
-  内存耗尽 5 + xml oom 并行抖动 1（单跑通过）+
-  observer_preload 1，稳态 6）；C 版 19,485 过 /
-  306 失败 / 2,739 跳过，Rust 版 19,480 / 311。
-  未覆盖只剩 sapi/fpm 159、sapi/phpdbg 76、
-  com_dotnet 39（Windows-only）。
-- 下一步：sapi/fpm（159）或 sapi/phpdbg（76）。
-  框架路线 Composer → Laravel → Symfony →
-  WordPress 已走完。
+- 第 550 轮完成：**sapi/phpdbg 落地**——19 个 C 翻译
+  单元（phpdbg_win.c 除外，Windows-only）机械翻译为
+  `crates/phpdbg`（82,768 行）+ `phpdbg` bin target，
+  走真实 `php_module_startup`/`php_request_startup`
+  路径（含每次 run 的 cleaning restart 全量
+  MSHUTDOWN+MINIT 循环），不走 harness 镜像。补齐
+  手写翻译的启动件：sapi_startup/shutdown、deactivate
+  家族、php_ini_builder、67 项 builtin 扩展表。
+  修复真实启动暴露的问题：post entry 哈希所有权、
+  soap 清理重启后全局重建、DL 扩展 MINIT 顺序
+  （start_now）、btree_delete 的 c2rust 循环误译 +
+  C 本身 `idx >> depth` UB（按 insert/find 的
+  depth-1..0 意图走）。断点/watchpoint 会话、-h、
+  print opcodes 与 C 版 oracle 逐字节一致，69 模块
+  双边相同。已知差距如实记录：ini 面 174 vs oracle
+  292（118 项缺失，ext MINIT 的
+  REGISTER_INI_ENTRIES/GINIT 为 harness 剥离，
+  随 FPM 轮恢复）。
+- 本地测试 **1,182**（A 754、B 339、小目标 89；
+  首跑 1,181/1,182，R65 cli_server head_size 已知
+  并行抖动，单跑通过，稳态 1,182/1,182；baseline
+  首跑 1,178/1,181 为重启后服务器未恢复的环境
+  失败）。phpdbg 76 个 .phpt 全部纳入对比：C 版
+  75 过 / 0 失败 / 1 跳过，Rust 版 75 / 0。
+- .phpt 对比组 **22,606 / 22,804**，未覆盖
+  **198**，Rust 独有失败首跑 **8** 个（intl
+  内存耗尽 5 + observer_preload 1，稳态 6；
+  proc_open_array 为重启丢系统软链的环境抖动、
+  system_id_reinitialization 为本轮已修的 DL
+  MINIT 顺序，均单跑通过）；C 版 19,563 过 /
+  303 失败 / 2,740 跳过，Rust 版 19,557 / 309。
+  未覆盖只剩 sapi/fpm 159、com_dotnet 39
+  （Windows-only）。
+- 下一步：sapi/fpm（159，含 FastCGI accept loop
+  与 ini 面恢复）。框架路线 Composer → Laravel →
+  Symfony → WordPress 已走完。
 
 ## 已落地
 
 Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI SAPI
 （含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，除 FastCGI
-`-b` accept loop）、opcache（除 JIT），以及扩展：
+`-b` accept loop）、phpdbg SAPI（`phpdbg`，断点/
+watchpoint/命令全集）、opcache（除 JIT），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
@@ -84,9 +88,10 @@ cgi-fcgi（4 函数/8 ini，php-cgi 双模式）、
 dl_test（shared cdylib，3 函数/4 类/2 ini）、
 skeleton（shared cdylib 模板生成，test1/test2）、
 zend_test（shared cdylib，72 函数/36 类/32 ini/5 常量，
-含 observer/fiber/MM custom handlers 引擎钩子）。
+含 observer/fiber/MM custom handlers 引擎钩子）、
+phpdbg（SAPI，19 TU，真实启动路径）。
 
-仍阻塞：JIT、preload、FastCGI accept loop、FPM/phpdbg 等其它 SAPI。
+仍阻塞：JIT、preload、FastCGI accept loop、FPM SAPI。
 
 ## 构建与测试
 
@@ -95,8 +100,9 @@ zend_test（shared cdylib，72 函数/36 类/32 ini/5 常量，
 export PATH="$HOME/.cargo/bin:$PATH"
 export TMPDIR=$PWD/tmp          # /tmp 只有 512M 且会清，用项目内 tmp
 
-cargo build --release -j1 --bin php --bin php-cgi
-# 产物 target/release/php 与 target/release/php-cgi
+cargo build --release -j1 --bin php --bin php-cgi --bin phpdbg
+# 产物 target/release/php、target/release/php-cgi 与
+# target/release/phpdbg
 cargo build --release -j1 -p php-c2rust-dl-test -p php-c2rust-skeleton -p php-c2rust-zend-test
 # 产物 target/release/libdl_test.so、libskeleton.so 与
 # libzend_test.so，拷为 dl_test.so / skeleton.so /
@@ -114,7 +120,8 @@ cargo build --release -j1 -p php-c2rust-dl-test -p php-c2rust-skeleton -p php-c2
 - `src/`：翻译后的 Rust 模块（每个 C 翻译单元一个文件）
 - `crates/`：拆出的大 crate（ext、lexbor、lexbor-html、
   lexbor-unicode、lexbor-encoding-*、uriparser、intl、
-  date、standard、redis、dl_test、skeleton、zend_test），大 crate opt-level 0
+  date、standard、redis、dl_test、skeleton、zend_test、
+  phpdbg），大 crate opt-level 0
 - `NOTES.md`：每轮完整记录与 .phpt 覆盖台账
 - 本地测试、修补脚本与工具只留在本地工作区，不进仓库
 

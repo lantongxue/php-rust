@@ -17452,3 +17452,133 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: FastCGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 550: sapi/phpdbg landed (bin target, real startup)
+
+sapi/phpdbg landed as the `phpdbg` bin target: 19 TUs
+(phpdbg/bp/break/btree/cmd/frame/help/info/io/lexer/list/
+out/parser/print/prompt/set/sigsafe/utils/watch;
+phpdbg_win.c excluded, Windows-only) c2rust-translated
+into crates/phpdbg (82,768 lines with lib/valist), thin
+src/bin/phpdbg.rs. Unlike the harness-mirrored CLI/CGI,
+phpdbg drives the real php_module_startup /
+php_request_startup path in translated main_main.rs,
+including the cleaning restart (full MSHUTDOWN+MINIT
+cycle per run/clean). Oracle phpdbg exists in the tree
+(--enable-phpdbg, no readline, userfaultfd watchpoints);
+oracle source unmodified.
+
+Missing startup pieces hand-translated in src/main_sapi.rs:
+sapi_startup/shutdown, sapi_deactivate_module/destroy/
+deactivate, sapi_initialize_empty_request (main/SAPI.c),
+php_ini_builder_prepend/unquoted/quoted/define
+(main/php_ini_builder.c), php_register_internal_extensions
+with the 67-entry builtin table in internal_functions_cli.c
+order (redis PECL excluded, like the oracle). Five abort
+stubs removed from zend_alloc_shim_generated.rs
+(php_register_internal_extensions, sapi_deactivate,
+sapi_deactivate_destroy, sapi_deactivate_module,
+sapi_initialize_empty_request); gen-shim.py's ROOT path
+is stale, removed by hand. gen-shim audit: no phpdbg
+symbol stubbed.
+
+Fixes the real startup path exposed:
+1. sapi_register_post_entry stored a static pointer in
+   known_post_content_types; C zend_hash_add_mem copies
+   and the hash dtor frees. Now malloc-copy (shim).
+2. Soap MINIT Once guard skipped re-preparing encoding
+   hashes destroyed by MSHUTDOWN on cleaning restart;
+   under PHP_C2RUST_REAL_STARTUP (set by the phpdbg bin)
+   prepare + soap_lang_en re-create every MINIT like C,
+   mem_cache nulled after MSHUTDOWN free (GINIT stripped).
+   The stale soap_lang_en pointer corrupted reused heap
+   (CURLOPT_RANGE attributes) in the stream_wrapper test.
+3. php_load_extension start_now: harness passes 1
+   (round 519); under real startup pass 0 like C so
+   zend_startup_modules runs DL MINIT after internals
+   (zend_test.so MINIT crashed on unregistered SPL
+   interfaces; system_id_reinitialization).
+4. phpdbg_btree_delete: c2rust decremented i before the
+   goto do-while body. The C code starts i=depth and
+   shifts idx>>depth (UB; x86 masking makes every descent
+   one level off, delete usually FAILURE leaving stale
+   entries a later find can hit). Implemented the
+   intended i=depth-1..0 walk like insert/find, plus the
+   compaction loop index computed once (c2rust recomputed
+   after assignment). Standalone btree test verified
+   insert/delete/find; watch_001-006, bug73927,
+   gh22480(_2) pass.
+
+Surface probed vs oracle: -V banner (phpdbg 8.5.15-dev,
+PHP 8.5.14-dev tree drift, oracle both 8.5.15-dev),
+-h byte-identical, -qrr, print opcodes byte-identical,
+breakpoint/watchpoint sessions byte-identical,
+php_sapi_name()="phpdbg", 69 modules both sides.
+Known gap, recorded: ini surface 174 vs oracle 292
+(118 entries missing: session 31, mysqli 11, mbstring
+11, mysqlnd 10, odbc 7, pgsql/exif 6, soap 5, ...).
+Ext MINIT REGISTER_INI_ENTRIES/GINIT were stripped for
+the harness (registered Once in INI_INIT); restoring
+them under real startup is queued with the FPM round,
+which shares the real-startup path.
+
+Runner (local-only tools/run-phpt.py): sapi_phpdbg dir;
+--PHPDBG-- tests run phpdbg -qIb with the section as
+stdin (run-tests.php:1912,3874), no-FILE tests get no
+execution context, --ARGS-- after "--",
+TEST_PHPDBG_EXECUTABLE per side. The three --PHPDBG--
+tests already in the set (Zend stack_limit gh16041_001/
+002, zend_test system_id_reinitialization) now drive
+through phpdbg: both-fail drops 3.
+
+76 phpdbg .phpt join the set: oracle 75 pass / 0 fail /
+1 skip, rust 75 / 0. Set widened 22,530 -> 22,606/
+22,804, uncovered 274 -> 198 (22,606 + 198 = 22,804):
+sapi/fpm 159, com_dotnet 39 (Windows-only).
+Merged .phpt first complete run (17 chunks, sum
+asserted 22,606): oracle 19,563 pass / 303 fail /
+2,740 skip, rust 19,557 / 309 / 0 notrun, rust-only 8
+first-run (intl oom x5 + observer_preload steady 6,
++ proc_open_array explicit-env child failed to load
+after restart-dropped system symlinks, single-run pass
+after restore, + system_id_reinitialization segfault
+fixed above, single-run pass), oracle-only 2
+(bug54514 + xml oom parallel flake), both-fail 301
+(-3 vs R549: the rerouted --PHPDBG-- tests).
+
+Toolchain incidents, recorded: baseline first attempt
+killed by a service restart ~12 min in (symlinks/
+servers dropped); restored and reran: baseline
+1,178/1,181 (A 750/753 environmental: firebird/snmp/
+enchant servers down; B 339, small 89). Final run also
+killed once by a restart mid-A; restored symlinks
+(sqlite3/onig/zip/gd/argon2/lz4/gmp/pq/odbc/tidy/
+fbclient/tokyocabinet/netsnmp/enchant/sybdb/tommath,
+firebird/enchant provider links), PG/LDAP/snmpd, and
+reran: final first complete run 1,181/1,182 (A 753/754:
+R65 cli_server head_size known flake, single-run pass
+with the new round550_phpdbg_landing e2e; B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875;
+small 89). Steady 1,182/1,182. refactor/pure-rust not
+touched; main only. Push scope: Cargo.toml, Cargo.lock,
+crates/phpdbg/{Cargo.toml,src/*.rs},
+crates/ext/src/ext_soap_soap.rs, src/lib.rs,
+src/main_sapi.rs, src/main_php_ini.rs, src/bin/phpdbg.rs,
+src/zend_alloc_shim.rs, src/zend_alloc_shim_generated.rs,
+README, NOTES.
+
+## Next round (551): sapi/fpm
+
+phpdbg landed; every SAPI except FPM is in. .phpt
+uncovered 198: sapi/fpm 159, ext/com_dotnet 39
+(Windows-only, no Linux build either side). Next:
+sapi/fpm (FastCGI accept loop is the recorded gap it
+shares with php-cgi -b), restoring stripped ext
+REGISTER_INI_ENTRIES/GINIT under the real startup path
+(ini surface 174 vs 292), or the WP multisite/ajax
+groups; phpinfo Rust identifier and H11 exit-code
+remain queued mainline items. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: FastCGI/FPM, JIT, preload.
+README slim.

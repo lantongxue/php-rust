@@ -121,6 +121,7 @@ pub mod main_variables;
 pub mod main_rfc1867;
 pub mod main_php_syslog;
 pub mod main_getopt;
+pub mod main_sapi;
 pub mod ext_standard_head;
 pub mod zend_system_id;
 pub mod ext_uri_php_uri;

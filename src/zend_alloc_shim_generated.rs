@@ -37,37 +37,7 @@ pub static mut jit_globals: zend_jit_globals = unsafe { ::core::mem::zeroed() };
 pub static mut language_scanner_globals_0: zend_php_scanner_globals = unsafe { ::core::mem::zeroed() };
 
 #[no_mangle]
-pub unsafe extern "C" fn php_register_internal_extensions() -> ::core::ffi::c_int {
-    eprintln!("php-c2rust shim: php_register_internal_extensions called but main/internal_functions_cli.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_deactivate() {
-    eprintln!("php-c2rust shim: sapi_deactivate called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_deactivate_destroy() {
-    eprintln!("php-c2rust shim: sapi_deactivate_destroy called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_deactivate_module() {
-    eprintln!("php-c2rust shim: sapi_deactivate_module called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub static mut sapi_globals: sapi_globals_struct = unsafe { ::core::mem::zeroed() };
-
-#[no_mangle]
-pub unsafe extern "C" fn sapi_initialize_empty_request() {
-    eprintln!("php-c2rust shim: sapi_initialize_empty_request called but main/SAPI.c is not translated yet");
-    ::std::process::abort();
-}
 
 #[no_mangle]
 pub static mut sapi_module: sapi_module_struct = unsafe { ::core::mem::zeroed() };

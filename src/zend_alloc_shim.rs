@@ -1406,11 +1406,18 @@ pub unsafe extern "C" fn sapi_register_post_entry(
     post_entry: *const crate::main_content_types::sapi_post_entry,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    // zend_hash_str_add_ptr does not exist in the translated hash
-    // (only zend_hash_str_add): build the IS_PTR zval by hand, like
-    // C's _zend_hash_str_add_ptr does.
+    // C uses zend_hash_add_mem (SAPI.c:978): the entry is copied
+    // into a malloc'd block the hash owns (sapi_globals_dtor's
+    // _type_dtor frees it at sapi_shutdown). Round 550: storing
+    // the caller's static pointer instead aborted phpdbg at
+    // shutdown (free of php_post_entries). Persistent hash, so
+    // the copy is plain malloc, like add_mem on a persistent ht.
+    let copy = libc::malloc(::core::mem::size_of::<
+        crate::main_content_types::sapi_post_entry,
+    >()) as *mut crate::main_content_types::sapi_post_entry;
+    *copy = *post_entry;
     let mut tmp: crate::zend_hash::zval = ::core::mem::zeroed();
-    tmp.value.ptr = post_entry as *mut ::core::ffi::c_void;
+    tmp.value.ptr = copy as *mut ::core::ffi::c_void;
     tmp.u1.type_info = crate::zend_compile::IS_PTR as u32;
     let added = crate::zend_hash::zend_hash_str_add(
         std::mem::transmute(&raw mut (*sg).known_post_content_types),
@@ -1419,6 +1426,7 @@ pub unsafe extern "C" fn sapi_register_post_entry(
         &raw mut tmp,
     );
     if added.is_null() {
+        libc::free(copy as *mut ::core::ffi::c_void);
         -1
     } else {
         0
