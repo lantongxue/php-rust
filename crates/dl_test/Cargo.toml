@@ -1,0 +1,17 @@
+[package]
+name = "php-c2rust-dl-test"
+version = "0.1.0"
+edition = "2021"
+description = "ext/dl_test translated to Rust as a shared (cdylib) extension, round 548"
+license = "PHP-3.01"
+
+# Round 548: dl_test is always built shared upstream
+# (ext/dl_test/config.m4 forces ext_shared=yes); it is not part of
+# the php binary. Build with:
+#   cargo build --release -j1 -p php-c2rust-dl-test
+# producing target/release/libdl_test.so; install/copy it as
+# dl_test.so into extension_dir for dl()/extension= loading.
+[lib]
+name = "dl_test"
+crate-type = ["cdylib"]
+path = "src/lib.rs"

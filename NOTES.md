@@ -17198,3 +17198,119 @@ surface: igbinary/msgpack/phpser serializers (separate
 PECL extensions), apcu/imagick (PECL, sweep
 candidates). Standing gaps: FastCGI/FPM/phpdbg SAPIs,
 JIT, preload. README slim.
+
+## Round 548: ext/dl_test + ext/skeleton landed (shared cdylib crates)
+
+Mechanism: both are shared-only upstream, so neither joins the
+php binary. dl_test's config.m4 forces ext_shared=yes;
+skeleton is an ext_skel template, generated for the literal
+name "skeleton" (version 0.1.0). Each C TU was mechanically
+c2rust-translated with COMPILE_DL_DL_TEST / COMPILE_DL_SKELETON
+so ZEND_GET_MODULE emits get_module, into its own cdylib
+crate: crates/dl_test (dl_test.c, 3,629 Rust lines) and
+crates/skeleton (generated skeleton.c, 1,515 Rust lines).
+Build: `cargo build --release -j1 -p php-c2rust-dl-test
+-p php-c2rust-skeleton` produces target/release/libdl_test.so
+and libskeleton.so; install/copy as dl_test.so / skeleton.so
+into extension_dir (the .so artifacts are not pushed). Host
+Zend/PHP symbols stay undefined in each .so and resolve from
+the loading php/php-cgi binary (--export-dynamic, round 519),
+exactly like a C shared extension; the undefined-symbol list
+matches the oracle C .so (php_printf, zend_parse_arg_*_slow,
+zend_register_*, OnUpdateLong/OnUpdateString, ...).
+gen-shim audit: no dl_test/skeleton symbol in either shim
+file, nothing stubbed.
+
+Surface (probed --re/--ri byte-identical oracle vs rust, with
+the oracle's redis.so loaded so module numbers line up):
+dl_test version 8.5.15-dev (PHP_VERSION from the php-src
+headers, same as the oracle .so), 3 functions
+(dl_test_test1/test2/frameless, the last with its
+zflf_dl_test_frameless_1 frameless handler), 4 classes
+(DlTest, DlTestSuperClass with typed int $a/$temporary,
+DlTestSubClass, DlTestAliasedClass), DL_TEST_CONST=42,
+dl_test.long/dl_test.string ini (ALL), MINIT/MSHUTDOWN/
+RINIT/RSHUTDOWN/MINFO/GINIT incl. the
+PHP_DL_TEST_USE_OLD_REGISTER_INI_ENTRIES /
+USE_REGISTER_FUNCTIONS_DIRECTLY / MODULE_DEBUG getenv
+branches. skeleton version 0.1.0, test1/test2, RINIT/MINFO
+only. Live e2e byte-identical both sides (dl() both,
+function/class/ini/constant/reflection surface).
+
+Host fix the new tests exposed: temporary modules loaded
+with dl() were never cleaned up between requests in one
+process, so php-cgi -T 2 dl()ing dl_test in each request
+failed the second with "Module dl_test is already loaded"
+(reproduced with the oracle C .so in the Rust php-cgi; the
+Rust .so in the oracle php-cgi was fine, so the cdylib was
+not at fault). The harness mirrors RSHUTDOWN/post-deactivate
+by hand for built-in modules and never ran either for
+temporary modules. Now, when EG(full_tables_cleanup) is set
+(dl() sets it): temporary modules' request_shutdown_func
+runs first at the RSHUTDOWN site (reverse registry order,
+new hand-written zend_deactivate_temporary_modules in
+zend_API.rs, filtered so built-ins are not double-run), and
+the real zend_post_deactivate_modules runs at the
+post-deactivate site (its full-tables-cleanup branch calls
+every module's post_deactivate_func -- libxml/uri hand calls
+skipped that request to avoid doubles -- then destructs,
+unloads and unregisters the temporary tail modules), like
+C php_request_shutdown steps 5 and 11.
+
+Runner (local-only tools/run-phpt.py): dl_test/skeleton
+dirs; per-side extension_dir (oracle C .so vs Rust cdylib,
+PHP_RUST_ORACLE_EXT_DIR / PHP_RUST_RUST_EXT_DIR), skeleton
+loads via extension= like run-tests.php does for
+--EXTENSIONS-- shared exts and its template %EXTNAME% is
+substituted with "skeleton" (the ext_skel generation step);
+dl_test SKIPIF gets TEST_PHP_CGI_EXECUTABLE. Their 6 .phpt
+join the comparison set: 6 pass / 0 skip / 0 fail both
+sides (frameless temporary under opcache compiles to
+INIT_FCALL, not frameless; opcache temporary-strings
+refcounting; frameless CGI -T 2 reload; skeleton
+001/002/003), 0 rust-only in the new area. Set widened
+22,365 -> 22,371/22,804, uncovered 439 -> 433
+(22,371 + 433 = 22,804): zend_test 159, sapi/fpm 159,
+sapi/phpdbg 76, com_dotnet 39 (Windows-only, no Linux
+build either side).
+
+Toolchain incidents, recorded: the round's first worker was
+killed by a service restart during the baseline B build
+(php/small/A builds RC=0 kept, B rebuilt, symlinks/servers
+restored via tmp/r548/restore.sh); baseline then ran clean
+first run 1,179/1,179 (A 751, B 339, small 89). Merged
+.phpt first run: oracle 19,329 pass / 303 fail / 2,739
+skip, rust 19,324 / 308 / 0 notrun, rust-only 6 first-run
+(intl oom x5 steady + standard proc_open_multiplex
+parallel flake, single-run both sides pass, steady 5),
+oracle-only 1 (bug54514), both-fail 302 (in 0, out 1 vs
+R547: the R547 socket_send flake). Final clean sequential
+first run: 1,179/1,180 (A 751/752: the new e2e expectation
+transcribed php_printf's CRLF as LF, corrected to the
+oracle-measured bytes; a second service restart then killed
+that run's B and the servers, restored, and the whole final
+reran clean 1,180/1,180: A 752 incl. +1 e2e
+round548_dl_test_skeleton_landing, B 339 byte-identical
+md5 81f9e1ac7afef016cfd2b3cc0a734875, small 89). refactor/pure-rust not touched;
+main only. Push scope: Cargo.toml, Cargo.lock,
+crates/dl_test/{Cargo.toml,src/lib.rs},
+crates/skeleton/{Cargo.toml,src/lib.rs}, src/harness.rs,
+src/zend_API.rs, README, NOTES.
+
+## Next round (549): zend_test, fpm, phpdbg, or WP groups
+
+dl_test+skeleton landed as shared cdylibs; every landable
+extension .phpt is now covered. Framework roadmap
+(Composer, Laravel, Symfony, WordPress) complete.
+Remaining WP surface not run: multisite suite,
+ajax/ms-files/ms-required groups, external-http group.
+.phpt uncovered 433 by area: ext/zend_test 159, sapi/fpm
+159, sapi/phpdbg 76, ext/com_dotnet 39 (Windows-only, no
+Linux build either side). Next: zend_test or sapi/fpm
+(largest uncovered areas), or the WP multisite/ajax
+groups; phpinfo Rust identifier and H11 exit-code remain
+queued mainline items. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: FastCGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.

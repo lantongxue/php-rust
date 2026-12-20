@@ -10860,6 +10860,17 @@ unsafe fn request_tail() {
     // before zend_ini_deactivate): restoring session.* ini while
     // a session is still active warns "Session ini settings
     // cannot be changed when a session is active" at Unknown.
+    // Round 548: temporary modules loaded with dl() this
+    // request (EG(full_tables_cleanup) set by dl()) run their
+    // RSHUTDOWN first, like C's reverse-registry
+    // zend_deactivate_modules (they are the registry tail);
+    // ext/dl_test's frameless CGI test dl()s in each of two
+    // -T requests and the second used to fail "already
+    // loaded" because neither this nor the post-deactivate
+    // tail cleanup below ever ran.
+    if ea::executor_globals.full_tables_cleanup {
+        api::zend_deactivate_temporary_modules();
+    }
     sess::zm_deactivate_session(0, 0);
     // Round 516: SPL RSHUTDOWN (destroys the autoload-function
     // hash + extensions string) with the other deactivates,
@@ -11016,11 +11027,24 @@ unsafe fn request_tail() {
     // marked type=-1, so the destroy only frees the structs.
     zend_close_rsrc_list(&raw mut ea::executor_globals.regular_list);
     zend_destroy_rsrc_list(&raw mut ea::executor_globals.regular_list);
-    lx::php_libxml_post_deactivate();
-    // Round 501: uri post-deactivate (destroys the lexbor whatwg
-    // parser/idna/mraw statics and zeroes them for the next
-    // request in this process).
-    uri::zm_post_zend_deactivate_uri();
+    // Round 548: when dl() loaded a temporary module this
+    // request, run the real zend_post_deactivate_modules
+    // (full-tables-cleanup branch): it calls every module's
+    // post_deactivate_func (libxml/uri included, so the hand
+    // calls below are skipped to avoid running them twice)
+    // and then destructs + unloads + unregisters the
+    // temporary tail modules, so the next request in this
+    // process can dl() the same extension again (C:
+    // php_request_shutdown step 11).
+    if ea::executor_globals.full_tables_cleanup {
+        api::zend_post_deactivate_modules();
+    } else {
+        lx::php_libxml_post_deactivate();
+        // Round 501: uri post-deactivate (destroys the lexbor
+        // whatwg parser/idna/mraw statics and zeroes them for
+        // the next request in this process).
+        uri::zm_post_zend_deactivate_uri();
+    }
     // Round 14: mirror PHP_RSHUTDOWN_FUNCTION(pcre) — frees the
     // per-request gctx_zmm + the cached subpats tables.
     pc::zm_deactivate_pcre(0, 0);

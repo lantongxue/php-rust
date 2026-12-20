@@ -31,6 +31,10 @@ name = "php-c2rust-date"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-dl-test"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-ext"
 version = "0.1.0"
 
@@ -60,6 +64,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-redis"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-skeleton"
 version = "0.1.0"
 
 [[package]]

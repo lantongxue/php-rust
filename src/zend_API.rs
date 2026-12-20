@@ -9385,6 +9385,40 @@ pub unsafe extern "C" fn zend_deactivate_modules() {
         }
     };
 }
+// Round 548 (hand-written, not in upstream): the harness mirrors
+// zend_deactivate_modules by calling the built-in modules'
+// RSHUTDOWN functions individually, so it cannot call the
+// translated zend_deactivate_modules (that would double-run
+// them). Temporary modules loaded with dl() this request are
+// not in that hand list; this runs only their
+// request_shutdown_func, in the same reverse-registry order
+// C's full-tables-cleanup branch uses (zend_API.c
+// zend_deactivate_modules). Their removal from the registry
+// is zend_post_deactivate_modules' tail cleanup, called by
+// the harness when EG(full_tables_cleanup) is set (dl() sets
+// it, ext/standard/dl.c).
+pub unsafe fn zend_deactivate_temporary_modules() {
+    let ht: *mut HashTable = &raw mut module_registry;
+    let mut idx: uint32_t = (*ht).nNumUsed;
+    while idx > 0 {
+        idx -= 1;
+        let bucket = (*ht).c2rust_unnamed.arData.offset(idx as isize);
+        let zv = &raw mut (*bucket).val as *mut zval;
+        if zval_get_type(zv) as ::core::ffi::c_int == 0 {
+            continue;
+        }
+        let module = (*zv).value.ptr as *mut zend_module_entry;
+        if (*module).type_0 as ::core::ffi::c_int != MODULE_TEMPORARY {
+            continue;
+        }
+        if let Some(f) = (*module).request_shutdown_func {
+            f(
+                (*module).type_0 as ::core::ffi::c_int,
+                (*module).module_number,
+            );
+        }
+    }
+}
 #[no_mangle]
 pub unsafe extern "C" fn zend_unload_modules() {
     let mut modules: *mut *mut zend_module_entry = modules_dl_loaded;

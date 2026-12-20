@@ -10,43 +10,38 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-20，第 547 轮）
+## 当前状态（2026-12-20，第 548 轮）
 
-- 第 547 轮完成：**sapi/cgi 落地**——新增独立
-  bin target `php-cgi`（`src/bin/php-cgi.rs` driver +
-  `src/cgi.rs` SAPI 回调，cgi_main.c 手写翻译，同
-  cli-server SAPI 先例；FastCGI `-b` accept loop
-  本轮未实现，`-b` 报错退出并如实记录）。
-  SAPI 名 `cgi-fcgi`，cgi-fcgi 模块 #68（zip 与
-  redis 之间，CGI 模式 70 个模块、redis #69），
-  4 个 apache_* 函数、8 个 cgi.*/fastcgi.* ini；
-  命令行与 CGI 环境双模式、headers/Status/
-  force_redirect/fix_pathinfo/PATH_INFO、GET/POST/
-  COOKIE/auth、-v/-m/-i/-h/-l/-s/-w/-a/-q/-f/-T
-  与 C 版 oracle php-cgi 探针一致（版本号除外）。
-- 本地测试 **1,179**（A 751、B 339、小目标 89；
-  首跑 1,178/1,179，cli_server head_size 已知
-  抖动单跑通过；新增 round547_cgi_landing e2e
-  子进程实测 CGI 环境 POST/headers/-v/-m/
-  force_redirect/404）。sapi/cgi 25 个 .phpt
-  全部纳入对比：22 过 / 2 双边同失败（本机
-  HTTP_PROXY 环境污染 apache_request_headers、
-  SNMP MIB 缺失噪声 ghsa-5j3f）/ 1 双边同跳过
-  （Windows-only），新区 Rust 独有失败 0。
-  对比组内既有 289 个 CGI 模式测试（--CGI--/
-  --GET--/--POST-- 等）本轮起改走真 php-cgi
-  （run-tests.php 口径），both-fail 因此净减
-  123（426 → 303）；session CGI 上传进度测试
-  （gh26085 等）随之转绿。
-- .phpt 对比组 **22,365 / 22,804**，未覆盖
-  **439**，Rust 独有失败首跑 **6** 个（intl
-  内存耗尽 5 + socket_send 并行抖动 1，单跑
-  通过，稳态 5）；C 版 19,322 过 / 304 失败 /
-  2,739 跳过，Rust 版 19,317 / 309。未覆盖只剩
+- 第 548 轮完成：**ext/dl_test + ext/skeleton 落地**——
+  两者上游都是 shared-only（dl_test 的 config.m4 强制
+  shared；skeleton 是 ext_skel 模板，按字面名
+  "skeleton" 生成），故不进 php 二进制，各自机械翻译
+  为独立 cdylib crate（`crates/dl_test`、
+  `crates/skeleton`），经 `get_module` 由 `dl()` /
+  `extension=` 加载，宿主符号从加载方二进制解析，
+  与 C 共享扩展同一机制。dl_test：3 函数（含
+  frameless handler）、4 类、DL_TEST_CONST、2 ini；
+  skeleton：test1/test2、版本 0.1.0。--re/--ri 与
+  C 版 oracle 逐字节一致。本轮还修了宿主
+  temporary module 清理：`dl()` 加载的模块此前在
+  同进程下一请求不注销，php-cgi `-T 2` 第二请求报
+  "already loaded"，现按 C 的 RSHUTDOWN +
+  post-deactivate 顺序清理。
+- 本地测试 **1,180**（A 752、B 339、小目标 89；
+  首跑 1,179/1,180，新 e2e 期望把 php_printf 的
+  CRLF 转写成 LF，按 oracle 实测修正后整跑
+  1,180/1,180；其间一次服务重启打断 B，已恢复
+  重跑）。dl_test+skeleton 6 个 .phpt 全部纳入
+  对比：6 过 / 0 跳过 / 0 失败，双边一致，新区
+  Rust 独有失败 0。
+- .phpt 对比组 **22,371 / 22,804**，未覆盖
+  **433**，Rust 独有失败首跑 **6** 个（intl
+  内存耗尽 5 + proc_open_multiplex 并行抖动 1，
+  单跑通过，稳态 5）；C 版 19,329 过 / 303 失败 /
+  2,739 跳过，Rust 版 19,324 / 308。未覆盖只剩
   zend_test 159、sapi/fpm 159、sapi/phpdbg 76、
-  com_dotnet 39（Windows-only）、dl_test 3、
-  skeleton 3。
-- 下一步：dl_test/skeleton 小批，或 sapi/fpm。
+  com_dotnet 39（Windows-only）。
+- 下一步：zend_test 或 sapi/fpm。
   框架路线 Composer → Laravel → Symfony →
   WordPress 已走完。
 
@@ -84,7 +79,9 @@ pdo_odbc（Pdo\Odbc，unixODBC 2.3.12，sqliteodbc 驱动实测）、
 gettext（10 函数，glibc libintl）、
 shmop（6 函数/Shmop）、sysvmsg（7 函数/SysvMessageQueue/5 常量）、
 sysvsem（4 函数/SysvSemaphore）、sysvshm（7 函数/SysvSharedMemory）、
-cgi-fcgi（4 函数/8 ini，php-cgi 双模式）。
+cgi-fcgi（4 函数/8 ini，php-cgi 双模式）、
+dl_test（shared cdylib，3 函数/4 类/2 ini）、
+skeleton（shared cdylib 模板生成，test1/test2）。
 
 仍阻塞：JIT、preload、FastCGI accept loop、FPM/phpdbg 等其它 SAPI。
 
@@ -97,6 +94,10 @@ export TMPDIR=$PWD/tmp          # /tmp 只有 512M 且会清，用项目内 tmp
 
 cargo build --release -j1 --bin php --bin php-cgi
 # 产物 target/release/php 与 target/release/php-cgi
+cargo build --release -j1 -p php-c2rust-dl-test -p php-c2rust-skeleton
+# 产物 target/release/libdl_test.so 与 libskeleton.so，
+# 拷为 dl_test.so / skeleton.so 放进 extension_dir 后
+# 用 dl() 或 extension= 加载（.so 不进仓库）
 ```
 
 不要用 `cargo test --release --workspace`：lib target 的 codegen
@@ -109,7 +110,7 @@ cargo build --release -j1 --bin php --bin php-cgi
 - `src/`：翻译后的 Rust 模块（每个 C 翻译单元一个文件）
 - `crates/`：拆出的大 crate（ext、lexbor、lexbor-html、
   lexbor-unicode、lexbor-encoding-*、uriparser、intl、
-  date、standard、redis），opt-level 0
+  date、standard、redis、dl_test、skeleton），大 crate opt-level 0
 - `NOTES.md`：每轮完整记录与 .phpt 覆盖台账
 - 本地测试、修补脚本与工具只留在本地工作区，不进仓库
 
