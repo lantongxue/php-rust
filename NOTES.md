@@ -17078,20 +17078,123 @@ function count 2,138 -> 2,162, landing e2e indices
 51..55 +1 and >=56 +4 and module count 65 -> 69 in the
 R525-R545 e2es, round46 constant categories +sysvmsg.
 
-## Next round (547): sapi/cgi / WP groups
+## Round 547: sapi/cgi landed (php-cgi bin target)
 
-SysV IPC batch landed; every landable extension is in.
-Framework roadmap (Composer, Laravel, Symfony,
-WordPress) complete. Remaining WP surface not run:
-multisite suite, ajax/ms-files/ms-required groups,
-external-http group. .phpt uncovered 464 by area:
-ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
-ext/com_dotnet 39 (Windows-only, no Linux build either
-side), sapi/cgi 25, ext/dl_test 3, ext/skeleton 3.
-Next: sapi/cgi (largest landable uncovered area;
-zend_test/fpm/phpdbg are test/SAPI surfaces, com_dotnet
-Windows-only), or the WP multisite/ajax groups. Absent
+Mechanism: separate bin target `php-cgi`
+(src/bin/php-cgi.rs driver + src/cgi.rs SAPI callbacks,
+hand-translated cgi_main.c 2,679 lines like the cli-server
+SAPI precedent; not c2rust, no upstream C linked). Driver
+mirrors main(): CGI-env detection, QUERY_STRING getopt
+skip, three php_getopt scans (translated main/getopt.c +
+cgi OPTIONS table), module startup, force_redirect
+security alert (255, no headers), import-env override,
+-T benchmark, per-request init_request_info + scan 3
+(command line only), -a/-C/-e/-f/-i/-l/-m/-q/-v/-w,
+script/positional/stdin dispatch, fopen 403/404 through
+the output layer with immediate FAILURE, lint per-file
+requests (missing terminates, parse error sticky 255
+continues). Harness CGI_MODE parallels SERVER_MODE: SAPI
+name cgi-fcgi / pretty CGI/FastCGI / HTML phpinfo, no
+header handler, sapi_cgi_send_headers (Status line,
+rfc2616/nph, 1023-byte slprintf truncation, first
+Status wins, 304 drops Content-Type), flush, log_message,
+register_variables (env import + PHP_SELF), activate
+(per-host/per-dir/user.ini), deactivate, getenv,
+read_post (stdin, content_length-bounded), read_cookies;
+no HARDCODED_INI, no PHP_CLI_PROCESS_TITLE/STDIN consts/
+cli_*_process_title, dl only in command-line mode,
+$_SERVER not materialized, shebang gated on
+cgi.check_shebang_line, no_headers applied after the
+X-Powered-By block (headers_list keeps it under -q).
+cgi-fcgi module #68 between zip and redis (CGI mode 70
+modules, redis #69; CLI/server redis stays #68), 4
+apache_* functions (environ-scan request headers), 8
+cgi.*/fastcgi.* ini. sapi_activate shim gained the C
+cookie read + HEAD headers_only + activate callback
+(server_context-gated; cli-server unaffected).
+modules_activated now follows C order (0 during
+sapi_activate/hash_environment, 1 after the RINIT block)
+— ext/session's rfc1867 upload-progress callback no
+longer bails during CGI multipart parsing (gh26085 and
+the session CGI group green; session 257/257 both sides,
+was 256 rust vs 257 oracle in the pre-fix probe).
+Gap, honest: FastCGI accept loop (-b bindpath / FastCGI
+socket on stdin, main/fastcgi.c) NOT implemented; -b
+reports the gap on stderr and exits 255. Plain CGI
+(command line + CGI environment) is complete; all 25
+sapi/cgi .phpt exercise it.
+
+Runner (local-only tools/run-phpt.py): sapi_cgi dir;
+isCGI per run-tests.php (CGI/GET/POST/POST_RAW/PUT/
+COOKIE/GZIP_POST/DEFLATE_POST/EXPECTHEADERS), CGI tests
+run `php-cgi -C <ini> -f <file>` with the run-tests CGI
+environment both sides, header-block strip +
+EXPECTHEADERS subset match, TEST_PHP_CGI_EXECUTABLE
+(_ESCAPED) set per side for all tests (session/filter/
+basic spawn php-cgi themselves; previously both-skip).
+296 CGI-mode tests in the set (289 pre-existing + 7
+sapi_cgi); both-fail net -123 (426 -> 303; out 128:
+tests 61, standard 26, filter 16, soap 10, session 7,
+mbstring 6, zlib 1, Zend 1; in 5: sapi_cgi
+apache_request_headers + ghsa-5j3f env both-fail,
+proc_open_multiplex + zlib bug51269 parallel both-fail,
+xml oom_xml_parse_attributes ex-rust-only flake).
+
+Probes vs oracle php-cgi (version string aside):
+-v (cgi-fcgi), -h usage, -m (cgi-fcgi listed; oracle
+needs -d extension=redis.so to match the built-in
+redis), -i HTML phpinfo, $_SERVER/PHP_SELF/argc both
+modes, GET/POST/COOKIE/auth, Location/404/403 status
+lines, header_remove, nph/rfc2616, force_redirect
+alert, fix_pathinfo PATH_INFO fallback (009/010),
+apache_request/response_headers, lint multi-file,
+-s/-w/-a, missing-file 404 block. sapi_cgi .phpt:
+22 pass / 2 both-fail (HTTP_PROXY inherited by the
+test's own spawn pollutes apache_request_headers;
+SNMP MIB-missing stderr noise in ghsa-5j3f, both
+sides) / 1 both-skip (ghsa-3qgc Windows-only), 0
+rust-only in the new area. Set widened 22,340 ->
+22,365/22,804, uncovered 464 -> 439 (zend_test 159,
+fpm 159, phpdbg 76, com_dotnet 39 Windows-only,
+dl_test 3, skeleton 3).
+
+Toolchain incidents, recorded: service restart at
+round start killed baseline + servers (baseline A
+first run 747/750, firebird/snmp/enchant env failures;
+restored via tmp/r546/restore.sh, the 3 single-pass,
+baseline steady 1,178/1,178 with B 339). First final
+run A 743/751: 8 cli_server POST tests empty $_POST —
+the new CGI wiring cleared sapi_module.read_post in
+server mode too; fixed (server keeps server_read_post),
+service restart then killed that final's B run and the
+servers again; restored and final rerun whole. Final
+first run 1,178/1,179 (A 750/751 cli_server head_size
+R65 known flake, single passes; B 339 byte-identical
+md5 81f9e1ac7afef016cfd2b3cc0a734875; small 89; +1 e2e
+round547_cgi_landing). Final total **1,179/1,179**.
+Merged .phpt first run: oracle 19,322 pass / 304 fail /
+2,739 skip, rust 19,317 / 309 / 0 notrun, rust-only 6
+(intl oom x5 steady + sockets socket_send parallel
+flake, single passes; steady 5), oracle-only 1
+(bug54514), both-fail 303. refactor/pure-rust not
+touched; main only. Push scope: src/cgi.rs,
+src/bin/php-cgi.rs, src/harness.rs, src/lib.rs,
+src/zend_alloc_shim.rs, Cargo.toml, README, NOTES.
+
+## Next round (548): dl_test/skeleton, fpm, or WP groups
+
+sapi/cgi landed (plain CGI complete; FastCGI accept
+loop is the recorded gap). Framework roadmap (Composer,
+Laravel, Symfony, WordPress) complete. Remaining WP
+surface not run: multisite suite, ajax/ms-files/
+ms-required groups, external-http group. .phpt
+uncovered 439 by area: ext/zend_test 159, sapi/fpm 159,
+sapi/phpdbg 76, ext/com_dotnet 39 (Windows-only, no
+Linux build either side), ext/dl_test 3, ext/skeleton
+3. Next: dl_test+skeleton small batch, sapi/fpm, or
+the WP multisite/ajax groups; phpinfo Rust identifier
+and H11 exit-code remain queued mainline items. Absent
 surface: igbinary/msgpack/phpser serializers (separate
 PECL extensions), apcu/imagick (PECL, sweep
-candidates). Standing gaps: CGI/FPM/phpdbg SAPIs, JIT,
-preload. README slim.
+candidates). Standing gaps: FastCGI/FPM/phpdbg SAPIs,
+JIT, preload. README slim.

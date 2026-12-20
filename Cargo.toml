@@ -20,6 +20,12 @@ path = "src/lib.rs"
 name = "php"
 path = "src/bin/php.rs"
 
+# Round 547: sapi/cgi landed as its own bin target (php-cgi),
+# mirroring sapi/cgi/php-cgi next to sapi/cli/php.
+[[bin]]
+name = "php-cgi"
+path = "src/bin/php-cgi.rs"
+
 [dependencies]
 libc = "0.2"
 php-c2rust-ext = { path = "crates/ext" }

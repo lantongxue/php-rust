@@ -154,6 +154,7 @@ pub use php_c2rust_uriparser;
 // Round 502: lexbor html, same re-export link trick as round 501.
 pub use php_c2rust_lexbor_html;
 pub mod cli_server;
+pub mod cgi;
 pub mod ps_title;
 pub mod zend_object_handlers;
 pub mod zend_objects;

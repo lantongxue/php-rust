@@ -10,43 +10,51 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-20，第 546 轮）
+## 当前状态（2026-12-20，第 547 轮）
 
-- 第 546 轮完成：**ext/sysvshm + ext/sysvmsg +
-  ext/shmop + ext/sysvsem 一批落地**（4 个 C 翻译
-  单元机械翻译进 crates/ext；C 版 oracle 加
-  `--enable-sysvshm --enable-sysvmsg --enable-shmop
-  --enable-sysvsem` 重建，SysV IPC 系统调用在 libc
-  内，双边都不加链接）。shmop #51（6 函数/Shmop）、
-  sysvmsg #57（7 函数/SysvMessageQueue/5 个 MSG_*
-  常量）、sysvsem #58（4 函数/SysvSemaphore）、
-  sysvshm #59（7 函数/SysvSharedMemory），0 ini；
-  `php -m` 69 个模块，四个扩展的 `--re`/`--ri`
-  与 C 版逐字节一致，共享内存/消息队列/信号量
-  双边实测一致。
-- 本地测试 **1,178/1,178**（A 750、B 339、小目标
-  89；首跑 1,177，round46 常量类别断言过期一处，
-  修正后 A 整跑 749/750、cli_server head_size
-  已知抖动单跑通过）。四扩展的 34 个 .phpt 全部
-  纳入对比：28 过 / 6 双边同跳过（Windows-only、
-  32-bit 等），新区 Rust 独有失败 0。
-- .phpt 对比组 **22,340 / 22,804**，未覆盖 **464**，
-  Rust 独有失败首跑 **7** 个（intl 内存耗尽 5 +
-  bug70198 与 xml oom 并行抖动 2，单跑双边通过，
-  稳态 5）；C 版 19,174 过 / 427 失败 / 2,739
-  跳过，Rust 版 19,168 / 433。可按扩展落地的
-  区域已全部落地，未覆盖只剩 zend_test 159、
-  sapi/fpm 159、sapi/phpdbg 76、com_dotnet 39
-  （Windows-only）、sapi/cgi 25、dl_test 3、
+- 第 547 轮完成：**sapi/cgi 落地**——新增独立
+  bin target `php-cgi`（`src/bin/php-cgi.rs` driver +
+  `src/cgi.rs` SAPI 回调，cgi_main.c 手写翻译，同
+  cli-server SAPI 先例；FastCGI `-b` accept loop
+  本轮未实现，`-b` 报错退出并如实记录）。
+  SAPI 名 `cgi-fcgi`，cgi-fcgi 模块 #68（zip 与
+  redis 之间，CGI 模式 70 个模块、redis #69），
+  4 个 apache_* 函数、8 个 cgi.*/fastcgi.* ini；
+  命令行与 CGI 环境双模式、headers/Status/
+  force_redirect/fix_pathinfo/PATH_INFO、GET/POST/
+  COOKIE/auth、-v/-m/-i/-h/-l/-s/-w/-a/-q/-f/-T
+  与 C 版 oracle php-cgi 探针一致（版本号除外）。
+- 本地测试 **1,179**（A 751、B 339、小目标 89；
+  首跑 1,178/1,179，cli_server head_size 已知
+  抖动单跑通过；新增 round547_cgi_landing e2e
+  子进程实测 CGI 环境 POST/headers/-v/-m/
+  force_redirect/404）。sapi/cgi 25 个 .phpt
+  全部纳入对比：22 过 / 2 双边同失败（本机
+  HTTP_PROXY 环境污染 apache_request_headers、
+  SNMP MIB 缺失噪声 ghsa-5j3f）/ 1 双边同跳过
+  （Windows-only），新区 Rust 独有失败 0。
+  对比组内既有 289 个 CGI 模式测试（--CGI--/
+  --GET--/--POST-- 等）本轮起改走真 php-cgi
+  （run-tests.php 口径），both-fail 因此净减
+  123（426 → 303）；session CGI 上传进度测试
+  （gh26085 等）随之转绿。
+- .phpt 对比组 **22,365 / 22,804**，未覆盖
+  **439**，Rust 独有失败首跑 **6** 个（intl
+  内存耗尽 5 + socket_send 并行抖动 1，单跑
+  通过，稳态 5）；C 版 19,322 过 / 304 失败 /
+  2,739 跳过，Rust 版 19,317 / 309。未覆盖只剩
+  zend_test 159、sapi/fpm 159、sapi/phpdbg 76、
+  com_dotnet 39（Windows-only）、dl_test 3、
   skeleton 3。
-- 下一步：sapi/cgi，或 WP multisite/ajax 测试组。
+- 下一步：dl_test/skeleton 小批，或 sapi/fpm。
   框架路线 Composer → Laravel → Symfony →
   WordPress 已走完。
 
 ## 已落地
 
 Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI SAPI
-（含 `-S` 内置服务器）、opcache（除 JIT），以及扩展：
+（含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，除 FastCGI
+`-b` accept loop）、opcache（除 JIT），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
@@ -75,10 +83,10 @@ bz2（10 函数，compress.bzip2:// wrapper + bzip2 stream filter，libbz2 1.0.8
 pdo_odbc（Pdo\Odbc，unixODBC 2.3.12，sqliteodbc 驱动实测）、
 gettext（10 函数，glibc libintl）、
 shmop（6 函数/Shmop）、sysvmsg（7 函数/SysvMessageQueue/5 常量）、
-sysvsem（4 函数/SysvSemaphore）、sysvshm（7 函数/SysvSharedMemory）。
+sysvsem（4 函数/SysvSemaphore）、sysvshm（7 函数/SysvSharedMemory）、
+cgi-fcgi（4 函数/8 ini，php-cgi 双模式）。
 
-仍阻塞：JIT、
-preload、CGI/FPM/phpdbg 等其它 SAPI。
+仍阻塞：JIT、preload、FastCGI accept loop、FPM/phpdbg 等其它 SAPI。
 
 ## 构建与测试
 
@@ -87,7 +95,8 @@ preload、CGI/FPM/phpdbg 等其它 SAPI。
 export PATH="$HOME/.cargo/bin:$PATH"
 export TMPDIR=$PWD/tmp          # /tmp 只有 512M 且会清，用项目内 tmp
 
-cargo build --release -j1 --bin php   # 产物 target/release/php
+cargo build --release -j1 --bin php --bin php-cgi
+# 产物 target/release/php 与 target/release/php-cgi
 ```
 
 不要用 `cargo test --release --workspace`：lib target 的 codegen

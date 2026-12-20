@@ -969,7 +969,22 @@ pub unsafe extern "C" fn sapi_activate() {
     if let Some(input_filter_init) = (*module).input_filter_init {
         input_filter_init();
     }
+    // Round 547: sapi_activate's cookie read + HEAD handling +
+    // activate callback (main/SAPI.c:471-490). The cli-server
+    // fills cookie_data itself and has no read_cookies/activate,
+    // so these are CGI-only in practice; the plain CLI has
+    // server_context NULL and skips the whole block, like C.
     if !(*sg).server_context.is_null() {
+        if let Some(read_cookies) = (*module).read_cookies {
+            (*sg).request_info.cookie_data = read_cookies();
+        }
+        let method0 = (*sg).request_info.request_method;
+        (*sg).request_info.headers_only = !method0.is_null()
+            && unsafe { ::std::ffi::CStr::from_ptr(method0) }.to_bytes()
+                == b"HEAD";
+        if let Some(activate) = (*module).activate {
+            activate();
+        }
         let method = (*sg).request_info.request_method;
         let content_type = (*sg).request_info.content_type;
         let is_post = !method.is_null()
