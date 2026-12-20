@@ -146,4 +146,8 @@ fn main() {
     // the same way; LIBRARY_PATH/LD_LIBRARY_PATH carry the
     // extracted lib dir).
     println!("cargo:rustc-link-lib=odbc");
+    // Round 545: ext/gettext needs no link line: glibc
+    // libintl symbols (dcgettext/textdomain/...) live in
+    // libc itself; oracle rebuilt --with-gettext links no
+    // -lintl either (ldd shows none).
 }

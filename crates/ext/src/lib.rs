@@ -383,3 +383,8 @@ pub mod ext_bz2_bz2_filter;
 pub mod ext_pdo_odbc_pdo_odbc;
 pub mod ext_pdo_odbc_odbc_driver;
 pub mod ext_pdo_odbc_odbc_stmt;
+// Round 545: ext/gettext (1 C TU c2rust-translated;
+// oracle rebuilt --with-gettext, glibc libintl present
+// (/usr/include/libintl.h, symbols in libc, no -lintl
+// either side)).
+pub mod ext_gettext_gettext;

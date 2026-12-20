@@ -16864,3 +16864,116 @@ surface: igbinary/msgpack/phpser serializers (separate
 PECL extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 545 (2026-12-20): ext/gettext landed
+
+ext/gettext's 1 C TU (gettext.c, 268 C lines) mechanically
+c2rust-translated into crates/ext (5,062 Rust lines incl.
+fixups: opaque forward decls, ext_functions visibility).
+Oracle rebuilt with its original configure options plus
+--with-gettext, no php-src modification; glibc libintl
+present (/usr/include/libintl.h, dcgettext/textdomain
+symbols in libc itself), neither side links -lintl
+(build.rs records the no-link note). Transpile defines
+match the oracle php_config.h exactly (HAVE_LIBINTL,
+HAVE_DCNGETTEXT, HAVE_DNGETTEXT, HAVE_NGETTEXT).
+Surface (probed --re/--ri, byte-identical oracle vs
+rust): gettext #23, 10 functions (textdomain, gettext,
+_, dgettext, dcgettext, bindtextdomain, ngettext,
+dngettext, dcngettext, bind_textdomain_codeset),
+0 classes, 0 constants, 0 ini, no deps, version
+8.5.15-dev, --ri "GetText Support => enabled". 65
+modules, redis last #64, cli_server 65; gmp..zip
+renumbered +1 (42 module numbers).
+get_loaded_extensions order (...,gd,gettext,gmp,...),
+all 2,138 internal functions (textdomain..
+bind_textdomain_codeset between imageresolution and
+gmp_init), 306 declared classes and constant
+categories (unchanged, gettext has no constants)
+byte-identical (dump probe); php -m identical both
+sides (65 modules). gen-shim audit: no gettext symbol
+in either shim file, nothing stubbed. No MINIT/RINIT/
+RSHUTDOWN in the C module entry; the function table is
+registered in phase 1 between gd and gmp. Live e2e
+identical both sides with LOCPATH locales
+(en_US.UTF-8, en_US, fi_FI, de_DE, fr_FR compiled
+with localedef into tmp/r545/locales; system has only
+C/C.utf8/POSIX) and the php-src .mo fixtures:
+extension/reflection counts, setlocale, bindtextdomain/
+textdomain, gettext/_/dgettext/dcgettext translation,
+bind_textdomain_codeset, dngettext/dcngettext/ngettext
+plurals (Produkt/Produkte), empty-domain ValueError.
+
+Its 20 .phpt join the comparison set: 19 pass / 1
+both-skip (gh25584, needs opcache JIT via
+--EXTENSIONS--), 0 rust-only in the new area. Locale
+parity: both sides run with LOCPATH=tmp/r545/locales
+so the en_US.UTF-8/fi_FI/de_DE/fr_FR/en_US SKIPIFs
+pass and the .mo fixtures are exercised (bug66267
+locale switching included). Set widened 22,286 ->
+22,306/22,804, uncovered 518 -> 498 (22,306 + 498 =
+22,804; com_dotnet 39 Windows-only remains inside
+the 498).
+
+Toolchain: service restarts interrupted this round
+three times (baseline during scanner B, dropping the
+system symlinks; the merged .phpt run during rest3;
+the rest3 rerun, killing the PG/LDAP/snmpd servers),
+each restored and the interrupted part rerun whole.
+The first merged .phpt run completed with the servers
+down (oracle 18,848 pass / 425 fail / 3,033 skip,
+ldap/pgsql/pdo_pgsql/enchant/snmp mostly both-skip)
+and was discarded for those chunks; rest3+snmp reran
+twice more (enchant provider/dict links relinked,
+chmod o+x /home/hatch for postgres as nobody, slapd/
+snmpd restarted with their extracted LD_LIBRARY_PATH).
+First complete merged .phpt run: oracle 19,146 pass /
+427 fail / 2,733 skip, rust 19,141 / 432 / 0 notrun,
+rust-only 6 first-run (intl oom x5 unchanged vs R544
+steady, plus standard proc_open_multiplex parallel
+flake; single-run both sides pass, steady rust-only
+5), oracle-only 1 (bug54514), both-fail 426 (in: 1 =
+intl bug67052, passes single-run both sides, out: 0
+vs R544). kind-diff vs R544: 16 (string(N) 4,
+truncation 6, mail_log 2, unclassified 4 = exif
+bug68113-mb pid-length x2 + phar gh20732 chunk-cwd
+x2). refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): first run 1,174/1,176 (A 747/748 known
+cli_server head_size R65 flake, B 338/339 snmp
+/var/lib/snmp creation noise after the restart, small
+89; both singles pass, steady 1,176/1,176). Final
+clean sequential first run: 1,175/1,177 (A 747/749:
+modes31 --re json number assertion stale #27 -> #28,
+corrected to the oracle-measured value, plus
+cli_server router_path R63 flake; B 339 byte-identical
+md5 81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+Singles pass; A rerun whole: see below. Final total
+**1,177/1,177** (A 749 incl. +1 e2e
+round545_gettext_landing, B 339, small 89). Stale
+expectations corrected to oracle-measured values
+before the final run: php -m +gettext, loaded-
+extension order +gettext at 23 with 23..63 renumbered,
+modes31 module-number table +gettext #23, function
+count 2,128 -> 2,138, landing e2e indices >=23 +1
+and module count 64 -> 65 in the R525-R544 e2es.
+
+## Next round (546): largest uncovered extension / WP groups
+
+gettext landed. Framework roadmap (Composer, Laravel,
+Symfony, WordPress) complete. Remaining WP surface not
+run: multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 498 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/com_dotnet 39 (Windows-only, no Linux build either
+side), sapi/cgi 25, ext/sysvshm 17, ext/sysvmsg 9,
+ext/shmop 6, ext/dl_test 3, ext/skeleton 3,
+ext/sysvsem 2. Next: sapi/cgi (largest landable
+uncovered area; zend_test/fpm/phpdbg are test/SAPI
+surfaces, com_dotnet Windows-only) or ext/sysvshm, or
+the WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), apcu/imagick (PECL, sweep candidates).
+Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
+README slim.
