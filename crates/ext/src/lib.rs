@@ -388,3 +388,12 @@ pub mod ext_pdo_odbc_odbc_stmt;
 // (/usr/include/libintl.h, symbols in libc, no -lintl
 // either side)).
 pub mod ext_gettext_gettext;
+// Round 546: ext/sysvshm + ext/sysvmsg + ext/shmop +
+// ext/sysvsem (4 C TUs c2rust-translated; oracle rebuilt
+// --enable-sysvshm --enable-sysvmsg --enable-shmop
+// --enable-sysvsem; SysV IPC syscalls in libc, no extra
+// link either side).
+pub mod ext_sysvshm_sysvshm;
+pub mod ext_sysvmsg_sysvmsg;
+pub mod ext_shmop_shmop;
+pub mod ext_sysvsem_sysvsem;

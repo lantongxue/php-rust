@@ -138,6 +138,10 @@ use php_c2rust_ext::ext_readline_readline as readline;
 use php_c2rust_ext::ext_readline_readline_cli as readline_cli;
 use php_c2rust_ext::ext_bz2_bz2 as bz2;
 use php_c2rust_ext::ext_pdo_odbc_pdo_odbc as pdoodbc;
+use php_c2rust_ext::ext_sysvshm_sysvshm as sysvshm;
+use php_c2rust_ext::ext_sysvmsg_sysvmsg as sysvmsg;
+use php_c2rust_ext::ext_shmop_shmop as shmop;
+use php_c2rust_ext::ext_sysvsem_sysvsem as sysvsem;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -442,18 +446,18 @@ const SPL_MODULE_NUMBER: ::core::ffi::c_int = 31;
 const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 49;
 const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 35;
 const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 50;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 51;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 54;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 52;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 55;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 59;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 60;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 61;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 63;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 64;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 65;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 63;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 67;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
 const DOM_MODULE_NUMBER: ::core::ffi::c_int = 14;
@@ -494,8 +498,8 @@ const INTL_MODULE_NUMBER: ::core::ffi::c_int = 27;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 57;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 58;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 61;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 62;
 const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 33;
 const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 32;
 const PDO_MODULE_NUMBER: ::core::ffi::c_int = 37;
@@ -529,7 +533,7 @@ const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 46;
 // redis 42 -> 45, cli_server 43 -> 46.
 const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 9;
 const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 17;
-const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 55;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 56;
 // Round 528: ldap #22, pdo_pgsql #31, pgsql #33 (probed oracle
 // --re; oracle rebuilt --with-pdo-pgsql --with-pgsql --with-ldap
 // --with-ldap-sasl, libpq 16.16 + OpenLDAP 2.6.10 both sides).
@@ -539,8 +543,8 @@ const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 55;
 const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 29;
 const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 42;
 const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 44;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 64;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 65;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 68;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 69;
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
@@ -555,12 +559,12 @@ const BZ2_MODULE_NUMBER: ::core::ffi::c_int = 8;
 // --enable-soap, 2 functions, 8 classes, 81 constants, 5 ini).
 // sockets..zip +1, redis 49 -> 50, cli_server 50 -> 51.
 // 51 modules.
-const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 53;
+const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 54;
 // Round 532: xsl #49 (probed oracle --re; oracle rebuilt
 // --with-xsl, 0 functions, XSLTProcessor, 14 constants, 0 ini,
 // deps libxml+dom Required). zip 49 -> 50, redis 50 -> 51,
 // cli_server 51 -> 52. 52 modules.
-const XSL_MODULE_NUMBER: ::core::ffi::c_int = 62;
+const XSL_MODULE_NUMBER: ::core::ffi::c_int = 66;
 // Round 533: ftp #17 (probed oracle --re; oracle rebuilt
 // --enable-ftp, 36 functions, FTP\Connection, 11 constants,
 // 0 ini, FTPS enabled via openssl). gd..zip +1, redis
@@ -589,7 +593,7 @@ const ODBC_MODULE_NUMBER: ::core::ffi::c_int = 34;
 // --with-tidy, libtidy 5.6.0, 24 functions, 2 classes
 // tidy + tidyNode, 161 constants, 2 ini). tokenizer..zip +1,
 // redis 55 -> 56, cli_server 56 -> 57. 57 modules.
-const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 56;
+const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 60;
 // Round 538: PDO_Firebird #35 (probed oracle --re PDO_Firebird;
 // oracle rebuilt --with-pdo-firebird, Firebird 3.0.11 client,
 // 0 functions, 1 class Pdo\Firebird, 0 module constants, 0 ini,
@@ -600,7 +604,7 @@ const PDO_FIREBIRD_MODULE_NUMBER: ::core::ffi::c_int = 39;
 // --with-snmp, net-snmp 5.9.4.pre2, 24 functions, 2 classes
 // SNMP + SNMPException, 21 constants, 0 ini, dep spl Required).
 // soap..zip +1, redis 57 -> 58, cli_server 58 -> 59. 59 modules.
-const SNMP_MODULE_NUMBER: ::core::ffi::c_int = 52;
+const SNMP_MODULE_NUMBER: ::core::ffi::c_int = 53;
 // Round 540: enchant #14 (probed oracle --re enchant; oracle
 // rebuilt --with-enchant, libenchant 2.3.3, 25 functions,
 // 2 classes EnchantBroker + EnchantDictionary, 3 constants,
@@ -620,6 +624,19 @@ const PDO_DBLIB_MODULE_NUMBER: ::core::ffi::c_int = 38;
 // pdo_pgsql..zip +1, redis 62 -> 63, cli_server 63 -> 64.
 // 64 modules.
 const PDO_ODBC_MODULE_NUMBER: ::core::ffi::c_int = 41;
+// Round 546: shmop #51, sysvmsg #57, sysvsem #58,
+// sysvshm #59 (probed oracle --re each; oracle rebuilt
+// --enable-sysvshm --enable-sysvmsg --enable-shmop
+// --enable-sysvsem, SysV IPC in libc). shmop 6 functions
+// + Shmop, sysvmsg 7 functions + SysvMessageQueue + 5
+// MSG_* constants, sysvsem 4 functions + SysvSemaphore,
+// sysvshm 7 functions + SysvSharedMemory; 0 ini each, no
+// deps. SimpleXML..sodium +1, tidy..zip +4, redis
+// 64 -> 68, cli_server 65 -> 69. 69 modules.
+const SHMOP_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const SYSVMSG_MODULE_NUMBER: ::core::ffi::c_int = 57;
+const SYSVSEM_MODULE_NUMBER: ::core::ffi::c_int = 58;
+const SYSVSHM_MODULE_NUMBER: ::core::ffi::c_int = 59;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -2943,6 +2960,21 @@ pub unsafe fn request_startup() {
         odbc::odbc_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         odbc::odbc_module_entry.module_number = ODBC_MODULE_NUMBER;
+        // Round 546: shmop (#51) + sysvmsg (#57) + sysvsem
+        // (#58) + sysvshm (#59) entries, stamped like the
+        // others.
+        shmop::shmop_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        shmop::shmop_module_entry.module_number = SHMOP_MODULE_NUMBER;
+        sysvmsg::sysvmsg_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sysvmsg::sysvmsg_module_entry.module_number = SYSVMSG_MODULE_NUMBER;
+        sysvsem::sysvsem_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sysvsem::sysvsem_module_entry.module_number = SYSVSEM_MODULE_NUMBER;
+        sysvshm::sysvshm_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sysvshm::sysvshm_module_entry.module_number = SYSVSHM_MODULE_NUMBER;
         // Round 537: tidy entry (#48), stamped like the others.
         tidy::tidy_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -3262,6 +3294,13 @@ pub unsafe fn request_startup() {
             "exif",
             std::mem::transmute(&raw mut exif::exif_module_entry),
         );
+        // Round 546: shmop between exif and SimpleXML (probed
+        // oracle get_loaded_extensions: ...,exif,shmop,
+        // SimpleXML,...).
+        registry_add(
+            "shmop",
+            std::mem::transmute(&raw mut shmop::shmop_module_entry),
+        );
         registry_add(
             "simplexml",
             std::mem::transmute(&raw mut sx::simplexml_module_entry),
@@ -3288,6 +3327,21 @@ pub unsafe fn request_startup() {
         registry_add(
             "sodium",
             std::mem::transmute(&raw mut sodium::sodium_module_entry),
+        );
+        // Round 546: sysvmsg/sysvsem/sysvshm between sodium
+        // and tidy (probed oracle get_loaded_extensions:
+        // ...,sodium,sysvmsg,sysvsem,sysvshm,tidy,...).
+        registry_add(
+            "sysvmsg",
+            std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry),
+        );
+        registry_add(
+            "sysvsem",
+            std::mem::transmute(&raw mut sysvsem::sysvsem_module_entry),
+        );
+        registry_add(
+            "sysvshm",
+            std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry),
         );
         // Round 537: tidy between sodium and tokenizer
         // (probed oracle get_loaded_extensions: ...,sodium,tidy,
@@ -4008,6 +4062,21 @@ pub unsafe fn request_startup() {
     );
     assert_eq!(result, api::SUCCESS);
 
+    // Round 546: shmop table (6 entries) — insertion order
+    // after session, before simplexml (probed
+    // get_defined_functions: session_start,
+    // shmop_open..shmop_delete, simplexml_load_file).
+    set_current_module(std::mem::transmute(&raw mut shmop::shmop_module_entry));
+    let shmoptable = &raw const shmop::ext_functions as *const shmop::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(shmoptable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
     // simplexml table (3 entries) — insertion order after session
     // (round 493; probed get_defined_functions: simplexml_* after
     // session_start, before socket_select).
@@ -4072,6 +4141,51 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(sodiumtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 546: sysvmsg table (7 entries) — insertion
+    // order after sodium, before sysvsem (probed
+    // get_defined_functions: sodium_crypto_scalarmult_base,
+    // msg_get_queue..msg_queue_exists, sem_get).
+    set_current_module(std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry));
+    let sysvmsgtable = &raw const sysvmsg::ext_functions as *const sysvmsg::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sysvmsgtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 546: sysvsem table (4 entries) — insertion
+    // order after sysvmsg, before sysvshm (probed
+    // get_defined_functions: msg_queue_exists,
+    // sem_get..sem_remove, shm_attach).
+    set_current_module(std::mem::transmute(&raw mut sysvsem::sysvsem_module_entry));
+    let sysvsemtable = &raw const sysvsem::ext_functions as *const sysvsem::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sysvsemtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 546: sysvshm table (7 entries) — insertion
+    // order after sysvsem, before tidy (probed
+    // get_defined_functions: sem_remove,
+    // shm_attach..shm_remove_var, tidy_parse_string).
+    set_current_module(std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry));
+    let sysvshmtable = &raw const sysvshm::ext_functions as *const sysvshm::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sysvshmtable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -5518,6 +5632,16 @@ pub unsafe fn request_startup() {
     let result = exif::zm_startup_exif(0, EXIF_MODULE_NUMBER);
     assert_eq!(result, exif::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 546: shmop MINIT, per request, between exif and
+    // SimpleXML (probed oracle classes ...,PropertyHookType,
+    // Shmop,SimpleXMLElement,...). Registers Shmop
+    // (create_object/get_constructor/free_obj, clone NULL);
+    // no constants/ini/GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in
+    // the C module entry.
+    set_current_module(std::mem::transmute(&raw mut shmop::shmop_module_entry));
+    let result = shmop::zm_startup_shmop(0, SHMOP_MODULE_NUMBER);
+    assert_eq!(result, shmop::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 493: SimpleXML MINIT, per request (deps: libxml + spl
     // Required). Registers SimpleXMLElement + SimpleXMLIterator
     // and the libxml export handler; no constants, no ini
@@ -5577,6 +5701,38 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut sodium::sodium_module_entry));
     let result = sodium::zm_startup_sodium(0, SODIUM_MODULE_NUMBER);
     assert_eq!(result, sodium::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 546: sysvmsg MINIT, per request, between sodium
+    // and sysvsem (probed oracle classes ...,SodiumException,
+    // SysvMessageQueue,SysvSemaphore,...; constant
+    // categories ...,sodium,sysvmsg,tidy,...). Registers
+    // SysvMessageQueue + the 5 MSG_* constants; no
+    // ini/GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
+    // entry.
+    set_current_module(std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry));
+    let result = sysvmsg::zm_startup_sysvmsg(0, SYSVMSG_MODULE_NUMBER);
+    assert_eq!(result, sysvmsg::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 546: sysvsem MINIT, per request, between
+    // sysvmsg and sysvshm (probed oracle classes
+    // ...,SysvMessageQueue,SysvSemaphore,SysvSharedMemory,
+    // ...). Registers SysvSemaphore; no constants/ini/
+    // GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
+    // entry.
+    set_current_module(std::mem::transmute(&raw mut sysvsem::sysvsem_module_entry));
+    let result = sysvsem::zm_startup_sysvsem(0, SYSVSEM_MODULE_NUMBER);
+    assert_eq!(result, sysvsem::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 546: sysvshm MINIT, per request, between
+    // sysvsem and tidy (probed oracle classes
+    // ...,SysvSemaphore,SysvSharedMemory,tidy,...).
+    // Registers SysvSharedMemory and reads the
+    // sysvshm.init_mem config (cfg_get_long, default
+    // 10000; not an ini entry); no constants/ini/GINIT/
+    // RINIT/RSHUTDOWN/MSHUTDOWN in the C module entry.
+    set_current_module(std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry));
+    let result = sysvshm::zm_startup_sysvshm(0, SYSVSHM_MODULE_NUMBER);
+    assert_eq!(result, sysvshm::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 537: tidy MINIT, per request, between sodium and
     // tokenizer (probed oracle classes ...,SodiumException,

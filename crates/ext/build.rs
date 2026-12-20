@@ -150,4 +150,8 @@ fn main() {
     // libintl symbols (dcgettext/textdomain/...) live in
     // libc itself; oracle rebuilt --with-gettext links no
     // -lintl either (ldd shows none).
+    // Round 546: ext/sysvshm/sysvmsg/shmop/sysvsem need no
+    // link line: shmget/msgget/semget/... are libc symbols;
+    // oracle rebuilt with the four --enable- flags links
+    // nothing extra either.
 }

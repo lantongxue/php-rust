@@ -16977,3 +16977,121 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: CGI/FPM/phpdbg SAPIs, JIT, preload.
 README slim.
+
+## Round 546 (2026-12-20): ext/sysvshm+sysvmsg+shmop+sysvsem batch landed
+
+The four small SysV IPC extensions landed in one numbered
+round (precedent multi-extension rounds): 4 C TUs
+(sysvshm.c 472, sysvmsg.c 437, shmop.c 337, sysvsem.c
+366 C lines) mechanically c2rust-translated into
+crates/ext (3,335 + 4,819 + 3,773 + 2,429 = 14,356 Rust
+lines incl. fixups: opaque forward decls, ext_functions
+visibility). Oracle rebuilt with its original configure
+options plus --enable-sysvshm --enable-sysvmsg
+--enable-shmop --enable-sysvsem, no php-src modification;
+SysV IPC syscalls (shmget/msgget/semget/...) are in libc,
+neither side links anything extra (build.rs records the
+no-link note). Transpile defines match the oracle
+php_config.h exactly (HAVE_SYSVSHM, HAVE_SYSVMSG,
+HAVE_SHMOP, HAVE_SYSVSEM; HAVE_UNION_SEMUN undef, the
+sysvsem TU carries its own union). SysV IPC verified
+working in this sandbox before landing (shm/msg/sem
+create/use/remove via libc, leftovers cleaned; the
+.phpt runs leave key-0/1 segments behind, removed with
+ipcrm between runs). Surface (probed --re/--ri each,
+byte-identical oracle vs rust): shmop #51 (6 functions,
+Shmop, 0 constants, 0 ini), sysvmsg #57 (7 functions,
+SysvMessageQueue, 5 MSG_* constants, 0 ini), sysvsem
+#58 (4 functions, SysvSemaphore, 0 constants, 0 ini),
+sysvshm #59 (7 functions, SysvSharedMemory, 0
+constants, 0 ini; sysvshm.init_mem is cfg_get_long in
+the MINIT, not an ini entry), no deps, version
+8.5.15-dev, --ri "<ext> support => enabled" each. 69
+modules, redis last #68, cli_server 69; SimpleXML..
+sodium renumbered +1, tidy..zip +4 (15 module numbers).
+get_loaded_extensions order (...,exif,shmop,SimpleXML,
+...,sodium,sysvmsg,sysvsem,sysvshm,tidy,...), all 2,162
+internal functions (shmop_open..shmop_delete after
+session_start; msg_get_queue..msg_queue_exists,
+sem_get..sem_remove, shm_attach..shm_remove_var between
+sodium_crypto_scalarmult_base and tidy_parse_string),
+310 declared classes (Shmop after PropertyHookType;
+SysvMessageQueue/SysvSemaphore/SysvSharedMemory between
+SodiumException and tidy) and constant categories
+(sysvmsg:5 between sodium and tidy) byte-identical
+(dump probe); php -m identical both sides (69 modules).
+gen-shim audit: no sysvshm/sysvmsg/shmop/sysvsem symbol
+in either shim file, nothing stubbed. Each MINIT runs
+per request at its oracle position (shmop between exif
+and SimpleXML; sysvmsg/sysvsem/sysvshm between sodium
+and tidy), registering its class (create_object/
+get_constructor/free_obj, clone NULL) and, for sysvmsg,
+the 5 constants; no RINIT/RSHUTDOWN/MSHUTDOWN/GINIT in
+any of the four C module entries. Live e2e identical
+both sides: extension/reflection counts, shmop
+open/write/read/delete, shm_attach/put_var/has_var/
+get_var/remove_var/remove/detach, msg queue
+send/receive/stat/remove + MSG_* values, sem
+get/acquire/release/remove, constructor guards.
+
+Their 34 .phpt join the comparison set: 28 pass / 6
+both-skip (shmop 3 Windows-only, sysvshm 3 incl.
+bug72858 32-bit-only), 0 rust-only in the new area
+(sysvshm 14/17, sysvmsg 9/9, shmop 3/6, sysvsem 2/2).
+Set widened 22,306 -> 22,340/22,804, uncovered 498 ->
+464 (22,340 + 464 = 22,804; com_dotnet 39 Windows-only
+remains inside the 464). All landable-extension .phpt
+are now covered; the uncovered remainder is test/SAPI
+surfaces only.
+
+Toolchain: one service restart interrupted the first
+merged .phpt run (dropping the system symlinks and
+killing the PG/LDAP/snmpd servers); symlinks and servers
+were restored and the whole chunk run rerun. First
+complete merged .phpt run: oracle 19,174 pass / 427
+fail / 2,739 skip, rust 19,168 / 433 / 0 notrun,
+rust-only 7 first-run (intl oom x5 unchanged vs R545
+steady, plus standard bug70198 and xml
+oom_xml_parse_attributes parallel flakes; single-run
+both sides pass, steady rust-only 5), oracle-only 1
+(bug54514), both-fail 426 (in: 0, out: 0 vs R545).
+refactor/pure-rust not touched; main only.
+
+Baseline clean sequential (pre-change tree, builds
+RC=0): first run 1,176/1,177 (A 748/749 known
+cli_server router_path R63 flake, B 339, small 89;
+single passes, steady 1,177/1,177). Final clean
+sequential first run: 1,177/1,178 (A 749/750: round46
+constant-category assertion stale, missing the new
+sysvmsg category, corrected to the oracle-measured
+value; B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89). A rerun
+whole: 749/750 (known cli_server head_size R65 flake;
+single passes). Final total **1,178/1,178** (A 750
+incl. +1 e2e round546_sysv_ipc_landing covering the
+batch, B 339, small 89). Stale expectations corrected
+to oracle-measured values: php -m +shmop/sysvmsg/
+sysvsem/sysvshm, loaded-extension order +shmop at 51
+and +sysvmsg/sysvsem/sysvshm at 57/58/59 with the tail
+renumbered, modes31 module-number table likewise,
+function count 2,138 -> 2,162, landing e2e indices
+51..55 +1 and >=56 +4 and module count 65 -> 69 in the
+R525-R545 e2es, round46 constant categories +sysvmsg.
+
+## Next round (547): sapi/cgi / WP groups
+
+SysV IPC batch landed; every landable extension is in.
+Framework roadmap (Composer, Laravel, Symfony,
+WordPress) complete. Remaining WP surface not run:
+multisite suite, ajax/ms-files/ms-required groups,
+external-http group. .phpt uncovered 464 by area:
+ext/zend_test 159, sapi/fpm 159, sapi/phpdbg 76,
+ext/com_dotnet 39 (Windows-only, no Linux build either
+side), sapi/cgi 25, ext/dl_test 3, ext/skeleton 3.
+Next: sapi/cgi (largest landable uncovered area;
+zend_test/fpm/phpdbg are test/SAPI surfaces, com_dotnet
+Windows-only), or the WP multisite/ajax groups. Absent
+surface: igbinary/msgpack/phpser serializers (separate
+PECL extensions), apcu/imagick (PECL, sweep
+candidates). Standing gaps: CGI/FPM/phpdbg SAPIs, JIT,
+preload. README slim.
