@@ -4,6 +4,8 @@ use core::mem::MaybeUninit;
 
 mod stream;
 pub use stream::{DecodeProgress, DecodeStatus, StreamDecoder};
+mod stream_encode;
+pub use stream_encode::{EncodeProgress, StreamEncoder};
 
 const MAX_LINE: usize = 75;
 const HEX: &[u8; 16] = b"0123456789ABCDEF";
