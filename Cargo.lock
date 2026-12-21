@@ -165,6 +165,7 @@ dependencies = [
  "php-hash-algorithms",
  "php-password-kdf",
  "php-quoted-printable",
+ "php-uuencode",
 ]
 
 [[package]]
@@ -198,6 +199,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-random-algorithms"
+version = "0.1.0"
+
+[[package]]
+name = "php-uuencode"
 version = "0.1.0"
 
 [[package]]

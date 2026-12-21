@@ -1631,225 +1631,24 @@ unsafe extern "C" fn zend_string_efree(mut s: *mut zend_string) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_uuencode(
-    mut src: *const ::core::ffi::c_char,
-    mut src_len: size_t,
+    src: *const ::core::ffi::c_char,
+    src_len: size_t,
 ) -> *mut zend_string {
-    let mut len: size_t = 45 as size_t;
-    let mut p: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
-    let mut s: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-    let mut e: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-    let mut ee: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-    let mut dest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    dest = zend_string_safe_alloc(
-        src_len.wrapping_div(2 as size_t),
-        3 as size_t,
-        46 as size_t,
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    p = &raw mut (*dest).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
-    s = src as *mut ::core::ffi::c_uchar;
-    e = s.offset(src_len as isize);
-    while s.offset(3 as ::core::ffi::c_int as isize) < e {
-        ee = s.offset(len as isize);
-        if ee > e {
-            ee = e;
-            len = ee.offset_from(s) as ::core::ffi::c_long as size_t;
-            if len.wrapping_rem(3 as size_t) != 0 {
-                ee = s.offset(
-                    (floor(
-                        len as ::core::ffi::c_double
-                            / 3 as ::core::ffi::c_int as ::core::ffi::c_double,
-                    ) * 3 as ::core::ffi::c_int as ::core::ffi::c_double)
-                        as ::core::ffi::c_int as isize,
-                );
-            }
-        }
-        let fresh7 = p;
-        p = p.offset(1);
-        *fresh7 = (if len != 0 {
-            (len & 0o77 as size_t).wrapping_add(' ' as i32 as size_t)
-        } else {
-            '`' as i32 as size_t
-        }) as ::core::ffi::c_uchar;
-        while s < ee {
-            let fresh8 = p;
-            p = p.offset(1);
-            *fresh8 = (if *s as ::core::ffi::c_int >> 2 as ::core::ffi::c_int != 0 {
-                (*s as ::core::ffi::c_int >> 2 as ::core::ffi::c_int & 0o77 as ::core::ffi::c_int)
-                    + ' ' as i32
-            } else {
-                '`' as i32
-            }) as ::core::ffi::c_uchar;
-            let fresh9 = p;
-            p = p.offset(1);
-            *fresh9 = (if (*s as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                & 0o60 as ::core::ffi::c_int
-                | *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    >> 4 as ::core::ffi::c_int
-                    & 0o17 as ::core::ffi::c_int
-                != 0
-            {
-                (((*s as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                    & 0o60 as ::core::ffi::c_int
-                    | *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                        >> 4 as ::core::ffi::c_int
-                        & 0o17 as ::core::ffi::c_int)
-                    & 0o77 as ::core::ffi::c_int)
-                    + ' ' as i32
-            } else {
-                '`' as i32
-            }) as ::core::ffi::c_uchar;
-            let fresh10 = p;
-            p = p.offset(1);
-            *fresh10 = (if (*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
-                << 2 as ::core::ffi::c_int
-                & 0o74 as ::core::ffi::c_int
-                | *s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    >> 6 as ::core::ffi::c_int
-                    & 0o3 as ::core::ffi::c_int
-                != 0
-            {
-                (((*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
-                    << 2 as ::core::ffi::c_int
-                    & 0o74 as ::core::ffi::c_int
-                    | *s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                        >> 6 as ::core::ffi::c_int
-                        & 0o3 as ::core::ffi::c_int)
-                    & 0o77 as ::core::ffi::c_int)
-                    + ' ' as i32
-            } else {
-                '`' as i32
-            }) as ::core::ffi::c_uchar;
-            let fresh11 = p;
-            p = p.offset(1);
-            *fresh11 = (if *s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                & 0o77 as ::core::ffi::c_int
-                != 0
-            {
-                (*s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    & 0o77 as ::core::ffi::c_int
-                    & 0o77 as ::core::ffi::c_int)
-                    + ' ' as i32
-            } else {
-                '`' as i32
-            }) as ::core::ffi::c_uchar;
-            s = s.offset(3 as ::core::ffi::c_int as isize);
-        }
-        if len == 45 as size_t {
-            let fresh12 = p;
-            p = p.offset(1);
-            *fresh12 = '\n' as i32 as ::core::ffi::c_uchar;
-        }
-    }
-    if s < e {
-        if len == 45 as size_t {
-            let fresh13 = p;
-            p = p.offset(1);
-            *fresh13 = (if e.offset_from(s) as ::core::ffi::c_long != 0 {
-                (e.offset_from(s) as ::core::ffi::c_long & 0o77 as ::core::ffi::c_long)
-                    + ' ' as i32 as ::core::ffi::c_long
-            } else {
-                '`' as i32 as ::core::ffi::c_long
-            }) as ::core::ffi::c_uchar;
-            len = 0 as size_t;
-        }
-        let fresh14 = p;
-        p = p.offset(1);
-        *fresh14 = (if *s as ::core::ffi::c_int >> 2 as ::core::ffi::c_int != 0 {
-            (*s as ::core::ffi::c_int >> 2 as ::core::ffi::c_int & 0o77 as ::core::ffi::c_int)
-                + ' ' as i32
-        } else {
-            '`' as i32
-        }) as ::core::ffi::c_uchar;
-        let fresh15 = p;
-        p = p.offset(1);
-        *fresh15 = (if (*s as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            & 0o60 as ::core::ffi::c_int
-            | *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                >> 4 as ::core::ffi::c_int
-                & 0o17 as ::core::ffi::c_int
-            != 0
-        {
-            (((*s as ::core::ffi::c_int) << 4 as ::core::ffi::c_int & 0o60 as ::core::ffi::c_int
-                | *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    >> 4 as ::core::ffi::c_int
-                    & 0o17 as ::core::ffi::c_int)
-                & 0o77 as ::core::ffi::c_int)
-                + ' ' as i32
-        } else {
-            '`' as i32
-        }) as ::core::ffi::c_uchar;
-        let fresh16 = p;
-        p = p.offset(1);
-        *fresh16 = (if e.offset_from(s) as ::core::ffi::c_long > 1 as ::core::ffi::c_long {
-            if (*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
-                << 2 as ::core::ffi::c_int
-                & 0o74 as ::core::ffi::c_int
-                | *s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    >> 6 as ::core::ffi::c_int
-                    & 0o3 as ::core::ffi::c_int
-                != 0
-            {
-                (((*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int)
-                    << 2 as ::core::ffi::c_int
-                    & 0o74 as ::core::ffi::c_int
-                    | *s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                        >> 6 as ::core::ffi::c_int
-                        & 0o3 as ::core::ffi::c_int)
-                    & 0o77 as ::core::ffi::c_int)
-                    + ' ' as i32
-            } else {
-                '`' as i32
-            }
-        } else if '\0' as i32 != 0 {
-            ('\0' as i32 & 0o77 as ::core::ffi::c_int) + ' ' as i32
-        } else {
-            '`' as i32
-        }) as ::core::ffi::c_uchar;
-        let fresh17 = p;
-        p = p.offset(1);
-        *fresh17 = (if e.offset_from(s) as ::core::ffi::c_long > 2 as ::core::ffi::c_long {
-            if *s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                & 0o77 as ::core::ffi::c_int
-                != 0
-            {
-                (*s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    & 0o77 as ::core::ffi::c_int
-                    & 0o77 as ::core::ffi::c_int)
-                    + ' ' as i32
-            } else {
-                '`' as i32
-            }
-        } else if '\0' as i32 != 0 {
-            ('\0' as i32 & 0o77 as ::core::ffi::c_int) + ' ' as i32
-        } else {
-            '`' as i32
-        }) as ::core::ffi::c_uchar;
-    }
-    if len < 45 as size_t {
-        let fresh18 = p;
-        p = p.offset(1);
-        *fresh18 = '\n' as i32 as ::core::ffi::c_uchar;
-    }
-    let fresh19 = p;
-    p = p.offset(1);
-    *fresh19 = (if '\0' as i32 != 0 {
-        ('\0' as i32 & 0o77 as ::core::ffi::c_int) + ' ' as i32
+    let units = src_len / 2;
+    let dest = zend_string_safe_alloc(units, 3, 46, false);
+    // Zend owns the input string and allocates a separate output string.
+    // The Rust encoder initializes only the bytes it returns and the NUL.
+    let input = if src_len == 0 {
+        &[]
     } else {
-        '`' as i32
-    }) as ::core::ffi::c_uchar;
-    let fresh20 = p;
-    p = p.offset(1);
-    *fresh20 = '\n' as i32 as ::core::ffi::c_uchar;
-    *p = '\0' as i32 as ::core::ffi::c_uchar;
-    dest = zend_string_truncate(
-        dest as *mut zend_string,
-        (p as *mut ::core::ffi::c_char)
-            .offset_from(&raw mut (*dest).val as *mut ::core::ffi::c_char)
-            as ::core::ffi::c_long as size_t,
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    return dest;
+        core::slice::from_raw_parts(src.cast::<u8>(), src_len)
+    };
+    let output = core::slice::from_raw_parts_mut(
+        (&raw mut (*dest).val).cast::<core::mem::MaybeUninit<u8>>(),
+        3 * units + 46,
+    );
+    let written = php_uuencode::encode(input, output);
+    zend_string_truncate(dest, written, false)
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_uudecode(
