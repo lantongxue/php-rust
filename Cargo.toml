@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg"]
+members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm"]
 
 [lib]
 name = "php_c2rust"
@@ -32,6 +32,13 @@ path = "src/bin/php-cgi.rs"
 [[bin]]
 name = "phpdbg"
 path = "src/bin/phpdbg.rs"
+
+# Round 551: sapi/fpm landed as its own bin target (php-fpm),
+# mirroring sapi/fpm/php-fpm next to sapi/cli/php. The 29
+# translated TUs live in crates/fpm (php-c2rust-fpm).
+[[bin]]
+name = "php-fpm"
+path = "src/bin/php-fpm.rs"
 
 [dependencies]
 libc = "0.2"
@@ -69,6 +76,10 @@ php-c2rust-redis = { path = "crates/redis" }
 # crate at opt-level 0, same split pattern as round 518/525;
 # only the phpdbg bin links it.
 php-c2rust-phpdbg = { path = "crates/phpdbg" }
+# Round 551: sapi/fpm (29 TUs, ~41k Rust lines) in its own
+# crate at opt-level 0, same split pattern as round 550;
+# only the php-fpm bin links it.
+php-c2rust-fpm = { path = "crates/fpm" }
 
 [profile.release.package.php-c2rust-lexbor]
 opt-level = 0
@@ -111,5 +122,9 @@ opt-level = 0
 codegen-units = 16
 
 [profile.release.package.php-c2rust-phpdbg]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-fpm]
 opt-level = 0
 codegen-units = 16

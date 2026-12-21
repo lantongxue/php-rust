@@ -29,6 +29,13 @@ extern "C" {
     fn destroy_uploaded_files_hash();
     fn _efree(ptr: *mut c_void);
     fn php_register_extensions(modules: *mut *mut c_void, count: c_int) -> c_int;
+    fn add_assoc_stringl_ex(
+        arg: *mut zval,
+        key: *const c_char,
+        key_len: usize,
+        str: *const c_char,
+        length: usize,
+    );
     // phpext_<name>_ptr statics (see php_register_internal_extensions).
     static mut date_module_entry: ::core::ffi::c_void;
     static mut libxml_module_entry: ::core::ffi::c_void;
@@ -409,3 +416,87 @@ pub unsafe extern "C" fn php_register_internal_extensions() -> c_int {
 // are destroyed by MSHUTDOWN and rebuilt by MINIT in C).
 #[no_mangle]
 pub static mut PHP_C2RUST_REAL_STARTUP: bool = false;
+
+// Round 551: main/SAPI.c sapi_add_request_header, needed by
+// fpm_main's apache_request_headers (the CLI/CGI paths never
+// called it). Hand-translated faithfully: HTTP_* vars become
+// Title-Case-Dashed header names, CONTENT_TYPE/LENGTH map to
+// Content-Type/Content-Length, everything else is dropped.
+#[no_mangle]
+pub unsafe extern "C" fn sapi_add_request_header(
+    var: *const c_char,
+    var_len: u32,
+    val: *mut c_char,
+    val_len: u32,
+    arg: *mut c_void,
+) {
+    let return_value = arg as *mut zval;
+    let mut buf: *mut c_char = std::ptr::null_mut();
+    let mut var = var;
+    let mut var_len = var_len;
+    if var_len > 5
+        && *var.offset(0) == b'H' as c_char
+        && *var.offset(1) == b'T' as c_char
+        && *var.offset(2) == b'T' as c_char
+        && *var.offset(3) == b'P' as c_char
+        && *var.offset(4) == b'_' as c_char
+    {
+        var_len -= 5;
+        let mut p = var.offset(5);
+        buf = libc::malloc(var_len as usize + 1) as *mut c_char;
+        var = buf;
+        let mut str_ = buf;
+        *str_ = *p;
+        str_ = str_.offset(1);
+        p = p.offset(1);
+        while *p != 0 {
+            if *p == b'_' as c_char {
+                *str_ = b'-' as c_char;
+                str_ = str_.offset(1);
+                p = p.offset(1);
+                if *p != 0 {
+                    *str_ = *p;
+                    str_ = str_.offset(1);
+                    p = p.offset(1);
+                }
+            } else if *p >= b'A' as c_char && *p <= b'Z' as c_char {
+                *str_ = *p - b'A' as c_char + b'a' as c_char;
+                str_ = str_.offset(1);
+                p = p.offset(1);
+            } else {
+                *str_ = *p;
+                str_ = str_.offset(1);
+                p = p.offset(1);
+            }
+        }
+        *str_ = 0;
+    } else if var_len == 12
+        && libc::memcmp(
+            var as *const c_void,
+            b"CONTENT_TYPE\0".as_ptr() as *const c_void,
+            12,
+        ) == 0
+    {
+        var = b"Content-Type\0".as_ptr() as *const c_char;
+    } else if var_len == 14
+        && libc::memcmp(
+            var as *const c_void,
+            b"CONTENT_LENGTH\0".as_ptr() as *const c_void,
+            14,
+        ) == 0
+    {
+        var = b"Content-Length\0".as_ptr() as *const c_char;
+    } else {
+        return;
+    }
+    add_assoc_stringl_ex(
+        return_value,
+        var,
+        var_len as usize,
+        val,
+        val_len as usize,
+    );
+    if !buf.is_null() {
+        libc::free(buf as *mut c_void);
+    }
+}

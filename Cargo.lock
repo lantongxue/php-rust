@@ -15,6 +15,7 @@ dependencies = [
  "libc",
  "php-c2rust-date",
  "php-c2rust-ext",
+ "php-c2rust-fpm",
  "php-c2rust-intl",
  "php-c2rust-lexbor",
  "php-c2rust-lexbor-encoding-multi",
@@ -38,6 +39,13 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-ext"
 version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-fpm"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
 
 [[package]]
 name = "php-c2rust-intl"

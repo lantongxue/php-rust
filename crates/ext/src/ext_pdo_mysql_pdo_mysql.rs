@@ -4040,6 +4040,21 @@ pub unsafe extern "C" fn zm_startup_pdo_mysql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    // Round 551: real startup (php-fpm/phpdbg) restores the
+    // GINIT + REGISTER_INI_ENTRIES stripped for the harness
+    // (harness INI_INIT registers this table Once instead);
+    // without it the ini surface was 174 vs oracle 292.
+    extern "C" {
+        static PHP_C2RUST_REAL_STARTUP: bool;
+    }
+    if PHP_C2RUST_REAL_STARTUP {
+        zm_globals_ctor_pdo_mysql(&raw mut pdo_mysql_globals);
+        zend_register_ini_entries_ex(
+            &raw const ini_entries as *const zend_ini_entry_def,
+            module_number,
+            type_0,
+        );
+    }
     pdo_declare_deprecated_class_constant_long(
         php_pdo_get_dbh_ce(),
         b"MYSQL_ATTR_USE_BUFFERED_QUERY\0" as *const u8 as *const ::core::ffi::c_char,

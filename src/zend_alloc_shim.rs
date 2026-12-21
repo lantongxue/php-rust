@@ -975,6 +975,16 @@ pub unsafe extern "C" fn sapi_activate() {
     // so these are CGI-only in practice; the plain CLI has
     // server_context NULL and skips the whole block, like C.
     if !(*sg).server_context.is_null() {
+        // Round 551: main/SAPI.c sapi_activate calls
+        // sapi_module.pre_request_init before the POST data
+        // read (SAPI.c:465) — FPM's per-host/per-dir/.user.ini
+        // activation lives there, so post_max_size and
+        // [PATH=] settings apply to this request. The harness
+        // SAPIs leave it NULL (CGI does the same work in its
+        // activate callback, round 547).
+        if let Some(pre_request_init) = (*module).pre_request_init {
+            pre_request_init();
+        }
         if let Some(read_cookies) = (*module).read_cookies {
             (*sg).request_info.cookie_data = read_cookies();
         }
@@ -1784,8 +1794,12 @@ pub unsafe extern "C" fn zif_cli_get_process_title(
 // table (original-case names, first spelling kept, duplicate values
 // joined with ", " — built by the server's request parser, see
 // cli_server.rs). `getallheaders` is a PHP_FALIAS of this handler.
+// Round 551: renamed _cli with a weak alias below; sapi/fpm's
+// own zif_apache_request_headers (fpm_main.c) is the strong
+// definition in the php-fpm bin, like the C SAPI binaries
+// each carrying their own.
 #[no_mangle]
-pub unsafe extern "C" fn zif_apache_request_headers(
+pub unsafe extern "C" fn zif_apache_request_headers_cli(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
@@ -2302,3 +2316,10 @@ pub unsafe extern "C" fn sapi_getenv(
     }
     value
 }
+
+// Round 551: weak alias so the php-fpm bin's strong
+// zif_apache_request_headers (crates/fpm fpm_main) wins,
+// while php/php-cgi keep the CLI-server implementation.
+::core::arch::global_asm!(
+    ".weak zif_apache_request_headers\n.set zif_apache_request_headers, zif_apache_request_headers_cli"
+);

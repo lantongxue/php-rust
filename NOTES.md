@@ -17582,3 +17582,132 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions), apcu/imagick (PECL, sweep candidates).
 Standing gaps: FastCGI/FPM, JIT, preload.
 README slim.
+
+## Round 551: sapi/fpm landed (bin target, real startup, ini surface restored)
+
+sapi/fpm landed as the `php-fpm` bin target: 29 TUs
+(24 in fpm/ including fpm_trace.c + fpm_trace_ptrace.c,
+5 in fpm/events/; fpm_systemd.c not built, the oracle
+has no --with-fpm-systemd, no acl/apparmor/selinux)
+c2rust-translated into crates/fpm, thin
+src/bin/php-fpm.rs, plus main/fastcgi.c translated into
+the main crate as src/main_fastcgi.rs (PHP_FASTCGI_OBJS
+is shared with php-cgi in the C build; the php-cgi -b
+accept loop itself is still not wired, recorded gap).
+Oracle rebuilt with its original configure options plus
+--enable-fpm (trace=ptrace); oracle source unmodified.
+Like phpdbg, FPM drives the real php_module_startup /
+php_request_startup path; pool/worker/FastCGI request
+handling is the translated upstream code.
+
+Ini surface restored (the round-550 known gap): the 24
+ext MINITs whose REGISTER_INI_ENTRIES/GINIT were
+stripped for the harness (mysqli, mysqlnd, pdo_mysql,
+sqlite3, mbstring, zlib, session, openssl, curl, gd,
+filter, phar, iconv, intl, dba, ffi, odbc, tidy, exif,
+ldap, pgsql, bcmath, soap, readline) now run GINIT +
+zend_register_ini_entries_ex at MINIT start under
+PHP_C2RUST_REAL_STARTUP; the harness path is unchanged
+(guard false, INI_INIT Once registers the same tables).
+Measured: phpdbg ini_get_all() 174 -> 292 = oracle;
+FPM 300 both sides (292 + 8 cgi-fcgi).
+
+Fixes the landing exposed:
+1. Duplicate symbols vs the main crate: fastcgi.c's
+   weak fcgi_log and the CLI-server
+   zif_apache_request_headers became weak aliases
+   (global_asm .weak/.set over renamed defaults, FPM's
+   strong definitions win in the php-fpm bin, exactly
+   like the C SAPI binaries); fastcgi.c internal calls
+   go through the extern fcgi_log symbol so the FPM
+   override applies. sapi_add_request_header
+   (main/SAPI.c) hand-translated into main_sapi.rs.
+2. sapi_activate never called sapi_module.
+   pre_request_init (main/SAPI.c:465, before the POST
+   read): FPM's per-host/per-dir/.user.ini activation
+   lives there, so .user.ini, [PATH=] per-dir config,
+   php_value/php_admin_value interaction and
+   post_max_size from .user.ini now apply. This was
+   the only rust-only cause in the FPM suite (4 tests:
+   bug75212, gh8157, ghsa-2fjv-p558-g82m memory-limit
+   and zlib), all fixed by the one call.
+3. c2rust nightly atomic_cxchg intrinsic in
+   fpm_scoreboard spinlocks -> stable
+   AtomicU64::compare_exchange (C
+   __sync_bool_compare_and_swap); zlog va_list
+   as_va_list -> clone.
+
+Surface probed vs oracle: -h byte-identical, -m
+identical (69 modules + cgi-fcgi), -v banner shape
+(8.5.14-dev vs oracle 8.5.15-dev tree drift), real
+FastCGI request (sapi=fpm-fcgi, ini=300, GET/POST,
+.user.ini date.timezone) identical.
+
+Runner (local-only tools/run-phpt.py): sapi_fpm dir;
+per-side layout dirs (cli/php + fpm/php-fpm symlinks)
+so tester.inc findExecutable derives each side's
+php-fpm from TEST_PHP_EXECUTABLE,
+TEST_FPM_RUN_AS_ROOT=1 (this host runs as root), and
+fpm tests run in place as <stem>.php like zend_test
+(access-log expectations embed the stem; the pid
+prefix broke 3 on both sides).
+
+159 fpm .phpt join the set: oracle 136 pass / 4 fail /
+19 skip, rust 136 / 4, rust-only 0, both-fail 4
+(root-environment: bug80669 uid/user-groups 404 both
+sides, gh-11086 daemonized logs, socket-uds numeric
+ugid + too-long filename). Set widened 22,606 ->
+22,765/22,804, uncovered 198 -> 39 (22,765 + 39 =
+22,804): ext/com_dotnet 39 only (Windows-only, no
+Linux build either side). Every Linux-buildable
+.phpt in php-src is now in the comparison set.
+Merged .phpt first complete run (18 chunks, sum
+asserted 22,765): oracle 19,698 pass / 308 fail /
+2,759 skip, rust 19,691 / 315 / 0 notrun, rust-only
+8 first-run (intl oom x5 + observer_preload steady 6,
++ curl bug45161 and sockets socket_send parallel
+flakes, chunk rerun curl 158=158 sockets 93=93),
+oracle-only 1 (bug54514), both-fail 307 (+6 vs R550:
+fpm 4 root-env + proc_open_multiplex and
+oom_xml_parse_attributes parallel flakes both sides).
+
+Toolchain incidents, recorded: baseline first attempt
+killed by a service restart during the ext build
+(symlinks/servers dropped, restored, reran: baseline
+clean 1,182/1,182, A 754 B 339 small 89). Oracle
+first reconfigure used the round-544 build script
+(missing gettext/sysv flags, module list short by 5);
+caught by the -m diff, rebuilt from the round-546
+script plus --enable-fpm. A second restart killed
+the oracle make (restored, rebuilt, MAKE_RC=0) and a
+third killed the final local run during B (A already
+755/755 incl. the new round551_fpm_landing e2e);
+reran the full local set on the built binaries:
+1,182/1,183 (A 754/755: R65 cli_server head_size
+known flake, single-run passes with round551; B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875;
+small 89). Steady 1,183/1,183. refactor/pure-rust
+not touched; main only. Push scope: Cargo.toml,
+Cargo.lock, crates/fpm/{Cargo.toml,src/*.rs}, the 24
+ini-restoration ext files, src/harness.rs, src/lib.rs,
+src/main_fastcgi.rs, src/main_sapi.rs,
+src/zend_alloc_shim.rs, src/bin/php-fpm.rs, README,
+NOTES.
+
+## Next round (552): com_dotnet recorded, remaining gaps
+
+FPM landed; every SAPI is in and every Linux-buildable
+.phpt is covered. .phpt uncovered 39:
+ext/com_dotnet (Windows-only, no Linux build either
+side, recorded not buildable). Framework roadmap
+(Composer, Laravel, Symfony, WordPress) complete.
+Remaining WP surface not run: multisite suite,
+ajax/ms-files/ms-required groups, external-http
+group. Next candidates: phpinfo Rust identifier and
+H11 exit-code (queued mainline items), apcu/imagick
+(PECL, sweep candidates), WP multisite/ajax groups,
+php-cgi -b FastCGI accept loop wiring (fastcgi.c is
+translated and shared since round 551). Absent
+surface: igbinary/msgpack/phpser serializers
+(separate PECL extensions). Standing gaps: JIT,
+preload, php-cgi -b. README slim.

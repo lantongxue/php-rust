@@ -3614,6 +3614,21 @@ pub unsafe extern "C" fn zm_startup_cli_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    // Round 551: real startup (php-fpm/phpdbg) restores the
+    // GINIT + REGISTER_INI_ENTRIES stripped for the harness
+    // (harness INI_INIT registers this table Once instead);
+    // without it the ini surface was 174 vs oracle 292.
+    extern "C" {
+        static PHP_C2RUST_REAL_STARTUP: bool;
+    }
+    if PHP_C2RUST_REAL_STARTUP {
+        cli_readline_init_globals(&raw mut cli_readline_globals);
+        zend_register_ini_entries_ex(
+            &raw const ini_entries as *const zend_ini_entry_def,
+            module_number,
+            type_0,
+        );
+    }
     let mut cb: *mut cli_shell_callbacks_t = ::core::ptr::null_mut::<
         cli_shell_callbacks_t,
     >();

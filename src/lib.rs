@@ -86,6 +86,7 @@ pub mod main_spprintf;
 pub mod main_printf;
 pub mod main_php_glob;
 pub mod main_content_types;
+pub mod main_fastcgi;
 pub mod main_main;
 pub mod main_php_ini;
 pub mod main_ticks;

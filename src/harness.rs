@@ -4642,7 +4642,7 @@ pub unsafe fn request_startup() {
     };
     let req_headers_handler: Zif = unsafe {
         std::mem::transmute::<SrcZif, Zif>(
-            crate::zend_alloc_shim::zif_apache_request_headers,
+            crate::zend_alloc_shim::zif_apache_request_headers_cli,
         )
     };
     let resp_headers_handler: Zif = unsafe {

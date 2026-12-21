@@ -5448,6 +5448,21 @@ pub unsafe extern "C" fn zm_startup_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    // Round 551: real startup (php-fpm/phpdbg) restores the
+    // GINIT + REGISTER_INI_ENTRIES stripped for the harness
+    // (harness INI_INIT registers this table Once instead);
+    // without it the ini surface was 174 vs oracle 292.
+    extern "C" {
+        static PHP_C2RUST_REAL_STARTUP: bool;
+    }
+    if PHP_C2RUST_REAL_STARTUP {
+        php_soap_init_globals(&raw mut soap_globals);
+        zend_register_ini_entries_ex(
+            &raw const ini_entries as *const zend_ini_entry_def,
+            module_number,
+            type_0,
+        );
+    }
     // Round 531: the MINIT runs per request in the harness, but
     // php_soap_prepare_globals() builds the persistent default-
     // encoding hashes (php_soap_defEnc/Index/Ns) exactly once in
@@ -5464,9 +5479,8 @@ pub unsafe extern "C" fn zm_startup_soap(
     // MSHUTDOWN (which destroys these hashes) + MINIT cycles,
     // so under the real startup path prepare every MINIT,
     // exactly like C; the Once guard is harness-only.
-    extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
-    }
+    // (PHP_C2RUST_REAL_STARTUP declared in the round-551
+    // block above.)
     if PHP_C2RUST_REAL_STARTUP
         || !SOAP_PREPARE_DONE.swap(true, ::core::sync::atomic::Ordering::SeqCst)
     {
