@@ -10,42 +10,35 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-21，第 552 轮）
+## 当前状态（2026-12-21，第 553 轮）
 
-- 第 552 轮完成：**php-cgi `-b` FastCGI accept loop
-  接线**——`-b <address:port>|<port>|<unix-path>` 经
-  翻译的 `main/fastcgi.c`（R551 起与 FPM 共享）监听，
-  stdin 上的监听 socket 自动识别 FastCGI 模式；
-  `PHP_FCGI_MAX_REQUESTS`（默认 500）、
-  `PHP_FCGI_CHILDREN` 预 fork 子进程、
-  `PHP_FCGI_BACKLOG` 均按 cgi_main.c 实现，
-  sapi_fcgi_* 回调（ub_write/flush/read_post/getenv/
-  read_cookies）与 init_request_info、$_ENV/$_SERVER
-  参数加载（含 EGPCS）、.user.ini 激活、
-  apache_request_headers/apache_child_terminate 全部
-  走 FastCGI 分支；长驻进程的请求间清理与 `-S`
-  服务器同口径，请求不互相泄漏。真实 FastCGI 客户端
-  对照 C 版探针：keep-alive 多请求、env/POST/headers/
-  Status 201/404 后继续服务、GET_VALUES、unix socket
-  + children、stdin socket、bind/backlog/参数错误、
-  exit 码、fatal/warning 输出，除版本号外全部一致。
-- 本地测试 **1,184**（A 756、B 339、小目标 89；
-  baseline 干净 1,183/1,183，final 首跑 1,183/1,184，
-  R65 cli_server head_size 已知抖动，单跑通过，稳态
-  1,184/1,184）。
+- 第 553 轮完成：**PECL apcu 5.2.1-dev 落地**
+  （crates/apcu，13 个 C TU c2rust，mmap 共享内存
+  缓存 + native rwlock + pthread mutex 真实现；
+  oracle 为 phpize 构建的共享 apcu.so、排在 redis
+  之后加载，Rust 静态注册同序 apcu #69、70 个模块）。
+  14 个 apcu_* 函数、APCUIterator、15 个 APC_* 常量
+  （含隐藏 serializer 常量反射共 16）、14 个 apc.*
+  ini；`php -m` 与 `--re apcu` 与 C 版逐字节一致，
+  `--ri apcu` 除 Build Date 外一致。apcu 自带 79 个
+  .phpt（PECL，不计入 22,804 台账）：C 版 63 过 /
+  0 失败 / 16 跳过，Rust 版 63 / 0 / 16，跳过原因
+  一致；-S 跨请求 shm 持久与 C 版一致。
+- 本地测试 **1,185**（A 757、B 339、小目标 89；
+  baseline worktree 重跑稳态 1,184/1,184，final
+  首跑 1,182/1,185：R65 cli_server head_size 已知
+  抖动 + 2 处顺序期望漏更新已按 C 版实测修正，
+  单跑全过，稳态 1,185/1,185）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
-  **39**，Rust 独有失败首跑 **8** 个（intl
-  内存耗尽 5 + observer_preload 1，稳态 6；
-  curl bug45161、dom Node_isDefaultNamespace 为并行
-  超时抖动，chunk 重跑双边相同）；C 版 19,698 过 /
-  308 失败 / 2,759 跳过，Rust 版 19,695 / 311
-  （稳态合并）。未覆盖只剩 com_dotnet 39
-  （Windows-only，Linux 双边不可建）；php-src 中所有
-  Linux 可建 .phpt 已全部纳入对比。
+  **39**，Rust 独有失败 **6** 个（intl 内存耗尽 5
+  + observer_preload 1，稳态集，apcu 无新增）；
+  C 版 19,682 过 / 305 失败 / 2,778 跳过，Rust 版
+  19,678 / 309。未覆盖只剩 com_dotnet 39
+  （Windows-only，Linux 双边不可建）。
 - 下一步：phpinfo Rust 标识与 H11 退出码（排队
-  主线项）、apcu/imagick、WordPress multisite/ajax
-  剩余组。框架路线 Composer → Laravel → Symfony →
-  WordPress 已走完。
+  主线项，本轮为 apcu 顺延一轮）、imagick、
+  WordPress multisite/ajax 剩余组。框架路线
+  Composer → Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
 
@@ -61,6 +54,7 @@ xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、tokenizer、gmp�
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite、
 intl（stage 1-6 全部完成：22 类/187 函数/170 常量，含 ResourceBundle/Spoofchecker/breakiter 家族/UConverter/IntlChar）、
 redis（PECL phpredis 6.3.0RC1：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）、
+apcu（PECL 5.2.1-dev：14 函数/APCUIterator/15 常量/14 ini，mmap shm 缓存）、
 pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）、
 sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常量）、
 exif（4 函数/1 常量/6 ini）、ldap（56 函数/96 常量/3 类/1 ini）、

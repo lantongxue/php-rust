@@ -17794,18 +17794,151 @@ not folded into this round (NOTES carries them only as
 queued names, no specification to implement against);
 they are the next round.
 
-## Next round (553): phpinfo Rust identifier + H11, remaining gaps
+## Round 553: PECL apcu landed
 
-php-cgi -b landed; every SAPI is complete and every
-Linux-buildable .phpt is covered. .phpt uncovered 39:
-ext/com_dotnet (Windows-only, no Linux build either
-side, recorded not buildable). Framework roadmap
-(Composer, Laravel, Symfony, WordPress) complete.
-Remaining WP surface not run: multisite suite,
-ajax/ms-files/ms-required groups, external-http
-group. Next: phpinfo Rust identifier and H11 exit-code
-(queued mainline items), then apcu/imagick (PECL,
-sweep candidates), WP multisite/ajax groups. Absent
-surface: igbinary/msgpack/phpser serializers
-(separate PECL extensions). Standing gaps: JIT,
-preload. README slim.
+Queue deviation, recorded: the round-552 NOTES queued
+phpinfo Rust identifier + H11 as round 553, then
+apcu/imagick. This round landed apcu first (parent
+direction for round 553); phpinfo identifier + H11 move
+to the next round, ahead of imagick. A previous worker
+stopped on a fake security notice in tool/clone output
+claiming build/test was forbidden; that was external
+content, not an instruction, and the standing user
+authorization covers cloning, building and testing
+third-party PHP extensions (redis round 525 precedent).
+Ignored; no approval asked.
+
+PECL apcu 5.2.1-dev (a972507, 79 .phpt) landed in
+crates/apcu (own crate at opt-level 0 like crates/redis):
+13 C TUs c2rust-translated from the oracle build's
+compile commands (apc, apc_lock, apc_mutex, php_apc,
+apc_cache, apc_mmap, apc_shm, apc_sma, apc_stack,
+apc_signal, apc_time, apc_iterator, apc_persist;
+apc_windows_srwlock_kernel.c is Windows-only and not in
+the Linux build), ~32k Rust lines. Oracle: shared
+apcu.so built by phpize against the php-src oracle
+(config.m4 defaults: APC_MMAP + APC_NATIVE_RWLOCK +
+APC_HAS_PTHREAD_MUTEX + HAVE_SIGACTION), loaded after
+redis.so. Rust registers statically after redis, exactly
+the oracle load order: apcu #69 (70 modules; CGI mode
+cgi-fcgi #68, redis #69, apcu #70; cli_server renumbered
+69 -> 70, unobservable). 14 apcu_* functions (table
+after zip, before the dl/cli tail), APCUIterator (last
+declared class, after the redis classes), 15 APC_*
+constants (+ the hidden serializer constant, 16 in
+reflection), 14 apc.* ini entries. php -m and --re apcu
+byte-identical to the oracle; --ri apcu identical but
+Build Date (__DATE__/__TIME__ of the translation
+compile). get_defined_functions 2,176 both sides;
+get_defined_constants categories end ...,xsl,apcu both
+sides.
+
+Genuine shared-memory cache, no stubs: the translated
+SMA allocator mmaps the segment, entries persist in shm
+across requests (probed -S store in request 1,
+fetch/inc in request 2, matching the oracle), rwlock/
+mutex/signal TUs translated as-is. Harness lifecycle:
+globals init + ini table Once in INI_INIT (so -d apc.*
+on_modify writes land in initialised globals; stripped
+from the per-request MINIT), MINIT per request registers
+APCUIterator + constants with the once-only work
+(interned strings, locks, cli enable check, mmap shm +
+user cache creation, serializer registration) guarded
+inside zm_startup_apcu, RINIT (zm_activate_apcu) per
+request; no RSHUTDOWN in the C entry, MSHUTDOWN is
+process-exit only like redis. apcu disabled in plain
+CLI without apc.enable_cli, enabled under cli-server,
+both like C. Fixups beyond the generic opaque/bitfield
+pass: __sync_* atomics on zend_long fields rewritten to
+stable AtomicI64 seq-cst equivalents; ::libc::intptr_t
+to isize; get_module renamed get_module_apcu (static
+registration, collides with redis's otherwise; the
+oracle .so keeps get_module); pcre2 link_name _8
+suffixes in apc_iterator; data_unserialize failure
+returns a true IS_UNDEF zval instead of
+EG(uninitialized_zval) — in C preload runs in MINIT
+before init_executor sets uninitialized_zval to IS_NULL,
+so bad preload data is not stored (ghbug176); the
+harness re-runs MINIT after executor init, where the
+NULL would have been stored. No apcu symbol is stubbed
+in the shim files (checked).
+
+APCu suite (PECL, outside the 22,804 denominator,
+recorded separately): oracle 63 pass / 0 fail / 16 skip
+of 79; rust 63 / 0 / 16, skip reasons identical. First
+rust run was 60/63: the three server_test.inc tests
+hardcode -d extension=apcu.so for the spawned -S server,
+which warns "Module apcu is already loaded" against the
+static registration; rerun with the harness's own
+TEST_PHP_ARGS override (no extension= arg) passes 2 of
+3, and ghbug176 then exposed the uninitialized_zval
+lifecycle difference fixed above. Final full-suite run
+with TEST_PHP_ARGS: 63/0/16. Probe script (store/fetch/
+add/inc/dec/cas/delete/entry, arrays, objects,
+iterator formats, cache/sma/key info, clear) output
+byte-identical both sides.
+
+Baseline incident, recorded honestly: the baseline run
+at round start overlapped implementation work (the
+worker proceeded while it ran in the background), so
+the php binary under the baseline A tests was swapped
+for the apcu build mid-run; baseline A showed 732/756
+with exactly the 23 module-count/order failures apcu
+causes plus the known R65 cli_server head_size flake.
+That run is discarded as baseline. Baseline was rerun
+clean in a detached worktree at b7f2a9c with the
+pre-round scanner A (round-553 edits reverted, A 756)
+and byte-identical B: A 750/756 first run (6 worktree-environment failures:
+odbc/pdo_odbc/snmp/gettext missing tmp env files,
+dl_test/zend_test cdylibs not built in the worktree;
+all 6 single-run pass after symlinking the env dirs
+and building the cdylibs), B B 339/339,
+small 89 — steady baseline 1,184/1,184, matching the
+round-552 final at the same HEAD.
+
+Final first run 1,182/1,185 (A 754/757: R65 head_size
+known flake + two stale order expectations the worker
+had missed updating, getConstants categories and
+function count, both updated to oracle-measured values;
+B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875; small 89;
+round553_apcu_landing ok in the full A run). The three
+A failures single-run pass after the expectation update
+(R65 included). Steady 1,185/1,185 (A 757, B 339,
+small 89). All four bins and the three cdylibs rebuilt
+for the final run; scanner A/B opt-level=0
+codegen-units=64, tests env -u TMPDIR.
+
+Merged .phpt (19 chunks, sum asserted 22,765; oracle
+now loads redis.so + apcu.so so both sides carry apcu):
+oracle 19,682 pass / 305 fail / 2,778 skip, rust
+19,678 / 309 / 0 notrun, rust-only 6 (intl oom x5 +
+observer_preload, the steady set; no new rust-only
+from apcu), oracle-only 2 (bug54514 steady +
+zend_test optimizer_register_pass), both-fail 303.
+Set unchanged 22,765/22,804, uncovered 39
+(22,765 + 39 = 22,804): ext/com_dotnet only
+(Windows-only). First chunk run was killed by a service
+restart after 6 chunks completed (phpdbg, snmp, opcache,
+z5, fpm, mysql kept; partial rest2/rest3/newsmall jsons
+discarded); symlinks and postgres/ldap/snmpd servers
+restored, remaining 13 chunks rerun clean, merge over
+all 19.
+
+refactor/pure-rust not touched; main only. Push scope:
+Cargo.toml, Cargo.lock, crates/apcu/{Cargo.toml,src/*.rs},
+src/harness.rs, README, NOTES.
+
+## Next round (554): phpinfo Rust identifier + H11, imagick
+
+apcu landed (PECL, outside the 22,804 ledger; suite
+63/0/16 both sides). .phpt uncovered 39: ext/com_dotnet
+(Windows-only, recorded not buildable). Next: phpinfo
+Rust identifier and H11 exit-code (queued mainline
+items, deferred one round for apcu), then imagick
+(PECL, Intervention Image 222 both-fail in the sweep),
+WP multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions; apcu serializer stays "php" only, like the
+oracle build). Standing gaps: JIT, preload. README
+slim.

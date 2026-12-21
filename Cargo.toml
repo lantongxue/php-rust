@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm"]
+members = [".", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm", "crates/apcu"]
 
 [lib]
 name = "php_c2rust"
@@ -80,6 +80,10 @@ php-c2rust-phpdbg = { path = "crates/phpdbg" }
 # crate at opt-level 0, same split pattern as round 550;
 # only the php-fpm bin links it.
 php-c2rust-fpm = { path = "crates/fpm" }
+# Round 553: PECL apcu 5.2.1-dev (13 TUs, ~32k Rust lines) in
+# its own crate at opt-level 0, same split pattern as
+# round 525 redis.
+php-c2rust-apcu = { path = "crates/apcu" }
 
 [profile.release.package.php-c2rust-lexbor]
 opt-level = 0
@@ -126,5 +130,9 @@ opt-level = 0
 codegen-units = 16
 
 [profile.release.package.php-c2rust-fpm]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-apcu]
 opt-level = 0
 codegen-units = 16

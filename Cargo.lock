@@ -13,6 +13,7 @@ name = "php-c2rust"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-c2rust-apcu",
  "php-c2rust-date",
  "php-c2rust-ext",
  "php-c2rust-fpm",
@@ -27,6 +28,10 @@ dependencies = [
  "php-c2rust-standard",
  "php-c2rust-uriparser",
 ]
+
+[[package]]
+name = "php-c2rust-apcu"
+version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-date"

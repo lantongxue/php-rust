@@ -114,6 +114,7 @@ use php_c2rust_ext::ext_gettext_gettext as gettext;
 use php_c2rust_ext::ext_fileinfo_fileinfo as finfo;
 use php_c2rust_intl::ext_intl_php_intl as intl;
 use php_c2rust_redis::ext_redis_redis as redis;
+use php_c2rust_apcu::ext_apcu_php_apc as apcu;
 use php_c2rust_ext::ext_pcntl_pcntl as pcntl;
 use php_c2rust_ext::ext_posix_posix as posix;
 use php_c2rust_ext::ext_sodium_libsodium as sodium;
@@ -563,7 +564,18 @@ const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 29;
 const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 42;
 const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 44;
 const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 68;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 69;
+// Round 553: apcu #69 (probed oracle --re apcu with the shared
+// apcu.so loaded after redis.so; get_loaded_extensions lists
+// ...,zip,redis,apcu last). cli_server 69 -> 70 (unobservable).
+// In CGI mode cgi-fcgi #68 and redis #69 shift apcu to #70,
+// mirroring the oracle load order (SAPI module, then shared
+// redis, then shared apcu). 70 modules.
+const APCU_MODULE_NUMBER: ::core::ffi::c_int = 69;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 70;
+fn apcu_module_number() -> ::core::ffi::c_int {
+    APCU_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
 // Round 547: cgi-fcgi #68 in CGI mode (probed oracle php-cgi
 // get_loaded_extensions: ...,zip,cgi-fcgi,redis — the SAPI module
 // registers before the shared redis extension), so redis shifts
@@ -2354,6 +2366,25 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 553: apcu table (14 entries: apc.enabled,
+        // shm_size, entries_hint, gc_ttl, ttl,
+        // expunge_threshold, mmap_file_mask,
+        // mmap_hugepage_size, enable_cli, slam_defense,
+        // preload_path, coredump_unmap, use_request_time,
+        // serializer), Once; stripped from the per-request
+        // MINIT. php_apc_init_globals runs first (C's
+        // ZEND_INIT_MODULE_GLOBALS in the MINIT) so the
+        // OnUpdate* handlers write into initialised globals
+        // and -d apc.* values survive into the first MINIT's
+        // shm setup.
+        apcu::php_apc_init_globals(&raw mut apcu::apcu_globals);
+        let apcu_ini = &raw const apcu::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            apcu_ini,
+            apcu_module_number(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
         // Round 542: readline table (2 entries: cli.pager,
         // cli.prompt), Once; stripped from the per-request
         // MINIT. cli_readline_init_globals runs first (C's
@@ -3043,6 +3074,11 @@ pub unsafe fn request_startup() {
         redis::redis_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         redis::redis_module_entry.module_number = redis_module_number();
+        // Round 553: apcu entry (#69, #70 in CGI), stamped like
+        // the others.
+        apcu::apcu_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        apcu::apcu_module_entry.module_number = apcu_module_number();
         // Round 526: pcntl (#25) + posix (#30) entries, stamped
         // like the others.
         pcntl::pcntl_module_entry.type_0 =
@@ -3556,6 +3592,15 @@ pub unsafe fn request_startup() {
         registry_add(
             "redis",
             std::mem::transmute(&raw mut redis::redis_module_entry),
+        );
+        // Round 553: apcu after redis, last before cli_server
+        // (probed oracle get_loaded_extensions:
+        // ...,zip,redis,apcu; in CGI ...,zip,cgi-fcgi,redis,
+        // apcu — the shared extensions load after the SAPI
+        // module in -d extension= order).
+        registry_add(
+            "apcu",
+            std::mem::transmute(&raw mut apcu::apcu_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -4529,6 +4574,22 @@ pub unsafe fn request_startup() {
         assert_eq!(result, api::SUCCESS);
         set_current_module(standard_module_entry());
     }
+    // Round 553: apcu table (14 entries) — insertion order
+    // after zip (and the cgi-fcgi table in CGI mode), before
+    // the dl/cli tail (probed oracle get_defined_functions:
+    // zip_entry_close, apcu_clear_cache..apcu_entry, dl,
+    // cli_set_process_title; 2,176 internal functions).
+    set_current_module(std::mem::transmute(&raw mut apcu::apcu_module_entry));
+    let apcutable = &raw const apcu::ext_functions as *const apcu::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(apcutable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
     // Round 13: `dl()` is NOT in the standard `ext_functions`
     // table — it is registered by the CLI SAPI itself
     // (sapi/cli/php_cli.c `additional_functions[]`, alongside
@@ -6147,6 +6208,25 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut redis::redis_module_entry));
     let result = redis::zm_startup_redis(0, redis_module_number());
     assert_eq!(result, redis::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 553: apcu MINIT + RINIT, per request, after redis
+    // (probed oracle declared classes: ...,RedisBlessScanIterator,
+    // APCUIterator last). MINIT registers APCUIterator + the 15
+    // APC_* constants per request; the once-only work (interned
+    // strings, locks, cli enable check, mmap shm + user cache
+    // creation, serializer registration) is guarded inside
+    // zm_startup_apcu so the shared-memory cache persists
+    // across requests like C. Globals + ini table registered
+    // Once in INI_INIT (stripped from the MINIT). RINIT
+    // (zm_activate_apcu) zeroes request_time, rebinds the
+    // serializer and installs the signal handlers, exactly
+    // php_apc.c. No RSHUTDOWN in the C module entry; MSHUTDOWN
+    // (shm detach) is process-exit only, like redis.
+    set_current_module(std::mem::transmute(&raw mut apcu::apcu_module_entry));
+    let result = apcu::zm_startup_apcu(0, apcu_module_number());
+    assert_eq!(result, apcu::SUCCESS);
+    let result = apcu::zm_activate_apcu(0, apcu_module_number());
+    assert_eq!(result, apcu::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the
