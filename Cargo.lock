@@ -163,6 +163,7 @@ version = "0.1.0"
 dependencies = [
  "libc",
  "php-hash-algorithms",
+ "php-metaphone",
  "php-password-kdf",
  "php-quoted-printable",
  "php-uuencode",
@@ -182,6 +183,10 @@ version = "0.1.0"
 dependencies = [
  "zeroize",
 ]
+
+[[package]]
+name = "php-metaphone"
+version = "0.1.0"
 
 [[package]]
 name = "php-password-kdf"

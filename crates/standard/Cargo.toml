@@ -16,3 +16,4 @@ php-hash-algorithms = { path = "../hash-algorithms" }
 php-password-kdf = { path = "../password-kdf" }
 php-quoted-printable = { path = "../quoted-printable" }
 php-uuencode = { path = "../uuencode" }
+php-metaphone = { path = "../metaphone" }
