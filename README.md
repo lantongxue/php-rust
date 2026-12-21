@@ -10,56 +10,48 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-21，第 551 轮）
+## 当前状态（2026-12-21，第 552 轮）
 
-- 第 551 轮完成：**sapi/fpm 落地**——29 个 C 翻译
-  单元（fpm/ 24 个含 trace_ptrace、fpm/events/ 5 个；
-  fpm_systemd 未建，oracle 无 --with-fpm-systemd）
-  机械翻译为 `crates/fpm`（42,567 行）+ `php-fpm`
-  bin target，`main/fastcgi.c` 翻译进主 crate
-  `src/main_fastcgi.rs`（与 php-cgi 共享，如 C 的
-  PHP_FASTCGI_OBJS；php-cgi `-b` accept loop 本身
-  仍未接线，如实记录）。走真实
-  `php_module_startup`/`php_request_startup` 路径，
-  pool/worker/FastCGI 请求处理为翻译的上游代码。
-  同轮恢复 ini 面：24 个扩展 MINIT 被 harness 剥离的
-  REGISTER_INI_ENTRIES/GINIT 在真实启动路径下恢复，
-  ini_get_all() phpdbg 174 → 292 与 C 版相同、FPM
-  双边 300。修复：fcgi_log/apache_request_headers
-  弱符号别名（FPM 强定义胜出，如 C 各 SAPI 二进制）、
-  sapi_add_request_header 手写翻译、sapi_activate
-  补 pre_request_init 调用（.user.ini/[PATH=]
-  per-dir 配置在 POST 读取前激活，FPM 套件唯一的
-  rust-only 根因，4 个测试由此修复）。
-  -h 逐字节一致、-m 模块一致（69 + cgi-fcgi）、
-  真实 FastCGI 请求（sapi/ini/GET/POST/.user.ini）
-  与 C 版一致。
-- 本地测试 **1,183**（A 755、B 339、小目标 89；
-  baseline 干净 1,182/1,182，final 首跑 A 755/755
-  后被服务重启打断于 B，重跑 1,182/1,183，R65
-  cli_server head_size 已知抖动，单跑通过，稳态
-  1,183/1,183）。fpm 159 个 .phpt 全部纳入对比：
-  C 版 136 过 / 4 失败 / 19 跳过，Rust 版 136 / 4，
-  rust-only 0，both-fail 4 均为 root 环境问题。
+- 第 552 轮完成：**php-cgi `-b` FastCGI accept loop
+  接线**——`-b <address:port>|<port>|<unix-path>` 经
+  翻译的 `main/fastcgi.c`（R551 起与 FPM 共享）监听，
+  stdin 上的监听 socket 自动识别 FastCGI 模式；
+  `PHP_FCGI_MAX_REQUESTS`（默认 500）、
+  `PHP_FCGI_CHILDREN` 预 fork 子进程、
+  `PHP_FCGI_BACKLOG` 均按 cgi_main.c 实现，
+  sapi_fcgi_* 回调（ub_write/flush/read_post/getenv/
+  read_cookies）与 init_request_info、$_ENV/$_SERVER
+  参数加载（含 EGPCS）、.user.ini 激活、
+  apache_request_headers/apache_child_terminate 全部
+  走 FastCGI 分支；长驻进程的请求间清理与 `-S`
+  服务器同口径，请求不互相泄漏。真实 FastCGI 客户端
+  对照 C 版探针：keep-alive 多请求、env/POST/headers/
+  Status 201/404 后继续服务、GET_VALUES、unix socket
+  + children、stdin socket、bind/backlog/参数错误、
+  exit 码、fatal/warning 输出，除版本号外全部一致。
+- 本地测试 **1,184**（A 756、B 339、小目标 89；
+  baseline 干净 1,183/1,183，final 首跑 1,183/1,184，
+  R65 cli_server head_size 已知抖动，单跑通过，稳态
+  1,184/1,184）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**，Rust 独有失败首跑 **8** 个（intl
   内存耗尽 5 + observer_preload 1，稳态 6；
-  curl bug45161、sockets socket_send 为并行抖动，
-  chunk 重跑双边相同）；C 版 19,698 过 /
-  308 失败 / 2,759 跳过，Rust 版 19,691 / 315。
-  未覆盖只剩 com_dotnet 39（Windows-only，
-  Linux 双边不可建）；php-src 中所有 Linux 可建
-  .phpt 已全部纳入对比。
+  curl bug45161、dom Node_isDefaultNamespace 为并行
+  超时抖动，chunk 重跑双边相同）；C 版 19,698 过 /
+  308 失败 / 2,759 跳过，Rust 版 19,695 / 311
+  （稳态合并）。未覆盖只剩 com_dotnet 39
+  （Windows-only，Linux 双边不可建）；php-src 中所有
+  Linux 可建 .phpt 已全部纳入对比。
 - 下一步：phpinfo Rust 标识与 H11 退出码（排队
   主线项）、apcu/imagick、WordPress multisite/ajax
-  剩余组、php-cgi `-b` 接线。框架路线 Composer →
-  Laravel → Symfony → WordPress 已走完。
+  剩余组。框架路线 Composer → Laravel → Symfony →
+  WordPress 已走完。
 
 ## 已落地
 
 Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI SAPI
-（含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，除 FastCGI
-`-b` accept loop）、phpdbg SAPI（`phpdbg`，断点/
+（含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，含 FastCGI `-b`
+accept loop 与 stdin socket 模式）、phpdbg SAPI（`phpdbg`，断点/
 watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/
 worker/FastCGI 全集）、opcache（除 JIT），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
@@ -100,7 +92,7 @@ phpdbg（SAPI，19 TU，真实启动路径）、
 fpm（SAPI，29 TU + main/fastcgi.c，真实启动路径，
 ini 面与 C 版一致）。
 
-仍阻塞：JIT、preload、php-cgi `-b` FastCGI accept loop。
+仍阻塞：JIT、preload。
 
 ## 构建与测试
 

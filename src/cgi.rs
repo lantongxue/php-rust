@@ -8,12 +8,13 @@
 // user.ini activation; src/bin/php-cgi.rs carries main()'s
 // getopt scans and dispatch, mirroring cgi_main.c's main.
 //
-// Scope: the plain CGI path (command line + CGI environment) is
-// complete. The FastCGI accept loop (-b bindpath / a FastCGI
-// socket on stdin, main/fastcgi.c) is NOT implemented this round:
-// php-cgi -b reports the gap and exits FAILURE instead of
-// listening (recorded in NOTES.md/README). Everything the 25
-// sapi/cgi .phpt exercise runs through here.
+// Round 552: the FastCGI accept loop (-b bindpath / a FastCGI
+// socket on stdin) is wired over main/fastcgi.c (translated
+// round 551 as src/main_fastcgi.rs, shared with FPM): every
+// callback below carries its sapi_fcgi_* arm from cgi_main.c,
+// and src/bin/php-cgi.rs carries the do_bind / accept /
+// pre-fork loop. Everything the 25 sapi/cgi .phpt exercise
+// runs through here too.
 
 use std::ffi::{c_char, c_int, c_void, CString};
 
@@ -179,6 +180,143 @@ pub static mut CGI_INI_ENTRIES: [crate::zend_ini::zend_ini_entry_def; 9] = {
         },
     ]
 };
+
+/// Round 552: the current FastCGI request (cgi_main.c
+/// SG(server_context) in fastcgi mode) and the pre-fork parent
+/// flag (cgi_main.c `parent`, 1 until the serving process is
+/// known not to be the pre-fork parent). The driver sets both;
+/// the sapi_fcgi_* callbacks read them. NULL request = no
+/// FastCGI request in flight (plain CGI, or between requests),
+/// which is also the harness output router's gate.
+pub static mut FCGI_REQUEST: *mut crate::main_fastcgi::fcgi_request =
+    std::ptr::null_mut();
+pub static mut FCGI_PARENT: bool = true;
+
+pub unsafe fn set_fcgi_request(
+    req: *mut crate::main_fastcgi::fcgi_request,
+) {
+    FCGI_REQUEST = req;
+}
+pub unsafe fn set_fcgi_parent(parent: bool) {
+    FCGI_PARENT = parent;
+}
+/// fcgi_is_fastcgi() (main/fastcgi.c): a listening socket on
+/// stdin, or fcgi_listen() has run. The driver calls this at
+/// startup exactly like cgi_main.c main, so the init (stdin
+/// probe + signal setup) has happened before any callback.
+pub unsafe fn is_fastcgi() -> bool {
+    crate::main_fastcgi::fcgi_is_fastcgi() != 0
+}
+fn fcgi_request() -> *mut crate::main_fastcgi::fcgi_request {
+    unsafe { FCGI_REQUEST }
+}
+
+/// sapi_fcgi_ub_write (cgi_main.c:328-347): write the whole
+/// buffer as FCGI_STDOUT records; a failed write is an aborted
+/// connection. Returns false when no FastCGI request is in
+/// flight, so the harness output router falls through to its
+/// plain-CGI stdout/capture handling.
+pub fn fcgi_ub_write(bytes: &[u8]) -> bool {
+    let request = fcgi_request();
+    if request.is_null() {
+        return false;
+    }
+    let mut remaining = bytes.len();
+    let mut ptr = bytes.as_ptr() as *const c_char;
+    while remaining > 0 {
+        let to_write = remaining.min(i32::MAX as usize) as c_int;
+        let ret = unsafe {
+            crate::main_fastcgi::fcgi_write(
+                request,
+                crate::main_fastcgi::FCGI_STDOUT,
+                ptr,
+                to_write,
+            )
+        };
+        if ret <= 0 {
+            unsafe { crate::main_main::php_handle_aborted_connection() };
+            return true;
+        }
+        ptr = unsafe { ptr.add(ret as usize) };
+        remaining -= ret as usize;
+    }
+    true
+}
+
+/// sapi_fcgi_flush (cgi_main.c:356-366).
+pub unsafe extern "C" fn sapi_fcgi_flush(
+    server_context: *mut c_void,
+) {
+    let request =
+        server_context as *mut crate::main_fastcgi::fcgi_request;
+    if !FCGI_PARENT && !request.is_null() {
+        crate::zend_alloc_shim::sapi_send_headers();
+        if crate::main_fastcgi::fcgi_flush(request, 0) == 0 {
+            crate::main_main::php_handle_aborted_connection();
+        }
+    }
+}
+
+/// sapi_fcgi_read_post (cgi_main.c:505-526).
+pub unsafe extern "C" fn sapi_fcgi_read_post(
+    buffer: *mut c_char,
+    count_bytes: usize,
+) -> usize {
+    let sg = &raw mut sapi_globals;
+    let request =
+        (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
+    let remaining =
+        ((*sg).request_info.content_length - (*sg).read_post_bytes)
+            as usize;
+    let count_bytes = count_bytes.min(remaining);
+    let mut read_bytes: usize = 0;
+    while read_bytes < count_bytes {
+        let diff = count_bytes - read_bytes;
+        let to_read = diff.min(i32::MAX as usize) as c_int;
+        let tmp = crate::main_fastcgi::fcgi_read(
+            request,
+            buffer.add(read_bytes),
+            to_read,
+        );
+        if tmp <= 0 {
+            break;
+        }
+        read_bytes += tmp as usize;
+    }
+    read_bytes
+}
+
+/// sapi_fcgi_getenv (cgi_main.c:571-596, non-Windows): the
+/// FastCGI params first, then the regular environment.
+pub unsafe extern "C" fn sapi_fcgi_getenv(
+    name: *const c_char,
+    name_len: usize,
+) -> *mut c_char {
+    let sg = &raw mut sapi_globals;
+    let request =
+        (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
+    let ret = crate::main_fastcgi::fcgi_getenv(
+        request,
+        name,
+        name_len as c_int,
+    );
+    if !ret.is_null() {
+        return ret;
+    }
+    libc::getenv(name)
+}
+
+/// sapi_fcgi_read_cookies (cgi_main.c:648-653).
+pub unsafe extern "C" fn sapi_fcgi_read_cookies() -> *mut c_char {
+    let sg = &raw mut sapi_globals;
+    let request =
+        (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
+    crate::main_fastcgi::fcgi_getenv(
+        request,
+        b"HTTP_COOKIE\0".as_ptr() as *const c_char,
+        11,
+    )
+}
 
 pub unsafe fn check_shebang_line() -> bool {
     CGI_GLOBALS.check_shebang_line
@@ -472,18 +610,40 @@ pub unsafe extern "C" fn sapi_cgi_read_cookies() -> *mut c_char {
     libc::getenv(b"HTTP_COOKIE\0".as_ptr() as *const c_char)
 }
 
-/// sapi_cgi_log_message (cgi_main.c:755-779, non-FastCGI arm):
-/// fprintf(stderr, "%s\n", message).
+/// sapi_cgi_log_message (cgi_main.c:756-780): under FastCGI
+/// with fastcgi.logging, the message goes to the client as an
+/// FCGI_STDERR record; otherwise fprintf(stderr, "%s\n", ...).
 pub unsafe extern "C" fn sapi_cgi_log_message(
     message: *const c_char,
     _syslog_type: c_int,
 ) {
-    if !message.is_null() {
-        eprintln!(
-            "{}",
-            std::ffi::CStr::from_ptr(message).to_string_lossy()
-        );
+    if message.is_null() {
+        return;
     }
+    if is_fastcgi() && CGI_GLOBALS.fcgi_logging {
+        let sg = &raw mut sapi_globals;
+        let request = (*sg).server_context
+            as *mut crate::main_fastcgi::fcgi_request;
+        if !request.is_null() {
+            let bytes = std::ffi::CStr::from_ptr(message).to_bytes();
+            let mut buf = bytes.to_vec();
+            buf.push(b'\n');
+            let ret = crate::main_fastcgi::fcgi_write(
+                request,
+                crate::main_fastcgi::FCGI_STDERR,
+                buf.as_ptr() as *const c_char,
+                buf.len() as c_int,
+            );
+            if ret < 0 {
+                crate::main_main::php_handle_aborted_connection();
+            }
+            return;
+        }
+    }
+    eprintln!(
+        "{}",
+        std::ffi::CStr::from_ptr(message).to_string_lossy()
+    );
 }
 
 /// The original php_import_environment_variables, saved before
@@ -541,6 +701,67 @@ unsafe extern "C" fn cgi_import_environment_variables(
     if let Some(orig) = ORIG_IMPORT_ENV {
         orig(array_ptr);
     }
+    // cgi_main.c:684-687: the FastCGI params load on top of the
+    // regular environment import.
+    if is_fastcgi() {
+        let sg = &raw mut sapi_globals;
+        let request = (*sg).server_context
+            as *mut crate::main_fastcgi::fcgi_request;
+        crate::main_fastcgi::fcgi_loadenv(
+            request,
+            Some(cgi_php_load_env_var),
+            std::mem::transmute(array_ptr),
+        );
+    }
+}
+
+/// cgi_php_load_env_var (cgi_main.c:655-664): register one
+/// FastCGI param into $_ENV/$_SERVER through the input filter
+/// (PARSE_ENV=4 when the target is $_ENV, else PARSE_SERVER=5; main/php_variables.h).
+unsafe extern "C" fn cgi_php_load_env_var(
+    var: *const c_char,
+    var_len: u32,
+    val: *mut c_char,
+    _val_len: u32,
+    arg: *mut c_void,
+) {
+    let array_ptr = arg as *mut crate::main_variables::zval;
+    let pg = &raw mut crate::main_main::core_globals;
+    let env_zval = (&raw mut (*pg).http_globals
+        as *mut crate::main_main::zval)
+        .add(crate::main_variables::TRACK_VARS_ENV as usize);
+    let filter_arg = if (*array_ptr).value.arr
+        == (*env_zval).value.arr
+            as *mut crate::main_variables::zend_array
+    {
+        4
+    } else {
+        5
+    };
+    let module = &raw mut sapi_module;
+    let mut val_ptr = val;
+    let mut new_val_len: usize = 0;
+    let pass = match (*module).input_filter {
+        Some(f) => {
+            f(
+                filter_arg,
+                var,
+                &raw mut val_ptr,
+                libc::strlen(val),
+                &raw mut new_val_len,
+            ) != 0
+        }
+        None => false,
+    };
+    let _ = var_len;
+    if pass {
+        crate::main_variables::php_register_variable_safe(
+            var,
+            val_ptr,
+            new_val_len,
+            array_ptr,
+        );
+    }
 }
 
 /// Install the CGI import override (cgi_main.c:1978-1980). The
@@ -569,8 +790,19 @@ pub unsafe extern "C" fn sapi_cgi_register_variables(
     let module = &raw mut sapi_module;
     let php_self: Vec<u8> = if CGI_GLOBALS.fix_pathinfo {
         let script_name = (*sg).request_info.request_uri;
-        let path_info =
-            libc::getenv(b"PATH_INFO\0".as_ptr() as *const c_char);
+        // cgi_main.c:706-712: PATH_INFO from the FastCGI params
+        // under FastCGI, the environment otherwise.
+        let path_info = if is_fastcgi() {
+            let request = (*sg).server_context
+                as *mut crate::main_fastcgi::fcgi_request;
+            crate::main_fastcgi::fcgi_getenv(
+                request,
+                b"PATH_INFO\0".as_ptr() as *const c_char,
+                9,
+            )
+        } else {
+            libc::getenv(b"PATH_INFO\0".as_ptr() as *const c_char)
+        };
         if !path_info.is_null() {
             let pi = std::ffi::CStr::from_ptr(path_info).to_bytes();
             if !script_name.is_null() {
@@ -745,8 +977,18 @@ pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
         return -1;
     }
     if crate::main_php_ini::php_ini_has_per_host_config() {
-        let server_name =
-            libc::getenv(b"SERVER_NAME\0".as_ptr() as *const c_char);
+        // cgi_main.c:873-879.
+        let server_name = if is_fastcgi() {
+            let request = (*sg).server_context
+                as *mut crate::main_fastcgi::fcgi_request;
+            crate::main_fastcgi::fcgi_getenv(
+                request,
+                b"SERVER_NAME\0".as_ptr() as *const c_char,
+                11,
+            )
+        } else {
+            libc::getenv(b"SERVER_NAME\0".as_ptr() as *const c_char)
+        };
         if !server_name.is_null() {
             let mut name =
                 std::ffi::CStr::from_ptr(server_name).to_bytes().to_vec();
@@ -788,8 +1030,20 @@ pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
         if !(*pg).user_ini_filename.is_null()
             && *(*pg).user_ini_filename != 0
         {
-            let doc_root =
-                libc::getenv(b"DOCUMENT_ROOT\0".as_ptr() as *const c_char);
+            // cgi_main.c:918-924.
+            let doc_root = if is_fastcgi() {
+                let request = (*sg).server_context
+                    as *mut crate::main_fastcgi::fcgi_request;
+                crate::main_fastcgi::fcgi_getenv(
+                    request,
+                    b"DOCUMENT_ROOT\0".as_ptr() as *const c_char,
+                    13,
+                )
+            } else {
+                libc::getenv(
+                    b"DOCUMENT_ROOT\0".as_ptr() as *const c_char,
+                )
+            };
             if !doc_root.is_null() {
                 let mut dr =
                     std::ffi::CStr::from_ptr(doc_root).to_bytes().to_vec();
@@ -803,13 +1057,30 @@ pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
     0
 }
 
-/// sapi_cgi_deactivate (cgi_main.c:942-959, non-FastCGI arm):
-/// flush when the SAPI was started. The harness never sets
-/// sapi_started; the bin calls this at request end directly.
+/// sapi_cgi_deactivate (cgi_main.c:950-968): flush only when
+/// the SAPI was started (the first call, from module init, has
+/// no request set up and FastCGI flush would fail). Under
+/// FastCGI the serving child finishes the request
+/// (fcgi_finish_request: END_REQUEST record + close unless
+/// keep-alive); plain CGI fflushes stdout. The driver calls
+/// this at request end through sapi_deactivate_module, like
+/// C's php_request_shutdown.
 pub unsafe extern "C" fn sapi_cgi_deactivate() -> c_int {
     let sg = &raw mut sapi_globals;
     if (*sg).sapi_started {
-        sapi_cgi_flush((*sg).server_context);
+        if is_fastcgi() {
+            if !FCGI_PARENT
+                && crate::main_fastcgi::fcgi_finish_request(
+                    (*sg).server_context
+                        as *mut crate::main_fastcgi::fcgi_request,
+                    0,
+                ) == 0
+            {
+                crate::main_main::php_handle_aborted_connection();
+            }
+        } else {
+            sapi_cgi_flush((*sg).server_context);
+        }
     }
     0
 }
@@ -847,27 +1118,65 @@ fn is_valid_path(path: *const c_char) -> bool {
     true
 }
 
-unsafe fn getenv_c(name: &[u8]) -> *mut c_char {
-    libc::getenv(name.as_ptr() as *const c_char)
+/// CGI_GETENV (cgi_main.c:1083-1086): the FastCGI params when
+/// the request carries an env, the process environment
+/// otherwise. `name` is NUL-terminated.
+unsafe fn getenv_c(
+    request: *mut crate::main_fastcgi::fcgi_request,
+    has_env: bool,
+    name: &[u8],
+) -> *mut c_char {
+    if has_env {
+        crate::main_fastcgi::fcgi_getenv(
+            request,
+            name.as_ptr() as *const c_char,
+            (name.len() - 1) as c_int,
+        )
+    } else {
+        libc::getenv(name.as_ptr() as *const c_char)
+    }
 }
 
-unsafe fn putenv_c(name: &[u8], value: Option<*const c_char>) -> *mut c_char {
+/// CGI_PUTENV (cgi_main.c:1088-1091).
+unsafe fn putenv_c(
+    request: *mut crate::main_fastcgi::fcgi_request,
+    has_env: bool,
+    name: &[u8],
+    value: Option<*const c_char>,
+) -> *mut c_char {
     // CGI_PUTENV(name, NULL) unsets (cgi_main.c _sapi_cgi_putenv
     // with a NULL value); callers pass env pointers that may be
     // NULL (e.g. SCRIPT_NAME unset in 009.phpt).
     let value = value.filter(|v| !v.is_null());
-    sapi_cgi_putenv(name.as_ptr() as *const c_char, value)
+    if has_env {
+        crate::main_fastcgi::fcgi_putenv(
+            request,
+            name.as_ptr() as *mut c_char,
+            (name.len() - 1) as c_int,
+            value.unwrap_or(std::ptr::null()) as *mut c_char,
+        )
+    } else {
+        sapi_cgi_putenv(name.as_ptr() as *const c_char, value)
+    }
 }
 
-/// init_request_info (cgi_main.c:1195-1455, non-FastCGI arm):
-/// derive path_translated / request_uri / method / query /
-/// content from the CGI environment, with the fix_pathinfo
-/// PATH_INFO extraction. Runs after module startup (the ini
-/// values it reads are registered) and before request startup.
-pub unsafe fn init_request_info() {
+/// init_request_info (cgi_main.c:1159-1451): derive
+/// path_translated / request_uri / method / query / content
+/// from the CGI environment (or the FastCGI params when
+/// `request` carries an env), with the fix_pathinfo PATH_INFO
+/// extraction. Runs after module startup (the ini values it
+/// reads are registered) and before request startup. Plain
+/// CGI passes a NULL request (fcgi_has_env(NULL) is 0).
+pub unsafe fn init_request_info(
+    request: *mut crate::main_fastcgi::fcgi_request,
+) {
     let sg = &raw mut sapi_globals;
-    let env_script_filename = getenv_c(b"SCRIPT_FILENAME\0");
-    let mut env_path_translated = getenv_c(b"PATH_TRANSLATED\0");
+    let has_env =
+        crate::main_fastcgi::fcgi_has_env(request) != 0;
+    let env_script_filename =
+        getenv_c(request, has_env, b"SCRIPT_FILENAME\0");
+    let mut env_path_translated =
+        getenv_c(request, has_env, b"PATH_TRANSLATED\0");
     let mut script_path_translated = env_script_filename;
     if script_path_translated.is_null() && !env_path_translated.is_null() {
         script_path_translated = env_path_translated;
@@ -885,14 +1194,14 @@ pub unsafe fn init_request_info() {
     if script_path_translated.is_null() {
         return;
     }
-    let content_length = getenv_c(b"CONTENT_LENGTH\0");
-    let content_type = getenv_c(b"CONTENT_TYPE\0");
-    let mut env_path_info = getenv_c(b"PATH_INFO\0");
-    let mut env_script_name = getenv_c(b"SCRIPT_NAME\0");
+    let content_length = getenv_c(request, has_env, b"CONTENT_LENGTH\0");
+    let content_type = getenv_c(request, has_env, b"CONTENT_TYPE\0");
+    let mut env_path_info = getenv_c(request, has_env, b"PATH_INFO\0");
+    let mut env_script_name = getenv_c(request, has_env, b"SCRIPT_NAME\0");
 
     if CGI_GLOBALS.fix_pathinfo {
-        let env_redirect_url = getenv_c(b"REDIRECT_URL\0");
-        let mut env_document_root = getenv_c(b"DOCUMENT_ROOT\0");
+        let env_redirect_url = getenv_c(request, has_env, b"REDIRECT_URL\0");
+        let mut env_document_root = getenv_c(request, has_env, b"DOCUMENT_ROOT\0");
         let orig_path_translated = env_path_translated;
         let orig_path_info = env_path_info;
         let orig_script_name = env_script_name;
@@ -901,8 +1210,7 @@ pub unsafe fn init_request_info() {
         if env_document_root.is_null()
             && !crate::main_main::core_globals.doc_root.is_null()
         {
-            env_document_root = putenv_c(
-                b"DOCUMENT_ROOT\0",
+            env_document_root = putenv_c(request, has_env, b"DOCUMENT_ROOT\0",
                 Some(crate::main_main::core_globals.doc_root),
             );
         }
@@ -961,8 +1269,7 @@ pub unsafe fn init_request_info() {
                     };
                     if !path_info.is_null() && orig_path_info != path_info {
                         if !orig_path_info.is_null() {
-                            putenv_c(
-                                b"ORIG_PATH_INFO\0",
+                            putenv_c(request, has_env, b"ORIG_PATH_INFO\0",
                                 Some(orig_path_info),
                             );
                             let old = *path_info;
@@ -974,14 +1281,12 @@ pub unsafe fn init_request_info() {
                                 ) != 0
                             {
                                 if !orig_script_name.is_null() {
-                                    putenv_c(
-                                        b"ORIG_SCRIPT_NAME\0",
+                                    putenv_c(request, has_env, b"ORIG_SCRIPT_NAME\0",
                                         Some(orig_script_name),
                                     );
                                 }
                                 (*sg).request_info.request_uri =
-                                    putenv_c(
-                                        b"SCRIPT_NAME\0",
+                                    putenv_c(request, has_env, b"SCRIPT_NAME\0",
                                         Some(env_path_info),
                                     );
                             } else {
@@ -991,20 +1296,18 @@ pub unsafe fn init_request_info() {
                             *path_info = old;
                         }
                         env_path_info =
-                            putenv_c(b"PATH_INFO\0", Some(path_info));
+                            putenv_c(request, has_env, b"PATH_INFO\0", Some(path_info));
                     }
                     if orig_script_filename.is_null()
                         || libc::strcmp(orig_script_filename, pt_c.as_ptr())
                             != 0
                     {
                         if !orig_script_filename.is_null() {
-                            putenv_c(
-                                b"ORIG_SCRIPT_FILENAME\0",
+                            putenv_c(request, has_env, b"ORIG_SCRIPT_FILENAME\0",
                                 Some(orig_script_filename),
                             );
                         }
-                        script_path_translated = putenv_c(
-                            b"SCRIPT_FILENAME\0",
+                        script_path_translated = putenv_c(request, has_env, b"SCRIPT_FILENAME\0",
                             Some(pt_c.as_ptr()),
                         );
                     }
@@ -1030,15 +1333,13 @@ pub unsafe fn init_request_info() {
                             );
                         }
                         if !orig_path_translated.is_null() {
-                            putenv_c(
-                                b"ORIG_PATH_TRANSLATED\0",
+                            putenv_c(request, has_env, b"ORIG_PATH_TRANSLATED\0",
                                 Some(orig_path_translated),
                             );
                         }
                         let pt_new =
                             CString::new(path_translated).unwrap();
-                        env_path_translated = putenv_c(
-                            b"PATH_TRANSLATED\0",
+                        env_path_translated = putenv_c(request, has_env, b"PATH_TRANSLATED\0",
                             Some(pt_new.as_ptr()),
                         );
                     } else if !env_script_name.is_null()
@@ -1055,15 +1356,13 @@ pub unsafe fn init_request_info() {
                             );
                         }
                         if !orig_path_translated.is_null() {
-                            putenv_c(
-                                b"ORIG_PATH_TRANSLATED\0",
+                            putenv_c(request, has_env, b"ORIG_PATH_TRANSLATED\0",
                                 Some(orig_path_translated),
                             );
                         }
                         let pt_new =
                             CString::new(path_translated).unwrap();
-                        env_path_translated = putenv_c(
-                            b"PATH_TRANSLATED\0",
+                        env_path_translated = putenv_c(request, has_env, b"PATH_TRANSLATED\0",
                             Some(pt_new.as_ptr()),
                         );
                     }
@@ -1072,13 +1371,12 @@ pub unsafe fn init_request_info() {
             }
             if !found {
                 if !orig_script_filename.is_null() {
-                    putenv_c(
-                        b"ORIG_SCRIPT_FILENAME\0",
+                    putenv_c(request, has_env, b"ORIG_SCRIPT_FILENAME\0",
                         Some(orig_script_filename),
                     );
                 }
                 script_path_translated =
-                    putenv_c(b"SCRIPT_FILENAME\0", None);
+                    putenv_c(request, has_env, b"SCRIPT_FILENAME\0", None);
                 (*sg).sapi_headers.http_response_code = 404;
             }
             if (*sg).request_info.request_uri.is_null() {
@@ -1086,13 +1384,12 @@ pub unsafe fn init_request_info() {
                     || libc::strcmp(orig_script_name, env_script_name) != 0
                 {
                     if !orig_script_name.is_null() {
-                        putenv_c(
-                            b"ORIG_SCRIPT_NAME\0",
+                        putenv_c(request, has_env, b"ORIG_SCRIPT_NAME\0",
                             Some(orig_script_name),
                         );
                     }
                     (*sg).request_info.request_uri =
-                        putenv_c(b"SCRIPT_NAME\0", Some(env_script_name));
+                        putenv_c(request, has_env, b"SCRIPT_NAME\0", Some(env_script_name));
                 } else {
                     (*sg).request_info.request_uri = orig_script_name;
                 }
@@ -1106,38 +1403,34 @@ pub unsafe fn init_request_info() {
                     ) != 0)
             {
                 if !orig_script_filename.is_null() {
-                    putenv_c(
-                        b"ORIG_SCRIPT_FILENAME\0",
+                    putenv_c(request, has_env, b"ORIG_SCRIPT_FILENAME\0",
                         Some(orig_script_filename),
                     );
                 }
-                script_path_translated = putenv_c(
-                    b"SCRIPT_FILENAME\0",
+                script_path_translated = putenv_c(request, has_env, b"SCRIPT_FILENAME\0",
                     Some(script_path_translated),
                 );
             }
             if !env_redirect_url.is_null() {
                 if !orig_path_info.is_null() {
-                    putenv_c(b"ORIG_PATH_INFO\0", Some(orig_path_info));
-                    putenv_c(b"PATH_INFO\0", None);
+                    putenv_c(request, has_env, b"ORIG_PATH_INFO\0", Some(orig_path_info));
+                    putenv_c(request, has_env, b"PATH_INFO\0", None);
                 }
                 if !orig_path_translated.is_null() {
-                    putenv_c(
-                        b"ORIG_PATH_TRANSLATED\0",
+                    putenv_c(request, has_env, b"ORIG_PATH_TRANSLATED\0",
                         Some(orig_path_translated),
                     );
-                    putenv_c(b"PATH_TRANSLATED\0", None);
+                    putenv_c(request, has_env, b"PATH_TRANSLATED\0", None);
                 }
             }
             if env_script_name != orig_script_name {
                 if !orig_script_name.is_null() {
-                    putenv_c(
-                        b"ORIG_SCRIPT_NAME\0",
+                    putenv_c(request, has_env, b"ORIG_SCRIPT_NAME\0",
                         Some(orig_script_name),
                     );
                 }
                 (*sg).request_info.request_uri =
-                    putenv_c(b"SCRIPT_NAME\0", Some(env_script_name));
+                    putenv_c(request, has_env, b"SCRIPT_NAME\0", Some(env_script_name));
             } else {
                 (*sg).request_info.request_uri = env_script_name;
             }
@@ -1167,8 +1460,8 @@ pub unsafe fn init_request_info() {
         (*sg).request_info.path_translated = dup;
     }
 
-    (*sg).request_info.request_method = getenv_c(b"REQUEST_METHOD\0");
-    (*sg).request_info.query_string = getenv_c(b"QUERY_STRING\0");
+    (*sg).request_info.request_method = getenv_c(request, has_env, b"REQUEST_METHOD\0");
+    (*sg).request_info.query_string = getenv_c(request, has_env, b"QUERY_STRING\0");
     (*sg).request_info.content_type = if content_type.is_null() {
         b"\0".as_ptr() as *const c_char
     } else {
@@ -1180,12 +1473,13 @@ pub unsafe fn init_request_info() {
         libc::atol(content_length)
     };
 
-    let auth = getenv_c(b"HTTP_AUTHORIZATION\0");
+    let auth = getenv_c(request, has_env, b"HTTP_AUTHORIZATION\0");
     crate::main_main::php_handle_auth_data(auth);
 }
 
-/// PHP_FUNCTION(apache_child_terminate) (cgi_main.c:1630-1637):
-/// FastCGI-only effect; plain CGI returns void.
+/// PHP_FUNCTION(apache_child_terminate) (cgi_main.c:1564-1573):
+/// under FastCGI, fcgi_terminate() makes the accept loop exit
+/// after this request; plain CGI returns void.
 pub unsafe extern "C" fn zif_apache_child_terminate(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
@@ -1196,13 +1490,18 @@ pub unsafe extern "C" fn zif_apache_child_terminate(
     ) == crate::zend::FAILURE
     {
         (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
+        return;
+    }
+    if is_fastcgi() {
+        crate::main_fastcgi::fcgi_terminate();
     }
 }
 
-/// PHP_FUNCTION(apache_request_headers) (cgi_main.c:1640-1723,
-/// non-FastCGI arm): scan environ for HTTP_* (name munged:
-/// '_' -> '-', first char and char after '-' kept, rest
-/// lowercased) plus CONTENT_TYPE/CONTENT_LENGTH.
+/// PHP_FUNCTION(apache_request_headers) (cgi_main.c:1576-1657):
+/// under FastCGI, fcgi_loadenv with sapi_add_request_header
+/// (main/SAPI.c); plain CGI scans environ for HTTP_* (name
+/// munged: '_' -> '-', first char and char after '-' kept,
+/// rest lowercased) plus CONTENT_TYPE/CONTENT_LENGTH.
 pub unsafe extern "C" fn zif_apache_request_headers_cgi(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
@@ -1218,6 +1517,32 @@ pub unsafe extern "C" fn zif_apache_request_headers_cgi(
     (*return_value).value.arr =
         crate::zend_hash::_zend_new_array(0) as *mut crate::zend::zend_array;
     (*return_value).u1.type_info = crate::zend_API::IS_ARRAY_EX as u32;
+    if is_fastcgi() {
+        let sg = &raw mut sapi_globals;
+        let request = (*sg).server_context
+            as *mut crate::main_fastcgi::fcgi_request;
+        crate::main_fastcgi::fcgi_loadenv(
+            request,
+            Some(std::mem::transmute::<
+                unsafe extern "C" fn(
+                    *const c_char,
+                    u32,
+                    *mut c_char,
+                    u32,
+                    *mut c_void,
+                ),
+                unsafe extern "C" fn(
+                    *const c_char,
+                    u32,
+                    *mut c_char,
+                    u32,
+                    *mut c_void,
+                ),
+            >(crate::main_sapi::sapi_add_request_header)),
+            std::mem::transmute(return_value),
+        );
+        return;
+    }
     extern "C" {
         static mut environ: *mut *mut c_char;
     }

@@ -262,6 +262,22 @@ static OUTPUT_ACTIVE: std::sync::atomic::AtomicBool =
 /// the OUTPUT clear) for cli_mode only; the e2e tests keep the
 /// capturing mode, so their assertions are unaffected.
 fn output_write(bytes: &[u8]) {
+    // Round 552: under php-cgi FastCGI, sapi_module.ub_write is
+    // sapi_fcgi_ub_write (cgi_main.c:1862): every write while a
+    // FastCGI request is in flight goes out as FCGI_STDOUT
+    // records — including the request-tail writes after
+    // OUTPUT_ACTIVE flips off (ini-restore warnings, the
+    // shutdown header send), which C sends through
+    // php_output_direct into the same ub_write before
+    // sapi_deactivate_module finishes the request. With no
+    // request in flight (startup warnings before the accept
+    // loop, usage) fcgi_ub_write returns false and the plain
+    // handling below applies, like C writing to real stdout.
+    if FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && crate::cgi::fcgi_ub_write(bytes)
+    {
+        return;
+    }
     if !OUTPUT_ACTIVE.load(std::sync::atomic::Ordering::SeqCst) {
         // Round 50: output layer inactive — see OUTPUT_ACTIVE.
         // Never into the capture: a startup -d warning must not
@@ -1477,9 +1493,26 @@ pub unsafe fn request_startup() {
     if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         shim::sapi_module.activate = Some(crate::cgi::sapi_cgi_activate);
         shim::sapi_module.deactivate = Some(crate::cgi::sapi_cgi_deactivate);
-        shim::sapi_module.getenv = Some(crate::cgi::sapi_cgi_getenv);
-        shim::sapi_module.read_post = Some(crate::cgi::sapi_cgi_read_post);
-        shim::sapi_module.read_cookies = Some(crate::cgi::sapi_cgi_read_cookies);
+        // Round 552: cgi_main.c:1860-1867 overrides flush /
+        // read_post / getenv / read_cookies with the sapi_fcgi_*
+        // arms when fastcgi || bindpath (ub_write is the harness
+        // capture, routed to fcgi_write in output_write). The
+        // flush override lands on sapi_module.flush here because
+        // the generic CGI flush assignment above already ran.
+        if FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+            shim::sapi_module.flush =
+                Some(crate::cgi::sapi_fcgi_flush);
+            shim::sapi_module.getenv =
+                Some(crate::cgi::sapi_fcgi_getenv);
+            shim::sapi_module.read_post =
+                Some(crate::cgi::sapi_fcgi_read_post);
+            shim::sapi_module.read_cookies =
+                Some(crate::cgi::sapi_fcgi_read_cookies);
+        } else {
+            shim::sapi_module.getenv = Some(crate::cgi::sapi_cgi_getenv);
+            shim::sapi_module.read_post = Some(crate::cgi::sapi_cgi_read_post);
+            shim::sapi_module.read_cookies = Some(crate::cgi::sapi_cgi_read_cookies);
+        }
     } else if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         shim::sapi_module.activate = None;
         shim::sapi_module.deactivate = None;
@@ -6577,7 +6610,11 @@ pub unsafe fn request_startup() {
     // Placed here, at the module-startup / request-startup
     // boundary below: everything below is per-request work whose
     // errno effects are C-faithful and must be kept.
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 552: php-cgi FastCGI is the same long-lived
+        // shape (module startup before the accept loop).
         unsafe {
             *libc::__errno_location() = saved_errno;
         }
@@ -10002,7 +10039,13 @@ unsafe fn run_script_inner(
     // !SERVER_MODE as well; startup warnings still reach the
     // console on both SAPIs through output_write's inactive branch
     // (OUTPUT_ACTIVE), not through streaming.
-    if cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if cli_mode
+        && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 552: FastCGI output goes to the client socket
+        // (output_write's fcgi route), never streamed to the
+        // server process's stdout.
         OUTPUT_STREAMING.store(true, std::sync::atomic::Ordering::SeqCst);
     }
     request_startup();
@@ -10293,7 +10336,11 @@ unsafe fn run_script_inner(
     // holds the -d value; forced, because real_size may
     // already exceed it from startup allocations and
     // zend_set_memory_limit would refuse.
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 552: same lift/re-apply cycle for the FastCGI
+        // accept loop's requests.
         crate::zend_alloc::zend_mm_force_memory_limit(
             mm::core_globals.memory_limit as usize,
         );
@@ -11238,9 +11285,13 @@ unsafe fn request_tail() {
     // served request is a real request boundary, and the
     // symbol values must be freed there or heavy scripts leak
     // across requests (gh24777).
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    if (SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst))
         && !ea::executor_globals.symbol_table.c2rust_unnamed.arData.is_null()
     {
+        // Round 552: a FastCGI request is the same real request
+        // boundary as a served -S request; without the destroy,
+        // user variables leak across accept-loop requests.
         crate::zend_hash::zend_hash_graceful_reverse_destroy(std::mem::transmute(
             &raw mut ea::executor_globals.symbol_table,
         ));
@@ -11257,7 +11308,12 @@ unsafe fn request_tail() {
     // Without it real_size stayed at the high-water mark
     // across served requests and a huge allocation after
     // heavy requests queued a delayed OOM (gh24777).
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 552: FastCGI accept-loop requests share this
+        // long-lived cleanup (see the symbol-table destroy
+        // above).
         // Round 507: destroy the big per-request executor/compiler
         // allocations init_executor/init_compiler re-create on
         // every request_startup, mirroring the non-fast path of
@@ -11460,6 +11516,24 @@ pub static CGI_NO_HEADERS: std::sync::atomic::AtomicBool =
 
 pub fn set_cgi_no_headers(on: bool) {
     CGI_NO_HEADERS.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Round 552: FastCGI mode for the php-cgi binary (-b bindpath
+/// or a FastCGI listening socket on stdin; cgi_main.c's
+/// `fastcgi || bindpath`). When on, output_write routes to
+/// sapi_fcgi_ub_write while a request is in flight,
+/// request_startup wires the sapi_fcgi_* callback overrides,
+/// output never streams to the process stdout, and
+/// request_tail runs the long-lived cleanup the -S server
+/// needs (symbol-table/executor destroy, MM trim, memory-limit
+/// lift/re-apply) so accept-loop requests do not leak into
+/// each other. Only ever set by src/bin/php-cgi.rs, before
+/// module startup.
+pub static FCGI_MODE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_fcgi_mode(on: bool) {
+    FCGI_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
 }
 
 /// Round 67: module-startup-only mode for the -S server start

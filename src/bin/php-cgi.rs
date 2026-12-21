@@ -7,11 +7,17 @@
 //! main/getopt.c in main_getopt.rs, with cgi_main.c's OPTIONS
 //! table) and the request dispatch.
 //!
-//! Scope: plain CGI (command line + CGI environment) is
-//! complete. The FastCGI accept loop (-b bindpath, or a FastCGI
-//! socket on stdin — main/fastcgi.c) is NOT implemented this
-//! round: -b reports the gap on stderr and exits FAILURE
-//! instead of listening (recorded in NOTES.md/README).
+//! Round 552: the FastCGI accept loop is wired (cgi_main.c
+//! main's bindpath / stdin-socket path over the translated
+//! main/fastcgi.c in src/main_fastcgi.rs): -b <address:port>|
+//! <port>|<unix-path> listens via fcgi_listen, a listening
+//! socket on stdin is detected via fcgi_is_fastcgi, and the
+//! loop serves requests until fcgi_accept_request fails,
+//! PHP_FCGI_MAX_REQUESTS (default 500) is reached, or
+//! apache_child_terminate() shuts it down; PHP_FCGI_CHILDREN
+//! pre-forks serving children under a respawning parent,
+//! PHP_FCGI_BACKLOG sizes the listen backlog. Plain CGI
+//! (command line + CGI environment) is unchanged.
 
 use std::ffi::{c_char, c_int, CString};
 use std::io::{Read, Write};
@@ -309,14 +315,18 @@ fn main_inner() -> ExitCode {
     let opts = options_table();
     let opts_c = opts.as_ptr();
 
-    // CGI environment detection (cgi_main.c main): any of
-    // SERVER_SOFTWARE / SERVER_NAME / GATEWAY_INTERFACE /
-    // REQUEST_METHOD present (FastCGI stdin detection is the
-    // unimplemented gap — see the module docs).
-    let cgi_env = getenv_present(b"SERVER_SOFTWARE\0")
-        || getenv_present(b"SERVER_NAME\0")
-        || getenv_present(b"GATEWAY_INTERFACE\0")
-        || getenv_present(b"REQUEST_METHOD\0");
+    // FastCGI stdin detection (cgi_main.c:1777): a listening
+    // socket on stdin (mod_fastcgi style) means fastcgi mode
+    // before any argument parsing; -b is then ignored.
+    let mut fastcgi = unsafe { php_c2rust::cgi::is_fastcgi() };
+    // CGI environment detection (cgi_main.c:1787-1797, only
+    // when not fastcgi): any of SERVER_SOFTWARE / SERVER_NAME /
+    // GATEWAY_INTERFACE / REQUEST_METHOD present.
+    let cgi_env = !fastcgi
+        && (getenv_present(b"SERVER_SOFTWARE\0")
+            || getenv_present(b"SERVER_NAME\0")
+            || getenv_present(b"GATEWAY_INTERFACE\0")
+            || getenv_present(b"REQUEST_METHOD\0"));
     let skip_getopt = query_string_skips_getopt();
 
     // --- scan 1 (show_err=0): -c/-n/-d/-b/-s ---
@@ -336,7 +346,14 @@ fn main_inner() -> ExitCode {
                 'c' => ini_path = Some(unsafe { scan.optarg_string() }),
                 'n' => no_ini = true,
                 'd' => ini_raw.push(unsafe { scan.optarg_string() }),
-                'b' => bindpath = Some(unsafe { scan.optarg_string() }),
+                // cgi_main.c:1845-1849: bindpath only when not
+                // already fastcgi (stdin socket).
+                'b' => {
+                    if !fastcgi {
+                        bindpath =
+                            Some(unsafe { scan.optarg_string() });
+                    }
+                }
                 's' => behavior = BEHAVIOR_HIGHLIGHT,
                 _ => {}
             }
@@ -348,7 +365,9 @@ fn main_inner() -> ExitCode {
     // SAPI + ini wiring: no HARDCODED_INI under CGI (core
     // defaults stand, like -S).
     harness::set_cgi_mode(true);
-    harness::set_cgi_dl(!cgi_env && bindpath.is_none());
+    // cgi_main.c:1874: dl() only in command-line mode.
+    harness::set_cgi_dl(!cgi_env && !fastcgi && bindpath.is_none());
+    harness::set_fcgi_mode(fastcgi || bindpath.is_some());
     let ini_entries = {
         let refs: Vec<&str> = ini_raw.iter().map(|s| s.as_str()).collect();
         harness::build_ini_entries(&refs)
@@ -388,19 +407,66 @@ fn main_inner() -> ExitCode {
         }
     }
 
-    if bindpath.is_some() {
-        eprintln!(
-            "php-cgi: FastCGI bind mode (-b) is not implemented in php-rust"
-        );
-        return ExitCode::from(255);
+    // do_bind (cgi_main.c:1931-1952): PHP_FCGI_BACKLOG sizes
+    // the listen backlog (default min(SOMAXCONN, 128));
+    // fcgi_listen parses address:port / bare port / unix path.
+    let mut fcgi_fd: c_int = 0;
+    if let Some(bindpath) = &bindpath {
+        let mut backlog = libc::SOMAXCONN.min(128);
+        if let Ok(v) = std::env::var("PHP_FCGI_BACKLOG") {
+            backlog = atoi_c(&v);
+        }
+        if !(-1..=libc::SOMAXCONN).contains(&backlog) {
+            eprintln!(
+                "Invalid backlog {backlog}, needs to be between -1 and {}",
+                libc::SOMAXCONN
+            );
+            return ExitCode::from(255);
+        }
+        let cpath = CString::new(bindpath.as_str())
+            .unwrap_or_else(|_| CString::new("").unwrap());
+        fcgi_fd = unsafe {
+            php_c2rust::main_fastcgi::fcgi_listen(cpath.as_ptr(), backlog)
+        };
+        if fcgi_fd < 0 {
+            eprintln!(
+                "Couldn't create FastCGI listen socket on port {bindpath}"
+            );
+            return ExitCode::from(255);
+        }
+        fastcgi = unsafe { php_c2rust::cgi::is_fastcgi() };
     }
 
     unsafe {
         php_c2rust::cgi::install_import_env_override();
     }
 
+    // FastCGI setup (cgi_main.c:1958-2227): max_requests,
+    // request struct, management vars, pre-fork children. The
+    // parent process never reaches the request loop; serving
+    // children (or the single process) fall through to scan 2.
+    let mut fcgi_request: *mut php_c2rust::main_fastcgi::fcgi_request =
+        std::ptr::null_mut();
+    let mut max_requests: c_int = 500;
+    if fastcgi {
+        match fcgi_setup(fcgi_fd) {
+            FcgiSetup::Serve {
+                request,
+                max_requests: mr,
+            } => {
+                fcgi_request = request;
+                max_requests = mr;
+            }
+            FcgiSetup::ParentExit(rc) => {
+                return ExitCode::from(rc as u8);
+            }
+            FcgiSetup::Fail => return ExitCode::from(255),
+        }
+    }
+
     // --- scan 2 (show_err=1): -T benchmark, -h/?/invalid usage ---
     let mut benchmark: Option<(i64, i64)> = None; // (warmup, repeats)
+    let benchmark_start = std::time::Instant::now();
     if !skip_getopt {
         let mut scan = Scan::new();
         loop {
@@ -409,12 +475,31 @@ fn main_inner() -> ExitCode {
                 break;
             }
             if c == PHP_GETOPT_INVALID_ARG {
+                // cgi_main.c:2262-2275: usage after destroying
+                // the FastCGI request and shutting the library
+                // down (the bind already happened).
+                unsafe {
+                    if !fcgi_request.is_null() {
+                        php_c2rust::main_fastcgi::fcgi_destroy_request(
+                            fcgi_request,
+                        );
+                    }
+                    php_c2rust::main_fastcgi::fcgi_shutdown();
+                }
                 print!("{}", usage(&prog));
                 let _ = std::io::stdout().flush();
                 return ExitCode::from(1);
             }
             match c as u8 as char {
                 'h' | '?' => {
+                    unsafe {
+                        if !fcgi_request.is_null() {
+                            php_c2rust::main_fastcgi::fcgi_destroy_request(
+                                fcgi_request,
+                            );
+                        }
+                        php_c2rust::main_fastcgi::fcgi_shutdown();
+                    }
                     print!("{}", usage(&prog));
                     let _ = std::io::stdout().flush();
                     return ExitCode::SUCCESS;
@@ -433,6 +518,25 @@ fn main_inner() -> ExitCode {
                 _ => {}
             }
         }
+    }
+
+    // --- FastCGI accept loop (cgi_main.c:2290-2626) ---
+    if fastcgi {
+        let exit_status = fcgi_accept_loop(
+            fcgi_request,
+            max_requests,
+            behavior,
+            &ini,
+        );
+        if benchmark.is_some() {
+            let elapsed = benchmark_start.elapsed();
+            eprintln!(
+                "\nElapsed time: {}.{:06} sec",
+                elapsed.as_secs(),
+                elapsed.subsec_micros()
+            );
+        }
+        return ExitCode::from(exit_status as u8);
     }
 
     // --- request loop (do_repeat; -T repeats) ---
@@ -490,7 +594,7 @@ fn run_once(
     ini: &[(String, String)],
 ) -> Result<i32, i32> {
     unsafe {
-        php_c2rust::cgi::init_request_info();
+        php_c2rust::cgi::init_request_info(std::ptr::null_mut());
         // SG(server_context) = (void*)1 for plain CGI.
         sapi_globals.server_context = 1 as *mut std::ffi::c_void;
     }
@@ -817,4 +921,403 @@ fn open_failure(
     let snippet = format!("<?php echo {};", php_single_quote(msg));
     let _ = run_snippet(&snippet, ini, req_argv, "");
     255
+}
+
+
+/// C atoi(): leading whitespace/sign/digits, 0 when none.
+fn atoi_c(s: &str) -> c_int {
+    let bytes = s.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() && (bytes[i] as char).is_ascii_whitespace() {
+        i += 1;
+    }
+    let mut sign: i64 = 1;
+    if i < bytes.len() && (bytes[i] == b'-' || bytes[i] == b'+') {
+        if bytes[i] == b'-' {
+            sign = -1;
+        }
+        i += 1;
+    }
+    let mut val: i64 = 0;
+    while i < bytes.len() && bytes[i].is_ascii_digit() {
+        val = val * 10 + (bytes[i] - b'0') as i64;
+        i += 1;
+    }
+    (sign * val) as c_int
+}
+
+enum FcgiSetup {
+    Serve {
+        request: *mut php_c2rust::main_fastcgi::fcgi_request,
+        max_requests: c_int,
+    },
+    /// The pre-fork parent finished (cgi_main.c parent_out).
+    ParentExit(c_int),
+    Fail,
+}
+
+// Pre-fork parent state (cgi_main.c:108-130): children count,
+// parent flag, exit_signal, parent_waiting, process group and
+// the saved signal actions fastcgi_cleanup / the children
+// restore.
+static mut FCGI_CHILDREN: c_int = 0;
+static mut FCGI_PARENT_FLAG: bool = true;
+static mut FCGI_EXIT_SIGNAL: bool = false;
+static mut FCGI_PARENT_WAITING: bool = false;
+static mut FCGI_PGROUP: libc::pid_t = 0;
+static mut FCGI_OLD_TERM: Option<libc::sigaction> = None;
+static mut FCGI_OLD_INT: Option<libc::sigaction> = None;
+static mut FCGI_OLD_QUIT: Option<libc::sigaction> = None;
+
+/// fastcgi_cleanup (cgi_main.c:1458-1474): kill the process
+/// group; the waiting parent records the exit signal and
+/// returns from wait(), everyone else _exit(0)s.
+unsafe extern "C" fn fastcgi_cleanup(_signal: c_int) {
+    if let Some(old) = FCGI_OLD_TERM {
+        libc::sigaction(libc::SIGTERM, &old, std::ptr::null_mut());
+    }
+    libc::kill(-FCGI_PGROUP, libc::SIGTERM);
+    if FCGI_PARENT_FLAG && FCGI_PARENT_WAITING {
+        FCGI_EXIT_SIGNAL = true;
+    } else {
+        libc::_exit(0);
+    }
+}
+
+/// FastCGI setup (cgi_main.c:1958-2227, non-Windows): validate
+/// PHP_FCGI_MAX_REQUESTS / PHP_FCGI_CHILDREN, init the request
+/// struct, publish FCGI_MAX_CONNS/FCGI_MAX_REQS management
+/// vars, and pre-fork PHP_FCGI_CHILDREN serving children under
+/// a respawning parent. Without children this process serves
+/// (parent = 0).
+fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
+    use php_c2rust::main_fastcgi as fcgi;
+    let mut max_requests: c_int = 500;
+    if let Ok(v) = std::env::var("PHP_FCGI_MAX_REQUESTS") {
+        max_requests = atoi_c(&v);
+        if max_requests < 0 {
+            eprintln!("PHP_FCGI_MAX_REQUESTS is not valid");
+            return FcgiSetup::Fail;
+        }
+    }
+    let request = unsafe {
+        fcgi::fcgi_init_request(
+            fcgi_fd,
+            None,
+            None,
+            None,
+        )
+    };
+    let mut children: c_int = 0;
+    if let Ok(children_str) = std::env::var("PHP_FCGI_CHILDREN") {
+        children = atoi_c(&children_str);
+        if children < 0 {
+            eprintln!("PHP_FCGI_CHILDREN is not valid");
+            return FcgiSetup::Fail;
+        }
+        unsafe {
+            FCGI_CHILDREN = children;
+            let cs = CString::new(children_str.as_str()).unwrap();
+            fcgi::fcgi_set_mgmt_var(
+                b"FCGI_MAX_CONNS\0".as_ptr() as *const c_char,
+                14,
+                cs.as_ptr(),
+                children_str.len(),
+            );
+            fcgi::fcgi_set_mgmt_var(
+                b"FCGI_MAX_REQS\0".as_ptr() as *const c_char,
+                13,
+                cs.as_ptr(),
+                children_str.len(),
+            );
+        }
+    } else {
+        unsafe {
+            fcgi::fcgi_set_mgmt_var(
+                b"FCGI_MAX_CONNS\0".as_ptr() as *const c_char,
+                14,
+                b"1\0".as_ptr() as *const c_char,
+                1,
+            );
+            fcgi::fcgi_set_mgmt_var(
+                b"FCGI_MAX_REQS\0".as_ptr() as *const c_char,
+                13,
+                b"1\0".as_ptr() as *const c_char,
+                1,
+            );
+        }
+    }
+
+    if children == 0 {
+        unsafe {
+            FCGI_PARENT_FLAG = false;
+            php_c2rust::cgi::set_fcgi_parent(false);
+            php_c2rust::zend_signal::zend_signal_init();
+        }
+        return FcgiSetup::Serve {
+            request,
+            max_requests,
+        };
+    }
+
+    // Pre-fork (cgi_main.c:2004-2091).
+    unsafe {
+        libc::setsid();
+        FCGI_PGROUP = libc::getpgrp();
+        let mut act: libc::sigaction = std::mem::zeroed();
+        act.sa_sigaction =
+            fastcgi_cleanup as unsafe extern "C" fn(c_int) as usize;
+        libc::sigemptyset(&mut act.sa_mask);
+        act.sa_flags = 0;
+        let mut old_term: libc::sigaction = std::mem::zeroed();
+        let mut old_int: libc::sigaction = std::mem::zeroed();
+        let mut old_quit: libc::sigaction = std::mem::zeroed();
+        if libc::sigaction(libc::SIGTERM, &act, &mut old_term) != 0
+            || libc::sigaction(libc::SIGINT, &act, &mut old_int) != 0
+            || libc::sigaction(libc::SIGQUIT, &act, &mut old_quit) != 0
+        {
+            eprintln!(
+                "Can't set signals: {}",
+                std::io::Error::last_os_error()
+            );
+            std::process::exit(1);
+        }
+        FCGI_OLD_TERM = Some(old_term);
+        FCGI_OLD_INT = Some(old_int);
+        FCGI_OLD_QUIT = Some(old_quit);
+        if fcgi::fcgi_in_shutdown() != 0 {
+            return FcgiSetup::ParentExit(0);
+        }
+        let mut running: c_int = 0;
+        while FCGI_PARENT_FLAG {
+            loop {
+                let pid = libc::fork();
+                match pid {
+                    0 => {
+                        // One of the children: serve, do not
+                        // fork again, restore the signal
+                        // handlers the parent replaced.
+                        FCGI_PARENT_FLAG = false;
+                        php_c2rust::cgi::set_fcgi_parent(false);
+                        php_c2rust::main_main::php_child_init();
+                        if let Some(old) = FCGI_OLD_TERM {
+                            libc::sigaction(
+                                libc::SIGTERM,
+                                &old,
+                                std::ptr::null_mut(),
+                            );
+                        }
+                        if let Some(old) = FCGI_OLD_QUIT {
+                            libc::sigaction(
+                                libc::SIGQUIT,
+                                &old,
+                                std::ptr::null_mut(),
+                            );
+                        }
+                        if let Some(old) = FCGI_OLD_INT {
+                            libc::sigaction(
+                                libc::SIGINT,
+                                &old,
+                                std::ptr::null_mut(),
+                            );
+                        }
+                        php_c2rust::zend_signal::zend_signal_init();
+                        break;
+                    }
+                    -1 => {
+                        eprintln!(
+                            "php (pre-forking): {}",
+                            std::io::Error::last_os_error()
+                        );
+                        std::process::exit(1);
+                    }
+                    _ => {
+                        running += 1;
+                    }
+                }
+                if !(FCGI_PARENT_FLAG && running < children) {
+                    break;
+                }
+            }
+            if FCGI_PARENT_FLAG {
+                FCGI_PARENT_WAITING = true;
+                loop {
+                    let mut status: c_int = 0;
+                    if libc::wait(&mut status) >= 0 {
+                        running -= 1;
+                        break;
+                    } else if FCGI_EXIT_SIGNAL {
+                        break;
+                    }
+                }
+                if FCGI_EXIT_SIGNAL {
+                    return FcgiSetup::ParentExit(0);
+                }
+            }
+        }
+    }
+    FcgiSetup::Serve {
+        request,
+        max_requests,
+    }
+}
+
+/// The FastCGI accept loop (cgi_main.c:2290-2631): accept a
+/// request, init_request_info from its params, execute the
+/// primary script, php_request_shutdown (the harness tail +
+/// sapi_deactivate, whose deactivate arm finishes the FastCGI
+/// request), repeat until accept fails or max_requests is
+/// reached. A missing script is a 404 response and the loop
+/// continues (cgi_main.c:2493-2495).
+fn fcgi_accept_loop(
+    request: *mut php_c2rust::main_fastcgi::fcgi_request,
+    max_requests: c_int,
+    behavior: u8,
+    ini: &[(String, String)],
+) -> i32 {
+    use php_c2rust::main_fastcgi as fcgi;
+    let mut requests: c_int = 0;
+    let mut exit_status: i32 = 0;
+    while unsafe { fcgi::fcgi_accept_request(request) } >= 0 {
+        unsafe {
+            sapi_globals.server_context =
+                request as *mut std::ffi::c_void;
+            php_c2rust::cgi::set_fcgi_request(request);
+            php_c2rust::cgi::init_request_info(request);
+        }
+        harness::set_cgi_no_headers(false);
+        let rc = run_fcgi_once(behavior, ini);
+        // php_request_shutdown's sapi_deactivate_module +
+        // sapi_deactivate_destroy (main/main.c:2067-2070):
+        // consume unread POST, destroy headers, and the
+        // deactivate callback finishes the FastCGI request
+        // (END_REQUEST, close unless keep-alive).
+        unsafe {
+            php_c2rust::main_sapi::sapi_deactivate();
+            php_c2rust::cgi::set_fcgi_request(std::ptr::null_mut());
+        }
+        if exit_status == 0 {
+            exit_status = rc;
+        }
+        requests += 1;
+        if max_requests != 0 && requests == max_requests {
+            unsafe {
+                fcgi::fcgi_finish_request(request, 1);
+            }
+            if max_requests != 1 {
+                // No need to return the last request's status.
+                exit_status = 0;
+            }
+            break;
+        }
+    }
+    unsafe {
+        if !request.is_null() {
+            fcgi::fcgi_destroy_request(request);
+        }
+        fcgi::fcgi_shutdown();
+    }
+    exit_status
+}
+
+/// One FastCGI request's execution (cgi_main.c do_repeat's
+/// fastcgi arm): fopen the primary script (403/404 through
+/// the output layer, loop continues), then the behavior
+/// switch. Returns EG(exit_status) for the loop.
+fn run_fcgi_once(behavior: u8, ini: &[(String, String)]) -> i32 {
+    let script_path: Option<String> = unsafe {
+        let pt = sapi_globals.request_info.path_translated;
+        if pt.is_null() {
+            None
+        } else {
+            Some(
+                std::ffi::CStr::from_ptr(pt)
+                    .to_string_lossy()
+                    .into_owned(),
+            )
+        }
+    };
+    let Some(path) = script_path else {
+        // No SCRIPT_FILENAME/PATH_TRANSLATED, or fix_pathinfo
+        // found no base script (404 already recorded).
+        return fcgi_open_failure(None, ini);
+    };
+    let bytes = match std::fs::read(&path) {
+        Ok(b) => b,
+        Err(e) => return fcgi_open_failure(Some(e), ini),
+    };
+    match behavior {
+        BEHAVIOR_STRIP | BEHAVIOR_HIGHLIGHT => {
+            let snippet = if behavior == BEHAVIOR_HIGHLIGHT {
+                format!("<?php highlight_file({});", php_single_quote(&path))
+            } else {
+                format!(
+                    "<?php echo php_strip_whitespace({});",
+                    php_single_quote(&path)
+                )
+            };
+            run_snippet(&snippet, ini, &[], &path)
+        }
+        _ => {
+            let refs = ini_refs(ini);
+            match std::str::from_utf8(&bytes) {
+                Ok(code) => {
+                    let (_out, rc) = unsafe {
+                        harness::run_script_file(
+                            code,
+                            &path,
+                            &refs,
+                            &[],
+                            true,
+                            None,
+                        )
+                    };
+                    rc
+                }
+                Err(_) => {
+                    let prev = std::env::current_dir().ok();
+                    if let Some(dir) =
+                        std::path::Path::new(&path).parent()
+                    {
+                        if !dir.as_os_str().is_empty() {
+                            let _ = std::env::set_current_dir(dir);
+                        }
+                    }
+                    let (_out, rc) = unsafe {
+                        harness::run_script_file_by_name(
+                            &path, &refs, &[], None,
+                        )
+                    };
+                    if let Some(prev) = prev {
+                        let _ = std::env::set_current_dir(prev);
+                    }
+                    rc
+                }
+            }
+        }
+    }
+}
+
+/// php_fopen_primary_script failure under FastCGI
+/// (cgi_main.c:2479-2495): 403/404 + message through the
+/// output layer; EG(exit_status) stays 0 and the loop serves
+/// the next request.
+fn fcgi_open_failure(
+    e: Option<std::io::Error>,
+    ini: &[(String, String)],
+) -> i32 {
+    let (code, msg) = match &e {
+        Some(e)
+            if e.kind() == std::io::ErrorKind::PermissionDenied =>
+        {
+            (403, "Access denied.\n")
+        }
+        _ => (404, "No input file specified.\n"),
+    };
+    unsafe {
+        sapi_globals.sapi_headers.http_response_code = code;
+    }
+    let snippet = format!("<?php echo {};", php_single_quote(msg));
+    let _ = run_snippet(&snippet, ini, &[], "");
+    0
 }

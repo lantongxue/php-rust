@@ -17694,20 +17694,118 @@ src/main_fastcgi.rs, src/main_sapi.rs,
 src/zend_alloc_shim.rs, src/bin/php-fpm.rs, README,
 NOTES.
 
-## Next round (552): com_dotnet recorded, remaining gaps
+## Round 552: php-cgi -b FastCGI accept loop wired
 
-FPM landed; every SAPI is in and every Linux-buildable
-.phpt is covered. .phpt uncovered 39:
+php-cgi FastCGI mode landed over the translated
+main/fastcgi.c (shared with FPM since round 551):
+-b <address:port>|<port>|<unix-path> listens via
+fcgi_listen (do_bind: PHP_FCGI_BACKLOG, default
+min(SOMAXCONN,128), invalid backlog and bind failure
+messages/exit 255 like cgi_main.c), a listening socket
+on stdin is detected via fcgi_is_fastcgi before getopt
+(-b then ignored), and the accept loop serves requests
+until fcgi_accept_request fails, PHP_FCGI_MAX_REQUESTS
+(default 500, negative rejected) is reached, or
+apache_child_terminate() shuts it down.
+PHP_FCGI_CHILDREN pre-forks serving children under a
+respawning parent (setsid, fastcgi_cleanup signal
+handlers, FCGI_MAX_CONNS/FCGI_MAX_REQS management vars;
+negative rejected). The sapi_fcgi_* callback overrides
+(ub_write/flush/read_post/getenv/read_cookies) replace
+the plain-CGI arms when fastcgi || bindpath, exactly
+cgi_main.c:1860-1867; init_request_info, register
+variables (fcgi_loadenv into $_ENV/$_SERVER, including
+the variables_order=EGPCS dup path), per-host/per-dir/
+.user.ini activation, apache_request_headers and
+apache_child_terminate all take their FastCGI arms.
+Harness: FCGI_MODE routes output to FCGI_STDOUT records
+while a request is in flight (never the server stdout),
+wires the fcgi callbacks at request startup, and runs
+the long-lived cleanup (symbol-table/executor destroy,
+MM trim, memory-limit lift/re-apply, errno restore) so
+accept-loop requests do not leak into each other.
+Plain CGI is unchanged. Oracle source unmodified.
+
+Probed against the C oracle php-cgi -b with a real
+FastCGI client, all matching modulo the version string
+(8.5.14-dev vs oracle 8.5.15-dev tree drift): GET env
+(sapi=cgi-fcgi, PHP_SELF/SCRIPT_NAME/QUERY_STRING/
+REQUEST_METHOD/REQUEST_URI/HTTP_X_PROBE/cookie,
+apache_request_headers, getenv) twice on one keep-alive
+connection, POST form + php://input, Status 201 +
+custom header + Set-Cookie, missing script 404 then a
+further request on the same connection, GET_VALUES
+(FCGI_MPXS_CONNS=0, FCGI_MAX_REQS=1, FCGI_MAX_CONNS=1),
+unix socket with PHP_FCGI_CHILDREN=2 (3 requests, socket
+mode 0777, SIGTERM exit 0), stdin listening socket with
+PHP_FCGI_MAX_REQUESTS=2 (2 requests, exit 0), errors
+(unbindable unix path, backlog 999999/-5, max_requests
+-1, children -1, -b without argument usage rc 1,
+-b ... -h usage rc 0, -b ... -Z usage rc 1, unresolvable
+host), exit(3) with max_requests=1 (process rc 3),
+apache_child_terminate (NULL, loop exits rc 0), fatal
+and warning output in the response. An early probe run
+showed $_SERVER missing the FastCGI params; that was a
+stale php-cgi binary (the worker was killed by a service
+restart during the rebuild), not the source: rebuilt,
+the same probe matches the oracle byte for byte modulo
+version. New e2e round552_cgi_fastcgi_accept_loop
+(scanner A): unix-socket server, EGPCS, GET then POST
+on one keep-alive connection, max_requests=2 exit.
+
+Baseline (pre-change, recorded before implementation):
+1,183/1,183 (A 755, B 339, small 89). Final first run
+1,183/1,184 (A 755/756: known R65 cli_server head_size
+flake, single-run passes; B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875; small 89;
+round552 e2e ok in the full A run and single-run).
+Steady 1,184/1,184. All four bins (php, php-cgi,
+phpdbg, php-fpm) and the three cdylibs rebuilt for the
+final run; scanner A/B built opt-level=0
+codegen-units=64, tests run env -u TMPDIR.
+
+Merged .phpt first complete run (19 chunks, sum
+asserted 22,765): oracle 19,697 pass / 309 fail /
+2,759 skip, rust 19,692 / 314 / 0 notrun, rust-only 8
+first-run (intl oom x5 + observer_preload steady 6, +
+curl bug45161 and dom Node_isDefaultNamespace parallel
+60s timeouts while a php-test refresh build competed
+for the cell), oracle-only 3 (bug54514 steady, +
+phar ini_set and standard bug70198 oracle-side),
+both-fail 306. Chunk reruns rest1 (spl/date/dom 2,440:
+2375=2375) and rest2 (1,954: 1827=1827) clean; steady
+merged oracle 19,698 / 308, rust 19,695 / 311,
+rust-only 6, oracle-only 3, both-fail 305. Set
+unchanged 22,765/22,804, uncovered 39 (22,765 + 39 =
+22,804): ext/com_dotnet only (Windows-only, no Linux
+build either side). sapi_cgi 22/25 both sides
+(2 both-fail, 1 skip).
+
+Toolchain incidents, recorded: the previous worker was
+killed by a service restart during build4 (baseline
+already recorded clean, kept); symlinks and the
+postgres/ldap/snmpd servers were restored before
+probing and again after a second restart killed the
+first rest1/rest2 chunk rerun mid-chunk (rerun clean).
+refactor/pure-rust not touched; main only. Push scope:
+src/bin/php-cgi.rs, src/cgi.rs, src/harness.rs, README,
+NOTES. phpinfo Rust identifier and H11 exit-code were
+not folded into this round (NOTES carries them only as
+queued names, no specification to implement against);
+they are the next round.
+
+## Next round (553): phpinfo Rust identifier + H11, remaining gaps
+
+php-cgi -b landed; every SAPI is complete and every
+Linux-buildable .phpt is covered. .phpt uncovered 39:
 ext/com_dotnet (Windows-only, no Linux build either
 side, recorded not buildable). Framework roadmap
 (Composer, Laravel, Symfony, WordPress) complete.
 Remaining WP surface not run: multisite suite,
 ajax/ms-files/ms-required groups, external-http
-group. Next candidates: phpinfo Rust identifier and
-H11 exit-code (queued mainline items), apcu/imagick
-(PECL, sweep candidates), WP multisite/ajax groups,
-php-cgi -b FastCGI accept loop wiring (fastcgi.c is
-translated and shared since round 551). Absent
+group. Next: phpinfo Rust identifier and H11 exit-code
+(queued mainline items), then apcu/imagick (PECL,
+sweep candidates), WP multisite/ajax groups. Absent
 surface: igbinary/msgpack/phpser serializers
 (separate PECL extensions). Standing gaps: JIT,
-preload, php-cgi -b. README slim.
+preload. README slim.
