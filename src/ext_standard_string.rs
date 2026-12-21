@@ -15538,100 +15538,82 @@ pub unsafe extern "C" fn php_addslashes_default(mut str: *mut zend_string) -> *m
         }
     };
 }
-#[inline(always)]
-unsafe extern "C" fn php_stripslashes_impl(
-    mut str: *const ::core::ffi::c_char,
-    mut out: *mut ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut ::core::ffi::c_char {
-    while len > 0 as size_t {
-        if *str as ::core::ffi::c_int == '\\' as i32 {
-            str = str.offset(1);
-            len = len.wrapping_sub(1);
-            if len > 0 as size_t {
-                if *str as ::core::ffi::c_int == '0' as i32 {
-                    let fresh24 = out;
-                    out = out.offset(1);
-                    *fresh24 = '\0' as i32 as ::core::ffi::c_char;
-                    str = str.offset(1);
-                } else {
-                    let fresh25 = str;
-                    str = str.offset(1);
-                    let fresh26 = out;
-                    out = out.offset(1);
-                    *fresh26 = *fresh25;
-                }
-                len = len.wrapping_sub(1);
-            }
-        } else {
-            let fresh27 = str;
-            str = str.offset(1);
-            let fresh28 = out;
-            out = out.offset(1);
-            *fresh28 = *fresh27;
-            len = len.wrapping_sub(1);
+#[forbid(unsafe_code)]
+mod stripslashes_bytes {
+    #[inline]
+    fn next_slash(bytes: &[u8]) -> usize {
+        // Check many bytes at once without target-specific intrinsics or alignment
+        // requirements. The word test only detects presence; locate the exact byte
+        // inside a matching block so the result doesn't depend on endianness.
+        const SLASH: u64 = u64::from_ne_bytes([b'\\'; 8]);
+        const LO: u64 = u64::from_ne_bytes([1; 8]);
+        const HI: u64 = u64::from_ne_bytes([0x80; 8]);
+
+        #[inline]
+        fn has_slash(word: [u8; 8]) -> bool {
+            let word = u64::from_ne_bytes(word) ^ SLASH;
+            ((word.wrapping_sub(LO) & !word) & HI) != 0
         }
+
+        let (blocks, tail) = bytes.as_chunks::<32>();
+        for (index, block) in blocks.iter().enumerate() {
+            let (words, _) = block.as_chunks::<8>();
+            let hit = has_slash(words[0])
+                | has_slash(words[1])
+                | has_slash(words[2])
+                | has_slash(words[3]);
+            if hit {
+                return 32 * index + block.iter().position(|&byte| byte == b'\\').unwrap();
+            }
+        }
+        32 * blocks.len()
+            + tail.iter().position(|&byte| byte == b'\\').unwrap_or(tail.len())
     }
-    return out;
+
+    pub fn in_place(bytes: &mut [u8]) -> usize {
+        let mut read = next_slash(bytes);
+        let mut written = read;
+        while read < bytes.len() {
+            // Decode one local block before scanning again. This avoids a full
+            // block search for each escape when backslashes are common.
+            let end = read + 32.min(bytes.len() - read);
+            while read < end {
+                let mut byte = bytes[read];
+                read += 1;
+                if byte == b'\\' {
+                    // An unpaired trailing backslash is discarded.
+                    let Some(&escaped) = bytes.get(read) else {
+                        return written;
+                    };
+                    byte = if escaped == b'0' { 0 } else { escaped };
+                    read += 1;
+                }
+                // At least one consumed byte is still ahead of this write.
+                bytes[written] = byte;
+                written += 1;
+            }
+
+            let run = next_slash(&bytes[read..]);
+            if run != 0 {
+                bytes.copy_within(read..read + run, written);
+            }
+            written += run;
+            read += run;
+        }
+        written
+    }
 }
+
 #[no_mangle]
-pub unsafe extern "C" fn php_stripslashes(mut str: *mut zend_string) {
-    let mut s: *const ::core::ffi::c_char = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    let mut t: *mut ::core::ffi::c_char = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    let mut l: size_t = (*str).len;
-    if l > 15 as size_t {
-        let slash: __m128i = _mm_set1_epi8('\\' as i32 as ::core::ffi::c_char) as __m128i;
-        loop {
-            let mut in_0: __m128i = _mm_loadu_si128(s as *mut __m128i);
-            let mut any_slash: __m128i = _mm_cmpeq_epi8(in_0, slash);
-            let mut res: uint32_t = _mm_movemask_epi8(any_slash) as uint32_t;
-            if res != 0 {
-                let mut i: ::core::ffi::c_int = 0;
-                let mut n: ::core::ffi::c_int = zend_ulong_ntz(res as zend_ulong);
-                let mut e: *const ::core::ffi::c_char = s.offset(15 as ::core::ffi::c_int as isize);
-                l = l.wrapping_sub(n as size_t);
-                i = 0 as ::core::ffi::c_int;
-                while i < n {
-                    let fresh22 = s;
-                    s = s.offset(1);
-                    let fresh23 = t;
-                    t = t.offset(1);
-                    *fresh23 = *fresh22;
-                    i += 1;
-                }
-                while s < e {
-                    if *s as ::core::ffi::c_int == '\\' as i32 {
-                        s = s.offset(1);
-                        l = l.wrapping_sub(1);
-                        if *s as ::core::ffi::c_int == '0' as i32 {
-                            *t = '\0' as i32 as ::core::ffi::c_char;
-                        } else {
-                            *t = *s;
-                        }
-                    } else {
-                        *t = *s;
-                    }
-                    t = t.offset(1);
-                    l = l.wrapping_sub(1);
-                    s = s.offset(1);
-                }
-            } else {
-                _mm_storeu_si128(t as *mut __m128i_u, in_0);
-                s = s.offset(16 as ::core::ffi::c_int as isize);
-                t = t.offset(16 as ::core::ffi::c_int as isize);
-                l = l.wrapping_sub(16 as size_t);
-            }
-            if !(l > 15 as size_t) {
-                break;
-            }
-        }
-    }
-    t = php_stripslashes_impl(s, t, l);
-    if t != (&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize) {
-        (*str).len = t.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
-            as ::core::ffi::c_long as size_t;
-        *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize) =
-            '\0' as i32 as ::core::ffi::c_char;
+pub unsafe extern "C" fn php_stripslashes(str: *mut zend_string) {
+    let original_len = (*str).len;
+    // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
+    let bytes =
+        ::core::slice::from_raw_parts_mut((&raw mut (*str).val).cast::<u8>(), original_len + 1);
+    let written = stripslashes_bytes::in_place(&mut bytes[..original_len]);
+    if written != original_len {
+        bytes[written] = 0;
+        (*str).len = written;
     }
 }
 pub const _HEB_BLOCK_TYPE_ENG: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
