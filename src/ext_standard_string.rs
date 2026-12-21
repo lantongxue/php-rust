@@ -14688,85 +14688,6 @@ pub unsafe extern "C" fn zif_strrev(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn php_similar_str(
-    mut txt1: *const ::core::ffi::c_char,
-    mut len1: size_t,
-    mut txt2: *const ::core::ffi::c_char,
-    mut len2: size_t,
-    mut pos1: *mut size_t,
-    mut pos2: *mut size_t,
-    mut max: *mut size_t,
-    mut count: *mut size_t,
-) {
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut q: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut end1: *const ::core::ffi::c_char =
-        (txt1 as *mut ::core::ffi::c_char).offset(len1 as isize);
-    let mut end2: *const ::core::ffi::c_char =
-        (txt2 as *mut ::core::ffi::c_char).offset(len2 as isize);
-    let mut l: size_t = 0;
-    *max = 0 as size_t;
-    *count = 0 as size_t;
-    p = txt1 as *mut ::core::ffi::c_char;
-    while p < end1 {
-        q = txt2 as *mut ::core::ffi::c_char;
-        while q < end2 {
-            l = 0 as size_t;
-            while p.offset(l as isize) < end1
-                && q.offset(l as isize) < end2
-                && *p.offset(l as isize) as ::core::ffi::c_int
-                    == *q.offset(l as isize) as ::core::ffi::c_int
-            {
-                l = l.wrapping_add(1);
-            }
-            if l > *max {
-                *max = l;
-                *count = (*count).wrapping_add(1 as size_t);
-                *pos1 = p.offset_from(txt1) as ::core::ffi::c_long as size_t;
-                *pos2 = q.offset_from(txt2) as ::core::ffi::c_long as size_t;
-            }
-            q = q.offset(1);
-        }
-        p = p.offset(1);
-    }
-}
-unsafe extern "C" fn php_similar_char(
-    mut txt1: *const ::core::ffi::c_char,
-    mut len1: size_t,
-    mut txt2: *const ::core::ffi::c_char,
-    mut len2: size_t,
-) -> size_t {
-    let mut sum: size_t = 0;
-    let mut pos1: size_t = 0 as size_t;
-    let mut pos2: size_t = 0 as size_t;
-    let mut max: size_t = 0;
-    let mut count: size_t = 0;
-    php_similar_str(
-        txt1,
-        len1,
-        txt2,
-        len2,
-        &raw mut pos1,
-        &raw mut pos2,
-        &raw mut max,
-        &raw mut count,
-    );
-    sum = max;
-    if sum != 0 {
-        if pos1 != 0 && pos2 != 0 && count > 1 as size_t {
-            sum = sum.wrapping_add(php_similar_char(txt1, pos1, txt2, pos2));
-        }
-        if pos1.wrapping_add(max) < len1 && pos2.wrapping_add(max) < len2 {
-            sum = sum.wrapping_add(php_similar_char(
-                txt1.offset(pos1 as isize).offset(max as isize),
-                len1.wrapping_sub(pos1).wrapping_sub(max),
-                txt2.offset(pos2 as isize).offset(max as isize),
-                len2.wrapping_sub(pos2).wrapping_sub(max),
-            ));
-        }
-    }
-    return sum;
-}
 #[no_mangle]
 pub unsafe extern "C" fn zif_similar_text(
     mut execute_data: *mut zend_execute_data,
@@ -14936,12 +14857,13 @@ pub unsafe extern "C" fn zif_similar_text(
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         return;
     }
-    sim = php_similar_char(
-        &raw mut (*t1).val as *mut ::core::ffi::c_char,
-        (*t1).len,
-        &raw mut (*t2).val as *mut ::core::ffi::c_char,
-        (*t2).len,
-    );
+    // Z_PARAM_STR supplies live Zend strings; their byte lengths exclude
+    // only the terminator. Limit the borrows to this call before ref writes.
+    sim = {
+        let left = ::core::slice::from_raw_parts((&raw const (*t1).val).cast::<u8>(), (*t1).len);
+        let right = ::core::slice::from_raw_parts((&raw const (*t2).val).cast::<u8>(), (*t2).len);
+        crate::similar_text::score(left, right)
+    };
     if compute_percentage {
         let mut current_block_139: u64;
         let mut _zv_3: *mut zval = percent;

@@ -72,6 +72,7 @@ pub mod zend_multibyte;
 pub mod zend_highlight;
 pub mod zend_signal;
 pub mod ext_standard_string;
+mod similar_text;
 pub mod main_streams;
 pub mod main_streams_plain_wrapper;
 pub mod main_fopen_wrappers;
