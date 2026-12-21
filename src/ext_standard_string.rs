@@ -21321,6 +21321,54 @@ pub unsafe extern "C" fn zif_strpbrk(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
+#[forbid(unsafe_code)]
+fn substr_compare_start(haystack_len: usize, offset: zend_long) -> Option<usize> {
+    if offset < 0 {
+        let distance = usize::try_from(offset.unsigned_abs()).unwrap_or(usize::MAX);
+        Some(haystack_len.saturating_sub(distance))
+    } else {
+        usize::try_from(offset).ok().filter(|&start| start <= haystack_len)
+    }
+}
+
+#[forbid(unsafe_code)]
+fn substr_compare_ascii_case_insensitive(lhs: &[u8], rhs: &[u8], limit: usize) -> i32 {
+    let lhs = &lhs[..lhs.len().min(limit)];
+    let rhs = &rhs[..rhs.len().min(limit)];
+    let common = lhs.len().min(rhs.len());
+    let prefix = common.min(8);
+    // Small comparisons and early mismatches should not pay for a full block.
+    let byte_difference = |a: &[u8], b: &[u8]| {
+        a.iter().zip(b).find_map(|(&a, &b)| {
+            let diff = i32::from(a.to_ascii_lowercase()) - i32::from(b.to_ascii_lowercase());
+            (diff != 0).then_some(diff)
+        })
+    };
+    if let Some(diff) = byte_difference(&lhs[..prefix], &rhs[..prefix]) {
+        return diff;
+    }
+    let (left, left_tail) = lhs[prefix..common].as_chunks::<32>();
+    let (right, right_tail) = rhs[prefix..common].as_chunks::<32>();
+    for (a, b) in left.iter().zip(right) {
+        // Accumulate all folded-byte differences in a block so the compiler
+        // can compare the block together. Recover the first exact difference.
+        let any = a.iter().zip(b).fold(0, |acc, (&x, &y)| {
+            acc | (x.to_ascii_lowercase() ^ y.to_ascii_lowercase())
+        });
+        if any != 0 {
+            return byte_difference(a, b).expect("different folded bytes");
+        }
+    }
+    if let Some(diff) = byte_difference(left_tail, right_tail) {
+        return diff;
+    }
+    match lhs.len().cmp(&rhs.len()) {
+        ::core::cmp::Ordering::Less => -1,
+        ::core::cmp::Ordering::Equal => 0,
+        ::core::cmp::Ordering::Greater => 1,
+    }
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_substr_compare(
     mut execute_data: *mut zend_execute_data,
@@ -21332,7 +21380,6 @@ pub unsafe extern "C" fn zif_substr_compare(
     let mut len: zend_long = 0 as zend_long;
     let mut len_is_default: bool = 1 as ::core::ffi::c_int != 0;
     let mut cs: bool = 0 as ::core::ffi::c_int != 0;
-    let mut cmp_len: size_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 3 as uint32_t;
     let mut _max_num_args: uint32_t = 5 as ::core::ffi::c_int as uint32_t;
@@ -21574,52 +21621,38 @@ pub unsafe extern "C" fn zif_substr_compare(
             return;
         }
     }
-    if offset < 0 as zend_long {
-        offset = (*s1).len.wrapping_add(offset as size_t) as zend_long;
-        offset = if offset < 0 as zend_long {
-            0 as zend_long
-        } else {
-            offset
-        };
-    }
-    if offset as size_t > (*s1).len {
+    let Some(start) = substr_compare_start((*s1).len, offset) else {
         zend_argument_value_error(
-            3 as uint32_t,
-            b"must be contained in argument #1 ($haystack)\0" as *const u8
-                as *const ::core::ffi::c_char,
+            3,
+            c"must be contained in argument #1 ($haystack)".as_ptr(),
         );
         return;
-    }
-    cmp_len = if len != 0 {
-        len as size_t
-    } else if (*s2).len > (*s1).len.wrapping_sub(offset as size_t) {
-        (*s2).len
-    } else {
-        (*s1).len.wrapping_sub(offset as size_t)
     };
-    if !cs {
-        let mut __z_5: *mut zval = return_value;
-        (*__z_5).value.lval = zend_binary_strncmp(
-            (&raw mut (*s1).val as *mut ::core::ffi::c_char).offset(offset as isize),
-            (*s1).len.wrapping_sub(offset as size_t),
-            &raw mut (*s2).val as *mut ::core::ffi::c_char,
-            (*s2).len,
-            cmp_len,
-        ) as zend_long;
-        (*__z_5).u1.type_info = IS_LONG as uint32_t;
-        return;
+    let remaining = (*s1).len - start;
+    let limit = if len == 0 {
+        remaining.max((*s2).len)
     } else {
-        let mut __z_6: *mut zval = return_value;
-        (*__z_6).value.lval = zend_binary_strncasecmp(
-            (&raw mut (*s1).val as *mut ::core::ffi::c_char).offset(offset as isize),
-            (*s1).len.wrapping_sub(offset as size_t),
-            &raw mut (*s2).val as *mut ::core::ffi::c_char,
-            (*s2).len,
-            cmp_len,
-        ) as zend_long;
-        (*__z_6).u1.type_info = IS_LONG as uint32_t;
-        return;
+        len as usize
     };
+    // SAFETY: both parsed strings remain alive; start is in 0..=len.
+    let lhs = (&raw const (*s1).val).cast::<u8>().add(start);
+    let rhs = (&raw const (*s2).val).cast::<u8>();
+    let result = if cs {
+        if lhs == rhs {
+            0
+        } else {
+            substr_compare_ascii_case_insensitive(
+                ::core::slice::from_raw_parts(lhs, remaining),
+                ::core::slice::from_raw_parts(rhs, (*s2).len),
+                limit,
+            )
+        }
+    } else {
+        // Preserve the native memcmp magnitude, not only its sign.
+        zend_binary_strncmp(lhs.cast(), remaining, rhs.cast(), (*s2).len, limit)
+    };
+    (*return_value).value.lval = result as zend_long;
+    (*return_value).u1.type_info = IS_LONG as uint32_t;
 }
 unsafe extern "C" fn php_utf8_encode(
     mut s: *const ::core::ffi::c_char,
