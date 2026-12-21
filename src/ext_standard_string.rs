@@ -5233,81 +5233,66 @@ pub unsafe extern "C" fn zif_strcoll(
     ) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[inline]
-unsafe extern "C" fn php_charmask(
-    mut input: *const ::core::ffi::c_uchar,
-    mut len: size_t,
-    mut mask: *mut ::core::ffi::c_char,
-) -> zend_result {
-    let mut end: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-    let mut c: ::core::ffi::c_uchar = 0;
-    let mut result: zend_result = SUCCESS;
-    memset(
-        mask as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        256 as size_t,
-    );
-    end = input.offset(len as isize);
-    while input < end {
-        c = *input;
-        if input.offset(3 as ::core::ffi::c_int as isize) < end
-            && *input.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '.' as i32
-            && *input.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '.' as i32
-            && *input.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                >= c as ::core::ffi::c_int
-        {
-            memset(
-                mask.offset(c as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-                1 as ::core::ffi::c_int,
-                (*input.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    - c as ::core::ffi::c_int
-                    + 1 as ::core::ffi::c_int) as size_t,
-            );
-            input = input.offset(3 as ::core::ffi::c_int as isize);
-        } else if input.offset(1 as ::core::ffi::c_int as isize) < end
-            && *input.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '.' as i32
-            && *input.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '.' as i32
-        {
-            if end.offset(-(len as isize)) >= input {
-                php_error_docref(
-                    ::core::ptr::null::<::core::ffi::c_char>(),
-                    E_WARNING,
-                    b"Invalid '..'-range, no character to the left of '..'\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                );
-                result = FAILURE;
-            } else if input.offset(2 as ::core::ffi::c_int as isize) >= end {
-                php_error_docref(
-                    ::core::ptr::null::<::core::ffi::c_char>(),
-                    E_WARNING,
-                    b"Invalid '..'-range, no character to the right of '..'\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                );
-                result = FAILURE;
-            } else if *input.offset(-(1 as ::core::ffi::c_int) as isize) as ::core::ffi::c_int
-                > *input.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            {
-                php_error_docref(
-                    ::core::ptr::null::<::core::ffi::c_char>(),
-                    E_WARNING,
-                    b"Invalid '..'-range, '..'-range needs to be incrementing\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                );
-                result = FAILURE;
-            } else {
-                php_error_docref(
-                    ::core::ptr::null::<::core::ffi::c_char>(),
-                    E_WARNING,
-                    b"Invalid '..'-range\0" as *const u8 as *const ::core::ffi::c_char,
-                );
-                result = FAILURE;
+#[derive(Clone, Copy)]
+enum CharMaskWarning {
+    MissingStart,
+    MissingEnd,
+    Descending,
+    Invalid,
+}
+
+#[forbid(unsafe_code)]
+fn fill_char_mask(input: &[u8], mask: &mut [u8; 256], mut warn: impl FnMut(CharMaskWarning)) -> bool {
+    mask.fill(0);
+    let mut ok = true;
+    let mut i = 0;
+    while let Some(&byte) = input.get(i) {
+        match &input[i..] {
+            [first, b'.', b'.', last, ..] if first <= last => {
+                mask[usize::from(*first)..=usize::from(*last)].fill(1);
+                i += 4;
+                continue;
             }
-        } else {
-            *mask.offset(c as isize) = 1 as ::core::ffi::c_char;
+            [b'.', b'.', ..] => {
+                let warning = if i == 0 {
+                    CharMaskWarning::MissingStart
+                } else if let Some(&end) = input.get(i + 2) {
+                    if input[i - 1] > end {
+                        CharMaskWarning::Descending
+                    } else {
+                        CharMaskWarning::Invalid
+                    }
+                } else {
+                    CharMaskWarning::MissingEnd
+                };
+                warn(warning);
+                ok = false;
+            }
+            _ => mask[usize::from(byte)] = 1,
         }
-        input = input.offset(1);
+        // Advance one byte after a warning, exactly as for a literal byte.
+        i += 1;
     }
-    return result;
+    ok
+}
+
+unsafe fn php_charmask(input: *const u8, len: usize, mask: &mut [u8; 256]) -> zend_result {
+    // SAFETY: the Zend string is retained for the duration of the call.
+    let input = if len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(input, len)
+    };
+    let ok = fill_char_mask(input, mask, |warning| {
+        let message = match warning {
+            CharMaskWarning::MissingStart => c"Invalid '..'-range, no character to the left of '..'",
+            CharMaskWarning::MissingEnd => c"Invalid '..'-range, no character to the right of '..'",
+            CharMaskWarning::Descending => c"Invalid '..'-range, '..'-range needs to be incrementing",
+            CharMaskWarning::Invalid => c"Invalid '..'-range",
+        };
+        php_error_docref(::core::ptr::null(), E_WARNING, message.as_ptr());
+    });
+    if ok { SUCCESS } else { FAILURE }
 }
 #[inline(always)]
 unsafe extern "C" fn php_trim_int(
@@ -5318,7 +5303,7 @@ unsafe extern "C" fn php_trim_int(
 ) -> *mut zend_string {
     let mut start: *const ::core::ffi::c_char = &raw mut (*str).val as *mut ::core::ffi::c_char;
     let mut end: *const ::core::ffi::c_char = start.offset((*str).len as isize);
-    let mut mask: [::core::ffi::c_char; 256] = [0; 256];
+    let mut mask = [0u8; 256];
     if !what.is_null() {
         if what_len == 1 as size_t {
             let mut p: ::core::ffi::c_char = *what;
@@ -5341,11 +5326,7 @@ unsafe extern "C" fn php_trim_int(
                 }
             }
         } else {
-            php_charmask(
-                what as *const ::core::ffi::c_uchar,
-                what_len,
-                &raw mut mask as *mut ::core::ffi::c_char,
-            );
+            php_charmask(what.cast(), what_len, &mut mask);
             if mode & 1 as ::core::ffi::c_int != 0 {
                 while start != end {
                     if !(mask[*start as ::core::ffi::c_uchar as usize] != 0) {
@@ -12621,7 +12602,7 @@ pub unsafe extern "C" fn zif_ucwords(
     let mut r: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut r_end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut delims_len: size_t = 6 as size_t;
-    let mut mask: [::core::ffi::c_char; 256] = [0; 256];
+    let mut mask = [0u8; 256];
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -12725,11 +12706,7 @@ pub unsafe extern "C" fn zif_ucwords(
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     }
-    php_charmask(
-        delims as *const ::core::ffi::c_uchar,
-        delims_len,
-        &raw mut mask as *mut ::core::ffi::c_char,
-    );
+    php_charmask(delims.cast(), delims_len, &mut mask);
     let mut __z_2: *mut zval = return_value;
     let mut __s_0: *mut zend_string = zend_string_init(
         &raw mut (*str).val as *mut ::core::ffi::c_char,
@@ -15245,7 +15222,7 @@ pub unsafe extern "C" fn php_addcslashes_str(
     mut what: *const ::core::ffi::c_char,
     mut wlength: size_t,
 ) -> *mut zend_string {
-    let mut flags: [::core::ffi::c_char; 256] = [0; 256];
+    let mut flags = [0u8; 256];
     let mut target: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut source: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -15254,11 +15231,7 @@ pub unsafe extern "C" fn php_addcslashes_str(
     let mut new_str: *mut zend_string =
         zend_string_safe_alloc(4 as size_t, len, 0 as size_t, 0 as ::core::ffi::c_int != 0)
             as *mut zend_string;
-    php_charmask(
-        what as *const ::core::ffi::c_uchar,
-        wlength,
-        &raw mut flags as *mut ::core::ffi::c_char,
-    );
+    php_charmask(what.cast(), wlength, &mut flags);
     let mut current_block_14: u64;
     source = str;
     end = source.offset(len as isize);
@@ -20998,7 +20971,7 @@ pub unsafe extern "C" fn zif_str_word_count(
     }
     let mut mask = [0u8; 256];
     if !char_list.is_null() {
-        php_charmask(char_list.cast(), char_list_len, mask.as_mut_ptr().cast());
+        php_charmask(char_list.cast(), char_list_len, &mut mask);
     }
     // SAFETY: Zend owns the parsed string for the duration of this call.
     let bytes = ::core::slice::from_raw_parts(
