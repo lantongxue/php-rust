@@ -14398,16 +14398,22 @@ pub unsafe extern "C" fn zflf_strtr_3(
         zval_ptr_dtor(arg3 as *mut zval);
     }
 }
+#[forbid(unsafe_code)]
+fn reverse_string_bytes(source: &[u8], output: &mut [::core::mem::MaybeUninit<u8>]) {
+    let (terminator, bytes) = output.split_last_mut().expect("Zend string terminator");
+    debug_assert_eq!(source.len(), bytes.len());
+    for (&byte, slot) in source.iter().rev().zip(bytes) {
+        slot.write(byte);
+    }
+    terminator.write(0);
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_strrev(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut s: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut e: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut n: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -14467,19 +14473,16 @@ pub unsafe extern "C" fn zif_strrev(
         }
         return;
     }
-    n = zend_string_alloc((*str).len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-    p = &raw mut (*n).val as *mut ::core::ffi::c_char;
-    s = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    e = s.offset((*str).len as isize);
-    e = e.offset(-1);
-    while e >= s {
-        let fresh83 = e;
-        e = e.offset(-1);
-        let fresh84 = p;
-        p = p.offset(1);
-        *fresh84 = *fresh83;
-    }
-    *p = '\0' as i32 as ::core::ffi::c_char;
+    let len = (*str).len;
+    let n = zend_string_alloc(len, false);
+    // SAFETY: Zend's parsed input is live and initialized. The allocator
+    // returned a disjoint string with len uninitialized bytes and a NUL slot.
+    let source = ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len);
+    let output = ::core::slice::from_raw_parts_mut(
+        (&raw mut (*n).val).cast::<::core::mem::MaybeUninit<u8>>(),
+        len + 1,
+    );
+    reverse_string_bytes(source, output);
     let mut __z_0: *mut zval = return_value;
     let mut __s: *mut zend_string = n;
     (*__z_0).value.str_0 = __s as *mut zend_string;
