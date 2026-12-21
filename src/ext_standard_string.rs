@@ -10910,66 +10910,25 @@ pub unsafe extern "C" fn zif_strrchr(
     (*__z_3).value.str_0 = __s_0 as *mut zend_string;
     (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn php_chunk_split(
-    mut src: *const ::core::ffi::c_char,
-    mut srclen: size_t,
-    mut end: *const ::core::ffi::c_char,
-    mut endlen: size_t,
-    mut chunklen: size_t,
-) -> *mut zend_string {
-    let mut q: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut chunks: size_t = 0;
-    let mut restlen: size_t = 0;
-    let mut dest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    chunks = srclen.wrapping_div(chunklen);
-    restlen = srclen.wrapping_sub(chunks.wrapping_mul(chunklen));
-    if restlen != 0 {
-        chunks = chunks.wrapping_add(1);
-    }
-    dest = zend_string_safe_falloc(
-        chunks,
-        endlen,
-        srclen,
-        0 as ::core::ffi::c_int != 0,
-        true_0 != 0,
-    ) as *mut zend_string;
-    if dest.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return ::core::ptr::null_mut::<zend_string>();
-    }
-    p = src;
-    q = &raw mut (*dest).val as *mut ::core::ffi::c_char;
-    while p < src
-        .offset(srclen as isize)
-        .offset(-(chunklen as isize))
-        .offset(1 as ::core::ffi::c_int as isize)
-    {
-        q = zend_mempcpy(
-            q as *mut ::core::ffi::c_void,
-            p as *const ::core::ffi::c_void,
-            chunklen,
-        ) as *mut ::core::ffi::c_char;
-        q = zend_mempcpy(
-            q as *mut ::core::ffi::c_void,
-            end as *const ::core::ffi::c_void,
-            endlen,
-        ) as *mut ::core::ffi::c_char;
-        p = p.offset(chunklen as isize);
-    }
-    if restlen != 0 {
-        q = zend_mempcpy(
-            q as *mut ::core::ffi::c_void,
-            p as *const ::core::ffi::c_void,
-            restlen,
-        ) as *mut ::core::ffi::c_char;
-        q = zend_mempcpy(
-            q as *mut ::core::ffi::c_void,
-            end as *const ::core::ffi::c_void,
-            endlen,
-        ) as *mut ::core::ffi::c_char;
-    }
-    *q = '\0' as i32 as ::core::ffi::c_char;
-    return dest;
+// Zend owns the allocation and the caller keeps both source strings alive.
+unsafe fn write_chunk_split(
+    source: *const ::core::ffi::c_char,
+    source_len: usize,
+    separator: *const ::core::ffi::c_char,
+    separator_len: usize,
+    width: ::core::num::NonZeroUsize,
+    result: *mut zend_string,
+) {
+    // SAFETY: the inputs are initialized Zend string bytes (or the static
+    // default delimiter). The successful allocator returned a fresh, disjoint
+    // string with len bytes plus a terminator; its payload is not initialized.
+    let source = ::core::slice::from_raw_parts(source.cast::<u8>(), source_len);
+    let separator = ::core::slice::from_raw_parts(separator.cast::<u8>(), separator_len);
+    let output = ::core::slice::from_raw_parts_mut(
+        (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
+        (*result).len + 1,
+    );
+    crate::chunk_split::write(source, width, separator, output);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_chunk_split(
@@ -11124,7 +11083,9 @@ pub unsafe extern "C" fn zif_chunk_split(
         );
         return;
     }
-    if chunklen as size_t > (*str).len {
+    let width = ::core::num::NonZeroUsize::new(usize::try_from(chunklen).unwrap_or(usize::MAX))
+        .expect("positive chunk length");
+    if width.get() > (*str).len {
         result = zend_string_safe_falloc(
             (*str).len,
             1 as size_t,
@@ -11135,19 +11096,14 @@ pub unsafe extern "C" fn zif_chunk_split(
         if result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return;
         }
-        memcpy(
-            &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            &raw mut (*str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
+        write_chunk_split(
+            (&raw const (*str).val).cast(),
             (*str).len,
-        );
-        memcpy(
-            (&raw mut (*result).val as *mut ::core::ffi::c_char).offset((*str).len as isize)
-                as *mut ::core::ffi::c_void,
-            end as *const ::core::ffi::c_void,
+            end,
             endlen,
+            width,
+            result,
         );
-        *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset((*result).len as isize) =
-            '\0' as i32 as ::core::ffi::c_char;
         let mut __z_2: *mut zval = return_value;
         let mut __s: *mut zend_string = result;
         (*__z_2).value.str_0 = __s as *mut zend_string;
@@ -11161,16 +11117,24 @@ pub unsafe extern "C" fn zif_chunk_split(
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     }
-    result = php_chunk_split(
-        &raw mut (*str).val as *mut ::core::ffi::c_char,
+    result = zend_string_safe_falloc(
+        (*str).len.div_ceil(width.get()),
+        endlen,
+        (*str).len,
+        false,
+        true,
+    );
+    if result.is_null() {
+        return;
+    }
+    write_chunk_split(
+        (&raw const (*str).val).cast(),
         (*str).len,
         end,
         endlen,
-        chunklen as size_t,
+        width,
+        result,
     );
-    if result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return;
-    }
     let mut __z_4: *mut zval = return_value;
     let mut __s_1: *mut zend_string = result;
     (*__z_4).value.str_0 = __s_1 as *mut zend_string;

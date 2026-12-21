@@ -73,6 +73,7 @@ pub mod zend_highlight;
 pub mod zend_signal;
 pub mod ext_standard_string;
 mod similar_text;
+mod chunk_split;
 mod wordwrap;
 pub mod main_streams;
 pub mod main_streams_plain_wrapper;
