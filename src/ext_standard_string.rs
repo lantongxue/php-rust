@@ -15000,174 +15000,88 @@ pub unsafe extern "C" fn zif_stripslashes(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     php_stripslashes((*return_value).value.str_0 as *mut zend_string);
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_stripcslashes(mut str: *mut zend_string) {
-    let mut source: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut target: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut nlen: size_t = (*str).len;
-    let mut i: size_t = 0;
-    let mut numtmp: [::core::ffi::c_char; 4] = [0; 4];
-    source = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    end = source.offset((*str).len as isize);
-    target = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    while source < end {
-        if *source as ::core::ffi::c_int == '\\' as i32
-            && source.offset(1 as ::core::ffi::c_int as isize) < end
-        {
-            source = source.offset(1);
-            let mut current_block_41: u64;
-            match *source as ::core::ffi::c_int {
-                110 => {
-                    let fresh39 = target;
-                    target = target.offset(1);
-                    *fresh39 = '\n' as i32 as ::core::ffi::c_char;
-                    nlen = nlen.wrapping_sub(1);
-                    current_block_41 = 572715077006366937;
-                }
-                114 => {
-                    let fresh40 = target;
-                    target = target.offset(1);
-                    *fresh40 = '\r' as i32 as ::core::ffi::c_char;
-                    nlen = nlen.wrapping_sub(1);
-                    current_block_41 = 572715077006366937;
-                }
-                97 => {
-                    let fresh41 = target;
-                    target = target.offset(1);
-                    *fresh41 = '\u{7}' as i32 as ::core::ffi::c_char;
-                    nlen = nlen.wrapping_sub(1);
-                    current_block_41 = 572715077006366937;
-                }
-                116 => {
-                    let fresh42 = target;
-                    target = target.offset(1);
-                    *fresh42 = '\t' as i32 as ::core::ffi::c_char;
-                    nlen = nlen.wrapping_sub(1);
-                    current_block_41 = 572715077006366937;
-                }
-                118 => {
-                    let fresh43 = target;
-                    target = target.offset(1);
-                    *fresh43 = '\u{b}' as i32 as ::core::ffi::c_char;
-                    nlen = nlen.wrapping_sub(1);
-                    current_block_41 = 572715077006366937;
-                }
-                98 => {
-                    let fresh44 = target;
-                    target = target.offset(1);
-                    *fresh44 = '\u{8}' as i32 as ::core::ffi::c_char;
-                    nlen = nlen.wrapping_sub(1);
-                    current_block_41 = 572715077006366937;
-                }
-                102 => {
-                    let fresh45 = target;
-                    target = target.offset(1);
-                    *fresh45 = '\u{c}' as i32 as ::core::ffi::c_char;
-                    nlen = nlen.wrapping_sub(1);
-                    current_block_41 = 572715077006366937;
-                }
-                92 => {
-                    let fresh46 = target;
-                    target = target.offset(1);
-                    *fresh46 = '\\' as i32 as ::core::ffi::c_char;
-                    nlen = nlen.wrapping_sub(1);
-                    current_block_41 = 572715077006366937;
-                }
-                120 => {
-                    if source.offset(1 as ::core::ffi::c_int as isize) < end
-                        && *(*__ctype_b_loc())
-                            .offset(*source.offset(1 as ::core::ffi::c_int as isize)
-                                as ::core::ffi::c_uchar
-                                as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_int
-                            & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                                as ::core::ffi::c_int
-                            != 0
-                    {
-                        source = source.offset(1);
-                        numtmp[0 as ::core::ffi::c_int as usize] = *source;
-                        if source.offset(1 as ::core::ffi::c_int as isize) < end
-                            && *(*__ctype_b_loc()).offset(
-                                *source.offset(1 as ::core::ffi::c_int as isize)
-                                    as ::core::ffi::c_uchar
-                                    as ::core::ffi::c_int as isize,
-                            ) as ::core::ffi::c_int
-                                & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                                    as ::core::ffi::c_int
-                                != 0
-                        {
-                            source = source.offset(1);
-                            numtmp[1 as ::core::ffi::c_int as usize] = *source;
-                            numtmp[2 as ::core::ffi::c_int as usize] =
-                                '\0' as i32 as ::core::ffi::c_char;
-                            nlen = nlen.wrapping_sub(3 as size_t);
-                        } else {
-                            numtmp[1 as ::core::ffi::c_int as usize] =
-                                '\0' as i32 as ::core::ffi::c_char;
-                            nlen = nlen.wrapping_sub(2 as size_t);
-                        }
-                        let fresh47 = target;
-                        target = target.offset(1);
-                        *fresh47 = strtol(
-                            &raw mut numtmp as *mut ::core::ffi::c_char,
-                            ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
-                            16 as ::core::ffi::c_int,
-                        ) as ::core::ffi::c_char;
-                        current_block_41 = 572715077006366937;
-                    } else {
-                        current_block_41 = 9045034793518124045;
-                    }
-                }
-                _ => {
-                    current_block_41 = 9045034793518124045;
-                }
-            }
-            match current_block_41 {
-                9045034793518124045 => {
-                    i = 0 as size_t;
-                    while source < end
-                        && *source as ::core::ffi::c_int >= '0' as i32
-                        && *source as ::core::ffi::c_int <= '7' as i32
-                        && i < 3 as size_t
-                    {
-                        let fresh48 = source;
-                        source = source.offset(1);
-                        let fresh49 = i;
-                        i = i.wrapping_add(1);
-                        numtmp[fresh49 as usize] = *fresh48;
-                    }
-                    if i != 0 {
-                        numtmp[i as usize] = '\0' as i32 as ::core::ffi::c_char;
-                        let fresh50 = target;
-                        target = target.offset(1);
-                        *fresh50 = strtol(
-                            &raw mut numtmp as *mut ::core::ffi::c_char,
-                            ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
-                            8 as ::core::ffi::c_int,
-                        ) as ::core::ffi::c_char;
-                        nlen = nlen.wrapping_sub(i);
-                        source = source.offset(-1);
-                    } else {
-                        let fresh51 = target;
-                        target = target.offset(1);
-                        *fresh51 = *source;
-                        nlen = nlen.wrapping_sub(1);
-                    }
-                }
-                _ => {}
-            }
-        } else {
-            let fresh52 = target;
-            target = target.offset(1);
-            *fresh52 = *source;
+#[forbid(unsafe_code)]
+fn strip_c_slashes_in_place(bytes: &mut [u8]) -> usize {
+    fn hex(byte: u8) -> Option<u8> {
+        match byte {
+            b'0'..=b'9' => Some(byte - b'0'),
+            b'a'..=b'f' => Some(byte - b'a' + 10),
+            b'A'..=b'F' => Some(byte - b'A' + 10),
+            _ => None,
         }
-        source = source.offset(1);
     }
-    if nlen != 0 as size_t {
-        *target = '\0' as i32 as ::core::ffi::c_char;
+
+    let Some(mut read) = bytes.iter().position(|&byte| byte == b'\\') else {
+        return bytes.len();
+    };
+    let mut written = read;
+    while read < bytes.len() {
+        if bytes[read] != b'\\' {
+            let len = bytes[read..]
+                .iter()
+                .position(|&byte| byte == b'\\')
+                .unwrap_or(bytes.len() - read);
+            bytes.copy_within(read..read + len, written);
+            read += len;
+            written += len;
+            continue;
+        }
+        read += 1;
+        let Some(&first) = bytes.get(read) else {
+            bytes[written] = b'\\';
+            written += 1;
+            break;
+        };
+        read += 1;
+        let byte = match first {
+            b'n' => b'\n',
+            b'r' => b'\r',
+            b'a' => 7,
+            b't' => b'\t',
+            b'v' => 11,
+            b'b' => 8,
+            b'f' => 12,
+            b'x' => {
+                if let Some(first) = bytes.get(read).copied().and_then(hex) {
+                    read += 1;
+                    if let Some(second) = bytes.get(read).copied().and_then(hex) {
+                        read += 1;
+                        (first << 4) | second
+                    } else {
+                        first
+                    }
+                } else {
+                    b'x'
+                }
+            }
+            b'0'..=b'7' => {
+                let mut value = first - b'0';
+                for _ in 0..2 {
+                    let Some(&(next @ b'0'..=b'7')) = bytes.get(read) else { break; };
+                    // PHP keeps only the low byte of a three-digit octal value.
+                    value = value.wrapping_mul(8).wrapping_add(next - b'0');
+                    read += 1;
+                }
+                value
+            }
+            other => other,
+        };
+        bytes[written] = byte;
+        written += 1;
     }
-    (*str).len = nlen;
+    written
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn php_stripcslashes(str: *mut zend_string) {
+    let len = (*str).len;
+    // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
+    let bytes = ::core::slice::from_raw_parts_mut((&raw mut (*str).val).cast::<u8>(), len + 1);
+    let decoded_len = strip_c_slashes_in_place(&mut bytes[..len]);
+    if decoded_len != 0 {
+        bytes[decoded_len] = 0;
+    }
+    (*str).len = decoded_len;
 }
 #[forbid(unsafe_code)]
 fn write_addcslashes(
