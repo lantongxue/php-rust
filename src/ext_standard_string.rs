@@ -15169,112 +15169,85 @@ pub unsafe extern "C" fn php_stripcslashes(mut str: *mut zend_string) {
     }
     (*str).len = nlen;
 }
+#[forbid(unsafe_code)]
+fn write_addcslashes(
+    input: &[u8],
+    flags: &[u8; 256],
+    output: &mut [::core::mem::MaybeUninit<u8>],
+) -> usize {
+    let capacity = output.len();
+    let mut tail = output;
+    let mut input = input;
+    while let Some((&byte, rest)) = input.split_first() {
+        if flags[usize::from(byte)] == 0 {
+            // Copy an entire unescaped run rather than writing each byte.
+            let run = 1 + rest
+                .iter()
+                .position(|&b| flags[usize::from(b)] != 0)
+                .unwrap_or(rest.len());
+            tail[..run].write_copy_of_slice(&input[..run]);
+            tail = &mut tail[run..];
+            input = &input[run..];
+            continue;
+        }
+        input = rest;
+        let fixed = match byte {
+            b'\n' => Some(b'n'),
+            b'\t' => Some(b't'),
+            b'\r' => Some(b'r'),
+            7 => Some(b'a'),
+            11 => Some(b'v'),
+            8 => Some(b'b'),
+            12 => Some(b'f'),
+            32..=126 => Some(byte),
+            _ => None,
+        };
+        if let Some(second) = fixed {
+            tail[..2].write_copy_of_slice(&[b'\\', second]);
+            tail = &mut tail[2..];
+        } else {
+            tail[..4].write_copy_of_slice(&[
+                b'\\',
+                b'0' + (byte >> 6),
+                b'0' + ((byte >> 3) & 7),
+                b'0' + (byte & 7),
+            ]);
+            tail = &mut tail[4..];
+        }
+    }
+    tail[0].write(0);
+    capacity - tail.len()
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn php_addcslashes_str(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut what: *const ::core::ffi::c_char,
-    mut wlength: size_t,
+    str: *const ::core::ffi::c_char,
+    len: size_t,
+    what: *const ::core::ffi::c_char,
+    wlength: size_t,
 ) -> *mut zend_string {
+    let new_str = zend_string_safe_alloc(4, len, 0, false);
     let mut flags = [0u8; 256];
-    let mut target: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut source: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut c: ::core::ffi::c_char = 0;
-    let mut newlen: size_t = 0;
-    let mut new_str: *mut zend_string =
-        zend_string_safe_alloc(4 as size_t, len, 0 as size_t, 0 as ::core::ffi::c_int != 0)
-            as *mut zend_string;
     php_charmask(what.cast(), wlength, &mut flags);
-    let mut current_block_14: u64;
-    source = str;
-    end = source.offset(len as isize);
-    target = &raw mut (*new_str).val as *mut ::core::ffi::c_char;
-    while source < end {
-        c = *source;
-        if flags[c as ::core::ffi::c_uchar as usize] != 0 {
-            if (c as ::core::ffi::c_uchar as ::core::ffi::c_int) < 32 as ::core::ffi::c_int
-                || c as ::core::ffi::c_uchar as ::core::ffi::c_int > 126 as ::core::ffi::c_int
-            {
-                let fresh29 = target;
-                target = target.offset(1);
-                *fresh29 = '\\' as i32 as ::core::ffi::c_char;
-                match c as ::core::ffi::c_int {
-                    10 => {
-                        let fresh30 = target;
-                        target = target.offset(1);
-                        *fresh30 = 'n' as i32 as ::core::ffi::c_char;
-                    }
-                    9 => {
-                        let fresh31 = target;
-                        target = target.offset(1);
-                        *fresh31 = 't' as i32 as ::core::ffi::c_char;
-                    }
-                    13 => {
-                        let fresh32 = target;
-                        target = target.offset(1);
-                        *fresh32 = 'r' as i32 as ::core::ffi::c_char;
-                    }
-                    7 => {
-                        let fresh33 = target;
-                        target = target.offset(1);
-                        *fresh33 = 'a' as i32 as ::core::ffi::c_char;
-                    }
-                    11 => {
-                        let fresh34 = target;
-                        target = target.offset(1);
-                        *fresh34 = 'v' as i32 as ::core::ffi::c_char;
-                    }
-                    8 => {
-                        let fresh35 = target;
-                        target = target.offset(1);
-                        *fresh35 = 'b' as i32 as ::core::ffi::c_char;
-                    }
-                    12 => {
-                        let fresh36 = target;
-                        target = target.offset(1);
-                        *fresh36 = 'f' as i32 as ::core::ffi::c_char;
-                    }
-                    _ => {
-                        target = target.offset(ap_php_snprintf(
-                            target,
-                            4 as size_t,
-                            b"%03o\0" as *const u8 as *const ::core::ffi::c_char,
-                            c as ::core::ffi::c_uchar as ::core::ffi::c_int,
-                        ) as isize);
-                    }
-                }
-                current_block_14 = 10680521327981672866;
-            } else {
-                let fresh37 = target;
-                target = target.offset(1);
-                *fresh37 = '\\' as i32 as ::core::ffi::c_char;
-                current_block_14 = 15089075282327824602;
-            }
-        } else {
-            current_block_14 = 15089075282327824602;
-        }
-        match current_block_14 {
-            15089075282327824602 => {
-                let fresh38 = target;
-                target = target.offset(1);
-                *fresh38 = c;
-            }
-            _ => {}
-        }
-        source = source.offset(1);
+
+    // SAFETY: Zend retains the input and the checked fresh allocation is
+    // disjoint, with four bytes per input byte plus the final terminator.
+    let input = if len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(str.cast::<u8>(), len)
+    };
+    let capacity = (*new_str).len;
+    let output = ::core::slice::from_raw_parts_mut(
+        (&raw mut (*new_str).val).cast::<::core::mem::MaybeUninit<u8>>(),
+        capacity + 1,
+    );
+    let new_len = write_addcslashes(input, &flags, output);
+    if new_len < capacity {
+        zend_string_truncate(new_str, new_len, false)
+    } else {
+        new_str
     }
-    *target = 0 as ::core::ffi::c_char;
-    newlen = target.offset_from(&raw mut (*new_str).val as *mut ::core::ffi::c_char)
-        as ::core::ffi::c_long as size_t;
-    if newlen < len.wrapping_mul(4 as size_t) {
-        new_str = zend_string_truncate(
-            new_str as *mut zend_string,
-            newlen,
-            0 as ::core::ffi::c_int != 0,
-        ) as *mut zend_string;
-    }
-    return new_str;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_addcslashes(
