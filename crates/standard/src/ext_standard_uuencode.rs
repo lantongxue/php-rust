@@ -15,8 +15,6 @@ pub struct _zend_serialize_data {
 }
 
 extern "C" {
-    fn ceil(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -1652,145 +1650,32 @@ pub unsafe extern "C" fn php_uuencode(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_uudecode(
-    mut src: *const ::core::ffi::c_char,
-    mut src_len: size_t,
+    src: *const ::core::ffi::c_char,
+    src_len: size_t,
 ) -> *mut zend_string {
-    let mut current_block: u64;
-    let mut len: size_t = 0;
-    let mut total_len: size_t = 0 as size_t;
-    let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut s: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut e: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut ee: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut dest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if src_len == 0 as size_t {
-        return ::core::ptr::null_mut::<zend_string>();
+    if src_len == 0 {
+        return core::ptr::null_mut();
     }
-    dest = zend_string_alloc(
-        ceil(src_len as ::core::ffi::c_double * 0.75f64) as size_t,
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    p = &raw mut (*dest).val as *mut ::core::ffi::c_char;
-    s = src;
-    e = src.offset(src_len as isize);
-    's_31: loop {
-        if !(s < e) {
-            current_block = 12147880666119273379;
-            break;
+
+    // ceil(3 * src_len / 4), expressed without multiplying the length.
+    let capacity = src_len - src_len / 4;
+    let dest = zend_string_alloc(capacity, false);
+    let input = core::slice::from_raw_parts(src.cast::<u8>(), src_len);
+    // Zend owns this separate output allocation, including room for its NUL.
+    let output = core::slice::from_raw_parts_mut(
+        (&raw mut (*dest).val).cast::<core::mem::MaybeUninit<u8>>(),
+        capacity + 1,
+    );
+    match php_uuencode::decode(input, output) {
+        Some(len) => {
+            (*dest).len = len;
+            dest
         }
-        let fresh0 = s;
-        s = s.offset(1);
-        len = (*fresh0 as ::core::ffi::c_int - ' ' as i32 & 0o77 as ::core::ffi::c_int) as size_t;
-        if len == 0 as size_t {
-            current_block = 12147880666119273379;
-            break;
+        None => {
+            zend_string_efree(dest);
+            core::ptr::null_mut()
         }
-        if len > src_len {
-            current_block = 2971217641797062684;
-            break;
-        }
-        total_len = total_len.wrapping_add(len);
-        ee = s.offset(
-            (if len == 45 as size_t {
-                60 as ::core::ffi::c_int
-            } else {
-                floor(len as ::core::ffi::c_double * 1.33f64) as ::core::ffi::c_int
-            }) as isize,
-        );
-        if ee > e {
-            current_block = 2971217641797062684;
-            break;
-        }
-        while s < ee {
-            if s.offset(4 as ::core::ffi::c_int as isize) > e {
-                current_block = 2971217641797062684;
-                break 's_31;
-            }
-            let fresh1 = p;
-            p = p.offset(1);
-            *fresh1 = ((*s as ::core::ffi::c_int - ' ' as i32 & 0o77 as ::core::ffi::c_int)
-                << 2 as ::core::ffi::c_int
-                | (*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int - ' ' as i32
-                    & 0o77 as ::core::ffi::c_int)
-                    >> 4 as ::core::ffi::c_int) as ::core::ffi::c_char;
-            let fresh2 = p;
-            p = p.offset(1);
-            *fresh2 = ((*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                - ' ' as i32
-                & 0o77 as ::core::ffi::c_int)
-                << 4 as ::core::ffi::c_int
-                | (*s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int - ' ' as i32
-                    & 0o77 as ::core::ffi::c_int)
-                    >> 2 as ::core::ffi::c_int) as ::core::ffi::c_char;
-            let fresh3 = p;
-            p = p.offset(1);
-            *fresh3 = ((*s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                - ' ' as i32
-                & 0o77 as ::core::ffi::c_int)
-                << 6 as ::core::ffi::c_int
-                | *s.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int - ' ' as i32
-                    & 0o77 as ::core::ffi::c_int) as ::core::ffi::c_char;
-            s = s.offset(4 as ::core::ffi::c_int as isize);
-        }
-        if len < 45 as size_t {
-            current_block = 12147880666119273379;
-            break;
-        }
-        s = s.offset(1);
     }
-    match current_block {
-        2971217641797062684 => {
-            zend_string_efree(dest as *mut zend_string);
-            return ::core::ptr::null_mut::<zend_string>();
-        }
-        _ => {
-            len = total_len;
-            if len
-                > p.offset_from(&raw mut (*dest).val as *mut ::core::ffi::c_char)
-                    as ::core::ffi::c_long as size_t
-            {
-                let fresh4 = p;
-                p = p.offset(1);
-                *fresh4 = ((*s as ::core::ffi::c_int - ' ' as i32 & 0o77 as ::core::ffi::c_int)
-                    << 2 as ::core::ffi::c_int
-                    | (*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                        - ' ' as i32
-                        & 0o77 as ::core::ffi::c_int)
-                        >> 4 as ::core::ffi::c_int)
-                    as ::core::ffi::c_char;
-                if len > 1 as size_t {
-                    let fresh5 = p;
-                    p = p.offset(1);
-                    *fresh5 = ((*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                        - ' ' as i32
-                        & 0o77 as ::core::ffi::c_int)
-                        << 4 as ::core::ffi::c_int
-                        | (*s.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                            - ' ' as i32
-                            & 0o77 as ::core::ffi::c_int)
-                            >> 2 as ::core::ffi::c_int)
-                        as ::core::ffi::c_char;
-                    if len > 2 as size_t {
-                        let fresh6 = p;
-                        p = p.offset(1);
-                        *fresh6 = ((*s.offset(2 as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_int
-                            - ' ' as i32
-                            & 0o77 as ::core::ffi::c_int)
-                            << 6 as ::core::ffi::c_int
-                            | *s.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                                - ' ' as i32
-                                & 0o77 as ::core::ffi::c_int)
-                            as ::core::ffi::c_char;
-                    }
-                }
-            }
-            (*dest).len = total_len;
-            *(&raw mut (*dest).val as *mut ::core::ffi::c_char).offset((*dest).len as isize) =
-                '\0' as i32 as ::core::ffi::c_char;
-            return dest;
-        }
-    };
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_convert_uuencode(
