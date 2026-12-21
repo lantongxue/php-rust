@@ -115,9 +115,63 @@ pub fn decode_public(input: &[u8], output: &mut [MaybeUninit<u8>]) -> usize {
     })
 }
 
+fn decode_strict_with(
+    mut input: &[u8],
+    underscores_are_spaces: bool,
+    mut emit: impl FnMut(usize, u8),
+) -> Option<usize> {
+    let mut written = 0;
+    while let Some((&byte, rest)) = input.split_first() {
+        input = rest;
+        let decoded = match byte {
+            0 => break,
+            b'_' if underscores_are_spaces => b' ',
+            b'=' => match input {
+                [] | [0, ..] => break,
+                [b' ' | b'\t' | b'\r' | b'\n', ..] => {
+                    while let [b' ' | b'\t', tail @ ..] = input {
+                        input = tail;
+                    }
+                    // Retain PHP's compatibility handling after spacing.
+                    input = match input {
+                        [b'\r', b'\n', tail @ ..] | [b'\r' | b'\n', tail @ ..] => tail,
+                        [digit, tail @ ..] if hex_nibble(*digit).is_some() => tail,
+                        _ => return None,
+                    };
+                    continue;
+                }
+                [a, b, tail @ ..] => {
+                    let byte = (hex_nibble(*a)? << 4) | hex_nibble(*b)?;
+                    input = tail;
+                    byte
+                }
+                _ => return None,
+            },
+            _ => byte,
+        };
+        emit(written, decoded);
+        written += 1;
+    }
+    emit(written, 0);
+    Some(written)
+}
+
+/// Decodes the strict quoted-printable form used by iconv's MIME Q words.
+/// The output must have room for `input.len() + 1` bytes. On success the
+/// return value excludes the terminating NUL. On rejection output is partial.
+pub fn decode_strict(
+    input: &[u8],
+    output: &mut [MaybeUninit<u8>],
+    underscores_are_spaces: bool,
+) -> Option<usize> {
+    decode_strict_with(input, underscores_are_spaces, |i, byte| {
+        output[i].write(byte);
+    })
+}
+
 #[cfg(test)]
 mod tests {
-    use super::decode_public_with;
+    use super::{decode_public_with, decode_strict_with};
 
     #[test]
     fn php_public_decode_edges() {
@@ -135,6 +189,32 @@ mod tests {
             let n = decode_public_with(input, |i, byte| out[i] = byte);
             assert_eq!(&out[..n], *expected);
             assert_eq!(out[n], 0);
+        }
+    }
+
+    #[test]
+    fn iconv_q_words_and_rejection() {
+        type Case = (&'static [u8], bool, Option<&'static [u8]>);
+        let cases: &[Case] = &[
+            (b"", true, Some(b"")),
+            (b"A_B=5FC", true, Some(b"A B_C")),
+            (b"A_B=5FC", false, Some(b"A_B_C")),
+            (b"a= \t\r\nb=\nc=\rd", true, Some(b"abcd")),
+            (b"A=00B", true, Some(b"A\0B")),
+            (b"A\0B", true, Some(b"A")),
+            (b"end=", true, Some(b"end")),
+            (b"bad=2", true, None),
+            (b"bad=XZ", true, None),
+        ];
+        for (input, underscores_are_spaces, expected) in cases {
+            let mut out = vec![0xa5; input.len() + 1];
+            let len = decode_strict_with(input, *underscores_are_spaces, |i, byte| {
+                out[i] = byte;
+            });
+            assert_eq!(len.map(|n| &out[..n]), *expected);
+            if let Some(n) = len {
+                assert_eq!(out[n], 0);
+            }
         }
     }
 }
