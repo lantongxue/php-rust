@@ -1,0 +1,6 @@
+[package]
+name = "php-quoted-printable"
+version = "0.1.0"
+edition = "2021"
+description = "Safe quoted-printable byte encoding with PHP-compatible wrapping"
+license = "PHP-3.01"

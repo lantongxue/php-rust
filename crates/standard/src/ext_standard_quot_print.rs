@@ -2005,122 +2005,26 @@ pub unsafe extern "C" fn php_quot_print_decode(
 pub const PHP_QPRINT_MAXL: ::core::ffi::c_int = 75 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn php_quot_print_encode(
-    mut str: *const ::core::ffi::c_uchar,
-    mut length: size_t,
+    input: *const ::core::ffi::c_uchar,
+    length: size_t,
 ) -> *mut zend_string {
-    let mut lp: zend_ulong = 0 as zend_ulong;
-    let mut c: ::core::ffi::c_uchar = 0;
-    let mut d: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
-    let mut hex: *const ::core::ffi::c_char =
-        b"0123456789ABCDEF\0" as *const u8 as *const ::core::ffi::c_char;
-    let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    ret = zend_string_safe_alloc(
-        3 as size_t,
-        length.wrapping_add(
-            (3 as size_t)
-                .wrapping_mul(length)
-                .wrapping_div((PHP_QPRINT_MAXL - 9 as ::core::ffi::c_int) as size_t)
-                .wrapping_add(1 as size_t),
-        ),
-        0 as size_t,
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    d = &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
-    loop {
-        let fresh2 = length;
-        length = length.wrapping_sub(1);
-        if !(fresh2 != 0) {
-            break;
-        }
-        let fresh3 = str;
-        str = str.offset(1);
-        c = *fresh3;
-        if c as ::core::ffi::c_int == '\r' as i32
-            && *str as ::core::ffi::c_int == '\n' as i32
-            && length > 0 as size_t
-        {
-            let fresh4 = d;
-            d = d.offset(1);
-            *fresh4 = '\r' as i32 as ::core::ffi::c_uchar;
-            let fresh5 = str;
-            str = str.offset(1);
-            let fresh6 = d;
-            d = d.offset(1);
-            *fresh6 = *fresh5;
-            length = length.wrapping_sub(1);
-            lp = 0 as zend_ulong;
-        } else if *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            & _IScntrl as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-            != 0
-            || c as ::core::ffi::c_int == 0x7f as ::core::ffi::c_int
-            || c as ::core::ffi::c_int & 0x80 as ::core::ffi::c_int != 0
-            || c as ::core::ffi::c_int == '=' as i32
-            || c as ::core::ffi::c_int == ' ' as i32 && *str as ::core::ffi::c_int == '\r' as i32
-        {
-            lp = lp.wrapping_add(3 as zend_ulong);
-            if lp > PHP_QPRINT_MAXL as zend_ulong
-                && (c as ::core::ffi::c_int <= 0xbf as ::core::ffi::c_int
-                    || c as ::core::ffi::c_int > 0xf4 as ::core::ffi::c_int)
-                || c as ::core::ffi::c_int > 0xbf as ::core::ffi::c_int
-                    && c as ::core::ffi::c_int <= 0xdf as ::core::ffi::c_int
-                    && lp.wrapping_add(3 as zend_ulong) > PHP_QPRINT_MAXL as zend_ulong
-                || c as ::core::ffi::c_int > 0xdf as ::core::ffi::c_int
-                    && c as ::core::ffi::c_int <= 0xef as ::core::ffi::c_int
-                    && lp.wrapping_add(6 as zend_ulong) > PHP_QPRINT_MAXL as zend_ulong
-                || c as ::core::ffi::c_int > 0xef as ::core::ffi::c_int
-                    && c as ::core::ffi::c_int <= 0xf4 as ::core::ffi::c_int
-                    && lp.wrapping_add(9 as zend_ulong) > PHP_QPRINT_MAXL as zend_ulong
-            {
-                let fresh7 = d;
-                d = d.offset(1);
-                *fresh7 = '=' as i32 as ::core::ffi::c_uchar;
-                let fresh8 = d;
-                d = d.offset(1);
-                *fresh8 = '\r' as i32 as ::core::ffi::c_uchar;
-                let fresh9 = d;
-                d = d.offset(1);
-                *fresh9 = '\n' as i32 as ::core::ffi::c_uchar;
-                lp = 3 as zend_ulong;
-            }
-            let fresh10 = d;
-            d = d.offset(1);
-            *fresh10 = '=' as i32 as ::core::ffi::c_uchar;
-            let fresh11 = d;
-            d = d.offset(1);
-            *fresh11 = *hex.offset((c as ::core::ffi::c_int >> 4 as ::core::ffi::c_int) as isize)
-                as ::core::ffi::c_uchar;
-            let fresh12 = d;
-            d = d.offset(1);
-            *fresh12 = *hex.offset((c as ::core::ffi::c_int & 0xf as ::core::ffi::c_int) as isize)
-                as ::core::ffi::c_uchar;
-        } else {
-            lp = lp.wrapping_add(1);
-            if lp > PHP_QPRINT_MAXL as zend_ulong {
-                let fresh13 = d;
-                d = d.offset(1);
-                *fresh13 = '=' as i32 as ::core::ffi::c_uchar;
-                let fresh14 = d;
-                d = d.offset(1);
-                *fresh14 = '\r' as i32 as ::core::ffi::c_uchar;
-                let fresh15 = d;
-                d = d.offset(1);
-                *fresh15 = '\n' as i32 as ::core::ffi::c_uchar;
-                lp = 1 as zend_ulong;
-            }
-            let fresh16 = d;
-            d = d.offset(1);
-            *fresh16 = c;
-        }
-    }
-    *d = '\0' as i32 as ::core::ffi::c_uchar;
-    ret = zend_string_truncate(
-        ret as *mut zend_string,
-        d.offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-            as ::core::ffi::c_long as size_t,
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    return ret;
+    use php_quoted_printable::{allocation_units, encode};
+
+    let units = allocation_units(length);
+    let ret = zend_string_safe_alloc(3, units, 0, false);
+    // Zend has allocated a distinct string with space for the trailing NUL.
+    // Use MaybeUninit until the encoder has written each output byte.
+    let output = (&raw mut (*ret).val).cast::<core::mem::MaybeUninit<u8>>();
+    let src = if length == 0 {
+        &[]
+    } else {
+        core::slice::from_raw_parts(input, length)
+    };
+    let dst = core::slice::from_raw_parts_mut(output, 3 * units + 1);
+    let written = encode(src, dst);
+    zend_string_truncate(ret, written, false)
 }
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_quoted_printable_decode(
     mut execute_data: *mut zend_execute_data,
