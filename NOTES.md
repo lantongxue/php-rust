@@ -18139,17 +18139,90 @@ has oracle-parity results; only html-api-web-platform-tests
 and oembed-headers groups remain unrun (excluded by both
 WP configs). refactor/pure-rust not touched; main only.
 
-## Next round (556): phpinfo Rust identifier + H11
+## Round 556 (2026-12-22): intl OOM rust-only 5 fixed
 
-WordPress groups done at exact oracle parity (rust-only 0
-in multisite/ajax/ms-files/ms-required/external-http).
-.phpt uncovered 39: ext/com_dotnet (Windows-only, recorded
-not buildable, explicitly not to be implemented). Next:
-phpinfo Rust identifier and H11 exit-code (queued mainline
-items; NOTES carries them only as queued names, no
-specification to implement against). Absent surface:
-igbinary/msgpack/phpser serializers (separate PECL
-extensions), IM7-only imagick methods (absent both sides
-under the noble IM6 library), html-api-web-platform-tests
-and oembed-headers WP groups. Standing gaps: JIT, preload.
+Deviation recorded: NOTES queued phpinfo Rust identifier +
+H11 as round 556; this round instead took the longest-
+standing rust-only set, the 5 intl oom_* .phpt, and
+phpinfo/H11 stay queued next (still no specification to
+implement against beyond the queued names).
+
+The 5 tests (all memory_limit=8M, expect the soft-limit
+delayed-OOM fatal): oom_grapheme_levenshtein_rows,
+oom_grapheme_levenshtein_utf16, oom_grapheme_str_split,
+oom_normalizer_normalize, oom_normalizer_normalize_func
+(the last two share one handler). Before: oracle rc 255
+"Fatal error: Allowed memory size of 8388608 bytes
+exhausted (tried to allocate N bytes)" on stdout for all
+five; rust rc 137 "Hard memory limit of 16777216 bytes
+exhausted" on stderr for all five. Root cause, not ICU
+version/environment: PHP 8.5's allocator queues a delayed
+OOM at the soft limit and non-fallible allocations still
+succeed, so internal functions must use fallible
+allocations (safe_femalloc) and check ZEND_HAS_OOM to
+return early (RETURN_OOM) before the 2x hard limit kills
+the process. The hand translations did neither:
+grapheme_levenshtein cost rows and the normalizer
+destination buffer used _emalloc/_safe_emalloc (the
+normalizer even carried a comment claiming the fallible
+variant differed only in size math), and the
+ZEND_HAS_OOM checks after the UTF-16 conversions and each
+grapheme_str_split insert were omitted. Fix mirrors
+upstream exactly (crates/intl): _safe_femalloc + NULL
+checks for both cost rows and both normalizer buffers,
+eg_has_oom() (EG(delayed_oom).state, offset 1984 measured
+against php-src headers) after each conversion and each
+str_split insert, plain return = RETURN_OOM. After: all
+five byte-identical to the oracle including the tried-to-
+allocate sizes (8392704 / 5246976 / 2101248 / 4198400 /
+4198400), rc 255, no stderr. New e2e
+round556_intl_oom_delayed (A 759, B 339 byte-identical
+md5 81f9e1ac7afef016cfd2b3cc0a734875, small 89).
+
+Local tests: baseline builds all RC=0, then a service
+restart killed the baseline run mid-scanner-A and dropped
+the libsqlite3/libonig dev symlinks + servers; restored
+(symlinks, PostgreSQL/LDAP/snmpd, enchant/firebird
+links), rerun on the same binaries: 1,183 passed + 3
+environment failures (round538 firebird / round539 snmp /
+round540 enchant, servers still down at that point;
+single rerun 3/3 after restore), steady baseline
+1,186/1,186. Final: all four bins + three cdylibs
+rebuilt RC=0, scanner A/B opt-level=0 codegen-units=64,
+tests env -u TMPDIR; first run 1,186 passed + 1 known
+flake (end_to_end_cli_server_head_size_round65, single
+rerun 3/3), steady 1,187/1,187.
+
+Merged .phpt (19 chunks, sum asserted 22,765): first
+chunk run was killed by a second service restart after 4
+chunks (phpdbg/snmp/opcache/z5 totals kept in
+tmp/r556/phpt-r556-interrupted); symlinks/servers
+restored and the full set rerun: oracle 19,679 pass /
+308 fail / 2,778 skip, rust 19,679 / 308 / 0 notrun,
+rust-only 1 (observer_preload only; the intl oom 5 are
+out, intl now 486 pass / 3 fail / 48 skip both sides),
+oracle-only 1 (bug54514), both-fail 307 (3 in vs round
+554: bug36365, proc_open_multiplex, bug70198, all
+both-side failures). Set unchanged 22,765/22,804,
+uncovered 39 (ext/com_dotnet only, Windows-only,
+explicitly not to be implemented).
+
+refactor/pure-rust not touched; main only. Push scope:
+crates/intl/src/{ext_intl_grapheme_grapheme_string.rs,
+ext_intl_normalizer_normalizer_normalize.rs,
+ext_intl_stage2_common.rs}, README, NOTES.
+
+## Next round (557): phpinfo Rust identifier + H11
+
+Intl OOM set closed; rust-only steady is now 1
+(observer_preload). .phpt uncovered 39: ext/com_dotnet
+(Windows-only, recorded not buildable, explicitly not to
+be implemented). Next: phpinfo Rust identifier and H11
+exit-code (queued mainline items; NOTES carries them only
+as queued names, no specification to implement against),
+then observer_preload / preload and JIT standing gaps.
+Absent surface: igbinary/msgpack/phpser serializers
+(separate PECL extensions), IM7-only imagick methods
+(absent both sides under the noble IM6 library),
+html-api-web-platform-tests and oembed-headers WP groups.
 README slim.

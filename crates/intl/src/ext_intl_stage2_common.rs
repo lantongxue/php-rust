@@ -82,6 +82,11 @@ extern "C" {
     pub fn zend_argument_must_not_be_empty_error(arg_num: u32);
     pub fn _efree(ptr: *mut ::core::ffi::c_void);
     pub fn _emalloc(size: usize) -> *mut ::core::ffi::c_void;
+    pub fn _safe_femalloc(
+        nmemb: usize,
+        size: usize,
+        offset: usize,
+    ) -> *mut ::core::ffi::c_void;
     pub fn _erealloc(ptr: *mut ::core::ffi::c_void, size: usize) -> *mut ::core::ffi::c_void;
     pub fn _ecalloc(nmemb: usize, size: usize) -> *mut ::core::ffi::c_void;
     pub fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
@@ -175,6 +180,13 @@ pub unsafe fn this_ptr(execute_data: *mut zend_execute_data) -> *mut zval {
 }
 pub unsafe fn eg_exception() -> *mut ::core::ffi::c_void {
     *((&raw mut executor_globals as *mut u8).add(960) as *const *mut ::core::ffi::c_void)
+}
+/// ZEND_HAS_OOM(): EG(delayed_oom).state != ZEND_OOM_STATE_NONE.
+/// delayed_oom offset 1984 measured against php-src headers
+/// (exception@960 above matches the same layout); state is the
+/// first field of zend_oom_info.
+pub unsafe fn eg_has_oom() -> bool {
+    *((&raw mut executor_globals as *mut u8).add(1984) as *const u32) != 0
 }
 
 pub unsafe fn zstr_len(s: *const zend_string) -> usize {

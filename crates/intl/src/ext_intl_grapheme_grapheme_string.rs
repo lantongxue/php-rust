@@ -1115,6 +1115,12 @@ pub unsafe extern "C" fn zif_grapheme_str_split(
         if i == split_len - 1 {
             if pos != UBRK_DONE {
                 add_next_index_stringl(return_value, pstr, (pos - current) as usize);
+                if eg_has_oom() {
+                    // goto oom: RETURN_OOM with the partial array
+                    utext_close(ut);
+                    ubrk_close(bi);
+                    return;
+                }
                 end = pstr.add((pos - current) as usize);
                 i = 0;
                 pstr = pstr.add((pos - current) as usize);
@@ -1181,6 +1187,13 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         zstr_len(string1),
         &raw mut ustatus,
     );
+    if eg_has_oom() {
+        // goto out_ustring1: RETURN_OOM (return_value untouched)
+        if !ustring1.is_null() {
+            _efree(ustring1 as *mut ::core::ffi::c_void);
+        }
+        return;
+    }
     if ustatus > U_ZERO_ERROR {
         intl_error_set_code(::core::ptr::null_mut(), ustatus);
         intl_error_set_custom_msg(
@@ -1201,6 +1214,16 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         zstr_len(string2),
         &raw mut ustatus,
     );
+    if eg_has_oom() {
+        // goto out_ustring2: RETURN_OOM (return_value untouched)
+        if !ustring2.is_null() {
+            _efree(ustring2 as *mut ::core::ffi::c_void);
+        }
+        if !ustring1.is_null() {
+            _efree(ustring1 as *mut ::core::ffi::c_void);
+        }
+        return;
+    }
     if ustatus > U_ZERO_ERROR {
         intl_error_set_code(::core::ptr::null_mut(), ustatus);
         intl_error_set_custom_msg(
@@ -1324,8 +1347,18 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         cleanup(bi1, bi2, collator);
         return;
     }
-    let mut p1 = _emalloc((strlen_2 as usize + 1) * 8) as *mut i64;
-    let mut p2 = _emalloc((strlen_2 as usize + 1) * 8) as *mut i64;
+    // safe_femalloc(strlen_2 + 1, sizeof(zend_long), 0, fallible=true)
+    let mut p1 = _safe_femalloc(strlen_2 as usize + 1, 8, 0) as *mut i64;
+    if p1.is_null() {
+        cleanup(bi1, bi2, collator);
+        return;
+    }
+    let mut p2 = _safe_femalloc(strlen_2 as usize + 1, 8, 0) as *mut i64;
+    if p2.is_null() {
+        _efree(p1 as *mut ::core::ffi::c_void);
+        cleanup(bi1, bi2, collator);
+        return;
+    }
     for i2 in 0..=strlen_2 {
         *p1.add(i2 as usize) = i2 as i64 * cost_ins;
     }

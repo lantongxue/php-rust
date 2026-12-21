@@ -10,33 +10,32 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-21，第 555 轮）
+## 当前状态（2026-12-22，第 556 轮）
 
-- 第 555 轮完成：**WordPress multisite/ajax 剩余组实测**
-  （wordpress-develop b4b6035、MariaDB 10.11.14 本地测试
-  库，C 版先跑、Rust 版同分块逐测试对比；不改 WP
-  源码/测试）。multisite 全套 36,461 个测试 /
-  4,612,524 断言双边完全一致（junit 唯一名 35,073：
-  34,963 过 / 99 跳过 / 10 失败 / 1 错误，双边同失败
-  11）；ajax 组 425 个（408 过 / 16 双边同失败 / 1
-  跳过）；ms-files 2/2 双边全过；ms-required 1,043 个
-  （1,038 过 / 1 双边同失败 / 4 跳过）；external-http
-  5 个（1 双边同失败 / 4 双边同跳过）。全部组 Rust
-  独有失败 **0**、跳过差异 0。加上第 530 轮，WordPress
-  全部测试面（default/multisite/ajax/ms-files/
-  ms-required/external-http/autosave）均已实测与 C 版
-  一致；仅 html-api-web-platform-tests 与
-  oembed-headers 两组未跑（WP 两个配置都默认排除）。
-  本轮无代码改动（未发现可收敛修复的引擎 bug）。
-- 本地测试 **1,186**（A 758、B 339、小目标 89；本轮
-  无代码改动，沿用第 554 轮同 HEAD 实测）。
-- .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**，
-  Rust 独有失败稳态 **6** 个（intl 内存耗尽 5 +
-  observer_preload 1；本轮无代码改动，未重跑全量，
-  沿用第 554 轮稳态数）。未覆盖只剩 com_dotnet 39
-  （Windows-only，Linux 双边不可建，明确不做）。
+- 第 556 轮完成：**intl 内存耗尽 5 个 Rust 独有失败
+  修复**（存在最久的一组）。5 个测试
+  （oom_grapheme_levenshtein_rows / _utf16、
+  oom_grapheme_str_split、oom_normalizer_normalize、
+  oom_normalizer_normalize_func，均 memory_limit=8M）
+  修复前 Rust 版全部冲到 16M 硬上限被杀（stderr、
+  退出码 137），C 版是 8M 软上限的延迟 OOM fatal
+  （退出码 255）。根因：手写翻译用了非 fallible 分配
+  且漏了 ZEND_HAS_OOM 检查；现按上游忠实修复
+  （safe_femalloc + NULL/RETURN_OOM、转换与插入后查
+  delayed_oom），5 个测试与 C 版逐字节一致（含
+  tried-to-allocate 数字）。
+- 本地测试 **1,187/1,187** 稳态（A 759 含新 e2e、
+  B 339、小目标 89；首跑 1,186 + 已知抖动
+  head_size 单跑 3/3；基线 1,186/1,186 稳态，
+  两次服务重启中断与环境失败如实记于 NOTES）。
+- .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**
+  （只剩 com_dotnet，Windows-only，明确不做）。
+  全量实测：C 版 19,679 过 / 308 失败 / 2,778 跳过，
+  Rust 版 19,679 / 308，Rust 独有失败稳态 **1** 个
+  （只剩 observer_preload；intl 现 486/3/48 双边
+  一致）。
 - 下一步：phpinfo Rust 标识与 H11 退出码（排队主线
-  项，本轮因尚无可实施规格先跑 WordPress 剩余组）。
+  项），其后 observer_preload/preload 与 JIT。
   框架路线 Composer → Laravel → Symfony → WordPress
   已走完，WordPress 剩余组亦已收尾。
 
