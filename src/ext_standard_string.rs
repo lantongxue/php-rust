@@ -20787,6 +20787,36 @@ pub unsafe extern "C" fn zif_str_shuffle(
         );
     }
 }
+#[forbid(unsafe_code)]
+fn word_count_bounds(bytes: &[u8], mask: &[u8; 256]) -> (usize, usize) {
+    let start = usize::from(bytes.first().is_some_and(|&byte| {
+        matches!(byte, b'\'' | b'-') && mask[usize::from(byte)] == 0
+    }));
+    let end = bytes.len()
+        - usize::from(bytes.last() == Some(&b'-') && mask[usize::from(b'-')] == 0);
+    (start, end)
+}
+
+#[forbid(unsafe_code)]
+fn word_count_step(
+    bytes: &[u8],
+    mask: &[u8; 256],
+    offset: &mut usize,
+    end: usize,
+    is_alpha: impl Fn(u8) -> bool,
+) -> Option<::core::ops::Range<usize>> {
+    let start = *offset;
+    let len = bytes[start..end]
+        .iter()
+        .take_while(|&&byte| {
+            is_alpha(byte) || mask[usize::from(byte)] != 0 || matches!(byte, b'\'' | b'-')
+        })
+        .count();
+    let stop = start + len;
+    *offset = stop + usize::from(stop < end);
+    (len != 0).then_some(start..stop)
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_str_word_count(
     mut execute_data: *mut zend_execute_data,
@@ -20794,10 +20824,6 @@ pub unsafe extern "C" fn zif_str_word_count(
 ) {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut char_list: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut ch: [::core::ffi::c_char; 256] = [0; 256];
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut e: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut s: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut char_list_len: size_t = 0 as size_t;
     let mut word_count: size_t = 0 as size_t;
     let mut type_0: zend_long = 0 as zend_long;
@@ -20970,80 +20996,43 @@ pub unsafe extern "C" fn zif_str_word_count(
             return;
         }
     }
+    let mut mask = [0u8; 256];
     if !char_list.is_null() {
-        php_charmask(
-            char_list as *const ::core::ffi::c_uchar,
-            char_list_len,
-            &raw mut ch as *mut ::core::ffi::c_char,
-        );
+        php_charmask(char_list.cast(), char_list_len, mask.as_mut_ptr().cast());
     }
-    p = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    e = (&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize);
-    if *p as ::core::ffi::c_int == '\'' as i32
-        && (char_list.is_null() || ch['\'' as i32 as usize] == 0)
-        || *p as ::core::ffi::c_int == '-' as i32
-            && (char_list.is_null() || ch['-' as i32 as usize] == 0)
-    {
-        p = p.offset(1);
-    }
-    if *e.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int == '-' as i32
-        && (char_list.is_null() || ch['-' as i32 as usize] == 0)
-    {
-        e = e.offset(-1);
-    }
-    while p < e {
+    // SAFETY: Zend owns the parsed string for the duration of this call.
+    let bytes = ::core::slice::from_raw_parts(
+        (&raw const (*str).val).cast::<u8>(),
+        (*str).len,
+    );
+    let (mut offset, end) = word_count_bounds(bytes, &mask);
+    while offset < end {
+        // Check at each original outer-loop iteration, including separators.
         if type_0 != 0
-            && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                != ZEND_OOM_STATE_NONE as ::core::ffi::c_uint
         {
             return;
         }
-        s = p;
-        while p < e
-            && (*(*__ctype_b_loc())
-                .offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
-                & _ISalpha as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                != 0
-                || !char_list.is_null()
-                    && ch[*p as ::core::ffi::c_uchar as usize] as ::core::ffi::c_int != 0
-                || *p as ::core::ffi::c_int == '\'' as i32
-                || *p as ::core::ffi::c_int == '-' as i32)
-        {
-            p = p.offset(1);
-        }
-        if p > s {
+        let word = word_count_step(bytes, &mask, &mut offset, end, |byte| {
+            // Use the active C locale, as in the original Zend adapter.
+            *(*__ctype_b_loc()).add(usize::from(byte)) & _ISalpha as ::core::ffi::c_ushort != 0
+        });
+        if let Some(range) = word {
+            let start = range.start;
+            let word = &bytes[range];
             match type_0 {
-                1 => {
-                    add_next_index_stringl(
-                        return_value,
-                        s,
-                        p.offset_from(s) as ::core::ffi::c_long as size_t,
-                    );
-                }
+                1 => { add_next_index_stringl(return_value, word.as_ptr().cast(), word.len()); }
                 2 => {
-                    add_index_stringl(
-                        return_value,
-                        s.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
-                            as ::core::ffi::c_long as zend_ulong,
-                        s,
-                        p.offset_from(s) as ::core::ffi::c_long as size_t,
-                    );
+                    add_index_stringl(return_value, start as zend_ulong, word.as_ptr().cast(), word.len());
                 }
-                _ => {
-                    word_count = word_count.wrapping_add(1);
-                }
+                _ => word_count += 1,
             }
         }
-        p = p.offset(1);
     }
     if type_0 == 0 {
-        let mut __z_4: *mut zval = return_value;
-        (*__z_4).value.lval = word_count as zend_long;
-        (*__z_4).u1.type_info = IS_LONG as uint32_t;
-        return;
+        (*return_value).value.lval = word_count as zend_long;
+        (*return_value).u1.type_info = IS_LONG as uint32_t;
     }
 }
 #[no_mangle]
