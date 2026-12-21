@@ -18074,16 +18074,82 @@ refactor/pure-rust not touched; main only. Push scope:
 Cargo.toml, Cargo.lock, crates/imagick/{Cargo.toml,build.rs,
 src/*.rs}, src/harness.rs, README, NOTES.
 
-## Next round (555): phpinfo Rust identifier + H11, WordPress multisite/ajax
+## Round 555 (2026-12-21): WordPress multisite/ajax groups
 
-imagick landed (PECL, outside the 22,804 ledger; suite
-288/0/47 both sides). .phpt uncovered 39: ext/com_dotnet
-(Windows-only, recorded not buildable). Next: phpinfo Rust
-identifier and H11 exit-code (queued mainline items,
-deferred for apcu then imagick; NOTES carries them only as
-queued names, no specification to implement against), then
-WordPress multisite/ajax groups. Absent surface:
+Deviation recorded: NOTES queued phpinfo Rust identifier +
+H11 before WordPress multisite/ajax, but that item still
+carries no specification to implement against (queued names
+only), so this round ran the WordPress remaining groups
+first and phpinfo/H11 stay queued next. No php-rust code
+change: no contained faithful bug was found, so no new e2e,
+local tests unchanged at 1,186/1,186 (A 758, B 339
+byte-identical md5 81f9e1ac7afef016cfd2b3cc0a734875, small
+89, round-554 final at the same HEAD 2edb22a), and the
+.phpt set is unchanged 22,765/22,804, uncovered 39
+(com_dotnet, Windows-only), rust-only steady 6. Push scope:
+README + NOTES only.
+
+Setup reused from round 530: wordpress-develop at b4b6035
+(tree clean before and after, no WP source/test modified,
+wp-tests-config.php local), MariaDB 10.11.14 from
+tmp/r530/root on 127.0.0.1:3307 (restarted after a service
+restart mid-oracle-chunk1 also dropped the libsqlite3/
+libonig dev symlinks; both restored, chunk1 rerun from
+checkpoint, first-run numbers kept), PHPUnit 9.6.39 +
+polyfills from tmp/r530/tools. Oracle is the round-554
+wrapper (php-src php + redis.so/apcu.so/imagick.so), rust
+is target/release/php at 2edb22a; imagick/ftp/gettext now
+present on both sides (absent both in round 530). Groups
+run oracle first, then rust, same chunking, junit per job,
+test-by-test diff (tmp/r555): multisite full suite
+(WP_TESTS_MULTISITE=1, multisite.xml exclude list
+ajax/ms-files/ms-excluded/external-http/oembed-headers/
+html-api-web-platform-tests; 16 chunks + restapi-autosave
+last, ms-required included), ajax group (single-site),
+ms-files and ms-required groups (multisite), external-http
+group (single-site).
+
+Results, exact parity in every group, rust-only 0,
+oracle-only 0, skip-diff 0, no test present on only one
+side. Multisite: phpunit totals 36,461 tests / 4,612,524
+assertions both sides; junit unique names 35,073, pass
+34,963 / skipped 99 / failure 10 / error 1 both sides,
+both-fail 11 (font collection JSON x6, wp_http_validate_url
+x3 DNS environment, script-modules dist missing x1, and
+Tests_Media avif Imagick quality x1: imagick now present
+both sides but no AVIF delegate in the IM6 library, both
+sides fail identically). The round-530 both-fail
+test_theme_dir_slashes and DbDelta contamination items did
+not recur. Ajax: 425 tests, 408 pass / 16 failure /
+1 skipped both sides, both-fail 16 (autocomplete-user x13
+and multisite-capability x3, multisite-context tests run
+in single-site mode, identical both sides). ms-files:
+2/2 pass both sides. ms-required standalone: 1,043 tests,
+1,038 pass / 1 failure / 4 skipped both sides (the 1
+both-fail, Tests_L10n_GetLocale network-option fallback,
+passes in multisite chunk context on both sides and fails
+standalone on both sides: context-dependent, identical).
+external-http: 5 tests, 0 pass / 1 failure / 4 skipped
+both sides (Tests_HTTP_streams::test_ssl both-fail,
+network environment; the other 4 skip identically).
+WordPress remaining groups are now all run: with round 530
+the whole WP suite surface (default, multisite, ajax,
+ms-files, ms-required, external-http, restapi-autosave)
+has oracle-parity results; only html-api-web-platform-tests
+and oembed-headers groups remain unrun (excluded by both
+WP configs). refactor/pure-rust not touched; main only.
+
+## Next round (556): phpinfo Rust identifier + H11
+
+WordPress groups done at exact oracle parity (rust-only 0
+in multisite/ajax/ms-files/ms-required/external-http).
+.phpt uncovered 39: ext/com_dotnet (Windows-only, recorded
+not buildable, explicitly not to be implemented). Next:
+phpinfo Rust identifier and H11 exit-code (queued mainline
+items; NOTES carries them only as queued names, no
+specification to implement against). Absent surface:
 igbinary/msgpack/phpser serializers (separate PECL
 extensions), IM7-only imagick methods (absent both sides
-under the noble IM6 library). Standing gaps: JIT, preload.
+under the noble IM6 library), html-api-web-platform-tests
+and oembed-headers WP groups. Standing gaps: JIT, preload.
 README slim.

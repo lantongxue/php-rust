@@ -10,40 +10,35 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-21，第 554 轮）
+## 当前状态（2026-12-21，第 555 轮）
 
-- 第 554 轮完成：**PECL imagick 3.8.1 落地**
-  （crates/imagick，9 个 C TU c2rust，绑 ImageMagick
-  6.9.12-98 Q16 的 MagickWand 真实现；oracle 为
-  phpize 构建的共享 imagick.so、排在 redis + apcu
-  之后加载，Rust 静态注册同序 imagick #70、71 个
-  模块）。0 个模块函数、10 个类（Imagick/
-  ImagickDraw/ImagickPixel/ImagickPixelIterator/
-  ImagickKernel + 5 个异常）、0 个模块常量、6 个
-  imagick.* ini；`php -m`、`--re imagick`、
-  `--ri imagick` 与 C 版逐字节一致（250 个支持
-  格式）。imagick 自带 340 个 .phpt（PECL，不计入
-  22,804 台账）：C 版 288 过 / 0 失败 / 47 跳过 /
-  5 警告，Rust 版 288 / 0 / 47 / 5，跳过原因一致
-  （IM7-only 方法在 IM6 下双边同缺）。
-- 本地测试 **1,186**（A 758、B 339、小目标 89；
-  baseline 首跑 1,183/1,185：R65 cli_server
-  head_size + router_decline 已知抖动，稳态
-  1,185/1,185；final 首跑被服务重启杀在 scanner A
-  中段，恢复后重跑 1,186/1,186）。
-- .phpt 对比组 **22,765 / 22,804**，未覆盖
-  **39**，Rust 独有失败稳态 **6** 个（intl 内存
-  耗尽 5 + observer_preload 1，imagick 无新增；
-  首跑 8 个中 2 个为环境性：子进程剥离环境后
-  找不到解包树里的 libMagick，软链进系统库目录
-  后 c/fpm chunk 重跑双双转绿）；C 版 19,681 过 /
-  306 失败 / 2,778 跳过，Rust 版稳态 19,677 / 310。
-  未覆盖只剩 com_dotnet 39（Windows-only，Linux
-  双边不可建）。
-- 下一步：phpinfo Rust 标识与 H11 退出码（排队
-  主线项，本轮为 imagick 顺延）、WordPress
-  multisite/ajax 剩余组。框架路线 Composer →
-  Laravel → Symfony → WordPress 已走完。
+- 第 555 轮完成：**WordPress multisite/ajax 剩余组实测**
+  （wordpress-develop b4b6035、MariaDB 10.11.14 本地测试
+  库，C 版先跑、Rust 版同分块逐测试对比；不改 WP
+  源码/测试）。multisite 全套 36,461 个测试 /
+  4,612,524 断言双边完全一致（junit 唯一名 35,073：
+  34,963 过 / 99 跳过 / 10 失败 / 1 错误，双边同失败
+  11）；ajax 组 425 个（408 过 / 16 双边同失败 / 1
+  跳过）；ms-files 2/2 双边全过；ms-required 1,043 个
+  （1,038 过 / 1 双边同失败 / 4 跳过）；external-http
+  5 个（1 双边同失败 / 4 双边同跳过）。全部组 Rust
+  独有失败 **0**、跳过差异 0。加上第 530 轮，WordPress
+  全部测试面（default/multisite/ajax/ms-files/
+  ms-required/external-http/autosave）均已实测与 C 版
+  一致；仅 html-api-web-platform-tests 与
+  oembed-headers 两组未跑（WP 两个配置都默认排除）。
+  本轮无代码改动（未发现可收敛修复的引擎 bug）。
+- 本地测试 **1,186**（A 758、B 339、小目标 89；本轮
+  无代码改动，沿用第 554 轮同 HEAD 实测）。
+- .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**，
+  Rust 独有失败稳态 **6** 个（intl 内存耗尽 5 +
+  observer_preload 1；本轮无代码改动，未重跑全量，
+  沿用第 554 轮稳态数）。未覆盖只剩 com_dotnet 39
+  （Windows-only，Linux 双边不可建，明确不做）。
+- 下一步：phpinfo Rust 标识与 H11 退出码（排队主线
+  项，本轮因尚无可实施规格先跑 WordPress 剩余组）。
+  框架路线 Composer → Laravel → Symfony → WordPress
+  已走完，WordPress 剩余组亦已收尾。
 
 ## 已落地
 
