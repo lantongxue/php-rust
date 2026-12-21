@@ -5294,105 +5294,59 @@ unsafe fn php_charmask(input: *const u8, len: usize, mask: &mut [u8; 256]) -> ze
     });
     if ok { SUCCESS } else { FAILURE }
 }
+#[forbid(unsafe_code)]
+fn trim_bytes(bytes: &[u8], left: bool, right: bool, matches: impl Fn(u8) -> bool) -> &[u8] {
+    let start = if left {
+        bytes.iter().position(|&byte| !matches(byte)).unwrap_or(bytes.len())
+    } else {
+        0
+    };
+    let remaining = &bytes[start..];
+    let end = if right {
+        remaining.iter().rposition(|&byte| !matches(byte)).map_or(0, |i| i + 1)
+    } else {
+        remaining.len()
+    };
+    &remaining[..end]
+}
+
+#[forbid(unsafe_code)]
+fn is_default_trim_byte(byte: u8) -> bool {
+    matches!(byte, b' ' | b'\n' | b'\r' | b'\t' | 0x0b | 0)
+}
+
 #[inline(always)]
 unsafe extern "C" fn php_trim_int(
-    mut str: *mut zend_string,
-    mut what: *const ::core::ffi::c_char,
-    mut what_len: size_t,
-    mut mode: ::core::ffi::c_int,
+    str: *mut zend_string,
+    what: *const ::core::ffi::c_char,
+    what_len: size_t,
+    mode: ::core::ffi::c_int,
 ) -> *mut zend_string {
-    let mut start: *const ::core::ffi::c_char = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    let mut end: *const ::core::ffi::c_char = start.offset((*str).len as isize);
-    let mut mask = [0u8; 256];
-    if !what.is_null() {
-        if what_len == 1 as size_t {
-            let mut p: ::core::ffi::c_char = *what;
-            if mode & 1 as ::core::ffi::c_int != 0 {
-                while start != end {
-                    if !(*start as ::core::ffi::c_int == p as ::core::ffi::c_int) {
-                        break;
-                    }
-                    start = start.offset(1);
-                }
-            }
-            if mode & 2 as ::core::ffi::c_int != 0 {
-                while start != end {
-                    if !(*end.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
-                        == p as ::core::ffi::c_int)
-                    {
-                        break;
-                    }
-                    end = end.offset(-1);
-                }
-            }
-        } else {
-            php_charmask(what.cast(), what_len, &mut mask);
-            if mode & 1 as ::core::ffi::c_int != 0 {
-                while start != end {
-                    if !(mask[*start as ::core::ffi::c_uchar as usize] != 0) {
-                        break;
-                    }
-                    start = start.offset(1);
-                }
-            }
-            if mode & 2 as ::core::ffi::c_int != 0 {
-                while start != end {
-                    if !(mask[*end.offset(-(1 as ::core::ffi::c_int as isize))
-                        as ::core::ffi::c_uchar as usize]
-                        != 0)
-                    {
-                        break;
-                    }
-                    end = end.offset(-1);
-                }
-            }
-        }
+    // SAFETY: Zend keeps the input string alive while trimming it.
+    let bytes = ::core::slice::from_raw_parts(
+        (&raw const (*str).val).cast::<u8>(),
+        (*str).len,
+    );
+    let left = mode & 1 != 0;
+    let right = mode & 2 != 0;
+    let trimmed = if what.is_null() {
+        trim_bytes(bytes, left, right, is_default_trim_byte)
+    } else if what_len == 1 {
+        let byte = *what.cast::<u8>();
+        trim_bytes(bytes, left, right, |b| b == byte)
     } else {
-        if mode & 1 as ::core::ffi::c_int != 0 {
-            while start != end {
-                let mut c: ::core::ffi::c_uchar = *start as ::core::ffi::c_uchar;
-                if !(c as ::core::ffi::c_int <= ' ' as i32
-                    && (c as ::core::ffi::c_int == ' ' as i32
-                        || c as ::core::ffi::c_int == '\n' as i32
-                        || c as ::core::ffi::c_int == '\r' as i32
-                        || c as ::core::ffi::c_int == '\t' as i32
-                        || c as ::core::ffi::c_int == '\u{b}' as i32
-                        || c as ::core::ffi::c_int == '\0' as i32))
-                {
-                    break;
-                }
-                start = start.offset(1);
-            }
-        }
-        if mode & 2 as ::core::ffi::c_int != 0 {
-            while start != end {
-                let mut c_0: ::core::ffi::c_uchar =
-                    *end.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_uchar;
-                if !(c_0 as ::core::ffi::c_int <= ' ' as i32
-                    && (c_0 as ::core::ffi::c_int == ' ' as i32
-                        || c_0 as ::core::ffi::c_int == '\n' as i32
-                        || c_0 as ::core::ffi::c_int == '\r' as i32
-                        || c_0 as ::core::ffi::c_int == '\t' as i32
-                        || c_0 as ::core::ffi::c_int == '\u{b}' as i32
-                        || c_0 as ::core::ffi::c_int == '\0' as i32))
-                {
-                    break;
-                }
-                end = end.offset(-1);
-            }
-        }
-    }
-    if (*str).len == end.offset_from(start) as ::core::ffi::c_long as size_t {
-        return zend_string_copy(str as *mut zend_string) as *mut zend_string;
-    } else if end.offset_from(start) as ::core::ffi::c_long == 0 as ::core::ffi::c_long {
-        return zend_empty_string as *mut zend_string;
-    } else {
-        return zend_string_init(
-            start,
-            end.offset_from(start) as ::core::ffi::c_long as size_t,
-            0 as ::core::ffi::c_int != 0,
-        ) as *mut zend_string;
+        let mut mask = [0u8; 256];
+        // A custom list is parsed even when the input string is empty.
+        php_charmask(what.cast(), what_len, &mut mask);
+        trim_bytes(bytes, left, right, |b| mask[usize::from(b)] != 0)
     };
+    if trimmed.len() == bytes.len() {
+        zend_string_copy(str)
+    } else if trimmed.is_empty() {
+        zend_empty_string
+    } else {
+        zend_string_init(trimmed.as_ptr().cast(), trimmed.len(), false)
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_trim(
