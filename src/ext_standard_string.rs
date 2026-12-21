@@ -20129,6 +20129,40 @@ pub unsafe extern "C" fn zif_substr_count(
     (*__z_3).value.lval = count;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
+#[forbid(unsafe_code)]
+fn write_padded_string(
+    input: &[u8],
+    pattern: &[u8],
+    left: usize,
+    output: &mut [::core::mem::MaybeUninit<u8>],
+) {
+    fn fill_pattern(dst: &mut [::core::mem::MaybeUninit<u8>], pattern: &[u8]) {
+        if dst.is_empty() {
+            return;
+        }
+        if let [byte] = pattern {
+            dst.fill(::core::mem::MaybeUninit::new(*byte));
+            return;
+        }
+        let mut filled = dst.len().min(pattern.len());
+        dst[..filled].write_copy_of_slice(&pattern[..filled]);
+        while filled < dst.len() {
+            // The initialized prefix starts at the beginning of the pattern.
+            let copy = filled.min(dst.len() - filled);
+            dst.copy_within(..copy, filled);
+            filled += copy;
+        }
+    }
+
+    let (nul, bytes) = output.split_last_mut().expect("Zend string terminator");
+    let (left_pad, rest) = bytes.split_at_mut(left);
+    let (body, right_pad) = rest.split_at_mut(input.len());
+    fill_pattern(left_pad, pattern);
+    body.write_copy_of_slice(input);
+    fill_pattern(right_pad, pattern);
+    nul.write(0);
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_str_pad(
     mut execute_data: *mut zend_execute_data,
@@ -20136,14 +20170,10 @@ pub unsafe extern "C" fn zif_str_pad(
 ) {
     let mut input: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pad_length: zend_long = 0;
-    let mut num_pad_chars: size_t = 0;
     let mut pad_str: *mut ::core::ffi::c_char =
         b" \0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     let mut pad_str_len: size_t = 1 as size_t;
     let mut pad_type_val: zend_long = PHP_STR_PAD_RIGHT as zend_long;
-    let mut i: size_t = 0;
-    let mut left_pad: size_t = 0 as size_t;
-    let mut right_pad: size_t = 0 as size_t;
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
@@ -20348,7 +20378,7 @@ pub unsafe extern "C" fn zif_str_pad(
         );
         return;
     }
-    num_pad_chars = (pad_length as size_t).wrapping_sub((*input).len);
+    let num_pad_chars = pad_length as size_t - (*input).len;
     result = zend_string_safe_falloc(
         1 as size_t,
         (*input).len,
@@ -20359,47 +20389,20 @@ pub unsafe extern "C" fn zif_str_pad(
     if result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
-    (*result).len = 0 as size_t;
-    match pad_type_val {
-        1 => {
-            left_pad = 0 as size_t;
-            right_pad = num_pad_chars;
-        }
-        0 => {
-            left_pad = num_pad_chars;
-            right_pad = 0 as size_t;
-        }
-        2 => {
-            left_pad = num_pad_chars.wrapping_div(2 as size_t);
-            right_pad = num_pad_chars.wrapping_sub(left_pad);
-        }
-        _ => {}
-    }
-    i = 0 as size_t;
-    while i < left_pad {
-        let fresh96 = (*result).len;
-        (*result).len = (*result).len.wrapping_add(1);
-        *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(fresh96 as isize) =
-            *pad_str.offset(i.wrapping_rem(pad_str_len) as isize);
-        i = i.wrapping_add(1);
-    }
-    memcpy(
-        (&raw mut (*result).val as *mut ::core::ffi::c_char).offset((*result).len as isize)
-            as *mut ::core::ffi::c_void,
-        &raw mut (*input).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        (*input).len,
+    let left = match pad_type_val {
+        0 => num_pad_chars,
+        2 => num_pad_chars / 2,
+        _ => 0,
+    };
+    // SAFETY: Zend keeps the parsed input and padding bytes alive. The new
+    // string is disjoint and has len uninitialized bytes plus a terminator.
+    let input = ::core::slice::from_raw_parts((&raw const (*input).val).cast::<u8>(), (*input).len);
+    let pattern = ::core::slice::from_raw_parts(pad_str.cast::<u8>(), pad_str_len);
+    let output = ::core::slice::from_raw_parts_mut(
+        (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
+        (*result).len + 1,
     );
-    (*result).len = (*result).len.wrapping_add((*input).len);
-    i = 0 as size_t;
-    while i < right_pad {
-        let fresh97 = (*result).len;
-        (*result).len = (*result).len.wrapping_add(1);
-        *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(fresh97 as isize) =
-            *pad_str.offset(i.wrapping_rem(pad_str_len) as isize);
-        i = i.wrapping_add(1);
-    }
-    *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset((*result).len as isize) =
-        '\0' as i32 as ::core::ffi::c_char;
+    write_padded_string(input, pattern, left, output);
     let mut __z_4: *mut zval = return_value;
     let mut __s_0: *mut zend_string = result;
     (*__z_4).value.str_0 = __s_0 as *mut zend_string;
