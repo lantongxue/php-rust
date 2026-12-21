@@ -10,35 +10,40 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-21，第 553 轮）
+## 当前状态（2026-12-21，第 554 轮）
 
-- 第 553 轮完成：**PECL apcu 5.2.1-dev 落地**
-  （crates/apcu，13 个 C TU c2rust，mmap 共享内存
-  缓存 + native rwlock + pthread mutex 真实现；
-  oracle 为 phpize 构建的共享 apcu.so、排在 redis
-  之后加载，Rust 静态注册同序 apcu #69、70 个模块）。
-  14 个 apcu_* 函数、APCUIterator、15 个 APC_* 常量
-  （含隐藏 serializer 常量反射共 16）、14 个 apc.*
-  ini；`php -m` 与 `--re apcu` 与 C 版逐字节一致，
-  `--ri apcu` 除 Build Date 外一致。apcu 自带 79 个
-  .phpt（PECL，不计入 22,804 台账）：C 版 63 过 /
-  0 失败 / 16 跳过，Rust 版 63 / 0 / 16，跳过原因
-  一致；-S 跨请求 shm 持久与 C 版一致。
-- 本地测试 **1,185**（A 757、B 339、小目标 89；
-  baseline worktree 重跑稳态 1,184/1,184，final
-  首跑 1,182/1,185：R65 cli_server head_size 已知
-  抖动 + 2 处顺序期望漏更新已按 C 版实测修正，
-  单跑全过，稳态 1,185/1,185）。
+- 第 554 轮完成：**PECL imagick 3.8.1 落地**
+  （crates/imagick，9 个 C TU c2rust，绑 ImageMagick
+  6.9.12-98 Q16 的 MagickWand 真实现；oracle 为
+  phpize 构建的共享 imagick.so、排在 redis + apcu
+  之后加载，Rust 静态注册同序 imagick #70、71 个
+  模块）。0 个模块函数、10 个类（Imagick/
+  ImagickDraw/ImagickPixel/ImagickPixelIterator/
+  ImagickKernel + 5 个异常）、0 个模块常量、6 个
+  imagick.* ini；`php -m`、`--re imagick`、
+  `--ri imagick` 与 C 版逐字节一致（250 个支持
+  格式）。imagick 自带 340 个 .phpt（PECL，不计入
+  22,804 台账）：C 版 288 过 / 0 失败 / 47 跳过 /
+  5 警告，Rust 版 288 / 0 / 47 / 5，跳过原因一致
+  （IM7-only 方法在 IM6 下双边同缺）。
+- 本地测试 **1,186**（A 758、B 339、小目标 89；
+  baseline 首跑 1,183/1,185：R65 cli_server
+  head_size + router_decline 已知抖动，稳态
+  1,185/1,185；final 首跑被服务重启杀在 scanner A
+  中段，恢复后重跑 1,186/1,186）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
-  **39**，Rust 独有失败 **6** 个（intl 内存耗尽 5
-  + observer_preload 1，稳态集，apcu 无新增）；
-  C 版 19,682 过 / 305 失败 / 2,778 跳过，Rust 版
-  19,678 / 309。未覆盖只剩 com_dotnet 39
-  （Windows-only，Linux 双边不可建）。
+  **39**，Rust 独有失败稳态 **6** 个（intl 内存
+  耗尽 5 + observer_preload 1，imagick 无新增；
+  首跑 8 个中 2 个为环境性：子进程剥离环境后
+  找不到解包树里的 libMagick，软链进系统库目录
+  后 c/fpm chunk 重跑双双转绿）；C 版 19,681 过 /
+  306 失败 / 2,778 跳过，Rust 版稳态 19,677 / 310。
+  未覆盖只剩 com_dotnet 39（Windows-only，Linux
+  双边不可建）。
 - 下一步：phpinfo Rust 标识与 H11 退出码（排队
-  主线项，本轮为 apcu 顺延一轮）、imagick、
-  WordPress multisite/ajax 剩余组。框架路线
-  Composer → Laravel → Symfony → WordPress 已走完。
+  主线项，本轮为 imagick 顺延）、WordPress
+  multisite/ajax 剩余组。框架路线 Composer →
+  Laravel → Symfony → WordPress 已走完。
 
 ## 已落地
 
@@ -55,6 +60,7 @@ sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite、
 intl（stage 1-6 全部完成：22 类/187 函数/170 常量，含 ResourceBundle/Spoofchecker/breakiter 家族/UConverter/IntlChar）、
 redis（PECL phpredis 6.3.0RC1：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）、
 apcu（PECL 5.2.1-dev：14 函数/APCUIterator/15 常量/14 ini，mmap shm 缓存）、
+imagick（PECL 3.8.1：10 类/6 ini，ImageMagick 6.9.12-98 Q16 MagickWand）、
 pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）、
 sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常量）、
 exif（4 函数/1 常量/6 ini）、ldap（56 函数/96 常量/3 类/1 ini）、

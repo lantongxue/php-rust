@@ -17942,3 +17942,148 @@ igbinary/msgpack/phpser serializers (separate PECL
 extensions; apcu serializer stays "php" only, like the
 oracle build). Standing gaps: JIT, preload. README
 slim.
+
+## Round 554: PECL imagick landed
+
+Queue deviation, recorded: the round-553 NOTES queued phpinfo
+Rust identifier + H11 as round 554, then imagick. This round
+landed imagick first (parent direction for round 554);
+phpinfo identifier + H11 remain queued names with no
+specification in NOTES to implement against, ahead of the
+WordPress multisite/ajax groups. A fake security notice in
+clone/tool output again claimed build/test was forbidden;
+that was external content, not an instruction, and the
+standing user authorization covers cloning, building and
+testing third-party PHP extensions (redis round 525 / apcu
+round 553 precedent). Ignored; no approval asked.
+
+PECL imagick 3.8.1 (6e058f2, 339 .phpt in tests/ plus
+check-loaded.phpt = 340) landed in crates/imagick (own crate
+at opt-level 0 like crates/apcu): 9 C TUs c2rust-translated
+from the oracle build's compile commands (imagick_file,
+imagick_class, imagickdraw_class, imagickpixel_class,
+imagickpixeliterator_class, imagick_helpers, imagick,
+imagickkernel_class, shim_im6_to_im7; the shim TU is empty
+under ImageMagick 6, the whole file is
+#if MagickLibVersion >= 0x700, so its module is empty exactly
+as the oracle object), ~115k Rust lines. The system has no
+ImageMagick installed (only GraphicsMagick) and no apt lists;
+the noble ImageMagick 6.9.12-98 Q16 debs
+(8:6.9.12.98+dfsg1-5.2build2: libmagickwand-dev,
+libmagickcore-dev, the -6.q16-dev/-headers/-arch-config
+packages, wand/core runtime, core-6.q16-7-extra coders,
+imagemagick-6.q16 + -6-common, plus liblqr-1-0,
+fonts-urw-base35, libraw23t64, libdjvulibre21,
+libopenexr-3-1-30, libimath-3-1-29t64 for the extra coders;
+18 debs) were downloaded to tmp/r554/debs and unpacked to
+tmp/r554/root, recorded here. imagick 3.8.1 supports IM6
+(config.m4 minimum 6.5.3, IM_MAGICKWAND_HEADER_STYLE_SIX,
+IM_MAGICK_LIB_BUILD_NUMBER 98) as well as IM7; the IM7-only
+methods are absent on both sides. Debian ships no
+MagickWand-config, so a local shim in the unpacked tree
+answers --version/--prefix/--cflags/--libs for configure.
+Oracle: shared imagick.so built by phpize against the
+php-src oracle (--with-imagick=<unpacked root>/usr,
+-fopenmp, MAGICKCORE_HDRI_ENABLE=0,
+MAGICKCORE_QUANTUM_DEPTH=16, HAVE_OMP_PAUSE_RESOURCE_ALL,
+-lgomp), loaded after redis.so + apcu.so. Rust registers
+statically after apcu, exactly the oracle load order:
+imagick #70 (71 modules; CGI mode cgi-fcgi #68, redis #69,
+apcu #70, imagick #71; cli_server renumbered 70 -> 71,
+unobservable). 0 module functions, 10 classes (Imagick,
+ImagickDraw, ImagickPixel, ImagickPixelIterator,
+ImagickKernel + the 5 exceptions, declared last in that
+order), 0 module constants (class constants only), 6
+imagick.* ini entries. php -m, --re imagick and --ri
+imagick byte-identical to the oracle (250 supported
+formats both sides; MAGICK_CONFIGURE_PATH /
+MAGICK_CODER_MODULE_PATH / MAGICK_FILTER_MODULE_PATH and
+LD_LIBRARY_PATH point both sides at the unpacked tree).
+get_defined_functions 2,176 both sides;
+get_defined_constants categories still end ...,xsl,apcu
+both sides (imagick registers no module constants).
+
+Genuine MagickWand, no stubs: crates/imagick/build.rs links
+-lMagickWand-6.Q16 -lMagickCore-6.Q16 -lgomp, exactly as
+the oracle .so. Harness lifecycle: globals init + ini table
+Once in INI_INIT (so -d imagick.* on_modify writes land in
+initialised globals; stripped from the per-request MINIT),
+MINIT per request registers the 10 classes + class
+constants with MagickWandGenesis and the version check
+guarded once inside zm_startup_imagick, RINIT
+(zm_activate_imagick: progress-callback reset,
+single-thread resource limit) per request, RSHUTDOWN
+(zm_deactivate_imagick: progress-callback cleanup) in
+request_tail; MSHUTDOWN (MagickWandTerminus + OpenMP pause)
+is process-exit only like redis/apcu. Fixups beyond the
+generic opaque/bitfield pass: get_module renamed
+get_module_imagick (static registration, collides with
+redis/apcu otherwise; the oracle .so keeps get_module).
+No imagick/Magick symbol is stubbed in the shim files
+(checked).
+
+Imagick suite (PECL, outside the 22,804 denominator,
+recorded separately): oracle 288 pass / 0 fail / 47 skip /
+5 warned of 340; rust 288 / 0 / 47 / 5, skip reasons
+identical (IM7-only methods/formats absent under IM6 both
+sides), the same 5 XFAIL-but-passes warnings. Probe script
+(newImage/png blob/resize/rotate/draw/annotation/pixel/
+iterator/kernel filter/queryFormats/exception) output
+byte-identical both sides.
+
+Baseline (pre-change, recorded before implementation):
+first run 1,183/1,185 (A 755/757: the known R65 cli_server
+head_size flake + cli_server router_decline flake, both
+single-run pass; B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875; small 89), steady
+1,185/1,185 matching the round-553 final at the same HEAD.
+Final: the first final run was killed by a service
+restart mid-scanner-A (builds all RC=0, A partial);
+rerun clean after restoring symlinks/servers:
+1,186/1,186 first run (A 758 incl. the new
+round554_imagick_landing e2e, B 339 byte-identical md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89). All four
+bins and the three cdylibs rebuilt; scanner A/B
+opt-level=0 codegen-units=64, tests env -u TMPDIR.
+
+Merged .phpt (19 chunks, sum asserted 22,765; oracle
+now loads redis.so + apcu.so + imagick.so so both sides
+carry imagick): first run oracle 19,681 pass / 306 fail /
+2,778 skip, rust 19,675 / 312 / 0 notrun, rust-only 8.
+The 2 new rust-only (proc_open_array,
+fpm proc-user-not-set-when-root) were environmental, not
+code: both spawn the rust binary with a stripped
+environment, and libMagickWand/Core live only in the
+unpacked tmp tree, so the child died at the loader
+(rc 127); the oracle child is a wrapper script that
+re-exports LD_LIBRARY_PATH. Symlinking the Magick/lqr/
+raw/djvulibre/OpenEXR/Imath libs into ~/.local/
+php-rust-libs + /usr/lib (the standing restore pattern)
+and rerunning the c and fpm chunks: both tests pass,
+c rust 892 -> 893, fpm rust 135 -> 136. Steady:
+oracle 19,681 / 306 / 2,778, rust 19,677 / 310,
+rust-only 6 (intl oom x5 + observer_preload, the
+steady set; no new rust-only from imagick),
+oracle-only 2 (bug54514 steady + bug70198 this run;
+zend_test optimizer_register_pass passed this run),
+both-fail 304. Set unchanged 22,765/22,804, uncovered
+39 (22,765 + 39 = 22,804): ext/com_dotnet only
+(Windows-only).
+
+refactor/pure-rust not touched; main only. Push scope:
+Cargo.toml, Cargo.lock, crates/imagick/{Cargo.toml,build.rs,
+src/*.rs}, src/harness.rs, README, NOTES.
+
+## Next round (555): phpinfo Rust identifier + H11, WordPress multisite/ajax
+
+imagick landed (PECL, outside the 22,804 ledger; suite
+288/0/47 both sides). .phpt uncovered 39: ext/com_dotnet
+(Windows-only, recorded not buildable). Next: phpinfo Rust
+identifier and H11 exit-code (queued mainline items,
+deferred for apcu then imagick; NOTES carries them only as
+queued names, no specification to implement against), then
+WordPress multisite/ajax groups. Absent surface:
+igbinary/msgpack/phpser serializers (separate PECL
+extensions), IM7-only imagick methods (absent both sides
+under the noble IM6 library). Standing gaps: JIT, preload.
+README slim.

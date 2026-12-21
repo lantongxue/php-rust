@@ -115,6 +115,7 @@ use php_c2rust_ext::ext_fileinfo_fileinfo as finfo;
 use php_c2rust_intl::ext_intl_php_intl as intl;
 use php_c2rust_redis::ext_redis_redis as redis;
 use php_c2rust_apcu::ext_apcu_php_apc as apcu;
+use php_c2rust_imagick::ext_imagick_imagick as imagick;
 use php_c2rust_ext::ext_pcntl_pcntl as pcntl;
 use php_c2rust_ext::ext_posix_posix as posix;
 use php_c2rust_ext::ext_sodium_libsodium as sodium;
@@ -571,9 +572,21 @@ const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 68;
 // mirroring the oracle load order (SAPI module, then shared
 // redis, then shared apcu). 70 modules.
 const APCU_MODULE_NUMBER: ::core::ffi::c_int = 69;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 70;
+// Round 554: imagick #70 (probed oracle --re imagick with the
+// shared imagick.so loaded after redis.so + apcu.so;
+// get_loaded_extensions lists ...,zip,redis,apcu,imagick last,
+// 71 modules). cli_server 70 -> 71 (unobservable). In CGI mode
+// cgi-fcgi #68, redis #69 and apcu #70 shift imagick to #71,
+// mirroring the oracle load order (SAPI module, then the shared
+// extensions in -d extension= order).
+const IMAGICK_MODULE_NUMBER: ::core::ffi::c_int = 70;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 71;
 fn apcu_module_number() -> ::core::ffi::c_int {
     APCU_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
+fn imagick_module_number() -> ::core::ffi::c_int {
+    IMAGICK_MODULE_NUMBER
         + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
 }
 // Round 547: cgi-fcgi #68 in CGI mode (probed oracle php-cgi
@@ -2385,6 +2398,24 @@ pub unsafe fn request_startup() {
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
+        // Round 554: imagick table (6 entries: imagick.locale_fix,
+        // skip_version_check, progress_monitor, set_single_thread,
+        // shutdown_sleep_count, allow_zero_dimension_images),
+        // Once; stripped from the per-request MINIT.
+        // php_imagick_init_globals runs first (C's
+        // ZEND_INIT_MODULE_GLOBALS in the MINIT) so the
+        // OnUpdateBool/OnUpdateLong handlers write into
+        // initialised globals and -d imagick.* values survive
+        // into the first MINIT's version check.
+        imagick::php_imagick_init_globals(&raw mut imagick::imagick_globals);
+        let imagick_ini =
+            &raw const imagick::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            imagick_ini,
+            imagick_module_number(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
         // Round 542: readline table (2 entries: cli.pager,
         // cli.prompt), Once; stripped from the per-request
         // MINIT. cli_readline_init_globals runs first (C's
@@ -3079,6 +3110,11 @@ pub unsafe fn request_startup() {
         apcu::apcu_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         apcu::apcu_module_entry.module_number = apcu_module_number();
+        // Round 554: imagick entry (#70, #71 in CGI), stamped
+        // like the others.
+        imagick::imagick_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        imagick::imagick_module_entry.module_number = imagick_module_number();
         // Round 526: pcntl (#25) + posix (#30) entries, stamped
         // like the others.
         pcntl::pcntl_module_entry.type_0 =
@@ -3601,6 +3637,15 @@ pub unsafe fn request_startup() {
         registry_add(
             "apcu",
             std::mem::transmute(&raw mut apcu::apcu_module_entry),
+        );
+        // Round 554: imagick after apcu, last before cli_server
+        // (probed oracle get_loaded_extensions:
+        // ...,zip,redis,apcu,imagick; in CGI ...,zip,cgi-fcgi,
+        // redis,apcu,imagick — the shared extensions load after
+        // the SAPI module in -d extension= order).
+        registry_add(
+            "imagick",
+            std::mem::transmute(&raw mut imagick::imagick_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -6227,6 +6272,28 @@ pub unsafe fn request_startup() {
     assert_eq!(result, apcu::SUCCESS);
     let result = apcu::zm_activate_apcu(0, apcu_module_number());
     assert_eq!(result, apcu::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 554: imagick MINIT + RINIT, per request, after apcu
+    // (probed oracle declared classes: ...,APCUIterator,
+    // ImagickException, ImagickDrawException,
+    // ImagickPixelIteratorException, ImagickPixelException,
+    // ImagickKernelException, Imagick, ImagickDraw,
+    // ImagickPixelIterator, ImagickPixel, ImagickKernel last).
+    // MINIT registers the 10 classes + class constants per
+    // request; MagickWandGenesis and the version check are
+    // guarded once inside zm_startup_imagick. Globals + ini
+    // table registered Once in INI_INIT (stripped from the
+    // MINIT). RINIT (zm_activate_imagick) resets the progress
+    // callback and applies the single-thread resource limit,
+    // exactly imagick.c. RSHUTDOWN (zm_deactivate_imagick,
+    // progress-callback cleanup) runs in request_tail;
+    // MSHUTDOWN (MagickWandTerminus) is process-exit only,
+    // like redis/apcu. No module functions/constants.
+    set_current_module(std::mem::transmute(&raw mut imagick::imagick_module_entry));
+    let result = imagick::zm_startup_imagick(0, imagick_module_number());
+    assert_eq!(result, imagick::SUCCESS);
+    let result = imagick::zm_activate_imagick(0, imagick_module_number());
+    assert_eq!(result, imagick::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the
@@ -11146,6 +11213,10 @@ unsafe fn request_tail() {
     // Round 513: gmp RSHUTDOWN (clears the rand state if
     // gmp_random_* initialized it) with the other deactivates.
     gmp::zm_deactivate_gmp(0, 0);
+    // Round 554: imagick RSHUTDOWN (zm_deactivate_imagick:
+    // progress-callback cleanup) with the other deactivates,
+    // before the ini restore like C's zend_deactivate_modules.
+    imagick::zm_deactivate_imagick(0, imagick_module_number());
     // Round 518: intl RSHUTDOWN (zm_deactivate_intl: clears
     // current_collator/grapheme_iterator, resets global error)
     // with the other deactivates, before the ini restore.
