@@ -21116,8 +21116,6 @@ pub unsafe extern "C" fn zif_str_split(
 ) {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut split_length: zend_long = 1 as zend_long;
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut n_reg_segments: size_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -21221,7 +21219,9 @@ pub unsafe extern "C" fn zif_str_split(
         );
         return;
     }
-    if split_length as size_t >= (*str).len {
+    let width = usize::try_from(split_length).unwrap_or(usize::MAX);
+    let len = (*str).len;
+    if width >= len {
         if 0 as size_t == (*str).len {
             let mut __z_1: *mut zval = return_value;
             (*__z_1).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
@@ -21247,47 +21247,25 @@ pub unsafe extern "C" fn zif_str_split(
         );
         return;
     }
-    if !_array_finit_ex(
-        return_value,
-        (*str)
-            .len
-            .wrapping_sub(1 as size_t)
-            .wrapping_div(split_length as size_t)
-            .wrapping_add(1 as size_t) as uint32_t as size_t,
-        1 as ::core::ffi::c_int != 0,
-    ) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if !_array_finit_ex(return_value, len.div_ceil(width) as uint32_t as size_t, true) {
         return;
     }
-    n_reg_segments = (*str).len.wrapping_div(split_length as size_t);
-    p = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    loop {
-        let fresh104 = n_reg_segments;
-        n_reg_segments = n_reg_segments.wrapping_sub(1);
-        if !(fresh104 > 0 as size_t) {
-            break;
-        }
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+    // SAFETY: the parsed Zend string lives throughout the call; appending to
+    // the output array copies each chunk into a separate Zend string.
+    let source = ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len);
+    let chunks = source.chunks_exact(width);
+    let tail = chunks.remainder();
+    for chunk in chunks {
+        // Keep the delayed-OOM check at the same point as the PHP loop.
+        if executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            != ZEND_OOM_STATE_NONE as ::core::ffi::c_uint
         {
             return;
         }
-        add_next_index_stringl(return_value, p, split_length as size_t);
-        p = p.offset(split_length as isize);
+        add_next_index_stringl(return_value, chunk.as_ptr().cast(), chunk.len());
     }
-    if p != (&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize)
-        as *const ::core::ffi::c_char
-    {
-        add_next_index_stringl(
-            return_value,
-            p,
-            (&raw mut (*str).val as *mut ::core::ffi::c_char)
-                .offset((*str).len as isize)
-                .offset_from(p) as ::core::ffi::c_long as size_t,
-        );
+    if !tail.is_empty() {
+        add_next_index_stringl(return_value, tail.as_ptr().cast(), tail.len());
     }
 }
 #[no_mangle]
