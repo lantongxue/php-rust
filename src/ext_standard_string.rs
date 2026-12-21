@@ -19319,19 +19319,36 @@ pub unsafe extern "C" fn zif_str_repeat(
     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
 }
+#[forbid(unsafe_code)]
+fn count_string_bytes(bytes: &[u8]) -> [i32; 256] {
+    // Preserve the previous release build's signed 32-bit counters.
+    let mut counts = [0i32; 256];
+    for &byte in bytes {
+        let count = &mut counts[usize::from(byte)];
+        *count = count.wrapping_add(1);
+    }
+    counts
+}
+
+#[forbid(unsafe_code)]
+fn select_counted_bytes(counts: &[i32; 256], present: bool, output: &mut [u8; 256]) -> usize {
+    let mut len = 0;
+    for (byte, &count) in (0..=u8::MAX).zip(counts) {
+        if (count != 0) == present {
+            output[len] = byte;
+            len += 1;
+        }
+    }
+    len
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn zif_count_chars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     let mut input: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut chars: [::core::ffi::c_int; 256] = [0; 256];
-    let mut mymode: zend_long = 0 as zend_long;
-    let mut buf: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-    let mut inx: ::core::ffi::c_int = 0;
-    let mut retstr: [::core::ffi::c_char; 256] = [0; 256];
-    let mut retlen: size_t = 0 as size_t;
-    let mut tmp: size_t = 0 as size_t;
+    let mut mymode: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -19435,87 +19452,26 @@ pub unsafe extern "C" fn zif_count_chars(
         );
         return;
     }
-    buf = &raw mut (*input).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_uchar;
-    memset(
-        &raw mut chars as *mut ::core::ffi::c_int as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<[::core::ffi::c_int; 256]>() as size_t,
+    // SAFETY: Zend retains the parsed string and provides its byte length.
+    let bytes = ::core::slice::from_raw_parts(
+        (&raw const (*input).val).cast::<u8>(),
+        (*input).len,
     );
-    while tmp < (*input).len {
-        chars[*buf as usize] += 1;
-        buf = buf.offset(1);
-        tmp = tmp.wrapping_add(1);
-    }
-    if mymode < 3 as zend_long {
-        let mut __arr_1: *mut zend_array = if 0 != 0 {
-            if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
-                _zend_new_array_0() as *mut zend_array
-            } else {
-                _zend_new_array(0 as uint32_t) as *mut zend_array
+    let counts = count_string_bytes(bytes);
+
+    if mymode < 3 {
+        (*return_value).value.arr = _zend_new_array(0);
+        (*return_value).u1.type_info = IS_ARRAY_EX as uint32_t;
+        for (index, count) in counts.into_iter().enumerate() {
+            if mymode == 0 || (count != 0) == (mymode == 1) {
+                add_index_long(return_value, index as zend_ulong, count as zend_long);
             }
-        } else {
-            _zend_new_array(0 as uint32_t) as *mut zend_array
-        };
-        let mut __z_1: *mut zval = return_value;
-        (*__z_1).value.arr = __arr_1 as *mut zend_array;
-        (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-    }
-    inx = 0 as ::core::ffi::c_int;
-    while inx < 256 as ::core::ffi::c_int {
-        match mymode {
-            0 => {
-                add_index_long(
-                    return_value,
-                    inx as zend_ulong,
-                    chars[inx as usize] as zend_long,
-                );
-            }
-            1 => {
-                if chars[inx as usize] != 0 as ::core::ffi::c_int {
-                    add_index_long(
-                        return_value,
-                        inx as zend_ulong,
-                        chars[inx as usize] as zend_long,
-                    );
-                }
-            }
-            2 => {
-                if chars[inx as usize] == 0 as ::core::ffi::c_int {
-                    add_index_long(
-                        return_value,
-                        inx as zend_ulong,
-                        chars[inx as usize] as zend_long,
-                    );
-                }
-            }
-            3 => {
-                if chars[inx as usize] != 0 as ::core::ffi::c_int {
-                    let fresh94 = retlen;
-                    retlen = retlen.wrapping_add(1);
-                    retstr[fresh94 as usize] = inx as ::core::ffi::c_char;
-                }
-            }
-            4 => {
-                if chars[inx as usize] == 0 as ::core::ffi::c_int {
-                    let fresh95 = retlen;
-                    retlen = retlen.wrapping_add(1);
-                    retstr[fresh95 as usize] = inx as ::core::ffi::c_char;
-                }
-            }
-            _ => {}
         }
-        inx += 1;
-    }
-    if mymode == 3 as zend_long || mymode == 4 as zend_long {
-        let mut __z_2: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_string_init(
-            &raw mut retstr as *mut ::core::ffi::c_char,
-            retlen,
-            0 as ::core::ffi::c_int != 0,
-        ) as *mut zend_string;
-        (*__z_2).value.str_0 = __s as *mut zend_string;
-        (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
-        return;
+    } else {
+        let mut output = [0u8; 256];
+        let len = select_counted_bytes(&counts, mymode == 3, &mut output);
+        (*return_value).value.str_0 = zend_string_init(output.as_ptr().cast(), len, false);
+        (*return_value).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
 unsafe extern "C" fn php_strnatcmp(
