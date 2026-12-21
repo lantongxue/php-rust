@@ -4893,6 +4893,22 @@ pub unsafe extern "C" fn php_harness_module_startup_done() {
     module_startup = false;
 }
 
+/// Round 557 (harness): the first half of the pair above, split
+/// out — C sets `module_initialized = true` (main/main.c:2426)
+/// BEFORE zend_post_startup runs the OPcache preload cycle, but
+/// `module_startup` stays true until the end of
+/// php_module_startup (main.c:2500), so preload errors are
+/// attributed to "PHP Startup" while the php_error_cb fatal tail
+/// already bails out (it is gated on module_initialized). The
+/// harness flips both at once in php_harness_module_startup_done,
+/// after the post-startup cb; without this split a missing
+/// preload file reached zend_error_noreturn_unchecked's abort
+/// instead of bailing to accel_preload's catch (measured).
+#[no_mangle]
+pub unsafe extern "C" fn php_harness_set_module_initialized() {
+    module_initialized = true;
+}
+
 /// Round 17 (harness): the re-arm half of the pair above. C applies
 /// `-d` values during module startup (php_init_config), so ini errors
 /// raised while applying them are attributed to "PHP Startup"

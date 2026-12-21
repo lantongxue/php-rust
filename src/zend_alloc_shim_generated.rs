@@ -67,12 +67,6 @@ pub unsafe extern "C" fn zend_jit_op_array(op_array: *mut zend_op_array, script:
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_jit_save_restart_point() {
-    eprintln!("php-c2rust shim: zend_jit_save_restart_point called but not in the C build (libc/macro artifact) is not translated yet");
-    ::std::process::abort();
-}
-
-#[no_mangle]
 pub unsafe extern "C" fn zend_jit_script(script: *mut zend_script) -> ::core::ffi::c_int {
     eprintln!("php-c2rust shim: zend_jit_script called but not in the C build (libc/macro artifact) is not translated yet");
     ::std::process::abort();

@@ -6644,30 +6644,134 @@ pub unsafe fn request_startup() {
     OPCACHE_STARTUP.call_once(|| unsafe {
         accel::start_accel_extension();
         ze::zend_startup_extensions();
-        // Round 517: preloading is not supported yet. The real
-        // accel_finish_startup_preload runs a full
-        // php_request_startup/php_request_shutdown cycle inside
-        // module startup; the harness lifecycle is not that cycle
-        // (zend_activate_modules over the harness registry
-        // segfaults — measured), and before this round the preload
-        // directive was silently ignored because the accelerator
-        // never started. Keep the cache, drop the preload with an
-        // explicit warning instead of crashing: null the directive
-        // accel_finish_startup checks (ini_get still reports the
-        // configured value; opcache_get_status has no
-        // preload_statistics — recorded gap, NOTES).
-        if !accel::accel_globals.accel_directives.preload.is_null()
-            && *accel::accel_globals.accel_directives.preload != 0
-        {
-            eprintln!(
-                "Zend OPcache: opcache.preload is not supported in this build yet, preloading skipped"
-            );
-            accel::accel_globals.accel_directives.preload = std::ptr::null_mut();
+        // Round 557: preloading runs for real. The translated
+        // accel_post_startup (zend_post_startup_cb below) calls
+        // accel_finish_startup, which runs the preload script in
+        // its own php_request_startup/php_request_shutdown cycle
+        // (accel_finish_startup_preload, forking to preload_user
+        // first when root on a non-CLI SAPI) and appends the
+        // preloaded classes/functions to the compiler tables via
+        // preload_load. Round 517 nulled the directive here with
+        // a warning because that cycle segfaulted over the
+        // harness lifecycle; the state save/restore around the
+        // cb below is what makes the cycle survivable now.
+        let preloading = !accel::accel_globals.accel_directives.preload.is_null()
+            && *accel::accel_globals.accel_directives.preload != 0;
+        if preloading {
+            // Round 557: php_module_startup collects the module
+            // RINIT/RSHUTDOWN handler arrays after the MINITs
+            // (main/main.c, zend_collect_module_handlers); the
+            // harness never did, so the preload cycle's
+            // php_request_startup dereferenced a NULL
+            // module_request_startup_handlers in
+            // zend_activate_modules (measured segfault). Collect
+            // them here, only when preloading will actually run
+            // that cycle, so non-preload requests keep the exact
+            // old state.
+            api::zend_collect_module_handlers();
+            // Round 557: C sets module_initialized=true before
+            // zend_post_startup (main/main.c:2426) while
+            // module_startup stays true to the end of
+            // php_module_startup, so preload errors say
+            // "PHP Startup" and the error cb's fatal tail bails
+            // to accel_preload's catch instead of aborting in
+            // zend_error_noreturn_unchecked (measured, missing
+            // preload file). The harness's combined flip runs
+            // after this Once, too late for the cycle.
+            mm::php_harness_set_module_initialized();
+            // Round 557: startup_done before the preload cycle
+            // (see php_harness_set_startup_done) — without it
+            // ce-cache map_ptr slots allocated during preloading
+            // collide with the persist-allocated static-members
+            // slots of preloaded classes.
+            z::php_harness_set_startup_done();
+            // Round 557: the preload script's echo goes through
+            // zend_write -> php_output_write -> the preload
+            // ub_write (fwrite to stdout) in C, where zend_write
+            // is wired at zend_startup. The harness wires it at
+            // the per-request boundary below, after this Once,
+            // so it was still NULL here and ZEND_ECHO panicked
+            // on the null function pointer (measured). Wire it
+            // now; the boundary re-wires the same value.
+            zend_write = Some(mo::php_output_write);
         }
         if let Some(cb) = z::zend_post_startup_cb {
             z::zend_post_startup_cb = None;
+            // Round 557: fatal backtraces are suppressed for the
+            // harness startup sequence (C runs it with
+            // EG(active)==0), but the preload cycle is a real
+            // request with EG(active)==1 — the oracle prints
+            // "Stack trace: #0 {main}" for a missing preload
+            // file. Lift the suppression for the cb only.
+            let suppress = SUPPRESS_FATAL_BACKTRACE
+                .swap(false, std::sync::atomic::Ordering::SeqCst);
             let result = cb();
-            assert_eq!(result, z::SUCCESS);
+            SUPPRESS_FATAL_BACKTRACE
+                .store(suppress, std::sync::atomic::Ordering::SeqCst);
+            if result != z::SUCCESS {
+                // Round 557: php_module_startup returns FAILURE
+                // when zend_post_startup does (main/main.c:2428)
+                // and the SAPI exits 1 — a missing/unparseable/
+                // throwing preload script is a startup failure
+                // with the error already displayed (measured
+                // oracle rc 1 for all three). Flush C stdio
+                // (the preload ub_write is fwrite) and exit the
+                // same way instead of panicking on the assert
+                // this replaces.
+                libc::fflush(std::ptr::null_mut());
+                std::process::exit(1);
+            }
+            if preloading {
+                // Round 557: the preload cycle ran a whole
+                // php_request_startup/php_request_shutdown inside
+                // module startup, leaving EG post-shutdown
+                // (objects_store buckets freed, symbol table
+                // destroyed, EG function/class tables NULL —
+                // accel_finish_startup_preload nulls those two
+                // itself). In C the first real request then runs
+                // php_request_startup -> zend_activate, which
+                // re-initializes all of it; the harness ran its
+                // zend_activate mirror at the top of this
+                // request_startup, before the cycle, so mirror
+                // zend_activate (Zend/zend.c) again here:
+                // gc_reset, init_compiler, init_executor (which
+                // re-aliases EG tables to the compiler tables
+                // preload_load appended to, re-inits the objects
+                // store — without it the first `new` after
+                // preloading segfaulted in zend_objects_new on
+                // NULL buckets, measured — and records the
+                // persistent counts including the preloaded
+                // entries), startup_scanner, the permanent
+                // map_ptr memset (preloaded classes' static
+                // properties lazily re-init from defaults), and
+                // the internal-RTC/observer resets.
+                gc_reset();
+                c::init_compiler();
+                ea::init_executor();
+                s::startup_scanner();
+                if c::compiler_globals.map_ptr_last != 0
+                    && !c::compiler_globals.map_ptr_real_base.is_null()
+                {
+                    std::ptr::write_bytes(
+                        (c::compiler_globals.map_ptr_real_base
+                            as *mut *mut std::ffi::c_void)
+                            .add(z::zend_map_ptr_static_size),
+                        0u8,
+                        c::compiler_globals.map_ptr_last,
+                    );
+                }
+                ze::zend_reset_internal_run_time_cache();
+                ob::zend_observer_activate();
+            } else {
+                // Round 557: without preloading the cb still ran
+                // accel_finish_startup; restore the EG table
+                // alias the harness's init_executor established
+                // (see the preloading arm above).
+                ea::executor_globals.function_table =
+                    std::mem::transmute(c::compiler_globals.function_table);
+                ea::executor_globals.class_table =
+                    std::mem::transmute(c::compiler_globals.class_table);
+            }
         }
     });
     // Round 517: per-request accelerator re-arm. C installs the
@@ -6701,6 +6805,12 @@ pub unsafe fn request_startup() {
             z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
             accel::accel_override_chdir();
             oc::zend_accel_override_file_functions();
+            // Round 557: the harness rebuilt fresh compiler
+            // tables for this request; re-append the preloaded
+            // classes/functions preload_load put in the first
+            // request's tables (no-op on the first request and
+            // without a preload script).
+            accel::accel_preload_reload_tables();
             accel::accel_extension_activate();
             let result = accel::zm_activate_zend_accelerator(0, OPCACHE_MODULE_NUMBER);
             assert_eq!(result, accel::SUCCESS);

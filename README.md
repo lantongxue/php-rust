@@ -10,32 +10,32 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-22，第 556 轮）
+## 当前状态（2026-12-22，第 557 轮）
 
-- 第 556 轮完成：**intl 内存耗尽 5 个 Rust 独有失败
-  修复**（存在最久的一组）。5 个测试
-  （oom_grapheme_levenshtein_rows / _utf16、
-  oom_grapheme_str_split、oom_normalizer_normalize、
-  oom_normalizer_normalize_func，均 memory_limit=8M）
-  修复前 Rust 版全部冲到 16M 硬上限被杀（stderr、
-  退出码 137），C 版是 8M 软上限的延迟 OOM fatal
-  （退出码 255）。根因：手写翻译用了非 fallible 分配
-  且漏了 ZEND_HAS_OOM 检查；现按上游忠实修复
-  （safe_femalloc + NULL/RETURN_OOM、转换与插入后查
-  delayed_oom），5 个测试与 C 版逐字节一致（含
-  tried-to-allocate 数字）。
-- 本地测试 **1,187/1,187** 稳态（A 759 含新 e2e、
-  B 339、小目标 89；首跑 1,186 + 已知抖动
-  head_size 单跑 3/3；基线 1,186/1,186 稳态，
-  两次服务重启中断与环境失败如实记于 NOTES）。
+- 第 557 轮完成：**OPcache preload 真实落地**
+  （`opcache.preload` / `preload_user`），最后一个
+  Rust 独有失败 observer_preload 转绿。preload 此前
+  只警告并跳过；现按 C 版模块启动顺序运行已翻译的
+  accel_finish_startup preload 周期（fork 到
+  preload_user、编译并持久化 preload 脚本、类/函数
+  跨请求可用、静态属性每请求重置、
+  preload_statistics 与 C 版逐字节一致，含
+  memory_consumption）。顶层 const/define() 不持久
+  与 C 版一致（实测）。CLI/-S/CGI/phpdbg/FPM 均
+  探针验证；缺失/语法错误/抛异常/exit 的 preload
+  脚本为启动失败（退出码 1），与 C 版一致。
+- 本地测试 **1,188/1,188** 稳态（A 760 含新 e2e、
+  B 339、小目标 89；首跑 1,187 + 已知抖动
+  head_size 单跑通过；基线 1,187 稳态，首跑
+  1,186 + 同一抖动）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**
   （只剩 com_dotnet，Windows-only，明确不做）。
-  全量实测：C 版 19,679 过 / 308 失败 / 2,778 跳过，
-  Rust 版 19,679 / 308，Rust 独有失败稳态 **1** 个
-  （只剩 observer_preload；intl 现 486/3/48 双边
-  一致）。
-- 下一步：phpinfo Rust 标识与 H11 退出码（排队主线
-  项），其后 observer_preload/preload 与 JIT。
+  全量实测：C 版 19,678 过 / 309 失败 / 2,778 跳过，
+  Rust 版 19,683 / 304，Rust 独有失败 **0** 个
+  （opcache 321/0/754、zend_test 157/2/0 双边
+  一致；C 版独有失败 5 个为已知抖动类）。
+- 下一步：JIT；phpinfo Rust 标识与 H11 退出码仍
+  在队列（NOTES 无规格，仅排队名）。
   框架路线 Composer → Laravel → Symfony → WordPress
   已走完，WordPress 剩余组亦已收尾。
 
@@ -45,7 +45,7 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 （含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，含 FastCGI `-b`
 accept loop 与 stdin socket 模式）、phpdbg SAPI（`phpdbg`，断点/
 watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/
-worker/FastCGI 全集）、opcache（除 JIT），以及扩展：
+worker/FastCGI 全集）、opcache（除 JIT，含 preload），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
@@ -86,7 +86,7 @@ phpdbg（SAPI，19 TU，真实启动路径）、
 fpm（SAPI，29 TU + main/fastcgi.c，真实启动路径，
 ini 面与 C 版一致）。
 
-仍阻塞：JIT、preload。
+仍阻塞：JIT。
 
 ## 构建与测试
 

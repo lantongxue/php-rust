@@ -18226,3 +18226,124 @@ Absent surface: igbinary/msgpack/phpser serializers
 (absent both sides under the noble IM6 library),
 html-api-web-platform-tests and oembed-headers WP groups.
 README slim.
+
+## Round 557 (2026-12-22): OPcache preload landed, rust-only 0
+
+Deviation recorded: NOTES queued phpinfo Rust identifier +
+H11 for round 557; this round instead took OPcache preload
+(the last rust-only .phpt, observer_preload) per assignment.
+phpinfo/H11 stay queued with no specification beyond the
+queued names; next after preload is JIT.
+
+Preload was translated in full long ago
+(accel_preload/preload_link/preload_move/preload_optimize/
+preload_load, accel_finish_startup_preload/subprocess,
+preload_statistics) but round 517 nulled the directive with
+a warning in the harness OPCACHE_STARTUP Once because the
+preload cycle (php_request_startup/php_request_shutdown
+inside module startup) segfaulted over the harness
+lifecycle. This round removes the warning/nulling and
+mirrors C's module-startup order around the post-startup
+cb, each step measured against the oracle:
+
+- zend_collect_module_handlers before the cb when
+  preloading (php_module_startup collects RINIT/RSHUTDOWN
+  handlers; without it the cycle's php_request_startup
+  dereferenced NULL module_request_startup_handlers).
+- module_initialized=true before the cb while
+  module_startup stays true (main/main.c:2426 vs :2500),
+  split out as php_harness_set_module_initialized: preload
+  errors say "PHP Startup" and the error cb fatal tail
+  bails to accel_preload's catch; without it a missing
+  preload file aborted in zend_error_noreturn_unchecked
+  with no output.
+- startup_done=true before the cb (zend_post_startup sets
+  it before dispatching, Zend/zend.c), split out as
+  php_harness_set_startup_done: without it
+  zend_alloc_ce_cache allocated map_ptr slots for permanent
+  interned class-name strings during preloading at the same
+  indices accel_preload's persist step then allocated for
+  preloaded classes' static-members tables (map_ptr_last
+  reset), so S::$x read the class-entry pointer as the
+  statics table (gdb-measured segfault).
+- zend_write wired before the cb (preload echo panicked on
+  the NULL pointer) and fatal-backtrace suppression lifted
+  for the cb only (the cycle is a real request; the oracle
+  prints "Stack trace: #0 {main}").
+- cb FAILURE exits 1 after fflush (php_module_startup
+  returns FAILURE, SAPI exits 1) instead of assert-panicking.
+- After the cb, mirror zend_activate (gc_reset,
+  init_compiler, init_executor, startup_scanner, permanent
+  map_ptr memset, internal-RTC/observer resets): the cycle
+  leaves EG post-shutdown (objects_store buckets freed,
+  symbol table destroyed, EG tables NULL), and C's first
+  real request re-activates; without it the first `new`
+  after preloading segfaulted in zend_objects_new, and
+  inheritance/trait/enum instantiation with it.
+- accel_preload_reload_tables (new, accelerator TU):
+  re-append missing preloaded classes/functions to the
+  harness's fresh per-request compiler tables, mirroring
+  preload_load's table half; C appends once into persistent
+  tables. This is what makes -S/FPM/FastCGI later requests
+  see the preloaded entries.
+- zend_jit_save_restart_point: gen-shim abort stub replaced
+  by the faithful JIT-off no-op (accel_preload calls it
+  unconditionally under HAVE_JIT; dasm_ptr is NULL with the
+  JIT off, zend_jit.c:4130 does nothing). Gen-shim literal
+  check done before the e2e.
+
+Oracle probes (CLI/-S/CGI/phpdbg/FPM, stdout/stderr/rc
+diffed): basic class/function availability and
+preload_statistics byte-identical including
+memory_consumption 38824; static property default +
+increment in-request, reset per request under -S and FPM
+(inc() = 2,2,2 / 2,2); opcache_compile_file + include in
+preload (3 scripts in statistics); trait/interface/enum/
+abstract/extends/implements and the upstream preload.inc
+(x/Y/Z2/MyException/anonymous class, get_included_files
+empty) byte-identical; missing file, syntax error,
+uncaught exception and exit(3) in preload all rc 1 with
+identical output; preload echo precedes main output;
+file_cache_only=1 and enable_cli=0 silently not applied;
+preload_user=nosuchuser123 rc 254 getpwnam fatal (pid in
+the log line inherently differs); CGI as root without
+preload_user rc 254 requires-preload_user fatal, with
+preload_user=nobody serves the preloaded function; phpdbg
+run prints the preloaded result. Measured parity note:
+top-level const and define() in the preload script are NOT
+persistent on the oracle either (defined() false, direct
+and via opcache_compile_file); class constants are. No
+constant persistence was invented. observer_preload
+manual probe byte-identical (declared class/function,
+init, return values) and green in the chunk run.
+
+Local tests: baseline builds all RC=0, first run 1,186
+passed + 1 known flake (end_to_end_cli_server_head_size_
+round65 NotConnected, single rerun ok), steady baseline
+1,187/1,187 (A 759, B 339 md5
+81f9e1ac7afef016cfd2b3cc0a734875, small 89). A service
+restart mid-round dropped the dev symlinks and servers;
+restored (symlinks, PostgreSQL/LDAP/snmpd) before the
+final run. Final: all four bins + three cdylibs rebuilt
+RC=0, scanner A/B opt-level=0 codegen-units=64, tests
+env -u TMPDIR; first run 1,187 passed + the same known
+flake (single rerun ok), steady 1,188/1,188 (A 760 incl.
+new e2e round557_opcache_preload, B 339 byte-identical,
+small 89).
+
+Merged .phpt (19 chunks, sum asserted 22,765, uncovered
+39 com_dotnet Windows-only explicitly not done): oracle
+19,678 pass / 309 fail / 2,778 skip, rust 19,683 / 304 /
+0 notrun, rust-only 0 (observer_preload green; opcache
+321/0/754 and zend_test 157/2/0 identical both sides,
+intl 486/3/48). Oracle-only 5, all known-flake class
+(proc_open02, proc_open_multiplex, snmp-object,
+oom_xml_parse_attributes, bug54514); both-fail 304.
+First-run numbers kept as measured.
+
+Remaining gaps: JIT is the last blocked opcache surface
+(opcache.jit=tracing still degraded-disabled). Preload
+itself is complete on the probed surface; the upstream
+preload .phpt mostly skip on both sides in this runner
+(opcache chunk unchanged 321/0/754), so preload coverage
+rests on the oracle probes above plus observer_preload.

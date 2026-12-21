@@ -2217,9 +2217,12 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 // needs JIT_G(enabled) && a reserved buffer); it is a no-op rather
 // than an abort so a future caller change degrades to "JIT off"
 // instead of killing the process. The compiling entry points
-// (zend_jit_op_array/script/blacklist_function/save_restart_point)
-// stay gen-shim abort stubs: reaching one would mean JIT_G(on) leaked
-// true, which must stay loud.
+// (zend_jit_op_array/script/blacklist_function) stay gen-shim abort
+// stubs: reaching one would mean JIT_G(on) leaked true, which must
+// stay loud. Round 557: zend_jit_save_restart_point joins the no-ops
+// — accel_preload calls it unconditionally (HAVE_JIT, not
+// JIT_G(on)-guarded), and with the JIT off dasm_ptr is NULL so the C
+// body (zend_jit.c:4130) does nothing.
 // ---------------------------------------------------------------------------
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_init() {
@@ -2245,6 +2248,9 @@ pub unsafe extern "C" fn zend_jit_protect() {}
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_unprotect() {}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_save_restart_point() {}
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_startup(
