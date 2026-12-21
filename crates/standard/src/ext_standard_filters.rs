@@ -118,7 +118,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn _php_stream_seek(
         stream: *mut php_stream,
         offset: zend_off_t,
@@ -1461,12 +1460,9 @@ pub struct _php_conv_qprint_decode {
     pub _super: php_conv,
     pub lbchars: *const ::core::ffi::c_char,
     pub lbchars_len: size_t,
-    pub scan_stat: ::core::ffi::c_int,
-    pub next_char: ::core::ffi::c_uint,
     pub lbchars_dup: ::core::ffi::c_int,
     pub persistent: bool,
-    pub lb_ptr: ::core::ffi::c_uint,
-    pub lb_cnt: ::core::ffi::c_uint,
+    state: php_quoted_printable::StreamDecoder,
 }
 pub type php_conv_qprint_decode = _php_conv_qprint_decode;
 #[derive(Copy, Clone)]
@@ -3202,7 +3198,8 @@ unsafe extern "C" fn php_conv_qprint_encode_ctor(
     (*inst).lb_cnt = (*inst).lb_ptr;
     return PHP_CONV_ERR_SUCCESS;
 }
-unsafe extern "C" fn php_conv_qprint_decode_dtor(mut inst: *mut php_conv_qprint_decode) {
+unsafe extern "C" fn php_conv_qprint_decode_dtor(base: *mut php_conv) {
+    let inst = base.cast::<php_conv_qprint_decode>();
     if (*inst).lbchars_dup != 0 && !(*inst).lbchars.is_null() {
         if (*inst).persistent as ::core::ffi::c_int != 0 {
             free((*inst).lbchars as *mut ::core::ffi::c_void);
@@ -3212,239 +3209,61 @@ unsafe extern "C" fn php_conv_qprint_decode_dtor(mut inst: *mut php_conv_qprint_
     }
 }
 unsafe extern "C" fn php_conv_qprint_decode_convert(
-    mut inst: *mut php_conv_qprint_decode,
-    mut in_pp: *mut *const ::core::ffi::c_char,
-    mut in_left_p: *mut size_t,
-    mut out_pp: *mut *mut ::core::ffi::c_char,
-    mut out_left_p: *mut size_t,
+    base: *mut php_conv,
+    in_pp: *mut *const ::core::ffi::c_char,
+    in_left_p: *mut size_t,
+    out_pp: *mut *mut ::core::ffi::c_char,
+    out_left_p: *mut size_t,
 ) -> php_conv_err_t {
-    let mut current_block: u64;
-    let mut err: php_conv_err_t = PHP_CONV_ERR_SUCCESS;
-    let mut icnt: size_t = 0;
-    let mut ocnt: size_t = 0;
-    let mut ps: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
-    let mut pd: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
-    let mut scan_stat: ::core::ffi::c_uint = 0;
-    let mut next_char: ::core::ffi::c_uint = 0;
-    let mut lb_ptr: ::core::ffi::c_uint = 0;
-    let mut lb_cnt: ::core::ffi::c_uint = 0;
-    lb_ptr = (*inst).lb_ptr;
-    lb_cnt = (*inst).lb_cnt;
+    use php_quoted_printable::DecodeStatus;
+
+    // In the filter ABI, base points to the leading converter header.
+    let inst = &mut *base.cast::<php_conv_qprint_decode>();
     if in_pp.is_null() || in_left_p.is_null() {
-        if (*inst).scan_stat != 0 as ::core::ffi::c_int {
-            return PHP_CONV_ERR_UNEXPECTED_EOS;
-        }
-        return PHP_CONV_ERR_SUCCESS;
-    }
-    ps = *in_pp as *mut ::core::ffi::c_uchar;
-    icnt = *in_left_p;
-    pd = *out_pp as *mut ::core::ffi::c_uchar;
-    ocnt = *out_left_p;
-    scan_stat = (*inst).scan_stat as ::core::ffi::c_uint;
-    next_char = (*inst).next_char;
-    loop {
-        match scan_stat {
-            0 => {
-                if icnt == 0 as size_t {
-                    break;
-                }
-                if *ps as ::core::ffi::c_int == '=' as i32 {
-                    scan_stat = 1 as ::core::ffi::c_uint;
-                } else if ocnt < 1 as size_t {
-                    err = PHP_CONV_ERR_TOO_BIG;
-                    break;
-                } else {
-                    let fresh33 = pd;
-                    pd = pd.offset(1);
-                    *fresh33 = *ps;
-                    ocnt = ocnt.wrapping_sub(1);
-                }
-                ps = ps.offset(1);
-                icnt = icnt.wrapping_sub(1);
-                continue;
-            }
-            1 => {
-                if icnt == 0 as size_t {
-                    break;
-                }
-                if *ps as ::core::ffi::c_int == ' ' as i32
-                    || *ps as ::core::ffi::c_int == '\t' as i32
-                {
-                    scan_stat = 4 as ::core::ffi::c_uint;
-                    ps = ps.offset(1);
-                    icnt = icnt.wrapping_sub(1);
-                    continue;
-                } else if (*inst).lbchars.is_null()
-                    && lb_cnt == 0 as ::core::ffi::c_uint
-                    && *ps as ::core::ffi::c_int == '\r' as i32
-                {
-                    lb_cnt = lb_cnt.wrapping_add(1);
-                    scan_stat = 5 as ::core::ffi::c_uint;
-                    ps = ps.offset(1);
-                    icnt = icnt.wrapping_sub(1);
-                    continue;
-                } else if (*inst).lbchars.is_null()
-                    && lb_cnt == 0 as ::core::ffi::c_uint
-                    && *ps as ::core::ffi::c_int == '\n' as i32
-                {
-                    lb_ptr = 0 as ::core::ffi::c_uint;
-                    lb_cnt = lb_ptr;
-                    scan_stat = 0 as ::core::ffi::c_uint;
-                    ps = ps.offset(1);
-                    icnt = icnt.wrapping_sub(1);
-                    continue;
-                } else if (lb_cnt as size_t) < (*inst).lbchars_len
-                    && *ps as ::core::ffi::c_int
-                        == *(*inst).lbchars.offset(lb_cnt as isize) as ::core::ffi::c_uchar
-                            as ::core::ffi::c_int
-                {
-                    lb_cnt = lb_cnt.wrapping_add(1);
-                    scan_stat = 5 as ::core::ffi::c_uint;
-                    ps = ps.offset(1);
-                    icnt = icnt.wrapping_sub(1);
-                    continue;
-                }
-                current_block = 7659304154607701039;
-            }
-            2 => {
-                current_block = 7659304154607701039;
-            }
-            3 => {
-                current_block = 1345366029464561491;
-            }
-            4 => {
-                if icnt == 0 as size_t {
-                    break;
-                }
-                if (lb_cnt as size_t) < (*inst).lbchars_len
-                    && *ps as ::core::ffi::c_int
-                        == *(*inst).lbchars.offset(lb_cnt as isize) as ::core::ffi::c_uchar
-                            as ::core::ffi::c_int
-                {
-                    lb_cnt = lb_cnt.wrapping_add(1);
-                    scan_stat = 5 as ::core::ffi::c_uint;
-                } else if *ps as ::core::ffi::c_int != '\t' as i32
-                    && *ps as ::core::ffi::c_int != ' ' as i32
-                {
-                    err = PHP_CONV_ERR_INVALID_SEQ;
-                    break;
-                }
-                ps = ps.offset(1);
-                icnt = icnt.wrapping_sub(1);
-                continue;
-            }
-            5 => {
-                if icnt == 0 as size_t {
-                    break;
-                }
-                if (*inst).lbchars.is_null()
-                    && lb_cnt == 1 as ::core::ffi::c_uint
-                    && *ps as ::core::ffi::c_int == '\n' as i32
-                {
-                    lb_ptr = 0 as ::core::ffi::c_uint;
-                    lb_cnt = lb_ptr;
-                    scan_stat = 0 as ::core::ffi::c_uint;
-                    ps = ps.offset(1);
-                    icnt = icnt.wrapping_sub(1);
-                } else if (*inst).lbchars.is_null() && lb_cnt > 0 as ::core::ffi::c_uint {
-                    lb_ptr = 0 as ::core::ffi::c_uint;
-                    lb_cnt = lb_ptr;
-                    scan_stat = 0 as ::core::ffi::c_uint;
-                } else if lb_cnt as size_t >= (*inst).lbchars_len {
-                    lb_ptr = 0 as ::core::ffi::c_uint;
-                    lb_cnt = lb_ptr;
-                    scan_stat = 0 as ::core::ffi::c_uint;
-                } else if *ps as ::core::ffi::c_int
-                    == *(*inst).lbchars.offset(lb_cnt as isize) as ::core::ffi::c_uchar
-                        as ::core::ffi::c_int
-                {
-                    lb_cnt = lb_cnt.wrapping_add(1);
-                    ps = ps.offset(1);
-                    icnt = icnt.wrapping_sub(1);
-                } else {
-                    scan_stat = 6 as ::core::ffi::c_uint;
-                }
-                continue;
-            }
-            6 => {
-                if lb_ptr < lb_cnt {
-                    if ocnt < 1 as size_t {
-                        err = PHP_CONV_ERR_TOO_BIG;
-                        break;
-                    } else {
-                        let fresh35 = lb_ptr;
-                        lb_ptr = lb_ptr.wrapping_add(1);
-                        let fresh36 = pd;
-                        pd = pd.offset(1);
-                        *fresh36 =
-                            *(*inst).lbchars.offset(fresh35 as isize) as ::core::ffi::c_uchar;
-                        ocnt = ocnt.wrapping_sub(1);
-                        continue;
-                    }
-                } else {
-                    scan_stat = 0 as ::core::ffi::c_uint;
-                    lb_ptr = 0 as ::core::ffi::c_uint;
-                    lb_cnt = lb_ptr;
-                    continue;
-                }
-            }
-            _ => {
-                continue;
-            }
-        }
-        match current_block {
-            7659304154607701039 => {
-                if icnt == 0 as size_t {
-                    break;
-                }
-                if *(*__ctype_b_loc()).offset(*ps as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int
-                    & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                    == 0
-                {
-                    err = PHP_CONV_ERR_INVALID_SEQ;
-                    break;
-                } else {
-                    next_char = next_char << 4 as ::core::ffi::c_int
-                        | (if *ps as ::core::ffi::c_int >= 'a' as i32 {
-                            *ps as ::core::ffi::c_int - 0x57 as ::core::ffi::c_int
-                        } else {
-                            (if *ps as ::core::ffi::c_int >= 'A' as i32 {
-                                *ps as ::core::ffi::c_int - 0x37 as ::core::ffi::c_int
-                            } else {
-                                *ps as ::core::ffi::c_int - 0x30 as ::core::ffi::c_int
-                            })
-                        }) as ::core::ffi::c_uint;
-                    scan_stat = scan_stat.wrapping_add(1);
-                    ps = ps.offset(1);
-                    icnt = icnt.wrapping_sub(1);
-                    if scan_stat != 3 as ::core::ffi::c_uint {
-                        continue;
-                    }
-                }
-            }
-            _ => {}
-        }
-        if ocnt < 1 as size_t {
-            err = PHP_CONV_ERR_TOO_BIG;
-            break;
+        return if inst.state.is_finished() {
+            PHP_CONV_ERR_SUCCESS
         } else {
-            let fresh34 = pd;
-            pd = pd.offset(1);
-            *fresh34 = next_char as ::core::ffi::c_uchar;
-            ocnt = ocnt.wrapping_sub(1);
-            scan_stat = 0 as ::core::ffi::c_uint;
-        }
+            PHP_CONV_ERR_UNEXPECTED_EOS
+        };
     }
-    *in_pp = ps as *const ::core::ffi::c_char;
-    *in_left_p = icnt;
-    *out_pp = pd as *mut ::core::ffi::c_char;
-    *out_left_p = ocnt;
-    (*inst).scan_stat = scan_stat as ::core::ffi::c_int;
-    (*inst).lb_ptr = lb_ptr;
-    (*inst).lb_cnt = lb_cnt;
-    (*inst).next_char = next_char;
-    return err;
+
+    // Zend owns the distinct input bucket and output allocation. Only the
+    // initialized prefix reported by the safe decoder is exposed to the caller.
+    let input = if *in_left_p == 0 {
+        &[]
+    } else {
+        core::slice::from_raw_parts((*in_pp).cast::<u8>(), *in_left_p)
+    };
+    let output = if *out_left_p == 0 {
+        &mut []
+    } else {
+        core::slice::from_raw_parts_mut(
+            (*out_pp).cast::<core::mem::MaybeUninit<u8>>(),
+            *out_left_p,
+        )
+    };
+    let separator = if inst.lbchars.is_null() {
+        None
+    } else {
+        Some(core::slice::from_raw_parts(
+            inst.lbchars.cast::<u8>(),
+            inst.lbchars_len,
+        ))
+    };
+    let p = inst.state.decode(input, output, separator);
+    if p.read != 0 {
+        *in_pp = (*in_pp).add(p.read);
+        *in_left_p -= p.read;
+    }
+    if p.written != 0 {
+        *out_pp = (*out_pp).add(p.written);
+        *out_left_p -= p.written;
+    }
+    match p.status {
+        DecodeStatus::Complete => PHP_CONV_ERR_SUCCESS,
+        DecodeStatus::OutputFull => PHP_CONV_ERR_TOO_BIG,
+        DecodeStatus::InvalidSequence => PHP_CONV_ERR_INVALID_SEQ,
+    }
 }
 unsafe extern "C" fn php_conv_qprint_decode_ctor(
     mut inst: *mut php_conv_qprint_decode,
@@ -3453,37 +3272,9 @@ unsafe extern "C" fn php_conv_qprint_decode_ctor(
     mut lbchars_dup: ::core::ffi::c_int,
     mut persistent: bool,
 ) -> php_conv_err_t {
-    (*inst)._super.convert_op = ::core::mem::transmute::<
-        Option<
-            unsafe extern "C" fn(
-                *mut php_conv_qprint_decode,
-                *mut *const ::core::ffi::c_char,
-                *mut size_t,
-                *mut *mut ::core::ffi::c_char,
-                *mut size_t,
-            ) -> php_conv_err_t,
-        >,
-        php_conv_convert_func,
-    >(Some(
-        php_conv_qprint_decode_convert
-            as unsafe extern "C" fn(
-                *mut php_conv_qprint_decode,
-                *mut *const ::core::ffi::c_char,
-                *mut size_t,
-                *mut *mut ::core::ffi::c_char,
-                *mut size_t,
-            ) -> php_conv_err_t,
-    ));
-    (*inst)._super.dtor = ::core::mem::transmute::<
-        Option<unsafe extern "C" fn(*mut php_conv_qprint_decode) -> ()>,
-        php_conv_dtor_func,
-    >(Some(
-        php_conv_qprint_decode_dtor as unsafe extern "C" fn(*mut php_conv_qprint_decode) -> (),
-    ));
-    (*inst).scan_stat = 0 as ::core::ffi::c_int;
-    (*inst).next_char = 0 as ::core::ffi::c_uint;
-    (*inst).lb_cnt = 0 as ::core::ffi::c_uint;
-    (*inst).lb_ptr = (*inst).lb_cnt;
+    (*inst)._super.convert_op = Some(php_conv_qprint_decode_convert);
+    (*inst)._super.dtor = Some(php_conv_qprint_decode_dtor);
+    (&raw mut (*inst).state).write(php_quoted_printable::StreamDecoder::default());
     if !lbchars.is_null() {
         (*inst).lbchars = if lbchars_dup != 0 {
             (if persistent as ::core::ffi::c_int != 0 {
