@@ -1631,18 +1631,6 @@ unsafe extern "C" fn zend_string_truncate(
 ) -> *mut zend_string {
     return zend_string_ftruncate(s, len, persistent, false_0 != 0);
 }
-unsafe extern "C" fn php_hex2int(mut c: ::core::ffi::c_int) -> ::core::ffi::c_char {
-    if *(*__ctype_b_loc()).offset(c as isize) as ::core::ffi::c_int
-        & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-        != 0
-    {
-        return (c - '0' as i32) as ::core::ffi::c_char;
-    } else if c >= 'A' as i32 && c <= 'F' as i32 {
-        return (c - 'A' as i32 + 10 as ::core::ffi::c_int) as ::core::ffi::c_char;
-    } else {
-        return (c - 'a' as i32 + 10 as ::core::ffi::c_int) as ::core::ffi::c_char;
-    };
-}
 #[no_mangle]
 pub unsafe extern "C" fn php_quot_print_decode(
     mut str: *const ::core::ffi::c_uchar,
@@ -2031,11 +2019,6 @@ pub unsafe extern "C" fn zif_quoted_printable_decode(
     mut return_value: *mut zval,
 ) {
     let mut arg1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut str_in: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut str_out: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut i: size_t = 0 as size_t;
-    let mut j: size_t = 0 as size_t;
-    let mut k: size_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -2102,94 +2085,15 @@ pub unsafe extern "C" fn zif_quoted_printable_decode(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     }
-    str_in = &raw mut (*arg1).val as *mut ::core::ffi::c_char;
-    str_out = zend_string_alloc((*arg1).len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-    while *str_in.offset(i as isize) != 0 {
-        match *str_in.offset(i as isize) as ::core::ffi::c_int {
-            61 => {
-                if *str_in.offset(i.wrapping_add(1 as size_t) as isize) as ::core::ffi::c_int != 0
-                    && *str_in.offset(i.wrapping_add(2 as size_t) as isize) as ::core::ffi::c_int
-                        != 0
-                    && *(*__ctype_b_loc())
-                        .offset(*str_in.offset(i.wrapping_add(1 as size_t) as isize)
-                            as ::core::ffi::c_uchar
-                            as ::core::ffi::c_int as isize)
-                        as ::core::ffi::c_int
-                        & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                            as ::core::ffi::c_int
-                        != 0
-                    && *(*__ctype_b_loc())
-                        .offset(*str_in.offset(i.wrapping_add(2 as size_t) as isize)
-                            as ::core::ffi::c_uchar
-                            as ::core::ffi::c_int as isize)
-                        as ::core::ffi::c_int
-                        & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                            as ::core::ffi::c_int
-                        != 0
-                {
-                    let fresh17 = j;
-                    j = j.wrapping_add(1);
-                    *(&raw mut (*str_out).val as *mut ::core::ffi::c_char)
-                        .offset(fresh17 as isize) =
-                        (((php_hex2int(*str_in.offset(i.wrapping_add(1 as size_t) as isize)
-                            as ::core::ffi::c_uchar
-                            as ::core::ffi::c_int)
-                            as ::core::ffi::c_int)
-                            << 4 as ::core::ffi::c_int)
-                            + php_hex2int(*str_in.offset(i.wrapping_add(2 as size_t) as isize)
-                                as ::core::ffi::c_uchar
-                                as ::core::ffi::c_int)
-                                as ::core::ffi::c_int)
-                            as ::core::ffi::c_char;
-                    i = i.wrapping_add(3 as size_t);
-                } else {
-                    k = 1 as size_t;
-                    while *str_in.offset(i.wrapping_add(k) as isize) as ::core::ffi::c_int != 0
-                        && (*str_in.offset(i.wrapping_add(k) as isize) as ::core::ffi::c_int
-                            == 32 as ::core::ffi::c_int
-                            || *str_in.offset(i.wrapping_add(k) as isize) as ::core::ffi::c_int
-                                == 9 as ::core::ffi::c_int)
-                    {
-                        k = k.wrapping_add(1);
-                    }
-                    if *str_in.offset(i.wrapping_add(k) as isize) == 0 {
-                        i = i.wrapping_add(k);
-                    } else if *str_in.offset(i.wrapping_add(k) as isize) as ::core::ffi::c_int
-                        == 13 as ::core::ffi::c_int
-                        && *str_in.offset(i.wrapping_add(k).wrapping_add(1 as size_t) as isize)
-                            as ::core::ffi::c_int
-                            == 10 as ::core::ffi::c_int
-                    {
-                        i = i.wrapping_add(k.wrapping_add(2 as size_t));
-                    } else if *str_in.offset(i.wrapping_add(k) as isize) as ::core::ffi::c_int
-                        == 13 as ::core::ffi::c_int
-                        || *str_in.offset(i.wrapping_add(k) as isize) as ::core::ffi::c_int
-                            == 10 as ::core::ffi::c_int
-                    {
-                        i = i.wrapping_add(k.wrapping_add(1 as size_t));
-                    } else {
-                        let fresh18 = i;
-                        i = i.wrapping_add(1);
-                        let fresh19 = j;
-                        j = j.wrapping_add(1);
-                        *(&raw mut (*str_out).val as *mut ::core::ffi::c_char)
-                            .offset(fresh19 as isize) = *str_in.offset(fresh18 as isize);
-                    }
-                }
-            }
-            _ => {
-                let fresh20 = i;
-                i = i.wrapping_add(1);
-                let fresh21 = j;
-                j = j.wrapping_add(1);
-                *(&raw mut (*str_out).val as *mut ::core::ffi::c_char).offset(fresh21 as isize) =
-                    *str_in.offset(fresh20 as isize);
-            }
-        }
-    }
-    *(&raw mut (*str_out).val as *mut ::core::ffi::c_char).offset(j as isize) =
-        '\0' as i32 as ::core::ffi::c_char;
-    (*str_out).len = j;
+    let length = (*arg1).len;
+    let src = core::slice::from_raw_parts((&raw const (*arg1).val).cast::<u8>(), length);
+    let str_out = zend_string_alloc(length, false);
+    // Zend provides initialized input and a fresh result allocation including a NUL.
+    let dst = core::slice::from_raw_parts_mut(
+        (&raw mut (*str_out).val).cast::<core::mem::MaybeUninit<u8>>(),
+        length + 1,
+    );
+    (*str_out).len = php_quoted_printable::decode_public(src, dst);
     let mut __z_1: *mut zval = return_value;
     let mut __s_0: *mut zend_string = str_out;
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;

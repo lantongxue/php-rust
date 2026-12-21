@@ -59,3 +59,82 @@ pub fn encode(mut input: &[u8], out: &mut [MaybeUninit<u8>]) -> usize {
     out[written].write(0);
     written
 }
+
+fn hex_nibble(byte: u8) -> Option<u8> {
+    match byte {
+        b'0'..=b'9' => Some(byte - b'0'),
+        b'A'..=b'F' => Some(byte - b'A' + 10),
+        b'a'..=b'f' => Some(byte - b'a' + 10),
+        _ => None,
+    }
+}
+
+fn decode_public_with(mut input: &[u8], mut emit: impl FnMut(usize, u8)) -> usize {
+    let mut written = 0;
+    while let Some((&byte, rest)) = input.split_first() {
+        input = rest;
+        if byte == 0 {
+            break;
+        }
+        if byte == b'=' {
+            if let [a, b, tail @ ..] = input {
+                if let (Some(hi), Some(lo)) = (hex_nibble(*a), hex_nibble(*b)) {
+                    emit(written, (hi << 4) | lo);
+                    written += 1;
+                    input = tail;
+                    continue;
+                }
+            }
+            // Only bytes actually consumed by a soft break are skipped. A
+            // malformed escape remains literal in the public PHP function.
+            let mut line = input;
+            while let [b' ' | b'\t', tail @ ..] = line {
+                line = tail;
+            }
+            match line {
+                [] | [0, ..] => break,
+                [b'\r', b'\n', tail @ ..] | [b'\r' | b'\n', tail @ ..] => {
+                    input = tail;
+                    continue;
+                }
+                _ => {}
+            }
+        }
+        emit(written, byte);
+        written += 1;
+    }
+    emit(written, 0);
+    written
+}
+
+/// Writes the NUL-terminated result of PHP's permissive public decoder.
+/// The output must have room for `input.len() + 1` bytes.
+pub fn decode_public(input: &[u8], output: &mut [MaybeUninit<u8>]) -> usize {
+    decode_public_with(input, |i, byte| {
+        output[i].write(byte);
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::decode_public_with;
+
+    #[test]
+    fn php_public_decode_edges() {
+        let cases: &[(&[u8], &[u8])] = &[
+            (b"one=20two", b"one two"),
+            (b"A=00=ff", b"A\0\xff"),
+            (b"a= \t\r\nb=\nc=\rd", b"abcd"),
+            (b"bad=XZ end= \t", b"bad=XZ end"),
+            (b"raw\0=41", b"raw"),
+            (b"a= \0ignored", b"a"),
+            (b"_=5F", b"__"),
+        ];
+        for (input, expected) in cases {
+            let mut out = vec![0xa5; input.len() + 1];
+            let n = decode_public_with(input, |i, byte| out[i] = byte);
+            assert_eq!(&out[..n], *expected);
+            assert_eq!(out[n], 0);
+        }
+    }
+}
