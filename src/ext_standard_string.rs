@@ -5729,16 +5729,9 @@ pub unsafe extern "C" fn zif_wordwrap(
     let mut text: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut breakchar: *mut ::core::ffi::c_char =
         b"\n\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-    let mut newtextlen: size_t = 0;
-    let mut chk: size_t = 0;
     let mut breakchar_len: size_t = 1 as size_t;
-    let mut alloced: size_t = 0;
-    let mut current: zend_long = 0 as zend_long;
-    let mut laststart: zend_long = 0 as zend_long;
-    let mut lastspace: zend_long = 0 as zend_long;
     let mut linelength: zend_long = 75 as zend_long;
     let mut docut: bool = 0 as ::core::ffi::c_int != 0;
-    let mut newtext: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 4 as ::core::ffi::c_int as uint32_t;
@@ -5936,244 +5929,84 @@ pub unsafe extern "C" fn zif_wordwrap(
         );
         return;
     }
-    if breakchar_len == 1 as size_t && !docut {
-        newtext = zend_string_finit(
-            &raw mut (*text).val as *mut ::core::ffi::c_char,
-            (*text).len,
-            0 as ::core::ffi::c_int != 0,
-            true_0 != 0,
-        ) as *mut zend_string;
-        if newtext.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    let input_ptr = (&raw const (*text).val).cast::<u8>();
+    let input_len = (*text).len;
+    let separator = ::core::slice::from_raw_parts(breakchar.cast::<u8>(), breakchar_len);
+    let width = linelength.max(0) as usize;
+    let fallible = true_0 != 0;
+    let mut newtext;
+    if separator.len() == 1 && !docut {
+        newtext = zend_string_finit(input_ptr.cast(), input_len, false, fallible);
+        if newtext.is_null() {
             return;
         }
-        lastspace = 0 as zend_long;
-        laststart = lastspace;
-        current = 0 as zend_long;
-        while current < (*text).len as zend_long {
-            if *(&raw mut (*text).val as *mut ::core::ffi::c_char).offset(current as isize)
-                as ::core::ffi::c_int
-                == *breakchar.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            {
-                lastspace = current + 1 as zend_long;
-                laststart = lastspace;
-            } else if *(&raw mut (*text).val as *mut ::core::ffi::c_char).offset(current as isize)
-                as ::core::ffi::c_int
-                == ' ' as i32
-            {
-                if current - laststart >= linelength {
-                    *(&raw mut (*newtext).val as *mut ::core::ffi::c_char)
-                        .offset(current as isize) =
-                        *breakchar.offset(0 as ::core::ffi::c_int as isize);
-                    laststart = current + 1 as zend_long;
-                }
-                lastspace = current;
-            } else if current - laststart >= linelength && laststart != lastspace {
-                *(&raw mut (*newtext).val as *mut ::core::ffi::c_char).offset(lastspace as isize) =
-                    *breakchar.offset(0 as ::core::ffi::c_int as isize);
-                laststart = lastspace + 1 as zend_long;
-            }
-            current += 1;
-        }
-        let mut __z_4: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = newtext;
-        (*__z_4).value.str_0 = __s_0 as *mut zend_string;
-        (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
-        return;
+        let output = ::core::slice::from_raw_parts_mut(
+            (&raw mut (*newtext).val).cast::<u8>(), input_len,
+        );
+        crate::wordwrap::replace_spaces(output, width, separator[0]);
     } else {
-        if linelength > 0 as zend_long {
-            chk = (*text)
-                .len
-                .wrapping_div(linelength as size_t)
-                .wrapping_add(1 as size_t);
-            newtext = zend_string_safe_falloc(
-                chk,
-                breakchar_len,
-                (*text).len,
-                0 as ::core::ffi::c_int != 0,
-                true_0 != 0,
-            ) as *mut zend_string;
-            if newtext.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                return;
-            }
-            alloced = (*text)
-                .len
-                .wrapping_add(chk.wrapping_mul(breakchar_len))
-                .wrapping_add(1 as size_t);
+        use crate::wordwrap::{append, Scanner};
+        let input = ::core::slice::from_raw_parts(input_ptr, input_len);
+        let mut remaining_breaks;
+        if width > 0 {
+            remaining_breaks = input_len / width + 1;
+            newtext = zend_string_safe_falloc(remaining_breaks, separator.len(), input_len, false, fallible);
         } else {
-            chk = (*text).len;
-            alloced = (*text)
-                .len
-                .wrapping_mul(breakchar_len.wrapping_add(1 as size_t))
-                .wrapping_add(1 as size_t);
-            newtext = zend_string_safe_falloc(
-                (*text).len,
-                breakchar_len.wrapping_add(1 as size_t),
-                0 as size_t,
-                0 as ::core::ffi::c_int != 0,
-                true_0 != 0,
-            ) as *mut zend_string;
-            if newtext.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                return;
-            }
+            remaining_breaks = input_len;
+            newtext = zend_string_safe_falloc(input_len, separator.len() + 1, 0, false, fallible);
         }
-        newtextlen = 0 as size_t;
-        lastspace = 0 as zend_long;
-        laststart = lastspace;
-        current = 0 as zend_long;
-        while current < (*text).len as zend_long {
-            if chk == 0 as size_t {
-                alloced = alloced.wrapping_add(
-                    (*text)
-                        .len
-                        .wrapping_sub(current as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_div(linelength as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_mul(breakchar_len)
-                        .wrapping_add(1 as size_t),
-                );
-                newtext = zend_string_fextend(
-                    newtext as *mut zend_string,
-                    alloced,
-                    0 as ::core::ffi::c_int != 0,
-                    true_0 != 0,
-                ) as *mut zend_string;
-                if newtext.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if newtext.is_null() {
+            return;
+        }
+        let mut scan = Scanner::default();
+        let prefix = crate::wordwrap::comparison_prefix(separator);
+        let mut written = 0;
+        let mut alloced = (*newtext).len + 1;
+        while scan.pos < input_len {
+            if remaining_breaks == 0 {
+                debug_assert!(width > 0);
+                let left = input_len - scan.pos;
+                alloced += ((left + 1) / width + 1) * separator.len() + 1;
+                newtext = zend_string_fextend(newtext, alloced, false, fallible);
+                if newtext.is_null() {
                     return;
                 }
-                chk = (*text)
-                    .len
-                    .wrapping_sub(current as size_t)
-                    .wrapping_div(linelength as size_t)
-                    .wrapping_add(1 as size_t);
+                remaining_breaks = left / width + 1;
             }
-            if *(&raw mut (*text).val as *mut ::core::ffi::c_char).offset(current as isize)
-                as ::core::ffi::c_int
-                == *breakchar.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                && (current as size_t).wrapping_add(breakchar_len) <= (*text).len
-                && strncmp(
-                    (&raw mut (*text).val as *mut ::core::ffi::c_char).offset(current as isize),
-                    breakchar,
-                    breakchar_len,
-                ) == 0
-            {
-                memcpy(
-                    (&raw mut (*newtext).val as *mut ::core::ffi::c_char)
-                        .offset(newtextlen as isize)
-                        as *mut ::core::ffi::c_void,
-                    (&raw mut (*text).val as *mut ::core::ffi::c_char).offset(laststart as isize)
-                        as *const ::core::ffi::c_void,
-                    ((current - laststart) as size_t).wrapping_add(breakchar_len),
+            if let Some(chunk) = scan.next_chunk(input, separator.len(), prefix, width, docut) {
+                let output = ::core::slice::from_raw_parts_mut(
+                    (&raw mut (*newtext).val).cast::<::core::mem::MaybeUninit<u8>>(),
+                    (*newtext).len + 1,
                 );
-                newtextlen = newtextlen
-                    .wrapping_add(((current - laststart) as size_t).wrapping_add(breakchar_len));
-                current = (current as size_t).wrapping_add(breakchar_len.wrapping_sub(1 as size_t))
-                    as zend_long as zend_long;
-                lastspace = current + 1 as zend_long;
-                laststart = lastspace;
-                chk = chk.wrapping_sub(1);
-            } else if *(&raw mut (*text).val as *mut ::core::ffi::c_char).offset(current as isize)
-                as ::core::ffi::c_int
-                == ' ' as i32
-            {
-                if current - laststart >= linelength {
-                    memcpy(
-                        (&raw mut (*newtext).val as *mut ::core::ffi::c_char)
-                            .offset(newtextlen as isize)
-                            as *mut ::core::ffi::c_void,
-                        (&raw mut (*text).val as *mut ::core::ffi::c_char)
-                            .offset(laststart as isize)
-                            as *const ::core::ffi::c_void,
-                        (current - laststart) as size_t,
-                    );
-                    newtextlen = newtextlen.wrapping_add((current - laststart) as size_t);
-                    memcpy(
-                        (&raw mut (*newtext).val as *mut ::core::ffi::c_char)
-                            .offset(newtextlen as isize)
-                            as *mut ::core::ffi::c_void,
-                        breakchar as *const ::core::ffi::c_void,
-                        breakchar_len,
-                    );
-                    newtextlen = newtextlen.wrapping_add(breakchar_len);
-                    laststart = current + 1 as zend_long;
-                    chk = chk.wrapping_sub(1);
+                if !append(output, &mut written, chunk.text)
+                    || (chunk.add_break && !append(output, &mut written, separator))
+                {
+                    zend_string_release(newtext);
+                    return;
                 }
-                lastspace = current;
-            } else if current - laststart >= linelength
-                && docut as ::core::ffi::c_int != 0
-                && laststart >= lastspace
-            {
-                memcpy(
-                    (&raw mut (*newtext).val as *mut ::core::ffi::c_char)
-                        .offset(newtextlen as isize)
-                        as *mut ::core::ffi::c_void,
-                    (&raw mut (*text).val as *mut ::core::ffi::c_char).offset(laststart as isize)
-                        as *const ::core::ffi::c_void,
-                    (current - laststart) as size_t,
-                );
-                newtextlen = newtextlen.wrapping_add((current - laststart) as size_t);
-                memcpy(
-                    (&raw mut (*newtext).val as *mut ::core::ffi::c_char)
-                        .offset(newtextlen as isize)
-                        as *mut ::core::ffi::c_void,
-                    breakchar as *const ::core::ffi::c_void,
-                    breakchar_len,
-                );
-                newtextlen = newtextlen.wrapping_add(breakchar_len);
-                lastspace = current;
-                laststart = lastspace;
-                chk = chk.wrapping_sub(1);
-            } else if current - laststart >= linelength && laststart < lastspace {
-                memcpy(
-                    (&raw mut (*newtext).val as *mut ::core::ffi::c_char)
-                        .offset(newtextlen as isize)
-                        as *mut ::core::ffi::c_void,
-                    (&raw mut (*text).val as *mut ::core::ffi::c_char).offset(laststart as isize)
-                        as *const ::core::ffi::c_void,
-                    (lastspace - laststart) as size_t,
-                );
-                newtextlen = newtextlen.wrapping_add((lastspace - laststart) as size_t);
-                memcpy(
-                    (&raw mut (*newtext).val as *mut ::core::ffi::c_char)
-                        .offset(newtextlen as isize)
-                        as *mut ::core::ffi::c_void,
-                    breakchar as *const ::core::ffi::c_void,
-                    breakchar_len,
-                );
-                newtextlen = newtextlen.wrapping_add(breakchar_len);
-                lastspace = lastspace + 1 as zend_long;
-                laststart = lastspace;
-                chk = chk.wrapping_sub(1);
+                remaining_breaks -= 1;
             }
-            current += 1;
         }
-        if laststart != current {
-            memcpy(
-                (&raw mut (*newtext).val as *mut ::core::ffi::c_char).offset(newtextlen as isize)
-                    as *mut ::core::ffi::c_void,
-                (&raw mut (*text).val as *mut ::core::ffi::c_char).offset(laststart as isize)
-                    as *const ::core::ffi::c_void,
-                (current - laststart) as size_t,
-            );
-            newtextlen = newtextlen.wrapping_add((current - laststart) as size_t);
-        }
-        *(&raw mut (*newtext).val as *mut ::core::ffi::c_char).offset(newtextlen as isize) =
-            '\0' as i32 as ::core::ffi::c_char;
-        newtext = zend_string_ftruncate(
-            newtext as *mut zend_string,
-            newtextlen,
-            0 as ::core::ffi::c_int != 0,
-            true_0 != 0,
-        ) as *mut zend_string;
-        if newtext.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        let output = ::core::slice::from_raw_parts_mut(
+            (&raw mut (*newtext).val).cast::<::core::mem::MaybeUninit<u8>>(),
+            (*newtext).len + 1,
+        );
+        if !append(output, &mut written, scan.remaining(input)) {
+            zend_string_release(newtext);
             return;
         }
-        let mut __z_5: *mut zval = return_value;
-        let mut __s_1: *mut zend_string = newtext;
-        (*__z_5).value.str_0 = __s_1 as *mut zend_string;
-        (*__z_5).u1.type_info = IS_STRING_EX as uint32_t;
-        return;
-    };
+        let Some(terminator) = output.get_mut(written) else {
+            zend_string_release(newtext);
+            return;
+        };
+        terminator.write(0);
+        newtext = zend_string_ftruncate(newtext, written, false, fallible);
+        if newtext.is_null() {
+            return;
+        }
+    }
+    (*return_value).value.str_0 = newtext;
+    (*return_value).u1.type_info = IS_STRING_EX as uint32_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_explode(
