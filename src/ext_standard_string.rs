@@ -19186,8 +19186,6 @@ pub unsafe extern "C" fn zif_str_repeat(
 ) {
     let mut input_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mult: zend_long = 0;
-    let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut result_len: size_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -19297,58 +19295,25 @@ pub unsafe extern "C" fn zif_str_repeat(
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     }
-    result = zend_string_safe_falloc(
-        (*input_str).len,
-        mult as size_t,
-        0 as size_t,
-        false_0 != 0,
-        true_0 != 0,
-    ) as *mut zend_string;
-    if result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    let result = zend_string_safe_falloc((*input_str).len, mult as size_t, 0, false, true);
+    if result.is_null() {
         return;
     }
-    result_len = (*input_str).len.wrapping_mul(mult as size_t);
-    let mut _out: *mut zend_string = result;
-    let mut properties: uint32_t =
+    let properties =
         zval_gc_flags((*input_str).gc.u.type_info) & ZSTR_COPYABLE_CONCAT_PROPERTIES as uint32_t;
-    (*_out).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
-    if (*input_str).len == 1 as size_t {
-        memset(
-            &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            *(&raw mut (*input_str).val as *mut ::core::ffi::c_char) as ::core::ffi::c_int,
-            mult as size_t,
-        );
-    } else {
-        let mut s: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-        let mut ee: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-        let mut e: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        let mut l: ptrdiff_t = 0 as ptrdiff_t;
-        memcpy(
-            &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            &raw mut (*input_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-            (*input_str).len,
-        );
-        s = &raw mut (*result).val as *mut ::core::ffi::c_char;
-        e = (&raw mut (*result).val as *mut ::core::ffi::c_char).offset((*input_str).len as isize);
-        ee = (&raw mut (*result).val as *mut ::core::ffi::c_char).offset(result_len as isize);
-        while e < ee as *mut ::core::ffi::c_char {
-            l = (if (e.offset_from(s) as ::core::ffi::c_long)
-                < ee.offset_from(e) as ::core::ffi::c_long
-            {
-                e.offset_from(s) as ::core::ffi::c_long
-            } else {
-                ee.offset_from(e) as ::core::ffi::c_long
-            }) as ptrdiff_t;
-            memmove(
-                e as *mut ::core::ffi::c_void,
-                s as *const ::core::ffi::c_void,
-                l as size_t,
-            );
-            e = e.offset(l as isize);
-        }
-    }
-    *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(result_len as isize) =
-        '\0' as i32 as ::core::ffi::c_char;
+    (*result).gc.u.type_info |= properties << GC_FLAGS_SHIFT;
+
+    // SAFETY: Zend retains the parsed input. The allocation is disjoint and
+    // contains the checked result length plus space for the terminator.
+    let input = ::core::slice::from_raw_parts(
+        (&raw const (*input_str).val).cast::<u8>(),
+        (*input_str).len,
+    );
+    let output = ::core::slice::from_raw_parts_mut(
+        (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
+        (*result).len + 1,
+    );
+    write_repeated_string(input, output);
     let mut __z_2: *mut zval = return_value;
     let mut __s_0: *mut zend_string = result;
     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
@@ -20130,36 +20095,46 @@ pub unsafe extern "C" fn zif_substr_count(
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
 #[forbid(unsafe_code)]
+fn fill_string_pattern(dst: &mut [::core::mem::MaybeUninit<u8>], pattern: &[u8]) {
+    if dst.is_empty() {
+        return;
+    }
+    debug_assert!(!pattern.is_empty());
+    if let [byte] = pattern {
+        dst.fill(::core::mem::MaybeUninit::new(*byte));
+        return;
+    }
+    let mut filled = dst.len().min(pattern.len());
+    dst[..filled].write_copy_of_slice(&pattern[..filled]);
+    while filled < dst.len() {
+        // The initialized prefix starts at the beginning of the pattern.
+        let copy = filled.min(dst.len() - filled);
+        dst.copy_within(..copy, filled);
+        filled += copy;
+    }
+}
+
+#[forbid(unsafe_code)]
+fn write_repeated_string(input: &[u8], output: &mut [::core::mem::MaybeUninit<u8>]) {
+    let (nul, bytes) = output.split_last_mut().expect("Zend string terminator");
+    fill_string_pattern(bytes, input);
+    nul.write(0);
+}
+
+#[forbid(unsafe_code)]
 fn write_padded_string(
     input: &[u8],
     pattern: &[u8],
     left: usize,
     output: &mut [::core::mem::MaybeUninit<u8>],
 ) {
-    fn fill_pattern(dst: &mut [::core::mem::MaybeUninit<u8>], pattern: &[u8]) {
-        if dst.is_empty() {
-            return;
-        }
-        if let [byte] = pattern {
-            dst.fill(::core::mem::MaybeUninit::new(*byte));
-            return;
-        }
-        let mut filled = dst.len().min(pattern.len());
-        dst[..filled].write_copy_of_slice(&pattern[..filled]);
-        while filled < dst.len() {
-            // The initialized prefix starts at the beginning of the pattern.
-            let copy = filled.min(dst.len() - filled);
-            dst.copy_within(..copy, filled);
-            filled += copy;
-        }
-    }
 
     let (nul, bytes) = output.split_last_mut().expect("Zend string terminator");
     let (left_pad, rest) = bytes.split_at_mut(left);
     let (body, right_pad) = rest.split_at_mut(input.len());
-    fill_pattern(left_pad, pattern);
+    fill_string_pattern(left_pad, pattern);
     body.write_copy_of_slice(input);
-    fill_pattern(right_pad, pattern);
+    fill_string_pattern(right_pad, pattern);
     nul.write(0);
 }
 
