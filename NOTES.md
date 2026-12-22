@@ -18795,3 +18795,81 @@ behind the degrade; phpinfo Rust identifier + H11
 remain queued. Main only; refactor/pure-rust not
 touched this round. Push scope:
 src/ext_opcache_jit_ir.rs, README, NOTES.
+
+
+Round 562 (2026-12-22): OPcache JIT stage 4 — ir_cfg.c
+and ir_dump.c translated and compile-wired behind the
+degrade. Deviation recorded again: phpinfo Rust
+identifier + H11 exit-code fix remain queued behind the
+JIT stages (user decision 2026-12-22: JIT first, then
+phpinfo/H11).
+
+Scope: ir_cfg.c (2,219 lines: CFG construction,
+unreachable-block removal, dominator tree variants,
+loop finding with irreducible-loop collection, BB
+scheduling, empty/next/true-false block queries) ->
+src/ext_opcache_jit_ir_cfg.rs (2,432 lines, 8 exported
+symbols); ir_dump.c (781 lines: ir_dump/ir_dump_dot/
+use_lists/cfg/cfg_map/live_ranges/codegen) ->
+src/ext_opcache_jit_ir_dump.rs (1,126 lines, 7 exported
+symbols); shared helpers in ext_opcache_jit_ir.rs
+(5,943 -> 6,157 lines: full BB/flags2 constants fixing
+IR_BB_LOOP_HEADER, live-info types, bitset/list/
+worklist/bitqueue helpers, ir_next_control); lib.rs
+wires both modules. nm against the C ir_cfg.o/ir_dump.o:
+all 15 exported symbols present in the Rust binary
+(15/15, 8 cfg + 7 dump). No stubs, no fake enable:
+gen-shim literal check still exactly the three
+zend_jit_op_array/script/blacklist_function abort stubs;
+tracing/function probes still degrade with enabled/on
+false, buffer 0/0.
+
+Unit probe vs C: extended probe exercising CFG build/
+dominators/loops/scheduling and every dump entry
+against the standalone C IR library; outputs
+byte-identical, 31,291 lines, same md5
+(c81e9f237961eb61167dfae5eabe583e both sides, rerun
+after restart identical again).
+
+Local tests: baseline (pre-change, not redone after the
+worker restart) builds all RC=0; first baseline run
+1,191/1,192 — A 763/764 (known R65 server head-size
+flake), B 339, small 89. Final run was killed by a
+service restart mid-scanner-A; env (system symlinks,
+PostgreSQL, LDAP, snmpd, MariaDB) restored and final
+rebuilt (php/php-cgi/phpdbg/php-fpm, cdylibs, small,
+A, B with scanner opt-level=0 codegen-units=64, all
+RC=0) and rerun complete: 1,193/1,193 — A 765/765
+(new e2e round562_jit_stage4_ir_cfg_dump passes, R65
+passes), B 339/339, small 89/89. Scanner B md5
+unchanged 81f9e1ac7afef016cfd2b3cc0a734875.
+
+Merged .phpt (sum asserted 22,765, uncovered 39
+com_dotnet Windows-only explicitly not done): first
+full run oracle 19,680 pass / 307 fail / 2,778 skip,
+Rust 19,682 / 305 / notrun 0, rust-only 2 first run —
+both rust 60s timeouts under parallel CPU starvation
+(ext/curl/tests/bug45161.phpt 1,024-request loop,
+ext/ldap/tests/ldap_free_result_basic.phpt), oracle-
+only 4, both-fail 303. Opcache chunk 1,075: oracle
+321/0/754, Rust identical. First chunk attempt failed
+instantly on a non-executable oracle wrapper (chmod
+fixed, no tests run); a later service restart killed
+rest1/rest2/rest3 mid-chunk (checkpoints 1,512/2,440,
+1,513/1,954, 1,558/5,145) and those three chunks were
+rerun alone after env restore to completion; the other
+16 chunks kept their first-run results. Flake
+confirmation: ldap+curl group rerun — ldap clean
+134/1 both sides (ldap_free_result passes), curl
+bug45161 timed out again under load, then curl-only
+rerun clean 158/2 both sides (bug45161 passes).
+Steady rust-only 0; first-run numbers kept above.
+
+Next: JIT stage 5 — ir_gcm/ir_sccp/ir_ra and the
+ir_emit.c/DynASM decision, still behind the degrade;
+phpinfo Rust identifier + H11 right after JIT
+completion. Main only; refactor/pure-rust not touched
+this round. Push scope: src/ext_opcache_jit_ir.rs,
+src/ext_opcache_jit_ir_cfg.rs,
+src/ext_opcache_jit_ir_dump.rs, src/lib.rs, README,
+NOTES.

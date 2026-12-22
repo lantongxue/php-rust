@@ -36,6 +36,11 @@
 //! 163/163 exported symbols. Nothing here is called yet and
 //! nothing enables the JIT: it stays degraded-disabled
 //! behind zend_jit_check_support FAILURE, as in round 558.
+//!
+//! Round 562 (JIT stage 4) adds the shared helpers the
+//! ir_cfg/ir_dump TUs need: full BB/flags2 constants (fixing
+//! IR_BB_LOOP_HEADER), live-info types, bitset/list/worklist/
+//! bitqueue inline helpers and ir_next_control.
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
@@ -772,15 +777,61 @@ pub type ir_regs = [i8; 4];
 pub type ir_snapshot_create_t =
     Option<unsafe extern "C" fn(ctx: *mut ir_ctx, addr: ir_ref)>;
 
-// Opaque forward-declared structs (ir.h:610-616); only
-// pointers to them appear in ir_ctx.
-#[repr(C)]
-pub struct ir_live_interval {
-    _private: [u8; 0],
+// Live info (ir_private.h:1197-1293).
+pub type ir_live_pos = ir_ref;
+pub const IR_SUB_REFS_COUNT: ir_ref = 4;
+pub fn ir_live_pos_to_ref(pos: ir_live_pos) -> ir_ref {
+    pos / IR_SUB_REFS_COUNT
 }
+pub fn ir_live_pos_to_sub_ref(pos: ir_live_pos) -> ir_ref {
+    pos % IR_SUB_REFS_COUNT
+}
+pub const IR_USE_MUST_BE_IN_REG: u32 = 1 << 0;
+pub const IR_FUSED_USE: u32 = 1 << 6;
+pub const IR_PHI_USE: u32 = 1 << 7;
+pub const IR_LIVE_INTERVAL_SPILL_SPECIAL: u32 = 1 << 6;
+
+#[repr(C)]
+pub struct ir_use_pos {
+    pub op_num: u16,
+    pub hint: i8,
+    pub flags: u8,
+    pub hint_ref: ir_ref,
+    pub pos: ir_live_pos,
+    pub next: *mut ir_use_pos,
+}
+
 #[repr(C)]
 pub struct ir_live_range {
-    _private: [u8; 0],
+    pub start: ir_live_pos,
+    pub end: ir_live_pos,
+    pub next: *mut ir_live_range,
+}
+
+#[repr(C)]
+pub struct ir_live_interval {
+    pub type_: u8,
+    pub reg: i8,
+    pub flags: u16,
+    // union { vreg, tmp_ref }
+    pub vreg: i32,
+    // union { stack_spill_pos, tmp_op_num }
+    pub stack_spill_pos: i32,
+    pub end: ir_live_pos,
+    pub range: ir_live_range,
+    pub current_range: *mut ir_live_range,
+    pub use_pos: *mut ir_use_pos,
+    pub next: *mut ir_live_interval,
+    pub list_next: *mut ir_live_interval,
+}
+impl ir_live_interval {
+    pub fn tmp_ref(&self) -> i32 { self.vreg }
+    pub fn set_tmp_ref(&mut self, v: i32) { self.vreg = v; }
+    pub fn set_vreg(&mut self, v: i32) { self.vreg = v; }
+    pub fn stack_spill_pos(&self) -> i32 { self.stack_spill_pos }
+    pub fn set_stack_spill_pos(&mut self, v: i32) { self.stack_spill_pos = v; }
+    pub fn tmp_op_num(&self) -> ir_ref { self.stack_spill_pos }
+    pub fn set_tmp_op_num(&mut self, v: ir_ref) { self.stack_spill_pos = v; }
 }
 #[repr(C)]
 pub struct ir_loader {
@@ -884,11 +935,28 @@ pub struct ir_block {
     pub loop_depth: u32,
 }
 
-// BB flags (ir_private.h:1118-1128).
+// BB flags (ir_private.h:1118-1137); round 562 fixes
+// IR_BB_LOOP_HEADER (was 1<<2, the IR_BB_ENTRY bit) and
+// adds the remaining flags plus flags2/ctx constants.
 pub const IR_BB_UNREACHABLE: u32 = 1 << 0;
-pub const IR_BB_LOOP_HEADER: u32 = 1 << 2;
+pub const IR_BB_START: u32 = 1 << 1;
+pub const IR_BB_ENTRY: u32 = 1 << 2;
+pub const IR_BB_LOOP_HEADER: u32 = 1 << 3;
 pub const IR_BB_IRREDUCIBLE_LOOP: u32 = 1 << 4;
 pub const IR_BB_DESSA_MOVES: u32 = 1 << 5;
+pub const IR_BB_EMPTY: u32 = 1 << 6;
+pub const IR_BB_PREV_EMPTY_ENTRY: u32 = 1 << 7;
+pub const IR_BB_OSR_ENTRY_LOADS: u32 = 1 << 8;
+pub const IR_BB_LOOP_WITH_ENTRY: u32 = 1 << 9;
+pub const IR_BB_ALIGN_LOOP: u32 = 1 << 14;
+pub const IR_BB_LOOP_WITH_ENTRY_IN_PREDS: u32 = 1 << 18;
+
+pub const IR_CFG_HAS_LOOPS: u32 = 1 << 0;
+pub const IR_IRREDUCIBLE_CFG: u32 = 1 << 1;
+pub const IR_CFG_REACHABLE: u32 = 1 << 26;
+pub const IR_NO_LOOPS: u32 = 1 << 25;
+pub const IR_MERGE_EMPTY_ENTRIES: u32 = 1 << 18;
+pub const IR_REG_SET_NUM: i32 = 36;
 
 // Private ctx flags (ir_private.h:1009-1014).
 pub const IR_LINEAR: u32 = 1 << 5;
@@ -1082,6 +1150,22 @@ pub unsafe fn ir_bitset_incl(set: ir_bitset, n: u32) {
 }
 pub unsafe fn ir_bitset_in(set: *const ir_bitset_base_t, n: u32) -> bool {
     (*set.add((n / IR_BITSET_BITS) as usize) & (1u64 << (n % IR_BITSET_BITS))) != 0
+}
+pub unsafe fn ir_bitset_malloc(n: u32) -> ir_bitset {
+    ir_mem_calloc(ir_bitset_len(n) as usize, (IR_BITSET_BITS / 8) as usize) as ir_bitset
+}
+pub unsafe fn ir_bitset_excl(set: ir_bitset, n: u32) {
+    *set.add((n / IR_BITSET_BITS) as usize) &= !(1u64 << (n % IR_BITSET_BITS));
+}
+pub unsafe fn ir_bitset_clear(set: ir_bitset, len: u32) {
+    ::core::ptr::write_bytes(set, 0, len as usize);
+}
+pub unsafe fn ir_bitset_union(set1: ir_bitset, set2: *const ir_bitset_base_t, len: u32) {
+    let mut i: u32 = 0;
+    while i < len {
+        *set1.add(i as usize) |= *set2.add(i as usize);
+        i += 1;
+    }
 }
 
 /*** Hash / addr tables (ir_private.h:845-879, ir.c:1570-1805) ***/
@@ -1811,6 +1895,33 @@ pub unsafe fn make_nop(insn: *mut ir_insn) {
     (*insn).op1 = IR_UNUSED;
     (*insn).op2 = IR_UNUSED;
     (*insn).op3 = IR_UNUSED;
+}
+
+pub fn ir_is_bb_end(op: u8) -> bool {
+    ir_op_flags_of(op) & IR_OP_FLAG_BB_END != 0
+}
+pub unsafe fn ir_next_control(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
+    let use_list = (*ctx).use_lists.offset(ref_ as isize);
+    let mut n = (*use_list).count;
+    debug_assert!(
+        ir_op_flags[(*(*ctx).ir_base.offset(ref_ as isize)).op as usize] & IR_OP_FLAG_CONTROL != 0
+    );
+    let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
+    while n > 0 {
+        let next = *p;
+        let insn = (*ctx).ir_base.offset(next as isize);
+        if ir_op_flags[(*insn).op as usize] & IR_OP_FLAG_CONTROL != 0 && (*insn).op1 == ref_ {
+            return next;
+        }
+        p = p.add(1);
+        n -= 1;
+    }
+    debug_assert!(false);
+    IR_UNUSED
+}
+/// CLEAR_USES (ir_private.h:1082-1085).
+pub unsafe fn clear_uses(ctx: *mut ir_ctx, ref_: ir_ref) {
+    (*(*ctx).use_lists.offset(ref_ as isize)).count = 0;
 }
 
 /// ctx->control (ir.h:688): ir_ref in the data/control union
@@ -2799,6 +2910,109 @@ pub unsafe fn ir_list_init(l: *mut ir_list, size: u32) {
 pub unsafe fn ir_list_free(l: *mut ir_list) {
     ir_array_free(&mut (*l).a);
     (*l).len = 0;
+}
+pub unsafe fn ir_list_clear(l: *mut ir_list) { (*l).len = 0; }
+pub unsafe fn ir_list_len(l: *const ir_list) -> u32 { (*l).len }
+pub unsafe fn ir_list_capasity(l: *const ir_list) -> u32 { (*l).a.size }
+pub unsafe fn ir_array_set(a: *mut ir_array, i: u32, val: ir_ref) {
+    if i >= (*a).size { ir_array_grow(a, i + 1); }
+    *(*a).refs.add(i as usize) = val;
+}
+pub unsafe fn ir_list_push(l: *mut ir_list, val: ir_ref) {
+    ir_array_set(&mut (*l).a, (*l).len, val);
+    (*l).len += 1;
+}
+pub unsafe fn ir_list_push_unchecked(l: *mut ir_list, val: ir_ref) {
+    debug_assert!((*l).len < (*l).a.size);
+    *(*l).a.refs.add((*l).len as usize) = val;
+    (*l).len += 1;
+}
+pub unsafe fn ir_list_pop(l: *mut ir_list) -> ir_ref {
+    debug_assert!((*l).len > 0);
+    (*l).len -= 1;
+    ir_array_at(&(*l).a, (*l).len)
+}
+pub unsafe fn ir_list_peek(l: *const ir_list) -> ir_ref {
+    debug_assert!((*l).len > 0);
+    ir_array_at(&(*l).a, (*l).len - 1)
+}
+pub unsafe fn ir_list_at(l: *const ir_list, i: u32) -> ir_ref {
+    debug_assert!(i < (*l).len);
+    ir_array_at(&(*l).a, i)
+}
+
+#[repr(C)]
+pub struct ir_worklist {
+    pub l: ir_list,
+    pub visited: ir_bitset,
+}
+pub unsafe fn ir_worklist_init(w: *mut ir_worklist, size: u32) {
+    ir_list_init(&mut (*w).l, size);
+    (*w).visited = ir_bitset_malloc(size);
+}
+pub unsafe fn ir_worklist_free(w: *mut ir_worklist) {
+    ir_list_free(&mut (*w).l);
+    ir_mem_free((*w).visited as *mut c_void);
+}
+pub unsafe fn ir_worklist_len(w: *const ir_worklist) -> u32 { ir_list_len(&(*w).l) }
+pub unsafe fn ir_worklist_capasity(w: *const ir_worklist) -> u32 { ir_list_capasity(&(*w).l) }
+pub unsafe fn ir_worklist_clear(w: *mut ir_worklist) {
+    ir_list_clear(&mut (*w).l);
+    ir_bitset_clear((*w).visited, ir_bitset_len(ir_worklist_capasity(w)));
+}
+pub unsafe fn ir_worklist_push(w: *mut ir_worklist, val: ir_ref) -> bool {
+    debug_assert!(val >= 0 && (val as u32) < ir_worklist_capasity(w));
+    if ir_bitset_in((*w).visited, val as u32) { return false; }
+    ir_bitset_incl((*w).visited, val as u32);
+    debug_assert!(ir_list_len(&(*w).l) < ir_list_capasity(&(*w).l));
+    ir_list_push_unchecked(&mut (*w).l, val);
+    true
+}
+pub unsafe fn ir_worklist_pop(w: *mut ir_worklist) -> ir_ref { ir_list_pop(&mut (*w).l) }
+pub unsafe fn ir_worklist_peek(w: *const ir_worklist) -> ir_ref { ir_list_peek(&(*w).l) }
+
+#[repr(C)]
+pub struct ir_bitqueue {
+    pub len: u32,
+    pub pos: u32,
+    pub set: ir_bitset,
+}
+pub unsafe fn ir_bitqueue_init(q: *mut ir_bitqueue, n: u32) {
+    (*q).len = ir_bitset_len(n);
+    (*q).pos = (*q).len - 1;
+    (*q).set = ir_bitset_malloc(n);
+}
+pub unsafe fn ir_bitqueue_free(q: *mut ir_bitqueue) {
+    ir_mem_free((*q).set as *mut c_void);
+}
+pub unsafe fn ir_bitqueue_pop(q: *mut ir_bitqueue) -> i32 {
+    let mut i = (*q).pos;
+    let mut p = (*q).set.add(i as usize);
+    loop {
+        let x = *p;
+        if x != 0 {
+            let bit = (IR_BITSET_BITS * i + ir_ntzl(x)) as i32;
+            *p = x & (x - 1);
+            (*q).pos = i;
+            return bit;
+        }
+        p = p.add(1);
+        i += 1;
+        if i >= (*q).len { break; }
+    }
+    (*q).pos = (*q).len - 1;
+    -1
+}
+pub unsafe fn ir_bitqueue_add(q: *mut ir_bitqueue, n: u32) {
+    let i = n / IR_BITSET_BITS;
+    *(*q).set.add(i as usize) |= 1u64 << (n % IR_BITSET_BITS);
+    if i < (*q).pos { (*q).pos = i; }
+}
+pub unsafe fn ir_bitqueue_del(q: *mut ir_bitqueue, n: u32) {
+    ir_bitset_excl((*q).set, n);
+}
+pub unsafe fn ir_bitqueue_in(q: *const ir_bitqueue, n: u32) -> bool {
+    ir_bitset_in((*q).set, n)
 }
 
 #[no_mangle]
