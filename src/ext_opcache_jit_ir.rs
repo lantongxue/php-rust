@@ -950,6 +950,10 @@ pub const IR_BB_OSR_ENTRY_LOADS: u32 = 1 << 8;
 pub const IR_BB_LOOP_WITH_ENTRY: u32 = 1 << 9;
 pub const IR_BB_ALIGN_LOOP: u32 = 1 << 14;
 pub const IR_BB_LOOP_WITH_ENTRY_IN_PREDS: u32 = 1 << 18;
+pub const IR_BB_HAS_PHI: u32 = 1 << 10;
+pub const IR_BB_HAS_PI: u32 = 1 << 11;
+pub const IR_BB_HAS_PARAM: u32 = 1 << 12;
+pub const IR_BB_HAS_VAR: u32 = 1 << 13;
 
 pub const IR_CFG_HAS_LOOPS: u32 = 1 << 0;
 pub const IR_IRREDUCIBLE_CFG: u32 = 1 << 1;
@@ -1033,6 +1037,11 @@ pub unsafe fn ir_input_edges_count(_ctx: *const ir_ctx, insn: *const ir_insn) ->
 /// ir_insn_inputs_to_len (ir_private.h:998-1001).
 pub fn ir_insn_inputs_to_len(inputs_count: u32) -> u32 {
     1 + (inputs_count >> 2)
+}
+
+/// ir_insn_len (ir_private.h:1003-1006).
+pub unsafe fn ir_insn_len(insn: *const ir_insn) -> u32 {
+    ir_insn_inputs_to_len((*insn).inputs_count as u32)
 }
 
 /// ir_insn_op (ir.h:798-802).
@@ -3013,6 +3022,61 @@ pub unsafe fn ir_bitqueue_del(q: *mut ir_bitqueue, n: u32) {
 }
 pub unsafe fn ir_bitqueue_in(q: *const ir_bitqueue, n: u32) -> bool {
     ir_bitset_in((*q).set, n)
+}
+
+/*** Sparse sets (ir_private.h:487-576, always-inline) ***/
+#[repr(C)]
+pub struct ir_sparse_set {
+    pub size: u32,
+    pub len: u32,
+    pub data: *mut u32,
+}
+
+pub unsafe fn ir_sparse_set_init(set: *mut ir_sparse_set, size: u32) {
+    let alloc_size = size as usize * 2 * ::core::mem::size_of::<u32>();
+    (*set).size = size;
+    (*set).len = 0;
+    debug_assert!(size == 0 || alloc_size / size as usize == 2 * ::core::mem::size_of::<u32>());
+    (*set).data = (ir_mem_malloc(alloc_size) as *mut u32).add(size as usize);
+    // IR_DEBUG sparse-part memset not defined in this build.
+}
+pub unsafe fn ir_sparse_set_clear(set: *mut ir_sparse_set) {
+    (*set).len = 0;
+}
+pub unsafe fn ir_sparse_set_free(set: *mut ir_sparse_set) {
+    ir_mem_free((*set).data.sub((*set).size as usize) as *mut c_void);
+}
+pub unsafe fn ir_sparse_set_empty(set: *const ir_sparse_set) -> bool {
+    (*set).len == 0
+}
+pub unsafe fn ir_sparse_set_in(set: *const ir_sparse_set, n: u32) -> bool {
+    // IR_SPARSE_SET_SPARSE(set, n) = data[-1 - (int32_t)n]
+    let idx = *(*set).data.offset(-1 - n as i32 as isize);
+    idx < (*set).len && *(*set).data.add(idx as usize) == n
+}
+pub unsafe fn ir_sparse_set_add(set: *mut ir_sparse_set, n: u32) {
+    debug_assert!(!ir_sparse_set_in(set, n));
+    let idx = (*set).len;
+    (*set).len += 1;
+    *(*set).data.add(idx as usize) = n;
+    *(*set).data.offset(-1 - n as i32 as isize) = idx;
+}
+pub unsafe fn ir_sparse_set_del(set: *mut ir_sparse_set, n: u32) {
+    debug_assert!(ir_sparse_set_in(set, n));
+    let last = *(*set).data.add(((*set).len - 1) as usize);
+    if last != n {
+        let idx = *(*set).data.offset(-1 - n as i32 as isize);
+        *(*set).data.add(idx as usize) = last;
+        *(*set).data.offset(-1 - last as i32 as isize) = idx;
+    }
+    (*set).len -= 1;
+}
+pub unsafe fn ir_sparse_set_pop(set: *mut ir_sparse_set) -> u32 {
+    if (*set).len > 0 {
+        (*set).len -= 1;
+        return *(*set).data.add((*set).len as usize);
+    }
+    u32::MAX // -1: empty set
 }
 
 #[no_mangle]
