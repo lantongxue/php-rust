@@ -164,9 +164,13 @@ dependencies = [
  "php-c2rust-gettext",
  "php-c2rust-gmp",
  "php-c2rust-iconv",
+ "php-c2rust-ldap",
+ "php-c2rust-pgsql",
  "php-c2rust-posix",
  "php-c2rust-shmop",
  "php-c2rust-simplexml",
+ "php-c2rust-snmp",
+ "php-c2rust-sqlite3",
  "php-c2rust-sysvmsg",
  "php-c2rust-sysvsem",
  "php-c2rust-sysvshm",
@@ -209,6 +213,10 @@ name = "php-c2rust-intl"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-ldap"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-lexbor"
 version = "0.1.0"
 dependencies = [
@@ -230,6 +238,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-lexbor-unicode"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-pgsql"
 version = "0.1.0"
 
 [[package]]
@@ -257,6 +269,14 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-skeleton"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-snmp"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-sqlite3"
 version = "0.1.0"
 
 [[package]]

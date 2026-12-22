@@ -60,7 +60,7 @@ pub mod ext_pdo_sqlite_pdo_sqlite;
 pub mod ext_pdo_sqlite_sqlite_driver;
 pub mod ext_pdo_sqlite_sqlite_sql_parser;
 pub mod ext_pdo_sqlite_sqlite_statement;
-pub mod ext_sqlite3_sqlite3;
+pub use php_c2rust_sqlite3::ext_sqlite3_sqlite3; // pure-Rust line: crates/sqlite3
 pub mod ext_mbstring_libmbfl_filters_html_entities;
 pub mod ext_mbstring_libmbfl_filters_mbfilter_7bit;
 pub mod ext_mbstring_libmbfl_filters_mbfilter_base64;
@@ -235,8 +235,8 @@ pub mod ext_pdo_pgsql_pdo_pgsql;
 pub mod ext_pdo_pgsql_pgsql_driver;
 pub mod ext_pdo_pgsql_pgsql_statement;
 pub mod ext_pdo_pgsql_pgsql_sql_parser;
-pub mod ext_ldap_ldap;
-pub mod ext_pgsql_pgsql;
+pub use php_c2rust_ldap::ext_ldap_ldap; // pure-Rust line: crates/ldap
+pub use php_c2rust_pgsql::ext_pgsql_pgsql; // pure-Rust line: crates/pgsql
 // Round 529: bcmath (bcmath.c + 23 libbcmath TUs).
 pub mod ext_bcmath_bcmath;
 pub mod ext_bcmath_libbcmath_src_add;
@@ -355,7 +355,7 @@ pub mod ext_pdo_firebird_pdo_firebird_utils;
 // libsnmp40t64 + libnetsnmptrapd40t64 + snmpd + libsnmp-base +
 // snmp-mibs-downloader + smistrip/libsmi2t64 in tmp/r539/debs,
 // extracted to tmp/r539/root).
-pub mod ext_snmp_snmp;
+pub use php_c2rust_snmp::ext_snmp_snmp; // pure-Rust line: crates/snmp
 // Round 540: ext/enchant (1 C TU; oracle rebuilt --with-enchant
 // via pkg-config enchant-2, libenchant 2.3.3 .debs
 // libenchant-2-dev + libenchant-2-2 + hunspell-en-us +

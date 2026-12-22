@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-snmp"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/snmp translation (1 TU) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: net-snmp libnetsnmp (link line still emitted by crates/ext build.rs)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_snmp"
+path = "src/lib.rs"
+
+[dependencies]
