@@ -121,3 +121,4 @@ pub mod ripemd;
 pub mod whirlpool;
 pub mod tiger;
 pub mod snefru;
+pub mod haval;

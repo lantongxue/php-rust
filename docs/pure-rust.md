@@ -286,3 +286,21 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   （+4，注释字样）、extern "C" 99,736（-2）、*mut
   535,279（-22）；forbid crate 9 个。hash 剩余未抽：
   gost、haval、sha3 胶水层。
+  第 5 轮批次 5（2026-12-22 23:42 CST）：HAVAL
+  128/160/192/224/256 x 3/4/5 pass 共 15 变体流式
+  内核抽入 hash-algorithms 新模块 haval（forbid crate
+  内；上下文布局 state/count/buffer/passes/output/
+  transform 指针槽逐字段一致、serialize spec l8l2b128
+  不变，pass 函数按 (总 pass 数, 当前 pass) 分派，
+  单测 2 个含五种输出长度 oracle 向量与分片一致性），
+  src/ext_hash_haval.rs 由 4275 行缩为薄适配 2447 行。
+  首版冒烟发现 160/192 输出折叠提取漏项（生成脚本只
+  匹配一种 cast 形态），补齐并加向量锁定后复验。
+  构建期间服务重启杀掉首构建与排他锁进程，重新取锁
+  后同配方重建 RC=0（5m35s，修复后复建 11m59s，
+  CPU 节流）。oracle 冒烟 330 行逐字节一致（15 变体
+  长度 0..1000、分片、hash_copy、serialize 往返、
+  hmac）；hash .phpt 86 个 oracle=rust 77 过/2 双边
+  同失败/7 跳。度量：unsafe 101,269（-7）、
+  extern "C" 99,701（-35）、*mut 535,190（-89）；
+  forbid crate 9 个。hash 剩余未抽：gost、sha3 胶水层。

@@ -972,1241 +972,12 @@ pub type php_hash_update_func_t = Option<
 >;
 pub type php_hash_init_func_t =
     Option<unsafe extern "C" fn(*mut ::core::ffi::c_void, *mut HashTable) -> ()>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct PHP_HAVAL_CTX {
-    pub state: [uint32_t; 8],
-    pub count: [uint32_t; 2],
-    pub buffer: [::core::ffi::c_uchar; 128],
-    pub passes: ::core::ffi::c_char,
-    pub output: ::core::ffi::c_short,
-    pub Transform: Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>,
-}
-static mut PADDING: [::core::ffi::c_uchar; 128] = [
-    1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-    0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
-];
-static mut D0: [uint32_t; 8] = [
-    0x243f6a88 as ::core::ffi::c_int as uint32_t,
-    0x85a308d3 as ::core::ffi::c_uint,
-    0x13198a2e as ::core::ffi::c_int as uint32_t,
-    0x3707344 as ::core::ffi::c_int as uint32_t,
-    0xa4093822 as ::core::ffi::c_uint,
-    0x299f31d0 as ::core::ffi::c_int as uint32_t,
-    0x82efa98 as ::core::ffi::c_int as uint32_t,
-    0xec4e6c89 as ::core::ffi::c_uint,
-];
-static mut K2: [uint32_t; 32] = [
-    0x452821e6 as ::core::ffi::c_int as uint32_t,
-    0x38d01377 as ::core::ffi::c_int as uint32_t,
-    0xbe5466cf as ::core::ffi::c_uint,
-    0x34e90c6c as ::core::ffi::c_int as uint32_t,
-    0xc0ac29b7 as ::core::ffi::c_uint,
-    0xc97c50dd as ::core::ffi::c_uint,
-    0x3f84d5b5 as ::core::ffi::c_int as uint32_t,
-    0xb5470917 as ::core::ffi::c_uint,
-    0x9216d5d9 as ::core::ffi::c_uint,
-    0x8979fb1b as ::core::ffi::c_uint,
-    0xd1310ba6 as ::core::ffi::c_uint,
-    0x98dfb5ac as ::core::ffi::c_uint,
-    0x2ffd72db as ::core::ffi::c_int as uint32_t,
-    0xd01adfb7 as ::core::ffi::c_uint,
-    0xb8e1afed as ::core::ffi::c_uint,
-    0x6a267e96 as ::core::ffi::c_int as uint32_t,
-    0xba7c9045 as ::core::ffi::c_uint,
-    0xf12c7f99 as ::core::ffi::c_uint,
-    0x24a19947 as ::core::ffi::c_int as uint32_t,
-    0xb3916cf7 as ::core::ffi::c_uint,
-    0x801f2e2 as ::core::ffi::c_int as uint32_t,
-    0x858efc16 as ::core::ffi::c_uint,
-    0x636920d8 as ::core::ffi::c_int as uint32_t,
-    0x71574e69 as ::core::ffi::c_int as uint32_t,
-    0xa458fea3 as ::core::ffi::c_uint,
-    0xf4933d7e as ::core::ffi::c_uint,
-    0xd95748f as ::core::ffi::c_int as uint32_t,
-    0x728eb658 as ::core::ffi::c_int as uint32_t,
-    0x718bcd58 as ::core::ffi::c_int as uint32_t,
-    0x82154aee as ::core::ffi::c_uint,
-    0x7b54a41d as ::core::ffi::c_int as uint32_t,
-    0xc25a59b5 as ::core::ffi::c_uint,
-];
-static mut K3: [uint32_t; 32] = [
-    0x9c30d539 as ::core::ffi::c_uint,
-    0x2af26013 as ::core::ffi::c_int as uint32_t,
-    0xc5d1b023 as ::core::ffi::c_uint,
-    0x286085f0 as ::core::ffi::c_int as uint32_t,
-    0xca417918 as ::core::ffi::c_uint,
-    0xb8db38ef as ::core::ffi::c_uint,
-    0x8e79dcb0 as ::core::ffi::c_uint,
-    0x603a180e as ::core::ffi::c_int as uint32_t,
-    0x6c9e0e8b as ::core::ffi::c_int as uint32_t,
-    0xb01e8a3e as ::core::ffi::c_uint,
-    0xd71577c1 as ::core::ffi::c_uint,
-    0xbd314b27 as ::core::ffi::c_uint,
-    0x78af2fda as ::core::ffi::c_int as uint32_t,
-    0x55605c60 as ::core::ffi::c_int as uint32_t,
-    0xe65525f3 as ::core::ffi::c_uint,
-    0xaa55ab94 as ::core::ffi::c_uint,
-    0x57489862 as ::core::ffi::c_int as uint32_t,
-    0x63e81440 as ::core::ffi::c_int as uint32_t,
-    0x55ca396a as ::core::ffi::c_int as uint32_t,
-    0x2aab10b6 as ::core::ffi::c_int as uint32_t,
-    0xb4cc5c34 as ::core::ffi::c_uint,
-    0x1141e8ce as ::core::ffi::c_int as uint32_t,
-    0xa15486af as ::core::ffi::c_uint,
-    0x7c72e993 as ::core::ffi::c_int as uint32_t,
-    0xb3ee1411 as ::core::ffi::c_uint,
-    0x636fbc2a as ::core::ffi::c_int as uint32_t,
-    0x2ba9c55d as ::core::ffi::c_int as uint32_t,
-    0x741831f6 as ::core::ffi::c_int as uint32_t,
-    0xce5c3e16 as ::core::ffi::c_uint,
-    0x9b87931e as ::core::ffi::c_uint,
-    0xafd6ba33 as ::core::ffi::c_uint,
-    0x6c24cf5c as ::core::ffi::c_int as uint32_t,
-];
-static mut K4: [uint32_t; 32] = [
-    0x7a325381 as ::core::ffi::c_int as uint32_t,
-    0x28958677 as ::core::ffi::c_int as uint32_t,
-    0x3b8f4898 as ::core::ffi::c_int as uint32_t,
-    0x6b4bb9af as ::core::ffi::c_int as uint32_t,
-    0xc4bfe81b as ::core::ffi::c_uint,
-    0x66282193 as ::core::ffi::c_int as uint32_t,
-    0x61d809cc as ::core::ffi::c_int as uint32_t,
-    0xfb21a991 as ::core::ffi::c_uint,
-    0x487cac60 as ::core::ffi::c_int as uint32_t,
-    0x5dec8032 as ::core::ffi::c_int as uint32_t,
-    0xef845d5d as ::core::ffi::c_uint,
-    0xe98575b1 as ::core::ffi::c_uint,
-    0xdc262302 as ::core::ffi::c_uint,
-    0xeb651b88 as ::core::ffi::c_uint,
-    0x23893e81 as ::core::ffi::c_int as uint32_t,
-    0xd396acc5 as ::core::ffi::c_uint,
-    0xf6d6ff3 as ::core::ffi::c_int as uint32_t,
-    0x83f44239 as ::core::ffi::c_uint,
-    0x2e0b4482 as ::core::ffi::c_int as uint32_t,
-    0xa4842004 as ::core::ffi::c_uint,
-    0x69c8f04a as ::core::ffi::c_int as uint32_t,
-    0x9e1f9b5e as ::core::ffi::c_uint,
-    0x21c66842 as ::core::ffi::c_int as uint32_t,
-    0xf6e96c9a as ::core::ffi::c_uint,
-    0x670c9c61 as ::core::ffi::c_int as uint32_t,
-    0xabd388f0 as ::core::ffi::c_uint,
-    0x6a51a0d2 as ::core::ffi::c_int as uint32_t,
-    0xd8542f68 as ::core::ffi::c_uint,
-    0x960fa728 as ::core::ffi::c_uint,
-    0xab5133a3 as ::core::ffi::c_uint,
-    0x6eef0b6c as ::core::ffi::c_int as uint32_t,
-    0x137a3be4 as ::core::ffi::c_int as uint32_t,
-];
-static mut K5: [uint32_t; 32] = [
-    0xba3bf050 as ::core::ffi::c_uint,
-    0x7efb2a98 as ::core::ffi::c_int as uint32_t,
-    0xa1f1651d as ::core::ffi::c_uint,
-    0x39af0176 as ::core::ffi::c_int as uint32_t,
-    0x66ca593e as ::core::ffi::c_int as uint32_t,
-    0x82430e88 as ::core::ffi::c_uint,
-    0x8cee8619 as ::core::ffi::c_uint,
-    0x456f9fb4 as ::core::ffi::c_int as uint32_t,
-    0x7d84a5c3 as ::core::ffi::c_int as uint32_t,
-    0x3b8b5ebe as ::core::ffi::c_int as uint32_t,
-    0xe06f75d8 as ::core::ffi::c_uint,
-    0x85c12073 as ::core::ffi::c_uint,
-    0x401a449f as ::core::ffi::c_int as uint32_t,
-    0x56c16aa6 as ::core::ffi::c_int as uint32_t,
-    0x4ed3aa62 as ::core::ffi::c_int as uint32_t,
-    0x363f7706 as ::core::ffi::c_int as uint32_t,
-    0x1bfedf72 as ::core::ffi::c_int as uint32_t,
-    0x429b023d as ::core::ffi::c_int as uint32_t,
-    0x37d0d724 as ::core::ffi::c_int as uint32_t,
-    0xd00a1248 as ::core::ffi::c_uint,
-    0xdb0fead3 as ::core::ffi::c_uint,
-    0x49f1c09b as ::core::ffi::c_int as uint32_t,
-    0x75372c9 as ::core::ffi::c_int as uint32_t,
-    0x80991b7b as ::core::ffi::c_uint,
-    0x25d479d8 as ::core::ffi::c_int as uint32_t,
-    0xf6e8def7 as ::core::ffi::c_uint,
-    0xe3fe501a as ::core::ffi::c_uint,
-    0xb6794c3b as ::core::ffi::c_uint,
-    0x976ce0bd as ::core::ffi::c_uint,
-    0x4c006ba as ::core::ffi::c_int as uint32_t,
-    0xc1a94fb6 as ::core::ffi::c_uint,
-    0x409f60c4 as ::core::ffi::c_int as uint32_t,
-];
-static mut I2: [::core::ffi::c_short; 32] = [
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    14 as ::core::ffi::c_int as ::core::ffi::c_short,
-    26 as ::core::ffi::c_int as ::core::ffi::c_short,
-    18 as ::core::ffi::c_int as ::core::ffi::c_short,
-    11 as ::core::ffi::c_int as ::core::ffi::c_short,
-    28 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    16 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    23 as ::core::ffi::c_int as ::core::ffi::c_short,
-    20 as ::core::ffi::c_int as ::core::ffi::c_short,
-    22 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    10 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    8 as ::core::ffi::c_int as ::core::ffi::c_short,
-    30 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    21 as ::core::ffi::c_int as ::core::ffi::c_short,
-    9 as ::core::ffi::c_int as ::core::ffi::c_short,
-    17 as ::core::ffi::c_int as ::core::ffi::c_short,
-    24 as ::core::ffi::c_int as ::core::ffi::c_short,
-    29 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    19 as ::core::ffi::c_int as ::core::ffi::c_short,
-    12 as ::core::ffi::c_int as ::core::ffi::c_short,
-    15 as ::core::ffi::c_int as ::core::ffi::c_short,
-    13 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    25 as ::core::ffi::c_int as ::core::ffi::c_short,
-    31 as ::core::ffi::c_int as ::core::ffi::c_short,
-    27 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut I3: [::core::ffi::c_short; 32] = [
-    19 as ::core::ffi::c_int as ::core::ffi::c_short,
-    9 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    20 as ::core::ffi::c_int as ::core::ffi::c_short,
-    28 as ::core::ffi::c_int as ::core::ffi::c_short,
-    17 as ::core::ffi::c_int as ::core::ffi::c_short,
-    8 as ::core::ffi::c_int as ::core::ffi::c_short,
-    22 as ::core::ffi::c_int as ::core::ffi::c_short,
-    29 as ::core::ffi::c_int as ::core::ffi::c_short,
-    14 as ::core::ffi::c_int as ::core::ffi::c_short,
-    25 as ::core::ffi::c_int as ::core::ffi::c_short,
-    12 as ::core::ffi::c_int as ::core::ffi::c_short,
-    24 as ::core::ffi::c_int as ::core::ffi::c_short,
-    30 as ::core::ffi::c_int as ::core::ffi::c_short,
-    16 as ::core::ffi::c_int as ::core::ffi::c_short,
-    26 as ::core::ffi::c_int as ::core::ffi::c_short,
-    31 as ::core::ffi::c_int as ::core::ffi::c_short,
-    15 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    18 as ::core::ffi::c_int as ::core::ffi::c_short,
-    27 as ::core::ffi::c_int as ::core::ffi::c_short,
-    13 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    21 as ::core::ffi::c_int as ::core::ffi::c_short,
-    10 as ::core::ffi::c_int as ::core::ffi::c_short,
-    23 as ::core::ffi::c_int as ::core::ffi::c_short,
-    11 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut I4: [::core::ffi::c_short; 32] = [
-    24 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    14 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    28 as ::core::ffi::c_int as ::core::ffi::c_short,
-    23 as ::core::ffi::c_int as ::core::ffi::c_short,
-    26 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    30 as ::core::ffi::c_int as ::core::ffi::c_short,
-    20 as ::core::ffi::c_int as ::core::ffi::c_short,
-    18 as ::core::ffi::c_int as ::core::ffi::c_short,
-    25 as ::core::ffi::c_int as ::core::ffi::c_short,
-    19 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    22 as ::core::ffi::c_int as ::core::ffi::c_short,
-    11 as ::core::ffi::c_int as ::core::ffi::c_short,
-    31 as ::core::ffi::c_int as ::core::ffi::c_short,
-    21 as ::core::ffi::c_int as ::core::ffi::c_short,
-    8 as ::core::ffi::c_int as ::core::ffi::c_short,
-    27 as ::core::ffi::c_int as ::core::ffi::c_short,
-    12 as ::core::ffi::c_int as ::core::ffi::c_short,
-    9 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    29 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    15 as ::core::ffi::c_int as ::core::ffi::c_short,
-    17 as ::core::ffi::c_int as ::core::ffi::c_short,
-    10 as ::core::ffi::c_int as ::core::ffi::c_short,
-    16 as ::core::ffi::c_int as ::core::ffi::c_short,
-    13 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut I5: [::core::ffi::c_short; 32] = [
-    27 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    21 as ::core::ffi::c_int as ::core::ffi::c_short,
-    26 as ::core::ffi::c_int as ::core::ffi::c_short,
-    17 as ::core::ffi::c_int as ::core::ffi::c_short,
-    11 as ::core::ffi::c_int as ::core::ffi::c_short,
-    20 as ::core::ffi::c_int as ::core::ffi::c_short,
-    29 as ::core::ffi::c_int as ::core::ffi::c_short,
-    19 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    12 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    13 as ::core::ffi::c_int as ::core::ffi::c_short,
-    8 as ::core::ffi::c_int as ::core::ffi::c_short,
-    31 as ::core::ffi::c_int as ::core::ffi::c_short,
-    10 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    9 as ::core::ffi::c_int as ::core::ffi::c_short,
-    14 as ::core::ffi::c_int as ::core::ffi::c_short,
-    30 as ::core::ffi::c_int as ::core::ffi::c_short,
-    18 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    28 as ::core::ffi::c_int as ::core::ffi::c_short,
-    24 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    23 as ::core::ffi::c_int as ::core::ffi::c_short,
-    16 as ::core::ffi::c_int as ::core::ffi::c_short,
-    22 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    25 as ::core::ffi::c_int as ::core::ffi::c_short,
-    15 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut M0: [::core::ffi::c_short; 32] = [
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut M1: [::core::ffi::c_short; 32] = [
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut M2: [::core::ffi::c_short; 32] = [
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut M3: [::core::ffi::c_short; 32] = [
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut M4: [::core::ffi::c_short; 32] = [
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut M5: [::core::ffi::c_short; 32] = [
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut M6: [::core::ffi::c_short; 32] = [
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-static mut M7: [::core::ffi::c_short; 32] = [
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-    7 as ::core::ffi::c_int as ::core::ffi::c_short,
-    6 as ::core::ffi::c_int as ::core::ffi::c_short,
-    5 as ::core::ffi::c_int as ::core::ffi::c_short,
-    4 as ::core::ffi::c_int as ::core::ffi::c_short,
-    3 as ::core::ffi::c_int as ::core::ffi::c_short,
-    2 as ::core::ffi::c_int as ::core::ffi::c_short,
-    1 as ::core::ffi::c_int as ::core::ffi::c_short,
-    0 as ::core::ffi::c_int as ::core::ffi::c_short,
-];
-unsafe extern "C" fn Encode(
-    mut output: *mut ::core::ffi::c_uchar,
-    mut input: *mut uint32_t,
-    mut len: ::core::ffi::c_uint,
-) {
-    let mut i: ::core::ffi::c_uint = 0;
-    let mut j: ::core::ffi::c_uint = 0;
-    i = 0 as ::core::ffi::c_uint;
-    j = 0 as ::core::ffi::c_uint;
-    while j < len {
-        *output.offset(j as isize) =
-            (*input.offset(i as isize) & 0xff as uint32_t) as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(1 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 8 as ::core::ffi::c_int & 0xff as uint32_t)
-                as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(2 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 16 as ::core::ffi::c_int & 0xff as uint32_t)
-                as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(3 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 24 as ::core::ffi::c_int & 0xff as uint32_t)
-                as ::core::ffi::c_uchar;
-        i = i.wrapping_add(1);
-        j = j.wrapping_add(4 as ::core::ffi::c_uint);
-    }
-}
-unsafe extern "C" fn Decode(
-    mut output: *mut uint32_t,
-    mut input: *const ::core::ffi::c_uchar,
-    mut len: ::core::ffi::c_uint,
-) {
-    let mut i: ::core::ffi::c_uint = 0;
-    let mut j: ::core::ffi::c_uint = 0;
-    i = 0 as ::core::ffi::c_uint;
-    j = 0 as ::core::ffi::c_uint;
-    while j < len {
-        *output.offset(i as isize) = *input.offset(j as isize) as uint32_t
-            | (*input.offset(j.wrapping_add(1 as ::core::ffi::c_uint) as isize) as uint32_t)
-                << 8 as ::core::ffi::c_int
-            | (*input.offset(j.wrapping_add(2 as ::core::ffi::c_uint) as isize) as uint32_t)
-                << 16 as ::core::ffi::c_int
-            | (*input.offset(j.wrapping_add(3 as ::core::ffi::c_uint) as isize) as uint32_t)
-                << 24 as ::core::ffi::c_int;
-        i = i.wrapping_add(1);
-        j = j.wrapping_add(4 as ::core::ffi::c_uint);
-    }
-}
-unsafe extern "C" fn PHP_3HAVALTransform(
-    mut state: *mut uint32_t,
-    mut block: *const ::core::ffi::c_uchar,
-) {
-    let mut E: [uint32_t; 8] = [0; 8];
-    let mut x: [uint32_t; 32] = [0; 32];
-    let mut i: ::core::ffi::c_int = 0;
-    Decode(
-        &raw mut x as *mut uint32_t,
-        block as *const ::core::ffi::c_uchar,
-        128 as ::core::ffi::c_uint,
-    );
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        E[i as usize] = *state.offset(i as isize);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] =
-            ((E[M2[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M6[i as usize] as usize] & E[M0[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M4[i as usize] as usize])
-                >> 7 as ::core::ffi::c_int
-                | (E[M2[i as usize] as usize] & E[M3[i as usize] as usize]
-                    ^ E[M6[i as usize] as usize] & E[M0[i as usize] as usize]
-                    ^ E[M5[i as usize] as usize] & E[M1[i as usize] as usize]
-                    ^ E[M4[i as usize] as usize] & E[M2[i as usize] as usize]
-                    ^ E[M4[i as usize] as usize])
-                    << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-                .wrapping_add(
-                    E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                        | E[M7[i as usize] as usize]
-                            << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-                )
-                .wrapping_add(x[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] = ((E
-            [M3[i as usize] as usize]
-            & E[M5[i as usize] as usize]
-            & E[M0[i as usize] as usize]
-            ^ E[M5[i as usize] as usize]
-                & E[M1[i as usize] as usize]
-                & E[M2[i as usize] as usize]
-            ^ E[M3[i as usize] as usize] & E[M5[i as usize] as usize]
-            ^ E[M3[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M5[i as usize] as usize] & E[M4[i as usize] as usize]
-            ^ E[M0[i as usize] as usize] & E[M2[i as usize] as usize]
-            ^ E[M1[i as usize] as usize] & E[M2[i as usize] as usize]
-            ^ E[M6[i as usize] as usize] & E[M5[i as usize] as usize]
-            ^ E[M6[i as usize] as usize])
-            >> 7 as ::core::ffi::c_int
-            | (E[M3[i as usize] as usize]
-                & E[M5[i as usize] as usize]
-                & E[M0[i as usize] as usize]
-                ^ E[M5[i as usize] as usize]
-                    & E[M1[i as usize] as usize]
-                    & E[M2[i as usize] as usize]
-                ^ E[M3[i as usize] as usize] & E[M5[i as usize] as usize]
-                ^ E[M3[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M4[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M1[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M6[i as usize] as usize] & E[M5[i as usize] as usize]
-                ^ E[M6[i as usize] as usize])
-                << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-            .wrapping_add(
-                E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                    | E[M7[i as usize] as usize]
-                        << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-            )
-            .wrapping_add(x[I2[i as usize] as usize])
-            .wrapping_add(K2[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] = ((E
-            [M5[i as usize] as usize]
-            & E[M4[i as usize] as usize]
-            & E[M3[i as usize] as usize]
-            ^ E[M5[i as usize] as usize] & E[M2[i as usize] as usize]
-            ^ E[M4[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M3[i as usize] as usize] & E[M6[i as usize] as usize]
-            ^ E[M0[i as usize] as usize] & E[M3[i as usize] as usize]
-            ^ E[M0[i as usize] as usize])
-            >> 7 as ::core::ffi::c_int
-            | (E[M5[i as usize] as usize]
-                & E[M4[i as usize] as usize]
-                & E[M3[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M3[i as usize] as usize] & E[M6[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M0[i as usize] as usize])
-                << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-            .wrapping_add(
-                E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                    | E[M7[i as usize] as usize]
-                        << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-            )
-            .wrapping_add(x[I3[i as usize] as usize])
-            .wrapping_add(K3[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        let ref mut fresh0 = *state.offset(i as isize);
-        *fresh0 = (*fresh0).wrapping_add(E[i as usize]);
-        i += 1;
-    }
-    explicit_bzero(
-        &raw mut x as *mut uint32_t as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<[uint32_t; 32]>() as size_t,
-    );
-}
-unsafe extern "C" fn PHP_4HAVALTransform(
-    mut state: *mut uint32_t,
-    mut block: *const ::core::ffi::c_uchar,
-) {
-    let mut E: [uint32_t; 8] = [0; 8];
-    let mut x: [uint32_t; 32] = [0; 32];
-    let mut i: ::core::ffi::c_int = 0;
-    Decode(
-        &raw mut x as *mut uint32_t,
-        block as *const ::core::ffi::c_uchar,
-        128 as ::core::ffi::c_uint,
-    );
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        E[i as usize] = *state.offset(i as isize);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] =
-            ((E[M3[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M6[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M0[i as usize] as usize])
-                >> 7 as ::core::ffi::c_int
-                | (E[M3[i as usize] as usize] & E[M1[i as usize] as usize]
-                    ^ E[M5[i as usize] as usize] & E[M6[i as usize] as usize]
-                    ^ E[M4[i as usize] as usize] & E[M2[i as usize] as usize]
-                    ^ E[M0[i as usize] as usize] & E[M3[i as usize] as usize]
-                    ^ E[M0[i as usize] as usize])
-                    << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-                .wrapping_add(
-                    E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                        | E[M7[i as usize] as usize]
-                            << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-                )
-                .wrapping_add(x[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] = ((E
-            [M6[i as usize] as usize]
-            & E[M1[i as usize] as usize]
-            & E[M0[i as usize] as usize]
-            ^ E[M1[i as usize] as usize]
-                & E[M2[i as usize] as usize]
-                & E[M5[i as usize] as usize]
-            ^ E[M6[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M6[i as usize] as usize] & E[M2[i as usize] as usize]
-            ^ E[M1[i as usize] as usize] & E[M3[i as usize] as usize]
-            ^ E[M0[i as usize] as usize] & E[M5[i as usize] as usize]
-            ^ E[M2[i as usize] as usize] & E[M5[i as usize] as usize]
-            ^ E[M4[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M4[i as usize] as usize])
-            >> 7 as ::core::ffi::c_int
-            | (E[M6[i as usize] as usize]
-                & E[M1[i as usize] as usize]
-                & E[M0[i as usize] as usize]
-                ^ E[M1[i as usize] as usize]
-                    & E[M2[i as usize] as usize]
-                    & E[M5[i as usize] as usize]
-                ^ E[M6[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M6[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M1[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M5[i as usize] as usize]
-                ^ E[M2[i as usize] as usize] & E[M5[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M4[i as usize] as usize])
-                << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-            .wrapping_add(
-                E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                    | E[M7[i as usize] as usize]
-                        << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-            )
-            .wrapping_add(x[I2[i as usize] as usize])
-            .wrapping_add(K2[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] = ((E
-            [M2[i as usize] as usize]
-            & E[M0[i as usize] as usize]
-            & E[M6[i as usize] as usize]
-            ^ E[M2[i as usize] as usize] & E[M3[i as usize] as usize]
-            ^ E[M0[i as usize] as usize] & E[M4[i as usize] as usize]
-            ^ E[M6[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M5[i as usize] as usize] & E[M6[i as usize] as usize]
-            ^ E[M5[i as usize] as usize])
-            >> 7 as ::core::ffi::c_int
-            | (E[M2[i as usize] as usize]
-                & E[M0[i as usize] as usize]
-                & E[M6[i as usize] as usize]
-                ^ E[M2[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M4[i as usize] as usize]
-                ^ E[M6[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M6[i as usize] as usize]
-                ^ E[M5[i as usize] as usize])
-                << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-            .wrapping_add(
-                E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                    | E[M7[i as usize] as usize]
-                        << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-            )
-            .wrapping_add(x[I3[i as usize] as usize])
-            .wrapping_add(K3[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] = ((E
-            [M1[i as usize] as usize]
-            & E[M2[i as usize] as usize]
-            & E[M5[i as usize] as usize]
-            ^ E[M2[i as usize] as usize]
-                & E[M0[i as usize] as usize]
-                & E[M4[i as usize] as usize]
-            ^ E[M5[i as usize] as usize]
-                & E[M0[i as usize] as usize]
-                & E[M6[i as usize] as usize]
-            ^ E[M1[i as usize] as usize] & E[M0[i as usize] as usize]
-            ^ E[M2[i as usize] as usize] & E[M6[i as usize] as usize]
-            ^ E[M5[i as usize] as usize] & E[M0[i as usize] as usize]
-            ^ E[M5[i as usize] as usize] & E[M4[i as usize] as usize]
-            ^ E[M5[i as usize] as usize] & E[M6[i as usize] as usize]
-            ^ E[M0[i as usize] as usize] & E[M4[i as usize] as usize]
-            ^ E[M0[i as usize] as usize] & E[M6[i as usize] as usize]
-            ^ E[M3[i as usize] as usize] & E[M0[i as usize] as usize]
-            ^ E[M3[i as usize] as usize])
-            >> 7 as ::core::ffi::c_int
-            | (E[M1[i as usize] as usize]
-                & E[M2[i as usize] as usize]
-                & E[M5[i as usize] as usize]
-                ^ E[M2[i as usize] as usize]
-                    & E[M0[i as usize] as usize]
-                    & E[M4[i as usize] as usize]
-                ^ E[M5[i as usize] as usize]
-                    & E[M0[i as usize] as usize]
-                    & E[M6[i as usize] as usize]
-                ^ E[M1[i as usize] as usize] & E[M0[i as usize] as usize]
-                ^ E[M2[i as usize] as usize] & E[M6[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M0[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M4[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M6[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M4[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M6[i as usize] as usize]
-                ^ E[M3[i as usize] as usize] & E[M0[i as usize] as usize]
-                ^ E[M3[i as usize] as usize])
-                << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-            .wrapping_add(
-                E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                    | E[M7[i as usize] as usize]
-                        << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-            )
-            .wrapping_add(x[I4[i as usize] as usize])
-            .wrapping_add(K4[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        let ref mut fresh1 = *state.offset(i as isize);
-        *fresh1 = (*fresh1).wrapping_add(E[i as usize]);
-        i += 1;
-    }
-    explicit_bzero(
-        &raw mut x as *mut uint32_t as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<[uint32_t; 32]>() as size_t,
-    );
-}
-unsafe extern "C" fn PHP_5HAVALTransform(
-    mut state: *mut uint32_t,
-    mut block: *const ::core::ffi::c_uchar,
-) {
-    let mut E: [uint32_t; 8] = [0; 8];
-    let mut x: [uint32_t; 32] = [0; 32];
-    let mut i: ::core::ffi::c_int = 0;
-    Decode(
-        &raw mut x as *mut uint32_t,
-        block as *const ::core::ffi::c_uchar,
-        128 as ::core::ffi::c_uint,
-    );
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        E[i as usize] = *state.offset(i as isize);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] =
-            ((E[M2[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M4[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M6[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M6[i as usize] as usize])
-                >> 7 as ::core::ffi::c_int
-                | (E[M2[i as usize] as usize] & E[M1[i as usize] as usize]
-                    ^ E[M5[i as usize] as usize] & E[M4[i as usize] as usize]
-                    ^ E[M0[i as usize] as usize] & E[M3[i as usize] as usize]
-                    ^ E[M6[i as usize] as usize] & E[M2[i as usize] as usize]
-                    ^ E[M6[i as usize] as usize])
-                    << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-                .wrapping_add(
-                    E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                        | E[M7[i as usize] as usize]
-                            << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-                )
-                .wrapping_add(x[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] = ((E
-            [M4[i as usize] as usize]
-            & E[M3[i as usize] as usize]
-            & E[M0[i as usize] as usize]
-            ^ E[M3[i as usize] as usize]
-                & E[M1[i as usize] as usize]
-                & E[M2[i as usize] as usize]
-            ^ E[M4[i as usize] as usize] & E[M3[i as usize] as usize]
-            ^ E[M4[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M3[i as usize] as usize] & E[M6[i as usize] as usize]
-            ^ E[M0[i as usize] as usize] & E[M2[i as usize] as usize]
-            ^ E[M1[i as usize] as usize] & E[M2[i as usize] as usize]
-            ^ E[M5[i as usize] as usize] & E[M3[i as usize] as usize]
-            ^ E[M5[i as usize] as usize])
-            >> 7 as ::core::ffi::c_int
-            | (E[M4[i as usize] as usize]
-                & E[M3[i as usize] as usize]
-                & E[M0[i as usize] as usize]
-                ^ E[M3[i as usize] as usize]
-                    & E[M1[i as usize] as usize]
-                    & E[M2[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M3[i as usize] as usize] & E[M6[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M1[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M5[i as usize] as usize])
-                << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-            .wrapping_add(
-                E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                    | E[M7[i as usize] as usize]
-                        << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-            )
-            .wrapping_add(x[I2[i as usize] as usize])
-            .wrapping_add(K2[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] = ((E
-            [M1[i as usize] as usize]
-            & E[M3[i as usize] as usize]
-            & E[M4[i as usize] as usize]
-            ^ E[M1[i as usize] as usize] & E[M0[i as usize] as usize]
-            ^ E[M3[i as usize] as usize] & E[M6[i as usize] as usize]
-            ^ E[M4[i as usize] as usize] & E[M2[i as usize] as usize]
-            ^ E[M5[i as usize] as usize] & E[M4[i as usize] as usize]
-            ^ E[M5[i as usize] as usize])
-            >> 7 as ::core::ffi::c_int
-            | (E[M1[i as usize] as usize]
-                & E[M3[i as usize] as usize]
-                & E[M4[i as usize] as usize]
-                ^ E[M1[i as usize] as usize] & E[M0[i as usize] as usize]
-                ^ E[M3[i as usize] as usize] & E[M6[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M5[i as usize] as usize] & E[M4[i as usize] as usize]
-                ^ E[M5[i as usize] as usize])
-                << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-            .wrapping_add(
-                E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                    | E[M7[i as usize] as usize]
-                        << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-            )
-            .wrapping_add(x[I3[i as usize] as usize])
-            .wrapping_add(K3[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] = ((E
-            [M4[i as usize] as usize]
-            & E[M0[i as usize] as usize]
-            & E[M2[i as usize] as usize]
-            ^ E[M0[i as usize] as usize]
-                & E[M3[i as usize] as usize]
-                & E[M5[i as usize] as usize]
-            ^ E[M2[i as usize] as usize]
-                & E[M3[i as usize] as usize]
-                & E[M1[i as usize] as usize]
-            ^ E[M4[i as usize] as usize] & E[M3[i as usize] as usize]
-            ^ E[M0[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M2[i as usize] as usize] & E[M3[i as usize] as usize]
-            ^ E[M2[i as usize] as usize] & E[M5[i as usize] as usize]
-            ^ E[M2[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M3[i as usize] as usize] & E[M5[i as usize] as usize]
-            ^ E[M3[i as usize] as usize] & E[M1[i as usize] as usize]
-            ^ E[M6[i as usize] as usize] & E[M3[i as usize] as usize]
-            ^ E[M6[i as usize] as usize])
-            >> 7 as ::core::ffi::c_int
-            | (E[M4[i as usize] as usize]
-                & E[M0[i as usize] as usize]
-                & E[M2[i as usize] as usize]
-                ^ E[M0[i as usize] as usize]
-                    & E[M3[i as usize] as usize]
-                    & E[M5[i as usize] as usize]
-                ^ E[M2[i as usize] as usize]
-                    & E[M3[i as usize] as usize]
-                    & E[M1[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M0[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M2[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M2[i as usize] as usize] & E[M5[i as usize] as usize]
-                ^ E[M2[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M3[i as usize] as usize] & E[M5[i as usize] as usize]
-                ^ E[M3[i as usize] as usize] & E[M1[i as usize] as usize]
-                ^ E[M6[i as usize] as usize] & E[M3[i as usize] as usize]
-                ^ E[M6[i as usize] as usize])
-                << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-            .wrapping_add(
-                E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                    | E[M7[i as usize] as usize]
-                        << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-            )
-            .wrapping_add(x[I4[i as usize] as usize])
-            .wrapping_add(K4[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 32 as ::core::ffi::c_int {
-        E[(7 as ::core::ffi::c_int - i % 8 as ::core::ffi::c_int) as usize] =
-            ((E[M3[i as usize] as usize] & E[M0[i as usize] as usize]
-                ^ E[M4[i as usize] as usize] & E[M5[i as usize] as usize]
-                ^ E[M6[i as usize] as usize] & E[M2[i as usize] as usize]
-                ^ E[M1[i as usize] as usize]
-                    & E[M3[i as usize] as usize]
-                    & E[M4[i as usize] as usize]
-                    & E[M6[i as usize] as usize]
-                ^ E[M1[i as usize] as usize] & E[M5[i as usize] as usize]
-                ^ E[M1[i as usize] as usize])
-                >> 7 as ::core::ffi::c_int
-                | (E[M3[i as usize] as usize] & E[M0[i as usize] as usize]
-                    ^ E[M4[i as usize] as usize] & E[M5[i as usize] as usize]
-                    ^ E[M6[i as usize] as usize] & E[M2[i as usize] as usize]
-                    ^ E[M1[i as usize] as usize]
-                        & E[M3[i as usize] as usize]
-                        & E[M4[i as usize] as usize]
-                        & E[M6[i as usize] as usize]
-                    ^ E[M1[i as usize] as usize] & E[M5[i as usize] as usize]
-                    ^ E[M1[i as usize] as usize])
-                    << 32 as ::core::ffi::c_int - 7 as ::core::ffi::c_int)
-                .wrapping_add(
-                    E[M7[i as usize] as usize] >> 11 as ::core::ffi::c_int
-                        | E[M7[i as usize] as usize]
-                            << 32 as ::core::ffi::c_int - 11 as ::core::ffi::c_int,
-                )
-                .wrapping_add(x[I5[i as usize] as usize])
-                .wrapping_add(K5[i as usize]);
-        i += 1;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        let ref mut fresh2 = *state.offset(i as isize);
-        *fresh2 = (*fresh2).wrapping_add(E[i as usize]);
-        i += 1;
-    }
-    explicit_bzero(
-        &raw mut x as *mut uint32_t as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<[uint32_t; 32]>() as size_t,
-    );
-}
+// Thin FFI adapters over the safe kernel in
+// php_hash_algorithms::haval (forbid(unsafe_code) crate). The
+// context layout (state, count, buffer, passes, output,
+// transform pointer slot) is preserved exactly, so the
+// serialize spec is unchanged; dispatch is by pass count.
+pub type PHP_HAVAL_CTX = php_hash_algorithms::haval::HavalContext;
 #[no_mangle]
 pub static mut php_hash_3haval128_ops: php_hash_ops = _php_hash_ops {
     algo: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2226,47 +997,11 @@ pub static mut php_hash_3haval128_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL128Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 3 as ::core::ffi::c_char;
-    (*context).output = 128 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_3HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
-}
-#[no_mangle]
-pub unsafe extern "C" fn PHP_3HAVAL160Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
-) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 3 as ::core::ffi::c_char;
-    (*context).output = 160 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_3HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(3, 128)) };
 }
 #[no_mangle]
 pub static mut php_hash_3haval160_ops: php_hash_ops = _php_hash_ops {
@@ -2286,6 +1021,14 @@ pub static mut php_hash_3haval160_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 #[no_mangle]
+pub unsafe extern "C" fn PHP_3HAVAL160Init(
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
+) {
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(3, 160)) };
+}
+#[no_mangle]
 pub static mut php_hash_3haval192_ops: php_hash_ops = _php_hash_ops {
     algo: ::core::ptr::null::<::core::ffi::c_char>(),
     hash_init: None,
@@ -2304,25 +1047,11 @@ pub static mut php_hash_3haval192_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL192Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 3 as ::core::ffi::c_char;
-    (*context).output = 192 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_3HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(3, 192)) };
 }
 #[no_mangle]
 pub static mut php_hash_3haval224_ops: php_hash_ops = _php_hash_ops {
@@ -2343,25 +1072,11 @@ pub static mut php_hash_3haval224_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL224Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 3 as ::core::ffi::c_char;
-    (*context).output = 224 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_3HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(3, 224)) };
 }
 #[no_mangle]
 pub static mut php_hash_3haval256_ops: php_hash_ops = _php_hash_ops {
@@ -2382,25 +1097,11 @@ pub static mut php_hash_3haval256_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_3HAVAL256Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 3 as ::core::ffi::c_char;
-    (*context).output = 256 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_3HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(3, 256)) };
 }
 #[no_mangle]
 pub static mut php_hash_4haval128_ops: php_hash_ops = _php_hash_ops {
@@ -2421,25 +1122,11 @@ pub static mut php_hash_4haval128_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL128Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 4 as ::core::ffi::c_char;
-    (*context).output = 128 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_4HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(4, 128)) };
 }
 #[no_mangle]
 pub static mut php_hash_4haval160_ops: php_hash_ops = _php_hash_ops {
@@ -2460,47 +1147,11 @@ pub static mut php_hash_4haval160_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL160Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 4 as ::core::ffi::c_char;
-    (*context).output = 160 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_4HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
-}
-#[no_mangle]
-pub unsafe extern "C" fn PHP_4HAVAL192Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
-) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 4 as ::core::ffi::c_char;
-    (*context).output = 192 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_4HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(4, 160)) };
 }
 #[no_mangle]
 pub static mut php_hash_4haval192_ops: php_hash_ops = _php_hash_ops {
@@ -2520,26 +1171,12 @@ pub static mut php_hash_4haval192_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 #[no_mangle]
-pub unsafe extern "C" fn PHP_4HAVAL224Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+pub unsafe extern "C" fn PHP_4HAVAL192Init(
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 4 as ::core::ffi::c_char;
-    (*context).output = 224 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_4HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(4, 192)) };
 }
 #[no_mangle]
 pub static mut php_hash_4haval224_ops: php_hash_ops = _php_hash_ops {
@@ -2559,6 +1196,14 @@ pub static mut php_hash_4haval224_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 #[no_mangle]
+pub unsafe extern "C" fn PHP_4HAVAL224Init(
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
+) {
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(4, 224)) };
+}
+#[no_mangle]
 pub static mut php_hash_4haval256_ops: php_hash_ops = _php_hash_ops {
     algo: ::core::ptr::null::<::core::ffi::c_char>(),
     hash_init: None,
@@ -2577,25 +1222,11 @@ pub static mut php_hash_4haval256_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_4HAVAL256Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 4 as ::core::ffi::c_char;
-    (*context).output = 256 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_4HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(4, 256)) };
 }
 #[no_mangle]
 pub static mut php_hash_5haval128_ops: php_hash_ops = _php_hash_ops {
@@ -2616,47 +1247,11 @@ pub static mut php_hash_5haval128_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL128Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 5 as ::core::ffi::c_char;
-    (*context).output = 128 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_5HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
-}
-#[no_mangle]
-pub unsafe extern "C" fn PHP_5HAVAL160Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
-) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 5 as ::core::ffi::c_char;
-    (*context).output = 160 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_5HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(5, 128)) };
 }
 #[no_mangle]
 pub static mut php_hash_5haval160_ops: php_hash_ops = _php_hash_ops {
@@ -2676,26 +1271,12 @@ pub static mut php_hash_5haval160_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 #[no_mangle]
-pub unsafe extern "C" fn PHP_5HAVAL192Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+pub unsafe extern "C" fn PHP_5HAVAL160Init(
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 5 as ::core::ffi::c_char;
-    (*context).output = 192 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_5HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(5, 160)) };
 }
 #[no_mangle]
 pub static mut php_hash_5haval192_ops: php_hash_ops = _php_hash_ops {
@@ -2715,26 +1296,12 @@ pub static mut php_hash_5haval192_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 #[no_mangle]
-pub unsafe extern "C" fn PHP_5HAVAL224Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+pub unsafe extern "C" fn PHP_5HAVAL192Init(
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 5 as ::core::ffi::c_char;
-    (*context).output = 224 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_5HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(5, 192)) };
 }
 #[no_mangle]
 pub static mut php_hash_5haval224_ops: php_hash_ops = _php_hash_ops {
@@ -2754,6 +1321,14 @@ pub static mut php_hash_5haval224_ops: php_hash_ops = _php_hash_ops {
     context_align: 0,
 };
 #[no_mangle]
+pub unsafe extern "C" fn PHP_5HAVAL224Init(
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
+) {
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(5, 224)) };
+}
+#[no_mangle]
 pub static mut php_hash_5haval256_ops: php_hash_ops = _php_hash_ops {
     algo: ::core::ptr::null::<::core::ffi::c_char>(),
     hash_init: None,
@@ -2772,477 +1347,74 @@ pub static mut php_hash_5haval256_ops: php_hash_ops = _php_hash_ops {
 };
 #[no_mangle]
 pub unsafe extern "C" fn PHP_5HAVAL256Init(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut args: *mut HashTable,
+    context: *mut PHP_HAVAL_CTX,
+    _args: *mut HashTable,
 ) {
-    let mut i: ::core::ffi::c_int = 0;
-    (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
-    (*context).count[0 as ::core::ffi::c_int as usize] =
-        (*context).count[1 as ::core::ffi::c_int as usize];
-    i = 0 as ::core::ffi::c_int;
-    while i < 8 as ::core::ffi::c_int {
-        (*context).state[i as usize] = D0[i as usize];
-        i += 1;
-    }
-    (*context).passes = 5 as ::core::ffi::c_char;
-    (*context).output = 256 as ::core::ffi::c_short;
-    (*context).Transform = Some(
-        PHP_5HAVALTransform
-            as unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> (),
-    )
-        as Option<unsafe extern "C" fn(*mut uint32_t, *const ::core::ffi::c_uchar) -> ()>;
+    // Zend provides a writable, appropriately aligned context.
+    unsafe { context.write(PHP_HAVAL_CTX::new(5, 256)) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_HAVALUpdate(
-    mut context: *mut PHP_HAVAL_CTX,
-    mut input: *const ::core::ffi::c_uchar,
-    mut inputLen: size_t,
+    context: *mut PHP_HAVAL_CTX,
+    input: *const ::core::ffi::c_uchar,
+    input_len: size_t,
 ) {
-    let mut index: ::core::ffi::c_uint = 0;
-    let mut partLen: ::core::ffi::c_uint = 0;
-    let mut i: size_t = 0;
-    index = ((*context).count[0 as ::core::ffi::c_int as usize] >> 3 as ::core::ffi::c_int
-        & 0x7f as uint32_t) as ::core::ffi::c_uint;
-    (*context).count[0 as ::core::ffi::c_int as usize] = (*context).count
-        [0 as ::core::ffi::c_int as usize]
-        .wrapping_add((inputLen as uint32_t) << 3 as ::core::ffi::c_int);
-    if (*context).count[0 as ::core::ffi::c_int as usize]
-        < (inputLen as uint32_t) << 3 as ::core::ffi::c_int
-    {
-        (*context).count[1 as ::core::ffi::c_int as usize] =
-            (*context).count[1 as ::core::ffi::c_int as usize].wrapping_add(1);
+    if input_len == 0 {
+        return;
     }
-    (*context).count[1 as ::core::ffi::c_int as usize] = (*context).count
-        [1 as ::core::ffi::c_int as usize]
-        .wrapping_add((inputLen >> 29 as ::core::ffi::c_int) as uint32_t);
-    partLen = (128 as ::core::ffi::c_uint).wrapping_sub(index);
-    if inputLen >= partLen as size_t {
-        memcpy(
-            (&raw mut (*context).buffer as *mut ::core::ffi::c_uchar).offset(index as isize)
-                as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-            input as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_void,
-            partLen as size_t,
-        );
-        (*context).Transform.expect("non-null function pointer")(
-            &raw mut (*context).state as *mut uint32_t,
-            &raw mut (*context).buffer as *mut ::core::ffi::c_uchar as *const ::core::ffi::c_uchar,
-        );
-        i = partLen as size_t;
-        while i.wrapping_add(127 as size_t) < inputLen {
-            (*context).Transform.expect("non-null function pointer")(
-                &raw mut (*context).state as *mut uint32_t,
-                input.offset(i as isize) as *const ::core::ffi::c_uchar,
-            );
-            i = i.wrapping_add(128 as size_t);
-        }
-        index = 0 as ::core::ffi::c_uint;
-    } else {
-        i = 0 as size_t;
-    }
-    memcpy(
-        (&raw mut (*context).buffer as *mut ::core::ffi::c_uchar).offset(index as isize)
-            as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        input.offset(i as isize) as *const ::core::ffi::c_uchar as *mut ::core::ffi::c_uchar
-            as *const ::core::ffi::c_void,
-        inputLen.wrapping_sub(i),
-    );
+    // Zend supplies a valid input range disjoint from the live context.
+    let bytes = unsafe { ::core::slice::from_raw_parts(input, input_len) };
+    unsafe { (&mut *context).update(bytes) };
 }
-pub const PHP_HASH_HAVAL_VERSION: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL128Final(
-    mut digest: *mut ::core::ffi::c_uchar,
-    mut context: *mut PHP_HAVAL_CTX,
+    digest: *mut ::core::ffi::c_uchar,
+    context: *mut PHP_HAVAL_CTX,
 ) {
-    let mut bits: [::core::ffi::c_uchar; 10] = [0; 10];
-    let mut index: ::core::ffi::c_uint = 0;
-    let mut padLen: ::core::ffi::c_uint = 0;
-    bits[0 as ::core::ffi::c_int as usize] = (PHP_HASH_HAVAL_VERSION & 0x7 as ::core::ffi::c_int
-        | ((*context).passes as ::core::ffi::c_int & 0x7 as ::core::ffi::c_int)
-            << 3 as ::core::ffi::c_int
-        | ((*context).output as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int)
-            << 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    bits[1 as ::core::ffi::c_int as usize] = ((*context).output as ::core::ffi::c_int
-        >> 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    Encode(
-        (&raw mut bits as *mut ::core::ffi::c_uchar).offset(2 as ::core::ffi::c_int as isize),
-        &raw mut (*context).count as *mut uint32_t,
-        8 as ::core::ffi::c_uint,
-    );
-    index = ((*context).count[0 as ::core::ffi::c_int as usize] >> 3 as ::core::ffi::c_int
-        & 0x7f as uint32_t) as ::core::ffi::c_uint;
-    padLen = if index < 118 as ::core::ffi::c_uint {
-        (118 as ::core::ffi::c_uint).wrapping_sub(index)
-    } else {
-        (246 as ::core::ffi::c_uint).wrapping_sub(index)
-    };
-    PHP_HAVALUpdate(
-        context,
-        &raw const PADDING as *const ::core::ffi::c_uchar,
-        padLen as size_t,
-    );
-    PHP_HAVALUpdate(
-        context,
-        &raw mut bits as *mut ::core::ffi::c_uchar,
-        10 as size_t,
-    );
-    (*context).state[3 as ::core::ffi::c_int as usize] =
-        ((*context).state[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            ((*context).state[7 as ::core::ffi::c_int as usize] & 0xff000000 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0xff0000 as uint32_t
-                | (*context).state[5 as ::core::ffi::c_int as usize] & 0xff00 as uint32_t
-                | (*context).state[4 as ::core::ffi::c_int as usize] & 0xff as uint32_t)
-                as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    (*context).state[2 as ::core::ffi::c_int as usize] =
-        ((*context).state[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            (((*context).state[7 as ::core::ffi::c_int as usize] & 0xff0000 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0xff00 as uint32_t
-                | (*context).state[5 as ::core::ffi::c_int as usize] & 0xff as uint32_t)
-                << 8 as ::core::ffi::c_int
-                | ((*context).state[4 as ::core::ffi::c_int as usize] & 0xff000000 as uint32_t)
-                    >> 24 as ::core::ffi::c_int) as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    (*context).state[1 as ::core::ffi::c_int as usize] =
-        ((*context).state[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            (((*context).state[7 as ::core::ffi::c_int as usize] & 0xff00 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0xff as uint32_t)
-                << 16 as ::core::ffi::c_int
-                | ((*context).state[5 as ::core::ffi::c_int as usize] & 0xff000000 as uint32_t
-                    | (*context).state[4 as ::core::ffi::c_int as usize] & 0xff0000 as uint32_t)
-                    >> 16 as ::core::ffi::c_int) as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    (*context).state[0 as ::core::ffi::c_int as usize] =
-        ((*context).state[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            (((*context).state[7 as ::core::ffi::c_int as usize] & 0xff as uint32_t)
-                << 24 as ::core::ffi::c_int
-                | ((*context).state[6 as ::core::ffi::c_int as usize] & 0xff000000 as uint32_t
-                    | (*context).state[5 as ::core::ffi::c_int as usize] & 0xff0000 as uint32_t
-                    | (*context).state[4 as ::core::ffi::c_int as usize] & 0xff00 as uint32_t)
-                    >> 8 as ::core::ffi::c_int) as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    Encode(
-        digest,
-        &raw mut (*context).state as *mut uint32_t,
-        16 as ::core::ffi::c_uint,
-    );
-    explicit_bzero(
-        context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-    );
+    let mut output = [0 as ::core::ffi::c_uchar; 16];
+    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    // Zend reserves 16 output bytes.
+    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL160Final(
-    mut digest: *mut ::core::ffi::c_uchar,
-    mut context: *mut PHP_HAVAL_CTX,
+    digest: *mut ::core::ffi::c_uchar,
+    context: *mut PHP_HAVAL_CTX,
 ) {
-    let mut bits: [::core::ffi::c_uchar; 10] = [0; 10];
-    let mut index: ::core::ffi::c_uint = 0;
-    let mut padLen: ::core::ffi::c_uint = 0;
-    bits[0 as ::core::ffi::c_int as usize] = (PHP_HASH_HAVAL_VERSION & 0x7 as ::core::ffi::c_int
-        | ((*context).passes as ::core::ffi::c_int & 0x7 as ::core::ffi::c_int)
-            << 3 as ::core::ffi::c_int
-        | ((*context).output as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int)
-            << 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    bits[1 as ::core::ffi::c_int as usize] = ((*context).output as ::core::ffi::c_int
-        >> 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    Encode(
-        (&raw mut bits as *mut ::core::ffi::c_uchar).offset(2 as ::core::ffi::c_int as isize),
-        &raw mut (*context).count as *mut uint32_t,
-        8 as ::core::ffi::c_uint,
-    );
-    index = ((*context).count[0 as ::core::ffi::c_int as usize] >> 3 as ::core::ffi::c_int
-        & 0x7f as uint32_t) as ::core::ffi::c_uint;
-    padLen = if index < 118 as ::core::ffi::c_uint {
-        (118 as ::core::ffi::c_uint).wrapping_sub(index)
-    } else {
-        (246 as ::core::ffi::c_uint).wrapping_sub(index)
-    };
-    PHP_HAVALUpdate(
-        context,
-        &raw const PADDING as *const ::core::ffi::c_uchar,
-        padLen as size_t,
-    );
-    PHP_HAVALUpdate(
-        context,
-        &raw mut bits as *mut ::core::ffi::c_uchar,
-        10 as size_t,
-    );
-    (*context).state[4 as ::core::ffi::c_int as usize] =
-        ((*context).state[4 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            (((*context).state[7 as ::core::ffi::c_int as usize] & 0xfe000000 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0x1f80000 as uint32_t
-                | (*context).state[5 as ::core::ffi::c_int as usize] & 0x7f000 as uint32_t)
-                >> 12 as ::core::ffi::c_int) as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    (*context).state[3 as ::core::ffi::c_int as usize] =
-        (*context).state[3 as ::core::ffi::c_int as usize].wrapping_add(
-            ((*context).state[7 as ::core::ffi::c_int as usize] & 0x1f80000 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0x7f000 as uint32_t
-                | (*context).state[5 as ::core::ffi::c_int as usize] & 0xfc0 as uint32_t)
-                >> 6 as ::core::ffi::c_int,
-        );
-    (*context).state[2 as ::core::ffi::c_int as usize] =
-        (*context).state[2 as ::core::ffi::c_int as usize].wrapping_add(
-            (*context).state[7 as ::core::ffi::c_int as usize] & 0x7f000 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0xfc0 as uint32_t
-                | (*context).state[5 as ::core::ffi::c_int as usize] & 0x3f as uint32_t,
-        );
-    (*context).state[1 as ::core::ffi::c_int as usize] =
-        ((*context).state[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            (((*context).state[7 as ::core::ffi::c_int as usize] & 0xfc0 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0x3f as uint32_t
-                | (*context).state[5 as ::core::ffi::c_int as usize] & 0xfe000000 as uint32_t)
-                >> 25 as ::core::ffi::c_int
-                | ((*context).state[7 as ::core::ffi::c_int as usize] & 0xfc0 as uint32_t
-                    | (*context).state[6 as ::core::ffi::c_int as usize] & 0x3f as uint32_t
-                    | (*context).state[5 as ::core::ffi::c_int as usize] & 0xfe000000 as uint32_t)
-                    << 32 as ::core::ffi::c_int - 25 as ::core::ffi::c_int)
-                as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    (*context).state[0 as ::core::ffi::c_int as usize] =
-        ((*context).state[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            (((*context).state[7 as ::core::ffi::c_int as usize] & 0x3f as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0xfe000000 as uint32_t
-                | (*context).state[5 as ::core::ffi::c_int as usize] & 0x1f80000 as uint32_t)
-                >> 19 as ::core::ffi::c_int
-                | ((*context).state[7 as ::core::ffi::c_int as usize] & 0x3f as uint32_t
-                    | (*context).state[6 as ::core::ffi::c_int as usize] & 0xfe000000 as uint32_t
-                    | (*context).state[5 as ::core::ffi::c_int as usize] & 0x1f80000 as uint32_t)
-                    << 32 as ::core::ffi::c_int - 19 as ::core::ffi::c_int)
-                as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    Encode(
-        digest,
-        &raw mut (*context).state as *mut uint32_t,
-        20 as ::core::ffi::c_uint,
-    );
-    explicit_bzero(
-        context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-    );
+    let mut output = [0 as ::core::ffi::c_uchar; 20];
+    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    // Zend reserves 20 output bytes.
+    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL192Final(
-    mut digest: *mut ::core::ffi::c_uchar,
-    mut context: *mut PHP_HAVAL_CTX,
+    digest: *mut ::core::ffi::c_uchar,
+    context: *mut PHP_HAVAL_CTX,
 ) {
-    let mut bits: [::core::ffi::c_uchar; 10] = [0; 10];
-    let mut index: ::core::ffi::c_uint = 0;
-    let mut padLen: ::core::ffi::c_uint = 0;
-    bits[0 as ::core::ffi::c_int as usize] = (PHP_HASH_HAVAL_VERSION & 0x7 as ::core::ffi::c_int
-        | ((*context).passes as ::core::ffi::c_int & 0x7 as ::core::ffi::c_int)
-            << 3 as ::core::ffi::c_int
-        | ((*context).output as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int)
-            << 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    bits[1 as ::core::ffi::c_int as usize] = ((*context).output as ::core::ffi::c_int
-        >> 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    Encode(
-        (&raw mut bits as *mut ::core::ffi::c_uchar).offset(2 as ::core::ffi::c_int as isize),
-        &raw mut (*context).count as *mut uint32_t,
-        8 as ::core::ffi::c_uint,
-    );
-    index = ((*context).count[0 as ::core::ffi::c_int as usize] >> 3 as ::core::ffi::c_int
-        & 0x7f as uint32_t) as ::core::ffi::c_uint;
-    padLen = if index < 118 as ::core::ffi::c_uint {
-        (118 as ::core::ffi::c_uint).wrapping_sub(index)
-    } else {
-        (246 as ::core::ffi::c_uint).wrapping_sub(index)
-    };
-    PHP_HAVALUpdate(
-        context,
-        &raw const PADDING as *const ::core::ffi::c_uchar,
-        padLen as size_t,
-    );
-    PHP_HAVALUpdate(
-        context,
-        &raw mut bits as *mut ::core::ffi::c_uchar,
-        10 as size_t,
-    );
-    (*context).state[5 as ::core::ffi::c_int as usize] =
-        ((*context).state[5 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            (((*context).state[7 as ::core::ffi::c_int as usize] & 0xfc000000 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0x3e00000 as uint32_t)
-                >> 21 as ::core::ffi::c_int) as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    (*context).state[4 as ::core::ffi::c_int as usize] =
-        (*context).state[4 as ::core::ffi::c_int as usize].wrapping_add(
-            ((*context).state[7 as ::core::ffi::c_int as usize] & 0x3e00000 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0x1f0000 as uint32_t)
-                >> 16 as ::core::ffi::c_int,
-        );
-    (*context).state[3 as ::core::ffi::c_int as usize] =
-        (*context).state[3 as ::core::ffi::c_int as usize].wrapping_add(
-            ((*context).state[7 as ::core::ffi::c_int as usize] & 0x1f0000 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0xfc00 as uint32_t)
-                >> 10 as ::core::ffi::c_int,
-        );
-    (*context).state[2 as ::core::ffi::c_int as usize] =
-        (*context).state[2 as ::core::ffi::c_int as usize].wrapping_add(
-            ((*context).state[7 as ::core::ffi::c_int as usize] & 0xfc00 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0x3e0 as uint32_t)
-                >> 5 as ::core::ffi::c_int,
-        );
-    (*context).state[1 as ::core::ffi::c_int as usize] =
-        (*context).state[1 as ::core::ffi::c_int as usize].wrapping_add(
-            (*context).state[7 as ::core::ffi::c_int as usize] & 0x3e0 as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0x1f as uint32_t,
-        );
-    (*context).state[0 as ::core::ffi::c_int as usize] =
-        ((*context).state[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint).wrapping_add(
-            (((*context).state[7 as ::core::ffi::c_int as usize] & 0x1f as uint32_t
-                | (*context).state[6 as ::core::ffi::c_int as usize] & 0xfc000000 as uint32_t)
-                >> 26 as ::core::ffi::c_int
-                | ((*context).state[7 as ::core::ffi::c_int as usize] & 0x1f as uint32_t
-                    | (*context).state[6 as ::core::ffi::c_int as usize] & 0xfc000000 as uint32_t)
-                    << 32 as ::core::ffi::c_int - 26 as ::core::ffi::c_int)
-                as ::core::ffi::c_uint,
-        ) as uint32_t as uint32_t;
-    Encode(
-        digest,
-        &raw mut (*context).state as *mut uint32_t,
-        24 as ::core::ffi::c_uint,
-    );
-    explicit_bzero(
-        context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-    );
+    let mut output = [0 as ::core::ffi::c_uchar; 24];
+    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    // Zend reserves 24 output bytes.
+    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL224Final(
-    mut digest: *mut ::core::ffi::c_uchar,
-    mut context: *mut PHP_HAVAL_CTX,
+    digest: *mut ::core::ffi::c_uchar,
+    context: *mut PHP_HAVAL_CTX,
 ) {
-    let mut bits: [::core::ffi::c_uchar; 10] = [0; 10];
-    let mut index: ::core::ffi::c_uint = 0;
-    let mut padLen: ::core::ffi::c_uint = 0;
-    bits[0 as ::core::ffi::c_int as usize] = (PHP_HASH_HAVAL_VERSION & 0x7 as ::core::ffi::c_int
-        | ((*context).passes as ::core::ffi::c_int & 0x7 as ::core::ffi::c_int)
-            << 3 as ::core::ffi::c_int
-        | ((*context).output as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int)
-            << 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    bits[1 as ::core::ffi::c_int as usize] = ((*context).output as ::core::ffi::c_int
-        >> 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    Encode(
-        (&raw mut bits as *mut ::core::ffi::c_uchar).offset(2 as ::core::ffi::c_int as isize),
-        &raw mut (*context).count as *mut uint32_t,
-        8 as ::core::ffi::c_uint,
-    );
-    index = ((*context).count[0 as ::core::ffi::c_int as usize] >> 3 as ::core::ffi::c_int
-        & 0x7f as uint32_t) as ::core::ffi::c_uint;
-    padLen = if index < 118 as ::core::ffi::c_uint {
-        (118 as ::core::ffi::c_uint).wrapping_sub(index)
-    } else {
-        (246 as ::core::ffi::c_uint).wrapping_sub(index)
-    };
-    PHP_HAVALUpdate(
-        context,
-        &raw const PADDING as *const ::core::ffi::c_uchar,
-        padLen as size_t,
-    );
-    PHP_HAVALUpdate(
-        context,
-        &raw mut bits as *mut ::core::ffi::c_uchar,
-        10 as size_t,
-    );
-    (*context).state[6 as ::core::ffi::c_int as usize] = (*context).state
-        [6 as ::core::ffi::c_int as usize]
-        .wrapping_add((*context).state[7 as ::core::ffi::c_int as usize] & 0xf as uint32_t);
-    (*context).state[5 as ::core::ffi::c_int as usize] =
-        (*context).state[5 as ::core::ffi::c_int as usize].wrapping_add(
-            (*context).state[7 as ::core::ffi::c_int as usize] >> 4 as ::core::ffi::c_int
-                & 0x1f as uint32_t,
-        );
-    (*context).state[4 as ::core::ffi::c_int as usize] =
-        (*context).state[4 as ::core::ffi::c_int as usize].wrapping_add(
-            (*context).state[7 as ::core::ffi::c_int as usize] >> 9 as ::core::ffi::c_int
-                & 0xf as uint32_t,
-        );
-    (*context).state[3 as ::core::ffi::c_int as usize] =
-        (*context).state[3 as ::core::ffi::c_int as usize].wrapping_add(
-            (*context).state[7 as ::core::ffi::c_int as usize] >> 13 as ::core::ffi::c_int
-                & 0x1f as uint32_t,
-        );
-    (*context).state[2 as ::core::ffi::c_int as usize] =
-        (*context).state[2 as ::core::ffi::c_int as usize].wrapping_add(
-            (*context).state[7 as ::core::ffi::c_int as usize] >> 18 as ::core::ffi::c_int
-                & 0xf as uint32_t,
-        );
-    (*context).state[1 as ::core::ffi::c_int as usize] =
-        (*context).state[1 as ::core::ffi::c_int as usize].wrapping_add(
-            (*context).state[7 as ::core::ffi::c_int as usize] >> 22 as ::core::ffi::c_int
-                & 0x1f as uint32_t,
-        );
-    (*context).state[0 as ::core::ffi::c_int as usize] =
-        (*context).state[0 as ::core::ffi::c_int as usize].wrapping_add(
-            (*context).state[7 as ::core::ffi::c_int as usize] >> 27 as ::core::ffi::c_int
-                & 0x1f as uint32_t,
-        );
-    Encode(
-        digest,
-        &raw mut (*context).state as *mut uint32_t,
-        28 as ::core::ffi::c_uint,
-    );
-    explicit_bzero(
-        context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-    );
+    let mut output = [0 as ::core::ffi::c_uchar; 28];
+    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    // Zend reserves 28 output bytes.
+    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL256Final(
-    mut digest: *mut ::core::ffi::c_uchar,
-    mut context: *mut PHP_HAVAL_CTX,
+    digest: *mut ::core::ffi::c_uchar,
+    context: *mut PHP_HAVAL_CTX,
 ) {
-    let mut bits: [::core::ffi::c_uchar; 10] = [0; 10];
-    let mut index: ::core::ffi::c_uint = 0;
-    let mut padLen: ::core::ffi::c_uint = 0;
-    bits[0 as ::core::ffi::c_int as usize] = (PHP_HASH_HAVAL_VERSION & 0x7 as ::core::ffi::c_int
-        | ((*context).passes as ::core::ffi::c_int & 0x7 as ::core::ffi::c_int)
-            << 3 as ::core::ffi::c_int
-        | ((*context).output as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int)
-            << 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    bits[1 as ::core::ffi::c_int as usize] = ((*context).output as ::core::ffi::c_int
-        >> 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_uchar;
-    Encode(
-        (&raw mut bits as *mut ::core::ffi::c_uchar).offset(2 as ::core::ffi::c_int as isize),
-        &raw mut (*context).count as *mut uint32_t,
-        8 as ::core::ffi::c_uint,
-    );
-    index = ((*context).count[0 as ::core::ffi::c_int as usize] >> 3 as ::core::ffi::c_int
-        & 0x7f as uint32_t) as ::core::ffi::c_uint;
-    padLen = if index < 118 as ::core::ffi::c_uint {
-        (118 as ::core::ffi::c_uint).wrapping_sub(index)
-    } else {
-        (246 as ::core::ffi::c_uint).wrapping_sub(index)
-    };
-    PHP_HAVALUpdate(
-        context,
-        &raw const PADDING as *const ::core::ffi::c_uchar,
-        padLen as size_t,
-    );
-    PHP_HAVALUpdate(
-        context,
-        &raw mut bits as *mut ::core::ffi::c_uchar,
-        10 as size_t,
-    );
-    Encode(
-        digest,
-        &raw mut (*context).state as *mut uint32_t,
-        32 as ::core::ffi::c_uint,
-    );
-    explicit_bzero(
-        context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        ::core::mem::size_of::<PHP_HAVAL_CTX>() as size_t,
-    );
+    let mut output = [0 as ::core::ffi::c_uchar; 32];
+    unsafe { (&mut *context).finalize_and_clear(&mut output) };
+    // Zend reserves 32 output bytes.
+    unsafe { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
 pub const PHP_HAVAL_SPEC: [::core::ffi::c_char; 9] =
     unsafe { ::core::mem::transmute::<[u8; 9], [::core::ffi::c_char; 9]>(*b"l8l2b128\0") };
