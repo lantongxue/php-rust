@@ -258,3 +258,17 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   99,740（-1）、*mut 535,389（-21）；forbid crate 9 个。
   hash 剩余未抽：gost、haval、snefru、tiger、sha3
   胶水层。
+  第 5 轮批次 3（2026-12-22 22:50 CST）：Tiger 3/4
+  pass 流式内核抽入 hash-algorithms 新模块 tiger
+  （forbid crate 内；四张 256 项 S-box 表合并存储，
+  上下文布局 state/passed/buffer/length/passes 位域
+  逐字段一致、serialize spec q3qb64l 不变，单测 2 个
+  含 oracle 向量与分片一致性），src/ext_hash_tiger.rs
+  由 9479 行缩为薄适配（删约 7938 行，变换此前在
+  Update/Finalize 内联展开多份）。构建 RC=0（4m52s）。
+  oracle 冒烟 186 行逐字节一致（六变体长度
+  0..1000、分片、hash_copy、serialize 往返、hmac）；
+  hash .phpt 86 个 oracle=rust 77 过/2 双边同失败/7 跳。
+  度量：unsafe 101,272（+9，注释字样）、extern "C"
+  99,738（-2）、*mut 535,301（-88）；forbid crate 9 个。
+  hash 剩余未抽：gost、haval、snefru、sha3 胶水层。
