@@ -125,3 +125,13 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   提交 e70c51e、409025c。下一步：2 小时检查点合并主线
   R560（43644ff），然后继续 standard 剩余函数与 hash
   剩余算法提取。
+- 第 3 轮（2026-12-22）：2 小时检查点合并主线 R560
+  （`43644ff`，OPcache JIT 第 3 阶段 ir.c 翻译），冲突仅
+  NOTES.md 一文件（主线 R560 节与 pure 轮次记录并存），
+  README 以主线为准、pure 状态更新至 R560。验证：php
+  构建 RC=0（opt-level=0/codegen-units=64，12m27s），
+  php -m 与 R559 合并后逐字节一致（71 模块），hash .phpt
+  86 个 oracle=rust 77 过/2 双边同失败/7 跳，无新增 Rust
+  独有失败。度量：unsafe 101,837（+142，主线 JIT 新代码
+  带入）、extern "C" 99,903（+111）、*mut 537,543；
+  forbid crate 9 个不变。随后继续 standard 剩余函数提取。

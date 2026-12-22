@@ -18607,6 +18607,104 @@ remain queued. Main only; refactor/pure-rust not
 touched this round. Push scope: the five new
 src/ext_opcache_jit_ir*.rs, src/lib.rs, README, NOTES.
 
+
+Round 560 (2026-12-22): OPcache JIT stage 3 — rest of
+ir.c except the folding engine, translated and
+compile-wired behind the degrade. Deviation recorded
+again: phpinfo Rust identifier + H11 exit-code fix
+remain queued; this round was assigned JIT stage 3 per
+the R558/R559 staged plan.
+
+Scope split, honestly: ir.c is 3,444 lines but its
+folding engine (ir_folding/ir_fold/ir_fold0-3 with
+_ir_fold_cse/_ir_fold_cast, ir.c:861-1105) #includes
+ir_fold.h (3,599 lines, 995 patterns) plus the
+generated ir_fold_hash.h (4,622 lines). That plus the
+rest did not fit one round; c2rust on ir.c was tried
+and its relooper exploded ir_folding to ~2.26M lines,
+unusable. Landed now (src/ext_opcache_jit_ir.rs grows
+1,715 -> 4,440 lines): buffer growth/init/free/
+truncate, unique/typed/sym const families with the
+const hash + rehash, proto_0-5/proto, emit/emit0-3,
+emit_N/set_op/get_op, param/var/bind,
+ir_build_def_use_lists, the use-list family,
+ir_replace/ir_update_op, ir_array_*/ir_list_*,
+ir_check_partial_aliasing + find_aliasing load/vload/
+store/vstore (incl. dead-store elimination), and the
+_ir_* construction API (PARAM/VAR/PHI/START/ENTRY/
+BEGIN/IF+branches/END/MERGE/END_LIST/PHI_LIST/LOOP/
+CALL+TAILCALL families/SWITCH/CASE/RETURN/IJMP/IGOTO/
+GUARD/GUARD_NOT/SNAPSHOT/EXITCALL/ALLOCA/AFREE/
+VSTORE/VLOAD_v/VSTORE_v/TLS/RLOAD/RSTORE/STORE/
+LOAD_v/STORE_v/VA family/BLOCK_BEGIN) with
+_ir_fold_condition + ir_check_dominating_predicates.
+nm against the C ir.o: 152 of ir.c's 163 exported
+symbols present; exactly 11 left for stage 3b:
+ir_folding, ir_fold, ir_fold0, ir_fold1, ir_fold2,
+ir_fold3, _ir_DIV, _ir_MOD, _ir_ADD_OFFSET, _ir_VLOAD,
+_ir_LOAD (the last five are direct ir_fold dependents;
+_VSTORE/_STORE landed since they only need the alias
+search). No stubs for the left set, no fake enable:
+gen-shim literal check still exactly the three
+zend_jit_op_array/script/blacklist_function abort
+stubs. ctx->control writes only the low 4 bytes of
+the union slot, as C does.
+
+Unit probe vs C: R559 probe extended with
+construct/alias sections (init/const dedup+unique/
+proto family/emit/builders/IF-MERGE-PHI/LOOP/SWITCH/
+PHI_LIST/bind, full ctx dumps, def-use lists + edits,
+truncate, no-folding RETURN/TAILCALL/ENTRY/IGOTO/
+IJMP/UNREACHABLE, grow+rehash over 200 consts/insns,
+partial aliasing, store/load + vstore/vload
+forwarding, dead-store elimination, guarded store,
+array/list). Outputs byte-identical, 1,455 lines,
+same md5. Probe notes: dump skips prev_const of
+IR_NULL/IR_FALSE/IR_TRUE (C leaves it uninitialized);
+the ir_check bad-op mutation now uses op 120 instead
+of 200 because C reads ir_op_flags[200] out of bounds
+(UB, R559 deviation) and the adjacent byte changed
+with the larger probe binary.
+
+Local tests: baseline builds all RC=0; first baseline
+run killed by a service restart mid-scanner-A
+(symlinks + PostgreSQL/snmpd/firebird/enchant env
+restored), rerun on the same binaries first complete
+1,187/1,190 — A 759 + 3 environment failures
+(round538 firebird, round539 snmp, round540 enchant;
+all three pass on single rerun after env restore, so
+baseline steady 1,190/1,190), B 339, small 89.
+Final builds all RC=0; first final run also killed
+by a service restart mid-scanner-A, env restored
+again and tests rerun on the same binaries: first
+complete 1,190/1,191 — A 762/763 (known R65 server
+head-size flake, single rerun passes; new e2e
+passes), B 339/339, small 89/89, steady 1,191/1,191. Scanner B md5 unchanged
+81f9e1ac7afef016cfd2b3cc0a734875. New e2e
+round560_jit_stage3_ir_construction_alias (A 763).
+
+Merged .phpt (sum asserted 22,765, uncovered 39
+com_dotnet Windows-only explicitly not done):
+oracle 19,677 pass / 310 fail / 2,778 skip, Rust
+19,679 / 308 / notrun 0, rust-only 2 first run,
+oracle-only 4, both-fail 306. rust-only steady 0:
+bug70198 (known parallel server flake) passes on
+slice rerun; proc_open_array was environment — the
+restart dropped the /usr/lib library symlinks, so
+its explicit-env child php could not load
+libMagickWand et al.; symlinks restored + ldconfig,
+single rerun passes both sides. Opcache chunk
+1,075: oracle 321/0/754, Rust identical. First-run numbers
+kept.
+
+Next: JIT stage 3b — folding engine (ir_fold.h +
+ir_fold_hash.h) and its five dependents, then
+ir_cfg/ir_dump/ir_gcm/ir_sccp/ir_ra and the
+ir_emit.c/DynASM decision, still behind the degrade;
+phpinfo Rust identifier + H11 remain queued. Main
+only; refactor/pure-rust not touched this round.
+Push scope: src/ext_opcache_jit_ir.rs, README, NOTES.
+
 ## refactor/pure-rust round 1 (2026-12-22): takeover + merge R541-R559
 
 Pure-Rust line taken over in an isolated clone; main workspace
