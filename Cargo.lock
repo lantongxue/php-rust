@@ -160,11 +160,15 @@ dependencies = [
  "php-c2rust-calendar",
  "php-c2rust-enchant",
  "php-c2rust-exif",
+ "php-c2rust-ffi",
  "php-c2rust-ftp",
+ "php-c2rust-gd",
  "php-c2rust-gettext",
  "php-c2rust-gmp",
  "php-c2rust-iconv",
  "php-c2rust-ldap",
+ "php-c2rust-odbc",
+ "php-c2rust-pcntl",
  "php-c2rust-pgsql",
  "php-c2rust-posix",
  "php-c2rust-shmop",
@@ -182,6 +186,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "php-c2rust-ffi"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-fpm"
 version = "0.1.0"
 dependencies = [
@@ -190,6 +198,10 @@ dependencies = [
 
 [[package]]
 name = "php-c2rust-ftp"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-gd"
 version = "0.1.0"
 
 [[package]]
@@ -238,6 +250,14 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-lexbor-unicode"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-odbc"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-pcntl"
 version = "0.1.0"
 
 [[package]]

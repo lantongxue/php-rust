@@ -34,5 +34,9 @@ php-c2rust-ldap = { path = "../ldap" }
 php-c2rust-pgsql = { path = "../pgsql" }
 php-c2rust-snmp = { path = "../snmp" }
 php-c2rust-sqlite3 = { path = "../sqlite3" }
+php-c2rust-gd = { path = "../gd" }
+php-c2rust-odbc = { path = "../odbc" }
+php-c2rust-pcntl = { path = "../pcntl" }
+php-c2rust-ffi = { path = "../ffi" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }

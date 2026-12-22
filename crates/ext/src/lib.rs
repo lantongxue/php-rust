@@ -15,7 +15,7 @@
 //! New extension modules land here, not in the main crate.
 
 // Round 535: local long-double (x87 80-bit) type for ext/ffi.
-pub mod f128;
+pub use php_c2rust_ffi::f128; // pure-Rust line: crates/ffi
 pub mod ext_mysqli_mysqli;
 pub mod ext_mysqli_mysqli_api;
 pub mod ext_mysqli_mysqli_driver;
@@ -192,8 +192,8 @@ pub mod ext_lexbor_shs;
 pub mod ext_lexbor_str;
 pub mod ext_lexbor_strtod;
 pub mod ext_lexbor_memory;
-pub mod ext_gd_gd;
-pub mod ext_gd_gd_compat;
+pub use php_c2rust_gd::ext_gd_gd; // pure-Rust line: crates/gd
+pub use php_c2rust_gd::ext_gd_gd_compat; // pure-Rust line: crates/gd
 pub mod ext_filter_filter;
 pub mod ext_filter_callback_filter;
 pub mod ext_filter_logical_filters;
@@ -213,9 +213,9 @@ pub mod ext_phar_zip;
 pub use php_c2rust_iconv::ext_iconv_iconv;
 pub mod ext_tokenizer_tokenizer;
 #[cfg(unix)]
-pub mod ext_pcntl_pcntl;
+pub use php_c2rust_pcntl::ext_pcntl_pcntl; // pure-Rust line: crates/pcntl
 #[cfg(unix)]
-pub mod ext_pcntl_php_signal;
+pub use php_c2rust_pcntl::ext_pcntl_php_signal; // pure-Rust line: crates/pcntl
 #[cfg(unix)]
 pub use php_c2rust_posix::ext_posix_posix; // pure-Rust line: crates/posix
 // Round 527: sodium (2 TUs) + calendar (8 TUs) + exif (1 TU).
@@ -325,13 +325,13 @@ pub mod ext_dba_libflatfile_flatfile;
 pub mod ext_dba_libinifile_inifile;
 // Round 535: ext/ffi (2 C TUs; oracle rebuilt --with-ffi,
 // system libffi 3.4.6, ffi.h in the multiarch include dir).
-pub mod ext_ffi_ffi;
-pub mod ext_ffi_ffi_parser;
+pub use php_c2rust_ffi::ext_ffi_ffi; // pure-Rust line: crates/ffi
+pub use php_c2rust_ffi::ext_ffi_ffi_parser; // pure-Rust line: crates/ffi
 // Round 536: ext/odbc (2 C TUs + main/php_odbc_utils.c;
 // oracle rebuilt --with-unixODBC=<tmp/r536/root/usr>,
 // unixODBC 2.3.12 .debs in tmp/r536/debs).
-pub mod ext_odbc_php_odbc;
-pub mod ext_odbc_odbc_utils;
+pub use php_c2rust_odbc::ext_odbc_php_odbc; // pure-Rust line: crates/odbc
+pub use php_c2rust_odbc::ext_odbc_odbc_utils; // pure-Rust line: crates/odbc
 pub mod main_php_odbc_utils;
 // Round 537: ext/tidy (1 C TU; oracle rebuilt
 // --with-tidy=<tmp/r537/root/usr>, libtidy 5.6.0 .debs

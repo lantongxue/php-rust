@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-odbc"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/odbc translation (2 TUs) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: unixODBC libodbc (link line still emitted by crates/ext build.rs)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_odbc"
+path = "src/lib.rs"
+
+[dependencies]
