@@ -10,35 +10,36 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-22，第 560 轮）
+## 当前状态（2026-12-22，第 561 轮）
 
-- 第 560 轮完成：**OPcache JIT 第 3 阶段**（ir.c
-  其余部分除折叠引擎外，JIT 本身仍降级禁用，
-  不假装启用）。构造/常量/proto/emit、use 列表、
-  array/list、别名分析与 `_ir_*` 构造 API 忠实
-  手写翻译并编译接通（`ext_opcache_jit_ir.rs`
-  1,715 → 4,440 行）；nm 核实 ir.c 163 个导出
-  符号已落地 152 个，只剩折叠引擎 11 个
-  （ir_folding/ir_fold/ir_fold0-3 及
-  _ir_DIV/_ir_MOD/_ir_ADD_OFFSET/_ir_VLOAD/
-  _ir_LOAD，需 ir_fold.h 3,599 行 + 生成表
-  4,622 行，留第 3b 阶段，无 stub）。单元探针
-  与独立编译的 C 版 IR 库逐字节一致（1,455 行）。
-- 本地测试首跑 **1,190/1,191**（A 762 过 + 1 个
-  已知 R65 服务器抖动、单跑通过，含新 e2e；
-  B 339、小目标 89；基线首跑完整 1,187/1,190
-  含 3 个重启后环境失败，恢复后单跑全过，
-  稳态 1,190/1,190；本轮两次被服务重启打断
-  后恢复重跑，如实记录）。
+- 第 561 轮完成：**OPcache JIT 第 3b 阶段折叠
+  引擎**（JIT 本身仍降级禁用，不假装启用）。
+  ir_folding/ir_fold/ir_fold0-3 与 _ir_fold_cse/
+  _ir_fold_cast、ir_fold.h 的 993 个模式（995 行
+  IR_FOLD 减 2 行注释，306 个共享体）加生成的
+  ir_fold_hash.h 半完美哈希表（3,614 项），以及
+  5 个依赖 _ir_DIV/_ir_MOD/_ir_ADD_OFFSET/
+  _ir_VLOAD/_ir_LOAD，脚本生成 Rust 并编译接通
+  （`ext_opcache_jit_ir.rs` 4,440 → 5,943 行）；
+  nm 核实 ir.c 163 个导出符号已全部落地
+  （163/163），无 stub（gen-shim 只剩
+  zend_jit_op_array/script/blacklist_function
+  三个降级 abort）。单元探针与独立编译的 C 版
+  IR 库逐字节一致（22,801 行）。
+- 本地测试 **1,192/1,192**（A 764 含新 e2e、
+  B 339、小目标 89；基线首跑 1,188/1,191，
+  含 R65 抖动与重启后 firebird/enchant 环境
+  失败，恢复后单跑全过，稳态 1,191/1,191；
+  final 两次被服务重启打断后同二进制重跑，
+  如实记录）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**
   （只剩 com_dotnet，Windows-only，明确不做）。
-  全量实测：C 版 19,677 过 / 310 失败 / 2,778 跳过，
-  Rust 版 19,679 / 308，Rust 独有失败首跑 **2** 个
-  （bug70198 并行抖动切片重跑通过；proc_open_array
-  为重启丢系统库软链、子进程起不来，恢复软链后
-  单跑通过，稳态 0；C 版独有失败 4 个）。
-- 下一步：JIT 第 3b 阶段折叠引擎，其后
-  cfg/dump/gcm/sccp/ra 与 ir_emit/DynASM，仍在
+  全量实测：C 版 19,681 过 / 306 失败 / 2,778 跳过，
+  Rust 版 19,683 / 304，Rust 独有失败首跑 **0**
+  （C 版独有失败 2 个；opcache 分片双边
+  321/0/754 一致）。
+- 下一步：JIT 其后 ir_cfg/ir_dump/ir_gcm/
+  ir_sccp/ir_ra 与 ir_emit/DynASM 决策，仍在
   降级禁用之后；phpinfo Rust 标识与 H11 退出码
   仍在队列。框架路线 Composer → Laravel →
   Symfony → WordPress 已走完，WordPress 剩余组
@@ -50,7 +51,7 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 （含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，含 FastCGI `-b`
 accept loop 与 stdin socket 模式）、phpdbg SAPI（`phpdbg`，断点/
 watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/
-worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 3 阶段 ir_strtab/patch/perf/save/check + ir.c 除折叠引擎外已落地），以及扩展：
+worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 3/3b 阶段 ir_strtab/patch/perf/save/check + ir.c 全部 163 符号含折叠引擎已落地），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
