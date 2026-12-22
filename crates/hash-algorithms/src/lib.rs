@@ -122,3 +122,4 @@ pub mod whirlpool;
 pub mod tiger;
 pub mod snefru;
 pub mod haval;
+pub mod gost;

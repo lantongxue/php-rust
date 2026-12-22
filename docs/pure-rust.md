@@ -304,3 +304,20 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   同失败/7 跳。度量：unsafe 101,269（-7）、
   extern "C" 99,701（-35）、*mut 535,190（-89）；
   forbid crate 9 个。hash 剩余未抽：gost、sha3 胶水层。
+  第 5 轮批次 6（2026-12-22 23:53 CST）：GOST
+  R 34.11-94（gost/gost-crypto 双表集）流式内核抽入
+  hash-algorithms 新模块 gost（forbid crate 内；上下文
+  布局 state/count/length/buffer/tables 指针逐字段
+  一致、serialize spec l16l2bb32 不变，表集按指针
+  等值分派、安全代码不解引用该指针，单测 2 个含
+  双变体 oracle 向量与分片一致性），
+  src/ext_hash_gost.rs 由 4104 行缩为薄适配 1220 行
+  （自定义 unserialize 校验原样保留）。构建同配方
+  RC=0（12m02s，CPU 节流）。oracle 冒烟 50 行逐字节
+  一致（双变体长度 0..1000、分片、hash_copy、
+  serialize 往返、hmac）；hash .phpt 86 个 oracle=rust
+  77 过/2 双边同失败/7 跳。度量：unsafe 101,274
+  （+5，注释字样）、extern "C" 99,699（-2）、*mut
+  535,153（-37）；forbid crate 9 个。hash 剩余未抽：
+  sha3 胶水层。23:43 检查点：主线仍 R561、无新推送，
+  不合并（上次合并 21:43 R561，零落后）。
