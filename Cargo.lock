@@ -126,6 +126,13 @@ name = "php-c2rust-apcu"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-calendar"
+version = "0.1.0"
+dependencies = [
+ "php-calendar-algorithms",
+]
+
+[[package]]
 name = "php-c2rust-date"
 version = "0.1.0"
 
@@ -137,7 +144,7 @@ version = "0.1.0"
 name = "php-c2rust-ext"
 version = "0.1.0"
 dependencies = [
- "php-calendar-algorithms",
+ "php-c2rust-calendar",
  "zlib-rs",
 ]
 

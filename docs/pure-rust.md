@@ -377,3 +377,22 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   （纯迁移）；forbid crate 9 个，standard 内 safe
   core 模块增至 7 个。01:43 检查点合并主线新轮
   （如有）。
+- 第 7 轮批次 1（2026-12-23 02:50 CST）：ext/calendar
+  7 个 TU 自 crates/ext 拆为独立 crate
+  crates/calendar（php-c2rust-calendar，一扩展一
+  crate）；日期算法仍在 forbid(unsafe_code) 的
+  calendar-algorithms，本 crate 为 Zend FFI 适配层
+  （含翻译 unsafe，隔离登记）；crates/ext 留
+  re-export，harness 路径不变。构建：ext 因 lib.rs
+  改动全量重编，opt3 与 opt0 各被 OOM 杀两次
+  （主线 .phpt/cargo 争内存），等空窗后低内存配方
+  （php-c2rust/ext/standard 均 opt-level=0、
+  codegen-units=64）RC=0（31m25s）。oracle 冒烟
+  265 行逐字节一致；calendar .phpt 54 个
+  oracle=rust 48 过/6 跳；php -m 71 模块含
+  calendar。度量 unsafe 101,277（+2 为新 lib.rs
+  文档字样）、extern "C" 99,698、*mut 535,156；
+  forbid crate 仍 9 个，crate 总数 26。下一步：
+  继续拆小扩展（ctype 需先评估 locale 语义）或
+  standard 剩余内核；03:43 检查点合并主线 R562+
+  （如有新推送）。

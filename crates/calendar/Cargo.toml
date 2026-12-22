@@ -1,0 +1,13 @@
+[package]
+name = "php-c2rust-calendar"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/calendar translation (7 TUs) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); date arithmetic lives in the forbid(unsafe_code) php-calendar-algorithms crate, this crate is the Zend FFI adapter layer"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_calendar"
+path = "src/lib.rs"
+
+[dependencies]
+php-calendar-algorithms = { path = "../calendar-algorithms" }

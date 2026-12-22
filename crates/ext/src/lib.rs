@@ -218,13 +218,13 @@ pub mod ext_posix_posix;
 // Round 527: sodium (2 TUs) + calendar (8 TUs) + exif (1 TU).
 pub mod ext_sodium_libsodium;
 pub mod ext_sodium_sodium_pwhash;
-pub mod ext_calendar_calendar;
-pub mod ext_calendar_cal_unix;
-pub mod ext_calendar_dow;
-pub mod ext_calendar_easter;
-pub mod ext_calendar_french;
-pub mod ext_calendar_gregor;
-pub mod ext_calendar_jewish;
+// Pure-Rust line: ext/calendar split into crates/calendar
+// (php-c2rust-calendar); re-exported here so existing paths keep
+// working.
+pub use php_c2rust_calendar::{
+    ext_calendar_cal_unix, ext_calendar_calendar, ext_calendar_dow, ext_calendar_easter,
+    ext_calendar_french, ext_calendar_gregor, ext_calendar_jewish,
+};
 pub mod ext_exif_exif;
 // Round 528: pdo_pgsql (3 C TUs + re2c-generated sql parser) +
 // ldap (1 TU) + pgsql (1 TU).

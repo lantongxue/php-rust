@@ -12,6 +12,6 @@ path = "src/lib.rs"
 # Pure algorithm crates may be dependencies. Do not depend on the main
 # php-c2rust crate: its harness depends on this crate.
 [dependencies]
-php-calendar-algorithms = { path = "../calendar-algorithms" }
+php-c2rust-calendar = { path = "../calendar" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }
