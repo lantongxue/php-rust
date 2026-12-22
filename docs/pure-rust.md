@@ -147,3 +147,11 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   20 个 19 过/1 跳双边一致。度量：unsafe 101,837 持平
   （适配层仍 unsafe fn，字面计数不变）、*mut 537,540
   （-3）；实质收益约 120 行指针逻辑移入 forbid 核心。
+  批次 2：str_increment/str_decrement 内核抽入
+  string_codec_core（进位/借位与出界语义，单测 6→8 全
+  过），适配层保留参数校验与错误抛出。构建等主线空窗
+  约 2.5 分钟后 RC=0。oracle 冒烟逐字节一致（含
+  ValueError 文案）；.phpt 切片 20 个 oracle=rust 17 过/
+  2 双边同失败（str_ireplace_oom、str_pad_variation1，
+  与本批无关）/1 跳，inc/dec 6 个专项全过。度量：
+  unsafe 101,837 持平、*mut 537,513（-27）。

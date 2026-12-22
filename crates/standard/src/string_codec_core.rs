@@ -220,6 +220,88 @@ pub fn utf8_to_latin1(input: &[u8], out: &mut [u8]) -> usize {
     o
 }
 
+/// str_increment core: input is non-empty ASCII alphanumeric
+/// (validated by the adapter). `out` must hold `input.len() + 1`
+/// bytes; returns bytes written (input.len() or input.len() + 1
+/// on carry out of the most significant position).
+pub fn str_increment(input: &[u8], out: &mut [u8]) -> usize {
+    debug_assert!(!input.is_empty());
+    debug_assert!(out.len() >= input.len() + 1);
+    out[..input.len()].copy_from_slice(input);
+    let mut position = input.len() - 1;
+    loop {
+        let c = out[position];
+        let carry = match c {
+            b'z' | b'Z' => {
+                out[position] = c - 25;
+                true
+            }
+            b'9' => {
+                out[position] = b'0';
+                true
+            }
+            _ => {
+                out[position] = c + 1;
+                false
+            }
+        };
+        if !carry {
+            return input.len();
+        }
+        if position == 0 {
+            // Carry out: shift right and prepend '1' for digit
+            // strings, otherwise the wrapped first byte itself.
+            out.copy_within(..input.len(), 1);
+            out[0] = if out[1] == b'0' { b'1' } else { out[1] };
+            return input.len() + 1;
+        }
+        position -= 1;
+    }
+}
+
+/// str_decrement core: input is non-empty ASCII alphanumeric
+/// not starting with '0' (validated by the adapter). `out` must
+/// hold `input.len()` bytes; returns bytes written, or None
+/// when the value is out of decrement range (single 'a'/'A').
+pub fn str_decrement(input: &[u8], out: &mut [u8]) -> Option<usize> {
+    debug_assert!(!input.is_empty());
+    debug_assert!(out.len() >= input.len());
+    out[..input.len()].copy_from_slice(input);
+    let mut position = input.len() - 1;
+    let carry = loop {
+        let c = out[position];
+        let carry = match c {
+            b'a' | b'A' => {
+                out[position] = c + 25;
+                true
+            }
+            b'0' => {
+                out[position] = b'9';
+                true
+            }
+            _ => {
+                out[position] = c - 1;
+                false
+            }
+        };
+        if !carry {
+            break false;
+        }
+        if position == 0 {
+            break true;
+        }
+        position -= 1;
+    };
+    if carry || (out[0] == b'0' && input.len() > 1) {
+        if input.len() == 1 {
+            return None;
+        }
+        out.copy_within(1..input.len(), 0);
+        return Some(input.len() - 1);
+    }
+    Some(input.len())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -299,6 +381,46 @@ mod tests {
             let mut out = [0u8; 16];
             let n = utf8_to_latin1(input, &mut out);
             assert_eq!(&out[..n], *expected, "input {input:?}");
+        }
+    }
+
+    #[test]
+    fn str_increment_cases() {
+        let cases: &[(&[u8], &[u8])] = &[
+            (b"a", b"b"),
+            (b"z", b"aa"),
+            (b"Z", b"AA"),
+            (b"9", b"10"),
+            (b"az", b"ba"),
+            (b"a9", b"b0"),
+            (b"99", b"100"),
+            (b"zz", b"aaa"),
+            (b"aZ9", b"bA0"),
+        ];
+        for (input, expected) in cases {
+            let mut out = [0u8; 8];
+            let n = str_increment(input, &mut out);
+            assert_eq!(&out[..n], *expected, "input {input:?}");
+        }
+    }
+
+    #[test]
+    fn str_decrement_cases() {
+        let cases: &[(&[u8], Option<&[u8]>)] = &[
+            (b"b", Some(b"a")),
+            (b"a", None),
+            (b"A", None),
+            (b"1", Some(b"0")),
+            (b"aa", Some(b"z")),
+            (b"ba", Some(b"az")),
+            (b"10", Some(b"9")),
+            (b"b0", Some(b"a9")),
+            (b"100", Some(b"99")),
+        ];
+        for (input, expected) in cases {
+            let mut out = [0u8; 8];
+            let n = str_decrement(input, &mut out);
+            assert_eq!(n.map(|n| &out[..n]), *expected, "input {input:?}");
         }
     }
 }

@@ -7471,81 +7471,20 @@ pub unsafe extern "C" fn zif_str_increment(
         );
         return;
     }
-    let mut incremented: *mut zend_string = zend_string_init(
-        &raw mut (*str).val as *mut ::core::ffi::c_char,
+    let input = ::core::slice::from_raw_parts(
+        &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
         (*str).len,
-        false_0 != 0,
-    ) as *mut zend_string;
-    let mut position: size_t = (*str).len.wrapping_sub(1 as size_t);
-    let mut carry: bool = false_0 != 0;
-    loop {
-        let mut c: ::core::ffi::c_char =
-            *(&raw mut (*incremented).val as *mut ::core::ffi::c_char).offset(position as isize);
-        if (c as ::core::ffi::c_int != 'z' as i32
-            && c as ::core::ffi::c_int != 'Z' as i32
-            && c as ::core::ffi::c_int != '9' as i32) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
-            carry = false_0 != 0;
-            let ref mut fresh72 = *(&raw mut (*incremented).val as *mut ::core::ffi::c_char)
-                .offset(position as isize);
-            *fresh72 += 1;
-        } else {
-            carry = true_0 != 0;
-            if c as ::core::ffi::c_int == '9' as i32 {
-                *(&raw mut (*incremented).val as *mut ::core::ffi::c_char)
-                    .offset(position as isize) = '0' as i32 as ::core::ffi::c_char;
-            } else {
-                let ref mut fresh73 = *(&raw mut (*incremented).val as *mut ::core::ffi::c_char)
-                    .offset(position as isize);
-                *fresh73 = (*fresh73 as ::core::ffi::c_int - 25 as ::core::ffi::c_int)
-                    as ::core::ffi::c_char;
-            }
-        }
-        if !(carry as ::core::ffi::c_int != 0 && {
-            let fresh74 = position;
-            position = position.wrapping_sub(1);
-            fresh74 > 0 as size_t
-        }) {
-            break;
-        }
-    }
-    if carry as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        let mut tmp: *mut zend_string = zend_string_alloc(
-            (*incremented).len.wrapping_add(1 as size_t),
-            0 as ::core::ffi::c_int != 0,
-        ) as *mut zend_string;
-        memcpy(
-            (&raw mut (*tmp).val as *mut ::core::ffi::c_char)
-                .offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-            &raw mut (*incremented).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-            (*incremented).len,
-        );
-        *(&raw mut (*tmp).val as *mut ::core::ffi::c_char)
-            .offset((*incremented).len.wrapping_add(1 as size_t) as isize) =
-            '\0' as i32 as ::core::ffi::c_char;
-        match *(&raw mut (*incremented).val as *mut ::core::ffi::c_char)
-            .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-        {
-            48 => {
-                *(&raw mut (*tmp).val as *mut ::core::ffi::c_char)
-                    .offset(0 as ::core::ffi::c_int as isize) = '1' as i32 as ::core::ffi::c_char;
-            }
-            _ => {
-                *(&raw mut (*tmp).val as *mut ::core::ffi::c_char)
-                    .offset(0 as ::core::ffi::c_int as isize) = *(&raw mut (*incremented).val
-                    as *mut ::core::ffi::c_char)
-                    .offset(0 as ::core::ffi::c_int as isize);
-            }
-        }
-        zend_string_efree(incremented as *mut zend_string);
-        let mut __z_0: *mut zval = return_value;
-        let mut __s: *mut zend_string = tmp;
-        (*__z_0).value.str_0 = __s as *mut zend_string;
-        (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-        return;
-    }
+    );
+    let mut incremented: *mut zend_string =
+        zend_string_alloc((*str).len + 1, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*incremented).val as *mut ::core::ffi::c_char as *mut u8,
+        (*str).len + 1,
+    );
+    (*incremented).len =
+        php_c2rust_standard::string_codec_core::str_increment(input, out);
+    *(&raw mut (*incremented).val as *mut ::core::ffi::c_char)
+        .offset((*incremented).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     let mut __z_1: *mut zval = return_value;
     let mut __s_0: *mut zend_string = incremented;
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
@@ -7640,82 +7579,33 @@ pub unsafe extern "C" fn zif_str_decrement(
         );
         return;
     }
-    let mut decremented: *mut zend_string = zend_string_init(
-        &raw mut (*str).val as *mut ::core::ffi::c_char,
+    let input = ::core::slice::from_raw_parts(
+        &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
         (*str).len,
-        false_0 != 0,
-    ) as *mut zend_string;
-    let mut position: size_t = (*str).len.wrapping_sub(1 as size_t);
-    let mut carry: bool = false_0 != 0;
-    loop {
-        let mut c: ::core::ffi::c_char =
-            *(&raw mut (*decremented).val as *mut ::core::ffi::c_char).offset(position as isize);
-        if (c as ::core::ffi::c_int != 'a' as i32
-            && c as ::core::ffi::c_int != 'A' as i32
-            && c as ::core::ffi::c_int != '0' as i32) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
-            carry = false_0 != 0;
-            let ref mut fresh75 = *(&raw mut (*decremented).val as *mut ::core::ffi::c_char)
-                .offset(position as isize);
-            *fresh75 -= 1;
-        } else {
-            carry = true_0 != 0;
-            if c as ::core::ffi::c_int == '0' as i32 {
-                *(&raw mut (*decremented).val as *mut ::core::ffi::c_char)
-                    .offset(position as isize) = '9' as i32 as ::core::ffi::c_char;
-            } else {
-                let ref mut fresh76 = *(&raw mut (*decremented).val as *mut ::core::ffi::c_char)
-                    .offset(position as isize);
-                *fresh76 = (*fresh76 as ::core::ffi::c_int + 25 as ::core::ffi::c_int)
-                    as ::core::ffi::c_char;
-            }
-        }
-        if !(carry as ::core::ffi::c_int != 0 && {
-            let fresh77 = position;
-            position = position.wrapping_sub(1);
-            fresh77 > 0 as size_t
-        }) {
-            break;
-        }
-    }
-    if (carry as ::core::ffi::c_int != 0
-        || *(&raw mut (*decremented).val as *mut ::core::ffi::c_char)
-            .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '0' as i32
-            && (*decremented).len > 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        if (*decremented).len == 1 as size_t {
+    );
+    let mut decremented: *mut zend_string =
+        zend_string_alloc((*str).len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*decremented).val as *mut ::core::ffi::c_char as *mut u8,
+        (*str).len,
+    );
+    match php_c2rust_standard::string_codec_core::str_decrement(input, out) {
+        None => {
             zend_string_efree(decremented as *mut zend_string);
             zend_argument_value_error(
                 1 as uint32_t,
-                b"\"%s\" is out of decrement range\0" as *const u8 as *const ::core::ffi::c_char,
+                b"\"%s\" is out of decrement range\0" as *const u8
+                    as *const ::core::ffi::c_char,
                 &raw mut (*str).val as *mut ::core::ffi::c_char,
             );
             return;
         }
-        let mut tmp: *mut zend_string = zend_string_alloc(
-            (*decremented).len.wrapping_sub(1 as size_t),
-            0 as ::core::ffi::c_int != 0,
-        ) as *mut zend_string;
-        memcpy(
-            &raw mut (*tmp).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            (&raw mut (*decremented).val as *mut ::core::ffi::c_char)
-                .offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
-            (*decremented).len.wrapping_sub(1 as size_t),
-        );
-        *(&raw mut (*tmp).val as *mut ::core::ffi::c_char)
-            .offset((*decremented).len.wrapping_sub(1 as size_t) as isize) =
-            '\0' as i32 as ::core::ffi::c_char;
-        zend_string_efree(decremented as *mut zend_string);
-        let mut __z_0: *mut zval = return_value;
-        let mut __s: *mut zend_string = tmp;
-        (*__z_0).value.str_0 = __s as *mut zend_string;
-        (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-        return;
+        Some(written) => {
+            (*decremented).len = written;
+        }
     }
+    *(&raw mut (*decremented).val as *mut ::core::ffi::c_char)
+        .offset((*decremented).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     let mut __z_1: *mut zval = return_value;
     let mut __s_0: *mut zend_string = decremented;
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
