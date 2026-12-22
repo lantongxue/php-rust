@@ -1972,8 +1972,13 @@ unsafe fn jit_str_equals_literal_ci(
 }
 
 unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi::c_int {
-    // zend_jit.c:3659, C-static. Decodes a 4-digit number into
-    // opt_level / trigger / opt_flags / on; FAILURE on any bad digit.
+    // zend_jit.c:3715 (round 558 re-audit against current C),
+    // C-static. Decodes a 4-digit number into
+    // opt_level / trigger / opt_flags / on; FAILURE on any bad
+    // digit. C validates into locals first and only writes
+    // JIT_G after every digit checks out, so a rejected number
+    // leaves the previous configuration untouched; the earlier
+    // hand version wrote each field as it decoded it.
     let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
     if jit == 0 {
         (*jg).on = false;
@@ -1985,25 +1990,28 @@ unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi
     if jit % 10 == 0 || jit % 10 > 5 {
         return -1;
     }
-    (*jg).opt_level = (jit % 10) as u8;
+    let opt_level = (jit % 10) as u8;
     jit /= 10;
     if jit % 10 > 5 || jit % 10 == 4 {
         return -1;
     }
-    (*jg).trigger = (jit % 10) as u8;
+    let trigger = (jit % 10) as u8;
     jit /= 10;
     if jit % 10 > 2 {
         return -1;
     }
-    (*jg).opt_flags = (jit % 10) as u32;
+    let mut opt_flags = (jit % 10) as u32;
     jit /= 10;
     if jit % 10 > 1 {
         return -1;
     }
-    (*jg).opt_flags |= if jit % 10 != 0 { 1 << 2 } else { 0 }; // ZEND_JIT_CPU_AVX
+    opt_flags |= if jit % 10 != 0 { 1 << 2 } else { 0 }; // ZEND_JIT_CPU_AVX
     if jit / 10 != 0 {
         return -1;
     }
+    (*jg).opt_level = opt_level;
+    (*jg).trigger = trigger;
+    (*jg).opt_flags = opt_flags;
     (*jg).on = true;
     0
 }
@@ -2024,7 +2032,13 @@ pub unsafe extern "C" fn zend_jit_config(
         return -1; // FAILURE
     }
     if jit_str_equals_literal_ci(jit, b"disable") {
-        (*jg).enabled = false;
+        // zend_jit.c:3757: only a startup "disable" clears
+        // enabled (permanently, runtime changes then warn);
+        // at runtime it merely turns the JIT off and a later
+        // ini_set can turn it back on. Round 558.
+        if stage == crate::zend_ini::ZEND_INI_STAGE_STARTUP {
+            (*jg).enabled = false;
+        }
         (*jg).on = false;
         return 0; // SUCCESS
     } else if (*jit).len == 0
@@ -2065,8 +2079,13 @@ pub unsafe extern "C" fn zend_jit_config(
                 crate::zend::E_WARNING,
                 b"Invalid \"opcache.jit\" setting. Should be \"disable\", \"on\", \"off\", \"tracing\", \"function\" or 4-digit number\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            (*jg).enabled = false;
-            (*jg).on = false;
+            // zend_jit.c failure label: enabled/on are cleared
+            // only at startup; a rejected runtime ini_set keeps
+            // the previous configuration. Round 558.
+            if stage == crate::zend_ini::ZEND_INI_STAGE_STARTUP {
+                (*jg).enabled = false;
+                (*jg).on = false;
+            }
             return -1;
         }
         (*jg).enabled = true;

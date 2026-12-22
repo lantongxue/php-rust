@@ -18347,3 +18347,171 @@ itself is complete on the probed surface; the upstream
 preload .phpt mostly skip on both sides in this runner
 (opcache chunk unchanged 321/0/754), so preload coverage
 rests on the oracle probes above plus observer_preload.
+
+## Round 558 (2026-12-22): OPcache JIT stage 1 — inventory, architecture, first TU wired
+
+Deviation recorded: NOTES queued phpinfo Rust identifier +
+H11; this round instead took JIT stage 1 per assignment.
+phpinfo/H11 stay queued with no specification beyond the
+queued names. No fake JIT enable: the JIT remains
+degraded-disabled exactly as before this round.
+
+Inventory (measured in php-src, source unmodified):
+- The 5 named C files total 36,350 lines: zend_jit.c
+  4,139 + zend_jit_ir.c 18,205 + zend_jit_trace.c 9,081 +
+  zend_jit_helpers.c 3,498 + zend_jit_vm_helpers.c 1,427.
+  zend_jit.c is one TU that #includes zend_jit_helpers.c
+  (:795), zend_jit_ir.c (:820) and zend_jit_trace.c
+  (:3395); zend_jit_vm_helpers.c is a separate TU.
+- Headers: zend_jit.h 191, zend_jit_internal.h 794,
+  tls/zend_jit_tls.h 40 (+ tls/zend_jit_tls_x86_64.c 232
+  on this platform; aarch64/darwin/win variants unused).
+- The IR library under jit/ir/: 15 .c files, 20,603
+  lines (ir.c 3,444, ir_ra.c 4,111, ir_sccp.c 3,943,
+  ir_cfg.c 2,219, ir_gcm.c 1,519, ir_emit.c 1,015,
+  ir_disasm.c 864, ir_dump.c 781, ir_gdb.c 676,
+  ir_check.c 490, ir_save.c 457, ir_gen fold-hash tool
+  307, ir_perf.c 271, ir_patch.c 270, ir_strtab.c 236);
+  10 headers, 43,135 lines, of which the DynASM-generated
+  ir_emit_x86.h is 31,209 and ir_fold_hash.h 4,622.
+  config.m4 builds 13 ir TUs (+ir_disasm.c conditionally).
+- DynASM: ir/ir_x86.dasc 12,486 lines (aarch64 7,265) is
+  a Lua DSL; jit/Makefile.frag builds minilua from
+  ir/dynasm/minilua.c (7,776) and runs dynasm.lua +
+  dasm_x86.lua over the .dasc to generate ir_emit_x86.h,
+  which ir_emit.c #includes with dasm_proto.h/dasm_x86.h.
+  ir_fold_hash.h is likewise generated (gen_ir_fold_hash
+  over ir_fold.h). Neither generated header is a
+  translation input to copy blindly: the .dasc is the
+  source, the generated C is its expansion.
+- Executable memory: zend_jit_startup takes the SHM
+  reserved buffer (accel reserves jit_buffer_size rounded
+  to page size when JIT_G(enabled) && buffer_size &&
+  zend_jit_check_support()==SUCCESS), dasm_ptr/dasm_end
+  sit at its tail, mprotect PROT_READ|PROT_EXEC (RWX only
+  with GDB/perf debug bits), zend_jit_protect/unprotect
+  toggle write access around code emission
+  (zend_jit.c:3620-3680, 3885-3960). Generated code calls
+  back into zend_jit_vm_helpers.c / helpers with a
+  fixed-register ABI, which is why round 22 assessed the
+  whole as having no c2rust path.
+- Tests: 606 jit .phpt are in the comparison set (603 in
+  ext/opcache/tests/jit/ + jit_warning_with_zero_buffer,
+  opcache_jit_prof_threshold,
+  preloading_no_auto_globals_jit). In this runner they
+  are skip-parity, not execution parity: the opcache
+  chunk is 321 pass / 0 fail / 754 skip on both sides,
+  because --EXTENSIONS-- opcache is not in the runner's
+  available set for the opcache chunk, so those tests
+  skip before either binary runs them. Recorded plainly:
+  rust-only 0 there does not mean the JIT works.
+
+Oracle vs Rust probes (opcache.enable_cli=1,
+jit_buffer_size=64M, opcache_get_status()['jit'] +
+a hot loop, stdout/stderr/rc diffed):
+- tracing: oracle enabled/on true, kind 5, opt_level 4,
+  opt_flags 6, buffer_size 67108848, buffer_free
+  67106459; Rust enabled/on false, kind/opt_level/
+  opt_flags identical, buffer 0/0. Result identical.
+- function: oracle true/true kind 0 opt_level 5;
+  Rust false/false, same kind/opt_level/opt_flags, 0/0.
+- 1255: oracle true/true kind 5 opt_level 5 opt_flags 6;
+  Rust false/false, same decode, 0/0.
+- disable: byte-identical both sides (false/false,
+  0/0/0, buffer 0/0). off: oracle enabled true/on false
+  with buffer reserved; Rust false/false 0/0.
+- bogus: identical Invalid "opcache.jit" warning and
+  disabled status both sides.
+- Runtime ini_set from tracing/off: oracle accepts
+  disable (enabled stays true, on false), re-enable
+  tracing/function, and rejects bogus/1236 keeping the
+  previous config; Rust warns "Cannot change
+  opcache.jit setting at run-time (JIT is disabled)" for
+  every change (the degrade: zend_jit_check_support
+  cleared enabled at startup). From a startup disable,
+  both sides warn identically.
+- Jit .phpt subset executed manually (first 30 in jit/,
+  FILE+INI extracted, oracle jit=tracing+64M vs Rust
+  degrade): stdout/stderr/rc byte-identical 30/30;
+  25 match EXPECT exactly, 5 are EXPECTF tests whose
+  outputs are still identical on both sides.
+
+Translation architecture decision (staged, no stubs
+claiming done):
+1. IR library TU by TU, smallest/self-contained first,
+   hand-translated faithfully where c2rust has no path
+   (the intl precedent), each compile-wired behind the
+   existing degrade. ir_mem_* maps to
+   emalloc/erealloc/efree (ir_php.h, IR_PHP).
+2. Then ir.c + cfg/check/dump/gcm/patch/perf/save/sccp/
+   ra, and ir_emit.c with the DynASM question decided
+   explicitly: translate the generated ir_emit_x86.h
+   expansion as C (it is C, however large) or hand-write
+   the emitter from ir_x86.dasc; do not compile upstream
+   C as-is and link it (user rule, intl precedent).
+3. Then zend_jit.c TU (helpers+ir+trace includes),
+   zend_jit_vm_helpers.c (fixed-register ABI: the
+   generated code's calling convention must match the
+   translated helpers exactly), tls x86_64, and the
+   protect/unprotect executable-memory lifecycle.
+4. Only when zend_jit_op_array/script/blacklist_function
+   are real may zend_jit_check_support return SUCCESS;
+   until then they stay gen-shim abort stubs (gen-shim
+   literal check this round: exactly those three
+   zend_jit_* abort stubs remain) so a leaked JIT_G(on)
+   stays loud instead of silently not compiling.
+
+Landed this round (stage 1):
+- src/ext_opcache_jit_ir_strtab.rs: faithful hand
+  translation of ir/ir_strtab.c (all 8 exported
+  functions: init/find/lookup/update/str/strl/apply/
+  free, plus hash/hash_size/resize/grow_buf statics)
+  and the ir_strtab/ir_ref types from ir.h. Compile-
+  wired via lib.rs; all 8 symbols present and exported
+  in the php binary (nm), not yet called by anything.
+- zend_jit_config / zend_jit_parse_config_num in
+  zend_alloc_shim.rs re-audited against current
+  zend_jit.c:3748/3715 and fixed where the round-15 hand
+  version had drifted: "disable" and the invalid-setting
+  failure clear JIT_G(enabled) only at startup (runtime
+  disable only turns on off; a rejected runtime ini_set
+  keeps the previous config), and the numeric decode
+  validates into locals before writing JIT_G (a rejected
+  number no longer partially overwrites
+  opt_level/trigger/opt_flags). Observable today only
+  through the startup paths (the degrade clears enabled
+  afterwards); the runtime semantics matter the moment
+  check_support can succeed, and are now faithful.
+- New e2e round558_jit_stage1_ir_strtab_and_config
+  (A 761, B 339 byte-identical md5
+  81f9e1ac7afef016cfd2b3cc0a734875, small 89): tracing/
+  function/1255/disable status + result, bogus warning,
+  runtime-change warning, all as probed above.
+
+Local tests: baseline builds all RC=0; a service restart
+killed the baseline run mid-scanner-A (387 tests in) and
+dropped the libsqlite3/libonig dev symlinks + servers;
+restored (symlinks, PostgreSQL/LDAP/snmpd) and reran on
+the same binaries: 1,188/1,188 first complete run.
+Final: all four bins + three cdylibs rebuilt RC=0,
+scanner A/B opt-level=0 codegen-units=64, tests
+env -u TMPDIR; first run 1,189/1,189 clean.
+
+Merged .phpt (19 chunks, sum asserted 22,765, uncovered
+39 com_dotnet Windows-only explicitly not done): first
+chunk run was killed by a second service restart after
+phpdbg/snmp/opcache (symlinks/servers restored, full set
+rerun): oracle 19,680 pass / 307 fail / 2,778 skip,
+rust 19,682 / 305 / 0 notrun, rust-only 1
+(proc_open_multiplex, known parallel flake; single
+rerun passes both sides, steady rust-only 0),
+oracle-only 3 (bug70198, oom_xml_parse_attributes,
+bug54514), both-fail 304. Opcache chunk unchanged
+321/0/754 both sides. First-run numbers kept.
+
+Next: JIT stage 2 — next IR TU(s) (ir_patch.c/ir_perf.c/
+ir_save.c/ir_check.c class, then ir.c), still behind
+the degrade; phpinfo Rust identifier + H11 remain
+queued. refactor/pure-rust not touched; main only.
+Push scope: src/ext_opcache_jit_ir_strtab.rs,
+src/lib.rs, src/zend_alloc_shim.rs, README, NOTES.
