@@ -365,3 +365,15 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   9 个。下一步：src safe 模块 wordwrap/chunk_split/
   similar_text 迁入 crates/standard；01:43 检查点
   合并主线新轮（如有）。
+  第 6 轮批次 3（2026-12-23 01:40 CST）：src 内既有
+  safe 模块 wordwrap/chunk_split/similar_text（均
+  forbid(unsafe_code)）迁入 crates/standard 为
+  wordwrap_core/chunk_split_core/similar_text_core，
+  src/lib.rs 删三处 mod、适配层改路径、src 三文件
+  删除。构建同配方 RC=0（17m47s，主线争 CPU）。
+  oracle 冒烟 17 行逐字节一致（wordwrap/chunk_split/
+  similar_text）；standard .phpt 切片 44 个
+  oracle=rust 42 过/1 双边同失败/1 跳。度量持平
+  （纯迁移）；forbid crate 9 个，standard 内 safe
+  core 模块增至 7 个。01:43 检查点合并主线新轮
+  （如有）。

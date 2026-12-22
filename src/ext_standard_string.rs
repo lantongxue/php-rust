@@ -5808,9 +5808,9 @@ pub unsafe extern "C" fn zif_wordwrap(
         let output = ::core::slice::from_raw_parts_mut(
             (&raw mut (*newtext).val).cast::<u8>(), input_len,
         );
-        crate::wordwrap::replace_spaces(output, width, separator[0]);
+        php_c2rust_standard::wordwrap_core::replace_spaces(output, width, separator[0]);
     } else {
-        use crate::wordwrap::{append, Scanner};
+        use php_c2rust_standard::wordwrap_core::{append, Scanner};
         let input = ::core::slice::from_raw_parts(input_ptr, input_len);
         let mut remaining_breaks;
         if width > 0 {
@@ -5824,7 +5824,7 @@ pub unsafe extern "C" fn zif_wordwrap(
             return;
         }
         let mut scan = Scanner::default();
-        let prefix = crate::wordwrap::comparison_prefix(separator);
+        let prefix = php_c2rust_standard::wordwrap_core::comparison_prefix(separator);
         let mut written = 0;
         let mut alloced = (*newtext).len + 1;
         while scan.pos < input_len {
@@ -10626,7 +10626,7 @@ unsafe fn write_chunk_split(
         (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
         (*result).len + 1,
     );
-    crate::chunk_split::write(source, width, separator, output);
+    php_c2rust_standard::chunk_split_core::write(source, width, separator, output);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_chunk_split(
@@ -14356,7 +14356,7 @@ pub unsafe extern "C" fn zif_similar_text(
     sim = {
         let left = ::core::slice::from_raw_parts((&raw const (*t1).val).cast::<u8>(), (*t1).len);
         let right = ::core::slice::from_raw_parts((&raw const (*t2).val).cast::<u8>(), (*t2).len);
-        crate::similar_text::score(left, right)
+        php_c2rust_standard::similar_text_core::score(left, right)
     };
     if compute_percentage {
         let mut current_block_139: u64;

@@ -40,7 +40,7 @@ fn longest(left: &[u8], right: &[u8]) -> Match {
     best
 }
 
-pub(crate) fn score(mut left: &[u8], mut right: &[u8]) -> usize {
+pub fn score(mut left: &[u8], mut right: &[u8]) -> usize {
     let mut pending = Vec::new();
     let mut total = 0;
     loop {

@@ -2,7 +2,7 @@
 
 use core::{mem::MaybeUninit, num::NonZeroUsize};
 
-pub(super) fn write(
+pub fn write(
     source: &[u8],
     width: NonZeroUsize,
     separator: &[u8],

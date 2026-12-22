@@ -3,7 +3,7 @@
 
 use core::mem::MaybeUninit;
 
-pub(crate) fn replace_spaces(text: &mut [u8], width: usize, separator: u8) {
+pub fn replace_spaces(text: &mut [u8], width: usize, separator: u8) {
     let mut start = 0;
     let mut space = 0;
     for i in 0..text.len() {
@@ -25,25 +25,25 @@ pub(crate) fn replace_spaces(text: &mut [u8], width: usize, separator: u8) {
 
 // PHP bounds the full separator window, then compares like strncmp.
 // Include the first NUL in the compared prefix, but consume the full window.
-pub(crate) fn comparison_prefix(separator: &[u8]) -> &[u8] {
+pub fn comparison_prefix(separator: &[u8]) -> &[u8] {
     let end = separator.iter().position(|&byte| byte == 0).map_or(separator.len(), |i| i + 1);
     &separator[..end]
 }
 
 #[derive(Default)]
-pub(crate) struct Scanner {
-    pub(crate) pos: usize,
+pub struct Scanner {
+    pub pos: usize,
     start: usize,
     space: usize,
 }
 
-pub(crate) struct Chunk<'a> {
-    pub(crate) text: &'a [u8],
-    pub(crate) add_break: bool,
+pub struct Chunk<'a> {
+    pub text: &'a [u8],
+    pub add_break: bool,
 }
 
 impl Scanner {
-    pub(crate) fn next_chunk<'a>(
+    pub fn next_chunk<'a>(
         &mut self,
         text: &'a [u8],
         separator_len: usize,
@@ -88,12 +88,12 @@ impl Scanner {
         None
     }
 
-    pub(crate) fn remaining<'a>(&self, text: &'a [u8]) -> &'a [u8] {
+    pub fn remaining<'a>(&self, text: &'a [u8]) -> &'a [u8] {
         &text[self.start..]
     }
 }
 
-pub(crate) fn append(
+pub fn append(
     output: &mut [MaybeUninit<u8>],
     written: &mut usize,
     source: &[u8],
