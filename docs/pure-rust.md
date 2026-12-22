@@ -227,3 +227,18 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   （+17，主线 JIT 新代码带入）、extern "C" 99,894
   （+11）、*mut 537,477（+17）；forbid crate 9 个。
   下一检查点约 23:43 CST。
+  第 5 轮批次 1（2026-12-22 22:29 CST）：RIPEMD-128/
+  160/256/320 四变体流式内核抽入 hash-algorithms 新模块
+  ripemd（forbid crate 内，泛型上下文 RipemdContext<N>
+  以状态字数选变体，布局 state/count/buffer 与 C 上下文
+  逐字段一致、serialize spec 不变，单测 2 个含 oracle
+  向量与分片一致性），src/ext_hash_ripemd.rs 由 3174 行
+  缩为薄适配（删约 1808 行）。构建首跑因适配层残留
+  derive/repr 属性报错，修正后同配方 RC=0（5m19s）。
+  oracle 冒烟 161 行逐字节一致（四变体长度
+  0..4096、raw、hash_copy、serialize 往返、hmac）；
+  hash .phpt 86 个 oracle=rust 77 过/2 双边同失败/7 跳。
+  度量：unsafe 101,258（-577）、extern "C" 99,741
+  （-153）、*mut 535,410（-2,067）；forbid crate 9 个。
+  hash 剩余未抽：gost、haval、snefru、tiger、
+  whirlpool、sha3 胶水层。
