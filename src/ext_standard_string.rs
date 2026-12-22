@@ -17008,22 +17008,11 @@ pub unsafe extern "C" fn zif_nl2br(
         }
         return;
     }
-    tmp = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    end = (&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize);
-    while tmp < end {
-        if *tmp as ::core::ffi::c_int == '\r' as i32 {
-            if *tmp.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\n' as i32 {
-                tmp = tmp.offset(1);
-            }
-            repl_cnt = repl_cnt.wrapping_add(1);
-        } else if *tmp as ::core::ffi::c_int == '\n' as i32 {
-            if *tmp.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\r' as i32 {
-                tmp = tmp.offset(1);
-            }
-            repl_cnt = repl_cnt.wrapping_add(1);
-        }
-        tmp = tmp.offset(1);
-    }
+    let input = ::core::slice::from_raw_parts(
+        &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
+        (*str).len,
+    );
+    repl_cnt = php_c2rust_standard::string_codec_core::nl2br_count(input);
     if repl_cnt == 0 as size_t {
         let mut __z_1: *mut zval = return_value;
         let mut __s: *mut zend_string = str;
@@ -17052,52 +17041,12 @@ pub unsafe extern "C" fn zif_nl2br(
         return;
     }
     target = &raw mut (*result).val as *mut ::core::ffi::c_char;
-    tmp = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    while tmp < end {
-        match *tmp as ::core::ffi::c_int {
-            13 | 10 => {
-                let fresh85 = target;
-                target = target.offset(1);
-                *fresh85 = '<' as i32 as ::core::ffi::c_char;
-                let fresh86 = target;
-                target = target.offset(1);
-                *fresh86 = 'b' as i32 as ::core::ffi::c_char;
-                let fresh87 = target;
-                target = target.offset(1);
-                *fresh87 = 'r' as i32 as ::core::ffi::c_char;
-                if is_xhtml {
-                    let fresh88 = target;
-                    target = target.offset(1);
-                    *fresh88 = ' ' as i32 as ::core::ffi::c_char;
-                    let fresh89 = target;
-                    target = target.offset(1);
-                    *fresh89 = '/' as i32 as ::core::ffi::c_char;
-                }
-                let fresh90 = target;
-                target = target.offset(1);
-                *fresh90 = '>' as i32 as ::core::ffi::c_char;
-                if *tmp as ::core::ffi::c_int == '\r' as i32
-                    && *tmp.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                        == '\n' as i32
-                    || *tmp as ::core::ffi::c_int == '\n' as i32
-                        && *tmp.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                            == '\r' as i32
-                {
-                    let fresh91 = tmp;
-                    tmp = tmp.offset(1);
-                    let fresh92 = target;
-                    target = target.offset(1);
-                    *fresh92 = *fresh91;
-                }
-            }
-            _ => {}
-        }
-        let fresh93 = target;
-        target = target.offset(1);
-        *fresh93 = *tmp;
-        tmp = tmp.offset(1);
-    }
-    *target = '\0' as i32 as ::core::ffi::c_char;
+    let out = ::core::slice::from_raw_parts_mut(
+        target as *mut u8,
+        (*str).len + repl_cnt * repl_len,
+    );
+    php_c2rust_standard::string_codec_core::nl2br_write(input, is_xhtml, out);
+    *target.offset(out.len() as isize) = '\0' as i32 as ::core::ffi::c_char;
     let mut __z_2: *mut zval = return_value;
     let mut __s_0: *mut zend_string = result;
     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
@@ -21294,73 +21243,36 @@ pub unsafe extern "C" fn zif_substr_compare(
     (*return_value).u1.type_info = IS_LONG as uint32_t;
 }
 unsafe extern "C" fn php_utf8_encode(
-    mut s: *const ::core::ffi::c_char,
-    mut len: size_t,
+    s: *const ::core::ffi::c_char,
+    len: size_t,
 ) -> *mut zend_string {
-    let mut pos: size_t = len;
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut c: ::core::ffi::c_uchar = 0;
-    str = zend_string_safe_alloc(len, 2 as size_t, 0 as size_t, 0 as ::core::ffi::c_int != 0)
+    let str = zend_string_safe_alloc(len, 2 as size_t, 0 as size_t, 0 as ::core::ffi::c_int != 0)
         as *mut zend_string;
-    (*str).len = 0 as size_t;
-    while pos > 0 as size_t {
-        c = *s as ::core::ffi::c_uchar;
-        if (c as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
-            let fresh105 = (*str).len;
-            (*str).len = (*str).len.wrapping_add(1);
-            *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(fresh105 as isize) =
-                c as ::core::ffi::c_char;
-        } else {
-            let fresh106 = (*str).len;
-            (*str).len = (*str).len.wrapping_add(1);
-            *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(fresh106 as isize) =
-                (0xc0 as ::core::ffi::c_int | c as ::core::ffi::c_int >> 6 as ::core::ffi::c_int)
-                    as ::core::ffi::c_char;
-            let fresh107 = (*str).len;
-            (*str).len = (*str).len.wrapping_add(1);
-            *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(fresh107 as isize) =
-                (0x80 as ::core::ffi::c_int | c as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int)
-                    as ::core::ffi::c_char;
-        }
-        pos = pos.wrapping_sub(1);
-        s = s.offset(1);
-    }
+    let input = ::core::slice::from_raw_parts(s as *const u8, len);
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
+        len.wrapping_mul(2),
+    );
+    (*str).len = php_c2rust_standard::string_codec_core::latin1_to_utf8(input, out);
     *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
-    str = zend_string_truncate(
+    zend_string_truncate(
         str as *mut zend_string,
         (*str).len,
         0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    return str;
+    ) as *mut zend_string
 }
 unsafe extern "C" fn php_utf8_decode(
-    mut s: *const ::core::ffi::c_char,
-    mut len: size_t,
+    s: *const ::core::ffi::c_char,
+    len: size_t,
 ) -> *mut zend_string {
-    let mut pos: size_t = 0 as size_t;
-    let mut c: ::core::ffi::c_uint = 0;
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    str = zend_string_alloc(len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-    (*str).len = 0 as size_t;
-    while pos < len {
-        let mut status: zend_result = FAILURE;
-        c = php_next_utf8_char(
-            s as *const ::core::ffi::c_uchar,
-            len,
-            &raw mut pos,
-            &raw mut status,
-        );
-        if status as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-            || c > 0xff as ::core::ffi::c_uint
-        {
-            c = '?' as i32 as ::core::ffi::c_uint;
-        }
-        let fresh108 = (*str).len;
-        (*str).len = (*str).len.wrapping_add(1);
-        *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(fresh108 as isize) =
-            c as ::core::ffi::c_char;
-    }
+    let mut str = zend_string_alloc(len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    let input = ::core::slice::from_raw_parts(s as *const u8, len);
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
+        len,
+    );
+    (*str).len = php_c2rust_standard::string_codec_core::utf8_to_latin1(input, out);
     *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     if (*str).len < len {
@@ -21370,7 +21282,7 @@ unsafe extern "C" fn php_utf8_decode(
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
     }
-    return str;
+    str
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_utf8_encode(

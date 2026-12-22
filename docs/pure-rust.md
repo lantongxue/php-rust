@@ -135,3 +135,15 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   独有失败。度量：unsafe 101,837（+142，主线 JIT 新代码
   带入）、extern "C" 99,903（+111）、*mut 537,543；
   forbid crate 9 个不变。随后继续 standard 剩余函数提取。
+  批次 1：nl2br 计数/写入、utf8_encode（latin1→utf8）、
+  utf8_decode（忠实移植 php_next_utf8_char 的 UTF-8 解码
+  失败推进语义）抽入 crates/standard string_codec_core
+  （forbid，单测 3→6 全过；standard lib test 独立链接缺
+  zend 符号为既有结构问题，单测以 rustc --test 直跑核心
+  文件）。构建首跑主 crate rustc OOM 被杀、同配方重试
+  RC=0 如实记录。oracle 冒烟逐字节一致（含非法 UTF-8、
+  弃用警告）；.phpt 切片 nl2br 区 40 个 oracle=rust
+  25 过/13 双边同失败（均为 oom_* 环境项）/2 跳，utf8 区
+  20 个 19 过/1 跳双边一致。度量：unsafe 101,837 持平
+  （适配层仍 unsafe fn，字面计数不变）、*mut 537,540
+  （-3）；实质收益约 120 行指针逻辑移入 forbid 核心。

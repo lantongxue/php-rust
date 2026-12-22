@@ -56,6 +56,170 @@ pub fn rot13(input: &[u8], out: &mut [u8]) {
     }
 }
 
+/// nl2br core, counting pass: number of line breaks, where a
+/// "\r\n" or "\n\r" pair counts once (php nl2br semantics).
+pub fn nl2br_count(input: &[u8]) -> usize {
+    let mut count = 0;
+    let mut i = 0;
+    while i < input.len() {
+        match input[i] {
+            b'\r' | b'\n' => {
+                let other = if input[i] == b'\r' { b'\n' } else { b'\r' };
+                if input.get(i + 1) == Some(&other) {
+                    i += 1;
+                }
+                count += 1;
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+    count
+}
+
+/// nl2br core, writing pass: `out` must be exactly
+/// `input.len() + nl2br_count(input) * repl_len` bytes where
+/// repl_len is 6 for XHTML ("<br />") or 4 ("<br>").
+pub fn nl2br_write(input: &[u8], is_xhtml: bool, out: &mut [u8]) {
+    let repl: &[u8] = if is_xhtml { b"<br />" } else { b"<br>" };
+    debug_assert_eq!(out.len(), input.len() + nl2br_count(input) * repl.len());
+    let mut o = 0;
+    let mut i = 0;
+    while i < input.len() {
+        let byte = input[i];
+        if byte == b'\r' || byte == b'\n' {
+            out[o..o + repl.len()].copy_from_slice(repl);
+            o += repl.len();
+            let other = if byte == b'\r' { b'\n' } else { b'\r' };
+            if input.get(i + 1) == Some(&other) {
+                out[o] = byte;
+                o += 1;
+                i += 1;
+            }
+        }
+        out[o] = input[i];
+        o += 1;
+        i += 1;
+    }
+    debug_assert_eq!(o, out.len());
+}
+
+/// utf8_encode core (ISO-8859-1 to UTF-8): `out` must hold
+/// `2 * input.len()` bytes; returns bytes written.
+pub fn latin1_to_utf8(input: &[u8], out: &mut [u8]) -> usize {
+    debug_assert!(out.len() >= input.len() * 2);
+    let mut o = 0;
+    for &byte in input {
+        if byte < 0x80 {
+            out[o] = byte;
+            o += 1;
+        } else {
+            out[o] = 0xc0 | (byte >> 6);
+            out[o + 1] = 0x80 | (byte & 0x3f);
+            o += 2;
+        }
+    }
+    o
+}
+
+fn utf8_lead(byte: u8) -> bool {
+    byte < 0x80 || (0xc2..=0xf4).contains(&byte)
+}
+
+fn utf8_trail(byte: u8) -> bool {
+    (0x80..=0xbf).contains(&byte)
+}
+
+/// Faithful port of php_next_utf8_char (ext/standard/html.c
+/// get_next_char cs_utf_8): returns (code point, new cursor),
+/// or None with the failure advance applied to the cursor.
+fn next_utf8_char(input: &[u8], cursor: usize) -> (Option<u32>, usize) {
+    let avail = input.len() - cursor;
+    if avail < 1 {
+        return (None, cursor + 1);
+    }
+    let c = input[cursor];
+    if c < 0x80 {
+        (Some(c as u32), cursor + 1)
+    } else if c < 0xc2 {
+        (None, cursor + 1)
+    } else if c < 0xe0 {
+        if avail < 2 {
+            return (None, cursor + 1);
+        }
+        if !utf8_trail(input[cursor + 1]) {
+            return (None, cursor + if utf8_lead(input[cursor + 1]) { 1 } else { 2 });
+        }
+        let ch = ((c as u32 & 0x1f) << 6) | (input[cursor + 1] as u32 & 0x3f);
+        if ch < 0x80 {
+            return (None, cursor + 2);
+        }
+        (Some(ch), cursor + 2)
+    } else if c < 0xf0 {
+        if avail < 3 || !utf8_trail(input[cursor + 1]) || !utf8_trail(input[cursor + 2]) {
+            if avail < 2 || utf8_lead(input[cursor + 1]) {
+                return (None, cursor + 1);
+            } else if avail < 3 || utf8_lead(input[cursor + 2]) {
+                return (None, cursor + 2);
+            } else {
+                return (None, cursor + 3);
+            }
+        }
+        let ch = ((c as u32 & 0x0f) << 12)
+            | ((input[cursor + 1] as u32 & 0x3f) << 6)
+            | (input[cursor + 2] as u32 & 0x3f);
+        if ch < 0x800 || (0xd800..=0xdfff).contains(&ch) {
+            return (None, cursor + 3);
+        }
+        (Some(ch), cursor + 3)
+    } else if c < 0xf5 {
+        if avail < 4
+            || !utf8_trail(input[cursor + 1])
+            || !utf8_trail(input[cursor + 2])
+            || !utf8_trail(input[cursor + 3])
+        {
+            if avail < 2 || utf8_lead(input[cursor + 1]) {
+                return (None, cursor + 1);
+            } else if avail < 3 || utf8_lead(input[cursor + 2]) {
+                return (None, cursor + 2);
+            } else if avail < 4 || utf8_lead(input[cursor + 3]) {
+                return (None, cursor + 3);
+            } else {
+                return (None, cursor + 4);
+            }
+        }
+        let ch = ((c as u32 & 0x07) << 18)
+            | ((input[cursor + 1] as u32 & 0x3f) << 12)
+            | ((input[cursor + 2] as u32 & 0x3f) << 6)
+            | (input[cursor + 3] as u32 & 0x3f);
+        if !(0x10000..=0x10ffff).contains(&ch) {
+            return (None, cursor + 4);
+        }
+        (Some(ch), cursor + 4)
+    } else {
+        (None, cursor + 1)
+    }
+}
+
+/// utf8_decode core (UTF-8 to ISO-8859-1): invalid sequences and
+/// code points above 0xff become '?', exactly like php_utf8_decode.
+/// `out` must hold `input.len()` bytes; returns bytes written.
+pub fn utf8_to_latin1(input: &[u8], out: &mut [u8]) -> usize {
+    debug_assert!(out.len() >= input.len());
+    let mut pos = 0;
+    let mut o = 0;
+    while pos < input.len() {
+        let (ch, next) = next_utf8_char(input, pos);
+        pos = next;
+        out[o] = match ch {
+            Some(c) if c <= 0xff => c as u8,
+            _ => b'?',
+        };
+        o += 1;
+    }
+    o
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -90,5 +254,51 @@ mod tests {
         let mut back = [0u8; 13];
         rot13(&out, &mut back);
         assert_eq!(&back, b"Hello, World!");
+    }
+
+    #[test]
+    fn nl2br_cases() {
+        assert_eq!(nl2br_count(b"a\nb\r\nc\rd\n\re"), 4);
+        assert_eq!(nl2br_count(b"no breaks"), 0);
+        assert_eq!(nl2br_count(b"\r\n"), 1);
+        assert_eq!(nl2br_count(b"\n\r"), 1);
+        let input = b"a\nb\r\nc";
+        let mut out = [0u8; 6 + 2 * 6];
+        nl2br_write(input, true, &mut out);
+        assert_eq!(&out, b"a<br />\nb<br />\r\nc");
+        let mut out2 = [0u8; 6 + 2 * 4];
+        nl2br_write(input, false, &mut out2);
+        assert_eq!(&out2, b"a<br>\nb<br>\r\nc");
+    }
+
+    #[test]
+    fn latin1_utf8_roundtrip() {
+        let input = [b'a', 0xe9, 0xff, 0x80, b'z'];
+        let mut encoded = [0u8; 10];
+        let n = latin1_to_utf8(&input, &mut encoded);
+        assert_eq!(&encoded[..n], "aéÿ\u{80}z".as_bytes());
+        let mut decoded = [0u8; 10];
+        let m = utf8_to_latin1(&encoded[..n], &mut decoded);
+        assert_eq!(&decoded[..m], &input);
+    }
+
+    #[test]
+    fn utf8_decode_invalid() {
+        // lone continuation, overlong, surrogate, >0xff, truncated
+        let cases: &[(&[u8], &[u8])] = &[
+            (b"\x80a", b"?a"),
+            (b"\xc0\xaf", b"??"),
+            (b"\xed\xa0\x80", b"?"),
+            ("€".as_bytes(), b"?"),
+            (b"\xc3", b"?"),
+            (b"\xe2\x82", b"?"),
+            (b"\xf0\x9f\x98\x80x", b"?x"),
+            (b"\xff\xfe", b"??"),
+        ];
+        for (input, expected) in cases {
+            let mut out = [0u8; 16];
+            let n = utf8_to_latin1(input, &mut out);
+            assert_eq!(&out[..n], *expected, "input {input:?}");
+        }
     }
 }
