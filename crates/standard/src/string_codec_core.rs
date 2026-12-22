@@ -594,6 +594,373 @@ pub fn pathinfo_filename_len(basename: &[u8]) -> usize {
     basename.iter().rposition(|&b| b == b'.').unwrap_or(basename.len())
 }
 
+/// addslashes core: offset of the first byte needing escape
+/// (NUL, quote, double quote, backslash), if any.
+pub fn addslashes_first_escape(input: &[u8]) -> Option<usize> {
+    input
+        .iter()
+        .position(|&b| matches!(b, 0 | b'\'' | b'"' | b'\\'))
+}
+
+/// addslashes core: write `input` escaped into `out`
+/// (capacity `2 * input.len()`), copying the first
+/// `offset` bytes verbatim. Returns bytes written.
+pub fn addslashes_write(input: &[u8], offset: usize, out: &mut [u8]) -> usize {
+    out[..offset].copy_from_slice(&input[..offset]);
+    let mut written = offset;
+    for &byte in &input[offset..] {
+        match byte {
+            0 => {
+                out[written] = b'\\';
+                out[written + 1] = b'0';
+                written += 2;
+            }
+            b'\'' | b'"' | b'\\' => {
+                out[written] = b'\\';
+                out[written + 1] = byte;
+                written += 2;
+            }
+            _ => {
+                out[written] = byte;
+                written += 1;
+            }
+        }
+    }
+    written
+}
+
+fn is_space(byte: u8) -> bool {
+    matches!(byte, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
+}
+
+/// php_tag_find: normalize `tag` (including angle brackets)
+/// and check membership in the lowercased allow `set`
+/// (treated as a C string, as strstr does).
+fn tag_find(tag: &[u8], set: &[u8]) -> bool {
+    if tag.is_empty() {
+        return false;
+    }
+    let set = match set.iter().position(|&b| b == 0) {
+        Some(end) => &set[..end],
+        None => set,
+    };
+    let mut norm: Vec<u8> = Vec::with_capacity(tag.len() + 1);
+    let mut state = 0;
+    let mut done = false;
+    let mut t = 0usize;
+    let mut c = tag[0].to_ascii_lowercase();
+    while !done {
+        match c {
+            b'<' => norm.push(c),
+            b'>' => done = true,
+            _ => {
+                if !is_space(c) {
+                    if state == 0 {
+                        state = 1;
+                    }
+                    let prev = if t == 0 { 0 } else { tag[t - 1] };
+                    let next = tag.get(t + 1).copied().unwrap_or(0);
+                    if c != b'/' || (prev != b'<' && next != b'>') {
+                        norm.push(c);
+                    }
+                } else if state == 1 {
+                    done = true;
+                }
+            }
+        }
+        t += 1;
+        c = tag.get(t).copied().unwrap_or(0).to_ascii_lowercase();
+    }
+    norm.push(b'>');
+    set.windows(norm.len()).any(|w| w == norm.as_slice())
+}
+
+/// php_strip_tags_ex core: strip HTML/PHP tags from `buf`
+/// in place, returning the new length. `allow` is the
+/// allowed-tags string when present. Faithful port of the
+/// C state machine (states 0 output, 1 tag, 2 PHP, 3
+/// `<!`, 4 comment).
+pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) -> usize {
+    let input: Vec<u8> = buf.to_vec();
+    let len = input.len();
+    let allow_lower: Option<Vec<u8>> =
+        allow.map(|a| a.iter().map(|b| b.to_ascii_lowercase()).collect());
+    let mut tbuf: Vec<u8> = Vec::new();
+    let mut rp = 0usize;
+    let mut p = 0usize;
+    let mut lc: u8 = 0;
+    let mut br: i32 = 0;
+    let mut depth: i32 = 0;
+    let mut in_q: u8 = 0;
+    let mut state: u8 = 0;
+    let mut is_xml = false;
+    // Byte at p+offset, 0 past the end (estrndup NUL).
+    let at = |input: &[u8], idx: isize| -> u8 {
+        if idx < 0 {
+            0
+        } else {
+            input.get(idx as usize).copied().unwrap_or(0)
+        }
+    };
+    'outer: loop {
+        match state {
+            0 => {
+                if p >= len {
+                    break 'outer;
+                }
+                let c = input[p];
+                match c {
+                    0 => {}
+                    b'<' => {
+                        if in_q != 0 {
+                            // break
+                        } else if is_space(at(&input, p as isize + 1)) && !allow_tag_spaces {
+                            buf[rp] = c;
+                            rp += 1;
+                        } else {
+                            lc = b'<';
+                            state = 1;
+                            if allow_lower.is_some() {
+                                tbuf.push(b'<');
+                            }
+                            p += 1;
+                            continue 'outer;
+                        }
+                    }
+                    b'>' => {
+                        if depth != 0 {
+                            depth -= 1;
+                        } else if in_q != 0 {
+                            // break
+                        } else {
+                            buf[rp] = c;
+                            rp += 1;
+                        }
+                    }
+                    _ => {
+                        buf[rp] = c;
+                        rp += 1;
+                    }
+                }
+                p += 1;
+            }
+            1 => {
+                if p >= len {
+                    break 'outer;
+                }
+                let c = input[p];
+                match c {
+                    0 => {}
+                    b'<' => {
+                        if in_q != 0 {
+                            // break
+                        } else if is_space(at(&input, p as isize + 1)) && !allow_tag_spaces {
+                            if allow_lower.is_some() {
+                                tbuf.push(c);
+                            }
+                        } else {
+                            depth += 1;
+                        }
+                    }
+                    b'>' => {
+                        if depth != 0 {
+                            depth -= 1;
+                        } else if in_q != 0 {
+                            // break
+                        } else {
+                            lc = b'>';
+                            if is_xml && p >= 1 && input[p - 1] == b'-' {
+                                // break
+                            } else {
+                                in_q = 0;
+                                state = 0;
+                                is_xml = false;
+                                if let Some(allow) = &allow_lower {
+                                    tbuf.push(b'>');
+                                    if tag_find(&tbuf, allow) {
+                                        buf[rp..rp + tbuf.len()].copy_from_slice(&tbuf);
+                                        rp += tbuf.len();
+                                    }
+                                    tbuf.clear();
+                                }
+                                p += 1;
+                                continue 'outer;
+                            }
+                        }
+                    }
+                    b'"' | b'\'' => {
+                        if p != 0 && (in_q == 0 || c == in_q) {
+                            in_q = if in_q != 0 { 0 } else { c };
+                        }
+                        if allow_lower.is_some() {
+                            tbuf.push(c);
+                        }
+                    }
+                    b'!' => {
+                        if p >= 1 && input[p - 1] == b'<' {
+                            state = 3;
+                            lc = c;
+                            p += 1;
+                            continue 'outer;
+                        } else if allow_lower.is_some() {
+                            tbuf.push(c);
+                        }
+                    }
+                    b'?' => {
+                        if p >= 1 && input[p - 1] == b'<' {
+                            br = 0;
+                            state = 2;
+                            p += 1;
+                            continue 'outer;
+                        } else if allow_lower.is_some() {
+                            tbuf.push(c);
+                        }
+                    }
+                    _ => {
+                        if allow_lower.is_some() {
+                            tbuf.push(c);
+                        }
+                    }
+                }
+                p += 1;
+            }
+            2 => {
+                if p >= len {
+                    break 'outer;
+                }
+                let c = input[p];
+                match c {
+                    b'(' => {
+                        if lc != b'"' && lc != b'\'' {
+                            lc = b'(';
+                            br += 1;
+                        }
+                    }
+                    b')' => {
+                        if lc != b'"' && lc != b'\'' {
+                            lc = b')';
+                            br -= 1;
+                        }
+                    }
+                    b'>' => {
+                        if depth != 0 {
+                            depth -= 1;
+                        } else if in_q != 0 {
+                            // break
+                        } else if br == 0 && p >= 1 && lc != b'"' && input[p - 1] == b'?' {
+                            in_q = 0;
+                            state = 0;
+                            tbuf.clear();
+                            p += 1;
+                            continue 'outer;
+                        }
+                    }
+                    b'"' | b'\'' => {
+                        if p >= 1 && input[p - 1] != b'\\' {
+                            if lc == c {
+                                lc = 0;
+                            } else if lc != b'\\' {
+                                lc = c;
+                            }
+                            if p != 0 && (in_q == 0 || c == in_q) {
+                                in_q = if in_q != 0 { 0 } else { c };
+                            }
+                        }
+                    }
+                    b'l' | b'L' => {
+                        if state == 2
+                            && p > 4
+                            && matches!(input[p - 1], b'm' | b'M')
+                            && matches!(input[p - 2], b'x' | b'X')
+                            && input[p - 3] == b'?'
+                            && input[p - 4] == b'<'
+                        {
+                            state = 1;
+                            is_xml = true;
+                            p += 1;
+                            continue 'outer;
+                        }
+                    }
+                    _ => {}
+                }
+                p += 1;
+            }
+            3 => {
+                if p >= len {
+                    break 'outer;
+                }
+                let c = input[p];
+                match c {
+                    b'>' => {
+                        if depth != 0 {
+                            depth -= 1;
+                        } else if in_q != 0 {
+                            // break
+                        } else {
+                            in_q = 0;
+                            state = 0;
+                            tbuf.clear();
+                            p += 1;
+                            continue 'outer;
+                        }
+                    }
+                    b'"' | b'\'' => {
+                        if p != 0 && input[p - 1] != b'\\' && (in_q == 0 || c == in_q) {
+                            in_q = if in_q != 0 { 0 } else { c };
+                        }
+                    }
+                    b'-' => {
+                        if p >= 2 && input[p - 1] == b'-' && input[p - 2] == b'!' {
+                            state = 4;
+                            p += 1;
+                            continue 'outer;
+                        }
+                    }
+                    b'E' | b'e' => {
+                        if p > 6
+                            && matches!(input[p - 1], b'p' | b'P')
+                            && matches!(input[p - 2], b'y' | b'Y')
+                            && matches!(input[p - 3], b't' | b'T')
+                            && matches!(input[p - 4], b'c' | b'C')
+                            && matches!(input[p - 5], b'o' | b'O')
+                            && matches!(input[p - 6], b'd' | b'D')
+                        {
+                            state = 1;
+                            p += 1;
+                            continue 'outer;
+                        }
+                    }
+                    _ => {}
+                }
+                p += 1;
+            }
+            _ => {
+                // state 4: comment body
+                let mut advanced = false;
+                while p < len {
+                    let c = input[p];
+                    if c == b'>' && in_q == 0 && p >= 2 && input[p - 1] == b'-' && input[p - 2] == b'-' {
+                        in_q = 0;
+                        state = 0;
+                        tbuf.clear();
+                        p += 1;
+                        advanced = true;
+                        break;
+                    }
+                    p += 1;
+                }
+                if !advanced {
+                    break 'outer;
+                }
+            }
+        }
+    }
+    if rp < len {
+        buf[rp] = 0;
+    }
+    rp
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -801,4 +1168,48 @@ mod tests {
         assert_eq!(pathinfo_filename_len(b"a.tar.gz"), 5);
     }
 
+    #[test]
+    fn strip_tags_oracle_cases() {
+        // Expected values measured on the C oracle.
+        let cases: &[(&[u8], Option<&[u8]>, &[u8])] = &[
+            (b"<p>Hello <b>World</b></p>", None, b"Hello World"),
+            (b"<p>Hello <b>World</b></p>", Some(b"<b>"), b"Hello <b>World</b>"),
+            (b"a < b and c > d", None, b"a < b and c > d"),
+            (b"<?php echo 1; ?>hi", None, b"hi"),
+            (b"<!-- comment -->hi", None, b"hi"),
+            (b"<a href=\"x>y\">link</a>", None, b"link"),
+            (b"<a href='x>y'>link</a>", Some(b"<a>"), b"<a href='xy'>link</a>"),
+            (b"<?xml version=\"1.0\"?>hi", None, b"hi"),
+            (b"<!DOCTYPE html>hi", None, b"hi"),
+            (b"<br/>hi<br>", None, b"hi"),
+            (b"<BR>hi", Some(b"<br>"), b"<BR>hi"),
+            (b"< div>hi", None, b"< div>hi"),
+            (b"unclosed <b", None, b"unclosed "),
+            (b"a>b", None, b"a>b"),
+            (b"<<b>>x<</b>>", None, b"x"),
+        ];
+        for (input, allow, expected) in cases {
+            let mut buf = input.to_vec();
+            let n = strip_tags(&mut buf, *allow, false);
+            assert_eq!(&buf[..n], *expected, "input {input:?} allow {allow:?}");
+        }
+    }
+
+    #[test]
+    fn addslashes_cases() {
+        let cases: &[(&[u8], &[u8])] = &[
+            (b"plain", b"plain"),
+            (b"How's everybody", b"How\\'s everybody"),
+            (b"c:\\php\\stripslashes", b"c:\\\\php\\\\stripslashes"),
+            (b"hello\0world", b"hello\\0world"),
+            (b"aaaaaaaaaaaaaaaa\\p", b"aaaaaaaaaaaaaaaa\\\\p"),
+        ];
+        for (input, expected) in cases {
+            let mut out = vec![0u8; input.len() * 2];
+            let offset = addslashes_first_escape(input).unwrap_or(input.len());
+            let n = addslashes_write(input, offset, &mut out);
+            assert_eq!(&out[..n], *expected, "input {input:?}");
+        }
+        assert_eq!(addslashes_first_escape(b"plain"), None);
+    }
 }

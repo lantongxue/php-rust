@@ -342,3 +342,26 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   *mut 535,157（+4）；forbid crate 9 个。hash 算法
   抽取至此完成；下一步 standard strip_tags 内核或
   拆 crates/ext 小扩展。下一检查点约 01:43 CST。
+  第 6 轮批次 2（2026-12-23 01:12 CST）：strip_tags
+  状态机（state 0/1/2/3/4、php_tag_find 归一化）按 C
+  源码忠实移植进 crates/standard string_codec_core
+  （forbid，单测 12→13，期望值 oracle 实测），
+  php_strip_tags_ex 缩为薄适配、php_tag_find 删除。
+  .phpt 切片首跑抓出既有 segfault：addslashes
+  SSE4.2 路径对未对齐 slashchars 表做对齐
+  _mm_load_si128，输入 >15 字节且含反斜杠即崩
+  （stripslashes_basic 双边不一致）；遂同批抽
+  addslashes 安全内核（单测 13→14），SSE/default
+  两入口共用标量内核、符号不变。构建首跑 42m17s
+  （主线 .phpt 分片争 CPU），服务重启杀掉重建与锁、
+  重取锁后同配方 RC=0（7m27s）。oracle 冒烟
+  strip_tags 39 行、addslashes/stripslashes 全逐字节
+  一致；standard .phpt 切片 40 个 oracle=rust 39 过/
+  1 跳（修复前 rust 38 过/1 失败）。度量（grep -I
+  口径，ext_standard_string.rs 被判 binary 不计入）：
+  unsafe 101,275、extern "C" 99,698、*mut 535,157
+  持平；该文件内实测 unsafe -1、extern "C" -1、
+  *mut -50，删约 1,065 行指针代码。forbid crate
+  9 个。下一步：src safe 模块 wordwrap/chunk_split/
+  similar_text 迁入 crates/standard；01:43 检查点
+  合并主线新轮（如有）。
