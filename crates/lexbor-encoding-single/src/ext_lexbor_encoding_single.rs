@@ -20,8 +20,7 @@ pub struct lexbor_shs_hash_t {
     pub value: uint32_t,
     pub next: uint32_t,
 }
-#[no_mangle]
-pub static mut lxb_encoding_single_index_ibm866: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_ibm866: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-48i32 as lxb_char_t, -112i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -663,8 +662,7 @@ pub static mut lxb_encoding_single_index_ibm866: [lxb_encoding_single_index_t; 1
         codepoint: 0xa0 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_10: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_10: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -1306,8 +1304,7 @@ pub static mut lxb_encoding_single_index_iso_8859_10: [lxb_encoding_single_index
         codepoint: 0x138 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_13: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_13: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -1949,8 +1946,7 @@ pub static mut lxb_encoding_single_index_iso_8859_13: [lxb_encoding_single_index
         codepoint: 0x2019 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_14: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_14: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -2592,8 +2588,7 @@ pub static mut lxb_encoding_single_index_iso_8859_14: [lxb_encoding_single_index
         codepoint: 0xff as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_15: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_15: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -3235,8 +3230,7 @@ pub static mut lxb_encoding_single_index_iso_8859_15: [lxb_encoding_single_index
         codepoint: 0xff as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_16: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_16: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -3878,8 +3872,7 @@ pub static mut lxb_encoding_single_index_iso_8859_16: [lxb_encoding_single_index
         codepoint: 0xff as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_2: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_2: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -4521,8 +4514,7 @@ pub static mut lxb_encoding_single_index_iso_8859_2: [lxb_encoding_single_index_
         codepoint: 0x2d9 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_3: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_3: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -5164,8 +5156,7 @@ pub static mut lxb_encoding_single_index_iso_8859_3: [lxb_encoding_single_index_
         codepoint: 0x2d9 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_4: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_4: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -5807,8 +5798,7 @@ pub static mut lxb_encoding_single_index_iso_8859_4: [lxb_encoding_single_index_
         codepoint: 0x2d9 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_5: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_5: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -6450,8 +6440,7 @@ pub static mut lxb_encoding_single_index_iso_8859_5: [lxb_encoding_single_index_
         codepoint: 0x45f as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_6: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_6: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -7093,8 +7082,7 @@ pub static mut lxb_encoding_single_index_iso_8859_6: [lxb_encoding_single_index_
         codepoint: LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_7: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_7: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -7736,8 +7724,7 @@ pub static mut lxb_encoding_single_index_iso_8859_7: [lxb_encoding_single_index_
         codepoint: LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_iso_8859_8: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_iso_8859_8: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-62i32 as lxb_char_t, -128i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -8379,8 +8366,7 @@ pub static mut lxb_encoding_single_index_iso_8859_8: [lxb_encoding_single_index_
         codepoint: LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_koi8_r: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_koi8_r: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -108i32 as lxb_char_t, -128i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -9022,8 +9008,7 @@ pub static mut lxb_encoding_single_index_koi8_r: [lxb_encoding_single_index_t; 1
         codepoint: 0x42a as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_koi8_u: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_koi8_u: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -108i32 as lxb_char_t, -128i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -9665,8 +9650,7 @@ pub static mut lxb_encoding_single_index_koi8_u: [lxb_encoding_single_index_t; 1
         codepoint: 0x42a as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_macintosh: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_macintosh: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-61i32 as lxb_char_t, -124i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -10308,8 +10292,7 @@ pub static mut lxb_encoding_single_index_macintosh: [lxb_encoding_single_index_t
         codepoint: 0x2c7 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1250: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1250: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -10951,8 +10934,7 @@ pub static mut lxb_encoding_single_index_windows_1250: [lxb_encoding_single_inde
         codepoint: 0x2d9 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1251: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1251: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-48i32 as lxb_char_t, -126i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -11594,8 +11576,7 @@ pub static mut lxb_encoding_single_index_windows_1251: [lxb_encoding_single_inde
         codepoint: 0x44f as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1252: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1252: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -12237,8 +12218,7 @@ pub static mut lxb_encoding_single_index_windows_1252: [lxb_encoding_single_inde
         codepoint: 0xff as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1253: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1253: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -12880,8 +12860,7 @@ pub static mut lxb_encoding_single_index_windows_1253: [lxb_encoding_single_inde
         codepoint: LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1254: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1254: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -13523,8 +13502,7 @@ pub static mut lxb_encoding_single_index_windows_1254: [lxb_encoding_single_inde
         codepoint: 0xff as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1255: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1255: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -14166,8 +14144,7 @@ pub static mut lxb_encoding_single_index_windows_1255: [lxb_encoding_single_inde
         codepoint: LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1256: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1256: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -14809,8 +14786,7 @@ pub static mut lxb_encoding_single_index_windows_1256: [lxb_encoding_single_inde
         codepoint: 0x6d2 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1257: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1257: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -15452,8 +15428,7 @@ pub static mut lxb_encoding_single_index_windows_1257: [lxb_encoding_single_inde
         codepoint: 0x2d9 as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_1258: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_1258: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -16095,8 +16070,7 @@ pub static mut lxb_encoding_single_index_windows_1258: [lxb_encoding_single_inde
         codepoint: 0xff as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_windows_874: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_windows_874: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-30i32 as lxb_char_t, -126i32 as lxb_char_t, -84i32 as lxb_char_t, 0],
         size: 3 as ::core::ffi::c_uint,
@@ -16738,8 +16712,7 @@ pub static mut lxb_encoding_single_index_windows_874: [lxb_encoding_single_index
         codepoint: LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_index_x_mac_cyrillic: [lxb_encoding_single_index_t; 128] = [
+pub static lxb_encoding_single_index_x_mac_cyrillic: [lxb_encoding_single_index_t; 128] = [
     lxb_encoding_single_index_t {
         name: [-48i32 as lxb_char_t, -112i32 as lxb_char_t, 0, 0],
         size: 2 as ::core::ffi::c_uint,
@@ -17381,8 +17354,7 @@ pub static mut lxb_encoding_single_index_x_mac_cyrillic: [lxb_encoding_single_in
         codepoint: 0x20ac as lxb_codepoint_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_ibm866: [lexbor_shs_hash_t; 345] = [
+pub static lxb_encoding_single_hash_ibm866: [lexbor_shs_hash_t; 345] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -19109,8 +19081,7 @@ pub static mut lxb_encoding_single_hash_ibm866: [lexbor_shs_hash_t; 345] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_10: [lexbor_shs_hash_t; 344] = [
+pub static lxb_encoding_single_hash_iso_8859_10: [lexbor_shs_hash_t; 344] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -20832,8 +20803,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_10: [lexbor_shs_hash_t; 344] = 
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_13: [lexbor_shs_hash_t; 346] = [
+pub static lxb_encoding_single_hash_iso_8859_13: [lexbor_shs_hash_t; 346] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -22565,8 +22535,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_13: [lexbor_shs_hash_t; 346] = 
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_14: [lexbor_shs_hash_t; 408] = [
+pub static lxb_encoding_single_hash_iso_8859_14: [lexbor_shs_hash_t; 408] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -24608,8 +24577,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_14: [lexbor_shs_hash_t; 408] = 
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_15: [lexbor_shs_hash_t; 345] = [
+pub static lxb_encoding_single_hash_iso_8859_15: [lexbor_shs_hash_t; 345] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -26336,8 +26304,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_15: [lexbor_shs_hash_t; 345] = 
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_16: [lexbor_shs_hash_t; 414] = [
+pub static lxb_encoding_single_hash_iso_8859_16: [lexbor_shs_hash_t; 414] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -28409,8 +28376,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_16: [lexbor_shs_hash_t; 414] = 
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_2: [lexbor_shs_hash_t; 369] = [
+pub static lxb_encoding_single_hash_iso_8859_2: [lexbor_shs_hash_t; 369] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -30257,8 +30223,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_2: [lexbor_shs_hash_t; 369] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_3: [lexbor_shs_hash_t; 344] = [
+pub static lxb_encoding_single_hash_iso_8859_3: [lexbor_shs_hash_t; 344] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -31980,8 +31945,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_3: [lexbor_shs_hash_t; 344] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_4: [lexbor_shs_hash_t; 344] = [
+pub static lxb_encoding_single_hash_iso_8859_4: [lexbor_shs_hash_t; 344] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -33703,8 +33667,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_4: [lexbor_shs_hash_t; 344] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_5: [lexbor_shs_hash_t; 344] = [
+pub static lxb_encoding_single_hash_iso_8859_5: [lexbor_shs_hash_t; 344] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -35426,8 +35389,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_5: [lexbor_shs_hash_t; 344] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_6: [lexbor_shs_hash_t; 344] = [
+pub static lxb_encoding_single_hash_iso_8859_6: [lexbor_shs_hash_t; 344] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -37149,8 +37111,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_6: [lexbor_shs_hash_t; 344] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_7: [lexbor_shs_hash_t; 345] = [
+pub static lxb_encoding_single_hash_iso_8859_7: [lexbor_shs_hash_t; 345] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -38877,8 +38838,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_7: [lexbor_shs_hash_t; 345] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_iso_8859_8: [lexbor_shs_hash_t; 348] = [
+pub static lxb_encoding_single_hash_iso_8859_8: [lexbor_shs_hash_t; 348] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -40620,8 +40580,7 @@ pub static mut lxb_encoding_single_hash_iso_8859_8: [lexbor_shs_hash_t; 348] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_koi8_r: [lexbor_shs_hash_t; 487] = [
+pub static lxb_encoding_single_hash_koi8_r: [lexbor_shs_hash_t; 487] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -43058,8 +43017,7 @@ pub static mut lxb_encoding_single_hash_koi8_r: [lexbor_shs_hash_t; 487] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_koi8_u: [lexbor_shs_hash_t; 381] = [
+pub static lxb_encoding_single_hash_koi8_u: [lexbor_shs_hash_t; 381] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -44966,8 +44924,7 @@ pub static mut lxb_encoding_single_hash_koi8_u: [lexbor_shs_hash_t; 381] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_macintosh: [lexbor_shs_hash_t; 351] = [
+pub static lxb_encoding_single_hash_macintosh: [lexbor_shs_hash_t; 351] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -46724,8 +46681,7 @@ pub static mut lxb_encoding_single_hash_macintosh: [lexbor_shs_hash_t; 351] = [
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1250: [lexbor_shs_hash_t; 433] = [
+pub static lxb_encoding_single_hash_windows_1250: [lexbor_shs_hash_t; 433] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -48892,8 +48848,7 @@ pub static mut lxb_encoding_single_hash_windows_1250: [lexbor_shs_hash_t; 433] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1251: [lexbor_shs_hash_t; 363] = [
+pub static lxb_encoding_single_hash_windows_1251: [lexbor_shs_hash_t; 363] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -50710,8 +50665,7 @@ pub static mut lxb_encoding_single_hash_windows_1251: [lexbor_shs_hash_t; 363] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1252: [lexbor_shs_hash_t; 374] = [
+pub static lxb_encoding_single_hash_windows_1252: [lexbor_shs_hash_t; 374] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -52583,8 +52537,7 @@ pub static mut lxb_encoding_single_hash_windows_1252: [lexbor_shs_hash_t; 374] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1253: [lexbor_shs_hash_t; 355] = [
+pub static lxb_encoding_single_hash_windows_1253: [lexbor_shs_hash_t; 355] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -54361,8 +54314,7 @@ pub static mut lxb_encoding_single_hash_windows_1253: [lexbor_shs_hash_t; 355] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1254: [lexbor_shs_hash_t; 355] = [
+pub static lxb_encoding_single_hash_windows_1254: [lexbor_shs_hash_t; 355] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -56139,8 +56091,7 @@ pub static mut lxb_encoding_single_hash_windows_1254: [lexbor_shs_hash_t; 355] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1255: [lexbor_shs_hash_t; 468] = [
+pub static lxb_encoding_single_hash_windows_1255: [lexbor_shs_hash_t; 468] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -58482,8 +58433,7 @@ pub static mut lxb_encoding_single_hash_windows_1255: [lexbor_shs_hash_t; 468] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1256: [lexbor_shs_hash_t; 357] = [
+pub static lxb_encoding_single_hash_windows_1256: [lexbor_shs_hash_t; 357] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -60270,8 +60220,7 @@ pub static mut lxb_encoding_single_hash_windows_1256: [lexbor_shs_hash_t; 357] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1257: [lexbor_shs_hash_t; 356] = [
+pub static lxb_encoding_single_hash_windows_1257: [lexbor_shs_hash_t; 356] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -62053,8 +62002,7 @@ pub static mut lxb_encoding_single_hash_windows_1257: [lexbor_shs_hash_t; 356] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_1258: [lexbor_shs_hash_t; 406] = [
+pub static lxb_encoding_single_hash_windows_1258: [lexbor_shs_hash_t; 406] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -64086,8 +64034,7 @@ pub static mut lxb_encoding_single_hash_windows_1258: [lexbor_shs_hash_t; 406] =
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_windows_874: [lexbor_shs_hash_t; 360] = [
+pub static lxb_encoding_single_hash_windows_874: [lexbor_shs_hash_t; 360] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,
@@ -65889,8 +65836,7 @@ pub static mut lxb_encoding_single_hash_windows_874: [lexbor_shs_hash_t; 360] = 
         next: 0 as uint32_t,
     },
 ];
-#[no_mangle]
-pub static mut lxb_encoding_single_hash_x_mac_cyrillic: [lexbor_shs_hash_t; 374] = [
+pub static lxb_encoding_single_hash_x_mac_cyrillic: [lexbor_shs_hash_t; 374] = [
     lexbor_shs_hash_t {
         key: 0 as uint32_t,
         value: 0 as uint32_t,

@@ -13,3 +13,5 @@ path = "src/lib.rs"
 # to the rest of the translation through extern "C" declarations
 # (linker-resolved), like crates/ext.
 [dependencies]
+php-c2rust-lexbor-encoding-single = { path = "../lexbor-encoding-single" }
+php-c2rust-lexbor-encoding-multi = { path = "../lexbor-encoding-multi" }

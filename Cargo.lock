@@ -159,6 +159,10 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-lexbor"
 version = "0.1.0"
+dependencies = [
+ "php-c2rust-lexbor-encoding-multi",
+ "php-c2rust-lexbor-encoding-single",
+]
 
 [[package]]
 name = "php-c2rust-lexbor-encoding-multi"

@@ -35,17 +35,17 @@ unsafe extern "C" fn IsBigEndian() -> ::core::ffi::c_int {
 #[inline(always)]
 unsafe extern "C" fn getblock32(p: *const uint32_t, i: ::core::ffi::c_int) -> uint32_t {
     if IsBigEndian() != 0 {
-        return (*p.offset(i as isize)).swap_bytes();
+        return ::core::ptr::read_unaligned(p.offset(i as isize)).swap_bytes();
     } else {
-        return *p.offset(i as isize);
+        return ::core::ptr::read_unaligned(p.offset(i as isize));
     };
 }
 #[inline(always)]
 unsafe extern "C" fn getblock64(p: *const uint64_t, i: ::core::ffi::c_int) -> uint64_t {
     if IsBigEndian() != 0 {
-        return (*p.offset(i as isize)).swap_bytes();
+        return ::core::ptr::read_unaligned(p.offset(i as isize)).swap_bytes();
     } else {
-        return *p.offset(i as isize);
+        return ::core::ptr::read_unaligned(p.offset(i as isize));
     };
 }
 #[inline(always)]

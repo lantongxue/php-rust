@@ -9,8 +9,7 @@ pub const LXB_ENCODING_MAX_CODEPOINT: C2RustUnnamed = 1114111;
 pub const LXB_ENCODING_REPLACEMENT_CODEPOINT: C2RustUnnamed = 65533;
 pub const LXB_ENCODING_REPLACEMENT_SIZE: C2RustUnnamed = 3;
 pub const UINT16_MAX: ::core::ffi::c_int = 65535 as ::core::ffi::c_int;
-#[no_mangle]
-pub static mut lxb_encoding_multi_big5_map: [lxb_codepoint_t; 19782] = [
+pub static lxb_encoding_multi_big5_map: [lxb_codepoint_t; 19782] = [
     LXB_ENCODING_ERROR_CODEPOINT as ::core::ffi::c_int as lxb_codepoint_t,
     LXB_ENCODING_ERROR_CODEPOINT as ::core::ffi::c_int as lxb_codepoint_t,
     LXB_ENCODING_ERROR_CODEPOINT as ::core::ffi::c_int as lxb_codepoint_t,
@@ -19794,8 +19793,7 @@ pub static mut lxb_encoding_multi_big5_map: [lxb_codepoint_t; 19782] = [
     0x2910d as ::core::ffi::c_int as lxb_codepoint_t,
     0x79d4 as ::core::ffi::c_int as lxb_codepoint_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_euc_kr_map: [lxb_codepoint_t; 23750] = [
+pub static lxb_encoding_multi_euc_kr_map: [lxb_codepoint_t; 23750] = [
     0xac02 as ::core::ffi::c_int as lxb_codepoint_t,
     0xac03 as ::core::ffi::c_int as lxb_codepoint_t,
     0xac05 as ::core::ffi::c_int as lxb_codepoint_t,
@@ -43547,8 +43545,7 @@ pub static mut lxb_encoding_multi_euc_kr_map: [lxb_codepoint_t; 23750] = [
     0x7fb2 as ::core::ffi::c_int as lxb_codepoint_t,
     0x8a70 as ::core::ffi::c_int as lxb_codepoint_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_gb18030_map: [lxb_codepoint_t; 23940] = [
+pub static lxb_encoding_multi_gb18030_map: [lxb_codepoint_t; 23940] = [
     0x4e02 as ::core::ffi::c_int as lxb_codepoint_t,
     0x4e04 as ::core::ffi::c_int as lxb_codepoint_t,
     0x4e05 as ::core::ffi::c_int as lxb_codepoint_t,
@@ -67490,8 +67487,7 @@ pub static mut lxb_encoding_multi_gb18030_map: [lxb_codepoint_t; 23940] = [
     0xe4c4 as ::core::ffi::c_int as lxb_codepoint_t,
     0xe4c5 as ::core::ffi::c_int as lxb_codepoint_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_iso_2022_jp_katakana_map: [lxb_codepoint_t; 63] = [
+pub static lxb_encoding_multi_iso_2022_jp_katakana_map: [lxb_codepoint_t; 63] = [
     0x3002 as ::core::ffi::c_int as lxb_codepoint_t,
     0x300c as ::core::ffi::c_int as lxb_codepoint_t,
     0x300d as ::core::ffi::c_int as lxb_codepoint_t,
@@ -67556,8 +67552,7 @@ pub static mut lxb_encoding_multi_iso_2022_jp_katakana_map: [lxb_codepoint_t; 63
     0x309b as ::core::ffi::c_int as lxb_codepoint_t,
     0x309c as ::core::ffi::c_int as lxb_codepoint_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0212_map: [lxb_codepoint_t; 7211] = [
+pub static lxb_encoding_multi_jis0212_map: [lxb_codepoint_t; 7211] = [
     LXB_ENCODING_ERROR_CODEPOINT as ::core::ffi::c_int as lxb_codepoint_t,
     LXB_ENCODING_ERROR_CODEPOINT as ::core::ffi::c_int as lxb_codepoint_t,
     LXB_ENCODING_ERROR_CODEPOINT as ::core::ffi::c_int as lxb_codepoint_t,
@@ -74770,8 +74765,7 @@ pub static mut lxb_encoding_multi_jis0212_map: [lxb_codepoint_t; 7211] = [
     0x9fa3 as ::core::ffi::c_int as lxb_codepoint_t,
     0x9fa5 as ::core::ffi::c_int as lxb_codepoint_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0208_map: [lxb_codepoint_t; 11104] = [
+pub static lxb_encoding_multi_jis0208_map: [lxb_codepoint_t; 11104] = [
     0x3000 as ::core::ffi::c_int as lxb_codepoint_t,
     0x3001 as ::core::ffi::c_int as lxb_codepoint_t,
     0x3002 as ::core::ffi::c_int as lxb_codepoint_t,
@@ -85877,8 +85871,7 @@ pub static mut lxb_encoding_multi_jis0208_map: [lxb_codepoint_t; 11104] = [
     0x9e19 as ::core::ffi::c_int as lxb_codepoint_t,
     0x9ed1 as ::core::ffi::c_int as lxb_codepoint_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_big5_167_1106_map: [uint16_t; 939] = [
+pub static lxb_encoding_multi_big5_167_1106_map: [uint16_t; 939] = [
     5103 as ::core::ffi::c_int as uint16_t,
     10951 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
@@ -86819,8 +86812,7 @@ pub static mut lxb_encoding_multi_big5_167_1106_map: [uint16_t; 939] = [
     UINT16_MAX as uint16_t,
     11174 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_big5_8211_40882_map: [uint16_t; 32671] = [
+pub static lxb_encoding_multi_big5_8211_40882_map: [uint16_t; 32671] = [
     5046 as ::core::ffi::c_int as uint16_t,
     5048 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
@@ -119493,8 +119485,7 @@ pub static mut lxb_encoding_multi_big5_8211_40882_map: [uint16_t; 32671] = [
     11210 as ::core::ffi::c_int as uint16_t,
     11212 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_big5_64012_65518_map: [uint16_t; 1506] = [
+pub static lxb_encoding_multi_big5_64012_65518_map: [uint16_t; 1506] = [
     11314 as ::core::ffi::c_int as uint16_t,
     14598 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
@@ -121002,8 +120993,7 @@ pub static mut lxb_encoding_multi_big5_64012_65518_map: [uint16_t; 1506] = [
     UINT16_MAX as uint16_t,
     18996 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_big5_131210_172369_map: [uint16_t; 41159] = [
+pub static lxb_encoding_multi_big5_131210_172369_map: [uint16_t; 41159] = [
     11207 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -162164,8 +162154,7 @@ pub static mut lxb_encoding_multi_big5_131210_172369_map: [uint16_t; 41159] = [
     UINT16_MAX as uint16_t,
     19209 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_big5_194708_194727_map: [uint16_t; 19] = [
+pub static lxb_encoding_multi_big5_194708_194727_map: [uint16_t; 19] = [
     19319 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -162186,8 +162175,7 @@ pub static mut lxb_encoding_multi_big5_194708_194727_map: [uint16_t; 19] = [
     UINT16_MAX as uint16_t,
     19366 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_euc_kr_161_1106_map: [uint16_t; 945] = [
+pub static lxb_encoding_multi_euc_kr_161_1106_map: [uint16_t; 945] = [
     6379 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -163134,8 +163122,7 @@ pub static mut lxb_encoding_multi_euc_kr_161_1106_map: [uint16_t; 945] = [
     UINT16_MAX as uint16_t,
     8320 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_euc_kr_8213_13278_map: [uint16_t; 5065] = [
+pub static lxb_encoding_multi_euc_kr_8213_13278_map: [uint16_t; 5065] = [
     6185 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -168202,8 +168189,7 @@ pub static mut lxb_encoding_multi_euc_kr_8213_13278_map: [uint16_t; 5065] = [
     7393 as ::core::ffi::c_int as uint16_t,
     7388 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_euc_kr_19968_55204_map: [uint16_t; 35236] = [
+pub static lxb_encoding_multi_euc_kr_19968_55204_map: [uint16_t; 35236] = [
     20498 as ::core::ffi::c_int as uint16_t,
     21038 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
@@ -203441,8 +203427,7 @@ pub static mut lxb_encoding_multi_euc_kr_19968_55204_map: [uint16_t; 35236] = [
     13126 as ::core::ffi::c_int as uint16_t,
     13127 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_euc_kr_63744_65511_map: [uint16_t; 1767] = [
+pub static lxb_encoding_multi_euc_kr_63744_65511_map: [uint16_t; 1767] = [
     14203 as ::core::ffi::c_int as uint16_t,
     14209 as ::core::ffi::c_int as uint16_t,
     14226 as ::core::ffi::c_int as uint16_t,
@@ -205211,8 +205196,7 @@ pub static mut lxb_encoding_multi_euc_kr_63744_65511_map: [uint16_t; 1767] = [
     6220 as ::core::ffi::c_int as uint16_t,
     6615 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_gb18030_164_1106_map: [uint16_t; 942] = [
+pub static lxb_encoding_multi_gb18030_164_1106_map: [uint16_t; 942] = [
     6247 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -206156,8 +206140,7 @@ pub static mut lxb_encoding_multi_gb18030_164_1106_map: [uint16_t; 942] = [
     UINT16_MAX as uint16_t,
     7370 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_gb18030_7743_40892_map: [uint16_t; 33149] = [
+pub static lxb_encoding_multi_gb18030_7743_40892_map: [uint16_t; 33149] = [
     7533 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -239308,8 +239291,7 @@ pub static mut lxb_encoding_multi_gb18030_7743_40892_map: [uint16_t; 33149] = [
     23829 as ::core::ffi::c_int as uint16_t,
     23845 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_gb18030_57344_65510_map: [uint16_t; 8166] = [
+pub static lxb_encoding_multi_gb18030_57344_65510_map: [uint16_t; 8166] = [
     7886 as ::core::ffi::c_int as uint16_t,
     7887 as ::core::ffi::c_int as uint16_t,
     7888 as ::core::ffi::c_int as uint16_t,
@@ -247477,8 +247459,7 @@ pub static mut lxb_encoding_multi_gb18030_57344_65510_map: [uint16_t; 8166] = [
     7623 as ::core::ffi::c_int as uint16_t,
     6559 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_iso_2022_jp_katakana_12289_12541_map: [uint16_t; 252] = [
+pub static lxb_encoding_multi_iso_2022_jp_katakana_12289_12541_map: [uint16_t; 252] = [
     3 as ::core::ffi::c_int as uint16_t,
     0 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
@@ -247732,8 +247713,7 @@ pub static mut lxb_encoding_multi_iso_2022_jp_katakana_12289_12541_map: [uint16_
     4 as ::core::ffi::c_int as uint16_t,
     15 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0212_161_1120_map: [uint16_t; 959] = [
+pub static lxb_encoding_multi_jis0212_161_1120_map: [uint16_t; 959] = [
     127 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -248694,8 +248674,7 @@ pub static mut lxb_encoding_multi_jis0212_161_1120_map: [uint16_t; 959] = [
     656 as ::core::ffi::c_int as uint16_t,
     657 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0212_8470_8483_map: [uint16_t; 13] = [
+pub static lxb_encoding_multi_jis0212_8470_8483_map: [uint16_t; 13] = [
     174 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -248710,8 +248689,7 @@ pub static mut lxb_encoding_multi_jis0212_8470_8483_map: [uint16_t; 13] = [
     UINT16_MAX as uint16_t,
     172 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0212_19970_40870_map: [uint16_t; 20900] = [
+pub static lxb_encoding_multi_jis0212_19970_40870_map: [uint16_t; 20900] = [
     1410 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     1411 as ::core::ffi::c_int as uint16_t,
@@ -269613,12 +269591,10 @@ pub static mut lxb_encoding_multi_jis0212_19970_40870_map: [uint16_t; 20900] = [
     UINT16_MAX as uint16_t,
     7210 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0212_65374_65375_map: [uint16_t; 1] = [
+pub static lxb_encoding_multi_jis0212_65374_65375_map: [uint16_t; 1] = [
     116 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0208_167_1106_map: [uint16_t; 939] = [
+pub static lxb_encoding_multi_jis0208_167_1106_map: [uint16_t; 939] = [
     87 as ::core::ffi::c_int as uint16_t,
     14 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
@@ -270559,8 +270535,7 @@ pub static mut lxb_encoding_multi_jis0208_167_1106_map: [uint16_t; 939] = [
     UINT16_MAX as uint16_t,
     618 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0208_8208_13262_map: [uint16_t; 5054] = [
+pub static lxb_encoding_multi_jis0208_8208_13262_map: [uint16_t; 5054] = [
     29 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,
@@ -275616,8 +275591,7 @@ pub static mut lxb_encoding_multi_jis0208_8208_13262_map: [uint16_t; 5054] = [
     UINT16_MAX as uint16_t,
     1194 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0208_19968_40865_map: [uint16_t; 20897] = [
+pub static lxb_encoding_multi_jis0208_19968_40865_map: [uint16_t; 20897] = [
     1485 as ::core::ffi::c_int as uint16_t,
     3285 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
@@ -296516,8 +296490,7 @@ pub static mut lxb_encoding_multi_jis0208_19968_40865_map: [uint16_t; 20897] = [
     UINT16_MAX as uint16_t,
     7801 as ::core::ffi::c_int as uint16_t,
 ];
-#[no_mangle]
-pub static mut lxb_encoding_multi_jis0208_63785_65510_map: [uint16_t; 1725] = [
+pub static lxb_encoding_multi_jis0208_63785_65510_map: [uint16_t; 1725] = [
     8403 as ::core::ffi::c_int as uint16_t,
     UINT16_MAX as uint16_t,
     UINT16_MAX as uint16_t,

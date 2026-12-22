@@ -1,53 +1,11 @@
+use php_c2rust_lexbor_encoding_single::ext_lexbor_encoding_single::{lxb_encoding_single_hash_ibm866, lxb_encoding_single_hash_iso_8859_10, lxb_encoding_single_hash_iso_8859_13, lxb_encoding_single_hash_iso_8859_14, lxb_encoding_single_hash_iso_8859_15, lxb_encoding_single_hash_iso_8859_16, lxb_encoding_single_hash_iso_8859_2, lxb_encoding_single_hash_iso_8859_3, lxb_encoding_single_hash_iso_8859_4, lxb_encoding_single_hash_iso_8859_5, lxb_encoding_single_hash_iso_8859_6, lxb_encoding_single_hash_iso_8859_7, lxb_encoding_single_hash_iso_8859_8, lxb_encoding_single_hash_koi8_r, lxb_encoding_single_hash_koi8_u, lxb_encoding_single_hash_macintosh, lxb_encoding_single_hash_windows_1250, lxb_encoding_single_hash_windows_1251, lxb_encoding_single_hash_windows_1252, lxb_encoding_single_hash_windows_1253, lxb_encoding_single_hash_windows_1254, lxb_encoding_single_hash_windows_1255, lxb_encoding_single_hash_windows_1256, lxb_encoding_single_hash_windows_1257, lxb_encoding_single_hash_windows_1258, lxb_encoding_single_hash_windows_874, lxb_encoding_single_hash_x_mac_cyrillic};
+use php_c2rust_lexbor_encoding_multi::ext_lexbor_encoding_multi::{lxb_encoding_multi_iso_2022_jp_katakana_map, lxb_encoding_multi_big5_167_1106_map, lxb_encoding_multi_big5_8211_40882_map, lxb_encoding_multi_big5_64012_65518_map, lxb_encoding_multi_big5_131210_172369_map, lxb_encoding_multi_big5_194708_194727_map, lxb_encoding_multi_euc_kr_161_1106_map, lxb_encoding_multi_euc_kr_8213_13278_map, lxb_encoding_multi_euc_kr_19968_55204_map, lxb_encoding_multi_euc_kr_63744_65511_map, lxb_encoding_multi_gb18030_164_1106_map, lxb_encoding_multi_gb18030_7743_40892_map, lxb_encoding_multi_gb18030_57344_65510_map, lxb_encoding_multi_jis0208_167_1106_map, lxb_encoding_multi_jis0208_8208_13262_map, lxb_encoding_multi_jis0208_19968_40865_map, lxb_encoding_multi_jis0208_63785_65510_map};
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static lxb_encoding_single_hash_ibm866: [lexbor_shs_hash_t; 345];
-    static lxb_encoding_single_hash_iso_8859_10: [lexbor_shs_hash_t; 344];
-    static lxb_encoding_single_hash_iso_8859_13: [lexbor_shs_hash_t; 346];
-    static lxb_encoding_single_hash_iso_8859_14: [lexbor_shs_hash_t; 408];
-    static lxb_encoding_single_hash_iso_8859_15: [lexbor_shs_hash_t; 345];
-    static lxb_encoding_single_hash_iso_8859_16: [lexbor_shs_hash_t; 414];
-    static lxb_encoding_single_hash_iso_8859_2: [lexbor_shs_hash_t; 369];
-    static lxb_encoding_single_hash_iso_8859_3: [lexbor_shs_hash_t; 344];
-    static lxb_encoding_single_hash_iso_8859_4: [lexbor_shs_hash_t; 344];
-    static lxb_encoding_single_hash_iso_8859_5: [lexbor_shs_hash_t; 344];
-    static lxb_encoding_single_hash_iso_8859_6: [lexbor_shs_hash_t; 344];
-    static lxb_encoding_single_hash_iso_8859_7: [lexbor_shs_hash_t; 345];
-    static lxb_encoding_single_hash_iso_8859_8: [lexbor_shs_hash_t; 348];
-    static lxb_encoding_single_hash_koi8_r: [lexbor_shs_hash_t; 487];
-    static lxb_encoding_single_hash_koi8_u: [lexbor_shs_hash_t; 381];
-    static lxb_encoding_single_hash_macintosh: [lexbor_shs_hash_t; 351];
-    static lxb_encoding_single_hash_windows_1250: [lexbor_shs_hash_t; 433];
-    static lxb_encoding_single_hash_windows_1251: [lexbor_shs_hash_t; 363];
-    static lxb_encoding_single_hash_windows_1252: [lexbor_shs_hash_t; 374];
-    static lxb_encoding_single_hash_windows_1253: [lexbor_shs_hash_t; 355];
-    static lxb_encoding_single_hash_windows_1254: [lexbor_shs_hash_t; 355];
-    static lxb_encoding_single_hash_windows_1255: [lexbor_shs_hash_t; 468];
-    static lxb_encoding_single_hash_windows_1256: [lexbor_shs_hash_t; 357];
-    static lxb_encoding_single_hash_windows_1257: [lexbor_shs_hash_t; 356];
-    static lxb_encoding_single_hash_windows_1258: [lexbor_shs_hash_t; 406];
-    static lxb_encoding_single_hash_windows_874: [lexbor_shs_hash_t; 360];
-    static lxb_encoding_single_hash_x_mac_cyrillic: [lexbor_shs_hash_t; 374];
-    static mut lxb_encoding_multi_iso_2022_jp_katakana_map: [lxb_codepoint_t; 63];
-    static mut lxb_encoding_multi_big5_167_1106_map: [uint16_t; 939];
-    static mut lxb_encoding_multi_big5_8211_40882_map: [uint16_t; 32671];
-    static mut lxb_encoding_multi_big5_64012_65518_map: [uint16_t; 1506];
-    static mut lxb_encoding_multi_big5_131210_172369_map: [uint16_t; 41159];
-    static mut lxb_encoding_multi_big5_194708_194727_map: [uint16_t; 19];
-    static mut lxb_encoding_multi_euc_kr_161_1106_map: [uint16_t; 945];
-    static mut lxb_encoding_multi_euc_kr_8213_13278_map: [uint16_t; 5065];
-    static mut lxb_encoding_multi_euc_kr_19968_55204_map: [uint16_t; 35236];
-    static mut lxb_encoding_multi_euc_kr_63744_65511_map: [uint16_t; 1767];
-    static mut lxb_encoding_multi_gb18030_164_1106_map: [uint16_t; 942];
-    static mut lxb_encoding_multi_gb18030_7743_40892_map: [uint16_t; 33149];
-    static mut lxb_encoding_multi_gb18030_57344_65510_map: [uint16_t; 8166];
-    static mut lxb_encoding_multi_jis0208_167_1106_map: [uint16_t; 939];
-    static mut lxb_encoding_multi_jis0208_8208_13262_map: [uint16_t; 5054];
-    static mut lxb_encoding_multi_jis0208_19968_40865_map: [uint16_t; 20897];
-    static mut lxb_encoding_multi_jis0208_63785_65510_map: [uint16_t; 1725];
     static lxb_encoding_range_index_gb18030: [lxb_encoding_range_index_t; 207];
 }
 pub type size_t = usize;
