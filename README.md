@@ -10,46 +10,37 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-22，第 558 轮）
+## 当前状态（2026-12-22，第 559 轮）
 
-- 第 558 轮完成：**OPcache JIT 第 1 阶段**（盘点 +
-  架构决定 + 第一块真实落地，JIT 本身仍降级禁用，
-  不假装启用）。盘点实测：5 个 C 文件共 36,350 行
-  （zend_jit 4,139 + zend_jit_ir 18,205 +
-  zend_jit_trace 9,081 + zend_jit_helpers 3,498 +
-  zend_jit_vm_helpers 1,427，前四者是同一翻译单元），
-  jit/ir 库 15 个 .c 共 20,603 行，DynASM 的
-  ir_x86.dasc 12,486 行生成 ir_emit_x86.h 31,209 行；
-  606 个 jit .phpt 在对比组内，但在本 runner 里是
-  双边同跳过（opcache 块 321/0/754 双边一致），
-  不是执行通过，如实记录。探针：tracing/function/
-  1255 在 Rust 版解析出与 C 版相同的
-  kind/opt_level/opt_flags，但 enabled/on 为 false、
-  buffer 0/0（C 版 true/true + 64M buffer），计算
-  结果一致；disable 与非法设置警告与 C 版逐字节
-  一致。落地：ir/ir_strtab.c（236 行，8 个导出
-  函数）忠实手写翻译为
-  src/ext_opcache_jit_ir_strtab.rs 并编译接通
-  （符号已导出、尚未被调用）；zend_jit_config 按
-  当前 C 版修正（disable/非法只在启动期清 enabled、
-  数字解码先校验后写入）。分阶段计划记在 NOTES：
-  IR 库逐 TU → ir_emit/DynASM → zend_jit TU +
-  vm_helpers 固定寄存器 ABI → 全部真实后
-  check_support 才可返回 SUCCESS。
-- 本地测试 **1,189/1,189** 首跑干净（A 761 含新
-  e2e、B 339、小目标 89；基线 1,188/1,188，首跑被
-  服务重启打断后恢复重跑）。
+- 第 559 轮完成：**OPcache JIT 第 2 阶段**（IR 库
+  下一批翻译单元，JIT 本身仍降级禁用，不假装
+  启用）。ir_patch.c（270）+ ir_perf.c（271）+
+  ir_save.c（457）+ ir_check.c（490）忠实手写翻译
+  并编译接通；四者依赖 ir.c/DynASM 符号，故同时
+  落地 ir.c 依赖子集（类型/op 表、print_const、
+  str/binding、hashtab/addrtab、mem API、
+  ir_reg_name/ir_rule_name，1,715 行），ir.c 其余
+  约 2,600 行（构造/折叠/别名）留第 3 阶段。
+  33 个导出函数 + 7 张表 nm 核实。单元探针与
+  独立编译的 C 版 IR 库逐字节一致（1,089 行：
+  布局、全部表、patch、jitdump/perf-map、save、
+  check 变异诊断等）。
+- 本地测试首跑 **1,189/1,190**（A 761 过 + 1 个
+  已知 R65 服务器抖动、单跑通过，含新 e2e；
+  B 339、小目标 89；基线 1,189/1,189；首跑被
+  服务重启打断后恢复重跑，如实记录）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**
   （只剩 com_dotnet，Windows-only，明确不做）。
-  全量实测：C 版 19,680 过 / 307 失败 / 2,778 跳过，
-  Rust 版 19,682 / 305，Rust 独有失败首跑 **1** 个
-  （proc_open_multiplex 已知并行抖动，单跑双边
-  通过，稳态 0；C 版独有失败 3 个）。
-- 下一步：JIT 第 2 阶段（IR 库下一批 TU，仍在
+  全量实测：C 版 19,681 过 / 306 失败 / 2,778 跳过，
+  Rust 版 19,681 / 306，Rust 独有失败首跑 **1** 个
+  （bug70198 并行服务器抖动，切片重跑双边通过，
+  稳态 0；C 版独有失败 1 个）。
+- 下一步：JIT 第 3 阶段（ir.c 其余部分，其后
+  cfg/dump/gcm/sccp/ra 与 ir_emit/DynASM，仍在
   降级禁用之后）；phpinfo Rust 标识与 H11 退出码
-  仍在队列（NOTES 无规格，仅排队名）。
-  框架路线 Composer → Laravel → Symfony → WordPress
-  已走完，WordPress 剩余组亦已收尾。
+  仍在队列。框架路线 Composer → Laravel →
+  Symfony → WordPress 已走完，WordPress 剩余组
+  亦已收尾。
 
 ## 已落地
 
@@ -57,7 +48,7 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 （含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，含 FastCGI `-b`
 accept loop 与 stdin socket 模式）、phpdbg SAPI（`phpdbg`，断点/
 watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/
-worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 1 阶段 ir_strtab 已落地），以及扩展：
+worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 2 阶段 ir_strtab/patch/perf/save/check + ir.c 依赖子集已落地），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、

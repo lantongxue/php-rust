@@ -18515,3 +18515,95 @@ the degrade; phpinfo Rust identifier + H11 remain
 queued. refactor/pure-rust not touched; main only.
 Push scope: src/ext_opcache_jit_ir_strtab.rs,
 src/lib.rs, src/zend_alloc_shim.rs, README, NOTES.
+Round 559 (2026-12-22): OPcache JIT stage 2 — IR library
+TUs ir_patch.c (270) + ir_perf.c (271) + ir_save.c (457)
++ ir_check.c (490) translated and compile-wired behind
+the degrade. Deviation recorded again: phpinfo Rust
+identifier + H11 exit-code fix remain queued; this round
+was assigned JIT stage 2 per the R558 staged plan.
+
+ir.c (3,444) was not feasible whole alongside the four
+TUs, but the four depend on ir.c/DynASM symbols, and
+#[no_mangle] exports are retained in the php binary, so
+extern declarations alone would not link. Translated the
+faithful dependency subset now instead of stubs:
+src/ext_opcache_jit_ir.rs (1,715 lines) with the shared
+types/constants/inline helpers from ir.h/ir_private.h/
+ir_x86.h (x86_64 layout: ir_ctx 920, ir_insn 16,
+ir_block 52 — probe-verified offsetof), type/op tables
+generated from the macro lists exactly as the C
+preprocessor expands them (13 types, 121 ops, 89 rules),
+ir_print_escaped_str/ir_print_const, ir_str/ir_strl/
+ir_get_str/ir_get_strl, ir_binding_find, the full
+ir_hashtab_*/ir_addrtab_* families, the ir_mem_*
+mmap/protect/flush API (non-Windows, no pkey in this
+build; x86_64 clear-cache is a no-op), and
+ir_reg_name/ir_rule_name transcribed from ir_x86.dasc
+source (not the generated header). ir_mem_malloc/calloc/
+realloc/free map to Zend emalloc family under IR_PHP.
+The rest of ir.c (construction/folding/alias/predicates,
+~2,600 lines) is JIT stage 3.
+
+TU files: ext_opcache_jit_ir_patch.rs (211, x86_64
+branch; map_op1/map_op2 extracted mechanically, 256
+entries each asserted), ext_opcache_jit_ir_perf.rs (272,
+Linux branch; jitdump ELF + perf-map), ext_opcache_jit_
+ir_save.rs (782), ext_opcache_jit_ir_check.rs (829;
+IR_ASSERT = debug_assert, matching the non-IR_DEBUG C
+build). 33 exported functions + 7 tables nm-verified in
+target/release/php (41 ir_* text symbols incl. strtab).
+One documented deviation: C reads ir_op_flags[op] out of
+bounds for op >= IR_LAST_OP inside ir_check's use-list
+helper (UB); ir_op_flags_of returns 0 there, producing
+the same diagnostics without the OOB read.
+
+Unit probe vs C: standalone C IR library built from
+php-src sources (12 objects, source unmodified) and a
+mirrored Rust probe linked against the translated
+library; outputs byte-identical (1,089 lines, same md5):
+layout sizeof/offsetof, all type/op/rule/reg tables,
+ir_patch on crafted code (ret 5, slots patched),
+jitdump/perf-map file formats (normalized pid/tid/
+timestamp/address), hashtab/addrtab resize/dup/sort,
+ir_mem return codes (mapping not dereferenced: PROT_EXEC
+anonymous mappings fault on data access in this VM even
+after mprotect RW), ir_save under 3 flag sets + DESSA
+moves + var-inputs/proto printing, ir_print_const all
+scalar types, ir_check valid + 6 mutations with stderr
+captured. JIT itself still degraded-disabled; gen-shim
+literal check: exactly the three zend_jit_op_array/
+script/blacklist_function abort stubs remain; no fake
+enable. New e2e round559_jit_stage2_ir_patch_perf_save_
+check (tracing/function/disable status + result,
+runtime-change warning).
+
+Local tests: baseline 1,189/1,189 (A 761, B 339, small
+89; incident: derivation started before baseline
+finished — B build picked up the inert new modules,
+counts unaffected, recorded honestly). Final builds all
+RC=0 (4 bins + cdylibs, scanner opt0/cgu64, env -u
+TMPDIR); first final run killed by a service restart at
+A 317/762 (symlinks/servers restored incl. PostgreSQL),
+rerun first complete: 1,189/1,190 — A 761 passed + 1
+known flake (end_to_end_cli_server_head_size_round65,
+NotConnected; single rerun passes, round559 e2e ok),
+B 339, small 89. Scanner B md5 unchanged
+81f9e1ac7afef016cfd2b3cc0a734875.
+
+Merged .phpt (sum asserted 22,765, uncovered 39
+com_dotnet Windows-only explicitly not done): oracle
+19,681 pass / 306 fail / 2,778 skip, rust 19,681 / 306 /
+0 notrun, rust-only 1 first run (bug70198, connection
+refused to its own server port under parallel chunks;
+slice rerun passes both sides, steady rust-only 0),
+oracle-only 1 (bug54514), both-fail 305. Opcache chunk
+321/0/754 both sides. First-run numbers kept.
+
+Next: JIT stage 3 — rest of ir.c (construction/
+folding/alias/predicates), then ir_cfg/ir_dump/ir_gcm/
+ir_sccp/ir_ra and ir_emit.c/DynASM decision, still
+behind the degrade; phpinfo Rust identifier + H11
+remain queued. Main only; refactor/pure-rust not
+touched this round. Push scope: the five new
+src/ext_opcache_jit_ir*.rs, src/lib.rs, README, NOTES.
+

@@ -250,3 +250,8 @@ pub mod ext_opcache_zend_persist;
 pub mod ext_opcache_zend_file_cache;
 pub mod ext_opcache_zend_accelerator;
 pub mod ext_opcache_jit_ir_strtab;
+pub mod ext_opcache_jit_ir;
+pub mod ext_opcache_jit_ir_patch;
+pub mod ext_opcache_jit_ir_perf;
+pub mod ext_opcache_jit_ir_save;
+pub mod ext_opcache_jit_ir_check;
