@@ -302,6 +302,152 @@ pub fn str_decrement(input: &[u8], out: &mut [u8]) -> Option<usize> {
     Some(input.len())
 }
 
+fn is_heb(byte: u8) -> bool {
+    (224..=250).contains(&byte)
+}
+
+fn is_blank(byte: u8) -> bool {
+    byte == b' ' || byte == b'\t'
+}
+
+fn is_newline(byte: u8) -> bool {
+    byte == b'\n' || byte == b'\r'
+}
+
+fn is_punct(byte: u8) -> bool {
+    matches!(byte,
+        b'!'..=b'/' | b':'..=b'@' | b'['..=b'`' | b'{'..=b'~')
+}
+
+/// hebrev core: logical to visual Hebrew text conversion,
+/// faithful port of PHP_FUNCTION(hebrev). Input is non-empty.
+/// `heb` is scratch and `out` the result, both `input.len()`
+/// bytes; the result is always exactly `input.len()` bytes.
+pub fn hebrev(input: &[u8], max_chars: i64, heb: &mut [u8], out: &mut [u8]) {
+    let len = input.len();
+    debug_assert!(len > 0 && heb.len() >= len && out.len() >= len);
+    // Byte after the end reads as the terminating NUL in C.
+    let at = |i: usize| -> u8 { input.get(i).copied().unwrap_or(0) };
+    let mut block_start = 0usize;
+    let mut block_end = 0usize;
+    let mut target = len; // one past the next write position
+    let mut heb_block = is_heb(input[0]);
+    loop {
+        if heb_block {
+            while (is_heb(at(block_end + 1))
+                || is_blank(at(block_end + 1))
+                || is_punct(at(block_end + 1))
+                || at(block_end + 1) == b'\n')
+                && block_end < len - 1
+            {
+                block_end += 1;
+            }
+            for i in block_start..=block_end {
+                target -= 1;
+                heb[target] = match input[i] {
+                    b'(' => b')',
+                    b')' => b'(',
+                    b'[' => b']',
+                    b']' => b'[',
+                    b'{' => b'}',
+                    b'}' => b'{',
+                    b'<' => b'>',
+                    b'>' => b'<',
+                    b'\\' => b'/',
+                    b'/' => b'\\',
+                    byte => byte,
+                };
+            }
+            heb_block = false;
+        } else {
+            while !is_heb(at(block_end + 1))
+                && at(block_end + 1) != b'\n'
+                && block_end < len - 1
+            {
+                block_end += 1;
+            }
+            while (is_blank(input[block_end]) || is_punct(input[block_end]))
+                && input[block_end] != b'/'
+                && input[block_end] != b'-'
+                && block_end > block_start
+            {
+                block_end -= 1;
+            }
+            for i in (block_start..=block_end).rev() {
+                target -= 1;
+                heb[target] = input[i];
+            }
+            heb_block = true;
+        }
+        block_start = block_end + 1;
+        if block_end >= len - 1 {
+            break;
+        }
+    }
+    debug_assert_eq!(target, 0);
+
+    // Line breaking pass over the visual text.
+    let mut begin = len - 1;
+    let mut end = len - 1;
+    let mut o = 0usize;
+    loop {
+        let mut char_count: i64 = 0;
+        while (max_chars == 0 || (max_chars > 0 && char_count < max_chars)) && begin > 0 {
+            char_count += 1;
+            begin -= 1;
+            if is_newline(heb[begin]) {
+                while begin > 0 && is_newline(heb[begin - 1]) {
+                    begin -= 1;
+                    char_count += 1;
+                }
+                break;
+            }
+        }
+        if max_chars >= 0 && char_count == max_chars {
+            // Try to avoid breaking words.
+            let mut new_char_count = char_count;
+            let mut new_begin = begin;
+            while new_char_count > 0 {
+                if is_blank(heb[new_begin]) || is_newline(heb[new_begin]) {
+                    break;
+                }
+                new_begin += 1;
+                new_char_count -= 1;
+            }
+            if new_char_count > 0 {
+                begin = new_begin;
+            }
+        }
+        let orig_begin = begin;
+        if is_blank(heb[begin]) {
+            heb[begin] = b'\n';
+        }
+        while begin <= end && is_newline(heb[begin]) {
+            begin += 1;
+            if begin > end {
+                break;
+            }
+        }
+        if begin <= end {
+            out[o..o + (end - begin + 1)].copy_from_slice(&heb[begin..=end]);
+            o += end - begin + 1;
+        }
+        let mut i = orig_begin;
+        while i <= end && is_newline(heb[i]) {
+            out[o] = heb[i];
+            o += 1;
+            i += 1;
+        }
+        begin = orig_begin;
+        if begin == 0 {
+            break;
+        }
+        begin -= 1;
+        end = begin;
+    }
+    debug_assert_eq!(o, len);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -421,6 +567,24 @@ mod tests {
             let mut out = [0u8; 8];
             let n = str_decrement(input, &mut out);
             assert_eq!(n.map(|n| &out[..n]), *expected, "input {input:?}");
+        }
+    }
+
+    #[test]
+    fn hebrev_cases() {
+        // Expected values measured on the C oracle (hebrev with
+        // ISO-8859-8 bytes 0xe0..=0xfa as Hebrew letters).
+        let cases: &[(&[u8], i64, &[u8])] = &[
+            (b"abc", 0, b"abc"),
+            (b"\xe0\xe1\xe2", 0, b"\xe2\xe1\xe0"),
+            (b"abc \xe0\xe1 def", 0, b"def \xe1\xe0 abc"),
+            (b"(\xe0\xe1)", 0, b"(\xe1\xe0("),
+        ];
+        for (input, max_chars, expected) in cases {
+            let mut heb = [0u8; 32];
+            let mut out = [0u8; 32];
+            hebrev(input, *max_chars, &mut heb, &mut out);
+            assert_eq!(&out[..input.len()], *expected, "input {input:?}");
         }
     }
 }

@@ -155,3 +155,13 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   2 双边同失败（str_ireplace_oom、str_pad_variation1，
   与本批无关）/1 跳，inc/dec 6 个专项全过。度量：
   unsafe 101,837 持平、*mut 537,513（-27）。
+  批次 3：hebrev 内核抽入 string_codec_core（块反转、
+  括号镜像、max_chars 断行忠实移植，单测 8→9，期望值
+  以 oracle 实测为准修正两处），适配层由约 350 行缩至
+  分配+调用。构建等主线空窗约 2.5 分钟后 RC=0。oracle
+  冒烟逐字节一致（混合希伯来/英文、max_chars 5/10/1/-1、
+  换行）；.phpt 切片 20 个 oracle=rust 18 过/2 跳。
+  度量：unsafe 101,837 持平、*mut 537,516（+3，适配层
+  slice 转换），实质收益约 350 行指针逻辑移入 forbid
+  核心。下一步：pathinfo/basename 内核或 hash 剩余算法；
+  下一 2 小时检查点约 20:12 CST 合并主线新轮。
