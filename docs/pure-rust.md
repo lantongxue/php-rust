@@ -165,3 +165,16 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   slice 转换），实质收益约 350 行指针逻辑移入 forbid
   核心。下一步：pathinfo/basename 内核或 hash 剩余算法；
   下一 2 小时检查点约 20:12 CST 合并主线新轮。
+- 第 4 轮（2026-12-22）：批次 1：basename 全状态机（含
+  非 ascii locale 的 mblen 回调与状态重置）、dirname 多级
+  内核、pathinfo extension/filename 切分抽入
+  string_codec_core（forbid，单测 9→12 全过），php_basename/
+  _zend_dirname/zif_pathinfo 适配层变薄。构建等主线空窗
+  约 2.5 分钟后 RC=0。oracle 冒烟 325 行逐字节一致
+  （含空串、纯斜杠、levels 0/-1 ValueError、NUL 字节路径）；
+  .phpt 切片 basename 20 个 14 过/6 跳、dirname 12 个
+  8 过/4 跳、pathinfo 12 个 9 过/3 跳，均 oracle=rust。
+  度量：unsafe 101,837 持平、extern "C" 99,903 持平、
+  *mut 537,510（-6）；实质收益约 135 行指针逻辑移入
+  forbid 核心。zend_dirname 本体仍在 Zend 核心供内部
+  调用方，后续单独处理。

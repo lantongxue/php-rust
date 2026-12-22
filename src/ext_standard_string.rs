@@ -7613,93 +7613,41 @@ pub unsafe extern "C" fn zif_str_decrement(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_basename(
-    mut s: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut suffix: *const ::core::ffi::c_char,
-    mut suffix_len: size_t,
+    s: *const ::core::ffi::c_char,
+    len: size_t,
+    suffix: *const ::core::ffi::c_char,
+    suffix_len: size_t,
 ) -> *mut zend_string {
-    let mut basename_start: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut basename_end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if compiler_globals.ascii_compatible_locale {
-        basename_end = s
-            .offset(len as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize));
-        while basename_end >= s && *basename_end as ::core::ffi::c_int == '/' as i32 {
-            basename_end = basename_end.offset(-1);
-        }
-        if basename_end < s {
-            return zend_empty_string as *mut zend_string;
-        }
-        basename_start = basename_end;
-        basename_end = basename_end.offset(1);
-        while basename_start > s
-            && *basename_start.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
-                != '/' as i32
-        {
-            basename_start = basename_start.offset(-1);
-        }
+    // Safe kernel in crates/standard string_codec_core; this
+    // adapter only marshals slices and the mblen locale calls.
+    let path: &[u8] = if len == 0 {
+        &[]
     } else {
-        let mut state: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-        basename_start = s;
-        basename_end = s;
-        while len > 0 as size_t {
-            let mut inc_len: ::core::ffi::c_int = if *s as ::core::ffi::c_int == '\0' as i32 {
-                1 as ::core::ffi::c_int
-            } else {
-                mblen(s, len)
-            };
-            match inc_len {
-                0 => {
-                    break;
-                }
-                1 => {
-                    if *s as ::core::ffi::c_int == '/' as i32 {
-                        if state == 1 as ::core::ffi::c_int {
-                            state = 0 as ::core::ffi::c_int;
-                            basename_end = s;
-                        }
-                    } else if state == 0 as ::core::ffi::c_int {
-                        basename_start = s;
-                        state = 1 as ::core::ffi::c_int;
-                    }
-                }
-                _ => {
-                    if inc_len < 0 as ::core::ffi::c_int {
-                        inc_len = 1 as ::core::ffi::c_int;
-                        ({
-                            let mut __x: ::core::ffi::c_int =
-                                mblen(::core::ptr::null::<::core::ffi::c_char>(), 0 as size_t)
-                                    as ::core::ffi::c_int;
-                        });
-                    }
-                    if state == 0 as ::core::ffi::c_int {
-                        basename_start = s;
-                        state = 1 as ::core::ffi::c_int;
-                    }
-                }
-            }
-            s = s.offset(inc_len as isize);
-            len = len.wrapping_sub(inc_len as size_t);
-        }
-        if state == 1 as ::core::ffi::c_int {
-            basename_end = s;
-        }
+        ::core::slice::from_raw_parts(s as *const u8, len)
+    };
+    let suffix_slice: Option<&[u8]> = if suffix.is_null() {
+        None
+    } else {
+        Some(::core::slice::from_raw_parts(suffix as *const u8, suffix_len))
+    };
+    let mut mb = |rest: &[u8]| mblen(rest.as_ptr() as *const ::core::ffi::c_char, rest.len());
+    let mut mb_reset = || {
+        mblen(::core::ptr::null::<::core::ffi::c_char>(), 0 as size_t);
+    };
+    match php_c2rust_standard::string_codec_core::basename_range(
+        path,
+        suffix_slice,
+        compiler_globals.ascii_compatible_locale,
+        &mut mb,
+        &mut mb_reset,
+    ) {
+        None => zend_empty_string as *mut zend_string,
+        Some((start, end)) => zend_string_init(
+            s.offset(start as isize),
+            (end - start) as size_t,
+            0 as ::core::ffi::c_int != 0,
+        ) as *mut zend_string,
     }
-    if !suffix.is_null()
-        && suffix_len < basename_end.offset_from(basename_start) as ::core::ffi::c_long as size_t
-        && memcmp(
-            basename_end.offset(-(suffix_len as isize)) as *const ::core::ffi::c_void,
-            suffix as *const ::core::ffi::c_void,
-            suffix_len,
-        ) == 0 as ::core::ffi::c_int
-    {
-        basename_end = basename_end.offset(-(suffix_len as isize));
-    }
-    return zend_string_init(
-        basename_start,
-        basename_end.offset_from(basename_start) as ::core::ffi::c_long as size_t,
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_basename(
@@ -7830,41 +7778,43 @@ pub unsafe extern "C" fn php_dirname(
 }
 #[inline]
 unsafe extern "C" fn _zend_dirname(
-    mut return_value: *mut zval,
-    mut str: *mut zend_string,
-    mut levels: zend_long,
+    return_value: *mut zval,
+    str: *mut zend_string,
+    levels: zend_long,
 ) {
-    let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    ret = zend_string_init(
+    if levels < 1 as zend_long {
+        zend_argument_value_error(
+            2 as uint32_t,
+            b"must be greater than or equal to 1 " as *const u8 as *const ::core::ffi::c_char,
+        );
+        return;
+    }
+    // Safe kernel in crates/standard string_codec_core.
+    let ret: *mut zend_string = zend_string_init(
         &raw mut (*str).val as *mut ::core::ffi::c_char,
         (*str).len,
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    if levels == 1 as zend_long {
-        (*ret).len = zend_dirname(&raw mut (*ret).val as *mut ::core::ffi::c_char, (*str).len);
-    } else if levels < 1 as zend_long {
-        zend_argument_value_error(
-            2 as uint32_t,
-            b"must be greater than or equal to 1\0" as *const u8 as *const ::core::ffi::c_char,
-        );
-        zend_string_efree(ret as *mut zend_string);
-        return;
+    let input: &[u8] = if (*str).len == 0 {
+        &[]
     } else {
-        let mut str_len: size_t = 0;
-        loop {
-            str_len = (*ret).len;
-            (*ret).len = zend_dirname(&raw mut (*ret).val as *mut ::core::ffi::c_char, str_len);
-            if !((*ret).len < str_len && {
-                levels -= 1;
-                levels != 0
-            }) {
-                break;
-            }
-        }
-    }
-    let mut __z: *mut zval = return_value;
-    let mut __s: *mut zend_string = ret;
-    (*__z).value.str_0 = __s as *mut zend_string;
+        ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
+    };
+    let out: &mut [u8] = if (*str).len == 0 {
+        &mut []
+    } else {
+        ::core::slice::from_raw_parts_mut(&raw mut (*ret).val as *mut u8, (*str).len)
+    };
+    let new_len = php_c2rust_standard::string_codec_core::dirname_levels(
+        input,
+        levels as usize,
+        out,
+    );
+    (*ret).len = new_len;
+    *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(new_len as isize) =
+        ' ' as i32 as ::core::ffi::c_char;
+    let __z: *mut zval = return_value;
+    (*__z).value.str_0 = ret as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
 #[no_mangle]
@@ -8234,24 +8184,20 @@ pub unsafe extern "C" fn zif_pathinfo(
                 0 as size_t,
             );
         }
-        p = zend_memrchr(
-            &raw mut (*ret).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-            '.' as i32,
-            (*ret).len,
-        ) as *const ::core::ffi::c_char;
-        if !p.is_null() {
-            idx = p.offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char)
-                as ::core::ffi::c_long as ptrdiff_t;
+        let base_slice: &[u8] = if (*ret).len == 0 {
+            &[]
+        } else {
+            ::core::slice::from_raw_parts(&raw const (*ret).val as *const u8, (*ret).len)
+        };
+        if let Some(ext_start) =
+            php_c2rust_standard::string_codec_core::pathinfo_extension_start(base_slice)
+        {
+            idx = (ext_start - 1) as ptrdiff_t;
             add_assoc_stringl(
                 &raw mut tmp,
                 b"extension\0" as *const u8 as *const ::core::ffi::c_char,
-                (&raw mut (*ret).val as *mut ::core::ffi::c_char)
-                    .offset(idx as isize)
-                    .offset(1 as ::core::ffi::c_int as isize),
-                (*ret)
-                    .len
-                    .wrapping_sub(idx as size_t)
-                    .wrapping_sub(1 as size_t),
+                (&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(ext_start as isize),
+                (*ret).len.wrapping_sub(ext_start as size_t),
             );
         }
     }
@@ -8266,16 +8212,13 @@ pub unsafe extern "C" fn zif_pathinfo(
                 0 as size_t,
             );
         }
-        p_0 = zend_memrchr(
-            &raw mut (*ret).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-            '.' as i32,
-            (*ret).len,
-        ) as *const ::core::ffi::c_char;
-        idx_0 = if !p_0.is_null() {
-            p_0.offset_from(&raw mut (*ret).val as *mut ::core::ffi::c_char) as ptrdiff_t
+        let base_slice: &[u8] = if (*ret).len == 0 {
+            &[]
         } else {
-            (*ret).len as ptrdiff_t
+            ::core::slice::from_raw_parts(&raw const (*ret).val as *const u8, (*ret).len)
         };
+        idx_0 = php_c2rust_standard::string_codec_core::pathinfo_filename_len(base_slice)
+            as ptrdiff_t;
         add_assoc_stringl(
             &raw mut tmp,
             b"filename\0" as *const u8 as *const ::core::ffi::c_char,

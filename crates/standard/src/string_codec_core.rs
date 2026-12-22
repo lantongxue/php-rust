@@ -448,6 +448,152 @@ pub fn hebrev(input: &[u8], max_chars: i64, heb: &mut [u8], out: &mut [u8]) {
     debug_assert_eq!(o, len);
 }
 
+
+/// basename core (php_basename): returns the byte range of the
+/// basename inside `path`, or None when the ascii-compatible
+/// scan finds only slashes (adapter returns zend_empty_string).
+/// The non-ascii locale branch walks multibyte characters via
+/// the `mblen` callback (rest-of-string slice -> char length,
+/// <=0 on error/end) and `mblen_reset` for the mblen(NULL, 0)
+/// state reset after an invalid sequence, exactly as the C
+/// code does. `suffix` None means no suffix argument; a suffix
+/// is stripped only when strictly shorter than the basename.
+pub fn basename_range<F: FnMut(&[u8]) -> i32, G: FnMut()>(
+    path: &[u8],
+    suffix: Option<&[u8]>,
+    ascii_compatible: bool,
+    mblen: &mut F,
+    mblen_reset: &mut G,
+) -> Option<(usize, usize)> {
+    let (mut start, mut end);
+    if ascii_compatible {
+        end = path.len();
+        while end > 0 && path[end - 1] == b'/' {
+            end -= 1;
+        }
+        if end == 0 {
+            return None;
+        }
+        start = end;
+        while start > 0 && path[start - 1] != b'/' {
+            start -= 1;
+        }
+    } else {
+        let mut state = 0;
+        start = 0;
+        end = 0;
+        let mut pos = 0usize;
+        while pos < path.len() {
+            let mut inc_len = if path[pos] == 0 { 1 } else { mblen(&path[pos..]) };
+            match inc_len {
+                0 => break,
+                1 => {
+                    if path[pos] == b'/' {
+                        if state == 1 {
+                            state = 0;
+                            end = pos;
+                        }
+                    } else if state == 0 {
+                        start = pos;
+                        state = 1;
+                    }
+                }
+                _ => {
+                    if inc_len < 0 {
+                        inc_len = 1;
+                        mblen_reset();
+                    }
+                    if state == 0 {
+                        start = pos;
+                        state = 1;
+                    }
+                }
+            }
+            pos += inc_len as usize;
+        }
+        if state == 1 {
+            end = pos;
+        }
+    }
+    if let Some(suffix) = suffix {
+        if suffix.len() < end - start && &path[end - suffix.len()..end] == suffix {
+            end -= suffix.len();
+        }
+    }
+    Some((start, end))
+}
+
+/// dirname core (zend_dirname): returns the new length and an
+/// optional replacement byte for path[0] ('/' for root, '.' when
+/// there is no slash). The adapter writes the replacement and
+/// the terminating NUL, as zend_dirname mutates its buffer.
+pub fn dirname_len(path: &[u8]) -> (usize, Option<u8>) {
+    if path.is_empty() {
+        return (0, None);
+    }
+    let mut end = path.len();
+    while end > 0 && path[end - 1] == b'/' {
+        end -= 1;
+    }
+    if end == 0 {
+        return (1, Some(b'/'));
+    }
+    while end > 0 && path[end - 1] != b'/' {
+        end -= 1;
+    }
+    if end == 0 {
+        return (1, Some(b'.'));
+    }
+    // end is just past the slash separating the last component;
+    // walk back over the slash run itself.
+    let mut j = end - 1;
+    while path[j] == b'/' {
+        if j == 0 {
+            return (1, Some(b'/'));
+        }
+        j -= 1;
+    }
+    (j + 1, None)
+}
+
+/// dirname with levels: copies `path` into `out` (at least
+/// path.len() bytes) and applies dirname_len repeatedly with
+/// zend's loop semantics (stop when the length stops shrinking
+/// or levels are exhausted). Returns the final length; the
+/// result is out[..len]. `levels` must be >= 1.
+pub fn dirname_levels(path: &[u8], levels: usize, out: &mut [u8]) -> usize {
+    debug_assert!(levels >= 1);
+    debug_assert!(out.len() >= path.len());
+    out[..path.len()].copy_from_slice(path);
+    let mut cur = path.len();
+    let mut remaining = levels;
+    loop {
+        let (new_len, replacement) = dirname_len(&out[..cur]);
+        if let Some(byte) = replacement {
+            out[0] = byte;
+        }
+        let shrunk = new_len < cur;
+        cur = new_len;
+        remaining -= 1;
+        if !(shrunk && remaining != 0) {
+            break;
+        }
+    }
+    cur
+}
+
+/// pathinfo extension core: byte offset where the extension
+/// starts in a basename, or None when there is no dot.
+pub fn pathinfo_extension_start(basename: &[u8]) -> Option<usize> {
+    basename.iter().rposition(|&b| b == b'.').map(|idx| idx + 1)
+}
+
+/// pathinfo filename core: length of the filename part of a
+/// basename (up to the last dot, or the whole basename).
+pub fn pathinfo_filename_len(basename: &[u8]) -> usize {
+    basename.iter().rposition(|&b| b == b'.').unwrap_or(basename.len())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -587,4 +733,72 @@ mod tests {
             assert_eq!(&out[..input.len()], *expected, "input {input:?}");
         }
     }
+    #[test]
+    fn basename_cases() {
+        let mut mb = |_rest: &[u8]| 1i32;
+        let mut reset = || {};
+        let cases: &[(&[u8], Option<&[u8]>, Option<&[u8]>)] = &[
+            (b"/a/b/c.txt", None, Some(b"c.txt")),
+            (b"/a/b/", None, Some(b"b")),
+            (b"a", None, Some(b"a")),
+            (b"/", None, None),
+            (b"///", None, None),
+            (b"", None, None),
+            (b"a/b.txt", Some(b".txt"), Some(b"b")),
+            (b"b.txt", Some(b"b.txt"), Some(b"b.txt")),
+            (b"abc", Some(b""), Some(b"abc")),
+            (b"a/b", Some(b"x"), Some(b"b")),
+            (b"a//b//", None, Some(b"b")),
+        ];
+        for (path, suffix, expected) in cases {
+            let range = basename_range(path, *suffix, true, &mut mb, &mut reset);
+            assert_eq!(range.map(|(a, b)| &path[a..b]), *expected, "path {path:?}");
+        }
+        // Non-ascii branch: two-byte char swallowing a slash.
+        let mut mb2 = |rest: &[u8]| if rest[0] >= 0x80 { 2 } else { 1 };
+        let path = b"\x82/a";
+        let range = basename_range(path, None, false, &mut mb2, &mut reset);
+        assert_eq!(range, Some((0, 3)));
+        let path = b"a/b/";
+        let range = basename_range(path, None, false, &mut mb, &mut reset);
+        assert_eq!(range.map(|(a, b)| &path[a..b]), Some(&b"b"[..]));
+        let path = b"///";
+        let range = basename_range(path, None, false, &mut mb, &mut reset);
+        assert_eq!(range, Some((0, 0)));
+    }
+
+    #[test]
+    fn dirname_cases() {
+        let cases: &[(&[u8], usize, &[u8])] = &[
+            (b"", 1, b""),
+            (b"/", 1, b"/"),
+            (b"a", 1, b"."),
+            (b"/a", 1, b"/"),
+            (b"a/b", 1, b"a"),
+            (b"a//b", 1, b"a"),
+            (b"a/b/", 1, b"a"),
+            (b"/a/b/c", 2, b"/a"),
+            (b"a", 3, b"."),
+            (b"a/b", 5, b"."),
+            (b"/a", 5, b"/"),
+        ];
+        for (path, levels, expected) in cases {
+            let mut out = [0u8; 32];
+            let n = dirname_levels(path, *levels, &mut out);
+            assert_eq!(&out[..n], *expected, "path {path:?} levels {levels}");
+        }
+    }
+
+    #[test]
+    fn pathinfo_split_cases() {
+        assert_eq!(pathinfo_extension_start(b"c.txt"), Some(2));
+        assert_eq!(pathinfo_filename_len(b"c.txt"), 1);
+        assert_eq!(pathinfo_extension_start(b"noext"), None);
+        assert_eq!(pathinfo_filename_len(b"noext"), 5);
+        assert_eq!(pathinfo_extension_start(b".hidden"), Some(1));
+        assert_eq!(pathinfo_filename_len(b".hidden"), 0);
+        assert_eq!(pathinfo_extension_start(b"a.tar.gz"), Some(6));
+        assert_eq!(pathinfo_filename_len(b"a.tar.gz"), 5);
+    }
+
 }
