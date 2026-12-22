@@ -178,3 +178,18 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   *mut 537,510（-6）；实质收益约 135 行指针逻辑移入
   forbid 核心。zend_dirname 本体仍在 Zend 核心供内部
   调用方，后续单独处理。
+  批次 2：XXH32/XXH64 流式状态机抽入 hash-algorithms
+  新模块 xxh32/xxh64（forbid crate 内，状态布局与 C
+  上下文逐字段一致、serialize spec 不变，单测各 2 个含
+  oracle 向量与分片一致性），删除 src 内约 750 行旧
+  实现，XXH64_avalanche 一并入核心供 XXH3 短路径调用。
+  构建插曲：首跑缺 XXH64_avalanche/canonical 引用报错
+  修正；两次服务重启中断构建与锁、重跑同配方 RC=0
+  （14m02s）。oracle 冒烟 xxh32/xxh64 全一致（含 seed、
+  hash_copy、serialize 往返）；hash .phpt 86 个
+  oracle=rust 77 过/2 双边同失败/7 跳。冒烟发现
+  xxh3 输入 >240 字节 segfault：本批 diff 未触及 XXH3
+  长路径（accumulate_512_sse2），主线二进制同输入正常，
+  疑似 pure 既有问题，下一批定位修复。度量：unsafe
+  101,822（-15）、extern "C" 99,888（-15）、*mut
+  537,475（-35）。

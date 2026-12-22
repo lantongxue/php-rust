@@ -1021,16 +1021,8 @@ pub struct PHP_XXH32_CTX {
     pub s: XXH_NAMESPACEXXH32_state_t,
 }
 pub type XXH_NAMESPACEXXH32_state_t = XXH_NAMESPACEXXH32_state_s;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct XXH_NAMESPACEXXH32_state_s {
-    pub total_len_32: XXH32_hash_t,
-    pub large_len: XXH32_hash_t,
-    pub v: [XXH32_hash_t; 4],
-    pub mem32: [XXH32_hash_t; 4],
-    pub memsize: XXH32_hash_t,
-    pub reserved: XXH32_hash_t,
-}
+// Safe kernel state (identical layout) in hash-algorithms.
+pub type XXH_NAMESPACEXXH32_state_s = php_hash_algorithms::xxh32::Xxh32State;
 pub type XXH32_hash_t = uint32_t;
 pub type xxh_u32 = XXH32_hash_t;
 pub type XXH_alignment = ::core::ffi::c_uint;
@@ -1051,16 +1043,8 @@ pub struct PHP_XXH64_CTX {
     pub s: XXH_NAMESPACEXXH64_state_t,
 }
 pub type XXH_NAMESPACEXXH64_state_t = XXH_NAMESPACEXXH64_state_s;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct XXH_NAMESPACEXXH64_state_s {
-    pub total_len: XXH64_hash_t,
-    pub v: [XXH64_hash_t; 4],
-    pub mem64: [XXH64_hash_t; 4],
-    pub memsize: XXH32_hash_t,
-    pub reserved32: XXH32_hash_t,
-    pub reserved64: XXH64_hash_t,
-}
+// Safe kernel state (identical layout) in hash-algorithms.
+pub type XXH_NAMESPACEXXH64_state_s = php_hash_algorithms::xxh64::Xxh64State;
 pub type XXH64_hash_t = uint64_t;
 pub type xxh_u64 = XXH64_hash_t;
 #[derive(Copy, Clone)]
@@ -1257,7 +1241,7 @@ pub unsafe extern "C" fn PHP_XXH32Init(mut ctx: *mut PHP_XXH32_CTX, mut args: *m
         ) as *mut zval;
         if !seed.is_null() {
             if IS_LONG == zval_get_type(seed) as ::core::ffi::c_int {
-                XXH_INLINE_XXH32_reset(&raw mut (*ctx).s, (*seed).value.lval as XXH32_hash_t);
+                (*ctx).s.reset((*seed).value.lval as XXH32_hash_t);
                 return;
             } else {
                 php_error_docref(
@@ -1269,7 +1253,7 @@ pub unsafe extern "C" fn PHP_XXH32Init(mut ctx: *mut PHP_XXH32_CTX, mut args: *m
             }
         }
     }
-    XXH_INLINE_XXH32_reset(&raw mut (*ctx).s, 0 as XXH32_hash_t);
+    (*ctx).s.reset(0 as XXH32_hash_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_XXH32Update(
@@ -1277,17 +1261,21 @@ pub unsafe extern "C" fn PHP_XXH32Update(
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    XXH_INLINE_XXH32_update(&raw mut (*ctx).s, in_0 as *const ::core::ffi::c_void, len);
+    if !in_0.is_null() {
+        let input: &[u8] = if len == 0 {
+            &[]
+        } else {
+            ::core::slice::from_raw_parts(in_0, len)
+        };
+        (*ctx).s.update(input);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_XXH32Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_XXH32_CTX,
 ) {
-    XXH_INLINE_XXH32_canonicalFromHash(
-        digest as *mut XXH_NAMESPACEXXH32_canonical_t,
-        XXH_INLINE_XXH32_digest(&raw mut (*ctx).s),
-    );
+    ::core::ptr::copy_nonoverlapping((*ctx).s.digest().to_be_bytes().as_ptr(), digest, 4);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_XXH32Copy(
@@ -1353,7 +1341,7 @@ pub unsafe extern "C" fn PHP_XXH64Init(mut ctx: *mut PHP_XXH64_CTX, mut args: *m
         ) as *mut zval;
         if !seed.is_null() {
             if IS_LONG == zval_get_type(seed) as ::core::ffi::c_int {
-                XXH_INLINE_XXH64_reset(&raw mut (*ctx).s, (*seed).value.lval as XXH64_hash_t);
+                (*ctx).s.reset((*seed).value.lval as XXH64_hash_t);
                 return;
             } else {
                 php_error_docref(
@@ -1365,7 +1353,7 @@ pub unsafe extern "C" fn PHP_XXH64Init(mut ctx: *mut PHP_XXH64_CTX, mut args: *m
             }
         }
     }
-    XXH_INLINE_XXH64_reset(&raw mut (*ctx).s, 0 as XXH64_hash_t);
+    (*ctx).s.reset(0 as XXH64_hash_t);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_XXH64Update(
@@ -1373,17 +1361,21 @@ pub unsafe extern "C" fn PHP_XXH64Update(
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
-    XXH_INLINE_XXH64_update(&raw mut (*ctx).s, in_0 as *const ::core::ffi::c_void, len);
+    if !in_0.is_null() {
+        let input: &[u8] = if len == 0 {
+            &[]
+        } else {
+            ::core::slice::from_raw_parts(in_0, len)
+        };
+        (*ctx).s.update(input);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_XXH64Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_XXH64_CTX,
 ) {
-    XXH_INLINE_XXH64_canonicalFromHash(
-        digest as *mut XXH_NAMESPACEXXH64_canonical_t,
-        XXH_INLINE_XXH64_digest(&raw mut (*ctx).s),
-    );
+    ::core::ptr::copy_nonoverlapping((*ctx).s.digest().to_be_bytes().as_ptr(), digest, 8);
 }
 #[no_mangle]
 pub unsafe extern "C" fn PHP_XXH64Copy(
@@ -1551,9 +1543,10 @@ pub unsafe extern "C" fn PHP_XXH3_64_Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_XXH3_64_CTX,
 ) {
-    XXH_INLINE_XXH64_canonicalFromHash(
-        digest as *mut XXH_NAMESPACEXXH64_canonical_t,
-        XXH_INLINE_XXH3_64bits_digest(&raw mut (*ctx).s),
+    ::core::ptr::copy_nonoverlapping(
+        XXH_INLINE_XXH3_64bits_digest(&raw mut (*ctx).s).to_be_bytes().as_ptr(),
+        digest,
+        8,
     );
 }
 #[no_mangle]
@@ -1711,488 +1704,6 @@ pub const XXH_PRIME32_2: ::core::ffi::c_uint = 0x85ebca77 as ::core::ffi::c_uint
 pub const XXH_PRIME32_3: ::core::ffi::c_uint = 0xc2b2ae3d as ::core::ffi::c_uint;
 pub const XXH_PRIME32_4: ::core::ffi::c_uint = 0x27d4eb2f as ::core::ffi::c_uint;
 pub const XXH_PRIME32_5: ::core::ffi::c_uint = 0x165667b1 as ::core::ffi::c_uint;
-unsafe extern "C" fn XXH32_round(mut acc: xxh_u32, mut input: xxh_u32) -> xxh_u32 {
-    acc = (acc as ::core::ffi::c_uint)
-        .wrapping_add(input.wrapping_mul(XXH_PRIME32_2 as xxh_u32) as ::core::ffi::c_uint)
-        as xxh_u32 as xxh_u32;
-    acc = acc.rotate_left(13 as ::core::ffi::c_int as ::core::ffi::c_uint as u32) as xxh_u32;
-    acc = (acc as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_1) as xxh_u32 as xxh_u32;
-    return acc;
-}
-unsafe extern "C" fn XXH32_avalanche(mut h32: xxh_u32) -> xxh_u32 {
-    h32 ^= h32 >> 15 as ::core::ffi::c_int;
-    h32 = (h32 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_2) as xxh_u32 as xxh_u32;
-    h32 ^= h32 >> 13 as ::core::ffi::c_int;
-    h32 = (h32 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_3) as xxh_u32 as xxh_u32;
-    h32 ^= h32 >> 16 as ::core::ffi::c_int;
-    return h32;
-}
-unsafe extern "C" fn XXH32_finalize(
-    mut h32: xxh_u32,
-    mut ptr: *const xxh_u8,
-    mut len: size_t,
-    mut align: XXH_alignment,
-) -> xxh_u32 {
-    ptr.is_null();
-    if XXH32_ENDJMP == 0 {
-        len &= 15 as size_t;
-        while len >= 4 as size_t {
-            h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                    .wrapping_mul(XXH_PRIME32_3 as xxh_u32) as ::core::ffi::c_uint,
-            ) as xxh_u32 as xxh_u32;
-            ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-            h32 = h32
-                .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-            len = len.wrapping_sub(4 as size_t);
-        }
-        while len > 0 as size_t {
-            let fresh0 = ptr;
-            ptr = ptr.offset(1);
-            h32 = (h32 as ::core::ffi::c_uint)
-                .wrapping_add((*fresh0 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_5))
-                as xxh_u32 as xxh_u32;
-            h32 = h32
-                .rotate_left(11 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                .wrapping_mul(XXH_PRIME32_1) as xxh_u32;
-            len = len.wrapping_sub(1);
-        }
-        return XXH32_avalanche(h32);
-    } else {
-        's_489: {
-            let mut current_block_119: u64;
-            match len & 15 as size_t {
-                12 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 14355622583138118336;
-                }
-                8 => {
-                    current_block_119 = 14355622583138118336;
-                }
-                4 => {
-                    current_block_119 = 2394496642161575923;
-                }
-                13 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 17043258074187807797;
-                }
-                9 => {
-                    current_block_119 = 17043258074187807797;
-                }
-                5 => {
-                    current_block_119 = 15362522664015477775;
-                }
-                14 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 8754420872506782167;
-                }
-                10 => {
-                    current_block_119 = 8754420872506782167;
-                }
-                6 => {
-                    current_block_119 = 3862839378956184978;
-                }
-                15 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 1415122094738459677;
-                }
-                11 => {
-                    current_block_119 = 1415122094738459677;
-                }
-                7 => {
-                    current_block_119 = 16638333141372997377;
-                }
-                3 => {
-                    current_block_119 = 14038446992471001392;
-                }
-                2 => {
-                    current_block_119 = 3555078408974793067;
-                }
-                1 => {
-                    current_block_119 = 7950276713947756718;
-                }
-                0 => {
-                    current_block_119 = 2047590215216158695;
-                }
-                _ => {
-                    break 's_489;
-                }
-            }
-            match current_block_119 {
-                14355622583138118336 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 2394496642161575923;
-                }
-                17043258074187807797 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 15362522664015477775;
-                }
-                8754420872506782167 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 3862839378956184978;
-                }
-                1415122094738459677 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 16638333141372997377;
-                }
-                _ => {}
-            }
-            match current_block_119 {
-                3862839378956184978 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    let fresh2 = ptr;
-                    ptr = ptr.offset(1);
-                    h32 = (h32 as ::core::ffi::c_uint)
-                        .wrapping_add((*fresh2 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_5))
-                        as xxh_u32 as xxh_u32;
-                    h32 = h32
-                        .rotate_left(11 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_1) as xxh_u32;
-                    let fresh3 = ptr;
-                    ptr = ptr.offset(1);
-                    h32 = (h32 as ::core::ffi::c_uint)
-                        .wrapping_add((*fresh3 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_5))
-                        as xxh_u32 as xxh_u32;
-                    h32 = h32
-                        .rotate_left(11 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_1) as xxh_u32;
-                    return XXH32_avalanche(h32);
-                }
-                15362522664015477775 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    let fresh1 = ptr;
-                    ptr = ptr.offset(1);
-                    h32 = (h32 as ::core::ffi::c_uint)
-                        .wrapping_add((*fresh1 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_5))
-                        as xxh_u32 as xxh_u32;
-                    h32 = h32
-                        .rotate_left(11 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_1) as xxh_u32;
-                    return XXH32_avalanche(h32);
-                }
-                2394496642161575923 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    return XXH32_avalanche(h32);
-                }
-                16638333141372997377 => {
-                    h32 = (h32 as ::core::ffi::c_uint).wrapping_add(
-                        XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align)
-                            .wrapping_mul(XXH_PRIME32_3 as xxh_u32)
-                            as ::core::ffi::c_uint,
-                    ) as xxh_u32 as xxh_u32;
-                    ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-                    h32 = h32
-                        .rotate_left(17 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_4) as xxh_u32;
-                    current_block_119 = 14038446992471001392;
-                }
-                _ => {}
-            }
-            match current_block_119 {
-                14038446992471001392 => {
-                    let fresh4 = ptr;
-                    ptr = ptr.offset(1);
-                    h32 = (h32 as ::core::ffi::c_uint)
-                        .wrapping_add((*fresh4 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_5))
-                        as xxh_u32 as xxh_u32;
-                    h32 = h32
-                        .rotate_left(11 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_1) as xxh_u32;
-                    current_block_119 = 3555078408974793067;
-                }
-                _ => {}
-            }
-            match current_block_119 {
-                3555078408974793067 => {
-                    let fresh5 = ptr;
-                    ptr = ptr.offset(1);
-                    h32 = (h32 as ::core::ffi::c_uint)
-                        .wrapping_add((*fresh5 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_5))
-                        as xxh_u32 as xxh_u32;
-                    h32 = h32
-                        .rotate_left(11 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_1) as xxh_u32;
-                    current_block_119 = 7950276713947756718;
-                }
-                _ => {}
-            }
-            match current_block_119 {
-                7950276713947756718 => {
-                    let fresh6 = ptr;
-                    ptr = ptr.offset(1);
-                    h32 = (h32 as ::core::ffi::c_uint)
-                        .wrapping_add((*fresh6 as ::core::ffi::c_uint).wrapping_mul(XXH_PRIME32_5))
-                        as xxh_u32 as xxh_u32;
-                    h32 = h32
-                        .rotate_left(11 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-                        .wrapping_mul(XXH_PRIME32_1) as xxh_u32;
-                }
-                _ => {}
-            }
-            return XXH32_avalanche(h32);
-        }
-        return h32;
-    };
-}
-#[inline]
-unsafe extern "C" fn XXH_INLINE_XXH32_reset(
-    mut statePtr: *mut XXH_NAMESPACEXXH32_state_t,
-    mut seed: XXH32_hash_t,
-) -> XXH_NAMESPACEXXH_errorcode {
-    let mut state: XXH_NAMESPACEXXH32_state_t = XXH_NAMESPACEXXH32_state_s {
-        total_len_32: 0,
-        large_len: 0,
-        v: [0; 4],
-        mem32: [0; 4],
-        memsize: 0,
-        reserved: 0,
-    };
-    memset(
-        &raw mut state as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<XXH_NAMESPACEXXH32_state_t>() as size_t,
-    );
-    state.v[0 as ::core::ffi::c_int as usize] = seed
-        .wrapping_add(XXH_PRIME32_1 as XXH32_hash_t)
-        .wrapping_add(XXH_PRIME32_2 as XXH32_hash_t);
-    state.v[1 as ::core::ffi::c_int as usize] = seed.wrapping_add(XXH_PRIME32_2 as XXH32_hash_t);
-    state.v[2 as ::core::ffi::c_int as usize] = seed.wrapping_add(0 as XXH32_hash_t);
-    state.v[3 as ::core::ffi::c_int as usize] = seed.wrapping_sub(XXH_PRIME32_1 as XXH32_hash_t);
-    XXH_memcpy(
-        statePtr as *mut ::core::ffi::c_void,
-        &raw mut state as *const ::core::ffi::c_void,
-        (::core::mem::size_of::<XXH_NAMESPACEXXH32_state_t>() as size_t)
-            .wrapping_sub(::core::mem::size_of::<XXH32_hash_t>() as size_t),
-    );
-    return XXH_NAMESPACEXXH_OK;
-}
-#[inline]
-unsafe extern "C" fn XXH_INLINE_XXH32_update(
-    mut state: *mut XXH_NAMESPACEXXH32_state_t,
-    mut input: *const ::core::ffi::c_void,
-    mut len: size_t,
-) -> XXH_NAMESPACEXXH_errorcode {
-    if input.is_null() {
-        return XXH_NAMESPACEXXH_OK;
-    }
-    let mut p: *const xxh_u8 = input as *const xxh_u8;
-    let bEnd: *const xxh_u8 = p.offset(len as isize);
-    (*state).total_len_32 = (*state).total_len_32.wrapping_add(len as XXH32_hash_t);
-    (*state).large_len |= ((len >= 16 as size_t) as ::core::ffi::c_int
-        | ((*state).total_len_32 >= 16 as XXH32_hash_t) as ::core::ffi::c_int)
-        as XXH32_hash_t;
-    if ((*state).memsize as size_t).wrapping_add(len) < 16 as size_t {
-        XXH_memcpy(
-            (&raw mut (*state).mem32 as *mut XXH32_hash_t as *mut xxh_u8)
-                .offset((*state).memsize as isize) as *mut ::core::ffi::c_void,
-            input,
-            len,
-        );
-        (*state).memsize = (*state).memsize.wrapping_add(len as XXH32_hash_t);
-        return XXH_NAMESPACEXXH_OK;
-    }
-    if (*state).memsize != 0 {
-        XXH_memcpy(
-            (&raw mut (*state).mem32 as *mut XXH32_hash_t as *mut xxh_u8)
-                .offset((*state).memsize as isize) as *mut ::core::ffi::c_void,
-            input,
-            (16 as XXH32_hash_t).wrapping_sub((*state).memsize) as size_t,
-        );
-        let mut p32: *const xxh_u32 = &raw mut (*state).mem32 as *mut XXH32_hash_t;
-        (*state).v[0 as ::core::ffi::c_int as usize] = XXH32_round(
-            (*state).v[0 as ::core::ffi::c_int as usize],
-            XXH_readLE32(p32 as *const ::core::ffi::c_void),
-        ) as XXH32_hash_t;
-        p32 = p32.offset(1);
-        (*state).v[1 as ::core::ffi::c_int as usize] = XXH32_round(
-            (*state).v[1 as ::core::ffi::c_int as usize],
-            XXH_readLE32(p32 as *const ::core::ffi::c_void),
-        ) as XXH32_hash_t;
-        p32 = p32.offset(1);
-        (*state).v[2 as ::core::ffi::c_int as usize] = XXH32_round(
-            (*state).v[2 as ::core::ffi::c_int as usize],
-            XXH_readLE32(p32 as *const ::core::ffi::c_void),
-        ) as XXH32_hash_t;
-        p32 = p32.offset(1);
-        (*state).v[3 as ::core::ffi::c_int as usize] = XXH32_round(
-            (*state).v[3 as ::core::ffi::c_int as usize],
-            XXH_readLE32(p32 as *const ::core::ffi::c_void),
-        ) as XXH32_hash_t;
-        p = p.offset((16 as XXH32_hash_t).wrapping_sub((*state).memsize) as isize);
-        (*state).memsize = 0 as XXH32_hash_t;
-    }
-    if p <= bEnd.offset(-(16 as ::core::ffi::c_int as isize)) {
-        let limit: *const xxh_u8 = bEnd.offset(-(16 as ::core::ffi::c_int as isize));
-        loop {
-            (*state).v[0 as ::core::ffi::c_int as usize] = XXH32_round(
-                (*state).v[0 as ::core::ffi::c_int as usize],
-                XXH_readLE32(p as *const ::core::ffi::c_void),
-            ) as XXH32_hash_t;
-            p = p.offset(4 as ::core::ffi::c_int as isize);
-            (*state).v[1 as ::core::ffi::c_int as usize] = XXH32_round(
-                (*state).v[1 as ::core::ffi::c_int as usize],
-                XXH_readLE32(p as *const ::core::ffi::c_void),
-            ) as XXH32_hash_t;
-            p = p.offset(4 as ::core::ffi::c_int as isize);
-            (*state).v[2 as ::core::ffi::c_int as usize] = XXH32_round(
-                (*state).v[2 as ::core::ffi::c_int as usize],
-                XXH_readLE32(p as *const ::core::ffi::c_void),
-            ) as XXH32_hash_t;
-            p = p.offset(4 as ::core::ffi::c_int as isize);
-            (*state).v[3 as ::core::ffi::c_int as usize] = XXH32_round(
-                (*state).v[3 as ::core::ffi::c_int as usize],
-                XXH_readLE32(p as *const ::core::ffi::c_void),
-            ) as XXH32_hash_t;
-            p = p.offset(4 as ::core::ffi::c_int as isize);
-            if !(p <= limit) {
-                break;
-            }
-        }
-    }
-    if p < bEnd {
-        XXH_memcpy(
-            &raw mut (*state).mem32 as *mut XXH32_hash_t as *mut ::core::ffi::c_void,
-            p as *const ::core::ffi::c_void,
-            bEnd.offset_from(p) as ::core::ffi::c_long as size_t,
-        );
-        (*state).memsize =
-            bEnd.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint as XXH32_hash_t;
-    }
-    return XXH_NAMESPACEXXH_OK;
-}
-#[inline]
-unsafe extern "C" fn XXH_INLINE_XXH32_digest(
-    mut state: *const XXH_NAMESPACEXXH32_state_t,
-) -> XXH32_hash_t {
-    let mut h32: xxh_u32 = 0;
-    if (*state).large_len != 0 {
-        h32 = (*state).v[0 as ::core::ffi::c_int as usize]
-            .rotate_left(1 as ::core::ffi::c_int as ::core::ffi::c_uint as u32)
-            .wrapping_add(
-                (*state).v[1 as ::core::ffi::c_int as usize]
-                    .rotate_left(7 as ::core::ffi::c_int as ::core::ffi::c_uint as u32),
-            )
-            .wrapping_add(
-                (*state).v[2 as ::core::ffi::c_int as usize]
-                    .rotate_left(12 as ::core::ffi::c_int as ::core::ffi::c_uint as u32),
-            )
-            .wrapping_add(
-                (*state).v[3 as ::core::ffi::c_int as usize]
-                    .rotate_left(18 as ::core::ffi::c_int as ::core::ffi::c_uint as u32),
-            ) as xxh_u32;
-    } else {
-        h32 = (*state).v[2 as ::core::ffi::c_int as usize]
-            .wrapping_add(XXH_PRIME32_5 as XXH32_hash_t) as xxh_u32;
-    }
-    h32 = (h32 as XXH32_hash_t).wrapping_add((*state).total_len_32) as xxh_u32 as xxh_u32;
-    return XXH32_finalize(
-        h32,
-        &raw const (*state).mem32 as *const XXH32_hash_t as *const xxh_u8,
-        (*state).memsize as size_t,
-        XXH_aligned,
-    ) as XXH32_hash_t;
-}
-#[inline]
-unsafe extern "C" fn XXH_INLINE_XXH32_canonicalFromHash(
-    mut dst: *mut XXH_NAMESPACEXXH32_canonical_t,
-    mut hash: XXH32_hash_t,
-) {
-    hash = XXH_swap32(hash as xxh_u32) as XXH32_hash_t;
-    XXH_memcpy(
-        dst as *mut ::core::ffi::c_void,
-        &raw mut hash as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<XXH_NAMESPACEXXH32_canonical_t>() as size_t,
-    );
-}
 unsafe extern "C" fn XXH_read64(mut memPtr: *const ::core::ffi::c_void) -> xxh_u64 {
     let mut val: xxh_u64 = 0;
     XXH_memcpy(
@@ -2248,266 +1759,6 @@ pub const XXH_PRIME64_2: ::core::ffi::c_ulonglong = 0xc2b2ae3d27d4eb4f as ::core
 pub const XXH_PRIME64_3: ::core::ffi::c_ulonglong = 0x165667b19e3779f9 as ::core::ffi::c_ulonglong;
 pub const XXH_PRIME64_4: ::core::ffi::c_ulonglong = 0x85ebca77c2b2ae63 as ::core::ffi::c_ulonglong;
 pub const XXH_PRIME64_5: ::core::ffi::c_ulonglong = 0x27d4eb2f165667c5 as ::core::ffi::c_ulonglong;
-unsafe extern "C" fn XXH64_round(mut acc: xxh_u64, mut input: xxh_u64) -> xxh_u64 {
-    acc = (acc as ::core::ffi::c_ulonglong)
-        .wrapping_add((input as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_2))
-        as xxh_u64 as xxh_u64;
-    acc = acc.rotate_left(31 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32) as xxh_u64;
-    acc = (acc as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_1) as xxh_u64 as xxh_u64;
-    return acc;
-}
-unsafe extern "C" fn XXH64_mergeRound(mut acc: xxh_u64, mut val: xxh_u64) -> xxh_u64 {
-    val = XXH64_round(0 as xxh_u64, val);
-    acc ^= val;
-    acc = (acc as ::core::ffi::c_ulonglong)
-        .wrapping_mul(XXH_PRIME64_1)
-        .wrapping_add(XXH_PRIME64_4) as xxh_u64;
-    return acc;
-}
-unsafe extern "C" fn XXH64_avalanche(mut h64: xxh_u64) -> xxh_u64 {
-    h64 ^= h64 >> 33 as ::core::ffi::c_int;
-    h64 = (h64 as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_2) as xxh_u64 as xxh_u64;
-    h64 ^= h64 >> 29 as ::core::ffi::c_int;
-    h64 = (h64 as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_3) as xxh_u64 as xxh_u64;
-    h64 ^= h64 >> 32 as ::core::ffi::c_int;
-    return h64;
-}
-unsafe extern "C" fn XXH64_finalize(
-    mut h64: xxh_u64,
-    mut ptr: *const xxh_u8,
-    mut len: size_t,
-    mut align: XXH_alignment,
-) -> xxh_u64 {
-    ptr.is_null();
-    len &= 31 as size_t;
-    while len >= 8 as size_t {
-        let k1: xxh_u64 = XXH64_round(
-            0 as xxh_u64,
-            XXH_readLE64_align(ptr as *const ::core::ffi::c_void, align),
-        ) as xxh_u64;
-        ptr = ptr.offset(8 as ::core::ffi::c_int as isize);
-        h64 ^= k1;
-        h64 = (h64.rotate_left(27 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32)
-            as ::core::ffi::c_ulonglong)
-            .wrapping_mul(XXH_PRIME64_1)
-            .wrapping_add(XXH_PRIME64_4) as xxh_u64;
-        len = len.wrapping_sub(8 as size_t);
-    }
-    if len >= 4 as size_t {
-        h64 = (h64 as ::core::ffi::c_ulonglong
-            ^ (XXH_readLE32_align(ptr as *const ::core::ffi::c_void, align) as xxh_u64
-                as ::core::ffi::c_ulonglong)
-                .wrapping_mul(XXH_PRIME64_1)) as xxh_u64;
-        ptr = ptr.offset(4 as ::core::ffi::c_int as isize);
-        h64 = (h64.rotate_left(23 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32)
-            as ::core::ffi::c_ulonglong)
-            .wrapping_mul(XXH_PRIME64_2)
-            .wrapping_add(XXH_PRIME64_3) as xxh_u64;
-        len = len.wrapping_sub(4 as size_t);
-    }
-    while len > 0 as size_t {
-        let fresh7 = ptr;
-        ptr = ptr.offset(1);
-        h64 = (h64 as ::core::ffi::c_ulonglong
-            ^ (*fresh7 as ::core::ffi::c_ulonglong).wrapping_mul(XXH_PRIME64_5))
-            as xxh_u64;
-        h64 = (h64.rotate_left(11 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32)
-            as ::core::ffi::c_ulonglong)
-            .wrapping_mul(XXH_PRIME64_1) as xxh_u64;
-        len = len.wrapping_sub(1);
-    }
-    return XXH64_avalanche(h64);
-}
-#[inline]
-unsafe extern "C" fn XXH_INLINE_XXH64_reset(
-    mut statePtr: *mut XXH_NAMESPACEXXH64_state_t,
-    mut seed: XXH64_hash_t,
-) -> XXH_NAMESPACEXXH_errorcode {
-    let mut state: XXH_NAMESPACEXXH64_state_t = XXH_NAMESPACEXXH64_state_s {
-        total_len: 0,
-        v: [0; 4],
-        mem64: [0; 4],
-        memsize: 0,
-        reserved32: 0,
-        reserved64: 0,
-    };
-    memset(
-        &raw mut state as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<XXH_NAMESPACEXXH64_state_t>() as size_t,
-    );
-    state.v[0 as ::core::ffi::c_int as usize] = (seed as ::core::ffi::c_ulonglong)
-        .wrapping_add(XXH_PRIME64_1)
-        .wrapping_add(XXH_PRIME64_2)
-        as XXH64_hash_t;
-    state.v[1 as ::core::ffi::c_int as usize] =
-        (seed as ::core::ffi::c_ulonglong).wrapping_add(XXH_PRIME64_2) as XXH64_hash_t;
-    state.v[2 as ::core::ffi::c_int as usize] = seed.wrapping_add(0 as XXH64_hash_t);
-    state.v[3 as ::core::ffi::c_int as usize] =
-        (seed as ::core::ffi::c_ulonglong).wrapping_sub(XXH_PRIME64_1) as XXH64_hash_t;
-    XXH_memcpy(
-        statePtr as *mut ::core::ffi::c_void,
-        &raw mut state as *const ::core::ffi::c_void,
-        (::core::mem::size_of::<XXH_NAMESPACEXXH64_state_t>() as size_t)
-            .wrapping_sub(::core::mem::size_of::<XXH64_hash_t>() as size_t),
-    );
-    return XXH_NAMESPACEXXH_OK;
-}
-#[inline]
-unsafe extern "C" fn XXH_INLINE_XXH64_update(
-    mut state: *mut XXH_NAMESPACEXXH64_state_t,
-    mut input: *const ::core::ffi::c_void,
-    mut len: size_t,
-) -> XXH_NAMESPACEXXH_errorcode {
-    if input.is_null() {
-        return XXH_NAMESPACEXXH_OK;
-    }
-    let mut p: *const xxh_u8 = input as *const xxh_u8;
-    let bEnd: *const xxh_u8 = p.offset(len as isize);
-    (*state).total_len = ((*state).total_len as ::core::ffi::c_ulong)
-        .wrapping_add(len as ::core::ffi::c_ulong) as XXH64_hash_t
-        as XXH64_hash_t;
-    if ((*state).memsize as size_t).wrapping_add(len) < 32 as size_t {
-        XXH_memcpy(
-            (&raw mut (*state).mem64 as *mut XXH64_hash_t as *mut xxh_u8)
-                .offset((*state).memsize as isize) as *mut ::core::ffi::c_void,
-            input,
-            len,
-        );
-        (*state).memsize = (*state)
-            .memsize
-            .wrapping_add(len as xxh_u32 as XXH32_hash_t);
-        return XXH_NAMESPACEXXH_OK;
-    }
-    if (*state).memsize != 0 {
-        XXH_memcpy(
-            (&raw mut (*state).mem64 as *mut XXH64_hash_t as *mut xxh_u8)
-                .offset((*state).memsize as isize) as *mut ::core::ffi::c_void,
-            input,
-            (32 as XXH32_hash_t).wrapping_sub((*state).memsize) as size_t,
-        );
-        (*state).v[0 as ::core::ffi::c_int as usize] = XXH64_round(
-            (*state).v[0 as ::core::ffi::c_int as usize],
-            XXH_readLE64(
-                (&raw mut (*state).mem64 as *mut XXH64_hash_t)
-                    .offset(0 as ::core::ffi::c_int as isize)
-                    as *const ::core::ffi::c_void,
-            ),
-        ) as XXH64_hash_t;
-        (*state).v[1 as ::core::ffi::c_int as usize] = XXH64_round(
-            (*state).v[1 as ::core::ffi::c_int as usize],
-            XXH_readLE64(
-                (&raw mut (*state).mem64 as *mut XXH64_hash_t)
-                    .offset(1 as ::core::ffi::c_int as isize)
-                    as *const ::core::ffi::c_void,
-            ),
-        ) as XXH64_hash_t;
-        (*state).v[2 as ::core::ffi::c_int as usize] = XXH64_round(
-            (*state).v[2 as ::core::ffi::c_int as usize],
-            XXH_readLE64(
-                (&raw mut (*state).mem64 as *mut XXH64_hash_t)
-                    .offset(2 as ::core::ffi::c_int as isize)
-                    as *const ::core::ffi::c_void,
-            ),
-        ) as XXH64_hash_t;
-        (*state).v[3 as ::core::ffi::c_int as usize] = XXH64_round(
-            (*state).v[3 as ::core::ffi::c_int as usize],
-            XXH_readLE64(
-                (&raw mut (*state).mem64 as *mut XXH64_hash_t)
-                    .offset(3 as ::core::ffi::c_int as isize)
-                    as *const ::core::ffi::c_void,
-            ),
-        ) as XXH64_hash_t;
-        p = p.offset((32 as XXH32_hash_t).wrapping_sub((*state).memsize) as isize);
-        (*state).memsize = 0 as XXH32_hash_t;
-    }
-    if p.offset(32 as ::core::ffi::c_int as isize) <= bEnd {
-        let limit: *const xxh_u8 = bEnd.offset(-(32 as ::core::ffi::c_int as isize));
-        loop {
-            (*state).v[0 as ::core::ffi::c_int as usize] = XXH64_round(
-                (*state).v[0 as ::core::ffi::c_int as usize],
-                XXH_readLE64(p as *const ::core::ffi::c_void),
-            ) as XXH64_hash_t;
-            p = p.offset(8 as ::core::ffi::c_int as isize);
-            (*state).v[1 as ::core::ffi::c_int as usize] = XXH64_round(
-                (*state).v[1 as ::core::ffi::c_int as usize],
-                XXH_readLE64(p as *const ::core::ffi::c_void),
-            ) as XXH64_hash_t;
-            p = p.offset(8 as ::core::ffi::c_int as isize);
-            (*state).v[2 as ::core::ffi::c_int as usize] = XXH64_round(
-                (*state).v[2 as ::core::ffi::c_int as usize],
-                XXH_readLE64(p as *const ::core::ffi::c_void),
-            ) as XXH64_hash_t;
-            p = p.offset(8 as ::core::ffi::c_int as isize);
-            (*state).v[3 as ::core::ffi::c_int as usize] = XXH64_round(
-                (*state).v[3 as ::core::ffi::c_int as usize],
-                XXH_readLE64(p as *const ::core::ffi::c_void),
-            ) as XXH64_hash_t;
-            p = p.offset(8 as ::core::ffi::c_int as isize);
-            if !(p <= limit) {
-                break;
-            }
-        }
-    }
-    if p < bEnd {
-        XXH_memcpy(
-            &raw mut (*state).mem64 as *mut XXH64_hash_t as *mut ::core::ffi::c_void,
-            p as *const ::core::ffi::c_void,
-            bEnd.offset_from(p) as ::core::ffi::c_long as size_t,
-        );
-        (*state).memsize =
-            bEnd.offset_from(p) as ::core::ffi::c_long as ::core::ffi::c_uint as XXH32_hash_t;
-    }
-    return XXH_NAMESPACEXXH_OK;
-}
-#[inline]
-unsafe extern "C" fn XXH_INLINE_XXH64_digest(
-    mut state: *const XXH_NAMESPACEXXH64_state_t,
-) -> XXH64_hash_t {
-    let mut h64: xxh_u64 = 0;
-    if (*state).total_len >= 32 as XXH64_hash_t {
-        h64 = (*state).v[0 as ::core::ffi::c_int as usize]
-            .rotate_left(1 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32)
-            .wrapping_add(
-                (*state).v[1 as ::core::ffi::c_int as usize]
-                    .rotate_left(7 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32),
-            )
-            .wrapping_add(
-                (*state).v[2 as ::core::ffi::c_int as usize]
-                    .rotate_left(12 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32),
-            )
-            .wrapping_add(
-                (*state).v[3 as ::core::ffi::c_int as usize]
-                    .rotate_left(18 as ::core::ffi::c_int as ::core::ffi::c_ulong as u32),
-            ) as xxh_u64;
-        h64 = XXH64_mergeRound(h64, (*state).v[0 as ::core::ffi::c_int as usize]);
-        h64 = XXH64_mergeRound(h64, (*state).v[1 as ::core::ffi::c_int as usize]);
-        h64 = XXH64_mergeRound(h64, (*state).v[2 as ::core::ffi::c_int as usize]);
-        h64 = XXH64_mergeRound(h64, (*state).v[3 as ::core::ffi::c_int as usize]);
-    } else {
-        h64 = ((*state).v[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_ulonglong)
-            .wrapping_add(XXH_PRIME64_5) as xxh_u64;
-    }
-    h64 = h64.wrapping_add((*state).total_len);
-    return XXH64_finalize(
-        h64,
-        &raw const (*state).mem64 as *const XXH64_hash_t as *const xxh_u8,
-        (*state).total_len as size_t,
-        XXH_aligned,
-    ) as XXH64_hash_t;
-}
-#[inline]
-unsafe extern "C" fn XXH_INLINE_XXH64_canonicalFromHash(
-    mut dst: *mut XXH_NAMESPACEXXH64_canonical_t,
-    mut hash: XXH64_hash_t,
-) {
-    hash = XXH_swap64(hash as xxh_u64) as XXH64_hash_t;
-    XXH_memcpy(
-        dst as *mut ::core::ffi::c_void,
-        &raw mut hash as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<XXH_NAMESPACEXXH64_canonical_t>() as size_t,
-    );
-}
 pub const XXH_SECRET_DEFAULT_SIZE: ::core::ffi::c_int = 192 as ::core::ffi::c_int;
 static mut XXH3_kSecret: [xxh_u8; 192] = [
     0xb8 as ::core::ffi::c_int as xxh_u8,
@@ -2744,7 +1995,7 @@ unsafe extern "C" fn XXH3_len_1to3_64b(
         )) as xxh_u64)
         .wrapping_add(seed as xxh_u64);
     let keyed: xxh_u64 = combined as xxh_u64 ^ bitflip;
-    return XXH64_avalanche(keyed) as XXH64_hash_t;
+    return php_hash_algorithms::xxh64::avalanche64(keyed) as XXH64_hash_t;
 }
 #[inline(always)]
 unsafe extern "C" fn XXH3_len_4to8_64b(
@@ -2822,7 +2073,7 @@ unsafe extern "C" fn XXH3_len_0to16_64b(
     if len != 0 {
         return XXH3_len_1to3_64b(input, len, secret, seed);
     }
-    return XXH64_avalanche(
+    return php_hash_algorithms::xxh64::avalanche64(
         seed as xxh_u64
             ^ (XXH_readLE64(
                 secret.offset(56 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void
@@ -3854,8 +3105,8 @@ unsafe extern "C" fn XXH3_len_1to3_128b(
         low64: 0,
         high64: 0,
     };
-    h128.low64 = XXH64_avalanche(keyed_lo) as XXH64_hash_t;
-    h128.high64 = XXH64_avalanche(keyed_hi) as XXH64_hash_t;
+    h128.low64 = php_hash_algorithms::xxh64::avalanche64(keyed_lo) as XXH64_hash_t;
+    h128.high64 = php_hash_algorithms::xxh64::avalanche64(keyed_hi) as XXH64_hash_t;
     return h128;
 }
 #[inline(always)]
@@ -3993,8 +3244,8 @@ unsafe extern "C" fn XXH3_len_0to16_128b(
         ^ XXH_readLE64(
             secret.offset(88 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void
         ) as xxh_u64;
-    h128.low64 = XXH64_avalanche(seed as xxh_u64 ^ bitflipl) as XXH64_hash_t;
-    h128.high64 = XXH64_avalanche(seed as xxh_u64 ^ bitfliph) as XXH64_hash_t;
+    h128.low64 = php_hash_algorithms::xxh64::avalanche64(seed as xxh_u64 ^ bitflipl) as XXH64_hash_t;
+    h128.high64 = php_hash_algorithms::xxh64::avalanche64(seed as xxh_u64 ^ bitfliph) as XXH64_hash_t;
     return h128;
 }
 #[inline(always)]
