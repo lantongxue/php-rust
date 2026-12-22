@@ -145,6 +145,10 @@ name = "php-c2rust-ext"
 version = "0.1.0"
 dependencies = [
  "php-c2rust-calendar",
+ "php-c2rust-shmop",
+ "php-c2rust-sysvmsg",
+ "php-c2rust-sysvsem",
+ "php-c2rust-sysvshm",
  "zlib-rs",
 ]
 
@@ -199,6 +203,10 @@ name = "php-c2rust-redis"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-shmop"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-skeleton"
 version = "0.1.0"
 
@@ -213,6 +221,18 @@ dependencies = [
  "php-quoted-printable",
  "php-uuencode",
 ]
+
+[[package]]
+name = "php-c2rust-sysvmsg"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-sysvsem"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-sysvshm"
+version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-uriparser"

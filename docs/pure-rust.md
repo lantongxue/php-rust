@@ -396,3 +396,16 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   继续拆小扩展（ctype 需先评估 locale 语义）或
   standard 剩余内核；03:43 检查点合并主线 R562+
   （如有新推送）。
+- 第 7 轮批次 2（2026-12-23 03:30 CST）：sysv 家族
+  4 个扩展（sysvmsg/sysvsem/sysvshm/shmop，各 1 TU）
+  自 crates/ext 拆为独立 crate crates/sysvmsg 等，
+  crates/ext 留 re-export。等主线 cargo 空窗约
+  20 分钟；首构建被服务重启杀掉（锁一并丢失、
+  工作树完好），重取锁后同配方 RC=0（14m59s）。
+  oracle 冒烟 37 行逐字节一致（oracle 侧 SNMP
+  建目录噪声除外）；.phpt sysvmsg 9、sysvsem 2、
+  sysvshm 17（14 过/3 跳）、shmop 6（3 过/3 跳），
+  双边完全一致。度量见下行记录；forbid crate
+  仍 9 个，crate 总数 30。主线 R562（1694a3f）
+  已推送且距上次合并满 2 小时，本批推送后随即
+  双亲合并。

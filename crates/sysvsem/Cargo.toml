@@ -1,0 +1,10 @@
+[package]
+name = "php-c2rust-sysvsem"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/sysvsem translation (1 TU) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter over libc SysV IPC"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_sysvsem"
+path = "src/lib.rs"

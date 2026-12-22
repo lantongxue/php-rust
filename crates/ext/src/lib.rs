@@ -395,7 +395,10 @@ pub mod ext_gettext_gettext;
 // --enable-sysvshm --enable-sysvmsg --enable-shmop
 // --enable-sysvsem; SysV IPC syscalls in libc, no extra
 // link either side).
-pub mod ext_sysvshm_sysvshm;
-pub mod ext_sysvmsg_sysvmsg;
-pub mod ext_shmop_shmop;
-pub mod ext_sysvsem_sysvsem;
+// Pure-Rust line: sysv family split into crates/sysvshm,
+// crates/sysvmsg, crates/shmop, crates/sysvsem; re-exported here
+// so existing paths keep working.
+pub use php_c2rust_shmop::ext_shmop_shmop;
+pub use php_c2rust_sysvmsg::ext_sysvmsg_sysvmsg;
+pub use php_c2rust_sysvsem::ext_sysvsem_sysvsem;
+pub use php_c2rust_sysvshm::ext_sysvshm_sysvshm;

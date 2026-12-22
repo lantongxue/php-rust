@@ -13,5 +13,9 @@ path = "src/lib.rs"
 # php-c2rust crate: its harness depends on this crate.
 [dependencies]
 php-c2rust-calendar = { path = "../calendar" }
+php-c2rust-sysvmsg = { path = "../sysvmsg" }
+php-c2rust-sysvsem = { path = "../sysvsem" }
+php-c2rust-sysvshm = { path = "../sysvshm" }
+php-c2rust-shmop = { path = "../shmop" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }
