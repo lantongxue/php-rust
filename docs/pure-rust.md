@@ -105,3 +105,23 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   并集、src/harness.rs 保留 pure 的 cfg(unix) 并采用主线
   新模块号、Cargo.lock 取主线待 cargo 补齐 pure 依赖）。
   验证：safe crate 测试 58 通过；php 二进制构建成功（opt-level=0/codegen-units=64/cap-lints，多次并行构建OOM 与一次服务重启如实记录）；php -m 71 模块含 apcu/imagick；phpt hash 子集 30 个 oracle 27 过/3 跳、rust 25 过/2 失败（hash-clone/hash_copy_001 在既有 murmur128 getblock 未对齐解引用处 abort，read_unaligned 修复已本地备好、下一轮首项验证推送）。合并提交 `8328405`，与主线零落后。
+- 第 2 轮（2026-12-22）：murmur128 getblock32/64 改
+  read_unaligned，hash-clone/hash_copy_001/hash_serialize_001
+  abort 修复，hash .phpt 86 个 oracle=rust 77 过/2 双边同失败
+  （pbkdf2 max_length）/7 跳。lexbor-encoding-multi/single
+  补 forbid(unsafe_code) 时发现表上的 #[no_mangle] 本身是
+  unsafe 属性（54+27 处），遂一并去掉 no_mangle/static mut，
+  crates/lexbor 改为依赖两个 encoding crate 并以 Rust 路径
+  引用表（删 76 处 extern static 声明），两表 crate 真正
+  forbid 锁定（现 9 个 forbid crate）。standard 的
+  bin2hex/hex2bin/str_rot13 抽入 crates/standard 的
+  string_codec_core（forbid + 3 单测），适配层变薄，
+  oracle 冒烟逐字节一致（含非法/奇数 hex 警告）。构建
+  opt-level=0/codegen-units=64（主 crate opt3 曾 OOM 如实
+  记录），php -m 71 模块。度量（audit 口径）：unsafe
+  101,695（+3，均为新增 forbid 行本身）、extern "C"
+  99,792、*mut 537,346；字面计数近乎持平，实质收益是
+  81 处 no_mangle/static mut 与 76 处 extern static 消除。
+  提交 e70c51e、409025c。下一步：2 小时检查点合并主线
+  R560（43644ff），然后继续 standard 剩余函数与 hash
+  剩余算法提取。
