@@ -409,3 +409,23 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   仍 9 个，crate 总数 30。主线 R562（1694a3f）
   已推送且距上次合并满 2 小时，本批推送后随即
   双亲合并。
+- 第 7 轮合并（2026-12-23 03:27 CST）：主线 R562
+  （1694a3f，OPcache JIT stage 4 ir_cfg/ir_dump）
+  双亲合并，零冲突；README pure 状态更新至 R562。
+  构建 RC=0，php -m 71 模块，hash+calendar .phpt
+  140 个双边一致。合并后度量 unsafe 101,350
+  （R562 带入 +69）、extern "C" 99,715。
+- 第 7 轮批次 3（2026-12-23 04:05 CST）：src 内
+  forbid(unsafe_code) 模块 byte_map_core（strtr
+  字节翻译，单测 3 个）/byte_span_core（strspn/
+  strcspn/strpbrk 前缀扫描）迁入 crates/standard，
+  standard 内 safe core 模块增至 9 个；
+  ext_standard_string 改路径引用，src 两文件删除。
+  构建 RC=0（14m35s，主线争 CPU）。oracle 冒烟
+  11 行逐字节一致；standard .phpt 切片 60 个
+  oracle=rust 59 过/1 跳。度量持平（纯迁移）。
+  下一步：继续拆 crates/ext 小扩展（gettext/
+  enchant/tidy/iconv 等单 TU，或 bz2/ftp/zip 双
+  TU 组批摊薄 ext 重编）；ctype 拆分前先评估
+  locale 语义；约 05:27 检查点合并主线 R563+
+  （如有新推送）。

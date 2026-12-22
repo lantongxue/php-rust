@@ -1,14 +1,14 @@
 //! Three-argument byte translation used by strtr and byte-oriented filters.
 #![forbid(unsafe_code)]
 
-pub(super) enum Translation {
+pub enum Translation {
     Empty,
     Single(u8, u8),
     Table([u8; 256]),
 }
 
 impl Translation {
-    pub(super) fn new(from: &[u8], to: &[u8]) -> Self {
+    pub fn new(from: &[u8], to: &[u8]) -> Self {
         let pairs = from.iter().copied().zip(to.iter().copied());
         match pairs.len() {
             0 => Self::Empty,
@@ -23,7 +23,7 @@ impl Translation {
         }
     }
 
-    pub(super) fn map(&self, byte: u8) -> u8 {
+    pub fn map(&self, byte: u8) -> u8 {
         match self {
             Self::Single(from, to) if byte == *from => *to,
             Self::Table(table) => table[usize::from(byte)],
@@ -31,7 +31,7 @@ impl Translation {
         }
     }
 
-    pub(super) fn first_replacement(&self, bytes: &[u8]) -> Option<usize> {
+    pub fn first_replacement(&self, bytes: &[u8]) -> Option<usize> {
         match self {
             Self::Empty => None,
             // The one-byte PHP path allocates on a hit even for an identity map.
@@ -56,7 +56,7 @@ impl Translation {
         }
     }
 
-    pub(super) fn translate_in_place(&self, bytes: &mut [u8]) {
+    pub fn translate_in_place(&self, bytes: &mut [u8]) {
         match self {
             Self::Empty => (),
             Self::Single(from, to) => {

@@ -8279,8 +8279,7 @@ pub unsafe extern "C" fn php_stristr(
 ) -> *mut ::core::ffi::c_char {
     return zend_memnistr(s, t, t_len, s.offset(s_len as isize)) as *mut ::core::ffi::c_char;
 }
-#[path = "byte_span_core.rs"]
-mod byte_span_core;
+use php_c2rust_standard::byte_span_core;
 
 unsafe fn php_strspn_strcspn_common(
     haystack: *const ::core::ffi::c_char,
@@ -12445,8 +12444,7 @@ pub unsafe extern "C" fn zif_ucwords(
         }
     }
 }
-#[path = "byte_map_core.rs"]
-mod byte_map_core;
+use php_c2rust_standard::byte_map_core;
 
 unsafe fn php_byte_translation(
     from: *const ::core::ffi::c_char,

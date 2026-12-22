@@ -72,3 +72,5 @@ pub mod string_codec_core;
 pub mod wordwrap_core;
 pub mod chunk_split_core;
 pub mod similar_text_core;
+pub mod byte_map_core;
+pub mod byte_span_core;
