@@ -73,12 +73,11 @@ extern "C" {
         ...
     );
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _safe_emalloc(
+    fn _safe_femalloc(
         nmemb: usize,
         size: usize,
         offset: usize,
     ) -> *mut ::core::ffi::c_void;
-    fn _zend_bailout(file: *const ::core::ffi::c_char, line: u32) -> !;
     // ext_intl_intl_convert.rs (c2rust of intl_convert.c)
     fn intl_convert_utf8_to_utf16(
         target: *mut *mut u16,
@@ -266,16 +265,14 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
         return;
     }
 
-    // safe_femalloc(uret_len + 1, sizeof(UChar), 0, fallible=true);
-    // the fallible variant is _safe_emalloc here only in size math:
-    // upstream returns NULL on overflow -> RETURN_OOM. _safe_emalloc
-    // bails on overflow instead; sizes here are bounded by the
-    // already-allocated input, so overflow cannot trigger.
+    // safe_femalloc(uret_len + 1, sizeof(UChar), 0, fallible=true):
+    // NULL on soft-limit OOM -> RETURN_OOM (delayed OOM fatal is
+    // raised by the VM; a non-fallible alloc would succeed past
+    // the soft limit and only die at the hard limit).
     uret_len = uinput_len * expansion_factor;
-    uret_buf = _safe_emalloc((uret_len + 1) as usize, 2, 0) as *mut u16;
+    uret_buf = _safe_femalloc((uret_len + 1) as usize, 2, 0) as *mut u16;
     if uret_buf.is_null() {
-        _zend_bailout(b"normalizer_normalize.cpp\0" as *const u8 as *const ::core::ffi::c_char, line!());
-        return;
+        return; // RETURN_OOM
     }
 
     size_needed = intl_normalize(
@@ -302,11 +299,10 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
 
     if size_needed > uret_len {
         _efree(uret_buf as *mut ::core::ffi::c_void);
-        uret_buf = _safe_emalloc((size_needed + 1) as usize, 2, 0) as *mut u16;
+        uret_buf = _safe_femalloc((size_needed + 1) as usize, 2, 0) as *mut u16;
         if uret_buf.is_null() {
             _efree(uinput as *mut ::core::ffi::c_void);
-            _zend_bailout(b"normalizer_normalize.cpp\0" as *const u8 as *const ::core::ffi::c_char, line!());
-            return;
+            return; // RETURN_OOM
         }
         uret_len = size_needed;
         status = U_ZERO_ERROR;

@@ -3783,6 +3783,22 @@ pub unsafe fn php_harness_post_startup_map_ptr(base: size_t) {
     startup_done = true;
     global_map_ptr_last = base;
 }
+// Round 557 (harness): zend_post_startup sets startup_done=true
+// BEFORE dispatching the post-startup cb (Zend/zend.c), i.e.
+// before the OPcache preload cycle runs. The harness only set it
+// at the per-request boundary, after the cycle, so during
+// preloading zend_alloc_ce_cache allocated map_ptr slots for
+// permanent interned class-name strings starting at the
+// pre-preload map_ptr_last — the same indices accel_preload's
+// persist step then allocated for preloaded classes'
+// static-members tables after resetting map_ptr_last. The
+// ce-cache slot and the static-members slot collided, and
+// S::$x read the class entry pointer as the statics table
+// (measured segfault). Set it before the cb, like C; the
+// boundary call above still records the final base.
+pub unsafe fn php_harness_set_startup_done() {
+    startup_done = true;
+}
 #[no_mangle]
 pub unsafe extern "C" fn zend_shutdown() {
     zend_vm_dtor();

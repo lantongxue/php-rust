@@ -8572,6 +8572,21 @@ pub unsafe extern "C" fn zm_startup_sqlite3(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    // Round 551: real startup (php-fpm/phpdbg) restores the
+    // GINIT + REGISTER_INI_ENTRIES stripped for the harness
+    // (harness INI_INIT registers this table Once instead);
+    // without it the ini surface was 174 vs oracle 292.
+    extern "C" {
+        static PHP_C2RUST_REAL_STARTUP: bool;
+    }
+    if PHP_C2RUST_REAL_STARTUP {
+        zm_globals_ctor_sqlite3(&raw mut sqlite3_globals);
+        zend_register_ini_entries_ex(
+            &raw const ini_entries as *const zend_ini_entry_def,
+            module_number,
+            type_0,
+        );
+    }
     php_sqlite3_exception_ce = register_class_SQLite3Exception(zend_ce_exception);
     memcpy(
         &raw mut sqlite3_object_handlers as *mut ::core::ffi::c_void,

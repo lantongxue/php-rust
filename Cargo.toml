@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/hash-algorithms", "crates/calendar-algorithms", "crates/random-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/quoted-printable", "crates/uuencode", "crates/metaphone"]
+members = [".", "crates/hash-algorithms", "crates/calendar-algorithms", "crates/random-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/quoted-printable", "crates/uuencode", "crates/metaphone", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm", "crates/apcu", "crates/imagick"]
 
 [lib]
 name = "php_c2rust"
@@ -19,6 +19,26 @@ path = "src/lib.rs"
 [[bin]]
 name = "php"
 path = "src/bin/php.rs"
+
+# Round 547: sapi/cgi landed as its own bin target (php-cgi),
+# mirroring sapi/cgi/php-cgi next to sapi/cli/php.
+[[bin]]
+name = "php-cgi"
+path = "src/bin/php-cgi.rs"
+
+# Round 550: sapi/phpdbg landed as its own bin target (phpdbg),
+# mirroring sapi/phpdbg/phpdbg next to sapi/cli/php. The 19
+# translated TUs live in crates/phpdbg (php-c2rust-phpdbg).
+[[bin]]
+name = "phpdbg"
+path = "src/bin/phpdbg.rs"
+
+# Round 551: sapi/fpm landed as its own bin target (php-fpm),
+# mirroring sapi/fpm/php-fpm next to sapi/cli/php. The 29
+# translated TUs live in crates/fpm (php-c2rust-fpm).
+[[bin]]
+name = "php-fpm"
+path = "src/bin/php-fpm.rs"
 
 [dependencies]
 php-hash-algorithms = { path = "crates/hash-algorithms" }
@@ -54,6 +74,22 @@ php-c2rust-standard = { path = "crates/standard" }
 # Round 525: phpredis (PECL redis) in its own crate (see
 # crates/redis/src/lib.rs), opt-level 0 like the intl split.
 php-c2rust-redis = { path = "crates/redis" }
+# Round 550: sapi/phpdbg (19 TUs, ~79k Rust lines) in its own
+# crate at opt-level 0, same split pattern as round 518/525;
+# only the phpdbg bin links it.
+php-c2rust-phpdbg = { path = "crates/phpdbg" }
+# Round 551: sapi/fpm (29 TUs, ~41k Rust lines) in its own
+# crate at opt-level 0, same split pattern as round 550;
+# only the php-fpm bin links it.
+php-c2rust-fpm = { path = "crates/fpm" }
+# Round 553: PECL apcu 5.2.1-dev (13 TUs, ~32k Rust lines) in
+# its own crate at opt-level 0, same split pattern as
+# round 525 redis.
+php-c2rust-apcu = { path = "crates/apcu" }
+# Round 554: PECL imagick 3.8.1 (9 TUs, ~115k Rust lines) in
+# its own crate at opt-level 0, same split pattern as
+# round 553 apcu.
+php-c2rust-imagick = { path = "crates/imagick" }
 
 [profile.release.package.php-c2rust-lexbor]
 opt-level = 0
@@ -92,5 +128,21 @@ opt-level = 0
 codegen-units = 16
 
 [profile.release.package.php-c2rust-redis]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-phpdbg]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-fpm]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-apcu]
+opt-level = 0
+codegen-units = 16
+
+[profile.release.package.php-c2rust-imagick]
 opt-level = 0
 codegen-units = 16

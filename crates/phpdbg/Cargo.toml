@@ -1,0 +1,22 @@
+[package]
+name = "php-c2rust-phpdbg"
+version = "0.1.0"
+edition = "2021"
+description = "sapi/phpdbg translated to Rust, round 550"
+license = "PHP-3.01"
+
+# Round 550: sapi/phpdbg is its own SAPI binary upstream
+# (sapi/phpdbg/phpdbg next to sapi/cli/php); the 19 translated
+# TUs (phpdbg_win.c excluded, Windows-only) live in this crate
+# and link into the main crate's phpdbg bin target
+# (src/bin/phpdbg.rs). Engine/PHP symbols stay undefined in
+# this rlib and resolve from the main crate at link time,
+# exactly like the C build links the SAPI against libphp.
+# Build with:
+#   cargo build --release -j1 --bin phpdbg
+[lib]
+name = "php_c2rust_phpdbg"
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2"

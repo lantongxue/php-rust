@@ -1,0 +1,17 @@
+[package]
+name = "php-c2rust-zend-test"
+version = "0.1.0"
+edition = "2021"
+description = "ext/zend_test translated to Rust as a shared (cdylib) extension, round 549"
+license = "PHP-3.01"
+
+# Round 549: zend_test is built shared upstream
+# (--enable-zend-test=shared; the .phpt suite loads it via
+# --EXTENSIONS--); it is not part of the php binary. Build with:
+#   cargo build --release -j1 -p php-c2rust-zend-test
+# producing target/release/libzend_test.so; install/copy it as
+# zend_test.so into extension_dir for extension= loading.
+[lib]
+name = "zend_test"
+crate-type = ["cdylib"]
+path = "src/lib.rs"

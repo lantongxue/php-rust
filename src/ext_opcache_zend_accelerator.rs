@@ -12829,6 +12829,72 @@ pub unsafe extern "C" fn accel_override_chdir() {
     }
 }
 
+// Round 557 (harness): re-append the preloaded classes/functions
+// to the compiler tables when they are missing. C appends them
+// once at module startup (preload_load, from accel_preload /
+// accel_finish_startup) into the persistent compiler tables every
+// request then shares. The harness rebuilds fresh tables per
+// request (re-running the MINIT region), so the first request
+// already has the entries preload_load appended and later
+// requests (-S/FPM/FastCGI workers, lib-test requests) have none;
+// append exactly the missing ones, mirroring preload_load's
+// table half (the map_ptr half is the harness's fixed base,
+// captured after the preload cycle). No-op without a preload
+// script.
+#[no_mangle]
+pub unsafe extern "C" fn accel_preload_reload_tables() {
+    if accel_shared_globals.is_null()
+        || (*accel_shared_globals).preload_script.is_null()
+    {
+        return;
+    }
+    let script: *mut zend_script =
+        &raw mut (*(*accel_shared_globals).preload_script).script;
+    if zend_hash_num_elements(&raw mut (*script).function_table) != 0 {
+        let mut p: *mut Bucket = (*script).function_table.c2rust_unnamed.arData;
+        let end: *mut Bucket =
+            p.offset((*script).function_table.nNumUsed as isize);
+        while p != end {
+            if (*p).val.u1.type_info != 0
+                && !(*p).key.is_null()
+                && !zend_hash_exists(
+                    compiler_globals.function_table,
+                    (*p).key as *mut zend_string,
+                )
+            {
+                _zend_hash_append_ptr_ex(
+                    compiler_globals.function_table,
+                    (*p).key as *mut zend_string,
+                    (*p).val.value.ptr,
+                    true,
+                );
+            }
+            p = p.offset(1);
+        }
+    }
+    if zend_hash_num_elements(&raw mut (*script).class_table) != 0 {
+        let mut p: *mut Bucket = (*script).class_table.c2rust_unnamed.arData;
+        let end: *mut Bucket = p.offset((*script).class_table.nNumUsed as isize);
+        while p != end {
+            if (*p).val.u1.type_info != 0
+                && !(*p).key.is_null()
+                && !zend_hash_exists(
+                    compiler_globals.class_table,
+                    (*p).key as *mut zend_string,
+                )
+            {
+                _zend_hash_append_ex(
+                    compiler_globals.class_table,
+                    (*p).key as *mut zend_string,
+                    &raw mut (*p).val,
+                    true,
+                );
+            }
+            p = p.offset(1);
+        }
+    }
+}
+
 // Round 517 (harness): per-script extension activate hook
 // (accel_activate above), exposed for the harness's request startup;
 // C runs it via zend_activate_extensions in zend_activate.

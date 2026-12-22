@@ -1,0 +1,17 @@
+[package]
+name = "php-c2rust-imagick"
+version = "0.1.0"
+edition = "2021"
+description = "Round-554 Imagick 3.8.1 translation (PECL imagick: 9 C TUs, c2rust, against ImageMagick 6.9.12-98 Q16); own crate like crates/apcu so the main and ext crates stay inside the 6 GiB build cell"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_imagick"
+path = "src/lib.rs"
+
+# No dependencies: like crates/apcu, the translated modules talk
+# to the rest of the translation through extern "C" declarations
+# (linker-resolved), plus the local valist module. The
+# MagickWand/MagickCore system libraries are linked from
+# build.rs, exactly as the oracle shared imagick.so links them.
+[dependencies]

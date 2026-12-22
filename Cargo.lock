@@ -31,9 +31,9 @@ dependencies = [
 
 [[package]]
 name = "block-buffer"
-version = "0.12.2"
+version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
 dependencies = [
  "hybrid-array",
 ]
@@ -102,14 +102,18 @@ name = "php-c2rust"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-c2rust-apcu",
  "php-c2rust-date",
  "php-c2rust-ext",
+ "php-c2rust-fpm",
+ "php-c2rust-imagick",
  "php-c2rust-intl",
  "php-c2rust-lexbor",
  "php-c2rust-lexbor-encoding-multi",
  "php-c2rust-lexbor-encoding-single",
  "php-c2rust-lexbor-html",
  "php-c2rust-lexbor-unicode",
+ "php-c2rust-phpdbg",
  "php-c2rust-redis",
  "php-c2rust-standard",
  "php-c2rust-uriparser",
@@ -118,7 +122,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "php-c2rust-apcu"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-date"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-dl-test"
 version = "0.1.0"
 
 [[package]]
@@ -128,6 +140,17 @@ dependencies = [
  "php-calendar-algorithms",
  "zlib-rs",
 ]
+
+[[package]]
+name = "php-c2rust-fpm"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "php-c2rust-imagick"
+version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-intl"
@@ -154,7 +177,18 @@ name = "php-c2rust-lexbor-unicode"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-phpdbg"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "php-c2rust-redis"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-skeleton"
 version = "0.1.0"
 
 [[package]]
@@ -171,6 +205,10 @@ dependencies = [
 
 [[package]]
 name = "php-c2rust-uriparser"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-zend-test"
 version = "0.1.0"
 
 [[package]]

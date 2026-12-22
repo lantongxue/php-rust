@@ -5415,6 +5415,10 @@ pub unsafe extern "C" fn zm_shutdown_soap(
     if !soap_globals.mem_cache.is_null() {
         zend_hash_destroy(soap_globals.mem_cache);
         free(soap_globals.mem_cache as *mut ::core::ffi::c_void);
+        // Round 550: C re-inits mem_cache in GINIT at the next
+        // MINIT; GINIT is stripped here, so null it to keep a
+        // cleaning-restart second MSHUTDOWN from re-destroying.
+        soap_globals.mem_cache = ::core::ptr::null_mut::<HashTable>();
     }
     zend_string_release_ex(soap_lang_en as *mut zend_string, true_0 != 0);
     zend_unregister_ini_entries_ex(module_number, type_0);
@@ -5444,6 +5448,21 @@ pub unsafe extern "C" fn zm_startup_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    // Round 551: real startup (php-fpm/phpdbg) restores the
+    // GINIT + REGISTER_INI_ENTRIES stripped for the harness
+    // (harness INI_INIT registers this table Once instead);
+    // without it the ini surface was 174 vs oracle 292.
+    extern "C" {
+        static PHP_C2RUST_REAL_STARTUP: bool;
+    }
+    if PHP_C2RUST_REAL_STARTUP {
+        php_soap_init_globals(&raw mut soap_globals);
+        zend_register_ini_entries_ex(
+            &raw const ini_entries as *const zend_ini_entry_def,
+            module_number,
+            type_0,
+        );
+    }
     // Round 531: the MINIT runs per request in the harness, but
     // php_soap_prepare_globals() builds the persistent default-
     // encoding hashes (php_soap_defEnc/Index/Ns) exactly once in
@@ -5456,7 +5475,15 @@ pub unsafe extern "C" fn zm_startup_soap(
     // persist like C.
     static SOAP_PREPARE_DONE: ::core::sync::atomic::AtomicBool =
         ::core::sync::atomic::AtomicBool::new(false);
-    if !SOAP_PREPARE_DONE.swap(true, ::core::sync::atomic::Ordering::SeqCst) {
+    // Round 550: phpdbg's cleaning restart runs real
+    // MSHUTDOWN (which destroys these hashes) + MINIT cycles,
+    // so under the real startup path prepare every MINIT,
+    // exactly like C; the Once guard is harness-only.
+    // (PHP_C2RUST_REAL_STARTUP declared in the round-551
+    // block above.)
+    if PHP_C2RUST_REAL_STARTUP
+        || !SOAP_PREPARE_DONE.swap(true, ::core::sync::atomic::Ordering::SeqCst)
+    {
         php_soap_prepare_globals();
     }
     soap_class_entry = register_class_SoapClient();
@@ -5573,7 +5600,12 @@ pub unsafe extern "C" fn zm_startup_soap(
         >;
     // Round 531: persistent interned "en", created once (C MINIT
     // runs once; re-creating per request would leak/replace it).
-    if soap_lang_en.is_null() {
+    // Round 550: under the real startup path (phpdbg cleaning
+    // restart) MSHUTDOWN releases it and the interned-strings
+    // buffer is freed, so re-create every MINIT like C; the
+    // stale pointer otherwise corrupts reused heap at the next
+    // MSHUTDOWN (stream_wrapper test).
+    if PHP_C2RUST_REAL_STARTUP || soap_lang_en.is_null() {
         soap_lang_en = zend_string_init_interned
         .expect(
             "non-null function pointer",

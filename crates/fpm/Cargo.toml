@@ -1,0 +1,22 @@
+[package]
+name = "php-c2rust-fpm"
+version = "0.1.0"
+edition = "2021"
+description = "sapi/fpm translated to Rust, round 551"
+license = "PHP-3.01"
+
+# Round 551: sapi/fpm is its own SAPI binary upstream
+# (sapi/fpm/php-fpm next to sapi/cli/php); the 29 translated
+# TUs live in this crate and link into the main crate's
+# php-fpm bin target (src/bin/php-fpm.rs). Engine/PHP symbols
+# stay undefined in this rlib and resolve from the main crate
+# at link time, exactly like the C build links the SAPI
+# against libphp.
+# Build with:
+#   cargo build --release -j1 --bin php-fpm
+[lib]
+name = "php_c2rust_fpm"
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2"

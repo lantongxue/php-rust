@@ -1,0 +1,17 @@
+[package]
+name = "php-c2rust-skeleton"
+version = "0.1.0"
+edition = "2021"
+description = "ext/skeleton template (generated for the name skeleton) translated to Rust as a shared (cdylib) extension, round 548"
+license = "PHP-3.01"
+
+# Round 548: ext/skeleton is a template, not a built-in extension;
+# the generated "skeleton" extension is shared-only like any
+# ext_skel product. Build with:
+#   cargo build --release -j1 -p php-c2rust-skeleton
+# producing target/release/libskeleton.so; install/copy it as
+# skeleton.so into extension_dir for extension= loading.
+[lib]
+name = "skeleton"
+crate-type = ["cdylib"]
+path = "src/lib.rs"

@@ -10,34 +10,45 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-19，第 540 轮）
+## 当前状态（2026-12-22，第 559 轮）
 
-- 第 540 轮完成：**ext/enchant 落地**（1 个 C 翻译单元
-  enchant.c 机械翻译进 crates/ext；C 版 oracle 加
-  `--with-enchant` 重建，libenchant 2.3.3 的 .deb 解包在
-  本地，aspell/hspell/hunspell provider 与 hunspell en_US
-  词典双边同法加载）。enchant #14：25 函数、2 类
-  （EnchantBroker、EnchantDictionary）、3 常量、0 ini；
-  `php -m` 60 个模块，`--re enchant`/`--ri enchant` 与
-  C 版逐字节一致。ext/com_dotnet（39 个 .phpt）为
-  Windows-only（只有 config.w32、无 config.m4），Linux
-  双边都无法构建，明确记为未覆盖并注明原因，不静默丢弃。
-- 本地测试 **1,172/1,172**（A 744、B 339、小目标
-  89；首跑抖动如实记录在 NOTES）。enchant 的 34 个
-  .phpt 全部纳入对比：32 过 / 0 失败 / 2 双边同跳过，
-  新区 Rust 独有失败 0。
-- .phpt 对比组 **22,167 / 22,804**，未覆盖 **637**，
-  Rust 独有失败 **5** 个（intl 内存耗尽）；C 版
-  19,028 过 / 413 失败 / 2,726 跳过，Rust 版
-  19,024 / 417。
-- 下一步：ext/pdo_dblib（未覆盖中可落地的最大扩展），或
-  WP multisite/ajax 测试组。框架路线
-  Composer → Laravel → Symfony → WordPress 已走完。
+- 第 559 轮完成：**OPcache JIT 第 2 阶段**（IR 库
+  下一批翻译单元，JIT 本身仍降级禁用，不假装
+  启用）。ir_patch.c（270）+ ir_perf.c（271）+
+  ir_save.c（457）+ ir_check.c（490）忠实手写翻译
+  并编译接通；四者依赖 ir.c/DynASM 符号，故同时
+  落地 ir.c 依赖子集（类型/op 表、print_const、
+  str/binding、hashtab/addrtab、mem API、
+  ir_reg_name/ir_rule_name，1,715 行），ir.c 其余
+  约 2,600 行（构造/折叠/别名）留第 3 阶段。
+  33 个导出函数 + 7 张表 nm 核实。单元探针与
+  独立编译的 C 版 IR 库逐字节一致（1,089 行：
+  布局、全部表、patch、jitdump/perf-map、save、
+  check 变异诊断等）。
+- 本地测试首跑 **1,189/1,190**（A 761 过 + 1 个
+  已知 R65 服务器抖动、单跑通过，含新 e2e；
+  B 339、小目标 89；基线 1,189/1,189；首跑被
+  服务重启打断后恢复重跑，如实记录）。
+- .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**
+  （只剩 com_dotnet，Windows-only，明确不做）。
+  全量实测：C 版 19,681 过 / 306 失败 / 2,778 跳过，
+  Rust 版 19,681 / 306，Rust 独有失败首跑 **1** 个
+  （bug70198 并行服务器抖动，切片重跑双边通过，
+  稳态 0；C 版独有失败 1 个）。
+- 下一步：JIT 第 3 阶段（ir.c 其余部分，其后
+  cfg/dump/gcm/sccp/ra 与 ir_emit/DynASM，仍在
+  降级禁用之后）；phpinfo Rust 标识与 H11 退出码
+  仍在队列。框架路线 Composer → Laravel →
+  Symfony → WordPress 已走完，WordPress 剩余组
+  亦已收尾。
 
 ## 已落地
 
 Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI SAPI
-（含 `-S` 内置服务器）、opcache（除 JIT），以及扩展：
+（含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，含 FastCGI `-b`
+accept loop 与 stdin socket 模式）、phpdbg SAPI（`phpdbg`，断点/
+watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/
+worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 2 阶段 ir_strtab/patch/perf/save/check + ir.c 依赖子集已落地），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
@@ -45,6 +56,8 @@ xmlwriter、openssl、curl、zip、gd、filter、phar、iconv、tokenizer、gmp�
 sqlite3、mysqli/mysqlnd、PDO、pdo_mysql、pdo_sqlite、
 intl（stage 1-6 全部完成：22 类/187 函数/170 常量，含 ResourceBundle/Spoofchecker/breakiter 家族/UConverter/IntlChar）、
 redis（PECL phpredis 6.3.0RC1：7 类，session/json 序列化 + lzf/zstd/lz4 压缩）、
+apcu（PECL 5.2.1-dev：14 函数/APCUIterator/15 常量/14 ini，mmap shm 缓存）、
+imagick（PECL 3.8.1：10 类/6 ini，ImageMagick 6.9.12-98 Q16 MagickWand）、
 pcntl（29 函数/129 常量/Pcntl\QosClass）、posix（41 函数/43 常量）、
 sodium（104 函数/94 常量/SodiumException）、calendar（18 函数/21 常量）、
 exif（4 函数/1 常量/6 ini）、ldap（56 函数/96 常量/3 类/1 ini）、
@@ -59,10 +72,24 @@ odbc（48 函数/Odbc\Connection+Odbc\Result/57 常量/7 ini，unixODBC）、
 tidy（24 函数/tidy+tidyNode/161 常量/2 ini，libtidy 5.6.0）、
 pdo_firebird（Pdo\Firebird，Firebird 3.0.11 客户端，utils.cpp 手写翻译）、
 snmp（24 函数/SNMP+SNMPException/21 常量，net-snmp 5.9.4）、
-enchant（25 函数/EnchantBroker+EnchantDictionary/3 常量，libenchant 2.3.3）。
+enchant（25 函数/EnchantBroker+EnchantDictionary/3 常量，libenchant 2.3.3）、
+pdo_dblib（Pdo\Dblib，FreeTDS 1.3.17 libsybdb，无本地服务器时双边同跳过）、
+readline（13 函数/READLINE_LIB/cli.pager+cli.prompt，GNU readline 8.2，含 -a 交互 shell）、
+bz2（10 函数，compress.bzip2:// wrapper + bzip2 stream filter，libbz2 1.0.8）、
+pdo_odbc（Pdo\Odbc，unixODBC 2.3.12，sqliteodbc 驱动实测）、
+gettext（10 函数，glibc libintl）、
+shmop（6 函数/Shmop）、sysvmsg（7 函数/SysvMessageQueue/5 常量）、
+sysvsem（4 函数/SysvSemaphore）、sysvshm（7 函数/SysvSharedMemory）、
+cgi-fcgi（4 函数/8 ini，php-cgi 双模式）、
+dl_test（shared cdylib，3 函数/4 类/2 ini）、
+skeleton（shared cdylib 模板生成，test1/test2）、
+zend_test（shared cdylib，72 函数/36 类/32 ini/5 常量，
+含 observer/fiber/MM custom handlers 引擎钩子）、
+phpdbg（SAPI，19 TU，真实启动路径）、
+fpm（SAPI，29 TU + main/fastcgi.c，真实启动路径，
+ini 面与 C 版一致）。
 
-仍阻塞：JIT、
-preload、CGI/FPM/phpdbg 等其它 SAPI。
+仍阻塞：JIT 编译本身（第 1 阶段完成，见当前状态）。
 
 ## 构建与测试
 
@@ -71,7 +98,14 @@ preload、CGI/FPM/phpdbg 等其它 SAPI。
 export PATH="$HOME/.cargo/bin:$PATH"
 export TMPDIR=$PWD/tmp          # /tmp 只有 512M 且会清，用项目内 tmp
 
-cargo build --release -j1 --bin php   # 产物 target/release/php
+cargo build --release -j1 --bin php --bin php-cgi --bin phpdbg --bin php-fpm
+# 产物 target/release/php、target/release/php-cgi、
+# target/release/phpdbg 与 target/release/php-fpm
+cargo build --release -j1 -p php-c2rust-dl-test -p php-c2rust-skeleton -p php-c2rust-zend-test
+# 产物 target/release/libdl_test.so、libskeleton.so 与
+# libzend_test.so，拷为 dl_test.so / skeleton.so /
+# zend_test.so 放进 extension_dir 后
+# 用 dl() 或 extension= 加载（.so 不进仓库）
 ```
 
 不要用 `cargo test --release --workspace`：lib target 的 codegen
@@ -84,7 +118,8 @@ cargo build --release -j1 --bin php   # 产物 target/release/php
 - `src/`：翻译后的 Rust 模块（每个 C 翻译单元一个文件）
 - `crates/`：拆出的大 crate（ext、lexbor、lexbor-html、
   lexbor-unicode、lexbor-encoding-*、uriparser、intl、
-  date、standard、redis），opt-level 0
+  date、standard、redis、dl_test、skeleton、zend_test、
+  phpdbg、fpm），大 crate opt-level 0
 - `NOTES.md`：每轮完整记录与 .phpt 覆盖台账
 - 本地测试、修补脚本与工具只留在本地工作区，不进仓库
 

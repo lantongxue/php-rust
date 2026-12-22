@@ -4241,6 +4241,21 @@ pub unsafe extern "C" fn zm_startup_dba(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    // Round 551: real startup (php-fpm/phpdbg) restores the
+    // GINIT + REGISTER_INI_ENTRIES stripped for the harness
+    // (harness INI_INIT registers this table Once instead);
+    // without it the ini surface was 174 vs oracle 292.
+    extern "C" {
+        static PHP_C2RUST_REAL_STARTUP: bool;
+    }
+    if PHP_C2RUST_REAL_STARTUP {
+        zm_globals_ctor_dba(&raw mut dba_globals);
+        zend_register_ini_entries_ex(
+            &raw const ini_entries as *const zend_ini_entry_def,
+            module_number,
+            type_0,
+        );
+    }
     // Round 534: REGISTER_INI_ENTRIES stripped from the
     // per-request MINIT; the dba ini table (1 entry:
     // dba.default_handler) registers Once in the harness

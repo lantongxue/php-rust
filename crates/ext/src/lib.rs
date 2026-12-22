@@ -357,3 +357,45 @@ pub mod ext_snmp_snmp;
 // to tmp/r540/root; provider/ordering/hunspell-dict dirs
 // symlinked into /usr so both sides load the same providers).
 pub mod ext_enchant_enchant;
+// Round 541: ext/pdo_dblib (3 C TUs c2rust-translated,
+// PDO_DBLIB_FLAVOUR="freetds"; oracle rebuilt
+// --with-pdo-dblib=<tmp/r541/root/usr>, FreeTDS 1.3.17 .debs
+// freetds-dev + libsybdb5 + libct4 + freetds-common in
+// tmp/r541/debs, extracted to tmp/r541/root).
+pub mod ext_pdo_dblib_pdo_dblib;
+pub mod ext_pdo_dblib_dblib_driver;
+pub mod ext_pdo_dblib_dblib_stmt;
+// Round 542: ext/readline (2 C TUs c2rust-translated; oracle
+// rebuilt --with-readline=<tmp/r542/root/usr>, GNU readline
+// 8.2 .debs libreadline-dev + libreadline8t64 + libncurses-dev
+// + libtinfo6 in tmp/r542/debs, extracted to tmp/r542/root;
+// NOT libedit, both sides).
+pub mod ext_readline_readline;
+pub mod ext_readline_readline_cli;
+// Round 543: ext/bz2 (2 C TUs c2rust-translated; oracle
+// rebuilt --with-bz2, system libbz2 1.0.8 dev present
+// /usr/include/bzlib.h + libbz2.so).
+pub mod ext_bz2_bz2;
+pub mod ext_bz2_bz2_filter;
+// Round 544: ext/pdo_odbc (3 C TUs c2rust-translated,
+// PDO_ODBC_TYPE="unixODBC"; oracle rebuilt
+// --with-pdo-odbc=unixODBC via local tmp/r544/pkgconfig/odbc.pc
+// pointing at the R536 unixODBC 2.3.12 root, sqliteodbc
+// driver live both sides).
+pub mod ext_pdo_odbc_pdo_odbc;
+pub mod ext_pdo_odbc_odbc_driver;
+pub mod ext_pdo_odbc_odbc_stmt;
+// Round 545: ext/gettext (1 C TU c2rust-translated;
+// oracle rebuilt --with-gettext, glibc libintl present
+// (/usr/include/libintl.h, symbols in libc, no -lintl
+// either side)).
+pub mod ext_gettext_gettext;
+// Round 546: ext/sysvshm + ext/sysvmsg + ext/shmop +
+// ext/sysvsem (4 C TUs c2rust-translated; oracle rebuilt
+// --enable-sysvshm --enable-sysvmsg --enable-shmop
+// --enable-sysvsem; SysV IPC syscalls in libc, no extra
+// link either side).
+pub mod ext_sysvshm_sysvshm;
+pub mod ext_sysvmsg_sysvmsg;
+pub mod ext_shmop_shmop;
+pub mod ext_sysvsem_sysvsem;

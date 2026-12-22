@@ -118,4 +118,40 @@ fn main() {
     // carry the extracted lib dir, system symlink
     // libenchant-2.so.2 for explicit-env children).
     println!("cargo:rustc-link-lib=enchant-2");
+    // Round 541: libsybdb (FreeTDS 1.3.17) for ext/pdo_dblib
+    // (freetds-dev + libsybdb5 .debs in tmp/r541/debs,
+    // extracted to tmp/r541/root; oracle rebuilt
+    // --with-pdo-dblib=<tmp/r541/root/usr> links -lsybdb only,
+    // no -lct either side; LIBRARY_PATH/LD_LIBRARY_PATH carry
+    // the extracted lib dir, system symlink libsybdb.so.5 for
+    // explicit-env children).
+    println!("cargo:rustc-link-lib=sybdb");
+    // Round 542: GNU libreadline 8.2 (+ libncurses/libtinfo
+    // tgetent) for ext/readline (libreadline-dev +
+    // libreadline8t64 + libncurses-dev + libtinfo6 .debs in
+    // tmp/r542/debs, extracted to tmp/r542/root; oracle rebuilt
+    // --with-readline=<tmp/r542/root/usr> links -lreadline
+    // -lncurses the same way, DT_NEEDED libreadline.so.8 +
+    // libtinfo.so.6; LIBRARY_PATH/LD_LIBRARY_PATH carry the
+    // extracted lib dir, runtime libreadline.so.8 is system).
+    println!("cargo:rustc-link-lib=readline");
+    println!("cargo:rustc-link-lib=ncurses");
+    // Round 543: system libbz2 1.0.8 for ext/bz2 (bzlib.h +
+    // libbz2.so dev present; oracle rebuilt --with-bz2 links
+    // -lbz2 the same way).
+    println!("cargo:rustc-link-lib=bz2");
+    // Round 544: unixODBC 2.3.12 driver manager for
+    // ext/pdo_odbc (same R536 extracted root as ext/odbc;
+    // oracle rebuilt --with-pdo-odbc=unixODBC links -lodbc
+    // the same way; LIBRARY_PATH/LD_LIBRARY_PATH carry the
+    // extracted lib dir).
+    println!("cargo:rustc-link-lib=odbc");
+    // Round 545: ext/gettext needs no link line: glibc
+    // libintl symbols (dcgettext/textdomain/...) live in
+    // libc itself; oracle rebuilt --with-gettext links no
+    // -lintl either (ldd shows none).
+    // Round 546: ext/sysvshm/sysvmsg/shmop/sysvsem need no
+    // link line: shmget/msgget/semget/... are libc symbols;
+    // oracle rebuilt with the four --enable- flags links
+    // nothing extra either.
 }

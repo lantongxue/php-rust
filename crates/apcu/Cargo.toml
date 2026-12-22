@@ -1,0 +1,15 @@
+[package]
+name = "php-c2rust-apcu"
+version = "0.1.0"
+edition = "2021"
+description = "Round-553 APCu 5.2.1-dev translation (PECL apcu: 13 C TUs, c2rust; mmap shm cache, native rwlocks + pthread mutexes); own crate like crates/redis so the main and ext crates stay inside the 6 GiB build cell"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_apcu"
+path = "src/lib.rs"
+
+# No dependencies: like crates/redis, the translated modules talk
+# to the rest of the translation through extern "C" declarations
+# (linker-resolved), plus the local valist module.
+[dependencies]

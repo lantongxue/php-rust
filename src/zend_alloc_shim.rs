@@ -951,7 +951,32 @@ pub unsafe extern "C" fn sapi_activate() {
     if let Some(input_filter_init) = (*module).input_filter_init {
         input_filter_init();
     }
+    // Round 547: sapi_activate's cookie read + HEAD handling +
+    // activate callback (main/SAPI.c:471-490). The cli-server
+    // fills cookie_data itself and has no read_cookies/activate,
+    // so these are CGI-only in practice; the plain CLI has
+    // server_context NULL and skips the whole block, like C.
     if !(*sg).server_context.is_null() {
+        // Round 551: main/SAPI.c sapi_activate calls
+        // sapi_module.pre_request_init before the POST data
+        // read (SAPI.c:465) — FPM's per-host/per-dir/.user.ini
+        // activation lives there, so post_max_size and
+        // [PATH=] settings apply to this request. The harness
+        // SAPIs leave it NULL (CGI does the same work in its
+        // activate callback, round 547).
+        if let Some(pre_request_init) = (*module).pre_request_init {
+            pre_request_init();
+        }
+        if let Some(read_cookies) = (*module).read_cookies {
+            (*sg).request_info.cookie_data = read_cookies();
+        }
+        let method0 = (*sg).request_info.request_method;
+        (*sg).request_info.headers_only = !method0.is_null()
+            && unsafe { ::std::ffi::CStr::from_ptr(method0) }.to_bytes()
+                == b"HEAD";
+        if let Some(activate) = (*module).activate {
+            activate();
+        }
         let method = (*sg).request_info.request_method;
         let content_type = (*sg).request_info.content_type;
         let is_post = !method.is_null()
@@ -1373,11 +1398,18 @@ pub unsafe extern "C" fn sapi_register_post_entry(
     post_entry: *const crate::main_content_types::sapi_post_entry,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    // zend_hash_str_add_ptr does not exist in the translated hash
-    // (only zend_hash_str_add): build the IS_PTR zval by hand, like
-    // C's _zend_hash_str_add_ptr does.
+    // C uses zend_hash_add_mem (SAPI.c:978): the entry is copied
+    // into a malloc'd block the hash owns (sapi_globals_dtor's
+    // _type_dtor frees it at sapi_shutdown). Round 550: storing
+    // the caller's static pointer instead aborted phpdbg at
+    // shutdown (free of php_post_entries). Persistent hash, so
+    // the copy is plain malloc, like add_mem on a persistent ht.
+    let copy = libc::malloc(::core::mem::size_of::<
+        crate::main_content_types::sapi_post_entry,
+    >()) as *mut crate::main_content_types::sapi_post_entry;
+    *copy = *post_entry;
     let mut tmp: crate::zend_hash::zval = ::core::mem::zeroed();
-    tmp.value.ptr = post_entry as *mut ::core::ffi::c_void;
+    tmp.value.ptr = copy as *mut ::core::ffi::c_void;
     tmp.u1.type_info = crate::zend_compile::IS_PTR as u32;
     let added = crate::zend_hash::zend_hash_str_add(
         std::mem::transmute(&raw mut (*sg).known_post_content_types),
@@ -1386,6 +1418,7 @@ pub unsafe extern "C" fn sapi_register_post_entry(
         &raw mut tmp,
     );
     if added.is_null() {
+        libc::free(copy as *mut ::core::ffi::c_void);
         -1
     } else {
         0
@@ -1743,8 +1776,12 @@ pub unsafe extern "C" fn zif_cli_get_process_title(
 // table (original-case names, first spelling kept, duplicate values
 // joined with ", " — built by the server's request parser, see
 // cli_server.rs). `getallheaders` is a PHP_FALIAS of this handler.
+// Round 551: renamed _cli with a weak alias below; sapi/fpm's
+// own zif_apache_request_headers (fpm_main.c) is the strong
+// definition in the php-fpm bin, like the C SAPI binaries
+// each carrying their own.
 #[no_mangle]
-pub unsafe extern "C" fn zif_apache_request_headers(
+pub unsafe extern "C" fn zif_apache_request_headers_cli(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
@@ -1917,8 +1954,13 @@ unsafe fn jit_str_equals_literal_ci(
 }
 
 unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi::c_int {
-    // zend_jit.c:3659, C-static. Decodes a 4-digit number into
-    // opt_level / trigger / opt_flags / on; FAILURE on any bad digit.
+    // zend_jit.c:3715 (round 558 re-audit against current C),
+    // C-static. Decodes a 4-digit number into
+    // opt_level / trigger / opt_flags / on; FAILURE on any bad
+    // digit. C validates into locals first and only writes
+    // JIT_G after every digit checks out, so a rejected number
+    // leaves the previous configuration untouched; the earlier
+    // hand version wrote each field as it decoded it.
     let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
     if jit == 0 {
         (*jg).on = false;
@@ -1930,25 +1972,28 @@ unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi
     if jit % 10 == 0 || jit % 10 > 5 {
         return -1;
     }
-    (*jg).opt_level = (jit % 10) as u8;
+    let opt_level = (jit % 10) as u8;
     jit /= 10;
     if jit % 10 > 5 || jit % 10 == 4 {
         return -1;
     }
-    (*jg).trigger = (jit % 10) as u8;
+    let trigger = (jit % 10) as u8;
     jit /= 10;
     if jit % 10 > 2 {
         return -1;
     }
-    (*jg).opt_flags = (jit % 10) as u32;
+    let mut opt_flags = (jit % 10) as u32;
     jit /= 10;
     if jit % 10 > 1 {
         return -1;
     }
-    (*jg).opt_flags |= if jit % 10 != 0 { 1 << 2 } else { 0 }; // ZEND_JIT_CPU_AVX
+    opt_flags |= if jit % 10 != 0 { 1 << 2 } else { 0 }; // ZEND_JIT_CPU_AVX
     if jit / 10 != 0 {
         return -1;
     }
+    (*jg).opt_level = opt_level;
+    (*jg).trigger = trigger;
+    (*jg).opt_flags = opt_flags;
     (*jg).on = true;
     0
 }
@@ -1969,7 +2014,13 @@ pub unsafe extern "C" fn zend_jit_config(
         return -1; // FAILURE
     }
     if jit_str_equals_literal_ci(jit, b"disable") {
-        (*jg).enabled = false;
+        // zend_jit.c:3757: only a startup "disable" clears
+        // enabled (permanently, runtime changes then warn);
+        // at runtime it merely turns the JIT off and a later
+        // ini_set can turn it back on. Round 558.
+        if stage == crate::zend_ini::ZEND_INI_STAGE_STARTUP {
+            (*jg).enabled = false;
+        }
         (*jg).on = false;
         return 0; // SUCCESS
     } else if (*jit).len == 0
@@ -2010,8 +2061,13 @@ pub unsafe extern "C" fn zend_jit_config(
                 crate::zend::E_WARNING,
                 b"Invalid \"opcache.jit\" setting. Should be \"disable\", \"on\", \"off\", \"tracing\", \"function\" or 4-digit number\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            (*jg).enabled = false;
-            (*jg).on = false;
+            // zend_jit.c failure label: enabled/on are cleared
+            // only at startup; a rejected runtime ini_set keeps
+            // the previous configuration. Round 558.
+            if stage == crate::zend_ini::ZEND_INI_STAGE_STARTUP {
+                (*jg).enabled = false;
+                (*jg).on = false;
+            }
             return -1;
         }
         (*jg).enabled = true;
@@ -2162,9 +2218,12 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 // needs JIT_G(enabled) && a reserved buffer); it is a no-op rather
 // than an abort so a future caller change degrades to "JIT off"
 // instead of killing the process. The compiling entry points
-// (zend_jit_op_array/script/blacklist_function/save_restart_point)
-// stay gen-shim abort stubs: reaching one would mean JIT_G(on) leaked
-// true, which must stay loud.
+// (zend_jit_op_array/script/blacklist_function) stay gen-shim abort
+// stubs: reaching one would mean JIT_G(on) leaked true, which must
+// stay loud. Round 557: zend_jit_save_restart_point joins the no-ops
+// — accel_preload calls it unconditionally (HAVE_JIT, not
+// JIT_G(on)-guarded), and with the JIT off dasm_ptr is NULL so the C
+// body (zend_jit.c:4130) does nothing.
 // ---------------------------------------------------------------------------
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_init() {
@@ -2190,6 +2249,9 @@ pub unsafe extern "C" fn zend_jit_protect() {}
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_unprotect() {}
+
+#[no_mangle]
+pub unsafe extern "C" fn zend_jit_save_restart_point() {}
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_jit_startup(
@@ -2261,3 +2323,10 @@ pub unsafe extern "C" fn sapi_getenv(
     }
     value
 }
+
+// Round 551: weak alias so the php-fpm bin's strong
+// zif_apache_request_headers (crates/fpm fpm_main) wins,
+// while php/php-cgi keep the CLI-server implementation.
+::core::arch::global_asm!(
+    ".weak zif_apache_request_headers\n.set zif_apache_request_headers, zif_apache_request_headers_cli"
+);

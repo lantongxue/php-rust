@@ -110,9 +110,12 @@ use php_c2rust_ext::ext_phar_phar as phar;
 use php_c2rust_ext::ext_iconv_iconv as icv;
 use php_c2rust_ext::ext_tokenizer_tokenizer as tok;
 use php_c2rust_ext::ext_gmp_gmp as gmp;
+use php_c2rust_ext::ext_gettext_gettext as gettext;
 use php_c2rust_ext::ext_fileinfo_fileinfo as finfo;
 use php_c2rust_intl::ext_intl_php_intl as intl;
 use php_c2rust_redis::ext_redis_redis as redis;
+use php_c2rust_apcu::ext_apcu_php_apc as apcu;
+use php_c2rust_imagick::ext_imagick_imagick as imagick;
 #[cfg(unix)]
 use php_c2rust_ext::ext_pcntl_pcntl as pcntl;
 #[cfg(unix)]
@@ -134,6 +137,15 @@ use php_c2rust_ext::ext_tidy_tidy as tidy;
 use php_c2rust_ext::ext_pdo_firebird_pdo_firebird as pdofb;
 use php_c2rust_ext::ext_snmp_snmp as snmp;
 use php_c2rust_ext::ext_enchant_enchant as enchant;
+use php_c2rust_ext::ext_pdo_dblib_pdo_dblib as pdodblib;
+use php_c2rust_ext::ext_readline_readline as readline;
+use php_c2rust_ext::ext_readline_readline_cli as readline_cli;
+use php_c2rust_ext::ext_bz2_bz2 as bz2;
+use php_c2rust_ext::ext_pdo_odbc_pdo_odbc as pdoodbc;
+use php_c2rust_ext::ext_sysvshm_sysvshm as sysvshm;
+use php_c2rust_ext::ext_sysvmsg_sysvmsg as sysvmsg;
+use php_c2rust_ext::ext_shmop_shmop as shmop;
+use php_c2rust_ext::ext_sysvsem_sysvsem as sysvsem;
 use crate::ext_ctype as ct;
 use crate::ext_json as js;
 use crate::ext_opcache_zend_accelerator_module as oc;
@@ -254,6 +266,22 @@ static OUTPUT_ACTIVE: std::sync::atomic::AtomicBool =
 /// the OUTPUT clear) for cli_mode only; the e2e tests keep the
 /// capturing mode, so their assertions are unaffected.
 fn output_write(bytes: &[u8]) {
+    // Round 552: under php-cgi FastCGI, sapi_module.ub_write is
+    // sapi_fcgi_ub_write (cgi_main.c:1862): every write while a
+    // FastCGI request is in flight goes out as FCGI_STDOUT
+    // records — including the request-tail writes after
+    // OUTPUT_ACTIVE flips off (ini-restore warnings, the
+    // shutdown header send), which C sends through
+    // php_output_direct into the same ub_write before
+    // sapi_deactivate_module finishes the request. With no
+    // request in flight (startup warnings before the accept
+    // loop, usage) fcgi_ub_write returns false and the plain
+    // handling below applies, like C writing to real stdout.
+    if FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && crate::cgi::fcgi_ub_write(bytes)
+    {
+        return;
+    }
     if !OUTPUT_ACTIVE.load(std::sync::atomic::Ordering::SeqCst) {
         // Round 50: output layer inactive — see OUTPUT_ACTIVE.
         // Never into the capture: a startup -d warning must not
@@ -290,7 +318,61 @@ fn output_write(bytes: &[u8]) {
     }
 }
 
+/// Round 542: the CLI shell callbacks (sapi/cli/cli.h
+/// cli_shell_callbacks_t, php_cli.c:110-114). ext/readline's
+/// MINIT installs readline_shell_write/ub_write/run into this
+/// struct through dlsym(RTLD_DEFAULT,
+/// "php_cli_get_shell_callbacks") — the binary is linked
+/// --export-dynamic (build.rs), so the #[no_mangle] getter
+/// below is found exactly like C's. Layout mirrors the
+/// translated cli_shell_callbacks_t in
+/// ext_readline_readline_cli.rs.
+#[repr(C)]
+pub struct CliShellCallbacks {
+    pub cli_shell_write:
+        Option<unsafe extern "C" fn(*const c_char, usize) -> usize>,
+    pub cli_shell_ub_write:
+        Option<unsafe extern "C" fn(*const c_char, usize) -> usize>,
+    pub cli_shell_run: Option<unsafe extern "C" fn() -> ::core::ffi::c_int>,
+}
+
+pub static mut CLI_SHELL_CALLBACKS: CliShellCallbacks = CliShellCallbacks {
+    cli_shell_write: None,
+    cli_shell_ub_write: None,
+    cli_shell_run: None,
+};
+
+#[no_mangle]
+pub unsafe extern "C" fn php_cli_get_shell_callbacks() -> *mut CliShellCallbacks {
+    &raw mut CLI_SHELL_CALLBACKS
+}
+
 unsafe extern "C" fn capture_write(s: *const c_char, len: usize) -> usize {
+    // Round 542: C's sapi_cli_ub_write / sapi_cli_single_write
+    // (php_cli.c:246-290): the ub_write callback runs first
+    // (readline's records php_last_char and returns -1, so the
+    // write proceeds; a non-(-1) return replaces it), then the
+    // write callback runs as a side effect (cli.pager capture /
+    // prompt_str capture) before the bytes go to stdout. The
+    // callbacks are installed by readline's MINIT on every CLI
+    // request, interactive or not (probed: -d cli.pager=...
+    // duplicates -r output through the pager on the oracle).
+    // Gated off in server mode: C's cli-server ub_write never
+    // calls them.
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && len > 0
+    {
+        if let Some(ub) = CLI_SHELL_CALLBACKS.cli_shell_ub_write {
+            let wrote = ub(s, len);
+            if wrote != usize::MAX {
+                return wrote;
+            }
+        }
+        if let Some(write) = CLI_SHELL_CALLBACKS.cli_shell_write {
+            write(s, len);
+        }
+    }
     let bytes = unsafe { std::slice::from_raw_parts(s as *const u8, len) };
     output_write(bytes);
     len
@@ -366,75 +448,88 @@ pub fn activate_interned_strings() {
 // ini attribution (phpinfo resolves numbers to names through the
 // stamped entries — the R22 attribution probe was re-run).
 const CORE_MODULE_NUMBER: ::core::ffi::c_int = 0;
-const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const STANDARD_MODULE_NUMBER: ::core::ffi::c_int = 30;
 const DATE_MODULE_NUMBER: ::core::ffi::c_int = 1;
-const JSON_MODULE_NUMBER: ::core::ffi::c_int = 26;
-const HASH_MODULE_NUMBER: ::core::ffi::c_int = 23;
+const JSON_MODULE_NUMBER: ::core::ffi::c_int = 28;
+const HASH_MODULE_NUMBER: ::core::ffi::c_int = 25;
 const PCRE_MODULE_NUMBER: ::core::ffi::c_int = 4;
-const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 43;
-const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 9;
+const RANDOM_MODULE_NUMBER: ::core::ffi::c_int = 47;
+// Round 542: readline #45 (probed oracle --re readline; oracle
+// rebuilt --with-readline, GNU readline 8.2, 13 functions,
+// 1 constant READLINE_LIB, 2 ini cli.pager/cli.prompt).
+// Reflection..zip +1, redis 60 -> 61, cli_server 61 -> 62.
+// 62 modules.
+const READLINE_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const CTYPE_MODULE_NUMBER: ::core::ffi::c_int = 10;
 // Round 497: curl #8; hash and everything after renumbered +1
 // (probed oracle --re numbers; core..ctype unchanged).
-const CURL_MODULE_NUMBER: ::core::ffi::c_int = 10;
+const CURL_MODULE_NUMBER: ::core::ffi::c_int = 11;
 const ZLIB_MODULE_NUMBER: ::core::ffi::c_int = 6;
-const SPL_MODULE_NUMBER: ::core::ffi::c_int = 29;
-const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 44;
-const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 33;
-const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 45;
-const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 46;
-const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 49;
+const SPL_MODULE_NUMBER: ::core::ffi::c_int = 31;
+const REFLECTION_MODULE_NUMBER: ::core::ffi::c_int = 49;
+const OPCACHE_MODULE_NUMBER: ::core::ffi::c_int = 35;
+const SESSION_MODULE_NUMBER: ::core::ffi::c_int = 50;
+const SIMPLEXML_MODULE_NUMBER: ::core::ffi::c_int = 52;
+const SOCKETS_MODULE_NUMBER: ::core::ffi::c_int = 55;
 const LIBXML_MODULE_NUMBER: ::core::ffi::c_int = 2;
 // Round 496: openssl #3; pcre and everything after renumbered +1
 // (probed oracle --re numbers; core/date/libxml unchanged).
 const OPENSSL_MODULE_NUMBER: ::core::ffi::c_int = 3;
-const XML_MODULE_NUMBER: ::core::ffi::c_int = 54;
-const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 55;
-const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 56;
+const XML_MODULE_NUMBER: ::core::ffi::c_int = 63;
+const XMLREADER_MODULE_NUMBER: ::core::ffi::c_int = 64;
+const XMLWRITER_MODULE_NUMBER: ::core::ffi::c_int = 65;
 // Round 498: zip #30 appended last (probed oracle --re numbers;
 // cli_server 30 -> 31, everything else unchanged).
-const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 58;
+const ZIP_MODULE_NUMBER: ::core::ffi::c_int = 67;
 // Round 499: dom #10 (probed oracle --re dom; lexbor #9 is the
 // one missing module; hash and everything after renumbered +1).
-const DOM_MODULE_NUMBER: ::core::ffi::c_int = 13;
+const DOM_MODULE_NUMBER: ::core::ffi::c_int = 14;
 // Round 500: lexbor #9 fills the gap dom left (probed oracle
 // --re lexbor; no renumbering, cli_server stays 32).
-const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 12;
+const LEXBOR_MODULE_NUMBER: ::core::ffi::c_int = 13;
 // Round 504: gd #11 (probed oracle --re gd; hash and everything
 // after renumbered +1, zip 31 -> 32, cli_server 32 -> 33).
-const GD_MODULE_NUMBER: ::core::ffi::c_int = 21;
+const GD_MODULE_NUMBER: ::core::ffi::c_int = 22;
 // Round 513: gmp #13 (probed oracle --re gmp; hash and
 // everything after renumbered +1, cli_server 37 -> 38).
-const GMP_MODULE_NUMBER: ::core::ffi::c_int = 22;
+const GMP_MODULE_NUMBER: ::core::ffi::c_int = 24;
+// Round 545: gettext #23 (probed oracle --re gettext;
+// oracle rebuilt --with-gettext, glibc libintl in libc,
+// 10 functions incl. _ alias, 0 classes, 0 constants,
+// 0 ini, no MINIT/RINIT in the C module entry).
+// gmp..zip +1, redis 63 -> 64, cli_server 64 -> 65.
+// 65 modules.
+const GETTEXT_MODULE_NUMBER: ::core::ffi::c_int = 23;
 // Round 508: filter #11 (probed oracle --re filter; gd and
 // everything after renumbered +1, zip 32 -> 33, cli_server
 // 33 -> 34).
-const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 19;
+const FILTER_MODULE_NUMBER: ::core::ffi::c_int = 20;
 // Round 514: fileinfo #11 (probed oracle --re fileinfo; filter
 // and everything after renumbered +1, cli_server 38 -> 39).
-const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 18;
+const FILEINFO_MODULE_NUMBER: ::core::ffi::c_int = 19;
 // Round 509: Phar #24 (probed oracle --re phar; random and
 // everything after renumbered +1, zip 33 -> 34, cli_server
 // 34 -> 35).
-const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 41;
+const PHAR_MODULE_NUMBER: ::core::ffi::c_int = 45;
 // Round 511: iconv #14 (probed oracle --re iconv; json and
 // everything after renumbered +1, zip 34 -> 35, cli_server
 // 35 -> 36).
-const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 24;
+const ICONV_MODULE_NUMBER: ::core::ffi::c_int = 26;
 // Round 518: intl #17 (probed oracle --re intl; json and
 // everything after renumbered +1, cli_server 39 -> 40).
-const INTL_MODULE_NUMBER: ::core::ffi::c_int = 25;
+const INTL_MODULE_NUMBER: ::core::ffi::c_int = 27;
 // Round 512: tokenizer #31 (probed oracle --re tokenizer;
 // uri/xml/xmlreader/xmlwriter/zip renumbered +1, cli_server
 // 36 -> 37).
-const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 52;
-const URI_MODULE_NUMBER: ::core::ffi::c_int = 53;
-const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 31;
-const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 30;
-const PDO_MODULE_NUMBER: ::core::ffi::c_int = 35;
-const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 37;
-const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 39;
+const TOKENIZER_MODULE_NUMBER: ::core::ffi::c_int = 61;
+const URI_MODULE_NUMBER: ::core::ffi::c_int = 62;
+const MYSQLI_MODULE_NUMBER: ::core::ffi::c_int = 33;
+const MYSQLND_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const PDO_MODULE_NUMBER: ::core::ffi::c_int = 37;
+const PDO_MYSQL_MODULE_NUMBER: ::core::ffi::c_int = 40;
+const PDO_SQLITE_MODULE_NUMBER: ::core::ffi::c_int = 43;
 const SQLITE3_MODULE_NUMBER: ::core::ffi::c_int = 5;
-const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 15;
+const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 16;
 // Round 35: the cli_server module number. C's own number for it is
 // unobservable under -S (no --re there; ReflectionExtension never
 // prints it), so this takes the next free number after the round-36
@@ -451,9 +546,9 @@ const MBSTRING_MODULE_NUMBER: ::core::ffi::c_int = 15;
 // PDO/pdo_mysql/pdo_sqlite/Phar renumber +1, random..zip +2,
 // redis 40 -> 42, cli_server 41 -> 43.
 #[cfg(unix)]
-const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 34;
+const PCNTL_MODULE_NUMBER: ::core::ffi::c_int = 36;
 #[cfg(unix)]
-const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 42;
+const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 46;
 // Round 527: calendar #7, exif #13, sodium #38 (probed oracle
 // --re; oracle rebuilt --with-sodium --enable-calendar
 // --enable-exif). Adding exif re-sorted the dependency order:
@@ -461,81 +556,144 @@ const POSIX_MODULE_NUMBER: ::core::ffi::c_int = 42;
 // loaded/MINIT order moved mbstring+SPL before fileinfo and
 // libxml before mysqlnd (see the registry/phase moves below).
 // redis 42 -> 45, cli_server 43 -> 46.
-const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 8;
-const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 16;
-const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 50;
+const CALENDAR_MODULE_NUMBER: ::core::ffi::c_int = 9;
+const EXIF_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const SODIUM_MODULE_NUMBER: ::core::ffi::c_int = 56;
 // Round 528: ldap #22, pdo_pgsql #31, pgsql #33 (probed oracle
 // --re; oracle rebuilt --with-pdo-pgsql --with-pgsql --with-ldap
 // --with-ldap-sasl, libpq 16.16 + OpenLDAP 2.6.10 both sides).
 // standard..mysqli +1 (ldap), pcntl/PDO/pdo_mysql +1,
 // pdo_sqlite +2, Phar..zip +3, redis 45 -> 48, cli_server
 // 46 -> 49. 49 modules.
-const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 27;
-const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 38;
-const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 40;
-const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 59;
-const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 60;
+const LDAP_MODULE_NUMBER: ::core::ffi::c_int = 29;
+const PDO_PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 42;
+const PGSQL_MODULE_NUMBER: ::core::ffi::c_int = 44;
+const REDIS_MODULE_NUMBER: ::core::ffi::c_int = 68;
+// Round 553: apcu #69 (probed oracle --re apcu with the shared
+// apcu.so loaded after redis.so; get_loaded_extensions lists
+// ...,zip,redis,apcu last). cli_server 69 -> 70 (unobservable).
+// In CGI mode cgi-fcgi #68 and redis #69 shift apcu to #70,
+// mirroring the oracle load order (SAPI module, then shared
+// redis, then shared apcu). 70 modules.
+const APCU_MODULE_NUMBER: ::core::ffi::c_int = 69;
+// Round 554: imagick #70 (probed oracle --re imagick with the
+// shared imagick.so loaded after redis.so + apcu.so;
+// get_loaded_extensions lists ...,zip,redis,apcu,imagick last,
+// 71 modules). cli_server 70 -> 71 (unobservable). In CGI mode
+// cgi-fcgi #68, redis #69 and apcu #70 shift imagick to #71,
+// mirroring the oracle load order (SAPI module, then the shared
+// extensions in -d extension= order).
+const IMAGICK_MODULE_NUMBER: ::core::ffi::c_int = 70;
+const CLI_SERVER_MODULE_NUMBER: ::core::ffi::c_int = 71;
+fn apcu_module_number() -> ::core::ffi::c_int {
+    APCU_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
+fn imagick_module_number() -> ::core::ffi::c_int {
+    IMAGICK_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
+// Round 547: cgi-fcgi #68 in CGI mode (probed oracle php-cgi
+// get_loaded_extensions: ...,zip,cgi-fcgi,redis — the SAPI module
+// registers before the shared redis extension), so redis shifts
+// to #69 there; CLI/server keep redis #68 (cli_server #69).
+const CGI_MODULE_NUMBER: ::core::ffi::c_int = 68;
+fn redis_module_number() -> ::core::ffi::c_int {
+    REDIS_MODULE_NUMBER
+        + CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) as ::core::ffi::c_int
+}
 // Round 529: bcmath #7 (probed oracle --re; oracle rebuilt
 // --enable-bcmath, 14 functions, BcMath\\Number, 0 constants,
 // 1 ini bcmath.scale). calendar..zip +1, redis 48 -> 49,
 // cli_server 49 -> 50. 50 modules.
 const BCMATH_MODULE_NUMBER: ::core::ffi::c_int = 7;
+// Round 543: bz2 #8 (probed oracle --re bz2; oracle rebuilt
+// --with-bz2, system libbz2 1.0.8, 10 functions, 0 classes,
+// 0 constants, 0 ini, no deps). calendar..zip +1, redis
+// 61 -> 62, cli_server 62 -> 63. 63 modules.
+const BZ2_MODULE_NUMBER: ::core::ffi::c_int = 8;
 // Round 531: soap #41 (probed oracle --re; oracle rebuilt
 // --enable-soap, 2 functions, 8 classes, 81 constants, 5 ini).
 // sockets..zip +1, redis 49 -> 50, cli_server 50 -> 51.
 // 51 modules.
-const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 48;
+const SOAP_MODULE_NUMBER: ::core::ffi::c_int = 54;
 // Round 532: xsl #49 (probed oracle --re; oracle rebuilt
 // --with-xsl, 0 functions, XSLTProcessor, 14 constants, 0 ini,
 // deps libxml+dom Required). zip 49 -> 50, redis 50 -> 51,
 // cli_server 51 -> 52. 52 modules.
-const XSL_MODULE_NUMBER: ::core::ffi::c_int = 57;
+const XSL_MODULE_NUMBER: ::core::ffi::c_int = 66;
 // Round 533: ftp #17 (probed oracle --re; oracle rebuilt
 // --enable-ftp, 36 functions, FTP\Connection, 11 constants,
 // 0 ini, FTPS enabled via openssl). gd..zip +1, redis
 // 51 -> 52, cli_server 52 -> 53. 53 modules.
-const FTP_MODULE_NUMBER: ::core::ffi::c_int = 20;
+const FTP_MODULE_NUMBER: ::core::ffi::c_int = 21;
 // Round 534: dba #11 (probed oracle --re; oracle rebuilt
 // --enable-dba, 15 functions, Dba\\Connection, 2 constants,
 // 1 ini dba.default_handler, handlers gdbm dbm ndbm cdb
 // cdb_make db1 db4 inifile flatfile tcadb lmdb).
 // lexbor..zip +1, redis 52 -> 53, cli_server 53 -> 54.
 // 54 modules.
-const DBA_MODULE_NUMBER: ::core::ffi::c_int = 11;
+const DBA_MODULE_NUMBER: ::core::ffi::c_int = 12;
 // Round 535: FFI #16 (probed oracle --re FFI; oracle rebuilt
 // --with-ffi, 0 functions, 5 classes FFI/Exception/
 // ParserException/CData/CType, 0 module constants, 2 ini
 // ffi.enable/ffi.preload). fileinfo..zip +1, redis 53 -> 54,
 // cli_server 54 -> 55. 55 modules.
-const FFI_MODULE_NUMBER: ::core::ffi::c_int = 17;
+const FFI_MODULE_NUMBER: ::core::ffi::c_int = 18;
 // Round 536: odbc #31 (probed oracle --re odbc; oracle rebuilt
 // --with-unixODBC, unixODBC 2.3.12, 48 functions, 2 classes
 // Odbc\Connection + Odbc\Result, 57 constants, 7 ini).
 // opcache..zip +1, redis 54 -> 55, cli_server 55 -> 56.
 // 56 modules.
-const ODBC_MODULE_NUMBER: ::core::ffi::c_int = 32;
+const ODBC_MODULE_NUMBER: ::core::ffi::c_int = 34;
 // Round 537: tidy #48 (probed oracle --re tidy; oracle rebuilt
 // --with-tidy, libtidy 5.6.0, 24 functions, 2 classes
 // tidy + tidyNode, 161 constants, 2 ini). tokenizer..zip +1,
 // redis 55 -> 56, cli_server 56 -> 57. 57 modules.
-const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const TIDY_MODULE_NUMBER: ::core::ffi::c_int = 60;
 // Round 538: PDO_Firebird #35 (probed oracle --re PDO_Firebird;
 // oracle rebuilt --with-pdo-firebird, Firebird 3.0.11 client,
 // 0 functions, 1 class Pdo\Firebird, 0 module constants, 0 ini,
 // dep pdo Required). pdo_mysql..zip +1, redis 56 -> 57,
 // cli_server 57 -> 58. 58 modules.
-const PDO_FIREBIRD_MODULE_NUMBER: ::core::ffi::c_int = 36;
+const PDO_FIREBIRD_MODULE_NUMBER: ::core::ffi::c_int = 39;
 // Round 539: snmp #46 (probed oracle --re snmp; oracle rebuilt
 // --with-snmp, net-snmp 5.9.4.pre2, 24 functions, 2 classes
 // SNMP + SNMPException, 21 constants, 0 ini, dep spl Required).
 // soap..zip +1, redis 57 -> 58, cli_server 58 -> 59. 59 modules.
-const SNMP_MODULE_NUMBER: ::core::ffi::c_int = 47;
+const SNMP_MODULE_NUMBER: ::core::ffi::c_int = 53;
 // Round 540: enchant #14 (probed oracle --re enchant; oracle
 // rebuilt --with-enchant, libenchant 2.3.3, 25 functions,
 // 2 classes EnchantBroker + EnchantDictionary, 3 constants,
 // 0 ini, no deps). mbstring..zip +1, redis 58 -> 59,
 // cli_server 59 -> 60. 60 modules.
-const ENCHANT_MODULE_NUMBER: ::core::ffi::c_int = 14;
+const ENCHANT_MODULE_NUMBER: ::core::ffi::c_int = 15;
+// Round 541: pdo_dblib #36 (probed oracle --re pdo_dblib;
+// oracle rebuilt --with-pdo-dblib, FreeTDS 1.3.17, 0 functions,
+// 1 class Pdo\Dblib, 0 module constants, 0 ini, dep pdo
+// Required). PDO_Firebird..zip +1, redis 59 -> 60,
+// cli_server 60 -> 61. 61 modules.
+const PDO_DBLIB_MODULE_NUMBER: ::core::ffi::c_int = 38;
+// Round 544: PDO_ODBC #40 (probed oracle --re pdo_odbc;
+// oracle rebuilt --with-pdo-odbc=unixODBC, unixODBC 2.3.12
+// R536 root, 0 functions, 1 class Pdo\Odbc, 1 constant
+// PDO_ODBC_TYPE="unixODBC", 0 ini, dep pdo Required).
+// pdo_pgsql..zip +1, redis 62 -> 63, cli_server 63 -> 64.
+// 64 modules.
+const PDO_ODBC_MODULE_NUMBER: ::core::ffi::c_int = 41;
+// Round 546: shmop #51, sysvmsg #57, sysvsem #58,
+// sysvshm #59 (probed oracle --re each; oracle rebuilt
+// --enable-sysvshm --enable-sysvmsg --enable-shmop
+// --enable-sysvsem, SysV IPC in libc). shmop 6 functions
+// + Shmop, sysvmsg 7 functions + SysvMessageQueue + 5
+// MSG_* constants, sysvsem 4 functions + SysvSemaphore,
+// sysvshm 7 functions + SysvSharedMemory; 0 ini each, no
+// deps. SimpleXML..sodium +1, tidy..zip +4, redis
+// 64 -> 68, cli_server 65 -> 69. 69 modules.
+const SHMOP_MODULE_NUMBER: ::core::ffi::c_int = 51;
+const SYSVMSG_MODULE_NUMBER: ::core::ffi::c_int = 57;
+const SYSVSEM_MODULE_NUMBER: ::core::ffi::c_int = 58;
+const SYSVSHM_MODULE_NUMBER: ::core::ffi::c_int = 59;
 
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
@@ -694,6 +852,34 @@ static mut CLI_SERVER_INI_ENTRIES: [zi::zend_ini_entry_def; 2] = [
 /// transmuting the zero-sized fn item directly is rejected).
 unsafe extern "C" fn zm_info_cli_server(module: *mut c::_zend_module_entry) {
     ini::display_ini_entries(std::mem::transmute(module));
+}
+
+// Round 547: the cgi-fcgi module entry (cgi_main.c
+// cgi_module_entry): MINIT only registers the ini table (done
+// Once in INI_INIT below, like cli_server's), MINFO is
+// DISPLAY_INI_ENTRIES, functions are the apache_* table
+// registered in phase 1. Registered between zip and redis in
+// CGI mode only (probed oracle php-cgi get_loaded_extensions).
+static CGI_ENTRY_INIT: Once = Once::new();
+static mut CGI_ENTRY: *mut c::_zend_module_entry = std::ptr::null_mut();
+
+unsafe extern "C" fn zm_info_cgi(module: *mut c::_zend_module_entry) {
+    ini::display_ini_entries(std::mem::transmute(module));
+}
+
+fn cgi_module_entry() -> *mut c::_zend_module_entry {
+    CGI_ENTRY_INIT.call_once(|| unsafe {
+        let module = Box::leak(Box::new(std::mem::zeroed::<c::_zend_module_entry>()));
+        module.type_0 = crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        module.name = b"cgi-fcgi\0".as_ptr() as *mut c_char;
+        module.version = mm::PHP_VERSION.as_ptr();
+        let info_func: unsafe extern "C" fn(*mut c::_zend_module_entry) =
+            zm_info_cgi;
+        module.info_func = Some(std::mem::transmute(info_func));
+        module.module_number = CGI_MODULE_NUMBER;
+        CGI_ENTRY = module as *mut c::_zend_module_entry;
+    });
+    unsafe { CGI_ENTRY }
 }
 
 fn cli_server_module_entry() -> *mut c::_zend_module_entry {
@@ -1210,6 +1396,13 @@ pub unsafe fn request_startup() {
         shim::sapi_module.name = b"cli-server\0".as_ptr() as *mut c_char;
         shim::sapi_module.pretty_name = b"Built-in HTTP server\0".as_ptr() as *mut c_char;
         shim::sapi_module.phpinfo_as_text = 0;
+    } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        // Round 547: the CGI SAPI (sapi/cgi/cgi_main.c
+        // sapi_cgi_module): name "cgi-fcgi", pretty "CGI/FastCGI",
+        // HTML phpinfo (phpinfo_as_text stays 0).
+        shim::sapi_module.name = b"cgi-fcgi\0".as_ptr() as *mut c_char;
+        shim::sapi_module.pretty_name = b"CGI/FastCGI\0".as_ptr() as *mut c_char;
+        shim::sapi_module.phpinfo_as_text = 0;
     } else {
         shim::sapi_module.name = b"cli\0".as_ptr() as *mut c_char;
         // Round 19: the CLI's pretty name (sapi/cli/php_cli.c) — phpinfo()
@@ -1235,7 +1428,11 @@ pub unsafe fn request_startup() {
     // the client. (One-line conditional in request_startup; the
     // current_module reset at the end of this function is untouched.)
     shim::sapi_module.header_handler = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
     {
+        // Round 547: the CGI SAPI has no header handler either
+        // (cgi_main.c sapi_cgi_module), so headers store in
+        // SG(sapi_headers) for sapi_cgi_send_headers.
         None
     } else {
         Some(crate::zend_alloc_shim::sapi_cli_header_handler)
@@ -1254,6 +1451,9 @@ pub unsafe fn request_startup() {
     shim::sapi_module.send_headers =
         if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
             Some(crate::cli_server::sapi_cli_server_send_headers)
+        } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+            // Round 547: sapi_cgi_send_headers (cgi_main.c:371).
+            Some(crate::cgi::sapi_cgi_send_headers)
         } else {
             Some(crate::zend_alloc_shim::sapi_cli_send_headers)
         };
@@ -1269,6 +1469,9 @@ pub unsafe fn request_startup() {
     shim::sapi_module.flush = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
     {
         Some(crate::zend_alloc_shim::sapi_server_flush)
+    } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        // Round 547: sapi_cgi_flush (cgi_main.c:351).
+        Some(crate::cgi::sapi_cgi_flush)
     } else {
         None
     };
@@ -1282,6 +1485,9 @@ pub unsafe fn request_startup() {
     // which C prefixes the same way.
     shim::sapi_module.log_message = if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
         Some(crate::cli_server::sapi_cli_server_log_message)
+    } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        // Round 547: sapi_cgi_log_message (cgi_main.c:755).
+        Some(crate::cgi::sapi_cgi_log_message)
     } else {
         Some(crate::zend_alloc_shim::sapi_cli_log_message)
     };
@@ -1300,9 +1506,59 @@ pub unsafe fn request_startup() {
         .load(std::sync::atomic::Ordering::SeqCst)
     {
         Some(crate::zend_alloc_shim::sapi_cli_server_register_variables)
+    } else if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        // Round 547: sapi_cgi_register_variables (cgi_main.c:649)
+        // — environment import + PHP_SELF.
+        Some(crate::cgi::sapi_cgi_register_variables)
     } else {
         Some(crate::zend_alloc_shim::sapi_cli_register_variables)
     };
+    // Round 547: the rest of the CGI SAPI wiring
+    // (cgi_main.c sapi_cgi_module): activate/deactivate
+    // (per-host/per-dir/user.ini), getenv, read_post (stdin,
+    // content_length-bounded) and read_cookies (HTTP_COOKIE).
+    // Explicitly cleared outside CGI mode so a lib-test process
+    // can never inherit them.
+    if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        shim::sapi_module.activate = Some(crate::cgi::sapi_cgi_activate);
+        shim::sapi_module.deactivate = Some(crate::cgi::sapi_cgi_deactivate);
+        // Round 552: cgi_main.c:1860-1867 overrides flush /
+        // read_post / getenv / read_cookies with the sapi_fcgi_*
+        // arms when fastcgi || bindpath (ub_write is the harness
+        // capture, routed to fcgi_write in output_write). The
+        // flush override lands on sapi_module.flush here because
+        // the generic CGI flush assignment above already ran.
+        if FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+            shim::sapi_module.flush =
+                Some(crate::cgi::sapi_fcgi_flush);
+            shim::sapi_module.getenv =
+                Some(crate::cgi::sapi_fcgi_getenv);
+            shim::sapi_module.read_post =
+                Some(crate::cgi::sapi_fcgi_read_post);
+            shim::sapi_module.read_cookies =
+                Some(crate::cgi::sapi_fcgi_read_cookies);
+        } else {
+            shim::sapi_module.getenv = Some(crate::cgi::sapi_cgi_getenv);
+            shim::sapi_module.read_post = Some(crate::cgi::sapi_cgi_read_post);
+            shim::sapi_module.read_cookies = Some(crate::cgi::sapi_cgi_read_cookies);
+        }
+    } else if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        shim::sapi_module.activate = None;
+        shim::sapi_module.deactivate = None;
+        shim::sapi_module.getenv = None;
+        shim::sapi_module.read_post = None;
+        shim::sapi_module.read_cookies = None;
+    } else {
+        // Server mode: read_post is set per request by
+        // set_server_request (server_read_post over the socket
+        // body) before run_script_file — do not clear it here
+        // (round 547 first final run: 8 cli_server POST tests
+        // saw empty $_POST).
+        shim::sapi_module.activate = None;
+        shim::sapi_module.deactivate = None;
+        shim::sapi_module.getenv = None;
+        shim::sapi_module.read_cookies = None;
+    }
     // Round 17: reset EG(exit_status) per request. C zeroes the
     // executor globals at request start (init_executor); the
     // harness's translated init_executor doesn't touch it, so an
@@ -1379,7 +1635,24 @@ pub unsafe fn request_startup() {
     // lists and set both observer extensions to -1. Without this the
     // extension stays 0 (its C zero-initial value) and zend_execute
     // takes the observer path with a garbage handler pointer.
-    ob::zend_observer_startup();
+    // Round 549: Once-guarded — C runs it once at module startup;
+    // re-running it per request wiped the fcall observer list a
+    // shared extension's MINIT registered (ext/zend_test) and reset
+    // the extension handles zend_observer_post_startup froze.
+    static OBSERVER_STARTUP: Once = Once::new();
+    OBSERVER_STARTUP.call_once(|| unsafe {
+        ob::zend_observer_startup();
+    });
+    // Round 549: zend_activate's observer steps (Zend/zend.c:1338):
+    // clear the internal run_time_cache (observer handler slots
+    // start NULL each request; the block pemalloc'd by
+    // zend_init_internal_run_time_cache is not zeroed) and reset
+    // the current observed frame. Both no-ops until an observer
+    // registers.
+    unsafe {
+        ze::zend_reset_internal_run_time_cache();
+        ob::zend_observer_activate();
+    }
     // Mirror zend_startup (Zend/zend.c:1017-1065): malloc + init the
     // global constants table, register TRUE/FALSE/NULL etc. Without
     // this, init_executor() segfaults on EG(zend_constants)->nNumUsed.
@@ -1815,6 +2088,13 @@ pub unsafe fn request_startup() {
         // only). Once only: C has no RINIT, so a value set by
         // snmp_set_valueretrieval persists across requests.
         snmp::zm_globals_ctor_snmp(&raw mut snmp::snmp_globals);
+        // Round 541: pdo_dblib GINIT (memset 0 + err.sqlstate
+        // points at the globals sqlstate buffer), same round-33
+        // rule. No ini entries (probed --ri: PDO Driver for
+        // FreeTDS/Sybase DB-lib + Flavour freetds rows only).
+        // Once only: re-running it would orphan the error
+        // strings RSHUTDOWN frees.
+        pdodblib::zm_globals_ctor_dblib(&raw mut pdodblib::dblib_globals);
         zi::zend_ini_startup();
         // Core table: main_main.rs's `ini_entries` (made pub by
         // fixup-main_main.py, round 12). The def struct is
@@ -2102,7 +2382,61 @@ pub unsafe fn request_startup() {
         let redis_ini = &raw const redis::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
             redis_ini,
-            REDIS_MODULE_NUMBER,
+            redis_module_number(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 553: apcu table (14 entries: apc.enabled,
+        // shm_size, entries_hint, gc_ttl, ttl,
+        // expunge_threshold, mmap_file_mask,
+        // mmap_hugepage_size, enable_cli, slam_defense,
+        // preload_path, coredump_unmap, use_request_time,
+        // serializer), Once; stripped from the per-request
+        // MINIT. php_apc_init_globals runs first (C's
+        // ZEND_INIT_MODULE_GLOBALS in the MINIT) so the
+        // OnUpdate* handlers write into initialised globals
+        // and -d apc.* values survive into the first MINIT's
+        // shm setup.
+        apcu::php_apc_init_globals(&raw mut apcu::apcu_globals);
+        let apcu_ini = &raw const apcu::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            apcu_ini,
+            apcu_module_number(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 554: imagick table (6 entries: imagick.locale_fix,
+        // skip_version_check, progress_monitor, set_single_thread,
+        // shutdown_sleep_count, allow_zero_dimension_images),
+        // Once; stripped from the per-request MINIT.
+        // php_imagick_init_globals runs first (C's
+        // ZEND_INIT_MODULE_GLOBALS in the MINIT) so the
+        // OnUpdateBool/OnUpdateLong handlers write into
+        // initialised globals and -d imagick.* values survive
+        // into the first MINIT's version check.
+        imagick::php_imagick_init_globals(&raw mut imagick::imagick_globals);
+        let imagick_ini =
+            &raw const imagick::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            imagick_ini,
+            imagick_module_number(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, zi::SUCCESS);
+        // Round 542: readline table (2 entries: cli.pager,
+        // cli.prompt), Once; stripped from the per-request
+        // MINIT. cli_readline_init_globals runs first (C's
+        // ZEND_INIT_MODULE_GLOBALS in the cli_readline MINIT)
+        // so the OnUpdateString handlers write into
+        // initialised globals.
+        readline_cli::cli_readline_init_globals(
+            &raw mut readline_cli::cli_readline_globals,
+        );
+        let readline_ini =
+            &raw const readline_cli::ini_entries as *const zi::zend_ini_entry_def;
+        let result = zi::zend_register_ini_entries_ex(
+            readline_ini,
+            READLINE_MODULE_NUMBER,
             crate::zend::MODULE_PERSISTENT,
         );
         assert_eq!(result, zi::SUCCESS);
@@ -2129,6 +2463,23 @@ pub unsafe fn request_startup() {
             let result = zi::zend_register_ini_entries_ex(
                 &raw const CLI_SERVER_INI_ENTRIES as *const zi::zend_ini_entry_def,
                 CLI_SERVER_MODULE_NUMBER,
+                crate::zend::MODULE_PERSISTENT,
+            );
+            assert_eq!(result, zi::SUCCESS);
+        }
+        // Round 547: cgi-fcgi table (cgi_main.c:1569-1583, 8
+        // entries: cgi.rfc2616_headers/nph/check_shebang_line/
+        // force_redirect/redirect_status_env/fix_pathinfo/
+        // discard_path + fastcgi.logging), CGI mode only — the
+        // plain CLI never has them. The globals ctor runs first
+        // (C's ZEND_INIT_MODULE_GLOBALS in the cgi MINIT) so the
+        // OnUpdate handlers write into initialised globals.
+        if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+            crate::cgi::cgi_globals_ctor();
+            let result = zi::zend_register_ini_entries_ex(
+                &raw const crate::cgi::CGI_INI_ENTRIES
+                    as *const zi::zend_ini_entry_def,
+                CGI_MODULE_NUMBER,
                 crate::zend::MODULE_PERSISTENT,
             );
             assert_eq!(result, zi::SUCCESS);
@@ -2172,7 +2523,9 @@ pub unsafe fn request_startup() {
     // buffer already installed the values at registration. Gated
     // to the plain CLI only (round 34): under -S the core
     // defaults stand, as on the oracle.
-    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
         for (name, value) in [
             ("html_errors", "0"),
             ("implicit_flush", "1"),
@@ -2475,6 +2828,17 @@ pub unsafe fn request_startup() {
         std::mem::transmute(&raw const zw::php_stream_gzip_wrapper),
     );
     assert_eq!(result, ms::SUCCESS);
+    // Round 543: "compress.bzip2" right after compress.zlib
+    // (probed oracle stream_get_wrappers: https,ftps,
+    // compress.zlib,compress.bzip2,php,file,...). Same
+    // hand-registration pattern as compress.zlib above; the
+    // per-request bz2 MINIT's own registration then finds it
+    // already present and is ignored.
+    let result = ms::php_register_url_stream_wrapper(
+        b"compress.bzip2\0".as_ptr() as *const c_char,
+        std::mem::transmute(&raw const bz2::php_stream_bzip2_wrapper),
+    );
+    assert_eq!(result, ms::SUCCESS);
     // Mirror `zm_startup_basic` (ext/standard/basic_functions.c:344):
     // register the "php" URL wrapper. The full MINIT is not called,
     // so the harness registers it directly — same pattern as the
@@ -2636,6 +3000,10 @@ pub unsafe fn request_startup() {
         rr::random_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         rr::random_module_entry.module_number = RANDOM_MODULE_NUMBER;
+        // Round 542: readline entry (#45), stamped like the others.
+        readline::readline_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        readline::readline_module_entry.module_number = READLINE_MODULE_NUMBER;
         ct::ctype_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         ct::ctype_module_entry.module_number = CTYPE_MODULE_NUMBER;
@@ -2665,10 +3033,18 @@ pub unsafe fn request_startup() {
         pm::pdo_mysql_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         pm::pdo_mysql_module_entry.module_number = PDO_MYSQL_MODULE_NUMBER;
+        // Round 541: pdo_dblib entry (#36), stamped like the others.
+        pdodblib::pdo_dblib_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        pdodblib::pdo_dblib_module_entry.module_number = PDO_DBLIB_MODULE_NUMBER;
         // Round 538: PDO_Firebird entry (#35), stamped like the others.
         pdofb::pdo_firebird_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         pdofb::pdo_firebird_module_entry.module_number = PDO_FIREBIRD_MODULE_NUMBER;
+        // Round 544: PDO_ODBC entry (#40), stamped like the others.
+        pdoodbc::pdo_odbc_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        pdoodbc::pdo_odbc_module_entry.module_number = PDO_ODBC_MODULE_NUMBER;
         ps::pdo_sqlite_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         ps::pdo_sqlite_module_entry.module_number = PDO_SQLITE_MODULE_NUMBER;
@@ -2735,7 +3111,17 @@ pub unsafe fn request_startup() {
         // like the others.
         redis::redis_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        redis::redis_module_entry.module_number = REDIS_MODULE_NUMBER;
+        redis::redis_module_entry.module_number = redis_module_number();
+        // Round 553: apcu entry (#69, #70 in CGI), stamped like
+        // the others.
+        apcu::apcu_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        apcu::apcu_module_entry.module_number = apcu_module_number();
+        // Round 554: imagick entry (#70, #71 in CGI), stamped
+        // like the others.
+        imagick::imagick_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        imagick::imagick_module_entry.module_number = imagick_module_number();
         // Round 526: pcntl (#25) + posix (#30) entries, stamped
         // like the others.
         #[cfg(unix)]
@@ -2773,6 +3159,10 @@ pub unsafe fn request_startup() {
         bcmath::bcmath_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         bcmath::bcmath_module_entry.module_number = BCMATH_MODULE_NUMBER;
+        // Round 543: bz2 entry (#8), stamped like the others.
+        bz2::bz2_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        bz2::bz2_module_entry.module_number = BZ2_MODULE_NUMBER;
         // Round 499: dom entry (#10), stamped like the others.
         dom::dom_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2785,6 +3175,10 @@ pub unsafe fn request_startup() {
         gd::gd_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         gd::gd_module_entry.module_number = GD_MODULE_NUMBER;
+        // Round 545: gettext entry (#23), stamped like the others.
+        gettext::php_gettext_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        gettext::php_gettext_module_entry.module_number = GETTEXT_MODULE_NUMBER;
         // Round 513: gmp entry (#13), stamped like the others.
         gmp::gmp_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2810,6 +3204,21 @@ pub unsafe fn request_startup() {
         odbc::odbc_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         odbc::odbc_module_entry.module_number = ODBC_MODULE_NUMBER;
+        // Round 546: shmop (#51) + sysvmsg (#57) + sysvsem
+        // (#58) + sysvshm (#59) entries, stamped like the
+        // others.
+        shmop::shmop_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        shmop::shmop_module_entry.module_number = SHMOP_MODULE_NUMBER;
+        sysvmsg::sysvmsg_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sysvmsg::sysvmsg_module_entry.module_number = SYSVMSG_MODULE_NUMBER;
+        sysvsem::sysvsem_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sysvsem::sysvsem_module_entry.module_number = SYSVSEM_MODULE_NUMBER;
+        sysvshm::sysvshm_module_entry.type_0 =
+            crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
+        sysvshm::sysvshm_module_entry.module_number = SYSVSHM_MODULE_NUMBER;
         // Round 537: tidy entry (#48), stamped like the others.
         tidy::tidy_module_entry.type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
@@ -2892,6 +3301,13 @@ pub unsafe fn request_startup() {
             "bcmath",
             std::mem::transmute(&raw mut bcmath::bcmath_module_entry),
         );
+        // Round 543: bz2 between bcmath and calendar (probed
+        // oracle get_loaded_extensions: ...,zlib,bcmath,bz2,
+        // calendar,ctype,...).
+        registry_add(
+            "bz2",
+            std::mem::transmute(&raw mut bz2::bz2_module_entry),
+        );
         // Round 527: calendar between zlib and ctype (probed
         // oracle get_loaded_extensions).
         registry_add(
@@ -2971,6 +3387,13 @@ pub unsafe fn request_startup() {
             "gd",
             std::mem::transmute(&raw mut gd::gd_module_entry),
         );
+        // Round 545: gettext between gd and gmp (probed oracle
+        // get_loaded_extensions: ...,gd,gettext,gmp,...;
+        // php -m same).
+        registry_add(
+            "gettext",
+            std::mem::transmute(&raw mut gettext::php_gettext_module_entry),
+        );
         // Round 513: gmp between gd and hash (probed oracle
         // get_loaded_extensions: ...,gd,gmp,hash,iconv,...).
         registry_add(
@@ -3042,6 +3465,13 @@ pub unsafe fn request_startup() {
             "pdo",
             std::mem::transmute(&raw mut pd::pdo_module_entry),
         );
+        // Round 541: pdo_dblib between PDO and PDO_Firebird
+        // (probed oracle get_loaded_extensions: ...,PDO,
+        // pdo_dblib,PDO_Firebird,pdo_mysql,...; php -m same).
+        registry_add(
+            "pdo_dblib",
+            std::mem::transmute(&raw mut pdodblib::pdo_dblib_module_entry),
+        );
         // Round 538: PDO_Firebird between PDO and pdo_mysql
         // (probed oracle get_loaded_extensions: ...,PDO,
         // PDO_Firebird,pdo_mysql,...; php -m same order).
@@ -3052,6 +3482,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "pdo_mysql",
             std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
+        );
+        // Round 544: PDO_ODBC between pdo_mysql and pdo_pgsql
+        // (probed oracle get_loaded_extensions: ...,pdo_mysql,
+        // PDO_ODBC,pdo_pgsql,...; php -m same).
+        registry_add(
+            "pdo_odbc",
+            std::mem::transmute(&raw mut pdoodbc::pdo_odbc_module_entry),
         );
         // Round 528: pdo_pgsql between pdo_mysql and pdo_sqlite,
         // pgsql between pdo_sqlite and Phar (probed oracle
@@ -3086,6 +3523,13 @@ pub unsafe fn request_startup() {
             "random",
             std::mem::transmute(&raw mut rr::random_module_entry),
         );
+        // Round 542: readline between random and Reflection
+        // (probed oracle get_loaded_extensions: ...,random,
+        // readline,Reflection,...; php -m same).
+        registry_add(
+            "readline",
+            std::mem::transmute(&raw mut readline::readline_module_entry),
+        );
         registry_add(
             "reflection",
             std::mem::transmute(&raw mut rf::reflection_module_entry),
@@ -3095,6 +3539,13 @@ pub unsafe fn request_startup() {
         registry_add(
             "exif",
             std::mem::transmute(&raw mut exif::exif_module_entry),
+        );
+        // Round 546: shmop between exif and SimpleXML (probed
+        // oracle get_loaded_extensions: ...,exif,shmop,
+        // SimpleXML,...).
+        registry_add(
+            "shmop",
+            std::mem::transmute(&raw mut shmop::shmop_module_entry),
         );
         registry_add(
             "simplexml",
@@ -3122,6 +3573,21 @@ pub unsafe fn request_startup() {
         registry_add(
             "sodium",
             std::mem::transmute(&raw mut sodium::sodium_module_entry),
+        );
+        // Round 546: sysvmsg/sysvsem/sysvshm between sodium
+        // and tidy (probed oracle get_loaded_extensions:
+        // ...,sodium,sysvmsg,sysvsem,sysvshm,tidy,...).
+        registry_add(
+            "sysvmsg",
+            std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry),
+        );
+        registry_add(
+            "sysvsem",
+            std::mem::transmute(&raw mut sysvsem::sysvsem_module_entry),
+        );
+        registry_add(
+            "sysvshm",
+            std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry),
         );
         // Round 537: tidy between sodium and tokenizer
         // (probed oracle get_loaded_extensions: ...,sodium,tidy,
@@ -3163,12 +3629,35 @@ pub unsafe fn request_startup() {
             "zip",
             std::mem::transmute(&raw mut zp::zip_module_entry),
         );
+        // Round 547: cgi-fcgi between zip and redis in CGI
+        // mode (probed oracle php-cgi get_loaded_extensions).
+        if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+            registry_add("cgi-fcgi", cgi_module_entry());
+        }
         // Round 525: redis last (probed oracle-with-phpredis
         // get_loaded_extensions: ...,zip,redis; the shared
         // extension loads after every static module).
         registry_add(
             "redis",
             std::mem::transmute(&raw mut redis::redis_module_entry),
+        );
+        // Round 553: apcu after redis, last before cli_server
+        // (probed oracle get_loaded_extensions:
+        // ...,zip,redis,apcu; in CGI ...,zip,cgi-fcgi,redis,
+        // apcu — the shared extensions load after the SAPI
+        // module in -d extension= order).
+        registry_add(
+            "apcu",
+            std::mem::transmute(&raw mut apcu::apcu_module_entry),
+        );
+        // Round 554: imagick after apcu, last before cli_server
+        // (probed oracle get_loaded_extensions:
+        // ...,zip,redis,apcu,imagick; in CGI ...,zip,cgi-fcgi,
+        // redis,apcu,imagick — the shared extensions load after
+        // the SAPI module in -d extension= order).
+        registry_add(
+            "imagick",
+            std::mem::transmute(&raw mut imagick::imagick_module_entry),
         );
         // Round 35: the cli_server module, registered LAST and
         // only in server mode — C registers it at SAPI startup
@@ -3390,6 +3879,21 @@ pub unsafe fn request_startup() {
     assert_eq!(result, api::SUCCESS);
     set_current_module(standard_module_entry());
 
+    // Round 543: bz2 table (10 entries) — insertion order
+    // after bcmath, before calendar (probed
+    // get_defined_functions: bcround, bzopen..bzdecompress,
+    // cal_days_in_month; 2,128 internal functions).
+    set_current_module(std::mem::transmute(&raw mut bz2::bz2_module_entry));
+    let bz2table = &raw const bz2::ext_functions as *const bz2::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(bz2table),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
     // Round 527: calendar table (18 entries) — insertion order
     // after zlib, before ctype (probed get_defined_functions:
     // inflate_get_read_len, cal_days_in_month..unixtojd,
@@ -3554,6 +4058,21 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(gdtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 545: gettext table (10 entries) — insertion order
+    // after gd, before gmp (probed get_defined_functions:
+    // imageresolution,textdomain..bind_textdomain_codeset,
+    // gmp_init). No MINIT in the C module entry.
+    set_current_module(std::mem::transmute(&raw mut gettext::php_gettext_module_entry));
+    let gettexttable = &raw const gettext::ext_functions as *const gettext::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(gettexttable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3790,6 +4309,21 @@ pub unsafe fn request_startup() {
     );
     assert_eq!(result, api::SUCCESS);
 
+    // Round 542: readline table (13 entries) — insertion order
+    // after random, before session (probed
+    // get_defined_functions: readline..readline_on_new_line
+    // between random_int and session_name).
+    set_current_module(std::mem::transmute(&raw mut readline::readline_module_entry));
+    let readlinetable =
+        &raw const readline::ext_functions as *const readline::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(readlinetable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+
     // session table (23 entries) — insertion order after random
     // (round 489; php_builtin_extensions order ..., random,
     // reflection, session, uri; reflection/uri have no table).
@@ -3802,6 +4336,21 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
+
+    // Round 546: shmop table (6 entries) — insertion order
+    // after session, before simplexml (probed
+    // get_defined_functions: session_start,
+    // shmop_open..shmop_delete, simplexml_load_file).
+    set_current_module(std::mem::transmute(&raw mut shmop::shmop_module_entry));
+    let shmoptable = &raw const shmop::ext_functions as *const shmop::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(shmoptable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
 
     // simplexml table (3 entries) — insertion order after session
     // (round 493; probed get_defined_functions: simplexml_* after
@@ -3867,6 +4416,51 @@ pub unsafe fn request_startup() {
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
         std::mem::transmute(sodiumtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 546: sysvmsg table (7 entries) — insertion
+    // order after sodium, before sysvsem (probed
+    // get_defined_functions: sodium_crypto_scalarmult_base,
+    // msg_get_queue..msg_queue_exists, sem_get).
+    set_current_module(std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry));
+    let sysvmsgtable = &raw const sysvmsg::ext_functions as *const sysvmsg::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sysvmsgtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 546: sysvsem table (4 entries) — insertion
+    // order after sysvmsg, before sysvshm (probed
+    // get_defined_functions: msg_queue_exists,
+    // sem_get..sem_remove, shm_attach).
+    set_current_module(std::mem::transmute(&raw mut sysvsem::sysvsem_module_entry));
+    let sysvsemtable = &raw const sysvsem::ext_functions as *const sysvsem::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sysvsemtable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
+    // Round 546: sysvshm table (7 entries) — insertion
+    // order after sysvsem, before tidy (probed
+    // get_defined_functions: sem_remove,
+    // shm_attach..shm_remove_var, tidy_parse_string).
+    set_current_module(std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry));
+    let sysvshmtable = &raw const sysvshm::ext_functions as *const sysvshm::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(sysvshmtable),
         std::ptr::null_mut(),
         crate::zend::MODULE_PERSISTENT,
     );
@@ -3945,6 +4539,120 @@ pub unsafe fn request_startup() {
     );
     assert_eq!(result, api::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 547: the cgi-fcgi function table (cgi_main.c
+    // cgi_functions): apache_child_terminate,
+    // apache_request_headers, getallheaders (alias),
+    // apache_response_headers — registered under the cgi-fcgi
+    // module after zip, before the dl/additional tail (probed
+    // oracle php-cgi get_defined_functions order). Arginfo
+    // hand-built like dl's below (void = 1<<14, array = 1<<7).
+    if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+        set_current_module(cgi_module_entry());
+        let void_arginfo = Box::leak(Box::new([bf::_zend_internal_arg_info {
+            name: 0 as usize as *const c_char,
+            type_0: bf::zend_type {
+                ptr: ::core::ptr::null_mut(),
+                type_mask: 1 << 14,
+            },
+            default_value: ::core::ptr::null(),
+        }]));
+        let array_arginfo = Box::leak(Box::new([bf::_zend_internal_arg_info {
+            name: 0 as usize as *const c_char,
+            type_0: bf::zend_type {
+                ptr: ::core::ptr::null_mut(),
+                type_mask: 1 << 7,
+            },
+            default_value: ::core::ptr::null(),
+        }]));
+        type CgiZif = unsafe extern "C" fn(
+            *mut bf::zend_execute_data,
+            *mut bf::zval,
+        );
+        type CgiSrcZif = unsafe extern "C" fn(
+            *mut crate::zend_execute::zend_execute_data,
+            *mut crate::zend::zval,
+        );
+        let child_term: CgiZif = unsafe {
+            std::mem::transmute::<CgiSrcZif, CgiZif>(
+                crate::cgi::zif_apache_child_terminate,
+            )
+        };
+        let req_headers: CgiZif = unsafe {
+            std::mem::transmute::<CgiSrcZif, CgiZif>(
+                crate::cgi::zif_apache_request_headers_cgi,
+            )
+        };
+        let resp_headers: CgiZif = unsafe {
+            std::mem::transmute::<CgiSrcZif, CgiZif>(
+                crate::zend_alloc_shim::zif_apache_response_headers,
+            )
+        };
+        let entry = |fname: &'static [u8],
+                     handler: CgiZif,
+                     arg_info: *const bf::_zend_internal_arg_info|
+         -> bf::zend_function_entry {
+            bf::zend_function_entry {
+                fname: fname.as_ptr() as *const c_char,
+                handler: Some(handler),
+                arg_info,
+                num_args: 0,
+                flags: 0,
+                frameless_function_infos: ::core::ptr::null(),
+                doc_comment: ::core::ptr::null(),
+            }
+        };
+        let cgi_table = Box::leak(Box::new([
+            entry(
+                b"apache_child_terminate\0",
+                child_term,
+                void_arginfo.as_ptr(),
+            ),
+            entry(
+                b"apache_request_headers\0",
+                req_headers,
+                array_arginfo.as_ptr(),
+            ),
+            entry(b"getallheaders\0", req_headers, array_arginfo.as_ptr()),
+            entry(
+                b"apache_response_headers\0",
+                resp_headers,
+                array_arginfo.as_ptr(),
+            ),
+            bf::zend_function_entry {
+                fname: ::core::ptr::null(),
+                handler: None,
+                arg_info: ::core::ptr::null(),
+                num_args: 0,
+                flags: 0,
+                frameless_function_infos: ::core::ptr::null(),
+                doc_comment: ::core::ptr::null(),
+            },
+        ]));
+        let result = api::zend_register_functions(
+            std::ptr::null_mut(),
+            std::mem::transmute(cgi_table.as_ptr()),
+            std::ptr::null_mut(),
+            crate::zend::MODULE_PERSISTENT,
+        );
+        assert_eq!(result, api::SUCCESS);
+        set_current_module(standard_module_entry());
+    }
+    // Round 553: apcu table (14 entries) — insertion order
+    // after zip (and the cgi-fcgi table in CGI mode), before
+    // the dl/cli tail (probed oracle get_defined_functions:
+    // zip_entry_close, apcu_clear_cache..apcu_entry, dl,
+    // cli_set_process_title; 2,176 internal functions).
+    set_current_module(std::mem::transmute(&raw mut apcu::apcu_module_entry));
+    let apcutable = &raw const apcu::ext_functions as *const apcu::zend_function_entry;
+    let result = api::zend_register_functions(
+        std::ptr::null_mut(),
+        std::mem::transmute(apcutable),
+        std::ptr::null_mut(),
+        crate::zend::MODULE_PERSISTENT,
+    );
+    assert_eq!(result, api::SUCCESS);
+    set_current_module(standard_module_entry());
+
     // Round 13: `dl()` is NOT in the standard `ext_functions`
     // table — it is registered by the CLI SAPI itself
     // (sapi/cli/php_cli.c `additional_functions[]`, alongside
@@ -3956,7 +4664,13 @@ pub unsafe fn request_startup() {
     // under -S reports function_exists("dl") = 0, so the table
     // is registered only when SERVER_MODE is off.
     let server_mode = SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst);
-    if !server_mode {
+    // Round 547: in CGI mode dl exists only in command-line mode
+    // (cgi_main.c: additional_functions is set only when
+    // !cgi && !fastcgi && !bindpath; the driver sets CGI_DL).
+    let cgi_mode = CGI_MODE.load(std::sync::atomic::Ordering::SeqCst);
+    if !server_mode
+        && (!cgi_mode || CGI_DL.load(std::sync::atomic::Ordering::SeqCst))
+    {
     // The arginfo is hand-built because c2rust dropped `arginfo_dl`
     // from the dl.c transpile (nothing in that TU references it —
     // the ZEND_FE entry lives in the SAPI table): return bool
@@ -4013,7 +4727,7 @@ pub unsafe fn request_startup() {
         crate::zend::MODULE_PERSISTENT,
     );
     assert_eq!(result, api::SUCCESS);
-    } // end if !server_mode (dl is CLI-only)
+    } // end if dl gate (CLI / CGI command-line only)
 
     // Round 36: the CLI SAPI's `additional_functions`
     // (main/main.c:2400, registered under the standard module by
@@ -4085,7 +4799,7 @@ pub unsafe fn request_startup() {
     };
     let req_headers_handler: Zif = unsafe {
         std::mem::transmute::<SrcZif, Zif>(
-            crate::zend_alloc_shim::zif_apache_request_headers,
+            crate::zend_alloc_shim::zif_apache_request_headers_cli,
         )
     };
     let resp_headers_handler: Zif = unsafe {
@@ -4093,8 +4807,13 @@ pub unsafe fn request_startup() {
             crate::zend_alloc_shim::zif_apache_response_headers,
         )
     };
-    let mut entries: Vec<bf::zend_function_entry> = vec![
-        bf::zend_function_entry {
+    // Round 547: the CLI process-title functions are CLI/server
+    // only — the CGI SAPI's additional_functions carries dl alone
+    // (command-line mode), so neither title function exists under
+    // php-cgi (probed).
+    let mut entries: Vec<bf::zend_function_entry> = Vec::new();
+    if !cgi_mode {
+        entries.push(bf::zend_function_entry {
             fname: b"cli_set_process_title\0".as_ptr() as *const c_char,
             handler: Some(set_title_handler),
             arg_info: set_title_arginfo.as_ptr() as *const bf::_zend_internal_arg_info,
@@ -4102,8 +4821,8 @@ pub unsafe fn request_startup() {
             flags: 0,
             frameless_function_infos: ::core::ptr::null(),
             doc_comment: ::core::ptr::null(),
-        },
-        bf::zend_function_entry {
+        });
+        entries.push(bf::zend_function_entry {
             fname: b"cli_get_process_title\0".as_ptr() as *const c_char,
             handler: Some(get_title_handler),
             arg_info: get_title_arginfo.as_ptr() as *const bf::_zend_internal_arg_info,
@@ -4111,8 +4830,8 @@ pub unsafe fn request_startup() {
             flags: 0,
             frameless_function_infos: ::core::ptr::null(),
             doc_comment: ::core::ptr::null(),
-        },
-    ];
+        });
+    }
     if server_mode {
         entries.push(bf::zend_function_entry {
             fname: b"apache_request_headers\0".as_ptr() as *const c_char,
@@ -4346,6 +5065,19 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut bcmath::bcmath_module_entry));
     let result = bcmath::zm_startup_bcmath(0, BCMATH_MODULE_NUMBER);
     assert_eq!(result, bcmath::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 543: bz2 MINIT, per request, between bcmath and
+    // calendar (probed oracle stream_get_filters: zlib.*,
+    // bzip2.*,convert.iconv.*,...; wrappers compress.zlib,
+    // compress.bzip2,php,... — the wrapper is hand-registered
+    // above like compress.zlib, so this MINIT's wrapper
+    // registration is a duplicate and its filter factory
+    // lands second). No classes/constants/ini/globals, no
+    // RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
+    // (unregister wrapper/factory) never called like gd/curl.
+    set_current_module(std::mem::transmute(&raw mut bz2::bz2_module_entry));
+    let result = bz2::zm_startup_bz2(0, BZ2_MODULE_NUMBER);
+    assert_eq!(result, bz2::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 527: calendar MINIT, per request, between zlib and
     // curl (probed oracle constant categories ...,zlib,calendar,
@@ -5063,6 +5795,23 @@ pub unsafe fn request_startup() {
     let result = pd::zm_startup_pdo(0, PDO_MODULE_NUMBER);
     assert_eq!(result, pd::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 541: pdo_dblib MINIT, per request, between PDO
+    // and PDO_Firebird (probed oracle classes ...,PDORow,
+    // Pdo\Dblib,Pdo\Firebird,...; PDO::getAvailableDrivers()
+    // = dblib, firebird, mysql, pgsql, sqlite). MINIT
+    // registers the deprecated PDO::DBLIB_ATTR_* aliases,
+    // dbinit(), Pdo\Dblib (7 class constants, no methods of
+    // its own), the dblib driver into the per-request driver
+    // hash and the dberrhandle/dbmsghandle error handlers;
+    // no functions, no module constants, no ini, no RINIT in
+    // the C module entry; RSHUTDOWN (frees the globals error
+    // strings) runs in request_tail; MSHUTDOWN (unregister
+    // driver + dbexit) never called like the other PDO
+    // drivers.
+    set_current_module(std::mem::transmute(&raw mut pdodblib::pdo_dblib_module_entry));
+    let result = pdodblib::zm_startup_pdo_dblib(0, PDO_DBLIB_MODULE_NUMBER);
+    assert_eq!(result, pdodblib::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 538: PDO_Firebird MINIT, per request, between PDO
     // and pdo_mysql (probed oracle classes ...,PDORow,
     // Pdo\Firebird,Pdo\Mysql,Pdo\Pgsql,Pdo\Sqlite,...;
@@ -5090,6 +5839,24 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
     let result = pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER);
     assert_eq!(result, pm::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 544: PDO_ODBC MINIT, per request, between
+    // pdo_mysql and pdo_pgsql (probed oracle classes
+    // ...,Pdo\Mysql,Pdo\Odbc,Pdo\Pgsql,...;
+    // PDO::getAvailableDrivers() = dblib, firebird, mysql,
+    // odbc, pgsql, sqlite). MINIT registers the odbc driver
+    // into the per-request driver hash, reads
+    // pdo_odbc.connection_pooling via cfg_get_string (strict
+    // default; SQLSetEnvAttr pooling each request, same
+    // values), registers PDO_ODBC_TYPE + the deprecated
+    // PDO::ODBC_* aliases and Pdo\Odbc (5 own class
+    // constants); no functions, no ini entries, no
+    // RINIT/RSHUTDOWN in the C module entry; MSHUTDOWN
+    // (unregister driver) never called like the other PDO
+    // drivers.
+    set_current_module(std::mem::transmute(&raw mut pdoodbc::pdo_odbc_module_entry));
+    let result = pdoodbc::zm_startup_pdo_odbc(0, PDO_ODBC_MODULE_NUMBER);
+    assert_eq!(result, pdoodbc::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 528: pdo_pgsql MINIT, per request, between pdo_mysql
     // and pdo_sqlite (probed oracle classes ...,Pdo\\Mysql,
@@ -5219,6 +5986,21 @@ pub unsafe fn request_startup() {
     let result = rr::zm_activate_random(0, 0);
     assert_eq!(result, rr::SUCCESS);
     set_current_module(standard_module_entry());
+    // Round 542: readline MINIT, per request, between random
+    // and Reflection (probed oracle constant categories
+    // ...,random,readline,exif,...). using_history() +
+    // READLINE_LIB constant + the cli_readline MINIT, which
+    // installs the shell callbacks through
+    // dlsym(php_cli_get_shell_callbacks) — globals init + ini
+    // registration are stripped from it and run Once in
+    // INI_INIT; RSHUTDOWN (dtor the completion/callback zvals,
+    // rl_callback_handler_remove) runs in request_tail;
+    // MSHUTDOWN (unregister ini + clear callbacks) never
+    // called like the other extensions.
+    set_current_module(std::mem::transmute(&raw mut readline::readline_module_entry));
+    let result = readline::zm_startup_readline(0, READLINE_MODULE_NUMBER);
+    assert_eq!(result, readline::SUCCESS);
+    set_current_module(standard_module_entry());
     // Round 46: moved here (after random, before the mysqli
     // MINIT) — C's sorted order has Reflection after random; it
     // used to run right after SPL.
@@ -5255,6 +6037,16 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut exif::exif_module_entry));
     let result = exif::zm_startup_exif(0, EXIF_MODULE_NUMBER);
     assert_eq!(result, exif::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 546: shmop MINIT, per request, between exif and
+    // SimpleXML (probed oracle classes ...,PropertyHookType,
+    // Shmop,SimpleXMLElement,...). Registers Shmop
+    // (create_object/get_constructor/free_obj, clone NULL);
+    // no constants/ini/GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in
+    // the C module entry.
+    set_current_module(std::mem::transmute(&raw mut shmop::shmop_module_entry));
+    let result = shmop::zm_startup_shmop(0, SHMOP_MODULE_NUMBER);
+    assert_eq!(result, shmop::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 493: SimpleXML MINIT, per request (deps: libxml + spl
     // Required). Registers SimpleXMLElement + SimpleXMLIterator
@@ -5315,6 +6107,38 @@ pub unsafe fn request_startup() {
     set_current_module(std::mem::transmute(&raw mut sodium::sodium_module_entry));
     let result = sodium::zm_startup_sodium(0, SODIUM_MODULE_NUMBER);
     assert_eq!(result, sodium::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 546: sysvmsg MINIT, per request, between sodium
+    // and sysvsem (probed oracle classes ...,SodiumException,
+    // SysvMessageQueue,SysvSemaphore,...; constant
+    // categories ...,sodium,sysvmsg,tidy,...). Registers
+    // SysvMessageQueue + the 5 MSG_* constants; no
+    // ini/GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
+    // entry.
+    set_current_module(std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry));
+    let result = sysvmsg::zm_startup_sysvmsg(0, SYSVMSG_MODULE_NUMBER);
+    assert_eq!(result, sysvmsg::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 546: sysvsem MINIT, per request, between
+    // sysvmsg and sysvshm (probed oracle classes
+    // ...,SysvMessageQueue,SysvSemaphore,SysvSharedMemory,
+    // ...). Registers SysvSemaphore; no constants/ini/
+    // GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
+    // entry.
+    set_current_module(std::mem::transmute(&raw mut sysvsem::sysvsem_module_entry));
+    let result = sysvsem::zm_startup_sysvsem(0, SYSVSEM_MODULE_NUMBER);
+    assert_eq!(result, sysvsem::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 546: sysvshm MINIT, per request, between
+    // sysvsem and tidy (probed oracle classes
+    // ...,SysvSemaphore,SysvSharedMemory,tidy,...).
+    // Registers SysvSharedMemory and reads the
+    // sysvshm.init_mem config (cfg_get_long, default
+    // 10000; not an ini entry); no constants/ini/GINIT/
+    // RINIT/RSHUTDOWN/MSHUTDOWN in the C module entry.
+    set_current_module(std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry));
+    let result = sysvshm::zm_startup_sysvshm(0, SYSVSHM_MODULE_NUMBER);
+    assert_eq!(result, sysvshm::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 537: tidy MINIT, per request, between sodium and
     // tokenizer (probed oracle classes ...,SodiumException,
@@ -5451,8 +6275,49 @@ pub unsafe fn request_startup() {
     // constants, no GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C
     // module entry (MINIT + MINFO only).
     set_current_module(std::mem::transmute(&raw mut redis::redis_module_entry));
-    let result = redis::zm_startup_redis(0, REDIS_MODULE_NUMBER);
+    let result = redis::zm_startup_redis(0, redis_module_number());
     assert_eq!(result, redis::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 553: apcu MINIT + RINIT, per request, after redis
+    // (probed oracle declared classes: ...,RedisBlessScanIterator,
+    // APCUIterator last). MINIT registers APCUIterator + the 15
+    // APC_* constants per request; the once-only work (interned
+    // strings, locks, cli enable check, mmap shm + user cache
+    // creation, serializer registration) is guarded inside
+    // zm_startup_apcu so the shared-memory cache persists
+    // across requests like C. Globals + ini table registered
+    // Once in INI_INIT (stripped from the MINIT). RINIT
+    // (zm_activate_apcu) zeroes request_time, rebinds the
+    // serializer and installs the signal handlers, exactly
+    // php_apc.c. No RSHUTDOWN in the C module entry; MSHUTDOWN
+    // (shm detach) is process-exit only, like redis.
+    set_current_module(std::mem::transmute(&raw mut apcu::apcu_module_entry));
+    let result = apcu::zm_startup_apcu(0, apcu_module_number());
+    assert_eq!(result, apcu::SUCCESS);
+    let result = apcu::zm_activate_apcu(0, apcu_module_number());
+    assert_eq!(result, apcu::SUCCESS);
+    set_current_module(standard_module_entry());
+    // Round 554: imagick MINIT + RINIT, per request, after apcu
+    // (probed oracle declared classes: ...,APCUIterator,
+    // ImagickException, ImagickDrawException,
+    // ImagickPixelIteratorException, ImagickPixelException,
+    // ImagickKernelException, Imagick, ImagickDraw,
+    // ImagickPixelIterator, ImagickPixel, ImagickKernel last).
+    // MINIT registers the 10 classes + class constants per
+    // request; MagickWandGenesis and the version check are
+    // guarded once inside zm_startup_imagick. Globals + ini
+    // table registered Once in INI_INIT (stripped from the
+    // MINIT). RINIT (zm_activate_imagick) resets the progress
+    // callback and applies the single-thread resource limit,
+    // exactly imagick.c. RSHUTDOWN (zm_deactivate_imagick,
+    // progress-callback cleanup) runs in request_tail;
+    // MSHUTDOWN (MagickWandTerminus) is process-exit only,
+    // like redis/apcu. No module functions/constants.
+    set_current_module(std::mem::transmute(&raw mut imagick::imagick_module_entry));
+    let result = imagick::zm_startup_imagick(0, imagick_module_number());
+    assert_eq!(result, imagick::SUCCESS);
+    let result = imagick::zm_activate_imagick(0, imagick_module_number());
+    assert_eq!(result, imagick::SUCCESS);
     set_current_module(standard_module_entry());
     // Round 36: mbstring RINIT (the table runs in phase 1 above).
     // (The MINIT moved up after the json MINIT in round 46 — the
@@ -5713,34 +6578,227 @@ pub unsafe fn request_startup() {
     // accel_startup takes the zps_startup_failure path and nothing
     // is hooked — byte-for-byte the old behaviour, now produced by
     // the real code instead of the round-22 hand-set failure reason.
+    // Round 549: freeze the observer fcall_init list
+    // (zend_observer_post_startup, Zend/zend_observer.c; C calls it
+    // in php_module_startup after zend_startup_modules /
+    // zend_startup_extensions, main/main.c:2418). The harness
+    // mirrored zend_observer_startup (round 21) but never the
+    // post_startup, so zend_observer_fcall_op_array_extension
+    // stayed -1 and no fcall observer ever fired — invisible until
+    // ext/zend_test landed as a shared cdylib this round and its
+    // observer_* suite (59 tests) showed begin/end handlers
+    // registered in MINIT (start_now load, round 519) never
+    // running, while fiber observers (separate lists, no
+    // post_startup gate) fired. Once per process like C: it
+    // allocates the op_array/internal-function extension handles
+    // and bumps every internal function's T by one for the
+    // prev_observed_frame slot; with no observer registered it is
+    // a no-op, so non-observer runs are unchanged.
+    static OBSERVER_POST_STARTUP: Once = Once::new();
+    OBSERVER_POST_STARTUP.call_once(|| unsafe {
+        ob::zend_observer_post_startup();
+        // C's next step (main/main.c:2421): allocate the internal
+        // functions' run_time_cache the observer handler slots live
+        // in. Without it the first observed internal call
+        // (array_sum in the probe) segfaulted reading its handler
+        // slot; a no-op when no internal-function extension handle
+        // was allocated.
+        ze::zend_init_internal_run_time_cache();
+        // The harness runs init_executor (EG(active)=1) before the
+        // MINIT region, where C has EG(active)=0 until
+        // zend_activate. zend_register_functions therefore took
+        // its runtime branch and gave every internal function an
+        // arena run_time_cache of the then-reserved size — 0 bytes
+        // before any observer registered — instead of NULL, so
+        // zend_init_internal_run_time_cache above skipped them all
+        // (non-NULL) and the observer handler slot read whatever
+        // the compiler later wrote over that heap address
+        // (segfault on the first internal call inside a user
+        // function; measured). Force-assign every internal
+        // function a slot from the block init just allocated
+        // (sized by the same function count, so capacity holds),
+        // mirroring the C assignment loop without its NULL check.
+        // Later requests re-register internal functions with the
+        // reserved size already non-zero, so their arena slots
+        // are real and this Once does not run again.
+        if !c::compiler_globals.internal_run_time_cache.is_null() {
+            let rt_size = ze::zend_internal_run_time_cache_reserved_size();
+            let mut ptr = c::compiler_globals.internal_run_time_cache as *mut u8;
+            let end = ptr.add(c::compiler_globals.internal_run_time_cache_size as usize);
+            let mut assign = |table: *mut h::HashTable, ptr: &mut *mut u8| {
+                if table.is_null() || (*table).c2rust_unnamed.arData.is_null() {
+                    return;
+                }
+                for i in 0..(*table).nNumUsed as isize {
+                    let bucket = (*table).c2rust_unnamed.arData.offset(i);
+                    if (*bucket).val.u1.type_info == z::IS_UNDEF as u32 {
+                        continue;
+                    }
+                    let zif = (*bucket).val.value.ptr as *mut api::zend_internal_function;
+                    if zif.is_null() || (*zif).type_0 != 1 {
+                        continue;
+                    }
+                    assert!((*ptr).add(rt_size) <= end, "internal RTC overflow");
+                    (*zif).run_time_cache__ptr = *ptr as *mut *mut std::ffi::c_void;
+                    *ptr = (*ptr).add(rt_size);
+                }
+            };
+            assign(
+                std::mem::transmute(c::compiler_globals.function_table),
+                &mut ptr,
+            );
+            let classes: *mut h::HashTable =
+                std::mem::transmute(c::compiler_globals.class_table);
+            if !classes.is_null() && !(*classes).c2rust_unnamed.arData.is_null() {
+                for i in 0..(*classes).nNumUsed as isize {
+                    let bucket = (*classes).c2rust_unnamed.arData.offset(i);
+                    if (*bucket).val.u1.type_info == z::IS_UNDEF as u32 {
+                        continue;
+                    }
+                    let ce = (*bucket).val.value.ptr as *mut api::zend_class_entry;
+                    if !ce.is_null() {
+                        assign(&raw mut (*ce).function_table as *mut h::HashTable, &mut ptr);
+                    }
+                }
+            }
+        }
+        // First request: zend_activate's reset (above) ran before
+        // this allocation existed, so clear the fresh block here;
+        // later requests reset at the activate site.
+        ze::zend_reset_internal_run_time_cache();
+    });
     static OPCACHE_STARTUP: Once = Once::new();
     OPCACHE_STARTUP.call_once(|| unsafe {
         accel::start_accel_extension();
         ze::zend_startup_extensions();
-        // Round 517: preloading is not supported yet. The real
-        // accel_finish_startup_preload runs a full
-        // php_request_startup/php_request_shutdown cycle inside
-        // module startup; the harness lifecycle is not that cycle
-        // (zend_activate_modules over the harness registry
-        // segfaults — measured), and before this round the preload
-        // directive was silently ignored because the accelerator
-        // never started. Keep the cache, drop the preload with an
-        // explicit warning instead of crashing: null the directive
-        // accel_finish_startup checks (ini_get still reports the
-        // configured value; opcache_get_status has no
-        // preload_statistics — recorded gap, NOTES).
-        if !accel::accel_globals.accel_directives.preload.is_null()
-            && *accel::accel_globals.accel_directives.preload != 0
-        {
-            eprintln!(
-                "Zend OPcache: opcache.preload is not supported in this build yet, preloading skipped"
-            );
-            accel::accel_globals.accel_directives.preload = std::ptr::null_mut();
+        // Round 557: preloading runs for real. The translated
+        // accel_post_startup (zend_post_startup_cb below) calls
+        // accel_finish_startup, which runs the preload script in
+        // its own php_request_startup/php_request_shutdown cycle
+        // (accel_finish_startup_preload, forking to preload_user
+        // first when root on a non-CLI SAPI) and appends the
+        // preloaded classes/functions to the compiler tables via
+        // preload_load. Round 517 nulled the directive here with
+        // a warning because that cycle segfaulted over the
+        // harness lifecycle; the state save/restore around the
+        // cb below is what makes the cycle survivable now.
+        let preloading = !accel::accel_globals.accel_directives.preload.is_null()
+            && *accel::accel_globals.accel_directives.preload != 0;
+        if preloading {
+            // Round 557: php_module_startup collects the module
+            // RINIT/RSHUTDOWN handler arrays after the MINITs
+            // (main/main.c, zend_collect_module_handlers); the
+            // harness never did, so the preload cycle's
+            // php_request_startup dereferenced a NULL
+            // module_request_startup_handlers in
+            // zend_activate_modules (measured segfault). Collect
+            // them here, only when preloading will actually run
+            // that cycle, so non-preload requests keep the exact
+            // old state.
+            api::zend_collect_module_handlers();
+            // Round 557: C sets module_initialized=true before
+            // zend_post_startup (main/main.c:2426) while
+            // module_startup stays true to the end of
+            // php_module_startup, so preload errors say
+            // "PHP Startup" and the error cb's fatal tail bails
+            // to accel_preload's catch instead of aborting in
+            // zend_error_noreturn_unchecked (measured, missing
+            // preload file). The harness's combined flip runs
+            // after this Once, too late for the cycle.
+            mm::php_harness_set_module_initialized();
+            // Round 557: startup_done before the preload cycle
+            // (see php_harness_set_startup_done) — without it
+            // ce-cache map_ptr slots allocated during preloading
+            // collide with the persist-allocated static-members
+            // slots of preloaded classes.
+            z::php_harness_set_startup_done();
+            // Round 557: the preload script's echo goes through
+            // zend_write -> php_output_write -> the preload
+            // ub_write (fwrite to stdout) in C, where zend_write
+            // is wired at zend_startup. The harness wires it at
+            // the per-request boundary below, after this Once,
+            // so it was still NULL here and ZEND_ECHO panicked
+            // on the null function pointer (measured). Wire it
+            // now; the boundary re-wires the same value.
+            zend_write = Some(mo::php_output_write);
         }
         if let Some(cb) = z::zend_post_startup_cb {
             z::zend_post_startup_cb = None;
+            // Round 557: fatal backtraces are suppressed for the
+            // harness startup sequence (C runs it with
+            // EG(active)==0), but the preload cycle is a real
+            // request with EG(active)==1 — the oracle prints
+            // "Stack trace: #0 {main}" for a missing preload
+            // file. Lift the suppression for the cb only.
+            let suppress = SUPPRESS_FATAL_BACKTRACE
+                .swap(false, std::sync::atomic::Ordering::SeqCst);
             let result = cb();
-            assert_eq!(result, z::SUCCESS);
+            SUPPRESS_FATAL_BACKTRACE
+                .store(suppress, std::sync::atomic::Ordering::SeqCst);
+            if result != z::SUCCESS {
+                // Round 557: php_module_startup returns FAILURE
+                // when zend_post_startup does (main/main.c:2428)
+                // and the SAPI exits 1 — a missing/unparseable/
+                // throwing preload script is a startup failure
+                // with the error already displayed (measured
+                // oracle rc 1 for all three). Flush C stdio
+                // (the preload ub_write is fwrite) and exit the
+                // same way instead of panicking on the assert
+                // this replaces.
+                libc::fflush(std::ptr::null_mut());
+                std::process::exit(1);
+            }
+            if preloading {
+                // Round 557: the preload cycle ran a whole
+                // php_request_startup/php_request_shutdown inside
+                // module startup, leaving EG post-shutdown
+                // (objects_store buckets freed, symbol table
+                // destroyed, EG function/class tables NULL —
+                // accel_finish_startup_preload nulls those two
+                // itself). In C the first real request then runs
+                // php_request_startup -> zend_activate, which
+                // re-initializes all of it; the harness ran its
+                // zend_activate mirror at the top of this
+                // request_startup, before the cycle, so mirror
+                // zend_activate (Zend/zend.c) again here:
+                // gc_reset, init_compiler, init_executor (which
+                // re-aliases EG tables to the compiler tables
+                // preload_load appended to, re-inits the objects
+                // store — without it the first `new` after
+                // preloading segfaulted in zend_objects_new on
+                // NULL buckets, measured — and records the
+                // persistent counts including the preloaded
+                // entries), startup_scanner, the permanent
+                // map_ptr memset (preloaded classes' static
+                // properties lazily re-init from defaults), and
+                // the internal-RTC/observer resets.
+                gc_reset();
+                c::init_compiler();
+                ea::init_executor();
+                s::startup_scanner();
+                if c::compiler_globals.map_ptr_last != 0
+                    && !c::compiler_globals.map_ptr_real_base.is_null()
+                {
+                    std::ptr::write_bytes(
+                        (c::compiler_globals.map_ptr_real_base
+                            as *mut *mut std::ffi::c_void)
+                            .add(z::zend_map_ptr_static_size),
+                        0u8,
+                        c::compiler_globals.map_ptr_last,
+                    );
+                }
+                ze::zend_reset_internal_run_time_cache();
+                ob::zend_observer_activate();
+            } else {
+                // Round 557: without preloading the cb still ran
+                // accel_finish_startup; restore the EG table
+                // alias the harness's init_executor established
+                // (see the preloading arm above).
+                ea::executor_globals.function_table =
+                    std::mem::transmute(c::compiler_globals.function_table);
+                ea::executor_globals.class_table =
+                    std::mem::transmute(c::compiler_globals.class_table);
+            }
         }
     });
     // Round 517: per-request accelerator re-arm. C installs the
@@ -5774,6 +6832,12 @@ pub unsafe fn request_startup() {
             z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
             accel::accel_override_chdir();
             oc::zend_accel_override_file_functions();
+            // Round 557: the harness rebuilt fresh compiler
+            // tables for this request; re-append the preloaded
+            // classes/functions preload_load put in the first
+            // request's tables (no-op on the first request and
+            // without a preload script).
+            accel::accel_preload_reload_tables();
             accel::accel_extension_activate();
             let result = accel::zm_activate_zend_accelerator(0, OPCACHE_MODULE_NUMBER);
             assert_eq!(result, accel::SUCCESS);
@@ -5830,7 +6894,11 @@ pub unsafe fn request_startup() {
     // Placed here, at the module-startup / request-startup
     // boundary below: everything below is per-request work whose
     // errno effects are C-faithful and must be kept.
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 552: php-cgi FastCGI is the same long-lived
+        // shape (module startup before the accept loop).
         unsafe {
             *libc::__errno_location() = saved_errno;
         }
@@ -5983,12 +7051,20 @@ pub unsafe fn request_startup() {
     // boundary above (before php_output_activate), so the post
     // warning in sapi_activate() already attributes to "PHP Request
     // Startup". It is idempotent, so no second call is needed.
-    // Round 19: mark the modules activated (php_module_startup sets
-    // core_globals.modules_activated; the harness never calls it).
-    // php_log_err_with_severity formats error_log timestamps in the
-    // configured timezone only when this is set, otherwise UTC
-    // (bug60723: the oracle logs ASIA/Chongqing).
-    mm::core_globals.modules_activated = true;
+    // Round 547: modules_activated follows C's
+    // php_request_startup order (main/main.c:1925,1970): 0
+    // during sapi_activate / php_hash_environment, 1 only after
+    // zend_activate_modules (the RINIT block in
+    // run_script_inner, where it is now set). The harness used
+    // to set it here, at the end of request_startup — before
+    // hash_environment — which made ext/session's rfc1867
+    // upload-progress callback bail out on its
+    // `if (PG(modules_activated)) return;` guard during CGI
+    // multipart POST parsing (gh26085: no serializer warning).
+    // php_log_err_with_severity timezone formatting
+    // (bug60723) is unaffected: runtime error_log calls happen
+    // after the RINIT block, with the flag set, like C.
+    mm::core_globals.modules_activated = false;
     // Round 19: reset EG(current_module) to NULL at the end of
     // request startup. In C it is NULL during the whole request
     // (executor_globals_ctor sets it; it is only non-NULL while a
@@ -6125,6 +7201,41 @@ pub unsafe fn run_script_stdin(
 /// (php_execute_script_ex, unless SAPI_OPTION_NO_CHDIR) while the
 /// router dispatch sets NO_CHDIR and keeps the launch cwd; the
 /// CLI's `-f` path passes false (do_cli always sets NO_CHDIR).
+/// Round 542: `php -a` — one request running the readline
+/// interactive shell (see CliRunMode::Interactive). `filename`
+/// is php_self (the -f/positional file when one was opened, else
+/// "Standard input code"); C opens the file but never executes
+/// it in interactive mode (probed).
+pub unsafe fn run_interactive_shell(
+    filename: &str,
+    ini: &[(&str, &str)],
+    argv: &[String],
+) -> (Vec<u8>, i32) {
+    run_script_inner(
+        "",
+        filename,
+        ini,
+        true,
+        argv,
+        CliRunMode::Interactive,
+        false,
+        None,
+        None,
+        false,
+        None,
+        false,
+    )
+}
+
+/// Round 549: process-exit MSHUTDOWN for shared modules (see
+/// zend_API::zend_shutdown_shared_modules). The php/php-cgi bins
+/// call this after main's work and output printing, mirroring
+/// C's php_module_shutdown at process exit; lib-test callers
+/// never call it (their process runs many requests).
+pub unsafe fn shared_module_shutdown() {
+    api::zend_shutdown_shared_modules();
+}
+
 pub unsafe fn run_script_file(
     code: &str,
     filename: &str,
@@ -6211,6 +7322,11 @@ enum CliRunMode<'a> {
         file: Option<(String, String)>,
         end: Option<String>,
     },
+    /// Round 542: `php -a` (interactive shell, php_cli.c:874-960):
+    /// banner, cli_register_file_handles (in the shared setup),
+    /// then cli_shell_callbacks.cli_shell_run() — readline's
+    /// readline_shell_run — inside the request.
+    Interactive,
 }
 
 /// Round 31: `php -l` — lint each source in ONE request (C's
@@ -8323,7 +9439,11 @@ unsafe fn expand_path(filename: &str) -> Option<String> {
 /// skip rule as eval_code_unit's own registration, which runs
 /// again after compile — a duplicate add is a no-op).
 unsafe fn register_primary_included_file(filename: &str) {
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 547: CGI's primary handle is a filename handle
+        // too (php_fopen_primary_script), so no pre-registration.
         return;
     }
     if matches!(
@@ -9203,7 +10323,13 @@ unsafe fn run_script_inner(
     // !SERVER_MODE as well; startup warnings still reach the
     // console on both SAPIs through output_write's inactive branch
     // (OUTPUT_ACTIVE), not through streaming.
-    if cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if cli_mode
+        && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 552: FastCGI output goes to the client socket
+        // (output_write's fcgi route), never streamed to the
+        // server process's stdout.
         OUTPUT_STREAMING.store(true, std::sync::atomic::Ordering::SeqCst);
     }
     request_startup();
@@ -9218,8 +10344,15 @@ unsafe fn run_script_inner(
     // and NOT server mode. Assigned per request, not just set:
     // lib tests share one process, and a server-mode request
     // must see it cleared again.
-    c::compiler_globals.skip_shebang =
-        cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst);
+    c::compiler_globals.skip_shebang = if CGI_MODE
+        .load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 547: CGI gates the shebang skip on
+        // cgi.check_shebang_line (cgi_main.c do_repeat).
+        unsafe { crate::cgi::check_shebang_line() }
+    } else {
+        cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    };
     // Round 19: live output for cli_mode (see output_write): the CLI
     // must stream like C's SAPI, or interactive children deadlock
     // waiting for output the child only emits at exit. Enabled
@@ -9307,7 +10440,11 @@ unsafe fn run_script_inner(
     // (sapi/cli/tests/bug61546.phpt; get_current_user too, via
     // php_statpage). Server mode sets its own translated path in
     // cli_server dispatch — do not overwrite it here.
-    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 547: CGI sets path_translated itself
+        // (init_request_info / the driver's -f/positional arm).
         let path_translated = if script_filename.is_empty() {
             script_path.to_string()
         } else {
@@ -9413,7 +10550,9 @@ unsafe fn run_script_inner(
     // registers it (do_cli never runs there), so the oracle under
     // -S reports defined() = false — gate on !SERVER_MODE, like
     // the `dl` gating from round 36.
-    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
         zc::zend_register_bool_constant(
             b"PHP_CLI_PROCESS_TITLE\0".as_ptr() as *const c_char,
             21,
@@ -9430,6 +10569,7 @@ unsafe fn run_script_inner(
     // getConstants. Same gating as before (CLI script arms
     // only: no -S server, no reflection mode).
     if !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
         && !REFLECTION_MODE.load(std::sync::atomic::Ordering::SeqCst)
     {
         cli_register_file_handles();
@@ -9480,7 +10620,11 @@ unsafe fn run_script_inner(
     // holds the -d value; forced, because real_size may
     // already exceed it from startup allocations and
     // zend_set_memory_limit would refuse.
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 552: same lift/re-apply cycle for the FastCGI
+        // accept loop's requests.
         crate::zend_alloc::zend_mm_force_memory_limit(
             mm::core_globals.memory_limit as usize,
         );
@@ -9538,6 +10682,18 @@ unsafe fn run_script_inner(
             crate::ext_standard_head::SAPI_HEADER_REPLACE,
             &raw mut ctr as *mut ::core::ffi::c_void,
         );
+    }
+    // Round 547: CGI no-headers (-q / -f / -l / -i / -v / -m):
+    // cgi_main.c sets SG(headers_sent)=1 + request_info.no_headers
+    // after php_request_startup (sapi_activate resets both), i.e.
+    // after the X-Powered-By header above was stored — so
+    // headers_list() still shows it under -q (probed), but
+    // sapi_send_headers sends nothing.
+    if CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && CGI_NO_HEADERS.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        shim::sapi_globals.headers_sent = 1;
+        shim::sapi_globals.request_info.no_headers = true;
     }
     // Round 37: mirror php_request_startup's output-handler startup
     // (main/main.c:1953-1963, translated in main_main.rs:6086): if the
@@ -9657,6 +10813,12 @@ unsafe fn run_script_inner(
     // zend_activate_modules site.
     let result = tidy::zm_activate_tidy(0, TIDY_MODULE_NUMBER);
     assert_eq!(result, tidy::SUCCESS);
+    // Round 547: PG(modules_activated)=1 + SG(sapi_started)=1
+    // at the end of php_request_startup (main/main.c:1970,1976),
+    // after php_hash_environment and zend_activate_modules
+    // (the RINIT block above).
+    mm::core_globals.modules_activated = true;
+    shim::sapi_globals.sapi_started = true;
     // Round 74: mirror do_cli's zend_is_auto_global($_SERVER)
     // (sapi/cli/php_cli.c:952) — C materializes $_SERVER in the
     // symbol table right after request startup, before dispatching
@@ -9674,7 +10836,13 @@ unsafe fn run_script_inner(
     // lookup as the known-string call C makes. Gated on CLI mode and
     // NOT server mode: do_cli_server never calls it (probed: a served
     // get_defined_vars() lists no $_SERVER on either side).
-    if cli_mode && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if cli_mode
+        && !SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        && !CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 547: cgi main never materializes $_SERVER
+        // (php_hash_environment's auto-global activation is what
+        // puts it in get_defined_vars there, like C).
         let _ = unsafe {
             c::zend_is_auto_global_str(
                 b"_SERVER\0" as *const u8 as *const c_char,
@@ -9889,6 +11057,25 @@ unsafe fn run_script_inner(
             ea::executor_globals.bailout = __orig_bailout;
             return (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status);
         }
+        CliRunMode::Interactive => {
+            // C prints the banner in do_cli after the param check
+            // and module startup, before php_request_startup
+            // (php_cli.c:874-877); the harness startup warnings
+            // have already streamed by here, so the order matches
+            // (probed: startup warning, then banner, then prompt).
+            print!("Interactive shell\n\n");
+            use std::io::Write;
+            let _ = std::io::stdout().flush();
+            let rc = match CLI_SHELL_CALLBACKS.cli_shell_run {
+                Some(run) => run(),
+                // Unreachable: readline's MINIT installs it every
+                // request; the bin only selects this mode with -a.
+                None => 1,
+            };
+            request_tail();
+            ea::executor_globals.bailout = __orig_bailout;
+            return (OUTPUT.lock().unwrap().clone(), rc);
+        }
         CliRunMode::Execute => {}
     }
 
@@ -10042,6 +11229,17 @@ unsafe fn request_tail() {
     // its own bailout; a fatal inside one lands in
     // run_script_inner's catch, which re-calls this tail — the
     // TAIL_ENTERED guard above makes that a no-op.
+    // Round 549: php_request_shutdown step 0 (main/main.c:2002) —
+    // fire observer end handlers still open after a bailout
+    // (fatal/exit inside observed frames), before shutdown
+    // functions. The harness tail never called it, so
+    // ext/zend_test's observer_error_* end tags were missing
+    // after fatals. EG(current_execute_data) is nulled first,
+    // like C (it points into the bailed-out stack).
+    if ob::zend_observer_fcall_op_array_extension != -1 {
+        ea::executor_globals.current_execute_data = std::ptr::null_mut();
+        ob::zend_observer_fcall_end_all();
+    }
     bf::php_call_shutdown_functions();
     // Round 18: a shutdown function that throws (php_request_shutdown
     // step 1, main/main.c:2006) is NOT wrapped in a zend_try in C, so
@@ -10119,6 +11317,17 @@ unsafe fn request_tail() {
     // before zend_ini_deactivate): restoring session.* ini while
     // a session is still active warns "Session ini settings
     // cannot be changed when a session is active" at Unknown.
+    // Round 548: temporary modules loaded with dl() this
+    // request (EG(full_tables_cleanup) set by dl()) run their
+    // RSHUTDOWN first, like C's reverse-registry
+    // zend_deactivate_modules (they are the registry tail);
+    // ext/dl_test's frameless CGI test dl()s in each of two
+    // -T requests and the second used to fail "already
+    // loaded" because neither this nor the post-deactivate
+    // tail cleanup below ever ran.
+    if ea::executor_globals.full_tables_cleanup {
+        api::zend_deactivate_temporary_modules();
+    }
     sess::zm_deactivate_session(0, 0);
     // Round 516: SPL RSHUTDOWN (destroys the autoload-function
     // hash + extensions string) with the other deactivates,
@@ -10141,6 +11350,10 @@ unsafe fn request_tail() {
     // Round 513: gmp RSHUTDOWN (clears the rand state if
     // gmp_random_* initialized it) with the other deactivates.
     gmp::zm_deactivate_gmp(0, 0);
+    // Round 554: imagick RSHUTDOWN (zm_deactivate_imagick:
+    // progress-callback cleanup) with the other deactivates,
+    // before the ini restore like C's zend_deactivate_modules.
+    imagick::zm_deactivate_imagick(0, imagick_module_number());
     // Round 518: intl RSHUTDOWN (zm_deactivate_intl: clears
     // current_collator/grapheme_iterator, resets global error)
     // with the other deactivates, before the ini restore.
@@ -10180,6 +11393,15 @@ unsafe fn request_tail() {
     // INI_ORIG_BOOL) with the other deactivates, before the
     // ini restore like C's zend_deactivate_modules.
     tidy::zm_deactivate_tidy(0, 0);
+    // Round 541: pdo_dblib RSHUTDOWN (frees the globals
+    // oserrstr/dberrstr/lastmsg error strings) with the other
+    // deactivates, before the ini restore like C's
+    // zend_deactivate_modules.
+    pdodblib::zm_deactivate_pdo_dblib(0, 0);
+    // Round 542: readline RSHUTDOWN (dtor _readline_completion
+    // and, when set, rl_callback_handler_remove + dtor
+    // _prepped_callback) with the other deactivates.
+    readline::zm_deactivate_readline(0, 0);
     // Round 517: OPcache post-deactivate (accel_post_deactivate,
     // the module entry's post_deactivate_func: release the cached
     // cwd string, discard a bailout-left pending-ce cache, safe-
@@ -10269,11 +11491,24 @@ unsafe fn request_tail() {
     // marked type=-1, so the destroy only frees the structs.
     zend_close_rsrc_list(&raw mut ea::executor_globals.regular_list);
     zend_destroy_rsrc_list(&raw mut ea::executor_globals.regular_list);
-    lx::php_libxml_post_deactivate();
-    // Round 501: uri post-deactivate (destroys the lexbor whatwg
-    // parser/idna/mraw statics and zeroes them for the next
-    // request in this process).
-    uri::zm_post_zend_deactivate_uri();
+    // Round 548: when dl() loaded a temporary module this
+    // request, run the real zend_post_deactivate_modules
+    // (full-tables-cleanup branch): it calls every module's
+    // post_deactivate_func (libxml/uri included, so the hand
+    // calls below are skipped to avoid running them twice)
+    // and then destructs + unloads + unregisters the
+    // temporary tail modules, so the next request in this
+    // process can dl() the same extension again (C:
+    // php_request_shutdown step 11).
+    if ea::executor_globals.full_tables_cleanup {
+        api::zend_post_deactivate_modules();
+    } else {
+        lx::php_libxml_post_deactivate();
+        // Round 501: uri post-deactivate (destroys the lexbor
+        // whatwg parser/idna/mraw statics and zeroes them for
+        // the next request in this process).
+        uri::zm_post_zend_deactivate_uri();
+    }
     // Round 14: mirror PHP_RSHUTDOWN_FUNCTION(pcre) — frees the
     // per-request gctx_zmm + the cached subpats tables.
     pc::zm_deactivate_pcre(0, 0);
@@ -10341,9 +11576,13 @@ unsafe fn request_tail() {
     // served request is a real request boundary, and the
     // symbol values must be freed there or heavy scripts leak
     // across requests (gh24777).
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    if (SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst))
         && !ea::executor_globals.symbol_table.c2rust_unnamed.arData.is_null()
     {
+        // Round 552: a FastCGI request is the same real request
+        // boundary as a served -S request; without the destroy,
+        // user variables leak across accept-loop requests.
         crate::zend_hash::zend_hash_graceful_reverse_destroy(std::mem::transmute(
             &raw mut ea::executor_globals.symbol_table,
         ));
@@ -10360,7 +11599,12 @@ unsafe fn request_tail() {
     // Without it real_size stayed at the high-water mark
     // across served requests and a huge allocation after
     // heavy requests queued a delayed OOM (gh24777).
-    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst) {
+    if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
+        || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
+    {
+        // Round 552: FastCGI accept-loop requests share this
+        // long-lived cleanup (see the symbol-table destroy
+        // above).
         // Round 507: destroy the big per-request executor/compiler
         // allocations init_executor/init_compiler re-create on
         // every request_startup, mirroring the non-fast path of
@@ -10525,6 +11769,64 @@ pub fn set_server_mode(on: bool) {
     SERVER_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
 }
 
+/// Round 547: CGI mode for the php-cgi binary (sapi/cgi). When
+/// on, request_startup wires the cgi-fcgi SAPI (name/pretty,
+/// no header handler, sapi_cgi_send_headers/flush/log_message/
+/// register_variables/activate/deactivate/getenv/read_post/
+/// read_cookies), INI_INIT registers the cgi.* ini table, the
+/// registry gains cgi-fcgi between zip and redis (redis shifts
+/// to #69), the apache_* functions register under it, and the
+/// CLI-only pieces (HARDCODED_INI, PHP_CLI_PROCESS_TITLE,
+/// STDIN/STDOUT/STDERR, cli_*_process_title, $_SERVER
+/// materialization, shell callbacks) stay off — mirroring
+/// cgi_main.c. Only ever set by src/bin/php-cgi.rs.
+pub static CGI_MODE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_cgi_mode(on: bool) {
+    CGI_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Round 547: dl() exists under php-cgi only in command-line
+/// mode (cgi_main.c sets additional_functions only when
+/// !cgi && !fastcgi && !bindpath). Set by the php-cgi driver
+/// before module startup.
+pub static CGI_DL: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_cgi_dl(on: bool) {
+    CGI_DL.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Round 547: CGI no-headers for this request (-q, and implied
+/// by -f/-l/-i/-v/-m in cgi_main.c). Applied in run_script_inner
+/// after the X-Powered-By block (see there). The driver sets it
+/// before each request; -T repeats re-set it per iteration.
+pub static CGI_NO_HEADERS: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_cgi_no_headers(on: bool) {
+    CGI_NO_HEADERS.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
+/// Round 552: FastCGI mode for the php-cgi binary (-b bindpath
+/// or a FastCGI listening socket on stdin; cgi_main.c's
+/// `fastcgi || bindpath`). When on, output_write routes to
+/// sapi_fcgi_ub_write while a request is in flight,
+/// request_startup wires the sapi_fcgi_* callback overrides,
+/// output never streams to the process stdout, and
+/// request_tail runs the long-lived cleanup the -S server
+/// needs (symbol-table/executor destroy, MM trim, memory-limit
+/// lift/re-apply) so accept-loop requests do not leak into
+/// each other. Only ever set by src/bin/php-cgi.rs, before
+/// module startup.
+pub static FCGI_MODE: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_fcgi_mode(on: bool) {
+    FCGI_MODE.store(on, std::sync::atomic::Ordering::SeqCst);
+}
+
 /// Round 67: module-startup-only mode for the -S server start
 /// (see server_module_startup). While set, request_startup()
 /// returns right after its module-startup region (after the
@@ -10556,6 +11858,14 @@ static MODULE_STARTUP_ONLY: std::sync::atomic::AtomicBool =
 /// E_CORE_ERROR there (browscap MINIT failure) exits -2 directly
 /// in cli_error_cb, matching the oracle's 254.
 pub unsafe fn server_module_startup() {
+    module_startup_only();
+}
+
+/// Round 547: the module-startup-only call shared by the -S
+/// server (server_module_startup above) and the php-cgi driver
+/// (C's php_module_startup before the force_redirect check /
+/// usage / request loop in cgi_main.c main).
+pub unsafe fn module_startup_only() {
     // Round 67: run_script_inner's pre-request_startup setup,
     // which the early call otherwise skips. The MM must be
     // started (start_memory_manager + interned_strings_init)
