@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-curl"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/curl translation (4 TUs) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: libcurl (link line still emitted by crates/ext build.rs)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_curl"
+path = "src/lib.rs"
+
+[dependencies]

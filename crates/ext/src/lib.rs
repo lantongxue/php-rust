@@ -101,11 +101,11 @@ pub mod ext_mbstring_mb_gpc;
 pub mod ext_mbstring_mbstring;
 pub mod ext_mbstring_php_mbregex;
 pub mod ext_mbstring_php_unicode;
-pub mod ext_zlib_zlib;
-pub mod ext_zlib_zlib_fopen_wrapper;
+pub use php_c2rust_zlib::ext_zlib_zlib; // pure-Rust line: crates/zlib
+pub use php_c2rust_zlib::ext_zlib_zlib_fopen_wrapper; // pure-Rust line: crates/zlib
 #[cfg(unix)]
-mod gzip_reader;
-pub mod ext_zlib_zlib_filter;
+pub use php_c2rust_zlib::gzip_reader; // pure-Rust line: crates/zlib
+pub use php_c2rust_zlib::ext_zlib_zlib_filter; // pure-Rust line: crates/zlib
 pub mod ext_session_session;
 pub mod ext_session_mod_files;
 pub mod ext_session_mod_user;
@@ -116,9 +116,9 @@ pub mod ext_sockets_multicast;
 pub mod ext_sockets_conversions;
 pub mod ext_sockets_sockaddr_conv;
 pub mod ext_sockets_sendrecvmsg;
-pub mod ext_libxml_libxml;
-pub mod ext_libxml_mime_sniff;
-pub mod ext_libxml_image_svg;
+pub use php_c2rust_libxml::ext_libxml_libxml; // pure-Rust line: crates/libxml
+pub use php_c2rust_libxml::ext_libxml_mime_sniff; // pure-Rust line: crates/libxml
+pub use php_c2rust_libxml::ext_libxml_image_svg; // pure-Rust line: crates/libxml
 pub use php_c2rust_xml::ext_xml_xml; // pure-Rust line: crates/xml
 pub use php_c2rust_xml::ext_xml_compat; // pure-Rust line: crates/xml
 pub use php_c2rust_simplexml::ext_simplexml_simplexml; // pure-Rust line: crates/simplexml
@@ -130,10 +130,10 @@ pub mod ext_openssl_openssl_backend_v1;
 pub mod ext_openssl_openssl_backend_v3;
 pub mod ext_openssl_openssl_pwhash;
 pub mod ext_openssl_xp_ssl;
-pub mod ext_curl_interface;
-pub mod ext_curl_multi;
-pub mod ext_curl_share;
-pub mod ext_curl_curl_file;
+pub use php_c2rust_curl::ext_curl_interface; // pure-Rust line: crates/curl
+pub use php_c2rust_curl::ext_curl_multi; // pure-Rust line: crates/curl
+pub use php_c2rust_curl::ext_curl_share; // pure-Rust line: crates/curl
+pub use php_c2rust_curl::ext_curl_curl_file; // pure-Rust line: crates/curl
 pub use php_c2rust_zip::ext_zip_php_zip; // pure-Rust line: crates/zip
 pub use php_c2rust_zip::ext_zip_zip_stream; // pure-Rust line: crates/zip
 pub mod ext_dom_attr;
@@ -194,10 +194,10 @@ pub mod ext_lexbor_strtod;
 pub mod ext_lexbor_memory;
 pub use php_c2rust_gd::ext_gd_gd; // pure-Rust line: crates/gd
 pub use php_c2rust_gd::ext_gd_gd_compat; // pure-Rust line: crates/gd
-pub mod ext_filter_filter;
-pub mod ext_filter_callback_filter;
-pub mod ext_filter_logical_filters;
-pub mod ext_filter_sanitizing_filters;
+pub use php_c2rust_filter::ext_filter_filter; // pure-Rust line: crates/filter
+pub use php_c2rust_filter::ext_filter_callback_filter; // pure-Rust line: crates/filter
+pub use php_c2rust_filter::ext_filter_logical_filters; // pure-Rust line: crates/filter
+pub use php_c2rust_filter::ext_filter_sanitizing_filters; // pure-Rust line: crates/filter
 pub mod ext_phar_dirstream;
 pub mod ext_phar_func_interceptors;
 pub mod ext_phar_phar;

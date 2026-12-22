@@ -462,11 +462,12 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   php-test 刷新构建（php-rust-r562 树 ext rustc RSS 约 4.5G）
   争内存 OOM 杀，等空窗约 18 分钟后同配方 RC=0（1m54s）；
   新拆 crate 加入 opt-level=0/codegen-units=64 配方名单后
-  构建稳定在 2 分钟级。度量 unsafe 101,363 → 101,400
-  （R563 合并带入 +24、新 lib.rs 文档字样 +13，改造本身持平
+  构建稳定在 2 分钟级。度量 unsafe 101,363 → 101,404
+  （R563 合并带入 +24、新 lib.rs 文档字样 +17，改造本身持平
   ——收益在结构隔离）、extern "C" 99,715 → 99,718、
-  *mut 535,273 → 535,336（合并带入）。下一步：继续拆
-  zlib/libxml/curl/filter（3/3/4/4 TU）与 session/sockets/
+  *mut 535,273 → 535,336（合并带入）。批次 4 zlib（3 TU + gzip_reader
+  助手，zlib-rs 依赖随迁）/libxml/curl/filter（3/4/4 TU）
+  同法拆分并验证推送。下一步：继续拆 session/sockets/
   openssl/soap（5/5/6/7 TU），其后 phar/mysqli/dba/fileinfo/
   bcmath/mysqlnd/pdo/dom/mbstring/lexbor 大组；ctype 拆分前
   先评估 locale 语义；约 09:18 CST 检查点合并主线 R564+

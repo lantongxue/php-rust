@@ -1,0 +1,13 @@
+[package]
+name = "php-c2rust-zlib"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/zlib translation (3 TUs + gzip_reader helper) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: zlib-rs via crates/ext"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_zlib"
+path = "src/lib.rs"
+
+[dependencies]
+zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }

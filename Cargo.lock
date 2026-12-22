@@ -137,6 +137,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "php-c2rust-curl"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-date"
 version = "0.1.0"
 
@@ -158,15 +162,18 @@ version = "0.1.0"
 dependencies = [
  "php-c2rust-bz2",
  "php-c2rust-calendar",
+ "php-c2rust-curl",
  "php-c2rust-enchant",
  "php-c2rust-exif",
  "php-c2rust-ffi",
+ "php-c2rust-filter",
  "php-c2rust-ftp",
  "php-c2rust-gd",
  "php-c2rust-gettext",
  "php-c2rust-gmp",
  "php-c2rust-iconv",
  "php-c2rust-ldap",
+ "php-c2rust-libxml",
  "php-c2rust-odbc",
  "php-c2rust-pcntl",
  "php-c2rust-pgsql",
@@ -187,11 +194,16 @@ dependencies = [
  "php-c2rust-xmlwriter",
  "php-c2rust-xsl",
  "php-c2rust-zip",
+ "php-c2rust-zlib",
  "zlib-rs",
 ]
 
 [[package]]
 name = "php-c2rust-ffi"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-filter"
 version = "0.1.0"
 
 [[package]]
@@ -255,6 +267,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-lexbor-unicode"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-libxml"
 version = "0.1.0"
 
 [[package]]
@@ -371,6 +387,13 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-zip"
 version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-zlib"
+version = "0.1.0"
+dependencies = [
+ "zlib-rs",
+]
 
 [[package]]
 name = "php-calendar-algorithms"
