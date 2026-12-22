@@ -38,5 +38,10 @@ php-c2rust-gd = { path = "../gd" }
 php-c2rust-odbc = { path = "../odbc" }
 php-c2rust-pcntl = { path = "../pcntl" }
 php-c2rust-ffi = { path = "../ffi" }
+php-c2rust-readline = { path = "../readline" }
+php-c2rust-sodium = { path = "../sodium" }
+php-c2rust-tokenizer = { path = "../tokenizer" }
+php-c2rust-xml = { path = "../xml" }
+php-c2rust-xsl = { path = "../xsl" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }

@@ -119,8 +119,8 @@ pub mod ext_sockets_sendrecvmsg;
 pub mod ext_libxml_libxml;
 pub mod ext_libxml_mime_sniff;
 pub mod ext_libxml_image_svg;
-pub mod ext_xml_xml;
-pub mod ext_xml_compat;
+pub use php_c2rust_xml::ext_xml_xml; // pure-Rust line: crates/xml
+pub use php_c2rust_xml::ext_xml_compat; // pure-Rust line: crates/xml
 pub use php_c2rust_simplexml::ext_simplexml_simplexml; // pure-Rust line: crates/simplexml
 pub use php_c2rust_xmlreader::ext_xmlreader_php_xmlreader; // pure-Rust line: crates/xmlreader
 pub use php_c2rust_xmlwriter::ext_xmlwriter_php_xmlwriter; // pure-Rust line: crates/xmlwriter
@@ -211,7 +211,7 @@ pub mod ext_phar_zip;
 // (php-c2rust-iconv); re-exported here so existing paths keep
 // working.
 pub use php_c2rust_iconv::ext_iconv_iconv;
-pub mod ext_tokenizer_tokenizer;
+pub use php_c2rust_tokenizer::ext_tokenizer_tokenizer; // pure-Rust line: crates/tokenizer
 #[cfg(unix)]
 pub use php_c2rust_pcntl::ext_pcntl_pcntl; // pure-Rust line: crates/pcntl
 #[cfg(unix)]
@@ -219,8 +219,8 @@ pub use php_c2rust_pcntl::ext_pcntl_php_signal; // pure-Rust line: crates/pcntl
 #[cfg(unix)]
 pub use php_c2rust_posix::ext_posix_posix; // pure-Rust line: crates/posix
 // Round 527: sodium (2 TUs) + calendar (8 TUs) + exif (1 TU).
-pub mod ext_sodium_libsodium;
-pub mod ext_sodium_sodium_pwhash;
+pub use php_c2rust_sodium::ext_sodium_libsodium; // pure-Rust line: crates/sodium
+pub use php_c2rust_sodium::ext_sodium_sodium_pwhash; // pure-Rust line: crates/sodium
 // Pure-Rust line: ext/calendar split into crates/calendar
 // (php-c2rust-calendar); re-exported here so existing paths keep
 // working.
@@ -262,7 +262,7 @@ pub mod ext_bcmath_libbcmath_src_sqrt;
 pub mod ext_bcmath_libbcmath_src_str2num;
 pub mod ext_bcmath_libbcmath_src_sub;
 pub mod ext_bcmath_libbcmath_src_zero;
-pub mod ext_tokenizer_tokenizer_data;
+pub use php_c2rust_tokenizer::ext_tokenizer_tokenizer_data; // pure-Rust line: crates/tokenizer
 pub use php_c2rust_gmp::ext_gmp_gmp; // pure-Rust line: crates/gmp
 pub mod ext_fileinfo_fileinfo;
 pub mod ext_fileinfo_php_libmagic;
@@ -294,8 +294,8 @@ pub mod ext_soap_php_schema;
 pub mod ext_soap_php_sdl;
 pub mod ext_soap_php_xml;
 // Round 532: ext/xsl (2 C TUs, oracle rebuilt --with-xsl).
-pub mod ext_xsl_php_xsl;
-pub mod ext_xsl_xsltprocessor;
+pub use php_c2rust_xsl::ext_xsl_php_xsl; // pure-Rust line: crates/xsl
+pub use php_c2rust_xsl::ext_xsl_xsltprocessor; // pure-Rust line: crates/xsl
 // Round 533: ext/ftp (2 C TUs, oracle rebuilt --enable-ftp,
 // FTPS via the already-landed openssl).
 pub use php_c2rust_ftp::ext_ftp_ftp; // pure-Rust line: crates/ftp
@@ -379,8 +379,8 @@ pub mod ext_pdo_dblib_dblib_stmt;
 // 8.2 .debs libreadline-dev + libreadline8t64 + libncurses-dev
 // + libtinfo6 in tmp/r542/debs, extracted to tmp/r542/root;
 // NOT libedit, both sides).
-pub mod ext_readline_readline;
-pub mod ext_readline_readline_cli;
+pub use php_c2rust_readline::ext_readline_readline; // pure-Rust line: crates/readline
+pub use php_c2rust_readline::ext_readline_readline_cli; // pure-Rust line: crates/readline
 // Round 543: ext/bz2 (2 C TUs c2rust-translated; oracle
 // rebuilt --with-bz2, system libbz2 1.0.8 dev present
 // /usr/include/bzlib.h + libbz2.so).

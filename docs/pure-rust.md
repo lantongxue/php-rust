@@ -445,3 +445,29 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   （R563 .phpt 分片在跑未推送），本轮无合并；度量 unsafe
   101,350 → 101,363（新 lib.rs 文档字样，改造本身持平——
   收益在结构隔离）、extern "C" 99,715、*mut 535,273。
+- 第 9 轮（2026-12-23）：继续组批拆 crates/ext 扩展为独立
+  crate（ext 留 re-export）：批次 1 `c09cf41` ldap/pgsql/snmp/
+  sqlite3（各 1 TU）；批次 2 `6adfcd9` ffi（2 TU + 仅 ffi 使用的
+  f128 助手一并迁入）/gd/odbc/pcntl（各 2 TU）；合并主线 R563
+  （d8233a3，OPcache JIT stage 5 ir_gcm）双亲 merge `6220c36`，
+  零冲突，README pure 状态更新至 R563，构建 RC=0、php -m
+  71 模块、hash+calendar .phpt 各 40 双边一致；批次 3
+  readline/sodium/tokenizer/xml/xsl（各 2 TU）。crate 总数
+  43 → 56，forbid crate 仍 9 个。libldap/libpq/libnetsnmp/
+  libsqlite3/libffi/libgd/libodbc/libreadline/libsodium/libxml2/
+  libxslt 的原生 link 行暂仍由 crates/ext build.rs 发出，登记
+  待随各 crate 隔离层一并迁走。每批 oracle 冒烟逐字节一致、
+  相关 .phpt 切片（每扩展至多 40 个）双边一致（含双边同失败
+  项）、php -m 71 模块。插曲如实记录：批次 3 首构建被并行
+  php-test 刷新构建（php-rust-r562 树 ext rustc RSS 约 4.5G）
+  争内存 OOM 杀，等空窗约 18 分钟后同配方 RC=0（1m54s）；
+  新拆 crate 加入 opt-level=0/codegen-units=64 配方名单后
+  构建稳定在 2 分钟级。度量 unsafe 101,363 → 101,400
+  （R563 合并带入 +24、新 lib.rs 文档字样 +13，改造本身持平
+  ——收益在结构隔离）、extern "C" 99,715 → 99,718、
+  *mut 535,273 → 535,336（合并带入）。下一步：继续拆
+  zlib/libxml/curl/filter（3/3/4/4 TU）与 session/sockets/
+  openssl/soap（5/5/6/7 TU），其后 phar/mysqli/dba/fileinfo/
+  bcmath/mysqlnd/pdo/dom/mbstring/lexbor 大组；ctype 拆分前
+  先评估 locale 语义；约 09:18 CST 检查点合并主线 R564+
+  （如有新推送）。
