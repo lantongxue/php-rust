@@ -175,13 +175,17 @@ dependencies = [
  "php-c2rust-ldap",
  "php-c2rust-libxml",
  "php-c2rust-odbc",
+ "php-c2rust-openssl",
  "php-c2rust-pcntl",
  "php-c2rust-pgsql",
  "php-c2rust-posix",
  "php-c2rust-readline",
+ "php-c2rust-session",
  "php-c2rust-shmop",
  "php-c2rust-simplexml",
  "php-c2rust-snmp",
+ "php-c2rust-soap",
+ "php-c2rust-sockets",
  "php-c2rust-sodium",
  "php-c2rust-sqlite3",
  "php-c2rust-sysvmsg",
@@ -278,6 +282,10 @@ name = "php-c2rust-odbc"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-openssl"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-pcntl"
 version = "0.1.0"
 
@@ -305,6 +313,10 @@ name = "php-c2rust-redis"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-session"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-shmop"
 version = "0.1.0"
 
@@ -318,6 +330,14 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-snmp"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-soap"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-sockets"
 version = "0.1.0"
 
 [[package]]

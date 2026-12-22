@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-openssl"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/openssl translation (6 TUs) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: libssl/libcrypto (OpenSSL)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_openssl"
+path = "src/lib.rs"
+
+[dependencies]

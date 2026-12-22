@@ -47,5 +47,9 @@ php-c2rust-libxml = { path = "../libxml" }
 php-c2rust-curl = { path = "../curl" }
 php-c2rust-filter = { path = "../filter" }
 php-c2rust-zlib = { path = "../zlib" }
+php-c2rust-session = { path = "../session" }
+php-c2rust-sockets = { path = "../sockets" }
+php-c2rust-openssl = { path = "../openssl" }
+php-c2rust-soap = { path = "../soap" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }

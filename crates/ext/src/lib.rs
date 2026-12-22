@@ -106,16 +106,16 @@ pub use php_c2rust_zlib::ext_zlib_zlib_fopen_wrapper; // pure-Rust line: crates/
 #[cfg(unix)]
 pub use php_c2rust_zlib::gzip_reader; // pure-Rust line: crates/zlib
 pub use php_c2rust_zlib::ext_zlib_zlib_filter; // pure-Rust line: crates/zlib
-pub mod ext_session_session;
-pub mod ext_session_mod_files;
-pub mod ext_session_mod_user;
-pub mod ext_session_mod_user_class;
-pub mod ext_session_mod_mm;
-pub mod ext_sockets_sockets;
-pub mod ext_sockets_multicast;
-pub mod ext_sockets_conversions;
-pub mod ext_sockets_sockaddr_conv;
-pub mod ext_sockets_sendrecvmsg;
+pub use php_c2rust_session::ext_session_session; // pure-Rust line: crates/session
+pub use php_c2rust_session::ext_session_mod_files; // pure-Rust line: crates/session
+pub use php_c2rust_session::ext_session_mod_user; // pure-Rust line: crates/session
+pub use php_c2rust_session::ext_session_mod_user_class; // pure-Rust line: crates/session
+pub use php_c2rust_session::ext_session_mod_mm; // pure-Rust line: crates/session
+pub use php_c2rust_sockets::ext_sockets_sockets; // pure-Rust line: crates/sockets
+pub use php_c2rust_sockets::ext_sockets_multicast; // pure-Rust line: crates/sockets
+pub use php_c2rust_sockets::ext_sockets_conversions; // pure-Rust line: crates/sockets
+pub use php_c2rust_sockets::ext_sockets_sockaddr_conv; // pure-Rust line: crates/sockets
+pub use php_c2rust_sockets::ext_sockets_sendrecvmsg; // pure-Rust line: crates/sockets
 pub use php_c2rust_libxml::ext_libxml_libxml; // pure-Rust line: crates/libxml
 pub use php_c2rust_libxml::ext_libxml_mime_sniff; // pure-Rust line: crates/libxml
 pub use php_c2rust_libxml::ext_libxml_image_svg; // pure-Rust line: crates/libxml
@@ -124,12 +124,12 @@ pub use php_c2rust_xml::ext_xml_compat; // pure-Rust line: crates/xml
 pub use php_c2rust_simplexml::ext_simplexml_simplexml; // pure-Rust line: crates/simplexml
 pub use php_c2rust_xmlreader::ext_xmlreader_php_xmlreader; // pure-Rust line: crates/xmlreader
 pub use php_c2rust_xmlwriter::ext_xmlwriter_php_xmlwriter; // pure-Rust line: crates/xmlwriter
-pub mod ext_openssl_openssl;
-pub mod ext_openssl_openssl_backend_common;
-pub mod ext_openssl_openssl_backend_v1;
-pub mod ext_openssl_openssl_backend_v3;
-pub mod ext_openssl_openssl_pwhash;
-pub mod ext_openssl_xp_ssl;
+pub use php_c2rust_openssl::ext_openssl_openssl; // pure-Rust line: crates/openssl
+pub use php_c2rust_openssl::ext_openssl_openssl_backend_common; // pure-Rust line: crates/openssl
+pub use php_c2rust_openssl::ext_openssl_openssl_backend_v1; // pure-Rust line: crates/openssl
+pub use php_c2rust_openssl::ext_openssl_openssl_backend_v3; // pure-Rust line: crates/openssl
+pub use php_c2rust_openssl::ext_openssl_openssl_pwhash; // pure-Rust line: crates/openssl
+pub use php_c2rust_openssl::ext_openssl_xp_ssl; // pure-Rust line: crates/openssl
 pub use php_c2rust_curl::ext_curl_interface; // pure-Rust line: crates/curl
 pub use php_c2rust_curl::ext_curl_multi; // pure-Rust line: crates/curl
 pub use php_c2rust_curl::ext_curl_share; // pure-Rust line: crates/curl
@@ -286,13 +286,13 @@ pub mod ext_fileinfo_libmagic_print;
 pub mod ext_fileinfo_libmagic_readcdf;
 pub mod ext_fileinfo_libmagic_softmagic;
 // Round 531: ext/soap (7 C TUs, oracle rebuilt --enable-soap).
-pub mod ext_soap_soap;
-pub mod ext_soap_php_encoding;
-pub mod ext_soap_php_http;
-pub mod ext_soap_php_packet_soap;
-pub mod ext_soap_php_schema;
-pub mod ext_soap_php_sdl;
-pub mod ext_soap_php_xml;
+pub use php_c2rust_soap::ext_soap_soap; // pure-Rust line: crates/soap
+pub use php_c2rust_soap::ext_soap_php_encoding; // pure-Rust line: crates/soap
+pub use php_c2rust_soap::ext_soap_php_http; // pure-Rust line: crates/soap
+pub use php_c2rust_soap::ext_soap_php_packet_soap; // pure-Rust line: crates/soap
+pub use php_c2rust_soap::ext_soap_php_schema; // pure-Rust line: crates/soap
+pub use php_c2rust_soap::ext_soap_php_sdl; // pure-Rust line: crates/soap
+pub use php_c2rust_soap::ext_soap_php_xml; // pure-Rust line: crates/soap
 // Round 532: ext/xsl (2 C TUs, oracle rebuilt --with-xsl).
 pub use php_c2rust_xsl::ext_xsl_php_xsl; // pure-Rust line: crates/xsl
 pub use php_c2rust_xsl::ext_xsl_xsltprocessor; // pure-Rust line: crates/xsl
