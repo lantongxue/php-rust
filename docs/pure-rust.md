@@ -207,3 +207,15 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   unsafe 101,822 持平、extern "C" 99,888 持平、*mut
   537,472（-3）。20:12 CST 检查点时主线仍为 R560
   43644ff，无新轮可合并；下一检查点约 22:12 CST。
+  批次 4：MurmurHash3 128 位 x86/x64 流式内核抽入
+  hash-algorithms 新模块 murmur128（forbid crate 内，
+  h/carry 布局与 carry 低半字节缓冲计数与 C 原版逐字
+  一致，serialize 不变，单测 3 个含 oracle 向量与分片
+  一致性），src/ext_hash_murmur_pmurhash128.rs 由 705 行
+  缩为薄适配。构建等主线分片约 18 分钟后 RC=0（3m52s）。
+  oracle 冒烟 33 行逐字节一致（murmur3a/c/f 长度
+  0..1000、seed、hash_copy、serialize 往返）；hash
+  .phpt 86 个 oracle=rust 77 过/2 双边同失败/7 跳。
+  度量：unsafe 101,818（-4）、extern "C" 99,883（-5）、
+  *mut 537,460（-12）。hash 剩余未抽：gost、haval、
+  ripemd、snefru、tiger、whirlpool、sha3 胶水层。
