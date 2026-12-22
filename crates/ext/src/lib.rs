@@ -207,7 +207,10 @@ pub mod ext_phar_stream;
 pub mod ext_phar_tar;
 pub mod ext_phar_util;
 pub mod ext_phar_zip;
-pub mod ext_iconv_iconv;
+// Pure-Rust line: ext/iconv split into crates/iconv
+// (php-c2rust-iconv); re-exported here so existing paths keep
+// working.
+pub use php_c2rust_iconv::ext_iconv_iconv;
 pub mod ext_tokenizer_tokenizer;
 #[cfg(unix)]
 pub mod ext_pcntl_pcntl;
@@ -333,7 +336,10 @@ pub mod main_php_odbc_utils;
 // Round 537: ext/tidy (1 C TU; oracle rebuilt
 // --with-tidy=<tmp/r537/root/usr>, libtidy 5.6.0 .debs
 // libtidy-dev + libtidy5deb1 in tmp/r537/debs).
-pub mod ext_tidy_tidy;
+// Pure-Rust line: ext/tidy split into crates/tidy
+// (php-c2rust-tidy); re-exported here so existing paths keep
+// working.
+pub use php_c2rust_tidy::ext_tidy_tidy;
 // Round 538: ext/pdo_firebird (3 C TUs c2rust-translated +
 // pdo_firebird_utils.cpp hand-translated, FB_API_VER 30 so the
 // tz wrappers are compiled out both sides; oracle rebuilt
@@ -356,7 +362,10 @@ pub mod ext_snmp_snmp;
 // libhunspell-1.7-0 + libaspell15 in tmp/r540/debs, extracted
 // to tmp/r540/root; provider/ordering/hunspell-dict dirs
 // symlinked into /usr so both sides load the same providers).
-pub mod ext_enchant_enchant;
+// Pure-Rust line: ext/enchant split into crates/enchant
+// (php-c2rust-enchant); re-exported here so existing paths keep
+// working.
+pub use php_c2rust_enchant::ext_enchant_enchant;
 // Round 541: ext/pdo_dblib (3 C TUs c2rust-translated,
 // PDO_DBLIB_FLAVOUR="freetds"; oracle rebuilt
 // --with-pdo-dblib=<tmp/r541/root/usr>, FreeTDS 1.3.17 .debs
@@ -389,7 +398,10 @@ pub mod ext_pdo_odbc_odbc_stmt;
 // oracle rebuilt --with-gettext, glibc libintl present
 // (/usr/include/libintl.h, symbols in libc, no -lintl
 // either side)).
-pub mod ext_gettext_gettext;
+// Pure-Rust line: ext/gettext split into crates/gettext
+// (php-c2rust-gettext); re-exported here so existing paths keep
+// working.
+pub use php_c2rust_gettext::ext_gettext_gettext;
 // Round 546: ext/sysvshm + ext/sysvmsg + ext/shmop +
 // ext/sysvsem (4 C TUs c2rust-translated; oracle rebuilt
 // --enable-sysvshm --enable-sysvmsg --enable-shmop

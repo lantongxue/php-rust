@@ -141,14 +141,22 @@ name = "php-c2rust-dl-test"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-enchant"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-ext"
 version = "0.1.0"
 dependencies = [
  "php-c2rust-calendar",
+ "php-c2rust-enchant",
+ "php-c2rust-gettext",
+ "php-c2rust-iconv",
  "php-c2rust-shmop",
  "php-c2rust-sysvmsg",
  "php-c2rust-sysvsem",
  "php-c2rust-sysvshm",
+ "php-c2rust-tidy",
  "zlib-rs",
 ]
 
@@ -158,6 +166,14 @@ version = "0.1.0"
 dependencies = [
  "libc",
 ]
+
+[[package]]
+name = "php-c2rust-gettext"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-iconv"
+version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-imagick"
@@ -232,6 +248,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-sysvshm"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-tidy"
 version = "0.1.0"
 
 [[package]]
