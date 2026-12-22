@@ -123,3 +123,4 @@ pub mod tiger;
 pub mod snefru;
 pub mod haval;
 pub mod gost;
+pub mod sha3;

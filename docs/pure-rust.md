@@ -321,3 +321,24 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   535,153（-37）；forbid crate 9 个。hash 剩余未抽：
   sha3 胶水层。23:43 检查点：主线仍 R561、无新推送，
   不合并（上次合并 21:43 R561，零落后）。
+  第 6 轮批次 1（2026-12-23 00:08 CST）：SHA-3 胶水层
+  收官 hash 抽取。Keccak hash-instance 逻辑
+  （Initialize/Update 含 partial-bit 尾字节处理/Final/
+  Squeeze）抽入 hash-algorithms 新模块 sha3（forbid
+  crate 内；上下文布局 sponge state/rate/byteIOIndex/
+  squeezing、fixedOutputLength、delimitedSuffix 与 C
+  上下文逐字段一致、尾部填充保持 PHP_SHA3_CTX 224
+  字节、serialize spec b200IiIIB 不变，单测 2 个含
+  四变体 oracle 向量与分片一致性），
+  src/ext_hash_sha3.rs 删除 Keccak_Hash* extern 声明、
+  Init/Update/Final 直调安全内核（1531→1465 行，余为
+  类型声明与 ops 表），ext_hash_sha3_keccakhash.rs
+  161→63 行薄适配（导出符号签名不变）。构建同配方
+  RC=0（11m47s，CPU 节流）。oracle 冒烟 77 行逐字节
+  一致（四变体长度 0..4096、raw、hash_copy、
+  serialize 往返、hmac、分片）；hash .phpt 86 个
+  oracle=rust 77 过/2 双边同失败/7 跳。度量：unsafe
+  101,275（+1，注释字样）、extern "C" 99,698（-1）、
+  *mut 535,157（+4）；forbid crate 9 个。hash 算法
+  抽取至此完成；下一步 standard strip_tags 内核或
+  拆 crates/ext 小扩展。下一检查点约 01:43 CST。
