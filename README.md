@@ -10,37 +10,35 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-22，第 562 轮）
+## 当前状态（2026-12-22，第 563 轮）
 
-- 第 562 轮完成：**OPcache JIT 第 4 阶段 ir_cfg +
-  ir_dump**（JIT 本身仍降级禁用，不假装启用）。
-  ir_cfg.c（2,219 行，CFG 构建/支配树/循环查找/
-  基本块调度）→ `ext_opcache_jit_ir_cfg.rs`
-  （2,432 行，8 符号）；ir_dump.c（781 行，调试
-  转储全集）→ `ext_opcache_jit_ir_dump.rs`
-  （1,126 行，7 符号）；共享辅助进
-  `ext_opcache_jit_ir.rs`（5,943 → 6,157 行）。
-  nm 核实 C 版 15 个导出符号全落地（15/15），无
+- 第 563 轮完成：**OPcache JIT 第 5 阶段 ir_gcm**
+  （JIT 本身仍降级禁用，不假装启用）。
+  ir_gcm.c（1,519 行，GCM 全局代码移动 + 调度器 +
+  ir_build_prev_refs）→ `ext_opcache_jit_ir_gcm.rs`
+  （1,711 行，3 符号）；共享辅助进
+  `ext_opcache_jit_ir.rs`（6,157 → 6,221 行）。
+  nm 核实 C 版 3 个导出符号全落地（3/3），无
   stub（gen-shim 只剩 zend_jit_op_array/script/
   blacklist_function 三个降级 abort）。单元探针与
-  独立编译的 C 版 IR 库逐字节一致（31,291 行）。
-- 本地测试 **1,193/1,193**（A 765 含新 e2e、
-  B 339、小目标 89；基线首跑 1,191/1,192 含 R65
-  抖动；final 首跑被服务重启打断，恢复环境后重建
-  重跑完整，如实记录）。
+  独立编译的 C 版 IR 库逐字节一致（33,603 行）。
+- 本地测试 **1,194/1,194**（A 766 含新 e2e、
+  B 339、小目标 89；基线 1,193/1,193；本轮两次
+  服务重启打断 baseline 构建与 .phpt 分片，恢复
+  环境后重跑完整，如实记录）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**
   （只剩 com_dotnet，Windows-only，明确不做）。
   全量首跑：C 版 19,680 过 / 307 失败 / 2,778 跳过，
-  Rust 版 19,682 / 305，Rust 独有失败首跑 **2**
-  （均为并行 CPU 饥饿下 60s 超时：curl bug45161、
-  ldap_free_result_basic；ldap+curl 组与 curl 单组
-  重跑均转绿，稳态 0；C 版独有失败 4 个；opcache
-  分片双边 321/0/754 一致）。
-- 下一步：JIT 其后 ir_gcm/ir_sccp/ir_ra 与
-  ir_emit/DynASM 决策，仍在降级禁用之后；phpinfo
-  Rust 标识与 H11 退出码在 JIT 完成后紧接着做。
-  框架路线 Composer → Laravel → Symfony →
-  WordPress 已走完，WordPress 剩余组亦已收尾。
+  Rust 版 19,681 / 306，Rust 独有失败首跑 **1**
+  （standard bug70198 并行下连接被拒，单跑转绿，
+  稳态 0；C 版独有失败 2 个；opcache 分片双边
+  321/0/754 一致）。
+- 下一步：JIT 第 6 阶段 ir_sccp.c（3,943 行），
+  其后 ir_ra 与 ir_emit/DynASM 决策，仍在降级
+  禁用之后；phpinfo Rust 标识与 H11 退出码在
+  JIT 完成后紧接着做。框架路线 Composer →
+  Laravel → Symfony → WordPress 已走完，WordPress
+  剩余组亦已收尾。
 
 ## refactor/pure-rust 纯 Rust 线
 
@@ -50,10 +48,12 @@
 基线度量、原生库登记与队列见
 [docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
 [docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
-2026-12-23 已合并主线至 R562（`1694a3f`），与主线零落后；
-unsafe 出现 101,350 处（主线 JIT 新代码带入为主），
-forbid(unsafe_code) safe crate 9 个，crate 总数 30
-（calendar/sysvmsg/sysvsem/sysvshm/shmop 已拆独立 crate）。
+2026-12-23 已合并主线至 R563（`d8233a3`），与主线零落后；
+unsafe 出现 101,395 处（主线 JIT 新代码带入为主），
+forbid(unsafe_code) safe crate 9 个，crate 总数 51
+（calendar/sysv 家族/gettext/enchant/tidy/iconv/bz2/ftp/zip/
+exif/gmp/posix/simplexml/xmlreader/xmlwriter/ldap/pgsql/snmp/
+sqlite3/ffi/gd/odbc/pcntl 已拆独立 crate）。
 
 ## 已落地
 
@@ -61,7 +61,7 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 （含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，含 FastCGI `-b`
 accept loop 与 stdin socket 模式）、phpdbg SAPI（`phpdbg`，断点/
 watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/
-worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 3/3b/4 阶段 ir_strtab/patch/perf/save/check + ir.c 全部 163 符号含折叠引擎 + ir_cfg/ir_dump 15 符号已落地），以及扩展：
+worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 1–5 阶段 ir_strtab/patch/perf/save/check + ir.c 全部 163 符号含折叠引擎 + ir_cfg/ir_dump 15 符号 + ir_gcm 3 符号已落地），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、

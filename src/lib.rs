@@ -258,3 +258,4 @@ pub mod ext_opcache_jit_ir_save;
 pub mod ext_opcache_jit_ir_check;
 pub mod ext_opcache_jit_ir_cfg;
 pub mod ext_opcache_jit_ir_dump;
+pub mod ext_opcache_jit_ir_gcm;

@@ -18873,3 +18873,91 @@ this round. Push scope: src/ext_opcache_jit_ir.rs,
 src/ext_opcache_jit_ir_cfg.rs,
 src/ext_opcache_jit_ir_dump.rs, src/lib.rs, README,
 NOTES.
+
+Round 563 (2026-12-22): OPcache JIT stage 5 — ir_gcm.c
+translated and compile-wired behind the degrade.
+Deviation recorded again: phpinfo Rust identifier + H11
+exit-code fix remain queued behind the JIT stages (user
+decision 2026-12-22: JIT first, then phpinfo/H11).
+
+Scope: ir_gcm.c (1,519 lines: GCM global code motion
+schedule-early/late, LCA, best-block selection with
+LICM/OSR-entry guards, partially-dead node splitting
+with clones, the scheduler with BB-order fixing, stable
+topological sort, IR buffer rebuild with constant
+compaction, operand swapping per folding rules, binding
+translation, ir_build_prev_refs) ->
+src/ext_opcache_jit_ir_gcm.rs (1,711 lines, 3 exported
+symbols ir_gcm/ir_schedule/ir_build_prev_refs); shared
+helpers in ext_opcache_jit_ir.rs (6,157 -> 6,221 lines:
+IR_BB_HAS_PHI/PI/PARAM/VAR, ir_sparse_set family,
+ir_insn_len); lib.rs wires the module. IR_GCM_SPLIT and
+IR_SCHEDULE_SWAP_OPS are 1 in C; the #if 0
+comparison-fusion guard and ir_fix_bb_order early-out
+map to nothing; IR_DEBUG prints/ir_schedule_print_list/
+ir_gcm_dominates map to nothing (dominates assert kept
+as debug_assert over the same walk). nm against the C
+ir_gcm.o: all 3 exported symbols present in the Rust
+binary (3/3). No stubs, no fake enable: gen-shim
+literal check still exactly the three
+zend_jit_op_array/script/blacklist_function abort
+stubs; tracing/function probes still degrade with
+enabled/on false, buffer 0/0, disable/bogus identical
+to oracle.
+
+Unit probe vs C: extended probe (gcm_single,
+gcm_diamond_loop, gcm_split, gcm_loop_entry with and
+without binding, gcm_irreducible, gcm_nested_loops;
+each build_cfg/dominators/find_loops/gcm/
+build_prev_refs/schedule with raw insn/BB/binding dumps
+plus ir_dump family) against the standalone C IR
+library; outputs byte-identical, 33,603 lines, same
+md5 (42eefa1ae52a4be0cef6878bb1ad08e1 both sides).
+Probe artifacts fixed on the probe side only, recorded
+plainly: C printf argument evaluation printed flags2
+before ir_find_loops ran (sequenced both sides);
+constant op1 (prev_const/uninitialized) and prev_ref
+of split clones outside every BB range are uninit
+memory on both sides (masked in dump_raw); the Rust
+probe allocated ctx->binding with libc calloc while
+ir_free releases it with ir_mem_free/efree (heap
+corruption abort; switched to ir_mem_calloc). No
+translation change resulted from any of the three.
+
+Local tests: a service restart killed the previous
+worker mid-baseline-build and dropped the dev symlinks
++ servers; env restored (symlinks, PostgreSQL, LDAP,
+snmpd, MariaDB; workspace o+x needed for PostgreSQL).
+Baseline rebuilt and run complete: 1,193/1,193
+(A 765, B 339, small 89). Final builds all RC=0
+(4 bins + cdylibs, small, A, B scanner opt-level=0
+codegen-units=64, env -u TMPDIR); final run
+1,194/1,194 — A 766/766 (new e2e
+round563_jit_stage5_ir_gcm passes), B 339/339,
+small 89/89. Scanner B md5 unchanged
+81f9e1ac7afef016cfd2b3cc0a734875.
+
+Merged .phpt (sum asserted 22,765, uncovered 39
+com_dotnet Windows-only explicitly not done): first
+chunk run was killed by a second service restart after
+phpdbg/snmp completed (kept); the rerun was then
+accidentally duplicated (two run-chunks processes
+writing the same chunk dirs), so both were killed and
+the remaining 17 chunks rerun once cleanly. Merged
+first complete run: oracle 19,680 pass / 307 fail /
+2,778 skip, Rust 19,681 / 306 / notrun 0, rust-only 1
+first run — ext/standard/tests/streams/bug70198.phpt
+rust connection-refused under parallel load; single
+rerun passes both sides, steady rust-only 0.
+Oracle-only 2 (proc_open_multiplex, bug54514),
+both-fail 305. Opcache chunk 1,075: oracle 321/0/754,
+Rust identical. First-run numbers kept.
+
+Next: JIT stage 6 — ir_sccp.c (3,943 lines), then
+ir_ra.c, the ir_emit.c/DynASM decision and the
+zend_jit TU, still behind the degrade; phpinfo Rust
+identifier + H11 right after JIT completion. Main
+only; refactor/pure-rust not touched this round.
+Push scope: src/ext_opcache_jit_ir.rs,
+src/ext_opcache_jit_ir_gcm.rs, src/lib.rs, README,
+NOTES.
