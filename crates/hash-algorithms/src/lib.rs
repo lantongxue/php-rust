@@ -120,3 +120,4 @@ pub mod keccak;
 pub mod ripemd;
 pub mod whirlpool;
 pub mod tiger;
+pub mod snefru;

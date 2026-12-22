@@ -272,3 +272,17 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   度量：unsafe 101,272（+9，注释字样）、extern "C"
   99,738（-2）、*mut 535,301（-88）；forbid crate 9 个。
   hash 剩余未抽：gost、haval、snefru、sha3 胶水层。
+  第 5 轮批次 4（2026-12-22 23:09 CST）：Snefru-256
+  流式内核抽入 hash-algorithms 新模块 snefru（forbid
+  crate 内；十六张 256 项 S-box 表合并存储，上下文
+  布局与 serialize spec l16l2bb32 不变，单测 2 个含
+  oracle 向量与分片一致性），src/ext_hash_snefru.rs
+  由 5509 行缩为薄适配（删约 4403 行）。构建前等主线
+  R562 构建空窗约 4 分钟，同配方 RC=0（12m25s，
+  CPU 节流下墙钟偏长）。oracle 冒烟 62 行逐字节一致
+  （snefru/snefru256 长度 0..1000、分片、hash_copy、
+  serialize 往返、hmac）；hash .phpt 86 个 oracle=rust
+  77 过/2 双边同失败/7 跳。度量：unsafe 101,276
+  （+4，注释字样）、extern "C" 99,736（-2）、*mut
+  535,279（-22）；forbid crate 9 个。hash 剩余未抽：
+  gost、haval、sha3 胶水层。
