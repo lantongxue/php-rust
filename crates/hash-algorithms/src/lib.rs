@@ -118,3 +118,4 @@ pub mod murmur3a;
 pub mod keccak;
 
 pub mod ripemd;
+pub mod whirlpool;

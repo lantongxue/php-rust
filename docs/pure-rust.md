@@ -242,3 +242,19 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   （-153）、*mut 535,410（-2,067）；forbid crate 9 个。
   hash 剩余未抽：gost、haval、snefru、tiger、
   whirlpool、sha3 胶水层。
+  第 5 轮批次 2（2026-12-22 22:44 CST）：Whirlpool
+  流式内核抽入 hash-algorithms 新模块 whirlpool（forbid
+  crate 内；C1..C7 表经脚本核对为 C0 的字节旋转、只存
+  C0 一张表；上下文布局与 serialize spec q8b32iib64
+  不变，位级缓冲与自定义 unserialize 校验逐字保留，
+  单测 2 个含 oracle 向量与分片一致性），
+  src/ext_hash_whirlpool.rs 由 3842 行缩为薄适配（删约
+  2722 行，主要是八张 256 项表）。构建首跑同批次 1
+  残留 derive 属性报错，修正后 RC=0（2m23s）。oracle
+  冒烟 40 行逐字节一致（长度 0..4096、分片、hash_copy、
+  serialize 往返、hmac）；hash .phpt 86 个 oracle=rust
+  77 过/2 双边同失败/7 跳。度量：unsafe 101,263
+  （+5，新增注释中的 unsafe_code 字样）、extern "C"
+  99,740（-1）、*mut 535,389（-21）；forbid crate 9 个。
+  hash 剩余未抽：gost、haval、snefru、tiger、sha3
+  胶水层。
