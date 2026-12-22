@@ -219,3 +219,11 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   度量：unsafe 101,818（-4）、extern "C" 99,883（-5）、
   *mut 537,460（-12）。hash 剩余未抽：gost、haval、
   ripemd、snefru、tiger、whirlpool、sha3 胶水层。
+  合并检查点（2026-12-22 21:43 CST，距上次合并约
+  3.5 小时）：主线 R561 9b6aa89（OPcache JIT 3b 折叠
+  引擎）双亲合并入 pure。冲突仅 NOTES.md（纯线第 1 轮
+  记录与主线 R561 记录并存保留）；README 跟随主线并
+  更新纯线状态至 R561。合并后度量：unsafe 101,835
+  （+17，主线 JIT 新代码带入）、extern "C" 99,894
+  （+11）、*mut 537,477（+17）；forbid crate 9 个。
+  下一检查点约 23:43 CST。

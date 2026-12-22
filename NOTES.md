@@ -18727,3 +18727,71 @@ getblock misaligned dereference (not touched by pure line
 before); read_unaligned fix + lexbor-encoding forbid(unsafe)
 prepared locally, rebuild validation queued as next round
 first item because parallel builders held memory.
+
+Round 561 (2026-12-22): OPcache JIT stage 3b — the
+folding engine, completing ir.c, translated and
+compile-wired behind the degrade. Deviation recorded
+again: phpinfo Rust identifier + H11 exit-code fix
+remain queued; this round was assigned JIT stage 3b
+per the R558-R560 staged plan.
+
+Scope: ir_folding/ir_fold/ir_fold0-3 with
+_ir_fold_cse/_ir_fold_cast (ir.c:861-1105), the
+ir_fold.h pattern table (3,599 lines; 993 patterns =
+995 IR_FOLD lines minus 2 commented out, in 306
+shared bodies) plus the generated ir_fold_hash.h
+semi-perfect hash (4,622 lines, 3,614 entries, 993
+nonzero), script-generated Rust from the C patterns
+(generator local only, anchored counts asserted),
+and the five direct ir_fold dependents left from
+stage 3: _ir_DIV, _ir_MOD, _ir_ADD_OFFSET, _ir_VLOAD,
+_ir_LOAD. src/ext_opcache_jit_ir.rs grows
+4,440 -> 5,943 lines. nm against the C ir.o: all
+163 of ir.c's exported symbols present (163/163).
+No stubs, no fake enable: gen-shim literal check
+still exactly the three zend_jit_op_array/script/
+blacklist_function abort stubs; tracing/function
+probes still degrade with enabled/on false, buffer
+0/0.
+
+Unit probe vs C: extended probe exercising the
+folding engine against the standalone C IR library;
+outputs byte-identical, 22,801 lines, same md5
+(ad735c3eb580167d3f0ef270871a11bc both sides).
+
+Local tests: baseline builds all RC=0; first
+baseline run 1,188/1,191 — A 760/763 (known R65
+server head-size flake NotConnected, plus round538
+firebird and round540 enchant environment failures
+after a service restart dropped the /usr firebird/
+enchant symlinks; all three pass on single rerun
+after env restore, baseline steady 1,191/1,191),
+B 339, small 89. Final builds all RC=0 (php/
+php-cgi/phpdbg/php-fpm, cdylibs, small, A, B with
+scanner opt-level=0 codegen-units=64); the final
+run was killed twice by service restarts mid-
+scanner-A, env (system symlinks, PostgreSQL,
+LDAP, snmpd, MariaDB, firebird/enchant links)
+restored each time and tests rerun on the same
+binaries: first complete 1,192/1,192 — A 764/764
+(new e2e round561_jit_stage3b_ir_folding passes),
+B 339/339, small 89/89. Scanner B md5 unchanged
+81f9e1ac7afef016cfd2b3cc0a734875.
+
+Merged .phpt (sum asserted 22,765, uncovered 39
+com_dotnet Windows-only explicitly not done):
+oracle 19,681 pass / 306 fail / 2,778 skip, Rust
+19,683 / 304 / notrun 0, rust-only 0 first run,
+oracle-only 2 (bug54514,
+optimizer_register_pass), both-fail 304. Opcache
+chunk 1,075: oracle 321/0/754, Rust identical.
+The rest3 chunk was killed by a service restart
+at a 3,650/5,145 checkpoint and rerun alone after
+env restore to completion; first-run numbers kept.
+
+Next: JIT stage 4 — ir_cfg/ir_dump/ir_gcm/ir_sccp/
+ir_ra and the ir_emit.c/DynASM decision, still
+behind the degrade; phpinfo Rust identifier + H11
+remain queued. Main only; refactor/pure-rust not
+touched this round. Push scope:
+src/ext_opcache_jit_ir.rs, README, NOTES.
