@@ -2225,70 +2225,32 @@ unsafe extern "C" fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: x
         ::core::mem::size_of::<xxh_u64>() as size_t,
     );
 }
-#[inline(always)]
 unsafe extern "C" fn XXH3_accumulate_512_sse2(
-    mut acc: *mut ::core::ffi::c_void,
-    mut input: *const ::core::ffi::c_void,
-    mut secret: *const ::core::ffi::c_void,
+    acc: *mut ::core::ffi::c_void,
+    input: *const ::core::ffi::c_void,
+    secret: *const ::core::ffi::c_void,
 ) {
-    let xacc: *mut __m128i = acc as *mut __m128i;
-    let xinput: *const __m128i = input as *const __m128i;
-    let xsecret: *const __m128i = secret as *const __m128i;
-    let mut i: size_t = 0;
-    i = 0 as size_t;
-    while i < (XXH_STRIPE_LEN as usize).wrapping_div(::core::mem::size_of::<__m128i>() as usize) {
-        let data_vec: __m128i = _mm_loadu_si128(xinput.offset(i as isize)) as __m128i;
-        let key_vec: __m128i = _mm_loadu_si128(xsecret.offset(i as isize)) as __m128i;
-        let data_key: __m128i = _mm_xor_si128(data_vec, key_vec) as __m128i;
-        let data_key_lo: __m128i = _mm_shuffle_epi32(
-            data_key,
-            (0 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                | (3 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                | (0 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | 1 as ::core::ffi::c_int,
-        );
-        let product: __m128i = _mm_mul_epu32(data_key, data_key_lo) as __m128i;
-        let data_swap: __m128i = _mm_shuffle_epi32(
-            data_vec,
-            (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                | (0 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                | (3 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | 2 as ::core::ffi::c_int,
-        );
-        let sum: __m128i = _mm_add_epi64(*xacc.offset(i as isize), data_swap) as __m128i;
-        *xacc.offset(i as isize) = _mm_add_epi64(product, sum);
-        i = i.wrapping_add(1);
-    }
+    // Safe scalar kernel in hash-algorithms; the SSE2 version
+    // dereferenced __m128i pointers into the 8-aligned
+    // accumulator and segfaulted on long inputs.
+    let acc_slice: &mut [u64; 8] = &mut *::core::ptr::slice_from_raw_parts_mut(acc as *mut u64, 8)
+        .cast::<[u64; 8]>();
+    let input_slice: &[u8; 64] =
+        &*::core::ptr::slice_from_raw_parts(input as *const u8, 64).cast::<[u8; 64]>();
+    let secret_slice: &[u8; 64] =
+        &*::core::ptr::slice_from_raw_parts(secret as *const u8, 64).cast::<[u8; 64]>();
+    php_hash_algorithms::xxh3::accumulate_512(acc_slice, input_slice, secret_slice);
 }
 #[inline(always)]
 unsafe extern "C" fn XXH3_scrambleAcc_sse2(
-    mut acc: *mut ::core::ffi::c_void,
-    mut secret: *const ::core::ffi::c_void,
+    acc: *mut ::core::ffi::c_void,
+    secret: *const ::core::ffi::c_void,
 ) {
-    let xacc: *mut __m128i = acc as *mut __m128i;
-    let xsecret: *const __m128i = secret as *const __m128i;
-    let prime32: __m128i = _mm_set1_epi32(XXH_PRIME32_1 as ::core::ffi::c_int) as __m128i;
-    let mut i: size_t = 0;
-    i = 0 as size_t;
-    while i < (XXH_STRIPE_LEN as usize).wrapping_div(::core::mem::size_of::<__m128i>() as usize) {
-        let acc_vec: __m128i = *xacc.offset(i as isize);
-        let shifted: __m128i = _mm_srli_epi64(acc_vec, 47 as ::core::ffi::c_int) as __m128i;
-        let data_vec: __m128i = _mm_xor_si128(acc_vec, shifted) as __m128i;
-        let key_vec: __m128i = _mm_loadu_si128(xsecret.offset(i as isize)) as __m128i;
-        let data_key: __m128i = _mm_xor_si128(data_vec, key_vec) as __m128i;
-        let data_key_hi: __m128i = _mm_shuffle_epi32(
-            data_key,
-            (0 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int
-                | (3 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-                | (0 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
-                | 1 as ::core::ffi::c_int,
-        );
-        let prod_lo: __m128i = _mm_mul_epu32(data_key, prime32) as __m128i;
-        let prod_hi: __m128i = _mm_mul_epu32(data_key_hi, prime32) as __m128i;
-        *xacc.offset(i as isize) =
-            _mm_add_epi64(prod_lo, _mm_slli_epi64(prod_hi, 32 as ::core::ffi::c_int));
-        i = i.wrapping_add(1);
-    }
+    let acc_slice: &mut [u64; 8] = &mut *::core::ptr::slice_from_raw_parts_mut(acc as *mut u64, 8)
+        .cast::<[u64; 8]>();
+    let secret_slice: &[u8; 64] =
+        &*::core::ptr::slice_from_raw_parts(secret as *const u8, 64).cast::<[u8; 64]>();
+    php_hash_algorithms::xxh3::scramble_acc(acc_slice, secret_slice);
 }
 #[inline(always)]
 unsafe extern "C" fn XXH3_initCustomSecret_sse2(

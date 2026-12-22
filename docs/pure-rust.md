@@ -193,3 +193,17 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   疑似 pure 既有问题，下一批定位修复。度量：unsafe
   101,822（-15）、extern "C" 99,888（-15）、*mut
   537,475（-35）。
+  批次 3：修复 xxh3 长输入 segfault。根因是
+  XXH3_accumulate_512_sse2/scrambleAcc_sse2 对 8 字节
+  对齐的累加器做对齐 SIMD 解引用；改为 hash-algorithms
+  xxh3 模块内安全标量内核 accumulate_512/scramble_acc
+  （forbid crate），适配层只做 slice 编组。构建等主线
+  R561 .phpt 全量分片约 1 小时 40 分，期间两次服务
+  重启中断等待脚本与锁（构建未开始、二进制未变），
+  主线空窗后同配方 RC=0（4m54s）。oracle 冒烟 46 行
+  逐字节一致（xxh3/xxh128 长度 0..4096、图案输入、
+  seed 长输入、copy 长输入、分片流式）；hash .phpt
+  86 个 oracle=rust 77 过/2 双边同失败/7 跳。度量：
+  unsafe 101,822 持平、extern "C" 99,888 持平、*mut
+  537,472（-3）。20:12 CST 检查点时主线仍为 R560
+  43644ff，无新轮可合并；下一检查点约 22:12 CST。

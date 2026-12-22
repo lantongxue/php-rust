@@ -35,3 +35,29 @@ mod tests {
         assert_eq!(fold_product(u64::MAX, u64::MAX), u64::MAX);
     }
 }
+
+/// XXH3_accumulate_512 scalar kernel (replaces the SSE2 path,
+/// whose aligned __m128i dereferences segfaulted on the
+/// 8-aligned accumulator): for each 64-bit lane, xor with the
+/// secret, add the low*high 32-bit product to the lane and
+/// the raw data to the neighbouring lane.
+pub fn accumulate_512(acc: &mut [u64; 8], input: &[u8; 64], secret: &[u8; 64]) {
+    for i in 0..8 {
+        let data = u64::from_le_bytes(input[i * 8..i * 8 + 8].try_into().unwrap());
+        let key = u64::from_le_bytes(secret[i * 8..i * 8 + 8].try_into().unwrap());
+        let data_key = data ^ key;
+        acc[i ^ 1] = acc[i ^ 1].wrapping_add(data);
+        acc[i] = acc[i].wrapping_add(
+            (data_key & 0xffff_ffff).wrapping_mul(data_key >> 32),
+        );
+    }
+}
+
+/// XXH3_scrambleAcc scalar kernel.
+pub fn scramble_acc(acc: &mut [u64; 8], secret: &[u8; 64]) {
+    for i in 0..8 {
+        let key = u64::from_le_bytes(secret[i * 8..i * 8 + 8].try_into().unwrap());
+        let data_key = (acc[i] ^ (acc[i] >> 47)) ^ key;
+        acc[i] = data_key.wrapping_mul(0x9E37_79B1);
+    }
+}
