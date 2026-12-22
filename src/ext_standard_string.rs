@@ -4472,114 +4472,44 @@ unsafe extern "C" fn php_random_default_engine() -> php_random_algo_with_state {
     raws.state = php_random_default_status();
     return raws;
 }
-static mut hexconvtab: [::core::ffi::c_char; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_char; 17]>(*b"0123456789abcdef\0")
-};
 unsafe extern "C" fn php_bin2hex(
-    mut old: *const ::core::ffi::c_uchar,
+    old: *const ::core::ffi::c_uchar,
     oldlen: size_t,
 ) -> *mut zend_string {
-    let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut i: size_t = 0;
-    let mut j: size_t = 0;
-    result = zend_string_safe_alloc(
+    let result = zend_string_safe_alloc(
         oldlen,
         (2 as size_t).wrapping_mul(::core::mem::size_of::<::core::ffi::c_char>() as size_t),
         0 as size_t,
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    j = 0 as size_t;
-    i = j;
-    while i < oldlen {
-        let fresh62 = j;
-        j = j.wrapping_add(1);
-        *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(fresh62 as isize) = hexconvtab
-            [(*old.offset(i as isize) as ::core::ffi::c_int >> 4 as ::core::ffi::c_int) as usize];
-        let fresh63 = j;
-        j = j.wrapping_add(1);
-        *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(fresh63 as isize) = hexconvtab
-            [(*old.offset(i as isize) as ::core::ffi::c_int & 15 as ::core::ffi::c_int) as usize];
-        i = i.wrapping_add(1);
-    }
-    *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(j as isize) =
+    let input = ::core::slice::from_raw_parts(old, oldlen);
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*result).val as *mut ::core::ffi::c_char as *mut u8,
+        oldlen.wrapping_mul(2),
+    );
+    php_c2rust_standard::string_codec_core::hex_encode(input, out);
+    *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(out.len() as isize) =
         '\0' as i32 as ::core::ffi::c_char;
-    return result;
+    result
 }
 unsafe extern "C" fn php_hex2bin(
-    mut old: *const ::core::ffi::c_uchar,
+    old: *const ::core::ffi::c_uchar,
     oldlen: size_t,
 ) -> *mut zend_string {
-    let mut target_length: size_t = oldlen >> 1 as ::core::ffi::c_int;
-    let mut str: *mut zend_string =
-        zend_string_alloc(target_length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-    let mut ret: *mut ::core::ffi::c_uchar =
-        &raw mut (*str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
-    let mut i: size_t = 0;
-    let mut j: size_t = 0;
-    j = 0 as size_t;
-    i = j;
-    while i < target_length {
-        let fresh64 = j;
-        j = j.wrapping_add(1);
-        let mut c: ::core::ffi::c_uchar = *old.offset(fresh64 as isize);
-        let mut l: ::core::ffi::c_uchar =
-            (c as ::core::ffi::c_int & !(0x20 as ::core::ffi::c_int)) as ::core::ffi::c_uchar;
-        let mut is_letter: ::core::ffi::c_int = ((l as ::core::ffi::c_int - 'A' as i32
-            ^ l as ::core::ffi::c_int - 'F' as i32 - 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_uint
-            >> (8 as usize)
-                .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>() as usize)
-                .wrapping_sub(1 as usize))
-            as ::core::ffi::c_int;
-        let mut d: ::core::ffi::c_uchar = 0;
-        if ((c as ::core::ffi::c_int ^ '0' as i32) - 10 as ::core::ffi::c_int
-            >> (8 as usize)
-                .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>() as usize)
-                .wrapping_sub(1 as usize)
-            | is_letter
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
-            d = (l as ::core::ffi::c_int
-                - 0x10 as ::core::ffi::c_int
-                - 0x27 as ::core::ffi::c_int * is_letter
-                << 4 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-        } else {
-            zend_string_efree(str as *mut zend_string);
-            return ::core::ptr::null_mut::<zend_string>();
-        }
-        let fresh65 = j;
-        j = j.wrapping_add(1);
-        c = *old.offset(fresh65 as isize);
-        l = (c as ::core::ffi::c_int & !(0x20 as ::core::ffi::c_int)) as ::core::ffi::c_uchar;
-        is_letter = ((l as ::core::ffi::c_int - 'A' as i32
-            ^ l as ::core::ffi::c_int - 'F' as i32 - 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_uint
-            >> (8 as usize)
-                .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>() as usize)
-                .wrapping_sub(1 as usize)) as ::core::ffi::c_int;
-        if ((c as ::core::ffi::c_int ^ '0' as i32) - 10 as ::core::ffi::c_int
-            >> (8 as usize)
-                .wrapping_mul(::core::mem::size_of::<::core::ffi::c_uint>() as usize)
-                .wrapping_sub(1 as usize)
-            | is_letter
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
-            d = (d as ::core::ffi::c_int
-                | l as ::core::ffi::c_int
-                    - 0x10 as ::core::ffi::c_int
-                    - 0x27 as ::core::ffi::c_int * is_letter)
-                as ::core::ffi::c_uchar;
-        } else {
-            zend_string_efree(str as *mut zend_string);
-            return ::core::ptr::null_mut::<zend_string>();
-        }
-        *ret.offset(i as isize) = d;
-        i = i.wrapping_add(1);
+    let target_length: size_t = oldlen >> 1 as ::core::ffi::c_int;
+    let str = zend_string_alloc(target_length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    let input = ::core::slice::from_raw_parts(old, oldlen);
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
+        target_length,
+    );
+    if !php_c2rust_standard::string_codec_core::hex_decode(input, out) {
+        zend_string_efree(str);
+        return ::core::ptr::null_mut::<zend_string>();
     }
-    *ret.offset(i as isize) = '\0' as i32 as ::core::ffi::c_uchar;
-    return str;
+    *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(target_length as isize) =
+        '\0' as i32 as ::core::ffi::c_char;
+    str
 }
 #[no_mangle]
 pub unsafe extern "C" fn localeconv_r(mut out: *mut lconv) -> *mut lconv {
@@ -20284,110 +20214,23 @@ pub unsafe extern "C" fn zif_sscanf(
         return;
     }
 }
-unsafe extern "C" fn php_str_rot13(mut str: *mut zend_string) -> *mut zend_string {
-    let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut e: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut target: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if ((*str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+unsafe extern "C" fn php_str_rot13(str: *mut zend_string) -> *mut zend_string {
+    if (*str).len == 0 as size_t {
         return zend_empty_string as *mut zend_string;
     }
-    ret = zend_string_alloc((*str).len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-    p = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    e = p.offset((*str).len as isize);
-    target = &raw mut (*ret).val as *mut ::core::ffi::c_char;
-    if e.offset_from(p) as ::core::ffi::c_long > 15 as ::core::ffi::c_long {
-        let a_minus_1: __m128i =
-            _mm_set1_epi8(('a' as i32 - 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let m_plus_1: __m128i =
-            _mm_set1_epi8(('m' as i32 + 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let n_minus_1: __m128i =
-            _mm_set1_epi8(('n' as i32 - 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let z_plus_1: __m128i =
-            _mm_set1_epi8(('z' as i32 + 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let A_minus_1: __m128i =
-            _mm_set1_epi8(('A' as i32 - 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let M_plus_1: __m128i =
-            _mm_set1_epi8(('M' as i32 + 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let N_minus_1: __m128i =
-            _mm_set1_epi8(('N' as i32 - 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let Z_plus_1: __m128i =
-            _mm_set1_epi8(('Z' as i32 + 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let add: __m128i = _mm_set1_epi8(13 as ::core::ffi::c_char) as __m128i;
-        let sub: __m128i =
-            _mm_set1_epi8(-(13 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        loop {
-            let mut in_0: __m128i = _mm_setzero_si128();
-            let mut gt: __m128i = _mm_setzero_si128();
-            let mut lt: __m128i = _mm_setzero_si128();
-            let mut cmp: __m128i = _mm_setzero_si128();
-            let mut delta: __m128i = _mm_setzero_si128();
-            delta = _mm_setzero_si128();
-            in_0 = _mm_loadu_si128(p as *mut __m128i);
-            gt = _mm_cmpgt_epi8(in_0, a_minus_1);
-            lt = _mm_cmplt_epi8(in_0, m_plus_1);
-            cmp = _mm_and_si128(lt, gt);
-            if _mm_movemask_epi8(cmp) != 0 {
-                cmp = _mm_and_si128(cmp, add);
-                delta = _mm_or_si128(delta, cmp);
-            }
-            gt = _mm_cmpgt_epi8(in_0, n_minus_1);
-            lt = _mm_cmplt_epi8(in_0, z_plus_1);
-            cmp = _mm_and_si128(lt, gt);
-            if _mm_movemask_epi8(cmp) != 0 {
-                cmp = _mm_and_si128(cmp, sub);
-                delta = _mm_or_si128(delta, cmp);
-            }
-            gt = _mm_cmpgt_epi8(in_0, A_minus_1);
-            lt = _mm_cmplt_epi8(in_0, M_plus_1);
-            cmp = _mm_and_si128(lt, gt);
-            if _mm_movemask_epi8(cmp) != 0 {
-                cmp = _mm_and_si128(cmp, add);
-                delta = _mm_or_si128(delta, cmp);
-            }
-            gt = _mm_cmpgt_epi8(in_0, N_minus_1);
-            lt = _mm_cmplt_epi8(in_0, Z_plus_1);
-            cmp = _mm_and_si128(lt, gt);
-            if _mm_movemask_epi8(cmp) != 0 {
-                cmp = _mm_and_si128(cmp, sub);
-                delta = _mm_or_si128(delta, cmp);
-            }
-            in_0 = _mm_add_epi8(in_0, delta);
-            _mm_storeu_si128(target as *mut __m128i_u, in_0);
-            p = p.offset(16 as ::core::ffi::c_int as isize);
-            target = target.offset(16 as ::core::ffi::c_int as isize);
-            if !(e.offset_from(p) as ::core::ffi::c_long > 15 as ::core::ffi::c_long) {
-                break;
-            }
-        }
-    }
-    while p < e {
-        if *p as ::core::ffi::c_int >= 'a' as i32 && *p as ::core::ffi::c_int <= 'z' as i32 {
-            let fresh98 = p;
-            p = p.offset(1);
-            let fresh99 = target;
-            target = target.offset(1);
-            *fresh99 = ('a' as i32
-                + (*fresh98 as ::core::ffi::c_int - 'a' as i32 + 13 as ::core::ffi::c_int)
-                    % 26 as ::core::ffi::c_int) as ::core::ffi::c_char;
-        } else if *p as ::core::ffi::c_int >= 'A' as i32 && *p as ::core::ffi::c_int <= 'Z' as i32 {
-            let fresh100 = p;
-            p = p.offset(1);
-            let fresh101 = target;
-            target = target.offset(1);
-            *fresh101 = ('A' as i32
-                + (*fresh100 as ::core::ffi::c_int - 'A' as i32 + 13 as ::core::ffi::c_int)
-                    % 26 as ::core::ffi::c_int) as ::core::ffi::c_char;
-        } else {
-            let fresh102 = p;
-            p = p.offset(1);
-            let fresh103 = target;
-            target = target.offset(1);
-            *fresh103 = *fresh102;
-        }
-    }
-    *target = '\0' as i32 as ::core::ffi::c_char;
-    return ret;
+    let ret = zend_string_alloc((*str).len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    let input = ::core::slice::from_raw_parts(
+        &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
+        (*str).len,
+    );
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut u8,
+        (*str).len,
+    );
+    php_c2rust_standard::string_codec_core::rot13(input, out);
+    *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset((*str).len as isize) =
+        '\0' as i32 as ::core::ffi::c_char;
+    ret
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_str_rot13(

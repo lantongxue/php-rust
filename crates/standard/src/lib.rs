@@ -68,3 +68,4 @@ pub mod ext_standard_uuencode;
 pub mod ext_standard_var;
 pub mod ext_standard_var_unserializer;
 pub mod ext_standard_versioning;
+pub mod string_codec_core;
