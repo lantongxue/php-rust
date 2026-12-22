@@ -1,0 +1,107 @@
+# php-rust 纯 Rust 线（refactor/pure-rust）台账
+
+本分支的目标：把主分支（main，PHP 8.5 机械翻译到 Rust）里的 C/C++
+与 `unsafe` 去掉，做成真正纯 Rust，并按主流 Rust 工程组织——
+扩展逐步拆成独立 crates。纯 Rust 改造像主线一样一轮接一轮持续
+推进；每 2 小时是一个同步检查点：看主线推进到哪、把新主线
+合并进来，然后继续改造。未来主线翻译完成后，本分支以 merge
+方式无缝合回 main。
+
+## 口径
+
+- 全部逻辑 crate 最终 `#![forbid(unsafe_code)]`；扩展一扩展
+  一 crate（如 `crates/ext-<name>` 或既有命名）。
+- 能用纯 Rust 替代的 C 库依赖逐步替换；暂时必须绑的系统库
+  （openssl、ICU、ImageMagick 等）收敛到小型 FFI/sys 隔离层
+  并在本台账登记，不假装已纯。动态加载扩展、JIT 可执行内存、
+  OS 接口这类边界最终也只允许出现在隔离层里。
+- 增量提取，不大爆炸搬目录：safe 内核抽进独立 crate，原文件
+  保留薄适配层与 re-export，减小与主线的合并冲突面。
+- 合并纪律：合并主线保留真实双亲 merge 祖先；冲突解决时主线
+  新功能全部保留，pure 已抽 safe 内核保留，主线新代码接 safe
+  内核，不回退旧 unsafe 实现。README/NOTES 以主线为准。
+- 验证口径与主线一致：构建 + 本地测试 + .phpt 子集与 C 版
+  oracle 对比；未经验证不推送；首跑抖动如实记录。
+
+## 基线度量（2026-12-22 接手实测）
+
+接手时 pure `780a29a` 落后 main 19 个提交（main 已到 R559
+`30d16de`）、领先 99 个重构提交，merge-base 为 R540 `31d81e5`。
+grep 出现次数口径（含声明与生成表，`forbid(unsafe_code)` 行
+本身也计 1 次 unsafe）：
+
+| 时点 | .rs 文件 | 行数 | unsafe | extern "C" | *mut |
+|---|---|---|---|---|---|
+| pure 接手（780a29a） | 917 | 5,598,501 | 92,356 | 90,577 | 484,721 |
+| 合并 main R559 后 | 1,033 | 5,986,413 | 101,692 | 99,792 | 537,352 |
+
+合并后数字上升是主线 R541–R559 新增扩展/SAPI/JIT 代码带入的
+unsafe，不是 pure 线退步；后续每轮以合并后数字为基线往下打。
+
+仓库内 `.c` 文件只有 c2rust-patch 测试快照与 transpile-src，
+非运行时编译的 C 代码；原生依赖主要来自链接的系统库（见下）。
+
+## Crate 现状（合并 R559 后）
+
+已独立且 `forbid(unsafe_code)` 的 safe crate（7 个）：
+hash-algorithms、calendar-algorithms、random-algorithms、
+password-kdf、quoted-printable、uuencode、metaphone。
+另有 src/ 内 22 个 safe 核心模块文件与 crates/standard 内
+3 个 safe core 模块、crates/ext 的 gzip_reader 已 forbid。
+
+unsafe 集中区（出现次数）：crates/ext 40,114（多扩展单体，
+318 文件）、src 28,150（Zend 核心 + hash/json/opcache/pcre/
+random/reflection/SPL/standard 适配/uri 等 72 个 ext_* 文件）、
+crates/lexbor-html 8,830、crates/standard 6,234、
+crates/redis 4,558、crates/lexbor 3,494、crates/phpdbg 2,309、
+crates/imagick 1,796、crates/intl 1,235、crates/fpm 1,136、
+crates/zend_test 1,108、crates/date 804、crates/apcu 764、
+crates/uriparser 487。lexbor-encoding-multi/single 两张生成
+数据表 unsafe 为 0，待补 forbid 锁定。
+
+已独立成 crate 但仍 unsafe 的扩展/组件：date、intl、redis、
+standard、lexbor 家族、uriparser、dl_test、skeleton、
+zend_test、phpdbg、fpm、apcu、imagick。
+
+## 原生链接库登记（build.rs 实测）
+
+- 根 build.rs：pcre2-8
+- crates/ext：bz2、crypto、curl、db-5.3、dbm、enchant-2、
+  exslt、fbclient、ffi、gd、gdbm、gmp、lber、ldap、lmdb、
+  ncurses、ndbm、netsnmp、odbc、onig、pq、readline、sasl2、
+  sodium、sqlite3、ssl、sybdb、tidy、tokyocabinet、xml2、
+  xslt、z、zip
+- crates/intl：icui18n、icuuc
+- crates/redis：lz4、zstd
+- crates/imagick：MagickCore-6.Q16、MagickWand-6.Q16、gomp
+
+替代路线（按可行性）：z 已有 zlib-rs 路径在 pure 线推进；
+bz2/lz4/zstd 有纯 Rust 实现可评估；sqlite3、pcre2、onig、
+xml2/xslt、gd、curl、ssl/crypto、sodium、gmp、ffi、ICU、
+ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
+忠实翻译，登记在此不静默保留。
+
+## 下一步队列（按影响面）
+
+1. 锁定已有成果：lexbor-encoding-multi/single 补
+   `forbid(unsafe_code)` 并验证（数据表零 unsafe，先锁死）。
+2. standard 剩余字符串/数组函数继续抽 safe 内核进独立
+   crate（前任已抽 quoted-printable/uuencode/metaphone 与
+   多个 src safe core，沿同一模式推进），适配层变薄。
+3. hash 扩展剩余算法（gost/haval/ripemd/snefru/tiger/
+   whirlpool/xxhash 等）进 hash-algorithms safe crate。
+4. crates/ext 单体按扩展拆 crate：先小后大（ctype 类小
+   扩展、calendar、exif、tokenizer 等），每拆一个登记
+   unsafe 与原生库变化。
+5. Zend 核心类型层（zval/字符串/数组）safe 化设计与试点：
+   这是 src 28k unsafe 的根，单独成轮评估，不与扩展拆分
+   混做。
+6. 原生库替代逐个推进（z/bz2/lz4/zstd 先行）。
+
+## 轮次记录
+
+- 第 1 轮（2026-12-22）：接手审计 + 本台账；合并 main
+  R541–R559（`30d16de`），冲突 3 文件（Cargo.toml 成员取
+  并集、src/harness.rs 保留 pure 的 cfg(unix) 并采用主线
+  新模块号、Cargo.lock 取主线待 cargo 补齐 pure 依赖）。
+  验证：safe crate 测试 58 通过；php 二进制构建成功（opt-level=0/codegen-units=64/cap-lints，多次并行构建OOM 与一次服务重启如实记录）；php -m 71 模块含 apcu/imagick；phpt hash 子集 30 个 oracle 27 过/3 跳、rust 25 过/2 失败（hash-clone/hash_copy_001 在既有 murmur128 getblock 未对齐解引用处 abort，read_unaligned 修复已本地备好、下一轮首项验证推送）。合并提交 `8328405`，与主线零落后。

@@ -18607,3 +18607,25 @@ remain queued. Main only; refactor/pure-rust not
 touched this round. Push scope: the five new
 src/ext_opcache_jit_ir*.rs, src/lib.rs, README, NOTES.
 
+## refactor/pure-rust round 1 (2026-12-22): takeover + merge R541-R559
+
+Pure-Rust line taken over in an isolated clone; main workspace
+untouched. Merged main 30d16de (R559) into refactor/pure-rust
+as a true two-parent merge (8328405), 0 behind main afterwards.
+Conflicts (3 files): Cargo.toml workspace members union,
+src/harness.rs pure cfg(unix) kept with main module numbers,
+Cargo.lock main + cargo-added pure deps. Audit ledger in
+docs/pure-rust.md: baseline unsafe 92,356 at takeover
+(780a29a), 101,692 after merge (main R541-R559 code brought
+in), 7 forbid(unsafe_code) safe crates, native link libs
+registered. Validation: safe-crate tests 58 passed; php
+binary built (opt-level=0, codegen-units=64, cap-lints;
+several OOM kills under parallel builders and one service
+restart recorded honestly, final build RC=0); php -m 71
+modules incl. apcu/imagick; smoke ok; phpt hash subset 30:
+oracle 27 pass/3 skip, rust 25 pass/2 fail —
+hash-clone/hash_copy_001 abort on pre-existing murmur128
+getblock misaligned dereference (not touched by pure line
+before); read_unaligned fix + lexbor-encoding forbid(unsafe)
+prepared locally, rebuild validation queued as next round
+first item because parallel builders held memory.

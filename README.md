@@ -42,6 +42,18 @@
   Symfony → WordPress 已走完，WordPress 剩余组
   亦已收尾。
 
+## refactor/pure-rust 纯 Rust 线
+
+本分支在主线翻译之上持续推进纯 Rust 改造：去掉 C/C++ 与
+`unsafe`，逻辑 crate 逐步 `#![forbid(unsafe_code)]`，扩展
+逐步拆独立 crates；每 2 小时与主线同步合并一次。台账、
+基线度量、原生库登记与队列见
+[docs/pure-rust.md](docs/pure-rust.md)，迁移规则见
+[docs/pure-rust-migration.md](docs/pure-rust-migration.md)。
+2026-12-22 已合并主线至 R559（`30d16de`），与主线零落后；
+合并后 unsafe 出现 101,692 处（主线新代码带入），已独立
+safe crate 7 个。
+
 ## 已落地
 
 Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI SAPI
