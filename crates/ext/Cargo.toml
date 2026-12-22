@@ -24,5 +24,11 @@ php-c2rust-iconv = { path = "../iconv" }
 php-c2rust-bz2 = { path = "../bz2" }
 php-c2rust-ftp = { path = "../ftp" }
 php-c2rust-zip = { path = "../zip" }
+php-c2rust-exif = { path = "../exif" }
+php-c2rust-gmp = { path = "../gmp" }
+php-c2rust-posix = { path = "../posix" }
+php-c2rust-simplexml = { path = "../simplexml" }
+php-c2rust-xmlreader = { path = "../xmlreader" }
+php-c2rust-xmlwriter = { path = "../xmlwriter" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }

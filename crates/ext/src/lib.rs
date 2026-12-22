@@ -121,9 +121,9 @@ pub mod ext_libxml_mime_sniff;
 pub mod ext_libxml_image_svg;
 pub mod ext_xml_xml;
 pub mod ext_xml_compat;
-pub mod ext_simplexml_simplexml;
-pub mod ext_xmlreader_php_xmlreader;
-pub mod ext_xmlwriter_php_xmlwriter;
+pub use php_c2rust_simplexml::ext_simplexml_simplexml; // pure-Rust line: crates/simplexml
+pub use php_c2rust_xmlreader::ext_xmlreader_php_xmlreader; // pure-Rust line: crates/xmlreader
+pub use php_c2rust_xmlwriter::ext_xmlwriter_php_xmlwriter; // pure-Rust line: crates/xmlwriter
 pub mod ext_openssl_openssl;
 pub mod ext_openssl_openssl_backend_common;
 pub mod ext_openssl_openssl_backend_v1;
@@ -217,7 +217,7 @@ pub mod ext_pcntl_pcntl;
 #[cfg(unix)]
 pub mod ext_pcntl_php_signal;
 #[cfg(unix)]
-pub mod ext_posix_posix;
+pub use php_c2rust_posix::ext_posix_posix; // pure-Rust line: crates/posix
 // Round 527: sodium (2 TUs) + calendar (8 TUs) + exif (1 TU).
 pub mod ext_sodium_libsodium;
 pub mod ext_sodium_sodium_pwhash;
@@ -228,7 +228,7 @@ pub use php_c2rust_calendar::{
     ext_calendar_cal_unix, ext_calendar_calendar, ext_calendar_dow, ext_calendar_easter,
     ext_calendar_french, ext_calendar_gregor, ext_calendar_jewish,
 };
-pub mod ext_exif_exif;
+pub use php_c2rust_exif::ext_exif_exif; // pure-Rust line: crates/exif
 // Round 528: pdo_pgsql (3 C TUs + re2c-generated sql parser) +
 // ldap (1 TU) + pgsql (1 TU).
 pub mod ext_pdo_pgsql_pdo_pgsql;
@@ -263,7 +263,7 @@ pub mod ext_bcmath_libbcmath_src_str2num;
 pub mod ext_bcmath_libbcmath_src_sub;
 pub mod ext_bcmath_libbcmath_src_zero;
 pub mod ext_tokenizer_tokenizer_data;
-pub mod ext_gmp_gmp;
+pub use php_c2rust_gmp::ext_gmp_gmp; // pure-Rust line: crates/gmp
 pub mod ext_fileinfo_fileinfo;
 pub mod ext_fileinfo_php_libmagic;
 pub mod ext_fileinfo_libmagic_apprentice;

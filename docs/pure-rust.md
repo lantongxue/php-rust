@@ -429,3 +429,19 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   TU 组批摊薄 ext 重编）；ctype 拆分前先评估
   locale 语义；约 05:27 检查点合并主线 R563+
   （如有新推送）。
+- 第 8 轮（2026-12-23）：crates/ext 小扩展组批拆独立 crate
+  （一扩展一 crate，ext 留 re-export，组批摊薄 ext 全量重编）：
+  批次 1 `0cffcb2` gettext/enchant/tidy/iconv；批次 2 `1d12e9f`
+  bz2/ftp/zip；批次 3 exif/gmp/posix/simplexml/xmlreader/
+  xmlwriter。crate 总数 30 → 43，forbid crate 仍 9 个。enchant-2/
+  tidy/bz2/zip/gmp/libxml2 的原生 link 行暂仍由 crates/ext
+  build.rs 发出，登记待随各 crate 隔离层一并迁走。每批 php -m
+  71 模块、oracle 冒烟逐字节一致、相关 .phpt 切片双边一致
+  （含双边同失败项）。插曲如实记录：批次 2 首构建与批次 3
+  构建两次被主线 cargo/.phpt 全量分片争内存 OOM 杀（批次 3
+  一次服务重启中断、一次 70 分钟后 OOM），等空窗并加
+  `--cap-lints allow` 后构建 5m47s RC=0（此前同配方 39 分钟级，
+  警告输出是主要成本；配方已写入 state.md）。主线仍 R562
+  （R563 .phpt 分片在跑未推送），本轮无合并；度量 unsafe
+  101,350 → 101,363（新 lib.rs 文档字样，改造本身持平——
+  收益在结构隔离）、extern "C" 99,715、*mut 535,273。
