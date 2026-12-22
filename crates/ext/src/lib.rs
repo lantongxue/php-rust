@@ -134,8 +134,8 @@ pub mod ext_curl_interface;
 pub mod ext_curl_multi;
 pub mod ext_curl_share;
 pub mod ext_curl_curl_file;
-pub mod ext_zip_php_zip;
-pub mod ext_zip_zip_stream;
+pub use php_c2rust_zip::ext_zip_php_zip; // pure-Rust line: crates/zip
+pub use php_c2rust_zip::ext_zip_zip_stream; // pure-Rust line: crates/zip
 pub mod ext_dom_attr;
 pub mod ext_dom_cdatasection;
 pub mod ext_dom_characterdata;
@@ -298,8 +298,8 @@ pub mod ext_xsl_php_xsl;
 pub mod ext_xsl_xsltprocessor;
 // Round 533: ext/ftp (2 C TUs, oracle rebuilt --enable-ftp,
 // FTPS via the already-landed openssl).
-pub mod ext_ftp_ftp;
-pub mod ext_ftp_php_ftp;
+pub use php_c2rust_ftp::ext_ftp_ftp; // pure-Rust line: crates/ftp
+pub use php_c2rust_ftp::ext_ftp_php_ftp; // pure-Rust line: crates/ftp
 // Round 534: ext/dba (14 C TUs + 5 bundled-lib TUs;
 // oracle rebuilt --enable-dba with gdbm/dbm/ndbm/db4/db1/
 // tcadb/lmdb + bundled cdb/inifile/flatfile; qdbm and
@@ -384,8 +384,8 @@ pub mod ext_readline_readline_cli;
 // Round 543: ext/bz2 (2 C TUs c2rust-translated; oracle
 // rebuilt --with-bz2, system libbz2 1.0.8 dev present
 // /usr/include/bzlib.h + libbz2.so).
-pub mod ext_bz2_bz2;
-pub mod ext_bz2_bz2_filter;
+pub use php_c2rust_bz2::ext_bz2_bz2; // pure-Rust line: crates/bz2
+pub use php_c2rust_bz2::ext_bz2_bz2_filter; // pure-Rust line: crates/bz2
 // Round 544: ext/pdo_odbc (3 C TUs c2rust-translated,
 // PDO_ODBC_TYPE="unixODBC"; oracle rebuilt
 // --with-pdo-odbc=unixODBC via local tmp/r544/pkgconfig/odbc.pc
