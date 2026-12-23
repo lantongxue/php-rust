@@ -818,3 +818,42 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   下一步：约 13:32 CST 检查点合并 R565+；filter 剩余
   （float/regexp/callback 编排评估）、standard 剩余、
   zend 试点或类型层 safe 化设计。
+- 第 18 轮（2026-12-23）：4 批改造 + 台账，一批一验证
+  一推送，只推 refactor/pure-rust。开工锁取得并验证
+  （holder 本轮 11:52 CST 启动，首测与 holder 启动竞态、
+  复测持有）；批次 1 重建时服务重启杀掉构建与锁，工作树
+  完好，重取锁（11:59 CST）验证后重建 RC=0。主线全程
+  仍 R564（2a16b7b），无新推送、本轮无合并，下个检查点
+  约 13:32 CST 合并 R565+。
+  批次 1：filter float trim+scan/normalize 内核抽入
+  validate_core（forbid，单测 10→11；option/异常/
+  is_numeric_string/range 保留适配层，thousand strchr
+  NUL 命中语义保留）。冒烟首跑抓出 sentinel 语义：trim 后
+  end 处实际字节（尾随空白）参与 dec_sep 比较，核心加
+  end_byte 参数修正后冒烟 244 行逐字节一致、filter .phpt
+  offset0 40/40、php -m 一致。238a895。
+  批次 2：sprintf appendint/appenduint/append2n 数字内核
+  抽入 standard 新 sprintf_core（forbid，单测 1；padding/
+  appendstring 保留适配层）。冒烟首版误用 %#x 双边同错、
+  改后 149 行一致、standard .phpt offset840 40/40、
+  php -m 一致。dc7014e。
+  批次 3：php_dechunk 状态机抽入 standard 新
+  dechunk_core（forbid，单测 1，含逐字节切分一致性；
+  适配删约 190 行）。冒烟首版 filter 挂法多为空、改
+  STREAM_FILTER_READ 后 11 例一致（含错误透传/尾随
+  trailer）、standard .phpt offset880 40/40、php -m
+  一致。84ecaf3。
+  批次 4：zend_highlight 转义/颜色分类/strip 动作/
+  token 字符串保留判定抽入 src/zend_highlight_core
+  （forbid，单测 1；lex_scan/zend_write 保留适配层）。
+  冒烟 highlight_string/file + php_strip_whitespace
+  2424 字节一致、standard .phpt offset920 40 个双边
+  一致（27 过/13 跳）、php -m 一致。508a12d。
+  度量：unsafe 101,532 → 101,537（新 forbid 模块行）、
+  extern "C" 99,722 不变、*mut 535,345 → 535,338；
+  forbid crate 仍 9 个，crate 总数 84。收益在 float/
+  sprintf/dechunk/highlight 逻辑移入零 unsafe 核心。
+  下一步：约 13:32 CST 检查点合并 R565+；filter 剩余
+  （regexp/callback/url 编排评估）、standard 剩余
+  （url_parse 内核、iptc/image 头解析）、zend 试点或
+  类型层 safe 化设计。
