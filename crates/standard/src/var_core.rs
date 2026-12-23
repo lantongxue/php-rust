@@ -524,9 +524,45 @@ pub fn debug_uninitialized_format() -> &'static [u8] {
     b"%*cuninitialized(%s)\n\0"
 }
 
+
+/// php_debug_zval_dump indent: printed only below top level.
+pub fn debug_indent(level: i32) -> bool {
+    level > 1
+}
+
+/// php_debug_zval_dump composite formats and fixed literals
+/// (NUL-terminated for php_printf/php_output_write).
+pub fn debug_string_header_format() -> &'static [u8] {
+    b"string(%zd) \"\0"
+}
+
+pub fn debug_recursion_literal() -> &'static [u8] {
+    b"*RECURSION*\n\0"
+}
+
+pub fn debug_close_literal() -> &'static [u8] {
+    b"}\n\0"
+}
+
+pub fn debug_object_format() -> &'static [u8] {
+    b"%sobject(%s)#%d (%d) refcount(%u){\n\0"
+}
+
+pub fn debug_resource_format() -> &'static [u8] {
+    b"resource(%ld) of type (%s) refcount(%u)\n\0"
+}
+
+pub fn debug_unknown_resource_type() -> &'static [u8] {
+    b"Unknown\0"
+}
+
+pub fn debug_reference_format() -> &'static [u8] {
+    b"reference refcount(%u) {\n\0"
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{debug_visibility, debug_is_uninitialized, debug_nesting_format, debug_index_format, debug_string_key_open_format, debug_string_key_close_literal, debug_bracket_open_format, debug_protected_format, debug_private_format, debug_plain_format, debug_arrow_literal, debug_uninitialized_format, DebugVisibility, dump_key_kind, dump_visibility, dump_is_uninitialized, dump_nesting_format, dump_index_format, dump_string_key_open_format, dump_string_key_close_literal, dump_bracket_open_format, dump_protected_format, dump_private_format, dump_quote_literal, dump_arrow_literal, dump_uninitialized_format, DumpKeyKind, DumpVisibility, var_dump_object_prefix, var_dump_array_format, var_dump_enum_format, var_dump_object_format, var_dump_resource_format, var_dump_unknown_resource_type, var_dump_recursion_literal, var_dump_close_literal, var_dump_close_indent, export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
+    use super::{debug_indent, debug_string_header_format, debug_recursion_literal, debug_close_literal, debug_object_format, debug_resource_format, debug_unknown_resource_type, debug_reference_format, debug_visibility, debug_is_uninitialized, debug_nesting_format, debug_index_format, debug_string_key_open_format, debug_string_key_close_literal, debug_bracket_open_format, debug_protected_format, debug_private_format, debug_plain_format, debug_arrow_literal, debug_uninitialized_format, DebugVisibility, dump_key_kind, dump_visibility, dump_is_uninitialized, dump_nesting_format, dump_index_format, dump_string_key_open_format, dump_string_key_close_literal, dump_bracket_open_format, dump_protected_format, dump_private_format, dump_quote_literal, dump_arrow_literal, dump_uninitialized_format, DumpKeyKind, DumpVisibility, var_dump_object_prefix, var_dump_array_format, var_dump_enum_format, var_dump_object_format, var_dump_resource_format, var_dump_unknown_resource_type, var_dump_recursion_literal, var_dump_close_literal, var_dump_close_indent, export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -714,5 +750,18 @@ mod tests {
         assert_eq!(debug_plain_format(), b"\"%s\"\0");
         assert_eq!(debug_arrow_literal(), b"]=>\n\0");
         assert_eq!(debug_uninitialized_format(), b"%*cuninitialized(%s)\n\0");
+    }
+
+    #[test]
+    fn debug_composite_vectors() {
+        assert!(!debug_indent(1));
+        assert!(debug_indent(2));
+        assert_eq!(debug_string_header_format(), b"string(%zd) \"\0");
+        assert_eq!(debug_recursion_literal(), b"*RECURSION*\n\0");
+        assert_eq!(debug_close_literal(), b"}\n\0");
+        assert_eq!(debug_object_format(), b"%sobject(%s)#%d (%d) refcount(%u){\n\0");
+        assert_eq!(debug_resource_format(), b"resource(%ld) of type (%s) refcount(%u)\n\0");
+        assert_eq!(debug_unknown_resource_type(), b"Unknown\0");
+        assert_eq!(debug_reference_format(), b"reference refcount(%u) {\n\0");
     }
 }

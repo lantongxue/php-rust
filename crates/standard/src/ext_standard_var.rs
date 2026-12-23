@@ -3648,7 +3648,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut count: uint32_t = 0;
     let mut packed: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if level > 1 as ::core::ffi::c_int {
+    if crate::var_core::debug_indent(level) {
         php_printf(
             b"%*c\0" as *const u8 as *const ::core::ffi::c_char,
             level - 1 as ::core::ffi::c_int,
@@ -3696,7 +3696,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
         }
         IS_STRING => {
             php_printf(
-                b"string(%zd) \"\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::var_core::debug_string_header_format().as_ptr() as *const ::core::ffi::c_char,
                 (*(*struc).value.str_0).len,
             );
             php_output_write(
@@ -3721,7 +3721,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
             if zval_gc_flags((*myht).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
                 if zval_gc_flags((*myht).gc.u.type_info) & GC_PROTECTED as uint32_t != 0 {
                     let mut __str_3: *const ::core::ffi::c_char =
-                        b"*RECURSION*\n\0" as *const u8 as *const ::core::ffi::c_char;
+                        crate::var_core::debug_recursion_literal().as_ptr() as *const ::core::ffi::c_char;
                     php_output_write(__str_3, strlen(__str_3));
                     return;
                 }
@@ -3803,7 +3803,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                     gc_check_possible_root_no_ref(_p_0 as *mut zend_refcounted);
                 }
             }
-            if level > 1 as ::core::ffi::c_int {
+            if crate::var_core::debug_indent(level) {
                 php_printf(
                     b"%*c\0" as *const u8 as *const ::core::ffi::c_char,
                     level - 1 as ::core::ffi::c_int,
@@ -3811,7 +3811,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                 );
             }
             let mut __str_4: *const ::core::ffi::c_char =
-                b"}\n\0" as *const u8 as *const ::core::ffi::c_char;
+                crate::var_core::debug_close_literal().as_ptr() as *const ::core::ffi::c_char;
             php_output_write(__str_4, strlen(__str_4));
         }
         IS_OBJECT => {
@@ -3825,7 +3825,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
             } != 0
             {
                 let mut __str_5: *const ::core::ffi::c_char =
-                    b"*RECURSION*\n\0" as *const u8 as *const ::core::ffi::c_char;
+                    crate::var_core::debug_recursion_literal().as_ptr() as *const ::core::ffi::c_char;
                 php_output_write(__str_5, strlen(__str_5));
                 return;
             }
@@ -3842,8 +3842,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
             let mut prefix: *const ::core::ffi::c_char =
                 php_var_dump_object_prefix((*struc).value.obj as *mut zend_object);
             php_printf(
-                b"%sobject(%s)#%d (%d) refcount(%u){\n\0" as *const u8
-                    as *const ::core::ffi::c_char,
+                crate::var_core::debug_object_format().as_ptr() as *const ::core::ffi::c_char,
                 prefix,
                 &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                 (*(*struc).value.obj).handle,
@@ -3920,7 +3919,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                     zend_array_release(myht as *mut zend_array);
                 }
             }
-            if level > 1 as ::core::ffi::c_int {
+            if crate::var_core::debug_indent(level) {
                 php_printf(
                     b"%*c\0" as *const u8 as *const ::core::ffi::c_char,
                     level - 1 as ::core::ffi::c_int,
@@ -3928,7 +3927,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                 );
             }
             let mut __str_6: *const ::core::ffi::c_char =
-                b"}\n\0" as *const u8 as *const ::core::ffi::c_char;
+                crate::var_core::debug_close_literal().as_ptr() as *const ::core::ffi::c_char;
             php_output_write(__str_6, strlen(__str_6));
             if !guard.is_null() {
                 *guard &= !ZEND_GUARD_RECURSION_DEBUG as uint32_t;
@@ -3941,27 +3940,26 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
             let mut type_name: *const ::core::ffi::c_char =
                 zend_rsrc_list_get_rsrc_type((*struc).value.res);
             php_printf(
-                b"resource(%ld) of type (%s) refcount(%u)\n\0" as *const u8
-                    as *const ::core::ffi::c_char,
+                crate::var_core::debug_resource_format().as_ptr() as *const ::core::ffi::c_char,
                 (*(*struc).value.res).handle,
                 if !type_name.is_null() {
                     type_name
                 } else {
-                    b"Unknown\0" as *const u8 as *const ::core::ffi::c_char
+                    crate::var_core::debug_unknown_resource_type().as_ptr() as *const ::core::ffi::c_char
                 },
                 zval_refcount_p(struc),
             );
         }
         IS_REFERENCE => {
             php_printf(
-                b"reference refcount(%u) {\n\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::var_core::debug_reference_format().as_ptr() as *const ::core::ffi::c_char,
                 zval_refcount_p(struc),
             );
             php_debug_zval_dump(
                 &raw mut (*(*struc).value.ref_0).val,
                 level + 2 as ::core::ffi::c_int,
             );
-            if level > 1 as ::core::ffi::c_int {
+            if crate::var_core::debug_indent(level) {
                 php_printf(
                     b"%*c\0" as *const u8 as *const ::core::ffi::c_char,
                     level - 1 as ::core::ffi::c_int,
@@ -3969,7 +3967,7 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                 );
             }
             let mut __str_7: *const ::core::ffi::c_char =
-                b"}\n\0" as *const u8 as *const ::core::ffi::c_char;
+                crate::var_core::debug_close_literal().as_ptr() as *const ::core::ffi::c_char;
             php_output_write(__str_7, strlen(__str_7));
         }
         _ => {
