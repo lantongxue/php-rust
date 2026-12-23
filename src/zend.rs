@@ -4131,7 +4131,8 @@ pub unsafe extern "C" fn zend_error_zstr_at(
         max: 0,
         elements: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     };
-    let mut type_0: ::core::ffi::c_int = orig_type & E_ALL;
+    let mut type_0: ::core::ffi::c_int =
+        crate::zend_type_core::error_type_masked(orig_type);
     let mut orig_record_errors: bool = false;
     let mut orig_num_errors: uint32_t = 0;
     let mut orig_errors: *mut *mut zend_error_info =
@@ -4141,8 +4142,11 @@ pub unsafe extern "C" fn zend_error_zstr_at(
         executor_globals.capture_warnings_during_sccp += 1;
         return;
     }
-    if type_0 & E_FATAL_ERRORS != 0 && type_0 & E_DONT_BAIL == 0 && executor_globals.num_errors != 0
-    {
+    if crate::zend_type_core::error_flush_recorded(
+        type_0,
+        type_0 & E_DONT_BAIL != 0,
+        executor_globals.num_errors,
+    ) {
         let mut num_errors: uint32_t = executor_globals.num_errors;
         let mut errors: *mut *mut zend_error_info = executor_globals.errors;
         executor_globals.num_errors = 0 as uint32_t;
@@ -4245,7 +4249,10 @@ pub unsafe extern "C" fn zend_error_zstr_at(
             .offset(executor_globals.num_errors as isize);
         *fresh0 = info;
         executor_globals.num_errors = new_num_errors;
-        if type_0 & E_FATAL_ERRORS == 0 || type_0 & E_DONT_BAIL != 0 {
+        if crate::zend_type_core::error_recorded_return(
+            type_0,
+            type_0 & E_DONT_BAIL != 0,
+        ) {
             return;
         }
     }

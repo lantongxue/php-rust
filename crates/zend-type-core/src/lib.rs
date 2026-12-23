@@ -3707,6 +3707,29 @@ pub fn exception_error_nested(has_exception: bool) -> bool {
     has_exception
 }
 
+
+/// zend_error_zstr_at type handling: orig_type masked by
+/// E_ALL (30719, dropping E_DONT_BAIL 1<<15 and above);
+/// recorded errors flush before a bailout fatal
+/// (E_FATAL_ERRORS 4437 without dont-bail) when any are
+/// pending; after recording, non-fatal or dont-bail
+/// errors return immediately. The adapter passes the
+/// dont-bail test on the already-masked type, so it is
+/// always false there; that existing shape is kept.
+pub fn error_type_masked(orig_type: i32) -> i32 {
+    orig_type & 30719
+}
+pub fn error_is_fatal(type_: i32) -> bool {
+    type_ & 4437 != 0
+}
+pub fn error_flush_recorded(type_: i32, dont_bail: bool,
+    num_errors: u32) -> bool {
+    error_is_fatal(type_) && !dont_bail && num_errors != 0
+}
+pub fn error_recorded_return(type_: i32, dont_bail: bool) -> bool {
+    !error_is_fatal(type_) || dont_bail
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5490,5 +5513,19 @@ mod tests {
             exception_error_nested as n};
         assert!(u(false) && !u(true));
         assert!(n(true) && !n(false));
+    }
+
+    #[test]
+    fn error_type_vectors() {
+        use super::{error_type_masked as m, error_is_fatal as f,
+            error_flush_recorded as fl, error_recorded_return as r};
+        assert_eq!(m(1 | (1 << 15)), 1);
+        assert_eq!(m(30719), 30719);
+        assert_eq!(m(1 << 20), 0);
+        assert!(f(1) && f(4) && f(16) && f(64) && f(256) && f(4096));
+        assert!(!f(2) && !f(8) && !f(512) && !f(8192) && !f(0));
+        assert!(fl(1, false, 2) && !fl(1, true, 2));
+        assert!(!fl(2, false, 2) && !fl(1, false, 0));
+        assert!(r(2, false) && r(1, true) && !r(1, false));
     }
 }
