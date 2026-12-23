@@ -514,3 +514,11 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   检查点再查 R564+。下一步：原生 link 行从 crates/ext
   build.rs 逐批迁入各扩展 crate 的 build.rs（隔离层），
   其后 standard 剩余内核；ctype 拆分前先评估 locale 语义。
+  批次 5：原生 link 行从 crates/ext/build.rs 全部迁入
+  22 个扩展 crate 各自的 build.rs（z/sqlite3/onig/xml2/
+  ssl/crypto/curl/zip/gd/gmp/sodium/pq/ldap/lber/sasl2/
+  xslt/exslt/gdbm/dbm/ndbm/db-5.3/tokyocabinet/lmdb/ffi/
+  odbc/tidy/fbclient/sybdb/netsnmp/enchant-2/readline/
+  ncurses/bz2），crates/ext/build.rs 删除；构建 RC=0、
+  冒烟 4 组逐字节一致、openssl/dba .phpt 各 40 双边
+  一致、php -m 71 模块、ldd 原生库齐全。
