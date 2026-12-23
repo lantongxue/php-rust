@@ -2759,28 +2759,34 @@ unsafe extern "C" fn is_handle_exception_set() -> bool {
 pub unsafe extern "C" fn zend_throw_exception_internal(mut exception: *mut zend_object) {
     if !exception.is_null() {
         let mut previous: *const zend_object = executor_globals.exception;
-        if !previous.is_null() && zend_is_unwind_exit(previous) as ::core::ffi::c_int != 0 {
+        if crate::zend_type_core::throw_internal_discard(
+            !previous.is_null(),
+            !previous.is_null() && zend_is_unwind_exit(previous),
+        ) {
             zend_object_release(exception);
             return;
         }
         zend_exception_set_previous(exception, executor_globals.exception);
         executor_globals.exception = exception;
-        if !previous.is_null() {
+        if crate::zend_type_core::throw_internal_return_after_link(!previous.is_null()) {
             return;
         }
     }
     if executor_globals.current_execute_data.is_null() {
-        if !exception.is_null()
-            && ((*exception).ce == zend_ce_parse_error || (*exception).ce == zend_ce_compile_error)
-        {
+        if crate::zend_type_core::throw_internal_silent_parse_error(
+            !exception.is_null(),
+            !exception.is_null() && (*exception).ce == zend_ce_parse_error,
+            !exception.is_null() && (*exception).ce == zend_ce_compile_error,
+        ) {
             return;
         }
         if !executor_globals.exception.is_null() {
-            if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
-                != IS_UNDEF
-                && !zend_is_unwind_exit(executor_globals.exception)
-                && !zend_is_graceful_exit(executor_globals.exception)
-            {
+            if crate::zend_type_core::throw_internal_user_handler(
+                zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
+                    != IS_UNDEF,
+                zend_is_unwind_exit(executor_globals.exception),
+                zend_is_graceful_exit(executor_globals.exception),
+            ) {
                 zend_user_exception_handler();
                 if !executor_globals.exception.is_null() {
                     zend_exception_error(executor_globals.exception, E_ERROR);
@@ -2797,7 +2803,7 @@ pub unsafe extern "C" fn zend_throw_exception_internal(mut exception: *mut zend_
         }
         zend_error_noreturn(
             E_CORE_ERROR,
-            b"Exception thrown without a stack frame\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::throw_no_stack_frame_literal().as_ptr() as *const ::core::ffi::c_char,
         );
     }
     if zend_throw_exception_hook.is_some() {

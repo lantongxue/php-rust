@@ -3582,6 +3582,35 @@ pub fn handle_exception_set(
     no_frame || no_func || is_internal || is_handle_opcode
 }
 
+
+/// zend_throw_exception_internal decisions: unwind-exit
+/// previous discards the new exception; parse/compile
+/// error without a frame returns silently; user handler
+/// applies only for defined handler and non-exit types.
+pub fn throw_internal_discard(has_previous: bool, previous_is_unwind: bool) -> bool {
+    has_previous && previous_is_unwind
+}
+pub fn throw_internal_return_after_link(has_previous: bool) -> bool {
+    has_previous
+}
+pub fn throw_internal_silent_parse_error(
+    has_exception: bool,
+    is_parse_error: bool,
+    is_compile_error: bool,
+) -> bool {
+    has_exception && (is_parse_error || is_compile_error)
+}
+pub fn throw_internal_user_handler(
+    handler_defined: bool,
+    is_unwind: bool,
+    is_graceful: bool,
+) -> bool {
+    handler_defined && !is_unwind && !is_graceful
+}
+pub fn throw_no_stack_frame_literal() -> &'static [u8] {
+    b"Exception thrown without a stack frame\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5287,5 +5316,22 @@ mod tests {
         assert!(h(false, false, true, false));
         assert!(h(false, false, false, true));
         assert!(!h(false, false, false, false));
+    }
+
+    #[test]
+    fn throw_internal_vectors() {
+        use super::{throw_internal_discard as d,
+            throw_internal_return_after_link as r,
+            throw_internal_silent_parse_error as s,
+            throw_internal_user_handler as u,
+            throw_no_stack_frame_literal as l};
+        assert!(d(true, true) && !d(true, false) && !d(false, true));
+        assert!(r(true) && !r(false));
+        assert!(s(true, true, false) && s(true, false, true));
+        assert!(!s(true, false, false) && !s(false, true, false));
+        assert!(u(true, false, false));
+        assert!(!u(false, false, false) && !u(true, true, false)
+            && !u(true, false, true));
+        assert_eq!(l(), b"Exception thrown without a stack frame\0");
     }
 }
