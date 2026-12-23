@@ -1881,6 +1881,42 @@ pub fn parse_debug_could_not_obtain() -> &'static [u8] {
     b"could not obtain parameters for parsing\0"
 }
 
+
+/// zend_parse_method_parameters dispatch (zend_API.c):
+/// plain parameter parsing unless this is a method call
+/// with a non-null object $this; the _ex variant only
+/// checks $this for null. In method mode the first spec
+/// char ('O') is skipped and the class-entry derivation
+/// check runs when a base class was given.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MethodParamsDecision { Plain, Method }
+pub fn parse_method_params_decision(
+    is_method: bool,
+    this_is_null: bool,
+    this_type: i32,
+) -> MethodParamsDecision {
+    if !is_method || this_is_null || this_type != 8 {
+        MethodParamsDecision::Plain // IS_OBJECT
+    } else {
+        MethodParamsDecision::Method
+    }
+}
+pub fn parse_method_params_ex_decision(this_is_null: bool) -> MethodParamsDecision {
+    if this_is_null { MethodParamsDecision::Plain } else { MethodParamsDecision::Method }
+}
+/// Derivation error when a base class is given and the
+/// object is not an instance of it (instanceof result
+/// computed by the adapter only when ce is non-null).
+pub fn parse_method_ce_error(ce_is_null: bool, instanceof_ok: bool) -> bool {
+    !ce_is_null && !instanceof_ok
+}
+/// The _ex variant reports the derivation error unless
+/// QUIET, then returns FAILURE either way.
+pub fn parse_method_ex_error_report(quiet: bool) -> bool { !quiet }
+pub fn parse_method_derived_format() -> &'static [u8] {
+    b"%s::%s() must be derived from %s::%s()\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2769,6 +2805,22 @@ mod tests {
         assert!(parse_count_error_report(false) && !parse_count_error_report(true));
         assert!(parse_varargs_duplicate(true) && !parse_varargs_duplicate(false));
         assert!(parse_varargs_plus_counts(43) && !parse_varargs_plus_counts(42));
+    }
+
+    #[test]
+    fn parse_method_params_vectors() {
+        use super::{parse_method_params_decision as d, parse_method_params_ex_decision as dx, parse_method_ce_error, parse_method_ex_error_report, MethodParamsDecision as D};
+        assert_eq!(d(true, false, 8), D::Method);
+        assert_eq!(d(false, false, 8), D::Plain);
+        assert_eq!(d(true, true, 8), D::Plain);
+        assert_eq!(d(true, false, 6), D::Plain);
+        assert_eq!(dx(false), D::Method);
+        assert_eq!(dx(true), D::Plain);
+        assert!(parse_method_ce_error(false, false));
+        assert!(!parse_method_ce_error(true, false));
+        assert!(!parse_method_ce_error(false, true));
+        assert!(parse_method_ex_error_report(false));
+        assert!(!parse_method_ex_error_report(true));
     }
 
 }

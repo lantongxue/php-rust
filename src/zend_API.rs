@@ -5175,9 +5175,11 @@ pub unsafe extern "C" fn zend_parse_method_parameters(
         .common
         .scope
         .is_null();
-    if !is_method
-        || this_ptr.is_null()
-        || zval_get_type(this_ptr) as ::core::ffi::c_int != IS_OBJECT
+    if crate::zend_type_core::parse_method_params_decision(
+        is_method,
+        this_ptr.is_null(),
+        if this_ptr.is_null() { 0 } else { zval_get_type(this_ptr) as ::core::ffi::c_int },
+    ) == crate::zend_type_core::MethodParamsDecision::Plain
     {
         va = VaListImpl::from_va_list(args.clone());
         retval = zend_parse_va_args(num_args, type_spec, &raw mut va, flags);
@@ -5187,10 +5189,13 @@ pub unsafe extern "C" fn zend_parse_method_parameters(
         object = va.arg::<*mut *mut zval>();
         ce = va.arg::<*mut zend_class_entry>();
         *object = this_ptr;
-        if !ce.is_null() && !instanceof_function((*(*this_ptr).value.obj).ce, ce) {
+        if crate::zend_type_core::parse_method_ce_error(
+            ce.is_null(),
+            ce.is_null() || instanceof_function((*(*this_ptr).value.obj).ce, ce),
+        ) {
             zend_error_noreturn(
                 E_CORE_ERROR,
-                b"%s::%s() must be derived from %s::%s()\0" as *const u8
+                crate::zend_type_core::parse_method_derived_format().as_ptr()
                     as *const ::core::ffi::c_char,
                 &raw mut (*(*(*(*this_ptr).value.obj).ce).name).val as *mut ::core::ffi::c_char,
                 get_active_function_name(),
@@ -5215,7 +5220,9 @@ pub unsafe extern "C" fn zend_parse_method_parameters_ex(
     let mut p: *const ::core::ffi::c_char = type_spec;
     let mut object: *mut *mut zval = ::core::ptr::null_mut::<*mut zval>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if this_ptr.is_null() {
+    if crate::zend_type_core::parse_method_params_ex_decision(this_ptr.is_null())
+        == crate::zend_type_core::MethodParamsDecision::Plain
+    {
         va = VaListImpl::from_va_list(args.clone());
         retval = zend_parse_va_args(num_args, type_spec, &raw mut va, flags);
     } else {
@@ -5224,11 +5231,14 @@ pub unsafe extern "C" fn zend_parse_method_parameters_ex(
         object = va.arg::<*mut *mut zval>();
         ce = va.arg::<*mut zend_class_entry>();
         *object = this_ptr;
-        if !ce.is_null() && !instanceof_function((*(*this_ptr).value.obj).ce, ce) {
-            if flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if crate::zend_type_core::parse_method_ce_error(
+            ce.is_null(),
+            ce.is_null() || instanceof_function((*(*this_ptr).value.obj).ce, ce),
+        ) {
+            if crate::zend_type_core::parse_method_ex_error_report(flags & ZEND_PARSE_PARAMS_QUIET != 0) {
                 zend_error_noreturn(
                     E_CORE_ERROR,
-                    b"%s::%s() must be derived from %s::%s()\0" as *const u8
+                    crate::zend_type_core::parse_method_derived_format().as_ptr()
                         as *const ::core::ffi::c_char,
                     &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
                     get_active_function_name(),
