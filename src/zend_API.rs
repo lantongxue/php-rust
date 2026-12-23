@@ -2621,23 +2621,21 @@ unsafe extern "C" fn zend_parse_arg_array(
     mut check_null: bool,
     mut or_object: bool,
 ) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        || or_object as ::core::ffi::c_int != 0
-            && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-    {
-        *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return 0 as ::core::ffi::c_int != 0;
+    // pure-Rust line: fast dispatch in forbid zend_type_core.
+    match crate::zend_type_core::parse_arg_array_decision(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        check_null,
+        or_object,
+    ) {
+        crate::zend_type_core::ParseContainerDecision::Direct => {
+            *dest = arg;
+        }
+        crate::zend_type_core::ParseContainerDecision::Null => {
+            *dest = ::core::ptr::null_mut::<zval>();
+        }
+        _ => {
+            return 0 as ::core::ffi::c_int != 0;
+        }
     }
     return 1 as ::core::ffi::c_int != 0;
 }
@@ -2649,43 +2647,43 @@ unsafe extern "C" fn zend_parse_arg_array_ht(
     mut or_object: bool,
     mut separate: bool,
 ) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 7 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = (*arg).value.arr as *mut HashTable;
-    } else if or_object as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
-        let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
-        if separate as ::core::ffi::c_int != 0
-            && !(*zobj).properties.is_null()
-            && (zend_gc_refcount(&raw mut (*(*zobj).properties).gc) > 1 as uint32_t)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
-            if (zval_gc_flags((*(*zobj).properties).gc.u.type_info)
-                & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                zend_gc_delref(&raw mut (*(*zobj).properties).gc);
-            }
-            (*zobj).properties = zend_array_dup((*zobj).properties);
+    // pure-Rust line: fast dispatch in forbid zend_type_core.
+    match crate::zend_type_core::parse_arg_array_ht_decision(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        check_null,
+        or_object,
+    ) {
+        crate::zend_type_core::ParseContainerDecision::Direct => {
+            *dest = (*arg).value.arr as *mut HashTable;
         }
-        *dest = (*(*zobj).handlers)
-            .get_properties
-            .expect("non-null function pointer")(zobj);
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
-        *dest = ::core::ptr::null_mut::<HashTable>();
-    } else {
-        return 0 as ::core::ffi::c_int != 0;
+        crate::zend_type_core::ParseContainerDecision::ObjectProperties => {
+            let mut zobj: *mut zend_object = (*arg).value.obj as *mut zend_object;
+            if crate::zend_type_core::parse_arg_ht_separate(
+                separate,
+                !(*zobj).properties.is_null(),
+                if (*zobj).properties.is_null() {
+                    0
+                } else {
+                    zend_gc_refcount(&raw mut (*(*zobj).properties).gc)
+                },
+            ) {
+                if crate::zend_type_core::parse_arg_ht_delref(zval_gc_flags(
+                    (*(*zobj).properties).gc.u.type_info,
+                )) {
+                    zend_gc_delref(&raw mut (*(*zobj).properties).gc);
+                }
+                (*zobj).properties = zend_array_dup((*zobj).properties);
+            }
+            *dest = (*(*zobj).handlers)
+                .get_properties
+                .expect("non-null function pointer")(zobj);
+        }
+        crate::zend_type_core::ParseContainerDecision::Null => {
+            *dest = ::core::ptr::null_mut::<HashTable>();
+        }
+        _ => {
+            return 0 as ::core::ffi::c_int != 0;
+        }
     }
     return 1 as ::core::ffi::c_int != 0;
 }
@@ -2696,24 +2694,27 @@ unsafe extern "C" fn zend_parse_arg_object(
     mut ce: *mut zend_class_entry,
     mut check_null: bool,
 ) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        && (ce.is_null()
-            || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
-                != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0)
-    {
-        *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return 0 as ::core::ffi::c_int != 0;
+    // pure-Rust line: fast dispatch in forbid zend_type_core;
+    // instanceof evaluated only for objects with a class.
+    let instanceof_ok = zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
+        && !ce.is_null()
+        && instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
+            != 0 as ::core::ffi::c_int;
+    match crate::zend_type_core::parse_arg_object_decision(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        check_null,
+        ce.is_null(),
+        instanceof_ok,
+    ) {
+        crate::zend_type_core::ParseContainerDecision::Direct => {
+            *dest = arg;
+        }
+        crate::zend_type_core::ParseContainerDecision::Null => {
+            *dest = ::core::ptr::null_mut::<zval>();
+        }
+        _ => {
+            return 0 as ::core::ffi::c_int != 0;
+        }
     }
     return 1 as ::core::ffi::c_int != 0;
 }
@@ -2723,19 +2724,20 @@ unsafe extern "C" fn zend_parse_arg_resource(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) -> bool {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 9 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = arg;
-    } else if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
-        *dest = ::core::ptr::null_mut::<zval>();
-    } else {
-        return 0 as ::core::ffi::c_int != 0;
+    // pure-Rust line: fast dispatch in forbid zend_type_core.
+    match crate::zend_type_core::parse_arg_resource_decision(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        check_null,
+    ) {
+        crate::zend_type_core::ParseContainerDecision::Direct => {
+            *dest = arg;
+        }
+        crate::zend_type_core::ParseContainerDecision::Null => {
+            *dest = ::core::ptr::null_mut::<zval>();
+        }
+        _ => {
+            return 0 as ::core::ffi::c_int != 0;
+        }
     }
     return 1 as ::core::ffi::c_int != 0;
 }
@@ -2745,11 +2747,10 @@ unsafe extern "C" fn zend_parse_arg_zval_deref(
     mut dest: *mut *mut zval,
     mut check_null: bool,
 ) {
-    *dest = if check_null as ::core::ffi::c_int != 0
-        && (zval_get_type(arg) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
+    *dest = if crate::zend_type_core::parse_arg_deref_is_null(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        check_null,
+    ) {
         ::core::ptr::null_mut::<zval>()
     } else {
         arg

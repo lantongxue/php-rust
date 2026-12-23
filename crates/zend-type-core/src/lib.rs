@@ -1486,6 +1486,68 @@ pub fn parse_arg_path_rejected(parse_ok: bool, dest_is_null: bool, has_nul_byte:
     !parse_ok || (!dest_is_null && has_nul_byte)
 }
 
+
+/// zend_parse_arg_array / _array_ht / _object / _resource
+/// fast dispatch. ObjectProperties is the array_ht arm that
+/// goes through the object handlers; Fail returns false
+/// with no slow path.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseContainerDecision { Direct, ObjectProperties, Null, Fail }
+pub fn parse_arg_array_decision(zval_type: i32, check_null: bool, or_object: bool) -> ParseContainerDecision {
+    if zval_type == 7 || (or_object && zval_type == 8) {
+        ParseContainerDecision::Direct
+    } else if check_null && zval_type == 1 {
+        ParseContainerDecision::Null
+    } else {
+        ParseContainerDecision::Fail
+    }
+}
+pub fn parse_arg_array_ht_decision(zval_type: i32, check_null: bool, or_object: bool) -> ParseContainerDecision {
+    if zval_type == 7 {
+        ParseContainerDecision::Direct
+    } else if or_object && zval_type == 8 {
+        ParseContainerDecision::ObjectProperties
+    } else if check_null && zval_type == 1 {
+        ParseContainerDecision::Null
+    } else {
+        ParseContainerDecision::Fail
+    }
+}
+/// zend_parse_arg_array_ht separate arm: duplicate the
+/// properties table only when separate, non-null and
+/// shared; delref first unless IS_ARRAY_IMMUTABLE (1<<6).
+pub fn parse_arg_ht_separate(separate: bool, properties_non_null: bool, refcount: u32) -> bool {
+    separate && properties_non_null && refcount > 1
+}
+pub fn parse_arg_ht_delref(gc_flags: u32) -> bool {
+    gc_flags & (1 << 6) == 0
+}
+/// zend_parse_arg_object: `instanceof_ok` is only consulted
+/// for IS_OBJECT with a non-null class entry; the adapter
+/// evaluates it lazily in that case.
+pub fn parse_arg_object_decision(zval_type: i32, check_null: bool, ce_is_null: bool, instanceof_ok: bool) -> ParseContainerDecision {
+    if zval_type == 8 && (ce_is_null || instanceof_ok) {
+        ParseContainerDecision::Direct
+    } else if check_null && zval_type == 1 {
+        ParseContainerDecision::Null
+    } else {
+        ParseContainerDecision::Fail
+    }
+}
+pub fn parse_arg_resource_decision(zval_type: i32, check_null: bool) -> ParseContainerDecision {
+    if zval_type == 9 {
+        ParseContainerDecision::Direct
+    } else if check_null && zval_type == 1 {
+        ParseContainerDecision::Null
+    } else {
+        ParseContainerDecision::Fail
+    }
+}
+/// zend_parse_arg_zval_deref null selection.
+pub fn parse_arg_deref_is_null(zval_type: i32, check_null: bool) -> bool {
+    check_null && zval_type == 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2191,5 +2253,36 @@ mod tests {
         assert!(parse_arg_path_rejected(true, false, true));
         assert!(!parse_arg_path_rejected(true, true, true));
         assert!(!parse_arg_path_rejected(true, false, false));
+    }
+
+    #[test]
+    fn parse_arg_container_vectors() {
+        use super::{parse_arg_array_decision, parse_arg_array_ht_decision, parse_arg_ht_separate, parse_arg_ht_delref, parse_arg_object_decision, parse_arg_resource_decision, parse_arg_deref_is_null, ParseContainerDecision as D};
+        assert_eq!(parse_arg_array_decision(7, false, false), D::Direct);
+        assert_eq!(parse_arg_array_decision(8, false, true), D::Direct);
+        assert_eq!(parse_arg_array_decision(8, false, false), D::Fail);
+        assert_eq!(parse_arg_array_decision(1, true, false), D::Null);
+        assert_eq!(parse_arg_array_decision(1, false, false), D::Fail);
+        assert_eq!(parse_arg_array_ht_decision(7, false, true), D::Direct);
+        assert_eq!(parse_arg_array_ht_decision(8, false, true), D::ObjectProperties);
+        assert_eq!(parse_arg_array_ht_decision(8, false, false), D::Fail);
+        assert_eq!(parse_arg_array_ht_decision(1, true, false), D::Null);
+        assert!(parse_arg_ht_separate(true, true, 2));
+        assert!(!parse_arg_ht_separate(true, true, 1));
+        assert!(!parse_arg_ht_separate(false, true, 2));
+        assert!(!parse_arg_ht_separate(true, false, 2));
+        assert!(parse_arg_ht_delref(0));
+        assert!(!parse_arg_ht_delref(1 << 6));
+        assert_eq!(parse_arg_object_decision(8, false, true, false), D::Direct);
+        assert_eq!(parse_arg_object_decision(8, false, false, true), D::Direct);
+        assert_eq!(parse_arg_object_decision(8, false, false, false), D::Fail);
+        assert_eq!(parse_arg_object_decision(1, true, false, false), D::Null);
+        assert_eq!(parse_arg_object_decision(7, true, true, true), D::Fail);
+        assert_eq!(parse_arg_resource_decision(9, false), D::Direct);
+        assert_eq!(parse_arg_resource_decision(1, true), D::Null);
+        assert_eq!(parse_arg_resource_decision(8, true), D::Fail);
+        assert!(parse_arg_deref_is_null(1, true));
+        assert!(!parse_arg_deref_is_null(1, false));
+        assert!(!parse_arg_deref_is_null(7, true));
     }
 }
