@@ -6878,15 +6878,14 @@ pub unsafe extern "C" fn zif_ip2long(
         }
         return;
     }
-    if addr_len == 0 as size_t
-        || inet_pton(AF_INET, addr, &raw mut ip as *mut ::core::ffi::c_void)
-            != 1 as ::core::ffi::c_int
-    {
+    let addr_slice = ::core::slice::from_raw_parts(addr as *const u8, addr_len);
+    let parsed = crate::net_core::ipv4_to_long(addr_slice);
+    if addr_len == 0 as size_t || parsed.is_none() {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
     let mut __z_0: *mut zval = return_value;
-    (*__z_0).value.lval = __bswap_32(ip.s_addr as __uint32_t) as zend_long;
+    (*__z_0).value.lval = parsed.unwrap() as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
 #[no_mangle]
@@ -6963,12 +6962,9 @@ pub unsafe extern "C" fn zif_long2ip(
         return;
     }
     ip = sip as zend_ulong;
-    myaddr.s_addr = __bswap_32(ip as __uint32_t) as in_addr_t;
-    let mut result: *const ::core::ffi::c_char = inet_ntop(
-        AF_INET,
-        &raw mut myaddr as *const ::core::ffi::c_void,
-        &raw mut str as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<[::core::ffi::c_char; 40]>() as socklen_t,
+    crate::net_core::long_to_ipv4(
+        ip as u64,
+        ::core::slice::from_raw_parts_mut(&raw mut str as *mut u8, 40),
     );
     let mut _s: *const ::core::ffi::c_char = &raw mut str as *mut ::core::ffi::c_char;
     let mut __z_0: *mut zval = return_value;
