@@ -6505,20 +6505,19 @@ pub unsafe extern "C" fn shift_left_function(
     } else {
         op2_lval = (*op2).value.lval;
     }
-    if (op2_lval as zend_ulong
-        >= (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        if (op2_lval > 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
+    // pure-Rust line: shift kernel in forbid zend_arith_core
+    // (None = negative shift, error below stays adapter).
+    match crate::zend_arith_core::shift_left_long(op1_lval, op2_lval) {
+        Some(v) => {
             if op1 == result {
                 zval_ptr_dtor(result as *mut zval);
             }
             let mut __z: *mut zval = result;
-            (*__z).value.lval = 0 as zend_long;
+            (*__z).value.lval = v;
             (*__z).u1.type_info = IS_LONG as uint32_t;
             return SUCCESS;
-        } else {
+        }
+        None => {
             if !executor_globals.current_execute_data.is_null()
                 && !compiler_globals.in_compilation
             {
@@ -6541,13 +6540,6 @@ pub unsafe extern "C" fn shift_left_function(
             return FAILURE;
         }
     }
-    if op1 == result {
-        zval_ptr_dtor(result as *mut zval);
-    }
-    let mut __z_0: *mut zval = result;
-    (*__z_0).value.lval = ((op1_lval as zend_ulong) << op2_lval) as zend_long;
-    (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    return SUCCESS;
 }
 #[no_mangle]
 pub unsafe extern "C" fn shift_right_function(
@@ -6669,24 +6661,19 @@ pub unsafe extern "C" fn shift_right_function(
     } else {
         op2_lval = (*op2).value.lval;
     }
-    if (op2_lval as zend_ulong
-        >= (8 as ::core::ffi::c_int * 8 as ::core::ffi::c_int) as zend_ulong)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        if (op2_lval > 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
+    // pure-Rust line: shift kernel in forbid zend_arith_core
+    // (None = negative shift, error below stays adapter).
+    match crate::zend_arith_core::shift_right_long(op1_lval, op2_lval) {
+        Some(v) => {
             if op1 == result {
                 zval_ptr_dtor(result as *mut zval);
             }
             let mut __z: *mut zval = result;
-            (*__z).value.lval = (if op1_lval < 0 as zend_long {
-                -(1 as ::core::ffi::c_int)
-            } else {
-                0 as ::core::ffi::c_int
-            }) as zend_long;
+            (*__z).value.lval = v;
             (*__z).u1.type_info = IS_LONG as uint32_t;
             return SUCCESS;
-        } else {
+        }
+        None => {
             if !executor_globals.current_execute_data.is_null()
                 && !compiler_globals.in_compilation
             {
@@ -6709,13 +6696,6 @@ pub unsafe extern "C" fn shift_right_function(
             return FAILURE;
         }
     }
-    if op1 == result {
-        zval_ptr_dtor(result as *mut zval);
-    }
-    let mut __z_0: *mut zval = result;
-    (*__z_0).value.lval = op1_lval >> op2_lval;
-    (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    return SUCCESS;
 }
 #[no_mangle]
 pub unsafe extern "C" fn concat_function(

@@ -126,10 +126,36 @@ pub fn dec_long(op1: i64) -> ArithResult {
     }
 }
 
+/// Long << long: None is a negative shift (adapter throws
+/// ArithmeticError). Shift >= 64 yields 0; the shift itself
+/// is the unsigned reinterpretation, as upstream.
+pub fn shift_left_long(op1: i64, op2: i64) -> Option<i64> {
+    if op2 < 0 {
+        None
+    } else if op2 >= 64 {
+        Some(0)
+    } else {
+        Some(((op1 as u64) << (op2 as u32)) as i64)
+    }
+}
+
+/// Long >> long: None is a negative shift. Shift >= 64
+/// yields the sign extension (-1 / 0); otherwise arithmetic.
+pub fn shift_right_long(op1: i64, op2: i64) -> Option<i64> {
+    if op2 < 0 {
+        None
+    } else if op2 >= 64 {
+        Some(if op1 < 0 { -1 } else { 0 })
+    } else {
+        Some(op1 >> (op2 as u32))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
-        add_long, dec_long, div_long, inc_long, mod_long, mul_long, pow_long, sub_long,
+        add_long, dec_long, div_long, inc_long, mod_long, mul_long, pow_long, shift_left_long,
+        shift_right_long, sub_long,
         ArithResult,
     };
 
@@ -192,5 +218,20 @@ mod tests {
         assert_eq!(dec_long(1), ArithResult::Long(0));
         assert_eq!(dec_long(i64::MIN + 1), ArithResult::Long(i64::MIN));
         assert_eq!(dec_long(i64::MIN), ArithResult::Double(-9223372036854775808.0));
+    }
+
+    #[test]
+    fn shift_vectors() {
+        assert_eq!(shift_left_long(1, 0), Some(1));
+        assert_eq!(shift_left_long(1, 63), Some(i64::MIN));
+        assert_eq!(shift_left_long(-1, 1), Some(-2));
+        assert_eq!(shift_left_long(5, 64), Some(0));
+        assert_eq!(shift_left_long(5, i64::MAX), Some(0));
+        assert_eq!(shift_left_long(5, -1), None);
+        assert_eq!(shift_right_long(-8, 2), Some(-2));
+        assert_eq!(shift_right_long(8, 2), Some(2));
+        assert_eq!(shift_right_long(-1, 64), Some(-1));
+        assert_eq!(shift_right_long(1, 64), Some(0));
+        assert_eq!(shift_right_long(1, -1), None);
     }
 }
