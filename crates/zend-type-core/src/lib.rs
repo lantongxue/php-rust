@@ -2171,6 +2171,44 @@ pub fn is_a_target(only_subclass: bool, target_found: bool, same_class: bool) ->
     }
 }
 
+
+/// property_exists/method_exists subject dispatch
+/// (zend_builtin_functions.c): object or class-name string,
+/// anything else is an argument type error. IS_STRING=6,
+/// IS_OBJECT=8.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ObjOrClassSubject { ObjectClass, LookupClassName, TypeError }
+pub fn obj_or_class_subject(obj_type: i32) -> ObjOrClassSubject {
+    match obj_type {
+        8 => ObjOrClassSubject::ObjectClass,
+        6 => ObjOrClassSubject::LookupClassName,
+        _ => ObjOrClassSubject::TypeError,
+    }
+}
+pub fn obj_or_class_literal() -> &'static [u8] {
+    b"must be of type object|string, %s given\0"
+}
+/// Declared property counts unless it is private to another
+/// class (ZEND_ACC_PRIVATE = 1<<2); a parent private property
+/// seen through a child class name does not count.
+pub fn property_exists_declared(info_found: bool, flags: u32, same_ce: bool) -> bool {
+    info_found && (flags & (1 << 2) == 0 || same_ce)
+}
+/// The has_property handler is only consulted for objects.
+pub fn property_exists_handler_applies(obj_type: i32) -> bool { obj_type == 8 }
+/// Declared method counts for an object subject regardless of
+/// visibility; for a class-name subject a private method only
+/// counts when declared in that very class.
+pub fn method_exists_declared(object_subject: bool, fn_flags: u32, scope_is_ce: bool) -> bool {
+    object_subject || fn_flags & (1 << 2) == 0 || scope_is_ce
+}
+/// get_method trampoline results (ZEND_ACC_CALL_VIA_TRAMPOLINE
+/// = 1<<18) only count for the fake Closure::__invoke.
+pub fn method_exists_trampoline(fn_flags: u32) -> bool { fn_flags & (1 << 18) != 0 }
+pub fn method_exists_closure_invoke(is_closure_ce: bool, is_invoke_name: bool) -> bool {
+    is_closure_ce && is_invoke_name
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3200,6 +3238,32 @@ mod tests {
         assert_eq!(t(true, true, true), T::SameClassSubclass);
         assert_eq!(t(false, true, true), T::InstanceofWalk);
         assert_eq!(t(true, true, false), T::InstanceofWalk);
+    }
+
+    #[test]
+    fn property_method_exists_vectors() {
+        use super::{obj_or_class_subject as s, ObjOrClassSubject as S,
+            property_exists_declared as pd, property_exists_handler_applies as ha,
+            method_exists_declared as md, method_exists_trampoline as tr,
+            method_exists_closure_invoke as ci};
+        assert_eq!(s(8), S::ObjectClass);
+        assert_eq!(s(6), S::LookupClassName);
+        assert_eq!(s(4), S::TypeError);
+        assert!(pd(true, 0, false));
+        assert!(pd(true, 4, true));
+        assert!(!pd(true, 4, false));
+        assert!(!pd(false, 0, true));
+        assert!(ha(8));
+        assert!(!ha(6));
+        assert!(md(true, 4, false));
+        assert!(md(false, 0, false));
+        assert!(md(false, 4, true));
+        assert!(!md(false, 4, false));
+        assert!(tr(1 << 18));
+        assert!(!tr(4));
+        assert!(ci(true, true));
+        assert!(!ci(true, false));
+        assert!(!ci(false, true));
     }
 
 }

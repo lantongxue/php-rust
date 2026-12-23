@@ -6374,32 +6374,43 @@ unsafe extern "C" fn _property_exists(
 ) {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut property_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
-    if zval_get_type(object) as ::core::ffi::c_int == IS_STRING {
-        ce = zend_lookup_class((*object).value.str_0 as *mut zend_string);
-        if ce.is_null() {
-            (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    // pure-Rust line: subject dispatch in forbid zend_type_core.
+    match crate::zend_type_core::obj_or_class_subject(
+        zval_get_type(object) as ::core::ffi::c_int,
+    ) {
+        crate::zend_type_core::ObjOrClassSubject::LookupClassName => {
+            ce = zend_lookup_class((*object).value.str_0 as *mut zend_string);
+            if ce.is_null() {
+                (*return_value).u1.type_info = IS_FALSE as uint32_t;
+                return;
+            }
+        }
+        crate::zend_type_core::ObjOrClassSubject::ObjectClass => {
+            ce = (*(*object).value.obj).ce as *mut zend_class_entry;
+        }
+        crate::zend_type_core::ObjOrClassSubject::TypeError => {
+            zend_argument_type_error(
+                1 as uint32_t,
+                crate::zend_type_core::obj_or_class_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
+                zend_zval_value_name(object),
+            );
             return;
         }
-    } else if zval_get_type(object) as ::core::ffi::c_int == IS_OBJECT {
-        ce = (*(*object).value.obj).ce as *mut zend_class_entry;
-    } else {
-        zend_argument_type_error(
-            1 as uint32_t,
-            b"must be of type object|string, %s given\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_zval_value_name(object),
-        );
-        return;
     }
     property_info = zend_hash_find_ptr(&raw mut (*ce).properties_info, property as *mut zend_string)
         as *mut zend_property_info;
-    if !property_info.is_null()
-        && ((*property_info).flags & ZEND_ACC_PRIVATE as uint32_t == 0 || (*property_info).ce == ce)
-    {
+    if crate::zend_type_core::property_exists_declared(
+        !property_info.is_null(),
+        if property_info.is_null() { 0 } else { (*property_info).flags },
+        !property_info.is_null() && (*property_info).ce == ce,
+    ) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
-    if zval_get_type(object) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*(*object).value.obj).handlers)
+    if crate::zend_type_core::property_exists_handler_applies(
+        zval_get_type(object) as ::core::ffi::c_int,
+    ) && (*(*(*object).value.obj).handlers)
             .has_property
             .expect("non-null function pointer")(
             (*object).value.obj as *mut zend_object,
@@ -16319,22 +16330,27 @@ pub unsafe extern "C" fn zif_method_exists(
         return;
     }
 
-    if zval_get_type(klass) as ::core::ffi::c_int == IS_OBJECT {
-        ce = (*(*klass).value.obj).ce;
-    } else if zval_get_type(klass) as ::core::ffi::c_int == IS_STRING {
-        ce = zend_lookup_class((*klass).value.str_0 as *mut zend_string);
-        if ce.is_null() {
-            (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    // pure-Rust line: subject dispatch in forbid zend_type_core.
+    match crate::zend_type_core::obj_or_class_subject(zval_get_type(klass) as ::core::ffi::c_int) {
+        crate::zend_type_core::ObjOrClassSubject::ObjectClass => {
+            ce = (*(*klass).value.obj).ce;
+        }
+        crate::zend_type_core::ObjOrClassSubject::LookupClassName => {
+            ce = zend_lookup_class((*klass).value.str_0 as *mut zend_string);
+            if ce.is_null() {
+                (*return_value).u1.type_info = IS_FALSE as uint32_t;
+                return;
+            }
+        }
+        crate::zend_type_core::ObjOrClassSubject::TypeError => {
+            zend_argument_type_error(
+                1 as uint32_t,
+                crate::zend_type_core::obj_or_class_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
+                zend_zval_value_name(klass),
+            );
             return;
         }
-    } else {
-        zend_argument_type_error(
-            1 as uint32_t,
-            b"must be of type object|string, %s given\0" as *const u8
-                as *const ::core::ffi::c_char,
-            zend_zval_value_name(klass),
-        );
-        return;
     }
 
     lcname = zend_string_tolower(method_name);
@@ -16344,9 +16360,11 @@ pub unsafe extern "C" fn zif_method_exists(
     if !func.is_null() {
         /* Exclude shadow properties when checking a method on a specific class. Include
          * them when checking an object, as method_exists() generally ignores visibility. */
-        let exists = zval_get_type(klass) as ::core::ffi::c_int == IS_OBJECT
-            || (*func).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t == 0
-            || (*func).common.scope == ce;
+        let exists = crate::zend_type_core::method_exists_declared(
+            zval_get_type(klass) as ::core::ffi::c_int == IS_OBJECT,
+            (*func).common.fn_flags,
+            (*func).common.scope == ce,
+        );
         (*return_value).u1.type_info = if exists {
             IS_TRUE as uint32_t
         } else {
@@ -16365,7 +16383,7 @@ pub unsafe extern "C" fn zif_method_exists(
             ::core::ptr::null(),
         );
         if !func.is_null() {
-            if (*func).common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
+            if crate::zend_type_core::method_exists_trampoline((*func).common.fn_flags) {
                 /* Returns true for the fake Closure's __invoke */
                 // zend_string_equals_literal_ci(method_name, "__invoke"),
                 // inlined (the macro: equal lengths + zend_binary_strcasecmp == 0).
@@ -16380,7 +16398,7 @@ pub unsafe extern "C" fn zif_method_exists(
                         b"__invoke\0" as *const u8 as *const ::core::ffi::c_char,
                         8 as size_t,
                     ) == 0;
-                (*return_value).u1.type_info = if (*func).common.scope == zend_ce_closure && is_invoke
+                (*return_value).u1.type_info = if crate::zend_type_core::method_exists_closure_invoke((*func).common.scope == zend_ce_closure, is_invoke)
                 {
                     IS_TRUE as uint32_t
                 } else {
@@ -16411,7 +16429,7 @@ pub unsafe extern "C" fn zif_method_exists(
                 b"__invoke\0" as *const u8 as *const ::core::ffi::c_char,
                 8 as size_t,
             ) == 0;
-        if ce == zend_ce_closure && is_invoke {
+        if crate::zend_type_core::method_exists_closure_invoke(ce == zend_ce_closure, is_invoke) {
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
             return;
         }
