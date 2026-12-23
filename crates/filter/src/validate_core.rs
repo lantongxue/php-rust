@@ -716,6 +716,58 @@ pub fn scan_float(
     Some(w)
 }
 
+
+/// php_filter_validate_url decision logic after URI parsing.
+/// Scheme matching keeps C's asymmetry: http/https compare ASCII
+/// case-insensitively (zend_binary_strcasecmp), while the
+/// mailto/news/file host exemptions compare case-sensitively
+/// (zend_string_equals_cstr). Host/userinfo validity booleans are
+/// computed by the adapter (they need zend_string/locale access);
+/// `userinfo_valid` already folds in absent user/password.
+/// Returns true when the URL is valid.
+#[allow(clippy::too_many_arguments)]
+pub fn validate_url_decision(
+    scheme: Option<&[u8]>,
+    host_present: bool,
+    path_present: bool,
+    query_present: bool,
+    path_required: bool,
+    query_required: bool,
+    parser_is_php_parse_url: bool,
+    host_is_valid_ipv6: bool,
+    host_is_valid_domain: bool,
+    userinfo_valid: bool,
+) -> bool {
+    let is_http = scheme.is_some_and(|s| {
+        s.eq_ignore_ascii_case(b"http") || s.eq_ignore_ascii_case(b"https")
+    });
+    if is_http {
+        if !host_present {
+            return false;
+        }
+        if parser_is_php_parse_url && !host_is_valid_ipv6 && !host_is_valid_domain {
+            return false;
+        }
+    }
+    let scheme = match scheme {
+        Some(s) => s,
+        None => return false,
+    };
+    if !host_present && scheme != b"mailto" && scheme != b"news" && scheme != b"file" {
+        return false;
+    }
+    if path_required && !path_present {
+        return false;
+    }
+    if query_required && !query_present {
+        return false;
+    }
+    if parser_is_php_parse_url && !userinfo_valid {
+        return false;
+    }
+    true
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -916,4 +968,25 @@ mod tests {
         assert_eq!(scan_float(b"1.5", b'\n', false, b"", b'\n', &mut out), None);
     }
 
+
+    #[test]
+    fn validate_url_rules() {
+        let v = |scheme, host, path, query, pr, qr, php, v6, dom, ui| {
+            validate_url_decision(scheme, host, path, query, pr, qr, php, v6, dom, ui)
+        };
+        assert!(v(Some(b"http"), true, true, false, false, false, true, false, true, true));
+        assert!(v(Some(b"HTTP"), true, false, false, false, false, true, true, false, true));
+        assert!(!v(Some(b"https"), false, true, false, false, false, true, false, false, true));
+        assert!(!v(Some(b"http"), true, true, false, false, false, true, false, false, true));
+        // non-php parser skips domain and userinfo checks
+        assert!(v(Some(b"http"), true, true, false, false, false, false, false, false, false));
+        assert!(!v(Some(b"http"), true, true, false, false, false, true, false, true, false));
+        // host exemptions are case-sensitive
+        assert!(v(Some(b"mailto"), false, true, false, false, false, true, false, false, true));
+        assert!(!v(Some(b"MAILTO"), false, true, false, false, false, true, false, false, true));
+        assert!(v(Some(b"file"), false, true, false, false, false, true, false, false, true));
+        assert!(!v(None, true, true, true, false, false, true, false, true, true));
+        assert!(!v(Some(b"ftp"), true, false, false, true, false, true, false, true, true));
+        assert!(!v(Some(b"ftp"), true, true, false, false, true, true, false, true, true));
+    }
 }

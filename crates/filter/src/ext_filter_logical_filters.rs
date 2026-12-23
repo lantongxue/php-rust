@@ -2898,130 +2898,56 @@ pub unsafe extern "C" fn php_filter_validate_url(
         }
         return SUCCESS;
     }
-    if !(*uri).scheme.is_null()
-        && ((*(*uri).scheme).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*(*uri).scheme).val as *mut ::core::ffi::c_char,
-                (*(*uri).scheme).len,
-                b"http\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-            || (*(*uri).scheme).len
-                == (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                    .wrapping_sub(1 as usize)
-                && zend_binary_strcasecmp(
-                    &raw mut (*(*uri).scheme).val as *mut ::core::ffi::c_char,
-                    (*(*uri).scheme).len,
-                    b"https\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ) == 0)
-    {
-        if (*uri).host.is_null() {
-            php_uri_struct_free(uri);
-            if !executor_globals.exception.is_null() {
-                return SUCCESS
-            } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_NULL as uint32_t;
-                return FAILURE;
-            } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_NULL as uint32_t;
-            } else {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_FALSE as uint32_t;
-            }
-            return SUCCESS;
-        }
-        if strcmp((*uri_parser).name, PHP_URI_PARSER_PHP_PARSE_URL.as_ptr())
-            == 0 as ::core::ffi::c_int && !php_filter_is_valid_ipv6_hostname((*uri).host)
-            && !php_filter_validate_domain_ex(
-                (*uri).host,
-                FILTER_FLAG_HOSTNAME as zend_long,
-            )
-        {
-            php_uri_struct_free(uri);
-            if !executor_globals.exception.is_null() {
-                return SUCCESS
-            } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_NULL as uint32_t;
-                return FAILURE;
-            } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_NULL as uint32_t;
-            } else {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_FALSE as uint32_t;
-            }
-            return SUCCESS;
-        }
-    }
-    if (*uri).scheme.is_null()
-        || (*uri).host.is_null()
-            && (!zend_string_equals_cstr(
-                (*uri).scheme,
-                b"mailto\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            )
-                && !zend_string_equals_cstr(
-                    (*uri).scheme,
-                    b"news\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                )
-                && !zend_string_equals_cstr(
-                    (*uri).scheme,
-                    b"file\0" as *const u8 as *const ::core::ffi::c_char,
-                    (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                        .wrapping_sub(1 as size_t),
-                ))
-        || flags & FILTER_FLAG_PATH_REQUIRED as zend_long != 0 && (*uri).path.is_null()
-        || flags & FILTER_FLAG_QUERY_REQUIRED as zend_long != 0 && (*uri).query.is_null()
-    {
-        php_uri_struct_free(uri);
-        if !executor_globals.exception.is_null() {
-            return SUCCESS
-        } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_NULL as uint32_t;
-            return FAILURE;
-        } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_NULL as uint32_t;
-        } else {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_FALSE as uint32_t;
-        }
-        return SUCCESS;
-    }
-    if strcmp((*uri_parser).name, PHP_URI_PARSER_PHP_PARSE_URL.as_ptr())
-        == 0 as ::core::ffi::c_int
-        && (!(*uri).user.is_null() && !is_userinfo_valid((*uri).user)
-            || !(*uri).password.is_null() && !is_userinfo_valid((*uri).password))
-    {
-        php_uri_struct_free(uri);
-        if !executor_globals.exception.is_null() {
-            return SUCCESS
-        } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_NULL as uint32_t;
-            return FAILURE;
-        } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_NULL as uint32_t;
-        } else {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_FALSE as uint32_t;
-        }
-        return SUCCESS;
-    }
+    // Decision logic lives in the forbid validate_core; this
+    // adapter supplies component presence/slices and the
+    // host/userinfo validity booleans (zend_string access).
+    let parser_is_php_parse_url =
+        strcmp((*uri_parser).name, PHP_URI_PARSER_PHP_PARSE_URL.as_ptr()) == 0 as ::core::ffi::c_int;
+    let scheme = if (*uri).scheme.is_null() {
+        None
+    } else {
+        Some(::core::slice::from_raw_parts(
+            &raw const (*(*uri).scheme).val as *const u8,
+            (*(*uri).scheme).len,
+        ))
+    };
+    let host_is_valid_ipv6 = parser_is_php_parse_url
+        && !(*uri).host.is_null()
+        && php_filter_is_valid_ipv6_hostname((*uri).host);
+    let host_is_valid_domain = parser_is_php_parse_url
+        && !(*uri).host.is_null()
+        && php_filter_validate_domain_ex((*uri).host, FILTER_FLAG_HOSTNAME as zend_long);
+    let userinfo_valid = ((*uri).user.is_null() || is_userinfo_valid((*uri).user))
+        && ((*uri).password.is_null() || is_userinfo_valid((*uri).password));
+    let valid = crate::validate_core::validate_url_decision(
+        scheme,
+        !(*uri).host.is_null(),
+        !(*uri).path.is_null(),
+        !(*uri).query.is_null(),
+        flags & FILTER_FLAG_PATH_REQUIRED as zend_long != 0,
+        flags & FILTER_FLAG_QUERY_REQUIRED as zend_long != 0,
+        parser_is_php_parse_url,
+        host_is_valid_ipv6,
+        host_is_valid_domain,
+        userinfo_valid,
+    );
     php_uri_struct_free(uri);
+    if !valid {
+        if !executor_globals.exception.is_null() {
+            return SUCCESS
+        } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
+            zval_ptr_dtor(value as *mut zval);
+            (*value).u1.type_info = IS_NULL as uint32_t;
+            return FAILURE;
+        } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
+            zval_ptr_dtor(value as *mut zval);
+            (*value).u1.type_info = IS_NULL as uint32_t;
+        } else {
+            zval_ptr_dtor(value as *mut zval);
+            (*value).u1.type_info = IS_FALSE as uint32_t;
+        }
+        return SUCCESS;
+    }
     return SUCCESS;
 }
 #[no_mangle]
