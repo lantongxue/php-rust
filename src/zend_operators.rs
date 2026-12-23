@@ -7778,37 +7778,40 @@ unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
 }
 #[no_mangle]
 pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
+    use crate::zend_type_core::IncDecDecision::*;
     let mut current_block: u64;
     loop {
-        match zval_get_type(op1) as ::core::ffi::c_int {
-            IS_LONG => {
+        // pure-Rust line: dispatch decision in forbid zend-type-core.
+        match crate::zend_type_core::increment_decision(zval_get_type(op1) as i32) {
+            Long => {
                 fast_long_increment_function(op1 as *mut zval);
                 current_block = 17239133558811367971;
                 break;
             }
-            IS_DOUBLE => {
+            Double => {
                 (*op1).value.dval = (*op1).value.dval
                     + 1 as ::core::ffi::c_int as ::core::ffi::c_double;
                 current_block = 17239133558811367971;
                 break;
             }
-            IS_NULL => {
+            NullIncrement => {
                 let mut __z: *mut zval = op1;
                 (*__z).value.lval = 1 as zend_long;
                 (*__z).u1.type_info = IS_LONG as uint32_t;
                 current_block = 17239133558811367971;
                 break;
             }
-            IS_STRING => {
+            String => {
                 let mut lval: zend_long = 0;
                 let mut dval: ::core::ffi::c_double = 0.;
-                match is_numeric_str_function(
-                    (*op1).value.str_0,
-                    &raw mut lval,
-                    &raw mut dval,
-                ) as ::core::ffi::c_int
-                {
-                    IS_LONG => {
+                match crate::zend_type_core::inc_dec_string_decision(
+                    is_numeric_str_function(
+                        (*op1).value.str_0,
+                        &raw mut lval,
+                        &raw mut dval,
+                    ) as i32,
+                ) {
+                    crate::zend_type_core::IncDecStringDecision::Long => {
                         zval_ptr_dtor_str(op1 as *mut zval);
                         // pure-Rust line: overflow logic in forbid zend_arith_core.
                         match crate::zend_arith_core::inc_long(lval) {
@@ -7824,14 +7827,14 @@ pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
                             }
                         }
                     }
-                    IS_DOUBLE => {
+                    crate::zend_type_core::IncDecStringDecision::Double => {
                         zval_ptr_dtor_str(op1 as *mut zval);
                         let mut __z_2: *mut zval = op1;
                         (*__z_2).value.dval = dval
                             + 1 as ::core::ffi::c_int as ::core::ffi::c_double;
                         (*__z_2).u1.type_info = IS_DOUBLE as uint32_t;
                     }
-                    _ => {
+                    crate::zend_type_core::IncDecStringDecision::NonNumeric => {
                         increment_string(op1);
                         if !executor_globals.exception.is_null() {
                             return FAILURE;
@@ -7841,7 +7844,7 @@ pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
                 current_block = 17239133558811367971;
                 break;
             }
-            IS_FALSE | IS_TRUE => {
+            BoolWarn => {
                 let mut copy: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -7871,10 +7874,10 @@ pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
                 current_block = 17239133558811367971;
                 break;
             }
-            IS_REFERENCE => {
+            DerefReference => {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             }
-            IS_OBJECT => {
+            Object => {
                 if (*(*(*op1).value.obj).handlers).do_operation.is_some() {
                     let mut op2: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
@@ -7921,12 +7924,9 @@ pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
                 (*_z1_1).value.counted = _gc_1;
                 (*_z1_1).u1.type_info = _t_1;
             }
-            IS_RESOURCE | IS_ARRAY => {
+            TypeError | EmptyStringDecrement | NullWarn => {
                 current_block = 6548954709582466594;
                 break;
-            }
-            _ => {
-                unreachable!();
             }
         }
     }
@@ -7943,32 +7943,37 @@ pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
 }
 #[no_mangle]
 pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
+    use crate::zend_type_core::IncDecDecision::*;
     let mut current_block: u64;
     let mut lval: zend_long = 0;
     let mut dval: ::core::ffi::c_double = 0.;
     loop {
-        match zval_get_type(op1) as ::core::ffi::c_int {
-            IS_LONG => {
+        // pure-Rust line: dispatch decision in forbid zend-type-core.
+        match crate::zend_type_core::decrement_decision(
+            zval_get_type(op1) as i32,
+            zval_get_type(op1) as ::core::ffi::c_int == IS_STRING
+                && (*(*op1).value.str_0).len == 0 as size_t,
+        ) {
+            Long => {
                 fast_long_decrement_function(op1 as *mut zval);
                 current_block = 2220405792722996547;
                 break;
             }
-            IS_DOUBLE => {
+            Double => {
                 (*op1).value.dval = (*op1).value.dval
                     - 1 as ::core::ffi::c_int as ::core::ffi::c_double;
                 current_block = 2220405792722996547;
                 break;
             }
-            IS_STRING => {
-                if (*(*op1).value.str_0).len == 0 as size_t {
-                    current_block = 735147466149431745;
-                    break;
-                } else {
-                    current_block = 1856101646708284338;
-                    break;
-                }
+            EmptyStringDecrement => {
+                current_block = 735147466149431745;
+                break;
             }
-            IS_NULL => {
+            String => {
+                current_block = 1856101646708284338;
+                break;
+            }
+            NullWarn => {
                 let mut copy: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -7998,7 +8003,7 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                 current_block = 2220405792722996547;
                 break;
             }
-            IS_FALSE | IS_TRUE => {
+            BoolWarn => {
                 let mut copy_0: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -8028,10 +8033,10 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                 current_block = 2220405792722996547;
                 break;
             }
-            IS_REFERENCE => {
+            DerefReference => {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             }
-            IS_OBJECT => {
+            Object => {
                 if (*(*(*op1).value.obj).handlers).do_operation.is_some() {
                     let mut op2: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
@@ -8078,12 +8083,9 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             }
-            IS_RESOURCE | IS_ARRAY => {
+            TypeError | NullIncrement => {
                 current_block = 6485337191799250355;
                 break;
-            }
-            _ => {
-                unreachable!();
             }
         }
     }
@@ -8110,13 +8112,14 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
             return FAILURE;
         }
         1856101646708284338 => {
-            match is_numeric_str_function(
-                (*op1).value.str_0,
-                &raw mut lval,
-                &raw mut dval,
-            ) as ::core::ffi::c_int
-            {
-                IS_LONG => {
+            match crate::zend_type_core::inc_dec_string_decision(
+                is_numeric_str_function(
+                    (*op1).value.str_0,
+                    &raw mut lval,
+                    &raw mut dval,
+                ) as i32,
+            ) {
+                crate::zend_type_core::IncDecStringDecision::Long => {
                     zval_ptr_dtor_str(op1 as *mut zval);
                     // pure-Rust line: overflow logic in forbid zend_arith_core.
                     match crate::zend_arith_core::dec_long(lval) {
@@ -8132,14 +8135,14 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
                         }
                     }
                 }
-                IS_DOUBLE => {
+                crate::zend_type_core::IncDecStringDecision::Double => {
                     zval_ptr_dtor_str(op1 as *mut zval);
                     let mut __z_2: *mut zval = op1;
                     (*__z_2).value.dval = dval
                         - 1 as ::core::ffi::c_int as ::core::ffi::c_double;
                     (*__z_2).u1.type_info = IS_DOUBLE as uint32_t;
                 }
-                _ => {
+                crate::zend_type_core::IncDecStringDecision::NonNumeric => {
                     let mut zstr: *mut zend_string = (*op1).value.str_0
                         as *mut zend_string;
                     zend_string_addref(zstr as *mut zend_string);

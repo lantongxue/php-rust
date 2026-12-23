@@ -496,11 +496,87 @@ pub fn identical_bool_result_type(identical: bool, negate: bool) -> i32 {
     if identical != negate { 3 } else { 2 }
 }
 
+/// increment_function / decrement_function dispatch on
+/// the zval type. Asymmetries kept: increment turns null
+/// into long 1, decrement warns on null with no effect;
+/// decrement on an empty string is deprecated and yields
+/// long -1, on a non-numeric string deprecated with no
+/// effect, while increment runs increment_string there.
+/// The adapter owns deref, do_operation/cast_object,
+/// warnings, dtors and the numeric-string probe; the
+/// string sub-decision is inc_dec_string_decision.
+#[derive(Debug, PartialEq)]
+pub enum IncDecDecision {
+    Long,
+    Double,
+    NullIncrement,
+    String,
+    EmptyStringDecrement,
+    BoolWarn,
+    NullWarn,
+    DerefReference,
+    Object,
+    TypeError,
+}
+
+pub fn increment_decision(zval_type: i32) -> IncDecDecision {
+    use IncDecDecision::*;
+    match zval_type {
+        4 => Long,          // IS_LONG
+        5 => Double,        // IS_DOUBLE
+        1 => NullIncrement, // IS_NULL
+        6 => String,        // IS_STRING
+        2 | 3 => BoolWarn,  // IS_FALSE / IS_TRUE
+        10 => DerefReference, // IS_REFERENCE
+        8 => Object,        // IS_OBJECT
+        _ => TypeError,     // IS_ARRAY / IS_RESOURCE / rest
+    }
+}
+
+pub fn decrement_decision(zval_type: i32, string_empty: bool) -> IncDecDecision {
+    use IncDecDecision::*;
+    match zval_type {
+        4 => Long,
+        5 => Double,
+        6 => {
+            if string_empty {
+                EmptyStringDecrement
+            } else {
+                String
+            }
+        }
+        1 => NullWarn,
+        2 | 3 => BoolWarn,
+        10 => DerefReference,
+        8 => Object,
+        _ => TypeError,
+    }
+}
+
+/// is_numeric_string result dispatch shared by increment
+/// and decrement string arms: IS_LONG / IS_DOUBLE step
+/// numerically, anything else is the non-numeric path
+/// (increment_string for ++, deprecated no-op for --).
+#[derive(Debug, PartialEq)]
+pub enum IncDecStringDecision {
+    Long,
+    Double,
+    NonNumeric,
+}
+
+pub fn inc_dec_string_decision(numeric_type: i32) -> IncDecStringDecision {
+    match numeric_type {
+        4 => IncDecStringDecision::Long,
+        5 => IncDecStringDecision::Double,
+        _ => IncDecStringDecision::NonNumeric,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-        compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, xor_operand_decision, xor_result_type,
+        compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
     };
 
@@ -759,5 +835,33 @@ mod tests {
         assert_eq!(identical_bool_result_type(true, false), 3);
         assert_eq!(identical_bool_result_type(true, true), 2);
         assert_eq!(identical_bool_result_type(false, true), 3);
+    }
+    #[test]
+    fn inc_dec_vectors() {
+        use IncDecDecision::*;
+        assert_eq!(increment_decision(4), Long);
+        assert_eq!(increment_decision(5), Double);
+        assert_eq!(increment_decision(1), NullIncrement);
+        assert_eq!(increment_decision(6), String);
+        assert_eq!(increment_decision(2), BoolWarn);
+        assert_eq!(increment_decision(3), BoolWarn);
+        assert_eq!(increment_decision(10), DerefReference);
+        assert_eq!(increment_decision(8), Object);
+        for t in [0, 7, 9] {
+            assert_eq!(increment_decision(t), TypeError);
+            assert_eq!(decrement_decision(t, false), TypeError);
+        }
+        assert_eq!(decrement_decision(4, false), Long);
+        assert_eq!(decrement_decision(5, false), Double);
+        assert_eq!(decrement_decision(6, false), String);
+        assert_eq!(decrement_decision(6, true), EmptyStringDecrement);
+        assert_eq!(decrement_decision(1, false), NullWarn);
+        assert_eq!(decrement_decision(2, false), BoolWarn);
+        assert_eq!(decrement_decision(10, false), DerefReference);
+        assert_eq!(decrement_decision(8, false), Object);
+        assert_eq!(inc_dec_string_decision(4), IncDecStringDecision::Long);
+        assert_eq!(inc_dec_string_decision(5), IncDecStringDecision::Double);
+        assert_eq!(inc_dec_string_decision(0), IncDecStringDecision::NonNumeric);
+        assert_eq!(inc_dec_string_decision(6), IncDecStringDecision::NonNumeric);
     }
 }
