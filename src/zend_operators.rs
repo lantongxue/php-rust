@@ -3306,12 +3306,14 @@ pub unsafe extern "C" fn zend_atoi(
 }
 #[no_mangle]
 pub unsafe extern "C" fn convert_scalar_to_number(mut op: *mut zval) {
+    use crate::zend_type_core::ScalarToNumberDecision::*;
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_REFERENCE => {
+        // pure-Rust line: dispatch decision in forbid zend-type-core.
+        match crate::zend_type_core::scalar_to_number_decision(zval_get_type(op) as i32, 0) {
+            UnwrapReference => {
                 zend_unwrap_reference(op as *mut zval);
             }
-            IS_STRING => {
+            FromString => {
                 let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
                 str = (*op).value.str_0 as *mut zend_string;
                 (*op).u1.type_info = is_numeric_string(
@@ -3332,19 +3334,19 @@ pub unsafe extern "C" fn convert_scalar_to_number(mut op: *mut zval) {
                 );
                 break;
             }
-            IS_NULL | IS_FALSE => {
+            ConstZero => {
                 let mut __z_0: *mut zval = op;
                 (*__z_0).value.lval = 0 as zend_long;
                 (*__z_0).u1.type_info = IS_LONG as uint32_t;
                 break;
             }
-            IS_TRUE => {
+            ConstOne => {
                 let mut __z_1: *mut zval = op;
                 (*__z_1).value.lval = 1 as zend_long;
                 (*__z_1).u1.type_info = IS_LONG as uint32_t;
                 break;
             }
-            IS_RESOURCE => {
+            Resource => {
                 let mut l: zend_long = (*(*op).value.res).handle;
                 zval_ptr_dtor(op as *mut zval);
                 let mut __z_2: *mut zval = op;
@@ -3352,7 +3354,7 @@ pub unsafe extern "C" fn convert_scalar_to_number(mut op: *mut zval) {
                 (*__z_2).u1.type_info = IS_LONG as uint32_t;
                 break;
             }
-            IS_OBJECT => {
+            Object => {
                 let mut dst: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3395,7 +3397,7 @@ pub unsafe extern "C" fn convert_scalar_to_number(mut op: *mut zval) {
                 }
                 break;
             }
-            _ => {
+            Keep | Fail => {
                 break;
             }
         }
@@ -3406,20 +3408,21 @@ unsafe extern "C" fn _zendi_convert_scalar_to_number_silent(
     mut op: *mut zval,
     mut holder: *mut zval,
 ) -> *mut zval {
-    match zval_get_type(op) as ::core::ffi::c_int {
-        IS_NULL | IS_FALSE => {
+    use crate::zend_type_core::ScalarToNumberDecision::*;
+    match crate::zend_type_core::scalar_to_number_decision(zval_get_type(op) as i32, 1) {
+        ConstZero => {
             let mut __z: *mut zval = holder;
             (*__z).value.lval = 0 as zend_long;
             (*__z).u1.type_info = IS_LONG as uint32_t;
             return holder;
         }
-        IS_TRUE => {
+        ConstOne => {
             let mut __z_0: *mut zval = holder;
             (*__z_0).value.lval = 1 as zend_long;
             (*__z_0).u1.type_info = IS_LONG as uint32_t;
             return holder;
         }
-        IS_STRING => {
+        FromString => {
             (*holder).u1.type_info = is_numeric_string(
                 &raw mut (*(*op).value.str_0).val as *mut ::core::ffi::c_char,
                 (*(*op).value.str_0).len,
@@ -3434,13 +3437,13 @@ unsafe extern "C" fn _zendi_convert_scalar_to_number_silent(
             }
             return holder;
         }
-        IS_RESOURCE => {
+        Resource => {
             let mut __z_2: *mut zval = holder;
             (*__z_2).value.lval = (*(*op).value.res).handle;
             (*__z_2).u1.type_info = IS_LONG as uint32_t;
             return holder;
         }
-        IS_OBJECT => {
+        Object => {
             (*holder).u1.type_info = IS_UNDEF as uint32_t;
             if (*(*(*op).value.obj).handlers)
                 .cast_object
@@ -3475,7 +3478,7 @@ unsafe extern "C" fn _zendi_convert_scalar_to_number_silent(
             }
             return holder;
         }
-        IS_LONG | IS_DOUBLE | _ => return op,
+        Keep | Fail | UnwrapReference => return op,
     };
 }
 #[inline(never)]
@@ -3483,20 +3486,21 @@ unsafe extern "C" fn _zendi_try_convert_scalar_to_number(
     mut op: *mut zval,
     mut holder: *mut zval,
 ) -> zend_result {
-    match zval_get_type(op) as ::core::ffi::c_int {
-        IS_NULL | IS_FALSE => {
+    use crate::zend_type_core::ScalarToNumberDecision::*;
+    match crate::zend_type_core::scalar_to_number_decision(zval_get_type(op) as i32, 2) {
+        ConstZero => {
             let mut __z: *mut zval = holder;
             (*__z).value.lval = 0 as zend_long;
             (*__z).u1.type_info = IS_LONG as uint32_t;
             return SUCCESS;
         }
-        IS_TRUE => {
+        ConstOne => {
             let mut __z_0: *mut zval = holder;
             (*__z_0).value.lval = 1 as zend_long;
             (*__z_0).u1.type_info = IS_LONG as uint32_t;
             return SUCCESS;
         }
-        IS_STRING => {
+        FromString => {
             let mut trailing_data: bool = false_0 != 0;
             (*holder).u1.type_info = is_numeric_string_ex(
                 &raw mut (*(*op).value.str_0).val as *mut ::core::ffi::c_char,
@@ -3524,7 +3528,7 @@ unsafe extern "C" fn _zendi_try_convert_scalar_to_number(
             }
             return SUCCESS;
         }
-        IS_OBJECT => {
+        Object => {
             if (*(*(*op).value.obj).handlers)
                 .cast_object
                 .expect(
@@ -3537,8 +3541,8 @@ unsafe extern "C" fn _zendi_try_convert_scalar_to_number(
             }
             return SUCCESS;
         }
-        IS_RESOURCE | IS_ARRAY => return FAILURE,
-        _ => {
+        Fail => return FAILURE,
+        Keep | Resource | UnwrapReference => {
             unreachable!();
         }
     };

@@ -572,11 +572,65 @@ pub fn inc_dec_string_decision(numeric_type: i32) -> IncDecStringDecision {
     }
 }
 
+/// convert_scalar_to_number family dispatch. Modes:
+/// 0 = convert_scalar_to_number (unwrap reference, loop),
+/// 1 = silent holder variant (long/double/reference/array
+/// returned as-is), 2 = try variant (resource/array fail,
+/// long/double handled by the caller's fast copy).
+/// Asymmetries kept: resource converts to its handle in
+/// modes 0/1 but fails in mode 2; object cast failure
+/// warns and yields long 1 in modes 0/1, fails in mode 2
+/// (adapter). Non-numeric string yields long 0 in modes
+/// 0/1, fails in mode 2 (adapter).
+#[derive(Debug, PartialEq)]
+pub enum ScalarToNumberDecision {
+    UnwrapReference,
+    FromString,
+    ConstZero,
+    ConstOne,
+    Resource,
+    Object,
+    Keep,
+    Fail,
+}
+
+pub fn scalar_to_number_decision(zval_type: i32, mode: i32) -> ScalarToNumberDecision {
+    use ScalarToNumberDecision::*;
+    match zval_type {
+        1 | 2 => ConstZero, // IS_NULL / IS_FALSE
+        3 => ConstOne,      // IS_TRUE
+        6 => FromString,    // IS_STRING
+        8 => Object,        // IS_OBJECT
+        9 => {
+            if mode == 2 {
+                Fail
+            } else {
+                Resource
+            }
+        }
+        7 => {
+            if mode == 2 {
+                Fail
+            } else {
+                Keep // IS_ARRAY
+            }
+        }
+        10 => {
+            if mode == 0 {
+                UnwrapReference
+            } else {
+                Keep
+            }
+        }
+        _ => Keep, // IS_LONG / IS_DOUBLE / rest
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-        compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
+        compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
     };
 
@@ -863,5 +917,27 @@ mod tests {
         assert_eq!(inc_dec_string_decision(5), IncDecStringDecision::Double);
         assert_eq!(inc_dec_string_decision(0), IncDecStringDecision::NonNumeric);
         assert_eq!(inc_dec_string_decision(6), IncDecStringDecision::NonNumeric);
+    }
+    #[test]
+    fn scalar_to_number_vectors() {
+        use ScalarToNumberDecision::*;
+        for mode in [0, 1, 2] {
+            assert_eq!(scalar_to_number_decision(1, mode), ConstZero);
+            assert_eq!(scalar_to_number_decision(2, mode), ConstZero);
+            assert_eq!(scalar_to_number_decision(3, mode), ConstOne);
+            assert_eq!(scalar_to_number_decision(6, mode), FromString);
+            assert_eq!(scalar_to_number_decision(8, mode), Object);
+            assert_eq!(scalar_to_number_decision(4, mode), Keep);
+            assert_eq!(scalar_to_number_decision(5, mode), Keep);
+        }
+        assert_eq!(scalar_to_number_decision(9, 0), Resource);
+        assert_eq!(scalar_to_number_decision(9, 1), Resource);
+        assert_eq!(scalar_to_number_decision(9, 2), Fail);
+        assert_eq!(scalar_to_number_decision(7, 0), Keep);
+        assert_eq!(scalar_to_number_decision(7, 1), Keep);
+        assert_eq!(scalar_to_number_decision(7, 2), Fail);
+        assert_eq!(scalar_to_number_decision(10, 0), UnwrapReference);
+        assert_eq!(scalar_to_number_decision(10, 1), Keep);
+        assert_eq!(scalar_to_number_decision(10, 2), Keep);
     }
 }
