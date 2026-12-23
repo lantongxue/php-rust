@@ -3612,15 +3612,6 @@ pub unsafe extern "C" fn zend_get_attribute_object(
     }
     return result;
 }
-static mut target_names: [*const ::core::ffi::c_char; 7] = [
-    b"class\0" as *const u8 as *const ::core::ffi::c_char,
-    b"function\0" as *const u8 as *const ::core::ffi::c_char,
-    b"method\0" as *const u8 as *const ::core::ffi::c_char,
-    b"property\0" as *const u8 as *const ::core::ffi::c_char,
-    b"class constant\0" as *const u8 as *const ::core::ffi::c_char,
-    b"parameter\0" as *const u8 as *const ::core::ffi::c_char,
-    b"constant\0" as *const u8 as *const ::core::ffi::c_char,
-];
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_attribute_target_names(mut flags: uint32_t) -> *mut zend_string {
     let mut str: smart_str = smart_str {
@@ -3628,18 +3619,21 @@ pub unsafe extern "C" fn zend_get_attribute_target_names(mut flags: uint32_t) ->
         a: 0,
     };
     let mut i: uint32_t = 0 as uint32_t;
-    while (i as usize)
-        < (::core::mem::size_of::<[*const ::core::ffi::c_char; 7]>() as usize)
-            .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_char>() as usize)
-    {
-        if flags & ((1 as ::core::ffi::c_int) << i) as uint32_t != 0 {
-            if smart_str_get_len(&raw mut str) != 0 {
+    while let Some(target_name) = crate::zend_type_core::attribute_target_name(i) {
+        if crate::zend_type_core::attribute_target_flag_set(flags, i) {
+            if crate::zend_type_core::attribute_target_needs_separator(
+                smart_str_get_len(&raw mut str),
+            ) {
                 smart_str_appends(
                     &raw mut str,
-                    b", \0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::zend_type_core::attribute_target_separator().as_ptr()
+                        as *const ::core::ffi::c_char,
                 );
             }
-            smart_str_appends(&raw mut str, target_names[i as usize]);
+            smart_str_appends(
+                &raw mut str,
+                target_name.as_ptr() as *const ::core::ffi::c_char,
+            );
         }
         i = i.wrapping_add(1);
     }
@@ -3667,10 +3661,13 @@ pub unsafe extern "C" fn zend_is_attribute_repeated(
             != 0)
         {
             other = (*_z).value.ptr as *mut zend_attribute;
-            if other != attr && (*other).offset == (*attr).offset {
-                if zend_string_equals((*other).lcname, (*attr).lcname) {
-                    return 1 as ::core::ffi::c_int != 0;
-                }
+            if crate::zend_type_core::attribute_repeated_candidate(
+                other == attr,
+                (*other).offset,
+                (*attr).offset,
+                zend_string_equals((*other).lcname, (*attr).lcname),
+            ) {
+                return 1 as ::core::ffi::c_int != 0;
             }
         }
         _z = _z.offset(1);
@@ -3680,7 +3677,7 @@ pub unsafe extern "C" fn zend_is_attribute_repeated(
 }
 unsafe extern "C" fn attr_free(mut v: *mut zval) {
     let mut attr: *mut zend_attribute = (*v).value.ptr as *mut zend_attribute;
-    let mut persistent: bool = (*attr).flags & ZEND_ATTRIBUTE_PERSISTENT as uint32_t != 0;
+    let mut persistent: bool = crate::zend_type_core::attribute_persistent((*attr).flags);
     zend_string_release((*attr).name as *mut zend_string);
     zend_string_release((*attr).lcname as *mut zend_string);
     if !(*attr).validation_error.is_null() {

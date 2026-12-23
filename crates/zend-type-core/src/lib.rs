@@ -2930,6 +2930,48 @@ pub fn attribute_arg_is_named(name_null: bool) -> bool {
     !name_null
 }
 
+
+/// zend_get_attribute_target_names table, in flag-bit order
+/// (class, function, method, property, class constant,
+/// parameter, constant); None past the end.
+pub fn attribute_target_name(i: u32) -> Option<&'static [u8]> {
+    match i {
+        0 => Some(b"class\0"),
+        1 => Some(b"function\0"),
+        2 => Some(b"method\0"),
+        3 => Some(b"property\0"),
+        4 => Some(b"class constant\0"),
+        5 => Some(b"parameter\0"),
+        6 => Some(b"constant\0"),
+        _ => None,
+    }
+}
+pub fn attribute_target_flag_set(flags: u32, i: u32) -> bool {
+    flags & (1u32 << i) != 0
+}
+pub fn attribute_target_separator() -> &'static [u8] {
+    b", \0"
+}
+/// A separator is emitted only when something precedes it.
+pub fn attribute_target_needs_separator(current_len: usize) -> bool {
+    current_len != 0
+}
+/// zend_is_attribute_repeated candidate: a different entry
+/// at the same offset with an equal lowercased name.
+pub fn attribute_repeated_candidate(
+    same_entry: bool,
+    other_offset: u32,
+    attr_offset: u32,
+    lcname_equal: bool,
+) -> bool {
+    !same_entry && other_offset == attr_offset && lcname_equal
+}
+/// ZEND_ATTRIBUTE_PERSISTENT (1) in attribute flags; shared
+/// by attr_free and zend_add_attribute.
+pub fn attribute_persistent(flags: u32) -> bool {
+    flags & 1 != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4350,5 +4392,29 @@ mod tests {
         assert_eq!(ff(1), 1 << 18);
         assert_eq!(ff(3), (1 << 31) | (1 << 18));
         assert!(named(false) && !named(true));
+    }
+
+    #[test]
+    fn attribute_target_vectors() {
+        use super::{attribute_target_name as name, attribute_target_flag_set as set,
+            attribute_target_separator as sep, attribute_target_needs_separator as need,
+            attribute_repeated_candidate as rep, attribute_persistent as pers};
+        assert_eq!(name(0), Some(&b"class\0"[..]));
+        assert_eq!(name(1), Some(&b"function\0"[..]));
+        assert_eq!(name(2), Some(&b"method\0"[..]));
+        assert_eq!(name(3), Some(&b"property\0"[..]));
+        assert_eq!(name(4), Some(&b"class constant\0"[..]));
+        assert_eq!(name(5), Some(&b"parameter\0"[..]));
+        assert_eq!(name(6), Some(&b"constant\0"[..]));
+        assert_eq!(name(7), None);
+        assert!(set(127, 0) && set(127, 6) && !set(127, 7));
+        assert!(set(1, 0) && !set(1, 1) && set(64, 6));
+        assert_eq!(sep(), b", \0");
+        assert!(!need(0) && need(5));
+        assert!(rep(false, 10, 10, true));
+        assert!(!rep(true, 10, 10, true));
+        assert!(!rep(false, 10, 11, true));
+        assert!(!rep(false, 10, 10, false));
+        assert!(pers(1) && pers(3) && !pers(0) && !pers(2));
     }
 }
