@@ -1692,3 +1692,43 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   parameter 分发），或 zend 类型层 safe 化设计
   （单独成轮）。正则替换必须限定函数区间并核对
   opcode/错误串。
+- 第 37 轮（2026-12-23 21:48–22:06 CST）：主线
+  每次 fetch 仍 R566（9fae4d3），无合并；下个检查点
+  约 23:39 CST 合并 R567+。构建验证全走 VPS 统一
+  脚本（增量约 75–80 秒；批次 2 验证中服务重启丢
+  锁、树完好、21:56 重拿锁验证 HELD 后重跑，
+  VPS 构建空窗等约 1 分钟未并发）。sccache 不常
+  开，VPS 剩 30G、target 1.1G。
+  批次 1：zend_wrong_parameter_error 分发判定入
+  forbid zend-type-core（单测 29→30）。冒烟 33 行
+  一致（首版含 ReflectionFunction 传 null 用例双边
+  差异，基线重跑确认既有、非本批引入，去掉后重
+  验）、standard offset480 40 个双边一致
+  （39/0/1 跳）。4cfa4ca。
+  批次 2：expected_type 错误表（34 项）+ path
+  null-bytes 判定入 zend-type-core（单测 30→31）。
+  冒烟 37 行一致、offset520 40/40。17abab7。
+  批次 3：wrong class/callback/extra-named/empty
+  错误格式入 zend-type-core（单测 31→32；首版脚本
+  extra-named 字面量跨行形态未匹配断言失败、修正
+  后重跑如实记录）。冒烟 32 行一致、offset560 40
+  个双边一致（39/0/1 跳）。56c55ab。
+  批次 4：argument_error 参数名片段判定入
+  zend-type-core（单测 32→33）。冒烟 21 行一致、
+  offset600 40/40。cd06b97。
+  批次 5：wrong_string_offset 消息选择 +
+  wrong_param_count/property_read 格式入
+  zend-type-core（单测 33→34）。冒烟 25 行一致、
+  offset640 40 个双边一致（38/0/2 跳）。0e3c9ea。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 wrong-parameter 分发/
+  expected 表/错误格式整批移入零 unsafe 核心。
+  下一步：约 23:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（type 剩余、parse
+  parameter 分发核对），或 zend 类型层 safe 化
+  设计（单独成轮）。正则替换必须限定函数区间并核对
+  opcode/错误串。
