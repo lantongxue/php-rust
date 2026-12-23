@@ -7534,67 +7534,36 @@ pub unsafe extern "C" fn zend_compare(
                                 "non-null function pointer",
                             )(op1 as *mut zval, op2 as *mut zval);
                     }
-                    if !converted {
-                        if (zval_get_type(op1) as ::core::ffi::c_int
-                            == 5 as ::core::ffi::c_int
-                            && (*op1).value.dval.is_nan() as i32 != 0
-                            || zval_get_type(op2) as ::core::ffi::c_int
-                                == 5 as ::core::ffi::c_int
-                                && (*op2).value.dval.is_nan() as i32 != 0)
-                            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                        {
-                            if (zval_get_type(op1) as ::core::ffi::c_int) < IS_TRUE {
-                                return -(1 as ::core::ffi::c_int)
-                            } else if zval_get_type(op1) as ::core::ffi::c_int == IS_TRUE
-                                || zval_get_type(op2) as ::core::ffi::c_int == IS_TRUE
-                            {
-                                return 0 as ::core::ffi::c_int
-                            } else if (zval_get_type(op2) as ::core::ffi::c_int)
-                                < IS_TRUE
-                            {
-                                return 1 as ::core::ffi::c_int
-                            } else if zval_get_type(op1) as ::core::ffi::c_int
-                                != IS_DOUBLE
-                            {
-                                op1 = _zendi_convert_scalar_to_number_silent(
-                                    op1,
-                                    &raw mut op1_copy,
-                                );
-                                converted = true_0 != 0;
-                            } else if zval_get_type(op2) as ::core::ffi::c_int
-                                != IS_DOUBLE
-                            {
-                                op2 = _zendi_convert_scalar_to_number_silent(
-                                    op2,
-                                    &raw mut op2_copy,
-                                );
-                                converted = true_0 != 0;
-                            }
-                        } else if (zval_get_type(op1) as ::core::ffi::c_int) < IS_TRUE {
-                            return if zend_is_true(op2) as ::core::ffi::c_int != 0 {
-                                -(1 as ::core::ffi::c_int)
-                            } else {
-                                0 as ::core::ffi::c_int
-                            }
-                        } else if zval_get_type(op1) as ::core::ffi::c_int == IS_TRUE {
-                            return if zend_is_true(op2) as ::core::ffi::c_int != 0 {
-                                0 as ::core::ffi::c_int
-                            } else {
-                                1 as ::core::ffi::c_int
-                            }
-                        } else if (zval_get_type(op2) as ::core::ffi::c_int) < IS_TRUE {
-                            return if zend_is_true(op1) as ::core::ffi::c_int != 0 {
-                                1 as ::core::ffi::c_int
-                            } else {
-                                0 as ::core::ffi::c_int
-                            }
-                        } else if zval_get_type(op2) as ::core::ffi::c_int == IS_TRUE {
-                            return if zend_is_true(op1) as ::core::ffi::c_int != 0 {
-                                0 as ::core::ffi::c_int
-                            } else {
-                                -(1 as ::core::ffi::c_int)
-                            }
-                        } else {
+                    // pure-Rust line: slow fallback decision in
+                    // forbid zend-type-core.
+                    use crate::zend_type_core::CompareSlowDecision;
+                    let nan_present = (zval_get_type(op1) as ::core::ffi::c_int
+                        == IS_DOUBLE
+                        && (*op1).value.dval.is_nan() as i32 != 0)
+                        || (zval_get_type(op2) as ::core::ffi::c_int == IS_DOUBLE
+                            && (*op2).value.dval.is_nan() as i32 != 0);
+                    match crate::zend_type_core::compare_slow_decision(
+                        zval_get_type(op1) as ::core::ffi::c_int,
+                        zval_get_type(op2) as ::core::ffi::c_int,
+                        converted,
+                        nan_present,
+                    ) {
+                        CompareSlowDecision::Const(ret) => return ret,
+                        CompareSlowDecision::ConvertOp1 => {
+                            op1 = _zendi_convert_scalar_to_number_silent(
+                                op1,
+                                &raw mut op1_copy,
+                            );
+                            converted = true_0 != 0;
+                        }
+                        CompareSlowDecision::ConvertOp2 => {
+                            op2 = _zendi_convert_scalar_to_number_silent(
+                                op2,
+                                &raw mut op2_copy,
+                            );
+                            converted = true_0 != 0;
+                        }
+                        CompareSlowDecision::ConvertBoth => {
                             op1 = _zendi_convert_scalar_to_number_silent(
                                 op1,
                                 &raw mut op1_copy,
@@ -7608,12 +7577,37 @@ pub unsafe extern "C" fn zend_compare(
                             }
                             converted = true_0 != 0;
                         }
-                    } else if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY {
-                        return 1 as ::core::ffi::c_int
-                    } else if zval_get_type(op2) as ::core::ffi::c_int == IS_ARRAY {
-                        return -(1 as ::core::ffi::c_int)
-                    } else {
-                        unreachable!();
+                        CompareSlowDecision::Op1BelowTrue => {
+                            return if zend_is_true(op2) as ::core::ffi::c_int != 0 {
+                                -(1 as ::core::ffi::c_int)
+                            } else {
+                                0 as ::core::ffi::c_int
+                            }
+                        }
+                        CompareSlowDecision::Op1True => {
+                            return if zend_is_true(op2) as ::core::ffi::c_int != 0 {
+                                0 as ::core::ffi::c_int
+                            } else {
+                                1 as ::core::ffi::c_int
+                            }
+                        }
+                        CompareSlowDecision::Op2BelowTrue => {
+                            return if zend_is_true(op1) as ::core::ffi::c_int != 0 {
+                                1 as ::core::ffi::c_int
+                            } else {
+                                0 as ::core::ffi::c_int
+                            }
+                        }
+                        CompareSlowDecision::Op2True => {
+                            return if zend_is_true(op1) as ::core::ffi::c_int != 0 {
+                                0 as ::core::ffi::c_int
+                            } else {
+                                -(1 as ::core::ffi::c_int)
+                            }
+                        }
+                        CompareSlowDecision::Unreachable => {
+                            unreachable!();
+                        }
                     }
                 }
             }

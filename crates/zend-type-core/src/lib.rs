@@ -207,12 +207,86 @@ pub fn compare_double_double(a: f64, b: f64) -> i32 {
     if a == b { 0 } else if a < b { -1 } else { 1 }
 }
 
+/// zend_compare slow-loop fallback decision, after references
+/// and objects are handled by the adapter. `nan_present` is
+/// (type1 is IS_DOUBLE and NaN) or (type2 is IS_DOUBLE and
+/// NaN), read by the adapter only from double arms. Bool arms
+/// name which side the adapter must run zend_is_true on, so
+/// its possible cast_object side effects happen exactly once
+/// and only on that side, as upstream.
+#[derive(Debug, PartialEq)]
+pub enum CompareSlowDecision {
+    Const(i32),
+    /// Convert op1 scalar to number, loop again.
+    ConvertOp1,
+    ConvertOp2,
+    /// Convert both; adapter returns 1 if an exception is set.
+    ConvertBoth,
+    /// type1 < IS_TRUE: zend_is_true(op2) ? -1 : 0.
+    Op1BelowTrue,
+    /// type1 == IS_TRUE: zend_is_true(op2) ? 0 : 1.
+    Op1True,
+    /// type2 < IS_TRUE: zend_is_true(op1) ? 1 : 0.
+    Op2BelowTrue,
+    /// type2 == IS_TRUE: zend_is_true(op1) ? 0 : -1.
+    Op2True,
+    Unreachable,
+}
+
+pub fn compare_slow_decision(
+    type1: i32,
+    type2: i32,
+    converted: bool,
+    nan_present: bool,
+) -> CompareSlowDecision {
+    use CompareSlowDecision::*;
+    const IS_TRUE: i32 = 3;
+    const IS_DOUBLE: i32 = 5;
+    const IS_ARRAY: i32 = 7;
+    if !converted {
+        if nan_present {
+            if type1 < IS_TRUE {
+                Const(-1)
+            } else if type1 == IS_TRUE || type2 == IS_TRUE {
+                Const(0)
+            } else if type2 < IS_TRUE {
+                Const(1)
+            } else if type1 != IS_DOUBLE {
+                ConvertOp1
+            } else if type2 != IS_DOUBLE {
+                ConvertOp2
+            } else {
+                // Both double with a NaN never reaches the slow
+                // loop (fast DoubleDouble arm); upstream falls
+                // through to the next loop iteration unchanged.
+                Unreachable
+            }
+        } else if type1 < IS_TRUE {
+            Op1BelowTrue
+        } else if type1 == IS_TRUE {
+            Op1True
+        } else if type2 < IS_TRUE {
+            Op2BelowTrue
+        } else if type2 == IS_TRUE {
+            Op2True
+        } else {
+            ConvertBoth
+        }
+    } else if type1 == IS_ARRAY {
+        Const(1)
+    } else if type2 == IS_ARRAY {
+        Const(-1)
+    } else {
+        Unreachable
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-        compare_long_long, identical_decision, is_true_value, legacy_type_known_id,
-        type_name_by_const, CompareFastDecision, IdenticalDecision, IsTrueDecision, IsTrueInput,
+        compare_long_long, compare_slow_decision, identical_decision, is_true_value, legacy_type_known_id,
+        type_name_by_const, CompareFastDecision, CompareSlowDecision, IdenticalDecision, IsTrueDecision, IsTrueInput,
     };
 
     #[test]
@@ -333,5 +407,33 @@ mod tests {
         assert_eq!(compare_double_double(f64::NAN, f64::NAN), 1);
         assert_eq!(compare_double_double(-0.0, 0.0), 0);
         assert_eq!(compare_double_double(f64::INFINITY, 1e308), 1);
+    }
+    #[test]
+    fn compare_slow_vectors() {
+        use CompareSlowDecision::*;
+        // NaN present.
+        assert_eq!(compare_slow_decision(1, 5, false, true), Const(-1));
+        assert_eq!(compare_slow_decision(2, 5, false, true), Const(-1));
+        assert_eq!(compare_slow_decision(3, 5, false, true), Const(0));
+        assert_eq!(compare_slow_decision(5, 3, false, true), Const(0));
+        assert_eq!(compare_slow_decision(5, 1, false, true), Const(1));
+        assert_eq!(compare_slow_decision(5, 2, false, true), Const(1));
+        assert_eq!(compare_slow_decision(4, 5, false, true), ConvertOp1);
+        assert_eq!(compare_slow_decision(5, 6, false, true), ConvertOp2);
+        assert_eq!(compare_slow_decision(6, 5, false, true), ConvertOp1);
+        // No NaN: bool/null arms.
+        assert_eq!(compare_slow_decision(1, 4, false, false), Op1BelowTrue);
+        assert_eq!(compare_slow_decision(2, 6, false, false), Op1BelowTrue);
+        assert_eq!(compare_slow_decision(3, 4, false, false), Op1True);
+        assert_eq!(compare_slow_decision(4, 1, false, false), Op2BelowTrue);
+        assert_eq!(compare_slow_decision(6, 2, false, false), Op2BelowTrue);
+        assert_eq!(compare_slow_decision(4, 3, false, false), Op2True);
+        assert_eq!(compare_slow_decision(7, 4, false, false), ConvertBoth);
+        assert_eq!(compare_slow_decision(4, 7, false, false), ConvertBoth);
+        assert_eq!(compare_slow_decision(9, 4, false, false), ConvertBoth);
+        // Already converted.
+        assert_eq!(compare_slow_decision(7, 4, true, false), Const(1));
+        assert_eq!(compare_slow_decision(4, 7, true, false), Const(-1));
+        assert_eq!(compare_slow_decision(4, 4, true, false), Unreachable);
     }
 }

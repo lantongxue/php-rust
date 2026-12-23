@@ -3,6 +3,6 @@
 //! crates can wire their static-inline copies too.
 pub use php_zend_type_core::{
     compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-    compare_long_long, identical_decision, is_true_value, legacy_type_known_id,
-    type_name_by_const, CompareFastDecision, IdenticalDecision, IsTrueDecision, IsTrueInput,
+    compare_long_long, compare_slow_decision, identical_decision, is_true_value, legacy_type_known_id,
+    type_name_by_const, CompareFastDecision, CompareSlowDecision, IdenticalDecision, IsTrueDecision, IsTrueInput,
 };
