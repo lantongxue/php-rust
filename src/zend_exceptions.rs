@@ -3906,7 +3906,7 @@ pub unsafe extern "C" fn zim_Exception___toString(
     base_ce = i_get_exception_base((*exception).value.obj);
     let mut getTraceAsString: *mut zend_function = zend_hash_str_find_ptr(
         &raw mut (*base_ce).function_table,
-        b"gettraceasstring\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::exception_gettraceasstring_name().as_ptr() as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     let mut fci: zend_fcall_info = _zend_fcall_info {
@@ -3973,35 +3973,43 @@ pub unsafe extern "C" fn zim_Exception___toString(
         fcc.object = (*exception).value.obj as *mut zend_object;
         fcc.calling_scope = (*(*exception).value.obj).ce as *mut zend_class_entry;
         zend_call_function(&raw mut fci, &raw mut fcc);
-        if zval_get_type(&raw mut trace) as ::core::ffi::c_int != IS_STRING {
+        if !crate::zend_type_core::exception_trace_is_string(
+            zval_get_type(&raw mut trace) as ::core::ffi::c_int,
+        ) {
             zval_ptr_dtor(&raw mut trace);
             trace.u1.type_info = IS_UNDEF as uint32_t;
         }
-        if ((*(*exception).value.obj).ce == zend_ce_type_error
-            || (*(*exception).value.obj).ce == zend_ce_argument_count_error)
-            && !strstr(
+        if crate::zend_type_core::exception_called_in_applies(
+            (*(*exception).value.obj).ce == zend_ce_type_error,
+            (*(*exception).value.obj).ce == zend_ce_argument_count_error,
+            !strstr(
                 &raw mut (*message).val as *mut ::core::ffi::c_char,
-                b", called in \0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::exception_called_in_needle().as_ptr()
+                    as *const ::core::ffi::c_char,
             )
-            .is_null()
-        {
+            .is_null(),
+        ) {
             let mut real_message: *mut zend_string = zend_strpprintf_unchecked(
                 0 as size_t,
-                b"%S and defined\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::exception_and_defined_format().as_ptr() as *const ::core::ffi::c_char,
                 message,
             );
             zend_string_release_ex(message as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             message = real_message;
         }
-        let mut tmp_trace: *mut zend_string = if zval_get_type(&raw mut trace) as ::core::ffi::c_int
-            == IS_STRING
-            && (*trace.value.str_0).len != 0
-        {
+        let mut tmp_trace: *mut zend_string = if crate::zend_type_core::exception_trace_usable(
+            zval_get_type(&raw mut trace) as ::core::ffi::c_int,
+            if zval_get_type(&raw mut trace) as ::core::ffi::c_int == IS_STRING {
+                (*trace.value.str_0).len
+            } else {
+                0
+            },
+        ) {
             zend_string_copy(trace.value.str_0 as *mut zend_string) as *mut zend_string
         } else {
             zend_string_init(
-                b"#0 {main}\n\0" as *const u8 as *const ::core::ffi::c_char,
-                strlen(b"#0 {main}\n\0" as *const u8 as *const ::core::ffi::c_char),
+                crate::zend_type_core::exception_main_trace_literal().as_ptr() as *const ::core::ffi::c_char,
+                strlen(crate::zend_type_core::exception_main_trace_literal().as_ptr() as *const ::core::ffi::c_char),
                 0 as ::core::ffi::c_int != 0,
             ) as *mut zend_string
         };
@@ -4023,33 +4031,27 @@ pub unsafe extern "C" fn zim_Exception___toString(
                 }) as uint32_t;
             str = zend_strpprintf_unchecked(
                 0 as size_t,
-                b"%S: %S in %S:%ld\nStack trace:\n%S%s%S\0" as *const u8
+                crate::zend_type_core::exception_tostring_format(true).as_ptr()
                     as *const ::core::ffi::c_char,
                 name,
                 message,
                 file,
                 line,
                 tmp_trace,
-                if (*prev_str).len != 0 {
-                    b"\n\nNext \0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"\0" as *const u8 as *const ::core::ffi::c_char
-                },
+                crate::zend_type_core::exception_next_separator((*prev_str).len).as_ptr()
+                    as *const ::core::ffi::c_char,
                 prev_str,
             );
         } else {
             str = zend_strpprintf_unchecked(
                 0 as size_t,
-                b"%S in %S:%ld\nStack trace:\n%S%s%S\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::exception_tostring_format(false).as_ptr() as *const ::core::ffi::c_char,
                 name,
                 file,
                 line,
                 tmp_trace,
-                if (*prev_str).len != 0 {
-                    b"\n\nNext \0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"\0" as *const u8 as *const ::core::ffi::c_char
-                },
+                crate::zend_type_core::exception_next_separator((*prev_str).len).as_ptr()
+                    as *const ::core::ffi::c_char,
                 prev_str,
             );
         }

@@ -3326,6 +3326,41 @@ pub fn trace_object_open_literal() -> &'static [u8] { b"Object(\0" }
 pub fn trace_object_close_literal() -> &'static [u8] { b"), \0" }
 pub fn trace_arg_separator_literal() -> &'static [u8] { b", \0" }
 
+
+/// Exception::__toString decisions: the getTraceAsString
+/// result is usable only as a non-empty string (6);
+/// TypeError/ArgumentCountError messages containing
+/// ", called in " gain an " and defined" suffix; the
+/// format differs by message emptiness; a previous
+/// exception is joined with a Next separator.
+pub fn exception_trace_usable(zv_type: i32, len: usize) -> bool {
+    zv_type == 6 && len != 0
+}
+pub fn exception_trace_is_string(zv_type: i32) -> bool { zv_type == 6 }
+pub fn exception_called_in_applies(
+    is_type_error: bool,
+    is_argument_count_error: bool,
+    message_has_called_in: bool,
+) -> bool {
+    (is_type_error || is_argument_count_error) && message_has_called_in
+}
+pub fn exception_called_in_needle() -> &'static [u8] { b", called in \0" }
+pub fn exception_and_defined_format() -> &'static [u8] { b"%S and defined\0" }
+pub fn exception_main_trace_literal() -> &'static [u8] { b"#0 {main}\n\0" }
+pub fn exception_tostring_format(has_message: bool) -> &'static [u8] {
+    if has_message {
+        b"%S: %S in %S:%ld\nStack trace:\n%S%s%S\0"
+    } else {
+        b"%S in %S:%ld\nStack trace:\n%S%s%S\0"
+    }
+}
+pub fn exception_next_separator(prev_len: usize) -> &'static [u8] {
+    if prev_len != 0 { b"\n\nNext \0" } else { b"\0" }
+}
+pub fn exception_gettraceasstring_name() -> &'static [u8] {
+    b"gettraceasstring\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4917,5 +4952,22 @@ mod tests {
         assert_eq!(super::trace_internal_function_literal(), b"[internal function]: \0");
         assert_eq!(super::trace_main_literal(), b" {main}\0");
         assert_eq!(super::trace_frame_not_array_format(), b"Expected array for frame %lu\0");
+    }
+
+    #[test]
+    fn exception_tostring_vectors() {
+        use super::{exception_trace_usable as tu, exception_trace_is_string as ts,
+            exception_called_in_applies as ci, exception_tostring_format as fmt,
+            exception_next_separator as ns};
+        assert!(tu(6, 3) && !tu(6, 0) && !tu(4, 3));
+        assert!(ts(6) && !ts(0));
+        assert!(ci(true, false, true) && ci(false, true, true));
+        assert!(!ci(false, false, true) && !ci(true, false, false));
+        assert_eq!(super::exception_called_in_needle(), b", called in \0");
+        assert_eq!(super::exception_main_trace_literal(), b"#0 {main}\n\0");
+        assert!(fmt(true).starts_with(b"%S: %S"));
+        assert!(fmt(false).starts_with(b"%S in"));
+        assert_eq!(ns(1), b"\n\nNext \0");
+        assert_eq!(ns(0), b"\0");
     }
 }
