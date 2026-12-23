@@ -332,7 +332,7 @@ pub use php_c2rust_ffi::ext_ffi_ffi_parser; // pure-Rust line: crates/ffi
 // unixODBC 2.3.12 .debs in tmp/r536/debs).
 pub use php_c2rust_odbc::ext_odbc_php_odbc; // pure-Rust line: crates/odbc
 pub use php_c2rust_odbc::ext_odbc_odbc_utils; // pure-Rust line: crates/odbc
-pub mod main_php_odbc_utils;
+pub use php_c2rust_odbc::main_php_odbc_utils; // pure-Rust line: crates/odbc
 // Round 537: ext/tidy (1 C TU; oracle rebuilt
 // --with-tidy=<tmp/r537/root/usr>, libtidy 5.6.0 .debs
 // libtidy-dev + libtidy5deb1 in tmp/r537/debs).

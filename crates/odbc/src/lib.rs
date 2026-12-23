@@ -9,4 +9,5 @@
 //! stay small.
 
 pub mod ext_odbc_odbc_utils;
+pub mod main_php_odbc_utils; // pure-Rust line: odbc connstr helper, moved from crates/ext (round 11)
 pub mod ext_odbc_php_odbc;

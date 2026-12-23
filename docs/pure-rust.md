@@ -498,3 +498,19 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   批次 5 pdo（27 TU，含 dblib/firebird/mysql/odbc/pgsql/
   sqlite 驱动）同法拆分并验证推送，crate 总数 70 → 71，
   crates/ext 剩余 dom/mbstring/lexbor 大组。
+- 第 11 轮（2026-12-23）：拆 crates/ext 剩余三大组，ext 自此
+  无 TU、只剩 re-export 与 build.rs 原生 link 行：批次 1
+  `cad9a79` lexbor 19 TU 拆为 crates/lexbor-ext（避开已有
+  crates/lexbor 重名）；批次 2 `755b5ca` dom 37 TU；批次 3
+  `0fe75b4` mbstring 40 TU；批次 4 odbc connstr 助手
+  main_php_odbc_utils 迁入 crates/odbc。每批 oracle 冒烟逐
+  字节一致、相关 .phpt 切片 40 个双边一致（dom 两组各
+  40/40、mbstring 39 过/1 双边同失败、odbc 3 过/37 跳）、
+  php -m 71 模块；构建 5m44s/3m24s/1m18s/1m52s。crate
+  总数 71 → 74，forbid crate 仍 9 个。度量 unsafe
+  101,415 → 101,418（新 lib.rs 文档字样，改造本身持平
+  ——收益在结构隔离）、extern "C" 99,718、*mut 535,336。
+  主线仍 R563（d8233a3），本轮无合并，约 09:18 CST
+  检查点再查 R564+。下一步：原生 link 行从 crates/ext
+  build.rs 逐批迁入各扩展 crate 的 build.rs（隔离层），
+  其后 standard 剩余内核；ctype 拆分前先评估 locale 语义。
