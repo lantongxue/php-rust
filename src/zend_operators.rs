@@ -7385,56 +7385,41 @@ pub unsafe extern "C" fn zend_compare(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
+    // pure-Rust line: fast-path dispatch + numeric arms in
+    // forbid zend-type-core; slow loop stays here.
+    use crate::zend_type_core::CompareFastDecision;
     loop {
-        match (zval_get_type(op1) as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | zval_get_type(op2) as ::core::ffi::c_int
-        {
-            68 => {
-                return if (*op1).value.lval > (*op2).value.lval {
-                    1 as ::core::ffi::c_int
-                } else if (*op1).value.lval < (*op2).value.lval {
-                    -(1 as ::core::ffi::c_int)
-                } else {
-                    0 as ::core::ffi::c_int
-                };
+        match crate::zend_type_core::compare_fast_decision(
+            zval_get_type(op1) as ::core::ffi::c_int,
+            zval_get_type(op2) as ::core::ffi::c_int,
+        ) {
+            CompareFastDecision::LongLong => {
+                return crate::zend_type_core::compare_long_long(
+                    (*op1).value.lval,
+                    (*op2).value.lval,
+                );
             }
-            84 => {
-                return if (*op1).value.dval == (*op2).value.lval as ::core::ffi::c_double
-                {
-                    0 as ::core::ffi::c_int
-                } else if (*op1).value.dval < (*op2).value.lval as ::core::ffi::c_double
-                {
-                    -(1 as ::core::ffi::c_int)
-                } else {
-                    1 as ::core::ffi::c_int
-                };
+            CompareFastDecision::DoubleLong => {
+                return crate::zend_type_core::compare_double_long(
+                    (*op1).value.dval,
+                    (*op2).value.lval,
+                );
             }
-            69 => {
-                return if (*op1).value.lval as ::core::ffi::c_double == (*op2).value.dval
-                {
-                    0 as ::core::ffi::c_int
-                } else if ((*op1).value.lval as ::core::ffi::c_double)
-                    < (*op2).value.dval
-                {
-                    -(1 as ::core::ffi::c_int)
-                } else {
-                    1 as ::core::ffi::c_int
-                };
+            CompareFastDecision::LongDouble => {
+                return crate::zend_type_core::compare_long_double(
+                    (*op1).value.lval,
+                    (*op2).value.dval,
+                );
             }
-            85 => {
-                return if (*op1).value.dval == (*op2).value.dval {
-                    0 as ::core::ffi::c_int
-                } else if (*op1).value.dval < (*op2).value.dval {
-                    -(1 as ::core::ffi::c_int)
-                } else {
-                    1 as ::core::ffi::c_int
-                };
+            CompareFastDecision::DoubleDouble => {
+                return crate::zend_type_core::compare_double_double(
+                    (*op1).value.dval,
+                    (*op2).value.dval,
+                );
             }
-            119 => return zend_compare_arrays(op1, op2),
-            17 | 18 | 33 | 34 | 51 => return 0 as ::core::ffi::c_int,
-            19 => return -(1 as ::core::ffi::c_int),
-            49 => return 1 as ::core::ffi::c_int,
-            102 => {
+            CompareFastDecision::Arrays => return zend_compare_arrays(op1, op2),
+            CompareFastDecision::Const(ret) => return ret,
+            CompareFastDecision::StringString => {
                 if (*op1).value.str_0 == (*op2).value.str_0 {
                     return 0 as ::core::ffi::c_int;
                 }
@@ -7443,33 +7428,33 @@ pub unsafe extern "C" fn zend_compare(
                     (*op2).value.str_0 as *mut zend_string,
                 );
             }
-            22 => {
+            CompareFastDecision::NullString => {
                 return if (*(*op2).value.str_0).len == 0 as size_t {
                     0 as ::core::ffi::c_int
                 } else {
                     -(1 as ::core::ffi::c_int)
                 };
             }
-            97 => {
+            CompareFastDecision::StringNull => {
                 return if (*(*op1).value.str_0).len == 0 as size_t {
                     0 as ::core::ffi::c_int
                 } else {
                     1 as ::core::ffi::c_int
                 };
             }
-            70 => {
+            CompareFastDecision::LongString => {
                 return compare_long_to_string(
                     (*op1).value.lval,
                     (*op2).value.str_0 as *mut zend_string,
                 );
             }
-            100 => {
+            CompareFastDecision::StringLong => {
                 return -compare_long_to_string(
                     (*op2).value.lval,
                     (*op1).value.str_0 as *mut zend_string,
                 );
             }
-            86 => {
+            CompareFastDecision::DoubleString => {
                 if (*op1).value.dval.is_nan() as i32 != 0 {
                     return 1 as ::core::ffi::c_int;
                 }
@@ -7478,7 +7463,7 @@ pub unsafe extern "C" fn zend_compare(
                     (*op2).value.str_0 as *mut zend_string,
                 );
             }
-            101 => {
+            CompareFastDecision::StringDouble => {
                 if (*op2).value.dval.is_nan() as i32 != 0 {
                     return 1 as ::core::ffi::c_int;
                 }
@@ -7487,9 +7472,7 @@ pub unsafe extern "C" fn zend_compare(
                     (*op1).value.str_0 as *mut zend_string,
                 );
             }
-            129 => return 1 as ::core::ffi::c_int,
-            24 => return -(1 as ::core::ffi::c_int),
-            _ => {
+            CompareFastDecision::Slow => {
                 if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
                     op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
                 } else if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {

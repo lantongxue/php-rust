@@ -137,11 +137,82 @@ pub fn is_true_value(input: IsTrueInput) -> IsTrueDecision {
     }
 }
 
+/// zend_compare fast-path dispatch on the two zval types
+/// (the (type1 << 4) | type2 switch). Slow is everything the
+/// switch does not name: references, objects, bool/null/array
+/// mixes needing conversion - the adapter keeps that loop.
+#[derive(Debug, PartialEq)]
+pub enum CompareFastDecision {
+    LongLong,
+    DoubleLong,
+    LongDouble,
+    DoubleDouble,
+    Arrays,
+    Const(i32),
+    StringString,
+    /// IS_NULL vs IS_STRING: 0 when the string is empty, else -1.
+    NullString,
+    /// IS_STRING vs IS_NULL: 0 when the string is empty, else 1.
+    StringNull,
+    LongString,
+    /// Negated compare_long_to_string.
+    StringLong,
+    /// NaN double yields 1 before compare_double_to_string.
+    DoubleString,
+    /// NaN double yields 1, else negated compare_double_to_string.
+    StringDouble,
+    Slow,
+}
+
+pub fn compare_fast_decision(type1: i32, type2: i32) -> CompareFastDecision {
+    use CompareFastDecision::*;
+    match (type1 << 4) | type2 {
+        68 => LongLong,     // IS_LONG / IS_LONG
+        84 => DoubleLong,   // IS_DOUBLE / IS_LONG
+        69 => LongDouble,   // IS_LONG / IS_DOUBLE
+        85 => DoubleDouble, // IS_DOUBLE / IS_DOUBLE
+        119 => Arrays,      // IS_ARRAY / IS_ARRAY
+        17 | 18 | 33 | 34 | 51 => Const(0),
+        19 => Const(-1), // IS_NULL / IS_TRUE
+        49 => Const(1),  // IS_TRUE / IS_NULL
+        102 => StringString,
+        22 => NullString,
+        97 => StringNull,
+        70 => LongString,
+        100 => StringLong,
+        86 => DoubleString,
+        101 => StringDouble,
+        129 => Const(1),  // IS_OBJECT / IS_NULL
+        24 => Const(-1),  // IS_NULL / IS_OBJECT
+        _ => Slow,
+    }
+}
+
+/// zend_compare numeric arms. The double arms keep the C
+/// equality-then-less shape, so NaN compares greater (1)
+/// against everything, including itself.
+pub fn compare_long_long(a: i64, b: i64) -> i32 {
+    if a > b { 1 } else if a < b { -1 } else { 0 }
+}
+
+pub fn compare_double_long(a: f64, b: i64) -> i32 {
+    if a == b as f64 { 0 } else if a < b as f64 { -1 } else { 1 }
+}
+
+pub fn compare_long_double(a: i64, b: f64) -> i32 {
+    if a as f64 == b { 0 } else if (a as f64) < b { -1 } else { 1 }
+}
+
+pub fn compare_double_double(a: f64, b: f64) -> i32 {
+    if a == b { 0 } else if a < b { -1 } else { 1 }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
-        identical_decision, is_true_value, legacy_type_known_id, type_name_by_const,
-        IdenticalDecision, IsTrueDecision, IsTrueInput,
+        compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
+        compare_long_long, identical_decision, is_true_value, legacy_type_known_id,
+        type_name_by_const, CompareFastDecision, IdenticalDecision, IsTrueDecision, IsTrueInput,
     };
 
     #[test]
@@ -221,5 +292,46 @@ mod tests {
         assert_eq!(is_true_value(IsTrueInput::Resource(5)), Bool(true));
         assert_eq!(is_true_value(IsTrueInput::Reference), Reference);
         assert_eq!(is_true_value(IsTrueInput::Other), Bool(false));
+    }
+    #[test]
+    fn compare_fast_vectors() {
+        use CompareFastDecision::*;
+        assert_eq!(compare_fast_decision(4, 4), LongLong);
+        assert_eq!(compare_fast_decision(5, 4), DoubleLong);
+        assert_eq!(compare_fast_decision(4, 5), LongDouble);
+        assert_eq!(compare_fast_decision(5, 5), DoubleDouble);
+        assert_eq!(compare_fast_decision(7, 7), Arrays);
+        assert_eq!(compare_fast_decision(1, 1), Const(0));
+        assert_eq!(compare_fast_decision(1, 2), Const(0));
+        assert_eq!(compare_fast_decision(2, 1), Const(0));
+        assert_eq!(compare_fast_decision(2, 2), Const(0));
+        assert_eq!(compare_fast_decision(3, 3), Const(0));
+        assert_eq!(compare_fast_decision(1, 3), Const(-1));
+        assert_eq!(compare_fast_decision(3, 1), Const(1));
+        assert_eq!(compare_fast_decision(6, 6), StringString);
+        assert_eq!(compare_fast_decision(1, 6), NullString);
+        assert_eq!(compare_fast_decision(6, 1), StringNull);
+        assert_eq!(compare_fast_decision(4, 6), LongString);
+        assert_eq!(compare_fast_decision(6, 4), StringLong);
+        assert_eq!(compare_fast_decision(5, 6), DoubleString);
+        assert_eq!(compare_fast_decision(6, 5), StringDouble);
+        assert_eq!(compare_fast_decision(8, 1), Const(1));
+        assert_eq!(compare_fast_decision(1, 8), Const(-1));
+        assert_eq!(compare_fast_decision(2, 3), Slow);
+        assert_eq!(compare_fast_decision(3, 2), Slow);
+        assert_eq!(compare_fast_decision(7, 4), Slow);
+        assert_eq!(compare_fast_decision(8, 8), Slow);
+        assert_eq!(compare_fast_decision(10, 4), Slow);
+        assert_eq!(compare_long_long(1, 2), -1);
+        assert_eq!(compare_long_long(2, 2), 0);
+        assert_eq!(compare_long_long(i64::MAX, i64::MIN), 1);
+        assert_eq!(compare_double_long(1.5, 1), 1);
+        assert_eq!(compare_double_long(1.0, 1), 0);
+        assert_eq!(compare_double_long(f64::NAN, 1), 1);
+        assert_eq!(compare_long_double(1, 1.5), -1);
+        assert_eq!(compare_long_double(1, f64::NAN), 1);
+        assert_eq!(compare_double_double(f64::NAN, f64::NAN), 1);
+        assert_eq!(compare_double_double(-0.0, 0.0), 0);
+        assert_eq!(compare_double_double(f64::INFINITY, 1e308), 1);
     }
 }
