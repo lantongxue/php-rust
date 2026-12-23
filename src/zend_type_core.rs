@@ -54,9 +54,40 @@ pub fn legacy_type_known_id(zval_type: i32, resource_open: bool) -> Option<i32> 
     })
 }
 
+/// zend_is_identical dispatch on the two zval types. The
+/// adapter supplies the value comparison each arm names:
+/// long/double equality, counted-pointer equality (resource
+/// and object), zend_string_equals, or the array pointer /
+/// zend_hash_compare path.
+#[derive(Debug, PartialEq)]
+pub enum IdenticalDecision {
+    True,
+    False,
+    LongEq,
+    DoubleEq,
+    PointerEq,
+    StringEq,
+    ArrayCompare,
+}
+
+pub fn identical_decision(type1: i32, type2: i32) -> IdenticalDecision {
+    if type1 != type2 {
+        return IdenticalDecision::False;
+    }
+    match type1 {
+        1 | 2 | 3 => IdenticalDecision::True, // IS_NULL/IS_FALSE/IS_TRUE
+        4 => IdenticalDecision::LongEq,       // IS_LONG
+        9 | 8 => IdenticalDecision::PointerEq, // IS_RESOURCE/IS_OBJECT
+        5 => IdenticalDecision::DoubleEq,     // IS_DOUBLE
+        6 => IdenticalDecision::StringEq,     // IS_STRING
+        7 => IdenticalDecision::ArrayCompare, // IS_ARRAY
+        _ => IdenticalDecision::False,
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{legacy_type_known_id, type_name_by_const};
+    use super::{identical_decision, legacy_type_known_id, type_name_by_const, IdenticalDecision};
 
     #[test]
     fn type_name_vectors() {
@@ -94,5 +125,23 @@ mod tests {
         assert_eq!(legacy_type_known_id(9, false), Some(47));
         assert_eq!(legacy_type_known_id(0, false), None);
         assert_eq!(legacy_type_known_id(10, false), None);
+    }
+
+    #[test]
+    fn identical_vectors() {
+        use IdenticalDecision::*;
+        assert_eq!(identical_decision(1, 1), True);
+        assert_eq!(identical_decision(2, 2), True);
+        assert_eq!(identical_decision(3, 3), True);
+        assert_eq!(identical_decision(2, 3), False);
+        assert_eq!(identical_decision(4, 4), LongEq);
+        assert_eq!(identical_decision(4, 5), False);
+        assert_eq!(identical_decision(5, 5), DoubleEq);
+        assert_eq!(identical_decision(6, 6), StringEq);
+        assert_eq!(identical_decision(7, 7), ArrayCompare);
+        assert_eq!(identical_decision(8, 8), PointerEq);
+        assert_eq!(identical_decision(9, 9), PointerEq);
+        assert_eq!(identical_decision(0, 0), False);
+        assert_eq!(identical_decision(10, 10), False);
     }
 }

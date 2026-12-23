@@ -7659,19 +7659,22 @@ pub unsafe extern "C" fn zend_is_identical(
     mut op1: *const zval,
     mut op2: *const zval,
 ) -> bool {
-    if zval_get_type(op1) as ::core::ffi::c_int
-        != zval_get_type(op2) as ::core::ffi::c_int
-    {
-        return 0 as ::core::ffi::c_int != 0;
-    }
-    match zval_get_type(op1) as ::core::ffi::c_int {
-        IS_NULL | IS_FALSE | IS_TRUE => return 1 as ::core::ffi::c_int != 0,
-        IS_LONG => return (*op1).value.lval == (*op2).value.lval,
-        IS_RESOURCE => return (*op1).value.res == (*op2).value.res,
-        IS_DOUBLE => return (*op1).value.dval == (*op2).value.dval,
-        IS_STRING => return zend_string_equals((*op1).value.str_0, (*op2).value.str_0),
-        IS_ARRAY => {
-            return (*op1).value.arr == (*op2).value.arr
+    // pure-Rust line: dispatch in forbid zend_type_core.
+    use crate::zend_type_core::IdenticalDecision;
+    match crate::zend_type_core::identical_decision(
+        zval_get_type(op1) as ::core::ffi::c_int,
+        zval_get_type(op2) as ::core::ffi::c_int,
+    ) {
+        IdenticalDecision::True => true,
+        IdenticalDecision::False => false,
+        IdenticalDecision::LongEq => (*op1).value.lval == (*op2).value.lval,
+        IdenticalDecision::PointerEq => (*op1).value.counted == (*op2).value.counted,
+        IdenticalDecision::DoubleEq => (*op1).value.dval == (*op2).value.dval,
+        IdenticalDecision::StringEq => {
+            zend_string_equals((*op1).value.str_0, (*op2).value.str_0)
+        }
+        IdenticalDecision::ArrayCompare => {
+            (*op1).value.arr == (*op2).value.arr
                 || zend_hash_compare(
                     (*op1).value.arr as *mut HashTable,
                     (*op2).value.arr as *mut HashTable,
@@ -7693,11 +7696,9 @@ pub unsafe extern "C" fn zend_is_identical(
                         ),
                     ),
                     1 as ::core::ffi::c_int != 0,
-                ) == 0 as ::core::ffi::c_int;
+                ) == 0 as ::core::ffi::c_int
         }
-        IS_OBJECT => return (*op1).value.obj == (*op2).value.obj,
-        _ => return 0 as ::core::ffi::c_int != 0,
-    };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn is_identical_function(
