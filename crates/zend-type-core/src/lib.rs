@@ -1014,9 +1014,61 @@ pub fn string_compare_decision(
     }
 }
 
+
+/// instanceof_function_slow dispatch: interface targets scan
+/// the instance class interface table, class targets walk the
+/// parent chain. ZEND_ACC_INTERFACE == 1 << 0.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InstanceofMode {
+    InterfaceScan,
+    ParentWalk,
+}
+
+pub fn instanceof_mode(ce_flags: u32) -> InstanceofMode {
+    if ce_flags & 1 != 0 {
+        InstanceofMode::InterfaceScan
+    } else {
+        InstanceofMode::ParentWalk
+    }
+}
+
+/// Interface table scan shared by instanceof_function_slow and
+/// zend_class_implements_interface: first pointer-equal entry
+/// wins, empty table never matches.
+pub fn interface_scan_contains(count: u32, eq: &dyn Fn(u32) -> bool) -> bool {
+    let mut i = 0;
+    while i < count {
+        if eq(i) {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+/// One parent-chain step: reaching the target class matches
+/// (checked before the null terminator, as in C).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ParentWalkStep {
+    Match,
+    End,
+    Continue,
+}
+
+pub fn parent_walk_step(is_target: bool, is_null: bool) -> ParentWalkStep {
+    use ParentWalkStep::*;
+    if is_target {
+        Match
+    } else if is_null {
+        End
+    } else {
+        Continue
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1520,5 +1572,22 @@ mod tests {
         assert_eq!(string_compare_decision(6, 4, &|| panic!("consulted")), TmpStrings);
         assert_eq!(string_compare_decision(4, 6, &|| panic!("consulted")), TmpStrings);
         assert_eq!(string_compare_decision(7, 8, &|| panic!("consulted")), TmpStrings);
+    }
+
+    #[test]
+    fn instanceof_vectors() {
+        use InstanceofMode::*;
+        use ParentWalkStep::*;
+        assert_eq!(instanceof_mode(1), InterfaceScan);
+        assert_eq!(instanceof_mode(1 | 0x400), InterfaceScan);
+        assert_eq!(instanceof_mode(0), ParentWalk);
+        assert_eq!(instanceof_mode(0x400), ParentWalk);
+        assert!(!interface_scan_contains(0, &|_| panic!("consulted")));
+        assert!(interface_scan_contains(3, &|i| i == 2));
+        assert!(!interface_scan_contains(3, &|_| false));
+        assert_eq!(parent_walk_step(true, false), Match);
+        assert_eq!(parent_walk_step(true, true), Match);
+        assert_eq!(parent_walk_step(false, true), End);
+        assert_eq!(parent_walk_step(false, false), Continue);
     }
 }

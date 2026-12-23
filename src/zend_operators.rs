@@ -7658,51 +7658,50 @@ pub unsafe extern "C" fn zend_class_implements_interface(
     mut class_ce: *const zend_class_entry,
     mut interface_ce: *const zend_class_entry,
 ) -> bool {
-    let mut i: uint32_t = 0;
-    if (*class_ce).num_interfaces != 0 {
-        i = 0 as uint32_t;
-        while i < (*class_ce).num_interfaces {
-            if *(*class_ce).c2rust_unnamed_1.interfaces.offset(i as isize)
+    // pure-Rust line: scan in forbid zend-type-core.
+    return crate::zend_type_core::interface_scan_contains(
+        (*class_ce).num_interfaces,
+        &|i| {
+            *(*class_ce).c2rust_unnamed_1.interfaces.offset(i as isize)
                 == interface_ce as *mut zend_class_entry
-            {
-                return 1 as ::core::ffi::c_int != 0;
-            }
-            i = i.wrapping_add(1);
-        }
-    }
-    return 0 as ::core::ffi::c_int != 0;
+        },
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn instanceof_function_slow(
     mut instance_ce: *const zend_class_entry,
     mut ce: *const zend_class_entry,
 ) -> bool {
-    if (*ce).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
-        let mut i: uint32_t = 0;
-        if (*instance_ce).num_interfaces != 0 {
-            i = 0 as uint32_t;
-            while i < (*instance_ce).num_interfaces {
-                if *(*instance_ce).c2rust_unnamed_1.interfaces.offset(i as isize)
+    // pure-Rust line: dispatch/scan/step in forbid zend-type-core.
+    if crate::zend_type_core::instanceof_mode((*ce).ce_flags)
+        == crate::zend_type_core::InstanceofMode::InterfaceScan
+    {
+        return crate::zend_type_core::interface_scan_contains(
+            (*instance_ce).num_interfaces,
+            &|i| {
+                *(*instance_ce).c2rust_unnamed_1.interfaces.offset(i as isize)
                     == ce as *mut zend_class_entry
-                {
-                    return 1 as ::core::ffi::c_int != 0;
-                }
-                i = i.wrapping_add(1);
-            }
-        }
-        return 0 as ::core::ffi::c_int != 0;
+            },
+        );
     } else {
         loop {
             instance_ce = (*instance_ce).c2rust_unnamed.parent;
-            if instance_ce == ce {
-                return 1 as ::core::ffi::c_int != 0;
-            }
-            if instance_ce.is_null() {
-                return 0 as ::core::ffi::c_int != 0;
+            match crate::zend_type_core::parent_walk_step(
+                instance_ce == ce,
+                instance_ce.is_null(),
+            ) {
+                crate::zend_type_core::ParentWalkStep::Match => {
+                    return 1 as ::core::ffi::c_int != 0;
+                }
+                crate::zend_type_core::ParentWalkStep::End => {
+                    return 0 as ::core::ffi::c_int != 0;
+                }
+                crate::zend_type_core::ParentWalkStep::Continue => {}
             }
         }
     };
 }
+
 pub const LOWER_CASE: ::core::ffi::c_int = 1;
 pub const UPPER_CASE: ::core::ffi::c_int = 2;
 pub const NUMERIC: ::core::ffi::c_int = 3;
