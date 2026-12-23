@@ -1125,6 +1125,48 @@ pub fn internal_dtor_is_string(zval_type: i32) -> bool {
     zval_type == 6 // IS_STRING
 }
 
+
+/// zend_zval_value_name / zend_zval_type_name dispatch.
+/// IS_REFERENCE (10) is unwrapped by the adapter first;
+/// IS_UNDEF (0) prints "null", IS_OBJECT (8) the class name,
+/// and only the value-name variant spells IS_FALSE (2) /
+/// IS_TRUE (3) out instead of the by-const "bool".
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ValueNameDecision {
+    Null,
+    ClassName,
+    FalseLiteral,
+    TrueLiteral,
+    ByConst,
+}
+
+pub fn value_name_unwrap_reference(zval_type: i32) -> bool {
+    zval_type == 10
+}
+
+pub fn value_name_decision(zval_type: i32, is_value_name: bool) -> ValueNameDecision {
+    use ValueNameDecision::*;
+    match zval_type {
+        0 => Null,
+        8 => ClassName,
+        2 if is_value_name => FalseLiteral,
+        3 if is_value_name => TrueLiteral,
+        _ => ByConst,
+    }
+}
+
+pub fn value_name_null_literal() -> &'static [u8] {
+    b"null\0"
+}
+
+pub fn value_name_false_literal() -> &'static [u8] {
+    b"false\0"
+}
+
+pub fn value_name_true_literal() -> &'static [u8] {
+    b"true\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -1665,5 +1707,24 @@ mod tests {
         assert!(!add_ref_inner_needs_addref(0x7, 0xff00));
         assert!(internal_dtor_is_string(6));
         assert!(!internal_dtor_is_string(7));
+    }
+
+    #[test]
+    fn value_name_vectors() {
+        use super::{value_name_unwrap_reference, value_name_decision, value_name_null_literal, value_name_false_literal, value_name_true_literal};
+        use super::ValueNameDecision::*;
+        assert!(value_name_unwrap_reference(10));
+        assert!(!value_name_unwrap_reference(8));
+        assert_eq!(value_name_decision(0, true), Null);
+        assert_eq!(value_name_decision(0, false), Null);
+        assert_eq!(value_name_decision(8, true), ClassName);
+        assert_eq!(value_name_decision(2, true), FalseLiteral);
+        assert_eq!(value_name_decision(3, true), TrueLiteral);
+        assert_eq!(value_name_decision(2, false), ByConst);
+        assert_eq!(value_name_decision(3, false), ByConst);
+        assert_eq!(value_name_decision(4, true), ByConst);
+        assert_eq!(value_name_null_literal(), b"null\0");
+        assert_eq!(value_name_false_literal(), b"false\0");
+        assert_eq!(value_name_true_literal(), b"true\0");
     }
 }

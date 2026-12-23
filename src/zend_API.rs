@@ -3581,39 +3581,43 @@ pub unsafe extern "C" fn zend_get_type_by_const(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_zval_value_name(mut arg: *const zval) -> *const ::core::ffi::c_char {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    // pure-Rust line: dispatch in forbid zend_type_core.
+    if crate::zend_type_core::value_name_unwrap_reference(zval_get_type(arg) as i32) {
         arg = &raw mut (*(*arg).value.ref_0).val;
     }
-    if zval_get_type(arg) as ::core::ffi::c_int == IS_UNDEF {
-        return b"null\0" as *const u8 as *const ::core::ffi::c_char;
+    match crate::zend_type_core::value_name_decision(zval_get_type(arg) as i32, true) {
+        crate::zend_type_core::ValueNameDecision::Null => {
+            crate::zend_type_core::value_name_null_literal().as_ptr() as *const ::core::ffi::c_char
+        }
+        crate::zend_type_core::ValueNameDecision::ClassName => {
+            &raw mut (*(*(*(*arg).value.obj).ce).name).val as *mut ::core::ffi::c_char
+        }
+        crate::zend_type_core::ValueNameDecision::FalseLiteral => {
+            crate::zend_type_core::value_name_false_literal().as_ptr() as *const ::core::ffi::c_char
+        }
+        crate::zend_type_core::ValueNameDecision::TrueLiteral => {
+            crate::zend_type_core::value_name_true_literal().as_ptr() as *const ::core::ffi::c_char
+        }
+        crate::zend_type_core::ValueNameDecision::ByConst => {
+            zend_get_type_by_const(zval_get_type(arg) as ::core::ffi::c_int)
+        }
     }
-    if zval_get_type(arg) as ::core::ffi::c_int == IS_OBJECT {
-        return &raw mut (*(*(*(*arg).value.obj).ce).name).val as *mut ::core::ffi::c_char;
-    } else if zval_get_type(arg) as ::core::ffi::c_int == IS_FALSE {
-        return b"false\0" as *const u8 as *const ::core::ffi::c_char;
-    } else if zval_get_type(arg) as ::core::ffi::c_int == IS_TRUE {
-        return b"true\0" as *const u8 as *const ::core::ffi::c_char;
-    }
-    return zend_get_type_by_const(zval_get_type(arg) as ::core::ffi::c_int);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_zval_type_name(mut arg: *const zval) -> *const ::core::ffi::c_char {
-    if (zval_get_type(arg) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    // pure-Rust line: dispatch in forbid zend_type_core.
+    if crate::zend_type_core::value_name_unwrap_reference(zval_get_type(arg) as i32) {
         arg = &raw mut (*(*arg).value.ref_0).val;
     }
-    if zval_get_type(arg) as ::core::ffi::c_int == IS_UNDEF {
-        return b"null\0" as *const u8 as *const ::core::ffi::c_char;
+    match crate::zend_type_core::value_name_decision(zval_get_type(arg) as i32, false) {
+        crate::zend_type_core::ValueNameDecision::Null => {
+            crate::zend_type_core::value_name_null_literal().as_ptr() as *const ::core::ffi::c_char
+        }
+        crate::zend_type_core::ValueNameDecision::ClassName => {
+            &raw mut (*(*(*(*arg).value.obj).ce).name).val as *mut ::core::ffi::c_char
+        }
+        _ => zend_get_type_by_const(zval_get_type(arg) as ::core::ffi::c_int),
     }
-    if zval_get_type(arg) as ::core::ffi::c_int == IS_OBJECT {
-        return &raw mut (*(*(*(*arg).value.obj).ce).name).val as *mut ::core::ffi::c_char;
-    }
-    return zend_get_type_by_const(zval_get_type(arg) as ::core::ffi::c_int);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_zval_get_legacy_type(mut arg: *const zval) -> *mut zend_string {
