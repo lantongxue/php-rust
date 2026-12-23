@@ -3033,22 +3033,20 @@ pub unsafe extern "C" fn zim_Exception___construct(
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut code: zend_long = 0 as zend_long;
     let mut previous: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zend_parse_parameters(
+    if crate::zend_type_core::exception_construct_failed(zend_parse_parameters(
         (*execute_data).This.u2.num_args,
-        b"|SlO!\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::exception_construct_spec().as_ptr() as *const ::core::ffi::c_char,
         &raw mut message,
         &raw mut code,
         &raw mut previous,
         zend_ce_throwable,
-    ) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    ) as ::core::ffi::c_int) {
         return;
     }
-    if zend_update_exception_properties(execute_data, return_value, message, code, previous)
-        as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::exception_construct_failed(
+        zend_update_exception_properties(execute_data, return_value, message, code, previous)
+            as ::core::ffi::c_int,
+    ) {
         return;
     }
 }
@@ -3140,9 +3138,9 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
     };
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut previous: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zend_parse_parameters(
+    if crate::zend_type_core::exception_construct_failed(zend_parse_parameters(
         (*execute_data).This.u2.num_args,
-        b"|SllS!l!O!\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::error_exception_construct_spec().as_ptr() as *const ::core::ffi::c_char,
         &raw mut message,
         &raw mut code,
         &raw mut severity,
@@ -3151,16 +3149,14 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
         &raw mut lineno_is_null,
         &raw mut previous,
         zend_ce_throwable,
-    ) as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    ) as ::core::ffi::c_int) {
         return;
     }
     object = &raw mut (*execute_data).This as *mut zval;
-    if zend_update_exception_properties(execute_data, return_value, message, code, previous)
-        as ::core::ffi::c_int
-        == FAILURE as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::exception_construct_failed(
+        zend_update_exception_properties(execute_data, return_value, message, code, previous)
+            as ::core::ffi::c_int,
+    ) {
         return;
     }
     let mut __z: *mut zval = &raw mut tmp;
@@ -3213,7 +3209,7 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
         if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             return;
         }
-    } else if !filename.is_null() {
+    } else if crate::zend_type_core::error_exception_zero_lineno(lineno_is_null, !filename.is_null()) {
         let mut __z_2: *mut zval = &raw mut tmp;
         (*__z_2).value.lval = 0 as zend_long;
         (*__z_2).u1.type_info = IS_LONG as uint32_t;

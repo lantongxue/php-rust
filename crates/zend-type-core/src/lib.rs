@@ -3492,6 +3492,24 @@ pub fn exception_clone_literal() -> &'static [u8] {
     b"Cannot clone object using __clone()\0"
 }
 
+
+/// Exception::__construct parameter spec and the shared
+/// FAILURE (-1) early-return gate for parse/update steps.
+pub fn exception_construct_spec() -> &'static [u8] {
+    b"|SlO!\0"
+}
+pub fn error_exception_construct_spec() -> &'static [u8] {
+    b"|SllS!l!O!\0"
+}
+pub fn exception_construct_failed(result: i32) -> bool {
+    result == -1
+}
+/// ErrorException: filename given but lineno null resets
+/// the line property to 0.
+pub fn error_exception_zero_lineno(lineno_is_null: bool, has_filename: bool) -> bool {
+    lineno_is_null && has_filename
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5145,5 +5163,18 @@ mod tests {
         assert!(!uc(4) && !uc(6) && !uc(1) && uc(5) && uc(7));
         assert_eq!(super::exception_clone_literal(),
             b"Cannot clone object using __clone()\0");
+    }
+
+    #[test]
+    fn exception_construct_vectors() {
+        use super::{exception_construct_spec as cs,
+            error_exception_construct_spec as es,
+            exception_construct_failed as f,
+            error_exception_zero_lineno as z};
+        assert_eq!(cs(), b"|SlO!\0");
+        assert_eq!(es(), b"|SllS!l!O!\0");
+        assert!(f(-1) && !f(0) && !f(1));
+        assert!(z(true, true) && !z(true, false)
+            && !z(false, true) && !z(false, false));
     }
 }
