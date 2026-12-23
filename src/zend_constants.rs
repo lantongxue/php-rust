@@ -2703,28 +2703,30 @@ pub unsafe extern "C" fn zend_get_class_constant_ex(
                         current_block = 16840001139917884514;
                     }
                     crate::zend_type_core::ClassConstOutcome::Proceed => {
-                    if ((*c).value.u2.constant_flags
-                        & ((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as uint32_t
-                        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if crate::zend_type_core::class_const_deprecated_decision(
+                        (*c).value.u2.constant_flags,
+                        flags,
+                    ) == crate::zend_type_core::ClassConstDeprecated::Notice
                     {
-                        if flags & ZEND_FETCH_CLASS_SILENT as uint32_t == 0 as uint32_t
-                            && (*c).value.u2.constant_flags & CONST_RECURSIVE as uint32_t == 0
                         {
-                            if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                            if crate::zend_type_core::class_const_deprecated_toggles_recursive(
+                                (*(*c).ce).type_0 as ::core::ffi::c_int,
+                            ) {
                                 (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                             }
                             zend_deprecated_class_constant(c, constant_name);
-                            if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+                            if crate::zend_type_core::class_const_deprecated_toggles_recursive(
+                                (*(*c).ce).type_0 as ::core::ffi::c_int,
+                            ) {
                                 (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
                             }
-                            if !executor_globals.exception.is_null() {
+                            if crate::zend_type_core::class_const_deprecated_aborts(
+                                !executor_globals.exception.is_null(),
+                            ) {
                                 current_block = 16840001139917884514;
                             } else {
                                 current_block = 14220266465818359136;
                             }
-                        } else {
-                            current_block = 14220266465818359136;
                         }
                     } else {
                         current_block = 14220266465818359136;

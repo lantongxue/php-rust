@@ -2633,6 +2633,36 @@ pub fn class_const_trait_format() -> &'static [u8] {
     b"Cannot access trait constant %s::%s directly\0"
 }
 
+
+/// Deprecated class-constant notice gate in
+/// zend_get_class_constant_ex: the constant is deprecated
+/// (flags bit 11, CONST_DEPRECATED), the fetch is not
+/// silent, and no recursive notice is in flight
+/// (CONST_RECURSIVE = 1<<4). The recursive mark is only toggled around the
+/// notice for user classes (ZEND_USER_CLASS=2).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClassConstDeprecated { Notice, Skip }
+pub fn class_const_deprecated_decision(
+    constant_flags: u32,
+    flags: u32,
+) -> ClassConstDeprecated {
+    if constant_flags & (1 << 11) != 0
+        && flags & 0x100 == 0
+        && constant_flags & 0x10 == 0
+    {
+        ClassConstDeprecated::Notice
+    } else {
+        ClassConstDeprecated::Skip
+    }
+}
+pub fn class_const_deprecated_toggles_recursive(ce_type: i32) -> bool {
+    ce_type == 2
+}
+/// After the notice, a pending exception aborts the fetch.
+pub fn class_const_deprecated_aborts(exception_pending: bool) -> bool {
+    exception_pending
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3906,6 +3936,21 @@ mod tests {
         assert_eq!(fu(), b"Undefined constant %s::%s\0");
         assert_eq!(fa(), b"Cannot access %s constant %s::%s\0");
         assert_eq!(ft(), b"Cannot access trait constant %s::%s directly\0");
+    }
+
+    #[test]
+    fn class_const_deprecated_vectors() {
+        use super::{class_const_deprecated_decision as d,
+            ClassConstDeprecated as D,
+            class_const_deprecated_toggles_recursive as t,
+            class_const_deprecated_aborts as a};
+        assert_eq!(d(1 << 11, 0), D::Notice);
+        assert_eq!(d(1 << 11, 0x100), D::Skip);
+        assert_eq!(d((1 << 11) | 0x10, 0), D::Skip);
+        assert_eq!(d(0, 0), D::Skip);
+        assert_eq!(d(0x10, 0), D::Skip);
+        assert!(t(2) && !t(1) && !t(0));
+        assert!(a(true) && !a(false));
     }
 
 }
