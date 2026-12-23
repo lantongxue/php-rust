@@ -4374,12 +4374,13 @@ pub unsafe extern "C" fn zval_get_long_func(
     mut is_strict: bool,
 ) -> zend_long {
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_UNDEF | IS_NULL | IS_FALSE => return 0 as zend_long,
-            IS_TRUE => return 1 as zend_long,
-            IS_RESOURCE => return (*(*op).value.res).handle,
-            IS_LONG => return (*op).value.lval,
-            IS_DOUBLE => {
+        use crate::zend_type_core::GetNumberDecision::*;
+        match crate::zend_type_core::get_long_decision(zval_get_type(op) as i32) {
+            Zero => return 0 as zend_long,
+            One => return 1 as zend_long,
+            ResourceHandle => return (*(*op).value.res).handle,
+            LongValue => return (*op).value.lval,
+            DoubleValue => {
                 let mut dval: ::core::ffi::c_double = (*op).value.dval;
                 let mut lval: zend_long = zend_dval_to_lval(dval);
                 if is_strict as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -4389,7 +4390,7 @@ pub unsafe extern "C" fn zval_get_long_func(
                 }
                 return lval;
             }
-            IS_STRING => {
+            StringValue => {
                 let mut type_0: uint8_t = 0;
                 let mut lval_0: zend_long = 0;
                 let mut dval_0: ::core::ffi::c_double = 0.;
@@ -4400,10 +4401,13 @@ pub unsafe extern "C" fn zval_get_long_func(
                     &raw mut dval_0,
                     true_0 != 0,
                 );
-                if 0 as ::core::ffi::c_int == type_0 as ::core::ffi::c_int {
+                use crate::zend_type_core::GetLongStringDecision;
+                if crate::zend_type_core::get_long_string_decision(type_0 as i32)
+                    == GetLongStringDecision::Zero
+                {
                     return 0 as zend_long
-                } else if (type_0 as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                } else if crate::zend_type_core::get_long_string_decision(type_0 as i32)
+                    == GetLongStringDecision::LongValue
                 {
                     return lval_0
                 } else {
@@ -4416,14 +4420,14 @@ pub unsafe extern "C" fn zval_get_long_func(
                     return lval_0;
                 }
             }
-            IS_ARRAY => {
+            ArrayCount => {
                 return (if zend_hash_num_elements((*op).value.arr) != 0 {
                     1 as ::core::ffi::c_int
                 } else {
                     0 as ::core::ffi::c_int
                 }) as zend_long;
             }
-            IS_OBJECT => {
+            ObjectCast => {
                 let mut dst: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4449,16 +4453,19 @@ pub unsafe extern "C" fn zval_get_long_func(
                         zend_get_type_by_const(4 as ::core::ffi::c_int),
                     );
                 }
-                if zval_get_type(&raw mut dst) as ::core::ffi::c_int == IS_LONG {
+                if crate::zend_type_core::get_number_cast_usable(
+                    zval_get_type(&raw mut dst) as i32,
+                    IS_LONG,
+                ) {
                     return dst.value.lval
                 } else {
                     return 1 as zend_long
                 }
             }
-            IS_REFERENCE => {
+            Reference => {
                 op = &raw mut (*(*op).value.ref_0).val;
             }
-            _ => {
+            Unreachable => {
                 unreachable!();
             }
         }
@@ -4469,26 +4476,27 @@ pub unsafe extern "C" fn zval_get_double_func(
     mut op: *const zval,
 ) -> ::core::ffi::c_double {
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_NULL | IS_FALSE => return 0.0f64,
-            IS_TRUE => return 1.0f64,
-            IS_RESOURCE => return (*(*op).value.res).handle as ::core::ffi::c_double,
-            IS_LONG => return (*op).value.lval as ::core::ffi::c_double,
-            IS_DOUBLE => return (*op).value.dval,
-            IS_STRING => {
+        use crate::zend_type_core::GetNumberDecision::*;
+        match crate::zend_type_core::get_double_decision(zval_get_type(op) as i32) {
+            Zero => return 0.0f64,
+            One => return 1.0f64,
+            ResourceHandle => return (*(*op).value.res).handle as ::core::ffi::c_double,
+            LongValue => return (*op).value.lval as ::core::ffi::c_double,
+            DoubleValue => return (*op).value.dval,
+            StringValue => {
                 return zend_strtod(
                     &raw mut (*(*op).value.str_0).val as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
                 );
             }
-            IS_ARRAY => {
+            ArrayCount => {
                 return if zend_hash_num_elements((*op).value.arr) != 0 {
                     1.0f64
                 } else {
                     0.0f64
                 };
             }
-            IS_OBJECT => {
+            ObjectCast => {
                 let mut dst: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4514,16 +4522,19 @@ pub unsafe extern "C" fn zval_get_double_func(
                         zend_get_type_by_const(5 as ::core::ffi::c_int),
                     );
                 }
-                if zval_get_type(&raw mut dst) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::get_number_cast_usable(
+                    zval_get_type(&raw mut dst) as i32,
+                    IS_DOUBLE,
+                ) {
                     return dst.value.dval
                 } else {
                     return 1.0f64
                 }
             }
-            IS_REFERENCE => {
+            Reference => {
                 op = &raw mut (*(*op).value.ref_0).val;
             }
-            _ => {
+            Unreachable => {
                 unreachable!();
             }
         }

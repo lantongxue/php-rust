@@ -680,9 +680,85 @@ pub fn concat_overflow(op1_len: u64, op2_len: u64) -> bool {
     op1_len > u64::MAX.wrapping_sub(32).wrapping_sub(op2_len)
 }
 
+/// zval_get_long_func / zval_get_double_func dispatch on the
+/// zval type. The adapter owns union reads, numeric-string
+/// parsing, hash element counts, cast_object and warnings.
+/// Asymmetry kept: get_long maps IS_UNDEF to 0, get_double
+/// has no IS_UNDEF arm (unreachable upstream).
+#[derive(Debug, PartialEq)]
+pub enum GetNumberDecision {
+    Zero,
+    One,
+    ResourceHandle,
+    LongValue,
+    DoubleValue,
+    StringValue,
+    ArrayCount,
+    ObjectCast,
+    Reference,
+    Unreachable,
+}
+
+pub fn get_long_decision(zval_type: i32) -> GetNumberDecision {
+    use GetNumberDecision::*;
+    match zval_type {
+        0 | 1 | 2 => Zero,   // IS_UNDEF/IS_NULL/IS_FALSE
+        3 => One,            // IS_TRUE
+        9 => ResourceHandle, // IS_RESOURCE
+        4 => LongValue,      // IS_LONG
+        5 => DoubleValue,    // IS_DOUBLE
+        6 => StringValue,    // IS_STRING
+        7 => ArrayCount,     // IS_ARRAY
+        8 => ObjectCast,     // IS_OBJECT
+        10 => Reference,     // IS_REFERENCE
+        _ => Unreachable,
+    }
+}
+
+pub fn get_double_decision(zval_type: i32) -> GetNumberDecision {
+    use GetNumberDecision::*;
+    match zval_type {
+        1 | 2 => Zero,       // IS_NULL/IS_FALSE (no IS_UNDEF arm)
+        3 => One,            // IS_TRUE
+        9 => ResourceHandle, // IS_RESOURCE
+        4 => LongValue,      // IS_LONG
+        5 => DoubleValue,    // IS_DOUBLE
+        6 => StringValue,    // IS_STRING
+        7 => ArrayCount,     // IS_ARRAY
+        8 => ObjectCast,     // IS_OBJECT
+        10 => Reference,     // IS_REFERENCE
+        _ => Unreachable,
+    }
+}
+
+/// zval_get_long_func IS_STRING arm on the is_numeric_string
+/// result type: 0 non-numeric, IS_LONG integer, anything
+/// else the capped double conversion.
+#[derive(Debug, PartialEq)]
+pub enum GetLongStringDecision {
+    Zero,
+    LongValue,
+    DoubleCap,
+}
+
+pub fn get_long_string_decision(numeric_type: i32) -> GetLongStringDecision {
+    match numeric_type {
+        0 => GetLongStringDecision::Zero,
+        4 => GetLongStringDecision::LongValue, // IS_LONG
+        _ => GetLongStringDecision::DoubleCap,
+    }
+}
+
+/// cast_object result check shared by both getters: the
+/// converted dst is used only when its type is exactly the
+/// target type, otherwise the constant 1 fallback applies.
+pub fn get_number_cast_usable(dst_type: i32, target_type: i32) -> bool {
+    dst_type == target_type
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{
+    use super::{get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1013,5 +1089,42 @@ mod tests {
         assert!(concat_overflow(u64::MAX - 31, 0));
         assert!(concat_overflow(u64::MAX, 1));
         assert!(!concat_overflow(1 << 40, 1 << 40));
+    }
+    #[test]
+    fn get_number_vectors() {
+        use GetNumberDecision::*;
+        assert_eq!(get_long_decision(0), Zero);
+        assert_eq!(get_double_decision(0), Unreachable);
+        for t in [1, 2] {
+            assert_eq!(get_long_decision(t), Zero);
+            assert_eq!(get_double_decision(t), Zero);
+        }
+        assert_eq!(get_long_decision(3), One);
+        assert_eq!(get_double_decision(3), One);
+        assert_eq!(get_long_decision(9), ResourceHandle);
+        assert_eq!(get_double_decision(9), ResourceHandle);
+        assert_eq!(get_long_decision(4), LongValue);
+        assert_eq!(get_double_decision(4), LongValue);
+        assert_eq!(get_long_decision(5), DoubleValue);
+        assert_eq!(get_double_decision(5), DoubleValue);
+        assert_eq!(get_long_decision(6), StringValue);
+        assert_eq!(get_double_decision(6), StringValue);
+        assert_eq!(get_long_decision(7), ArrayCount);
+        assert_eq!(get_double_decision(7), ArrayCount);
+        assert_eq!(get_long_decision(8), ObjectCast);
+        assert_eq!(get_double_decision(8), ObjectCast);
+        assert_eq!(get_long_decision(10), Reference);
+        assert_eq!(get_double_decision(10), Reference);
+        for t in [-1, 11, 18] {
+            assert_eq!(get_long_decision(t), Unreachable);
+            assert_eq!(get_double_decision(t), Unreachable);
+        }
+        assert_eq!(get_long_string_decision(0), GetLongStringDecision::Zero);
+        assert_eq!(get_long_string_decision(4), GetLongStringDecision::LongValue);
+        assert_eq!(get_long_string_decision(5), GetLongStringDecision::DoubleCap);
+        assert!(get_number_cast_usable(4, 4));
+        assert!(get_number_cast_usable(5, 5));
+        assert!(!get_number_cast_usable(5, 4));
+        assert!(!get_number_cast_usable(0, 4));
     }
 }
