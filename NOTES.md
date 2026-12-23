@@ -19156,3 +19156,212 @@ completion. Main only; refactor/pure-rust not
 touched this round. Push scope:
 src/ext_opcache_jit_ir_ra.rs, src/lib.rs, README,
 NOTES.
+
+Round 566 (2026-12-23): OPcache JIT stage 8a —
+inventory + DynASM decision, ir_emit.c translated,
+wiring deferred to 8b; JIT still degraded-disabled,
+no fake enable, no new stubs (gen-shim still exactly
+the three zend_jit_op_array/script/
+blacklist_function abort stubs).
+
+Inventory (measured, php-src unmodified, oracle
+x86_64 IR_TARGET_X64 DASM_ARCH=x86):
+- ir_emit.c 1,015 lines; it #includes the
+  DynASM-generated ir_emit_x86.h (31,209 lines,
+  995,528 bytes) at line 351, plus dynasm/
+  dasm_proto.h (83) and dasm_x86.h (542) at
+  314-315. Source of the generated header is
+  ir_x86.dasc (12,486 lines: 10,336 C/other,
+  1,603 asm | lines, 547 macro-continuation ||
+  lines, 45 |.macro, 87 |.if); jit/Makefile.frag
+  builds minilua and runs dynasm.lua over the
+  .dasc to regenerate it. Generated header
+  structure: dasm_actions[29126] byte table
+  (lines 27-1456), dasc C types/macros/helpers
+  (1457-2374), reg names (2375-2687, already
+  landed in ext_opcache_jit_ir.rs), target
+  constraints (2688-3235, landed R565), matcher
+  ir_match_insn/2 + fuse helpers (3236-4837,
+  1,602 lines), emit helpers load/store/mov
+  (4838-6624, 1,787), per-op emit + prologue/
+  epilogue (6625-30302, 23,678), ir_emit_code/
+  exitgroup/thunk (30303-31209, 907). ~169
+  function definitions, 4,160 dasm_put calls.
+- ir_emit.o exports 27 symbols. Already landed:
+  9 in R565 closure (3 call-conv descriptors,
+  ir_scratch_regset, ir_call_proto,
+  ir_get_call_conv_dsc, ir_get_target_constraints,
+  ir_fix_stack_frame, ir_resolve_sym_name) + 2
+  earlier (ir_reg_name, ir_rule_name). This round:
+  ir_match, ir_get_spill_slot_offset. Remaining
+  14 for 8b: dasm_encode/free/getpclabel/growpc/
+  init/link/put/setup/setupglobal (9, the DynASM
+  engine) + ir_emit_code, ir_emit_exitgroup,
+  ir_emit_thunk, ir_fix_thunk, ir_needs_thunk.
+- Disposition of the rest, no silent exclusion:
+  ir_disasm.c (864) is compiled only with
+  --with-capstone (config.m4:88-94); oracle has
+  HAVE_CAPSTONE undef and no ir_disasm.o, so it
+  is dead in this configuration and not
+  translated unless capstone support is ever
+  taken up. ir_gdb.c (676) IS compiled
+  (config.m4 ZEND_JIT_SRC, ir_gdb.o present,
+  4 exports ir_gdb_init/present/register/
+  unregister_all) and remains to translate in a
+  later JIT stage. ir_aarch64.dasc (7,265) +
+  ir_aarch64.h (129) + dynasm/dasm_arm64.h (572)
+  are the other-arch backend: DASM_ARCH=x86 here,
+  no ir_emit_aarch64.h generated, not compiled;
+  out of scope for the x86_64 target, recorded
+  not silently dropped. dynasm arm/mips/ppc
+  headers likewise unused. ir_x86.h (119) types
+  already landed across ir/ra modules.
+
+DynASM decision (stage 8b route): mechanical
+script translation of the generated C header
+ir_emit_x86.h as checked into the tree, section
+by section, with asserted transformations and
+hand review of idioms the script cannot do;
+dasm_put calls preserved as calls to a translated
+DynASM engine (dasm_proto.h + dasm_x86.h,
+625 lines, variadic dasm_put via VaList as in
+existing c2rust variadic definitions);
+dasm_actions transcribed as a byte-table data
+constant (29,126 bytes, size/checksum asserted
+by the derivation script; same precedent as the
+generated ir_fold_hash table in R560), not
+compiled. Rejected: compiling upstream C or
+running DynASM at build time to generate C and
+compiling that (user rule, intl precedent);
+c2rust on the generated TU (duplicate C types
+against the hand-translated IR types, one huge
+unsafe file, compile-memory risk in scanner
+builds); hand-writing an x86 encoder from
+.dasc semantics (reimplementing the DynASM x86
+backend: 1,603 asm lines + 45 macros + template
+encoding, highest divergence risk, not
+mechanical). 8b order: dasm engine + actions +
+types, matcher, emit helpers, per-op emit in
+chunks, emit_code/thunk/exitgroup; each chunk
+probe-verified byte-identical emitted machine
+code vs the C IR library before wiring.
+
+Landed this round: src/ext_opcache_jit_ir_emit.rs
+(1,125 lines) faithful translation of ir_emit.c
+minus the R565 closure (not duplicated):
+ir_rule/ir_in_same_block, ir_is_same_mem_var,
+ir_sym_val/ir_call_addr/ir_jmp_addr (snapshot
+handler extern to the zend_jit TU),
+ir_get_fused_reg, ir_common_backend_data,
+ir_get_const_label, ir_emit_osr_entry_loads,
+ir_parallel_copy, ir_emit_dessa_move,
+ir_dessa_resolve_cycle, ir_dessa_parallel_copy,
+ir_emit_dessa_moves, ir_match,
+ir_get_spill_slot_offset, plus ir_mem type/
+accessors from the generated header and the
+missing ir_bitset copy/difference/intersection/
+first/empty helpers. IR_HAVE_SWAP_INT defined,
+IR_HAVE_SWAP_FP not, so FP swap arms map to
+nothing. Wiring deferred plainly: fourteen
+generated-header statics it calls (ir_emit_mov,
+ir_emit_fp_mov, ir_emit_mov_ext, ir_emit_swap,
+ir_emit_load, ir_emit_load_mem,
+ir_emit_load_mem_int, ir_emit_load_mem_fp,
+ir_emit_store_mem, ir_emit_store_mem_imm,
+ir_load_local_addr, ir_vreg_spill_slot,
+ir_match_insn, ir_match_insn2) are declared as
+externs, not stubbed; until 8b defines them the
+module is not added to lib.rs. nm on the probe
+object (link-dead-code): ir_match and
+ir_get_spill_slot_offset present (T), exactly
+those fourteen undefined (U).
+
+Unit probe vs C: extended probe (emit layout/
+mem encoding, rule/bb_start, same_mem_var,
+spill offsets with/without frame pointer,
+const_label + emit_constants bits, fused-reg
+fallback/hit/miss, sym/call/jmp addr incl.
+snapshot handler) against the standalone C IR
+library (ir_emit.c #included C-side so statics
+are reachable, -DIR_PHP -DIR_PHP_MM=0 for the
+snapshot handler; Rust side includes the new
+module by path). Outputs byte-identical,
+37,107 lines, same md5
+(32d4ffb37e38a61a306a8813704c9d24 both sides).
+Probe artifacts fixed probe-side only, recorded
+plainly: allocations sized by insns_count
+overflowed (fixed 64), printf argument order
+read emit_constants before the const_label
+calls (sequenced), ir_strtab_update does not
+insert (lookup with 0x10000000|reg is the real
+fused-reg protocol), snapshot handler needs
+IR_PHP. No translation change resulted.
+Reachable subset probed; parallel-copy/dessa/
+osr/match execution is deferred to 8b with the
+fourteen symbols above, stated not stubbed.
+
+Local tests: service restart killed the previous
+worker during the .phpt chunks (and dropped the
+system library symlinks and servers; MariaDB,
+PostgreSQL, slapd, firebird/enchant provider
+symlinks and the php binary's shared-library
+symlinks were restored before the reruns below).
+Baseline 1,194/1,196 first run (A 767/768, sole
+failure known parallel flake
+end_to_end_cli_server_head_size_round65; B
+338/339, sole failure
+end_to_end_cli_datetime_types_oop_round168, snmp
+"Created directory: /var/lib/snmp" stderr
+pollution; small 89/89). Final builds all RC=0
+(4 bins + cdylibs, small, A, B scanner
+opt-level=0 codegen-units=64, env -u TMPDIR);
+final 1,197/1,197 first run (A 769/769 incl. new
+e2e round566_jit_stage8a_ir_emit, B 339/339,
+small 89/89). Scanner B md5 unchanged
+81f9e1ac7afef016cfd2b3cc0a734875. First-run
+numbers kept.
+
+Merged .phpt (sum asserted 22,765/22,804,
+uncovered 39 com_dotnet Windows-only explicitly
+not done): first chunk run was killed by the
+service restart after phpdbg/snmp completed
+(kept; rest3 partial json discarded); env
+restored and the remaining 17 chunks rerun.
+First merged run: oracle 19,619 pass / 346 fail /
+2,800 skip, Rust 19,620 / 345 / notrun 0,
+rust-only 2 (proc_open_array,
+proc_open_multiplex), oracle-only 3, both-fail
+343. The oracle/rust fail and skip deltas vs
+R565 were both-sides environment breakage from
+the restart, not code: pdo_firebird 40 both-fail
+(firebird provider symlinks dropped, embedded
+connect fell back to network) and enchant 22
+pass->skip both sides (provider/hunspell
+symlinks dropped). Env restored (firebird
+47/1/4 and enchant 32/0/2 back to R565 numbers)
+and rest3/c/fpm chunks rerun; merged complete
+run: oracle 19,682 / 305 / 2,778, Rust 19,682 /
+305 / notrun 0, rust-only 1 (proc_open_array:
+explicit-environment proc_open child could not
+start because the restart had dropped the php
+binary's shared-library symlinks, so
+LD_LIBRARY_PATH was load-bearing; symlinks
+restored and the 5-test slice incl.
+proc_open_array/multiplex rerun clean both
+sides, steady rust-only 0), oracle-only 1
+(bug54514), both-fail 304. Opcache chunk 1,075:
+oracle 321/0/754, Rust identical.
+
+Next: JIT stage 8b — DynASM engine + actions,
+matcher, emit helpers, per-op emit chunks,
+ir_emit_code/thunk/exitgroup, then wire
+ext_opcache_jit_ir_emit into lib.rs; then
+ir_gdb.c, zend_jit TU + vm_helpers ABI +
+tls/protect lifecycle, still behind the degrade;
+only then genuine JIT enable + 606 jit .phpt
+execution parity; phpinfo Rust identifier + H11
+right after JIT completion, then Xdebug and
+the event extension (user queue 2026-12-23). Main only;
+refactor/pure-rust not touched this round.
+Push scope: src/ext_opcache_jit_ir_emit.rs,
+README, NOTES.
