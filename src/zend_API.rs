@@ -3573,26 +3573,11 @@ pub unsafe extern "C" fn zend_wrong_property_read(mut object: *mut zval, mut pro
 pub unsafe extern "C" fn zend_get_type_by_const(
     mut type_0: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
-    match type_0 {
-        IS_FALSE | IS_TRUE | _IS_BOOL => {
-            return b"bool\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-        IS_LONG => return b"int\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_DOUBLE => return b"float\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_STRING => return b"string\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_OBJECT => return b"object\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_RESOURCE => return b"resource\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_NULL => return b"null\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_CALLABLE => return b"callable\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_ITERABLE => return b"iterable\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_ARRAY => return b"array\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_VOID => return b"void\0" as *const u8 as *const ::core::ffi::c_char,
-        IS_MIXED => return b"mixed\0" as *const u8 as *const ::core::ffi::c_char,
-        _IS_NUMBER => return b"int|float\0" as *const u8 as *const ::core::ffi::c_char,
-        _ => {
-            unreachable!();
-        }
-    };
+    // pure-Rust line: dispatch in forbid zend_type_core.
+    match crate::zend_type_core::type_name_by_const(type_0) {
+        Some(name) => name.as_ptr() as *const ::core::ffi::c_char,
+        None => unreachable!(),
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_zval_value_name(mut arg: *const zval) -> *const ::core::ffi::c_char {
@@ -3632,47 +3617,16 @@ pub unsafe extern "C" fn zend_zval_type_name(mut arg: *const zval) -> *const ::c
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_zval_get_legacy_type(mut arg: *const zval) -> *mut zend_string {
-    match zval_get_type(arg) as ::core::ffi::c_int {
-        IS_NULL => {
-            return *zend_known_strings.offset(ZEND_STR_NULL as ::core::ffi::c_int as isize)
-                as *mut zend_string;
-        }
-        IS_FALSE | IS_TRUE => {
-            return *zend_known_strings.offset(ZEND_STR_BOOLEAN as ::core::ffi::c_int as isize)
-                as *mut zend_string;
-        }
-        IS_LONG => {
-            return *zend_known_strings.offset(ZEND_STR_INTEGER as ::core::ffi::c_int as isize)
-                as *mut zend_string;
-        }
-        IS_DOUBLE => {
-            return *zend_known_strings.offset(ZEND_STR_DOUBLE as ::core::ffi::c_int as isize)
-                as *mut zend_string;
-        }
-        IS_STRING => {
-            return *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
-                as *mut zend_string;
-        }
-        IS_ARRAY => {
-            return *zend_known_strings.offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize)
-                as *mut zend_string;
-        }
-        IS_OBJECT => {
-            return *zend_known_strings.offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize)
-                as *mut zend_string;
-        }
-        IS_RESOURCE => {
-            if !zend_rsrc_list_get_rsrc_type((*arg).value.res).is_null() {
-                return *zend_known_strings.offset(ZEND_STR_RESOURCE as ::core::ffi::c_int as isize)
-                    as *mut zend_string;
-            } else {
-                return *zend_known_strings
-                    .offset(ZEND_STR_CLOSED_RESOURCE as ::core::ffi::c_int as isize)
-                    as *mut zend_string;
-            }
-        }
-        _ => return ::core::ptr::null_mut::<zend_string>(),
-    };
+    // pure-Rust line: known-string selection in forbid zend_type_core.
+    let resource_open = zval_get_type(arg) as ::core::ffi::c_int == IS_RESOURCE
+        && !zend_rsrc_list_get_rsrc_type((*arg).value.res).is_null();
+    match crate::zend_type_core::legacy_type_known_id(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        resource_open,
+    ) {
+        Some(id) => *zend_known_strings.offset(id as isize) as *mut zend_string,
+        None => ::core::ptr::null_mut::<zend_string>(),
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_wrong_parameters_none_error() {
