@@ -9171,16 +9171,16 @@ pub unsafe extern "C" fn zendi_smart_streq(
     mut s1: *mut zend_string,
     mut s2: *mut zend_string,
 ) -> bool {
-    let mut current_block: u64;
-    let mut ret1: uint8_t = 0;
-    let mut ret2: uint8_t = 0;
+    // pure-Rust line: decision in forbid
+    // zend_numeric_string_core; numeric parsing (with its
+    // short-circuit) and the fallback stay here.
     let mut oflow1: ::core::ffi::c_int = 0;
     let mut oflow2: ::core::ffi::c_int = 0;
     let mut lval1: zend_long = 0 as zend_long;
     let mut lval2: zend_long = 0 as zend_long;
     let mut dval1: ::core::ffi::c_double = 0.0f64;
     let mut dval2: ::core::ffi::c_double = 0.0f64;
-    ret1 = is_numeric_string_ex(
+    let ret1: uint8_t = is_numeric_string_ex(
         &raw mut (*s1).val as *mut ::core::ffi::c_char,
         (*s1).len,
         &raw mut lval1,
@@ -9189,50 +9189,30 @@ pub unsafe extern "C" fn zendi_smart_streq(
         &raw mut oflow1,
         ::core::ptr::null_mut::<bool>(),
     );
-    if ret1 as ::core::ffi::c_int != 0
-        && {
-            ret2 = is_numeric_string_ex(
-                &raw mut (*s2).val as *mut ::core::ffi::c_char,
-                (*s2).len,
-                &raw mut lval2,
-                &raw mut dval2,
-                false_0 != 0,
-                &raw mut oflow2,
-                ::core::ptr::null_mut::<bool>(),
-            );
-            ret2 as ::core::ffi::c_int != 0
-        }
-    {
-        if !(oflow1 != 0 as ::core::ffi::c_int && oflow1 == oflow2
-            && dval1 - dval2 == 0.0f64)
-        {
-            if ret1 as ::core::ffi::c_int == IS_DOUBLE
-                || ret2 as ::core::ffi::c_int == IS_DOUBLE
-            {
-                if ret1 as ::core::ffi::c_int != IS_DOUBLE {
-                    if oflow2 != 0 {
-                        return 0 as ::core::ffi::c_int != 0;
-                    }
-                    dval1 = lval1 as ::core::ffi::c_double;
-                    current_block = 10048703153582371463;
-                } else if ret2 as ::core::ffi::c_int != IS_DOUBLE {
-                    if oflow1 != 0 {
-                        return 0 as ::core::ffi::c_int != 0;
-                    }
-                    dval2 = lval2 as ::core::ffi::c_double;
-                    current_block = 10048703153582371463;
-                } else if dval1 == dval2 && dval1.is_finite() as i32 == 0 {
-                    current_block = 6955583201436067108;
-                } else {
-                    current_block = 10048703153582371463;
-                }
-                match current_block {
-                    6955583201436067108 => {}
-                    _ => return dval1 == dval2,
-                }
-            } else {
-                return lval1 == lval2
-            }
+    if ret1 as ::core::ffi::c_int != 0 {
+        let ret2: uint8_t = is_numeric_string_ex(
+            &raw mut (*s2).val as *mut ::core::ffi::c_char,
+            (*s2).len,
+            &raw mut lval2,
+            &raw mut dval2,
+            false_0 != 0,
+            &raw mut oflow2,
+            ::core::ptr::null_mut::<bool>(),
+        );
+        let a = crate::zend_numeric_string_core::SmartSide {
+            type_: ret1,
+            lval: lval1,
+            dval: dval1,
+            oflow: oflow1,
+        };
+        let b = crate::zend_numeric_string_core::SmartSide {
+            type_: ret2,
+            lval: lval2,
+            dval: dval2,
+            oflow: oflow2,
+        };
+        if let Some(decided) = crate::zend_numeric_string_core::smart_streq_decision(&a, &b) {
+            return decided;
         }
     }
     return zend_string_equal_content(s1, s2);
@@ -9242,17 +9222,16 @@ pub unsafe extern "C" fn zendi_smart_strcmp(
     mut s1: *mut zend_string,
     mut s2: *mut zend_string,
 ) -> ::core::ffi::c_int {
-    let mut strcmp_ret: ::core::ffi::c_int = 0;
-    let mut current_block: u64;
-    let mut ret1: uint8_t = 0;
-    let mut ret2: uint8_t = 0;
+    // pure-Rust line: decision in forbid
+    // zend_numeric_string_core; numeric parsing (with its
+    // short-circuit) and the fallback stay here.
     let mut oflow1: ::core::ffi::c_int = 0;
     let mut oflow2: ::core::ffi::c_int = 0;
     let mut lval1: zend_long = 0 as zend_long;
     let mut lval2: zend_long = 0 as zend_long;
     let mut dval1: ::core::ffi::c_double = 0.0f64;
     let mut dval2: ::core::ffi::c_double = 0.0f64;
-    ret1 = is_numeric_string_ex(
+    let ret1: uint8_t = is_numeric_string_ex(
         &raw mut (*s1).val as *mut ::core::ffi::c_char,
         (*s1).len,
         &raw mut lval1,
@@ -9261,72 +9240,33 @@ pub unsafe extern "C" fn zendi_smart_strcmp(
         &raw mut oflow1,
         ::core::ptr::null_mut::<bool>(),
     );
-    if ret1 as ::core::ffi::c_int != 0
-        && {
-            ret2 = is_numeric_string_ex(
-                &raw mut (*s2).val as *mut ::core::ffi::c_char,
-                (*s2).len,
-                &raw mut lval2,
-                &raw mut dval2,
-                false_0 != 0,
-                &raw mut oflow2,
-                ::core::ptr::null_mut::<bool>(),
-            );
-            ret2 as ::core::ffi::c_int != 0
+    if ret1 as ::core::ffi::c_int != 0 {
+        let ret2: uint8_t = is_numeric_string_ex(
+            &raw mut (*s2).val as *mut ::core::ffi::c_char,
+            (*s2).len,
+            &raw mut lval2,
+            &raw mut dval2,
+            false_0 != 0,
+            &raw mut oflow2,
+            ::core::ptr::null_mut::<bool>(),
+        );
+        let a = crate::zend_numeric_string_core::SmartSide {
+            type_: ret1,
+            lval: lval1,
+            dval: dval1,
+            oflow: oflow1,
+        };
+        let b = crate::zend_numeric_string_core::SmartSide {
+            type_: ret2,
+            lval: lval2,
+            dval: dval2,
+            oflow: oflow2,
+        };
+        if let Some(decided) = crate::zend_numeric_string_core::smart_strcmp_decision(&a, &b) {
+            return decided;
         }
-    {
-        if !(oflow1 != 0 as ::core::ffi::c_int && oflow1 == oflow2
-            && dval1 - dval2 == 0.0f64)
-        {
-            if ret1 as ::core::ffi::c_int == IS_DOUBLE
-                || ret2 as ::core::ffi::c_int == IS_DOUBLE
-            {
-                if ret1 as ::core::ffi::c_int != IS_DOUBLE {
-                    if oflow2 != 0 {
-                        return -(1 as ::core::ffi::c_int) * oflow2;
-                    }
-                    dval1 = lval1 as ::core::ffi::c_double;
-                    current_block = 10048703153582371463;
-                } else if ret2 as ::core::ffi::c_int != IS_DOUBLE {
-                    if oflow1 != 0 {
-                        return oflow1;
-                    }
-                    dval2 = lval2 as ::core::ffi::c_double;
-                    current_block = 10048703153582371463;
-                } else if dval1 == dval2 && dval1.is_finite() as i32 == 0 {
-                    current_block = 4775586643243053766;
-                } else {
-                    current_block = 10048703153582371463;
-                }
-                match current_block {
-                    4775586643243053766 => {}
-                    _ => {
-                        dval1 = dval1 - dval2;
-                        return if dval1 != 0. {
-                            if dval1 < 0 as ::core::ffi::c_int as ::core::ffi::c_double {
-                                -(1 as ::core::ffi::c_int)
-                            } else {
-                                1 as ::core::ffi::c_int
-                            }
-                        } else {
-                            0 as ::core::ffi::c_int
-                        };
-                    }
-                }
-            } else {
-                return if lval1 > lval2 {
-                    1 as ::core::ffi::c_int
-                } else if lval1 < lval2 {
-                    -(1 as ::core::ffi::c_int)
-                } else {
-                    0 as ::core::ffi::c_int
-                }
-            }
-        }
-    } else {
-        strcmp_ret = 0;
     }
-    strcmp_ret = zend_binary_strcmp(
+    let strcmp_ret: ::core::ffi::c_int = zend_binary_strcmp(
         &raw mut (*s1).val as *mut ::core::ffi::c_char,
         (*s1).len,
         &raw mut (*s2).val as *mut ::core::ffi::c_char,

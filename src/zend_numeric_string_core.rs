@@ -229,9 +229,77 @@ pub fn is_numeric_string_ex(
     }
 }
 
+
+/// One side of zendi_smart_streq / zendi_smart_strcmp after
+/// is_numeric_string_ex: type (0 = not numeric, IS_LONG,
+/// IS_DOUBLE), values and overflow info.
+pub struct SmartSide {
+    pub type_: u8,
+    pub lval: i64,
+    pub dval: f64,
+    pub oflow: i32,
+}
+
+/// Shared decision core. Returns None when the C code falls
+/// through to content comparison (either side non-numeric, or
+/// same-sign overflow with equal doubles, or both doubles
+/// equal but non-finite). Otherwise Some(ordering) where the
+/// streq variant only distinguishes zero from non-zero.
+fn smart_decision(a: &SmartSide, b: &SmartSide) -> Option<i32> {
+    if a.type_ == 0 || b.type_ == 0 {
+        return None;
+    }
+    if a.oflow != 0 && a.oflow == b.oflow && a.dval - b.dval == 0.0 {
+        return None;
+    }
+    if a.type_ == IS_DOUBLE || b.type_ == IS_DOUBLE {
+        let (mut d1, mut d2) = (a.dval, b.dval);
+        if a.type_ != IS_DOUBLE {
+            if b.oflow != 0 {
+                // streq: false; strcmp: -oflow2. Encoded as
+                // the strcmp value; streq reads it as non-zero.
+                return Some(-b.oflow);
+            }
+            d1 = a.lval as f64;
+        } else if b.type_ != IS_DOUBLE {
+            if a.oflow != 0 {
+                return Some(a.oflow);
+            }
+            d2 = b.lval as f64;
+        } else if d1 == d2 && !d1.is_finite() {
+            return None;
+        }
+        let diff = d1 - d2;
+        Some(if diff != 0.0 {
+            if diff < 0.0 { -1 } else { 1 }
+        } else {
+            0
+        })
+    } else {
+        Some(match a.lval.cmp(&b.lval) {
+            core::cmp::Ordering::Less => -1,
+            core::cmp::Ordering::Equal => 0,
+            core::cmp::Ordering::Greater => 1,
+        })
+    }
+}
+
+/// zendi_smart_streq decision: Some(equal) or None to fall
+/// back to zend_string_equal_content.
+pub fn smart_streq_decision(a: &SmartSide, b: &SmartSide) -> Option<bool> {
+    smart_decision(a, b).map(|ord| ord == 0)
+}
+
+/// zendi_smart_strcmp decision: Some(-1/0/1, or the raw
+/// oflow value on the overflow arms) or None to fall back
+/// to zend_binary_strcmp sign.
+pub fn smart_strcmp_decision(a: &SmartSide, b: &SmartSide) -> Option<i32> {
+    smart_decision(a, b)
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{is_numeric_string_ex, IS_DOUBLE, IS_LONG};
+    use super::{is_numeric_string_ex, smart_streq_decision, smart_strcmp_decision, SmartSide, IS_DOUBLE, IS_LONG};
 
     // Test strtod: Rust's parser over the longest valid prefix
     // is close enough for these vectors; the real zend_strtod
@@ -302,5 +370,29 @@ mod tests {
         assert_eq!(r.trailing_data, None);
         let r = is_numeric_string_ex(b"12a", true, true, &strtod(b"12a"));
         assert_eq!(r.trailing_data, Some(true));
+    }
+
+    #[test]
+    fn smart_decision_vectors() {
+        let side = |type_, lval, dval, oflow| SmartSide { type_, lval, dval, oflow };
+        // both long
+        assert_eq!(smart_strcmp_decision(&side(IS_LONG, 2, 0.0, 0), &side(IS_LONG, 10, 0.0, 0)), Some(-1));
+        assert_eq!(smart_streq_decision(&side(IS_LONG, 2, 0.0, 0), &side(IS_LONG, 2, 0.0, 0)), Some(true));
+        // non-numeric falls back
+        assert_eq!(smart_strcmp_decision(&side(0, 0, 0.0, 0), &side(IS_LONG, 2, 0.0, 0)), None);
+        // mixed long/double
+        assert_eq!(smart_strcmp_decision(&side(IS_LONG, 2, 0.0, 0), &side(IS_DOUBLE, 0, 1.5, 0)), Some(1));
+        assert_eq!(smart_streq_decision(&side(IS_DOUBLE, 0, 2.0, 0), &side(IS_LONG, 2, 0.0, 0)), Some(true));
+        // overflow arm: raw oflow for strcmp, non-equal for streq
+        assert_eq!(smart_strcmp_decision(&side(IS_LONG, 0, 0.0, 0), &side(IS_DOUBLE, 0, 1e30, 1)), Some(-1));
+        assert_eq!(smart_streq_decision(&side(IS_LONG, 0, 0.0, 0), &side(IS_DOUBLE, 0, 1e30, 1)), Some(false));
+        assert_eq!(smart_strcmp_decision(&side(IS_DOUBLE, 0, -1e30, -1), &side(IS_LONG, 0, 0.0, 0)), Some(-1));
+        // same-sign overflow, equal doubles: fall back
+        assert_eq!(smart_strcmp_decision(&side(IS_DOUBLE, 0, 1e30, 1), &side(IS_DOUBLE, 0, 1e30, 1)), None);
+        // equal non-finite doubles: fall back
+        assert_eq!(smart_streq_decision(&side(IS_DOUBLE, 0, f64::INFINITY, 0), &side(IS_DOUBLE, 0, f64::INFINITY, 0)), None);
+        // NaN diff is not != 0 in the C code path taken here:
+        // d1-d2 is NaN, NaN != 0.0 is true, NaN < 0 is false.
+        assert_eq!(smart_strcmp_decision(&side(IS_DOUBLE, 0, f64::NAN, 0), &side(IS_DOUBLE, 0, 1.0, 0)), Some(1));
     }
 }
