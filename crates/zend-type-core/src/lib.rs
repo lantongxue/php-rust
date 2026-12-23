@@ -1206,6 +1206,29 @@ pub fn wrong_none_format() -> &'static [u8] {
     b"%s() expects exactly 0 arguments, %d given\0"
 }
 
+
+/// zend_operators conversion-error formats (NUL-terminated
+/// for zend_error/zend_error_unchecked).
+pub fn incompatible_double_to_long_format() -> &'static [u8] {
+    b"Implicit conversion from float %.*H to int loses precision\0"
+}
+
+pub fn incompatible_string_to_long_format() -> &'static [u8] {
+    b"Implicit conversion from float-string \"%s\" to int loses precision\0"
+}
+
+pub fn oob_double_to_long_format() -> &'static [u8] {
+    b"The float %.*H is not representable as an int, cast occurred\0"
+}
+
+pub fn oob_string_to_long_format() -> &'static [u8] {
+    b"The float-string \"%s\" is not representable as an int, cast occurred\0"
+}
+
+pub fn nan_coerced_format() -> &'static [u8] {
+    b"unexpected NAN value was coerced to %s\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -1782,5 +1805,15 @@ mod tests {
         assert_eq!(wrong_count_plural(2), b"s\0");
         assert_eq!(wrong_count_format(), b"%s() expects %s %d argument%s, %d given\0");
         assert_eq!(wrong_none_format(), b"%s() expects exactly 0 arguments, %d given\0");
+    }
+
+    #[test]
+    fn conversion_error_vectors() {
+        use super::{incompatible_double_to_long_format, incompatible_string_to_long_format, oob_double_to_long_format, oob_string_to_long_format, nan_coerced_format};
+        assert_eq!(incompatible_double_to_long_format(), b"Implicit conversion from float %.*H to int loses precision\0");
+        assert_eq!(incompatible_string_to_long_format(), b"Implicit conversion from float-string \"%s\" to int loses precision\0");
+        assert_eq!(oob_double_to_long_format(), b"The float %.*H is not representable as an int, cast occurred\0");
+        assert_eq!(oob_string_to_long_format(), b"The float-string \"%s\" is not representable as an int, cast occurred\0");
+        assert_eq!(nan_coerced_format(), b"unexpected NAN value was coerced to %s\0");
     }
 }

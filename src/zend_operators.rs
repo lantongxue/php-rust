@@ -4333,8 +4333,7 @@ pub unsafe extern "C" fn zend_incompatible_double_to_long_error(
 ) {
     zend_error_unchecked(
         E_DEPRECATED,
-        b"Implicit conversion from float %.*H to int loses precision\0" as *const u8
-            as *const ::core::ffi::c_char,
+        crate::zend_type_core::incompatible_double_to_long_format().as_ptr() as *const ::core::ffi::c_char,
         -(1 as ::core::ffi::c_int),
         d,
     );
@@ -4345,8 +4344,7 @@ pub unsafe extern "C" fn zend_incompatible_string_to_long_error(
 ) {
     zend_error(
         E_DEPRECATED,
-        b"Implicit conversion from float-string \"%s\" to int loses precision\0"
-            as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::incompatible_string_to_long_format().as_ptr() as *const ::core::ffi::c_char,
         &raw const (*s).val as *const ::core::ffi::c_char,
     );
 }
@@ -4354,8 +4352,7 @@ pub unsafe extern "C" fn zend_incompatible_string_to_long_error(
 pub unsafe extern "C" fn zend_oob_double_to_long_error(mut d: ::core::ffi::c_double) {
     zend_error_unchecked(
         E_WARNING,
-        b"The float %.*H is not representable as an int, cast occurred\0" as *const u8
-            as *const ::core::ffi::c_char,
+        crate::zend_type_core::oob_double_to_long_format().as_ptr() as *const ::core::ffi::c_char,
         -(1 as ::core::ffi::c_int),
         d,
     );
@@ -4364,8 +4361,7 @@ pub unsafe extern "C" fn zend_oob_double_to_long_error(mut d: ::core::ffi::c_dou
 pub unsafe extern "C" fn zend_oob_string_to_long_error(mut s: *const zend_string) {
     zend_error_unchecked(
         E_WARNING,
-        b"The float-string \"%s\" is not representable as an int, cast occurred\0"
-            as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::oob_string_to_long_format().as_ptr() as *const ::core::ffi::c_char,
         &raw const (*s).val as *const ::core::ffi::c_char,
     );
 }
@@ -4373,8 +4369,7 @@ pub unsafe extern "C" fn zend_oob_string_to_long_error(mut s: *const zend_string
 pub unsafe extern "C" fn zend_nan_coerced_to_type_warning(mut type_0: uint8_t) {
     zend_error(
         E_WARNING,
-        b"unexpected NAN value was coerced to %s\0" as *const u8
-            as *const ::core::ffi::c_char,
+        crate::zend_type_core::nan_coerced_format().as_ptr() as *const ::core::ffi::c_char,
         zend_get_type_by_const(type_0 as ::core::ffi::c_int),
     );
 }
