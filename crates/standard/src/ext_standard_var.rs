@@ -2974,27 +2974,27 @@ unsafe extern "C" fn php_array_element_dump(
         != 0
     {
         php_printf(
-            b"%*cnesting level too deep\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::dump_nesting_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
         );
         return;
     }
-    if key.is_null() {
+    if crate::var_core::dump_key_kind(key.is_null()) == crate::var_core::DumpKeyKind::Numeric {
         php_printf(
-            b"%*c[%ld]=>\n\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::dump_index_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
             index,
         );
     } else {
         php_printf(
-            b"%*c[\"\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::dump_string_key_open_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
         );
         php_output_write(&raw mut (*key).val as *mut ::core::ffi::c_char, (*key).len);
-        php_printf(b"\"]=>\n\0" as *const u8 as *const ::core::ffi::c_char);
+        php_printf(crate::var_core::dump_string_key_close_literal().as_ptr() as *const ::core::ffi::c_char);
     }
     php_var_dump(zv, level + 2 as ::core::ffi::c_int);
 }
@@ -3012,15 +3012,15 @@ unsafe extern "C" fn php_object_property_dump(
         != 0
     {
         php_printf(
-            b"%*cnesting level too deep\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::dump_nesting_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
         );
         return;
     }
-    if key.is_null() {
+    if crate::var_core::dump_key_kind(key.is_null()) == crate::var_core::DumpKeyKind::Numeric {
         php_printf(
-            b"%*c[%ld]=>\n\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::dump_index_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
             index,
@@ -3033,39 +3033,46 @@ unsafe extern "C" fn php_object_property_dump(
             ::core::ptr::null_mut::<size_t>(),
         ) as ::core::ffi::c_int;
         php_printf(
-            b"%*c[\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::dump_bracket_open_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
         );
-        if !class_name.is_null() && unmangle == SUCCESS as ::core::ffi::c_int {
-            if *class_name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == '*' as i32
-            {
+        let __vis = crate::var_core::dump_visibility(
+            class_name.is_null(),
+            unmangle == SUCCESS as ::core::ffi::c_int,
+            if class_name.is_null() {
+                0
+            } else {
+                *class_name.offset(0 as ::core::ffi::c_int as isize) as u8
+            },
+        );
+        if __vis != crate::var_core::DumpVisibility::Plain {
+            if __vis == crate::var_core::DumpVisibility::Protected {
                 php_printf(
-                    b"\"%s\":protected\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::var_core::dump_protected_format().as_ptr() as *const ::core::ffi::c_char,
                     prop_name,
                 );
             } else {
                 php_printf(
-                    b"\"%s\":\"%s\":private\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::var_core::dump_private_format().as_ptr() as *const ::core::ffi::c_char,
                     prop_name,
                     class_name,
                 );
             }
         } else {
-            php_printf(b"\"\0" as *const u8 as *const ::core::ffi::c_char);
+            php_printf(crate::var_core::dump_quote_literal().as_ptr() as *const ::core::ffi::c_char);
             php_output_write(&raw mut (*key).val as *mut ::core::ffi::c_char, (*key).len);
-            php_printf(b"\"\0" as *const u8 as *const ::core::ffi::c_char);
+            php_printf(crate::var_core::dump_quote_literal().as_ptr() as *const ::core::ffi::c_char);
         }
         zend_write.expect("non-null function pointer")(
-            b"]=>\n\0" as *const u8 as *const ::core::ffi::c_char,
-            strlen(b"]=>\n\0" as *const u8 as *const ::core::ffi::c_char),
+            crate::var_core::dump_arrow_literal().as_ptr() as *const ::core::ffi::c_char,
+            strlen(crate::var_core::dump_arrow_literal().as_ptr() as *const ::core::ffi::c_char),
         );
     }
-    if zval_get_type(zv) as ::core::ffi::c_int == IS_UNDEF {
+    if crate::var_core::dump_is_uninitialized(zval_get_type(zv) as i32) {
         let mut type_str: *mut zend_string = zend_type_to_string((*prop_info).type_0);
         php_printf(
-            b"%*cuninitialized(%s)\n\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::dump_uninitialized_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
             &raw mut (*type_str).val as *mut ::core::ffi::c_char,

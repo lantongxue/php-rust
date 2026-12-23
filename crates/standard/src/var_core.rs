@@ -369,9 +369,93 @@ pub fn var_dump_close_indent(level: i32) -> bool {
     level > 1
 }
 
+
+/// php_array_element_dump / php_object_property_dump key
+/// dispatch and fixed formats (NUL-terminated).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DumpKeyKind {
+    Numeric,
+    String,
+}
+
+pub fn dump_key_kind(key_is_null: bool) -> DumpKeyKind {
+    if key_is_null { DumpKeyKind::Numeric } else { DumpKeyKind::String }
+}
+
+/// Property visibility dispatch: only when unmangling
+/// succeeded with a class name; leading '*' is protected,
+/// anything else private, otherwise the raw key prints.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DumpVisibility {
+    Protected,
+    Private,
+    Plain,
+}
+
+pub fn dump_visibility(
+    class_name_is_null: bool,
+    unmangle_success: bool,
+    class_name_first_byte: u8,
+) -> DumpVisibility {
+    use DumpVisibility::*;
+    if class_name_is_null || !unmangle_success {
+        Plain
+    } else if class_name_first_byte == b'*' {
+        Protected
+    } else {
+        Private
+    }
+}
+
+/// Uninitialized typed property prints its type instead of
+/// recursing (IS_UNDEF == 0).
+pub fn dump_is_uninitialized(zval_type: i32) -> bool {
+    zval_type == 0
+}
+
+pub fn dump_nesting_format() -> &'static [u8] {
+    b"%*cnesting level too deep\0"
+}
+
+pub fn dump_index_format() -> &'static [u8] {
+    b"%*c[%ld]=>\n\0"
+}
+
+pub fn dump_string_key_open_format() -> &'static [u8] {
+    b"%*c[\"\0"
+}
+
+pub fn dump_string_key_close_literal() -> &'static [u8] {
+    b"\"]=>\n\0"
+}
+
+pub fn dump_bracket_open_format() -> &'static [u8] {
+    b"%*c[\0"
+}
+
+pub fn dump_protected_format() -> &'static [u8] {
+    b"\"%s\":protected\0"
+}
+
+pub fn dump_private_format() -> &'static [u8] {
+    b"\"%s\":\"%s\":private\0"
+}
+
+pub fn dump_quote_literal() -> &'static [u8] {
+    b"\"\0"
+}
+
+pub fn dump_arrow_literal() -> &'static [u8] {
+    b"]=>\n\0"
+}
+
+pub fn dump_uninitialized_format() -> &'static [u8] {
+    b"%*cuninitialized(%s)\n\0"
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{var_dump_object_prefix, var_dump_array_format, var_dump_enum_format, var_dump_object_format, var_dump_resource_format, var_dump_unknown_resource_type, var_dump_recursion_literal, var_dump_close_literal, var_dump_close_indent, export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
+    use super::{dump_key_kind, dump_visibility, dump_is_uninitialized, dump_nesting_format, dump_index_format, dump_string_key_open_format, dump_string_key_close_literal, dump_bracket_open_format, dump_protected_format, dump_private_format, dump_quote_literal, dump_arrow_literal, dump_uninitialized_format, DumpKeyKind, DumpVisibility, var_dump_object_prefix, var_dump_array_format, var_dump_enum_format, var_dump_object_format, var_dump_resource_format, var_dump_unknown_resource_type, var_dump_recursion_literal, var_dump_close_literal, var_dump_close_indent, export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -517,5 +601,27 @@ mod tests {
         assert_eq!(var_dump_close_literal(), b"}\n\0");
         assert!(!var_dump_close_indent(1));
         assert!(var_dump_close_indent(2));
+    }
+
+    #[test]
+    fn dump_element_vectors() {
+        assert_eq!(dump_key_kind(true), DumpKeyKind::Numeric);
+        assert_eq!(dump_key_kind(false), DumpKeyKind::String);
+        assert_eq!(dump_visibility(true, true, b'*'), DumpVisibility::Plain);
+        assert_eq!(dump_visibility(false, false, b'*'), DumpVisibility::Plain);
+        assert_eq!(dump_visibility(false, true, b'*'), DumpVisibility::Protected);
+        assert_eq!(dump_visibility(false, true, b'P'), DumpVisibility::Private);
+        assert!(dump_is_uninitialized(0));
+        assert!(!dump_is_uninitialized(1));
+        assert_eq!(dump_nesting_format(), b"%*cnesting level too deep\0");
+        assert_eq!(dump_index_format(), b"%*c[%ld]=>\n\0");
+        assert_eq!(dump_string_key_open_format(), b"%*c[\"\0");
+        assert_eq!(dump_string_key_close_literal(), b"\"]=>\n\0");
+        assert_eq!(dump_bracket_open_format(), b"%*c[\0");
+        assert_eq!(dump_protected_format(), b"\"%s\":protected\0");
+        assert_eq!(dump_private_format(), b"\"%s\":\"%s\":private\0");
+        assert_eq!(dump_quote_literal(), b"\"\0");
+        assert_eq!(dump_arrow_literal(), b"]=>\n\0");
+        assert_eq!(dump_uninitialized_format(), b"%*cuninitialized(%s)\n\0");
     }
 }
