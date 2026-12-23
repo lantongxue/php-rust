@@ -6685,15 +6685,26 @@ pub unsafe extern "C" fn concat_function(
     let mut op2_string: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut free_op1_string: bool = false_0 != 0;
     let mut free_op2_string: bool = false_0 != 0;
-    if (zval_get_type(op1) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: operand/result decisions in forbid zend-type-core.
+    let op1_decision = crate::zend_type_core::concat_operand_decision(
+        zval_get_type(op1) as i32,
+        if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
+            zval_get_type(&raw mut (*(*op1).value.ref_0).val) as i32
+        } else {
+            -1
+        },
+    );
+    if op1_decision == crate::zend_type_core::ConcatOperandDecision::DirectString {
         op1_string = (*op1).value.str_0 as *mut zend_string;
         current_block = 15925075030174552612;
     } else {
-        if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
+        if matches!(
+            op1_decision,
+            crate::zend_type_core::ConcatOperandDecision::RefString
+                | crate::zend_type_core::ConcatOperandDecision::RefConvert
+        ) {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_STRING {
+            if op1_decision == crate::zend_type_core::ConcatOperandDecision::RefString {
                 op1_string = (*op1).value.str_0 as *mut zend_string;
                 current_block = 15925075030174552612;
             } else {
@@ -6770,14 +6781,24 @@ pub unsafe extern "C" fn concat_function(
     match current_block {
         15925075030174552612 => {
             let mut current_block_46: u64;
-            if (zval_get_type(op2) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            {
+            let op2_decision = crate::zend_type_core::concat_operand_decision(
+                zval_get_type(op2) as i32,
+                if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
+                    zval_get_type(&raw mut (*(*op2).value.ref_0).val) as i32
+                } else {
+                    -1
+                },
+            );
+            if op2_decision == crate::zend_type_core::ConcatOperandDecision::DirectString {
                 op2_string = (*op2).value.str_0 as *mut zend_string;
             } else {
-                if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
+                if matches!(
+                    op2_decision,
+                    crate::zend_type_core::ConcatOperandDecision::RefString
+                        | crate::zend_type_core::ConcatOperandDecision::RefConvert
+                ) {
                     op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
-                    if zval_get_type(op2) as ::core::ffi::c_int == IS_STRING {
+                    if op2_decision == crate::zend_type_core::ConcatOperandDecision::RefString {
                         op2_string = (*op2).value.str_0 as *mut zend_string;
                         current_block_46 = 3689906465960840878;
                     } else {
@@ -6834,8 +6855,10 @@ pub unsafe extern "C" fn concat_function(
         }
         _ => {}
     }
-    if ((*op1_string).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    if crate::zend_type_core::concat_result_decision(
+        (*op1_string).len as u64,
+        (*op2_string).len as u64,
+    ) == crate::zend_type_core::ConcatResultDecision::UseOp2
     {
         if (result != op2
             || zval_get_type(result) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
@@ -6870,8 +6893,10 @@ pub unsafe extern "C" fn concat_function(
                 }
             }
         }
-    } else if ((*op2_string).len == 0 as size_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
+    } else if crate::zend_type_core::concat_result_decision(
+        (*op1_string).len as u64,
+        (*op2_string).len as u64,
+    ) == crate::zend_type_core::ConcatResultDecision::UseOp1
     {
         if (result != op1
             || zval_get_type(result) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
@@ -6914,17 +6939,7 @@ pub unsafe extern "C" fn concat_function(
         let mut flags: uint32_t = zval_gc_flags((*op1_string).gc.u.type_info)
             & zval_gc_flags((*op2_string).gc.u.type_info)
             & ZSTR_COPYABLE_CONCAT_PROPERTIES as uint32_t;
-        if (op1_len
-            > (18446744073709551615 as size_t)
-                .wrapping_sub(
-                    (24 as size_t)
-                        .wrapping_add(1 as size_t)
-                        .wrapping_add(8 as ::core::ffi::c_int as size_t)
-                        .wrapping_sub(1 as size_t)
-                        & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-                )
-                .wrapping_sub(op2_len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
+        if crate::zend_type_core::concat_overflow(op1_len as u64, op2_len as u64) {
             if free_op1_string {
                 zend_string_release_ex(op1_string as *mut zend_string, false_0 != 0);
             }

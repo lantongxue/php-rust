@@ -626,11 +626,65 @@ pub fn scalar_to_number_decision(zval_type: i32, mode: i32) -> ScalarToNumberDec
     }
 }
 
+/// concat_function operand dispatch. The adapter passes
+/// the reference inner type (or -1 when not a reference);
+/// RefConvert still dereferences before the do_operation
+/// attempt and string conversion, RefString reads the
+/// string through the reference.
+#[derive(Debug, PartialEq)]
+pub enum ConcatOperandDecision {
+    DirectString,
+    RefString,
+    RefConvert,
+    Convert,
+}
+
+pub fn concat_operand_decision(zval_type: i32, ref_inner_type: i32) -> ConcatOperandDecision {
+    use ConcatOperandDecision::*;
+    match zval_type {
+        6 => DirectString, // IS_STRING
+        10 => {
+            if ref_inner_type == 6 {
+                RefString
+            } else {
+                RefConvert
+            }
+        }
+        _ => Convert,
+    }
+}
+
+/// concat_function result selection once both operands
+/// are strings: an empty op1 yields op2, an empty op2
+/// yields op1, otherwise allocate/extend.
+#[derive(Debug, PartialEq)]
+pub enum ConcatResultDecision {
+    UseOp2,
+    UseOp1,
+    Allocate,
+}
+
+pub fn concat_result_decision(op1_len: u64, op2_len: u64) -> ConcatResultDecision {
+    if op1_len == 0 {
+        ConcatResultDecision::UseOp2
+    } else if op2_len == 0 {
+        ConcatResultDecision::UseOp1
+    } else {
+        ConcatResultDecision::Allocate
+    }
+}
+
+/// concat_function size-overflow guard: the result plus
+/// the aligned zend_string header (32 bytes) must fit.
+pub fn concat_overflow(op1_len: u64, op2_len: u64) -> bool {
+    op1_len > u64::MAX.wrapping_sub(32).wrapping_sub(op2_len)
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-        compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
+        compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
     };
 
@@ -939,5 +993,25 @@ mod tests {
         assert_eq!(scalar_to_number_decision(10, 0), UnwrapReference);
         assert_eq!(scalar_to_number_decision(10, 1), Keep);
         assert_eq!(scalar_to_number_decision(10, 2), Keep);
+    }
+    #[test]
+    fn concat_vectors() {
+        use ConcatOperandDecision::*;
+        assert_eq!(concat_operand_decision(6, -1), DirectString);
+        assert_eq!(concat_operand_decision(10, 6), RefString);
+        assert_eq!(concat_operand_decision(10, 4), RefConvert);
+        assert_eq!(concat_operand_decision(10, 10), RefConvert);
+        for t in [0, 1, 2, 3, 4, 5, 7, 8, 9] {
+            assert_eq!(concat_operand_decision(t, -1), Convert);
+        }
+        assert_eq!(concat_result_decision(0, 0), ConcatResultDecision::UseOp2);
+        assert_eq!(concat_result_decision(0, 5), ConcatResultDecision::UseOp2);
+        assert_eq!(concat_result_decision(5, 0), ConcatResultDecision::UseOp1);
+        assert_eq!(concat_result_decision(5, 5), ConcatResultDecision::Allocate);
+        assert!(!concat_overflow(0, 0));
+        assert!(!concat_overflow(u64::MAX - 32, 0));
+        assert!(concat_overflow(u64::MAX - 31, 0));
+        assert!(concat_overflow(u64::MAX, 1));
+        assert!(!concat_overflow(1 << 40, 1 << 40));
     }
 }
