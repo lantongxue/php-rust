@@ -2046,49 +2046,14 @@ unsafe extern "C" fn php_filter_parse_hex(
     mut str_len: size_t,
     mut ret: *mut zend_long,
 ) -> bool {
-    let mut ctx_value: zend_ulong = 0 as zend_ulong;
-    let mut end: *const ::core::ffi::c_char = str.offset(str_len as isize);
-    let mut n: zend_ulong = 0;
-    while str < end {
-        if *str as ::core::ffi::c_int >= '0' as i32
-            && *str as ::core::ffi::c_int <= '9' as i32
-        {
-            let fresh3 = str;
-            str = str.offset(1);
-            n = (*fresh3 as ::core::ffi::c_int - '0' as i32) as zend_ulong;
-        } else if *str as ::core::ffi::c_int >= 'a' as i32
-            && *str as ::core::ffi::c_int <= 'f' as i32
-        {
-            let fresh4 = str;
-            str = str.offset(1);
-            n = (*fresh4 as ::core::ffi::c_int - ('a' as i32 - 10 as ::core::ffi::c_int))
-                as zend_ulong;
-        } else if *str as ::core::ffi::c_int >= 'A' as i32
-            && *str as ::core::ffi::c_int <= 'F' as i32
-        {
-            let fresh5 = str;
-            str = str.offset(1);
-            n = (*fresh5 as ::core::ffi::c_int - ('A' as i32 - 10 as ::core::ffi::c_int))
-                as zend_ulong;
-        } else {
-            return false_0 != 0
+    let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    match crate::validate_core::parse_hex(src) {
+        Some(v) => {
+            *ret = v;
+            true_0 != 0
         }
-        if ctx_value
-            > (!(0 as ::core::ffi::c_int as zend_long) as zend_ulong)
-                .wrapping_div(16 as zend_ulong)
-            || {
-                ctx_value = ctx_value.wrapping_mul(16 as zend_ulong);
-                ctx_value
-                    > (!(0 as ::core::ffi::c_int as zend_long) as zend_ulong)
-                        .wrapping_sub(n)
-            }
-        {
-            return false_0 != 0;
-        }
-        ctx_value = ctx_value.wrapping_add(n);
+        None => false_0 != 0,
     }
-    *ret = ctx_value as zend_long;
-    return true_0 != 0;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_filter_int(
@@ -4261,25 +4226,13 @@ pub unsafe extern "C" fn php_filter_validate_mac(
         }
         return SUCCESS;
     }
-    if 14 as size_t == input_len {
-        tokens = 3 as ::core::ffi::c_int;
-        length = 4 as ::core::ffi::c_int;
-        separator = '.' as i32 as ::core::ffi::c_char;
-    } else if 17 as size_t == input_len
-        && *input.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '-' as i32
-    {
-        tokens = 6 as ::core::ffi::c_int;
-        length = 2 as ::core::ffi::c_int;
-        separator = '-' as i32 as ::core::ffi::c_char;
-    } else if 17 as size_t == input_len
-        && *input.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == ':' as i32
-    {
-        tokens = 6 as ::core::ffi::c_int;
-        length = 2 as ::core::ffi::c_int;
-        separator = ':' as i32 as ::core::ffi::c_char;
+    let input_slice = ::core::slice::from_raw_parts(input as *const u8, input_len);
+    let exp_sep = if exp_separator_set != 0 {
+        Some(*exp_separator as u8)
     } else {
+        None
+    };
+    if !crate::validate_core::validate_mac(input_slice, exp_sep) {
         if !executor_globals.exception.is_null() {
             return SUCCESS
         } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
@@ -4294,70 +4247,6 @@ pub unsafe extern "C" fn php_filter_validate_mac(
             (*value).u1.type_info = IS_FALSE as uint32_t;
         }
         return SUCCESS;
-    }
-    if exp_separator_set != 0
-        && separator as ::core::ffi::c_int
-            != *exp_separator.offset(0 as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
-    {
-        if !executor_globals.exception.is_null() {
-            return SUCCESS
-        } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_NULL as uint32_t;
-            return FAILURE;
-        } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_NULL as uint32_t;
-        } else {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_FALSE as uint32_t;
-        }
-        return SUCCESS;
-    }
-    let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    while i < tokens {
-        let mut offset: ::core::ffi::c_int = i * (length + 1 as ::core::ffi::c_int);
-        if i < tokens - 1 as ::core::ffi::c_int
-            && *input.offset((offset + length) as isize) as ::core::ffi::c_int
-                != separator as ::core::ffi::c_int
-        {
-            if !executor_globals.exception.is_null() {
-                return SUCCESS
-            } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_NULL as uint32_t;
-                return FAILURE;
-            } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_NULL as uint32_t;
-            } else {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_FALSE as uint32_t;
-            }
-            return SUCCESS;
-        }
-        if !php_filter_parse_hex(
-            input.offset(offset as isize),
-            length as size_t,
-            &raw mut ret,
-        ) {
-            if !executor_globals.exception.is_null() {
-                return SUCCESS
-            } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_NULL as uint32_t;
-                return FAILURE;
-            } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_NULL as uint32_t;
-            } else {
-                zval_ptr_dtor(value as *mut zval);
-                (*value).u1.type_info = IS_FALSE as uint32_t;
-            }
-            return SUCCESS;
-        }
-        i += 1;
     }
     return SUCCESS;
 }
