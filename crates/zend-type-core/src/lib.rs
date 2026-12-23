@@ -794,9 +794,33 @@ pub fn try_get_long_trailing_copy(trailing_data: bool, numeric_type: i32) -> boo
     trailing_data && numeric_type != 4 // IS_LONG
 }
 
+/// Long-operand acquisition decision shared by the shift
+/// functions (upstream ZEND_BINOP_LONG_OP1/OP2 shape):
+/// a plain IS_LONG reads directly, a reference to IS_LONG
+/// unwraps and reads directly, everything else takes the
+/// slow path (object do_operation, then zendi_try_get_long)
+/// in the adapter. `ref_inner_type` is -1 when the operand
+/// is not a reference.
+#[derive(Debug, PartialEq)]
+pub enum LongOperandDecision {
+    Direct,
+    UnwrapDirect,
+    Slow,
+}
+
+pub fn long_operand_decision(zval_type: i32, ref_inner_type: i32) -> LongOperandDecision {
+    if zval_type == 4 {
+        LongOperandDecision::Direct // IS_LONG
+    } else if zval_type == 10 && ref_inner_type == 4 {
+        LongOperandDecision::UnwrapDirect // IS_REFERENCE to IS_LONG
+    } else {
+        LongOperandDecision::Slow
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1184,5 +1208,15 @@ mod tests {
         assert!(try_get_long_trailing_copy(true, 0));
         assert!(!try_get_long_trailing_copy(true, 4));
         assert!(!try_get_long_trailing_copy(false, 5));
+    }
+    #[test]
+    fn long_operand_vectors() {
+        use LongOperandDecision::*;
+        assert_eq!(long_operand_decision(4, -1), Direct);
+        assert_eq!(long_operand_decision(4, 6), Direct);
+        assert_eq!(long_operand_decision(10, 4), UnwrapDirect);
+        for (t, inner) in [(10, 6), (10, 10), (10, -1), (6, -1), (8, -1), (1, -1), (5, -1)] {
+            assert_eq!(long_operand_decision(t, inner), Slow);
+        }
     }
 }
