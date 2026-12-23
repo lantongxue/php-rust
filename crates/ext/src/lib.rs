@@ -16,15 +16,15 @@
 
 // Round 535: local long-double (x87 80-bit) type for ext/ffi.
 pub use php_c2rust_ffi::f128; // pure-Rust line: crates/ffi
-pub mod ext_mysqli_mysqli;
-pub mod ext_mysqli_mysqli_api;
-pub mod ext_mysqli_mysqli_driver;
-pub mod ext_mysqli_mysqli_exception;
-pub mod ext_mysqli_mysqli_nonapi;
-pub mod ext_mysqli_mysqli_prop;
-pub mod ext_mysqli_mysqli_report;
-pub mod ext_mysqli_mysqli_result_iterator;
-pub mod ext_mysqli_mysqli_warning;
+pub use php_c2rust_mysqli::ext_mysqli_mysqli; // pure-Rust line: crates/mysqli
+pub use php_c2rust_mysqli::ext_mysqli_mysqli_api; // pure-Rust line: crates/mysqli
+pub use php_c2rust_mysqli::ext_mysqli_mysqli_driver; // pure-Rust line: crates/mysqli
+pub use php_c2rust_mysqli::ext_mysqli_mysqli_exception; // pure-Rust line: crates/mysqli
+pub use php_c2rust_mysqli::ext_mysqli_mysqli_nonapi; // pure-Rust line: crates/mysqli
+pub use php_c2rust_mysqli::ext_mysqli_mysqli_prop; // pure-Rust line: crates/mysqli
+pub use php_c2rust_mysqli::ext_mysqli_mysqli_report; // pure-Rust line: crates/mysqli
+pub use php_c2rust_mysqli::ext_mysqli_mysqli_result_iterator; // pure-Rust line: crates/mysqli
+pub use php_c2rust_mysqli::ext_mysqli_mysqli_warning; // pure-Rust line: crates/mysqli
 pub mod ext_mysqlnd_mysqlnd_alloc;
 pub mod ext_mysqlnd_mysqlnd_auth;
 pub mod ext_mysqlnd_mysqlnd_block_alloc;
@@ -198,15 +198,15 @@ pub use php_c2rust_filter::ext_filter_filter; // pure-Rust line: crates/filter
 pub use php_c2rust_filter::ext_filter_callback_filter; // pure-Rust line: crates/filter
 pub use php_c2rust_filter::ext_filter_logical_filters; // pure-Rust line: crates/filter
 pub use php_c2rust_filter::ext_filter_sanitizing_filters; // pure-Rust line: crates/filter
-pub mod ext_phar_dirstream;
-pub mod ext_phar_func_interceptors;
-pub mod ext_phar_phar;
-pub mod ext_phar_phar_object;
-pub mod ext_phar_phar_path_check;
-pub mod ext_phar_stream;
-pub mod ext_phar_tar;
-pub mod ext_phar_util;
-pub mod ext_phar_zip;
+pub use php_c2rust_phar::ext_phar_dirstream; // pure-Rust line: crates/phar
+pub use php_c2rust_phar::ext_phar_func_interceptors; // pure-Rust line: crates/phar
+pub use php_c2rust_phar::ext_phar_phar; // pure-Rust line: crates/phar
+pub use php_c2rust_phar::ext_phar_phar_object; // pure-Rust line: crates/phar
+pub use php_c2rust_phar::ext_phar_phar_path_check; // pure-Rust line: crates/phar
+pub use php_c2rust_phar::ext_phar_stream; // pure-Rust line: crates/phar
+pub use php_c2rust_phar::ext_phar_tar; // pure-Rust line: crates/phar
+pub use php_c2rust_phar::ext_phar_util; // pure-Rust line: crates/phar
+pub use php_c2rust_phar::ext_phar_zip; // pure-Rust line: crates/phar
 // Pure-Rust line: ext/iconv split into crates/iconv
 // (php-c2rust-iconv); re-exported here so existing paths keep
 // working.
