@@ -4421,7 +4421,9 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                 executor_globals.errors = orig_errors;
                 if res as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
                     if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_UNDEF {
-                        if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_FALSE {
+                        if crate::zend_type_core::error_handler_fell_through(
+                            zval_get_type(&raw mut retval) as ::core::ffi::c_int,
+                        ) {
                             zend_error_cb.expect("non-null function pointer")(
                                 orig_type,
                                 error_filename,
@@ -4431,7 +4433,9 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                         }
                         zval_ptr_dtor(&raw mut retval);
                     }
-                } else if executor_globals.exception.is_null() {
+                } else if crate::zend_type_core::error_handler_failed_cb(
+                    !executor_globals.exception.is_null(),
+                ) {
                     zend_error_cb.expect("non-null function pointer")(
                         orig_type,
                         error_filename,
@@ -4468,9 +4472,10 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                     (&raw mut params as *mut zval).offset(1 as ::core::ffi::c_int as isize)
                         as *mut zval,
                 );
-                if zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int
-                    == IS_UNDEF
-                {
+                if crate::zend_type_core::error_restore_handler(
+                    zval_get_type(&raw mut executor_globals.user_error_handler)
+                        as ::core::ffi::c_int,
+                ) {
                     let mut _z1_0: *mut zval = &raw mut executor_globals.user_error_handler;
                     let mut _z2_0: *const zval = &raw mut orig_user_error_handler;
                     let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -4483,18 +4488,36 @@ pub unsafe extern "C" fn zend_error_zstr_at(
             }
         }
     }
-    if type_0 == E_PARSE {
-        if !(!executor_globals.current_execute_data.is_null()
-            && !(*executor_globals.current_execute_data).func.is_null()
-            && (*(*executor_globals.current_execute_data).func).type_0 as ::core::ffi::c_int
-                != ZEND_INTERNAL_FUNCTION
-            && (*(*executor_globals.current_execute_data).opline).opcode as ::core::ffi::c_int
-                == ZEND_INCLUDE_OR_EVAL
-            && (*(*executor_globals.current_execute_data).opline).extended_value
-                == ZEND_EVAL as uint32_t)
-        {
-            executor_globals.exit_status = 255 as ::core::ffi::c_int;
-        }
+    if crate::zend_type_core::error_parse_sets_exit(
+        type_0,
+        crate::zend_type_core::error_in_eval(
+            !executor_globals.current_execute_data.is_null(),
+            !executor_globals.current_execute_data.is_null()
+                && !(*executor_globals.current_execute_data).func.is_null(),
+            if executor_globals.current_execute_data.is_null()
+                || (*executor_globals.current_execute_data).func.is_null()
+            {
+                ZEND_INTERNAL_FUNCTION
+            } else {
+                (*(*executor_globals.current_execute_data).func).type_0 as ::core::ffi::c_int
+            },
+            if executor_globals.current_execute_data.is_null()
+                || (*executor_globals.current_execute_data).func.is_null()
+            {
+                0
+            } else {
+                (*(*executor_globals.current_execute_data).opline).opcode as ::core::ffi::c_int
+            },
+            if executor_globals.current_execute_data.is_null()
+                || (*executor_globals.current_execute_data).func.is_null()
+            {
+                0
+            } else {
+                (*(*executor_globals.current_execute_data).opline).extended_value
+            },
+        ),
+    ) {
+        executor_globals.exit_status = 255 as ::core::ffi::c_int;
     }
 }
 unsafe extern "C" fn zend_error_va_list(

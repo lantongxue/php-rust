@@ -3766,6 +3766,33 @@ pub fn error_bypasses_user_handler(type_: i32) -> bool {
     matches!(type_, 1 | 4 | 16 | 32 | 64 | 128)
 }
 
+
+/// zend_error_zstr_at handler outcome: a handler return
+/// of exactly false (IS_FALSE 2) falls through to the
+/// default callback, as does a failed call with no
+/// pending exception; the saved handler is restored only
+/// when the slot is still IS_UNDEF (0). A parse error
+/// (E_PARSE 4) sets exit status 255 unless it came from
+/// eval (ZEND_INCLUDE_OR_EVAL 73 with extended ZEND_EVAL
+/// 1 in a user function).
+pub fn error_handler_fell_through(retval_type: i32) -> bool {
+    retval_type == 2
+}
+pub fn error_handler_failed_cb(has_exception: bool) -> bool {
+    !has_exception
+}
+pub fn error_restore_handler(handler_type: i32) -> bool {
+    handler_type == 0
+}
+pub fn error_parse_sets_exit(type_: i32, in_eval: bool) -> bool {
+    type_ == 4 && !in_eval
+}
+pub fn error_in_eval(has_frame: bool, has_func: bool,
+    func_type: i32, opcode: i32, extended: u32) -> bool {
+    has_frame && has_func && func_type != 1 && opcode == 73
+        && extended == 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5590,5 +5617,23 @@ mod tests {
         for t in [2, 8, 256, 512, 1024, 4096, 8192, 16384] {
             assert!(!b(t));
         }
+    }
+
+    #[test]
+    fn error_handler_outcome_vectors() {
+        use super::{error_handler_fell_through as f,
+            error_handler_failed_cb as c,
+            error_restore_handler as r,
+            error_parse_sets_exit as p, error_in_eval as e};
+        assert!(f(2) && !f(3) && !f(0) && !f(6));
+        assert!(c(false) && !c(true));
+        assert!(r(0) && !r(6));
+        assert!(p(4, false) && !p(4, true) && !p(1, false));
+        assert!(e(true, true, 2, 73, 1));
+        assert!(!e(true, true, 1, 73, 1));
+        assert!(!e(true, true, 2, 73, 2));
+        assert!(!e(false, true, 2, 73, 1));
+        assert!(!e(true, false, 2, 73, 1));
+        assert!(!e(true, true, 2, 72, 1));
     }
 }
