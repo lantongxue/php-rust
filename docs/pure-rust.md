@@ -1578,3 +1578,39 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   头、print_hash 分发、type 剩余），或 zend 类型层
   safe 化设计（单独成轮）。正则替换必须限定函数
   区间并核对 opcode/错误串。
+- 第 34 轮（2026-12-23 20:42–21:05 CST）：主线
+  每次 fetch 仍 R566 9fae4d3，无合并；下个检查点
+  约 21:39 CST 合并 R567+。构建验证全走 VPS
+  统一脚本（standard 批次增量 317/320 秒，src
+  批次 65/66/64 秒；sccache 不常开，VPS 剩 30G、
+  target 1.1G）。
+  批次 1：var_export array/object 头尾/缩进判定与
+  字面量、circular 警告入 var_core（单测 6→7）。
+  冒烟 119 行一致（首版类名 Empty 为保留字双边
+  同 parse error，改名重跑）、standard offset3880
+  40 个双边一致（36/0/4 跳）。3a82009。
+  批次 2：element export key 分发/arrow 字面量入
+  var_core（单测 7→8）。冒烟 63 行一致、
+  offset3920 40 个双边一致（39/0/1 跳）。b635520。
+  批次 3：print_hash key/visibility 分发与字面量入
+  zend_print_core（单测 1→2）。冒烟 141 行一致、
+  offset3960 仅剩 1 个（standard 切片走完）双边
+  一致。409d800。
+  批次 4：print_flat 分发/分隔/字面量入
+  zend_print_core（单测 2→3）。冒烟 49 行一致、
+  offset0 回卷 40 个双边一致（39/0/1 跳）。7f40652。
+  批次 5：print_r 类型分发 + printable 判定入
+  zend_print_core（单测 3→4）。冒烟 45 行一致、
+  offset40 40/40。b929cad。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 var_export/print_r 判定与
+  字面量整批移入零 unsafe 核心。
+  下一步：约 21:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（var_dump object 前缀、
+  type 剩余），或 zend 类型层 safe 化设计
+  （单独成轮）。正则替换必须限定函数区间并核对
+  opcode/错误串。
