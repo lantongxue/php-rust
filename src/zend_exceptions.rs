@@ -2840,12 +2840,9 @@ unsafe extern "C" fn zend_update_property_num_checked(
     mut member: *mut zend_string,
     mut value: *mut zval,
 ) {
-    if ((*(*object).ce).num_hooked_props > 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_hooked_props((*(*object).ce).num_hooked_props) {
         zend_update_property_ex(
-            if !scope.is_null() {
+            if !crate::zend_type_core::exception_scope_fallback(scope.is_null()) {
                 scope
             } else {
                 (*object).ce as *mut zend_class_entry
@@ -2883,15 +2880,14 @@ unsafe extern "C" fn zend_default_exception_new(
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zend_object = zend_objects_new(class_type);
     object_properties_init(object, class_type);
-    if !executor_globals.current_execute_data.is_null() {
+    if crate::zend_type_core::exception_fetch_trace(!executor_globals.current_execute_data.is_null()) {
         zend_fetch_debug_backtrace(
             &raw mut trace,
             0 as ::core::ffi::c_int,
-            if executor_globals.exception_ignore_args as ::core::ffi::c_int != 0 {
-                DEBUG_BACKTRACE_IGNORE_ARGS
-            } else {
-                0 as ::core::ffi::c_int
-            },
+            crate::zend_type_core::exception_trace_options(
+                executor_globals.exception_ignore_args as ::core::ffi::c_int != 0,
+                DEBUG_BACKTRACE_IGNORE_ARGS,
+            ),
             0 as ::core::ffi::c_int,
         );
     } else {
@@ -2907,12 +2903,15 @@ unsafe extern "C" fn zend_default_exception_new(
             as *mut zend_string,
         &raw mut trace,
     );
-    if (class_type != zend_ce_parse_error && class_type != zend_ce_compile_error || {
+    let mut use_executed = crate::zend_type_core::exception_use_executed_location(false, false);
+    if class_type == zend_ce_parse_error || class_type == zend_ce_compile_error {
         filename = zend_get_compiled_filename();
-        filename.is_null()
-    }) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+        use_executed = crate::zend_type_core::exception_use_executed_location(
+            true,
+            filename.is_null(),
+        );
+    }
+    if use_executed {
         let mut _s: *const ::core::ffi::c_char = zend_get_executed_filename();
         let mut __z_0: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string =
@@ -3013,7 +3012,7 @@ pub unsafe extern "C" fn zend_update_exception_properties(
                 as *mut zend_string,
             &raw mut tmp,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::exception_pending_return(!executor_globals.exception.is_null()) {
             return FAILURE;
         }
     }
@@ -3029,7 +3028,7 @@ pub unsafe extern "C" fn zend_update_exception_properties(
                 as *mut zend_string,
             &raw mut tmp,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::exception_pending_return(!executor_globals.exception.is_null()) {
             return FAILURE;
         }
     }
@@ -3043,7 +3042,7 @@ pub unsafe extern "C" fn zend_update_exception_properties(
                 as *mut zend_string,
             previous,
         );
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::exception_pending_return(!executor_globals.exception.is_null()) {
             return FAILURE;
         }
     }

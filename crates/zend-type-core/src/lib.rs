@@ -3611,6 +3611,39 @@ pub fn throw_no_stack_frame_literal() -> &'static [u8] {
     b"Exception thrown without a stack frame\0"
 }
 
+
+/// zend_default_exception_new decisions: trace fetched
+/// only with a frame, ignore-args option value, and
+/// executed vs compiled filename/line source (parse and
+/// compile errors use compiled location when present).
+pub fn exception_fetch_trace(has_frame: bool) -> bool {
+    has_frame
+}
+pub fn exception_trace_options(ignore_args: bool, ignore_args_flag: i32) -> i32 {
+    if ignore_args {
+        ignore_args_flag
+    } else {
+        0
+    }
+}
+pub fn exception_use_executed_location(
+    is_parse_or_compile: bool,
+    compiled_filename_is_null: bool,
+) -> bool {
+    !is_parse_or_compile || compiled_filename_is_null
+}
+/// zend_update_property_num_checked hooked-property gate
+/// and scope fallback; update-properties pending return.
+pub fn exception_hooked_props(num_hooked_props: u32) -> bool {
+    num_hooked_props > 0
+}
+pub fn exception_scope_fallback(scope_is_null: bool) -> bool {
+    scope_is_null
+}
+pub fn exception_pending_return(has_exception: bool) -> bool {
+    has_exception
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5333,5 +5366,23 @@ mod tests {
         assert!(!u(false, false, false) && !u(true, true, false)
             && !u(true, false, true));
         assert_eq!(l(), b"Exception thrown without a stack frame\0");
+    }
+
+    #[test]
+    fn exception_default_new_vectors() {
+        use super::{exception_fetch_trace as f,
+            exception_trace_options as o,
+            exception_use_executed_location as u,
+            exception_hooked_props as h,
+            exception_scope_fallback as s,
+            exception_pending_return as p};
+        assert!(f(true) && !f(false));
+        assert_eq!(o(true, 2), 2);
+        assert_eq!(o(false, 2), 0);
+        assert!(u(false, false) && u(false, true));
+        assert!(u(true, true) && !u(true, false));
+        assert!(h(1) && !h(0));
+        assert!(s(true) && !s(false));
+        assert!(p(true) && !p(false));
     }
 }
