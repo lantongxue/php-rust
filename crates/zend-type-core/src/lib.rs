@@ -2516,6 +2516,75 @@ pub fn extension_funcs_decision(
     }
 }
 
+
+/// zend_get_class_constant_ex class-name dispatch: "self"
+/// (len 4), "parent" / "static" (len 6) matched
+/// case-insensitively in that order, anything else is a
+/// plain class fetch. The compare closures run only when
+/// the length gate passes, as upstream.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClassConstName { SelfScope, ParentScope, StaticScope, Fetch }
+pub fn class_const_name_kind(
+    len: u64,
+    self_cmp: impl FnOnce() -> i32,
+    parent_cmp: impl FnOnce() -> i32,
+    static_cmp: impl FnOnce() -> i32,
+) -> ClassConstName {
+    if len == 4 && self_cmp() == 0 {
+        ClassConstName::SelfScope
+    } else if len == 6 && parent_cmp() == 0 {
+        ClassConstName::ParentScope
+    } else if len == 6 && static_cmp() == 0 {
+        ClassConstName::StaticScope
+    } else {
+        ClassConstName::Fetch
+    }
+}
+/// Scope resolution for the special class names: which ce
+/// to use, or which error to throw. has_called is the
+/// zend_get_called_scope() result, only consulted for
+/// "static".
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClassConstScope {
+    UseScope, UseParent, UseCalled,
+    NoScopeSelf, NoScopeParent, NoParent, NoCalledScope,
+}
+pub fn class_const_scope_decision(
+    kind: ClassConstName,
+    has_scope: bool,
+    has_parent: bool,
+    has_called: bool,
+) -> ClassConstScope {
+    match kind {
+        ClassConstName::SelfScope => {
+            if has_scope { ClassConstScope::UseScope }
+            else { ClassConstScope::NoScopeSelf }
+        }
+        ClassConstName::ParentScope => {
+            if !has_scope { ClassConstScope::NoScopeParent }
+            else if !has_parent { ClassConstScope::NoParent }
+            else { ClassConstScope::UseParent }
+        }
+        ClassConstName::StaticScope => {
+            if has_called { ClassConstScope::UseCalled }
+            else { ClassConstScope::NoCalledScope }
+        }
+        ClassConstName::Fetch => ClassConstScope::UseCalled,
+    }
+}
+pub fn class_const_no_scope_self_literal() -> &'static [u8] {
+    b"Cannot access \"self\" when no class scope is active\0"
+}
+pub fn class_const_no_scope_parent_literal() -> &'static [u8] {
+    b"Cannot access \"parent\" when no class scope is active\0"
+}
+pub fn class_const_no_parent_literal() -> &'static [u8] {
+    b"Cannot access \"parent\" when current class scope has no parent\0"
+}
+pub fn class_const_no_scope_static_literal() -> &'static [u8] {
+    b"Cannot access \"static\" when no class scope is active\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3739,6 +3808,36 @@ mod tests {
         assert_eq!(fd(true, false), F::NotFound);
         assert_eq!(fd(false, false), F::Array);
         assert_eq!(fd(false, true), F::NoFunctions);
+    }
+
+    #[test]
+    fn class_const_name_vectors() {
+        use super::{class_const_name_kind as kind, ClassConstName as K,
+            class_const_scope_decision as scope, ClassConstScope as S,
+            class_const_no_scope_self_literal as l1,
+            class_const_no_scope_parent_literal as l2,
+            class_const_no_parent_literal as l3,
+            class_const_no_scope_static_literal as l4};
+        use std::cell::Cell;
+        let calls = Cell::new(0);
+        assert_eq!(kind(4, || 0, || { calls.set(1); 0 }, || 0), K::SelfScope);
+        assert_eq!(calls.get(), 0);
+        assert_eq!(kind(4, || 1, || 0, || 0), K::Fetch);
+        assert_eq!(kind(6, || 0, || 0, || 1), K::ParentScope);
+        assert_eq!(kind(6, || 0, || 1, || 0), K::StaticScope);
+        assert_eq!(kind(6, || 0, || 1, || 1), K::Fetch);
+        assert_eq!(kind(5, || 0, || 0, || 0), K::Fetch);
+        assert_eq!(scope(K::SelfScope, true, false, false), S::UseScope);
+        assert_eq!(scope(K::SelfScope, false, true, true), S::NoScopeSelf);
+        assert_eq!(scope(K::ParentScope, false, true, false), S::NoScopeParent);
+        assert_eq!(scope(K::ParentScope, true, false, false), S::NoParent);
+        assert_eq!(scope(K::ParentScope, true, true, false), S::UseParent);
+        assert_eq!(scope(K::StaticScope, false, false, true), S::UseCalled);
+        assert_eq!(scope(K::StaticScope, true, true, false), S::NoCalledScope);
+        assert_eq!(l1(), b"Cannot access \"self\" when no class scope is active\0");
+        assert_eq!(l2(), b"Cannot access \"parent\" when no class scope is active\0");
+        assert_eq!(l3(), b"Cannot access \"parent\" when current class scope has no parent\0");
+        assert_eq!(l4(), b"Cannot access \"static\" when no class scope is active\0");
     }
 
 }

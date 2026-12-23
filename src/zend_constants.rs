@@ -2555,82 +2555,100 @@ pub unsafe extern "C" fn zend_get_class_constant_ex(
             ce = zend_fetch_class(class_name, flags);
         }
         current_block = 14401909646449704462;
-    } else if (*class_name).len
-        == (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
-        && zend_binary_strcasecmp(
-            &raw mut (*class_name).val as *mut ::core::ffi::c_char,
-            (*class_name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
-                as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
-        ) == 0
-    {
-        if scope.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_throw_error(
-                ::core::ptr::null_mut::<zend_class_entry>(),
-                b"Cannot access \"self\" when no class scope is active\0" as *const u8
-                    as *const ::core::ffi::c_char,
-            );
-            current_block = 16840001139917884514;
+    }
+    else {
+        let kind = crate::zend_type_core::class_const_name_kind(
+            (*class_name).len as u64,
+            || {
+                zend_binary_strcasecmp(
+                    &raw mut (*class_name).val as *mut ::core::ffi::c_char,
+                    (*class_name).len,
+                    &raw mut (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
+                        as *mut ::core::ffi::c_char,
+                    (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
+                )
+            },
+            || {
+                zend_binary_strcasecmp(
+                    &raw mut (*class_name).val as *mut ::core::ffi::c_char,
+                    (*class_name).len,
+                    &raw mut (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+                        .val as *mut ::core::ffi::c_char,
+                    (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
+                )
+            },
+            || {
+                zend_binary_strcasecmp(
+                    &raw mut (*class_name).val as *mut ::core::ffi::c_char,
+                    (*class_name).len,
+                    &raw mut (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
+                        .val as *mut ::core::ffi::c_char,
+                    (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)).len,
+                )
+            },
+        );
+        let has_parent = !scope.is_null()
+            && !(*scope).c2rust_unnamed.parent.is_null();
+        let called = if kind == crate::zend_type_core::ClassConstName::StaticScope {
+            zend_get_called_scope(executor_globals.current_execute_data as *mut zend_execute_data)
         } else {
-            ce = scope;
-            current_block = 14401909646449704462;
+            ::core::ptr::null_mut::<zend_class_entry>()
+        };
+        match crate::zend_type_core::class_const_scope_decision(
+            kind,
+            !scope.is_null(),
+            has_parent,
+            !called.is_null(),
+        ) {
+            crate::zend_type_core::ClassConstScope::UseScope => {
+                ce = scope;
+                current_block = 14401909646449704462;
+            }
+            crate::zend_type_core::ClassConstScope::UseParent => {
+                ce = (*scope).c2rust_unnamed.parent as *mut zend_class_entry;
+                current_block = 14401909646449704462;
+            }
+            crate::zend_type_core::ClassConstScope::UseCalled => {
+                if kind == crate::zend_type_core::ClassConstName::StaticScope {
+                    ce = called;
+                } else {
+                    ce = zend_fetch_class(class_name, flags);
+                }
+                current_block = 14401909646449704462;
+            }
+            crate::zend_type_core::ClassConstScope::NoScopeSelf => {
+                zend_throw_error(
+                    ::core::ptr::null_mut::<zend_class_entry>(),
+                    crate::zend_type_core::class_const_no_scope_self_literal().as_ptr()
+                        as *const ::core::ffi::c_char,
+                );
+                current_block = 16840001139917884514;
+            }
+            crate::zend_type_core::ClassConstScope::NoScopeParent => {
+                zend_throw_error(
+                    ::core::ptr::null_mut::<zend_class_entry>(),
+                    crate::zend_type_core::class_const_no_scope_parent_literal().as_ptr()
+                        as *const ::core::ffi::c_char,
+                );
+                current_block = 16840001139917884514;
+            }
+            crate::zend_type_core::ClassConstScope::NoParent => {
+                zend_throw_error(
+                    ::core::ptr::null_mut::<zend_class_entry>(),
+                    crate::zend_type_core::class_const_no_parent_literal().as_ptr()
+                        as *const ::core::ffi::c_char,
+                );
+                current_block = 16840001139917884514;
+            }
+            crate::zend_type_core::ClassConstScope::NoCalledScope => {
+                zend_throw_error(
+                    ::core::ptr::null_mut::<zend_class_entry>(),
+                    crate::zend_type_core::class_const_no_scope_static_literal().as_ptr()
+                        as *const ::core::ffi::c_char,
+                );
+                current_block = 16840001139917884514;
+            }
         }
-    } else if (*class_name).len
-        == (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
-        && zend_binary_strcasecmp(
-            &raw mut (*class_name).val as *mut ::core::ffi::c_char,
-            (*class_name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
-                .val as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
-        ) == 0
-    {
-        if scope.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_throw_error(
-                ::core::ptr::null_mut::<zend_class_entry>(),
-                b"Cannot access \"parent\" when no class scope is active\0" as *const u8
-                    as *const ::core::ffi::c_char,
-            );
-            current_block = 16840001139917884514;
-        } else if (*scope).c2rust_unnamed.parent.is_null() as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
-            zend_throw_error(
-                ::core::ptr::null_mut::<zend_class_entry>(),
-                b"Cannot access \"parent\" when current class scope has no parent\0" as *const u8
-                    as *const ::core::ffi::c_char,
-            );
-            current_block = 16840001139917884514;
-        } else {
-            ce = (*scope).c2rust_unnamed.parent as *mut zend_class_entry;
-            current_block = 14401909646449704462;
-        }
-    } else if (*class_name).len
-        == (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)).len
-        && zend_binary_strcasecmp(
-            &raw mut (*class_name).val as *mut ::core::ffi::c_char,
-            (*class_name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
-                .val as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)).len,
-        ) == 0
-    {
-        ce = zend_get_called_scope(executor_globals.current_execute_data as *mut zend_execute_data);
-        if ce.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_throw_error(
-                ::core::ptr::null_mut::<zend_class_entry>(),
-                b"Cannot access \"static\" when no class scope is active\0" as *const u8
-                    as *const ::core::ffi::c_char,
-            );
-            current_block = 16840001139917884514;
-        } else {
-            current_block = 14401909646449704462;
-        }
-    } else {
-        ce = zend_fetch_class(class_name, flags);
-        current_block = 14401909646449704462;
     }
     match current_block {
         14401909646449704462 => {
