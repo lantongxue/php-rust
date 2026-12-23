@@ -2972,6 +2972,37 @@ pub fn attribute_persistent(flags: u32) -> bool {
     flags & 1 != 0
 }
 
+
+/// zend_add_attribute name handling: copy when the name's
+/// persistence (GC_PERSISTENT 128 in GC flags) already
+/// matches the attribute's, duplicate otherwise.
+pub fn attribute_name_copy(persistent: bool, name_gc_flags: u32) -> bool {
+    persistent == (name_gc_flags & 128 != 0)
+}
+/// zend_add_attribute allocation size: base struct plus
+/// argc args, minus the one arg slot already in the base
+/// (wrapping, as in the original size expression).
+pub fn attribute_alloc_size(base: usize, arg_size: usize, argc: u32) -> usize {
+    base.wrapping_add(arg_size.wrapping_mul(argc as usize))
+        .wrapping_sub(arg_size)
+}
+/// zend_add_class_attribute flags: internal classes get
+/// persistent attributes (1), user classes (type 2) do not.
+pub fn attribute_class_flags(ce_type: i32) -> u32 {
+    if ce_type != 2 { 1 } else { 0 }
+}
+/// zend_mark_internal_attribute: only internal classes
+/// (type 1) may be registered as compiler attributes.
+pub fn internal_attribute_ce_ok(ce_type: i32) -> bool {
+    ce_type == 1
+}
+pub fn internal_attribute_only_internal_format() -> &'static [u8] {
+    b"Only internal classes can be registered as compiler attribute\0"
+}
+pub fn internal_attribute_not_marked_format() -> &'static [u8] {
+    b"Classes must be first marked as attribute before being able to be registered as internal attribute class\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4416,5 +4447,25 @@ mod tests {
         assert!(!rep(false, 10, 11, true));
         assert!(!rep(false, 10, 10, false));
         assert!(pers(1) && pers(3) && !pers(0) && !pers(2));
+    }
+
+    #[test]
+    fn attribute_add_vectors() {
+        use super::{attribute_name_copy as copy, attribute_alloc_size as sz,
+            attribute_class_flags as cf, internal_attribute_ce_ok as ok,
+            internal_attribute_only_internal_format as f1,
+            internal_attribute_not_marked_format as f2};
+        assert!(copy(true, 128) && copy(false, 0));
+        assert!(!copy(true, 0) && !copy(false, 128));
+        assert!(copy(true, 128 | 64) && !copy(false, 128 | 64));
+        assert_eq!(sz(64, 32, 0), 32);
+        assert_eq!(sz(64, 32, 1), 64);
+        assert_eq!(sz(64, 32, 3), 128);
+        assert_eq!(cf(1), 1);
+        assert_eq!(cf(2), 0);
+        assert_eq!(cf(0), 1);
+        assert!(ok(1) && !ok(2) && !ok(0));
+        assert!(f1().starts_with(b"Only internal classes"));
+        assert!(f2().starts_with(b"Classes must be first marked"));
     }
 }

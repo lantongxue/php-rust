@@ -3722,7 +3722,7 @@ pub unsafe extern "C" fn zend_add_attribute(
     mut offset: uint32_t,
     mut lineno: uint32_t,
 ) -> *mut zend_attribute {
-    let mut persistent: bool = flags & ZEND_ATTRIBUTE_PERSISTENT as uint32_t != 0;
+    let mut persistent: bool = crate::zend_type_core::attribute_persistent(flags);
     if (*attributes).is_null() {
         *attributes = (if persistent as ::core::ffi::c_int != 0 {
             __zend_malloc(::core::mem::size_of::<HashTable>() as size_t)
@@ -3804,12 +3804,11 @@ pub unsafe extern "C" fn zend_add_attribute(
     }
     let mut attr: *mut zend_attribute = (if persistent as ::core::ffi::c_int != 0 {
         __zend_malloc(
-            (::core::mem::size_of::<zend_attribute>() as size_t)
-                .wrapping_add(
-                    (::core::mem::size_of::<zend_attribute_arg>() as size_t)
-                        .wrapping_mul(argc as size_t),
-                )
-                .wrapping_sub(::core::mem::size_of::<zend_attribute_arg>() as size_t),
+            crate::zend_type_core::attribute_alloc_size(
+                ::core::mem::size_of::<zend_attribute>(),
+                ::core::mem::size_of::<zend_attribute_arg>(),
+                argc,
+            ) as size_t,
         )
     } else if 0 != 0 {
         if (::core::mem::size_of::<zend_attribute>() as usize)
@@ -4078,19 +4077,16 @@ pub unsafe extern "C" fn zend_add_attribute(
             )
         }
     } else {
-        _emalloc(
-            (::core::mem::size_of::<zend_attribute>() as size_t)
-                .wrapping_add(
-                    (::core::mem::size_of::<zend_attribute_arg>() as size_t)
-                        .wrapping_mul(argc as size_t),
-                )
-                .wrapping_sub(::core::mem::size_of::<zend_attribute_arg>() as size_t),
-        )
+        _emalloc(crate::zend_type_core::attribute_alloc_size(
+            ::core::mem::size_of::<zend_attribute>(),
+            ::core::mem::size_of::<zend_attribute_arg>(),
+            argc,
+        ) as size_t)
     }) as *mut zend_attribute;
-    if persistent as ::core::ffi::c_int
-        == (zval_gc_flags((*name).gc.u.type_info) & IS_STR_PERSISTENT as uint32_t != 0 as uint32_t)
-            as ::core::ffi::c_int
-    {
+    if crate::zend_type_core::attribute_name_copy(
+        persistent,
+        zval_gc_flags((*name).gc.u.type_info),
+    ) {
         (*attr).name = zend_string_copy(name as *mut zend_string) as *mut zend_string;
     } else {
         (*attr).name = zend_string_dup(name as *mut zend_string, persistent) as *mut zend_string;
@@ -4129,10 +4125,10 @@ pub unsafe extern "C" fn zend_mark_internal_attribute(
     let mut internal_attr: *mut zend_internal_attribute =
         ::core::ptr::null_mut::<zend_internal_attribute>();
     let mut attr: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
-    if (*ce).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS {
+    if !crate::zend_type_core::internal_attribute_ce_ok((*ce).type_0 as ::core::ffi::c_int) {
         zend_error_noreturn(
             E_ERROR,
-            b"Only internal classes can be registered as compiler attribute\0" as *const u8
+            crate::zend_type_core::internal_attribute_only_internal_format().as_ptr()
                 as *const ::core::ffi::c_char,
         );
     }
@@ -4307,8 +4303,8 @@ pub unsafe extern "C" fn zend_mark_internal_attribute(
     }
     zend_error_noreturn(
         E_ERROR,
-        b"Classes must be first marked as attribute before being able to be registered as internal attribute class\0"
-            as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::internal_attribute_not_marked_format().as_ptr()
+            as *const ::core::ffi::c_char,
     );
 }
 #[no_mangle]
@@ -4451,11 +4447,8 @@ unsafe extern "C" fn zend_add_class_attribute(
     mut name: *mut zend_string,
     mut argc: uint32_t,
 ) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
-        ZEND_ATTRIBUTE_PERSISTENT
-    } else {
-        0 as ::core::ffi::c_int
-    }) as uint32_t;
+    let mut flags: uint32_t =
+        crate::zend_type_core::attribute_class_flags((*ce).type_0 as ::core::ffi::c_int);
     return zend_add_attribute(
         &raw mut (*ce).attributes,
         name,
