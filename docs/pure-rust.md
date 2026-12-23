@@ -631,3 +631,14 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   校验仍在适配层）。构建 RC=0、冒烟含 offset/length/错误
   文案逐字节一致、standard .phpt offset280 40 个双边一致
   （39 过/1 跳）、php -m 71 模块。度量持平。
+  批次 5（zend 核心试点）：评估实测 src/ 87 个 .rs、zend_*
+  66 TU 共 704,316 行、unsafe 出现 12,551 处；类型层
+  （zval/string/array）safe 化需单独设计轮，先以自包含算法
+  试点：zend_sort 全算法（sort_2..5/insert_sort/quicksort
+  分区，比较与交换序列逐字保留）抽入 src/zend_sort_core.rs
+  （forbid，索引内核 + cmp/swp 闭包，单测覆盖 0..5000 各
+  阈值），zend_sort.rs 缩为指针适配。构建 RC=0、冒烟
+  sort/rsort/ksort/asort/usort 各规模逐字节一致、standard
+  .phpt offset320 40 个双边一致（39 过/1 跳）、php -m 71
+  模块。度量 unsafe 101,444 → 101,443、extern "C"
+  99,720 → 99,716、*mut 535,360 → 535,296。
