@@ -2661,7 +2661,8 @@ static mut php_image_handlers: zend_array = _zend_array {
 static mut php_image_handler_next_id: ::core::ffi::c_int =
     IMAGE_FILETYPE_FIXED_COUNT as ::core::ffi::c_int;
 unsafe extern "C" fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
-    let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
+    // Dimension decode lives in the forbid image_core; this adapter
+    // owns stream seek/read and php_gfxinfo allocation.
     let mut dim: [::core::ffi::c_uchar; 5] = [0; 5];
     if _php_stream_seek(stream, 3 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -2675,26 +2676,16 @@ unsafe extern "C" fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfx
     {
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
-    result =
+    let info = crate::image_core::gif_dim(&dim);
+    let mut result: *mut php_gfxinfo =
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t) as *mut php_gfxinfo;
-    (*result).width = dim[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint
-        | (dim[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint) << 8 as ::core::ffi::c_int;
-    (*result).height = dim[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint
-        | (dim[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint) << 8 as ::core::ffi::c_int;
-    (*result).bits = if dim[4 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
-        & 0x80 as ::core::ffi::c_int
-        != 0
-    {
-        (dim[4 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint & 0x7 as ::core::ffi::c_uint)
-            .wrapping_add(1 as ::core::ffi::c_uint)
-    } else {
-        0 as ::core::ffi::c_uint
-    };
-    (*result).channels = 3 as ::core::ffi::c_uint;
+    (*result).width = info.width;
+    (*result).height = info.height;
+    (*result).bits = info.bits;
+    (*result).channels = info.channels;
     return result;
 }
 unsafe extern "C" fn php_handle_psd(mut stream: *mut php_stream) -> *mut php_gfxinfo {
-    let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut dim: [::core::ffi::c_uchar; 8] = [0; 8];
     if _php_stream_seek(stream, 11 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -2708,36 +2699,15 @@ unsafe extern "C" fn php_handle_psd(mut stream: *mut php_stream) -> *mut php_gfx
     {
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
-    result =
+    let info = crate::image_core::psd_dim(&dim);
+    let mut result: *mut php_gfxinfo =
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t) as *mut php_gfxinfo;
-    (*result).height = ((dim[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-        << 24 as ::core::ffi::c_int)
-        .wrapping_add(
-            (dim[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 16 as ::core::ffi::c_int,
-        )
-        .wrapping_add(
-            (dim[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 8 as ::core::ffi::c_int,
-        )
-        .wrapping_add(dim[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
-    (*result).width = ((dim[4 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-        << 24 as ::core::ffi::c_int)
-        .wrapping_add(
-            (dim[5 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 16 as ::core::ffi::c_int,
-        )
-        .wrapping_add(
-            (dim[6 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 8 as ::core::ffi::c_int,
-        )
-        .wrapping_add(dim[7 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
+    (*result).width = info.width;
+    (*result).height = info.height;
     return result;
 }
 unsafe extern "C" fn php_handle_bmp(mut stream: *mut php_stream) -> *mut php_gfxinfo {
-    let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut dim: [::core::ffi::c_uchar; 16] = [0; 16];
-    let mut size: ::core::ffi::c_int = 0;
     if _php_stream_seek(stream, 11 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
@@ -2750,87 +2720,15 @@ unsafe extern "C" fn php_handle_bmp(mut stream: *mut php_stream) -> *mut php_gfx
     {
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
-    size = ((dim[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-        << 24 as ::core::ffi::c_int)
-        .wrapping_add(
-            (dim[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 16 as ::core::ffi::c_int,
-        )
-        .wrapping_add(
-            (dim[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 8 as ::core::ffi::c_int,
-        )
-        .wrapping_add(dim[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-        as ::core::ffi::c_int;
-    if size == 12 as ::core::ffi::c_int {
-        result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
-            as *mut php_gfxinfo;
-        (*result).width = ((dim[5 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-            << 8 as ::core::ffi::c_int)
-            .wrapping_add(dim[4 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
-        (*result).height = ((dim[7 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-            << 8 as ::core::ffi::c_int)
-            .wrapping_add(dim[6 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
-        (*result).bits = dim[11 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint;
-    } else if size > 12 as ::core::ffi::c_int
-        && (size <= 64 as ::core::ffi::c_int
-            || size == 108 as ::core::ffi::c_int
-            || size == 124 as ::core::ffi::c_int)
-    {
-        result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
-            as *mut php_gfxinfo;
-        (*result).width = ((dim[7 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-            << 24 as ::core::ffi::c_int)
-            .wrapping_add(
-                (dim[6 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                    << 16 as ::core::ffi::c_int,
-            )
-            .wrapping_add(
-                (dim[5 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                    << 8 as ::core::ffi::c_int,
-            )
-            .wrapping_add(dim[4 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
-        (*result).height = ((dim[11 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-            << 24 as ::core::ffi::c_int)
-            .wrapping_add(
-                (dim[10 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                    << 16 as ::core::ffi::c_int,
-            )
-            .wrapping_add(
-                (dim[9 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                    << 8 as ::core::ffi::c_int,
-            )
-            .wrapping_add(dim[8 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
-        (*result).height = abs((*result).height as ::core::ffi::c_int) as ::core::ffi::c_uint;
-        (*result).bits = ((dim[15 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-            << 8 as ::core::ffi::c_int)
-            .wrapping_add(dim[14 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
-    } else {
-        return ::core::ptr::null_mut::<php_gfxinfo>();
-    }
-    return result;
-}
-unsafe extern "C" fn php_swf_get_bits(
-    mut buffer: *mut ::core::ffi::c_uchar,
-    mut pos: ::core::ffi::c_uint,
-    mut count: ::core::ffi::c_uint,
-) -> ::core::ffi::c_ulong {
-    let mut loop_0: ::core::ffi::c_uint = 0;
-    let mut result: ::core::ffi::c_ulong = 0 as ::core::ffi::c_ulong;
-    loop_0 = pos;
-    while loop_0 < pos.wrapping_add(count) {
-        result = result.wrapping_add(
-            ((*buffer.offset(loop_0.wrapping_div(8 as ::core::ffi::c_uint) as isize)
-                as ::core::ffi::c_int
-                >> (7 as ::core::ffi::c_uint)
-                    .wrapping_sub(loop_0.wrapping_rem(8 as ::core::ffi::c_uint))
-                & 0x1 as ::core::ffi::c_int)
-                << count
-                    .wrapping_sub(loop_0.wrapping_sub(pos))
-                    .wrapping_sub(1 as ::core::ffi::c_uint)) as ::core::ffi::c_ulong,
-        );
-        loop_0 = loop_0.wrapping_add(1);
-    }
+    let info = match crate::image_core::bmp_dim(&dim) {
+        Some(info) => info,
+        None => return ::core::ptr::null_mut::<php_gfxinfo>(),
+    };
+    let mut result: *mut php_gfxinfo =
+        _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t) as *mut php_gfxinfo;
+    (*result).width = info.width;
+    (*result).height = info.height;
+    (*result).bits = info.bits;
     return result;
 }
 // Round 488: php_handle_swc ported from a fresh c2rust transpile of
@@ -2976,36 +2874,10 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
     if status == 0 {
         result = _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t)
             as *mut php_gfxinfo;
-        bits = php_swf_get_bits(b, 0 as ::core::ffi::c_uint, 5 as ::core::ffi::c_uint)
-            as ::core::ffi::c_long;
-        (*result).width = php_swf_get_bits(
-                b,
-                (5 as ::core::ffi::c_long + bits) as ::core::ffi::c_uint,
-                bits as ::core::ffi::c_uint,
-            )
-            .wrapping_sub(
-                php_swf_get_bits(
-                    b,
-                    5 as ::core::ffi::c_uint,
-                    bits as ::core::ffi::c_uint,
-                ),
-            )
-            .wrapping_div(20 as ::core::ffi::c_ulong) as ::core::ffi::c_uint;
-        (*result).height = php_swf_get_bits(
-                b,
-                (5 as ::core::ffi::c_long + 3 as ::core::ffi::c_long * bits)
-                    as ::core::ffi::c_uint,
-                bits as ::core::ffi::c_uint,
-            )
-            .wrapping_sub(
-                php_swf_get_bits(
-                    b,
-                    (5 as ::core::ffi::c_long + 2 as ::core::ffi::c_long * bits)
-                        as ::core::ffi::c_uint,
-                    bits as ::core::ffi::c_uint,
-                ),
-            )
-            .wrapping_div(20 as ::core::ffi::c_ulong) as ::core::ffi::c_uint;
+        // b is the 65-byte uncompress buffer; RECT decode in image_core.
+        let info = crate::image_core::swf_dim(::core::slice::from_raw_parts(b, 65));
+        (*result).width = info.width;
+        (*result).height = info.height;
     } else {
         result = ::core::ptr::null_mut::<php_gfxinfo>();
     }
@@ -3013,8 +2885,6 @@ unsafe extern "C" fn php_handle_swc(mut stream: *mut php_stream) -> *mut php_gfx
     return result;
 }
 unsafe extern "C" fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfxinfo {
-    let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
-    let mut bits: ::core::ffi::c_long = 0;
     let mut a: [::core::ffi::c_uchar; 32] = [0; 32];
     if _php_stream_seek(stream, 5 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -3028,41 +2898,16 @@ unsafe extern "C" fn php_handle_swf(mut stream: *mut php_stream) -> *mut php_gfx
     {
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
-    result =
+    let info = crate::image_core::swf_dim(&a);
+    let mut result: *mut php_gfxinfo =
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t) as *mut php_gfxinfo;
-    bits = php_swf_get_bits(
-        &raw mut a as *mut ::core::ffi::c_uchar,
-        0 as ::core::ffi::c_uint,
-        5 as ::core::ffi::c_uint,
-    ) as ::core::ffi::c_long;
-    (*result).width = php_swf_get_bits(
-        &raw mut a as *mut ::core::ffi::c_uchar,
-        (5 as ::core::ffi::c_long + bits) as ::core::ffi::c_uint,
-        bits as ::core::ffi::c_uint,
-    )
-    .wrapping_sub(php_swf_get_bits(
-        &raw mut a as *mut ::core::ffi::c_uchar,
-        5 as ::core::ffi::c_uint,
-        bits as ::core::ffi::c_uint,
-    ))
-    .wrapping_div(20 as ::core::ffi::c_ulong) as ::core::ffi::c_uint;
-    (*result).height = php_swf_get_bits(
-        &raw mut a as *mut ::core::ffi::c_uchar,
-        (5 as ::core::ffi::c_long + 3 as ::core::ffi::c_long * bits) as ::core::ffi::c_uint,
-        bits as ::core::ffi::c_uint,
-    )
-    .wrapping_sub(php_swf_get_bits(
-        &raw mut a as *mut ::core::ffi::c_uchar,
-        (5 as ::core::ffi::c_long + 2 as ::core::ffi::c_long * bits) as ::core::ffi::c_uint,
-        bits as ::core::ffi::c_uint,
-    ))
-    .wrapping_div(20 as ::core::ffi::c_ulong) as ::core::ffi::c_uint;
+    (*result).width = info.width;
+    (*result).height = info.height;
     (*result).bits = 0 as ::core::ffi::c_uint;
     (*result).channels = 0 as ::core::ffi::c_uint;
     return result;
 }
 unsafe extern "C" fn php_handle_png(mut stream: *mut php_stream) -> *mut php_gfxinfo {
-    let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();
     let mut dim: [::core::ffi::c_uchar; 9] = [0; 9];
     if _php_stream_seek(stream, 8 as zend_off_t, 1 as ::core::ffi::c_int) != 0 {
         return ::core::ptr::null_mut::<php_gfxinfo>();
@@ -3076,31 +2921,12 @@ unsafe extern "C" fn php_handle_png(mut stream: *mut php_stream) -> *mut php_gfx
     {
         return ::core::ptr::null_mut::<php_gfxinfo>();
     }
-    result =
+    let info = crate::image_core::png_dim(&dim);
+    let mut result: *mut php_gfxinfo =
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_gfxinfo>() as size_t) as *mut php_gfxinfo;
-    (*result).width = ((dim[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-        << 24 as ::core::ffi::c_int)
-        .wrapping_add(
-            (dim[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 16 as ::core::ffi::c_int,
-        )
-        .wrapping_add(
-            (dim[2 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 8 as ::core::ffi::c_int,
-        )
-        .wrapping_add(dim[3 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
-    (*result).height = ((dim[4 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-        << 24 as ::core::ffi::c_int)
-        .wrapping_add(
-            (dim[5 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 16 as ::core::ffi::c_int,
-        )
-        .wrapping_add(
-            (dim[6 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint)
-                << 8 as ::core::ffi::c_int,
-        )
-        .wrapping_add(dim[7 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint);
-    (*result).bits = dim[8 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint;
+    (*result).width = info.width;
+    (*result).height = info.height;
+    (*result).bits = info.bits;
     return result;
 }
 pub const M_SOF0: ::core::ffi::c_uint = 192 as ::core::ffi::c_uint;

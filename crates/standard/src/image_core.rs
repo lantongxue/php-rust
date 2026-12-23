@@ -1,0 +1,179 @@
+#![forbid(unsafe_code)]
+
+//! Safe kernels for ext/standard image.c header parsing
+//! (getimagesize dimension decoders). The unsafe adapters in
+//! ext_standard_image.rs own stream seek/read and php_gfxinfo
+//! allocation, and hand the fixed-size header bytes in here.
+
+/// php_gfxinfo fields as plain values.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub struct GfxInfo {
+    pub width: u32,
+    pub height: u32,
+    pub bits: u32,
+    pub channels: u32,
+}
+
+fn be32(d: &[u8]) -> u32 {
+    ((d[0] as u32) << 24) + ((d[1] as u32) << 16) + ((d[2] as u32) << 8) + d[3] as u32
+}
+
+fn le32(d: &[u8]) -> u32 {
+    ((d[3] as u32) << 24) + ((d[2] as u32) << 16) + ((d[1] as u32) << 8) + d[0] as u32
+}
+
+/// php_handle_gif dimension block (after the 3-byte seek).
+pub fn gif_dim(dim: &[u8; 5]) -> GfxInfo {
+    GfxInfo {
+        width: dim[0] as u32 | (dim[1] as u32) << 8,
+        height: dim[2] as u32 | (dim[3] as u32) << 8,
+        bits: if dim[4] & 0x80 != 0 {
+            (dim[4] as u32 & 0x7) + 1
+        } else {
+            0
+        },
+        channels: 3,
+    }
+}
+
+/// php_handle_psd dimension block (after the 11-byte seek).
+pub fn psd_dim(dim: &[u8; 8]) -> GfxInfo {
+    GfxInfo {
+        height: be32(&dim[0..4]),
+        width: be32(&dim[4..8]),
+        ..Default::default()
+    }
+}
+
+/// php_handle_bmp dimension block (after the 11-byte seek);
+/// None where C returns NULL for an unrecognised header size.
+pub fn bmp_dim(dim: &[u8; 16]) -> Option<GfxInfo> {
+    let size = le32(&dim[0..4]) as i32;
+    if size == 12 {
+        Some(GfxInfo {
+            width: ((dim[5] as u32) << 8) + dim[4] as u32,
+            height: ((dim[7] as u32) << 8) + dim[6] as u32,
+            bits: dim[11] as u32,
+            channels: 0,
+        })
+    } else if size > 12 && (size <= 64 || size == 108 || size == 124) {
+        Some(GfxInfo {
+            width: le32(&dim[4..8]),
+            // C abs() on the signed height; wrapping_abs matches
+            // the release-build behaviour for INT_MIN.
+            height: (le32(&dim[8..12]) as i32).wrapping_abs() as u32,
+            bits: ((dim[15] as u32) << 8) + dim[14] as u32,
+            channels: 0,
+        })
+    } else {
+        None
+    }
+}
+
+/// php_handle_png dimension block (after the 8-byte seek).
+pub fn png_dim(dim: &[u8; 9]) -> GfxInfo {
+    GfxInfo {
+        width: be32(&dim[0..4]),
+        height: be32(&dim[4..8]),
+        bits: dim[8] as u32,
+        channels: 0,
+    }
+}
+
+/// php_swf_get_bits: `count` bits starting at bit `pos`, MSB first.
+pub fn swf_get_bits(buffer: &[u8], pos: u32, count: u32) -> u64 {
+    let mut result: u64 = 0;
+    let mut i = pos;
+    while i < pos.wrapping_add(count) {
+        result = result.wrapping_add(
+            (((buffer[(i / 8) as usize] as i32 >> (7 - (i % 8))) & 0x1)
+                << (count - (i - pos) - 1)) as u64,
+        );
+        i += 1;
+    }
+    result
+}
+
+/// Shared php_handle_swf/php_handle_swc RECT decode: 5-bit field
+/// width, then xmin/xmax/ymin/ymax in twips (divided by 20).
+/// `a` must hold at least 17 bytes (5 + 4*31 bits); both callers
+/// pass 32/65-byte buffers.
+pub fn swf_dim(a: &[u8]) -> GfxInfo {
+    let bits = swf_get_bits(a, 0, 5) as i64;
+    let width = (swf_get_bits(a, (5 + bits) as u32, bits as u32)
+        .wrapping_sub(swf_get_bits(a, 5, bits as u32)))
+    .wrapping_div(20) as u32;
+    let height = (swf_get_bits(a, (5 + 3 * bits) as u32, bits as u32)
+        .wrapping_sub(swf_get_bits(a, (5 + 2 * bits) as u32, bits as u32)))
+    .wrapping_div(20) as u32;
+    GfxInfo {
+        width,
+        height,
+        bits: 0,
+        channels: 0,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dim_rules() {
+        // GIF 320x200, global colour table flag + 7 -> 8 bits
+        assert_eq!(
+            gif_dim(&[64, 1, 200, 0, 0x87]),
+            GfxInfo { width: 320, height: 200, bits: 8, channels: 3 }
+        );
+        assert_eq!(gif_dim(&[1, 0, 1, 0, 0]).bits, 0);
+        // PSD height then width, big-endian
+        let p = psd_dim(&[0, 0, 1, 0, 0, 0, 2, 0]);
+        assert_eq!((p.width, p.height), (512, 256));
+        // BMP core header (12) and info header (40, negative height)
+        let mut d = [0u8; 16];
+        d[0] = 12;
+        d[4] = 16;
+        d[6] = 32;
+        d[11] = 24;
+        assert_eq!(
+            bmp_dim(&d),
+            Some(GfxInfo { width: 16, height: 32, bits: 24, channels: 0 })
+        );
+        let mut d = [0u8; 16];
+        d[0] = 40;
+        d[4] = 100;
+        d[8..12].copy_from_slice(&(-50i32).to_le_bytes());
+        d[14] = 32;
+        let b = bmp_dim(&d).unwrap();
+        assert_eq!((b.width, b.height, b.bits), (100, 50, 32));
+        d[0] = 13;
+        assert!(bmp_dim(&d).is_some());
+        d[0] = 65;
+        assert_eq!(bmp_dim(&d), None);
+        d[0] = 108;
+        assert!(bmp_dim(&d).is_some());
+        // PNG
+        let p = png_dim(&[0, 0, 3, 0, 0, 0, 2, 0, 8]);
+        assert_eq!((p.width, p.height, p.bits), (768, 512, 8));
+        // SWF RECT: nbits=5, xmin=0 xmax=100 ymin=0 ymax=60 twips
+        // bits: 00101 00000 001100100 00000 000111100 -> build by hand
+        let mut a = [0u8; 32];
+        let put = |a: &mut [u8; 32], mut pos: usize, val: u32, count: usize| {
+            for i in (0..count).rev() {
+                if (val >> i) & 1 != 0 {
+                    a[pos / 8] |= 1 << (7 - (pos % 8));
+                }
+                pos += 1;
+            }
+        };
+        // nbits must cover xmax=2000 twips (100px): 11 bits
+        put(&mut a, 0, 11, 5);
+        put(&mut a, 5, 0, 11);
+        put(&mut a, 16, 2000, 11);
+        put(&mut a, 27, 0, 11);
+        put(&mut a, 38, 1200, 11);
+        let s = swf_dim(&a);
+        assert_eq!((s.width, s.height), (100, 60));
+        assert_eq!(swf_get_bits(&[0b1010_0000], 0, 4), 0b1010);
+    }
+}
