@@ -9879,7 +9879,10 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
             filename = ::core::ptr::null_mut::<zend_string>();
         }
         func = (*call).func;
-        if !fake_frame && !(*func).common.function_name.is_null() {
+        if crate::zend_type_core::backtrace_frame_named(
+            fake_frame,
+            !(*func).common.function_name.is_null(),
+        ) {
             let mut __z_13: *mut zval = &raw mut tmp;
             let mut __s_5: *mut zend_string = (*func).common.function_name;
             (*__z_13).value.str_0 = __s_5 as *mut zend_string;
@@ -9895,9 +9898,21 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                 &raw mut tmp,
                 1 as ::core::ffi::c_int != 0,
             );
-            if zval_get_type(&raw mut (*call).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::backtrace_call_kind(
+                zval_get_type(&raw mut (*call).This) as ::core::ffi::c_int,
+                !(*func).common.scope.is_null(),
+            ) == crate::zend_type_core::BacktraceCallKind::ObjectMethod
+            {
                 object = (*call).This.value.obj as *mut zend_object;
-                if !(*func).common.scope.is_null() {
+                if crate::zend_type_core::backtrace_class_name_source(
+                    !(*func).common.scope.is_null(),
+                    (*(*object).handlers).get_class_name
+                        == Some(
+                            zend_std_get_class_name
+                                as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
+                        ),
+                ) == crate::zend_type_core::BacktraceClassName::Scope
+                {
                     let mut __z_14: *mut zval = &raw mut tmp;
                     let mut __s_6: *mut zend_string = (*(*func).common.scope).name;
                     (*__z_14).value.str_0 = __s_6 as *mut zend_string;
@@ -9907,11 +9922,14 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                         zend_gc_addref(&raw mut (*__s_6).gc);
                         (*__z_14).u1.type_info = IS_STRING_EX as uint32_t;
                     }
-                } else if (*(*object).handlers).get_class_name
-                    == Some(
-                        zend_std_get_class_name
-                            as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
-                    )
+                } else if crate::zend_type_core::backtrace_class_name_source(
+                    !(*func).common.scope.is_null(),
+                    (*(*object).handlers).get_class_name
+                        == Some(
+                            zend_std_get_class_name
+                                as unsafe extern "C" fn(*const zend_object) -> *mut zend_string,
+                        ),
+                ) == crate::zend_type_core::BacktraceClassName::StdHandler
                 {
                     let mut __z_15: *mut zval = &raw mut tmp;
                     let mut __s_7: *mut zend_string = (*(*object).ce).name;
@@ -9969,7 +9987,11 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                     &raw mut tmp,
                     1 as ::core::ffi::c_int != 0,
                 );
-            } else if !(*func).common.scope.is_null() {
+            } else if crate::zend_type_core::backtrace_call_kind(
+                zval_get_type(&raw mut (*call).This) as ::core::ffi::c_int,
+                !(*func).common.scope.is_null(),
+            ) == crate::zend_type_core::BacktraceCallKind::StaticMethod
+            {
                 let mut __z_19: *mut zval = &raw mut tmp;
                 let mut __s_10: *mut zend_string = (*(*func).common.scope).name;
                 (*__z_19).value.str_0 = __s_10 as *mut zend_string;
@@ -9998,9 +10020,10 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                     1 as ::core::ffi::c_int != 0,
                 );
             }
-            if crate::zend_type_core::backtrace_collect_args(options)
-                && (*func).type_0 as ::core::ffi::c_int != ZEND_EVAL_CODE
-            {
+            if crate::zend_type_core::backtrace_args_applies(
+                options,
+                (*func).type_0 as ::core::ffi::c_int,
+            ) {
                 if !debug_backtrace_get_args(call, &raw mut tmp) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
@@ -10027,39 +10050,39 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
             {
                 include_kind = (*(*prev).opline).extended_value;
             }
-            match include_kind {
-                1 => {
+            match crate::zend_type_core::backtrace_include_kind(include_kind) {
+                crate::zend_type_core::BacktraceIncludeKind::Eval => {
                     pseudo_function_name = *zend_known_strings
                         .offset(ZEND_STR_EVAL as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     build_filename_arg = 0 as ::core::ffi::c_int != 0;
                     current_block = 3645292745952825570;
                 }
-                2 => {
+                crate::zend_type_core::BacktraceIncludeKind::Include => {
                     pseudo_function_name = *zend_known_strings
                         .offset(ZEND_STR_INCLUDE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     current_block = 3645292745952825570;
                 }
-                8 => {
+                crate::zend_type_core::BacktraceIncludeKind::Require => {
                     pseudo_function_name = *zend_known_strings
                         .offset(ZEND_STR_REQUIRE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     current_block = 3645292745952825570;
                 }
-                4 => {
+                crate::zend_type_core::BacktraceIncludeKind::IncludeOnce => {
                     pseudo_function_name = *zend_known_strings
                         .offset(ZEND_STR_INCLUDE_ONCE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     current_block = 3645292745952825570;
                 }
-                16 => {
+                crate::zend_type_core::BacktraceIncludeKind::RequireOnce => {
                     pseudo_function_name = *zend_known_strings
                         .offset(ZEND_STR_REQUIRE_ONCE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     current_block = 3645292745952825570;
                 }
-                _ => {
+                crate::zend_type_core::BacktraceIncludeKind::Unknown => {
                     if filename.is_null() {
                         zend_array_destroy(stack_frame);
                         current_block = 17425457511060293285;

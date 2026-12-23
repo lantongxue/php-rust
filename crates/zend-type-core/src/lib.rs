@@ -3211,6 +3211,74 @@ pub fn backtrace_arg_unwrap_reference(zv_type: i32) -> bool {
     zv_type == 10
 }
 
+
+/// Backtrace frame naming: a real function name is
+/// reported unless this is a fake (include/eval) frame.
+pub fn backtrace_frame_named(fake_frame: bool, has_name: bool) -> bool {
+    !fake_frame && has_name
+}
+/// Call kind inside a named frame: object method
+/// (This is IS_OBJECT=8), static/class method (scope
+/// present), or plain function.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BacktraceCallKind { ObjectMethod, StaticMethod, PlainFunction }
+pub fn backtrace_call_kind(this_type: i32, has_scope: bool) -> BacktraceCallKind {
+    if this_type == 8 {
+        BacktraceCallKind::ObjectMethod
+    } else if has_scope {
+        BacktraceCallKind::StaticMethod
+    } else {
+        BacktraceCallKind::PlainFunction
+    }
+}
+/// Class-name source for an object method frame.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BacktraceClassName { Scope, StdHandler, CustomHandler }
+pub fn backtrace_class_name_source(
+    has_scope: bool,
+    handler_is_std: bool,
+) -> BacktraceClassName {
+    if has_scope {
+        BacktraceClassName::Scope
+    } else if handler_is_std {
+        BacktraceClassName::StdHandler
+    } else {
+        BacktraceClassName::CustomHandler
+    }
+}
+/// Args are collected unless IGNORE_ARGS and never for
+/// eval code (func type 4).
+pub fn backtrace_args_applies(options: i32, func_type: i32) -> bool {
+    options & 2 == 0 && func_type != 4
+}
+/// Include/eval pseudo-frame kind from extended_value:
+/// 1 eval, 2 include, 4 include_once, 8 require,
+/// 16 require_once, anything else unknown. The filename
+/// argument is built only for the include/require kinds.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BacktraceIncludeKind {
+    Eval, Include, IncludeOnce, Require, RequireOnce, Unknown,
+}
+pub fn backtrace_include_kind(extended_value: u32) -> BacktraceIncludeKind {
+    match extended_value {
+        1 => BacktraceIncludeKind::Eval,
+        2 => BacktraceIncludeKind::Include,
+        4 => BacktraceIncludeKind::IncludeOnce,
+        8 => BacktraceIncludeKind::Require,
+        16 => BacktraceIncludeKind::RequireOnce,
+        _ => BacktraceIncludeKind::Unknown,
+    }
+}
+pub fn backtrace_include_builds_filename(kind: BacktraceIncludeKind) -> bool {
+    matches!(
+        kind,
+        BacktraceIncludeKind::Include
+            | BacktraceIncludeKind::IncludeOnce
+            | BacktraceIncludeKind::Require
+            | BacktraceIncludeKind::RequireOnce
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4758,5 +4826,31 @@ mod tests {
         assert_eq!(si(5, 2), 2);
         assert!(ena(1 << 27, 1 << 14) && !ena(0, 1 << 14) && !ena(1 << 27, 0));
         assert!(ur(10) && !ur(4));
+    }
+
+    #[test]
+    fn backtrace_frame_vectors() {
+        use super::{backtrace_frame_named as named, backtrace_call_kind as ck,
+            BacktraceCallKind as CK, backtrace_class_name_source as cns,
+            BacktraceClassName as CN, backtrace_args_applies as aa,
+            backtrace_include_kind as ik, BacktraceIncludeKind as IK,
+            backtrace_include_builds_filename as bf};
+        assert!(named(false, true) && !named(true, true) && !named(false, false));
+        assert_eq!(ck(8, false), CK::ObjectMethod);
+        assert_eq!(ck(8, true), CK::ObjectMethod);
+        assert_eq!(ck(0, true), CK::StaticMethod);
+        assert_eq!(ck(0, false), CK::PlainFunction);
+        assert_eq!(cns(true, false), CN::Scope);
+        assert_eq!(cns(false, true), CN::StdHandler);
+        assert_eq!(cns(false, false), CN::CustomHandler);
+        assert!(aa(0, 2) && !aa(2, 2) && !aa(0, 4));
+        assert_eq!(ik(1), IK::Eval);
+        assert_eq!(ik(2), IK::Include);
+        assert_eq!(ik(4), IK::IncludeOnce);
+        assert_eq!(ik(8), IK::Require);
+        assert_eq!(ik(16), IK::RequireOnce);
+        assert_eq!(ik(0), IK::Unknown);
+        assert!(bf(IK::Include) && bf(IK::RequireOnce));
+        assert!(!bf(IK::Eval) && !bf(IK::Unknown));
     }
 }
