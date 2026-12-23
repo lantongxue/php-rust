@@ -1265,6 +1265,65 @@ pub fn wrong_parameter_dispatch(error_code: i32) -> Option<WrongParameterDispatc
     })
 }
 
+
+/// zend_wrong_parameter_type_error expected-type table
+/// (zend_API.c): index is zend_expected_type; entry 34
+/// (Z_EXPECTED_LAST) is NULL upstream.
+pub fn expected_type_error_str(expected_type: u32) -> Option<&'static [u8]> {
+    Some(match expected_type {
+        0 => b"of type int\0",
+        1 => b"of type ?int\0",
+        2 => b"of type bool\0",
+        3 => b"of type ?bool\0",
+        4 => b"of type string\0",
+        5 => b"of type ?string\0",
+        6 => b"of type array\0",
+        7 => b"of type ?array\0",
+        8 => b"of type array|int\0",
+        9 => b"of type array|int|null\0",
+        10 => b"of type Traversable|array\0",
+        11 => b"of type Traversable|array|null\0",
+        12 => b"a valid callback\0",
+        13 => b"a valid callback or null\0",
+        14 => b"of type resource\0",
+        15 => b"of type resource or null\0",
+        16 => b"of type string\0",
+        17 => b"of type ?string\0",
+        18 => b"of type object\0",
+        19 => b"of type ?object\0",
+        20 => b"of type float\0",
+        21 => b"of type ?float\0",
+        22 => b"of type int|float\0",
+        23 => b"of type int|float|null\0",
+        24 => b"of type string|int|float\0",
+        25 => b"of type string|int|float|null\0",
+        26 => b"of type array|string\0",
+        27 => b"of type array|string|null\0",
+        28 => b"of type string|int\0",
+        29 => b"of type string|int|null\0",
+        30 => b"an object or a valid class name\0",
+        31 => b"an object, a valid class name, or null\0",
+        32 => b"of type object|string\0",
+        33 => b"of type object|string|null\0",
+        _ => return None,
+    })
+}
+
+/// Path parameters given a string with null bytes get a
+/// value error instead of a type error (Z_EXPECTED_PATH=16,
+/// Z_EXPECTED_PATH_OR_NULL=17, IS_STRING=6).
+pub fn wrong_type_is_path_null_bytes(expected_type: u32, arg_type: i32) -> bool {
+    (expected_type == 16 || expected_type == 17) && arg_type == 6
+}
+
+pub fn wrong_type_null_bytes_format() -> &'static [u8] {
+    b"must not contain any null bytes\0"
+}
+
+pub fn wrong_type_must_be_format() -> &'static [u8] {
+    b"must be %s, %s given\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -1870,5 +1929,20 @@ mod tests {
         assert_eq!(wrong_parameter_dispatch(12), Some(CallbackOrNull));
         assert_eq!(wrong_parameter_dispatch(0), None);
         assert_eq!(wrong_parameter_dispatch(-1), None);
+    }
+
+    #[test]
+    fn expected_type_error_vectors() {
+        use super::{expected_type_error_str, wrong_type_is_path_null_bytes};
+        assert_eq!(expected_type_error_str(0), Some(&b"of type int\0"[..]));
+        assert_eq!(expected_type_error_str(10), Some(&b"of type Traversable|array\0"[..]));
+        assert_eq!(expected_type_error_str(16), Some(&b"of type string\0"[..]));
+        assert_eq!(expected_type_error_str(33), Some(&b"of type object|string|null\0"[..]));
+        assert_eq!(expected_type_error_str(34), None);
+        assert_eq!(expected_type_error_str(35), None);
+        assert!(wrong_type_is_path_null_bytes(16, 6));
+        assert!(wrong_type_is_path_null_bytes(17, 6));
+        assert!(!wrong_type_is_path_null_bytes(16, 4));
+        assert!(!wrong_type_is_path_null_bytes(4, 6));
     }
 }

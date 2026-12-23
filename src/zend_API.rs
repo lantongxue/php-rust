@@ -3718,62 +3718,32 @@ pub unsafe extern "C" fn zend_wrong_parameter_type_error(
     mut expected_type: zend_expected_type,
     mut arg: *mut zval,
 ) {
-    static mut expected_error: [*const ::core::ffi::c_char; 35] = [
-        b"of type int\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type ?int\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type bool\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type ?bool\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type string\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type ?string\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type array\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type ?array\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type array|int\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type array|int|null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type Traversable|array\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type Traversable|array|null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"a valid callback\0" as *const u8 as *const ::core::ffi::c_char,
-        b"a valid callback or null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type resource\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type resource or null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type string\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type ?string\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type object\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type ?object\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type float\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type ?float\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type int|float\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type int|float|null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type string|int|float\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type string|int|float|null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type array|string\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type array|string|null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type string|int\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type string|int|null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"an object or a valid class name\0" as *const u8 as *const ::core::ffi::c_char,
-        b"an object, a valid class name, or null\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type object|string\0" as *const u8 as *const ::core::ffi::c_char,
-        b"of type object|string|null\0" as *const u8 as *const ::core::ffi::c_char,
-        ::core::ptr::null::<::core::ffi::c_char>(),
-    ];
+    // pure-Rust line: expected-type table + path decision in
+    // forbid zend_type_core.
     if !executor_globals.exception.is_null() {
         return;
     }
-    if (expected_type as ::core::ffi::c_uint
-        == Z_EXPECTED_PATH as ::core::ffi::c_int as ::core::ffi::c_uint
-        || expected_type as ::core::ffi::c_uint
-            == Z_EXPECTED_PATH_OR_NULL as ::core::ffi::c_int as ::core::ffi::c_uint)
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_STRING
-    {
+    if crate::zend_type_core::wrong_type_is_path_null_bytes(
+        expected_type as ::core::ffi::c_uint,
+        zval_get_type(arg) as ::core::ffi::c_int,
+    ) {
         zend_argument_value_error(
             num,
-            b"must not contain any null bytes\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::wrong_type_null_bytes_format().as_ptr()
+                as *const ::core::ffi::c_char,
         );
         return;
     }
     zend_argument_type_error(
         num,
-        b"must be %s, %s given\0" as *const u8 as *const ::core::ffi::c_char,
-        expected_error[expected_type as usize],
+        crate::zend_type_core::wrong_type_must_be_format().as_ptr()
+            as *const ::core::ffi::c_char,
+        match crate::zend_type_core::expected_type_error_str(
+            expected_type as ::core::ffi::c_uint,
+        ) {
+            Some(s) => s.as_ptr() as *const ::core::ffi::c_char,
+            None => ::core::ptr::null::<::core::ffi::c_char>(),
+        },
         zend_zval_value_name(arg),
     );
 }
