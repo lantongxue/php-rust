@@ -15216,20 +15216,17 @@ pub unsafe extern "C" fn php_array_data_shuffle(
         (*hash).nNumUsed = n_elems as uint32_t;
         (*hash).nInternalPointer = 0 as uint32_t;
         (*hash).nNextFreeElement = n_elems as zend_long;
-        loop {
-            n_left -= 1;
-            if !(n_left != 0) {
-                break;
-            }
-            rnd_idx = (*algo).range.expect("non-null function pointer")(
-                state,
-                0 as zend_long,
-                n_left as zend_long,
-            ) as int64_t;
-            if !executor_globals.exception.is_null() {
-                return false_0 != 0;
-            }
-            if rnd_idx != n_left {
+        if !crate::array_core::shuffle_indices(
+            n_elems,
+            |n_left| {
+                (*algo).range.expect("non-null function pointer")(
+                    state,
+                    0 as zend_long,
+                    n_left as zend_long,
+                ) as int64_t
+            },
+            || !executor_globals.exception.is_null(),
+            |rnd_idx, n_left| {
                 let mut _z1_0: *mut zval = &raw mut temp;
                 let mut _z2_0: *const zval =
                     (*hash).c2rust_unnamed.arPacked.offset(n_left as isize) as *mut zval;
@@ -15252,7 +15249,9 @@ pub unsafe extern "C" fn php_array_data_shuffle(
                 let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
                 (*_z1_2).value.counted = _gc_2;
                 (*_z1_2).u1.type_info = _t_2;
-            }
+            },
+        ) {
+            return false_0 != 0;
         }
     } else {
         let mut iter_pos: zend_long =
@@ -15291,44 +15290,43 @@ pub unsafe extern "C" fn php_array_data_shuffle(
         (*hash).nNumUsed = n_elems as uint32_t;
         (*hash).nInternalPointer = 0 as uint32_t;
         (*hash).nNextFreeElement = n_elems as zend_long;
-        loop {
-            n_left -= 1;
-            if !(n_left != 0) {
-                break;
-            }
-            rnd_idx = (*algo).range.expect("non-null function pointer")(
-                state,
-                0 as zend_long,
-                n_left as zend_long,
-            ) as int64_t;
-            if !executor_globals.exception.is_null() {
-                return false_0 != 0;
-            }
-            if rnd_idx != n_left {
-                let mut _z1_4: *mut zval = &raw mut temp;
-                let mut _z2_4: *const zval =
+        if !crate::array_core::shuffle_indices(
+            n_elems,
+            |n_left| {
+                (*algo).range.expect("non-null function pointer")(
+                    state,
+                    0 as zend_long,
+                    n_left as zend_long,
+                ) as int64_t
+            },
+            || !executor_globals.exception.is_null(),
+            |rnd_idx, n_left| {
+                let mut _z1_0: *mut zval = &raw mut temp;
+                let mut _z2_0: *const zval =
                     (*hash).c2rust_unnamed.arPacked.offset(n_left as isize) as *mut zval;
-                let mut _gc_4: *mut zend_refcounted = (*_z2_4).value.counted;
-                let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
-                (*_z1_4).value.counted = _gc_4;
-                (*_z1_4).u1.type_info = _t_4;
-                let mut _z1_5: *mut zval =
+                let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
+                let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
+                (*_z1_0).value.counted = _gc_0;
+                (*_z1_0).u1.type_info = _t_0;
+                let mut _z1_1: *mut zval =
                     (*hash).c2rust_unnamed.arPacked.offset(n_left as isize) as *mut zval;
-                let mut _z2_5: *const zval =
+                let mut _z2_1: *const zval =
                     (*hash).c2rust_unnamed.arPacked.offset(rnd_idx as isize) as *mut zval;
-                let mut _gc_5: *mut zend_refcounted = (*_z2_5).value.counted;
-                let mut _t_5: uint32_t = (*_z2_5).u1.type_info;
-                (*_z1_5).value.counted = _gc_5;
-                (*_z1_5).u1.type_info = _t_5;
-                let mut _z1_6: *mut zval =
+                let mut _gc_1: *mut zend_refcounted = (*_z2_1).value.counted;
+                let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
+                (*_z1_1).value.counted = _gc_1;
+                (*_z1_1).u1.type_info = _t_1;
+                let mut _z1_2: *mut zval =
                     (*hash).c2rust_unnamed.arPacked.offset(rnd_idx as isize) as *mut zval;
-                let mut _z2_6: *const zval = &raw mut temp;
-                let mut _gc_6: *mut zend_refcounted = (*_z2_6).value.counted;
-                let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
-                (*_z1_6).value.counted = _gc_6;
-                (*_z1_6).u1.type_info = _t_6;
+                let mut _z2_2: *const zval = &raw mut temp;
+                let mut _gc_2: *mut zend_refcounted = (*_z2_2).value.counted;
+                let mut _t_2: uint32_t = (*_z2_2).u1.type_info;
+                (*_z1_2).value.counted = _gc_2;
+                (*_z1_2).u1.type_info = _t_2;
                 zend_hash_iterators_update(hash, rnd_idx as HashPosition, n_left as HashPosition);
-            }
+            },
+        ) {
+            return false_0 != 0;
         }
     }
     return true_0 != 0;
