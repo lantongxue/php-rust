@@ -81,9 +81,34 @@ pub fn mod_long(op1: i64, op2: i64) -> Option<i64> {
     }
 }
 
+
+/// Long + long with overflow to double (fast_long_add_function).
+pub fn add_long(op1: i64, op2: i64) -> ArithResult {
+    match op1.checked_add(op2) {
+        Some(v) => ArithResult::Long(v),
+        None => ArithResult::Double(op1 as f64 + op2 as f64),
+    }
+}
+
+/// Long - long with overflow to double (fast_long_sub_function).
+pub fn sub_long(op1: i64, op2: i64) -> ArithResult {
+    match op1.checked_sub(op2) {
+        Some(v) => ArithResult::Long(v),
+        None => ArithResult::Double(op1 as f64 - op2 as f64),
+    }
+}
+
+/// Long * long with overflow to double (mul_function_fast).
+pub fn mul_long(op1: i64, op2: i64) -> ArithResult {
+    match op1.checked_mul(op2) {
+        Some(v) => ArithResult::Long(v),
+        None => ArithResult::Double(op1 as f64 * op2 as f64),
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{div_long, mod_long, pow_long, ArithResult};
+    use super::{add_long, div_long, mod_long, mul_long, pow_long, sub_long, ArithResult};
 
     fn pow(base: i64, exp: i64) -> ArithResult {
         pow_long(base, exp, &|b, e| b.powf(e))
@@ -121,5 +146,16 @@ mod tests {
         assert_eq!(mod_long(7, -3), Some(1));
         assert_eq!(mod_long(i64::MIN, -1), Some(0));
         assert_eq!(mod_long(1, 0), None);
+    }
+
+    #[test]
+    fn add_sub_mul_vectors() {
+        assert_eq!(add_long(2, 3), ArithResult::Long(5));
+        assert_eq!(add_long(i64::MAX, 1), ArithResult::Double(9223372036854775808.0));
+        assert_eq!(sub_long(2, 3), ArithResult::Long(-1));
+        assert_eq!(sub_long(i64::MIN, 1), ArithResult::Double(-9223372036854775808.0));
+        assert_eq!(mul_long(6, 7), ArithResult::Long(42));
+        assert_eq!(mul_long(i64::MAX, 2), ArithResult::Double(1.8446744073709552e19));
+        assert_eq!(mul_long(i64::MIN, -1), ArithResult::Double(9223372036854775808.0));
     }
 }

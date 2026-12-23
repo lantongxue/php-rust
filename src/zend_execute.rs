@@ -3074,17 +3074,19 @@ unsafe extern "C" fn fast_long_add_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    let (lresult, overflow) = (*op1).value.lval.overflowing_add((*op2).value.lval);
-    if overflow {
-        let mut __z: *mut zval = result;
-        (*__z).value.dval =
-            (*op1).value.lval as ::core::ffi::c_double + (*op2).value.lval as ::core::ffi::c_double;
-        (*__z).u1.type_info = IS_DOUBLE as uint32_t;
-    } else {
-        let mut __z_0: *mut zval = result;
-        (*__z_0).value.lval = lresult;
-        (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    };
+    // pure-Rust line: overflow logic in forbid zend_arith_core.
+    match crate::zend_arith_core::add_long((*op1).value.lval, (*op2).value.lval) {
+        crate::zend_arith_core::ArithResult::Long(v) => {
+            let mut __z: *mut zval = result;
+            (*__z).value.lval = v;
+            (*__z).u1.type_info = IS_LONG as uint32_t;
+        }
+        crate::zend_arith_core::ArithResult::Double(v) => {
+            let mut __z: *mut zval = result;
+            (*__z).value.dval = v;
+            (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        }
+    }
 }
 #[inline(always)]
 unsafe extern "C" fn fast_long_sub_function(
@@ -3092,17 +3094,19 @@ unsafe extern "C" fn fast_long_sub_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    let (lresult, overflow) = (*op1).value.lval.overflowing_sub((*op2).value.lval);
-    if overflow {
-        let mut __z: *mut zval = result;
-        (*__z).value.dval =
-            (*op1).value.lval as ::core::ffi::c_double - (*op2).value.lval as ::core::ffi::c_double;
-        (*__z).u1.type_info = IS_DOUBLE as uint32_t;
-    } else {
-        let mut __z_0: *mut zval = result;
-        (*__z_0).value.lval = lresult;
-        (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    };
+    // pure-Rust line: overflow logic in forbid zend_arith_core.
+    match crate::zend_arith_core::sub_long((*op1).value.lval, (*op2).value.lval) {
+        crate::zend_arith_core::ArithResult::Long(v) => {
+            let mut __z: *mut zval = result;
+            (*__z).value.lval = v;
+            (*__z).u1.type_info = IS_LONG as uint32_t;
+        }
+        crate::zend_arith_core::ArithResult::Double(v) => {
+            let mut __z: *mut zval = result;
+            (*__z).value.dval = v;
+            (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        }
+    }
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fast_equal_strings(

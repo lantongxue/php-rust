@@ -5036,19 +5036,17 @@ unsafe extern "C" fn mul_function_fast(
         == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
             | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        let mut overflow: zend_long = 0;
-        let mut __tmpvar: ::core::ffi::c_long = 0;
-        let (fresh6, fresh7) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
-        *&raw mut __tmpvar = fresh6;
-        overflow = fresh7 as zend_long;
-        if overflow != 0 {
-            (*result).value.dval = (*op1).value.lval as ::core::ffi::c_double
-                * (*op2).value.lval as ::core::ffi::c_double;
-        } else {
-            (*result).value.lval = __tmpvar as zend_long;
+        // pure-Rust line: overflow logic in forbid zend_arith_core.
+        match crate::zend_arith_core::mul_long((*op1).value.lval, (*op2).value.lval) {
+            crate::zend_arith_core::ArithResult::Long(v) => {
+                (*result).value.lval = v;
+                (*result).u1.type_info = IS_LONG as uint32_t;
+            }
+            crate::zend_arith_core::ArithResult::Double(v) => {
+                (*result).value.dval = v;
+                (*result).u1.type_info = IS_DOUBLE as uint32_t;
+            }
         }
-        (*result).u1.type_info = (if overflow != 0 { IS_DOUBLE } else { IS_LONG })
-            as uint32_t;
         return SUCCESS;
     } else if (type_pair as ::core::ffi::c_int
         == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
@@ -9780,19 +9778,19 @@ unsafe extern "C" fn fast_long_add_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    let mut lresult: ::core::ffi::c_long = 0;
-    let (fresh0, fresh1) = (*op1).value.lval.overflowing_add((*op2).value.lval);
-    *&raw mut lresult = fresh0;
-    if fresh1 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        let mut __z: *mut zval = result;
-        (*__z).value.dval = (*op1).value.lval as ::core::ffi::c_double
-            + (*op2).value.lval as ::core::ffi::c_double;
-        (*__z).u1.type_info = IS_DOUBLE as uint32_t;
-    } else {
-        let mut __z_0: *mut zval = result;
-        (*__z_0).value.lval = lresult as zend_long;
-        (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    };
+    // pure-Rust line: overflow logic in forbid zend_arith_core.
+    match crate::zend_arith_core::add_long((*op1).value.lval, (*op2).value.lval) {
+        crate::zend_arith_core::ArithResult::Long(v) => {
+            let mut __z: *mut zval = result;
+            (*__z).value.lval = v;
+            (*__z).u1.type_info = IS_LONG as uint32_t;
+        }
+        crate::zend_arith_core::ArithResult::Double(v) => {
+            let mut __z: *mut zval = result;
+            (*__z).value.dval = v;
+            (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        }
+    }
 }
 #[inline(always)]
 unsafe extern "C" fn fast_long_sub_function(
@@ -9800,19 +9798,19 @@ unsafe extern "C" fn fast_long_sub_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    let mut lresult: ::core::ffi::c_long = 0;
-    let (fresh4, fresh5) = (*op1).value.lval.overflowing_sub((*op2).value.lval);
-    *&raw mut lresult = fresh4;
-    if fresh5 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        let mut __z: *mut zval = result;
-        (*__z).value.dval = (*op1).value.lval as ::core::ffi::c_double
-            - (*op2).value.lval as ::core::ffi::c_double;
-        (*__z).u1.type_info = IS_DOUBLE as uint32_t;
-    } else {
-        let mut __z_0: *mut zval = result;
-        (*__z_0).value.lval = lresult as zend_long;
-        (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    };
+    // pure-Rust line: overflow logic in forbid zend_arith_core.
+    match crate::zend_arith_core::sub_long((*op1).value.lval, (*op2).value.lval) {
+        crate::zend_arith_core::ArithResult::Long(v) => {
+            let mut __z: *mut zval = result;
+            (*__z).value.lval = v;
+            (*__z).u1.type_info = IS_LONG as uint32_t;
+        }
+        crate::zend_arith_core::ArithResult::Double(v) => {
+            let mut __z: *mut zval = result;
+            (*__z).value.dval = v;
+            (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        }
+    }
 }
 #[inline(always)]
 unsafe extern "C" fn fast_is_not_identical_function(
