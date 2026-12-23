@@ -5857,20 +5857,24 @@ pub unsafe extern "C" fn bitwise_or_function(
     {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
-    if zval_get_type(op1) as ::core::ffi::c_int == IS_STRING
-        && (zval_get_type(op2) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: string-path decision in forbid zend_arith_core.
+    if crate::zend_arith_core::bitwise_string_path(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    ) {
         let mut longer: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut shorter: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut i: size_t = 0;
-        if ((*(*op1).value.str_0).len >= (*(*op2).value.str_0).len) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
+        if crate::zend_arith_core::bitwise_string_shape(
+            (*(*op1).value.str_0).len as u64,
+            (*(*op2).value.str_0).len as u64,
+        ) != crate::zend_arith_core::BitwiseStringShape::Op2Longer
         {
-            if ((*(*op1).value.str_0).len == (*(*op2).value.str_0).len)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*op1).value.str_0).len == 1 as size_t
+            if crate::zend_arith_core::bitwise_string_shape(
+                (*(*op1).value.str_0).len as u64,
+                (*(*op2).value.str_0).len as u64,
+            ) == crate::zend_arith_core::BitwiseStringShape::OneChar
             {
                 let mut __b: zend_uchar = crate::zend_arith_core::bitwise_op_byte(crate::zend_arith_core::BitwiseOp::Or, *(&raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char) as u8, *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char) as u8);
                 if result == op1 {
@@ -6035,19 +6039,24 @@ pub unsafe extern "C" fn bitwise_and_function(
     {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
-    if zval_get_type(op1) as ::core::ffi::c_int == IS_STRING
-        && zval_get_type(op2) as ::core::ffi::c_int == IS_STRING
-    {
+    // pure-Rust line: string-path decision in forbid zend_arith_core.
+    if crate::zend_arith_core::bitwise_string_path(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    ) {
         let mut longer: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut shorter: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut i: size_t = 0;
-        if ((*(*op1).value.str_0).len >= (*(*op2).value.str_0).len) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
+        if crate::zend_arith_core::bitwise_string_shape(
+            (*(*op1).value.str_0).len as u64,
+            (*(*op2).value.str_0).len as u64,
+        ) != crate::zend_arith_core::BitwiseStringShape::Op2Longer
         {
-            if ((*(*op1).value.str_0).len == (*(*op2).value.str_0).len)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*op1).value.str_0).len == 1 as size_t
+            if crate::zend_arith_core::bitwise_string_shape(
+                (*(*op1).value.str_0).len as u64,
+                (*(*op2).value.str_0).len as u64,
+            ) == crate::zend_arith_core::BitwiseStringShape::OneChar
             {
                 let mut __b: zend_uchar = crate::zend_arith_core::bitwise_op_byte(crate::zend_arith_core::BitwiseOp::And, *(&raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char) as u8, *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char) as u8);
                 if result == op1 {
@@ -6212,19 +6221,24 @@ pub unsafe extern "C" fn bitwise_xor_function(
     {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
-    if zval_get_type(op1) as ::core::ffi::c_int == IS_STRING
-        && zval_get_type(op2) as ::core::ffi::c_int == IS_STRING
-    {
+    // pure-Rust line: string-path decision in forbid zend_arith_core.
+    if crate::zend_arith_core::bitwise_string_path(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    ) {
         let mut longer: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut shorter: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut i: size_t = 0;
-        if ((*(*op1).value.str_0).len >= (*(*op2).value.str_0).len) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
+        if crate::zend_arith_core::bitwise_string_shape(
+            (*(*op1).value.str_0).len as u64,
+            (*(*op2).value.str_0).len as u64,
+        ) != crate::zend_arith_core::BitwiseStringShape::Op2Longer
         {
-            if ((*(*op1).value.str_0).len == (*(*op2).value.str_0).len)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*op1).value.str_0).len == 1 as size_t
+            if crate::zend_arith_core::bitwise_string_shape(
+                (*(*op1).value.str_0).len as u64,
+                (*(*op2).value.str_0).len as u64,
+            ) == crate::zend_arith_core::BitwiseStringShape::OneChar
             {
                 let mut __b: zend_uchar = crate::zend_arith_core::bitwise_op_byte(crate::zend_arith_core::BitwiseOp::Xor, *(&raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char) as u8, *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char) as u8);
                 if result == op1 {

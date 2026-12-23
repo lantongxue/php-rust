@@ -260,9 +260,38 @@ pub fn arith_fast_decision(type1: i32, type2: i32) -> ArithFastDecision {
     }
 }
 
+/// bitwise or/and/xor string-string path selection and
+/// operand shape. Both-string takes the byte path (or
+/// keeps the longer length, and/xor the shorter, in the
+/// adapter); equal length 1 uses the one-char interned
+/// string fast path. Equal lengths otherwise pick op1
+/// as longer.
+pub fn bitwise_string_path(type1: i32, type2: i32) -> bool {
+    type1 == 6 && type2 == 6 // IS_STRING
+}
+
+#[derive(Debug, PartialEq)]
+pub enum BitwiseStringShape {
+    OneChar,
+    Op1Longer,
+    Op2Longer,
+}
+
+pub fn bitwise_string_shape(len1: u64, len2: u64) -> BitwiseStringShape {
+    if len1 >= len2 {
+        if len1 == len2 && len1 == 1 {
+            BitwiseStringShape::OneChar
+        } else {
+            BitwiseStringShape::Op1Longer
+        }
+    } else {
+        BitwiseStringShape::Op2Longer
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{arith_fast_decision, ArithFastDecision,
+    use super::{bitwise_string_path, bitwise_string_shape, BitwiseStringShape,arith_fast_decision, ArithFastDecision,
         add_long, dec_long, div_long, inc_long, mod_long, mul_long, pow_long, shift_left_long,
         bitwise_bytes, bitwise_not_decision, bitwise_op_byte, bitwise_op_long, not_bytes, not_long, shift_right_long, sub_long,
         BitwiseNotDecision, BitwiseOp,
@@ -385,5 +414,18 @@ mod tests {
         for (a, b) in [(1, 1), (6, 4), (4, 6), (8, 4), (10, 4), (7, 4), (2, 3)] {
             assert_eq!(arith_fast_decision(a, b), Slow);
         }
+    }
+    #[test]
+    fn bitwise_string_vectors() {
+        assert!(bitwise_string_path(6, 6));
+        for (a, b) in [(6, 4), (4, 6), (4, 4), (10, 6)] {
+            assert!(!bitwise_string_path(a, b));
+        }
+        assert_eq!(bitwise_string_shape(1, 1), BitwiseStringShape::OneChar);
+        assert_eq!(bitwise_string_shape(0, 0), BitwiseStringShape::Op1Longer);
+        assert_eq!(bitwise_string_shape(2, 2), BitwiseStringShape::Op1Longer);
+        assert_eq!(bitwise_string_shape(3, 1), BitwiseStringShape::Op1Longer);
+        assert_eq!(bitwise_string_shape(1, 3), BitwiseStringShape::Op2Longer);
+        assert_eq!(bitwise_string_shape(0, 1), BitwiseStringShape::Op2Longer);
     }
 }
