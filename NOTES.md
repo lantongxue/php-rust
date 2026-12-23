@@ -19714,3 +19714,94 @@ Main only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_ir_emit.rs,
 README, NOTES.
+
+Round 571 (2026-12-24): OPcache JIT stage 8b
+per-op emit chunk 2 — mem_binop_int,
+reg_binop_int, mul_div_mod_pwr2, bit_op,
+sdiv_pwr2, smod_pwr2 translated
+(ir_emit_x86.h:8702-11445) into
+src/ext_opcache_jit_ir_emit.rs (7,401 ->
+10,802 lines, 6 pub unsafe fns):
+ir_emit_mem_binop_int (STORE fuse_mem /
+VSTORE var slot, imm and reg branches),
+ir_emit_reg_binop_int (RSTORE),
+ir_emit_mul_div_mod_pwr2, ir_emit_bit_op
+(bts/btr), ir_emit_sdiv_pwr2,
+ir_emit_smod_pwr2. Same structural transpiler
+as round 570; IR_LOG2 maps to ir_ntzl, val.u64
+to val().u64_, (int32_t)offset to offset as
+i32, mask to mask as i64 at the load_imm call,
+ir_type_size[type] index cast to usize and the
+size*8-shift dasm_put args cast to c_int.
+Module still unwired (remaining per-op emit /
+ir_emit_code not translated), JIT still
+degraded-disabled, no fake enable, gen-shim
+still 3 zend_jit_* stubs. Probe: 147 new
+perop2 scenarios (mem_binop imm/reg op x type
+matrix, ADD_OV/SUB_OV, op2 spill, VSTORE
+imm/reg, const addr; reg_binop imm op x type,
+reg, op2 spill; mul/div/mod pwr2 op x type x
+shift, mov/spill/load variants; bit_op OR/AND
+x type; sdiv/smod type x shift, mov/tmp/spill
+variants), real dasm link/encode machine
+bytes; C/Rust 38,061 lines byte-identical
+(md5 974e3a0cfe9bf4dca3bd0a8b3d320bcb both),
+exit 0, stderr empty; baseline before
+scenarios reproduced round 570's 37,912
+identical. Incidents recorded: transpiler
+first cut left ir_type_size[type_] uncast
+(24 index errors), (int32_t)offset and mask
+u64/i64 mismatches (30 errors total), then
+u8 variadic dasm_put args (30 errors), all
+fixed in the transpiler and regenerated;
+sync-main first refused while the pure line
+built on the VPS, retried after ~1 min.
+VPS validate-main full (label r571, lock wait
+0s): incremental build 104s, cdylib 0s, small
+targets 9s, scanner A build 118s, B 78s;
+local tests 1,199/1,202 first run (A 771/774
+incl. new e2e round571_jit_stage8b_perop_
+chunk2, B 339/339, small 89/89; 3 failures
+verified by name in the VPS local-tests log:
+end_to_end_cli_server_listen_failure_round58
+bad-address wording, round540_enchant_landing
+provider order, end_to_end_cli_server_head_
+size_round65 known server flake — none
+per-op-related; new e2e passed on single run
+with the two environment diffs). A full
+scanner-A rerun to identify the third failure
+hung on tail pipe held by a leftover cli-server
+child and was killed; names came from the
+validate local-tests.log instead, first-run
+number kept. .phpt 19 chunks 1,267s, merge
+assertion 22,765/22,804 (uncovered 39
+com_dotnet only, explicitly not doing):
+oracle 20,237/295/2,233, rust 20,234/298,
+rust-only 7 (same list as rounds 567-570:
+6 mysqli ghsa fake-server flake class +
+cli-server IPv4 wording), oracle-only 4,
+both-fail 291; vs previous merged in/out all
+empty. VPS disk after: 14G free of 39G, main
+target 1.9G, validate-main-r571 257M.
+VALIDATE_EXIT=1 solely from the local-tests
+diffs above.
+
+Next: JIT stage 8b per-op emit chunk 3
+(mem_mul_div_mod_pwr2, shift, mem_shift,
+shift_const, mem_shift_const, op_int,
+bit_count/ctpop, mem_op_int, abs/bool_not,
+mul_div_mod, op_fp, binop_sse2/avx, cmp/setcc,
+then remaining emit sections),
+ir_emit_code/thunk/exitgroup, then wire
+ext_opcache_jit_ir_emit into lib.rs; then
+ir_gdb.c, zend_jit TU + vm_helpers ABI +
+tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable + 606
+jit .phpt execution parity; phpinfo Rust
+identifier + H11 right after JIT completion,
+then Xdebug and the event extension (user
+queue 2026-12-23). Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_ir_emit.rs,
+README, NOTES.
