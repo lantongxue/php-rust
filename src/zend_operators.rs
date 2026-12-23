@@ -3273,48 +3273,22 @@ unsafe extern "C" fn zend_atol_internal(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> zend_long {
+    // pure-Rust line: suffix scaling in forbid
+    // zend_ini_quantity_core; strlen/strtoll stay here.
     if str_len == 0 {
         str_len = strlen(str);
     }
-    let mut retval: zend_ulong = strtoll(
+    let retval: zend_ulong = strtoll(
         str,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
         0 as ::core::ffi::c_int,
     ) as zend_ulong;
-    if str_len > 0 as size_t {
-        let mut current_block_7: u64;
-        match *str.offset(str_len.wrapping_sub(1 as size_t) as isize)
-            as ::core::ffi::c_int
-        {
-            103 | 71 => {
-                retval = retval.wrapping_mul(1024 as zend_ulong);
-                current_block_7 = 8892795761897855938;
-            }
-            109 | 77 => {
-                current_block_7 = 8892795761897855938;
-            }
-            107 | 75 => {
-                current_block_7 = 11695505307538401320;
-            }
-            _ => {
-                current_block_7 = 3640593987805443782;
-            }
-        }
-        match current_block_7 {
-            8892795761897855938 => {
-                retval = retval.wrapping_mul(1024 as zend_ulong);
-                current_block_7 = 11695505307538401320;
-            }
-            _ => {}
-        }
-        match current_block_7 {
-            11695505307538401320 => {
-                retval = retval.wrapping_mul(1024 as zend_ulong);
-            }
-            _ => {}
-        }
-    }
-    return retval as zend_long;
+    let last = if str_len > 0 as size_t {
+        Some(*str.offset(str_len.wrapping_sub(1 as size_t) as isize) as u8)
+    } else {
+        None
+    };
+    return crate::zend_ini_quantity_core::atol_apply_suffix(retval, last) as zend_long;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_atol(
@@ -7972,27 +7946,13 @@ pub const NUMERIC: ::core::ffi::c_int = 3;
 pub unsafe extern "C" fn zend_string_only_has_ascii_alphanumeric(
     mut str: *const zend_string,
 ) -> bool {
-    let mut p: *const ::core::ffi::c_char = &raw const (*str).val
-        as *const ::core::ffi::c_char;
-    let mut e: *const ::core::ffi::c_char = (&raw const (*str).val
-        as *const ::core::ffi::c_char)
-        .offset((*str).len as isize);
-    while p < e {
-        let fresh12 = p;
-        p = p.offset(1);
-        let mut c: ::core::ffi::c_char = *fresh12;
-        if ((c as ::core::ffi::c_int) < '0' as i32
-            || c as ::core::ffi::c_int > 'z' as i32
-            || (c as ::core::ffi::c_int) < 'a' as i32
-                && c as ::core::ffi::c_int > 'Z' as i32
-            || (c as ::core::ffi::c_int) < 'A' as i32
-                && c as ::core::ffi::c_int > '9' as i32) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-        {
-            return false_0 != 0;
-        }
-    }
-    return true_0 != 0;
+    // pure-Rust line: logic in forbid zend_case_core.
+    return crate::zend_case_core::only_ascii_alphanumeric(
+        ::core::slice::from_raw_parts(
+            &raw const (*str).val as *const ::core::ffi::c_char as *const u8,
+            (*str).len,
+        ),
+    );
 }
 unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
     let mut carry: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

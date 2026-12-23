@@ -56,6 +56,11 @@ pub fn first_case_change(src: &[u8], lower: bool) -> Option<usize> {
     })
 }
 
+/// zend_string_only_has_ascii_alphanumeric body.
+pub fn only_ascii_alphanumeric(src: &[u8]) -> bool {
+    src.iter().all(|c| c.is_ascii_alphanumeric())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -79,5 +84,9 @@ mod tests {
         assert_eq!(first_case_change(b"ABC\xff09", false), None);
         assert_eq!(first_case_change(b"ABCz09", false), Some(3));
         assert_eq!(first_case_change(b"", true), None);
+        assert!(only_ascii_alphanumeric(b"AbC09z"));
+        assert!(only_ascii_alphanumeric(b""));
+        assert!(!only_ascii_alphanumeric(b"ab_c"));
+        assert!(!only_ascii_alphanumeric(b"ab\xff"));
     }
 }

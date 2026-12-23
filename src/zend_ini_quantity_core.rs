@@ -378,9 +378,27 @@ pub fn parse_bool(value: &[u8], isspace: &dyn Fn(u8) -> bool) -> bool {
     (long_val as i32) != 0
 }
 
+/// zend_atol_internal suffix scaling (Zend/zend_operators.c):
+/// the last byte selects how many wrapping *1024 steps apply
+/// (g/G three, m/M two, k/K one, anything else none). The
+/// adapter owns strlen/strtoll base-0 and the zend_long cast.
+pub fn atol_apply_suffix(value: u64, last: Option<u8>) -> u64 {
+    let steps = match last {
+        Some(b'g' | b'G') => 3,
+        Some(b'm' | b'M') => 2,
+        Some(b'k' | b'K') => 1,
+        _ => 0,
+    };
+    let mut v = value;
+    for _ in 0..steps {
+        v = v.wrapping_mul(1024);
+    }
+    v
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{parse_bool, parse_quantity};
+    use super::{atol_apply_suffix, parse_bool, parse_quantity};
 
     fn isdigit(c: u8) -> bool {
         c.is_ascii_digit()
@@ -507,5 +525,15 @@ mod tests {
         ] {
             assert_eq!(parse_bool(input, &isspace), want, "input {:?}", String::from_utf8_lossy(input));
         }
+    }
+
+    #[test]
+    fn atol_suffix_vectors() {
+        assert_eq!(atol_apply_suffix(1, Some(b'k')), 1024);
+        assert_eq!(atol_apply_suffix(1, Some(b'M')), 1024 * 1024);
+        assert_eq!(atol_apply_suffix(2, Some(b'G')), 2 * 1024 * 1024 * 1024);
+        assert_eq!(atol_apply_suffix(5, Some(b'x')), 5);
+        assert_eq!(atol_apply_suffix(5, None), 5);
+        assert_eq!(atol_apply_suffix(u64::MAX, Some(b'k')), u64::MAX.wrapping_mul(1024));
     }
 }
