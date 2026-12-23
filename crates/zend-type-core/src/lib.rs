@@ -1749,6 +1749,45 @@ pub fn parse_arg_separate_dup(arg_type: i32, refcount: u32) -> bool {
     arg_type == 7 && refcount > 1 // IS_ARRAY
 }
 
+
+/// zend_parse_arg_impl expected-type literal per spec
+/// char and check_null ('!' modifier). 'O' with a class
+/// entry and 'C' format their own errors in the adapter;
+/// unknown specs report "unknown".
+pub fn parse_arg_expected(spec: i32, check_null: bool) -> &'static [u8] {
+    match (spec, check_null) {
+        (108, true) => b"?int\0",
+        (108, false) => b"int\0",
+        (100, true) => b"?float\0",
+        (100, false) => b"float\0",
+        (110, true) => b"int|float|null\0",
+        (110, false) => b"int|float\0",
+        (115 | 112 | 80 | 83, true) => b"?string\0",
+        (115 | 112 | 80 | 83, false) => b"string\0",
+        (98, true) => b"?bool\0",
+        (98, false) => b"bool\0",
+        (114, true) => b"resource or null\0",
+        (114, false) => b"resource\0",
+        (65 | 97 | 72 | 104, true) => b"?array\0",
+        (65 | 97 | 72 | 104, false) => b"array\0",
+        (111 | 79, true) => b"?object\0",
+        (111 | 79, false) => b"object\0",
+        (70 | 102, true) => b"a valid callback or null\0",
+        (70 | 102, false) => b"a valid callback\0",
+        _ => b"unknown\0",
+    }
+}
+
+/// " or null" suffix in 'C'/'F' formatted errors.
+pub fn parse_arg_or_null_suffix(check_null: bool) -> &'static [u8] {
+    if check_null { b" or null\0" } else { b"\0" }
+}
+
+/// 'p'/'P' path failure on a string means null bytes.
+pub fn parse_arg_path_null_bytes(arg_type: i32) -> bool {
+    arg_type == 6 // IS_STRING
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2582,5 +2621,24 @@ mod tests {
         assert!(parse_arg_separate_dup(7, 2));
         assert!(!parse_arg_separate_dup(7, 1));
         assert!(!parse_arg_separate_dup(6, 5));
+    }
+
+    #[test]
+    fn parse_arg_expected_vectors() {
+        use super::{parse_arg_expected, parse_arg_or_null_suffix, parse_arg_path_null_bytes};
+        assert_eq!(parse_arg_expected(108, true), b"?int\0");
+        assert_eq!(parse_arg_expected(108, false), b"int\0");
+        assert_eq!(parse_arg_expected(110, true), b"int|float|null\0");
+        assert_eq!(parse_arg_expected(80, false), b"string\0");
+        assert_eq!(parse_arg_expected(114, true), b"resource or null\0");
+        assert_eq!(parse_arg_expected(72, true), b"?array\0");
+        assert_eq!(parse_arg_expected(79, false), b"object\0");
+        assert_eq!(parse_arg_expected(102, true), b"a valid callback or null\0");
+        assert_eq!(parse_arg_expected(90, false), b"unknown\0");
+        assert_eq!(parse_arg_expected(122, true), b"unknown\0");
+        assert_eq!(parse_arg_or_null_suffix(true), b" or null\0");
+        assert_eq!(parse_arg_or_null_suffix(false), b"\0");
+        assert!(parse_arg_path_null_bytes(6));
+        assert!(!parse_arg_path_null_bytes(4));
     }
 }

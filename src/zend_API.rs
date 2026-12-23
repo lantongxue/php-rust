@@ -4636,11 +4636,7 @@ unsafe extern "C" fn zend_parse_arg_impl(
                 is_null = (*va).arg::<*mut bool>();
             }
             if !zend_parse_arg_long(arg, p, is_null, check_null, arg_num) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"?int\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"int\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(108, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         100 => {
@@ -4650,21 +4646,13 @@ unsafe extern "C" fn zend_parse_arg_impl(
                 is_null_0 = (*va).arg::<*mut bool>();
             }
             if !zend_parse_arg_double(arg, p_0, is_null_0, check_null, arg_num) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"?float\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"float\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(100, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         110 => {
             let mut p_1: *mut *mut zval = (*va).arg::<*mut *mut zval>();
             if !zend_parse_arg_number(arg, p_1, check_null, arg_num) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"int|float|null\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"int|float\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(110, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         115 => {
@@ -4672,11 +4660,7 @@ unsafe extern "C" fn zend_parse_arg_impl(
                 (*va).arg::<*mut *mut ::core::ffi::c_char>();
             let mut pl: *mut size_t = (*va).arg::<*mut size_t>();
             if !zend_parse_arg_string(arg, p_2, pl, check_null, arg_num) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"?string\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"string\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(115, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         112 => {
@@ -4684,7 +4668,7 @@ unsafe extern "C" fn zend_parse_arg_impl(
                 (*va).arg::<*mut *mut ::core::ffi::c_char>();
             let mut pl_0: *mut size_t = (*va).arg::<*mut size_t>();
             if !zend_parse_arg_path(arg, p_3, pl_0, check_null, arg_num) {
-                if zval_get_type(arg) as ::core::ffi::c_int == IS_STRING {
+                if crate::zend_type_core::parse_arg_path_null_bytes(zval_get_type(arg) as ::core::ffi::c_int) {
                     zend_spprintf(
                         error,
                         0 as size_t,
@@ -4693,18 +4677,14 @@ unsafe extern "C" fn zend_parse_arg_impl(
                     );
                     return b"\0" as *const u8 as *const ::core::ffi::c_char;
                 } else {
-                    return if check_null as ::core::ffi::c_int != 0 {
-                        b"?string\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"string\0" as *const u8 as *const ::core::ffi::c_char
-                    };
+                    return crate::zend_type_core::parse_arg_expected(115, check_null).as_ptr() as *const ::core::ffi::c_char;
                 }
             }
         }
         80 => {
             let mut str: *mut *mut zend_string = (*va).arg::<*mut *mut zend_string>();
             if !zend_parse_arg_path_str(arg, str, check_null, arg_num) {
-                if zval_get_type(arg) as ::core::ffi::c_int == IS_STRING {
+                if crate::zend_type_core::parse_arg_path_null_bytes(zval_get_type(arg) as ::core::ffi::c_int) {
                     zend_spprintf(
                         error,
                         0 as size_t,
@@ -4713,22 +4693,14 @@ unsafe extern "C" fn zend_parse_arg_impl(
                     );
                     return b"\0" as *const u8 as *const ::core::ffi::c_char;
                 } else {
-                    return if check_null as ::core::ffi::c_int != 0 {
-                        b"?string\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"string\0" as *const u8 as *const ::core::ffi::c_char
-                    };
+                    return crate::zend_type_core::parse_arg_expected(115, check_null).as_ptr() as *const ::core::ffi::c_char;
                 }
             }
         }
         83 => {
             let mut str_0: *mut *mut zend_string = (*va).arg::<*mut *mut zend_string>();
             if !zend_parse_arg_str(arg, str_0, check_null, arg_num) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"?string\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"string\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(115, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         98 => {
@@ -4738,31 +4710,19 @@ unsafe extern "C" fn zend_parse_arg_impl(
                 is_null_1 = (*va).arg::<*mut bool>();
             }
             if !zend_parse_arg_bool(arg, p_4, is_null_1, check_null, arg_num) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"?bool\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"bool\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(98, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         114 => {
             let mut p_5: *mut *mut zval = (*va).arg::<*mut *mut zval>();
             if !zend_parse_arg_resource(arg, p_5, check_null) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"resource or null\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"resource\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(114, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         65 | 97 => {
             let mut p_6: *mut *mut zval = (*va).arg::<*mut *mut zval>();
             if !zend_parse_arg_array(arg, p_6, check_null, c as ::core::ffi::c_int == 'A' as i32) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"?array\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"array\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(97, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         72 | 104 => {
@@ -4774,11 +4734,7 @@ unsafe extern "C" fn zend_parse_arg_impl(
                 c as ::core::ffi::c_int == 'H' as i32,
                 separate,
             ) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"?array\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"array\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(97, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         111 => {
@@ -4789,11 +4745,7 @@ unsafe extern "C" fn zend_parse_arg_impl(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 check_null,
             ) {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"?object\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"object\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(111, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         79 => {
@@ -4815,11 +4767,7 @@ unsafe extern "C" fn zend_parse_arg_impl(
                         return &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char;
                     }
                 } else {
-                    return if check_null as ::core::ffi::c_int != 0 {
-                        b"?object\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"object\0" as *const u8 as *const ::core::ffi::c_char
-                    };
+                    return crate::zend_type_core::parse_arg_expected(111, check_null).as_ptr() as *const ::core::ffi::c_char;
                 }
             }
         }
@@ -4850,11 +4798,7 @@ unsafe extern "C" fn zend_parse_arg_impl(
                             b"must be a class name derived from %s%s, %s given\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             &raw mut (*(*ce_base).name).val as *mut ::core::ffi::c_char,
-                            if check_null as ::core::ffi::c_int != 0 {
-                                b" or null\0" as *const u8 as *const ::core::ffi::c_char
-                            } else {
-                                b"\0" as *const u8 as *const ::core::ffi::c_char
-                            },
+                            crate::zend_type_core::parse_arg_or_null_suffix(check_null).as_ptr() as *const ::core::ffi::c_char,
                             &raw mut (*(*arg).value.str_0).val as *mut ::core::ffi::c_char,
                         );
                         *pce = ::core::ptr::null_mut::<zend_class_entry>();
@@ -4867,11 +4811,7 @@ unsafe extern "C" fn zend_parse_arg_impl(
                         0 as size_t,
                         b"must be a valid class name%s, %s given\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        if check_null as ::core::ffi::c_int != 0 {
-                            b" or null\0" as *const u8 as *const ::core::ffi::c_char
-                        } else {
-                            b"\0" as *const u8 as *const ::core::ffi::c_char
-                        },
+                        crate::zend_type_core::parse_arg_or_null_suffix(check_null).as_ptr() as *const ::core::ffi::c_char,
                         &raw mut (*(*arg).value.str_0).val as *mut ::core::ffi::c_char,
                     );
                     return b"\0" as *const u8 as *const ::core::ffi::c_char;
@@ -4906,28 +4846,23 @@ unsafe extern "C" fn zend_parse_arg_impl(
                     error,
                     0 as size_t,
                     b"must be a valid callback%s, %s\0" as *const u8 as *const ::core::ffi::c_char,
-                    if check_null as ::core::ffi::c_int != 0 {
-                        b" or null\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::zend_type_core::parse_arg_or_null_suffix(check_null).as_ptr() as *const ::core::ffi::c_char,
                     is_callable_error,
                 );
                 _efree(is_callable_error as *mut ::core::ffi::c_void);
                 return b"\0" as *const u8 as *const ::core::ffi::c_char;
             } else {
-                return if check_null as ::core::ffi::c_int != 0 {
-                    b"a valid callback or null\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"a valid callback\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                return crate::zend_type_core::parse_arg_expected(102, check_null).as_ptr() as *const ::core::ffi::c_char;
             }
         }
         122 => {
             let mut p_10: *mut *mut zval = (*va).arg::<*mut *mut zval>();
             zend_parse_arg_zval_deref(real_arg, p_10, check_null);
         }
-        90 | 76 | _ => return b"unknown\0" as *const u8 as *const ::core::ffi::c_char,
+        90 | 76 | _ => {
+            return crate::zend_type_core::parse_arg_expected(c as ::core::ffi::c_int, check_null)
+                .as_ptr() as *const ::core::ffi::c_char
+        }
     }
     *spec = spec_walk;
     return ::core::ptr::null::<::core::ffi::c_char>();
