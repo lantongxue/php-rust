@@ -3694,64 +3694,49 @@ pub unsafe extern "C" fn zval_try_get_long(
 }
 #[no_mangle]
 pub unsafe extern "C" fn convert_to_long(mut op: *mut zval) {
-    let mut tmp: zend_long = 0;
+    // pure-Rust line: dispatch in forbid zend-type-core.
+    use crate::zend_type_core::ConvertDecision;
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_NULL | IS_FALSE => {
-                let mut __z: *mut zval = op;
-                (*__z).value.lval = 0 as zend_long;
-                (*__z).u1.type_info = IS_LONG as uint32_t;
+        match crate::zend_type_core::convert_decision(
+            IS_LONG,
+            zval_get_type(op) as ::core::ffi::c_int,
+        ) {
+            ConvertDecision::Keep => break,
+            ConvertDecision::Const(v) => {
+                (*op).value.lval = v;
+                (*op).u1.type_info = IS_LONG as uint32_t;
                 break;
             }
-            IS_TRUE => {
-                let mut __z_0: *mut zval = op;
-                (*__z_0).value.lval = 1 as zend_long;
-                (*__z_0).u1.type_info = IS_LONG as uint32_t;
-                break;
-            }
-            IS_RESOURCE => {
-                tmp = (*(*op).value.res).handle;
+            ConvertDecision::Resource => {
+                let tmp: zend_long = (*(*op).value.res).handle;
                 zval_ptr_dtor(op as *mut zval);
-                let mut __z_1: *mut zval = op;
-                (*__z_1).value.lval = tmp;
-                (*__z_1).u1.type_info = IS_LONG as uint32_t;
+                (*op).value.lval = tmp;
+                (*op).u1.type_info = IS_LONG as uint32_t;
                 break;
             }
-            IS_LONG => {
-                break;
-            }
-            IS_DOUBLE => {
-                let mut new_value: zend_long = zend_dval_to_lval((*op).value.dval);
+            ConvertDecision::FromDouble => {
+                let new_value: zend_long = zend_dval_to_lval((*op).value.dval);
                 zval_ptr_dtor(op as *mut zval);
-                let mut __z_2: *mut zval = op;
-                (*__z_2).value.lval = new_value;
-                (*__z_2).u1.type_info = IS_LONG as uint32_t;
+                (*op).value.lval = new_value;
+                (*op).u1.type_info = IS_LONG as uint32_t;
                 break;
             }
-            IS_STRING => {
-                let mut str: *mut zend_string = (*op).value.str_0 as *mut zend_string;
-                let mut __z_3: *mut zval = op;
-                (*__z_3).value.lval = zval_get_long(op);
-                (*__z_3).u1.type_info = IS_LONG as uint32_t;
-                zend_string_release_ex(
-                    str as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
-                );
+            ConvertDecision::FromString => {
+                let str: *mut zend_string = (*op).value.str_0 as *mut zend_string;
+                (*op).value.lval = zval_get_long(op);
+                (*op).u1.type_info = IS_LONG as uint32_t;
+                zend_string_release_ex(str as *mut zend_string, false);
                 break;
             }
-            IS_ARRAY => {
-                tmp = (if zend_hash_num_elements((*op).value.arr) != 0 {
-                    1 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                }) as zend_long;
+            ConvertDecision::Array => {
+                let tmp: zend_long =
+                    (zend_hash_num_elements((*op).value.arr) != 0) as zend_long;
                 zval_ptr_dtor(op as *mut zval);
-                let mut __z_4: *mut zval = op;
-                (*__z_4).value.lval = tmp;
-                (*__z_4).u1.type_info = IS_LONG as uint32_t;
+                (*op).value.lval = tmp;
+                (*op).u1.type_info = IS_LONG as uint32_t;
                 break;
             }
-            IS_OBJECT => {
+            ConvertDecision::Object => {
                 let mut dst: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3760,9 +3745,7 @@ pub unsafe extern "C" fn convert_to_long(mut op: *mut zval) {
                 dst.u1.type_info = IS_UNDEF as uint32_t;
                 if (*(*(*op).value.obj).handlers)
                     .cast_object
-                    .expect(
-                        "non-null function pointer",
-                    )(
+                    .expect("non-null function pointer")(
                     (*op).value.obj as *mut zend_object,
                     &raw mut dst,
                     4 as ::core::ffi::c_int,
@@ -3779,87 +3762,68 @@ pub unsafe extern "C" fn convert_to_long(mut op: *mut zval) {
                 }
                 zval_ptr_dtor(op as *mut zval);
                 if zval_get_type(&raw mut dst) as ::core::ffi::c_int == IS_LONG {
-                    let mut __z_5: *mut zval = op;
-                    (*__z_5).value.lval = dst.value.lval;
-                    (*__z_5).u1.type_info = IS_LONG as uint32_t;
+                    (*op).value.lval = dst.value.lval;
                 } else {
-                    let mut __z_6: *mut zval = op;
-                    (*__z_6).value.lval = 1 as zend_long;
-                    (*__z_6).u1.type_info = IS_LONG as uint32_t;
+                    (*op).value.lval = 1 as zend_long;
                 }
+                (*op).u1.type_info = IS_LONG as uint32_t;
                 return;
             }
-            IS_REFERENCE => {
+            ConvertDecision::Reference => {
                 zend_unwrap_reference(op as *mut zval);
             }
-            _ => {
-                unreachable!();
-            }
+            _ => unreachable!(),
         }
-    };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn convert_to_double(mut op: *mut zval) {
-    let mut tmp: ::core::ffi::c_double = 0.;
+    // pure-Rust line: dispatch in forbid zend-type-core.
+    use crate::zend_type_core::ConvertDecision;
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_NULL | IS_FALSE => {
-                let mut __z: *mut zval = op;
-                (*__z).value.dval = 0.0f64;
-                (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        match crate::zend_type_core::convert_decision(
+            IS_DOUBLE,
+            zval_get_type(op) as ::core::ffi::c_int,
+        ) {
+            ConvertDecision::Keep => break,
+            ConvertDecision::Const(v) => {
+                (*op).value.dval = v as ::core::ffi::c_double;
+                (*op).u1.type_info = IS_DOUBLE as uint32_t;
                 break;
             }
-            IS_TRUE => {
-                let mut __z_0: *mut zval = op;
-                (*__z_0).value.dval = 1.0f64;
-                (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
-                break;
-            }
-            IS_RESOURCE => {
-                let mut d: ::core::ffi::c_double = (*(*op).value.res).handle
-                    as ::core::ffi::c_double;
+            ConvertDecision::Resource => {
+                let d: ::core::ffi::c_double =
+                    (*(*op).value.res).handle as ::core::ffi::c_double;
                 zval_ptr_dtor(op as *mut zval);
-                let mut __z_1: *mut zval = op;
-                (*__z_1).value.dval = d;
-                (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
+                (*op).value.dval = d;
+                (*op).u1.type_info = IS_DOUBLE as uint32_t;
                 break;
             }
-            IS_LONG => {
-                let mut __z_2: *mut zval = op;
-                (*__z_2).value.dval = (*op).value.lval as ::core::ffi::c_double;
-                (*__z_2).u1.type_info = IS_DOUBLE as uint32_t;
+            ConvertDecision::FromLong => {
+                (*op).value.dval = (*op).value.lval as ::core::ffi::c_double;
+                (*op).u1.type_info = IS_DOUBLE as uint32_t;
                 break;
             }
-            IS_DOUBLE => {
-                break;
-            }
-            IS_STRING => {
-                let mut str: *mut zend_string = (*op).value.str_0 as *mut zend_string;
-                let mut __z_3: *mut zval = op;
-                (*__z_3).value.dval = zend_strtod(
+            ConvertDecision::FromString => {
+                let str: *mut zend_string = (*op).value.str_0 as *mut zend_string;
+                (*op).value.dval = zend_strtod(
                     &raw mut (*str).val as *mut ::core::ffi::c_char,
                     ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
                 );
-                (*__z_3).u1.type_info = IS_DOUBLE as uint32_t;
-                zend_string_release_ex(
-                    str as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
-                );
+                (*op).u1.type_info = IS_DOUBLE as uint32_t;
+                zend_string_release_ex(str as *mut zend_string, false);
                 break;
             }
-            IS_ARRAY => {
-                tmp = (if zend_hash_num_elements((*op).value.arr) != 0 {
-                    1 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                }) as ::core::ffi::c_double;
+            ConvertDecision::Array => {
+                let tmp: ::core::ffi::c_double =
+                    (zend_hash_num_elements((*op).value.arr) != 0) as zend_long
+                        as ::core::ffi::c_double;
                 zval_ptr_dtor(op as *mut zval);
-                let mut __z_4: *mut zval = op;
-                (*__z_4).value.dval = tmp;
-                (*__z_4).u1.type_info = IS_DOUBLE as uint32_t;
+                (*op).value.dval = tmp;
+                (*op).u1.type_info = IS_DOUBLE as uint32_t;
                 break;
             }
-            IS_OBJECT => {
+            ConvertDecision::Object => {
                 let mut dst: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3868,9 +3832,7 @@ pub unsafe extern "C" fn convert_to_double(mut op: *mut zval) {
                 dst.u1.type_info = IS_UNDEF as uint32_t;
                 if (*(*(*op).value.obj).handlers)
                     .cast_object
-                    .expect(
-                        "non-null function pointer",
-                    )(
+                    .expect("non-null function pointer")(
                     (*op).value.obj as *mut zend_object,
                     &raw mut dst,
                     5 as ::core::ffi::c_int,
@@ -3887,24 +3849,19 @@ pub unsafe extern "C" fn convert_to_double(mut op: *mut zval) {
                 }
                 zval_ptr_dtor(op as *mut zval);
                 if zval_get_type(&raw mut dst) as ::core::ffi::c_int == IS_DOUBLE {
-                    let mut __z_5: *mut zval = op;
-                    (*__z_5).value.dval = dst.value.dval;
-                    (*__z_5).u1.type_info = IS_DOUBLE as uint32_t;
+                    (*op).value.dval = dst.value.dval;
                 } else {
-                    let mut __z_6: *mut zval = op;
-                    (*__z_6).value.dval = 1.0f64;
-                    (*__z_6).u1.type_info = IS_DOUBLE as uint32_t;
+                    (*op).value.dval = 1.0f64;
                 }
+                (*op).u1.type_info = IS_DOUBLE as uint32_t;
                 break;
             }
-            IS_REFERENCE => {
+            ConvertDecision::Reference => {
                 zend_unwrap_reference(op as *mut zval);
             }
-            _ => {
-                unreachable!();
-            }
+            _ => unreachable!(),
         }
-    };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn convert_to_null(mut op: *mut zval) {
@@ -3919,92 +3876,57 @@ pub unsafe extern "C" fn convert_to_null(mut op: *mut zval) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn convert_to_boolean(mut op: *mut zval) {
-    let mut tmp: bool = false;
+    // pure-Rust line: dispatch + scalar value in forbid
+    // zend-type-core (is_true_value); dtor/release ordering
+    // per source type stays here.
+    use crate::zend_type_core::{ConvertDecision, IsTrueDecision, IsTrueInput};
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_FALSE | IS_TRUE => {
-                break;
-            }
-            IS_NULL => {
+        let src_type = zval_get_type(op) as ::core::ffi::c_int;
+        match crate::zend_type_core::convert_decision(_IS_BOOL, src_type) {
+            ConvertDecision::Keep => break,
+            ConvertDecision::Const(_) => {
                 (*op).u1.type_info = IS_FALSE as uint32_t;
                 break;
             }
-            IS_RESOURCE => {
-                let mut l: zend_long = (if (*(*op).value.res).handle != 0 {
-                    1 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                }) as zend_long;
-                zval_ptr_dtor(op as *mut zval);
-                (*op).u1.type_info = (if l != 0 { IS_TRUE } else { IS_FALSE })
-                    as uint32_t;
-                break;
-            }
-            IS_LONG => {
-                (*op).u1.type_info = (if if (*op).value.lval != 0 {
-                    1 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                } != 0
-                {
-                    IS_TRUE
-                } else {
-                    IS_FALSE
-                }) as uint32_t;
-                break;
-            }
-            IS_DOUBLE => {
-                let mut new_value: bool = if (*op).value.dval != 0. {
-                    true_0
-                } else {
-                    false_0
-                } != 0;
-                if ((*op).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
-                    as ::core::ffi::c_long != 0
-                {
-                    zend_nan_coerced_to_type_warning(_IS_BOOL as uint8_t);
+            ConvertDecision::BoolScalar => {
+                let mut str: *mut zend_string = ::core::ptr::null_mut();
+                let input = match src_type {
+                    IS_RESOURCE => IsTrueInput::Resource((*(*op).value.res).handle),
+                    IS_LONG => IsTrueInput::Long((*op).value.lval),
+                    IS_DOUBLE => IsTrueInput::Double((*op).value.dval),
+                    IS_STRING => {
+                        str = (*op).value.str_0 as *mut zend_string;
+                        IsTrueInput::Str {
+                            len: (*str).len,
+                            first: if (*str).len == 0 {
+                                0
+                            } else {
+                                *(&raw mut (*str).val as *const u8)
+                            },
+                        }
+                    }
+                    _ => IsTrueInput::Array(zend_hash_num_elements((*op).value.arr)),
+                };
+                let value = match crate::zend_type_core::is_true_value(input) {
+                    IsTrueDecision::Bool(v) => v,
+                    IsTrueDecision::NanBool(v) => {
+                        zend_nan_coerced_to_type_warning(_IS_BOOL as uint8_t);
+                        zval_ptr_dtor(op as *mut zval);
+                        v
+                    }
+                    _ => unreachable!(),
+                };
+                if src_type == IS_RESOURCE || src_type == IS_ARRAY {
                     zval_ptr_dtor(op as *mut zval);
                 }
-                (*op).u1.type_info = (if new_value as ::core::ffi::c_int != 0 {
-                    IS_TRUE
-                } else {
-                    IS_FALSE
-                }) as uint32_t;
-                break;
-            }
-            IS_STRING => {
-                let mut str: *mut zend_string = (*op).value.str_0 as *mut zend_string;
-                if (*str).len == 0 as size_t
-                    || (*str).len == 1 as size_t
-                        && *(&raw mut (*str).val as *mut ::core::ffi::c_char)
-                            .offset(0 as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_int == '0' as i32
-                {
-                    (*op).u1.type_info = IS_FALSE as uint32_t;
-                } else {
-                    (*op).u1.type_info = IS_TRUE as uint32_t;
+                (*op).u1.type_info =
+                    (if value { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                if src_type == IS_STRING {
+                    zend_string_release_ex(str as *mut zend_string, false);
                 }
-                zend_string_release_ex(
-                    str as *mut zend_string,
-                    0 as ::core::ffi::c_int != 0,
-                );
                 break;
             }
-            IS_ARRAY => {
-                tmp = if zend_hash_num_elements((*op).value.arr) != 0 {
-                    1 as ::core::ffi::c_int
-                } else {
-                    0 as ::core::ffi::c_int
-                } != 0;
-                zval_ptr_dtor(op as *mut zval);
-                (*op).u1.type_info = (if tmp as ::core::ffi::c_int != 0 {
-                    IS_TRUE
-                } else {
-                    IS_FALSE
-                }) as uint32_t;
-                break;
-            }
-            IS_OBJECT => {
+            ConvertDecision::Object => {
                 let mut dst: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4013,9 +3935,7 @@ pub unsafe extern "C" fn convert_to_boolean(mut op: *mut zval) {
                 dst.u1.type_info = IS_UNDEF as uint32_t;
                 if (*(*(*op).value.obj).handlers)
                     .cast_object
-                    .expect(
-                        "non-null function pointer",
-                    )(
+                    .expect("non-null function pointer")(
                     (*op).value.obj as *mut zend_object,
                     &raw mut dst,
                     18 as ::core::ffi::c_int,
@@ -4040,14 +3960,12 @@ pub unsafe extern "C" fn convert_to_boolean(mut op: *mut zval) {
                 }
                 break;
             }
-            IS_REFERENCE => {
+            ConvertDecision::Reference => {
                 zend_unwrap_reference(op as *mut zval);
             }
-            _ => {
-                unreachable!();
-            }
+            _ => unreachable!(),
         }
-    };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {

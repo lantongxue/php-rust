@@ -281,12 +281,71 @@ pub fn compare_slow_decision(
     }
 }
 
+/// convert_to_long / convert_to_double / convert_to_boolean
+/// dispatch on (target, source) zval types. Target is IS_LONG
+/// (4), IS_DOUBLE (5) or _IS_BOOL (18). The adapter executes
+/// each arm: value reads, zval_ptr_dtor / string release
+/// ordering, cast_object and its warning stay there.
+#[derive(Debug, PartialEq)]
+pub enum ConvertDecision {
+    Keep,
+    /// Constant result: long/double 0 or 1; bool false for 0.
+    Const(i64),
+    Resource,
+    FromLong,
+    FromDouble,
+    FromString,
+    /// 1 when the array is non-empty, else 0.
+    Array,
+    Object,
+    Reference,
+    /// Boolean scalar arms, value via is_true_value.
+    BoolScalar,
+    Unreachable,
+}
+
+pub fn convert_decision(target: i32, src: i32) -> ConvertDecision {
+    use ConvertDecision::*;
+    match src {
+        10 => Reference, // IS_REFERENCE
+        8 => Object,     // IS_OBJECT
+        _ if target == 18 => match src {
+            2 | 3 => Keep,     // IS_FALSE / IS_TRUE
+            1 => Const(0),     // IS_NULL
+            9 | 4 | 5 | 6 | 7 => BoolScalar,
+            _ => Unreachable,
+        },
+        _ => match src {
+            1 | 2 => Const(0), // IS_NULL / IS_FALSE
+            3 => Const(1),     // IS_TRUE
+            9 => Resource,     // IS_RESOURCE
+            4 => {
+                if target == 4 {
+                    Keep
+                } else {
+                    FromLong
+                }
+            }
+            5 => {
+                if target == 5 {
+                    Keep
+                } else {
+                    FromDouble
+                }
+            }
+            6 => FromString, // IS_STRING
+            7 => Array,      // IS_ARRAY
+            _ => Unreachable,
+        },
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-        compare_long_long, compare_slow_decision, identical_decision, is_true_value, legacy_type_known_id,
-        type_name_by_const, CompareFastDecision, CompareSlowDecision, IdenticalDecision, IsTrueDecision, IsTrueInput,
+        compare_long_long, compare_slow_decision, convert_decision, identical_decision, is_true_value, legacy_type_known_id,
+        type_name_by_const, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, IsTrueDecision, IsTrueInput,
     };
 
     #[test]
@@ -435,5 +494,33 @@ mod tests {
         assert_eq!(compare_slow_decision(7, 4, true, false), Const(1));
         assert_eq!(compare_slow_decision(4, 7, true, false), Const(-1));
         assert_eq!(compare_slow_decision(4, 4, true, false), Unreachable);
+    }
+    #[test]
+    fn convert_vectors() {
+        use ConvertDecision::*;
+        for target in [4, 5] {
+            assert_eq!(convert_decision(target, 1), Const(0));
+            assert_eq!(convert_decision(target, 2), Const(0));
+            assert_eq!(convert_decision(target, 3), Const(1));
+            assert_eq!(convert_decision(target, 9), Resource);
+            assert_eq!(convert_decision(target, 6), FromString);
+            assert_eq!(convert_decision(target, 7), Array);
+            assert_eq!(convert_decision(target, 8), Object);
+            assert_eq!(convert_decision(target, 10), Reference);
+            assert_eq!(convert_decision(target, 0), Unreachable);
+        }
+        assert_eq!(convert_decision(4, 4), Keep);
+        assert_eq!(convert_decision(4, 5), FromDouble);
+        assert_eq!(convert_decision(5, 4), FromLong);
+        assert_eq!(convert_decision(5, 5), Keep);
+        assert_eq!(convert_decision(18, 2), Keep);
+        assert_eq!(convert_decision(18, 3), Keep);
+        assert_eq!(convert_decision(18, 1), Const(0));
+        for src in [9, 4, 5, 6, 7] {
+            assert_eq!(convert_decision(18, src), BoolScalar);
+        }
+        assert_eq!(convert_decision(18, 8), Object);
+        assert_eq!(convert_decision(18, 10), Reference);
+        assert_eq!(convert_decision(18, 0), Unreachable);
     }
 }
