@@ -2264,6 +2264,48 @@ pub fn exists_kind_flags(kind: ExistsKind) -> (i32, i32) {
     }
 }
 
+
+/// Special-constant name classification (zend_constants.c
+/// _zend_get_special_const): len 4 matches null/true ASCII
+/// case-insensitively; any other length checks the first five
+/// bytes against false (the C reads name[0..5] in that branch,
+/// so a longer false-prefixed name also matches; callers gate
+/// to 4/5 via zend_get_special_const).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SpecialConst { Null, True, False, None }
+pub fn special_const_kind(name: &[u8]) -> SpecialConst {
+    if name.len() == 4 {
+        if name.eq_ignore_ascii_case(b"null") {
+            return SpecialConst::Null;
+        }
+        if name.eq_ignore_ascii_case(b"true") {
+            return SpecialConst::True;
+        }
+    } else if name.len() >= 5 && name[..5].eq_ignore_ascii_case(b"false") {
+        return SpecialConst::False;
+    }
+    SpecialConst::None
+}
+/// zend_get_special_const length gate: only 4/5 consult the
+/// special table.
+pub fn special_const_len_gate(len: usize) -> bool {
+    len == 4 || len == 5
+}
+/// __COMPILER_HALT_OFFSET__ name match (exact, case-sensitive).
+pub fn is_halt_offset_name(name: &[u8]) -> bool {
+    name == b"__COMPILER_HALT_OFFSET__"
+}
+/// clean_module_constant: remove when the constant's module
+/// number (flags >> 8) equals the target module.
+pub fn const_module_matches(constant_flags: u32, module_number: i32) -> bool {
+    (constant_flags >> 8) == module_number as u32
+}
+/// Constant persistent bit: low byte of constant_flags & 1
+/// (CONST_PERSISTENT).
+pub fn const_is_persistent(constant_flags: u32) -> bool {
+    constant_flags & 0xff & 1 != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3356,6 +3398,33 @@ mod tests {
         assert_eq!(f(K::Interface), (9, 0));
         assert_eq!(f(K::Trait), (2, 0));
         assert_eq!(f(K::Enum), (1 << 28, 0));
+    }
+
+    #[test]
+    fn special_const_vectors() {
+        use super::{special_const_kind as k, SpecialConst as S,
+            special_const_len_gate as g, is_halt_offset_name as h,
+            const_module_matches as m, const_is_persistent as pe};
+        assert_eq!(k(b"null"), S::Null);
+        assert_eq!(k(b"NULL"), S::Null);
+        assert_eq!(k(b"NuLl"), S::Null);
+        assert_eq!(k(b"true"), S::True);
+        assert_eq!(k(b"TRUE"), S::True);
+        assert_eq!(k(b"false"), S::False);
+        assert_eq!(k(b"FALSE"), S::False);
+        assert_eq!(k(b"falseX"), S::False);
+        assert_eq!(k(b"nul"), S::None);
+        assert_eq!(k(b"nullx"), S::None);
+        assert_eq!(k(b"tru"), S::None);
+        assert_eq!(k(b""), S::None);
+        assert!(g(4) && g(5) && !g(3) && !g(6));
+        assert!(h(b"__COMPILER_HALT_OFFSET__"));
+        assert!(!h(b"__compiler_halt_offset__"));
+        assert!(!h(b"__COMPILER_HALT_OFFSET__x"));
+        assert!(m(0x7fffff << 8 | 1, 0x7fffff));
+        assert!(!m(3 << 8 | 1, 4));
+        assert!(m(0, 0));
+        assert!(pe(1) && pe(0x101) && !pe(0) && !pe(0x100) && !pe(2));
     }
 
 }

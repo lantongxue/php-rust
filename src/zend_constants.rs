@@ -2128,7 +2128,8 @@ unsafe extern "C" fn zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
-    if name_len == 4 as size_t || name_len == 5 as size_t {
+    // pure-Rust line: lookup decisions in forbid zend_type_core.
+    if crate::zend_type_core::special_const_len_gate(name_len) {
         return _zend_get_special_const(name, name_len);
     }
     return ::core::ptr::null_mut::<zend_constant>();
@@ -2143,7 +2144,7 @@ static mut true_const: *mut zend_constant =
 #[no_mangle]
 pub unsafe extern "C" fn free_zend_constant(mut zv: *mut zval) {
     let mut c: *mut zend_constant = (*zv).value.ptr as *mut zend_constant;
-    if (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_PERSISTENT as uint32_t == 0 {
+    if !crate::zend_type_core::const_is_persistent((*c).value.u2.constant_flags) {
         zval_ptr_dtor_nogc(&raw mut (*c).value);
         if !(*c).name.is_null() {
             zend_string_release_ex((*c).name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
@@ -2181,7 +2182,7 @@ unsafe extern "C" fn clean_module_constant(
 ) -> ::core::ffi::c_int {
     let mut c: *mut zend_constant = (*el).value.ptr as *mut zend_constant;
     let mut module_number: ::core::ffi::c_int = *(arg as *mut ::core::ffi::c_int);
-    if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int == module_number as uint32_t {
+    if crate::zend_type_core::const_module_matches((*c).value.u2.constant_flags, module_number) {
         return ZEND_HASH_APPLY_REMOVE;
     } else {
         return ZEND_HASH_APPLY_KEEP;
@@ -2417,16 +2418,9 @@ unsafe extern "C" fn zend_get_halt_offset_constant(
     };
     if executor_globals.current_execute_data.is_null() {
         return ::core::ptr::null_mut::<zend_constant>();
-    } else if name_len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as usize).wrapping_sub(1 as usize)
-        && memcmp(
-            name as *const ::core::ffi::c_void,
-            b"__COMPILER_HALT_OFFSET__\0" as *const u8 as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-    {
+    } else if crate::zend_type_core::is_halt_offset_name(
+        ::core::slice::from_raw_parts(name as *const u8, name_len),
+    )    {
         let mut cfilename: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let mut haltname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut clen: size_t = 0;
@@ -2455,49 +2449,18 @@ pub unsafe extern "C" fn _zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_constant {
-    if len == 4 as size_t {
-        if (*name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'n' as i32
-            || *name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'N' as i32)
-            && (*name.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'u' as i32
-                || *name.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == 'U' as i32)
-            && (*name.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'l' as i32
-                || *name.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == 'L' as i32)
-            && (*name.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'l' as i32
-                || *name.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == 'L' as i32)
-        {
-            return null_const;
+    // pure-Rust line: name classification in forbid zend_type_core.
+    match crate::zend_type_core::special_const_kind(::core::slice::from_raw_parts(
+        name as *const u8,
+        len,
+    )) {
+        crate::zend_type_core::SpecialConst::Null => null_const,
+        crate::zend_type_core::SpecialConst::True => true_const,
+        crate::zend_type_core::SpecialConst::False => false_const,
+        crate::zend_type_core::SpecialConst::None => {
+            ::core::ptr::null_mut::<zend_constant>()
         }
-        if (*name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 't' as i32
-            || *name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'T' as i32)
-            && (*name.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'r' as i32
-                || *name.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == 'R' as i32)
-            && (*name.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'u' as i32
-                || *name.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == 'U' as i32)
-            && (*name.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'e' as i32
-                || *name.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == 'E' as i32)
-        {
-            return true_const;
-        }
-    } else if (*name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'f' as i32
-        || *name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'F' as i32)
-        && (*name.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'a' as i32
-            || *name.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'A' as i32)
-        && (*name.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'l' as i32
-            || *name.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'L' as i32)
-        && (*name.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 's' as i32
-            || *name.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'S' as i32)
-        && (*name.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'e' as i32
-            || *name.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'E' as i32)
-    {
-        return false_const;
     }
-    return ::core::ptr::null_mut::<zend_constant>();
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_verify_const_access(
