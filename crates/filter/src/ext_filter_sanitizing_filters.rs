@@ -1841,49 +1841,38 @@ unsafe extern "C" fn php_filter_encode_html(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    let mut len: size_t = (*(*value).value.str_0).len;
-    let mut s: *mut ::core::ffi::c_uchar = &raw mut (*(*value).value.str_0).val
-        as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
-    let mut e: *mut ::core::ffi::c_uchar = s.offset(len as isize);
-    let mut last_output: *mut ::core::ffi::c_uchar = s;
     if (*(*value).value.str_0).len == 0 as size_t {
         return true_0 != 0;
     }
-    while s < e {
-        if *chars.offset(*s as isize) != 0 {
-            smart_str_appendl(
-                &raw mut str,
-                last_output as *const ::core::ffi::c_char,
-                s.offset_from(last_output) as ::core::ffi::c_long as size_t,
-            );
-            smart_str_appendl(
-                &raw mut str,
-                b"&#\0" as *const u8 as *const ::core::ffi::c_char,
-                2 as size_t,
-            );
-            smart_str_append_unsigned(&raw mut str, *s as zend_ulong);
-            smart_str_appendc(&raw mut str, ';' as i32 as ::core::ffi::c_char);
-            last_output = s.offset(1 as ::core::ffi::c_int as isize);
-        }
-        s = s.offset(1);
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
-            smart_str_free(&raw mut str);
-            zval_ptr_dtor(value as *mut zval);
-            let mut __z: *mut zval = value;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
-            (*__z).value.str_0 = __s as *mut zend_string;
-            (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
-            return false_0 != 0;
-        }
-    }
-    smart_str_appendl(
-        &raw mut str,
-        last_output as *const ::core::ffi::c_char,
-        s.offset_from(last_output) as ::core::ffi::c_long as size_t,
+    let src = ::core::slice::from_raw_parts(
+        &raw const (*(*value).value.str_0).val as *const u8,
+        (*(*value).value.str_0).len,
     );
+    let table = &*(chars as *const [u8; 256]);
+    let ok = crate::sanitize_core::encode_html(
+        src,
+        table,
+        &mut |seg: &[u8]| {
+            smart_str_appendl(
+                &raw mut str,
+                seg.as_ptr() as *const ::core::ffi::c_char,
+                seg.len(),
+            );
+        },
+        &|| {
+            executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
+        },
+    );
+    if !ok {
+        smart_str_free(&raw mut str);
+        zval_ptr_dtor(value as *mut zval);
+        let mut __z: *mut zval = value;
+        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        (*__z).value.str_0 = __s as *mut zend_string;
+        (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
+        return false_0 != 0;
+    }
     zval_ptr_dtor(value as *mut zval);
     let mut __z_0: *mut zval = value;
     let mut __s_0: *mut zend_string = smart_str_extract(&raw mut str);
@@ -1891,35 +1880,12 @@ unsafe extern "C" fn php_filter_encode_html(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     return true_0 != 0;
 }
-static mut hexchars: [::core::ffi::c_uchar; 17] = unsafe {
-    ::core::mem::transmute::<
-        [u8; 17],
-        [::core::ffi::c_uchar; 17],
-    >(*b"0123456789ABCDEF\0")
-};
 unsafe extern "C" fn php_filter_encode_url(
     mut value: *mut zval,
     mut chars: *const ::core::ffi::c_uchar,
     char_len: ::core::ffi::c_int,
 ) {
-    let mut p: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
-        ::core::ffi::c_uchar,
-    >();
-    let mut tmp: [::core::ffi::c_uchar; 256] = [0; 256];
-    let mut s: *const ::core::ffi::c_uchar = chars;
-    let mut e: *const ::core::ffi::c_uchar = s.offset(char_len as isize);
-    let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    memset(
-        &raw mut tmp as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
-        1 as ::core::ffi::c_int,
-        ::core::mem::size_of::<[::core::ffi::c_uchar; 256]>() as size_t,
-    );
-    while s < e {
-        let fresh0 = s;
-        s = s.offset(1);
-        tmp[*fresh0 as usize] = '\0' as i32 as ::core::ffi::c_uchar;
-    }
-    str = zend_string_safe_falloc(
+    let mut str: *mut zend_string = zend_string_safe_falloc(
         (*(*value).value.str_0).len,
         3 as size_t,
         0 as size_t,
@@ -1934,36 +1900,19 @@ unsafe extern "C" fn php_filter_encode_url(
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     }
-    p = &raw mut (*str).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
-    s = &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char
-        as *const ::core::ffi::c_uchar;
-    e = s.offset((*(*value).value.str_0).len as isize);
-    while s < e {
-        if tmp[*s as usize] != 0 {
-            let fresh1 = p;
-            p = p.offset(1);
-            *fresh1 = '%' as i32 as ::core::ffi::c_uchar;
-            let fresh2 = p;
-            p = p.offset(1);
-            *fresh2 = hexchars[(*s as ::core::ffi::c_int >> 4 as ::core::ffi::c_int)
-                as usize];
-            let fresh3 = p;
-            p = p.offset(1);
-            *fresh3 = hexchars[(*s as ::core::ffi::c_int & 15 as ::core::ffi::c_int)
-                as usize];
-        } else {
-            let fresh4 = p;
-            p = p.offset(1);
-            *fresh4 = *s;
-        }
-        s = s.offset(1);
-    }
-    *p = '\0' as i32 as ::core::ffi::c_uchar;
-    (*str).len = p
-        .offset_from(
-            &raw mut (*str).val as *mut ::core::ffi::c_char
-                as *const ::core::ffi::c_uchar,
-        ) as ::core::ffi::c_long as size_t;
+    let src = ::core::slice::from_raw_parts(
+        &raw const (*(*value).value.str_0).val as *const u8,
+        (*(*value).value.str_0).len,
+    );
+    let allowed = ::core::slice::from_raw_parts(chars, char_len as usize);
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*str).val as *mut u8,
+        (*(*value).value.str_0).len * 3,
+    );
+    let written = crate::sanitize_core::encode_url_write(src, allowed, out);
+    *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(written as isize) =
+        '\0' as i32 as ::core::ffi::c_char;
+    (*str).len = written as size_t;
     zval_ptr_dtor(value as *mut zval);
     let mut __z_0: *mut zval = value;
     let mut __s_0: *mut zend_string = str;
@@ -1971,46 +1920,33 @@ unsafe extern "C" fn php_filter_encode_url(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
 unsafe extern "C" fn php_filter_strip(mut value: *mut zval, mut flags: zend_long) {
-    let mut str: *const ::core::ffi::c_uchar = ::core::ptr::null::<
-        ::core::ffi::c_uchar,
-    >();
-    let mut c: size_t = 0;
-    let mut buf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if flags
         & (FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH | FILTER_FLAG_STRIP_BACKTICK)
             as zend_long == 0
     {
         return;
     }
-    str = &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char
-        as *const ::core::ffi::c_uchar;
-    buf = zend_string_alloc((*(*value).value.str_0).len, 0 as ::core::ffi::c_int != 0)
-        as *mut zend_string;
-    c = 0 as size_t;
-    let mut i: size_t = 0 as size_t;
-    while i < (*(*value).value.str_0).len {
-        if !(*str.offset(i as isize) as ::core::ffi::c_int >= 127 as ::core::ffi::c_int
-            && flags & FILTER_FLAG_STRIP_HIGH as zend_long != 0)
-        {
-            if !((*str.offset(i as isize) as ::core::ffi::c_int)
-                < 32 as ::core::ffi::c_int
-                && flags & FILTER_FLAG_STRIP_LOW as zend_long != 0)
-            {
-                if !(*str.offset(i as isize) as ::core::ffi::c_int == '`' as i32
-                    && flags & FILTER_FLAG_STRIP_BACKTICK as zend_long != 0)
-                {
-                    *(&raw mut (*buf).val as *mut ::core::ffi::c_char)
-                        .offset(c as isize) = *str.offset(i as isize)
-                        as ::core::ffi::c_char;
-                    c = c.wrapping_add(1);
-                }
-            }
-        }
-        i = i.wrapping_add(1);
-    }
+    let src = ::core::slice::from_raw_parts(
+        &raw const (*(*value).value.str_0).val as *const u8,
+        (*(*value).value.str_0).len,
+    );
+    let mut buf: *mut zend_string =
+        zend_string_alloc((*(*value).value.str_0).len, 0 as ::core::ffi::c_int != 0)
+            as *mut zend_string;
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*buf).val as *mut u8,
+        (*(*value).value.str_0).len,
+    );
+    let c = crate::sanitize_core::strip_write(
+        src,
+        flags & FILTER_FLAG_STRIP_LOW as zend_long != 0,
+        flags & FILTER_FLAG_STRIP_HIGH as zend_long != 0,
+        flags & FILTER_FLAG_STRIP_BACKTICK as zend_long != 0,
+        out,
+    );
     *(&raw mut (*buf).val as *mut ::core::ffi::c_char).offset(c as isize) = '\0' as i32
         as ::core::ffi::c_char;
-    (*buf).len = c;
+    (*buf).len = c as size_t;
     zval_ptr_dtor(value as *mut zval);
     let mut __z: *mut zval = value;
     let mut __s: *mut zend_string = buf;
@@ -2029,39 +1965,36 @@ unsafe extern "C" fn filter_map_update(
     mut flag: ::core::ffi::c_int,
     mut allowed_list: *const ::core::ffi::c_uchar,
 ) {
-    let mut l: size_t = 0;
-    let mut i: size_t = 0;
-    l = strlen(allowed_list as *const ::core::ffi::c_char);
-    i = 0 as size_t;
-    while i < l {
-        (*map)[*allowed_list.offset(i as isize) as usize] = flag as ::core::ffi::c_ulong;
-        i = i.wrapping_add(1);
-    }
+    let allowed = ::core::slice::from_raw_parts(
+        allowed_list,
+        strlen(allowed_list as *const ::core::ffi::c_char),
+    );
+    crate::sanitize_core::map_update(
+        &mut *(map as *mut [u64; 256]),
+        flag as u64,
+        allowed,
+    );
 }
 unsafe extern "C" fn filter_map_apply(mut value: *mut zval, mut map: *const filter_map) {
-    let mut str: *const ::core::ffi::c_uchar = ::core::ptr::null::<
-        ::core::ffi::c_uchar,
-    >();
-    let mut i: size_t = 0;
-    let mut c: size_t = 0;
-    let mut buf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    str = &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char
-        as *mut ::core::ffi::c_uchar;
-    buf = zend_string_alloc((*(*value).value.str_0).len, 0 as ::core::ffi::c_int != 0)
-        as *mut zend_string;
-    c = 0 as size_t;
-    i = 0 as size_t;
-    while i < (*(*value).value.str_0).len {
-        if (*map)[*str.offset(i as isize) as usize] != 0 {
-            *(&raw mut (*buf).val as *mut ::core::ffi::c_char).offset(c as isize) = *str
-                .offset(i as isize) as ::core::ffi::c_char;
-            c = c.wrapping_add(1);
-        }
-        i = i.wrapping_add(1);
-    }
+    let src = ::core::slice::from_raw_parts(
+        &raw const (*(*value).value.str_0).val as *const u8,
+        (*(*value).value.str_0).len,
+    );
+    let mut buf: *mut zend_string =
+        zend_string_alloc((*(*value).value.str_0).len, 0 as ::core::ffi::c_int != 0)
+            as *mut zend_string;
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*buf).val as *mut u8,
+        (*(*value).value.str_0).len,
+    );
+    let c = crate::sanitize_core::map_apply_write(
+        src,
+        &*(map as *const [u64; 256]),
+        out,
+    );
     *(&raw mut (*buf).val as *mut ::core::ffi::c_char).offset(c as isize) = '\0' as i32
         as ::core::ffi::c_char;
-    (*buf).len = c;
+    (*buf).len = c as size_t;
     zval_ptr_dtor(value as *mut zval);
     let mut __z: *mut zval = value;
     let mut __s: *mut zend_string = buf;
