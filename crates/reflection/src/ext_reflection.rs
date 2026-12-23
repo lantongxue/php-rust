@@ -7,6 +7,11 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+// ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
+// live in its own crate (pure-Rust line round 12); value must match
+// the main crate zend_compile definition.
+pub const ZEND_ACC_STRICT_TYPES: ::core::ffi::c_uint =
+    (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
 #[repr(C)]
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 #[repr(C)]
@@ -41482,7 +41487,7 @@ unsafe extern "C" fn instantiate_reflection_method(
                 !prev.is_null()
                     && !(*prev).func.is_null()
                     && ((*(*prev).func).common.fn_flags
-                        & crate::zend_compile::ZEND_ACC_STRICT_TYPES)
+                        & ZEND_ACC_STRICT_TYPES)
                         != 0
             };
             if strict {

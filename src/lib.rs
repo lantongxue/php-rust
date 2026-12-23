@@ -64,14 +64,14 @@ pub mod zend_iterators;
 pub mod zend_virtual_cwd;
 pub mod zend_property_hooks;
 pub mod zend_vm_opcodes;
-pub mod ext_standard_basic_functions;
+pub use php_c2rust_standard::ext_standard_basic_functions; // pure-Rust line: crates/standard
 pub mod zend_sort;
 pub mod zend_call_stack;
 pub mod zend_smart_str;
 pub mod zend_multibyte;
 pub mod zend_highlight;
 pub mod zend_signal;
-pub mod ext_standard_string;
+pub use php_c2rust_standard::ext_standard_string; // pure-Rust line: crates/standard
 pub mod main_streams;
 pub mod main_streams_plain_wrapper;
 pub mod main_fopen_wrappers;
@@ -116,14 +116,14 @@ pub mod zend_inference;
 pub mod main_streams_memory;
 pub mod main_streams_xp_socket;
 pub mod main_network;
-pub mod ext_standard_info;
+pub use php_c2rust_standard::ext_standard_info; // pure-Rust line: crates/standard
 pub mod main_open_temporary_file;
 pub mod main_variables;
 pub mod main_rfc1867;
 pub mod main_php_syslog;
 pub mod main_getopt;
 pub mod main_sapi;
-pub mod ext_standard_head;
+pub use php_c2rust_standard::ext_standard_head; // pure-Rust line: crates/standard
 pub mod zend_system_id;
 pub use php_c2rust_uri::ext_uri_php_uri; // pure-Rust line: crates/uri
 pub use php_c2rust_uri::ext_uri_php_uri_common; // pure-Rust line: crates/uri
@@ -136,7 +136,7 @@ pub use php_c2rust_json::ext_json_encoder; // pure-Rust line: crates/json
 pub use php_c2rust_json::ext_json_parser; // pure-Rust line: crates/json
 pub use php_c2rust_json::ext_json_scanner; // pure-Rust line: crates/json
 pub use php_c2rust_pcre::ext_pcre; // pure-Rust line: crates/pcre
-pub mod ext_reflection;
+pub use php_c2rust_reflection::ext_reflection; // pure-Rust line: crates/reflection
 pub mod zend_alloc_shim;
 pub mod zend_alloc_shim_generated;
 pub mod zend_exceptions;

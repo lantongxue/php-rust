@@ -1,7 +1,7 @@
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs)
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
-use crate::zend_API::VaListImpl;
+use crate::valist::VaListImpl; // pure-Rust line round 12: local copy, see valist.rs
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).

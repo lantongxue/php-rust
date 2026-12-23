@@ -4487,7 +4487,7 @@ unsafe extern "C" fn php_bin2hex(
         &raw mut (*result).val as *mut ::core::ffi::c_char as *mut u8,
         oldlen.wrapping_mul(2),
     );
-    php_c2rust_standard::string_codec_core::hex_encode(input, out);
+    crate::string_codec_core::hex_encode(input, out);
     *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(out.len() as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     result
@@ -4503,7 +4503,7 @@ unsafe extern "C" fn php_hex2bin(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
         target_length,
     );
-    if !php_c2rust_standard::string_codec_core::hex_decode(input, out) {
+    if !crate::string_codec_core::hex_decode(input, out) {
         zend_string_efree(str);
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -5808,9 +5808,9 @@ pub unsafe extern "C" fn zif_wordwrap(
         let output = ::core::slice::from_raw_parts_mut(
             (&raw mut (*newtext).val).cast::<u8>(), input_len,
         );
-        php_c2rust_standard::wordwrap_core::replace_spaces(output, width, separator[0]);
+        crate::wordwrap_core::replace_spaces(output, width, separator[0]);
     } else {
-        use php_c2rust_standard::wordwrap_core::{append, Scanner};
+        use crate::wordwrap_core::{append, Scanner};
         let input = ::core::slice::from_raw_parts(input_ptr, input_len);
         let mut remaining_breaks;
         if width > 0 {
@@ -5824,7 +5824,7 @@ pub unsafe extern "C" fn zif_wordwrap(
             return;
         }
         let mut scan = Scanner::default();
-        let prefix = php_c2rust_standard::wordwrap_core::comparison_prefix(separator);
+        let prefix = crate::wordwrap_core::comparison_prefix(separator);
         let mut written = 0;
         let mut alloced = (*newtext).len + 1;
         while scan.pos < input_len {
@@ -7482,7 +7482,7 @@ pub unsafe extern "C" fn zif_str_increment(
         (*str).len + 1,
     );
     (*incremented).len =
-        php_c2rust_standard::string_codec_core::str_increment(input, out);
+        crate::string_codec_core::str_increment(input, out);
     *(&raw mut (*incremented).val as *mut ::core::ffi::c_char)
         .offset((*incremented).len as isize) = '\0' as i32 as ::core::ffi::c_char;
     let mut __z_1: *mut zval = return_value;
@@ -7589,7 +7589,7 @@ pub unsafe extern "C" fn zif_str_decrement(
         &raw mut (*decremented).val as *mut ::core::ffi::c_char as *mut u8,
         (*str).len,
     );
-    match php_c2rust_standard::string_codec_core::str_decrement(input, out) {
+    match crate::string_codec_core::str_decrement(input, out) {
         None => {
             zend_string_efree(decremented as *mut zend_string);
             zend_argument_value_error(
@@ -7634,7 +7634,7 @@ pub unsafe extern "C" fn php_basename(
     let mut mb_reset = || {
         mblen(::core::ptr::null::<::core::ffi::c_char>(), 0 as size_t);
     };
-    match php_c2rust_standard::string_codec_core::basename_range(
+    match crate::string_codec_core::basename_range(
         path,
         suffix_slice,
         compiler_globals.ascii_compatible_locale,
@@ -7805,7 +7805,7 @@ unsafe extern "C" fn _zend_dirname(
     } else {
         ::core::slice::from_raw_parts_mut(&raw mut (*ret).val as *mut u8, (*str).len)
     };
-    let new_len = php_c2rust_standard::string_codec_core::dirname_levels(
+    let new_len = crate::string_codec_core::dirname_levels(
         input,
         levels as usize,
         out,
@@ -8190,7 +8190,7 @@ pub unsafe extern "C" fn zif_pathinfo(
             ::core::slice::from_raw_parts(&raw const (*ret).val as *const u8, (*ret).len)
         };
         if let Some(ext_start) =
-            php_c2rust_standard::string_codec_core::pathinfo_extension_start(base_slice)
+            crate::string_codec_core::pathinfo_extension_start(base_slice)
         {
             idx = (ext_start - 1) as ptrdiff_t;
             add_assoc_stringl(
@@ -8217,7 +8217,7 @@ pub unsafe extern "C" fn zif_pathinfo(
         } else {
             ::core::slice::from_raw_parts(&raw const (*ret).val as *const u8, (*ret).len)
         };
-        idx_0 = php_c2rust_standard::string_codec_core::pathinfo_filename_len(base_slice)
+        idx_0 = crate::string_codec_core::pathinfo_filename_len(base_slice)
             as ptrdiff_t;
         add_assoc_stringl(
             &raw mut tmp,
@@ -8279,7 +8279,7 @@ pub unsafe extern "C" fn php_stristr(
 ) -> *mut ::core::ffi::c_char {
     return zend_memnistr(s, t, t_len, s.offset(s_len as isize)) as *mut ::core::ffi::c_char;
 }
-use php_c2rust_standard::byte_span_core;
+use crate::byte_span_core;
 
 unsafe fn php_strspn_strcspn_common(
     haystack: *const ::core::ffi::c_char,
@@ -10625,7 +10625,7 @@ unsafe fn write_chunk_split(
         (&raw mut (*result).val).cast::<::core::mem::MaybeUninit<u8>>(),
         (*result).len + 1,
     );
-    php_c2rust_standard::chunk_split_core::write(source, width, separator, output);
+    crate::chunk_split_core::write(source, width, separator, output);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_chunk_split(
@@ -12444,7 +12444,7 @@ pub unsafe extern "C" fn zif_ucwords(
         }
     }
 }
-use php_c2rust_standard::byte_map_core;
+use crate::byte_map_core;
 
 unsafe fn php_byte_translation(
     from: *const ::core::ffi::c_char,
@@ -14354,7 +14354,7 @@ pub unsafe extern "C" fn zif_similar_text(
     sim = {
         let left = ::core::slice::from_raw_parts((&raw const (*t1).val).cast::<u8>(), (*t1).len);
         let right = ::core::slice::from_raw_parts((&raw const (*t2).val).cast::<u8>(), (*t2).len);
-        php_c2rust_standard::similar_text_core::score(left, right)
+        crate::similar_text_core::score(left, right)
     };
     if compute_percentage {
         let mut current_block_139: u64;
@@ -14991,7 +14991,7 @@ unsafe fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
         &raw const (*str).val as *const u8,
         (*str).len,
     );
-    let Some(offset) = php_c2rust_standard::string_codec_core::addslashes_first_escape(input)
+    let Some(offset) = crate::string_codec_core::addslashes_first_escape(input)
     else {
         return zend_string_copy(str as *mut zend_string) as *mut zend_string;
     };
@@ -15007,7 +15007,7 @@ unsafe fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
         capacity + 1,
     );
     let written =
-        php_c2rust_standard::string_codec_core::addslashes_write(input, offset, out);
+        crate::string_codec_core::addslashes_write(input, offset, out);
     out[written] = 0;
     if capacity.wrapping_sub(written) > 16 as size_t {
         zend_string_truncate(new_str as *mut zend_string, written, 0 as ::core::ffi::c_int != 0)
@@ -16101,7 +16101,7 @@ pub unsafe extern "C" fn zif_hebrev(
         &raw mut (*broken_str).val as *mut ::core::ffi::c_char as *mut u8,
         str_len,
     );
-    php_c2rust_standard::string_codec_core::hebrev(input, max_chars, heb, out);
+    crate::string_codec_core::hebrev(input, max_chars, heb, out);
     *(&raw mut (*broken_str).val as *mut ::core::ffi::c_char).offset(str_len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     _efree(heb_str as *mut ::core::ffi::c_void);
@@ -16222,7 +16222,7 @@ pub unsafe extern "C" fn zif_nl2br(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *const u8,
         (*str).len,
     );
-    repl_cnt = php_c2rust_standard::string_codec_core::nl2br_count(input);
+    repl_cnt = crate::string_codec_core::nl2br_count(input);
     if repl_cnt == 0 as size_t {
         let mut __z_1: *mut zval = return_value;
         let mut __s: *mut zend_string = str;
@@ -16255,7 +16255,7 @@ pub unsafe extern "C" fn zif_nl2br(
         target as *mut u8,
         (*str).len + repl_cnt * repl_len,
     );
-    php_c2rust_standard::string_codec_core::nl2br_write(input, is_xhtml, out);
+    crate::string_codec_core::nl2br_write(input, is_xhtml, out);
     *target.offset(out.len() as isize) = '\0' as i32 as ::core::ffi::c_char;
     let mut __z_2: *mut zval = return_value;
     let mut __s_0: *mut zend_string = result;
@@ -17046,7 +17046,7 @@ pub unsafe extern "C" fn php_strip_tags_ex(
     } else {
         Some(::core::slice::from_raw_parts(allow as *const u8, allow_len))
     };
-    php_c2rust_standard::string_codec_core::strip_tags(buf, allow_slice, allow_tag_spaces)
+    crate::string_codec_core::strip_tags(buf, allow_slice, allow_tag_spaces)
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_str_getcsv(
@@ -18603,7 +18603,7 @@ unsafe extern "C" fn php_str_rot13(str: *mut zend_string) -> *mut zend_string {
         &raw mut (*ret).val as *mut ::core::ffi::c_char as *mut u8,
         (*str).len,
     );
-    php_c2rust_standard::string_codec_core::rot13(input, out);
+    crate::string_codec_core::rot13(input, out);
     *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset((*str).len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     ret
@@ -19680,7 +19680,7 @@ unsafe extern "C" fn php_utf8_encode(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
         len.wrapping_mul(2),
     );
-    (*str).len = php_c2rust_standard::string_codec_core::latin1_to_utf8(input, out);
+    (*str).len = crate::string_codec_core::latin1_to_utf8(input, out);
     *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     zend_string_truncate(
@@ -19699,7 +19699,7 @@ unsafe extern "C" fn php_utf8_decode(
         &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
         len,
     );
-    (*str).len = php_c2rust_standard::string_codec_core::utf8_to_latin1(input, out);
+    (*str).len = crate::string_codec_core::utf8_to_latin1(input, out);
     *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     if (*str).len < len {

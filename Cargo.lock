@@ -120,6 +120,7 @@ dependencies = [
  "php-c2rust-phpdbg",
  "php-c2rust-random",
  "php-c2rust-redis",
+ "php-c2rust-reflection",
  "php-c2rust-spl",
  "php-c2rust-standard",
  "php-c2rust-uri",
@@ -399,6 +400,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-redis"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-reflection"
 version = "0.1.0"
 
 [[package]]

@@ -1,9 +1,15 @@
 //! ext/standard modules split out of the main crate in round
-//! 518 (same build-cell reason as crates/date; head,
-//! basic_functions, string and info stay in the main crate
-//! because harness/zend_alloc_shim reference their types).
-//! Symbols resolve through extern "C".
+//! 518 (same build-cell reason as crates/date). head,
+//! basic_functions, string and info joined in pure-Rust line
+//! round 12; harness/zend_alloc_shim type references resolve
+//! through the main crate re-exports. Symbols resolve through
+//! extern "C".
 
+pub mod valist;
+pub mod ext_standard_basic_functions;
+pub mod ext_standard_head;
+pub mod ext_standard_info;
+pub mod ext_standard_string;
 pub mod ext_standard_array;
 pub mod ext_standard_assert;
 pub mod ext_standard_base64;
