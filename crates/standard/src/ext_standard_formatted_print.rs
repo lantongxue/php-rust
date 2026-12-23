@@ -2578,51 +2578,21 @@ unsafe extern "C" fn php_sprintf_appendint(
     mut alignment: size_t,
     mut always_sign: ::core::ffi::c_int,
 ) {
-    let mut numbuf: [::core::ffi::c_char; 500] = [0; 500];
-    let mut magn: zend_ulong = 0;
-    let mut nmagn: zend_ulong = 0;
-    let mut i: ::core::ffi::c_uint =
-        (NUM_BUF_SIZE - 1 as ::core::ffi::c_int) as ::core::ffi::c_uint;
-    let mut neg: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-    if number < 0 as zend_long {
-        neg = 1 as ::core::ffi::c_uint;
-        magn = (-(number + 1 as zend_long) as zend_ulong).wrapping_add(1 as zend_ulong);
-    } else {
-        magn = number as zend_ulong;
-    }
+    let mut numbuf: [u8; 500] = [0; 500];
     if alignment == 0 as size_t && padding as ::core::ffi::c_int == '0' as i32 {
         padding = ' ' as i32 as ::core::ffi::c_char;
     }
-    numbuf[i as usize] = '\0' as i32 as ::core::ffi::c_char;
-    loop {
-        nmagn = magn.wrapping_div(10 as zend_ulong);
-        i = i.wrapping_sub(1);
-        numbuf[i as usize] = (magn.wrapping_sub(nmagn.wrapping_mul(10 as zend_ulong))
-            as ::core::ffi::c_uchar as ::core::ffi::c_int
-            + '0' as i32) as ::core::ffi::c_char;
-        magn = nmagn;
-        if !(magn > 0 as zend_ulong && i > 1 as ::core::ffi::c_uint) {
-            break;
-        }
-    }
-    if neg != 0 {
-        i = i.wrapping_sub(1);
-        numbuf[i as usize] = '-' as i32 as ::core::ffi::c_char;
-    } else if always_sign != 0 {
-        i = i.wrapping_sub(1);
-        numbuf[i as usize] = '+' as i32 as ::core::ffi::c_char;
-    }
+    let (i, neg) = crate::sprintf_core::format_int(number, always_sign != 0, &mut numbuf);
     php_sprintf_appendstring(
         buffer,
         pos,
-        (&raw mut numbuf as *mut ::core::ffi::c_char).offset(i as isize)
-            as *mut ::core::ffi::c_char,
+        numbuf.as_mut_ptr().add(i) as *mut ::core::ffi::c_char,
         width,
         0 as size_t,
         padding,
         alignment,
-        ((NUM_BUF_SIZE - 1 as ::core::ffi::c_int) as ::core::ffi::c_uint).wrapping_sub(i) as size_t,
-        neg != 0,
+        (NUM_BUF_SIZE as usize - 1 - i) as size_t,
+        neg,
         0 as ::core::ffi::c_int,
         always_sign,
     );
@@ -2636,37 +2606,20 @@ unsafe extern "C" fn php_sprintf_appenduint(
     mut padding: ::core::ffi::c_char,
     mut alignment: size_t,
 ) {
-    let mut numbuf: [::core::ffi::c_char; 500] = [0; 500];
-    let mut magn: zend_ulong = 0;
-    let mut nmagn: zend_ulong = 0;
-    let mut i: ::core::ffi::c_uint =
-        (NUM_BUF_SIZE - 1 as ::core::ffi::c_int) as ::core::ffi::c_uint;
-    magn = number;
+    let mut numbuf: [u8; 500] = [0; 500];
     if alignment == 0 as size_t && padding as ::core::ffi::c_int == '0' as i32 {
         padding = ' ' as i32 as ::core::ffi::c_char;
     }
-    numbuf[i as usize] = '\0' as i32 as ::core::ffi::c_char;
-    loop {
-        nmagn = magn.wrapping_div(10 as zend_ulong);
-        i = i.wrapping_sub(1);
-        numbuf[i as usize] = (magn.wrapping_sub(nmagn.wrapping_mul(10 as zend_ulong))
-            as ::core::ffi::c_uchar as ::core::ffi::c_int
-            + '0' as i32) as ::core::ffi::c_char;
-        magn = nmagn;
-        if !(magn > 0 as zend_ulong && i > 0 as ::core::ffi::c_uint) {
-            break;
-        }
-    }
+    let i = crate::sprintf_core::format_uint(number, &mut numbuf);
     php_sprintf_appendstring(
         buffer,
         pos,
-        (&raw mut numbuf as *mut ::core::ffi::c_char).offset(i as isize)
-            as *mut ::core::ffi::c_char,
+        numbuf.as_mut_ptr().add(i) as *mut ::core::ffi::c_char,
         width,
         0 as size_t,
         padding,
         alignment,
-        ((NUM_BUF_SIZE - 1 as ::core::ffi::c_int) as ::core::ffi::c_uint).wrapping_sub(i) as size_t,
+        (NUM_BUF_SIZE as usize - 1 - i) as size_t,
         false_0 != 0,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
@@ -2849,31 +2802,18 @@ unsafe extern "C" fn php_sprintf_append2n(
     mut chartable: *const ::core::ffi::c_char,
     mut expprec: ::core::ffi::c_int,
 ) {
-    let mut numbuf: [::core::ffi::c_char; 500] = [0; 500];
-    let mut num: zend_ulong = 0;
-    let mut i: zend_ulong = (NUM_BUF_SIZE - 1 as ::core::ffi::c_int) as zend_ulong;
-    let mut andbits: ::core::ffi::c_int =
-        ((1 as ::core::ffi::c_int) << n) - 1 as ::core::ffi::c_int;
-    num = number as zend_ulong;
-    numbuf[i as usize] = '\0' as i32 as ::core::ffi::c_char;
-    loop {
-        i = i.wrapping_sub(1);
-        numbuf[i as usize] = *chartable.offset((num & andbits as zend_ulong) as isize);
-        num >>= n;
-        if !(num > 0 as zend_ulong) {
-            break;
-        }
-    }
+    let mut numbuf: [u8; 500] = [0; 500];
+    let table = ::core::slice::from_raw_parts(chartable as *const u8, 1usize << n);
+    let i = crate::sprintf_core::format_2n(number, n as u32, table, &mut numbuf);
     php_sprintf_appendstring(
         buffer,
         pos,
-        (&raw mut numbuf as *mut ::core::ffi::c_char).offset(i as isize)
-            as *mut ::core::ffi::c_char,
+        numbuf.as_mut_ptr().add(i) as *mut ::core::ffi::c_char,
         width,
         0 as size_t,
         padding,
         alignment,
-        ((NUM_BUF_SIZE - 1 as ::core::ffi::c_int) as size_t).wrapping_sub(i as size_t),
+        (NUM_BUF_SIZE as usize - 1 - i) as size_t,
         false_0 != 0,
         expprec,
         0 as ::core::ffi::c_int,
