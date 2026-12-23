@@ -9346,26 +9346,14 @@ pub unsafe extern "C" fn zend_binary_strcmp(
     mut s2: *const ::core::ffi::c_char,
     mut len2: size_t,
 ) -> ::core::ffi::c_int {
-    let mut retval: ::core::ffi::c_int = 0;
+    // pure-Rust line: logic in forbid zend_binary_strcmp_core.
     if s1 == s2 {
         return 0 as ::core::ffi::c_int;
     }
-    retval = memcmp(
-        s1 as *const ::core::ffi::c_void,
-        s2 as *const ::core::ffi::c_void,
-        if len1 < len2 { len1 } else { len2 },
+    return crate::zend_binary_strcmp_core::binary_strcmp(
+        ::core::slice::from_raw_parts(s1 as *const u8, len1),
+        ::core::slice::from_raw_parts(s2 as *const u8, len2),
     );
-    if retval == 0 {
-        return if len1 == len2 {
-            0 as ::core::ffi::c_int
-        } else if len1 < len2 {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            1 as ::core::ffi::c_int
-        }
-    } else {
-        return retval
-    };
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_binary_strncmp(
@@ -9375,36 +9363,14 @@ pub unsafe extern "C" fn zend_binary_strncmp(
     mut len2: size_t,
     mut length: size_t,
 ) -> ::core::ffi::c_int {
-    let mut retval: ::core::ffi::c_int = 0;
     if s1 == s2 {
         return 0 as ::core::ffi::c_int;
     }
-    retval = memcmp(
-        s1 as *const ::core::ffi::c_void,
-        s2 as *const ::core::ffi::c_void,
-        if length < (if len1 < len2 { len1 } else { len2 }) {
-            length
-        } else if len1 < len2 {
-            len1
-        } else {
-            len2
-        },
+    return crate::zend_binary_strcmp_core::binary_strncmp(
+        ::core::slice::from_raw_parts(s1 as *const u8, len1),
+        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        length,
     );
-    if retval == 0 {
-        return if (if length < len1 { length } else { len1 })
-            == (if length < len2 { length } else { len2 })
-        {
-            0 as ::core::ffi::c_int
-        } else if (if length < len1 { length } else { len1 })
-            < (if length < len2 { length } else { len2 })
-        {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            1 as ::core::ffi::c_int
-        }
-    } else {
-        return retval
-    };
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_binary_strcasecmp(
@@ -9413,38 +9379,15 @@ pub unsafe extern "C" fn zend_binary_strcasecmp(
     mut s2: *const ::core::ffi::c_char,
     mut len2: size_t,
 ) -> ::core::ffi::c_int {
-    let mut len: size_t = 0;
-    let mut c1: ::core::ffi::c_int = 0;
-    let mut c2: ::core::ffi::c_int = 0;
     if s1 == s2 {
         return 0 as ::core::ffi::c_int;
     }
-    len = if len1 < len2 { len1 } else { len2 };
-    loop {
-        let fresh21 = len;
-        len = len.wrapping_sub(1);
-        if !(fresh21 != 0) {
-            break;
-        }
-        let fresh22 = s1;
-        s1 = s1.offset(1);
-        c1 = zend_tolower_map[*(fresh22 as *mut ::core::ffi::c_uchar) as usize]
-            as ::core::ffi::c_int;
-        let fresh23 = s2;
-        s2 = s2.offset(1);
-        c2 = zend_tolower_map[*(fresh23 as *mut ::core::ffi::c_uchar) as usize]
-            as ::core::ffi::c_int;
-        if c1 != c2 {
-            return c1 - c2;
-        }
-    }
-    return if len1 == len2 {
-        0 as ::core::ffi::c_int
-    } else if len1 < len2 {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        1 as ::core::ffi::c_int
-    };
+    let tolower = |c: u8| -> ::core::ffi::c_int { zend_tolower_map[c as usize] as ::core::ffi::c_int };
+    return crate::zend_binary_strcmp_core::binary_strcasecmp(
+        ::core::slice::from_raw_parts(s1 as *const u8, len1),
+        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        &tolower,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_binary_strncasecmp(
@@ -9454,48 +9397,16 @@ pub unsafe extern "C" fn zend_binary_strncasecmp(
     mut len2: size_t,
     mut length: size_t,
 ) -> ::core::ffi::c_int {
-    let mut len: size_t = 0;
-    let mut c1: ::core::ffi::c_int = 0;
-    let mut c2: ::core::ffi::c_int = 0;
     if s1 == s2 {
         return 0 as ::core::ffi::c_int;
     }
-    len = if length < (if len1 < len2 { len1 } else { len2 }) {
-        length
-    } else if len1 < len2 {
-        len1
-    } else {
-        len2
-    };
-    loop {
-        let fresh32 = len;
-        len = len.wrapping_sub(1);
-        if !(fresh32 != 0) {
-            break;
-        }
-        let fresh33 = s1;
-        s1 = s1.offset(1);
-        c1 = zend_tolower_map[*(fresh33 as *mut ::core::ffi::c_uchar) as usize]
-            as ::core::ffi::c_int;
-        let fresh34 = s2;
-        s2 = s2.offset(1);
-        c2 = zend_tolower_map[*(fresh34 as *mut ::core::ffi::c_uchar) as usize]
-            as ::core::ffi::c_int;
-        if c1 != c2 {
-            return c1 - c2;
-        }
-    }
-    return if (if length < len1 { length } else { len1 })
-        == (if length < len2 { length } else { len2 })
-    {
-        0 as ::core::ffi::c_int
-    } else if (if length < len1 { length } else { len1 })
-        < (if length < len2 { length } else { len2 })
-    {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        1 as ::core::ffi::c_int
-    };
+    let tolower = |c: u8| -> ::core::ffi::c_int { zend_tolower_map[c as usize] as ::core::ffi::c_int };
+    return crate::zend_binary_strcmp_core::binary_strncasecmp(
+        ::core::slice::from_raw_parts(s1 as *const u8, len1),
+        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        length,
+        &tolower,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_binary_strcasecmp_l(
@@ -9504,94 +9415,18 @@ pub unsafe extern "C" fn zend_binary_strcasecmp_l(
     mut s2: *const ::core::ffi::c_char,
     mut len2: size_t,
 ) -> ::core::ffi::c_int {
-    let mut len: size_t = 0;
-    let mut c1: ::core::ffi::c_int = 0;
-    let mut c2: ::core::ffi::c_int = 0;
     if s1 == s2 {
         return 0 as ::core::ffi::c_int;
     }
-    len = if len1 < len2 { len1 } else { len2 };
-    loop {
-        let fresh35 = len;
-        len = len.wrapping_sub(1);
-        if !(fresh35 != 0) {
-            break;
-        }
-        c1 = ({
-            let mut __res: ::core::ffi::c_int = 0;
-            if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
-                    let fresh36 = s1;
-                    s1 = s1.offset(1);
-                    let mut __c: ::core::ffi::c_int = *fresh36 as ::core::ffi::c_uchar
-                        as ::core::ffi::c_int;
-                    __res = (if __c < -(128 as ::core::ffi::c_int)
-                        || __c > 255 as ::core::ffi::c_int
-                    {
-                        __c as __int32_t
-                    } else {
-                        *(*__ctype_tolower_loc()).offset(__c as isize)
-                    }) as ::core::ffi::c_int;
-                } else {
-                    let fresh37 = s1;
-                    s1 = s1.offset(1);
-                    __res = tolower(
-                        *fresh37 as ::core::ffi::c_uchar as ::core::ffi::c_int,
-                    );
-                }
-            } else {
-                let fresh38 = s1;
-                s1 = s1.offset(1);
-                __res = *(*__ctype_tolower_loc())
-                    .offset(
-                        *fresh38 as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
-                    ) as ::core::ffi::c_int;
-            }
-            __res
-        });
-        c2 = ({
-            let mut __res: ::core::ffi::c_int = 0;
-            if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
-                    let fresh39 = s2;
-                    s2 = s2.offset(1);
-                    let mut __c: ::core::ffi::c_int = *fresh39 as ::core::ffi::c_uchar
-                        as ::core::ffi::c_int;
-                    __res = (if __c < -(128 as ::core::ffi::c_int)
-                        || __c > 255 as ::core::ffi::c_int
-                    {
-                        __c as __int32_t
-                    } else {
-                        *(*__ctype_tolower_loc()).offset(__c as isize)
-                    }) as ::core::ffi::c_int;
-                } else {
-                    let fresh40 = s2;
-                    s2 = s2.offset(1);
-                    __res = tolower(
-                        *fresh40 as ::core::ffi::c_uchar as ::core::ffi::c_int,
-                    );
-                }
-            } else {
-                let fresh41 = s2;
-                s2 = s2.offset(1);
-                __res = *(*__ctype_tolower_loc())
-                    .offset(
-                        *fresh41 as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
-                    ) as ::core::ffi::c_int;
-            }
-            __res
-        });
-        if c1 != c2 {
-            return c1 - c2;
-        }
-    }
-    return if len1 == len2 {
-        0 as ::core::ffi::c_int
-    } else if len1 < len2 {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        1 as ::core::ffi::c_int
+    // Locale tolower via __ctype_tolower_loc, as the C code.
+    let tolower = |c: u8| -> ::core::ffi::c_int {
+        *(*__ctype_tolower_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
     };
+    return crate::zend_binary_strcmp_core::binary_strcasecmp(
+        ::core::slice::from_raw_parts(s1 as *const u8, len1),
+        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        &tolower,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_binary_strncasecmp_l(
@@ -9601,104 +9436,18 @@ pub unsafe extern "C" fn zend_binary_strncasecmp_l(
     mut len2: size_t,
     mut length: size_t,
 ) -> ::core::ffi::c_int {
-    let mut len: size_t = 0;
-    let mut c1: ::core::ffi::c_int = 0;
-    let mut c2: ::core::ffi::c_int = 0;
     if s1 == s2 {
         return 0 as ::core::ffi::c_int;
     }
-    len = if length < (if len1 < len2 { len1 } else { len2 }) {
-        length
-    } else if len1 < len2 {
-        len1
-    } else {
-        len2
+    let tolower = |c: u8| -> ::core::ffi::c_int {
+        *(*__ctype_tolower_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
     };
-    loop {
-        let fresh42 = len;
-        len = len.wrapping_sub(1);
-        if !(fresh42 != 0) {
-            break;
-        }
-        c1 = ({
-            let mut __res: ::core::ffi::c_int = 0;
-            if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
-                    let fresh43 = s1;
-                    s1 = s1.offset(1);
-                    let mut __c: ::core::ffi::c_int = *fresh43 as ::core::ffi::c_uchar
-                        as ::core::ffi::c_int;
-                    __res = (if __c < -(128 as ::core::ffi::c_int)
-                        || __c > 255 as ::core::ffi::c_int
-                    {
-                        __c as __int32_t
-                    } else {
-                        *(*__ctype_tolower_loc()).offset(__c as isize)
-                    }) as ::core::ffi::c_int;
-                } else {
-                    let fresh44 = s1;
-                    s1 = s1.offset(1);
-                    __res = tolower(
-                        *fresh44 as ::core::ffi::c_uchar as ::core::ffi::c_int,
-                    );
-                }
-            } else {
-                let fresh45 = s1;
-                s1 = s1.offset(1);
-                __res = *(*__ctype_tolower_loc())
-                    .offset(
-                        *fresh45 as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
-                    ) as ::core::ffi::c_int;
-            }
-            __res
-        });
-        c2 = ({
-            let mut __res: ::core::ffi::c_int = 0;
-            if ::core::mem::size_of::<::core::ffi::c_uchar>() as usize > 1 as usize {
-                if 0 != 0 {
-                    let fresh46 = s2;
-                    s2 = s2.offset(1);
-                    let mut __c: ::core::ffi::c_int = *fresh46 as ::core::ffi::c_uchar
-                        as ::core::ffi::c_int;
-                    __res = (if __c < -(128 as ::core::ffi::c_int)
-                        || __c > 255 as ::core::ffi::c_int
-                    {
-                        __c as __int32_t
-                    } else {
-                        *(*__ctype_tolower_loc()).offset(__c as isize)
-                    }) as ::core::ffi::c_int;
-                } else {
-                    let fresh47 = s2;
-                    s2 = s2.offset(1);
-                    __res = tolower(
-                        *fresh47 as ::core::ffi::c_uchar as ::core::ffi::c_int,
-                    );
-                }
-            } else {
-                let fresh48 = s2;
-                s2 = s2.offset(1);
-                __res = *(*__ctype_tolower_loc())
-                    .offset(
-                        *fresh48 as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
-                    ) as ::core::ffi::c_int;
-            }
-            __res
-        });
-        if c1 != c2 {
-            return c1 - c2;
-        }
-    }
-    return if (if length < len1 { length } else { len1 })
-        == (if length < len2 { length } else { len2 })
-    {
-        0 as ::core::ffi::c_int
-    } else if (if length < len1 { length } else { len1 })
-        < (if length < len2 { length } else { len2 })
-    {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        1 as ::core::ffi::c_int
-    };
+    return crate::zend_binary_strcmp_core::binary_strncasecmp(
+        ::core::slice::from_raw_parts(s1 as *const u8, len1),
+        ::core::slice::from_raw_parts(s2 as *const u8, len2),
+        length,
+        &tolower,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_binary_zval_strcmp(
