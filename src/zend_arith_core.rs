@@ -189,12 +189,50 @@ pub fn not_bytes(dst: &mut [u8], src: &[u8]) {
     }
 }
 
+/// Bitwise or/and/xor on longs and on string bytes
+/// (bitwise_or/and/xor_function). String form: dst has the
+/// longer operand's length; bytes past the shorter operand
+/// copy through from the longer, as upstream (its memcpy
+/// also writes the NUL terminator, kept in the adapter).
+#[derive(Debug, PartialEq, Clone, Copy)]
+pub enum BitwiseOp {
+    Or,
+    And,
+    Xor,
+}
+
+pub fn bitwise_op_long(op: BitwiseOp, a: i64, b: i64) -> i64 {
+    match op {
+        BitwiseOp::Or => a | b,
+        BitwiseOp::And => a & b,
+        BitwiseOp::Xor => a ^ b,
+    }
+}
+
+pub fn bitwise_op_byte(op: BitwiseOp, a: u8, b: u8) -> u8 {
+    match op {
+        BitwiseOp::Or => a | b,
+        BitwiseOp::And => a & b,
+        BitwiseOp::Xor => a ^ b,
+    }
+}
+
+pub fn bitwise_bytes(op: BitwiseOp, dst: &mut [u8], longer: &[u8], shorter: &[u8]) {
+    for i in 0..dst.len() {
+        dst[i] = if i < shorter.len() {
+            bitwise_op_byte(op, longer[i], shorter[i])
+        } else {
+            longer[i]
+        };
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         add_long, dec_long, div_long, inc_long, mod_long, mul_long, pow_long, shift_left_long,
-        bitwise_not_decision, not_bytes, not_long, shift_right_long, sub_long,
-        BitwiseNotDecision,
+        bitwise_bytes, bitwise_not_decision, bitwise_op_byte, bitwise_op_long, not_bytes, not_long, shift_right_long, sub_long,
+        BitwiseNotDecision, BitwiseOp,
         ArithResult,
     };
 
@@ -289,5 +327,18 @@ mod tests {
         let mut dst = [0u8; 4];
         not_bytes(&mut dst, &[0, 0xff, 0x0f, b'a']);
         assert_eq!(dst, [0xff, 0, 0xf0, !b'a']);
+    }
+
+    #[test]
+    fn bitwise_op_vectors() {
+        assert_eq!(bitwise_op_long(BitwiseOp::Or, 0b1010, 0b0101), 0b1111);
+        assert_eq!(bitwise_op_long(BitwiseOp::And, 0b1010, 0b0101), 0);
+        assert_eq!(bitwise_op_long(BitwiseOp::Xor, -1, 0), -1);
+        assert_eq!(bitwise_op_byte(BitwiseOp::Xor, 0xff, 0x0f), 0xf0);
+        let mut dst = [0u8; 4];
+        bitwise_bytes(BitwiseOp::Or, &mut dst, b"abcd", b"xy");
+        assert_eq!(&dst, b"y{cd");
+        bitwise_bytes(BitwiseOp::And, &mut dst[..2], b"abcd", b"xy");
+        assert_eq!(&dst[..2], b"``");
     }
 }

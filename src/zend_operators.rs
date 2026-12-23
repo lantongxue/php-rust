@@ -5871,7 +5871,7 @@ pub unsafe extern "C" fn bitwise_or_function(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut __z: *mut zval = result;
-        (*__z).value.lval = (*op1).value.lval | (*op2).value.lval;
+        (*__z).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::Or, (*op1).value.lval, (*op2).value.lval);
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return SUCCESS;
     }
@@ -5900,14 +5900,11 @@ pub unsafe extern "C" fn bitwise_or_function(
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 && (*(*op1).value.str_0).len == 1 as size_t
             {
-                let mut or: zend_uchar = (*(&raw mut (*(*op1).value.str_0).val
-                    as *mut ::core::ffi::c_char) as ::core::ffi::c_int
-                    | *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char)
-                        as ::core::ffi::c_int) as zend_uchar;
+                let mut __b: zend_uchar = crate::zend_arith_core::bitwise_op_byte(crate::zend_arith_core::BitwiseOp::Or, *(&raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char) as u8, *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char) as u8);
                 if result == op1 {
                     zval_ptr_dtor_str(result as *mut zval);
                 }
-                let mut _c: ::core::ffi::c_char = or as ::core::ffi::c_char;
+                let mut _c: ::core::ffi::c_char = __b as ::core::ffi::c_char;
                 let mut __z_0: *mut zval = result;
                 let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar
                     as usize];
@@ -5925,24 +5922,24 @@ pub unsafe extern "C" fn bitwise_or_function(
             (*(*longer).value.str_0).len,
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-        i = 0 as size_t;
-        while i < (*(*shorter).value.str_0).len {
-            *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize) = (*(&raw mut (*(*longer)
-                .value
-                .str_0)
-                .val as *mut ::core::ffi::c_char)
-                .offset(i as isize) as ::core::ffi::c_int
-                | *(&raw mut (*(*shorter).value.str_0).val as *mut ::core::ffi::c_char)
-                    .offset(i as isize) as ::core::ffi::c_int) as ::core::ffi::c_char;
-            i = i.wrapping_add(1);
-        }
-        memcpy(
-            (&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize)
-                as *mut ::core::ffi::c_void,
-            (&raw mut (*(*longer).value.str_0).val as *mut ::core::ffi::c_char)
-                .offset(i as isize) as *const ::core::ffi::c_void,
-            (*(*longer).value.str_0).len.wrapping_sub(i).wrapping_add(1 as size_t),
+        // pure-Rust line: byte kernel in forbid zend_arith_core.
+        crate::zend_arith_core::bitwise_bytes(
+            crate::zend_arith_core::BitwiseOp::Or,
+            ::core::slice::from_raw_parts_mut(
+                &raw mut (*str).val as *mut u8,
+                (*(*longer).value.str_0).len,
+            ),
+            ::core::slice::from_raw_parts(
+                &raw mut (*(*longer).value.str_0).val as *const u8,
+                (*(*longer).value.str_0).len,
+            ),
+            ::core::slice::from_raw_parts(
+                &raw mut (*(*shorter).value.str_0).val as *const u8,
+                (*(*shorter).value.str_0).len,
+            ),
         );
+        *(&raw mut (*str).val as *mut ::core::ffi::c_char)
+            .offset((*(*longer).value.str_0).len as isize) = 0 as ::core::ffi::c_char;
         if result == op1 {
             zval_ptr_dtor_str(result as *mut zval);
         }
@@ -6034,7 +6031,7 @@ pub unsafe extern "C" fn bitwise_or_function(
         zval_ptr_dtor(result as *mut zval);
     }
     let mut __z_2: *mut zval = result;
-    (*__z_2).value.lval = op1_lval | op2_lval;
+    (*__z_2).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::Or, op1_lval, op2_lval);
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
@@ -6052,7 +6049,7 @@ pub unsafe extern "C" fn bitwise_and_function(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut __z: *mut zval = result;
-        (*__z).value.lval = (*op1).value.lval & (*op2).value.lval;
+        (*__z).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::And, (*op1).value.lval, (*op2).value.lval);
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return SUCCESS;
     }
@@ -6080,14 +6077,11 @@ pub unsafe extern "C" fn bitwise_and_function(
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 && (*(*op1).value.str_0).len == 1 as size_t
             {
-                let mut and: zend_uchar = (*(&raw mut (*(*op1).value.str_0).val
-                    as *mut ::core::ffi::c_char) as ::core::ffi::c_int
-                    & *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char)
-                        as ::core::ffi::c_int) as zend_uchar;
+                let mut __b: zend_uchar = crate::zend_arith_core::bitwise_op_byte(crate::zend_arith_core::BitwiseOp::And, *(&raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char) as u8, *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char) as u8);
                 if result == op1 {
                     zval_ptr_dtor_str(result as *mut zval);
                 }
-                let mut _c: ::core::ffi::c_char = and as ::core::ffi::c_char;
+                let mut _c: ::core::ffi::c_char = __b as ::core::ffi::c_char;
                 let mut __z_0: *mut zval = result;
                 let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar
                     as usize];
@@ -6105,19 +6099,24 @@ pub unsafe extern "C" fn bitwise_and_function(
             (*(*shorter).value.str_0).len,
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-        i = 0 as size_t;
-        while i < (*(*shorter).value.str_0).len {
-            *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize) = (*(&raw mut (*(*shorter)
-                .value
-                .str_0)
-                .val as *mut ::core::ffi::c_char)
-                .offset(i as isize) as ::core::ffi::c_int
-                & *(&raw mut (*(*longer).value.str_0).val as *mut ::core::ffi::c_char)
-                    .offset(i as isize) as ::core::ffi::c_int) as ::core::ffi::c_char;
-            i = i.wrapping_add(1);
-        }
-        *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize) = 0
-            as ::core::ffi::c_char;
+        // pure-Rust line: byte kernel in forbid zend_arith_core.
+        crate::zend_arith_core::bitwise_bytes(
+            crate::zend_arith_core::BitwiseOp::And,
+            ::core::slice::from_raw_parts_mut(
+                &raw mut (*str).val as *mut u8,
+                (*(*shorter).value.str_0).len,
+            ),
+            ::core::slice::from_raw_parts(
+                &raw mut (*(*longer).value.str_0).val as *const u8,
+                (*(*longer).value.str_0).len,
+            ),
+            ::core::slice::from_raw_parts(
+                &raw mut (*(*shorter).value.str_0).val as *const u8,
+                (*(*shorter).value.str_0).len,
+            ),
+        );
+        *(&raw mut (*str).val as *mut ::core::ffi::c_char)
+            .offset((*(*shorter).value.str_0).len as isize) = 0 as ::core::ffi::c_char;
         if result == op1 {
             zval_ptr_dtor_str(result as *mut zval);
         }
@@ -6209,7 +6208,7 @@ pub unsafe extern "C" fn bitwise_and_function(
         zval_ptr_dtor(result as *mut zval);
     }
     let mut __z_2: *mut zval = result;
-    (*__z_2).value.lval = op1_lval & op2_lval;
+    (*__z_2).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::And, op1_lval, op2_lval);
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
@@ -6227,7 +6226,7 @@ pub unsafe extern "C" fn bitwise_xor_function(
             as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         let mut __z: *mut zval = result;
-        (*__z).value.lval = (*op1).value.lval ^ (*op2).value.lval;
+        (*__z).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::Xor, (*op1).value.lval, (*op2).value.lval);
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return SUCCESS;
     }
@@ -6255,14 +6254,11 @@ pub unsafe extern "C" fn bitwise_xor_function(
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 && (*(*op1).value.str_0).len == 1 as size_t
             {
-                let mut xor: zend_uchar = (*(&raw mut (*(*op1).value.str_0).val
-                    as *mut ::core::ffi::c_char) as ::core::ffi::c_int
-                    ^ *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char)
-                        as ::core::ffi::c_int) as zend_uchar;
+                let mut __b: zend_uchar = crate::zend_arith_core::bitwise_op_byte(crate::zend_arith_core::BitwiseOp::Xor, *(&raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char) as u8, *(&raw mut (*(*op2).value.str_0).val as *mut ::core::ffi::c_char) as u8);
                 if result == op1 {
                     zval_ptr_dtor_str(result as *mut zval);
                 }
-                let mut _c: ::core::ffi::c_char = xor as ::core::ffi::c_char;
+                let mut _c: ::core::ffi::c_char = __b as ::core::ffi::c_char;
                 let mut __z_0: *mut zval = result;
                 let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar
                     as usize];
@@ -6280,19 +6276,24 @@ pub unsafe extern "C" fn bitwise_xor_function(
             (*(*shorter).value.str_0).len,
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-        i = 0 as size_t;
-        while i < (*(*shorter).value.str_0).len {
-            *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize) = (*(&raw mut (*(*shorter)
-                .value
-                .str_0)
-                .val as *mut ::core::ffi::c_char)
-                .offset(i as isize) as ::core::ffi::c_int
-                ^ *(&raw mut (*(*longer).value.str_0).val as *mut ::core::ffi::c_char)
-                    .offset(i as isize) as ::core::ffi::c_int) as ::core::ffi::c_char;
-            i = i.wrapping_add(1);
-        }
-        *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize) = 0
-            as ::core::ffi::c_char;
+        // pure-Rust line: byte kernel in forbid zend_arith_core.
+        crate::zend_arith_core::bitwise_bytes(
+            crate::zend_arith_core::BitwiseOp::Xor,
+            ::core::slice::from_raw_parts_mut(
+                &raw mut (*str).val as *mut u8,
+                (*(*shorter).value.str_0).len,
+            ),
+            ::core::slice::from_raw_parts(
+                &raw mut (*(*longer).value.str_0).val as *const u8,
+                (*(*longer).value.str_0).len,
+            ),
+            ::core::slice::from_raw_parts(
+                &raw mut (*(*shorter).value.str_0).val as *const u8,
+                (*(*shorter).value.str_0).len,
+            ),
+        );
+        *(&raw mut (*str).val as *mut ::core::ffi::c_char)
+            .offset((*(*shorter).value.str_0).len as isize) = 0 as ::core::ffi::c_char;
         if result == op1 {
             zval_ptr_dtor_str(result as *mut zval);
         }
@@ -6384,7 +6385,7 @@ pub unsafe extern "C" fn bitwise_xor_function(
         zval_ptr_dtor(result as *mut zval);
     }
     let mut __z_2: *mut zval = result;
-    (*__z_2).value.lval = op1_lval ^ op2_lval;
+    (*__z_2).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::Xor, op1_lval, op2_lval);
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
