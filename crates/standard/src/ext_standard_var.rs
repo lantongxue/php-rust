@@ -4171,34 +4171,48 @@ pub unsafe extern "C" fn php_var_export_ex(
     loop {
         match zval_get_type(struc) as ::core::ffi::c_int {
             IS_FALSE => {
+                let lit = crate::var_core::export_scalar_literal(
+                    zval_get_type(struc) as i32,
+                )
+                .expect("export scalar literal");
                 smart_str_appendl(
                     buf,
-                    b"false\0" as *const u8 as *const ::core::ffi::c_char,
-                    5 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 current_block_250 = 14800950693471784367;
                 break;
             }
             IS_TRUE => {
+                let lit = crate::var_core::export_scalar_literal(
+                    zval_get_type(struc) as i32,
+                )
+                .expect("export scalar literal");
                 smart_str_appendl(
                     buf,
-                    b"true\0" as *const u8 as *const ::core::ffi::c_char,
-                    4 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 current_block_250 = 14800950693471784367;
                 break;
             }
             IS_NULL => {
+                let lit = crate::var_core::export_scalar_literal(
+                    zval_get_type(struc) as i32,
+                )
+                .expect("export scalar literal");
                 smart_str_appendl(
                     buf,
-                    b"NULL\0" as *const u8 as *const ::core::ffi::c_char,
-                    4 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 current_block_250 = 14800950693471784367;
                 break;
             }
             IS_LONG => {
-                if (*struc).value.lval == ZEND_LONG_MIN as zend_long {
+                if crate::var_core::export_long_decision((*struc).value.lval)
+                        == crate::var_core::ExportLongDecision::MinPlusOneThenMinusOne
+                    {
                     current_block_250 = 3640593987805443782;
                     break;
                 } else {
@@ -4242,10 +4256,11 @@ pub unsafe extern "C" fn php_var_export_ex(
                 myht = (*struc).value.arr as *mut HashTable;
                 if zval_gc_flags((*myht).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
                     if zval_gc_flags((*myht).gc.u.type_info) & GC_PROTECTED as uint32_t != 0 {
+                        let lit = crate::var_core::export_circular_literal();
                         smart_str_appendl(
                             buf,
-                            b"NULL\0" as *const u8 as *const ::core::ffi::c_char,
-                            4 as size_t,
+                            lit.as_ptr() as *const ::core::ffi::c_char,
+                            lit.len() as size_t,
                         );
                         zend_error(
                             E_WARNING,

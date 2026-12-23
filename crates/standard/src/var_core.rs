@@ -174,9 +174,42 @@ pub fn debug_unknown_literal() -> &'static [u8] {
     b"UNKNOWN:0\n\0"
 }
 
+/// php_var_export_ex scalar literals (no NUL; adapter appends
+/// with the returned length).
+pub fn export_scalar_literal(zval_type: i32) -> Option<&'static [u8]> {
+    Some(match zval_type {
+        2 => b"false",  // IS_FALSE
+        3 => b"true",   // IS_TRUE
+        1 => b"NULL",   // IS_NULL
+        _ => return None,
+    })
+}
+
+/// php_var_export_ex IS_LONG dispatch: ZEND_LONG_MIN is emitted
+/// as (ZEND_LONG_MIN + 1) followed by "-1" so the exported code
+/// parses back; every other long appends directly.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ExportLongDecision {
+    MinPlusOneThenMinusOne,
+    Direct,
+}
+
+pub fn export_long_decision(val: i64) -> ExportLongDecision {
+    if val == i64::MIN {
+        ExportLongDecision::MinPlusOneThenMinusOne
+    } else {
+        ExportLongDecision::Direct
+    }
+}
+
+/// php_var_export_ex circular array/object literal.
+pub fn export_circular_literal() -> &'static [u8] {
+    b"NULL"
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, SerializeRepeatDecision};
+    use super::{serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -258,5 +291,17 @@ mod tests {
         assert_eq!(debug_string_tail(true), b"\" refcount(%u)\n\0");
         assert_eq!(debug_string_tail(false), b"\" interned\n\0");
         assert_eq!(debug_unknown_literal(), b"UNKNOWN:0\n\0");
+    }
+
+    #[test]
+    fn export_vectors() {
+        assert_eq!(export_scalar_literal(2), Some(&b"false"[..]));
+        assert_eq!(export_scalar_literal(3), Some(&b"true"[..]));
+        assert_eq!(export_scalar_literal(1), Some(&b"NULL"[..]));
+        assert_eq!(export_scalar_literal(4), None);
+        assert_eq!(export_long_decision(i64::MIN), ExportLongDecision::MinPlusOneThenMinusOne);
+        assert_eq!(export_long_decision(i64::MIN + 1), ExportLongDecision::Direct);
+        assert_eq!(export_long_decision(0), ExportLongDecision::Direct);
+        assert_eq!(export_circular_literal(), b"NULL");
     }
 }
