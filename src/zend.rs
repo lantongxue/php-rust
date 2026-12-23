@@ -4260,15 +4260,13 @@ pub unsafe extern "C" fn zend_error_zstr_at(
         zval_ptr_dtor(&raw mut executor_globals.last_fatal_error_backtrace);
     }
     executor_globals.last_fatal_error_backtrace.u1.type_info = IS_UNDEF as uint32_t;
-    if !executor_globals.exception.is_null()
-        && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-            != ZEND_OOM_STATE_HANDLING as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
+    if crate::zend_type_core::error_pending_exception(
+        !executor_globals.exception.is_null(),
+        executor_globals.delayed_oom.state as ::core::ffi::c_int,
+    ) {
         let mut ex: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
         let mut opline: *const zend_op = ::core::ptr::null::<zend_op>();
-        if type_0 & E_FATAL_ERRORS != 0 {
+        if crate::zend_type_core::error_is_fatal(type_0) {
             ex = executor_globals.current_execute_data as *mut zend_execute_data;
             opline = ::core::ptr::null::<zend_op>();
             while !ex.is_null()
@@ -4289,18 +4287,17 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                 (*ex).opline = opline as *const zend_op;
             }
         }
-    } else if executor_globals.fatal_error_backtrace_on as ::core::ffi::c_int != 0
-        && type_0 & E_FATAL_ERRORS != 0
-    {
+    } else if crate::zend_type_core::error_fatal_backtrace(
+        executor_globals.fatal_error_backtrace_on as ::core::ffi::c_int != 0,
+        type_0,
+    ) {
         if executor_globals.active {
             zend_fetch_debug_backtrace(
                 &raw mut executor_globals.last_fatal_error_backtrace,
                 0 as ::core::ffi::c_int,
-                if executor_globals.exception_ignore_args as ::core::ffi::c_int != 0 {
-                    DEBUG_BACKTRACE_IGNORE_ARGS
-                } else {
-                    0 as ::core::ffi::c_int
-                },
+                crate::zend_type_core::error_backtrace_options(
+                    executor_globals.exception_ignore_args as ::core::ffi::c_int != 0,
+                ),
                 0 as ::core::ffi::c_int,
             );
         }

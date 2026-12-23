@@ -3730,6 +3730,25 @@ pub fn error_recorded_return(type_: i32, dont_bail: bool) -> bool {
     !error_is_fatal(type_) || dont_bail
 }
 
+
+/// zend_error_zstr_at pending-exception / fatal-backtrace
+/// branch: a pending exception is reported first unless
+/// delayed-OOM handling (state 2) owns it; only a fatal
+/// type walks to the user frame. Otherwise the fatal
+/// backtrace is fetched when enabled for a fatal type,
+/// with DEBUG_BACKTRACE_IGNORE_ARGS (2) when configured.
+pub fn error_pending_exception(has_exception: bool,
+    oom_state: i32) -> bool {
+    has_exception && oom_state != 2
+}
+pub fn error_fatal_backtrace(backtrace_on: bool,
+    type_: i32) -> bool {
+    backtrace_on && error_is_fatal(type_)
+}
+pub fn error_backtrace_options(ignore_args: bool) -> i32 {
+    if ignore_args { 2 } else { 0 }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5527,5 +5546,17 @@ mod tests {
         assert!(fl(1, false, 2) && !fl(1, true, 2));
         assert!(!fl(2, false, 2) && !fl(1, false, 0));
         assert!(r(2, false) && r(1, true) && !r(1, false));
+    }
+
+    #[test]
+    fn error_pending_vectors() {
+        use super::{error_pending_exception as p,
+            error_fatal_backtrace as b,
+            error_backtrace_options as o};
+        assert!(p(true, 0) && p(true, 1) && !p(true, 2));
+        assert!(!p(false, 0));
+        assert!(b(true, 1) && !b(true, 2) && !b(false, 1));
+        assert_eq!(o(true), 2);
+        assert_eq!(o(false), 0);
     }
 }
