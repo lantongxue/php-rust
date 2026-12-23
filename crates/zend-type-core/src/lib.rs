@@ -2209,6 +2209,28 @@ pub fn method_exists_closure_invoke(is_closure_ce: bool, is_invoke_name: bool) -
     is_closure_ce && is_invoke_name
 }
 
+
+/// class_alias fetch flags (zend_builtin_functions.c):
+/// autoload=false adds ZEND_FETCH_CLASS_NO_AUTOLOAD (0x80).
+pub fn class_alias_fetch_flags(autoload: bool) -> u32 {
+    if autoload { 0 } else { 0x80 }
+}
+/// class_alias outcome: unknown original warns not-found,
+/// a failed alias registration is a redeclaration warning,
+/// success returns true.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClassAliasOutcome { Registered, Redeclaration, NotFound }
+pub fn class_alias_outcome(ce_found: bool, register_success: bool) -> ClassAliasOutcome {
+    if !ce_found {
+        ClassAliasOutcome::NotFound
+    } else if register_success {
+        ClassAliasOutcome::Registered
+    } else {
+        ClassAliasOutcome::Redeclaration
+    }
+}
+pub fn class_alias_not_found_literal() -> &'static [u8] { b"Class \"%s\" not found\0" }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3264,6 +3286,18 @@ mod tests {
         assert!(ci(true, true));
         assert!(!ci(true, false));
         assert!(!ci(false, true));
+    }
+
+    #[test]
+    fn class_alias_vectors() {
+        use super::{class_alias_fetch_flags as f, class_alias_outcome as o,
+            ClassAliasOutcome as O};
+        assert_eq!(f(true), 0);
+        assert_eq!(f(false), 0x80);
+        assert_eq!(o(true, true), O::Registered);
+        assert_eq!(o(true, false), O::Redeclaration);
+        assert_eq!(o(false, true), O::NotFound);
+        assert_eq!(o(false, false), O::NotFound);
     }
 
 }

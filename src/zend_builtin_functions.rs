@@ -7097,39 +7097,40 @@ pub unsafe extern "C" fn zif_class_alias(
         }
         return;
     }
+    // pure-Rust line: fetch/outcome decisions in forbid zend_type_core.
     ce = zend_lookup_class_ex(
         class_name,
         ::core::ptr::null_mut::<zend_string>(),
-        (if !autoload {
-            ZEND_FETCH_CLASS_NO_AUTOLOAD
-        } else {
-            0 as ::core::ffi::c_int
-        }) as uint32_t,
+        crate::zend_type_core::class_alias_fetch_flags(autoload),
     );
-    if !ce.is_null() {
-        if zend_register_class_alias_ex(
+    let register_success = !ce.is_null()
+        && zend_register_class_alias_ex(
             &raw mut (*alias_name).val as *mut ::core::ffi::c_char,
             (*alias_name).len,
             ce,
             false_0 != 0,
         ) as ::core::ffi::c_int
-            == SUCCESS as ::core::ffi::c_int
-        {
+            == SUCCESS as ::core::ffi::c_int;
+    match crate::zend_type_core::class_alias_outcome(!ce.is_null(), register_success) {
+        crate::zend_type_core::ClassAliasOutcome::Registered => {
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
             return;
-        } else {
+        }
+        crate::zend_type_core::ClassAliasOutcome::Redeclaration => {
             zend_class_redeclaration_error_ex(E_WARNING, alias_name, ce);
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-    } else {
-        zend_error(
-            E_WARNING,
-            b"Class \"%s\" not found\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut (*class_name).val as *mut ::core::ffi::c_char,
-        );
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
-        return;
+        crate::zend_type_core::ClassAliasOutcome::NotFound => {
+            zend_error(
+                E_WARNING,
+                crate::zend_type_core::class_alias_not_found_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
+                &raw mut (*class_name).val as *mut ::core::ffi::c_char,
+            );
+            (*return_value).u1.type_info = IS_FALSE as uint32_t;
+            return;
+        }
     };
 }
 #[no_mangle]
