@@ -3644,6 +3644,35 @@ pub fn exception_pending_return(has_exception: bool) -> bool {
     has_exception
 }
 
+
+/// Default exception registration names and
+/// zend_throw_exception_zstr / zend_throw_exception /
+/// zend_throw_error_exception decisions.
+pub fn unwind_exit_name() -> &'static [u8] {
+    b"UnwindExit\0"
+}
+pub fn graceful_exit_name() -> &'static [u8] {
+    b"GracefulExit\0"
+}
+pub fn throw_default_ce(ce_is_null: bool) -> bool {
+    ce_is_null
+}
+pub fn throw_update_message(has_message: bool) -> bool {
+    has_message
+}
+pub fn throw_update_code(code: i64) -> bool {
+    code != 0
+}
+pub fn throw_make_message(has_message: bool) -> bool {
+    has_message
+}
+pub fn throw_release_message(has_message: bool) -> bool {
+    has_message
+}
+pub fn throw_error_update_severity(has_ce: bool, is_error_exception: bool) -> bool {
+    has_ce && is_error_exception
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5384,5 +5413,23 @@ mod tests {
         assert!(h(1) && !h(0));
         assert!(s(true) && !s(false));
         assert!(p(true) && !p(false));
+    }
+
+    #[test]
+    fn throw_zstr_vectors() {
+        use super::{unwind_exit_name as un, graceful_exit_name as gn,
+            throw_default_ce as dc, throw_update_message as um,
+            throw_update_code as uc, throw_make_message as mm,
+            throw_release_message as rm,
+            throw_error_update_severity as us};
+        assert_eq!(un(), b"UnwindExit\0");
+        assert_eq!(gn(), b"GracefulExit\0");
+        assert!(dc(true) && !dc(false));
+        assert!(um(true) && !um(false));
+        assert!(uc(1) && uc(-1) && !uc(0));
+        assert!(mm(true) && !mm(false));
+        assert!(rm(true) && !rm(false));
+        assert!(us(true, true) && !us(true, false)
+            && !us(false, true));
     }
 }

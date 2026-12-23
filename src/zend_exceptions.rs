@@ -4204,8 +4204,8 @@ pub unsafe extern "C" fn zend_register_default_exception() {
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
     zend_ce_unwind_exit.name = zend_string_init_interned.expect("non-null function pointer")(
-        b"UnwindExit\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"UnwindExit\0" as *const u8 as *const ::core::ffi::c_char),
+        crate::zend_type_core::unwind_exit_name().as_ptr() as *const ::core::ffi::c_char,
+        strlen(crate::zend_type_core::unwind_exit_name().as_ptr() as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
     zend_ce_unwind_exit.default_object_handlers = &raw const std_object_handlers;
@@ -4217,8 +4217,8 @@ pub unsafe extern "C" fn zend_register_default_exception() {
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
     zend_ce_graceful_exit.name = zend_string_init_interned.expect("non-null function pointer")(
-        b"GracefulExit\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"GracefulExit\0" as *const u8 as *const ::core::ffi::c_char),
+        crate::zend_type_core::graceful_exit_name().as_ptr() as *const ::core::ffi::c_char,
+        strlen(crate::zend_type_core::graceful_exit_name().as_ptr() as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
     zend_ce_graceful_exit.default_object_handlers = &raw const std_object_handlers;
@@ -4240,11 +4240,11 @@ unsafe extern "C" fn zend_throw_exception_zstr(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if exception_ce.is_null() {
+    if crate::zend_type_core::throw_default_ce(exception_ce.is_null()) {
         exception_ce = zend_ce_exception;
     }
     object_init_ex(&raw mut ex, exception_ce);
-    if !message.is_null() {
+    if crate::zend_type_core::throw_update_message(!message.is_null()) {
         let mut __z: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string = message;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -4262,7 +4262,7 @@ unsafe extern "C" fn zend_throw_exception_zstr(
             &raw mut tmp,
         );
     }
-    if code != 0 {
+    if crate::zend_type_core::throw_update_code(code) {
         let mut __z_0: *mut zval = &raw mut tmp;
         (*__z_0).value.lval = code;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
@@ -4283,13 +4283,13 @@ pub unsafe extern "C" fn zend_throw_exception(
     mut message: *const ::core::ffi::c_char,
     mut code: zend_long,
 ) -> *mut zend_object {
-    let mut msg_str: *mut zend_string = if !message.is_null() {
+    let mut msg_str: *mut zend_string = if crate::zend_type_core::throw_make_message(!message.is_null()) {
         zend_string_init(message, strlen(message), 0 as ::core::ffi::c_int != 0) as *mut zend_string
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
     let mut ex: *mut zend_object = zend_throw_exception_zstr(exception_ce, msg_str, code);
-    if !msg_str.is_null() {
+    if crate::zend_type_core::throw_release_message(!msg_str.is_null()) {
         zend_string_release(msg_str as *mut zend_string);
     }
     return ex;
@@ -4323,9 +4323,11 @@ pub unsafe extern "C" fn zend_throw_error_exception(
     mut severity: ::core::ffi::c_int,
 ) -> *mut zend_object {
     let mut obj: *mut zend_object = zend_throw_exception_zstr(exception_ce, message, code);
-    if !exception_ce.is_null()
-        && instanceof_function(exception_ce, zend_ce_error_exception) as ::core::ffi::c_int != 0
-    {
+    if crate::zend_type_core::throw_error_update_severity(
+        !exception_ce.is_null(),
+        !exception_ce.is_null()
+            && instanceof_function(exception_ce, zend_ce_error_exception) as ::core::ffi::c_int != 0,
+    ) {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
