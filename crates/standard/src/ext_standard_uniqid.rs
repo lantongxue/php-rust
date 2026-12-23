@@ -15,10 +15,10 @@ pub struct _zend_unserialize_data {
 }
 
 extern "C" {
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
+    fn zend_string_init(
+        str: *const ::core::ffi::c_char,
+        len: size_t,
+        persistent: bool,
     ) -> *mut zend_string;
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
@@ -1483,53 +1483,31 @@ pub unsafe extern "C" fn zif_uniqid(
     prev_tv.tv_usec = tv.tv_usec;
     sec = tv.tv_sec as ::core::ffi::c_int;
     usec = (tv.tv_usec % 0x100000 as __suseconds_t) as ::core::ffi::c_int;
-    let mut current_block_95: u64;
-    if more_entropy {
-        current_block_95 = 8102658916883067714;
+    let seed = if more_entropy {
+        let mut bytes: uint32_t = 0;
+        if php_random_bytes_silent(
+            &raw mut bytes as *mut ::core::ffi::c_void,
+            ::core::mem::size_of::<uint32_t>() as size_t,
+        ) as ::core::ffi::c_int
+            == FAILURE as ::core::ffi::c_int
+        {
+            bytes = php_random_generate_fallback_seed() as uint32_t;
+        }
+        Some(bytes as ::core::ffi::c_double / UINT32_MAX as ::core::ffi::c_double * 10.0f64)
     } else {
-        current_block_95 = 10859911333150192671;
-    }
-    match current_block_95 {
-        10859911333150192671 => {
-            uniqid = zend_strpprintf(
-                0 as size_t,
-                b"%s%08x%05x\0" as *const u8 as *const ::core::ffi::c_char,
-                prefix,
-                sec,
-                usec,
-            );
-        }
-        _ => {
-            let mut bytes: uint32_t = 0;
-            let mut seed: ::core::ffi::c_double = 0.;
-            let mut current_block_89: u64;
-            if php_random_bytes_silent(
-                &raw mut bytes as *mut ::core::ffi::c_void,
-                ::core::mem::size_of::<uint32_t>() as size_t,
-            ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-            {
-                current_block_89 = 10261677128829721533;
-            } else {
-                current_block_89 = 4928646496496689183;
-            }
-            match current_block_89 {
-                10261677128829721533 => {
-                    bytes = php_random_generate_fallback_seed() as uint32_t;
-                }
-                _ => {}
-            }
-            seed = bytes as ::core::ffi::c_double / UINT32_MAX as ::core::ffi::c_double
-                * 10.0f64;
-            uniqid = zend_strpprintf(
-                0 as size_t,
-                b"%s%08x%05x%.8F\0" as *const u8 as *const ::core::ffi::c_char,
-                prefix,
-                sec,
-                usec,
-                seed,
-            );
-        }
-    }
+        None
+    };
+    let prefix_slice = if prefix_len == 0 {
+        &[][..]
+    } else {
+        ::core::slice::from_raw_parts(prefix.cast::<u8>(), prefix_len)
+    };
+    let formatted = crate::uniqid_core::format_uniqid(prefix_slice, sec, usec, seed);
+    uniqid = zend_string_init(
+        formatted.as_ptr().cast::<::core::ffi::c_char>(),
+        formatted.len(),
+        false,
+    );
     let mut __z_1: *mut zval = return_value;
     let mut __s: *mut zend_string = uniqid;
     (*__z_1).value.str_0 = __s as *mut zend_string;
