@@ -5643,79 +5643,34 @@ pub unsafe extern "C" fn _php_math_number_format_ex(
         reslen = reslen.wrapping_add(1);
     }
     res = zend_string_alloc(reslen, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-    s = (&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char)
-        .offset((*tmpbuf).len as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize));
-    t = (&raw mut (*res).val as *mut ::core::ffi::c_char).offset(reslen as isize);
-    let fresh6 = t;
-    t = t.offset(-1);
-    *fresh6 = '\0' as i32 as ::core::ffi::c_char;
-    if dec != 0 {
-        let mut declen: size_t = (if !dp.is_null() {
-            s.offset_from(dp) as ::core::ffi::c_long
-        } else {
-            0 as ::core::ffi::c_long
-        }) as size_t;
-        let mut topad: size_t = if dec as size_t > declen {
-            (dec as size_t).wrapping_sub(declen)
-        } else {
-            0 as size_t
-        };
-        loop {
-            let fresh7 = topad;
-            topad = topad.wrapping_sub(1);
-            if !(fresh7 != 0) {
-                break;
-            }
-            let fresh8 = t;
-            t = t.offset(-1);
-            *fresh8 = '0' as i32 as ::core::ffi::c_char;
-        }
-        if !dp.is_null() {
-            s = s.offset(-(declen.wrapping_add(1 as size_t) as isize));
-            t = t.offset(-(declen as isize));
-            memcpy(
-                t.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-                dp.offset(1 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
-                declen,
-            );
-        }
-        if !dec_point.is_null() {
-            t = t.offset(-(dec_point_len as isize));
-            memcpy(
-                t.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-                dec_point as *const ::core::ffi::c_void,
-                dec_point_len,
-            );
-        }
-    }
-    while s >= &raw mut (*tmpbuf).val as *mut ::core::ffi::c_char {
-        let fresh9 = s;
-        s = s.offset(-1);
-        let fresh10 = t;
-        t = t.offset(-1);
-        *fresh10 = *fresh9;
-        if !thousand_sep.is_null()
-            && {
-                count += 1;
-                count % 3 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
-            }
-            && s >= &raw mut (*tmpbuf).val as *mut ::core::ffi::c_char
-        {
-            t = t.offset(-(thousand_sep_len as isize));
-            memcpy(
-                t.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-                thousand_sep as *const ::core::ffi::c_void,
-                thousand_sep_len,
-            );
-        }
-    }
-    if is_negative != 0 {
-        let fresh11 = t;
-        t = t.offset(-1);
-        *fresh11 = '-' as i32 as ::core::ffi::c_char;
-    }
-    (*res).len = reslen;
+    // SAFETY: tmpbuf/res are live zend_strings; res has reslen+1
+    // bytes; dec_point/thousand_sep are valid for their lengths
+    // when non-null (adapter sizing above mirrors the C original).
+    let tmp = ::core::slice::from_raw_parts(
+        (&raw const (*tmpbuf).val).cast::<u8>(),
+        (*tmpbuf).len,
+    );
+    let (integral_digits, fraction_digits): (&[u8], &[u8]) = if dp.is_null() {
+        (tmp, &[])
+    } else {
+        let at = dp.offset_from(&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char) as usize;
+        (&tmp[..at], &tmp[at + 1..])
+    };
+    let out = ::core::slice::from_raw_parts_mut(
+        (&raw mut (*res).val).cast::<u8>(),
+        reslen + 1,
+    );
+    (*res).len = crate::math_core::write_number_format(
+        integral_digits,
+        fraction_digits,
+        dec as usize,
+        (!dec_point.is_null())
+            .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
+        (!thousand_sep.is_null())
+            .then(|| ::core::slice::from_raw_parts(thousand_sep.cast::<u8>(), thousand_sep_len)),
+        is_negative != 0,
+        out,
+    );
     zend_string_release_ex(tmpbuf as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     return res;
 }
@@ -5816,61 +5771,28 @@ pub unsafe extern "C" fn _php_math_number_format_long(
         }
     }
     res = zend_string_alloc(reslen, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-    s = (&raw mut (*tmpbuf).val as *mut ::core::ffi::c_char)
-        .offset((*tmpbuf).len as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize));
-    t = (&raw mut (*res).val as *mut ::core::ffi::c_char).offset(reslen as isize);
-    let fresh12 = t;
-    t = t.offset(-1);
-    *fresh12 = '\0' as i32 as ::core::ffi::c_char;
-    if dec > 0 as zend_long {
-        topad = dec as size_t;
-        loop {
-            let fresh13 = topad;
-            topad = topad.wrapping_sub(1);
-            if !(fresh13 != 0) {
-                break;
-            }
-            let fresh14 = t;
-            t = t.offset(-1);
-            *fresh14 = '0' as i32 as ::core::ffi::c_char;
-        }
-        if !dec_point.is_null() {
-            t = t.offset(-(dec_point_len as isize));
-            memcpy(
-                t.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-                dec_point as *const ::core::ffi::c_void,
-                dec_point_len,
-            );
-        }
-    }
-    while s >= &raw mut (*tmpbuf).val as *mut ::core::ffi::c_char {
-        let fresh15 = s;
-        s = s.offset(-1);
-        let fresh16 = t;
-        t = t.offset(-1);
-        *fresh16 = *fresh15;
-        if !thousand_sep.is_null()
-            && {
-                count += 1;
-                count % 3 as ::core::ffi::c_int == 0 as ::core::ffi::c_int
-            }
-            && s >= &raw mut (*tmpbuf).val as *mut ::core::ffi::c_char
-        {
-            t = t.offset(-(thousand_sep_len as isize));
-            memcpy(
-                t.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-                thousand_sep as *const ::core::ffi::c_void,
-                thousand_sep_len,
-            );
-        }
-    }
-    if is_negative != 0 {
-        let fresh17 = t;
-        t = t.offset(-1);
-        *fresh17 = '-' as i32 as ::core::ffi::c_char;
-    }
-    (*res).len = reslen;
+    // SAFETY: tmpbuf/res are live zend_strings; res has reslen+1
+    // bytes; dec_point/thousand_sep are valid for their lengths
+    // when non-null (adapter sizing above mirrors the C original).
+    let digits = ::core::slice::from_raw_parts(
+        (&raw const (*tmpbuf).val).cast::<u8>(),
+        (*tmpbuf).len,
+    );
+    let out = ::core::slice::from_raw_parts_mut(
+        (&raw mut (*res).val).cast::<u8>(),
+        reslen + 1,
+    );
+    (*res).len = crate::math_core::write_number_format(
+        digits,
+        &[],
+        if dec > 0 as zend_long { dec as usize } else { 0 },
+        (!dec_point.is_null())
+            .then(|| ::core::slice::from_raw_parts(dec_point.cast::<u8>(), dec_point_len)),
+        (!thousand_sep.is_null())
+            .then(|| ::core::slice::from_raw_parts(thousand_sep.cast::<u8>(), thousand_sep_len)),
+        is_negative != 0,
+        out,
+    );
     zend_string_release_ex(tmpbuf as *mut zend_string, 0 as ::core::ffi::c_int != 0);
     return res;
 }
