@@ -857,3 +857,44 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   （regexp/callback/url 编排评估）、standard 剩余
   （url_parse 内核、iptc/image 头解析）、zend 试点或
   类型层 safe 化设计。
+- 第 19 轮（2026-12-23）：4 批改造 + 台账，一批一验证
+  一推送，只推 refactor/pure-rust。开工锁取得并验证
+  （holder 本轮 12:09 CST 启动、flock 复测持有；首测
+  误在 home 目录测锁、复测确认）。主线全程仍 R564
+  （2a16b7b），无新推送、本轮无合并，下个检查点约
+  13:32 CST 合并 R565+。
+  批次 1：php_url_parse_ex2 状态机抽入 standard
+  url_core（forbid，单测 2→3；组件以 byte range 返回、
+  has_port 失败路径保留，locale ctype 谓词适配层传入，
+  host port 的 strtoll 空白/符号/尾随垃圾语义保留，
+  php_replace_controlchars 一并入核）。冒烟 parse_url
+  336 行逐字节一致、standard .phpt offset960 40 个
+  双边一致（21/19 跳）、php -m 一致。e064cfa。
+  批次 2：image 头维度解码抽入 standard 新
+  image_core（forbid，单测 1；gif/psd/bmp/png dim 块
+  与 swf/swc RECT 解码 swf_get_bits，适配层保留
+  stream seek/read 与分配）。冒烟 getimagesize
+  108 行一致（gif/png/bmp core+info+坏头/psd/swf，
+  string 与 file 两路）、standard .phpt offset1000
+  40 个双边一致（22/18 跳）、php -m 一致。ea45a97。
+  批次 3：iptcparse tag 扫描抽入 image_core（单测
+  1→2；尾随 0x1c 读 NUL 终止符语义以 0 保留，适配层
+  建 "%d#%03d" 键数组或 false）。冒烟 88 行一致、
+  standard .phpt offset1040 40 个双边一致（29/11 跳）、
+  php -m 一致。8810365。
+  批次 4：filter validate_url 判定逻辑抽入
+  validate_core（单测 11→12；http/https 大小写不敏感
+  与 mailto/news/file 大小写敏感的不对称保留，host/
+  userinfo 有效性布尔由适配层供）。冒烟
+  FILTER_VALIDATE_URL 38 行一致（含 flags/null/throw）、
+  filter .phpt offset0 40/40、php -m 一致。231f5d3。
+  评估登记（无 safe 内核、不硬抽）：filter regexp 为
+  PCRE 编译/执行编排，callback 为 zend_call_function
+  编排，均保留适配层。
+  度量：unsafe 101,537 → 101,539（新 forbid 模块行）、
+  extern "C" 99,722 → 99,720、*mut 535,338 → 535,285；
+  forbid crate 仍 9 个，crate 总数 84。收益在
+  url_parse/image/iptc/validate_url 逻辑移入零 unsafe
+  核心、适配层变薄。
+  下一步：约 13:32 CST 检查点合并 R565+；standard
+  剩余内核、zend 试点或类型层 safe 化设计（单独成轮）。
