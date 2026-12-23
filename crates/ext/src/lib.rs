@@ -47,19 +47,19 @@ pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_statistics; // pure-Rust line: c
 pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_vio; // pure-Rust line: crates/mysqlnd
 pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_wireprotocol; // pure-Rust line: crates/mysqlnd
 pub use php_c2rust_mysqlnd::ext_mysqlnd_php_mysqlnd; // pure-Rust line: crates/mysqlnd
-pub mod ext_pdo_pdo;
-pub mod ext_pdo_pdo_dbh;
-pub mod ext_pdo_pdo_sql_parser;
-pub mod ext_pdo_pdo_sqlstate;
-pub mod ext_pdo_pdo_stmt;
-pub mod ext_pdo_mysql_mysql_driver;
-pub mod ext_pdo_mysql_mysql_sql_parser;
-pub mod ext_pdo_mysql_mysql_statement;
-pub mod ext_pdo_mysql_pdo_mysql;
-pub mod ext_pdo_sqlite_pdo_sqlite;
-pub mod ext_pdo_sqlite_sqlite_driver;
-pub mod ext_pdo_sqlite_sqlite_sql_parser;
-pub mod ext_pdo_sqlite_sqlite_statement;
+pub use php_c2rust_pdo::ext_pdo_pdo; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_pdo_dbh; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_pdo_sql_parser; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_pdo_sqlstate; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_pdo_stmt; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_mysql_mysql_driver; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_mysql_mysql_sql_parser; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_mysql_mysql_statement; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_mysql_pdo_mysql; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_sqlite_pdo_sqlite; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_sqlite_sqlite_driver; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_sqlite_sqlite_sql_parser; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_sqlite_sqlite_statement; // pure-Rust line: crates/pdo
 pub use php_c2rust_sqlite3::ext_sqlite3_sqlite3; // pure-Rust line: crates/sqlite3
 pub mod ext_mbstring_libmbfl_filters_html_entities;
 pub mod ext_mbstring_libmbfl_filters_mbfilter_7bit;
@@ -231,10 +231,10 @@ pub use php_c2rust_calendar::{
 pub use php_c2rust_exif::ext_exif_exif; // pure-Rust line: crates/exif
 // Round 528: pdo_pgsql (3 C TUs + re2c-generated sql parser) +
 // ldap (1 TU) + pgsql (1 TU).
-pub mod ext_pdo_pgsql_pdo_pgsql;
-pub mod ext_pdo_pgsql_pgsql_driver;
-pub mod ext_pdo_pgsql_pgsql_statement;
-pub mod ext_pdo_pgsql_pgsql_sql_parser;
+pub use php_c2rust_pdo::ext_pdo_pgsql_pdo_pgsql; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_pgsql_pgsql_driver; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_pgsql_pgsql_statement; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_pgsql_pgsql_sql_parser; // pure-Rust line: crates/pdo
 pub use php_c2rust_ldap::ext_ldap_ldap; // pure-Rust line: crates/ldap
 pub use php_c2rust_pgsql::ext_pgsql_pgsql; // pure-Rust line: crates/pgsql
 // Round 529: bcmath (bcmath.c + 23 libbcmath TUs).
@@ -346,10 +346,10 @@ pub use php_c2rust_tidy::ext_tidy_tidy;
 // --with-pdo-firebird=<tmp/r538/root/usr>, Firebird 3.0.11
 // .debs firebird-dev + libfbclient2 + libtommath1 in
 // tmp/r538/debs).
-pub mod ext_pdo_firebird_pdo_firebird;
-pub mod ext_pdo_firebird_firebird_driver;
-pub mod ext_pdo_firebird_firebird_statement;
-pub mod ext_pdo_firebird_pdo_firebird_utils;
+pub use php_c2rust_pdo::ext_pdo_firebird_pdo_firebird; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_firebird_firebird_driver; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_firebird_firebird_statement; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_firebird_pdo_firebird_utils; // pure-Rust line: crates/pdo
 // Round 539: ext/snmp (1 C TU; oracle rebuilt --with-snmp via
 // pkg-config netsnmp, net-snmp 5.9.4 .debs libsnmp-dev +
 // libsnmp40t64 + libnetsnmptrapd40t64 + snmpd + libsnmp-base +
@@ -371,9 +371,9 @@ pub use php_c2rust_enchant::ext_enchant_enchant;
 // --with-pdo-dblib=<tmp/r541/root/usr>, FreeTDS 1.3.17 .debs
 // freetds-dev + libsybdb5 + libct4 + freetds-common in
 // tmp/r541/debs, extracted to tmp/r541/root).
-pub mod ext_pdo_dblib_pdo_dblib;
-pub mod ext_pdo_dblib_dblib_driver;
-pub mod ext_pdo_dblib_dblib_stmt;
+pub use php_c2rust_pdo::ext_pdo_dblib_pdo_dblib; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_dblib_dblib_driver; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_dblib_dblib_stmt; // pure-Rust line: crates/pdo
 // Round 542: ext/readline (2 C TUs c2rust-translated; oracle
 // rebuilt --with-readline=<tmp/r542/root/usr>, GNU readline
 // 8.2 .debs libreadline-dev + libreadline8t64 + libncurses-dev
@@ -391,9 +391,9 @@ pub use php_c2rust_bz2::ext_bz2_bz2_filter; // pure-Rust line: crates/bz2
 // --with-pdo-odbc=unixODBC via local tmp/r544/pkgconfig/odbc.pc
 // pointing at the R536 unixODBC 2.3.12 root, sqliteodbc
 // driver live both sides).
-pub mod ext_pdo_odbc_pdo_odbc;
-pub mod ext_pdo_odbc_odbc_driver;
-pub mod ext_pdo_odbc_odbc_stmt;
+pub use php_c2rust_pdo::ext_pdo_odbc_pdo_odbc; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_odbc_odbc_driver; // pure-Rust line: crates/pdo
+pub use php_c2rust_pdo::ext_pdo_odbc_odbc_stmt; // pure-Rust line: crates/pdo
 // Round 545: ext/gettext (1 C TU c2rust-translated;
 // oracle rebuilt --with-gettext, glibc libintl present
 // (/usr/include/libintl.h, symbols in libc, no -lintl

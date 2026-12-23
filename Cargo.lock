@@ -190,6 +190,7 @@ dependencies = [
  "php-c2rust-odbc",
  "php-c2rust-openssl",
  "php-c2rust-pcntl",
+ "php-c2rust-pdo",
  "php-c2rust-pgsql",
  "php-c2rust-phar",
  "php-c2rust-posix",
@@ -316,6 +317,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-pcntl"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-pdo"
 version = "0.1.0"
 
 [[package]]

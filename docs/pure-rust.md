@@ -495,3 +495,6 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   批次 4 bcmath/mysqlnd（24/22 TU，mysqlnd 的 zlib-rs 依赖
   随迁）同法拆分并验证推送，crate 总数 68 → 70，crates/ext
   剩余 pdo/dom/mbstring/lexbor 大组。
+  批次 5 pdo（27 TU，含 dblib/firebird/mysql/odbc/pgsql/
+  sqlite 驱动）同法拆分并验证推送，crate 总数 70 → 71，
+  crates/ext 剩余 dom/mbstring/lexbor 大组。

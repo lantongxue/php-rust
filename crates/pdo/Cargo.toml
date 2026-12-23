@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-pdo"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/pdo translation (27 TUs) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: none (PDO core; drivers in own crates)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_pdo"
+path = "src/lib.rs"
+
+[dependencies]
