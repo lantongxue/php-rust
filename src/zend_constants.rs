@@ -2367,15 +2367,11 @@ pub unsafe extern "C" fn zend_register_stringl_constant(
     let mut __s: *mut zend_string = zend_string_init_interned.expect("non-null function pointer")(
         strval,
         strlen_0,
-        flags & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0,
+        crate::zend_type_core::const_flags_persistent_arg(flags),
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
-            IS_INTERNED_STRING_EX
-        } else {
-            IS_STRING_EX
-        }) as uint32_t;
+        crate::zend_type_core::const_string_type_info(zval_gc_flags((*__s).gc.u.type_info));
     c.value.u2.constant_flags =
         crate::zend_type_core::const_flags_pack(flags, module_number);
     c.name = zend_string_init_interned.expect("non-null function pointer")(
@@ -3000,11 +2996,9 @@ unsafe extern "C" fn zend_hash_add_constant(
     mut c: *mut zend_constant,
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    let mut copy: *mut zend_constant = (if (*c).value.u2.constant_flags
-        & 0xff as uint32_t
-        & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-        != 0
-    {
+    let mut copy: *mut zend_constant = (if crate::zend_type_core::const_is_persistent(
+        (*c).value.u2.constant_flags,
+    ) {
         __zend_malloc(::core::mem::size_of::<zend_constant>() as size_t)
     } else if 0 != 0 {
         if ::core::mem::size_of::<zend_constant>() as usize <= 8 as usize {
@@ -3086,11 +3080,7 @@ unsafe extern "C" fn zend_hash_add_constant(
         copy as *mut ::core::ffi::c_void,
     );
     if ret.is_null() {
-        if (*c).value.u2.constant_flags
-            & 0xff as uint32_t
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0
-        {
+        if crate::zend_type_core::const_is_persistent((*c).value.u2.constant_flags) {
             free(copy as *mut ::core::ffi::c_void);
         } else {
             _efree(copy as *mut ::core::ffi::c_void);
@@ -3104,8 +3094,7 @@ pub unsafe extern "C" fn zend_register_constant(mut c: *mut zend_constant) -> *m
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     let mut persistent: bool =
-        (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_PERSISTENT as uint32_t
-            != 0 as uint32_t;
+        crate::zend_type_core::const_is_persistent((*c).value.u2.constant_flags);
     let mut slash: *const ::core::ffi::c_char = strrchr(
         &raw mut (*(*c).name).val as *mut ::core::ffi::c_char,
         '\\' as i32,
@@ -3136,27 +3125,25 @@ pub unsafe extern "C" fn zend_register_constant(mut c: *mut zend_constant) -> *m
         }
     }
     (*c).attributes = ::core::ptr::null_mut::<HashTable>();
-    if zend_string_equals_cstr(
-        name,
-        b"__COMPILER_HALT_OFFSET__\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t).wrapping_sub(1 as size_t),
-    ) as ::core::ffi::c_int
-        != 0
-        || !persistent
-            && !zend_get_special_const(
-                &raw mut (*name).val as *mut ::core::ffi::c_char,
-                (*name).len,
-            )
-            .is_null()
-        || {
-            ret = zend_hash_add_constant(executor_globals.zend_constants, name, c)
-                as *mut zend_constant;
-            ret.is_null()
-        }
-    {
+    if crate::zend_type_core::const_register_pre_rejected(
+        zend_string_equals_cstr(
+            name,
+            b"__COMPILER_HALT_OFFSET__\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        ) as ::core::ffi::c_int
+            != 0,
+        persistent,
+        !zend_get_special_const(&raw mut (*name).val as *mut ::core::ffi::c_char, (*name).len)
+            .is_null(),
+    ) || {
+        ret = zend_hash_add_constant(executor_globals.zend_constants, name, c)
+            as *mut zend_constant;
+        ret.is_null()
+    } {
         zend_error(
             E_WARNING,
-            b"Constant %s already defined, this will be an error in PHP 9\0" as *const u8
+            crate::zend_type_core::const_already_defined_format().as_ptr()
                 as *const ::core::ffi::c_char,
             &raw mut (*name).val as *mut ::core::ffi::c_char,
         );
@@ -3165,7 +3152,7 @@ pub unsafe extern "C" fn zend_register_constant(mut c: *mut zend_constant) -> *m
             zend_string_release((*c).filename as *mut zend_string);
             (*c).filename = ::core::ptr::null_mut::<zend_string>();
         }
-        if !persistent {
+        if crate::zend_type_core::const_register_dtor_value(persistent) {
             zval_ptr_dtor_nogc(&raw mut (*c).value);
         }
     }

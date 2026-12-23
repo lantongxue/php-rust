@@ -2748,6 +2748,36 @@ pub fn const_undefined_format() -> &'static [u8] {
     b"Undefined constant \"%s\"\0"
 }
 
+
+/// zend_register_constant rejection pre-check, evaluated
+/// before the hash add (which only runs when this is false):
+/// the halt-offset name is always rejected, and a special
+/// constant (null/true/false) is rejected for non-persistent
+/// registrations.
+pub fn const_register_pre_rejected(
+    is_halt_name: bool,
+    persistent: bool,
+    special_found: bool,
+) -> bool {
+    is_halt_name || (!persistent && special_found)
+}
+pub fn const_already_defined_format() -> &'static [u8] {
+    b"Constant %s already defined, this will be an error in PHP 9\0"
+}
+/// On rejection the value is destructed only for
+/// non-persistent constants (persistent storage outlives
+/// the request).
+pub fn const_register_dtor_value(persistent: bool) -> bool {
+    !persistent
+}
+/// zend_register_stringl_constant value type_info from the
+/// string GC flags: interned (GC_IMMUTABLE=64) strings are
+/// IS_INTERNED_STRING_EX=IS_STRING=6, others IS_STRING_EX
+/// = 6 | IS_TYPE_REFCOUNTED(1) << Z_TYPE_FLAGS_SHIFT(8).
+pub fn const_string_type_info(gc_flags: u32) -> u32 {
+    if gc_flags & 64 != 0 { 6 } else { 6 | (1 << 8) }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4079,4 +4109,25 @@ mod tests {
         assert_eq!(fmt(), b"Undefined constant \"%s\"\0");
     }
 
+
+    #[test]
+    fn const_register_reject_vectors() {
+        use super::{const_register_pre_rejected as rej,
+            const_already_defined_format as fmt,
+            const_register_dtor_value as dtor,
+            const_string_type_info as ti, const_is_persistent as pers};
+        assert!(rej(true, true, false));
+        assert!(rej(true, false, false));
+        assert!(rej(false, false, true));
+        assert!(!rej(false, true, true));
+        assert!(!rej(false, false, false));
+        assert!(!rej(false, true, false));
+        assert_eq!(fmt(), b"Constant %s already defined, this will be an error in PHP 9\0");
+        assert!(dtor(false) && !dtor(true));
+        assert_eq!(ti(64), 6);
+        assert_eq!(ti(64 | 128), 6);
+        assert_eq!(ti(0), 262);
+        assert_eq!(ti(128), 262);
+        assert!(pers(1) && pers(0x101) && !pers(0) && !pers(0x100));
+    }
 }
