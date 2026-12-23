@@ -611,3 +611,11 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   php -m 71 模块。度量 unsafe 101,440 → 101,441（forbid
   行本身）、extern "C" 99,722 → 99,720、*mut 535,376 →
   535,360；forbid 核心模块增至 standard 内 10 个。
+  批次 2：base64 标量 encode/decode（php_base64_encode_impl/
+  decode_impl 及正反表）抽入 crates/standard 新模块
+  base64_core（forbid，单测 2 个 oracle 向量；strict/whitespace/
+  padding 语义逐字保留，SIMD 路径保留 unsafe 并以本内核收尾，
+  默认路径全走内核）；适配文件删 591 行。构建 RC=0、冒烟
+  长度 0..300 往返 + strict 边界逐字节一致、standard .phpt
+  offset200 40/40 双边一致、php -m 71 模块。度量 unsafe
+  101,441 → 101,444（forbid/注释字样）、extern "C"/*mut 持平。

@@ -76,6 +76,7 @@ pub mod ext_standard_var_unserializer;
 pub mod ext_standard_versioning;
 pub mod string_codec_core;
 pub mod versioning_core;
+pub mod base64_core;
 pub mod wordwrap_core;
 pub mod chunk_split_core;
 pub mod similar_text_core;
