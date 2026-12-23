@@ -374,13 +374,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn zend_string_tolower_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
     fn zend_string_toupper_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
-    fn zend_binary_strncmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-        length: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_binary_strncasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,
@@ -18690,7 +18683,15 @@ pub unsafe extern "C" fn zif_substr_compare(
         }
     } else {
         // Preserve the native memcmp magnitude, not only its sign.
-        zend_binary_strncmp(lhs.cast(), remaining, rhs.cast(), (*s2).len, limit)
+        if lhs == rhs {
+            0
+        } else {
+            crate::string_codec_core::binary_strncmp_limit(
+                ::core::slice::from_raw_parts(lhs, remaining),
+                ::core::slice::from_raw_parts(rhs, (*s2).len),
+                limit,
+            )
+        }
     };
     (*return_value).value.lval = result as zend_long;
     (*return_value).u1.type_info = IS_LONG as uint32_t;

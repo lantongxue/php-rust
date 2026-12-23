@@ -1351,6 +1351,25 @@ pub fn substr_compare_ascii_case_insensitive(lhs: &[u8], rhs: &[u8], limit: usiz
         ::core::cmp::Ordering::Greater => 1,
     }
 }
+/// substr_compare case-sensitive core: zend_binary_strncmp
+/// semantics over slices — memcmp magnitude (first differing
+/// unsigned byte difference) over the common prefix capped at
+/// `limit`, then -1/0/1 by the capped lengths. The C version's
+/// same-pointer shortcut is the adapter's to keep.
+pub fn binary_strncmp_limit(lhs: &[u8], rhs: &[u8], limit: usize) -> i32 {
+    let lhs = &lhs[..lhs.len().min(limit)];
+    let rhs = &rhs[..rhs.len().min(limit)];
+    for (&a, &b) in lhs.iter().zip(rhs.iter()) {
+        if a != b {
+            return i32::from(a) - i32::from(b);
+        }
+    }
+    match lhs.len().cmp(&rhs.len()) {
+        ::core::cmp::Ordering::Less => -1,
+        ::core::cmp::Ordering::Equal => 0,
+        ::core::cmp::Ordering::Greater => 1,
+    }
+}
 /// quotemeta core: writes `input` into `out` (at least
 /// `2 * input.len()` bytes) with a backslash before each of
 /// `. \ + * ? [ ^ ] $ ( )`, returning the number of bytes written.
@@ -2034,5 +2053,20 @@ mod tests {
         assert_eq!(substr_count(b"hello", b"z"), 0);
         assert_eq!(substr_count(b"", b"a"), 0);
         assert_eq!(substr_count(b"abcabcabc", b"abc"), 3);
+    }
+
+    #[test]
+    fn binary_strncmp_limit_cases() {
+        // memcmp magnitude, capped lengths; oracle substr_compare
+        // returns these exact values for the same inputs.
+        assert_eq!(binary_strncmp_limit(b"abc", b"abc", 3), 0);
+        assert_eq!(binary_strncmp_limit(b"abc", b"abd", 3), -1);
+        assert_eq!(binary_strncmp_limit(b"ab\xff", b"ab\x00", 3), 255);
+        assert_eq!(binary_strncmp_limit(b"ab", b"abc", 3), -1);
+        assert_eq!(binary_strncmp_limit(b"abc", b"ab", 3), 1);
+        assert_eq!(binary_strncmp_limit(b"abc", b"abd", 2), 0);
+        assert_eq!(binary_strncmp_limit(b"abc", b"ab", 2), 0);
+        assert_eq!(binary_strncmp_limit(b"", b"a", 1), -1);
+        assert_eq!(binary_strncmp_limit(b"a", b"", 1), 1);
     }
 }
