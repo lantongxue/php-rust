@@ -1859,3 +1859,54 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   其余判定），或 zend 类型层 safe 化设计
   （单独成轮）。正则替换必须限定函数区间并核对
   opcode/错误串。
+- 第 41 轮（2026-12-23 23:06–23:26 CST）：锁验证
+  HELD（holder 本轮 23:06 CST 启动）；主线每次
+  fetch 仍 R566 9fae4d3，无合并；下个检查点约
+  23:39 CST 合并 R567+。构建验证全走 VPS 统一
+  脚本（增量约 67–78 秒），sccache 不常开，VPS
+  剩 30G、target 1.1G。php -m 差仅 oracle 缺
+  apcu/imagick/redis 三行，Rust 侧 71 模块。
+  本轮转入此前未接的 zend_builtin_functions
+  尾部判定，五批入 forbid zend-type-core
+  （单测 48→53），每批冒烟 stdout+stderr 逐字节
+  一致、standard .phpt 40 个双边一致：
+  批次 1：trigger_error level 分发（256 deprecated
+  /512|1024|16384 放行/其余拒绝）+ 字面量、
+  strncmp/strncasecmp 负长度判定（单测 48→49；
+  首版构建漏 shim re-export 失败、旧二进制结果
+  作废，补 re-export 重验）。冒烟 18 行一致、
+  offset1240 40/40。2e1d020。
+  批次 2：func_num_args/get_arg/get_args frame
+  判定（null caller 不拒绝的既有形态保留）、
+  offset 范围/extra slot 判定 + 字面量（单测
+  49→50；首版冒烟 f(1) 取 arg1 未捕获双边同
+  fatal，修正冒烟重验 40 行一致）。offset1280
+  40 个双边一致（31/0/9 跳）。a82843e。
+  批次 3：define/defined 判定（"::" 拒绝、
+  case_insensitive 警告、array validate gate、
+  结果 bool）+ 字面量（单测 50→51）。冒烟 28
+  行一致、offset1320 40 个双边一致（32/0/8
+  跳）。f9be421。
+  批次 4：class_exists flags match/lookup 判定、
+  leading backslash、function_exists 结果（单测
+  51→52）。冒烟 19 行一致、offset1360 40 个
+  双边一致（35/0/5 跳）。ab22ca1。
+  批次 5：get_class/get_called_class/
+  get_parent_class 判定 + 字面量、extension
+  "zend"→core lookup 判定（单测 52→53）。冒烟
+  22 行一致、offset1400 40 个双边一致
+  （37/1 双边同失败/2 跳）。c1164c2。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 builtin 函数尾部判定
+  整批移入零 unsafe 核心。
+  下一步：约 23:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（builtin 其余：
+  is_a/property_exists/class_alias/error
+  handler、zend_constants 判定），或 zend 类型
+  层 safe 化设计（单独成轮）。正则替换必须限定
+  函数区间并核对 opcode/错误串；新内核记得补
+  src/zend_type_core.rs shim re-export。
