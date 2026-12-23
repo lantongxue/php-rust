@@ -6021,19 +6021,24 @@ pub unsafe extern "C" fn zif_get_object_vars(
                     u2: C2RustUnnamed { next: 0 },
                 };
                 tmp.u1.type_info = IS_UNDEF as uint32_t;
-                if zval_get_type(value) as ::core::ffi::c_int == IS_INDIRECT {
+                if crate::zend_type_core::object_var_entry(
+                    zval_get_type(value) as ::core::ffi::c_int,
+                ) == crate::zend_type_core::ObjectVarEntry::Indirect
+                {
                     value = (*value).value.zv as *mut zval;
-                    if (zval_get_type(value) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
-                    {
+                    if crate::zend_type_core::object_var_indirect_undef(
+                        zval_get_type(value) as ::core::ffi::c_int,
+                    ) {
                         current_block_136 = 6033931424626438518;
                     } else {
                         is_dynamic = 0 as ::core::ffi::c_int != 0;
                         current_block_136 = 6950488995570599823;
                     }
                 } else {
-                    if zval_get_type(value) as ::core::ffi::c_int == IS_PTR {
+                    if crate::zend_type_core::object_var_entry(
+                        zval_get_type(value) as ::core::ffi::c_int,
+                    ) == crate::zend_type_core::ObjectVarEntry::Ptr
+                    {
                         is_dynamic = 0 as ::core::ffi::c_int != 0;
                     }
                     current_block_136 = 6950488995570599823;
@@ -6041,25 +6046,39 @@ pub unsafe extern "C" fn zif_get_object_vars(
                 match current_block_136 {
                     6033931424626438518 => {}
                     _ => {
-                        if !(!key.is_null()
-                            && zend_check_property_access(zobj, key, is_dynamic)
-                                as ::core::ffi::c_int
-                                == FAILURE as ::core::ffi::c_int)
-                        {
-                            if zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
-                                && zval_refcount_p(value) == 1 as uint32_t
-                            {
+                        if !crate::zend_type_core::object_var_access_skipped(
+                            !key.is_null(),
+                            if key.is_null() {
+                                0
+                            } else {
+                                zend_check_property_access(zobj, key, is_dynamic)
+                                    as ::core::ffi::c_int
+                            },
+                        ) {
+                            if crate::zend_type_core::object_var_unwrap_reference(
+                                zval_get_type(value) as ::core::ffi::c_int,
+                                if zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
+                                    zval_refcount_p(value)
+                                } else {
+                                    0
+                                },
+                            ) {
                                 value = &raw mut (*(*value).value.ref_0).val as *mut zval;
                             }
-                            if zval_get_type(value) as ::core::ffi::c_int == IS_PTR {
+                            if crate::zend_type_core::object_var_entry(
+                                zval_get_type(value) as ::core::ffi::c_int,
+                            ) == crate::zend_type_core::ObjectVarEntry::Ptr
+                            {
                                 let mut prop_info: *mut zend_property_info =
                                     (*value).value.ptr as *mut zend_property_info;
-                                if (*prop_info).flags & ZEND_ACC_VIRTUAL as uint32_t != 0
-                                    && (*(*prop_info).hooks.offset(
+                                if crate::zend_type_core::object_var_virtual_skipped(
+                                    (*prop_info).flags,
+                                    (*prop_info).flags & ZEND_ACC_VIRTUAL as uint32_t == 0
+                                        || !(*(*prop_info).hooks.offset(
                                         ZEND_PROPERTY_HOOK_GET as ::core::ffi::c_int as isize,
                                     ))
-                                    .is_null()
-                                {
+                                        .is_null(),
+                                ) {
                                     current_block_136 = 6033931424626438518;
                                 } else {
                                     let mut unmangled_name_cstr: *const ::core::ffi::c_char =
@@ -6103,19 +6122,30 @@ pub unsafe extern "C" fn zif_get_object_vars(
                                     {
                                         zval_addref_p(_pz as *mut zval);
                                     }
-                                    if key.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                                        != 0
+                                    if crate::zend_type_core::object_var_key(
+                                        !key.is_null(),
+                                        is_dynamic,
+                                        if key.is_null() {
+                                            0
+                                        } else {
+                                            *(&raw mut (*key).val as *mut ::core::ffi::c_char)
+                                                .offset(0 as ::core::ffi::c_int as isize)
+                                                as u8
+                                        },
+                                    ) == crate::zend_type_core::ObjectVarKey::Index
                                     {
                                         zend_hash_index_add(
                                             (*return_value).value.arr as *mut HashTable,
                                             num_key,
                                             value as *mut zval,
                                         );
-                                    } else if !is_dynamic
-                                        && *(&raw mut (*key).val as *mut ::core::ffi::c_char)
+                                    } else if crate::zend_type_core::object_var_key(
+                                        !key.is_null(),
+                                        is_dynamic,
+                                        *(&raw mut (*key).val as *mut ::core::ffi::c_char)
                                             .offset(0 as ::core::ffi::c_int as isize)
-                                            as ::core::ffi::c_int
-                                            == 0 as ::core::ffi::c_int
+                                            as u8,
+                                    ) == crate::zend_type_core::ObjectVarKey::Unmangle
                                     {
                                         let mut prop_name: *const ::core::ffi::c_char =
                                             ::core::ptr::null::<::core::ffi::c_char>();
@@ -7181,7 +7211,7 @@ pub unsafe extern "C" fn zif_get_included_files(
             != 0)
         {
             entry = (*_p).key as *mut zend_string;
-            if !entry.is_null() {
+            if crate::zend_type_core::included_file_included(!entry.is_null()) {
                 add_next_index_str(
                     return_value as *mut zval,
                     zend_string_copy(entry as *mut zend_string) as *mut zend_string,

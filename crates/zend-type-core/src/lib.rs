@@ -3068,6 +3068,60 @@ pub fn mangled_vars_duplicate(
         || properties_gc_flags & 32 != 0
 }
 
+
+/// get_object_vars loop dispatch on a properties entry:
+/// IS_INDIRECT (12) unwraps (undef target skips, otherwise
+/// the property is declared, not dynamic); IS_PTR (13)
+/// is a declared property-info entry; anything else is a
+/// dynamic property.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ObjectVarEntry { Indirect, Ptr, Dynamic }
+pub fn object_var_entry(zv_type: i32) -> ObjectVarEntry {
+    match zv_type {
+        12 => ObjectVarEntry::Indirect,
+        13 => ObjectVarEntry::Ptr,
+        _ => ObjectVarEntry::Dynamic,
+    }
+}
+/// After unwrapping an indirect entry, IS_UNDEF (0) skips.
+pub fn object_var_indirect_undef(zv_type: i32) -> bool { zv_type == 0 }
+/// Property access gate: only a named property whose
+/// access check returns FAILURE (-1) is skipped; numeric
+/// keys (no key) are never access-checked. The check
+/// result is passed in; the adapter only calls it for
+/// named properties, as in the original short-circuit.
+pub fn object_var_access_skipped(has_key: bool, check_result: i32) -> bool {
+    has_key && check_result == -1
+}
+/// A sole-reference (IS_REFERENCE=10, refcount 1) value is
+/// unwrapped before reporting.
+pub fn object_var_unwrap_reference(zv_type: i32, refcount: u32) -> bool {
+    zv_type == 10 && refcount == 1
+}
+/// Virtual (1<<9) property without a get hook is skipped.
+pub fn object_var_virtual_skipped(prop_flags: u32, has_get_hook: bool) -> bool {
+    prop_flags & (1 << 9) != 0 && !has_get_hook
+}
+/// Result key dispatch: numeric key, mangled declared
+/// name (leading NUL byte), or plain symbol-table key.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ObjectVarKey { Index, Unmangle, Symtable }
+pub fn object_var_key(
+    has_key: bool,
+    is_dynamic: bool,
+    first_byte: u8,
+) -> ObjectVarKey {
+    if !has_key {
+        ObjectVarKey::Index
+    } else if !is_dynamic && first_byte == 0 {
+        ObjectVarKey::Unmangle
+    } else {
+        ObjectVarKey::Symtable
+    }
+}
+/// get_included_files: only named entries are reported.
+pub fn included_file_included(has_key: bool) -> bool { has_key }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4556,5 +4610,25 @@ mod tests {
         assert!(dup(false) && !dup(true));
         assert!(mdup(1, true, 0) && mdup(0, false, 0) && mdup(0, true, 32));
         assert!(!mdup(0, true, 0));
+    }
+
+    #[test]
+    fn object_vars_vectors() {
+        use super::{object_var_entry as e, ObjectVarEntry as E,
+            object_var_indirect_undef as iu, object_var_access_skipped as acc,
+            object_var_unwrap_reference as ur, object_var_virtual_skipped as vs,
+            object_var_key as k, ObjectVarKey as K, included_file_included as inc};
+        assert_eq!(e(12), E::Indirect);
+        assert_eq!(e(13), E::Ptr);
+        assert_eq!(e(4), E::Dynamic);
+        assert!(iu(0) && !iu(6));
+        assert!(acc(true, -1) && !acc(true, 0) && !acc(false, -1));
+        assert!(ur(10, 1) && !ur(10, 2) && !ur(4, 1));
+        assert!(vs(1 << 9, false) && !vs(1 << 9, true) && !vs(1, false));
+        assert_eq!(k(false, true, 0), K::Index);
+        assert_eq!(k(true, false, 0), K::Unmangle);
+        assert_eq!(k(true, true, 0), K::Symtable);
+        assert_eq!(k(true, false, b'x'), K::Symtable);
+        assert!(inc(true) && !inc(false));
     }
 }
