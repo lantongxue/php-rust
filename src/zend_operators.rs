@@ -8013,53 +8013,13 @@ unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
     } else {
         zend_string_forget_hash_val((*str).value.str_0 as *mut zend_string);
     }
+    // pure-Rust line: scan in forbid zend_case_core;
+    // deprecation, copy-on-write and allocation stay here.
     s = &raw mut (*(*str).value.str_0).val as *mut ::core::ffi::c_char;
-    loop {
-        ch = *s.offset(pos as isize) as ::core::ffi::c_int;
-        if ch >= 'a' as i32 && ch <= 'z' as i32 {
-            if ch == 'z' as i32 {
-                *s.offset(pos as isize) = 'a' as i32 as ::core::ffi::c_char;
-                carry = 1 as ::core::ffi::c_int;
-            } else {
-                let ref mut fresh13 = *s.offset(pos as isize);
-                *fresh13 += 1;
-                carry = 0 as ::core::ffi::c_int;
-            }
-            last = LOWER_CASE;
-        } else if ch >= 'A' as i32 && ch <= 'Z' as i32 {
-            if ch == 'Z' as i32 {
-                *s.offset(pos as isize) = 'A' as i32 as ::core::ffi::c_char;
-                carry = 1 as ::core::ffi::c_int;
-            } else {
-                let ref mut fresh14 = *s.offset(pos as isize);
-                *fresh14 += 1;
-                carry = 0 as ::core::ffi::c_int;
-            }
-            last = UPPER_CASE;
-        } else if ch >= '0' as i32 && ch <= '9' as i32 {
-            if ch == '9' as i32 {
-                *s.offset(pos as isize) = '0' as i32 as ::core::ffi::c_char;
-                carry = 1 as ::core::ffi::c_int;
-            } else {
-                let ref mut fresh15 = *s.offset(pos as isize);
-                *fresh15 += 1;
-                carry = 0 as ::core::ffi::c_int;
-            }
-            last = NUMERIC;
-        } else {
-            carry = 0 as ::core::ffi::c_int;
-            break;
-        }
-        if carry == 0 as ::core::ffi::c_int {
-            break;
-        }
-        let fresh16 = pos;
-        pos = pos.wrapping_sub(1);
-        if !(fresh16 > 0 as size_t) {
-            break;
-        }
-    }
-    if carry != 0 {
+    let prefix = crate::zend_case_core::increment_string_bytes(
+        ::core::slice::from_raw_parts_mut(s as *mut u8, (*(*str).value.str_0).len),
+    );
+    if let Some(prefix) = prefix {
         t = zend_string_alloc(
             (*(*str).value.str_0).len.wrapping_add(1 as size_t),
             0 as ::core::ffi::c_int != 0,
@@ -8074,24 +8034,8 @@ unsafe extern "C" fn increment_string(mut str: *mut zval) -> bool {
         *(&raw mut (*t).val as *mut ::core::ffi::c_char)
             .offset((*(*str).value.str_0).len.wrapping_add(1 as size_t) as isize) = '\0'
             as i32 as ::core::ffi::c_char;
-        match last {
-            NUMERIC => {
-                *(&raw mut (*t).val as *mut ::core::ffi::c_char)
-                    .offset(0 as ::core::ffi::c_int as isize) = '1' as i32
-                    as ::core::ffi::c_char;
-            }
-            UPPER_CASE => {
-                *(&raw mut (*t).val as *mut ::core::ffi::c_char)
-                    .offset(0 as ::core::ffi::c_int as isize) = 'A' as i32
-                    as ::core::ffi::c_char;
-            }
-            LOWER_CASE => {
-                *(&raw mut (*t).val as *mut ::core::ffi::c_char)
-                    .offset(0 as ::core::ffi::c_int as isize) = 'a' as i32
-                    as ::core::ffi::c_char;
-            }
-            _ => {}
-        }
+        *(&raw mut (*t).val as *mut ::core::ffi::c_char)
+            .offset(0 as ::core::ffi::c_int as isize) = prefix as ::core::ffi::c_char;
         zend_string_free((*str).value.str_0 as *mut zend_string);
         let mut __z_1: *mut zval = str;
         let mut __s_1: *mut zend_string = t;

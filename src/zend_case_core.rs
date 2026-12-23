@@ -61,6 +61,38 @@ pub fn only_ascii_alphanumeric(src: &[u8]) -> bool {
     src.iter().all(|c| c.is_ascii_alphanumeric())
 }
 
+/// increment_string scan (Zend/zend_operators.c): walk from
+/// the last byte while it wraps (z->a, Z->A, 9->0 with carry);
+/// a non-alphanumeric byte stops with no carry. Returns the
+/// prefix byte to prepend when carry runs off the front
+/// ('a'/'A'/'1' by the last wrapped kind), else None. The
+/// adapter owns deprecation, copy-on-write and allocation.
+pub fn increment_string_bytes(buf: &mut [u8]) -> Option<u8> {
+    let mut pos = buf.len();
+    let mut last = 0u8;
+    while pos > 0 {
+        pos -= 1;
+        let ch = buf[pos];
+        let (wrapped, kind) = match ch {
+            b'a'..=b'y' | b'A'..=b'Y' | b'0'..=b'8' => {
+                buf[pos] = ch + 1;
+                return None;
+            }
+            b'z' => (b'a', b'a'),
+            b'Z' => (b'A', b'A'),
+            b'9' => (b'0', b'1'),
+            _ => return None,
+        };
+        buf[pos] = wrapped;
+        last = kind;
+    }
+    if buf.is_empty() {
+        None
+    } else {
+        Some(last)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -88,5 +120,20 @@ mod tests {
         assert!(only_ascii_alphanumeric(b""));
         assert!(!only_ascii_alphanumeric(b"ab_c"));
         assert!(!only_ascii_alphanumeric(b"ab\xff"));
+        let mut b = *b"a9z";
+        assert_eq!(increment_string_bytes(&mut b), None);
+        assert_eq!(&b, b"b0a");
+        let mut b = *b"Zz9";
+        assert_eq!(increment_string_bytes(&mut b), Some(b'A'));
+        assert_eq!(&b, b"Aa0");
+        let mut b = *b"zz";
+        assert_eq!(increment_string_bytes(&mut b), Some(b'a'));
+        assert_eq!(&b, b"aa");
+        let mut b = *b"a-9";
+        assert_eq!(increment_string_bytes(&mut b), None);
+        assert_eq!(&b, b"a-0");
+        let mut b = *b"9-";
+        assert_eq!(increment_string_bytes(&mut b), None);
+        assert_eq!(&b, b"9-");
     }
 }
