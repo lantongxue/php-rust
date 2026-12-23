@@ -1994,6 +1994,29 @@ pub fn parse_str_or_long_decision(long_ok: bool, str_ok: bool) -> StrOrLongDecis
     else { StrOrLongDecision::Fail }
 }
 
+
+/// trigger_error level dispatch (zend_builtin_functions.c):
+/// E_USER_ERROR (256) is deprecated since 8.4 but still
+/// raised, warning/notice/deprecated pass, rest rejected.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TriggerErrorDecision { DeprecatedUserError, Raise, Reject }
+pub fn trigger_error_decision(error_type: i64) -> TriggerErrorDecision {
+    match error_type {
+        256 => TriggerErrorDecision::DeprecatedUserError,
+        512 | 1024 | 16384 => TriggerErrorDecision::Raise,
+        _ => TriggerErrorDecision::Reject,
+    }
+}
+pub fn trigger_error_deprecated_literal() -> &'static [u8] {
+    b"Passing E_USER_ERROR to trigger_error() is deprecated since 8.4, throw an exception or call exit with a string message instead\0"
+}
+pub fn trigger_error_reject_literal() -> &'static [u8] {
+    b"must be one of E_USER_ERROR, E_USER_WARNING, E_USER_NOTICE, or E_USER_DEPRECATED\0"
+}
+/// strncmp/strncasecmp length argument must be non-negative.
+pub fn strncmp_length_rejected(len: i64) -> bool { len < 0 }
+pub fn strncmp_length_literal() -> &'static [u8] { b"must be greater than or equal to 0\0" }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2933,6 +2956,20 @@ mod tests {
         assert_eq!(d(true, true), D::Long);
         assert_eq!(d(false, true), D::Str);
         assert_eq!(d(false, false), D::Fail);
+    }
+
+    #[test]
+    fn trigger_error_vectors() {
+        use super::{trigger_error_decision as d, TriggerErrorDecision as D, strncmp_length_rejected};
+        assert_eq!(d(256), D::DeprecatedUserError);
+        assert_eq!(d(512), D::Raise);
+        assert_eq!(d(1024), D::Raise);
+        assert_eq!(d(16384), D::Raise);
+        assert_eq!(d(1), D::Reject);
+        assert_eq!(d(0), D::Reject);
+        assert_eq!(d(-256), D::Reject);
+        assert!(strncmp_length_rejected(-1));
+        assert!(!strncmp_length_rejected(0));
     }
 
 }

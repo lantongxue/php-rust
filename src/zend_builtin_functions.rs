@@ -4354,10 +4354,12 @@ pub unsafe extern "C" fn zif_strncmp(
         }
         return;
     }
-    if len < 0 as zend_long {
+    // pure-Rust line: length decision in forbid zend_type_core.
+    if crate::zend_type_core::strncmp_length_rejected(len) {
         zend_argument_value_error(
             3 as uint32_t,
-            b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::strncmp_length_literal().as_ptr()
+                as *const ::core::ffi::c_char,
         );
         return;
     }
@@ -4630,10 +4632,12 @@ pub unsafe extern "C" fn zif_strncasecmp(
         }
         return;
     }
-    if len < 0 as zend_long {
+    // pure-Rust line: length decision in forbid zend_type_core.
+    if crate::zend_type_core::strncmp_length_rejected(len) {
         zend_argument_value_error(
             3 as uint32_t,
-            b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::strncmp_length_literal().as_ptr()
+                as *const ::core::ffi::c_char,
         );
         return;
     }
@@ -7137,12 +7141,13 @@ pub unsafe extern "C" fn zif_trigger_error(
     {
         return;
     }
-    match error_type {
-        256 => {
+    // pure-Rust line: level dispatch in forbid zend_type_core.
+    match crate::zend_type_core::trigger_error_decision(error_type) {
+        crate::zend_type_core::TriggerErrorDecision::DeprecatedUserError => {
             zend_error(
                 E_DEPRECATED,
-                b"Passing E_USER_ERROR to trigger_error() is deprecated since 8.4, throw an exception or call exit with a string message instead\0"
-                    as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trigger_error_deprecated_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
             );
             if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -7150,12 +7155,12 @@ pub unsafe extern "C" fn zif_trigger_error(
                 return;
             }
         }
-        512 | 1024 | 16384 => {}
-        _ => {
+        crate::zend_type_core::TriggerErrorDecision::Raise => {}
+        crate::zend_type_core::TriggerErrorDecision::Reject => {
             zend_argument_value_error(
                 2 as uint32_t,
-                b"must be one of E_USER_ERROR, E_USER_WARNING, E_USER_NOTICE, or E_USER_DEPRECATED\0"
-                    as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trigger_error_reject_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
             );
             return;
         }
