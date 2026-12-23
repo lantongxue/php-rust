@@ -25,6 +25,7 @@ pub mod ext_opcache_jit_ir_check;
 pub mod ext_opcache_jit_ir_dump;
 pub mod ext_opcache_jit_ir_gcm;
 pub mod ext_opcache_jit_ir_patch;
+pub mod ext_opcache_jit_ir_sccp;
 pub mod ext_opcache_jit_ir_perf;
 pub mod ext_opcache_jit_ir_save;
 pub mod ext_opcache_jit_ir_strtab;

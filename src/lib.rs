@@ -260,3 +260,4 @@ pub use php_c2rust_opcache::ext_opcache_jit_ir_check; // pure-Rust line: crates/
 pub use php_c2rust_opcache::ext_opcache_jit_ir_cfg; // pure-Rust line: crates/opcache
 pub use php_c2rust_opcache::ext_opcache_jit_ir_dump; // pure-Rust line: crates/opcache
 pub use php_c2rust_opcache::ext_opcache_jit_ir_gcm; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_sccp; // pure-Rust line: crates/opcache

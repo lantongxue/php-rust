@@ -964,6 +964,10 @@ pub const IR_REG_SET_NUM: i32 = 36;
 
 // Private ctx flags (ir_private.h:1009-1014).
 pub const IR_LINEAR: u32 = 1 << 5;
+// Round 564 (ir_sccp.c): ctx flags / flags2 bits it reads.
+pub const IR_OPT_CFG: u32 = 1 << 21; // ir.h:578
+pub const IR_OPT_IN_SCCP: u32 = 1 << 4; // ir_private.h:1013
+pub const IR_MEM2SSA_VARS: u32 = 1 << 25; // ir_private.h:1026
 
 // Op flags / operand kinds (ir_private.h:926-973).
 pub const IR_OP_FLAG_EDGES_MASK: u32 = 0x03;
@@ -978,6 +982,9 @@ pub const IR_OP_FLAG_BB_START: u32 = 1 << 12;
 pub const IR_OP_FLAG_BB_END: u32 = 1 << 13;
 pub const IR_OP_FLAG_TERMINATOR: u32 = 1 << 14;
 pub const IR_OP_FLAG_PINNED: u32 = 1 << 15;
+// Memory-op kind bits (ir_private.h:932-947, x86_64 branch).
+pub const IR_OP_FLAG_MEM_MASK: u32 = (1 << 6) | (1 << 7);
+pub const IR_OP_FLAG_MEM_LOAD: u32 = 0;
 
 pub const IR_OPND_UNUSED: u32 = 0x0;
 pub const IR_OPND_DATA: u32 = 0x1;
@@ -3016,6 +3023,23 @@ pub unsafe fn ir_bitqueue_add(q: *mut ir_bitqueue, n: u32) {
     let i = n / IR_BITSET_BITS;
     *(*q).set.add(i as usize) |= 1u64 << (n % IR_BITSET_BITS);
     if i < (*q).pos { (*q).pos = i; }
+}
+/// ir_bitqueue_grow (ir_private.h:592-602).
+pub unsafe fn ir_bitqueue_grow(q: *mut ir_bitqueue, n: u32) {
+    let len = ir_bitset_len(n);
+    debug_assert!(len >= (*q).len);
+    if len > (*q).len {
+        (*q).set = ir_mem_realloc(
+            (*q).set as *mut c_void,
+            len as usize * (IR_BITSET_BITS / 8) as usize,
+        ) as ir_bitset;
+        libc::memset(
+            (*q).set.add((*q).len as usize) as *mut c_void,
+            0,
+            (len - (*q).len) as usize * (IR_BITSET_BITS / 8) as usize,
+        );
+        (*q).len = len;
+    }
 }
 pub unsafe fn ir_bitqueue_del(q: *mut ir_bitqueue, n: u32) {
     ir_bitset_excl((*q).set, n);
