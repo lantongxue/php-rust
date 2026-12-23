@@ -7364,13 +7364,8 @@ pub unsafe extern "C" fn numeric_compare_function(
     let mut d2: ::core::ffi::c_double = 0.;
     d1 = zval_get_double(op1);
     d2 = zval_get_double(op2);
-    return if d1 == d2 {
-        0 as ::core::ffi::c_int
-    } else if d1 < d2 {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        1 as ::core::ffi::c_int
-    };
+    // pure-Rust line: decision in forbid zend_numeric_string_core.
+    return crate::zend_numeric_string_core::numeric_compare(d1, d2);
 }
 #[no_mangle]
 pub unsafe extern "C" fn compare_function(
@@ -7396,23 +7391,11 @@ unsafe extern "C" fn compare_long_to_string(
         &raw mut str_dval,
         0 as ::core::ffi::c_int != 0,
     );
-    if type_0 as ::core::ffi::c_int == IS_LONG {
-        return if lval > str_lval {
-            1 as ::core::ffi::c_int
-        } else if lval < str_lval {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            0 as ::core::ffi::c_int
-        };
-    }
-    if type_0 as ::core::ffi::c_int == IS_DOUBLE {
-        return if lval as ::core::ffi::c_double == str_dval {
-            0 as ::core::ffi::c_int
-        } else if (lval as ::core::ffi::c_double) < str_dval {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            1 as ::core::ffi::c_int
-        };
+    // pure-Rust line: decision in forbid zend_numeric_string_core.
+    if let Some(ret) = crate::zend_numeric_string_core::compare_long_to_numeric_string(
+        lval, type_0, str_lval, str_dval,
+    ) {
+        return ret;
     }
     let mut lval_as_str: *mut zend_string = zend_long_to_str(lval);
     let mut cmp_result: ::core::ffi::c_int = zend_binary_strcmp(
@@ -7422,15 +7405,7 @@ unsafe extern "C" fn compare_long_to_string(
         (*str).len,
     );
     zend_string_release(lval_as_str as *mut zend_string);
-    return if cmp_result != 0 {
-        if cmp_result < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            1 as ::core::ffi::c_int
-        }
-    } else {
-        0 as ::core::ffi::c_int
-    };
+    return crate::zend_numeric_string_core::cmp_sign(cmp_result);
 }
 unsafe extern "C" fn compare_double_to_string(
     mut dval: ::core::ffi::c_double,
@@ -7445,23 +7420,11 @@ unsafe extern "C" fn compare_double_to_string(
         &raw mut str_dval,
         0 as ::core::ffi::c_int != 0,
     );
-    if type_0 as ::core::ffi::c_int == IS_LONG {
-        return if dval == str_lval as ::core::ffi::c_double {
-            0 as ::core::ffi::c_int
-        } else if dval < str_lval as ::core::ffi::c_double {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            1 as ::core::ffi::c_int
-        };
-    }
-    if type_0 as ::core::ffi::c_int == IS_DOUBLE {
-        return if dval == str_dval {
-            0 as ::core::ffi::c_int
-        } else if dval < str_dval {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            1 as ::core::ffi::c_int
-        };
+    // pure-Rust line: decision in forbid zend_numeric_string_core.
+    if let Some(ret) = crate::zend_numeric_string_core::compare_double_to_numeric_string(
+        dval, type_0, str_lval, str_dval,
+    ) {
+        return ret;
     }
     let mut dval_as_str: *mut zend_string = zend_double_to_str(dval);
     let mut cmp_result: ::core::ffi::c_int = zend_binary_strcmp(
@@ -7471,15 +7434,7 @@ unsafe extern "C" fn compare_double_to_string(
         (*str).len,
     );
     zend_string_release(dval_as_str as *mut zend_string);
-    return if cmp_result != 0 {
-        if cmp_result < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            1 as ::core::ffi::c_int
-        }
-    } else {
-        0 as ::core::ffi::c_int
-    };
+    return crate::zend_numeric_string_core::cmp_sign(cmp_result);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_compare(

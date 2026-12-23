@@ -303,10 +303,91 @@ pub fn smart_strcmp_decision(a: &SmartSide, b: &SmartSide) -> Option<i32> {
 /// re-exported here for the existing adapter.
 pub use php_zend_numeric_core::{print_long_to_buf, print_ulong_to_buf};
 
+
+/// compare_long_to_string decision after is_numeric_string:
+/// type_ is IS_LONG / IS_DOUBLE / 0 (not numeric). Returns
+/// None for the non-numeric arm, where the adapter converts
+/// the long to a string and binary-compares (sign only).
+pub fn compare_long_to_numeric_string(
+    lval: i64,
+    type_: u8,
+    str_lval: i64,
+    str_dval: f64,
+) -> Option<i32> {
+    if type_ == IS_LONG {
+        Some(match lval.cmp(&str_lval) {
+            core::cmp::Ordering::Less => -1,
+            core::cmp::Ordering::Equal => 0,
+            core::cmp::Ordering::Greater => 1,
+        })
+    } else if type_ == IS_DOUBLE {
+        let d = lval as f64;
+        Some(if d == str_dval {
+            0
+        } else if d < str_dval {
+            -1
+        } else {
+            1
+        })
+    } else {
+        None
+    }
+}
+
+/// compare_double_to_string decision, same contract. NaN
+/// dval compares greater, matching the C == / < chain.
+pub fn compare_double_to_numeric_string(
+    dval: f64,
+    type_: u8,
+    str_lval: i64,
+    str_dval: f64,
+) -> Option<i32> {
+    let other = if type_ == IS_LONG {
+        str_lval as f64
+    } else if type_ == IS_DOUBLE {
+        str_dval
+    } else {
+        return None;
+    };
+    Some(if dval == other {
+        0
+    } else if dval < other {
+        -1
+    } else {
+        1
+    })
+}
+
+/// numeric_compare_function decision on two doubles.
+pub fn numeric_compare(d1: f64, d2: f64) -> i32 {
+    if d1 == d2 {
+        0
+    } else if d1 < d2 {
+        -1
+    } else {
+        1
+    }
+}
+
+/// Sign of a binary strcmp result, as compare_*_to_string
+/// normalizes it on the non-numeric arm.
+pub fn cmp_sign(cmp_result: i32) -> i32 {
+    if cmp_result != 0 {
+        if cmp_result < 0 {
+            -1
+        } else {
+            1
+        }
+    } else {
+        0
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
-        is_numeric_string_ex, print_long_to_buf, print_ulong_to_buf, smart_streq_decision,
+        cmp_sign, compare_double_to_numeric_string, compare_long_to_numeric_string,
+        is_numeric_string_ex, numeric_compare, print_long_to_buf, print_ulong_to_buf, smart_streq_decision,
         smart_strcmp_decision, SmartSide, IS_DOUBLE, IS_LONG,
     };
 
@@ -425,5 +506,28 @@ mod tests {
         check_i(-1, b"-1");
         check_i(i64::MAX, b"9223372036854775807");
         check_i(i64::MIN, b"-9223372036854775808");
+    }
+
+    #[test]
+    fn compare_decision_vectors() {
+        assert_eq!(compare_long_to_numeric_string(2, IS_LONG, 10, 0.0), Some(-1));
+        assert_eq!(compare_long_to_numeric_string(2, IS_LONG, 2, 0.0), Some(0));
+        assert_eq!(compare_long_to_numeric_string(2, IS_DOUBLE, 0, 1.5), Some(1));
+        assert_eq!(compare_long_to_numeric_string(2, 0, 0, 0.0), None);
+        // long that loses precision as double compares equal
+        assert_eq!(
+            compare_long_to_numeric_string(9007199254740993, IS_DOUBLE, 0, 9007199254740992.0),
+            Some(0)
+        );
+        assert_eq!(compare_double_to_numeric_string(1.5, IS_LONG, 2, 0.0), Some(-1));
+        assert_eq!(compare_double_to_numeric_string(2.0, IS_DOUBLE, 0, 2.0), Some(0));
+        assert_eq!(compare_double_to_numeric_string(f64::NAN, IS_LONG, 0, 0.0), Some(1));
+        assert_eq!(compare_double_to_numeric_string(1.0, 0, 0, 0.0), None);
+        assert_eq!(numeric_compare(1.0, 2.0), -1);
+        assert_eq!(numeric_compare(f64::NAN, 1.0), 1);
+        assert_eq!(numeric_compare(2.0, 2.0), 0);
+        assert_eq!(cmp_sign(-37), -1);
+        assert_eq!(cmp_sign(0), 0);
+        assert_eq!(cmp_sign(12), 1);
     }
 }
