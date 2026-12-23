@@ -2400,125 +2400,45 @@ unsafe extern "C" fn php_pack(
 }
 #[inline]
 unsafe extern "C" fn php_pack_reverse_int16(mut arg: uint16_t) -> uint16_t {
-    return ((arg as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
-        << 8 as ::core::ffi::c_int
-        | arg as ::core::ffi::c_int >> 8 as ::core::ffi::c_int
-            & 0xff as ::core::ffi::c_int) as uint16_t;
+    crate::pack_core::reverse_int16(arg)
 }
 #[inline]
 unsafe extern "C" fn php_pack_reverse_int32(mut arg: uint32_t) -> uint32_t {
-    return arg.swap_bytes();
+    crate::pack_core::reverse_int32(arg)
 }
 #[inline]
 unsafe extern "C" fn php_pack_reverse_int64(mut arg: uint64_t) -> uint64_t {
-    let mut tmp: Swap64 = Swap64 { i: 0 };
-    let mut result: Swap64 = Swap64 { i: 0 };
-    tmp.i = arg;
-    result.ul[0 as ::core::ffi::c_int as usize] = php_pack_reverse_int32(
-        tmp.ul[1 as ::core::ffi::c_int as usize],
-    );
-    result.ul[1 as ::core::ffi::c_int as usize] = php_pack_reverse_int32(
-        tmp.ul[0 as ::core::ffi::c_int as usize],
-    );
-    return result.i;
+    crate::pack_core::reverse_int64(arg)
 }
 unsafe extern "C" fn php_pack_copy_float(
     mut is_little_endian: ::core::ffi::c_int,
     mut dst: *mut ::core::ffi::c_void,
     mut f: ::core::ffi::c_float,
 ) {
-    let mut m: Copy32 = Copy32 { f: 0. };
-    m.f = f;
-    let mut current_block_2: u64;
-    if is_little_endian == 0 {
-        current_block_2 = 10771263883588581193;
-    } else {
-        current_block_2 = 14155750587950065367;
-    }
-    match current_block_2 {
-        10771263883588581193 => {
-            m.i = php_pack_reverse_int32(m.i);
-        }
-        _ => {}
-    }
-    memcpy(
-        dst,
-        &raw mut m.f as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<::core::ffi::c_float>() as size_t,
-    );
+    let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 4);
+    crate::pack_core::copy_float(is_little_endian != 0, out, f);
 }
 unsafe extern "C" fn php_pack_copy_double(
     mut is_little_endian: ::core::ffi::c_int,
     mut dst: *mut ::core::ffi::c_void,
     mut d: ::core::ffi::c_double,
 ) {
-    let mut m: Copy64 = Copy64 { d: 0. };
-    m.d = d;
-    let mut current_block_2: u64;
-    if is_little_endian == 0 {
-        current_block_2 = 10771263883588581193;
-    } else {
-        current_block_2 = 14155750587950065367;
-    }
-    match current_block_2 {
-        10771263883588581193 => {
-            m.i = php_pack_reverse_int64(m.i);
-        }
-        _ => {}
-    }
-    memcpy(
-        dst,
-        &raw mut m.d as *const ::core::ffi::c_void,
-        ::core::mem::size_of::<::core::ffi::c_double>() as size_t,
-    );
+    let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 8);
+    crate::pack_core::copy_double(is_little_endian != 0, out, d);
 }
 unsafe extern "C" fn php_pack_parse_float(
     mut is_little_endian: ::core::ffi::c_int,
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_float {
-    let mut m: Copy32_0 = Copy32_0 { f: 0. };
-    memcpy(
-        &raw mut m.i as *mut ::core::ffi::c_void,
-        src,
-        ::core::mem::size_of::<::core::ffi::c_float>() as size_t,
-    );
-    let mut current_block_2: u64;
-    if is_little_endian == 0 {
-        current_block_2 = 10771263883588581193;
-    } else {
-        current_block_2 = 14155750587950065367;
-    }
-    match current_block_2 {
-        10771263883588581193 => {
-            m.i = php_pack_reverse_int32(m.i);
-        }
-        _ => {}
-    }
-    return m.f;
+    let inp = ::core::slice::from_raw_parts(src as *const u8, 4);
+    crate::pack_core::parse_float(is_little_endian != 0, inp)
 }
 unsafe extern "C" fn php_pack_parse_double(
     mut is_little_endian: ::core::ffi::c_int,
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_double {
-    let mut m: Copy64_0 = Copy64_0 { d: 0. };
-    memcpy(
-        &raw mut m.i as *mut ::core::ffi::c_void,
-        src,
-        ::core::mem::size_of::<::core::ffi::c_double>() as size_t,
-    );
-    let mut current_block_2: u64;
-    if is_little_endian == 0 {
-        current_block_2 = 10771263883588581193;
-    } else {
-        current_block_2 = 14155750587950065367;
-    }
-    match current_block_2 {
-        10771263883588581193 => {
-            m.i = php_pack_reverse_int64(m.i);
-        }
-        _ => {}
-    }
-    return m.d;
+    let inp = ::core::slice::from_raw_parts(src as *const u8, 8);
+    crate::pack_core::parse_double(is_little_endian != 0, inp)
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_pack(
