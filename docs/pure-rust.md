@@ -1338,3 +1338,56 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   standard/zend 剩余试点（increment/decrement 判定、
   concat 判定、var/type 剩余），或 zend 类型层
   safe 化设计（单独成轮）。
+- 第 29 轮（2026-12-23 17:44–18:40 CST）：主线仍
+  R565，无合并（下个检查点约 19:39 合并 R566+）。
+  VPS 正式切换：首次验证已通过（干净全量 315 秒、
+  71 模块一致、.phpt 切片 200 个 Rust 独有失败 0），
+  本轮构建验证全走 VPS（本地只改代码/合并/推送，
+  token 不上 VPS）。批次 1–4 用自建 rsync+远程验证
+  （增量构建 70/137/327/87 秒；327 秒那批与 VPS
+  其他构建争抢），批次 5 起改用统一脚本
+  sync-pure-to-vps.sh + validate-pure-on-vps.sh
+  （--skip-tests：cargo test --release 全量 scanner
+  crate opt-level=3 单 rustc RSS 约 1.3G 未跑完，
+  核心单测本地 rustc --test 跑；同步/验证互斥
+  检查生效，sccache 基准构建期间等待约 25 分钟
+  未并发）。VPS oracle 缺 apcu/imagick/redis 三个
+  PECL，php -m 对比差仅此三行，Rust 侧 71 模块。
+  开工小插曲：服务重启杀掉锁持有者与本地构建，
+  树完好、重拿锁验证 HELD 后继续；批次 1/3 首版
+  构建各失败一次（转发漏加、cfg(test) 位置），
+  旧二进制结果作废重验，如实记录。
+  批次 1：increment/decrement 判定入 zend-type-core
+  （单测 11→12；++null=1、--null 警告、--"" 弃用
+  =-1 等不对称保留）。冒烟 148 行一致、standard
+  offset2880 40 个双边一致（39/1 双边同失败）。
+  8d7c8f3。
+  批次 2：add/sub/mul/pow/div fast type-pair 判定入
+  zend_arith_core（单测 7→8），5 处 21 条条件全接。
+  冒烟 16×16×6 1760 行一致、offset2920 40 个双边
+  一致（39/0/1 跳）。ebb6d68。
+  批次 3：convert_scalar_to_number 三变体判定入
+  zend-type-core（单测 12→13；resource 转 handle
+  与 try 失败、object 失败警告=1 与 try 失败的
+  不对称保留）。冒烟 52 行一致、offset2960 40 个
+  双边一致（39/0/1 跳）。cac6f70。
+  批次 4：concat operand/result/overflow 判定入
+  zend-type-core（单测 13→14）。冒烟 12×12 488 行
+  一致、offset3000 40 个双边一致（38/2 双边同
+  失败）。8343c9e。
+  批次 5：bitwise or/and/xor string 路径/shape 判定
+  入 zend_arith_core（单测 8→9）。统一脚本验证：
+  VPS 构建 75 秒、standard 40 个双边一致（39/0/1
+  跳）、冒烟 721 行一致。c568c89。
+  度量：unsafe 101,554 → 101,555、extern "C"
+  99,623 → 99,624、*mut 534,652 → 534,661；forbid
+  crate 11 个，crate 总数 86。收益在 inc/dec、
+  arith fast、scalar-to-number、concat、bitwise
+  string 判定整批移入零 unsafe 核心。
+  下一步：约 19:39 CST 检查点合并 R566+（双亲，
+  新 src/ext_* 迁入已拆 crate）；构建验证统一走
+  VPS 脚本（sync + validate --skip-tests，冒烟
+  单独 rsync 到 VPS 双边 diff）；standard/zend
+  剩余试点（zval_get_long/double 判定、shift
+  operand 判定、var/type 剩余），或 zend 类型层
+  safe 化设计（单独成轮）。
