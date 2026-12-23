@@ -1223,3 +1223,45 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   standard/zend 剩余试点（VM inline mul 副本、
   increment/decrement、var/type 评估），或 zend
   类型层 safe 化设计（单独成轮）。
+- 第 26 轮（2026-12-23 16:36–16:53 CST）：主线每次
+  fetch 仍 R565 6d28779，无新推送、本轮无合并（上次
+  合并约 15:39，约 17:39 CST 检查点合并 R566+）。
+  插曲：批次 1 等主线构建空窗后并行构建（对方已入
+  链接阶段、内存小），构建 3m42s；批次 5 首构建
+  pdo 副本 resource handle 为 i64 与内核 i32 不符
+  E0308，内核改 i64 后 RC=0。
+  批次 1：VM handler 内 5 处 inline mul 副本
+  （MUL_SPEC 三 handler + 两 LONG 变体）接
+  zend_arith_core mul_long。冒烟 14×14 乘法矩阵
+  204 行一致、standard offset2280 40 个双边一致
+  （35/5 跳）、php -m 一致。fe335b0。
+  批次 2：inc_long/dec_long 入 zend_arith_core
+  （单测 3→4），fast_long_increment/decrement 两处
+  副本（execute/operators）与 increment/decrement_
+  function 数字字符串臂接内核。冒烟 40 行一致、
+  standard offset2320 40/40、php -m 一致。5808faf。
+  批次 3：新建 src/zend_type_core（forbid，单测 2）：
+  zend_get_type_by_const 与 zend_zval_get_legacy_type
+  known-string 选择入核，适配删约 61 行。冒烟
+  gettype/get_debug_type/错误文案 28 行一致、
+  standard offset2360 40/40、php -m 一致。36e9f91。
+  批次 4：zend_is_identical 判定入 zend_type_core
+  （单测 2→3），counted 指针比较统一 resource/
+  object 臂。冒烟 19×19 === 矩阵 23 行一致、
+  standard offset2400 40 个双边一致（39/1 双边
+  同失败）、php -m 一致。1d5396c。
+  批次 5：zend_type_core 升共享 forbid crate
+  crates/zend-type-core（php-zend-type-core，src 改
+  转发，pdo/spl 加依赖），is_true 内核入核
+  （单测 3→4），7 份 i_zend_is_true 副本全接
+  （每份 80→51 行）。冒烟真值表 36 行 stdout/
+  stderr 一致、standard offset2440 40 个双边
+  一致（38/2 双边同失败）、php -m 一致。f2cfdf7。
+  forbid crate 10→11、crate 总数 85→86。
+  度量：unsafe 101,551 → 101,552（新 forbid 模块
+  行）、extern "C" 99,621 不变、*mut 534,670 →
+  534,662；forbid crate 11 个，crate 总数 86。
+  下一步：约 17:39 CST 检查点合并 R566+；
+  standard/zend 剩余试点（compare 判定、var/type
+  剩余、boolean 转换），或 zend 类型层 safe 化
+  设计（单独成轮）。
