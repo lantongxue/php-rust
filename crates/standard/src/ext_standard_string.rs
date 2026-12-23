@@ -12794,125 +12794,60 @@ unsafe extern "C" fn php_str_to_str_i_ex(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_str_to_str(
-    mut haystack: *const ::core::ffi::c_char,
-    mut length: size_t,
-    mut needle: *const ::core::ffi::c_char,
-    mut needle_len: size_t,
-    mut str: *const ::core::ffi::c_char,
-    mut str_len: size_t,
+    haystack: *const ::core::ffi::c_char,
+    length: size_t,
+    needle: *const ::core::ffi::c_char,
+    needle_len: size_t,
+    str: *const ::core::ffi::c_char,
+    str_len: size_t,
 ) -> *mut zend_string {
-    let mut new_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if needle_len < length {
-        let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-        let mut s: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-        let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-        let mut e: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        let mut r: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        if needle_len == str_len {
-            new_str = zend_string_init(haystack, length, 0 as ::core::ffi::c_int != 0)
+    // Pure-Rust line: search/replace logic lives in
+    // string_codec_core; this adapter owns allocation sizing
+    // (including the safe_alloc overflow check) as the C
+    // original does.
+    let haystack_bytes = ::core::slice::from_raw_parts(haystack as *const u8, length);
+    let needle_bytes = ::core::slice::from_raw_parts(needle as *const u8, needle_len);
+    let repl_bytes = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    if needle_len >= length {
+        if needle_len > length || haystack_bytes != needle_bytes {
+            return zend_string_init(haystack, length, 0 as ::core::ffi::c_int != 0)
                 as *mut zend_string;
-            end = (&raw mut (*new_str).val as *mut ::core::ffi::c_char).offset(length as isize);
-            p = &raw mut (*new_str).val as *mut ::core::ffi::c_char;
-            loop {
-                r = zend_memnstr(p, needle, needle_len, end) as *mut ::core::ffi::c_char;
-                if r.is_null() {
-                    break;
-                }
-                memcpy(
-                    r as *mut ::core::ffi::c_void,
-                    str as *const ::core::ffi::c_void,
-                    str_len,
-                );
-                p = r.offset(needle_len as isize);
-            }
-            return new_str;
-        } else {
-            if str_len < needle_len {
-                new_str =
-                    zend_string_alloc(length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-            } else {
-                let mut count: size_t = 0 as size_t;
-                let mut o: *const ::core::ffi::c_char = haystack;
-                let mut n: *const ::core::ffi::c_char = needle;
-                let mut endp: *const ::core::ffi::c_char = o.offset(length as isize);
-                loop {
-                    o = zend_memnstr(o, n, needle_len, endp) as *mut ::core::ffi::c_char;
-                    if o.is_null() {
-                        break;
-                    }
-                    o = o.offset(needle_len as isize);
-                    count = count.wrapping_add(1);
-                }
-                if count == 0 as size_t {
-                    new_str = zend_string_init(haystack, length, 0 as ::core::ffi::c_int != 0)
-                        as *mut zend_string;
-                    return new_str;
-                } else if str_len > needle_len {
-                    new_str = zend_string_safe_alloc(
-                        count,
-                        str_len.wrapping_sub(needle_len),
-                        length,
-                        0 as ::core::ffi::c_int != 0,
-                    ) as *mut zend_string;
-                } else {
-                    new_str = zend_string_alloc(
-                        count
-                            .wrapping_mul(str_len.wrapping_sub(needle_len))
-                            .wrapping_add(length),
-                        0 as ::core::ffi::c_int != 0,
-                    ) as *mut zend_string;
-                }
-            }
-            e = &raw mut (*new_str).val as *mut ::core::ffi::c_char;
-            s = e;
-            end = haystack.offset(length as isize);
-            p = haystack;
-            loop {
-                r = zend_memnstr(p, needle, needle_len, end) as *mut ::core::ffi::c_char;
-                if r.is_null() {
-                    break;
-                }
-                e = zend_mempcpy(
-                    e as *mut ::core::ffi::c_void,
-                    p as *const ::core::ffi::c_void,
-                    r.offset_from(p) as ::core::ffi::c_long as size_t,
-                ) as *mut ::core::ffi::c_char;
-                e = zend_mempcpy(
-                    e as *mut ::core::ffi::c_void,
-                    str as *const ::core::ffi::c_void,
-                    str_len,
-                ) as *mut ::core::ffi::c_char;
-                p = r.offset(needle_len as isize);
-            }
-            if p < end {
-                e = zend_mempcpy(
-                    e as *mut ::core::ffi::c_void,
-                    p as *const ::core::ffi::c_void,
-                    end.offset_from(p) as ::core::ffi::c_long as size_t,
-                ) as *mut ::core::ffi::c_char;
-            }
-            *e = '\0' as i32 as ::core::ffi::c_char;
-            new_str = zend_string_truncate(
-                new_str as *mut zend_string,
-                e.offset_from(s) as ::core::ffi::c_long as size_t,
-                0 as ::core::ffi::c_int != 0,
-            ) as *mut zend_string;
-            return new_str;
         }
-    } else if needle_len > length
-        || memcmp(
-            haystack as *const ::core::ffi::c_void,
-            needle as *const ::core::ffi::c_void,
-            length,
-        ) != 0
-    {
-        new_str =
-            zend_string_init(haystack, length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        return zend_string_init(str, str_len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    }
+    if needle_len == str_len {
+        let new_str = zend_string_init(haystack, length, 0 as ::core::ffi::c_int != 0)
+            as *mut zend_string;
+        let buf =
+            ::core::slice::from_raw_parts_mut(&raw mut (*new_str).val as *mut u8, length);
+        crate::string_codec_core::replace_in_place_same_len(buf, needle_bytes, repl_bytes);
         return new_str;
+    }
+    let new_str: *mut zend_string;
+    if str_len < needle_len {
+        new_str = zend_string_alloc(length, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
     } else {
-        new_str = zend_string_init(str, str_len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-        return new_str;
-    };
+        let count = crate::string_codec_core::substr_count(haystack_bytes, needle_bytes);
+        if count == 0 {
+            return zend_string_init(haystack, length, 0 as ::core::ffi::c_int != 0)
+                as *mut zend_string;
+        }
+        new_str = zend_string_safe_alloc(
+            count,
+            str_len.wrapping_sub(needle_len),
+            length,
+            0 as ::core::ffi::c_int != 0,
+        ) as *mut zend_string;
+    }
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*new_str).val as *mut u8,
+        (*new_str).len,
+    );
+    let written =
+        crate::string_codec_core::write_str_replace(haystack_bytes, needle_bytes, repl_bytes, out);
+    *(&raw mut (*new_str).val as *mut ::core::ffi::c_char).offset(written as isize) =
+        '\0' as i32 as ::core::ffi::c_char;
+    zend_string_truncate(new_str, written, 0 as ::core::ffi::c_int != 0) as *mut zend_string
 }
 unsafe extern "C" fn php_strtr_array(
     mut return_value: *mut zval,

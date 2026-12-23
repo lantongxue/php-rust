@@ -668,3 +668,10 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   全分隔符/耗尽后调用）、standard .phpt offset440 40/40
   双边一致、php -m 与 oracle 逐字节一致。度量 *mut
   535,283 → 535,287（核心注释字样），其余持平。
+  批次 4：php_str_to_str 写入/等长原地替换内核抽入
+  string_codec_core（forbid，单测 20 → 21；计数复用
+  substr_count 并补空 needle 守卫，分配尺寸与 safe_alloc
+  溢出检查保留在适配层；首构建多一个闭合括号、修正后
+  RC=0）。冒烟逐字节一致（str_replace/str_ireplace/strtr/
+  serialize）、standard .phpt offset480 40 个双边一致
+  （39 过/1 跳）、php -m 与 oracle 逐字节一致。度量持平。

@@ -1384,6 +1384,9 @@ pub fn ucwords_in_place(bytes: &mut [u8], mask: &[u8; 256]) {
 /// substr_count core: non-overlapping occurrences of `needle`
 /// (non-empty) in `haystack`.
 pub fn substr_count(haystack: &[u8], needle: &[u8]) -> usize {
+    if needle.is_empty() {
+        return 0;
+    }
     if needle.len() == 1 {
         return haystack.iter().filter(|&&b| b == needle[0]).count();
     }
@@ -1531,6 +1534,56 @@ pub fn strtok_next(input: &[u8], tok: &[u8]) -> Option<(usize, usize, usize)> {
         .map(|p| start + p)
         .unwrap_or(input.len());
     Some((start, end, end + 1))
+}
+
+/// str_replace core, writing pass (php_str_to_str): replace
+/// non-overlapping `needle` occurrences in `haystack` with
+/// `repl`, writing into `out` (sized by the adapter for the
+/// worst case) and returning the written length. An empty
+/// needle copies the haystack unchanged.
+pub fn write_str_replace(haystack: &[u8], needle: &[u8], repl: &[u8], out: &mut [u8]) -> usize {
+    if needle.is_empty() {
+        out[..haystack.len()].copy_from_slice(haystack);
+        return haystack.len();
+    }
+    let mut written = 0usize;
+    let mut pos = 0usize;
+    while pos + needle.len() <= haystack.len() {
+        match haystack[pos..]
+            .windows(needle.len())
+            .position(|w| w == needle)
+        {
+            Some(found) => {
+                out[written..written + found].copy_from_slice(&haystack[pos..pos + found]);
+                written += found;
+                out[written..written + repl.len()].copy_from_slice(repl);
+                written += repl.len();
+                pos += found + needle.len();
+            }
+            None => break,
+        }
+    }
+    out[written..written + (haystack.len() - pos)].copy_from_slice(&haystack[pos..]);
+    written + (haystack.len() - pos)
+}
+
+/// str_replace core, equal-length in-place pass: needle and
+/// repl have the same length, replacements overwrite `buf`.
+pub fn replace_in_place_same_len(buf: &mut [u8], needle: &[u8], repl: &[u8]) {
+    debug_assert_eq!(needle.len(), repl.len());
+    if needle.is_empty() {
+        return;
+    }
+    let mut pos = 0usize;
+    while pos + needle.len() <= buf.len() {
+        match buf[pos..].windows(needle.len()).position(|w| w == needle) {
+            Some(found) => {
+                buf[pos + found..pos + found + repl.len()].copy_from_slice(repl);
+                pos += found + needle.len();
+            }
+            None => break,
+        }
+    }
 }
 
 #[cfg(test)]
@@ -1883,6 +1936,33 @@ mod tests {
         assert_eq!(strtok_next(b"  a b ", b" "), Some((2, 3, 4)));
         assert_eq!(strtok_next(b"b ", b" "), Some((0, 1, 2)));
         assert_eq!(strtok_next(b"", b","), None);
+    }
+
+    #[test]
+    fn str_replace_cases() {
+        // Expected values measured on the C oracle.
+        let cases: &[(&[u8], &[u8], &[u8], &[u8])] = &[
+            (b"hello world", b"o", b"0", b"hell0 w0rld"),
+            (b"aaaa", b"aa", b"b", b"bb"),
+            (b"aaa", b"aa", b"b", b"ba"),
+            (b"abc", b"abc", b"xyz", b"xyz"),
+            (b"abc", b"abcd", b"x", b"abc"),
+            (b"abc", b"z", b"longer", b"abc"),
+            (b"", b"a", b"b", b""),
+            (b"aXbXc", b"X", b"", b"abc"),
+            (b"foo bar foo", b"foo", b"bazqux", b"bazqux bar bazqux"),
+        ];
+        for &(haystack, needle, repl, expected) in cases {
+            let mut out = vec![0u8; haystack.len() + repl.len() * 4 + 8];
+            let n = write_str_replace(haystack, needle, repl, &mut out);
+            assert_eq!(&out[..n], expected, "{haystack:?} {needle:?} {repl:?}");
+        }
+        let mut buf = b"aXbXcX".to_vec();
+        replace_in_place_same_len(&mut buf, b"X", b"Y");
+        assert_eq!(buf, b"aYbYcY");
+        let mut buf = b"aaaa".to_vec();
+        replace_in_place_same_len(&mut buf, b"aa", b"bb");
+        assert_eq!(buf, b"bbbb");
     }
 
     #[test]
