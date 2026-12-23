@@ -92,3 +92,4 @@ pub mod dechunk_core;
 pub mod image_core;
 pub mod browscap_core;
 pub mod scanf_core;
+pub mod mail_core;

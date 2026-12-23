@@ -2142,89 +2142,22 @@ unsafe extern "C" fn smart_str_appends(
 unsafe extern "C" fn smart_str_append(mut dest: *mut smart_str, mut src: *const zend_string) {
     smart_str_append_ex(dest, src, false_0 != 0);
 }
+unsafe fn mail_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
+    if (*str).len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
+    }
+}
 unsafe extern "C" fn php_mail_build_headers_check_field_value(
     mut val: *mut zval,
 ) -> php_mail_header_value_error_type {
-    let mut len: size_t = 0 as size_t;
-    let mut value: *mut zend_string = (*val).value.str_0 as *mut zend_string;
-    while len < (*value).len {
-        if *(&raw mut (*value).val as *mut ::core::ffi::c_char).offset(len as isize)
-            as ::core::ffi::c_int
-            == '\r' as i32
-        {
-            if *(&raw mut (*value).val as *mut ::core::ffi::c_char)
-                .offset(len as isize)
-                .offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                != '\n' as i32
-            {
-                return CONTAINS_CR_ONLY;
-            }
-            if (*value).len.wrapping_sub(len) >= 3 as size_t
-                && (*(&raw mut (*value).val as *mut ::core::ffi::c_char)
-                    .offset(len as isize)
-                    .offset(2 as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int
-                    == ' ' as i32
-                    || *(&raw mut (*value).val as *mut ::core::ffi::c_char)
-                        .offset(len as isize)
-                        .offset(2 as ::core::ffi::c_int as isize)
-                        as ::core::ffi::c_int
-                        == '\t' as i32)
-            {
-                len = len.wrapping_add(3 as size_t);
-            } else {
-                return CONTAINS_CRLF;
-            }
-        } else if *(&raw mut (*value).val as *mut ::core::ffi::c_char).offset(len as isize)
-            as ::core::ffi::c_int
-            == '\n' as i32
-        {
-            if (*value).len.wrapping_sub(len) >= 2 as size_t
-                && (*(&raw mut (*value).val as *mut ::core::ffi::c_char)
-                    .offset(len as isize)
-                    .offset(1 as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int
-                    == ' ' as i32
-                    || *(&raw mut (*value).val as *mut ::core::ffi::c_char)
-                        .offset(len as isize)
-                        .offset(1 as ::core::ffi::c_int as isize)
-                        as ::core::ffi::c_int
-                        == '\t' as i32)
-            {
-                len = len.wrapping_add(2 as size_t);
-            } else {
-                return CONTAINS_LF_ONLY;
-            }
-        } else {
-            if *(&raw mut (*value).val as *mut ::core::ffi::c_char).offset(len as isize)
-                as ::core::ffi::c_int
-                == '\0' as i32
-            {
-                return CONTAINS_NULL;
-            }
-            len = len.wrapping_add(1);
-        }
-    }
-    return NO_HEADER_ERROR;
+    crate::mail_core::check_header_field_value(mail_string_slice((*val).value.str_0))
+        as php_mail_header_value_error_type
 }
 unsafe extern "C" fn php_mail_build_headers_check_field_name(mut key: *mut zend_string) -> bool {
-    let mut len: size_t = 0 as size_t;
-    while len < (*key).len {
-        if (*(&raw mut (*key).val as *mut ::core::ffi::c_char).offset(len as isize)
-            as ::core::ffi::c_int)
-            < 33 as ::core::ffi::c_int
-            || *(&raw mut (*key).val as *mut ::core::ffi::c_char).offset(len as isize)
-                as ::core::ffi::c_int
-                > 126 as ::core::ffi::c_int
-            || *(&raw mut (*key).val as *mut ::core::ffi::c_char).offset(len as isize)
-                as ::core::ffi::c_int
-                == ':' as i32
-        {
-            return FAILURE as ::core::ffi::c_int != 0;
-        }
-        len = len.wrapping_add(1);
-    }
-    return SUCCESS as ::core::ffi::c_int != 0;
+    // C returns FAILURE(!=0) for an invalid name, SUCCESS(==0) for valid
+    !crate::mail_core::check_header_field_name(mail_string_slice(key))
 }
 unsafe extern "C" fn php_mail_build_headers_elem(
     mut s: *mut smart_str,
@@ -3296,13 +3229,10 @@ pub unsafe extern "C" fn zif_mail(
     }
 }
 unsafe extern "C" fn php_mail_log_crlf_to_spaces(mut message: *mut ::core::ffi::c_char) {
-    let mut p: *mut ::core::ffi::c_char = message;
-    loop {
-        p = strpbrk(p, b"\r\n\0" as *const u8 as *const ::core::ffi::c_char);
-        if p.is_null() {
-            break;
-        }
-        *p = ' ' as i32 as ::core::ffi::c_char;
+    let len = strlen(message as *const ::core::ffi::c_char);
+    if len > 0 {
+        let bytes = ::core::slice::from_raw_parts_mut(message as *mut u8, len);
+        crate::mail_core::crlf_to_spaces(bytes);
     }
 }
 unsafe extern "C" fn php_mail_log_to_syslog(mut message: *mut ::core::ffi::c_char) {
@@ -3333,49 +3263,16 @@ unsafe extern "C" fn php_mail_log_to_file(
 unsafe extern "C" fn php_mail_detect_multiple_crlf(
     mut hdr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if hdr.is_null() || strlen(hdr) == 0 {
+    if hdr.is_null() {
         return 0 as ::core::ffi::c_int;
     }
-    if (*hdr as ::core::ffi::c_int) < 33 as ::core::ffi::c_int
-        || *hdr as ::core::ffi::c_int > 126 as ::core::ffi::c_int
-        || *hdr as ::core::ffi::c_int == ':' as i32
-    {
-        return 1 as ::core::ffi::c_int;
-    }
-    while *hdr != 0 {
-        if *hdr as ::core::ffi::c_int == '\r' as i32 {
-            if *hdr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\0' as i32
-                || *hdr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == '\r' as i32
-                || *hdr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == '\n' as i32
-                    && (*hdr.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                        == '\0' as i32
-                        || *hdr.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                            == '\n' as i32
-                        || *hdr.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                            == '\r' as i32)
-            {
-                return 1 as ::core::ffi::c_int;
-            } else {
-                hdr = hdr.offset(2 as ::core::ffi::c_int as isize);
-            }
-        } else if *hdr as ::core::ffi::c_int == '\n' as i32 {
-            if *hdr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\0' as i32
-                || *hdr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == '\r' as i32
-                || *hdr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                    == '\n' as i32
-            {
-                return 1 as ::core::ffi::c_int;
-            } else {
-                hdr = hdr.offset(2 as ::core::ffi::c_int as isize);
-            }
-        } else {
-            hdr = hdr.offset(1);
-        }
-    }
-    return 0 as ::core::ffi::c_int;
+    let len = strlen(hdr);
+    let bytes: &[u8] = if len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(hdr as *const u8, len)
+    };
+    crate::mail_core::detect_multiple_crlf(bytes) as ::core::ffi::c_int
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_mail(
