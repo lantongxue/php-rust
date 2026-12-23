@@ -1414,6 +1414,44 @@ pub fn wrong_property_read_format() -> &'static [u8] {
     b"Attempt to read property \"%s\" on %s\0"
 }
 
+
+/// zend_parse_arg_bool_ex fast dispatch (zend_API.h):
+/// IS_TRUE/IS_FALSE direct, IS_NULL only when check_null,
+/// otherwise the slow (or frameless slow) path.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseBoolDecision { True, False, Null, Slow, FramelessSlow }
+pub fn parse_arg_bool_decision(zval_type: i32, check_null: bool, frameless: bool) -> ParseBoolDecision {
+    match zval_type {
+        3 => ParseBoolDecision::True,  // IS_TRUE
+        2 => ParseBoolDecision::False, // IS_FALSE
+        1 if check_null => ParseBoolDecision::Null, // IS_NULL
+        _ if frameless => ParseBoolDecision::FramelessSlow,
+        _ => ParseBoolDecision::Slow,
+    }
+}
+
+/// zend_parse_arg_long_ex / zend_parse_arg_double fast
+/// dispatch: direct type, IS_NULL only when check_null,
+/// otherwise slow. Double has no frameless variant, so
+/// frameless is always false there.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseScalarDecision { Direct, Null, Slow, FramelessSlow }
+pub fn parse_arg_long_decision(zval_type: i32, check_null: bool, frameless: bool) -> ParseScalarDecision {
+    match zval_type {
+        4 => ParseScalarDecision::Direct, // IS_LONG
+        1 if check_null => ParseScalarDecision::Null,
+        _ if frameless => ParseScalarDecision::FramelessSlow,
+        _ => ParseScalarDecision::Slow,
+    }
+}
+pub fn parse_arg_double_decision(zval_type: i32, check_null: bool) -> ParseScalarDecision {
+    match zval_type {
+        5 => ParseScalarDecision::Direct, // IS_DOUBLE
+        1 if check_null => ParseScalarDecision::Null,
+        _ => ParseScalarDecision::Slow,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2078,5 +2116,25 @@ mod tests {
         assert_eq!(wrong_string_offset_message(1, 1), None);
         assert_eq!(wrong_param_count_format(), b"Wrong parameter count for %s%s%s()\0");
         assert_eq!(wrong_property_read_format(), b"Attempt to read property \"%s\" on %s\0");
+    }
+
+    #[test]
+    fn parse_arg_scalar_vectors() {
+        use super::{parse_arg_bool_decision, parse_arg_long_decision, parse_arg_double_decision, ParseBoolDecision, ParseScalarDecision};
+        assert_eq!(parse_arg_bool_decision(3, false, false), ParseBoolDecision::True);
+        assert_eq!(parse_arg_bool_decision(2, true, true), ParseBoolDecision::False);
+        assert_eq!(parse_arg_bool_decision(1, true, false), ParseBoolDecision::Null);
+        assert_eq!(parse_arg_bool_decision(1, false, false), ParseBoolDecision::Slow);
+        assert_eq!(parse_arg_bool_decision(1, false, true), ParseBoolDecision::FramelessSlow);
+        assert_eq!(parse_arg_bool_decision(4, true, false), ParseBoolDecision::Slow);
+        assert_eq!(parse_arg_long_decision(4, false, false), ParseScalarDecision::Direct);
+        assert_eq!(parse_arg_long_decision(5, true, false), ParseScalarDecision::Slow);
+        assert_eq!(parse_arg_long_decision(5, true, true), ParseScalarDecision::FramelessSlow);
+        assert_eq!(parse_arg_long_decision(1, true, true), ParseScalarDecision::Null);
+        assert_eq!(parse_arg_long_decision(1, false, false), ParseScalarDecision::Slow);
+        assert_eq!(parse_arg_double_decision(5, false), ParseScalarDecision::Direct);
+        assert_eq!(parse_arg_double_decision(4, true), ParseScalarDecision::Slow);
+        assert_eq!(parse_arg_double_decision(1, true), ParseScalarDecision::Null);
+        assert_eq!(parse_arg_double_decision(1, false), ParseScalarDecision::Slow);
     }
 }

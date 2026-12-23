@@ -2386,25 +2386,28 @@ unsafe extern "C" fn zend_parse_arg_bool_ex(
     if check_null {
         *is_null = 0 as ::core::ffi::c_int != 0;
     }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 3 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = 1 as ::core::ffi::c_int != 0;
-    } else if (zval_get_type(arg) as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        *dest = 0 as ::core::ffi::c_int != 0;
-    } else if check_null as ::core::ffi::c_int != 0
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *is_null = 1 as ::core::ffi::c_int != 0;
-        *dest = 0 as ::core::ffi::c_int != 0;
-    } else if frameless {
-        return zend_flf_parse_arg_bool_slow(arg, dest, arg_num);
-    } else {
-        return zend_parse_arg_bool_slow(arg, dest, arg_num);
+    // pure-Rust line: fast dispatch in forbid zend_type_core.
+    match crate::zend_type_core::parse_arg_bool_decision(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        check_null,
+        frameless,
+    ) {
+        crate::zend_type_core::ParseBoolDecision::True => {
+            *dest = 1 as ::core::ffi::c_int != 0;
+        }
+        crate::zend_type_core::ParseBoolDecision::False => {
+            *dest = 0 as ::core::ffi::c_int != 0;
+        }
+        crate::zend_type_core::ParseBoolDecision::Null => {
+            *is_null = 1 as ::core::ffi::c_int != 0;
+            *dest = 0 as ::core::ffi::c_int != 0;
+        }
+        crate::zend_type_core::ParseBoolDecision::FramelessSlow => {
+            return zend_flf_parse_arg_bool_slow(arg, dest, arg_num);
+        }
+        crate::zend_type_core::ParseBoolDecision::Slow => {
+            return zend_parse_arg_bool_slow(arg, dest, arg_num);
+        }
     }
     return 1 as ::core::ffi::c_int != 0;
 }
@@ -2430,20 +2433,25 @@ unsafe extern "C" fn zend_parse_arg_long_ex(
     if check_null {
         *is_null = 0 as ::core::ffi::c_int != 0;
     }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = (*arg).value.lval;
-    } else if check_null as ::core::ffi::c_int != 0
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *is_null = 1 as ::core::ffi::c_int != 0;
-        *dest = 0 as zend_long;
-    } else if frameless {
-        return zend_flf_parse_arg_long_slow(arg, dest, arg_num);
-    } else {
-        return zend_parse_arg_long_slow(arg, dest, arg_num);
+    // pure-Rust line: fast dispatch in forbid zend_type_core.
+    match crate::zend_type_core::parse_arg_long_decision(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        check_null,
+        frameless,
+    ) {
+        crate::zend_type_core::ParseScalarDecision::Direct => {
+            *dest = (*arg).value.lval;
+        }
+        crate::zend_type_core::ParseScalarDecision::Null => {
+            *is_null = 1 as ::core::ffi::c_int != 0;
+            *dest = 0 as zend_long;
+        }
+        crate::zend_type_core::ParseScalarDecision::FramelessSlow => {
+            return zend_flf_parse_arg_long_slow(arg, dest, arg_num);
+        }
+        crate::zend_type_core::ParseScalarDecision::Slow => {
+            return zend_parse_arg_long_slow(arg, dest, arg_num);
+        }
     }
     return 1 as ::core::ffi::c_int != 0;
 }
@@ -2468,18 +2476,21 @@ unsafe extern "C" fn zend_parse_arg_double(
     if check_null {
         *is_null = 0 as ::core::ffi::c_int != 0;
     }
-    if (zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        *dest = (*arg).value.dval;
-    } else if check_null as ::core::ffi::c_int != 0
-        && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
-        *is_null = 1 as ::core::ffi::c_int != 0;
-        *dest = 0.0f64;
-    } else {
-        return zend_parse_arg_double_slow(arg, dest, arg_num);
+    // pure-Rust line: fast dispatch in forbid zend_type_core.
+    match crate::zend_type_core::parse_arg_double_decision(
+        zval_get_type(arg) as ::core::ffi::c_int,
+        check_null,
+    ) {
+        crate::zend_type_core::ParseScalarDecision::Direct => {
+            *dest = (*arg).value.dval;
+        }
+        crate::zend_type_core::ParseScalarDecision::Null => {
+            *is_null = 1 as ::core::ffi::c_int != 0;
+            *dest = 0.0f64;
+        }
+        _ => {
+            return zend_parse_arg_double_slow(arg, dest, arg_num);
+        }
     }
     return 1 as ::core::ffi::c_int != 0;
 }
