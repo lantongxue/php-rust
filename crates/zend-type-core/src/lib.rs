@@ -1616,6 +1616,49 @@ pub fn numeric_str_double_decision(numeric_type: i32) -> NumericStrDecision {
     }
 }
 
+
+/// zend_parse_arg_str_weak dispatch: types below IS_STRING
+/// convert, IS_OBJECT goes through cast_object, IS_STRING
+/// itself and everything else fail (already handled fast).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseStrWeakDecision { Convert, ObjectCast, Fail }
+pub fn parse_arg_str_weak_decision(zval_type: i32) -> ParseStrWeakDecision {
+    match zval_type {
+        t if t < 6 => ParseStrWeakDecision::Convert,
+        8 => ParseStrWeakDecision::ObjectCast,
+        _ => ParseStrWeakDecision::Fail,
+    }
+}
+
+/// zend_parse_arg_number_slow dispatch: IS_STRING parses
+/// numeric, below IS_TRUE becomes long 0, IS_TRUE long 1.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseNumberSlowDecision { String, Zero, One, ObjectCast, Fail }
+pub fn parse_arg_number_slow_decision(zval_type: i32) -> ParseNumberSlowDecision {
+    match zval_type {
+        6 => ParseNumberSlowDecision::String,
+        t if t < 3 => ParseNumberSlowDecision::Zero,
+        3 => ParseNumberSlowDecision::One,
+        _ => ParseNumberSlowDecision::Fail,
+    }
+}
+
+/// zend_parse_arg_number_or_str_slow dispatch: same zero/
+/// one arms, IS_OBJECT cast to string, the rest fail.
+pub fn parse_arg_number_or_str_decision(zval_type: i32) -> ParseNumberSlowDecision {
+    match zval_type {
+        t if t < 3 => ParseNumberSlowDecision::Zero,
+        3 => ParseNumberSlowDecision::One,
+        8 => ParseNumberSlowDecision::ObjectCast,
+        _ => ParseNumberSlowDecision::Fail,
+    }
+}
+
+/// cast_object result check against SUCCESS.
+pub fn parse_cast_object_ok(result: i32, success: i32) -> bool {
+    result == success
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2384,5 +2427,26 @@ mod tests {
         assert_eq!(numeric_str_double_decision(5), N::Already);
         assert_eq!(numeric_str_double_decision(4), N::Convert);
         assert_eq!(numeric_str_double_decision(0), N::Fail);
+    }
+
+    #[test]
+    fn parse_arg_str_number_slow_vectors() {
+        use super::{parse_arg_str_weak_decision, parse_arg_number_slow_decision, parse_arg_number_or_str_decision, parse_cast_object_ok, ParseStrWeakDecision as S, ParseNumberSlowDecision as N};
+        assert_eq!(parse_arg_str_weak_decision(0), S::Convert);
+        assert_eq!(parse_arg_str_weak_decision(5), S::Convert);
+        assert_eq!(parse_arg_str_weak_decision(6), S::Fail);
+        assert_eq!(parse_arg_str_weak_decision(7), S::Fail);
+        assert_eq!(parse_arg_str_weak_decision(8), S::ObjectCast);
+        assert_eq!(parse_arg_number_slow_decision(6), N::String);
+        assert_eq!(parse_arg_number_slow_decision(1), N::Zero);
+        assert_eq!(parse_arg_number_slow_decision(3), N::One);
+        assert_eq!(parse_arg_number_slow_decision(4), N::Fail);
+        assert_eq!(parse_arg_number_slow_decision(8), N::Fail);
+        assert_eq!(parse_arg_number_or_str_decision(2), N::Zero);
+        assert_eq!(parse_arg_number_or_str_decision(3), N::One);
+        assert_eq!(parse_arg_number_or_str_decision(6), N::Fail);
+        assert_eq!(parse_arg_number_or_str_decision(8), N::ObjectCast);
+        assert!(parse_cast_object_ok(0, 0));
+        assert!(!parse_cast_object_ok(-1, 0));
     }
 }
