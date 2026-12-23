@@ -779,3 +779,42 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   下一步：约 13:32 CST 检查点合并 R565+；standard/
   filter 剩余内核（validate_domain/email/url、sanitize
   系列）、zend 试点或类型层 safe 化设计。
+- 第 17 轮（2026-12-23）：5 批改造，一批一验证一推送，
+  只推 refactor/pure-rust。开工锁取得并验证（holder 本轮
+  11:33 CST 启动）；主线全程仍 R564（2a16b7b），无新推送、
+  本轮无合并，下个检查点约 13:32 CST 合并 R565+。
+  批次 1：validate_domain/is_userinfo_valid/ipv6 hostname
+  括号检查抽入 crates/filter validate_core（forbid，单测
+  2→5；locale ctype 谓词适配层传入，保留空串/尾点/userinfo
+  %-escape 首位只查 isdigit/NUL 字节 strchr 命中语义）。
+  冒烟 116 行逐字节一致、filter .phpt offset80 40 个双边
+  一致（37 过/1 双边同失败/2 跳）、php -m 一致。88d64d0。
+  批次 2：ipv4/ipv6 校验 + ipv4/ipv6 status flags 范围表
+  抽入 validate_core（单测 5→8；ip 输出数组部分写入/
+  压缩移位语义保留，status flags 机械变换逐字保留）。
+  冒烟 322 行一致（各 flag 组合）、filter .phpt offset120
+  11 个双边一致（10 过/1 跳，filter 全集 131 个）、
+  php -m 一致。d8d0af4。
+  批次 3：sanitize encode_html/encode_url/strip/filter_map
+  内核抽入 crates/filter 新 sanitize_core（forbid，单测 2；
+  smart_str 追加序列与 delayed-OOM 逐字节检查保留适配层
+  闭包，hexchars 静态表删除）。冒烟全 256 字节 × 14 种
+  sanitize 组合 220 行一致、filter .phpt offset0 40/40、
+  php -m 一致。首构建 lib.rs 重复 mod 声明（脚本重跑），
+  修正后 RC=0。9d34eaf。
+  批次 4：parse_int/parse_octal 内核抽入 validate_core
+  （单测 8→9；"0"/前导零/长度界/溢出界语义保留）。冒烟
+  int+email 175 行一致、filter .phpt offset40 40 个双边
+  一致（38 过/2 双边同失败）、php -m 一致。65ed6e3。
+  批次 5：boolean 内核（locale tolower 适配层传入）+
+  email 两条 PCRE 模式常量移入 validate_core（单测 9→10；
+  email 本体为 PCRE 编排、无 safe 内核，适配层保留）。
+  冒烟 111 行一致、filter .phpt offset80 40 个双边一致
+  （37/1/2）、php -m 一致。8593b58。
+  度量：unsafe 101,531 → 101,532（新 forbid 模块行）、
+  extern "C" 99,722 不变、*mut 535,360 → 535,345；
+  forbid crate 仍 9 个，crate 总数 84。收益在 filter
+  逻辑整批移入零 unsafe 核心、适配层变薄。
+  下一步：约 13:32 CST 检查点合并 R565+；filter 剩余
+  （float/regexp/callback 编排评估）、standard 剩余、
+  zend 试点或类型层 safe 化设计。
