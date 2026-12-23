@@ -7372,7 +7372,7 @@ pub unsafe extern "C" fn zif_set_error_handler(
         }
         return;
     }
-    if zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int != IS_UNDEF
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int)
     {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut executor_globals.user_error_handler;
@@ -7392,7 +7392,7 @@ pub unsafe extern "C" fn zif_set_error_handler(
         &raw mut executor_globals.user_error_handlers,
         &raw mut executor_globals.user_error_handler as *const ::core::ffi::c_void,
     );
-    if !(fci.size != 0 as size_t) {
+    if crate::zend_type_core::handler_callback_clears(fci.size as u64) {
         executor_globals.user_error_handler.u1.type_info = IS_UNDEF as uint32_t;
         return;
     }
@@ -7412,14 +7412,14 @@ pub unsafe extern "C" fn zif_restore_error_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         zend_wrong_parameters_none_error();
         return;
     }
-    if zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int != IS_UNDEF
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int)
     {
         let mut zeh: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -7435,7 +7435,7 @@ pub unsafe extern "C" fn zif_restore_error_handler(
         executor_globals.user_error_handler.u1.type_info = IS_UNDEF as uint32_t;
         zval_ptr_dtor(&raw mut zeh);
     }
-    if zend_stack_is_empty(&raw mut executor_globals.user_error_handlers) {
+    if crate::zend_type_core::handler_restore_decision(zend_stack_is_empty(&raw mut executor_globals.user_error_handlers)) == crate::zend_type_core::HandlerRestore::Clear {
         executor_globals.user_error_handler.u1.type_info = IS_UNDEF as uint32_t;
     } else {
         let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -7458,14 +7458,14 @@ pub unsafe extern "C" fn zif_get_error_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         zend_wrong_parameters_none_error();
         return;
     }
-    if zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int != IS_UNDEF
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int)
     {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut executor_globals.user_error_handler;
@@ -7577,8 +7577,7 @@ pub unsafe extern "C" fn zif_set_exception_handler(
         }
         return;
     }
-    if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
-        != IS_UNDEF
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int)
     {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut executor_globals.user_exception_handler;
@@ -7594,7 +7593,7 @@ pub unsafe extern "C" fn zif_set_exception_handler(
         &raw mut executor_globals.user_exception_handlers,
         &raw mut executor_globals.user_exception_handler as *const ::core::ffi::c_void,
     );
-    if !(fci.size != 0 as size_t) {
+    if crate::zend_type_core::handler_callback_clears(fci.size as u64) {
         executor_globals.user_exception_handler.u1.type_info = IS_UNDEF as uint32_t;
         return;
     }
@@ -7613,19 +7612,18 @@ pub unsafe extern "C" fn zif_restore_exception_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         zend_wrong_parameters_none_error();
         return;
     }
-    if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
-        != IS_UNDEF
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int)
     {
         zval_ptr_dtor(&raw mut executor_globals.user_exception_handler);
     }
-    if zend_stack_is_empty(&raw mut executor_globals.user_exception_handlers) {
+    if crate::zend_type_core::handler_restore_decision(zend_stack_is_empty(&raw mut executor_globals.user_exception_handlers)) == crate::zend_type_core::HandlerRestore::Clear {
         executor_globals.user_exception_handler.u1.type_info = IS_UNDEF as uint32_t;
     } else {
         let mut tmp: *mut zval =
@@ -7645,15 +7643,14 @@ pub unsafe extern "C" fn zif_get_exception_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         zend_wrong_parameters_none_error();
         return;
     }
-    if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
-        != IS_UNDEF
+    if crate::zend_type_core::handler_previous_returned(zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int)
     {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = &raw mut executor_globals.user_exception_handler;
@@ -7676,7 +7673,7 @@ unsafe extern "C" fn get_declared_class_impl(
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
+    if crate::zend_type_core::handler_none_args_rejected((*execute_data).This.u2.num_args) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {

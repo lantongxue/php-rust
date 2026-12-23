@@ -2231,6 +2231,21 @@ pub fn class_alias_outcome(ce_found: bool, register_success: bool) -> ClassAlias
 }
 pub fn class_alias_not_found_literal() -> &'static [u8] { b"Class \"%s\" not found\0" }
 
+
+/// Error/exception handler decisions (zend_builtin_functions.c):
+/// the previous handler is returned only when one is set
+/// (not IS_UNDEF=0); a null callback (empty fcall info)
+/// clears the handler; restore pops the stack or clears when
+/// empty; restore/get take no arguments.
+pub fn handler_previous_returned(handler_type: i32) -> bool { handler_type != 0 }
+pub fn handler_callback_clears(fci_size: u64) -> bool { fci_size == 0 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HandlerRestore { Clear, PopStack }
+pub fn handler_restore_decision(stack_empty: bool) -> HandlerRestore {
+    if stack_empty { HandlerRestore::Clear } else { HandlerRestore::PopStack }
+}
+pub fn handler_none_args_rejected(num_args: u32) -> bool { num_args != 0 }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3298,6 +3313,22 @@ mod tests {
         assert_eq!(o(true, false), O::Redeclaration);
         assert_eq!(o(false, true), O::NotFound);
         assert_eq!(o(false, false), O::NotFound);
+    }
+
+    #[test]
+    fn handler_vectors() {
+        use super::{handler_previous_returned as pr, handler_callback_clears as cc,
+            handler_restore_decision as rd, HandlerRestore as R,
+            handler_none_args_rejected as na};
+        assert!(!pr(0));
+        assert!(pr(6));
+        assert!(pr(8));
+        assert!(cc(0));
+        assert!(!cc(16));
+        assert_eq!(rd(true), R::Clear);
+        assert_eq!(rd(false), R::PopStack);
+        assert!(!na(0));
+        assert!(na(1));
     }
 
 }
