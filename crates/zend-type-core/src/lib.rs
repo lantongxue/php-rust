@@ -955,9 +955,41 @@ pub fn scalar_to_array_nan_warning(zval_type: i32, is_nan: &dyn Fn() -> bool) ->
     zval_type == 5 && is_nan() // IS_DOUBLE
 }
 
+/// zend_compare_objects dispatch: identical object pointer
+/// compares equal without consulting handlers; a missing
+/// compare handler yields 1 (o1 greater) regardless of o2;
+/// otherwise the handler decides. `has_handler` is consulted
+/// only for distinct objects, preserving adapter read order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CompareObjectsDecision {
+    Equal,        // same object pointer: 0
+    NoHandler,    // no compare handler: 1
+    CallHandler,  // handler compare decides
+}
+
+pub fn compare_objects_decision(
+    same_object: bool,
+    has_handler: &dyn Fn() -> bool,
+) -> CompareObjectsDecision {
+    use CompareObjectsDecision::*;
+    if same_object {
+        Equal
+    } else if !has_handler() {
+        NoHandler
+    } else {
+        CallHandler
+    }
+}
+
+/// zend_compare_symbol_tables shortcut: identical hash table
+/// pointer compares equal (0) without addref/hash walk.
+pub fn compare_symbol_tables_equal(same_table: bool) -> bool {
+    same_table
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1440,5 +1472,16 @@ mod tests {
         let calls = std::cell::Cell::new(0);
         assert!(!scalar_to_array_nan_warning(4, &|| { calls.set(calls.get()+1); true }));
         assert_eq!(calls.get(), 0);
+    }
+
+    #[test]
+    fn compare_objects_vectors() {
+        use CompareObjectsDecision::*;
+        // same pointer: handler never consulted
+        assert_eq!(compare_objects_decision(true, &|| panic!("consulted")), Equal);
+        assert_eq!(compare_objects_decision(false, &|| false), NoHandler);
+        assert_eq!(compare_objects_decision(false, &|| true), CallHandler);
+        assert!(compare_symbol_tables_equal(true));
+        assert!(!compare_symbol_tables_equal(false));
     }
 }

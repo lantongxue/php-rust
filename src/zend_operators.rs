@@ -9050,7 +9050,7 @@ pub unsafe extern "C" fn zend_compare_symbol_tables(
     mut ht1: *mut HashTable,
     mut ht2: *mut HashTable,
 ) -> ::core::ffi::c_int {
-    if ht1 == ht2 {
+    if crate::zend_type_core::compare_symbol_tables_equal(ht1 == ht2) {
         return 0 as ::core::ffi::c_int;
     }
     zend_gc_try_addref(&raw mut (*ht1).gc);
@@ -9102,16 +9102,18 @@ pub unsafe extern "C" fn zend_compare_objects(
     mut o1: *mut zval,
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
-    if (*o1).value.obj == (*o2).value.obj {
-        return 0 as ::core::ffi::c_int;
+    match crate::zend_type_core::compare_objects_decision(
+        (*o1).value.obj == (*o2).value.obj,
+        &|| (*(*(*o1).value.obj).handlers).compare.is_some(),
+    ) {
+        crate::zend_type_core::CompareObjectsDecision::Equal => 0 as ::core::ffi::c_int,
+        crate::zend_type_core::CompareObjectsDecision::NoHandler => 1 as ::core::ffi::c_int,
+        crate::zend_type_core::CompareObjectsDecision::CallHandler => {
+            (*(*(*o1).value.obj).handlers)
+                .compare
+                .expect("non-null function pointer")(o1 as *mut zval, o2 as *mut zval)
+        }
     }
-    if (*(*(*o1).value.obj).handlers).compare.is_none() {
-        return 1 as ::core::ffi::c_int
-    } else {
-        return (*(*(*o1).value.obj).handlers)
-            .compare
-            .expect("non-null function pointer")(o1 as *mut zval, o2 as *mut zval)
-    };
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_long_to_str(mut num: zend_long) -> *mut zend_string {
