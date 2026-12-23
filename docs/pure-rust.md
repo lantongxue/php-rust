@@ -1910,3 +1910,48 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   层 safe 化设计（单独成轮）。正则替换必须限定
   函数区间并核对 opcode/错误串；新内核记得补
   src/zend_type_core.rs shim re-export。
+
+- 第 42 轮（2026-12-23 23:28–23:47 CST）：锁验证持有
+  （本轮 holder 23:28 CST 启动、flock 复测 HELD）；
+  主线每次 fetch 仍 R566 9fae4d3，23:39 检查点无新
+  提交、无合并（下个检查点约 01:39 CST 合并 R567+，
+  双亲）。构建验证全走 VPS 统一脚本，增量约
+  76–86 秒；sccache 不常开，VPS 剩 30G、target
+  1.1G。php -m 差仅 oracle 缺 apcu/imagick/redis
+  三行，Rust 侧 71 模块。
+  批次 1：is_a/is_subclass_of subject 分发、同名
+  快捷、target 判定入 forbid zend-type-core（单测
+  53→54）。冒烟 19 行一致、standard offset1440
+  40 个双边一致（34/0/6 跳）。5dac94d。
+  批次 2：property_exists/method_exists subject
+  分发、declared private 判定、handler 适用、
+  trampoline/Closure::__invoke 判定入核（单测
+  54→55）。冒烟 29 行一致、offset1480 40 个
+  双边一致（29/0/11 跳）。593f8e6。
+  批次 3：class_alias fetch flags 与 outcome
+  （registered/redeclaration/not-found）判定入核
+  （单测 55→56）。冒烟 15 行一致、offset1520
+  40 个双边一致（24/0/16 跳）。2cdedf3。
+  批次 4：error/exception handler 判定（previous
+  返回、null callback 清除、restore pop/clear、
+  none-args 拒绝，13 处）入核（单测 56→57）。
+  冒烟 26 行一致、offset1560 40 个双边一致
+  （23/0/17 跳）。5939f22。
+  批次 5：class/interface/trait/enum_exists
+  flag 对入核，6 处接线（单测 57→58）。首版脚本
+  缩进断言失败、适配层未改，该次验证作废；修正
+  后重验冒烟 11 行一致、offset1600 40 个双边
+  一致（35/0/5 跳）。dc0aeb6。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 builtin 其余判定整批
+  移入零 unsafe 核心。
+  下一步：约 01:39 CST 检查点合并 R567+（双亲，
+  新 src/ext_* 迁入已拆 crate；主线队列 JIT 收尾
+  → phpinfo+H11 → Xdebug → event，纯 Rust 线经
+  合并接收、不重复做）；standard/zend 剩余试点
+  （zend_constants 判定、get_declared_*/get_defined_*
+  过滤判定、get_resource_* 判定），或 zend 类型层
+  safe 化设计（单独成轮）。正则替换必须限定函数
+  区间并核对 opcode/错误串；新内核记得补
+  src/zend_type_core.rs shim re-export。
