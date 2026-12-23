@@ -730,3 +730,52 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   standard 内 forbid 模块），crate 总数 84。下一步：
   检查点合并 R564+；standard 剩余（array 逻辑内核/
   fgetcsv locale 耦合评估）、zend 试点或类型层设计。
+- 第 16 轮（2026-12-23）：4 批改造 + 合并主线 R564，
+  一批一验证一推送，只推 refactor/pure-rust。开工锁
+  取得并验证（holder 本轮 11:15 CST 启动）。开工时主线
+  仍 R563，批次 4 后 R564（2a16b7b，JIT stage 6
+  ir_sccp）推送，随即双亲合并 f3e5927（双亲
+  46f4265+2a16b7b）：冲突仅 src/lib.rs 一文件，主线新
+  文件 ext_opcache_jit_ir_sccp.rs 迁入 crates/opcache
+  （crate::ext_opcache_jit_ir 引用在 crate 内有效），
+  README pure 状态更新至 R564。合并验证构建 RC=0
+  （主线 cargo 在跑时并行构建、未 OOM）、php -m 与
+  oracle 一致、hash/opcache .phpt 各 40 双边一致。
+  批次 1：urlencode/rawurlencode/urldecode/
+  rawurldecode 内核抽入 standard 新 url_core（forbid，
+  单测 2；SIMD 路径随抽取删除改标量核心，decode
+  原地压缩、locale xdigit 谓词保留适配层传入；首构建
+  抓出 raw 解码副本一并抽取）。冒烟 25 行逐字节一致
+  （全 256 字节往返/parse_str/http_build_query）、
+  standard .phpt offset720 40/40、php -m 一致。
+  提交 5a68f16。
+  批次 2：pack 字节序/浮点拷贝内核抽入 pack_core
+  （forbid，单测 1；适配层保留 php_pack_* 原签名薄
+  封装）。冒烟 30 行逐字节一致（各 format code）、
+  standard .phpt offset760 40 个双边一致（37 过/3
+  跳）、php -m 一致。提交 36bc449。
+  批次 3：ip2long/long2ip 内核抽入 net_core（forbid，
+  单测 2；替换 libc inet_pton/inet_ntop 的 AF_INET
+  调用，inet_pton/inet_ntop 函数本身保留 libc 供
+  IPv6；解析规则按 oracle 实测 glibc 语义：四段十进制、
+  前导零拒绝）。冒烟 44 行逐字节一致（边缘输入矩阵）、
+  standard .phpt offset800 40/40、php -m 一致。
+  提交 c3dfa82。
+  批次 4：filter parse_hex + MAC 校验内核抽入
+  crates/filter 新 validate_core（forbid，单测 2；
+  适配层保留 option/异常/失败处理）。冒烟首跑抓出
+  parse_hex 溢出界实为 u64::MAX（!0 转 ulong、结果
+  回绕负数，oracle 实测 0x8000... 为 PHP_INT_MIN），
+  修正核心与单测后冒烟 27 行逐字节一致、filter
+  .phpt offset0 40/40、offset40 40 个双边一致
+  （38 过/2 双边同失败）、php -m 一致。提交 46f4265。
+  评估登记：fgetcsv 为 815 行 stream+mblen locale
+  耦合状态机，无 safe 内核可抽、不硬抽；fnmatch 为
+  libc 调用、locale 区间语义保留不替换；array
+  slice/pad/splice 边界与 hash 迭代交织，抽取收益低。
+  度量：unsafe 101,444 → 101,531（合并 R564 带入
+  为主）、extern "C" 99,718 → 99,722、*mut 535,258
+  → 535,360；forbid crate 仍 9 个，crate 总数 84。
+  下一步：约 13:32 CST 检查点合并 R565+；standard/
+  filter 剩余内核（validate_domain/email/url、sanitize
+  系列）、zend 试点或类型层 safe 化设计。
