@@ -1503,3 +1503,44 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   compare arrays/objects 分发核对），或 zend
   类型层 safe 化设计（单独成轮）。正则替换
   必须限定函数区间并核对 opcode/错误串。
+- 第 32 轮（2026-12-23 19:44–20:12 CST）：主线
+  每次 fetch 仍 R566 9fae4d3，无合并；下个检查点
+  约 21:39 CST 合并 R567+。构建验证全走 VPS
+  统一脚本（批次 1 增量 74 秒；批次 2/4/5 各等
+  VPS 其他构建空窗约 4 分钟未并发，墙钟约
+  6 分钟）。sccache 不常开、target 1.1G、VPS
+  剩 30G。
+  批次 1：compare_objects/symbol_tables 分发
+  判定入 zend-type-core（单测 22→23；同指针
+  不查 handler 闭包保读序）。冒烟 65 行一致、
+  standard offset3480 40 个双边一致（37/0/3 跳）。
+  ae82cf6。
+  批次 2：long/ulong/u64/i64_to_str 单数字字符
+  判定入 zend-numeric-core（单测 2→3），4 处接。
+  冒烟 53 行一致、offset3520 40 个双边一致
+  （31/2 双边同失败/7 跳）。98b0a78。
+  批次 3：div double 三臂零检+除法入
+  zend_arith_core div_double（单测 9→10；-0.0
+  除数为零、NaN 除数非零）。冒烟 330 行一致、
+  offset3560 40 个双边一致（34/0/6 跳）。25fda77。
+  批次 4：新建 standard var_core（forbid），
+  serialize long/string/class 头格式化入核
+  （单测 1），适配层删约 75 行。冒烟 38 行一致、
+  offset3600 40 个双边一致（33/2 双边同失败/5 跳）。
+  7f5298c。
+  批次 5：serialize_intern 重复引用/对象分发 +
+  bool/null 固定字面量入 var_core（单测 1→2）。
+  冒烟 9 行一致、offset3640 40 个双边一致
+  （38/0/2 跳）。3d786d0。
+  度量：unsafe 101,579 → 101,581（新增 forbid
+  行）、extern "C" 99,627 不变、*mut
+  534,721 → 534,702；forbid crate 11 个，
+  crate 总数 86。
+  下一步：约 21:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（var_dump/print_r
+  分发、serialize double/array 头、type 剩余），
+  或 zend 类型层 safe 化设计（单独成轮）。正则
+  替换必须限定函数区间并核对 opcode/错误串。
