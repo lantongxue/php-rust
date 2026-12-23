@@ -2017,6 +2017,41 @@ pub fn trigger_error_reject_literal() -> &'static [u8] {
 pub fn strncmp_length_rejected(len: i64) -> bool { len < 0 }
 pub fn strncmp_length_literal() -> &'static [u8] { b"must be greater than or equal to 0\0" }
 
+
+/// func_num_args/func_get_arg/func_get_args frame decisions
+/// (zend_builtin_functions.c): a present caller frame whose
+/// call-code flag is set means global scope. Note a null
+/// caller is NOT rejected here (kept as-is).
+pub fn func_global_scope_rejected(ex_present: bool, call_code_set: bool) -> bool {
+    ex_present && call_code_set
+}
+pub fn func_num_args_context_literal() -> &'static [u8] {
+    b"func_num_args() must be called from a function context\0"
+}
+pub fn func_get_arg_global_literal() -> &'static [u8] {
+    b"func_get_arg() cannot be called from the global scope\0"
+}
+pub fn func_get_args_global_literal() -> &'static [u8] {
+    b"func_get_args() cannot be called from the global scope\0"
+}
+/// func_get_arg offset range decisions.
+pub fn func_arg_offset_negative(offset: i64) -> bool { offset < 0 }
+pub fn func_arg_offset_out_of_range(offset: u64, arg_count: u64) -> bool {
+    offset >= arg_count
+}
+pub fn func_arg_offset_range_literal() -> &'static [u8] {
+    b"must be less than the number of the arguments passed to the currently executed function\0"
+}
+/// Extra (variadic) arguments live past last_var+T slots;
+/// the slot is used only when the offset reaches the first
+/// extra and extras were actually passed.
+pub fn func_arg_extra_slot(offset: u64, first_extra: u64, num_args: u32) -> bool {
+    offset >= first_extra && (num_args as u64) > first_extra
+}
+pub fn func_args_has_extra(arg_count: u32, first_extra: u32) -> bool {
+    arg_count > first_extra
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2970,6 +3005,19 @@ mod tests {
         assert_eq!(d(-256), D::Reject);
         assert!(strncmp_length_rejected(-1));
         assert!(!strncmp_length_rejected(0));
+    }
+
+    #[test]
+    fn func_args_vectors() {
+        use super::{func_global_scope_rejected as g, func_arg_offset_negative as n,
+            func_arg_offset_out_of_range as o, func_arg_extra_slot as e, func_args_has_extra as h};
+        assert!(g(true, true));
+        assert!(!g(false, true) && !g(true, false));
+        assert!(n(-1) && !n(0));
+        assert!(o(2, 2) && o(3, 2) && !o(1, 2) && o(0, 0));
+        assert!(e(2, 2, 3));
+        assert!(!e(1, 2, 3) && !e(2, 2, 2));
+        assert!(h(3, 2) && !h(2, 2));
     }
 
 }

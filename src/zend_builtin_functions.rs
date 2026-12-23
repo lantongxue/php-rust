@@ -3778,10 +3778,14 @@ pub unsafe extern "C" fn zif_func_num_args(
         zend_wrong_parameters_none_error();
         return;
     }
-    if !ex.is_null() && (*ex).This.u1.type_info & ZEND_CALL_CODE as uint32_t != 0 {
+    // pure-Rust line: frame decision in forbid zend_type_core.
+    if crate::zend_type_core::func_global_scope_rejected(
+        !ex.is_null(),
+        !ex.is_null() && (*ex).This.u1.type_info & ZEND_CALL_CODE as uint32_t != 0,
+    ) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
-            b"func_num_args() must be called from a function context\0" as *const u8
+            crate::zend_type_core::func_num_args_context_literal().as_ptr()
                 as *const ::core::ffi::c_char,
         );
         return;
@@ -3815,18 +3819,23 @@ pub unsafe extern "C" fn zif_func_get_arg(
     {
         return;
     }
-    if requested_offset < 0 as zend_long {
+    if crate::zend_type_core::func_arg_offset_negative(requested_offset) {
         zend_argument_value_error(
             1 as uint32_t,
-            b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::strncmp_length_literal().as_ptr()
+                as *const ::core::ffi::c_char,
         );
         return;
     }
     ex = (*execute_data).prev_execute_data;
-    if !ex.is_null() && (*ex).This.u1.type_info & ZEND_CALL_CODE as uint32_t != 0 {
+    // pure-Rust line: frame decision in forbid zend_type_core.
+    if crate::zend_type_core::func_global_scope_rejected(
+        !ex.is_null(),
+        !ex.is_null() && (*ex).This.u1.type_info & ZEND_CALL_CODE as uint32_t != 0,
+    ) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
-            b"func_get_arg() cannot be called from the global scope\0" as *const u8
+            crate::zend_type_core::func_get_arg_global_literal().as_ptr()
                 as *const ::core::ffi::c_char,
         );
         return;
@@ -3835,18 +3844,23 @@ pub unsafe extern "C" fn zif_func_get_arg(
         return;
     }
     arg_count = (*ex).This.u2.num_args;
-    if requested_offset as zend_ulong >= arg_count as zend_ulong {
+    if crate::zend_type_core::func_arg_offset_out_of_range(
+        requested_offset as zend_ulong,
+        arg_count as zend_ulong,
+    ) {
         zend_argument_value_error(
             1 as uint32_t,
-            b"must be less than the number of the arguments passed to the currently executed function\0"
-                as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::func_arg_offset_range_literal().as_ptr()
+                as *const ::core::ffi::c_char,
         );
         return;
     }
     first_extra_arg = (*(*ex).func).op_array.num_args;
-    if requested_offset as zend_ulong >= first_extra_arg as zend_ulong
-        && (*ex).This.u2.num_args > first_extra_arg
-    {
+    if crate::zend_type_core::func_arg_extra_slot(
+        requested_offset as zend_ulong,
+        first_extra_arg as zend_ulong,
+        (*ex).This.u2.num_args,
+    ) {
         arg = (ex as *mut zval)
             .offset(
                 (ZEND_CALL_FRAME_SLOT
@@ -3907,10 +3921,14 @@ pub unsafe extern "C" fn zif_func_get_args(
         zend_wrong_parameters_none_error();
         return;
     }
-    if !ex.is_null() && (*ex).This.u1.type_info & ZEND_CALL_CODE as uint32_t != 0 {
+    // pure-Rust line: frame decision in forbid zend_type_core.
+    if crate::zend_type_core::func_global_scope_rejected(
+        !ex.is_null(),
+        !ex.is_null() && (*ex).This.u1.type_info & ZEND_CALL_CODE as uint32_t != 0,
+    ) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
-            b"func_get_args() cannot be called from the global scope\0" as *const u8
+            crate::zend_type_core::func_get_args_global_literal().as_ptr()
                 as *const ::core::ffi::c_char,
         );
         return;
@@ -3944,7 +3962,7 @@ pub unsafe extern "C" fn zif_func_get_args(
         p = (ex as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
-        if arg_count > first_extra_arg {
+        if crate::zend_type_core::func_args_has_extra(arg_count, first_extra_arg) {
             while i < first_extra_arg {
                 q = p;
                 if ((*q).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
