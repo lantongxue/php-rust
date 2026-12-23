@@ -19427,3 +19427,113 @@ touched this round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_ir_dasm.rs,
 src/ext_opcache_jit_ir_emit.rs, src/lib.rs,
 README, NOTES.
+
+Round 568 (2026-12-24): OPcache JIT stage 8b
+chunk 2 — matcher translated. JIT still
+degraded-disabled, no fake enable, emit module
+still unwired (12 generated-header statics not
+yet complete), gen-shim still exactly the three
+zend_jit_op_array/script/blacklist_function
+abort stubs.
+
+Code: matcher section of the DynASM-generated
+ir_emit_x86.h:3236-4763 hand-translated into
+src/ext_opcache_jit_ir_emit.rs (now 3,360 lines):
+ir_swap_ops, ir_match_try_revert_lea_to_add,
+ir_match_fuse_addr, ir_match_may_fuse_SI,
+ir_match_fuse_addr_all_useges,
+ir_match_has_mem_deps, ir_match_has_flags_deps,
+ir_match_fuse_load, ir_match_try_fuse_load, the
+commutative/cmp/test/fp load-fusion helpers,
+ir_match_builtin_call (sqrt/rint/floor/ceil/
+trunc/nearbyint + float variants),
+all_usages_are_fusable, ir_match_insn (full op
+switch: cmp/test/setcc fusion, LEA forms,
+INC/DEC, MUL/DIV/MOD power-of-two, bit ops,
+shifts, call/builtin, IGOTO dup, VAR/PARAM/
+ALLOCA, mem/reg binop store fusion, IF/COND/
+GUARD branch fusion, conversions, VA_START/
+VADDR, IR_ASM error exit) and ir_match_insn2.
+The goto labels binop_int/binop_fp/store_int map
+to helper functions with the same bodies; the
+lea label maps to a flag guarding the same block
+(it always returns). Rule enum, ir_may_fuse_addr/
+imm, ir_get_param_reg and ir_get_call_conv_dsc
+reused from round 565 (ext_opcache_jit_ir_ra;
+three fns made pub, no logic change). The two
+matcher extern declarations from round 566 are
+gone; twelve emit statics remain extern.
+IR_CTPOP return is the op value (no CTPOP rule
+in IR_RULES), cast accordingly.
+
+Probe: matcher_misc 109 hand-built-ctx scenarios
+added (cmp/test/setcc, LEA combinations,
+inc/dec, mul/div/mod, bit/shift, load/store/mem/
+reg fusion, fuse-load swaps, match_insn2 revert,
+param/var/alloca, return, vaddr, if/cond/guard
+fusion, conversions, ctpop BMI1 on/off, call/
+tailcall-proto/igoto/va_start, builtin sqrt/
+floorf/unknown via strtab proto), C/Rust output
+37,305 lines byte-identical (same md5
+0c82ead9b251131b0b0a950be1f9fae9). Probe incident
+recorded honestly: first C build omitted
+-DIR_PHP -DIR_PHP_MM=0, so the snapshot handler
+line differed (37,304 vs 37,305); rebuilt with
+the defines the earlier rounds used and both
+sides agree; matcher lines were identical in
+both builds. Rust probe built on the VPS under
+the shared build lock (lib rebuild + rustc
+against the rlib, fcontext objects linked
+explicitly); one probe build raced the emit.rs
+sync and used the stale file, discarded and
+rebuilt.
+
+Baseline: round 567 VPS validation (local tests
+1,196/1,198 after environment alignment, .phpt
+oracle 20,237/295/2,233 rust 20,234/298
+rust-only 7). No separate baseline rerun this
+round; the tree only gained the unwired matcher
+plus ra visibility changes.
+
+VPS validation (label r568): incremental
+four-binary build 106s, cdylib 0s, small test
+targets 9s, scanner A 122s, B 79s; local tests
+1,196/1,199 first run (A 768/771 incl. new e2e
+round568_jit_stage8b_chunk2_matcher, B 339/339,
+small 89/89; 3 environment diffs:
+end_to_end_cli_server_listen_failure_round58
+bad-address wording, end_to_end_cli_server_
+router_unreadable_round60 readable as root on
+the VPS, round540_enchant_landing provider
+order — none matcher-related; round 567 had 2
+of these, the router one is root-environment).
+.phpt 19 chunks 1,366s, full merge on VPS: set
+22,765/22,804 (uncovered 39 com_dotnet only,
+explicitly not doing), oracle 20,237 pass / 295
+fail / 2,233 skip, rust 20,234 / 298, rust-only
+7 (same list as round 567: 6 mysqli ghsa
+fake-server known flake class + cli-server IPv4
+error message environment wording), oracle-only
+4, both-fail 291; vs previous merged rust-only/
+oracle-only/both-fail in/out all empty — zero
+movement, as expected for unwired code. Opcache
+chunk 321/0/754 identical both sides. VPS disk
+after: 21G free of 39G, main target 1.9G.
+VALIDATE_EXIT=1 solely from the local-tests
+environment diffs above.
+
+Next: JIT stage 8b chunk 3 — emit helpers
+(spill slots, load/store/mov/swap, fuse addr/
+mem/imm, prologue/epilogue), then per-op emit
+chunks, ir_emit_code/thunk/exitgroup, then wire
+ext_opcache_jit_ir_emit into lib.rs; then
+ir_gdb.c, zend_jit TU + vm_helpers ABI +
+tls/protect lifecycle, still behind the degrade;
+only then genuine JIT enable + 606 jit .phpt
+execution parity; phpinfo Rust identifier + H11
+right after JIT completion, then Xdebug and
+the event extension (user queue 2026-12-23).
+Main only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_ir_emit.rs,
+src/ext_opcache_jit_ir_ra.rs, README, NOTES.

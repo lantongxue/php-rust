@@ -10,45 +10,49 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-24，第 567 轮）
+## 当前状态（2026-12-24，第 568 轮）
 
-- 第 567 轮完成：**OPcache JIT 第 8b 阶段
-  chunk 1，DynASM x86 编码引擎翻译**
+- 第 568 轮完成：**OPcache JIT 第 8b 阶段
+  chunk 2，matcher（模式匹配器）翻译**
   （JIT 本身仍降级禁用，不假装启用）。
-  新文件 `ext_opcache_jit_ir_dasm.rs`
-  （2,634 行），9 个 dasm_* 符号全部定义接线，
-  与 C 版 ir_emit.o 导出 9/9 一致；
-  dasm_actions[29126] 数据表机械提取带断言
-  （29,126 字节、md5/字节和校验）；emit 模块
-  仍未接线（14 个生成头静态量未齐），
-  gen-shim 仍 3 个 zend_jit_* 降级 stub。
-  单元探针与 C 版逐字节一致（37,196 行）。
-- **构建验证迁香港 VPS**（用户 2026-12-23
-  深夜决定：停 JIT 本地验证、先搬工作再
-  恢复 JIT）：本地只改代码与推送，VPS
-  独立目录构建验证、与纯 Rust 线共享构建锁
-  串行；VPS php-src 钉本地同一提交
-  5aa0a775 重建 oracle。首跑实测：干净构建
-  四二进制 1,285 秒（巨型 ext crate 长尾），
-  本地测试 VPS 首跑 1,185/1,198（13 个环境
-  差异：MariaDB 在跑、HOME、odbc/gettext/
-  imagick 等资产路径），环境对齐后
-  1,196/1,198（剩 enchant provider 顺序与
-  cli-server 地址错误文案两个环境差异；
-  本地机 1,198/1,198）。
+  生成头文件 ir_emit_x86.h:3236-4763 的
+  matcher 段手写翻译进
+  `ext_opcache_jit_ir_emit.rs`（现 3,360 行）：
+  ir_match_insn 全 op 开关（cmp/test/setcc
+  融合、LEA 各种形态、INC/DEC、乘除模
+  2 的幂、位运算、移位、builtin call、
+  mem/reg binop store 融合、IF/COND/GUARD
+  分支融合、转换、VA_START/VADDR 等）、
+  ir_match_insn2 与全部 load/address 融合
+  辅助函数。emit 模块仍未接线（剩 12 个
+  生成头静态量），gen-shim 仍 3 个
+  zend_jit_* 降级 stub。单元探针新增 109 个
+  matcher 场景，与 C 版逐字节一致
+  （37,305 行）。
+- **构建验证在香港 VPS**（本地只改代码与
+  推送，与纯 Rust 线共享构建锁串行）：
+  增量四二进制构建 106 秒，本地测试
+  1,196/1,199 首跑（A 768/771 含新 e2e、
+  B 339/339、小目标 89/89；3 个环境差异：
+  cli-server 坏地址文案、cli-server router
+  不可读在 VPS root 下可读、enchant
+  provider 顺序，均与 matcher 无关）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
-  明确不做）。VPS 全量合并：C 版
-  20,237 过 / 295 失败 / 2,233 跳过，
-  Rust 版 20,234 / 298，Rust 独有失败 **7**
-  （6 个 mysqli ghsa 假服务器已知抖动类 +
-  1 个 cli-server IPv4 错误文案环境差异；
-  服务齐备使跳过较本地少约 545），
-  oracle 独有 4，双边同失败 291；
+  明确不做）。VPS 全量合并（19 分片
+  1,366 秒）：C 版 20,237 过 / 295 失败 /
+  2,233 跳过，Rust 版 20,234 / 298，
+  Rust 独有失败 **7**（与第 567 轮同一
+  名单：6 个 mysqli ghsa 假服务器已知抖动
+  类 + 1 个 cli-server IPv4 错误文案环境
+  差异），oracle 独有 4，双边同失败 291；
+  与上一轮 merged 相比进出名单全空，
   opcache 分片双边 321/0/754 一致。
-- 下一步：恢复 JIT 第 8b 后续（matcher、
-  emit helpers、per-op emit、接线），其后
-  ir_gdb、zend_jit TU + vm_helpers ABI +
+- 下一步：JIT 第 8b chunk 3 emit helpers
+  （spill 槽、load/store/mov/swap、fuse
+  addr/mem/imm、prologue/epilogue），其后
+  per-op emit、ir_emit_code/thunk、接线，
+  再 ir_gdb、zend_jit TU + vm_helpers ABI +
   tls/protect 生命周期，仍在降级禁用之后；
   phpinfo Rust 标识与 H11 退出码在 JIT
   完成后紧接着做，其后 Xdebug、event 扩展。

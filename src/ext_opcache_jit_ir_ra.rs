@@ -592,7 +592,7 @@ unsafe fn ir_rule(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
 }
 
 /// ir_get_param_reg (ir_emit.c:98-147).
-unsafe fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
+pub unsafe fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
     let use_list = (*ctx).use_lists.add(1);
     let mut int_param: i32 = 0;
     let mut fp_param: i32 = 0;
@@ -728,7 +728,7 @@ fn ir_is_signed_32bit(val: i64) -> bool {
 }
 
 /// ir_may_fuse_addr (ir_emit_x86.h:2688-2701).
-unsafe fn ir_may_fuse_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> bool {
+pub unsafe fn ir_may_fuse_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> bool {
     if (*addr_insn).op == IR_LABEL {
         false
     } else if ir_is_sym_const((*addr_insn).op) {
@@ -743,7 +743,7 @@ unsafe fn ir_may_fuse_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> bool 
 }
 
 /// ir_may_fuse_imm (ir_emit_x86.h:2704-2712).
-unsafe fn ir_may_fuse_imm(ctx: *mut ir_ctx, val_insn: *const ir_insn) -> bool {
+pub unsafe fn ir_may_fuse_imm(ctx: *mut ir_ctx, val_insn: *const ir_insn) -> bool {
     if (*val_insn).type_ == IR_ADDR {
         ir_may_fuse_addr(ctx, val_insn)
     } else {
