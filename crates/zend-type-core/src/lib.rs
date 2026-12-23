@@ -2363,6 +2363,59 @@ pub fn const_attribute_flags(constant_flags: u32) -> u32 {
     if const_is_user(constant_flags) { 0 } else { 1 }
 }
 
+
+/// get_declared_traits/classes/interfaces flag argument:
+/// ZEND_ACC_LINKED=8 plus TRAIT=2 / INTERFACE=1.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DeclaredKind { Traits, Classes, Interfaces }
+pub fn declared_kind_flags(kind: DeclaredKind) -> i32 {
+    match kind {
+        DeclaredKind::Traits => 8 | 2,
+        DeclaredKind::Classes => 8,
+        DeclaredKind::Interfaces => 8 | 1,
+    }
+}
+/// get_declared_class_impl filter: ce_flags masked to
+/// LINKED|INTERFACE|TRAIT (8|1|2) must equal the requested
+/// flags exactly, and the hash key must be a non-anonymous
+/// name (first byte non-zero; adapter passes key presence).
+pub fn declared_class_included(ce_flags: u32, flags: i32, key_visible: bool) -> bool {
+    ce_flags & (8 | 1 | 2) == flags as u32 && key_visible
+}
+/// Declared name source: IS_PTR (13) entries report the ce
+/// name, others the hash key.
+pub fn declared_name_is_ce(zv_type: i32) -> bool {
+    zv_type == 13
+}
+/// get_defined_functions: passing the deprecated
+/// $exclude_disabled argument (exactly one arg) warns.
+pub fn defined_functions_deprecated_arg(num_args: u32) -> bool {
+    num_args == 1
+}
+/// get_defined_functions bucket: ZEND_INTERNAL_FUNCTION=1,
+/// ZEND_USER_FUNCTION=2, anything else skipped; anonymous
+/// keys (first byte zero) skipped before that.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DefinedFuncBucket { Internal, User, Skip }
+pub fn defined_func_bucket(key_visible: bool, func_type: i32) -> DefinedFuncBucket {
+    if !key_visible {
+        DefinedFuncBucket::Skip
+    } else if func_type == 1 {
+        DefinedFuncBucket::Internal
+    } else if func_type == 2 {
+        DefinedFuncBucket::User
+    } else {
+        DefinedFuncBucket::Skip
+    }
+}
+pub fn defined_functions_internal_literal() -> &'static [u8] {
+    b"internal"
+}
+/// get_defined_vars: null symbol table yields the empty array.
+pub fn defined_vars_empty(symbol_table_null: bool) -> bool {
+    symbol_table_null
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3513,6 +3566,32 @@ mod tests {
         assert_eq!(sd(0), 4);
         assert_eq!(af(0x7fffff00), 0);
         assert_eq!(af(0x100), 1);
+    }
+
+    #[test]
+    fn declared_defined_vectors() {
+        use super::{declared_kind_flags as f, DeclaredKind as K,
+            declared_class_included as inc, declared_name_is_ce as ce,
+            defined_functions_deprecated_arg as dep,
+            defined_func_bucket as b, DefinedFuncBucket as B,
+            defined_functions_internal_literal as lit,
+            defined_vars_empty as empty};
+        assert_eq!(f(K::Traits), 10);
+        assert_eq!(f(K::Classes), 8);
+        assert_eq!(f(K::Interfaces), 9);
+        assert!(inc(8, 8, true));
+        assert!(inc(8 | 2 | 16, 10, true));
+        assert!(!inc(8 | 2, 8, true));
+        assert!(!inc(2, 10, true));
+        assert!(!inc(8, 8, false));
+        assert!(ce(13) && !ce(6));
+        assert!(dep(1) && !dep(0) && !dep(2));
+        assert_eq!(b(true, 1), B::Internal);
+        assert_eq!(b(true, 2), B::User);
+        assert_eq!(b(true, 3), B::Skip);
+        assert_eq!(b(false, 1), B::Skip);
+        assert_eq!(lit(), b"internal");
+        assert!(empty(true) && !empty(false));
     }
 
 }

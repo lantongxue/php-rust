@@ -7720,14 +7720,15 @@ unsafe extern "C" fn get_declared_class_impl(
             key = (*_p).key as *mut zend_string;
             zv = _z;
             ce = (*zv).value.ptr as *mut zend_class_entry;
-            if (*ce).ce_flags & (ZEND_ACC_LINKED | ZEND_ACC_INTERFACE | ZEND_ACC_TRAIT) as uint32_t
-                == flags as uint32_t
-                && !key.is_null()
-                && *(&raw mut (*key).val as *mut ::core::ffi::c_char)
-                    .offset(0 as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int
-                    != 0 as ::core::ffi::c_int
-            {
+            if crate::zend_type_core::declared_class_included(
+                (*ce).ce_flags,
+                flags,
+                !key.is_null()
+                    && *(&raw mut (*key).val as *mut ::core::ffi::c_char)
+                        .offset(0 as ::core::ffi::c_int as isize)
+                        as ::core::ffi::c_int
+                        != 0 as ::core::ffi::c_int,
+            ) {
                 if (__fill_idx >= (*__fill_ht).nTableSize) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
@@ -7743,10 +7744,9 @@ unsafe extern "C" fn get_declared_class_impl(
                         .arPacked
                         .offset(__fill_idx as isize) as *mut zval;
                 }
-                if (zval_get_type(zv) as ::core::ffi::c_int == 13 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-                {
+                if crate::zend_type_core::declared_name_is_ce(
+                    zval_get_type(zv) as ::core::ffi::c_int,
+                ) {
                     let mut __z_0: *mut zval = __fill_val;
                     let mut __s: *mut zend_string = (*ce).name;
                     (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -7785,14 +7785,14 @@ pub unsafe extern "C" fn zif_get_declared_traits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    get_declared_class_impl(execute_data, return_value, ZEND_ACC_LINKED | ZEND_ACC_TRAIT);
+    get_declared_class_impl(execute_data, return_value, crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Traits));
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_get_declared_classes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    get_declared_class_impl(execute_data, return_value, ZEND_ACC_LINKED);
+    get_declared_class_impl(execute_data, return_value, crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Classes));
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_get_declared_interfaces(
@@ -7802,7 +7802,7 @@ pub unsafe extern "C" fn zif_get_declared_interfaces(
     get_declared_class_impl(
         execute_data,
         return_value,
-        ZEND_ACC_LINKED | ZEND_ACC_INTERFACE,
+        crate::zend_type_core::declared_kind_flags(crate::zend_type_core::DeclaredKind::Interfaces),
     );
 }
 #[no_mangle]
@@ -7832,7 +7832,7 @@ pub unsafe extern "C" fn zif_get_defined_functions(
     {
         return;
     }
-    if (*execute_data).This.u2.num_args == 1 as uint32_t {
+    if crate::zend_type_core::defined_functions_deprecated_arg((*execute_data).This.u2.num_args) {
         zend_error(
             E_DEPRECATED,
             b"get_defined_functions(): The $exclude_disabled parameter has no effect since PHP 8.0\0"
@@ -7895,31 +7895,36 @@ pub unsafe extern "C" fn zif_get_defined_functions(
         {
             key = (*_p).key as *mut zend_string;
             func = (*_z).value.ptr as *mut zend_function;
-            if !key.is_null()
-                && *(&raw mut (*key).val as *mut ::core::ffi::c_char)
-                    .offset(0 as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int
-                    != 0 as ::core::ffi::c_int
-            {
-                if (*func).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
+            match crate::zend_type_core::defined_func_bucket(
+                !key.is_null()
+                    && *(&raw mut (*key).val as *mut ::core::ffi::c_char)
+                        .offset(0 as ::core::ffi::c_int as isize)
+                        as ::core::ffi::c_int
+                        != 0 as ::core::ffi::c_int,
+                (*func).type_0 as ::core::ffi::c_int,
+            ) {
+                crate::zend_type_core::DefinedFuncBucket::Internal => {
                     add_next_index_str(
                         &raw mut internal,
                         zend_string_copy(key as *mut zend_string) as *mut zend_string,
                     );
-                } else if (*func).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
+                }
+                crate::zend_type_core::DefinedFuncBucket::User => {
                     add_next_index_str(
                         &raw mut user,
                         zend_string_copy(key as *mut zend_string) as *mut zend_string,
                     );
                 }
+                crate::zend_type_core::DefinedFuncBucket::Skip => {}
             }
         }
         _p = _p.offset(1);
     }
     zend_hash_str_add_new(
         (*return_value).value.arr as *mut HashTable,
-        b"internal\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
+        crate::zend_type_core::defined_functions_internal_literal().as_ptr()
+            as *const ::core::ffi::c_char,
+        crate::zend_type_core::defined_functions_internal_literal().len() as size_t,
         &raw mut internal,
     );
     zend_hash_add_new(
@@ -7945,7 +7950,7 @@ pub unsafe extern "C" fn zif_get_defined_vars(
         return;
     }
     symbol_table = zend_rebuild_symbol_table();
-    if symbol_table.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::defined_vars_empty(symbol_table.is_null()) {
         let mut __z: *mut zval = return_value;
         (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY as uint32_t;
