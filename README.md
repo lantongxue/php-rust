@@ -10,36 +10,53 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-23，第 565 轮）
+## 当前状态（2026-12-23，第 566 轮）
 
-- 第 565 轮完成：**OPcache JIT 第 7 阶段 ir_ra**
+- 第 566 轮完成：**OPcache JIT 第 8a 阶段
+  ir_emit 盘点 + DynASM 决策 + ir_emit.c 翻译**
   （JIT 本身仍降级禁用，不假装启用）。
-  ir_ra.c（4,111 行，寄存器分配：虚拟寄存器
-  分配、活跃区间、合并、线性扫描）→
-  `ext_opcache_jit_ir_ra.rs`（5,457 行，9 符号）；
-  其对 ir_emit 的依赖闭包（调用约定描述符、
-  ir_get_target_constraints、栈帧修正等）按原文
-  提前一并翻译进同一文件，无新 stub（gen-shim
-  只剩 zend_jit_op_array/script/
-  blacklist_function 三个降级 abort）。nm 核实
-  C 版 9 个导出符号全落地（9/9）。单元探针与
-  独立编译的 C 版 IR 库逐字节一致（37,095 行）。
-- 本地测试 **1,195/1,196**（A 768/768 含新
-  e2e、B 338/339、小目标 89；基线 1,195/1,195；
-  B 唯一失败是重启后 snmp 目录创建提示污染
-  stderr，单跑转绿，稳态 1,196/1,196；本轮两次
-  服务重启、基线与 final 均分段完成，如实记录）。
+  ir_emit.c（1,015 行）→
+  `ext_opcache_jit_ir_emit.rs`（1,125 行，
+  ir_match/ir_get_spill_slot_offset 等）；其调用的
+  14 个 DynASM 生成头文件静态函数只声明 extern、
+  不 stub，模块暂不接 lib.rs，接线留 8b。
+  盘点：生成头 ir_emit_x86.h 31,209 行
+  （源 ir_x86.dasc 12,486 行），ir_emit.o 27 个
+  导出符号中 14 个留 8b（9 个 dasm_* 引擎 +
+  ir_emit_code/exitgroup/thunk/fix_thunk/
+  needs_thunk）；ir_disasm 仅 capstone 配置编译
+  （本配置不译），ir_gdb 后续阶段译，aarch64
+  后端非本目标记录在案。DynASM 决策：8b 机械
+  脚本翻译生成头文件 + 翻译 DynASM 引擎，
+  dasm_actions 作字节表数据常量；不编译上游
+  C/DynASM 产物。无新 stub（gen-shim 只剩
+  zend_jit_op_array/script/blacklist_function
+  三个降级 abort）。单元探针与 C 版逐字节一致
+  （37,107 行）。
+- 本地测试 **1,197/1,197**（A 769/769 含新
+  e2e、B 339/339、小目标 89；基线 1,194/1,196
+  首跑，两个失败均为已知抖动：round65 服务器
+  与 snmp 目录提示污染 stderr；本轮服务重启
+  杀掉上一 worker 并丢系统软链/服务器，已恢复
+  并如实记录）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖 **39**
   （只剩 com_dotnet，Windows-only，明确不做）。
-  全量首跑：C 版 19,680 过 / 307 失败 / 2,778
-  跳过，Rust 版 19,683 / 304，Rust 独有失败 **1**
-  （xml 的 oom 测试，内存压力抖动，单跑双边
-  66/0/9 一致，稳态 0；opcache 分片双边
+  首跑合并：C 版 19,619 过 / 346 失败 / 2,800
+  跳过，Rust 版 19,620 / 345，Rust 独有失败 **2**
+  （proc_open 两例；失败/跳过增量为重启丢
+  firebird/enchant 系统软链的双边环境问题）。
+  环境恢复后重跑受影响分块，完整合并：C 版
+  19,682 / 305 / 2,778，Rust 版 19,682 / 305，
+  Rust 独有失败 **1**（proc_open_array，重启丢
+  共享库软链致显式环境子进程起不来，恢复后
+  切片重跑双边干净，稳态 0；opcache 分片双边
   321/0/754 一致）。
-- 下一步：JIT 第 8 阶段 ir_emit/DynASM 决策，
-  其后 zend_jit TU + vm_helpers ABI + tls/protect
-  生命周期，仍在降级禁用之后；phpinfo Rust
-  标识与 H11 退出码在 JIT 完成后紧接着做。
+- 下一步：JIT 第 8b 阶段（DynASM 引擎 +
+  生成头文件分段翻译 + ir_emit 接线），其后
+  ir_gdb、zend_jit TU + vm_helpers ABI +
+  tls/protect 生命周期，仍在降级禁用之后；
+  phpinfo Rust 标识与 H11 退出码在 JIT 完成后
+  紧接着做，其后 Xdebug、event 扩展。
   框架路线 Composer → Laravel → Symfony →
   WordPress 已走完，WordPress 剩余组亦已收尾。
 
@@ -49,7 +66,7 @@ Zend 引擎核心（编译器、执行器、VM、扫描器、优化器）、CLI 
 （含 `-S` 内置服务器）、CGI SAPI（`php-cgi`，含 FastCGI `-b`
 accept loop 与 stdin socket 模式）、phpdbg SAPI（`phpdbg`，断点/
 watchpoint/命令全集）、FPM SAPI（`php-fpm`，pool/
-worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 1–7 阶段 ir_strtab/patch/perf/save/check + ir.c 全部 163 符号含折叠引擎 + ir_cfg/ir_dump 15 符号 + ir_gcm 3 符号 + ir_sccp 6 符号 + ir_ra 9 符号已落地），以及扩展：
+worker/FastCGI 全集）、opcache（除 JIT 编译本身，含 preload；JIT 第 1–8a 阶段 ir_strtab/patch/perf/save/check + ir.c 全部 163 符号含折叠引擎 + ir_cfg/ir_dump 15 符号 + ir_gcm 3 符号 + ir_sccp 6 符号 + ir_ra 9 符号 + ir_emit.c 本体（接线留 8b）已落地），以及扩展：
 standard、date、json、ctype、hash、pcre、random、SPL、reflection、
 uri（whatwg + rfc3986）、lexbor（core/encoding/url/unicode/html/
 dom 接口/css 全部）、dom、libxml、xml、simplexml、xmlreader、
