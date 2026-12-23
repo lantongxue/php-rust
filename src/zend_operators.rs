@@ -5850,24 +5850,20 @@ pub unsafe extern "C" fn bitwise_or_function(
 ) -> zend_result {
     let mut op1_lval: zend_long = 0;
     let mut op2_lval: zend_long = 0;
-    if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: entry decision in forbid zend-type-core.
+    if crate::zend_type_core::bitwise_both_long(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    ) {
         let mut __z: *mut zval = result;
         (*__z).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::Or, (*op1).value.lval, (*op2).value.lval);
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    if crate::zend_type_core::is_reference_type(zval_get_type(op1) as i32) {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
     }
-    if (zval_get_type(op2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    if crate::zend_type_core::is_reference_type(zval_get_type(op2) as i32) {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
     // pure-Rust line: string-path decision in forbid zend_arith_core.
@@ -5938,83 +5934,85 @@ pub unsafe extern "C" fn bitwise_or_function(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        let mut failed: bool = false;
-        if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op1).value.obj).handlers).do_operation.is_some()
+    // pure-Rust line: operand decision in forbid zend-type-core
+    // (references already unwrapped above, inner type -1).
+    match crate::zend_type_core::long_operand_decision(zval_get_type(op1) as i32, -1) {
+        crate::zend_type_core::LongOperandDecision::Direct
+        | crate::zend_type_core::LongOperandDecision::UnwrapDirect => {
+            op1_lval = (*op1).value.lval;
+        }
+        crate::zend_type_core::LongOperandDecision::Slow => {
+            let mut failed: bool = false;
+            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
-            if (SUCCESS as ::core::ffi::c_int
-                == (*(*(*op1).value.obj).handlers)
-                    .do_operation
-                    .expect(
-                        "non-null function pointer",
-                    )(
-                    9 as uint8_t,
-                    result as *mut zval,
-                    op1 as *mut zval,
-                    op2 as *mut zval,
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
+                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && (SUCCESS as ::core::ffi::c_int
+                    == (*(*(*op1).value.obj).handlers)
+                        .do_operation
+                        .expect("non-null function pointer")(
+                        9 as uint8_t,
+                        result as *mut zval,
+                        op1 as *mut zval,
+                        op2 as *mut zval,
+                    ) as ::core::ffi::c_int) as ::core::ffi::c_int
+                    as ::core::ffi::c_long != 0
             {
                 return SUCCESS;
             }
-        }
-        op1_lval = zendi_try_get_long(op1, &raw mut failed);
-        if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_binop_error(
-                b"|\0" as *const u8 as *const ::core::ffi::c_char,
-                op1,
-                op2,
-            );
-            if result != op1 {
-                (*result).u1.type_info = IS_UNDEF as uint32_t;
+            op1_lval = zendi_try_get_long(op1, &raw mut failed);
+            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                zend_binop_error(
+                    b"|\0" as *const u8 as *const ::core::ffi::c_char,
+                    op1,
+                    op2,
+                );
+                if result != op1 {
+                    (*result).u1.type_info = IS_UNDEF as uint32_t;
+                }
+                return FAILURE;
             }
-            return FAILURE;
         }
-    } else {
-        op1_lval = (*op1).value.lval;
     }
-    if (zval_get_type(op2) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        let mut failed_0: bool = false;
-        if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op2).value.obj).handlers).do_operation.is_some()
+    // pure-Rust line: operand decision in forbid zend-type-core
+    // (references already unwrapped above, inner type -1).
+    match crate::zend_type_core::long_operand_decision(zval_get_type(op2) as i32, -1) {
+        crate::zend_type_core::LongOperandDecision::Direct
+        | crate::zend_type_core::LongOperandDecision::UnwrapDirect => {
+            op2_lval = (*op2).value.lval;
+        }
+        crate::zend_type_core::LongOperandDecision::Slow => {
+            let mut failed_0: bool = false;
+            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (SUCCESS as ::core::ffi::c_int
-                == (*(*(*op2).value.obj).handlers)
-                    .do_operation
-                    .expect(
-                        "non-null function pointer",
-                    )(
-                    9 as uint8_t,
-                    result as *mut zval,
-                    op1 as *mut zval,
-                    op2 as *mut zval,
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
-            return SUCCESS;
-        }
-        op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-        if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_binop_error(
-                b"|\0" as *const u8 as *const ::core::ffi::c_char,
-                op1,
-                op2,
-            );
-            if result != op1 {
-                (*result).u1.type_info = IS_UNDEF as uint32_t;
+                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
+                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && (SUCCESS as ::core::ffi::c_int
+                    == (*(*(*op2).value.obj).handlers)
+                        .do_operation
+                        .expect("non-null function pointer")(
+                        9 as uint8_t,
+                        result as *mut zval,
+                        op1 as *mut zval,
+                        op2 as *mut zval,
+                    ) as ::core::ffi::c_int) as ::core::ffi::c_int
+                    as ::core::ffi::c_long != 0
+            {
+                return SUCCESS;
             }
-            return FAILURE;
+            op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
+            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                zend_binop_error(
+                    b"|\0" as *const u8 as *const ::core::ffi::c_char,
+                    op1,
+                    op2,
+                );
+                if result != op1 {
+                    (*result).u1.type_info = IS_UNDEF as uint32_t;
+                }
+                return FAILURE;
+            }
         }
-    } else {
-        op2_lval = (*op2).value.lval;
     }
     if op1 == result {
         zval_ptr_dtor(result as *mut zval);
@@ -6032,24 +6030,20 @@ pub unsafe extern "C" fn bitwise_and_function(
 ) -> zend_result {
     let mut op1_lval: zend_long = 0;
     let mut op2_lval: zend_long = 0;
-    if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: entry decision in forbid zend-type-core.
+    if crate::zend_type_core::bitwise_both_long(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    ) {
         let mut __z: *mut zval = result;
         (*__z).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::And, (*op1).value.lval, (*op2).value.lval);
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    if crate::zend_type_core::is_reference_type(zval_get_type(op1) as i32) {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
     }
-    if (zval_get_type(op2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    if crate::zend_type_core::is_reference_type(zval_get_type(op2) as i32) {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
     // pure-Rust line: string-path decision in forbid zend_arith_core.
@@ -6120,83 +6114,85 @@ pub unsafe extern "C" fn bitwise_and_function(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        let mut failed: bool = false;
-        if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op1).value.obj).handlers).do_operation.is_some()
+    // pure-Rust line: operand decision in forbid zend-type-core
+    // (references already unwrapped above, inner type -1).
+    match crate::zend_type_core::long_operand_decision(zval_get_type(op1) as i32, -1) {
+        crate::zend_type_core::LongOperandDecision::Direct
+        | crate::zend_type_core::LongOperandDecision::UnwrapDirect => {
+            op1_lval = (*op1).value.lval;
+        }
+        crate::zend_type_core::LongOperandDecision::Slow => {
+            let mut failed: bool = false;
+            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
-            if (SUCCESS as ::core::ffi::c_int
-                == (*(*(*op1).value.obj).handlers)
-                    .do_operation
-                    .expect(
-                        "non-null function pointer",
-                    )(
-                    10 as uint8_t,
-                    result as *mut zval,
-                    op1 as *mut zval,
-                    op2 as *mut zval,
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
+                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && (SUCCESS as ::core::ffi::c_int
+                    == (*(*(*op1).value.obj).handlers)
+                        .do_operation
+                        .expect("non-null function pointer")(
+                        10 as uint8_t,
+                        result as *mut zval,
+                        op1 as *mut zval,
+                        op2 as *mut zval,
+                    ) as ::core::ffi::c_int) as ::core::ffi::c_int
+                    as ::core::ffi::c_long != 0
             {
                 return SUCCESS;
             }
-        }
-        op1_lval = zendi_try_get_long(op1, &raw mut failed);
-        if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_binop_error(
-                b"&\0" as *const u8 as *const ::core::ffi::c_char,
-                op1,
-                op2,
-            );
-            if result != op1 {
-                (*result).u1.type_info = IS_UNDEF as uint32_t;
+            op1_lval = zendi_try_get_long(op1, &raw mut failed);
+            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                zend_binop_error(
+                    b"&\0" as *const u8 as *const ::core::ffi::c_char,
+                    op1,
+                    op2,
+                );
+                if result != op1 {
+                    (*result).u1.type_info = IS_UNDEF as uint32_t;
+                }
+                return FAILURE;
             }
-            return FAILURE;
         }
-    } else {
-        op1_lval = (*op1).value.lval;
     }
-    if (zval_get_type(op2) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        let mut failed_0: bool = false;
-        if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op2).value.obj).handlers).do_operation.is_some()
+    // pure-Rust line: operand decision in forbid zend-type-core
+    // (references already unwrapped above, inner type -1).
+    match crate::zend_type_core::long_operand_decision(zval_get_type(op2) as i32, -1) {
+        crate::zend_type_core::LongOperandDecision::Direct
+        | crate::zend_type_core::LongOperandDecision::UnwrapDirect => {
+            op2_lval = (*op2).value.lval;
+        }
+        crate::zend_type_core::LongOperandDecision::Slow => {
+            let mut failed_0: bool = false;
+            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (SUCCESS as ::core::ffi::c_int
-                == (*(*(*op2).value.obj).handlers)
-                    .do_operation
-                    .expect(
-                        "non-null function pointer",
-                    )(
-                    10 as uint8_t,
-                    result as *mut zval,
-                    op1 as *mut zval,
-                    op2 as *mut zval,
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
-            return SUCCESS;
-        }
-        op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-        if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_binop_error(
-                b"&\0" as *const u8 as *const ::core::ffi::c_char,
-                op1,
-                op2,
-            );
-            if result != op1 {
-                (*result).u1.type_info = IS_UNDEF as uint32_t;
+                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
+                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && (SUCCESS as ::core::ffi::c_int
+                    == (*(*(*op2).value.obj).handlers)
+                        .do_operation
+                        .expect("non-null function pointer")(
+                        10 as uint8_t,
+                        result as *mut zval,
+                        op1 as *mut zval,
+                        op2 as *mut zval,
+                    ) as ::core::ffi::c_int) as ::core::ffi::c_int
+                    as ::core::ffi::c_long != 0
+            {
+                return SUCCESS;
             }
-            return FAILURE;
+            op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
+            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                zend_binop_error(
+                    b"&\0" as *const u8 as *const ::core::ffi::c_char,
+                    op1,
+                    op2,
+                );
+                if result != op1 {
+                    (*result).u1.type_info = IS_UNDEF as uint32_t;
+                }
+                return FAILURE;
+            }
         }
-    } else {
-        op2_lval = (*op2).value.lval;
     }
     if op1 == result {
         zval_ptr_dtor(result as *mut zval);
@@ -6214,24 +6210,20 @@ pub unsafe extern "C" fn bitwise_xor_function(
 ) -> zend_result {
     let mut op1_lval: zend_long = 0;
     let mut op2_lval: zend_long = 0;
-    if (zval_get_type(op1) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (zval_get_type(op2) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: entry decision in forbid zend-type-core.
+    if crate::zend_type_core::bitwise_both_long(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    ) {
         let mut __z: *mut zval = result;
         (*__z).value.lval = crate::zend_arith_core::bitwise_op_long(crate::zend_arith_core::BitwiseOp::Xor, (*op1).value.lval, (*op2).value.lval);
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    if crate::zend_type_core::is_reference_type(zval_get_type(op1) as i32) {
         op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
     }
-    if (zval_get_type(op2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
+    if crate::zend_type_core::is_reference_type(zval_get_type(op2) as i32) {
         op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
     }
     // pure-Rust line: string-path decision in forbid zend_arith_core.
@@ -6302,83 +6294,85 @@ pub unsafe extern "C" fn bitwise_xor_function(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        let mut failed: bool = false;
-        if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op1).value.obj).handlers).do_operation.is_some()
+    // pure-Rust line: operand decision in forbid zend-type-core
+    // (references already unwrapped above, inner type -1).
+    match crate::zend_type_core::long_operand_decision(zval_get_type(op1) as i32, -1) {
+        crate::zend_type_core::LongOperandDecision::Direct
+        | crate::zend_type_core::LongOperandDecision::UnwrapDirect => {
+            op1_lval = (*op1).value.lval;
+        }
+        crate::zend_type_core::LongOperandDecision::Slow => {
+            let mut failed: bool = false;
+            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
-            if (SUCCESS as ::core::ffi::c_int
-                == (*(*(*op1).value.obj).handlers)
-                    .do_operation
-                    .expect(
-                        "non-null function pointer",
-                    )(
-                    11 as uint8_t,
-                    result as *mut zval,
-                    op1 as *mut zval,
-                    op2 as *mut zval,
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
+                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && (SUCCESS as ::core::ffi::c_int
+                    == (*(*(*op1).value.obj).handlers)
+                        .do_operation
+                        .expect("non-null function pointer")(
+                        11 as uint8_t,
+                        result as *mut zval,
+                        op1 as *mut zval,
+                        op2 as *mut zval,
+                    ) as ::core::ffi::c_int) as ::core::ffi::c_int
+                    as ::core::ffi::c_long != 0
             {
                 return SUCCESS;
             }
-        }
-        op1_lval = zendi_try_get_long(op1, &raw mut failed);
-        if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_binop_error(
-                b"^\0" as *const u8 as *const ::core::ffi::c_char,
-                op1,
-                op2,
-            );
-            if result != op1 {
-                (*result).u1.type_info = IS_UNDEF as uint32_t;
+            op1_lval = zendi_try_get_long(op1, &raw mut failed);
+            if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                zend_binop_error(
+                    b"^\0" as *const u8 as *const ::core::ffi::c_char,
+                    op1,
+                    op2,
+                );
+                if result != op1 {
+                    (*result).u1.type_info = IS_UNDEF as uint32_t;
+                }
+                return FAILURE;
             }
-            return FAILURE;
         }
-    } else {
-        op1_lval = (*op1).value.lval;
     }
-    if (zval_get_type(op2) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        let mut failed_0: bool = false;
-        if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op2).value.obj).handlers).do_operation.is_some()
+    // pure-Rust line: operand decision in forbid zend-type-core
+    // (references already unwrapped above, inner type -1).
+    match crate::zend_type_core::long_operand_decision(zval_get_type(op2) as i32, -1) {
+        crate::zend_type_core::LongOperandDecision::Direct
+        | crate::zend_type_core::LongOperandDecision::UnwrapDirect => {
+            op2_lval = (*op2).value.lval;
+        }
+        crate::zend_type_core::LongOperandDecision::Slow => {
+            let mut failed_0: bool = false;
+            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
                 as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (SUCCESS as ::core::ffi::c_int
-                == (*(*(*op2).value.obj).handlers)
-                    .do_operation
-                    .expect(
-                        "non-null function pointer",
-                    )(
-                    11 as uint8_t,
-                    result as *mut zval,
-                    op1 as *mut zval,
-                    op2 as *mut zval,
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
-            return SUCCESS;
-        }
-        op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
-        if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            zend_binop_error(
-                b"^\0" as *const u8 as *const ::core::ffi::c_char,
-                op1,
-                op2,
-            );
-            if result != op1 {
-                (*result).u1.type_info = IS_UNDEF as uint32_t;
+                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
+                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && (SUCCESS as ::core::ffi::c_int
+                    == (*(*(*op2).value.obj).handlers)
+                        .do_operation
+                        .expect("non-null function pointer")(
+                        11 as uint8_t,
+                        result as *mut zval,
+                        op1 as *mut zval,
+                        op2 as *mut zval,
+                    ) as ::core::ffi::c_int) as ::core::ffi::c_int
+                    as ::core::ffi::c_long != 0
+            {
+                return SUCCESS;
             }
-            return FAILURE;
+            op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
+            if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                zend_binop_error(
+                    b"^\0" as *const u8 as *const ::core::ffi::c_char,
+                    op1,
+                    op2,
+                );
+                if result != op1 {
+                    (*result).u1.type_info = IS_UNDEF as uint32_t;
+                }
+                return FAILURE;
+            }
         }
-    } else {
-        op2_lval = (*op2).value.lval;
     }
     if op1 == result {
         zval_ptr_dtor(result as *mut zval);

@@ -818,9 +818,21 @@ pub fn long_operand_decision(zval_type: i32, ref_inner_type: i32) -> LongOperand
     }
 }
 
+/// Bitwise or/and/xor entry checks: both operands plain
+/// IS_LONG takes the fast long path before references are
+/// unwrapped; each operand is then unwrapped once before
+/// the string-path and per-operand long decisions.
+pub fn bitwise_both_long(type1: i32, type2: i32) -> bool {
+    type1 == 4 && type2 == 4 // IS_LONG
+}
+
+pub fn is_reference_type(zval_type: i32) -> bool {
+    zval_type == 10 // IS_REFERENCE
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1217,6 +1229,17 @@ mod tests {
         assert_eq!(long_operand_decision(10, 4), UnwrapDirect);
         for (t, inner) in [(10, 6), (10, 10), (10, -1), (6, -1), (8, -1), (1, -1), (5, -1)] {
             assert_eq!(long_operand_decision(t, inner), Slow);
+        }
+    }
+    #[test]
+    fn bitwise_entry_vectors() {
+        assert!(bitwise_both_long(4, 4));
+        for (a, b) in [(4, 6), (6, 4), (10, 4), (6, 6)] {
+            assert!(!bitwise_both_long(a, b));
+        }
+        assert!(is_reference_type(10));
+        for t in [4, 6, 8, 0] {
+            assert!(!is_reference_type(t));
         }
     }
 }
