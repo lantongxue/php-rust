@@ -1548,6 +1548,74 @@ pub fn parse_arg_deref_is_null(zval_type: i32, check_null: bool) -> bool {
     check_null && zval_type == 1
 }
 
+
+/// ZEND_ACC_STRICT_TYPES (1<<31) on the calling function:
+/// slow parse-arg paths reject coercion under strict types.
+pub fn parse_strict_types(fn_flags: u32) -> bool {
+    fn_flags & (1 << 31) != 0
+}
+
+/// zend_parse_arg_bool_weak: scalar types up to IS_STRING
+/// convert via zend_is_true, anything else fails. IS_NULL
+/// additionally needs the deprecation notice.
+pub fn parse_arg_bool_weak_convertible(zval_type: i32) -> bool {
+    zval_type <= 6
+}
+pub fn parse_null_deprecated_needed(zval_type: i32) -> bool {
+    zval_type == 1
+}
+
+/// zend_parse_arg_long_weak double arm rejection: NaN, or
+/// outside [LONG_MIN, LONG_MAX] as doubles (LONG_MAX as
+/// f64 rounds up to 2^63, so >= rejects it too).
+pub fn parse_arg_long_double_rejected(dval: f64) -> bool {
+    dval.is_nan() || dval >= 9223372036854775807i64 as f64 || dval < i64::MIN as f64
+}
+
+/// zend_parse_arg_long_weak / _double_weak type dispatch.
+/// Zero covers IS_UNDEF/IS_NULL/IS_FALSE (< IS_TRUE), One
+/// is IS_TRUE; the named arms are handled by the adapter.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseWeakDecision { Double, String, Long, Zero, One, Fail }
+pub fn parse_arg_long_weak_decision(zval_type: i32) -> ParseWeakDecision {
+    match zval_type {
+        5 => ParseWeakDecision::Double,
+        6 => ParseWeakDecision::String,
+        t if t < 3 => ParseWeakDecision::Zero,
+        3 => ParseWeakDecision::One,
+        _ => ParseWeakDecision::Fail,
+    }
+}
+pub fn parse_arg_double_weak_decision(zval_type: i32) -> ParseWeakDecision {
+    match zval_type {
+        4 => ParseWeakDecision::Long,
+        6 => ParseWeakDecision::String,
+        t if t < 3 => ParseWeakDecision::Zero,
+        3 => ParseWeakDecision::One,
+        _ => ParseWeakDecision::Fail,
+    }
+}
+
+/// is_numeric_str_function result handling in the weak
+/// paths: already the target type, convertible from the
+/// other numeric type, or not numeric (0).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NumericStrDecision { Already, Convert, Fail }
+pub fn numeric_str_long_decision(numeric_type: i32) -> NumericStrDecision {
+    match numeric_type {
+        4 => NumericStrDecision::Already,
+        0 => NumericStrDecision::Fail,
+        _ => NumericStrDecision::Convert,
+    }
+}
+pub fn numeric_str_double_decision(numeric_type: i32) -> NumericStrDecision {
+    match numeric_type {
+        5 => NumericStrDecision::Already,
+        0 => NumericStrDecision::Fail,
+        _ => NumericStrDecision::Convert,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2284,5 +2352,37 @@ mod tests {
         assert!(parse_arg_deref_is_null(1, true));
         assert!(!parse_arg_deref_is_null(1, false));
         assert!(!parse_arg_deref_is_null(7, true));
+    }
+
+    #[test]
+    fn parse_arg_weak_vectors() {
+        use super::{parse_strict_types, parse_arg_bool_weak_convertible, parse_null_deprecated_needed, parse_arg_long_double_rejected, parse_arg_long_weak_decision, parse_arg_double_weak_decision, numeric_str_long_decision, numeric_str_double_decision, ParseWeakDecision as W, NumericStrDecision as N};
+        assert!(parse_strict_types(1 << 31));
+        assert!(!parse_strict_types((1 << 31) - 1));
+        assert!(parse_arg_bool_weak_convertible(6));
+        assert!(parse_arg_bool_weak_convertible(0));
+        assert!(!parse_arg_bool_weak_convertible(7));
+        assert!(parse_null_deprecated_needed(1));
+        assert!(!parse_null_deprecated_needed(2));
+        assert!(parse_arg_long_double_rejected(f64::NAN));
+        assert!(parse_arg_long_double_rejected(9223372036854775807i64 as f64));
+        assert!(!parse_arg_long_double_rejected(9223372036854774784.0));
+        assert!(!parse_arg_long_double_rejected(i64::MIN as f64));
+        assert!(parse_arg_long_double_rejected(-9223372036854777856.0));
+        assert_eq!(parse_arg_long_weak_decision(5), W::Double);
+        assert_eq!(parse_arg_long_weak_decision(6), W::String);
+        assert_eq!(parse_arg_long_weak_decision(0), W::Zero);
+        assert_eq!(parse_arg_long_weak_decision(2), W::Zero);
+        assert_eq!(parse_arg_long_weak_decision(3), W::One);
+        assert_eq!(parse_arg_long_weak_decision(4), W::Fail);
+        assert_eq!(parse_arg_double_weak_decision(4), W::Long);
+        assert_eq!(parse_arg_double_weak_decision(5), W::Fail);
+        assert_eq!(parse_arg_double_weak_decision(1), W::Zero);
+        assert_eq!(numeric_str_long_decision(4), N::Already);
+        assert_eq!(numeric_str_long_decision(5), N::Convert);
+        assert_eq!(numeric_str_long_decision(0), N::Fail);
+        assert_eq!(numeric_str_double_decision(5), N::Already);
+        assert_eq!(numeric_str_double_decision(4), N::Convert);
+        assert_eq!(numeric_str_double_decision(0), N::Fail);
     }
 }
