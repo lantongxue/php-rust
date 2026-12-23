@@ -3749,6 +3749,23 @@ pub fn error_backtrace_options(ignore_args: bool) -> i32 {
     if ignore_args { 2 } else { 0 }
 }
 
+
+/// zend_error_zstr_at user-handler dispatch: the default
+/// callback runs when no handler is set (IS_UNDEF 0), the
+/// handler reporting mask excludes the type, or error
+/// handling is not EH_NORMAL (0); core/compile/parse
+/// types (1, 4, 16, 32, 64, 128) always bypass the user
+/// handler even when one is set.
+pub fn error_use_default_cb(handler_type: i32,
+    handler_reporting: i32, type_: i32,
+    error_handling: i32) -> bool {
+    handler_type == 0 || handler_reporting & type_ == 0
+        || error_handling != 0
+}
+pub fn error_bypasses_user_handler(type_: i32) -> bool {
+    matches!(type_, 1 | 4 | 16 | 32 | 64 | 128)
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5558,5 +5575,20 @@ mod tests {
         assert!(b(true, 1) && !b(true, 2) && !b(false, 1));
         assert_eq!(o(true), 2);
         assert_eq!(o(false), 0);
+    }
+
+    #[test]
+    fn error_dispatch_vectors() {
+        use super::{error_use_default_cb as d,
+            error_bypasses_user_handler as b};
+        assert!(d(0, 30719, 2, 0));
+        assert!(d(6, 0, 2, 0));
+        assert!(d(6, 30719, 2, 1));
+        assert!(!d(6, 30719, 2, 0));
+        assert!(!d(6, 2, 2, 0) && d(6, 8, 2, 0));
+        for t in [1, 4, 16, 32, 64, 128] { assert!(b(t)); }
+        for t in [2, 8, 256, 512, 1024, 4096, 8192, 16384] {
+            assert!(!b(t));
+        }
     }
 }

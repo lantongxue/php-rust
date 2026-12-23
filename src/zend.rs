@@ -4303,11 +4303,12 @@ pub unsafe extern "C" fn zend_error_zstr_at(
         }
     }
     zend_observer_error_notify(type_0, error_filename, error_lineno, message);
-    if zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int == IS_UNDEF
-        || executor_globals.user_error_handler_error_reporting & type_0 == 0
-        || executor_globals.error_handling as ::core::ffi::c_uint
-            != EH_NORMAL as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
+    if crate::zend_type_core::error_use_default_cb(
+        zval_get_type(&raw mut executor_globals.user_error_handler) as ::core::ffi::c_int,
+        executor_globals.user_error_handler_error_reporting,
+        type_0,
+        executor_globals.error_handling as ::core::ffi::c_int,
+    ) {
         zend_error_cb.expect("non-null function pointer")(
             orig_type,
             error_filename,
@@ -4315,9 +4316,8 @@ pub unsafe extern "C" fn zend_error_zstr_at(
             message,
         );
     } else {
-        match type_0 {
-            E_ERROR | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR
-            | E_COMPILE_WARNING => {
+        match crate::zend_type_core::error_bypasses_user_handler(type_0) {
+            true => {
                 zend_error_cb.expect("non-null function pointer")(
                     orig_type,
                     error_filename,
@@ -4325,7 +4325,7 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                     message,
                 );
             }
-            _ => {
+            false => {
                 let mut __z: *mut zval = (&raw mut params as *mut zval)
                     .offset(1 as ::core::ffi::c_int as isize)
                     as *mut zval;
