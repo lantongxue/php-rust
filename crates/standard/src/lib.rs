@@ -87,3 +87,4 @@ pub mod url_core;
 pub mod pack_core;
 pub mod net_core;
 pub mod sprintf_core;
+pub mod dechunk_core;
