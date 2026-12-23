@@ -8872,16 +8872,15 @@ unsafe extern "C" fn debug_backtrace_get_args(
         if (*(*call).func).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
             && (*(*call).func).op_array.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t == 0
         {
-            let mut first_extra_arg: uint32_t = if num_args < (*(*call).func).op_array.num_args {
-                num_args
-            } else {
-                (*(*call).func).op_array.num_args
-            };
-            if ((*call).This.u1.type_info
-                & ((1 as ::core::ffi::c_int) << 20 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            let mut first_extra_arg: uint32_t = crate::zend_type_core::backtrace_first_extra_arg(
+                num_args,
+                (*(*call).func).op_array.num_args,
+            );
+            if crate::zend_type_core::backtrace_args_named_path(
+                (*(*call).func).type_0 as ::core::ffi::c_int,
+                (*(*call).func).op_array.fn_flags,
+                (*call).This.u1.type_info,
+            ) {
                 loop {
                     if !(i < first_extra_arg) {
                         current_block = 14612007084265645573;
@@ -8901,14 +8900,14 @@ unsafe extern "C" fn debug_backtrace_get_args(
                     ) as *mut zval;
                     let mut attribute: *mut zend_attribute = zend_get_parameter_attribute_str(
                         (*(*call).func).common.attributes,
-                        b"sensitiveparameter\0" as *const u8 as *const ::core::ffi::c_char,
+                        crate::zend_type_core::sensitive_parameter_name().as_ptr() as *const ::core::ffi::c_char,
                         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                             .wrapping_sub(1 as size_t),
                         i,
                     );
                     let mut is_sensitive: bool = !attribute.is_null();
                     if !arg.is_null() {
-                        if (zval_get_type(arg) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::backtrace_arg_unwrap_reference(zval_get_type(arg) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -8984,7 +8983,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                     };
                     let mut attribute_0: *mut zend_attribute = zend_get_parameter_attribute_str(
                         (*(*call).func).common.attributes,
-                        b"sensitiveparameter\0" as *const u8 as *const ::core::ffi::c_char,
+                        crate::zend_type_core::sensitive_parameter_name().as_ptr() as *const ::core::ffi::c_char,
                         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                             .wrapping_sub(1 as size_t),
                         i,
@@ -8995,7 +8994,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                         != 0
                     {
                         let mut arg_0: *mut zval = p;
-                        if (zval_get_type(arg_0) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::backtrace_arg_unwrap_reference(zval_get_type(arg_0) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -9090,19 +9089,20 @@ unsafe extern "C" fn debug_backtrace_get_args(
                         u2: C2RustUnnamed { next: 0 },
                     };
                     let mut is_sensitive_1: bool = 0 as ::core::ffi::c_int != 0;
-                    if i < (*(*call).func).common.num_args
-                        || (*(*call).func).common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0
-                    {
+                    if crate::zend_type_core::backtrace_sensitive_check_applies(
+                        i,
+                        (*(*call).func).common.num_args,
+                        (*(*call).func).common.fn_flags,
+                    ) {
                         let mut attribute_1: *mut zend_attribute = zend_get_parameter_attribute_str(
                             (*(*call).func).common.attributes,
-                            b"sensitiveparameter\0" as *const u8 as *const ::core::ffi::c_char,
+                            crate::zend_type_core::sensitive_parameter_name().as_ptr() as *const ::core::ffi::c_char,
                             (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                                 .wrapping_sub(1 as size_t),
-                            if i < (*(*call).func).common.num_args {
-                                i
-                            } else {
-                                (*(*call).func).common.num_args
-                            },
+                            crate::zend_type_core::backtrace_sensitive_index(
+                                i,
+                                (*(*call).func).common.num_args,
+                            ),
                         );
                         is_sensitive_1 = !attribute_1.is_null();
                     }
@@ -9111,7 +9111,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                         != 0
                     {
                         let mut arg_1: *mut zval = p;
-                        if (zval_get_type(arg_1) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::backtrace_arg_unwrap_reference(zval_get_type(arg_1) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -9199,14 +9199,15 @@ unsafe extern "C" fn debug_backtrace_get_args(
     }
     match current_block {
         9985465603744958559 => {
-            if (*call).This.u1.type_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0
-                && (*(*call).func).common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0
-            {
+            if crate::zend_type_core::backtrace_extra_named_applies(
+                (*call).This.u1.type_info,
+                (*(*call).func).common.fn_flags,
+            ) {
                 let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
                 let mut arg_2: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut attribute_2: *mut zend_attribute = zend_get_parameter_attribute_str(
                     (*(*call).func).common.attributes,
-                    b"sensitiveparameter\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::zend_type_core::sensitive_parameter_name().as_ptr() as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                         .wrapping_sub(1 as size_t),
                     (*(*call).func).common.num_args,
@@ -9250,7 +9251,7 @@ unsafe extern "C" fn debug_backtrace_get_args(
                     {
                         name = (*_p).key as *mut zend_string;
                         arg_2 = _z;
-                        if (zval_get_type(arg_2) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::backtrace_arg_unwrap_reference(zval_get_type(arg_2) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {

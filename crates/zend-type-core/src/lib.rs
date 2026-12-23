@@ -3161,6 +3161,56 @@ pub fn backtrace_fake_frame(
         && prev_opcode == 73
 }
 
+
+/// debug_backtrace_get_args named-args path: user function
+/// (type 2) not called via trampoline (fn_flags 1<<18),
+/// with the call frame carrying the (1<<20) type_info bit
+/// (symbol table present).
+pub fn backtrace_args_named_path(
+    func_type: i32,
+    fn_flags: u32,
+    this_type_info: u32,
+) -> bool {
+    func_type == 2
+        && fn_flags & (1 << 18) == 0
+        && this_type_info & (1 << 20) != 0
+}
+/// First extra (unnamed) argument index.
+pub fn backtrace_first_extra_arg(num_args: u32, declared: u32) -> u32 {
+    if num_args < declared { num_args } else { declared }
+}
+/// SensitiveParameter attribute lookup name (lowercase,
+/// NUL-terminated) and its length without the NUL.
+pub fn sensitive_parameter_name() -> &'static [u8] {
+    b"sensitiveparameter\0"
+}
+pub fn sensitive_parameter_name_len() -> usize { 18 }
+/// Positional-path sensitivity check applies to declared
+/// parameters and to variadic (fn_flags 1<<14) overflow;
+/// the attribute index clamps to the last declared slot.
+pub fn backtrace_sensitive_check_applies(
+    i: u32,
+    declared: u32,
+    fn_flags: u32,
+) -> bool {
+    i < declared || fn_flags & (1 << 14) != 0
+}
+pub fn backtrace_sensitive_index(i: u32, declared: u32) -> u32 {
+    if i < declared { i } else { declared }
+}
+/// Extra named params are appended only for variadic
+/// functions when the frame has them (type_info 1<<27).
+pub fn backtrace_extra_named_applies(
+    this_type_info: u32,
+    fn_flags: u32,
+) -> bool {
+    this_type_info & (1 << 27) != 0 && fn_flags & (1 << 14) != 0
+}
+/// Reference (IS_REFERENCE=10) arguments unwrap.
+pub fn backtrace_arg_unwrap_reference(zv_type: i32) -> bool {
+    zv_type == 10
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4689,5 +4739,24 @@ mod tests {
         assert!(!ff(1 << 17, true, true, 73));
         assert!(!ff(1 << 17, false, false, 73));
         assert!(!ff(1 << 17, false, true, 72));
+    }
+
+    #[test]
+    fn backtrace_args_vectors() {
+        use super::{backtrace_args_named_path as np, backtrace_first_extra_arg as fe,
+            sensitive_parameter_name as sn, sensitive_parameter_name_len as sl,
+            backtrace_sensitive_check_applies as sca, backtrace_sensitive_index as si,
+            backtrace_extra_named_applies as ena, backtrace_arg_unwrap_reference as ur};
+        assert!(np(2, 0, 1 << 20));
+        assert!(!np(1, 0, 1 << 20) && !np(2, 1 << 18, 1 << 20) && !np(2, 0, 0));
+        assert_eq!(fe(1, 3), 1);
+        assert_eq!(fe(5, 3), 3);
+        assert_eq!(sn(), b"sensitiveparameter\0");
+        assert_eq!(sl(), 18);
+        assert!(sca(0, 2, 0) && !sca(2, 2, 0) && sca(5, 2, 1 << 14));
+        assert_eq!(si(1, 2), 1);
+        assert_eq!(si(5, 2), 2);
+        assert!(ena(1 << 27, 1 << 14) && !ena(0, 1 << 14) && !ena(1 << 27, 0));
+        assert!(ur(10) && !ur(4));
     }
 }
