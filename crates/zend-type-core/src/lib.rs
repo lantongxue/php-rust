@@ -2092,6 +2092,49 @@ pub fn class_exists_lookup(autoload: bool) -> ClassExistsLookup {
 pub fn name_leading_backslash(first_byte: i32) -> bool { first_byte == '\\' as i32 }
 pub fn exists_result_is_true(exists: bool) -> bool { exists }
 
+
+/// get_class/get_called_class/get_parent_class decisions
+/// (zend_builtin_functions.c): no argument falls back to
+/// the executed scope with a deprecation, and errors when
+/// there is no scope at all.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum GetClassDecision { Object, ScopeDeprecated, NoScope }
+pub fn get_class_decision(obj_present: bool, scope_present: bool) -> GetClassDecision {
+    if obj_present {
+        GetClassDecision::Object
+    } else if scope_present {
+        GetClassDecision::ScopeDeprecated
+    } else {
+        GetClassDecision::NoScope
+    }
+}
+pub fn get_class_deprecated_literal() -> &'static [u8] {
+    b"Calling get_class() without arguments is deprecated\0"
+}
+pub fn get_class_no_scope_literal() -> &'static [u8] {
+    b"get_class() without arguments must be called from within a class\0"
+}
+pub fn get_called_class_rejected(scope_present: bool) -> bool { !scope_present }
+pub fn get_called_class_literal() -> &'static [u8] {
+    b"get_called_class() must be called from within a class\0"
+}
+pub fn get_parent_deprecated(ce_present: bool) -> bool { !ce_present }
+pub fn get_parent_deprecated_literal() -> &'static [u8] {
+    b"Calling get_parent_class() without arguments is deprecated\0"
+}
+pub fn get_parent_has_parent(ce_present: bool, parent_present: bool) -> bool {
+    ce_present && parent_present
+}
+/// get_extension_funcs: the name "zend" (case-insensitive,
+/// compared over 5 bytes incl. NUL) maps to the core module.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ExtensionLookup { Named, Core }
+pub fn extension_lookup(strncasecmp_result: i32) -> ExtensionLookup {
+    if strncasecmp_result != 0 { ExtensionLookup::Named } else { ExtensionLookup::Core }
+}
+pub fn extension_zend_literal() -> &'static [u8] { b"zend\0" }
+pub fn extension_core_literal() -> &'static [u8] { b"core\0" }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3086,6 +3129,22 @@ mod tests {
         assert_eq!(l(false), L::HashOnly);
         assert!(b('\\' as i32) && !b('A' as i32) && !b(0));
         assert!(exists_result_is_true(true) && !exists_result_is_true(false));
+    }
+
+    #[test]
+    fn get_class_vectors() {
+        use super::{get_class_decision as d, GetClassDecision as D,
+            get_called_class_rejected as r, get_parent_deprecated as dep,
+            get_parent_has_parent as h, extension_lookup as e, ExtensionLookup as E};
+        assert_eq!(d(true, false), D::Object);
+        assert_eq!(d(false, true), D::ScopeDeprecated);
+        assert_eq!(d(false, false), D::NoScope);
+        assert!(r(false) && !r(true));
+        assert!(dep(false) && !dep(true));
+        assert!(h(true, true) && !h(true, false) && !h(false, true));
+        assert_eq!(e(1), E::Named);
+        assert_eq!(e(-1), E::Named);
+        assert_eq!(e(0), E::Core);
     }
 
 }

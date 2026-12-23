@@ -5327,12 +5327,17 @@ pub unsafe extern "C" fn zif_get_class(
     {
         return;
     }
-    if obj.is_null() {
+    // pure-Rust line: get_class decision in forbid zend_type_core.
+    if crate::zend_type_core::get_class_decision(!obj.is_null(), true)
+        != crate::zend_type_core::GetClassDecision::Object
+    {
         let mut scope: *mut zend_class_entry = zend_get_executed_scope();
-        if !scope.is_null() {
+        if crate::zend_type_core::get_class_decision(false, !scope.is_null())
+            == crate::zend_type_core::GetClassDecision::ScopeDeprecated
+        {
             zend_error(
                 E_DEPRECATED,
-                b"Calling get_class() without arguments is deprecated\0" as *const u8
+                crate::zend_type_core::get_class_deprecated_literal().as_ptr()
                     as *const ::core::ffi::c_char,
             );
             if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
@@ -5353,7 +5358,7 @@ pub unsafe extern "C" fn zif_get_class(
         } else {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
-                b"get_class() without arguments must be called from within a class\0" as *const u8
+                crate::zend_type_core::get_class_no_scope_literal().as_ptr()
                     as *const ::core::ffi::c_char,
             );
             return;
@@ -5383,10 +5388,11 @@ pub unsafe extern "C" fn zif_get_called_class(
         return;
     }
     called_scope = zend_get_called_scope(execute_data);
-    if called_scope.is_null() {
+    // pure-Rust line: scope decision in forbid zend_type_core.
+    if crate::zend_type_core::get_called_class_rejected(!called_scope.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
-            b"get_called_class() must be called from within a class\0" as *const u8
+            crate::zend_type_core::get_called_class_literal().as_ptr()
                 as *const ::core::ffi::c_char,
         );
         return;
@@ -5470,10 +5476,11 @@ pub unsafe extern "C" fn zif_get_parent_class(
         }
         return;
     }
-    if ce.is_null() {
+    // pure-Rust line: parent decisions in forbid zend_type_core.
+    if crate::zend_type_core::get_parent_deprecated(!ce.is_null()) {
         zend_error(
             E_DEPRECATED,
-            b"Calling get_parent_class() without arguments is deprecated\0" as *const u8
+            crate::zend_type_core::get_parent_deprecated_literal().as_ptr()
                 as *const ::core::ffi::c_char,
         );
         if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -5481,7 +5488,10 @@ pub unsafe extern "C" fn zif_get_parent_class(
         }
         ce = zend_get_executed_scope();
     }
-    if !ce.is_null() && !(*ce).c2rust_unnamed.parent.is_null() {
+    if crate::zend_type_core::get_parent_has_parent(
+        !ce.is_null(),
+        !ce.is_null() && !(*ce).c2rust_unnamed.parent.is_null(),
+    ) {
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = (*(*ce).c2rust_unnamed.parent).name;
         (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -10174,11 +10184,12 @@ pub unsafe extern "C" fn zif_get_extension_funcs(
     {
         return;
     }
-    if strncasecmp(
+    // pure-Rust line: extension lookup decision in forbid zend_type_core.
+    if crate::zend_type_core::extension_lookup(strncasecmp(
         &raw mut (*extension_name).val as *mut ::core::ffi::c_char,
-        b"zend\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::extension_zend_literal().as_ptr() as *const ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t,
-    ) != 0
+    )) == crate::zend_type_core::ExtensionLookup::Named
     {
         lcname = zend_string_tolower(extension_name);
         module = zend_hash_find_ptr(&raw mut module_registry, lcname as *mut zend_string)
@@ -10187,7 +10198,8 @@ pub unsafe extern "C" fn zif_get_extension_funcs(
     } else {
         module = zend_hash_str_find_ptr(
             &raw mut module_registry,
-            b"core\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::extension_core_literal().as_ptr()
+                as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_module_entry;
