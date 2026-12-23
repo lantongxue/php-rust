@@ -3638,7 +3638,7 @@ pub unsafe extern "C" fn zend_wrong_parameters_none_error() {
         (*executor_globals.current_execute_data).This.u2.num_args as ::core::ffi::c_int;
     let mut func_name: *mut zend_string = get_active_function_or_method_name();
     zend_argument_count_error(
-        b"%s() expects exactly 0 arguments, %d given\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_none_format().as_ptr() as *const ::core::ffi::c_char,
         &raw mut (*func_name).val as *mut ::core::ffi::c_char,
         num_args,
     );
@@ -3651,31 +3651,16 @@ pub unsafe extern "C" fn zend_wrong_parameters_count_error(
 ) {
     let mut num_args: uint32_t = (*executor_globals.current_execute_data).This.u2.num_args;
     let mut func_name: *mut zend_string = get_active_function_or_method_name();
+    // pure-Rust line: wording decision in forbid zend_type_core.
+    let bound: uint32_t =
+        crate::zend_type_core::wrong_count_bound(min_num_args, num_args, max_num_args);
     zend_argument_count_error(
-        b"%s() expects %s %d argument%s, %d given\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_count_format().as_ptr() as *const ::core::ffi::c_char,
         &raw mut (*func_name).val as *mut ::core::ffi::c_char,
-        if min_num_args == max_num_args {
-            b"exactly\0" as *const u8 as *const ::core::ffi::c_char
-        } else if num_args < min_num_args {
-            b"at least\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"at most\0" as *const u8 as *const ::core::ffi::c_char
-        },
-        if num_args < min_num_args {
-            min_num_args
-        } else {
-            max_num_args
-        },
-        if (if num_args < min_num_args {
-            min_num_args
-        } else {
-            max_num_args
-        }) == 1 as uint32_t
-        {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"s\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::wrong_count_qualifier(min_num_args, max_num_args, num_args).as_ptr()
+            as *const ::core::ffi::c_char,
+        bound,
+        crate::zend_type_core::wrong_count_plural(bound).as_ptr() as *const ::core::ffi::c_char,
         num_args,
     );
     zend_string_release(func_name as *mut zend_string);

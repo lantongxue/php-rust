@@ -1167,6 +1167,45 @@ pub fn value_name_true_literal() -> &'static [u8] {
     b"true\0"
 }
 
+
+/// zend_wrong_parameters_count_error wording: equal bounds
+/// say "exactly", too few "at least" (bound is the minimum),
+/// too many "at most" (bound is the maximum); the plural
+/// suffix follows the printed bound, not the given count.
+pub fn wrong_count_qualifier(min_num_args: u32, max_num_args: u32, num_args: u32) -> &'static [u8] {
+    if min_num_args == max_num_args {
+        b"exactly\0"
+    } else if num_args < min_num_args {
+        b"at least\0"
+    } else {
+        b"at most\0"
+    }
+}
+
+pub fn wrong_count_bound(min_num_args: u32, num_args: u32, max_num_args: u32) -> u32 {
+    if num_args < min_num_args {
+        min_num_args
+    } else {
+        max_num_args
+    }
+}
+
+pub fn wrong_count_plural(bound: u32) -> &'static [u8] {
+    if bound == 1 {
+        b"\0"
+    } else {
+        b"s\0"
+    }
+}
+
+pub fn wrong_count_format() -> &'static [u8] {
+    b"%s() expects %s %d argument%s, %d given\0"
+}
+
+pub fn wrong_none_format() -> &'static [u8] {
+    b"%s() expects exactly 0 arguments, %d given\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -1726,5 +1765,22 @@ mod tests {
         assert_eq!(value_name_null_literal(), b"null\0");
         assert_eq!(value_name_false_literal(), b"false\0");
         assert_eq!(value_name_true_literal(), b"true\0");
+    }
+
+    #[test]
+    fn wrong_count_vectors() {
+        use super::{wrong_count_qualifier, wrong_count_bound, wrong_count_plural, wrong_count_format, wrong_none_format};
+        assert_eq!(wrong_count_qualifier(1, 1, 0), b"exactly\0");
+        assert_eq!(wrong_count_qualifier(1, 1, 2), b"exactly\0");
+        assert_eq!(wrong_count_qualifier(2, 3, 1), b"at least\0");
+        assert_eq!(wrong_count_qualifier(2, 3, 4), b"at most\0");
+        assert_eq!(wrong_count_bound(2, 1, 3), 2);
+        assert_eq!(wrong_count_bound(2, 4, 3), 3);
+        assert_eq!(wrong_count_bound(1, 0, 1), 1);
+        assert_eq!(wrong_count_plural(1), b"\0");
+        assert_eq!(wrong_count_plural(0), b"s\0");
+        assert_eq!(wrong_count_plural(2), b"s\0");
+        assert_eq!(wrong_count_format(), b"%s() expects %s %d argument%s, %d given\0");
+        assert_eq!(wrong_none_format(), b"%s() expects exactly 0 arguments, %d given\0");
     }
 }
