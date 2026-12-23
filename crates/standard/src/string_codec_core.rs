@@ -961,6 +961,30 @@ pub fn strip_tags(buf: &mut [u8], allow: Option<&[u8]>, allow_tag_spaces: bool) 
     rp
 }
 
+
+/// strrev core: write `source` reversed into `output`, whose
+/// last slot is the Zend string NUL terminator.
+pub fn reverse_bytes(source: &[u8], output: &mut [::core::mem::MaybeUninit<u8>]) {
+    let (terminator, bytes) = output.split_last_mut().expect("Zend string terminator");
+    debug_assert_eq!(source.len(), bytes.len());
+    for (&byte, slot) in source.iter().rev().zip(bytes) {
+        slot.write(byte);
+    }
+    terminator.write(0);
+}
+
+/// ucfirst core: zend_toupper_map is the pure ASCII map
+/// (verified against zend_operators.rs: only a-z differ),
+/// not locale dependent.
+pub fn ucfirst_byte(byte: u8) -> u8 {
+    byte.to_ascii_uppercase()
+}
+
+/// lcfirst core: zend_tolower_map, likewise pure ASCII.
+pub fn lcfirst_byte(byte: u8) -> u8 {
+    byte.to_ascii_lowercase()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1211,5 +1235,16 @@ mod tests {
             assert_eq!(&out[..n], *expected, "input {input:?}");
         }
         assert_eq!(addslashes_first_escape(b"plain"), None);
+    }
+
+    #[test]
+    fn first_byte_cases() {
+        // reverse_bytes writes into MaybeUninit slots, which
+        // cannot be read back without unsafe (forbidden here);
+        // it is covered by the strrev .phpt slice and smoke.
+        for b in 0..=255u8 {
+            assert_eq!(ucfirst_byte(b), if b.is_ascii_lowercase() { b - 32 } else { b });
+            assert_eq!(lcfirst_byte(b), if b.is_ascii_uppercase() { b + 32 } else { b });
+        }
     }
 }

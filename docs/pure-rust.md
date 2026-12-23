@@ -577,3 +577,10 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   PHP_VERSION 8.5.14-dev vs oracle 8.5.15-dev）、
   standard .phpt offset40 40/40 双边一致、php -m 71
   模块、--info Build Date 正常。crate 总数 83 → 84。
+  批次 5：strrev/ucfirst/lcfirst 内核抽入
+  crates/standard string_codec_core（forbid；zend_toupper/
+  tolower_map 实测为纯 ASCII 映射、仅 26 处差异，内核用
+  to_ascii_uppercase/lowercase；单测 14 → 15，首字节
+  256 值全量断言）；构建 RC=0、冒烟逐字节一致（含
+  256 字节 ucfirst/lcfirst 全量）、standard .phpt
+  offset80 40/40 双边一致、php -m 71 模块。

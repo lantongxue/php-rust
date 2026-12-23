@@ -12108,7 +12108,7 @@ unsafe extern "C" fn php_ucfirst(mut str: *mut zend_string) -> *mut zend_string 
     let ch: ::core::ffi::c_uchar = *(&raw mut (*str).val as *mut ::core::ffi::c_char)
         .offset(0 as ::core::ffi::c_int as isize)
         as ::core::ffi::c_uchar;
-    let mut r: ::core::ffi::c_uchar = zend_toupper_map[ch as usize];
+    let mut r: ::core::ffi::c_uchar = crate::string_codec_core::ucfirst_byte(ch);
     if r as ::core::ffi::c_int == ch as ::core::ffi::c_int {
         return zend_string_copy(str as *mut zend_string) as *mut zend_string;
     } else {
@@ -12205,10 +12205,10 @@ pub unsafe extern "C" fn zif_ucfirst(
         }) as uint32_t;
 }
 unsafe extern "C" fn php_lcfirst(mut str: *mut zend_string) -> *mut zend_string {
-    let mut r: ::core::ffi::c_uchar = zend_tolower_map[*(&raw mut (*str).val
-        as *mut ::core::ffi::c_char)
-        .offset(0 as ::core::ffi::c_int as isize)
-        as ::core::ffi::c_uchar as usize];
+    let mut r: ::core::ffi::c_uchar = crate::string_codec_core::lcfirst_byte(
+        *(&raw mut (*str).val as *mut ::core::ffi::c_char)
+            .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar,
+    );
     if r as ::core::ffi::c_int
         == *(&raw mut (*str).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -14090,15 +14090,6 @@ pub unsafe extern "C" fn zflf_strtr_3(
         zval_ptr_dtor(arg3 as *mut zval);
     }
 }
-#[forbid(unsafe_code)]
-fn reverse_string_bytes(source: &[u8], output: &mut [::core::mem::MaybeUninit<u8>]) {
-    let (terminator, bytes) = output.split_last_mut().expect("Zend string terminator");
-    debug_assert_eq!(source.len(), bytes.len());
-    for (&byte, slot) in source.iter().rev().zip(bytes) {
-        slot.write(byte);
-    }
-    terminator.write(0);
-}
 
 #[no_mangle]
 pub unsafe extern "C" fn zif_strrev(
@@ -14174,7 +14165,7 @@ pub unsafe extern "C" fn zif_strrev(
         (&raw mut (*n).val).cast::<::core::mem::MaybeUninit<u8>>(),
         len + 1,
     );
-    reverse_string_bytes(source, output);
+    crate::string_codec_core::reverse_bytes(source, output);
     let mut __z_0: *mut zval = return_value;
     let mut __s: *mut zend_string = n;
     (*__z_0).value.str_0 = __s as *mut zend_string;
