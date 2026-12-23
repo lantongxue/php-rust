@@ -453,9 +453,80 @@ pub fn dump_uninitialized_format() -> &'static [u8] {
     b"%*cuninitialized(%s)\n\0"
 }
 
+
+/// debug_zval_dump property visibility: unmangled class name
+/// absent prints the plain quoted name, a leading '*' is
+/// protected, anything else private. Unlike var_dump there
+/// is no unmangle-success check on this path.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DebugVisibility {
+    Protected,
+    Private,
+    Plain,
+}
+
+pub fn debug_visibility(class_name_is_null: bool, class_name_first_byte: u8) -> DebugVisibility {
+    use DebugVisibility::*;
+    if class_name_is_null {
+        Plain
+    } else if class_name_first_byte == b'*' {
+        Protected
+    } else {
+        Private
+    }
+}
+
+/// Uninitialized typed property prints its type instead of
+/// recursing: only with property info and IS_UNDEF (0).
+pub fn debug_is_uninitialized(prop_info_nonnull: bool, zval_type: i32) -> bool {
+    prop_info_nonnull && zval_type == 0
+}
+
+/// zval_array_element_dump / zval_object_property_dump
+/// formats and fixed literals (NUL-terminated).
+pub fn debug_nesting_format() -> &'static [u8] {
+    b"%*cnesting level too deep\0"
+}
+
+pub fn debug_index_format() -> &'static [u8] {
+    b"%*c[%ld]=>\n\0"
+}
+
+pub fn debug_string_key_open_format() -> &'static [u8] {
+    b"%*c[\"\0"
+}
+
+pub fn debug_string_key_close_literal() -> &'static [u8] {
+    b"\"]=>\n\0"
+}
+
+pub fn debug_bracket_open_format() -> &'static [u8] {
+    b"%*c[\0"
+}
+
+pub fn debug_protected_format() -> &'static [u8] {
+    b"\"%s\":protected\0"
+}
+
+pub fn debug_private_format() -> &'static [u8] {
+    b"\"%s\":\"%s\":private\0"
+}
+
+pub fn debug_plain_format() -> &'static [u8] {
+    b"\"%s\"\0"
+}
+
+pub fn debug_arrow_literal() -> &'static [u8] {
+    b"]=>\n\0"
+}
+
+pub fn debug_uninitialized_format() -> &'static [u8] {
+    b"%*cuninitialized(%s)\n\0"
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{dump_key_kind, dump_visibility, dump_is_uninitialized, dump_nesting_format, dump_index_format, dump_string_key_open_format, dump_string_key_close_literal, dump_bracket_open_format, dump_protected_format, dump_private_format, dump_quote_literal, dump_arrow_literal, dump_uninitialized_format, DumpKeyKind, DumpVisibility, var_dump_object_prefix, var_dump_array_format, var_dump_enum_format, var_dump_object_format, var_dump_resource_format, var_dump_unknown_resource_type, var_dump_recursion_literal, var_dump_close_literal, var_dump_close_indent, export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
+    use super::{debug_visibility, debug_is_uninitialized, debug_nesting_format, debug_index_format, debug_string_key_open_format, debug_string_key_close_literal, debug_bracket_open_format, debug_protected_format, debug_private_format, debug_plain_format, debug_arrow_literal, debug_uninitialized_format, DebugVisibility, dump_key_kind, dump_visibility, dump_is_uninitialized, dump_nesting_format, dump_index_format, dump_string_key_open_format, dump_string_key_close_literal, dump_bracket_open_format, dump_protected_format, dump_private_format, dump_quote_literal, dump_arrow_literal, dump_uninitialized_format, DumpKeyKind, DumpVisibility, var_dump_object_prefix, var_dump_array_format, var_dump_enum_format, var_dump_object_format, var_dump_resource_format, var_dump_unknown_resource_type, var_dump_recursion_literal, var_dump_close_literal, var_dump_close_indent, export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -623,5 +694,25 @@ mod tests {
         assert_eq!(dump_quote_literal(), b"\"\0");
         assert_eq!(dump_arrow_literal(), b"]=>\n\0");
         assert_eq!(dump_uninitialized_format(), b"%*cuninitialized(%s)\n\0");
+    }
+
+    #[test]
+    fn debug_element_vectors() {
+        assert_eq!(debug_visibility(true, b'*'), DebugVisibility::Plain);
+        assert_eq!(debug_visibility(false, b'*'), DebugVisibility::Protected);
+        assert_eq!(debug_visibility(false, b'P'), DebugVisibility::Private);
+        assert!(debug_is_uninitialized(true, 0));
+        assert!(!debug_is_uninitialized(false, 0));
+        assert!(!debug_is_uninitialized(true, 1));
+        assert_eq!(debug_nesting_format(), b"%*cnesting level too deep\0");
+        assert_eq!(debug_index_format(), b"%*c[%ld]=>\n\0");
+        assert_eq!(debug_string_key_open_format(), b"%*c[\"\0");
+        assert_eq!(debug_string_key_close_literal(), b"\"]=>\n\0");
+        assert_eq!(debug_bracket_open_format(), b"%*c[\0");
+        assert_eq!(debug_protected_format(), b"\"%s\":protected\0");
+        assert_eq!(debug_private_format(), b"\"%s\":\"%s\":private\0");
+        assert_eq!(debug_plain_format(), b"\"%s\"\0");
+        assert_eq!(debug_arrow_literal(), b"]=>\n\0");
+        assert_eq!(debug_uninitialized_format(), b"%*cuninitialized(%s)\n\0");
     }
 }

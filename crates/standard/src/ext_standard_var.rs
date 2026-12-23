@@ -3527,7 +3527,7 @@ unsafe extern "C" fn zval_array_element_dump(
         != 0
     {
         php_printf(
-            b"%*cnesting level too deep\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::debug_nesting_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
         );
@@ -3535,19 +3535,19 @@ unsafe extern "C" fn zval_array_element_dump(
     }
     if key.is_null() {
         php_printf(
-            b"%*c[%ld]=>\n\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::debug_index_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
             index,
         );
     } else {
         php_printf(
-            b"%*c[\"\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::debug_string_key_open_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
         );
         php_output_write(&raw mut (*key).val as *mut ::core::ffi::c_char, (*key).len);
-        php_printf(b"\"]=>\n\0" as *const u8 as *const ::core::ffi::c_char);
+        php_printf(crate::var_core::debug_string_key_close_literal().as_ptr() as *const ::core::ffi::c_char);
     }
     php_debug_zval_dump(zv, level + 2 as ::core::ffi::c_int);
 }
@@ -3565,7 +3565,7 @@ unsafe extern "C" fn zval_object_property_dump(
         != 0
     {
         php_printf(
-            b"%*cnesting level too deep\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::debug_nesting_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
         );
@@ -3573,7 +3573,7 @@ unsafe extern "C" fn zval_object_property_dump(
     }
     if key.is_null() {
         php_printf(
-            b"%*c[%ld]=>\n\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::debug_index_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
             index,
@@ -3586,40 +3586,50 @@ unsafe extern "C" fn zval_object_property_dump(
             ::core::ptr::null_mut::<size_t>(),
         );
         php_printf(
-            b"%*c[\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::debug_bracket_open_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
         );
-        if !class_name.is_null() {
-            if *class_name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == '*' as i32
-            {
+        match crate::var_core::debug_visibility(
+            class_name.is_null(),
+            if class_name.is_null() {
+                0
+            } else {
+                *class_name.offset(0 as ::core::ffi::c_int as isize) as u8
+            },
+        ) {
+            crate::var_core::DebugVisibility::Protected => {
                 php_printf(
-                    b"\"%s\":protected\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::var_core::debug_protected_format().as_ptr()
+                        as *const ::core::ffi::c_char,
                     prop_name,
                 );
-            } else {
+            }
+            crate::var_core::DebugVisibility::Private => {
                 php_printf(
-                    b"\"%s\":\"%s\":private\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::var_core::debug_private_format().as_ptr()
+                        as *const ::core::ffi::c_char,
                     prop_name,
                     class_name,
                 );
             }
-        } else {
-            php_printf(
-                b"\"%s\"\0" as *const u8 as *const ::core::ffi::c_char,
-                prop_name,
-            );
+            crate::var_core::DebugVisibility::Plain => {
+                php_printf(
+                    crate::var_core::debug_plain_format().as_ptr()
+                        as *const ::core::ffi::c_char,
+                    prop_name,
+                );
+            }
         }
         zend_write.expect("non-null function pointer")(
-            b"]=>\n\0" as *const u8 as *const ::core::ffi::c_char,
-            strlen(b"]=>\n\0" as *const u8 as *const ::core::ffi::c_char),
+            crate::var_core::debug_arrow_literal().as_ptr() as *const ::core::ffi::c_char,
+            crate::var_core::debug_arrow_literal().len() - 1,
         );
     }
-    if !prop_info.is_null() && zval_get_type(zv) as ::core::ffi::c_int == IS_UNDEF {
+    if crate::var_core::debug_is_uninitialized(!prop_info.is_null(), zval_get_type(zv) as i32) {
         let mut type_str: *mut zend_string = zend_type_to_string((*prop_info).type_0);
         php_printf(
-            b"%*cuninitialized(%s)\n\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::var_core::debug_uninitialized_format().as_ptr() as *const ::core::ffi::c_char,
             level + 1 as ::core::ffi::c_int,
             ' ' as i32,
             &raw mut (*type_str).val as *mut ::core::ffi::c_char,
