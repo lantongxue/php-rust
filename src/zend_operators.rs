@@ -5675,9 +5675,10 @@ pub unsafe extern "C" fn boolean_xor_function(
                         True => { vals[i] = true; break; }
                         _ => {}
                     }
-                    if zval_get_type(op) as ::core::ffi::c_int == IS_OBJECT
-                        && (*(*(*op).value.obj).handlers).do_operation.is_some()
-                        && SUCCESS as ::core::ffi::c_int
+                    if crate::zend_type_core::object_do_operation_applies(
+                        zval_get_type(op) as i32,
+                        &|| (*(*(*op).value.obj).handlers).do_operation.is_some(),
+                    ) && SUCCESS as ::core::ffi::c_int
                             == (*(*(*op).value.obj).handlers)
                                 .do_operation
                                 .expect("non-null function pointer")(
@@ -5693,8 +5694,10 @@ pub unsafe extern "C" fn boolean_xor_function(
                     break;
                 }
                 DoOperationOrIsTrue => {
-                    if (*(*(*op).value.obj).handlers).do_operation.is_some()
-                        && SUCCESS as ::core::ffi::c_int
+                    if crate::zend_type_core::object_do_operation_applies(
+                        zval_get_type(op) as i32,
+                        &|| (*(*(*op).value.obj).handlers).do_operation.is_some(),
+                    ) && SUCCESS as ::core::ffi::c_int
                             == (*(*(*op).value.obj).handlers)
                                 .do_operation
                                 .expect("non-null function pointer")(
@@ -5748,9 +5751,10 @@ pub unsafe extern "C" fn boolean_not_function(
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             }
             _ => {
-                if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT
-                    && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                    && SUCCESS as ::core::ffi::c_int
+                if crate::zend_type_core::object_do_operation_applies(
+                        zval_get_type(op1) as i32,
+                        &|| (*(*(*op1).value.obj).handlers).do_operation.is_some(),
+                    ) && SUCCESS as ::core::ffi::c_int
                         == (*(*(*op1).value.obj).handlers)
                             .do_operation
                             .expect("non-null function pointer")(
@@ -5843,9 +5847,10 @@ pub unsafe extern "C" fn bitwise_not_function(
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             }
             DoOperationOrTypeError => {
-                if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT
-                    && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                    && SUCCESS as ::core::ffi::c_int
+                if crate::zend_type_core::object_do_operation_applies(
+                        zval_get_type(op1) as i32,
+                        &|| (*(*(*op1).value.obj).handlers).do_operation.is_some(),
+                    ) && SUCCESS as ::core::ffi::c_int
                         == (*(*(*op1).value.obj).handlers)
                             .do_operation
                             .expect("non-null function pointer")(
@@ -6737,11 +6742,19 @@ pub unsafe extern "C" fn concat_function(
         match current_block {
             15925075030174552612 => {}
             _ => {
-                if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                    && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                {
+                                // pure-Rust line: object do_operation dispatch in forbid zend-type-core.
+                let do_op_decision = crate::zend_type_core::binop_do_operation_decision(
+                    zval_get_type(op1) as i32,
+                    zval_get_type(op2) as i32,
+                    &|which| {
+                        if which == 0 {
+                            (*(*(*op1).value.obj).handlers).do_operation.is_some()
+                        } else {
+                            (*(*(*op2).value.obj).handlers).do_operation.is_some()
+                        }
+                    },
+                );
+                if do_op_decision == crate::zend_type_core::BinopDoOperation::Op1 {
                     if (SUCCESS as ::core::ffi::c_int
                         == (*(*(*op1).value.obj).handlers)
                             .do_operation
@@ -6757,11 +6770,7 @@ pub unsafe extern "C" fn concat_function(
                     {
                         return SUCCESS;
                     }
-                } else if (zval_get_type(op2) as ::core::ffi::c_int
-                    == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-                    as ::core::ffi::c_long != 0
-                    && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                } else if do_op_decision == crate::zend_type_core::BinopDoOperation::Op2
                     && (SUCCESS as ::core::ffi::c_int
                         == (*(*(*op2).value.obj).handlers)
                             .do_operation
@@ -6836,12 +6845,10 @@ pub unsafe extern "C" fn concat_function(
                                 as *mut zend_string;
                             free_op1_string = true_0 != 0;
                         }
-                        if (zval_get_type(op2) as ::core::ffi::c_int
-                            == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-                            as ::core::ffi::c_long != 0
-                            && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                            && (SUCCESS as ::core::ffi::c_int
+                        if crate::zend_type_core::object_do_operation_applies(
+                            zval_get_type(op2) as i32,
+                            &|| (*(*(*op2).value.obj).handlers).do_operation.is_some(),
+                        ) && (SUCCESS as ::core::ffi::c_int
                                 == (*(*(*op2).value.obj).handlers)
                                     .do_operation
                                     .expect(
