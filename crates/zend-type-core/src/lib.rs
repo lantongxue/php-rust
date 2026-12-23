@@ -1387,6 +1387,33 @@ pub fn argument_name_empty() -> &'static [u8] {
     b"\0"
 }
 
+
+/// zend_wrong_string_offset_error message selection
+/// (zend_execute.c): opcode/extended_value pairs outside
+/// the table are unreachable upstream.
+pub fn wrong_string_offset_message(opcode: i32, extended_value: u32) -> Option<&'static [u8]> {
+    Some(match opcode {
+        27 => b"Cannot use assign-op operators with string offsets\0",
+        155 => b"Cannot create references to/from string offsets\0",
+        84 | 87 | 93 | 96 => match extended_value {
+            1 => b"Cannot create references to/from string offsets\0",
+            2 => b"Cannot use string offset as an array\0",
+            3 => b"Cannot use string offset as an object\0",
+            4 => b"Cannot increment/decrement string offsets\0",
+            _ => return None,
+        },
+        _ => return None,
+    })
+}
+
+pub fn wrong_param_count_format() -> &'static [u8] {
+    b"Wrong parameter count for %s%s%s()\0"
+}
+
+pub fn wrong_property_read_format() -> &'static [u8] {
+    b"Attempt to read property \"%s\" on %s\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2033,5 +2060,23 @@ mod tests {
         assert_eq!(argument_name_close(true), b")\0");
         assert_eq!(argument_name_close(false), b"\0");
         assert_eq!(argument_name_empty(), b"\0");
+    }
+
+    #[test]
+    fn wrong_string_offset_vectors() {
+        use super::{wrong_string_offset_message, wrong_param_count_format, wrong_property_read_format};
+        assert_eq!(wrong_string_offset_message(27, 0), Some(&b"Cannot use assign-op operators with string offsets\0"[..]));
+        assert_eq!(wrong_string_offset_message(155, 0), Some(&b"Cannot create references to/from string offsets\0"[..]));
+        for op in [84, 87, 93, 96] {
+            assert_eq!(wrong_string_offset_message(op, 1), Some(&b"Cannot create references to/from string offsets\0"[..]));
+            assert_eq!(wrong_string_offset_message(op, 2), Some(&b"Cannot use string offset as an array\0"[..]));
+            assert_eq!(wrong_string_offset_message(op, 3), Some(&b"Cannot use string offset as an object\0"[..]));
+            assert_eq!(wrong_string_offset_message(op, 4), Some(&b"Cannot increment/decrement string offsets\0"[..]));
+            assert_eq!(wrong_string_offset_message(op, 0), None);
+            assert_eq!(wrong_string_offset_message(op, 5), None);
+        }
+        assert_eq!(wrong_string_offset_message(1, 1), None);
+        assert_eq!(wrong_param_count_format(), b"Wrong parameter count for %s%s%s()\0");
+        assert_eq!(wrong_property_read_format(), b"Attempt to read property \"%s\" on %s\0");
     }
 }

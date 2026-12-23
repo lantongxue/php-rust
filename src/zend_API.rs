@@ -3550,7 +3550,7 @@ pub unsafe extern "C" fn zend_wrong_param_count() {
     let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = get_active_class_name(&raw mut space);
     zend_argument_count_error(
-        b"Wrong parameter count for %s%s%s()\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_param_count_format().as_ptr() as *const ::core::ffi::c_char,
         class_name,
         space,
         get_active_function_name(),
@@ -3563,7 +3563,7 @@ pub unsafe extern "C" fn zend_wrong_property_read(mut object: *mut zval, mut pro
         zval_get_tmp_string(property as *mut zval, &raw mut tmp_property_name);
     zend_error(
         E_WARNING,
-        b"Attempt to read property \"%s\" on %s\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_property_read_format().as_ptr() as *const ::core::ffi::c_char,
         &raw mut (*property_name).val as *mut ::core::ffi::c_char,
         zend_zval_value_name(object),
     );

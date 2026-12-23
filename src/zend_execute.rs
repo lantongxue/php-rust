@@ -6409,48 +6409,19 @@ unsafe extern "C" fn zend_check_string_offset(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_wrong_string_offset_error() {
-    let mut msg: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut execute_data: *const zend_execute_data = executor_globals.current_execute_data;
     let mut opline: *const zend_op = (*execute_data).opline as *const zend_op;
     if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
-    match (*opline).opcode as ::core::ffi::c_int {
-        ZEND_ASSIGN_DIM_OP => {
-            msg = b"Cannot use assign-op operators with string offsets\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        ZEND_FETCH_LIST_W => {
-            msg = b"Cannot create references to/from string offsets\0" as *const u8
-                as *const ::core::ffi::c_char;
-        }
-        ZEND_FETCH_DIM_W | ZEND_FETCH_DIM_RW | ZEND_FETCH_DIM_FUNC_ARG | ZEND_FETCH_DIM_UNSET => {
-            match (*opline).extended_value {
-                1 => {
-                    msg = b"Cannot create references to/from string offsets\0" as *const u8
-                        as *const ::core::ffi::c_char;
-                }
-                2 => {
-                    msg = b"Cannot use string offset as an array\0" as *const u8
-                        as *const ::core::ffi::c_char;
-                }
-                3 => {
-                    msg = b"Cannot use string offset as an object\0" as *const u8
-                        as *const ::core::ffi::c_char;
-                }
-                4 => {
-                    msg = b"Cannot increment/decrement string offsets\0" as *const u8
-                        as *const ::core::ffi::c_char;
-                }
-                _ => {
-                    unreachable!();
-                }
-            }
-        }
-        _ => {
-            unreachable!();
-        }
-    }
+    // pure-Rust line: message selection in forbid zend_type_core.
+    let msg: *const ::core::ffi::c_char = match crate::zend_type_core::wrong_string_offset_message(
+        (*opline).opcode as ::core::ffi::c_int,
+        (*opline).extended_value,
+    ) {
+        Some(m) => m.as_ptr() as *const ::core::ffi::c_char,
+        None => unreachable!(),
+    };
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
