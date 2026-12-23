@@ -1232,32 +1232,14 @@ unsafe extern "C" fn zval_ptr_dtor_str(mut zval_ptr: *mut zval) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_html_putc(mut c: ::core::ffi::c_char) {
-    match c as ::core::ffi::c_int {
-        60 => {
+    match crate::zend_highlight_core::html_escape(c as u8) {
+        Some(rep) => {
             zend_write.expect("non-null function pointer")(
-                b"&lt;\0" as *const u8 as *const ::core::ffi::c_char,
-                strlen(b"&lt;\0" as *const u8 as *const ::core::ffi::c_char),
+                rep.as_ptr() as *const ::core::ffi::c_char,
+                rep.len(),
             );
         }
-        62 => {
-            zend_write.expect("non-null function pointer")(
-                b"&gt;\0" as *const u8 as *const ::core::ffi::c_char,
-                strlen(b"&gt;\0" as *const u8 as *const ::core::ffi::c_char),
-            );
-        }
-        38 => {
-            zend_write.expect("non-null function pointer")(
-                b"&amp;\0" as *const u8 as *const ::core::ffi::c_char,
-                strlen(b"&amp;\0" as *const u8 as *const ::core::ffi::c_char),
-            );
-        }
-        9 => {
-            zend_write.expect("non-null function pointer")(
-                b"    \0" as *const u8 as *const ::core::ffi::c_char,
-                strlen(b"    \0" as *const u8 as *const ::core::ffi::c_char),
-            );
-        }
-        _ => {
+        None => {
             zend_write.expect("non-null function pointer")(&raw mut c, 1 as size_t);
         }
     };
@@ -1323,20 +1305,20 @@ pub unsafe extern "C" fn zend_highlight(
         if !(token_type != 0) {
             break;
         }
-        match token_type {
-            267 => {
+        match crate::zend_highlight_core::highlight_class(token_type) {
+            crate::zend_highlight_core::HighlightClass::Html => {
                 next_color = (*syntax_highlighter_ini).highlight_html;
             }
-            392 | 393 => {
+            crate::zend_highlight_core::HighlightClass::Comment => {
                 next_color = (*syntax_highlighter_ini).highlight_comment;
             }
-            394 | 395 | 396 | 346 | 347 | 348 | 350 | 351 | 352 | 353 | 354 | 349 => {
+            crate::zend_highlight_core::HighlightClass::Default => {
                 next_color = (*syntax_highlighter_ini).highlight_default;
             }
-            34 | 268 | 269 => {
+            crate::zend_highlight_core::HighlightClass::String => {
                 next_color = (*syntax_highlighter_ini).highlight_string;
             }
-            397 => {
+            crate::zend_highlight_core::HighlightClass::Whitespace => {
                 zend_html_puts(
                     language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
                     language_scanner_globals.yy_leng as size_t,
@@ -1344,7 +1326,7 @@ pub unsafe extern "C" fn zend_highlight(
                 token.u1.type_info = IS_UNDEF as uint32_t;
                 continue;
             }
-            _ => {
+            crate::zend_highlight_core::HighlightClass::KeywordOrDefault => {
                 if zval_get_type(&raw mut token) as ::core::ffi::c_int == IS_UNDEF {
                     next_color = (*syntax_highlighter_ini).highlight_keyword;
                 } else {
@@ -1370,13 +1352,10 @@ pub unsafe extern "C" fn zend_highlight(
             language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
             language_scanner_globals.yy_leng as size_t,
         );
-        if zval_get_type(&raw mut token) as ::core::ffi::c_int == IS_STRING {
-            match token_type {
-                394 | 395 | 396 | 397 | 392 | 393 => {}
-                _ => {
-                    zval_ptr_dtor_str(&raw mut token);
-                }
-            }
+        if zval_get_type(&raw mut token) as ::core::ffi::c_int == IS_STRING
+            && !crate::zend_highlight_core::keep_token_string(token_type)
+        {
+            zval_ptr_dtor_str(&raw mut token);
         }
         token.u1.type_info = IS_UNDEF as uint32_t;
     }
@@ -1407,8 +1386,8 @@ pub unsafe extern "C" fn zend_strip() {
         if !(token_type != 0) {
             break;
         }
-        match token_type {
-            397 => {
+        match crate::zend_highlight_core::strip_action(token_type) {
+            crate::zend_highlight_core::StripAction::Space => {
                 if prev_space == 0 {
                     zend_write.expect("non-null function pointer")(
                         b" \0" as *const u8 as *const ::core::ffi::c_char,
@@ -1418,8 +1397,8 @@ pub unsafe extern "C" fn zend_strip() {
                     prev_space = 1 as ::core::ffi::c_int;
                 }
             }
-            392 | 393 => {}
-            399 => {
+            crate::zend_highlight_core::StripAction::Drop => {}
+            crate::zend_highlight_core::StripAction::OpenTagEcho => {
                 zend_write.expect("non-null function pointer")(
                     language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
                     language_scanner_globals.yy_leng as size_t,
@@ -1443,18 +1422,15 @@ pub unsafe extern "C" fn zend_strip() {
                 token.u1.type_info = IS_UNDEF as uint32_t;
                 continue;
             }
-            _ => {
+            crate::zend_highlight_core::StripAction::Print => {
                 zend_write.expect("non-null function pointer")(
                     language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
                     language_scanner_globals.yy_leng as size_t,
                 );
-                if zval_get_type(&raw mut token) as ::core::ffi::c_int == IS_STRING {
-                    match token_type {
-                        394 | 395 | 396 | 397 | 392 | 393 => {}
-                        _ => {
-                            zval_ptr_dtor_str(&raw mut token);
-                        }
-                    }
+                if zval_get_type(&raw mut token) as ::core::ffi::c_int == IS_STRING
+                    && !crate::zend_highlight_core::keep_token_string(token_type)
+                {
+                    zval_ptr_dtor_str(&raw mut token);
                 }
                 prev_space = 0 as ::core::ffi::c_int;
                 token.u1.type_info = IS_UNDEF as uint32_t;

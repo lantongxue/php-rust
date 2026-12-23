@@ -70,6 +70,7 @@ pub mod zend_sort_core;
 pub mod zend_call_stack;
 pub mod zend_smart_str;
 pub mod zend_multibyte;
+pub mod zend_highlight_core;
 pub mod zend_highlight;
 pub mod zend_signal;
 pub use php_c2rust_standard::ext_standard_string; // pure-Rust line: crates/standard
