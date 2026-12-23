@@ -1842,6 +1842,45 @@ pub fn parse_arg_must_be_format() -> &'static [u8] {
     b"must be of type %s, %s given\0"
 }
 
+
+/// zend_parse_va_args loop step (zend_API.c): a leading
+/// '|' is skipped once, then '*' or '+' starts varargs
+/// capture; anything else is a normal argument.
+pub fn parse_loop_is_optional(c: i32) -> bool { c == 124 } // |
+pub fn parse_loop_is_varargs(c: i32) -> bool { c == 42 || c == 43 } // * +
+/// Varargs count from the already-decremented num_args.
+pub fn parse_varargs_count(num_args: u32, post_varargs: u32) -> u32 {
+    num_args.wrapping_add(1).wrapping_sub(post_varargs)
+}
+pub fn parse_varargs_fill(num_varargs: u32) -> bool { num_varargs > 0 }
+/// num_args after consuming the varargs block.
+pub fn parse_varargs_num_args(num_args: u32, num_varargs: u32) -> u32 {
+    num_args.wrapping_add(1u32.wrapping_sub(num_varargs))
+}
+/// On parse failure a captured varargs pointer is reset.
+pub fn parse_failure_clears_varargs(varargs_set: bool, pointee_set: bool) -> bool {
+    varargs_set && pointee_set
+}
+/// Requested args beyond the call frame are a debug error.
+pub fn parse_frame_args_exceeded(num_args: u32, frame_num_args: u32) -> bool {
+    num_args > frame_num_args
+}
+/// Argument-count errors are reported unless QUIET.
+pub fn parse_count_error_report(quiet: bool) -> bool { !quiet }
+/// Scan-time varargs rules: only one specifier, and '+'
+/// also counts one required argument.
+pub fn parse_varargs_duplicate(have_varargs: bool) -> bool { have_varargs }
+pub fn parse_varargs_plus_counts(c: i32) -> bool { c == 43 } // +
+pub fn parse_debug_only_one_varargs() -> &'static [u8] {
+    b"only one varargs specifier (* or +) is permitted\0"
+}
+pub fn parse_debug_bad_specifier() -> &'static [u8] {
+    b"bad type specifier while parsing parameters\0"
+}
+pub fn parse_debug_could_not_obtain() -> &'static [u8] {
+    b"could not obtain parameters for parsing\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2709,6 +2748,27 @@ mod tests {
         assert_eq!(d(true, false, true, false, false), D::FailureSilent);
         assert_eq!(parse_arg_error_kind(true), K::Value);
         assert_eq!(parse_arg_error_kind(false), K::Type);
+    }
+
+    #[test]
+    fn parse_va_loop_vectors() {
+        use super::*;
+        assert!(parse_loop_is_optional(124) && !parse_loop_is_optional(42));
+        assert!(parse_loop_is_varargs(42) && parse_loop_is_varargs(43));
+        assert!(!parse_loop_is_varargs(124) && !parse_loop_is_varargs(108));
+        assert_eq!(parse_varargs_count(2, 1), 2);
+        assert_eq!(parse_varargs_count(0, 1), 0);
+        assert_eq!(parse_varargs_count(0, 2), u32::MAX);
+        assert!(parse_varargs_fill(1) && !parse_varargs_fill(0));
+        assert_eq!(parse_varargs_num_args(2, 2), 1);
+        assert_eq!(parse_varargs_num_args(0, 1), 0);
+        assert!(parse_failure_clears_varargs(true, true));
+        assert!(!parse_failure_clears_varargs(true, false));
+        assert!(!parse_failure_clears_varargs(false, true));
+        assert!(parse_frame_args_exceeded(3, 2) && !parse_frame_args_exceeded(2, 2));
+        assert!(parse_count_error_report(false) && !parse_count_error_report(true));
+        assert!(parse_varargs_duplicate(true) && !parse_varargs_duplicate(false));
+        assert!(parse_varargs_plus_counts(43) && !parse_varargs_plus_counts(42));
     }
 
 }

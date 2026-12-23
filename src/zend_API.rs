@@ -4996,15 +4996,15 @@ unsafe extern "C" fn zend_parse_va_args(
             crate::zend_type_core::SpecScanDecision::Modifier => {}
             crate::zend_type_core::SpecScanDecision::Varargs
             | crate::zend_type_core::SpecScanDecision::VarargsPlus => {
-                if have_varargs {
+                if crate::zend_type_core::parse_varargs_duplicate(have_varargs) {
                     zend_parse_parameters_debug_error(
-                        b"only one varargs specifier (* or +) is permitted\0" as *const u8
+                        crate::zend_type_core::parse_debug_only_one_varargs().as_ptr()
                             as *const ::core::ffi::c_char,
                     );
                     return FAILURE;
                 }
                 have_varargs = 1 as ::core::ffi::c_int != 0;
-                if c as ::core::ffi::c_int == '+' as i32 {
+                if crate::zend_type_core::parse_varargs_plus_counts(c as ::core::ffi::c_int) {
                     max_num_args = max_num_args.wrapping_add(1);
                 }
                 post_varargs = max_num_args;
@@ -5018,7 +5018,7 @@ unsafe extern "C" fn zend_parse_va_args(
             }
             crate::zend_type_core::SpecScanDecision::Bad => {
                 zend_parse_parameters_debug_error(
-                    b"bad type specifier while parsing parameters\0" as *const u8
+                    crate::zend_type_core::parse_debug_bad_specifier().as_ptr()
                         as *const ::core::ffi::c_char,
                 );
                 return FAILURE;
@@ -5037,7 +5037,7 @@ unsafe extern "C" fn zend_parse_va_args(
     if crate::zend_type_core::parse_arg_count_decision(num_args, min_num_args, max_num_args)
         != crate::zend_type_core::ArgCountDecision::Ok
     {
-        if flags & ZEND_PARSE_PARAMS_QUIET == 0 {
+        if crate::zend_type_core::parse_count_error_report(flags & ZEND_PARSE_PARAMS_QUIET != 0) {
             let mut func_name: *mut zend_string = get_active_function_or_method_name();
             zend_argument_count_error(
                 b"%s() expects %s %d argument%s, %d given\0" as *const u8
@@ -5069,9 +5069,12 @@ unsafe extern "C" fn zend_parse_va_args(
         }
         return FAILURE;
     }
-    if num_args > (*executor_globals.current_execute_data).This.u2.num_args {
+    if crate::zend_type_core::parse_frame_args_exceeded(
+        num_args,
+        (*executor_globals.current_execute_data).This.u2.num_args,
+    ) {
         zend_parse_parameters_debug_error(
-            b"could not obtain parameters for parsing\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::parse_debug_could_not_obtain().as_ptr() as *const ::core::ffi::c_char,
         );
         return FAILURE;
     }
@@ -5082,26 +5085,23 @@ unsafe extern "C" fn zend_parse_va_args(
         if !(fresh9 > 0 as uint32_t) {
             break;
         }
-        if *type_spec as ::core::ffi::c_int == '|' as i32 {
+        if crate::zend_type_core::parse_loop_is_optional(*type_spec as ::core::ffi::c_int) {
             type_spec = type_spec.offset(1);
         }
-        if *type_spec as ::core::ffi::c_int == '*' as i32
-            || *type_spec as ::core::ffi::c_int == '+' as i32
-        {
-            let mut num_varargs: uint32_t = num_args
-                .wrapping_add(1 as uint32_t)
-                .wrapping_sub(post_varargs);
+        if crate::zend_type_core::parse_loop_is_varargs(*type_spec as ::core::ffi::c_int) {
+            let mut num_varargs: uint32_t =
+                crate::zend_type_core::parse_varargs_count(num_args, post_varargs);
             varargs = (*va).arg::<*mut *mut zval>();
             n_varargs = (*va).arg::<*mut uint32_t>();
             type_spec = type_spec.offset(1);
-            if num_varargs > 0 as uint32_t {
+            if crate::zend_type_core::parse_varargs_fill(num_varargs) {
                 *n_varargs = num_varargs;
                 *varargs = (executor_globals.current_execute_data as *mut zval).offset(
                     (ZEND_CALL_FRAME_SLOT
                         + (i.wrapping_add(1 as uint32_t) as ::core::ffi::c_int
                             - 1 as ::core::ffi::c_int)) as isize,
                 );
-                num_args = num_args.wrapping_add((1 as uint32_t).wrapping_sub(num_varargs));
+                num_args = crate::zend_type_core::parse_varargs_num_args(num_args, num_varargs);
                 i = i.wrapping_add(num_varargs);
                 continue;
             } else {
@@ -5123,7 +5123,7 @@ unsafe extern "C" fn zend_parse_va_args(
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
-            if !varargs.is_null() && !(*varargs).is_null() {
+            if crate::zend_type_core::parse_failure_clears_varargs(!varargs.is_null(), !varargs.is_null() && !(*varargs).is_null()) {
                 *varargs = ::core::ptr::null_mut::<zval>();
             }
             return FAILURE;
