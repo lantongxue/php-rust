@@ -3055,10 +3055,7 @@ pub unsafe extern "C" fn zim_Exception___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
@@ -3237,10 +3234,7 @@ pub unsafe extern "C" fn zim_Exception_getFile(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
@@ -3273,10 +3267,7 @@ pub unsafe extern "C" fn zim_Exception_getLine(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
@@ -3303,10 +3294,7 @@ pub unsafe extern "C" fn zim_Exception_getMessage(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
@@ -3339,10 +3327,7 @@ pub unsafe extern "C" fn zim_Exception_getCode(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
@@ -3354,7 +3339,7 @@ pub unsafe extern "C" fn zim_Exception_getCode(
         0 as ::core::ffi::c_int != 0,
         &raw mut rv,
     ) as *mut zval;
-    if (zval_get_type(prop) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if crate::zend_type_core::exception_unwrap_reference(zval_get_type(prop) as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3366,7 +3351,7 @@ pub unsafe extern "C" fn zim_Exception_getCode(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
 }
@@ -3381,10 +3366,7 @@ pub unsafe extern "C" fn zim_Exception_getTrace(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
@@ -3396,7 +3378,7 @@ pub unsafe extern "C" fn zim_Exception_getTrace(
         0 as ::core::ffi::c_int != 0,
         &raw mut rv,
     ) as *mut zval;
-    if (zval_get_type(prop) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if crate::zend_type_core::exception_unwrap_reference(zval_get_type(prop) as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3408,7 +3390,7 @@ pub unsafe extern "C" fn zim_Exception_getTrace(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
 }
@@ -3423,10 +3405,7 @@ pub unsafe extern "C" fn zim_ErrorException_getSeverity(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
@@ -3438,7 +3417,7 @@ pub unsafe extern "C" fn zim_ErrorException_getSeverity(
         0 as ::core::ffi::c_int != 0,
         &raw mut rv,
     ) as *mut zval;
-    if (zval_get_type(prop) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if crate::zend_type_core::exception_unwrap_reference(zval_get_type(prop) as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3450,7 +3429,7 @@ pub unsafe extern "C" fn zim_ErrorException_getSeverity(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::exception_copy_addref(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
 }
@@ -3787,10 +3766,7 @@ pub unsafe extern "C" fn zim_Exception_getTraceAsString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
@@ -3812,7 +3788,7 @@ pub unsafe extern "C" fn zim_Exception_getTraceAsString(
     if !executor_globals.exception.is_null() {
         return;
     }
-    if (zval_get_type(trace) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+    if crate::zend_type_core::exception_unwrap_reference(zval_get_type(trace) as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -3834,10 +3810,7 @@ pub unsafe extern "C" fn zim_Exception_getPrevious(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if ((*execute_data).This.u2.num_args != 0 as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::exception_none_args_rejected((*execute_data).This.u2.num_args) {
         zend_wrong_parameters_none_error();
         return;
     }
