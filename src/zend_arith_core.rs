@@ -71,6 +71,17 @@ pub fn div_long(op1: i64, op2: i64) -> Option<ArithResult> {
 
 /// Long % long: None is modulo by zero; x % -1 is 0
 /// (avoids the LONG_MIN % -1 trap).
+/// div_function_base double arms: a zero divisor (either sign
+/// of zero; NaN divisor is not zero) is DIV_BY_ZERO, modelled
+/// as None; otherwise the IEEE quotient.
+pub fn div_double(op1: f64, op2: f64) -> Option<f64> {
+    if op2 == 0.0 {
+        None
+    } else {
+        Some(op1 / op2)
+    }
+}
+
 pub fn mod_long(op1: i64, op2: i64) -> Option<i64> {
     if op2 == 0 {
         None
@@ -291,7 +302,7 @@ pub fn bitwise_string_shape(len1: u64, len2: u64) -> BitwiseStringShape {
 
 #[cfg(test)]
 mod tests {
-    use super::{bitwise_string_path, bitwise_string_shape, BitwiseStringShape,arith_fast_decision, ArithFastDecision,
+    use super::{div_double, bitwise_string_path, bitwise_string_shape, BitwiseStringShape,arith_fast_decision, ArithFastDecision,
         add_long, dec_long, div_long, inc_long, mod_long, mul_long, pow_long, shift_left_long,
         bitwise_bytes, bitwise_not_decision, bitwise_op_byte, bitwise_op_long, not_bytes, not_long, shift_right_long, sub_long,
         BitwiseNotDecision, BitwiseOp,
@@ -427,5 +438,16 @@ mod tests {
         assert_eq!(bitwise_string_shape(3, 1), BitwiseStringShape::Op1Longer);
         assert_eq!(bitwise_string_shape(1, 3), BitwiseStringShape::Op2Longer);
         assert_eq!(bitwise_string_shape(0, 1), BitwiseStringShape::Op2Longer);
+    }
+
+    #[test]
+    fn div_double_vectors() {
+        assert_eq!(div_double(6.0, 3.0), Some(2.0));
+        assert_eq!(div_double(1.0, 0.0), None);
+        assert_eq!(div_double(1.0, -0.0), None);
+        assert_eq!(div_double(0.0, 0.0), None);
+        assert!(div_double(1.0, f64::NAN).unwrap().is_nan());
+        assert_eq!(div_double(f64::INFINITY, 2.0), Some(f64::INFINITY));
+        assert_eq!(div_double(-7.0, 2.0), Some(-3.5));
     }
 }

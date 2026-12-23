@@ -5329,31 +5329,38 @@ unsafe extern "C" fn div_function_base(
         return DIV_SUCCESS;
     } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleDouble
     {
-        if (*op2).value.dval == 0 as ::core::ffi::c_int as ::core::ffi::c_double {
-            return DIV_BY_ZERO;
-        }
         let mut __z_2: *mut zval = result;
-        (*__z_2).value.dval = (*op1).value.dval / (*op2).value.dval;
+        (*__z_2).value.dval = match crate::zend_arith_core::div_double(
+            (*op1).value.dval,
+            (*op2).value.dval,
+        ) {
+            None => return DIV_BY_ZERO,
+            Some(v) => v,
+        };
         (*__z_2).u1.type_info = IS_DOUBLE as uint32_t;
         return DIV_SUCCESS;
     } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleLong
     {
-        if (*op2).value.lval == 0 as zend_long {
-            return DIV_BY_ZERO;
-        }
         let mut __z_3: *mut zval = result;
-        (*__z_3).value.dval = (*op1).value.dval
-            / (*op2).value.lval as ::core::ffi::c_double;
+        (*__z_3).value.dval = match crate::zend_arith_core::div_double(
+            (*op1).value.dval,
+            (*op2).value.lval as ::core::ffi::c_double,
+        ) {
+            None => return DIV_BY_ZERO,
+            Some(v) => v,
+        };
         (*__z_3).u1.type_info = IS_DOUBLE as uint32_t;
         return DIV_SUCCESS;
     } else if decision == crate::zend_arith_core::ArithFastDecision::LongDouble
     {
-        if (*op2).value.dval == 0 as ::core::ffi::c_int as ::core::ffi::c_double {
-            return DIV_BY_ZERO;
-        }
         let mut __z_4: *mut zval = result;
-        (*__z_4).value.dval = (*op1).value.lval as ::core::ffi::c_double
-            / (*op2).value.dval;
+        (*__z_4).value.dval = match crate::zend_arith_core::div_double(
+            (*op1).value.lval as ::core::ffi::c_double,
+            (*op2).value.dval,
+        ) {
+            None => return DIV_BY_ZERO,
+            Some(v) => v,
+        };
         (*__z_4).u1.type_info = IS_DOUBLE as uint32_t;
         return DIV_SUCCESS;
     } else {
