@@ -3758,7 +3758,7 @@ pub unsafe extern "C" fn zend_wrong_parameter_class_error(
     }
     zend_argument_type_error(
         num,
-        b"must be of type %s, %s given\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_class_format().as_ptr() as *const ::core::ffi::c_char,
         name,
         zend_zval_value_name(arg),
     );
@@ -3774,7 +3774,7 @@ pub unsafe extern "C" fn zend_wrong_parameter_class_or_null_error(
     }
     zend_argument_type_error(
         num,
-        b"must be of type ?%s, %s given\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_class_or_null_format().as_ptr() as *const ::core::ffi::c_char,
         name,
         zend_zval_value_name(arg),
     );
@@ -3790,7 +3790,7 @@ pub unsafe extern "C" fn zend_wrong_parameter_class_or_long_error(
     }
     zend_argument_type_error(
         num,
-        b"must be of type %s|int, %s given\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_class_or_long_format().as_ptr() as *const ::core::ffi::c_char,
         name,
         zend_zval_value_name(arg),
     );
@@ -3806,7 +3806,7 @@ pub unsafe extern "C" fn zend_wrong_parameter_class_or_long_or_null_error(
     }
     zend_argument_type_error(
         num,
-        b"must be of type %s|int|null, %s given\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_class_or_long_or_null_format().as_ptr() as *const ::core::ffi::c_char,
         name,
         zend_zval_value_name(arg),
     );
@@ -3822,7 +3822,7 @@ pub unsafe extern "C" fn zend_wrong_parameter_class_or_string_error(
     }
     zend_argument_type_error(
         num,
-        b"must be of type %s|string, %s given\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_class_or_string_format().as_ptr() as *const ::core::ffi::c_char,
         name,
         zend_zval_value_name(arg),
     );
@@ -3838,7 +3838,7 @@ pub unsafe extern "C" fn zend_wrong_parameter_class_or_string_or_null_error(
     }
     zend_argument_type_error(
         num,
-        b"must be of type %s|string|null, %s given\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::wrong_class_or_string_or_null_format().as_ptr() as *const ::core::ffi::c_char,
         name,
         zend_zval_value_name(arg),
     );
@@ -3851,7 +3851,7 @@ pub unsafe extern "C" fn zend_wrong_callback_error(
     if executor_globals.exception.is_null() {
         zend_argument_type_error(
             num,
-            b"must be a valid callback, %s\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::wrong_callback_format().as_ptr() as *const ::core::ffi::c_char,
             error,
         );
     }
@@ -3865,7 +3865,7 @@ pub unsafe extern "C" fn zend_wrong_callback_or_null_error(
     if executor_globals.exception.is_null() {
         zend_argument_type_error(
             num,
-            b"must be a valid callback or null, %s\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::wrong_callback_or_null_format().as_ptr() as *const ::core::ffi::c_char,
             error,
         );
     }
@@ -3876,8 +3876,7 @@ pub unsafe extern "C" fn zend_unexpected_extra_named_error() {
     let mut space: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = get_active_class_name(&raw mut space);
     zend_argument_count_error(
-        b"%s%s%s() does not accept unknown named parameters\0" as *const u8
-            as *const ::core::ffi::c_char,
+        crate::zend_type_core::unexpected_extra_named_format().as_ptr() as *const ::core::ffi::c_char,
         class_name,
         space,
         get_active_function_name(),
@@ -3961,7 +3960,7 @@ pub unsafe extern "C" fn zend_argument_value_error(
 pub unsafe extern "C" fn zend_argument_must_not_be_empty_error(mut arg_num: uint32_t) {
     zend_argument_value_error(
         arg_num,
-        b"must not be empty\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::must_not_be_empty_format().as_ptr() as *const ::core::ffi::c_char,
     );
 }
 #[no_mangle]

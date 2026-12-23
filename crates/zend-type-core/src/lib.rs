@@ -1324,6 +1324,49 @@ pub fn wrong_type_must_be_format() -> &'static [u8] {
     b"must be %s, %s given\0"
 }
 
+
+/// zend_wrong_parameter_class*/callback/extra-named and
+/// must-not-be-empty error formats (zend_API.c).
+pub fn wrong_class_format() -> &'static [u8] {
+    b"must be of type %s, %s given\0"
+}
+
+pub fn wrong_class_or_null_format() -> &'static [u8] {
+    b"must be of type ?%s, %s given\0"
+}
+
+pub fn wrong_class_or_long_format() -> &'static [u8] {
+    b"must be of type %s|int, %s given\0"
+}
+
+pub fn wrong_class_or_long_or_null_format() -> &'static [u8] {
+    b"must be of type %s|int|null, %s given\0"
+}
+
+pub fn wrong_class_or_string_format() -> &'static [u8] {
+    b"must be of type %s|string, %s given\0"
+}
+
+pub fn wrong_class_or_string_or_null_format() -> &'static [u8] {
+    b"must be of type %s|string|null, %s given\0"
+}
+
+pub fn wrong_callback_format() -> &'static [u8] {
+    b"must be a valid callback, %s\0"
+}
+
+pub fn wrong_callback_or_null_format() -> &'static [u8] {
+    b"must be a valid callback or null, %s\0"
+}
+
+pub fn unexpected_extra_named_format() -> &'static [u8] {
+    b"%s%s%s() does not accept unknown named parameters\0"
+}
+
+pub fn must_not_be_empty_format() -> &'static [u8] {
+    b"must not be empty\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -1944,5 +1987,20 @@ mod tests {
         assert!(wrong_type_is_path_null_bytes(17, 6));
         assert!(!wrong_type_is_path_null_bytes(16, 4));
         assert!(!wrong_type_is_path_null_bytes(4, 6));
+    }
+
+    #[test]
+    fn wrong_class_format_vectors() {
+        use super::*;
+        assert_eq!(wrong_class_format(), b"must be of type %s, %s given\0");
+        assert_eq!(wrong_class_or_null_format(), b"must be of type ?%s, %s given\0");
+        assert_eq!(wrong_class_or_long_format(), b"must be of type %s|int, %s given\0");
+        assert_eq!(wrong_class_or_long_or_null_format(), b"must be of type %s|int|null, %s given\0");
+        assert_eq!(wrong_class_or_string_format(), b"must be of type %s|string, %s given\0");
+        assert_eq!(wrong_class_or_string_or_null_format(), b"must be of type %s|string|null, %s given\0");
+        assert_eq!(wrong_callback_format(), b"must be a valid callback, %s\0");
+        assert_eq!(wrong_callback_or_null_format(), b"must be a valid callback or null, %s\0");
+        assert_eq!(unexpected_extra_named_format(), b"%s%s%s() does not accept unknown named parameters\0");
+        assert_eq!(must_not_be_empty_format(), b"must not be empty\0");
     }
 }
