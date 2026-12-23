@@ -4440,11 +4440,12 @@ pub unsafe extern "C" fn zend_exception_error(
             ex,
             &raw mut tmp,
         );
-        if executor_globals.exception.is_null() {
-            if (zval_get_type(&raw mut tmp) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+        if crate::zend_type_core::exception_error_tostring_usable(
+            !executor_globals.exception.is_null(),
+        ) {
+            if crate::zend_type_core::exception_unwrap_reference(
+                zval_get_type(&raw mut tmp) as ::core::ffi::c_int,
+            ) {
                 zend_unwrap_reference(&raw mut tmp);
             }
             if !crate::zend_type_core::exception_tostring_is_string(
@@ -4467,7 +4468,7 @@ pub unsafe extern "C" fn zend_exception_error(
             }
         }
         zval_ptr_dtor(&raw mut tmp);
-        if !executor_globals.exception.is_null() {
+        if crate::zend_type_core::exception_error_nested(!executor_globals.exception.is_null()) {
             let mut zv: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },

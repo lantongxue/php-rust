@@ -3696,6 +3696,17 @@ pub fn is_graceful_exit_ce(ce_matches: bool) -> bool {
     ce_matches
 }
 
+
+/// zend_exception_error __toString result handling:
+/// only when no new exception is pending, and nested
+/// reporting only when one is.
+pub fn exception_error_tostring_usable(has_exception: bool) -> bool {
+    !has_exception
+}
+pub fn exception_error_nested(has_exception: bool) -> bool {
+    has_exception
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5471,5 +5482,13 @@ mod tests {
         assert_eq!(f(), b"%s: Uncaught %s\0");
         assert!(u(true) && !u(false));
         assert!(g(true) && !g(false));
+    }
+
+    #[test]
+    fn exception_error_gate_vectors() {
+        use super::{exception_error_tostring_usable as u,
+            exception_error_nested as n};
+        assert!(u(false) && !u(true));
+        assert!(n(true) && !n(false));
     }
 }
