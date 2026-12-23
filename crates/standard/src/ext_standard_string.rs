@@ -12045,18 +12045,10 @@ unsafe extern "C" fn php_strtr_array_ex(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    let mut bitset: [zend_ulong; 32] = [0; 32];
-    let mut num_bitset: *mut zend_ulong = ::core::ptr::null_mut::<zend_ulong>();
-    num_bitset = _ecalloc(
-        slen.wrapping_add(::core::mem::size_of::<zend_ulong>() as size_t)
-            .wrapping_div(::core::mem::size_of::<zend_ulong>() as size_t),
-        ::core::mem::size_of::<zend_ulong>() as size_t,
-    ) as *mut zend_ulong;
-    memset(
-        &raw mut bitset as *mut zend_ulong as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<[zend_ulong; 32]>() as size_t,
-    );
+    // Pure-Rust line: first-byte / key-length tables for the
+    // string_codec_core scan kernel.
+    let mut first_bytes = [false; 256];
+    let mut key_lengths = vec![false; slen + 1];
     let mut __ht: *const HashTable = pats;
     let mut __h: zend_ulong = 0;
     let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -12112,29 +12104,9 @@ unsafe extern "C" fn php_strtr_array_ex(
                     if len < minlen {
                         minlen = len;
                     }
-                    let ref mut fresh81 = *num_bitset.offset(
-                        len.wrapping_div(::core::mem::size_of::<zend_ulong>() as size_t) as isize,
-                    );
-                    *fresh81 = (*fresh81 as ::core::ffi::c_ulong
-                        | (1 as ::core::ffi::c_ulong)
-                            << len.wrapping_rem(::core::mem::size_of::<zend_ulong>() as size_t))
-                        as zend_ulong;
-                    bitset[(*(&raw mut (*str_key).val as *mut ::core::ffi::c_char)
-                        .offset(0 as ::core::ffi::c_int as isize)
-                        as ::core::ffi::c_uchar as usize)
-                        .wrapping_div(::core::mem::size_of::<zend_ulong>() as usize)
-                        as usize] = (bitset[(*(&raw mut (*str_key).val as *mut ::core::ffi::c_char)
-                        .offset(0 as ::core::ffi::c_int as isize)
-                        as ::core::ffi::c_uchar
-                        as usize)
-                        .wrapping_div(::core::mem::size_of::<zend_ulong>() as usize)
-                        as usize] as ::core::ffi::c_ulong
-                        | (1 as ::core::ffi::c_ulong)
-                            << (*(&raw mut (*str_key).val as *mut ::core::ffi::c_char)
-                                .offset(0 as ::core::ffi::c_int as isize)
-                                as ::core::ffi::c_uchar as usize)
-                                .wrapping_rem(::core::mem::size_of::<zend_ulong>() as usize))
-                        as zend_ulong;
+                    key_lengths[len] = true;
+                    first_bytes[*(&raw mut (*str_key).val as *mut ::core::ffi::c_char)
+                        as ::core::ffi::c_uchar as usize] = true;
                 }
             }
         }
@@ -12201,33 +12173,9 @@ unsafe extern "C" fn php_strtr_array_ex(
                         if len < minlen {
                             minlen = len;
                         }
-                        let ref mut fresh82 = *num_bitset.offset(
-                            len.wrapping_div(::core::mem::size_of::<zend_ulong>() as size_t)
-                                as isize,
-                        );
-                        *fresh82 = (*fresh82 as ::core::ffi::c_ulong
-                            | (1 as ::core::ffi::c_ulong)
-                                << len.wrapping_rem(::core::mem::size_of::<zend_ulong>() as size_t))
-                            as zend_ulong;
-                        bitset[(*(&raw mut (*key_used).val as *mut ::core::ffi::c_char)
-                            .offset(0 as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_uchar as usize)
-                            .wrapping_div(::core::mem::size_of::<zend_ulong>() as usize)
-                            as usize] = (bitset[(*(&raw mut (*key_used).val
-                            as *mut ::core::ffi::c_char)
-                            .offset(0 as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_uchar
-                            as usize)
-                            .wrapping_div(::core::mem::size_of::<zend_ulong>() as usize)
-                            as usize]
-                            as ::core::ffi::c_ulong
-                            | (1 as ::core::ffi::c_ulong)
-                                << (*(&raw mut (*key_used).val as *mut ::core::ffi::c_char)
-                                    .offset(0 as ::core::ffi::c_int as isize)
-                                    as ::core::ffi::c_uchar
-                                    as usize)
-                                    .wrapping_rem(::core::mem::size_of::<zend_ulong>() as usize))
-                            as zend_ulong;
+                        key_lengths[len] = true;
+                        first_bytes[*(&raw mut (*key_used).val as *mut ::core::ffi::c_char)
+                            as ::core::ffi::c_uchar as usize] = true;
                         current_block_70 = 17441561948628420366;
                     }
                 } else {
@@ -12264,7 +12212,6 @@ unsafe extern "C" fn php_strtr_array_ex(
         if pats == &raw mut str_hash {
             zend_hash_destroy(&raw mut str_hash);
         }
-        _efree(num_bitset as *mut ::core::ffi::c_void);
         let mut __z_1: *mut zval = return_value;
         let mut __s: *mut zend_string = input;
         (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -12278,59 +12225,55 @@ unsafe extern "C" fn php_strtr_array_ex(
     }
     pos = 0 as size_t;
     old_pos = pos;
-    while pos <= slen.wrapping_sub(minlen) {
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+    // Pure-Rust line: longest-match scan in string_codec_core;
+    // value conversion and smart_str appends stay here, in
+    // match order.
+    let input_bytes = ::core::slice::from_raw_parts(str as *const u8, slen);
+    loop {
+        if executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             smart_str_free(&raw mut result);
             if pats == &raw mut str_hash {
                 zend_hash_destroy(&raw mut str_hash);
             }
-            _efree(num_bitset as *mut ::core::ffi::c_void);
             return;
         }
-        key = str.offset(pos as isize);
-        if bitset[(*key.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize)
-            .wrapping_div(::core::mem::size_of::<zend_ulong>() as usize) as usize]
-            & (1 as zend_ulong)
-                << (*key.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize)
-                    .wrapping_rem(::core::mem::size_of::<zend_ulong>() as usize)
-            != 0
-        {
-            len = maxlen;
-            if len > slen.wrapping_sub(pos) {
-                len = slen.wrapping_sub(pos);
-            }
-            while len >= minlen {
-                if *num_bitset.offset(
-                    len.wrapping_div(::core::mem::size_of::<zend_ulong>() as size_t) as isize,
-                ) & (1 as zend_ulong)
-                    << len.wrapping_rem(::core::mem::size_of::<zend_ulong>() as size_t)
-                    != 0
-                {
-                    entry = zend_hash_str_find(pats, key, len) as *mut zval;
-                    if !entry.is_null() {
-                        let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-                        let mut s: *mut zend_string =
-                            zval_get_tmp_string(entry as *mut zval, &raw mut tmp);
-                        smart_str_appendl(
-                            &raw mut result,
-                            str.offset(old_pos as isize),
-                            pos.wrapping_sub(old_pos),
-                        );
-                        smart_str_append(&raw mut result, s);
-                        old_pos = pos.wrapping_add(len);
-                        pos = old_pos.wrapping_sub(1 as size_t);
-                        zend_tmp_string_release(tmp);
-                        break;
-                    }
-                }
-                len = len.wrapping_sub(1);
-            }
-        }
-        pos = pos.wrapping_add(1);
+        let found = crate::string_codec_core::strtr_next_match(
+            input_bytes,
+            pos,
+            minlen,
+            maxlen,
+            &first_bytes,
+            &key_lengths,
+            |cand| {
+                !zend_hash_str_find(
+                    pats,
+                    cand.as_ptr() as *const ::core::ffi::c_char,
+                    cand.len(),
+                )
+                .is_null()
+            },
+        );
+        let Some((match_pos, match_len)) = found else {
+            break;
+        };
+        entry = zend_hash_str_find(
+            pats,
+            str.offset(match_pos as isize),
+            match_len,
+        ) as *mut zval;
+        let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
+        let mut s: *mut zend_string = zval_get_tmp_string(entry as *mut zval, &raw mut tmp);
+        smart_str_appendl(
+            &raw mut result,
+            str.offset(old_pos as isize),
+            match_pos.wrapping_sub(old_pos),
+        );
+        smart_str_append(&raw mut result, s);
+        old_pos = match_pos.wrapping_add(match_len);
+        pos = old_pos;
+        zend_tmp_string_release(tmp);
     }
     if !result.s.is_null() {
         smart_str_appendl(
@@ -12362,7 +12305,6 @@ unsafe extern "C" fn php_strtr_array_ex(
     if pats == &raw mut str_hash {
         zend_hash_destroy(&raw mut str_hash);
     }
-    _efree(num_bitset as *mut ::core::ffi::c_void);
 }
 #[inline(always)]
 unsafe extern "C" fn count_chars(

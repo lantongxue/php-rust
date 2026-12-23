@@ -1586,6 +1586,37 @@ pub fn replace_in_place_same_len(buf: &mut [u8], needle: &[u8], repl: &[u8]) {
     }
 }
 
+/// strtr array core: find the next longest-match replacement
+/// at or after `pos` in `input`. `first_bytes` marks bytes
+/// that can start a key, `lengths` marks key lengths present,
+/// and `lookup` reports whether a candidate slice is a key
+/// (the adapter owns the hash table and value conversion).
+/// Returns (match_pos, match_len).
+pub fn strtr_next_match<F: FnMut(&[u8]) -> bool>(
+    input: &[u8],
+    pos: usize,
+    minlen: usize,
+    maxlen: usize,
+    first_bytes: &[bool; 256],
+    lengths: &[bool],
+    mut lookup: F,
+) -> Option<(usize, usize)> {
+    let mut p = pos;
+    while p + minlen <= input.len() {
+        if first_bytes[input[p] as usize] {
+            let mut len = maxlen.min(input.len() - p);
+            while len >= minlen {
+                if lengths.get(len).copied().unwrap_or(false) && lookup(&input[p..p + len]) {
+                    return Some((p, len));
+                }
+                len -= 1;
+            }
+        }
+        p += 1;
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1963,6 +1994,35 @@ mod tests {
         let mut buf = b"aaaa".to_vec();
         replace_in_place_same_len(&mut buf, b"aa", b"bb");
         assert_eq!(buf, b"bbbb");
+    }
+
+    #[test]
+    fn strtr_next_match_cases() {
+        // Longest match wins, as in strtr with an array.
+        let keys: &[&[u8]] = &[b"hello", b"h", b"world"];
+        let mut first = [false; 256];
+        let mut lengths = vec![false; 16];
+        for k in keys {
+            first[k[0] as usize] = true;
+            lengths[k.len()] = true;
+        }
+        let lookup = |cand: &[u8]| keys.contains(&cand);
+        assert_eq!(
+            strtr_next_match(b"say hello world", 0, 1, 5, &first, &lengths, lookup),
+            Some((4, 5))
+        );
+        assert_eq!(
+            strtr_next_match(b"say hello world", 9, 1, 5, &first, &lengths, lookup),
+            Some((10, 5))
+        );
+        assert_eq!(
+            strtr_next_match(b"xyz", 0, 1, 5, &first, &lengths, lookup),
+            None
+        );
+        assert_eq!(
+            strtr_next_match(b"h", 0, 1, 5, &first, &lengths, lookup),
+            Some((0, 1))
+        );
     }
 
     #[test]

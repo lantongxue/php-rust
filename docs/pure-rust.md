@@ -675,3 +675,10 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   RC=0）。冒烟逐字节一致（str_replace/str_ireplace/strtr/
   serialize）、standard .phpt offset480 40 个双边一致
   （39 过/1 跳）、php -m 与 oracle 逐字节一致。度量持平。
+  批次 5：strtr 数组形式最长匹配扫描内核抽入
+  string_codec_core（forbid，单测 21 → 22；lookup 闭包
+  保留 hash 查找、值转换与 smart_str 追加顺序，bitset/
+  num_bitset 改 bool 表、_ecalloc/_efree 删除）。构建
+  RC=0、冒烟 stdout/stderr 逐字节一致（含数字键/空键
+  警告/__toString 值）、standard .phpt offset520 40/40
+  双边一致、php -m 与 oracle 逐字节一致。度量持平。
