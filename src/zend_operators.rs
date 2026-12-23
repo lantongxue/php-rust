@@ -3969,16 +3969,21 @@ pub unsafe extern "C" fn convert_to_boolean(mut op: *mut zval) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
+    // pure-Rust line: dispatch in forbid zend-type-core.
+    use crate::zend_type_core::ConvertDecision;
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_UNDEF | IS_NULL | IS_FALSE => {
+        match crate::zend_type_core::convert_decision(
+            IS_STRING,
+            zval_get_type(op) as ::core::ffi::c_int,
+        ) {
+            ConvertDecision::EmptyString => {
                 let mut __z: *mut zval = op;
                 let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 break;
             }
-            IS_TRUE => {
+            ConvertDecision::OneString => {
                 let mut _c: ::core::ffi::c_char = '1' as i32 as ::core::ffi::c_char;
                 let mut __z_0: *mut zval = op;
                 let mut __s_0: *mut zend_string = zend_one_char_string[_c as zend_uchar
@@ -3987,10 +3992,10 @@ pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 break;
             }
-            IS_STRING => {
+            ConvertDecision::Keep => {
                 break;
             }
-            IS_RESOURCE => {
+            ConvertDecision::ResourceString => {
                 let mut str: *mut zend_string = zend_strpprintf(
                     0 as size_t,
                     b"Resource id #%ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4003,7 +4008,7 @@ pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
                 break;
             }
-            IS_LONG => {
+            ConvertDecision::LongString => {
                 let mut __z_2: *mut zval = op;
                 let mut __s_2: *mut zend_string = zend_long_to_str((*op).value.lval);
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
@@ -4016,7 +4021,7 @@ pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
                 }) as uint32_t;
                 break;
             }
-            IS_DOUBLE => {
+            ConvertDecision::DoubleString => {
                 let mut new_value: *mut zend_string = zend_double_to_str(
                     (*op).value.dval,
                 );
@@ -4027,7 +4032,7 @@ pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
                 (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
                 break;
             }
-            IS_ARRAY => {
+            ConvertDecision::ArrayString => {
                 zend_error(
                     E_WARNING,
                     b"Array to string conversion\0" as *const u8
@@ -4042,7 +4047,7 @@ pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
                 (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 break;
             }
-            IS_OBJECT => {
+            ConvertDecision::Object => {
                 let mut tmp: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4080,7 +4085,7 @@ pub unsafe extern "C" fn _convert_to_string(mut op: *mut zval) {
                 (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 break;
             }
-            IS_REFERENCE => {
+            ConvertDecision::Reference => {
                 zend_unwrap_reference(op as *mut zval);
             }
             _ => {
@@ -4149,12 +4154,17 @@ unsafe extern "C" fn convert_scalar_to_array(mut op: *mut zval) {
 // function was dropped; the stub disappears once this lands.
 #[no_mangle]
 pub unsafe extern "C" fn convert_to_array(mut op: *mut zval) {
+    // pure-Rust line: dispatch in forbid zend-type-core.
+    use crate::zend_type_core::ConvertDecision;
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_ARRAY => {
+        match crate::zend_type_core::convert_decision(
+            IS_ARRAY,
+            zval_get_type(op) as ::core::ffi::c_int,
+        ) {
+            ConvertDecision::Keep => {
                 break;
             }
-            IS_OBJECT => {
+            ConvertDecision::ObjectToArray => {
                 let obj = (*op).value.obj;
                 if (*obj).ce == zend_ce_closure {
                     convert_scalar_to_array(op as *mut zval);
@@ -4200,13 +4210,13 @@ pub unsafe extern "C" fn convert_to_array(mut op: *mut zval) {
                 }
                 break;
             }
-            IS_NULL => {
+            ConvertDecision::NullArray => {
                 // array_init(op)
                 (*op).value.arr = _zend_new_array_0() as *mut zend_array;
                 (*op).u1.type_info = IS_ARRAY_EX as uint32_t;
                 break;
             }
-            IS_REFERENCE => {
+            ConvertDecision::Reference => {
                 zend_unwrap_reference(op as *mut zval);
             }
             _ => {
@@ -4219,9 +4229,14 @@ pub unsafe extern "C" fn convert_to_array(mut op: *mut zval) {
 #[no_mangle]
 pub unsafe extern "C" fn convert_to_object(mut op: *mut zval) {
     let mut current_block_27: u64;
+    // pure-Rust line: dispatch in forbid zend-type-core.
+    use crate::zend_type_core::ConvertDecision;
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_ARRAY => {
+        match crate::zend_type_core::convert_decision(
+            IS_OBJECT,
+            zval_get_type(op) as ::core::ffi::c_int,
+        ) {
+            ConvertDecision::ArrayToObject => {
                 let mut ht: *mut HashTable = zend_symtable_to_proptable(
                     (*op).value.arr as *mut HashTable,
                 );
@@ -4243,19 +4258,19 @@ pub unsafe extern "C" fn convert_to_object(mut op: *mut zval) {
                 current_block_27 = 17788412896529399552;
                 break;
             }
-            IS_OBJECT => {
+            ConvertDecision::Keep => {
                 current_block_27 = 17788412896529399552;
                 break;
             }
-            IS_NULL => {
+            ConvertDecision::NullObject => {
                 object_init(op);
                 current_block_27 = 17788412896529399552;
                 break;
             }
-            IS_REFERENCE => {
+            ConvertDecision::Reference => {
                 zend_unwrap_reference(op as *mut zval);
             }
-            IS_DOUBLE => {
+            ConvertDecision::ScalarToObject => {
                 if ((*op).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
                     as ::core::ffi::c_long != 0
                 {

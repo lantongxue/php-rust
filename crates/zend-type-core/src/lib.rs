@@ -281,9 +281,11 @@ pub fn compare_slow_decision(
     }
 }
 
-/// convert_to_long / convert_to_double / convert_to_boolean
+/// convert_to_long / convert_to_double / convert_to_boolean /
+/// _convert_to_string / convert_to_array / convert_to_object
 /// dispatch on (target, source) zval types. Target is IS_LONG
-/// (4), IS_DOUBLE (5) or _IS_BOOL (18). The adapter executes
+/// (4), IS_DOUBLE (5), IS_STRING (6), IS_ARRAY (7), IS_OBJECT
+/// (8) or _IS_BOOL (18). The adapter executes
 /// each arm: value reads, zval_ptr_dtor / string release
 /// ordering, cast_object and its warning stay there.
 #[derive(Debug, PartialEq)]
@@ -301,11 +303,64 @@ pub enum ConvertDecision {
     Reference,
     /// Boolean scalar arms, value via is_true_value.
     BoolScalar,
+    /// _convert_to_string arms.
+    EmptyString,
+    OneString,
+    ResourceString,
+    LongString,
+    DoubleString,
+    ArrayString,
+    /// convert_to_array arms.
+    ObjectToArray,
+    NullArray,
+    ScalarToArray,
+    /// convert_to_object arms; ScalarToObject includes the
+    /// double arm (adapter emits the NaN warning for it).
+    ArrayToObject,
+    NullObject,
+    ScalarToObject,
     Unreachable,
 }
 
 pub fn convert_decision(target: i32, src: i32) -> ConvertDecision {
     use ConvertDecision::*;
+    // IS_STRING / IS_ARRAY / IS_OBJECT targets have their own
+    // arm sets (src IS_OBJECT is not the cast_object arm there).
+    match target {
+        6 => {
+            return match src {
+                0 | 1 | 2 => EmptyString, // IS_UNDEF/IS_NULL/IS_FALSE
+                3 => OneString,           // IS_TRUE
+                6 => Keep,
+                9 => ResourceString,
+                4 => LongString,
+                5 => DoubleString,
+                7 => ArrayString,
+                8 => Object,
+                10 => Reference,
+                _ => Unreachable,
+            }
+        }
+        7 => {
+            return match src {
+                7 => Keep,
+                8 => ObjectToArray,
+                1 => NullArray,
+                10 => Reference,
+                _ => ScalarToArray,
+            }
+        }
+        8 => {
+            return match src {
+                7 => ArrayToObject,
+                8 => Keep,
+                1 => NullObject,
+                10 => Reference,
+                _ => ScalarToObject,
+            }
+        }
+        _ => {}
+    }
     match src {
         10 => Reference, // IS_REFERENCE
         8 => Object,     // IS_OBJECT
@@ -522,5 +577,32 @@ mod tests {
         assert_eq!(convert_decision(18, 8), Object);
         assert_eq!(convert_decision(18, 10), Reference);
         assert_eq!(convert_decision(18, 0), Unreachable);
+    }
+    #[test]
+    fn convert_string_array_object_vectors() {
+        use ConvertDecision::*;
+        assert_eq!(convert_decision(6, 0), EmptyString);
+        assert_eq!(convert_decision(6, 1), EmptyString);
+        assert_eq!(convert_decision(6, 2), EmptyString);
+        assert_eq!(convert_decision(6, 3), OneString);
+        assert_eq!(convert_decision(6, 6), Keep);
+        assert_eq!(convert_decision(6, 9), ResourceString);
+        assert_eq!(convert_decision(6, 4), LongString);
+        assert_eq!(convert_decision(6, 5), DoubleString);
+        assert_eq!(convert_decision(6, 7), ArrayString);
+        assert_eq!(convert_decision(6, 8), Object);
+        assert_eq!(convert_decision(6, 10), Reference);
+        assert_eq!(convert_decision(7, 7), Keep);
+        assert_eq!(convert_decision(7, 8), ObjectToArray);
+        assert_eq!(convert_decision(7, 1), NullArray);
+        assert_eq!(convert_decision(7, 10), Reference);
+        assert_eq!(convert_decision(7, 4), ScalarToArray);
+        assert_eq!(convert_decision(7, 0), ScalarToArray);
+        assert_eq!(convert_decision(8, 7), ArrayToObject);
+        assert_eq!(convert_decision(8, 8), Keep);
+        assert_eq!(convert_decision(8, 1), NullObject);
+        assert_eq!(convert_decision(8, 10), Reference);
+        assert_eq!(convert_decision(8, 5), ScalarToObject);
+        assert_eq!(convert_decision(8, 6), ScalarToObject);
     }
 }
