@@ -25,28 +25,28 @@ pub use php_c2rust_mysqli::ext_mysqli_mysqli_prop; // pure-Rust line: crates/mys
 pub use php_c2rust_mysqli::ext_mysqli_mysqli_report; // pure-Rust line: crates/mysqli
 pub use php_c2rust_mysqli::ext_mysqli_mysqli_result_iterator; // pure-Rust line: crates/mysqli
 pub use php_c2rust_mysqli::ext_mysqli_mysqli_warning; // pure-Rust line: crates/mysqli
-pub mod ext_mysqlnd_mysqlnd_alloc;
-pub mod ext_mysqlnd_mysqlnd_auth;
-pub mod ext_mysqlnd_mysqlnd_block_alloc;
-pub mod ext_mysqlnd_mysqlnd_charset;
-pub mod ext_mysqlnd_mysqlnd_commands;
-pub mod ext_mysqlnd_mysqlnd_connection;
-pub mod ext_mysqlnd_mysqlnd_debug;
-pub mod ext_mysqlnd_mysqlnd_driver;
-pub mod ext_mysqlnd_mysqlnd_ext_plugin;
-pub mod ext_mysqlnd_mysqlnd_loaddata;
-pub mod ext_mysqlnd_mysqlnd_plugin;
-pub mod ext_mysqlnd_mysqlnd_protocol_frame_codec;
-pub mod ext_mysqlnd_mysqlnd_ps;
-pub mod ext_mysqlnd_mysqlnd_ps_codec;
-pub mod ext_mysqlnd_mysqlnd_read_buffer;
-pub mod ext_mysqlnd_mysqlnd_result;
-pub mod ext_mysqlnd_mysqlnd_result_meta;
-pub mod ext_mysqlnd_mysqlnd_reverse_api;
-pub mod ext_mysqlnd_mysqlnd_statistics;
-pub mod ext_mysqlnd_mysqlnd_vio;
-pub mod ext_mysqlnd_mysqlnd_wireprotocol;
-pub mod ext_mysqlnd_php_mysqlnd;
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_alloc; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_auth; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_block_alloc; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_charset; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_commands; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_debug; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_driver; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_ext_plugin; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_loaddata; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_plugin; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_protocol_frame_codec; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_ps; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_ps_codec; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_read_buffer; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_result; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_result_meta; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_reverse_api; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_statistics; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_vio; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_wireprotocol; // pure-Rust line: crates/mysqlnd
+pub use php_c2rust_mysqlnd::ext_mysqlnd_php_mysqlnd; // pure-Rust line: crates/mysqlnd
 pub mod ext_pdo_pdo;
 pub mod ext_pdo_pdo_dbh;
 pub mod ext_pdo_pdo_sql_parser;
@@ -238,30 +238,30 @@ pub mod ext_pdo_pgsql_pgsql_sql_parser;
 pub use php_c2rust_ldap::ext_ldap_ldap; // pure-Rust line: crates/ldap
 pub use php_c2rust_pgsql::ext_pgsql_pgsql; // pure-Rust line: crates/pgsql
 // Round 529: bcmath (bcmath.c + 23 libbcmath TUs).
-pub mod ext_bcmath_bcmath;
-pub mod ext_bcmath_libbcmath_src_add;
-pub mod ext_bcmath_libbcmath_src_compare;
-pub mod ext_bcmath_libbcmath_src_convert;
-pub mod ext_bcmath_libbcmath_src_div;
-pub mod ext_bcmath_libbcmath_src_divmod;
-pub mod ext_bcmath_libbcmath_src_doaddsub;
-pub mod ext_bcmath_libbcmath_src_floor_or_ceil;
-pub mod ext_bcmath_libbcmath_src_long2num;
-pub mod ext_bcmath_libbcmath_src_init;
-pub mod ext_bcmath_libbcmath_src_int2num;
-pub mod ext_bcmath_libbcmath_src_nearzero;
-pub mod ext_bcmath_libbcmath_src_neg;
-pub mod ext_bcmath_libbcmath_src_num2long;
-pub mod ext_bcmath_libbcmath_src_num2str;
-pub mod ext_bcmath_libbcmath_src_raise;
-pub mod ext_bcmath_libbcmath_src_raisemod;
-pub mod ext_bcmath_libbcmath_src_recmul;
-pub mod ext_bcmath_libbcmath_src_rmzero;
-pub mod ext_bcmath_libbcmath_src_round;
-pub mod ext_bcmath_libbcmath_src_sqrt;
-pub mod ext_bcmath_libbcmath_src_str2num;
-pub mod ext_bcmath_libbcmath_src_sub;
-pub mod ext_bcmath_libbcmath_src_zero;
+pub use php_c2rust_bcmath::ext_bcmath_bcmath; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_add; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_compare; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_convert; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_div; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_divmod; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_doaddsub; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_floor_or_ceil; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_long2num; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_init; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_int2num; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_nearzero; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_neg; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_num2long; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_num2str; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_raise; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_raisemod; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_recmul; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_rmzero; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_round; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_sqrt; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_str2num; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_sub; // pure-Rust line: crates/bcmath
+pub use php_c2rust_bcmath::ext_bcmath_libbcmath_src_zero; // pure-Rust line: crates/bcmath
 pub use php_c2rust_tokenizer::ext_tokenizer_tokenizer_data; // pure-Rust line: crates/tokenizer
 pub use php_c2rust_gmp::ext_gmp_gmp; // pure-Rust line: crates/gmp
 pub use php_c2rust_fileinfo::ext_fileinfo_fileinfo; // pure-Rust line: crates/fileinfo

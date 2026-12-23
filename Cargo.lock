@@ -126,6 +126,10 @@ name = "php-c2rust-apcu"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-bcmath"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-bz2"
 version = "0.1.0"
 
@@ -164,6 +168,7 @@ version = "0.1.0"
 name = "php-c2rust-ext"
 version = "0.1.0"
 dependencies = [
+ "php-c2rust-bcmath",
  "php-c2rust-bz2",
  "php-c2rust-calendar",
  "php-c2rust-curl",
@@ -181,6 +186,7 @@ dependencies = [
  "php-c2rust-ldap",
  "php-c2rust-libxml",
  "php-c2rust-mysqli",
+ "php-c2rust-mysqlnd",
  "php-c2rust-odbc",
  "php-c2rust-openssl",
  "php-c2rust-pcntl",
@@ -292,6 +298,13 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-mysqli"
 version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-mysqlnd"
+version = "0.1.0"
+dependencies = [
+ "zlib-rs",
+]
 
 [[package]]
 name = "php-c2rust-odbc"

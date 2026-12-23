@@ -1,0 +1,13 @@
+[package]
+name = "php-c2rust-mysqlnd"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/mysqlnd translation (22 TUs) split out of crates/ext into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: none (in-tree MySQL native driver)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_mysqlnd"
+path = "src/lib.rs"
+
+[dependencies]
+zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }

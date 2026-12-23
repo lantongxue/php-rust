@@ -55,5 +55,7 @@ php-c2rust-phar = { path = "../phar" }
 php-c2rust-mysqli = { path = "../mysqli" }
 php-c2rust-dba = { path = "../dba" }
 php-c2rust-fileinfo = { path = "../fileinfo" }
+php-c2rust-bcmath = { path = "../bcmath" }
+php-c2rust-mysqlnd = { path = "../mysqlnd" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }
