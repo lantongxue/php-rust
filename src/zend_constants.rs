@@ -2657,48 +2657,52 @@ pub unsafe extern "C" fn zend_get_class_constant_ex(
                     zend_class_constants_table(ce),
                     constant_name as *mut zend_string,
                 ) as *mut zend_class_constant;
-                if c.is_null() {
-                    if flags & ZEND_FETCH_CLASS_SILENT as uint32_t == 0 as uint32_t {
+                match crate::zend_type_core::class_const_outcome(
+                    c.is_null(),
+                    !c.is_null() && zend_verify_const_access(c, scope),
+                    crate::zend_type_core::ce_is_trait((*ce).ce_flags),
+                    flags,
+                ) {
+                    crate::zend_type_core::ClassConstOutcome::UndefinedThrow => {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
-                            b"Undefined constant %s::%s\0" as *const u8
+                            crate::zend_type_core::class_const_undefined_format().as_ptr()
                                 as *const ::core::ffi::c_char,
                             &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                             &raw mut (*constant_name).val as *mut ::core::ffi::c_char,
                         );
                         current_block = 16840001139917884514;
-                    } else {
+                    }
+                    crate::zend_type_core::ClassConstOutcome::UndefinedSilent => {
                         ret_constant = ::core::ptr::null_mut::<zval>();
                         current_block = 10095721787123848864;
                     }
-                } else if !zend_verify_const_access(c, scope) {
-                    if flags & ZEND_FETCH_CLASS_SILENT as uint32_t == 0 as uint32_t {
+                    crate::zend_type_core::ClassConstOutcome::AccessThrow => {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
-                            b"Cannot access %s constant %s::%s\0" as *const u8
+                            crate::zend_type_core::class_const_access_format().as_ptr()
                                 as *const ::core::ffi::c_char,
                             zend_visibility_string((*c).value.u2.constant_flags),
                             &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                             &raw mut (*constant_name).val as *mut ::core::ffi::c_char,
                         );
+                        current_block = 16840001139917884514;
                     }
-                    current_block = 16840001139917884514;
-                } else if ((*ce).ce_flags
-                    & ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint32_t
-                    != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-                {
-                    if flags & ZEND_FETCH_CLASS_SILENT as uint32_t == 0 as uint32_t {
+                    crate::zend_type_core::ClassConstOutcome::AccessSilent
+                    | crate::zend_type_core::ClassConstOutcome::TraitSilent => {
+                        current_block = 16840001139917884514;
+                    }
+                    crate::zend_type_core::ClassConstOutcome::TraitThrow => {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
-                            b"Cannot access trait constant %s::%s directly\0" as *const u8
+                            crate::zend_type_core::class_const_trait_format().as_ptr()
                                 as *const ::core::ffi::c_char,
                             &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                             &raw mut (*constant_name).val as *mut ::core::ffi::c_char,
                         );
+                        current_block = 16840001139917884514;
                     }
-                    current_block = 16840001139917884514;
-                } else {
+                    crate::zend_type_core::ClassConstOutcome::Proceed => {
                     if ((*c).value.u2.constant_flags
                         & ((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as uint32_t
                         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -2732,6 +2736,7 @@ pub unsafe extern "C" fn zend_get_class_constant_ex(
                             current_block = 10095721787123848864;
                         }
                     }
+                }
                 }
             } else {
                 current_block = 10095721787123848864;

@@ -2585,6 +2585,54 @@ pub fn class_const_no_scope_static_literal() -> &'static [u8] {
     b"Cannot access \"static\" when no class scope is active\0"
 }
 
+
+/// zend_get_class_constant_ex outcome once the class is
+/// resolved: undefined constant, failed access check, or
+/// trait constant, each throwing unless
+/// ZEND_FETCH_CLASS_SILENT (0x100) is set; otherwise the
+/// constant proceeds (deprecated/AST handling follows).
+/// access_ok is only consulted when the constant exists.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClassConstOutcome {
+    UndefinedThrow, UndefinedSilent,
+    AccessThrow, AccessSilent,
+    TraitThrow, TraitSilent,
+    Proceed,
+}
+pub fn class_const_outcome(
+    c_null: bool,
+    access_ok: bool,
+    ce_is_trait: bool,
+    flags: u32,
+) -> ClassConstOutcome {
+    let silent = flags & 0x100 != 0;
+    if c_null {
+        if silent { ClassConstOutcome::UndefinedSilent }
+        else { ClassConstOutcome::UndefinedThrow }
+    } else if !access_ok {
+        if silent { ClassConstOutcome::AccessSilent }
+        else { ClassConstOutcome::AccessThrow }
+    } else if ce_is_trait {
+        if silent { ClassConstOutcome::TraitSilent }
+        else { ClassConstOutcome::TraitThrow }
+    } else {
+        ClassConstOutcome::Proceed
+    }
+}
+/// ce_flags trait bit (ZEND_ACC_TRAIT = 1<<1).
+pub fn ce_is_trait(ce_flags: u32) -> bool {
+    ce_flags & (1 << 1) != 0
+}
+pub fn class_const_undefined_format() -> &'static [u8] {
+    b"Undefined constant %s::%s\0"
+}
+pub fn class_const_access_format() -> &'static [u8] {
+    b"Cannot access %s constant %s::%s\0"
+}
+pub fn class_const_trait_format() -> &'static [u8] {
+    b"Cannot access trait constant %s::%s directly\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3838,6 +3886,26 @@ mod tests {
         assert_eq!(l2(), b"Cannot access \"parent\" when no class scope is active\0");
         assert_eq!(l3(), b"Cannot access \"parent\" when current class scope has no parent\0");
         assert_eq!(l4(), b"Cannot access \"static\" when no class scope is active\0");
+    }
+
+    #[test]
+    fn class_const_outcome_vectors() {
+        use super::{class_const_outcome as o, ClassConstOutcome as O,
+            ce_is_trait, class_const_undefined_format as fu,
+            class_const_access_format as fa,
+            class_const_trait_format as ft};
+        assert_eq!(o(true, false, false, 0), O::UndefinedThrow);
+        assert_eq!(o(true, true, true, 0x100), O::UndefinedSilent);
+        assert_eq!(o(false, false, true, 0), O::AccessThrow);
+        assert_eq!(o(false, false, false, 0x100), O::AccessSilent);
+        assert_eq!(o(false, true, true, 0), O::TraitThrow);
+        assert_eq!(o(false, true, true, 0x100), O::TraitSilent);
+        assert_eq!(o(false, true, false, 0), O::Proceed);
+        assert_eq!(o(false, true, false, 0x100), O::Proceed);
+        assert!(ce_is_trait(2) && ce_is_trait(3) && !ce_is_trait(1) && !ce_is_trait(0));
+        assert_eq!(fu(), b"Undefined constant %s::%s\0");
+        assert_eq!(fa(), b"Cannot access %s constant %s::%s\0");
+        assert_eq!(ft(), b"Cannot access trait constant %s::%s directly\0");
     }
 
 }
