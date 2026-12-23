@@ -2308,21 +2308,18 @@ unsafe extern "C" fn browscap_entry_dtor_persistent(mut zvalue: *mut zval) {
     };
 }
 #[inline]
-unsafe extern "C" fn is_placeholder(mut c: ::core::ffi::c_char) -> bool {
-    return c as ::core::ffi::c_int == '?' as i32 || c as ::core::ffi::c_int == '*' as i32;
+unsafe fn browscap_pattern_slice<'a>(pattern: *const zend_string) -> &'a [u8] {
+    if (*pattern).len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(
+            &raw const (*pattern).val as *const ::core::ffi::c_char as *const u8,
+            (*pattern).len,
+        )
+    }
 }
 unsafe extern "C" fn browscap_compute_prefix_len(mut pattern: *const zend_string) -> uint8_t {
-    let mut i: size_t = 0;
-    i = 0 as size_t;
-    while i < (*pattern).len {
-        if is_placeholder(
-            *(&raw const (*pattern).val as *const ::core::ffi::c_char).offset(i as isize),
-        ) {
-            break;
-        }
-        i = i.wrapping_add(1);
-    }
-    return (if i < 255 as size_t { i } else { 255 as size_t }) as uint8_t;
+    crate::browscap_core::compute_prefix_len(browscap_pattern_slice(pattern))
 }
 unsafe extern "C" fn browscap_compute_contains(
     mut pattern: *mut zend_string,
@@ -2330,139 +2327,32 @@ unsafe extern "C" fn browscap_compute_contains(
     mut contains_start: *mut uint16_t,
     mut contains_len: *mut uint8_t,
 ) -> size_t {
-    let mut i: size_t = start_pos;
-    while i < (*pattern).len {
-        if !is_placeholder(
-            *(&raw mut (*pattern).val as *mut ::core::ffi::c_char).offset(i as isize),
-        ) {
-            if i.wrapping_add(1 as size_t) < (*pattern).len
-                && !is_placeholder(
-                    *(&raw mut (*pattern).val as *mut ::core::ffi::c_char)
-                        .offset(i.wrapping_add(1 as size_t) as isize),
-                )
-            {
-                break;
-            }
-        }
-        i = i.wrapping_add(1);
-    }
-    *contains_start = i as uint16_t;
-    while i < (*pattern).len {
-        if is_placeholder(*(&raw mut (*pattern).val as *mut ::core::ffi::c_char).offset(i as isize))
-        {
-            break;
-        }
-        i = i.wrapping_add(1);
-    }
-    *contains_len = (if i.wrapping_sub(*contains_start as size_t) < 255 as size_t {
-        i.wrapping_sub(*contains_start as size_t)
-    } else {
-        255 as size_t
-    }) as uint8_t;
-    return i;
-}
-unsafe extern "C" fn browscap_compute_regex_len(mut pattern: *const zend_string) -> size_t {
-    let mut i: size_t = 0;
-    let mut len: size_t = (*pattern).len;
-    i = 0 as size_t;
-    while i < (*pattern).len {
-        match *(&raw const (*pattern).val as *const ::core::ffi::c_char).offset(i as isize)
-            as ::core::ffi::c_int
-        {
-            42 | 46 | 92 | 40 | 41 | 126 | 43 => {
-                len = len.wrapping_add(1);
-            }
-            _ => {}
-        }
-        i = i.wrapping_add(1);
-    }
-    return len
-        .wrapping_add(::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-        .wrapping_sub(1 as size_t);
+    let (end, start, len) = crate::browscap_core::compute_contains(
+        browscap_pattern_slice(pattern as *const zend_string),
+        start_pos,
+    );
+    *contains_start = start;
+    *contains_len = len;
+    end
 }
 unsafe extern "C" fn browscap_convert_pattern(
     mut pattern: *const zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
-    let mut i: size_t = 0;
-    let mut j: size_t = 0 as size_t;
-    let mut t: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    res = zend_string_alloc(browscap_compute_regex_len(pattern), persistent) as *mut zend_string;
-    t = &raw mut (*res).val as *mut ::core::ffi::c_char;
-    let fresh2 = j;
-    j = j.wrapping_add(1);
-    *t.offset(fresh2 as isize) = '~' as i32 as ::core::ffi::c_char;
-    let fresh3 = j;
-    j = j.wrapping_add(1);
-    *t.offset(fresh3 as isize) = '^' as i32 as ::core::ffi::c_char;
-    i = 0 as size_t;
-    while i < (*pattern).len {
-        let mut c: ::core::ffi::c_char =
-            *(&raw const (*pattern).val as *const ::core::ffi::c_char).offset(i as isize);
-        match c as ::core::ffi::c_int {
-            63 => {
-                *t.offset(j as isize) = '.' as i32 as ::core::ffi::c_char;
-            }
-            42 => {
-                let fresh4 = j;
-                j = j.wrapping_add(1);
-                *t.offset(fresh4 as isize) = '.' as i32 as ::core::ffi::c_char;
-                *t.offset(j as isize) = '*' as i32 as ::core::ffi::c_char;
-            }
-            46 => {
-                let fresh5 = j;
-                j = j.wrapping_add(1);
-                *t.offset(fresh5 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                *t.offset(j as isize) = '.' as i32 as ::core::ffi::c_char;
-            }
-            92 => {
-                let fresh6 = j;
-                j = j.wrapping_add(1);
-                *t.offset(fresh6 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                *t.offset(j as isize) = '\\' as i32 as ::core::ffi::c_char;
-            }
-            40 => {
-                let fresh7 = j;
-                j = j.wrapping_add(1);
-                *t.offset(fresh7 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                *t.offset(j as isize) = '(' as i32 as ::core::ffi::c_char;
-            }
-            41 => {
-                let fresh8 = j;
-                j = j.wrapping_add(1);
-                *t.offset(fresh8 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                *t.offset(j as isize) = ')' as i32 as ::core::ffi::c_char;
-            }
-            126 => {
-                let fresh9 = j;
-                j = j.wrapping_add(1);
-                *t.offset(fresh9 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                *t.offset(j as isize) = '~' as i32 as ::core::ffi::c_char;
-            }
-            43 => {
-                let fresh10 = j;
-                j = j.wrapping_add(1);
-                *t.offset(fresh10 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                *t.offset(j as isize) = '+' as i32 as ::core::ffi::c_char;
-            }
-            _ => {
-                *t.offset(j as isize) =
-                    zend_tolower_map[c as ::core::ffi::c_uchar as usize] as ::core::ffi::c_char;
-            }
-        }
-        i = i.wrapping_add(1);
-        j = j.wrapping_add(1);
-    }
-    let fresh11 = j;
-    j = j.wrapping_add(1);
-    *t.offset(fresh11 as isize) = '$' as i32 as ::core::ffi::c_char;
-    let fresh12 = j;
-    j = j.wrapping_add(1);
-    *t.offset(fresh12 as isize) = '~' as i32 as ::core::ffi::c_char;
-    *t.offset(j as isize) = 0 as ::core::ffi::c_char;
+    let pat = browscap_pattern_slice(pattern);
+    let regex_len = crate::browscap_core::compute_regex_len(pat);
+    let res = zend_string_alloc(regex_len, persistent) as *mut zend_string;
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*res).val as *mut ::core::ffi::c_char as *mut u8,
+        regex_len + 1,
+    );
+    let j = crate::browscap_core::convert_pattern_write(
+        pat,
+        |c| zend_tolower_map[c as usize],
+        out,
+    );
     (*res).len = j;
-    return res;
+    res
 }
 unsafe extern "C" fn browscap_intern_str(
     mut ctx: *mut browscap_parser_ctx,

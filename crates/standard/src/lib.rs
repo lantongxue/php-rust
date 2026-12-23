@@ -90,3 +90,4 @@ pub mod net_core;
 pub mod sprintf_core;
 pub mod dechunk_core;
 pub mod image_core;
+pub mod browscap_core;
