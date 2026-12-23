@@ -2059,3 +2059,95 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   builtin 尾部其余），或 zend 类型层 safe 化设计
   （单独成轮）。正则替换必须限定函数区间并核对
   opcode/错误串；新内核记得补 shim re-export。
+
+- 第 45 轮（2026-12-24 02:11–04:37 CST）：15 批 +
+  合并 + 台账，每批一验证一推送，只推
+  refactor/pure-rust。锁开工验证 HELD（holder
+  02:11 起）；约 03:59 发现 holder 与续锁等待者
+  均消失（疑似服务重启）、锁 FREE，立即重拿并
+  验证 HELD（新 holder 03:59 起），未见冲突。
+  主线 R568/R569 轮中推送，04:11 检查点双亲
+  合并 75c88de（零冲突，emit/ra 改动经 rename
+  识别落入 crates/opcache，README 纯 Rust 状态
+  更新 R569）；合并验证构建 73 秒、等锁 1460 秒
+  （主线 r570 全量验证）、冒烟 27 行一致、
+  offset2680 40 个双边一致（37/1 双边同失败/
+  2 跳）。合并后主线已推 R570，落后 1、领先
+  358；下个检查点约 06:11 合并 R570+。VPS
+  构建 62–82 秒；等锁批次 3 为 1741 秒（主线
+  r568）、批次 13 为 1677 秒（r569）、批次 12
+  为 6 秒，其余 0；同步被拒重试如实记录。
+  VPS 剩 16G、target 1.1G；sccache 不开。
+  php -m 差仅 oracle 缺 apcu/imagick/redis，
+  Rust 侧 71 模块。zend-type-core 单测 68→83。
+  批次 1：register_constant 拒绝/string 类型
+  判定入核（单测 68→69）。冒烟 27 行一致、
+  offset2080 40 个（32/0/8 跳）。02f3e01。
+  批次 2：attribute flags/validate 判定入核
+  （69→70）；首跑 offset2120 出现 Rust 独有
+  失败 1 个（gettype_settype_basic），定位为
+  convert_to_object 的 NAN 警告漏 IS_DOUBLE
+  检查、-20 位模式误报，修复后双边一致
+  （21/8 双边同失败/11 跳），首跑数字如实
+  记录不替换。冒烟 15 行一致。15e9313。
+  批次 3：get_attribute/value/object 判定
+  （70→71）。冒烟 27 行、offset2160 40 个
+  （32/0/8 跳）。7de531b。
+  批次 4：attribute target names/repeated/
+  persistent（71→72）。冒烟 6 行、offset2200
+  40 个（39/0/1 跳）。448a3eb。
+  批次 5：add_attribute/mark_internal 判定
+  （72→73；alloc size 仅接 persistent 与普通
+  emalloc 两支，死代码 size-class 梯保留原
+  表达式）。冒烟 12 行（含 target 错误信息
+  实测）、offset2240 40 个（36/0/4 跳）。
+  a77f6ad。
+  批次 6：get_class_vars/object_vars/mangled
+  判定（73→74）。冒烟 59 行、offset2280 40 个
+  （35/0/5 跳）。9db80d2。
+  批次 7：get_object_vars 循环/included_files
+  判定（74→75）。冒烟 46 行、offset2320 40/40。
+  c5e5fc2。
+  批次 8：debug_backtrace options/limit/
+  frameless/fake-frame（75→76）。冒烟 13 行、
+  offset2360 40/40。f026437。
+  批次 9：debug_backtrace_get_args sensitive/
+  variadic（76→77）。冒烟 21 行、offset2400
+  40 个（39/1 双边同失败）。f24bd6a。
+  批次 10：backtrace frame/call/include-kind
+  （77→78）。冒烟 45 行、offset2440 40 个
+  （38/2 双边同失败）。065d5f2。
+  批次 11：trace-string 字段/参数判定与字面量
+  （78→79）。冒烟 9 行、offset2480 40 个
+  （18/14 双边同失败/8 跳）。034f043。
+  批次 12：Exception::__toString 判定/格式
+  （79→80）。冒烟 13 行、offset2520 40 个
+  （37/0/3 跳）。886e03f。
+  批次 13：exception set_previous/update
+  properties 门（80→81）。冒烟 15 行、
+  offset2560 40 个（37/0/3 跳）。43e06f4。
+  批次 14：exception_error/throw 分发
+  （81→82）。冒烟 6 行双边同 255、
+  offset2600 40 个（37/0/3 跳）。d28371d。
+  批次 15：Exception wakeup/clone（82→83）。
+  冒烟 4 行、offset2640 40 个（38/0/2 跳）。
+  fccb2e3。
+  度量：合并前 unsafe 101,600、extern "C"
+  99,637、*mut 534,789（较第 44 轮各 +1，
+  改造本身基本持平）；合并后 unsafe 101,664、
+  extern "C" 99,638、*mut 534,939（上升为
+  合并 R568/R569 JIT emit 带入）；forbid
+  crate 11 个，crate 总数 86。收益在
+  zend_attributes/zend_builtin_functions/
+  zend_exceptions 判定整批移入零 unsafe 核心，
+  并修复 NAN-to-object 警告误报。
+  下一步：约 06:11 CST 检查点合并 R570+
+  （双亲，新 src/ext_* 迁入已拆 crate）；VPS
+  统一脚本验证走共享构建锁排队、sccache
+  不开、留意 target 清理（VPS 剩 16G）；
+  zend_exceptions 剩余（getters/construct
+  其余、register_default_exception）或 zend
+  类型层 safe 化设计（单独成轮）。正则替换
+  必须限定函数区间并核对 opcode/错误串；
+  新内核记得补 shim re-export；锁 holder
+  可能被服务重启杀掉，每批边界复核 HELD。
