@@ -597,3 +597,17 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   count_chars/str_repeat/str_pad/str_word_count/
   substr_compare/charmask 警告）、standard .phpt
   offset120 40/40 双边一致、php -m 71 模块。
+- 第 13 轮（2026-12-23，用户再次批准继续后恢复；开工触发
+  系统执行风险检查暂停、锁释放无改动，批准后重取锁验证持有；
+  首构建被服务重启杀掉、重取锁重建，墙钟 27 分钟多为主线
+  R564 .phpt 分片争 CPU、user 时间仅 1m20s）：批次 1
+  version_compare 内核抽入 crates/standard 新模块
+  versioning_core（forbid；canonicalize/compare_special/
+  compare_numeric/version_compare 全逻辑，locale isdigit/
+  isalnum 谓词由适配层从 __ctype_b_loc 传入、非 C locale
+  行为不变，单测 2 个期望值 oracle 实测）；适配文件删
+  659 行。构建 RC=0、冒烟 40x40 版本对矩阵 + 运算符形式
+  逐字节一致、standard .phpt offset160 40/40 双边一致、
+  php -m 71 模块。度量 unsafe 101,440 → 101,441（forbid
+  行本身）、extern "C" 99,722 → 99,720、*mut 535,376 →
+  535,360；forbid 核心模块增至 standard 内 10 个。
