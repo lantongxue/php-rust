@@ -3375,14 +3375,19 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
 ) {
     match zval_get_type(expr) as ::core::ffi::c_int {
         IS_ARRAY => {
-            smart_str_appends(buf, b"Array\n\0" as *const u8 as *const ::core::ffi::c_char);
+            smart_str_appends(
+                buf,
+                crate::zend_print_core::print_array_header().as_ptr()
+                    as *const ::core::ffi::c_char,
+            );
             if zval_gc_flags((*(*expr).value.arr).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
                 if zval_gc_flags((*(*expr).value.arr).gc.u.type_info) & GC_PROTECTED as uint32_t
                     != 0
                 {
                     smart_str_appends(
                         buf,
-                        b" *RECURSION*\0" as *const u8 as *const ::core::ffi::c_char,
+                        crate::zend_print_core::print_recursion_marker().as_ptr()
+                            as *const ::core::ffi::c_char,
                     );
                     return;
                 }
@@ -3412,14 +3417,23 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                     .expect("non-null function pointer")(zobj);
             smart_str_appends(buf, &raw mut (*class_name).val as *mut ::core::ffi::c_char);
             zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-            if (*(*zobj).ce).ce_flags & ZEND_ACC_ENUM as uint32_t == 0 {
+            let suffix = crate::zend_print_core::print_object_suffix(
+                (*(*zobj).ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0,
+                (*(*zobj).ce).enum_backing_type,
+            );
+            if suffix == crate::zend_print_core::PrintObjectSuffix::Object {
                 smart_str_appends(
                     buf,
-                    b" Object\n\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::zend_print_core::print_object_suffix_literal(suffix).as_ptr()
+                        as *const ::core::ffi::c_char,
                 );
             } else {
-                smart_str_appends(buf, b" Enum\0" as *const u8 as *const ::core::ffi::c_char);
-                if (*(*zobj).ce).enum_backing_type != IS_UNDEF as uint32_t {
+                smart_str_appends(
+                    buf,
+                    crate::zend_print_core::print_object_suffix_literal(suffix).as_ptr()
+                        as *const ::core::ffi::c_char,
+                );
+                if suffix == crate::zend_print_core::PrintObjectSuffix::EnumBacked {
                     smart_str_appendc(buf, ':' as i32 as ::core::ffi::c_char);
                     smart_str_appends(
                         buf,
@@ -3439,7 +3453,8 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
             {
                 smart_str_appends(
                     buf,
-                    b" *RECURSION*\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::zend_print_core::print_recursion_marker().as_ptr()
+                            as *const ::core::ffi::c_char,
                 );
                 return;
             }
