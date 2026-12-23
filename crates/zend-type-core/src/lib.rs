@@ -2135,6 +2135,42 @@ pub fn extension_lookup(strncasecmp_result: i32) -> ExtensionLookup {
 pub fn extension_zend_literal() -> &'static [u8] { b"zend\0" }
 pub fn extension_core_literal() -> &'static [u8] { b"core\0" }
 
+
+/// is_a/is_subclass_of subject dispatch (zend_builtin_functions.c
+/// is_a_impl): a class-name string is only consulted when
+/// allow_string, an object always is, anything else is false.
+/// IS_STRING=6, IS_OBJECT=8.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IsASubject { LookupClassName, ObjectClass, Reject }
+pub fn is_a_subject(allow_string: bool, obj_type: i32) -> IsASubject {
+    if allow_string && obj_type == 6 {
+        IsASubject::LookupClassName
+    } else if obj_type == 8 {
+        IsASubject::ObjectClass
+    } else {
+        IsASubject::Reject
+    }
+}
+/// Same-name shortcut: only is_a (not is_subclass_of) is true
+/// when the instance class name equals the target name exactly.
+pub fn is_a_same_name_shortcut(only_subclass: bool, names_equal: bool) -> bool {
+    !only_subclass && names_equal
+}
+/// Target resolution once the shortcut does not apply: unknown
+/// target is false, is_subclass_of against itself is false,
+/// otherwise the instanceof walk decides.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IsATarget { UnknownClass, SameClassSubclass, InstanceofWalk }
+pub fn is_a_target(only_subclass: bool, target_found: bool, same_class: bool) -> IsATarget {
+    if !target_found {
+        IsATarget::UnknownClass
+    } else if only_subclass && same_class {
+        IsATarget::SameClassSubclass
+    } else {
+        IsATarget::InstanceofWalk
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3145,6 +3181,25 @@ mod tests {
         assert_eq!(e(1), E::Named);
         assert_eq!(e(-1), E::Named);
         assert_eq!(e(0), E::Core);
+    }
+
+    #[test]
+    fn is_a_vectors() {
+        use super::{is_a_subject as s, IsASubject as S, is_a_same_name_shortcut as sc,
+            is_a_target as t, IsATarget as T};
+        assert_eq!(s(true, 6), S::LookupClassName);
+        assert_eq!(s(false, 6), S::Reject);
+        assert_eq!(s(true, 8), S::ObjectClass);
+        assert_eq!(s(false, 8), S::ObjectClass);
+        assert_eq!(s(true, 4), S::Reject);
+        assert!(sc(false, true));
+        assert!(!sc(true, true));
+        assert!(!sc(false, false));
+        assert_eq!(t(false, false, false), T::UnknownClass);
+        assert_eq!(t(true, false, true), T::UnknownClass);
+        assert_eq!(t(true, true, true), T::SameClassSubclass);
+        assert_eq!(t(false, true, true), T::InstanceofWalk);
+        assert_eq!(t(true, true, false), T::InstanceofWalk);
     }
 
 }

@@ -5642,25 +5642,32 @@ unsafe extern "C" fn is_a_impl(
         }
         return;
     }
-    if allow_string as ::core::ffi::c_int != 0
-        && zval_get_type(obj) as ::core::ffi::c_int == IS_STRING
-    {
-        instance_ce = zend_lookup_class((*obj).value.str_0 as *mut zend_string);
-        if instance_ce.is_null() {
+    // pure-Rust line: subject dispatch in forbid zend_type_core.
+    match crate::zend_type_core::is_a_subject(
+        allow_string,
+        zval_get_type(obj) as ::core::ffi::c_int,
+    ) {
+        crate::zend_type_core::IsASubject::LookupClassName => {
+            instance_ce = zend_lookup_class((*obj).value.str_0 as *mut zend_string);
+            if instance_ce.is_null() {
+                (*return_value).u1.type_info = IS_FALSE as uint32_t;
+                return;
+            }
+        }
+        crate::zend_type_core::IsASubject::ObjectClass => {
+            instance_ce = (*(*obj).value.obj).ce as *mut zend_class_entry;
+        }
+        crate::zend_type_core::IsASubject::Reject => {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-    } else if zval_get_type(obj) as ::core::ffi::c_int == IS_OBJECT {
-        instance_ce = (*(*obj).value.obj).ce as *mut zend_class_entry;
-    } else {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
-        return;
     }
-    if !only_subclass
-        && zend_string_equals((*instance_ce).name, class_name) as ::core::ffi::c_int
+    if crate::zend_type_core::is_a_same_name_shortcut(
+        only_subclass,
+        zend_string_equals((*instance_ce).name, class_name) as ::core::ffi::c_int
             as ::core::ffi::c_long
-            != 0
-    {
+            != 0,
+    ) {
         retval = 1 as ::core::ffi::c_int != 0;
     } else {
         ce = zend_lookup_class_ex(
@@ -5668,12 +5675,14 @@ unsafe extern "C" fn is_a_impl(
             ::core::ptr::null_mut::<zend_string>(),
             ZEND_FETCH_CLASS_NO_AUTOLOAD as uint32_t,
         );
-        if ce.is_null() {
-            retval = 0 as ::core::ffi::c_int != 0;
-        } else if only_subclass as ::core::ffi::c_int != 0 && instance_ce == ce {
-            retval = 0 as ::core::ffi::c_int != 0;
-        } else {
-            retval = instanceof_function(instance_ce, ce);
+        match crate::zend_type_core::is_a_target(only_subclass, !ce.is_null(), instance_ce == ce) {
+            crate::zend_type_core::IsATarget::UnknownClass
+            | crate::zend_type_core::IsATarget::SameClassSubclass => {
+                retval = 0 as ::core::ffi::c_int != 0;
+            }
+            crate::zend_type_core::IsATarget::InstanceofWalk => {
+                retval = instanceof_function(instance_ce, ce);
+            }
         }
     }
     (*return_value).u1.type_info = (if retval as ::core::ffi::c_int != 0 {
