@@ -1367,6 +1367,26 @@ pub fn must_not_be_empty_format() -> &'static [u8] {
     b"must not be empty\0"
 }
 
+
+/// zend_argument_error_variadic message assembly (zend_API.c):
+/// the " ($name)" fragment appears only when the active
+/// function has a name for this argument.
+pub fn argument_error_format() -> &'static [u8] {
+    b"%s(): Argument #%d%s%s%s %s\0"
+}
+
+pub fn argument_name_open(has_name: bool) -> &'static [u8] {
+    if has_name { b" ($\0" } else { b"\0" }
+}
+
+pub fn argument_name_close(has_name: bool) -> &'static [u8] {
+    if has_name { b")\0" } else { b"\0" }
+}
+
+pub fn argument_name_empty() -> &'static [u8] {
+    b"\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2002,5 +2022,16 @@ mod tests {
         assert_eq!(wrong_callback_or_null_format(), b"must be a valid callback or null, %s\0");
         assert_eq!(unexpected_extra_named_format(), b"%s%s%s() does not accept unknown named parameters\0");
         assert_eq!(must_not_be_empty_format(), b"must not be empty\0");
+    }
+
+    #[test]
+    fn argument_error_vectors() {
+        use super::{argument_error_format, argument_name_open, argument_name_close, argument_name_empty};
+        assert_eq!(argument_error_format(), b"%s(): Argument #%d%s%s%s %s\0");
+        assert_eq!(argument_name_open(true), b" ($\0");
+        assert_eq!(argument_name_open(false), b"\0");
+        assert_eq!(argument_name_close(true), b")\0");
+        assert_eq!(argument_name_close(false), b"\0");
+        assert_eq!(argument_name_empty(), b"\0");
     }
 }

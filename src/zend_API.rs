@@ -3902,24 +3902,19 @@ pub unsafe extern "C" fn zend_argument_error_variadic(
     zend_vspprintf(&raw mut message, 0 as size_t, format, va);
     zend_throw_error(
         error_ce as *mut zend_class_entry,
-        b"%s(): Argument #%d%s%s%s %s\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::argument_error_format().as_ptr() as *const ::core::ffi::c_char,
         &raw mut (*func_name).val as *mut ::core::ffi::c_char,
         arg_num,
-        if !arg_name.is_null() {
-            b" ($\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::argument_name_open(!arg_name.is_null()).as_ptr()
+            as *const ::core::ffi::c_char,
         if !arg_name.is_null() {
             arg_name
         } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
+            crate::zend_type_core::argument_name_empty().as_ptr()
+                as *const ::core::ffi::c_char
         },
-        if !arg_name.is_null() {
-            b")\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::argument_name_close(!arg_name.is_null()).as_ptr()
+            as *const ::core::ffi::c_char,
         message,
     );
     _efree(message as *mut ::core::ffi::c_void);
