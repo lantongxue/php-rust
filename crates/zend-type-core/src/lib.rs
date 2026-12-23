@@ -1452,6 +1452,40 @@ pub fn parse_arg_double_decision(zval_type: i32, check_null: bool) -> ParseScala
     }
 }
 
+
+/// zend_parse_arg_number fast dispatch: IS_LONG/IS_DOUBLE
+/// direct, IS_NULL only when check_null, otherwise slow.
+pub fn parse_arg_number_decision(zval_type: i32, check_null: bool) -> ParseScalarDecision {
+    match zval_type {
+        4 | 5 => ParseScalarDecision::Direct,
+        1 if check_null => ParseScalarDecision::Null,
+        _ => ParseScalarDecision::Slow,
+    }
+}
+
+/// zend_parse_arg_str_ex fast dispatch: IS_STRING direct,
+/// IS_NULL only when check_null, otherwise slow/frameless.
+pub fn parse_arg_str_decision(zval_type: i32, check_null: bool, frameless: bool) -> ParseScalarDecision {
+    match zval_type {
+        6 => ParseScalarDecision::Direct, // IS_STRING
+        1 if check_null => ParseScalarDecision::Null,
+        _ if frameless => ParseScalarDecision::FramelessSlow,
+        _ => ParseScalarDecision::Slow,
+    }
+}
+
+/// zend_parse_arg_string / zend_parse_arg_path tail: the
+/// null dest/len pair is written only for a checked null.
+pub fn parse_arg_string_is_null(check_null: bool, str_is_null: bool) -> bool {
+    check_null && str_is_null
+}
+
+/// zend_parse_arg_path_str rejection: parse failure, or a
+/// non-null path containing a NUL byte.
+pub fn parse_arg_path_rejected(parse_ok: bool, dest_is_null: bool, has_nul_byte: bool) -> bool {
+    !parse_ok || (!dest_is_null && has_nul_byte)
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2136,5 +2170,26 @@ mod tests {
         assert_eq!(parse_arg_double_decision(4, true), ParseScalarDecision::Slow);
         assert_eq!(parse_arg_double_decision(1, true), ParseScalarDecision::Null);
         assert_eq!(parse_arg_double_decision(1, false), ParseScalarDecision::Slow);
+    }
+
+    #[test]
+    fn parse_arg_number_str_vectors() {
+        use super::{parse_arg_number_decision, parse_arg_str_decision, parse_arg_string_is_null, parse_arg_path_rejected, ParseScalarDecision};
+        assert_eq!(parse_arg_number_decision(4, false), ParseScalarDecision::Direct);
+        assert_eq!(parse_arg_number_decision(5, false), ParseScalarDecision::Direct);
+        assert_eq!(parse_arg_number_decision(6, true), ParseScalarDecision::Slow);
+        assert_eq!(parse_arg_number_decision(1, true), ParseScalarDecision::Null);
+        assert_eq!(parse_arg_number_decision(1, false), ParseScalarDecision::Slow);
+        assert_eq!(parse_arg_str_decision(6, false, false), ParseScalarDecision::Direct);
+        assert_eq!(parse_arg_str_decision(1, true, true), ParseScalarDecision::Null);
+        assert_eq!(parse_arg_str_decision(4, true, false), ParseScalarDecision::Slow);
+        assert_eq!(parse_arg_str_decision(4, true, true), ParseScalarDecision::FramelessSlow);
+        assert!(parse_arg_string_is_null(true, true));
+        assert!(!parse_arg_string_is_null(false, true));
+        assert!(!parse_arg_string_is_null(true, false));
+        assert!(parse_arg_path_rejected(false, true, false));
+        assert!(parse_arg_path_rejected(true, false, true));
+        assert!(!parse_arg_path_rejected(true, true, true));
+        assert!(!parse_arg_path_rejected(true, false, false));
     }
 }
