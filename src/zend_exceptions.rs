@@ -2705,18 +2705,26 @@ pub unsafe extern "C" fn zend_exception_set_previous(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_exception_save() {
-    if !executor_globals.prev_exception.is_null() {
+    if crate::zend_type_core::exception_save_link(!executor_globals.prev_exception.is_null()) {
         zend_exception_set_previous(executor_globals.exception, executor_globals.prev_exception);
     }
-    if !executor_globals.exception.is_null() {
+    if crate::zend_type_core::exception_save_stash(!executor_globals.exception.is_null()) {
         executor_globals.prev_exception = executor_globals.exception;
     }
     executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_exception_restore() {
-    if !executor_globals.prev_exception.is_null() {
-        if !executor_globals.exception.is_null() {
+    if crate::zend_type_core::exception_restore_decision(
+        !executor_globals.prev_exception.is_null(),
+        !executor_globals.exception.is_null(),
+    ) != crate::zend_type_core::ExceptionRestore::Nothing
+    {
+        if crate::zend_type_core::exception_restore_decision(
+            !executor_globals.prev_exception.is_null(),
+            !executor_globals.exception.is_null(),
+        ) == crate::zend_type_core::ExceptionRestore::LinkPrevious
+        {
             zend_exception_set_previous(
                 executor_globals.exception,
                 executor_globals.prev_exception,
@@ -2731,11 +2739,21 @@ pub unsafe extern "C" fn zend_exception_restore() {
 unsafe extern "C" fn is_handle_exception_set() -> bool {
     let mut execute_data: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
-    return execute_data.is_null()
-        || (*execute_data).func.is_null()
-        || !((*(*execute_data).func).common.type_0 as ::core::ffi::c_int
-            != ZEND_INTERNAL_FUNCTION)
-        || (*(*execute_data).opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION;
+    if execute_data.is_null() || (*execute_data).func.is_null() {
+        return crate::zend_type_core::handle_exception_set(
+            execute_data.is_null(),
+            !execute_data.is_null() && (*execute_data).func.is_null(),
+            false,
+            false,
+        );
+    }
+    return crate::zend_type_core::handle_exception_set(
+        false,
+        false,
+        !((*(*execute_data).func).common.type_0 as ::core::ffi::c_int
+            != ZEND_INTERNAL_FUNCTION),
+        (*(*execute_data).opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_throw_exception_internal(mut exception: *mut zend_object) {
@@ -2795,11 +2813,11 @@ pub unsafe extern "C" fn zend_throw_exception_internal(mut exception: *mut zend_
 #[no_mangle]
 pub unsafe extern "C" fn zend_clear_exception() {
     let mut exception: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    if !executor_globals.prev_exception.is_null() {
+    if crate::zend_type_core::exception_clear_release_prev(!executor_globals.prev_exception.is_null()) {
         zend_object_release(executor_globals.prev_exception);
         executor_globals.prev_exception = ::core::ptr::null_mut::<zend_object>();
     }
-    if executor_globals.exception.is_null() {
+    if crate::zend_type_core::exception_clear_nothing(!executor_globals.exception.is_null()) {
         return;
     }
     exception = executor_globals.exception;

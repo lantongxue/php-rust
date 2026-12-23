@@ -3543,6 +3543,45 @@ pub fn exception_previous_addref(type_info: u32, flags_mask: u32) -> PreviousAdd
     }
 }
 
+
+/// Exception save/restore/clear decisions over
+/// (has_prev, has_current) presence flags.
+pub fn exception_save_link(has_prev: bool) -> bool {
+    has_prev
+}
+pub fn exception_save_stash(has_current: bool) -> bool {
+    has_current
+}
+#[derive(Debug, PartialEq, Eq)]
+pub enum ExceptionRestore {
+    LinkPrevious,
+    PromotePrevious,
+    Nothing,
+}
+pub fn exception_restore_decision(has_prev: bool, has_current: bool) -> ExceptionRestore {
+    match (has_prev, has_current) {
+        (true, true) => ExceptionRestore::LinkPrevious,
+        (true, false) => ExceptionRestore::PromotePrevious,
+        _ => ExceptionRestore::Nothing,
+    }
+}
+pub fn exception_clear_release_prev(has_prev: bool) -> bool {
+    has_prev
+}
+pub fn exception_clear_nothing(has_current: bool) -> bool {
+    !has_current
+}
+/// is_handle_exception_set: no frame, no func, internal
+/// function, or HANDLE_EXCEPTION opcode.
+pub fn handle_exception_set(
+    no_frame: bool,
+    no_func: bool,
+    is_internal: bool,
+    is_handle_opcode: bool,
+) -> bool {
+    no_frame || no_func || is_internal || is_handle_opcode
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5228,5 +5267,25 @@ mod tests {
         assert_eq!(p(0x100 | 8, 0xff00), P::Direct);
         assert_eq!(p(0x100 | 10, 0xff00), P::Unwrap);
         assert_eq!(p(10, 0xff00), P::None);
+    }
+
+    #[test]
+    fn exception_save_restore_vectors() {
+        use super::{exception_save_link as sl, exception_save_stash as ss,
+            exception_restore_decision as r, ExceptionRestore as R,
+            exception_clear_release_prev as cp,
+            exception_clear_nothing as cn,
+            handle_exception_set as h};
+        assert!(sl(true) && !sl(false));
+        assert!(ss(true) && !ss(false));
+        assert_eq!(r(true, true), R::LinkPrevious);
+        assert_eq!(r(true, false), R::PromotePrevious);
+        assert_eq!(r(false, true), R::Nothing);
+        assert!(cp(true) && !cp(false));
+        assert!(cn(false) && !cn(true));
+        assert!(h(true, false, false, false));
+        assert!(h(false, false, true, false));
+        assert!(h(false, false, false, true));
+        assert!(!h(false, false, false, false));
     }
 }
