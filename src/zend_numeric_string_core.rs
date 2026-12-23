@@ -297,9 +297,43 @@ pub fn smart_strcmp_decision(a: &SmartSide, b: &SmartSide) -> Option<i32> {
     smart_decision(a, b)
 }
 
+
+/// zend_print_ulong_to_buf: digits written backwards ending
+/// with a NUL at buf[20]; returns the start index. The
+/// adapter copies buf[start..=20] to the caller's end pointer.
+pub fn print_ulong_to_buf(num: u64) -> ([u8; 21], usize) {
+    let mut buf = [0u8; 21];
+    let mut pos = 20usize;
+    let mut n = num;
+    loop {
+        pos -= 1;
+        buf[pos] = b'0' + (n % 10) as u8;
+        n /= 10;
+        if n == 0 {
+            break;
+        }
+    }
+    (buf, pos)
+}
+
+/// zend_print_long_to_buf: sign handled via two's-complement
+/// negation, so i64::MIN prints correctly.
+pub fn print_long_to_buf(num: i64) -> ([u8; 21], usize) {
+    if num < 0 {
+        let (mut buf, start) = print_ulong_to_buf((!(num as u64)).wrapping_add(1));
+        buf[start - 1] = b'-';
+        (buf, start - 1)
+    } else {
+        print_ulong_to_buf(num as u64)
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{is_numeric_string_ex, smart_streq_decision, smart_strcmp_decision, SmartSide, IS_DOUBLE, IS_LONG};
+    use super::{
+        is_numeric_string_ex, print_long_to_buf, print_ulong_to_buf, smart_streq_decision,
+        smart_strcmp_decision, SmartSide, IS_DOUBLE, IS_LONG,
+    };
 
     // Test strtod: Rust's parser over the longest valid prefix
     // is close enough for these vectors; the real zend_strtod
@@ -394,5 +428,27 @@ mod tests {
         // NaN diff is not != 0 in the C code path taken here:
         // d1-d2 is NaN, NaN != 0.0 is true, NaN < 0 is false.
         assert_eq!(smart_strcmp_decision(&side(IS_DOUBLE, 0, f64::NAN, 0), &side(IS_DOUBLE, 0, 1.0, 0)), Some(1));
+    }
+
+    #[test]
+    fn print_to_buf_vectors() {
+        let check_u = |n: u64, want: &[u8]| {
+            let (buf, start) = print_ulong_to_buf(n);
+            assert_eq!(&buf[start..20], want);
+            assert_eq!(buf[20], 0);
+        };
+        let check_i = |n: i64, want: &[u8]| {
+            let (buf, start) = print_long_to_buf(n);
+            assert_eq!(&buf[start..20], want);
+            assert_eq!(buf[20], 0);
+        };
+        check_u(0, b"0");
+        check_u(9, b"9");
+        check_u(10, b"10");
+        check_u(u64::MAX, b"18446744073709551615");
+        check_i(0, b"0");
+        check_i(-1, b"-1");
+        check_i(i64::MAX, b"9223372036854775807");
+        check_i(i64::MIN, b"-9223372036854775808");
     }
 }
