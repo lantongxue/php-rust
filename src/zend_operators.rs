@@ -4755,11 +4755,20 @@ unsafe extern "C" fn add_function_slow(
     {
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (*(*(*op1).value.obj).handlers).do_operation.is_some() as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: object do_operation dispatch in forbid
+    // zend-type-core; handler presence read in adapter closure.
+    let do_op_decision = crate::zend_type_core::binop_do_operation_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+        &|which| {
+            if which == 0 {
+                (*(*(*op1).value.obj).handlers).do_operation.is_some()
+            } else {
+                (*(*(*op2).value.obj).handlers).do_operation.is_some()
+            }
+        },
+    );
+    if do_op_decision == crate::zend_type_core::BinopDoOperation::Op1 {
         if (SUCCESS as ::core::ffi::c_int
             == (*(*(*op1).value.obj).handlers)
                 .do_operation
@@ -4770,10 +4779,7 @@ unsafe extern "C" fn add_function_slow(
         {
             return SUCCESS;
         }
-    } else if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (*(*(*op2).value.obj).handlers).do_operation.is_some() as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
+    } else if do_op_decision == crate::zend_type_core::BinopDoOperation::Op2
         && (SUCCESS as ::core::ffi::c_int
             == (*(*(*op2).value.obj).handlers)
                 .do_operation
@@ -4891,11 +4897,20 @@ unsafe extern "C" fn sub_function_slow(
     {
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (*(*(*op1).value.obj).handlers).do_operation.is_some() as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: object do_operation dispatch in forbid
+    // zend-type-core; handler presence read in adapter closure.
+    let do_op_decision = crate::zend_type_core::binop_do_operation_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+        &|which| {
+            if which == 0 {
+                (*(*(*op1).value.obj).handlers).do_operation.is_some()
+            } else {
+                (*(*(*op2).value.obj).handlers).do_operation.is_some()
+            }
+        },
+    );
+    if do_op_decision == crate::zend_type_core::BinopDoOperation::Op1 {
         if (SUCCESS as ::core::ffi::c_int
             == (*(*(*op1).value.obj).handlers)
                 .do_operation
@@ -4906,10 +4921,7 @@ unsafe extern "C" fn sub_function_slow(
         {
             return SUCCESS;
         }
-    } else if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (*(*(*op2).value.obj).handlers).do_operation.is_some() as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
+    } else if do_op_decision == crate::zend_type_core::BinopDoOperation::Op2
         && (SUCCESS as ::core::ffi::c_int
             == (*(*(*op2).value.obj).handlers)
                 .do_operation
@@ -5037,11 +5049,20 @@ unsafe extern "C" fn mul_function_slow(
     {
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (*(*(*op1).value.obj).handlers).do_operation.is_some() as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: object do_operation dispatch in forbid
+    // zend-type-core; handler presence read in adapter closure.
+    let do_op_decision = crate::zend_type_core::binop_do_operation_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+        &|which| {
+            if which == 0 {
+                (*(*(*op1).value.obj).handlers).do_operation.is_some()
+            } else {
+                (*(*(*op2).value.obj).handlers).do_operation.is_some()
+            }
+        },
+    );
+    if do_op_decision == crate::zend_type_core::BinopDoOperation::Op1 {
         if (SUCCESS as ::core::ffi::c_int
             == (*(*(*op1).value.obj).handlers)
                 .do_operation
@@ -5052,10 +5073,7 @@ unsafe extern "C" fn mul_function_slow(
         {
             return SUCCESS;
         }
-    } else if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (*(*(*op2).value.obj).handlers).do_operation.is_some() as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
+    } else if do_op_decision == crate::zend_type_core::BinopDoOperation::Op2
         && (SUCCESS as ::core::ffi::c_int
             == (*(*(*op2).value.obj).handlers)
                 .do_operation
@@ -5210,11 +5228,20 @@ pub unsafe extern "C" fn pow_function(
     {
         return SUCCESS;
     }
-    if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (*(*(*op1).value.obj).handlers).do_operation.is_some() as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-    {
+    // pure-Rust line: object do_operation dispatch in forbid
+    // zend-type-core; handler presence read in adapter closure.
+    let do_op_decision = crate::zend_type_core::binop_do_operation_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+        &|which| {
+            if which == 0 {
+                (*(*(*op1).value.obj).handlers).do_operation.is_some()
+            } else {
+                (*(*(*op2).value.obj).handlers).do_operation.is_some()
+            }
+        },
+    );
+    if do_op_decision == crate::zend_type_core::BinopDoOperation::Op1 {
         if (SUCCESS as ::core::ffi::c_int
             == (*(*(*op1).value.obj).handlers)
                 .do_operation
@@ -5225,10 +5252,7 @@ pub unsafe extern "C" fn pow_function(
         {
             return SUCCESS;
         }
-    } else if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (*(*(*op2).value.obj).handlers).do_operation.is_some() as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
+    } else if do_op_decision == crate::zend_type_core::BinopDoOperation::Op2
         && (SUCCESS as ::core::ffi::c_int
             == (*(*(*op2).value.obj).handlers)
                 .do_operation
@@ -5374,11 +5398,20 @@ pub unsafe extern "C" fn div_function(
         == DIV_BY_ZERO as ::core::ffi::c_int as ::core::ffi::c_uint)
         as ::core::ffi::c_int as ::core::ffi::c_long != 0)
     {
-        if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        {
+        // pure-Rust line: object do_operation dispatch in forbid
+        // zend-type-core; handler presence read in adapter closure.
+        let do_op_decision = crate::zend_type_core::binop_do_operation_decision(
+            zval_get_type(op1) as i32,
+            zval_get_type(op2) as i32,
+            &|which| {
+                if which == 0 {
+                    (*(*(*op1).value.obj).handlers).do_operation.is_some()
+                } else {
+                    (*(*(*op2).value.obj).handlers).do_operation.is_some()
+                }
+            },
+        );
+        if do_op_decision == crate::zend_type_core::BinopDoOperation::Op1 {
             if (SUCCESS as ::core::ffi::c_int
                 == (*(*(*op1).value.obj).handlers)
                     .do_operation
@@ -5394,10 +5427,7 @@ pub unsafe extern "C" fn div_function(
             {
                 return SUCCESS;
             }
-        } else if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        } else if do_op_decision == crate::zend_type_core::BinopDoOperation::Op2
             && (SUCCESS as ::core::ffi::c_int
                 == (*(*(*op2).value.obj).handlers)
                     .do_operation

@@ -830,9 +830,39 @@ pub fn is_reference_type(zval_type: i32) -> bool {
     zval_type == 10 // IS_REFERENCE
 }
 
+/// Binary-operator object dispatch (add/sub/mul/pow/div slow
+/// paths): op1's do_operation handler is tried first when op1
+/// is an object that has one; op2's is only considered when
+/// op1 is not such an object (upstream if/else-if, so an op1
+/// handler that returns FAILURE does NOT fall through to op2).
+/// `has_do_operation(which)` is consulted only for an operand
+/// that is actually IS_OBJECT, preserving the adapter's
+/// short-circuit handler dereference.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BinopDoOperation {
+    Op1,
+    Op2,
+    None,
+}
+
+pub fn binop_do_operation_decision(
+    type1: i32,
+    type2: i32,
+    has_do_operation: &dyn Fn(i32) -> bool,
+) -> BinopDoOperation {
+    if type1 == 8 && has_do_operation(0) {
+        // IS_OBJECT
+        BinopDoOperation::Op1
+    } else if type2 == 8 && has_do_operation(1) {
+        BinopDoOperation::Op2
+    } else {
+        BinopDoOperation::None
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1241,5 +1271,27 @@ mod tests {
         for t in [4, 6, 8, 0] {
             assert!(!is_reference_type(t));
         }
+    }
+
+    #[test]
+    fn binop_do_operation_vectors() {
+        use BinopDoOperation::*;
+        // op1 object with handler wins, op2 handler not consulted
+        assert_eq!(binop_do_operation_decision(8, 8, &|w| w == 0), Op1);
+        assert_eq!(binop_do_operation_decision(8, 4, &|_| true), Op1);
+        // op1 object without handler -> op2 considered
+        assert_eq!(binop_do_operation_decision(8, 8, &|w| w == 1), Op2);
+        // op1 non-object -> op2 object with handler
+        assert_eq!(binop_do_operation_decision(4, 8, &|w| w == 1), Op2);
+        // neither
+        assert_eq!(binop_do_operation_decision(8, 8, &|_| false), None);
+        assert_eq!(binop_do_operation_decision(4, 6, &|_| true), None);
+        // handler predicate only consulted for objects
+        let calls = std::cell::Cell::new(0);
+        assert_eq!(binop_do_operation_decision(4, 6, &|_| { calls.set(calls.get()+1); true }), None);
+        assert_eq!(calls.get(), 0);
+        let calls = std::cell::Cell::new(0);
+        assert_eq!(binop_do_operation_decision(8, 8, &|_| { calls.set(calls.get()+1); true }), Op1);
+        assert_eq!(calls.get(), 1);
     }
 }
