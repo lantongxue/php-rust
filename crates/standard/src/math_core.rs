@@ -509,3 +509,155 @@ mod tests {
         assert_eq!(&big[..n], b"0");
     }
 }
+
+/// strtoll(s, NULL, base) semantics: locale-space skip (predicate
+/// from the adapter), optional sign, 0x prefix for base 0/16,
+/// leading 0 octal for base 0, saturating overflow, 0 when no
+/// valid digits or the base is invalid (glibc EINVAL returns 0).
+/// Input stops at the first NUL, like the C string.
+pub fn strtoll_base(s: &[u8], base: i32, isspace: impl Fn(u8) -> bool) -> i64 {
+    let s = match s.iter().position(|&c| c == 0) {
+        Some(n) => &s[..n],
+        None => s,
+    };
+    if base != 0 && !(2..=36).contains(&base) {
+        return 0;
+    }
+    let mut i = 0usize;
+    while i < s.len() && isspace(s[i]) {
+        i += 1;
+    }
+    let mut neg = false;
+    if i < s.len() && (s[i] == b'-' || s[i] == b'+') {
+        neg = s[i] == b'-';
+        i += 1;
+    }
+    let mut base = base as u64;
+    if base == 0 {
+        if i + 1 < s.len() && s[i] == b'0' && (s[i + 1] == b'x' || s[i + 1] == b'X') {
+            // only a prefix if a hex digit follows, else "0" parses
+            if i + 2 < s.len() && (s[i + 2] as char).is_ascii_hexdigit() {
+                base = 16;
+                i += 2;
+            } else {
+                base = 8;
+            }
+        } else if i < s.len() && s[i] == b'0' {
+            base = 8;
+        } else {
+            base = 10;
+        }
+    } else if base == 16
+        && i + 2 < s.len()
+        && s[i] == b'0'
+        && (s[i + 1] == b'x' || s[i + 1] == b'X')
+        && (s[i + 2] as char).is_ascii_hexdigit()
+    {
+        i += 2;
+    }
+    let limit: u64 = if neg {
+        (i64::MAX as u64) + 1
+    } else {
+        i64::MAX as u64
+    };
+    let mut value: u64 = 0;
+    let mut any = false;
+    let mut overflow = false;
+    while i < s.len() {
+        let d = match s[i] {
+            b'0'..=b'9' => (s[i] - b'0') as u64,
+            b'a'..=b'z' => (s[i] - b'a') as u64 + 10,
+            b'A'..=b'Z' => (s[i] - b'A') as u64 + 10,
+            _ => break,
+        };
+        if d >= base {
+            break;
+        }
+        any = true;
+        if !overflow {
+            match value
+                .checked_mul(base)
+                .and_then(|v| v.checked_add(d))
+            {
+                Some(v) if v <= limit => value = v,
+                _ => overflow = true,
+            }
+        }
+        i += 1;
+    }
+    if !any {
+        return 0;
+    }
+    if overflow {
+        return if neg { i64::MIN } else { i64::MAX };
+    }
+    if neg {
+        (value as i64).wrapping_neg()
+    } else {
+        value as i64
+    }
+}
+
+/// intval(string, base) with base != 10: the 0b prefix is stripped
+/// for base 0/2 (after leading locale space and an optional sign,
+/// only when more than 2 bytes remain), then strtoll_base runs.
+pub fn intval_str_base(s: &[u8], base: i64, isspace: impl Fn(u8) -> bool) -> i64 {
+    if base == 0 || base == 2 {
+        let mut start = 0usize;
+        while start < s.len() && isspace(s[start]) {
+            start += 1;
+        }
+        let rest = &s[start..];
+        if rest.len() > 2 {
+            let offset = if rest[0] == b'-' || rest[0] == b'+' {
+                1
+            } else {
+                0
+            };
+            if rest[offset] == b'0' && (rest[offset + 1] == b'b' || rest[offset + 1] == b'B') {
+                // sign (if any) followed by the digits after 0b;
+                // strtoll_base re-skips space/sign itself
+                let mut buf = Vec::with_capacity(rest.len() - 2);
+                buf.extend_from_slice(&rest[..offset]);
+                buf.extend_from_slice(&rest[offset + 2..]);
+                return strtoll_base(&buf, 2, isspace);
+            }
+        }
+    }
+    strtoll_base(s, base as i32, isspace)
+}
+
+#[cfg(test)]
+mod intval_tests {
+    use super::*;
+
+    fn isspace(c: u8) -> bool {
+        matches!(c, b' ' | b'\t' | b'\n' | 0x0b | 0x0c | b'\r')
+    }
+
+    #[test]
+    fn intval_base() {
+        assert_eq!(intval_str_base(b"0b101", 0, isspace), 5);
+        assert_eq!(intval_str_base(b"-0b101", 2, isspace), -5);
+        assert_eq!(intval_str_base(b"  +0B11x", 0, isspace), 3);
+        assert_eq!(intval_str_base(b"0b", 0, isspace), 0);
+        assert_eq!(intval_str_base(b"0x1f", 0, isspace), 31);
+        assert_eq!(intval_str_base(b"0x", 0, isspace), 0);
+        assert_eq!(intval_str_base(b"010", 0, isspace), 8);
+        assert_eq!(intval_str_base(b"08", 0, isspace), 0);
+        assert_eq!(intval_str_base(b"  -42abc", 10, isspace), -42);
+        assert_eq!(intval_str_base(b"zz", 36, isspace), 1295);
+        assert_eq!(intval_str_base(b"10", 1, isspace), 0);
+        assert_eq!(intval_str_base(b"10", 37, isspace), 0);
+        assert_eq!(
+            intval_str_base(b"99999999999999999999", 10, isspace),
+            i64::MAX
+        );
+        assert_eq!(
+            intval_str_base(b"-99999999999999999999", 10, isspace),
+            i64::MIN
+        );
+        assert_eq!(intval_str_base(b"", 10, isspace), 0);
+        assert_eq!(intval_str_base(b"12\0 34", 10, isspace), 12);
+    }
+}
