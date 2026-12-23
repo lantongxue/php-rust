@@ -1967,6 +1967,33 @@ pub fn parse_debug_separator(has_class_name: bool) -> &'static [u8] {
 }
 pub fn parse_debug_error_format() -> &'static [u8] { b"%s%s%s(): %s\0" }
 
+
+/// Slow-path strict gate (zend_API.c): weak coercion is
+/// rejected only when the relevant frame and its function
+/// exist and strict_types is set on it. The frameless
+/// variants check the current frame, the rest the caller.
+pub fn parse_strict_slow_reject(frame_present: bool, func_present: bool, strict: bool) -> bool {
+    frame_present && func_present && strict
+}
+/// Pending-exception check after a weak conversion.
+pub fn parse_exception_pending(exception_is_null: bool) -> bool { !exception_is_null }
+/// Fallback type names for null-deprecation messages.
+pub fn parse_fallback_bool() -> &'static [u8] { b"bool\0" }
+pub fn parse_fallback_int() -> &'static [u8] { b"int\0" }
+pub fn parse_fallback_float() -> &'static [u8] { b"float\0" }
+pub fn parse_fallback_number() -> &'static [u8] { b"int|float\0" }
+pub fn parse_fallback_string() -> &'static [u8] { b"string\0" }
+pub fn parse_fallback_string_number() -> &'static [u8] { b"string|int|float\0" }
+/// zend_parse_arg_str_or_long_slow outcome: long wins and
+/// clears the string dest, else string clears the long.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum StrOrLongDecision { Long, Str, Fail }
+pub fn parse_str_or_long_decision(long_ok: bool, str_ok: bool) -> StrOrLongDecision {
+    if long_ok { StrOrLongDecision::Long }
+    else if str_ok { StrOrLongDecision::Str }
+    else { StrOrLongDecision::Fail }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2895,6 +2922,17 @@ mod tests {
         assert!(null_arg_deprecated_result(true) && !null_arg_deprecated_result(false));
         assert_eq!(parse_debug_separator(true), &b"::\0"[..]);
         assert_eq!(parse_debug_separator(false), &b"\0"[..]);
+    }
+
+    #[test]
+    fn parse_strict_slow_vectors() {
+        use super::{parse_strict_slow_reject as r, parse_exception_pending, parse_str_or_long_decision as d, StrOrLongDecision as D};
+        assert!(r(true, true, true));
+        assert!(!r(false, true, true) && !r(true, false, true) && !r(true, true, false));
+        assert!(parse_exception_pending(false) && !parse_exception_pending(true));
+        assert_eq!(d(true, true), D::Long);
+        assert_eq!(d(false, true), D::Str);
+        assert_eq!(d(false, false), D::Fail);
     }
 
 }

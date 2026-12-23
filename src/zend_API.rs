@@ -4099,14 +4099,14 @@ pub unsafe extern "C" fn zend_parse_arg_bool_weak(
     {
         if crate::zend_type_core::parse_null_deprecated_needed(zval_get_type(arg) as ::core::ffi::c_int)
             && !zend_null_arg_deprecated(
-                b"bool\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::parse_fallback_bool().as_ptr() as *const ::core::ffi::c_char,
                 arg_num,
             )
         {
             return 0 as ::core::ffi::c_int != 0;
         }
         *dest = zend_is_true(arg as *const zval);
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::parse_exception_pending(executor_globals.exception.is_null()) {
             return 0 as ::core::ffi::c_int != 0;
         }
     } else {
@@ -4120,15 +4120,18 @@ pub unsafe extern "C" fn zend_parse_arg_bool_slow(
     mut dest: *mut bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!(*executor_globals.current_execute_data)
-        .prev_execute_data
-        .is_null()
-        && !(*(*executor_globals.current_execute_data).prev_execute_data)
-            .func
-            .is_null()
-        && crate::zend_type_core::parse_strict_types((*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                    .common
+                    .fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4140,11 +4143,16 @@ pub unsafe extern "C" fn zend_flf_parse_arg_bool_slow(
     mut dest: *mut bool,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!executor_globals.current_execute_data.is_null()
-        && !(*executor_globals.current_execute_data).func.is_null()
-        && crate::zend_type_core::parse_strict_types((*(*executor_globals.current_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !executor_globals.current_execute_data.is_null(),
+        !executor_globals.current_execute_data.is_null()
+            && !(*executor_globals.current_execute_data).func.is_null(),
+        !executor_globals.current_execute_data.is_null()
+            && !(*executor_globals.current_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*executor_globals.current_execute_data).func).common.fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4210,14 +4218,14 @@ pub unsafe extern "C" fn zend_parse_arg_long_weak(
                 return 0 as ::core::ffi::c_int != 0;
             }
         }
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::parse_exception_pending(executor_globals.exception.is_null()) {
             return 0 as ::core::ffi::c_int != 0;
         }
     } else if crate::zend_type_core::parse_arg_long_weak_decision(zval_get_type(arg) as ::core::ffi::c_int) == crate::zend_type_core::ParseWeakDecision::Zero
     {
         if crate::zend_type_core::parse_null_deprecated_needed(zval_get_type(arg) as ::core::ffi::c_int)
             && !zend_null_arg_deprecated(
-                b"int\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::parse_fallback_int().as_ptr() as *const ::core::ffi::c_char,
                 arg_num,
             )
         {
@@ -4238,15 +4246,18 @@ pub unsafe extern "C" fn zend_parse_arg_long_slow(
     mut dest: *mut zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!(*executor_globals.current_execute_data)
-        .prev_execute_data
-        .is_null()
-        && !(*(*executor_globals.current_execute_data).prev_execute_data)
-            .func
-            .is_null()
-        && crate::zend_type_core::parse_strict_types((*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                    .common
+                    .fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4258,11 +4269,16 @@ pub unsafe extern "C" fn zend_flf_parse_arg_long_slow(
     mut dest: *mut zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!executor_globals.current_execute_data.is_null()
-        && !(*executor_globals.current_execute_data).func.is_null()
-        && crate::zend_type_core::parse_strict_types((*(*executor_globals.current_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !executor_globals.current_execute_data.is_null(),
+        !executor_globals.current_execute_data.is_null()
+            && !(*executor_globals.current_execute_data).func.is_null(),
+        !executor_globals.current_execute_data.is_null()
+            && !(*executor_globals.current_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*executor_globals.current_execute_data).func).common.fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4291,14 +4307,14 @@ pub unsafe extern "C" fn zend_parse_arg_double_weak(
                 return 0 as ::core::ffi::c_int != 0;
             }
         }
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::parse_exception_pending(executor_globals.exception.is_null()) {
             return 0 as ::core::ffi::c_int != 0;
         }
     } else if crate::zend_type_core::parse_arg_double_weak_decision(zval_get_type(arg) as ::core::ffi::c_int) == crate::zend_type_core::ParseWeakDecision::Zero
     {
         if crate::zend_type_core::parse_null_deprecated_needed(zval_get_type(arg) as ::core::ffi::c_int)
             && !zend_null_arg_deprecated(
-                b"float\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::parse_fallback_float().as_ptr() as *const ::core::ffi::c_char,
                 arg_num,
             )
         {
@@ -4324,15 +4340,18 @@ pub unsafe extern "C" fn zend_parse_arg_double_slow(
         != 0
     {
         *dest = (*arg).value.lval as ::core::ffi::c_double;
-    } else if (!(*executor_globals.current_execute_data)
-        .prev_execute_data
-        .is_null()
-        && !(*(*executor_globals.current_execute_data).prev_execute_data)
-            .func
-            .is_null()
-        && crate::zend_type_core::parse_strict_types((*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-            .common
-            .fn_flags))
+    } else if crate::zend_type_core::parse_strict_slow_reject(
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                    .common
+                    .fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4344,15 +4363,18 @@ pub unsafe extern "C" fn zend_parse_arg_number_slow(
     mut dest: *mut *mut zval,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!(*executor_globals.current_execute_data)
-        .prev_execute_data
-        .is_null()
-        && !(*(*executor_globals.current_execute_data).prev_execute_data)
-            .func
-            .is_null()
-        && crate::zend_type_core::parse_strict_types((*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                    .common
+                    .fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4376,7 +4398,7 @@ pub unsafe extern "C" fn zend_parse_arg_number_slow(
     } else if crate::zend_type_core::parse_arg_number_slow_decision(zval_get_type(arg) as ::core::ffi::c_int) == crate::zend_type_core::ParseNumberSlowDecision::Zero {
         if crate::zend_type_core::parse_null_deprecated_needed(zval_get_type(arg) as ::core::ffi::c_int)
             && !zend_null_arg_deprecated(
-                b"int|float\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::parse_fallback_number().as_ptr() as *const ::core::ffi::c_char,
                 arg_num,
             )
         {
@@ -4401,22 +4423,25 @@ pub unsafe extern "C" fn zend_parse_arg_number_or_str_slow(
     mut dest: *mut *mut zval,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!(*executor_globals.current_execute_data)
-        .prev_execute_data
-        .is_null()
-        && !(*(*executor_globals.current_execute_data).prev_execute_data)
-            .func
-            .is_null()
-        && crate::zend_type_core::parse_strict_types((*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                    .common
+                    .fn_flags,
+            ),
+    )
     {
         return false_0 != 0;
     }
     if crate::zend_type_core::parse_arg_number_or_str_decision(zval_get_type(arg) as ::core::ffi::c_int) == crate::zend_type_core::ParseNumberSlowDecision::Zero {
         if crate::zend_type_core::parse_null_deprecated_needed(zval_get_type(arg) as ::core::ffi::c_int)
             && !zend_null_arg_deprecated(
-                b"string|int|float\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::parse_fallback_string_number().as_ptr() as *const ::core::ffi::c_char,
                 arg_num,
             )
         {
@@ -4468,7 +4493,7 @@ pub unsafe extern "C" fn zend_parse_arg_str_weak(
     if crate::zend_type_core::parse_arg_str_weak_decision(zval_get_type(arg) as ::core::ffi::c_int) == crate::zend_type_core::ParseStrWeakDecision::Convert {
         if crate::zend_type_core::parse_null_deprecated_needed(zval_get_type(arg) as ::core::ffi::c_int)
             && !zend_null_arg_deprecated(
-                b"string\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::parse_fallback_string().as_ptr() as *const ::core::ffi::c_char,
                 arg_num,
             )
         {
@@ -4477,7 +4502,7 @@ pub unsafe extern "C" fn zend_parse_arg_str_weak(
         if zval_get_type(arg) as ::core::ffi::c_int != IS_STRING {
             _convert_to_string(arg as *mut zval);
         }
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::parse_exception_pending(executor_globals.exception.is_null()) {
             return 0 as ::core::ffi::c_int != 0;
         }
         *dest = (*arg).value.str_0 as *mut zend_string;
@@ -4516,15 +4541,18 @@ pub unsafe extern "C" fn zend_parse_arg_str_slow(
     mut dest: *mut *mut zend_string,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!(*executor_globals.current_execute_data)
-        .prev_execute_data
-        .is_null()
-        && !(*(*executor_globals.current_execute_data).prev_execute_data)
-            .func
-            .is_null()
-        && crate::zend_type_core::parse_strict_types((*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                    .common
+                    .fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4536,11 +4564,16 @@ pub unsafe extern "C" fn zend_flf_parse_arg_str_slow(
     mut dest: *mut *mut zend_string,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!executor_globals.current_execute_data.is_null()
-        && !(*executor_globals.current_execute_data).func.is_null()
-        && crate::zend_type_core::parse_strict_types((*(*executor_globals.current_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !executor_globals.current_execute_data.is_null(),
+        !executor_globals.current_execute_data.is_null()
+            && !(*executor_globals.current_execute_data).func.is_null(),
+        !executor_globals.current_execute_data.is_null()
+            && !(*executor_globals.current_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*executor_globals.current_execute_data).func).common.fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
@@ -4553,27 +4586,36 @@ pub unsafe extern "C" fn zend_parse_arg_str_or_long_slow(
     mut dest_long: *mut zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
-    if (!(*executor_globals.current_execute_data)
-        .prev_execute_data
-        .is_null()
-        && !(*(*executor_globals.current_execute_data).prev_execute_data)
-            .func
-            .is_null()
-        && crate::zend_type_core::parse_strict_types((*(*(*executor_globals.current_execute_data).prev_execute_data).func)
-            .common
-            .fn_flags))
+    if crate::zend_type_core::parse_strict_slow_reject(
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
+        !(*executor_globals.current_execute_data).prev_execute_data.is_null()
+            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+            && crate::zend_type_core::parse_strict_types(
+                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                    .common
+                    .fn_flags,
+            ),
+    )
     {
         return 0 as ::core::ffi::c_int != 0;
     }
-    if zend_parse_arg_long_weak(arg, dest_long, arg_num) {
-        *dest_str = ::core::ptr::null_mut::<zend_string>();
-        return 1 as ::core::ffi::c_int != 0;
-    } else if zend_parse_arg_str_weak(arg, dest_str, arg_num) {
-        *dest_long = 0 as zend_long;
-        return 1 as ::core::ffi::c_int != 0;
-    } else {
-        return 0 as ::core::ffi::c_int != 0;
-    };
+    let long_ok = zend_parse_arg_long_weak(arg, dest_long, arg_num);
+    let str_ok = !long_ok && zend_parse_arg_str_weak(arg, dest_str, arg_num);
+    match crate::zend_type_core::parse_str_or_long_decision(long_ok, str_ok) {
+        crate::zend_type_core::StrOrLongDecision::Long => {
+            *dest_str = ::core::ptr::null_mut::<zend_string>();
+            return 1 as ::core::ffi::c_int != 0;
+        }
+        crate::zend_type_core::StrOrLongDecision::Str => {
+            *dest_long = 0 as zend_long;
+            return 1 as ::core::ffi::c_int != 0;
+        }
+        crate::zend_type_core::StrOrLongDecision::Fail => {
+            return 0 as ::core::ffi::c_int != 0;
+        }
+    }
 }
 unsafe extern "C" fn zend_parse_arg_impl(
     mut arg: *mut zval,
