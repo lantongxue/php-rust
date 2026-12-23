@@ -3245,7 +3245,7 @@ unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashT
             tmp = _z;
             let fresh1 = i;
             i = i + 1;
-            if fresh1 > 0 as ::core::ffi::c_int {
+            if crate::zend_print_core::print_flat_separator(fresh1) {
                 smart_str_appendc(buf, ',' as i32 as ::core::ffi::c_char);
             }
             smart_str_appendc(buf, '[' as i32 as ::core::ffi::c_char);
@@ -3254,7 +3254,11 @@ unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashT
             } else {
                 smart_str_append_unsigned(buf, num_key);
             }
-            smart_str_appends(buf, b"] => \0" as *const u8 as *const ::core::ffi::c_char);
+            smart_str_appends(
+                buf,
+                crate::zend_print_core::print_hash_arrow().as_ptr()
+                    as *const ::core::ffi::c_char,
+            );
             zend_print_flat_zval_r_to_buf(buf, tmp);
         }
         _count = _count.wrapping_sub(1);
@@ -3302,16 +3306,21 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
     mut buf: *mut smart_str,
     mut expr: *mut zval,
 ) {
-    match zval_get_type(expr) as ::core::ffi::c_int {
-        IS_ARRAY => {
-            smart_str_appends(buf, b"Array (\0" as *const u8 as *const ::core::ffi::c_char);
+    match crate::zend_print_core::print_flat_kind(zval_get_type(expr) as i32) {
+        crate::zend_print_core::PrintFlatKind::Array => {
+            smart_str_appends(
+                buf,
+                crate::zend_print_core::print_flat_array_header().as_ptr()
+                    as *const ::core::ffi::c_char,
+            );
             if zval_gc_flags((*(*expr).value.arr).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0 {
                 if zval_gc_flags((*(*expr).value.arr).gc.u.type_info) & GC_PROTECTED as uint32_t
                     != 0
                 {
                     smart_str_appends(
                         buf,
-                        b" *RECURSION*\0" as *const u8 as *const ::core::ffi::c_char,
+                        crate::zend_print_core::print_recursion_marker().as_ptr()
+                            as *const ::core::ffi::c_char,
                     );
                     return;
                 }
@@ -3327,7 +3336,7 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
                         as uint32_t;
             }
         }
-        IS_OBJECT => {
+        crate::zend_print_core::PrintFlatKind::Object => {
             let mut properties: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
             let mut class_name: *mut zend_string =
                 (*(*(*expr).value.obj).handlers)
@@ -3336,7 +3345,8 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
             smart_str_append(buf, class_name);
             smart_str_appends(
                 buf,
-                b" Object (\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_print_core::print_flat_object_suffix().as_ptr()
+                    as *const ::core::ffi::c_char,
             );
             zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             if zval_gc_flags((*(*expr).value.counted).gc.u.type_info) & GC_PROTECTED as uint32_t
@@ -3344,7 +3354,8 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
             {
                 smart_str_appends(
                     buf,
-                    b" *RECURSION*\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::zend_print_core::print_recursion_marker().as_ptr()
+                        as *const ::core::ffi::c_char,
                 );
                 return;
             }
@@ -3364,13 +3375,13 @@ pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
             }
             smart_str_appendc(buf, ')' as i32 as ::core::ffi::c_char);
         }
-        IS_REFERENCE => {
+        crate::zend_print_core::PrintFlatKind::Reference => {
             zend_print_flat_zval_r_to_buf(buf, &raw mut (*(*expr).value.ref_0).val);
         }
-        IS_STRING => {
+        crate::zend_print_core::PrintFlatKind::String => {
             smart_str_append(buf, (*expr).value.str_0);
         }
-        _ => {
+        crate::zend_print_core::PrintFlatKind::Other => {
             let mut str: *mut zend_string = zval_get_string_func(expr as *mut zval);
             smart_str_append(buf, str);
             zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);

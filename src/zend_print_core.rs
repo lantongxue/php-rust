@@ -118,10 +118,48 @@ pub fn print_hash_colon() -> &'static [u8] {
     b":\0"
 }
 
+/// print_flat_hash separator decision: entries after the first
+/// (counter before increment > 0) are preceded by ','.
+pub fn print_flat_separator(index_before: i32) -> bool {
+    index_before > 0
+}
+
+/// zend_print_flat_zval_r_to_buf fixed literals
+/// (NUL-terminated). Recursion marker reuses
+/// print_recursion_marker.
+pub fn print_flat_array_header() -> &'static [u8] {
+    b"Array (\0"
+}
+
+pub fn print_flat_object_suffix() -> &'static [u8] {
+    b" Object (\0"
+}
+
+/// zend_print_flat_zval_r_to_buf type dispatch.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PrintFlatKind {
+    Array,
+    Object,
+    Reference,
+    String,
+    Other,
+}
+
+pub fn print_flat_kind(zval_type: i32) -> PrintFlatKind {
+    match zval_type {
+        7 => PrintFlatKind::Array,     // IS_ARRAY
+        8 => PrintFlatKind::Object,    // IS_OBJECT
+        10 => PrintFlatKind::Reference, // IS_REFERENCE
+        6 => PrintFlatKind::String,    // IS_STRING
+        _ => PrintFlatKind::Other,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
-        print_array_header, print_hash_arrow, print_hash_close, print_hash_colon,
+        print_array_header, print_flat_array_header, print_flat_kind,
+        print_flat_object_suffix, print_flat_separator, PrintFlatKind, print_hash_arrow, print_hash_close, print_hash_colon,
         print_hash_key, print_hash_newline, print_hash_open, print_visibility,
         print_visibility_literal, PrintHashKey, PrintVisibility, print_object_suffix, print_object_suffix_literal,
         print_recursion_marker, PrintObjectSuffix,
@@ -168,5 +206,20 @@ mod tests {
         assert_eq!(print_hash_arrow(), b"] => \0");
         assert_eq!(print_hash_newline(), b"\n\0");
         assert_eq!(print_hash_colon(), b":\0");
+    }
+
+    #[test]
+    fn print_flat_vectors() {
+        assert!(!print_flat_separator(0));
+        assert!(print_flat_separator(1));
+        assert!(print_flat_separator(9));
+        assert_eq!(print_flat_array_header(), b"Array (\0");
+        assert_eq!(print_flat_object_suffix(), b" Object (\0");
+        assert_eq!(print_flat_kind(7), PrintFlatKind::Array);
+        assert_eq!(print_flat_kind(8), PrintFlatKind::Object);
+        assert_eq!(print_flat_kind(10), PrintFlatKind::Reference);
+        assert_eq!(print_flat_kind(6), PrintFlatKind::String);
+        assert_eq!(print_flat_kind(4), PrintFlatKind::Other);
+        assert_eq!(print_flat_kind(0), PrintFlatKind::Other);
     }
 }
