@@ -3026,77 +3026,20 @@ unsafe extern "C" fn php_filter_validate_domain_ex(
     mut domain: *const zend_string,
     mut flags: zend_long,
 ) -> bool {
-    let mut e: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut s: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut t: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut l: size_t = 0;
-    let mut hostname: ::core::ffi::c_int = (flags & FILTER_FLAG_HOSTNAME as zend_long)
-        as ::core::ffi::c_int;
-    let mut i: ::core::ffi::c_uchar = 1 as ::core::ffi::c_uchar;
-    s = &raw const (*domain).val as *const ::core::ffi::c_char;
-    l = (*domain).len;
-    e = s.offset(l as isize);
-    t = e.offset(-(1 as ::core::ffi::c_int as isize));
-    if l > 0 as size_t && *t as ::core::ffi::c_int == '.' as i32 {
-        e = t;
-        l = l.wrapping_sub(1);
-    }
-    if l > 253 as size_t {
-        return false_0 != 0;
-    }
-    if *s as ::core::ffi::c_int == '.' as i32
-        || hostname != 0
-            && *(*__ctype_b_loc())
-                .offset(*s as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
+    let slice = ::core::slice::from_raw_parts(
+        &raw const (*domain).val as *const u8,
+        (*domain).len,
+    );
+    let table = *__ctype_b_loc();
+    crate::validate_core::validate_domain(
+        slice,
+        flags & FILTER_FLAG_HOSTNAME as zend_long != 0,
+        |c: u8| {
+            *table.offset(c as isize)
                 & _ISalnum as ::core::ffi::c_int as ::core::ffi::c_ushort
-                    as ::core::ffi::c_int == 0
-    {
-        return false_0 != 0;
-    }
-    while s < e {
-        if *s as ::core::ffi::c_int == '.' as i32 {
-            if *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == '.' as i32
-                || hostname != 0
-                    && (*(*__ctype_b_loc())
-                        .offset(
-                            *s.offset(-(1 as ::core::ffi::c_int) as isize)
-                                as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
-                        ) as ::core::ffi::c_int
-                        & _ISalnum as ::core::ffi::c_int as ::core::ffi::c_ushort
-                            as ::core::ffi::c_int == 0
-                        || *(*__ctype_b_loc())
-                            .offset(
-                                *s.offset(1 as ::core::ffi::c_int as isize)
-                                    as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
-                            ) as ::core::ffi::c_int
-                            & _ISalnum as ::core::ffi::c_int as ::core::ffi::c_ushort
-                                as ::core::ffi::c_int == 0)
-            {
-                return false_0 != 0;
-            }
-            i = 1 as ::core::ffi::c_uchar;
-        } else {
-            if i as ::core::ffi::c_int > 63 as ::core::ffi::c_int
-                || hostname != 0
-                    && (*s as ::core::ffi::c_int != '-' as i32
-                        || *s.offset(1 as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_int == '\0' as i32)
-                    && *(*__ctype_b_loc())
-                        .offset(
-                            *s as ::core::ffi::c_uchar as ::core::ffi::c_int as isize,
-                        ) as ::core::ffi::c_int
-                        & _ISalnum as ::core::ffi::c_int as ::core::ffi::c_ushort
-                            as ::core::ffi::c_int == 0
-            {
-                return false_0 != 0;
-            }
-            i = i.wrapping_add(1);
-        }
-        s = s.offset(1);
-    }
-    return true_0 != 0;
+                != 0
+        },
+    )
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_domain(
@@ -3124,67 +3067,36 @@ pub unsafe extern "C" fn php_filter_validate_domain(
     return SUCCESS;
 }
 unsafe extern "C" fn is_userinfo_valid(mut str: *const zend_string) -> bool {
-    let mut p: *const ::core::ffi::c_char = &raw const (*str).val
-        as *const ::core::ffi::c_char;
-    while (p.offset_from(&raw const (*str).val as *const ::core::ffi::c_char)
-        as ::core::ffi::c_long as size_t) < (*str).len
-    {
-        static mut valid: *const ::core::ffi::c_char = b"-._~!$&'()*+,;=:\0" as *const u8
-            as *const ::core::ffi::c_char;
-        if *(*__ctype_b_loc())
-            .offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int
-            & _ISalpha as ::core::ffi::c_int as ::core::ffi::c_ushort
-                as ::core::ffi::c_int != 0
-            || *(*__ctype_b_loc())
-                .offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
-                & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                    as ::core::ffi::c_int != 0
-            || !strchr(valid, *p as ::core::ffi::c_int).is_null()
-        {
-            p = p.offset(1);
-        } else if *p as ::core::ffi::c_int == '%' as i32
-            && p.offset_from(&raw const (*str).val as *const ::core::ffi::c_char)
-                as ::core::ffi::c_long as size_t <= (*str).len.wrapping_sub(3 as size_t)
-            && *(*__ctype_b_loc())
-                .offset(
-                    *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar
-                        as ::core::ffi::c_int as isize,
-                ) as ::core::ffi::c_int
-                & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                    as ::core::ffi::c_int != 0
-            && *(*__ctype_b_loc())
-                .offset(
-                    *p.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar
-                        as ::core::ffi::c_int as isize,
-                ) as ::core::ffi::c_int
-                & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                    as ::core::ffi::c_int != 0
-        {
-            p = p.offset(3 as ::core::ffi::c_int as isize);
-        } else {
-            return false_0 != 0
-        }
-    }
-    return true_0 != 0;
+    let slice = ::core::slice::from_raw_parts(
+        &raw const (*str).val as *const u8,
+        (*str).len,
+    );
+    let table = *__ctype_b_loc();
+    let pred = |mask: ::core::ffi::c_ushort| {
+        move |c: u8| *table.offset(c as isize) & mask != 0
+    };
+    crate::validate_core::is_userinfo_valid(
+        slice,
+        pred(_ISalpha as ::core::ffi::c_int as ::core::ffi::c_ushort),
+        pred(_ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort),
+        pred(_ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort),
+    )
 }
 unsafe extern "C" fn php_filter_is_valid_ipv6_hostname(
     mut s: *const zend_string,
 ) -> bool {
-    let mut e: *const ::core::ffi::c_char = (&raw const (*s).val
-        as *const ::core::ffi::c_char)
-        .offset((*s).len as isize);
-    let mut t: *const ::core::ffi::c_char = e
-        .offset(-(1 as ::core::ffi::c_int as isize));
-    return *(&raw const (*s).val as *const ::core::ffi::c_char) as ::core::ffi::c_int
-        == '[' as i32 && *t as ::core::ffi::c_int == ']' as i32
-        && _php_filter_validate_ipv6(
-            (&raw const (*s).val as *const ::core::ffi::c_char)
-                .offset(1 as ::core::ffi::c_int as isize),
-            (*s).len.wrapping_sub(2 as size_t),
+    let slice = ::core::slice::from_raw_parts(
+        &raw const (*s).val as *const u8,
+        (*s).len,
+    );
+    match crate::validate_core::ipv6_hostname_inner(slice) {
+        Some(inner) => _php_filter_validate_ipv6(
+            inner.as_ptr() as *const ::core::ffi::c_char,
+            inner.len(),
             ::core::ptr::null_mut::<::core::ffi::c_int>(),
-        ) as ::core::ffi::c_int != 0;
+        ),
+        None => false,
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_url(
