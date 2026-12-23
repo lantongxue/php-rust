@@ -4593,22 +4593,21 @@ unsafe extern "C" fn zend_parse_arg_impl(
     let mut check_null: bool = 0 as ::core::ffi::c_int != 0;
     let mut separate: bool = 0 as ::core::ffi::c_int != 0;
     let mut real_arg: *mut zval = arg;
-    if (zval_get_type(arg) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::is_reference_type(zval_get_type(arg) as ::core::ffi::c_int) {
         arg = &raw mut (*(*arg).value.ref_0).val as *mut zval;
     }
     loop {
-        if *spec_walk as ::core::ffi::c_int == '/' as i32 {
+        if crate::zend_type_core::parse_spec_modifier_decision(*spec_walk as ::core::ffi::c_int)
+            == crate::zend_type_core::SpecModifierDecision::Separate
+        {
             let mut _zv: *mut zval = arg;
             if zval_get_type(_zv) as ::core::ffi::c_int == IS_ARRAY {
                 let mut __zv: *mut zval = _zv;
                 let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-                if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
-                    as ::core::ffi::c_long
-                    != 0
-                {
+                if crate::zend_type_core::parse_arg_separate_dup(
+                    zval_get_type(_zv) as ::core::ffi::c_int,
+                    zend_gc_refcount(&raw mut (*_arr).gc),
+                ) {
                     let mut __arr: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
                     let mut __z: *mut zval = __zv;
                     (*__z).value.arr = __arr as *mut zend_array;
@@ -4619,7 +4618,10 @@ unsafe extern "C" fn zend_parse_arg_impl(
             real_arg = arg;
             separate = 1 as ::core::ffi::c_int != 0;
         } else {
-            if !(*spec_walk as ::core::ffi::c_int == '!' as i32) {
+            if crate::zend_type_core::parse_spec_modifier_decision(
+                *spec_walk as ::core::ffi::c_int,
+            ) != crate::zend_type_core::SpecModifierDecision::CheckNull
+            {
                 break;
             }
             check_null = 1 as ::core::ffi::c_int != 0;

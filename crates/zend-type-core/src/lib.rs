@@ -1732,6 +1732,23 @@ pub fn parse_arg_count_error_parts(
     (qualifier, bound, plural)
 }
 
+
+/// zend_parse_arg_impl spec modifier step: '/' separates
+/// (array dup when refcount > 1), '!' allows null, any
+/// other byte ends the modifier scan.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SpecModifierDecision { Separate, CheckNull, Break }
+pub fn parse_spec_modifier_decision(c: i32) -> SpecModifierDecision {
+    match c {
+        47 => SpecModifierDecision::Separate, // /
+        33 => SpecModifierDecision::CheckNull, // !
+        _ => SpecModifierDecision::Break,
+    }
+}
+pub fn parse_arg_separate_dup(arg_type: i32, refcount: u32) -> bool {
+    arg_type == 7 && refcount > 1 // IS_ARRAY
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2553,5 +2570,17 @@ mod tests {
         assert_eq!(parse_arg_count_error_parts(0, 2, 3), (&b"at least\0"[..], 2, &b"s\0"[..]));
         assert_eq!(parse_arg_count_error_parts(5, 1, 3), (&b"at most\0"[..], 3, &b"s\0"[..]));
         assert_eq!(parse_arg_count_error_parts(5, 0, 1), (&b"at most\0"[..], 1, &b"\0"[..]));
+    }
+
+    #[test]
+    fn parse_spec_modifier_vectors() {
+        use super::{parse_spec_modifier_decision, parse_arg_separate_dup, SpecModifierDecision as D};
+        assert_eq!(parse_spec_modifier_decision(47), D::Separate);
+        assert_eq!(parse_spec_modifier_decision(33), D::CheckNull);
+        assert_eq!(parse_spec_modifier_decision(108), D::Break);
+        assert_eq!(parse_spec_modifier_decision(0), D::Break);
+        assert!(parse_arg_separate_dup(7, 2));
+        assert!(!parse_arg_separate_dup(7, 1));
+        assert!(!parse_arg_separate_dup(6, 5));
     }
 }
