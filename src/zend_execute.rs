@@ -3105,12 +3105,16 @@ unsafe extern "C" fn fast_is_not_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> bool {
-    if zval_get_type(op1) as ::core::ffi::c_int != zval_get_type(op2) as ::core::ffi::c_int {
-        return 1 as ::core::ffi::c_int != 0;
-    } else if zval_get_type(op1) as ::core::ffi::c_int <= IS_TRUE {
-        return 0 as ::core::ffi::c_int != 0;
+    // pure-Rust line: shortcut decision in forbid zend-type-core.
+    use crate::zend_type_core::NotIdenticalDecision;
+    match crate::zend_type_core::not_identical_fast_decision(
+        zval_get_type(op1) as ::core::ffi::c_int,
+        zval_get_type(op2) as ::core::ffi::c_int,
+    ) {
+        NotIdenticalDecision::NotIdentical => true,
+        NotIdenticalDecision::Identical => false,
+        NotIdenticalDecision::Defer => !zend_is_identical(op1, op2),
     }
-    return !zend_is_identical(op1, op2);
 }
 #[inline(always)]
 unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {

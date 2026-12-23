@@ -395,12 +395,34 @@ pub fn convert_decision(target: i32, src: i32) -> ConvertDecision {
     }
 }
 
+/// fast_is_not_identical_function shortcut: differing types
+/// are not identical, equal types up to IS_TRUE (undef/null/
+/// false/true) are identical, everything else defers to
+/// zend_is_identical in the adapter.
+#[derive(Debug, PartialEq)]
+pub enum NotIdenticalDecision {
+    NotIdentical,
+    Identical,
+    Defer,
+}
+
+pub fn not_identical_fast_decision(type1: i32, type2: i32) -> NotIdenticalDecision {
+    if type1 != type2 {
+        NotIdenticalDecision::NotIdentical
+    } else if type1 <= 3 {
+        // IS_TRUE
+        NotIdenticalDecision::Identical
+    } else {
+        NotIdenticalDecision::Defer
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-        compare_long_long, compare_slow_decision, convert_decision, identical_decision, is_true_value, legacy_type_known_id,
-        type_name_by_const, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, IsTrueDecision, IsTrueInput,
+        compare_long_long, compare_slow_decision, convert_decision, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision,
+        type_name_by_const, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
     };
 
     #[test]
@@ -604,5 +626,18 @@ mod tests {
         assert_eq!(convert_decision(8, 10), Reference);
         assert_eq!(convert_decision(8, 5), ScalarToObject);
         assert_eq!(convert_decision(8, 6), ScalarToObject);
+    }
+    #[test]
+    fn not_identical_vectors() {
+        use NotIdenticalDecision::*;
+        assert_eq!(not_identical_fast_decision(4, 5), NotIdentical);
+        assert_eq!(not_identical_fast_decision(2, 3), NotIdentical);
+        assert_eq!(not_identical_fast_decision(0, 0), Identical);
+        assert_eq!(not_identical_fast_decision(1, 1), Identical);
+        assert_eq!(not_identical_fast_decision(2, 2), Identical);
+        assert_eq!(not_identical_fast_decision(3, 3), Identical);
+        assert_eq!(not_identical_fast_decision(4, 4), Defer);
+        assert_eq!(not_identical_fast_decision(6, 6), Defer);
+        assert_eq!(not_identical_fast_decision(10, 10), Defer);
     }
 }
