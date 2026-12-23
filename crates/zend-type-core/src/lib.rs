@@ -2246,6 +2246,24 @@ pub fn handler_restore_decision(stack_empty: bool) -> HandlerRestore {
 }
 pub fn handler_none_args_rejected(num_args: u32) -> bool { num_args != 0 }
 
+
+/// class/interface/trait/enum_exists flag pairs
+/// (zend_builtin_functions.c): (required, skipped) ce_flags.
+/// ZEND_ACC_INTERFACE=1<<0, TRAIT=1<<1, LINKED=1<<3,
+/// ENUM=1<<28. class_exists requires LINKED and skips
+/// interfaces/traits; the others require their own flag
+/// (interface also LINKED) and skip nothing.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ExistsKind { Class, Interface, Trait, Enum }
+pub fn exists_kind_flags(kind: ExistsKind) -> (i32, i32) {
+    match kind {
+        ExistsKind::Class => (1 << 3, (1 << 0) | (1 << 1)),
+        ExistsKind::Interface => ((1 << 3) | (1 << 0), 0),
+        ExistsKind::Trait => (1 << 1, 0),
+        ExistsKind::Enum => (1 << 28, 0),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3329,6 +3347,15 @@ mod tests {
         assert_eq!(rd(false), R::PopStack);
         assert!(!na(0));
         assert!(na(1));
+    }
+
+    #[test]
+    fn exists_kind_vectors() {
+        use super::{exists_kind_flags as f, ExistsKind as K};
+        assert_eq!(f(K::Class), (8, 3));
+        assert_eq!(f(K::Interface), (9, 0));
+        assert_eq!(f(K::Trait), (2, 0));
+        assert_eq!(f(K::Enum), (1 << 28, 0));
     }
 
 }

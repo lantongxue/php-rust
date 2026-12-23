@@ -6692,8 +6692,8 @@ pub unsafe extern "C" fn zif_class_exists(
     class_exists_impl(
         execute_data,
         return_value,
-        ZEND_ACC_LINKED,
-        ZEND_ACC_INTERFACE | ZEND_ACC_TRAIT,
+        crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).0,
+        crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).1,
     );
 }
 #[no_mangle]
@@ -6738,8 +6738,8 @@ pub unsafe extern "C" fn zflf_class_exists_1(mut return_value: *mut zval, mut ar
                 return_value,
                 name,
                 true_0 != 0,
-                ZEND_ACC_LINKED,
-                ZEND_ACC_INTERFACE | ZEND_ACC_TRAIT,
+                crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).0,
+                crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).1,
             );
         }
         _ => {}
@@ -6805,8 +6805,8 @@ pub unsafe extern "C" fn zflf_class_exists_2(
                     return_value,
                     name,
                     autoload,
-                    ZEND_ACC_LINKED,
-                    ZEND_ACC_INTERFACE | ZEND_ACC_TRAIT,
+                    crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).0,
+                    crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Class).1,
                 );
             }
         }
@@ -6824,8 +6824,8 @@ pub unsafe extern "C" fn zif_interface_exists(
     class_exists_impl(
         execute_data,
         return_value,
-        ZEND_ACC_LINKED | ZEND_ACC_INTERFACE,
-        0 as ::core::ffi::c_int,
+        crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Interface).0,
+        crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Interface).1,
     );
 }
 #[no_mangle]
@@ -6836,8 +6836,8 @@ pub unsafe extern "C" fn zif_trait_exists(
     class_exists_impl(
         execute_data,
         return_value,
-        ZEND_ACC_TRAIT,
-        0 as ::core::ffi::c_int,
+        crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Trait).0,
+        crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Trait).1,
     );
 }
 #[no_mangle]
@@ -6848,8 +6848,8 @@ pub unsafe extern "C" fn zif_enum_exists(
     class_exists_impl(
         execute_data,
         return_value,
-        ZEND_ACC_ENUM,
-        0 as ::core::ffi::c_int,
+        crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Enum).0,
+        crate::zend_type_core::exists_kind_flags(crate::zend_type_core::ExistsKind::Enum).1,
     );
 }
 #[no_mangle]
