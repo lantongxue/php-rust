@@ -9468,7 +9468,9 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
         last_call = call;
         call = (*call).prev_execute_data;
     }
-    while !call.is_null() && (limit == 0 as ::core::ffi::c_int || frameno < limit) {
+    while !call.is_null()
+        && crate::zend_type_core::backtrace_frame_within_limit(limit, frameno)
+    {
         if (*call).func.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             call = zend_generator_check_placeholder_frame(call);
         }
@@ -9492,11 +9494,9 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
         }
         if (*(*call).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
             let mut opline: *const zend_op = (*call).opline;
-            if (*opline).opcode as ::core::ffi::c_int >= ZEND_FRAMELESS_ICALL_0
-                && (*opline).opcode as ::core::ffi::c_int <= ZEND_FRAMELESS_ICALL_3
-            {
-                let mut num_args: ::core::ffi::c_int =
-                    (*opline).opcode as ::core::ffi::c_int - ZEND_FRAMELESS_ICALL_0;
+            if let Some(num_args) = crate::zend_type_core::backtrace_frameless_num_args(
+                (*opline).opcode as ::core::ffi::c_int,
+            ) {
                 if num_args >= 1 as ::core::ffi::c_int {
                     let mut arg: *mut zval = zend_get_zval_ptr(
                         opline,
@@ -9669,9 +9669,7 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                                                     );
                                                 }
                                             }
-                                            if options & DEBUG_BACKTRACE_IGNORE_ARGS
-                                                == 0 as ::core::ffi::c_int
-                                            {
+                                            if crate::zend_type_core::backtrace_collect_args(options) {
                                                 let mut args: *mut HashTable = if 0 != 0 {
                                                     if 8 as ::core::ffi::c_int as uint32_t
                                                         <= HT_MIN_SIZE as uint32_t
@@ -9945,7 +9943,7 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                     &raw mut tmp,
                     1 as ::core::ffi::c_int != 0,
                 );
-                if options & DEBUG_BACKTRACE_PROVIDE_OBJECT != 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::backtrace_provide_object(options) {
                     let mut __z_17: *mut zval = &raw mut tmp;
                     let mut __o: *mut zend_object = object;
                     zend_gc_addref(&raw mut (*__o).gc);
@@ -9999,7 +9997,7 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
                     1 as ::core::ffi::c_int != 0,
                 );
             }
-            if options & DEBUG_BACKTRACE_IGNORE_ARGS == 0 as ::core::ffi::c_int
+            if crate::zend_type_core::backtrace_collect_args(options)
                 && (*func).type_0 as ::core::ffi::c_int != ZEND_EVAL_CODE
             {
                 if !debug_backtrace_get_args(call, &raw mut tmp) as ::core::ffi::c_int
@@ -10161,19 +10159,23 @@ pub unsafe extern "C" fn zend_fetch_debug_backtrace(
         {
             return;
         }
-        if ((*call).This.u1.type_info
-            & ((1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int) as uint32_t
-            == ((1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int
-                | (0 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int) as uint32_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-            && !fake_frame
-            && !prev.is_null()
-            && !(*prev).func.is_null()
-            && (*(*prev).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
-            && (*(*prev).opline).opcode as ::core::ffi::c_int == ZEND_INCLUDE_OR_EVAL
-        {
+        if crate::zend_type_core::backtrace_fake_frame(
+            (*call).This.u1.type_info,
+            fake_frame,
+            !prev.is_null()
+                && !(*prev).func.is_null()
+                && (*(*prev).func).common.type_0 as ::core::ffi::c_int
+                    != ZEND_INTERNAL_FUNCTION,
+            if !prev.is_null()
+                && !(*prev).func.is_null()
+                && (*(*prev).func).common.type_0 as ::core::ffi::c_int
+                    != ZEND_INTERNAL_FUNCTION
+            {
+                (*(*prev).opline).opcode as ::core::ffi::c_int
+            } else {
+                -1
+            },
+        ) {
             fake_frame = 1 as ::core::ffi::c_int != 0;
         } else {
             fake_frame = 0 as ::core::ffi::c_int != 0;

@@ -3122,6 +3122,45 @@ pub fn object_var_key(
 /// get_included_files: only named entries are reported.
 pub fn included_file_included(has_key: bool) -> bool { has_key }
 
+
+/// debug_backtrace options: PROVIDE_OBJECT (1) and
+/// IGNORE_ARGS (2); args are collected only without
+/// IGNORE_ARGS.
+pub fn backtrace_provide_object(options: i32) -> bool { options & 1 != 0 }
+pub fn backtrace_ignore_args(options: i32) -> bool { options & 2 != 0 }
+pub fn backtrace_collect_args(options: i32) -> bool { options & 2 == 0 }
+/// Frame limit: 0 means unlimited.
+pub fn backtrace_frame_within_limit(limit: i32, frameno: i32) -> bool {
+    limit == 0 || frameno < limit
+}
+/// Frameless internal calls: opcodes 204..=207 encode
+/// 0..=3 arguments.
+pub fn backtrace_frameless_num_args(opcode: i32) -> Option<i32> {
+    if (204..=207).contains(&opcode) {
+        Some(opcode - 204)
+    } else {
+        None
+    }
+}
+/// Include/eval fake-frame gate: the call frame carries
+/// exactly the (1<<17) type_info bit of the (1<<16|1<<17)
+/// mask, is not already a fake frame, and the previous
+/// frame is a user function executing INCLUDE_OR_EVAL
+/// (73). Pointer/opcode facts are passed in; the adapter
+/// only reads the opcode when the previous frame exists
+/// with a user function, as in the original short-circuit.
+pub fn backtrace_fake_frame(
+    this_type_info: u32,
+    already_fake: bool,
+    prev_is_user_func: bool,
+    prev_opcode: i32,
+) -> bool {
+    this_type_info & ((1 << 16) | (1 << 17)) == (1 << 17)
+        && !already_fake
+        && prev_is_user_func
+        && prev_opcode == 73
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4630,5 +4669,25 @@ mod tests {
         assert_eq!(k(true, true, 0), K::Symtable);
         assert_eq!(k(true, false, b'x'), K::Symtable);
         assert!(inc(true) && !inc(false));
+    }
+
+    #[test]
+    fn backtrace_vectors() {
+        use super::{backtrace_provide_object as po, backtrace_ignore_args as ia,
+            backtrace_collect_args as ca, backtrace_frame_within_limit as wl,
+            backtrace_frameless_num_args as fl, backtrace_fake_frame as ff};
+        assert!(po(1) && po(3) && !po(0) && !po(2));
+        assert!(ia(2) && ia(3) && !ia(1));
+        assert!(ca(0) && ca(1) && !ca(2));
+        assert!(wl(0, 100) && wl(2, 1) && !wl(2, 2) && !wl(-1, 0));
+        assert_eq!(fl(204), Some(0));
+        assert_eq!(fl(207), Some(3));
+        assert_eq!(fl(203), None);
+        assert_eq!(fl(208), None);
+        assert!(ff(1 << 17, false, true, 73));
+        assert!(!ff((1 << 16) | (1 << 17), false, true, 73));
+        assert!(!ff(1 << 17, true, true, 73));
+        assert!(!ff(1 << 17, false, false, 73));
+        assert!(!ff(1 << 17, false, true, 72));
     }
 }
