@@ -5533,11 +5533,10 @@ pub unsafe extern "C" fn mod_function(
             if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             }
-            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op1) as i32,
+                &|| (*(*(*op1).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op1).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -5585,11 +5584,10 @@ pub unsafe extern "C" fn mod_function(
             if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
                 op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
             }
-            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op2) as i32,
+                &|| (*(*(*op2).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op2).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -5973,11 +5971,10 @@ pub unsafe extern "C" fn bitwise_or_function(
         }
         crate::zend_type_core::LongOperandDecision::Slow => {
             let mut failed: bool = false;
-            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op1) as i32,
+                &|| (*(*(*op1).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op1).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -6013,11 +6010,10 @@ pub unsafe extern "C" fn bitwise_or_function(
         }
         crate::zend_type_core::LongOperandDecision::Slow => {
             let mut failed_0: bool = false;
-            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op2) as i32,
+                &|| (*(*(*op2).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op2).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -6153,11 +6149,10 @@ pub unsafe extern "C" fn bitwise_and_function(
         }
         crate::zend_type_core::LongOperandDecision::Slow => {
             let mut failed: bool = false;
-            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op1) as i32,
+                &|| (*(*(*op1).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op1).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -6193,11 +6188,10 @@ pub unsafe extern "C" fn bitwise_and_function(
         }
         crate::zend_type_core::LongOperandDecision::Slow => {
             let mut failed_0: bool = false;
-            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op2) as i32,
+                &|| (*(*(*op2).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op2).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -6333,11 +6327,10 @@ pub unsafe extern "C" fn bitwise_xor_function(
         }
         crate::zend_type_core::LongOperandDecision::Slow => {
             let mut failed: bool = false;
-            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op1) as i32,
+                &|| (*(*(*op1).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op1).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -6373,11 +6366,10 @@ pub unsafe extern "C" fn bitwise_xor_function(
         }
         crate::zend_type_core::LongOperandDecision::Slow => {
             let mut failed_0: bool = false;
-            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op2) as i32,
+                &|| (*(*(*op2).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op2).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -6441,15 +6433,13 @@ pub unsafe extern "C" fn shift_left_function(
             if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             }
-            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op1) as i32,
+                &|| (*(*(*op1).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op1).value.obj).handlers)
                         .do_operation
-                        .expect("non-null function pointer")(
-                        7 as uint8_t,
+                        .expect("non-null function pointer")(6 as uint8_t,
                         result as *mut zval,
                         op1 as *mut zval,
                         op2 as *mut zval,
@@ -6461,7 +6451,7 @@ pub unsafe extern "C" fn shift_left_function(
             op1_lval = zendi_try_get_long(op1, &raw mut failed);
             if failed as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_binop_error(
-                    b">>\0" as *const u8 as *const ::core::ffi::c_char,
+                    b"<<\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
                     op2,
                 );
@@ -6493,15 +6483,13 @@ pub unsafe extern "C" fn shift_left_function(
             if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
                 op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
             }
-            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op2) as i32,
+                &|| (*(*(*op2).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op2).value.obj).handlers)
                         .do_operation
-                        .expect("non-null function pointer")(
-                        7 as uint8_t,
+                        .expect("non-null function pointer")(6 as uint8_t,
                         result as *mut zval,
                         op1 as *mut zval,
                         op2 as *mut zval,
@@ -6513,7 +6501,7 @@ pub unsafe extern "C" fn shift_left_function(
             op2_lval = zendi_try_get_long(op2, &raw mut failed_0);
             if failed_0 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_binop_error(
-                    b">>\0" as *const u8 as *const ::core::ffi::c_char,
+                    b"<<\0" as *const u8 as *const ::core::ffi::c_char,
                     op1,
                     op2,
                 );
@@ -6589,11 +6577,10 @@ pub unsafe extern "C" fn shift_right_function(
             if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             }
-            if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op1) as i32,
+                &|| (*(*(*op1).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op1).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(
@@ -6641,11 +6628,10 @@ pub unsafe extern "C" fn shift_right_function(
             if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
                 op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
             }
-            if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                && (SUCCESS as ::core::ffi::c_int
+            if crate::zend_type_core::object_do_operation_applies(
+                zval_get_type(op2) as i32,
+                &|| (*(*(*op2).value.obj).handlers).do_operation.is_some(),
+            ) && (SUCCESS as ::core::ffi::c_int
                     == (*(*(*op2).value.obj).handlers)
                         .do_operation
                         .expect("non-null function pointer")(

@@ -860,9 +860,22 @@ pub fn binop_do_operation_decision(
     }
 }
 
+/// Single-operand object dispatch (mod/bitwise/shift slow
+/// paths, boolean/concat variants): the operand's
+/// do_operation handler is tried only when the operand is an
+/// object that has one. `has_do_operation` is consulted only
+/// for IS_OBJECT, preserving the adapter's short-circuit
+/// handler dereference.
+pub fn object_do_operation_applies(
+    zval_type: i32,
+    has_do_operation: &dyn Fn() -> bool,
+) -> bool {
+    zval_type == 8 && has_do_operation() // IS_OBJECT
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1293,5 +1306,16 @@ mod tests {
         let calls = std::cell::Cell::new(0);
         assert_eq!(binop_do_operation_decision(8, 8, &|_| { calls.set(calls.get()+1); true }), Op1);
         assert_eq!(calls.get(), 1);
+    }
+
+    #[test]
+    fn object_do_operation_vectors() {
+        assert!(object_do_operation_applies(8, &|| true));
+        assert!(!object_do_operation_applies(8, &|| false));
+        for t in [0, 1, 4, 6, 7, 10] {
+            let calls = std::cell::Cell::new(0);
+            assert!(!object_do_operation_applies(t, &|| { calls.set(calls.get()+1); true }));
+            assert_eq!(calls.get(), 0);
+        }
     }
 }
