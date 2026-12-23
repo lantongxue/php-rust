@@ -3556,153 +3556,15 @@ pub unsafe extern "C" fn zif_parse_url(
     }
     php_url_free(resource);
 }
-unsafe extern "C" fn php_htoi_single(mut x: ::core::ffi::c_uchar) -> ::core::ffi::c_uint {
-    return (9 as ::core::ffi::c_int * (x as ::core::ffi::c_int >> 6 as ::core::ffi::c_int)
-        + (x as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)) as ::core::ffi::c_uint;
-}
-unsafe extern "C" fn php_htoi(mut s: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
-    let mut value: ::core::ffi::c_int = 0;
-    let mut c: ::core::ffi::c_uchar = 0;
-    c = *(s as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize);
-    value = php_htoi_single(c).wrapping_mul(16 as ::core::ffi::c_uint) as ::core::ffi::c_int;
-    c = *(s as *mut ::core::ffi::c_uchar).offset(1 as ::core::ffi::c_int as isize);
-    value = (value as ::core::ffi::c_uint).wrapping_add(php_htoi_single(c)) as ::core::ffi::c_int
-        as ::core::ffi::c_int;
-    return value;
-}
-static mut hexchars: [::core::ffi::c_uchar; 17] = unsafe {
-    ::core::mem::transmute::<[u8; 17], [::core::ffi::c_uchar; 17]>(*b"0123456789ABCDEF\0")
-};
-#[inline(always)]
 unsafe extern "C" fn php_url_encode_impl(
     mut to: *mut ::core::ffi::c_uchar,
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut raw: bool,
 ) -> size_t {
-    let mut c: ::core::ffi::c_uchar = 0;
-    let mut from: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-    let mut end: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
-    let mut to_init: *const ::core::ffi::c_uchar = to;
-    from = s as *mut ::core::ffi::c_uchar;
-    end = (s as *mut ::core::ffi::c_uchar).offset(len as isize);
-    #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-    while end.offset_from(from) > 16 {
-        let mut mask: __m128i = _mm_setzero_si128();
-        let mut bits: uint32_t = 0;
-        let _A: __m128i =
-            _mm_set1_epi8(('A' as i32 - 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let Z_: __m128i =
-            _mm_set1_epi8(('Z' as i32 + 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let _a: __m128i =
-            _mm_set1_epi8(('a' as i32 - 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let z_: __m128i =
-            _mm_set1_epi8(('z' as i32 + 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let _zero: __m128i =
-            _mm_set1_epi8(('0' as i32 - 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let nine_: __m128i =
-            _mm_set1_epi8(('9' as i32 + 1 as ::core::ffi::c_int) as ::core::ffi::c_char) as __m128i;
-        let dot: __m128i = _mm_set1_epi8('.' as i32 as ::core::ffi::c_char) as __m128i;
-        let minus: __m128i = _mm_set1_epi8('-' as i32 as ::core::ffi::c_char) as __m128i;
-        let under: __m128i = _mm_set1_epi8('_' as i32 as ::core::ffi::c_char) as __m128i;
-        let mut in_0: __m128i = _mm_loadu_si128(from as *mut __m128i);
-        let mut gt: __m128i = _mm_cmpgt_epi8(in_0, _A);
-        let mut lt: __m128i = _mm_cmplt_epi8(in_0, Z_);
-        mask = _mm_and_si128(lt, gt);
-        gt = _mm_cmpgt_epi8(in_0, _a);
-        lt = _mm_cmplt_epi8(in_0, z_);
-        mask = _mm_or_si128(mask, _mm_and_si128(lt, gt));
-        gt = _mm_cmpgt_epi8(in_0, _zero);
-        lt = _mm_cmplt_epi8(in_0, nine_);
-        mask = _mm_or_si128(mask, _mm_and_si128(lt, gt));
-        mask = _mm_or_si128(mask, _mm_cmpeq_epi8(in_0, dot));
-        mask = _mm_or_si128(mask, _mm_cmpeq_epi8(in_0, minus));
-        mask = _mm_or_si128(mask, _mm_cmpeq_epi8(in_0, under));
-        if !raw {
-            let blank: __m128i = _mm_set1_epi8(' ' as i32 as ::core::ffi::c_char) as __m128i;
-            let mut eq: __m128i = _mm_cmpeq_epi8(in_0, blank);
-            if _mm_movemask_epi8(eq) != 0 {
-                in_0 = _mm_add_epi8(
-                    in_0,
-                    _mm_and_si128(
-                        eq,
-                        _mm_set1_epi8(('+' as i32 - ' ' as i32) as ::core::ffi::c_char),
-                    ),
-                );
-                mask = _mm_or_si128(mask, eq);
-            }
-        }
-        if raw {
-            let wavy: __m128i = _mm_set1_epi8('~' as i32 as ::core::ffi::c_char) as __m128i;
-            mask = _mm_or_si128(mask, _mm_cmpeq_epi8(in_0, wavy));
-        }
-        bits = _mm_movemask_epi8(mask) as uint32_t;
-        if bits & 0xffff as uint32_t == 0xffff as uint32_t {
-            _mm_storeu_si128(to as *mut __m128i_u, in_0);
-            to = to.offset(16 as ::core::ffi::c_int as isize);
-        } else {
-            let mut xmm: [::core::ffi::c_uchar; 16] = [0; 16];
-            _mm_storeu_si128(
-                &raw mut xmm as *mut ::core::ffi::c_uchar as *mut __m128i_u,
-                in_0,
-            );
-            let mut i: size_t = 0 as size_t;
-            while i < ::core::mem::size_of::<[::core::ffi::c_uchar; 16]>() as usize {
-                if bits & ((0x1 as ::core::ffi::c_int) << i) as uint32_t != 0 {
-                    let fresh8 = to;
-                    to = to.offset(1);
-                    *fresh8 = xmm[i as usize];
-                } else {
-                    let fresh9 = to;
-                    to = to.offset(1);
-                    *fresh9 = '%' as i32 as ::core::ffi::c_uchar;
-                    let fresh10 = to;
-                    to = to.offset(1);
-                    *fresh10 = hexchars[(xmm[i as usize] as ::core::ffi::c_int
-                        >> 4 as ::core::ffi::c_int)
-                        as usize];
-                    let fresh11 = to;
-                    to = to.offset(1);
-                    *fresh11 = hexchars[(xmm[i as usize] as ::core::ffi::c_int
-                        & 0xf as ::core::ffi::c_int)
-                        as usize];
-                }
-                i = i.wrapping_add(1);
-            }
-        }
-        from = from.offset(16 as ::core::ffi::c_int as isize);
-    }
-    while from < end {
-        let fresh12 = from;
-        from = from.offset(1);
-        c = *fresh12;
-        if !raw && c as ::core::ffi::c_int == ' ' as i32 {
-            let fresh13 = to;
-            to = to.offset(1);
-            *fresh13 = '+' as i32 as ::core::ffi::c_uchar;
-        } else if (c as ::core::ffi::c_int) < '0' as i32
-            && c as ::core::ffi::c_int != '-' as i32
-            && c as ::core::ffi::c_int != '.' as i32
-            || (c as ::core::ffi::c_int) < 'A' as i32 && c as ::core::ffi::c_int > '9' as i32
-            || c as ::core::ffi::c_int > 'Z' as i32
-                && (c as ::core::ffi::c_int) < 'a' as i32
-                && c as ::core::ffi::c_int != '_' as i32
-            || c as ::core::ffi::c_int > 'z' as i32
-                && (!raw || c as ::core::ffi::c_int != '~' as i32)
-        {
-            *to.offset(0 as ::core::ffi::c_int as isize) = '%' as i32 as ::core::ffi::c_uchar;
-            *to.offset(1 as ::core::ffi::c_int as isize) =
-                hexchars[(c as ::core::ffi::c_int >> 4 as ::core::ffi::c_int) as usize];
-            *to.offset(2 as ::core::ffi::c_int as isize) =
-                hexchars[(c as ::core::ffi::c_int & 15 as ::core::ffi::c_int) as usize];
-            to = to.offset(3 as ::core::ffi::c_int as isize);
-        } else {
-            let fresh14 = to;
-            to = to.offset(1);
-            *fresh14 = c;
-        }
-    }
-    return to.offset_from(to_init) as size_t;
+    let src = ::core::slice::from_raw_parts(s as *const u8, len);
+    let out = ::core::slice::from_raw_parts_mut(to, len.saturating_mul(3));
+    crate::url_core::url_encode(src, raw, out) as size_t
 }
 #[inline(always)]
 unsafe extern "C" fn php_url_encode_helper(
@@ -3886,40 +3748,15 @@ pub unsafe extern "C" fn php_url_decode_ex(
     mut src: *const ::core::ffi::c_char,
     mut src_len: size_t,
 ) -> size_t {
-    let mut dest_start: *mut ::core::ffi::c_char = dest;
-    let mut data: *const ::core::ffi::c_char = src;
-    loop {
-        let fresh6 = src_len;
-        src_len = src_len.wrapping_sub(1);
-        if !(fresh6 != 0) {
-            break;
-        }
-        if *data as ::core::ffi::c_int == '+' as i32 {
-            *dest = ' ' as i32 as ::core::ffi::c_char;
-        } else if *data as ::core::ffi::c_int == '%' as i32
-            && src_len >= 2 as size_t
-            && *(*__ctype_b_loc()).offset(*data.offset(1 as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_uchar
-                as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                != 0
-            && *(*__ctype_b_loc()).offset(*data.offset(2 as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_uchar
-                as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                != 0
-        {
-            *dest = php_htoi(data.offset(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_char;
-            data = data.offset(2 as ::core::ffi::c_int as isize);
-            src_len = src_len.wrapping_sub(2 as size_t);
-        } else {
-            *dest = *data;
-        }
-        data = data.offset(1);
-        dest = dest.offset(1);
+    if dest as *const ::core::ffi::c_char != src {
+        ::core::ptr::copy_nonoverlapping(src, dest, src_len);
     }
-    *dest = '\0' as i32 as ::core::ffi::c_char;
-    return dest.offset_from(dest_start) as ::core::ffi::c_long as size_t;
+    let buf = ::core::slice::from_raw_parts_mut(dest as *mut u8, src_len);
+    crate::url_core::url_decode_in_place(buf, true, |c| {
+        *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
+            != 0
+    }) as size_t
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_url_decode(
@@ -4104,38 +3941,15 @@ pub unsafe extern "C" fn php_raw_url_decode_ex(
     mut src: *const ::core::ffi::c_char,
     mut src_len: size_t,
 ) -> size_t {
-    let mut dest_start: *mut ::core::ffi::c_char = dest;
-    let mut data: *const ::core::ffi::c_char = src;
-    loop {
-        let fresh7 = src_len;
-        src_len = src_len.wrapping_sub(1);
-        if !(fresh7 != 0) {
-            break;
-        }
-        if *data as ::core::ffi::c_int == '%' as i32
-            && src_len >= 2 as size_t
-            && *(*__ctype_b_loc()).offset(*data.offset(1 as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_uchar
-                as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                != 0
-            && *(*__ctype_b_loc()).offset(*data.offset(2 as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_uchar
-                as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                != 0
-        {
-            *dest = php_htoi(data.offset(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_char;
-            data = data.offset(2 as ::core::ffi::c_int as isize);
-            src_len = src_len.wrapping_sub(2 as size_t);
-        } else {
-            *dest = *data;
-        }
-        data = data.offset(1);
-        dest = dest.offset(1);
+    if dest as *const ::core::ffi::c_char != src {
+        ::core::ptr::copy_nonoverlapping(src, dest, src_len);
     }
-    *dest = '\0' as i32 as ::core::ffi::c_char;
-    return dest.offset_from(dest_start) as ::core::ffi::c_long as size_t;
+    let buf = ::core::slice::from_raw_parts_mut(dest as *mut u8, src_len);
+    crate::url_core::url_decode_in_place(buf, false, |c| {
+        *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
+            != 0
+    }) as size_t
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_raw_url_decode(

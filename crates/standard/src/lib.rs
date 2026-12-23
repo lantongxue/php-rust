@@ -83,3 +83,4 @@ pub mod similar_text_core;
 pub mod byte_map_core;
 pub mod byte_span_core;
 pub mod math_core;
+pub mod url_core;
