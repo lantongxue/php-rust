@@ -4012,8 +4012,10 @@ pub unsafe extern "C" fn zend_parse_arg_class(
     mut check_null: bool,
 ) -> bool {
     let mut ce_base: *mut zend_class_entry = *pce;
-    if check_null as ::core::ffi::c_int != 0 && zval_get_type(arg) as ::core::ffi::c_int == IS_NULL
-    {
+    if crate::zend_type_core::parse_arg_class_null_ok(
+        check_null,
+        zval_get_type(arg) as ::core::ffi::c_int,
+    ) {
         *pce = ::core::ptr::null_mut::<zend_class_entry>();
         return 1 as ::core::ffi::c_int != 0;
     }
@@ -4022,23 +4024,25 @@ pub unsafe extern "C" fn zend_parse_arg_class(
         return 0 as ::core::ffi::c_int != 0;
     }
     *pce = zend_lookup_class((*arg).value.str_0 as *mut zend_string);
-    if !ce_base.is_null() {
-        if (*pce).is_null() || !instanceof_function(*pce, ce_base) {
+    if crate::zend_type_core::parse_arg_class_base_error(
+        ce_base.is_null(),
+        (*pce).is_null(),
+        ce_base.is_null() || (*pce).is_null() || instanceof_function(*pce, ce_base),
+    ) {
             zend_argument_type_error(
                 num,
-                b"must be a class name derived from %s, %s given\0" as *const u8
+                crate::zend_type_core::parse_arg_class_derived_format().as_ptr()
                     as *const ::core::ffi::c_char,
                 &raw mut (*(*ce_base).name).val as *mut ::core::ffi::c_char,
                 &raw mut (*(*arg).value.str_0).val as *mut ::core::ffi::c_char,
             );
             *pce = ::core::ptr::null_mut::<zend_class_entry>();
-            return 0 as ::core::ffi::c_int != 0;
-        }
+        return 0 as ::core::ffi::c_int != 0;
     }
-    if (*pce).is_null() {
+    if crate::zend_type_core::parse_arg_class_valid_error((*pce).is_null()) {
         zend_argument_type_error(
             num,
-            b"must be a valid class name, %s given\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::parse_arg_class_valid_format().as_ptr() as *const ::core::ffi::c_char,
             &raw mut (*(*arg).value.str_0).val as *mut ::core::ffi::c_char,
         );
         return 0 as ::core::ffi::c_int != 0;
@@ -4050,48 +4054,40 @@ unsafe extern "C" fn zend_null_arg_deprecated(
     mut arg_num: uint32_t,
 ) -> bool {
     let mut func: *mut zend_function = zend_active_function();
-    let mut arg_offset: uint32_t = arg_num.wrapping_sub(1 as uint32_t);
-    if arg_offset >= (*func).common.num_args {
-        arg_offset = (*func).common.num_args;
-    }
+    let mut arg_offset: uint32_t =
+        crate::zend_type_core::null_arg_offset(arg_num, (*func).common.num_args);
     let mut arg_info: *mut zend_arg_info =
         (*func).common.arg_info.offset(arg_offset as isize) as *mut zend_arg_info;
     let mut func_name: *mut zend_string = get_active_function_or_method_name();
     let mut arg_name: *const ::core::ffi::c_char = get_active_function_arg_name(arg_num);
     let mut type_str: *mut zend_string = zend_type_to_string((*arg_info).type_0);
-    let mut type_0: *const ::core::ffi::c_char = if !type_str.is_null() {
+    let mut type_0: *const ::core::ffi::c_char = if !crate::zend_type_core::null_arg_use_fallback_type(type_str.is_null()) {
         &raw mut (*type_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
     } else {
         fallback_type
     };
     zend_error(
         E_DEPRECATED,
-        b"%s(): Passing null to parameter #%u%s%s%s of type %s is deprecated\0" as *const u8
+        crate::zend_type_core::null_arg_deprecated_format().as_ptr()
             as *const ::core::ffi::c_char,
         &raw mut (*func_name).val as *mut ::core::ffi::c_char,
         arg_num,
-        if !arg_name.is_null() {
-            b" ($\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::null_arg_name_open(!arg_name.is_null()).as_ptr()
+            as *const ::core::ffi::c_char,
         if !arg_name.is_null() {
             arg_name
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if !arg_name.is_null() {
-            b")\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::null_arg_name_close(!arg_name.is_null()).as_ptr()
+            as *const ::core::ffi::c_char,
         type_0,
     );
     zend_string_release(func_name as *mut zend_string);
     if !type_str.is_null() {
         zend_string_release(type_str as *mut zend_string);
     }
-    return executor_globals.exception.is_null();
+    return crate::zend_type_core::null_arg_deprecated_result(executor_globals.exception.is_null());
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_parse_arg_bool_weak(
@@ -4954,13 +4950,12 @@ unsafe extern "C" fn zend_parse_parameters_debug_error(mut msg: *const ::core::f
     };
     zend_error_noreturn(
         E_CORE_ERROR,
-        b"%s%s%s(): %s\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::parse_debug_error_format().as_ptr() as *const ::core::ffi::c_char,
         class_name,
-        if *class_name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0 {
-            b"::\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::parse_debug_separator(
+            *class_name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != 0,
+        )
+        .as_ptr() as *const ::core::ffi::c_char,
         &raw mut (*(*active_function).common.function_name).val as *mut ::core::ffi::c_char,
         msg,
     );

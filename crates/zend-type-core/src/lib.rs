@@ -1917,6 +1917,56 @@ pub fn parse_method_derived_format() -> &'static [u8] {
     b"%s::%s() must be derived from %s::%s()\0"
 }
 
+
+/// zend_parse_arg_class decisions (zend_API.c): null is
+/// accepted only with check_null; with a base class the
+/// looked-up class must exist and derive from it; without
+/// a base it must at least exist.
+pub fn parse_arg_class_null_ok(check_null: bool, arg_type: i32) -> bool {
+    check_null && arg_type == 1 // IS_NULL
+}
+pub fn parse_arg_class_base_error(
+    ce_base_is_null: bool,
+    pce_is_null: bool,
+    instanceof_ok: bool,
+) -> bool {
+    !ce_base_is_null && (pce_is_null || !instanceof_ok)
+}
+pub fn parse_arg_class_valid_error(pce_is_null: bool) -> bool { pce_is_null }
+pub fn parse_arg_class_derived_format() -> &'static [u8] {
+    b"must be a class name derived from %s, %s given\0"
+}
+pub fn parse_arg_class_valid_format() -> &'static [u8] {
+    b"must be a valid class name, %s given\0"
+}
+
+/// zend_null_arg_deprecated parts: arg-info offset clamps
+/// to num_args, the " ($name)" fragments appear only with
+/// a name, the type falls back when arg-info has none,
+/// and the result is whether no exception is pending.
+pub fn null_arg_offset(arg_num: u32, num_args: u32) -> u32 {
+    let offset = arg_num.wrapping_sub(1);
+    if offset >= num_args { num_args } else { offset }
+}
+pub fn null_arg_name_open(has_name: bool) -> &'static [u8] {
+    if has_name { b" ($\0" } else { b"\0" }
+}
+pub fn null_arg_name_close(has_name: bool) -> &'static [u8] {
+    if has_name { b")\0" } else { b"\0" }
+}
+pub fn null_arg_use_fallback_type(type_str_is_null: bool) -> bool { type_str_is_null }
+pub fn null_arg_deprecated_result(exception_is_null: bool) -> bool { exception_is_null }
+pub fn null_arg_deprecated_format() -> &'static [u8] {
+    b"%s(): Passing null to parameter #%u%s%s%s of type %s is deprecated\0"
+}
+
+/// zend_parse_parameters_debug_error: "::" separator only
+/// when the active function has a class scope.
+pub fn parse_debug_separator(has_class_name: bool) -> &'static [u8] {
+    if has_class_name { b"::\0" } else { b"\0" }
+}
+pub fn parse_debug_error_format() -> &'static [u8] { b"%s%s%s(): %s\0" }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2821,6 +2871,30 @@ mod tests {
         assert!(!parse_method_ce_error(false, true));
         assert!(parse_method_ex_error_report(false));
         assert!(!parse_method_ex_error_report(true));
+    }
+
+    #[test]
+    fn parse_arg_class_vectors() {
+        use super::*;
+        assert!(parse_arg_class_null_ok(true, 1));
+        assert!(!parse_arg_class_null_ok(false, 1));
+        assert!(!parse_arg_class_null_ok(true, 6));
+        assert!(parse_arg_class_base_error(false, true, true));
+        assert!(parse_arg_class_base_error(false, false, false));
+        assert!(!parse_arg_class_base_error(false, false, true));
+        assert!(!parse_arg_class_base_error(true, true, false));
+        assert!(parse_arg_class_valid_error(true) && !parse_arg_class_valid_error(false));
+        assert_eq!(null_arg_offset(1, 3), 0);
+        assert_eq!(null_arg_offset(3, 3), 2);
+        assert_eq!(null_arg_offset(9, 3), 3);
+        assert_eq!(null_arg_offset(0, 3), 3);
+        assert_eq!(null_arg_name_open(true), &b" ($\0"[..]);
+        assert_eq!(null_arg_name_open(false), &b"\0"[..]);
+        assert_eq!(null_arg_name_close(true), &b")\0"[..]);
+        assert!(null_arg_use_fallback_type(true) && !null_arg_use_fallback_type(false));
+        assert!(null_arg_deprecated_result(true) && !null_arg_deprecated_result(false));
+        assert_eq!(parse_debug_separator(true), &b"::\0"[..]);
+        assert_eq!(parse_debug_separator(false), &b"\0"[..]);
     }
 
 }
