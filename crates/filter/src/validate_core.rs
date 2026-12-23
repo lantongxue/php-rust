@@ -140,6 +140,375 @@ pub fn ipv6_hostname_inner(s: &[u8]) -> Option<&[u8]> {
     }
 }
 
+/// _php_filter_validate_ipv4 core: writes the four octets into
+/// `ip` (at least 4 slots) as it goes, like the original.
+pub fn validate_ipv4(s: &[u8], ip: &mut [i32]) -> bool {
+    let mut idx = 0;
+    let mut n = 0;
+    while idx < s.len() {
+        if !s[idx].is_ascii_digit() {
+            return false;
+        }
+        let leading_zero = s[idx] == b'0';
+        let mut m = 1;
+        let mut num = (s[idx] - b'0') as i32;
+        idx += 1;
+        while idx < s.len() && s[idx].is_ascii_digit() {
+            num = num * 10 + (s[idx] - b'0') as i32;
+            idx += 1;
+            m += 1;
+            if num > 255 || m > 3 {
+                return false;
+            }
+        }
+        if leading_zero && (num != 0 || m > 1) {
+            return false;
+        }
+        ip[n] = num;
+        n += 1;
+        if n == 4 {
+            return idx == s.len();
+        } else if idx >= s.len() || s[idx] != b'.' {
+            return false;
+        } else {
+            idx += 1;
+        }
+    }
+    false
+}
+
+/// _php_filter_validate_ipv6 core. `ip` is the optional 8-block
+/// output (None from the hostname check), written with the same
+/// partial/compression behaviour as the original.
+pub fn validate_ipv6(s: &[u8], ip: Option<&mut [i32; 8]>) -> bool {
+    let mut ip = ip;
+    let mut compressed_pos: i32 = -1;
+    let mut blocks: i32 = 0;
+    let mut ip4elm = [0i32; 4];
+    let mut has_ipv4 = false;
+    if !s.contains(&b':') {
+        return false;
+    }
+    let mut end = s.len();
+    if let Some(dot) = s.iter().position(|&c| c == b'.') {
+        let mut p = dot;
+        while p > 0 && s[p - 1] != b':' {
+            p -= 1;
+        }
+        if !validate_ipv4(&s[p..], &mut ip4elm) {
+            return false;
+        }
+        end = p;
+        if end < 2 {
+            return false;
+        }
+        if s[p - 2] != b':' {
+            end -= 1;
+        }
+        blocks = 2;
+        has_ipv4 = true;
+    }
+    let mut idx = 0;
+    while idx < end {
+        if s[idx] == b':' {
+            idx += 1;
+            if idx >= end {
+                return false;
+            }
+            if s[idx] == b':' {
+                if compressed_pos >= 0 {
+                    return false;
+                }
+                if let Some(a) = ip.as_deref_mut() {
+                    if blocks < 8 {
+                        a[blocks as usize] = -1;
+                    }
+                }
+                compressed_pos = blocks;
+                blocks += 1;
+                idx += 1;
+                if idx == end {
+                    if blocks > 8 {
+                        return false;
+                    }
+                    break;
+                }
+            } else if idx - 1 == 0 {
+                return false;
+            }
+        }
+        let mut n: u32 = 0;
+        let mut num: u32 = 0;
+        while idx < end {
+            let v = match s[idx] {
+                b'0'..=b'9' => (s[idx] - b'0') as u32,
+                b'a'..=b'f' => (s[idx] - b'a') as u32 + 10,
+                b'A'..=b'F' => (s[idx] - b'A') as u32 + 10,
+                _ => break,
+            };
+            num = num.wrapping_mul(16).wrapping_add(v);
+            n += 1;
+            idx += 1;
+        }
+        if let Some(a) = ip.as_deref_mut() {
+            if blocks < 8 {
+                a[blocks as usize] = num as i32;
+            }
+        }
+        if n < 1 || n > 4 {
+            return false;
+        }
+        blocks += 1;
+        if blocks > 8 {
+            return false;
+        }
+    }
+    if let Some(a) = ip.as_deref_mut() {
+        if has_ipv4 {
+            for slot in a.iter_mut().take(5) {
+                *slot = 0;
+            }
+            a[5] = 0xffff;
+            a[6] = 256 * ip4elm[0] + ip4elm[1];
+            a[7] = 256 * ip4elm[2] + ip4elm[3];
+        } else if compressed_pos >= 0 && blocks <= 8 {
+            let offset = 8 - blocks;
+            let mut i = 7;
+            while i > compressed_pos + offset {
+                a[i as usize] = a[(i - offset) as usize];
+                i -= 1;
+            }
+            let mut i = compressed_pos + offset;
+            while i >= compressed_pos {
+                a[i as usize] = 0;
+                i -= 1;
+            }
+        }
+    }
+    (compressed_pos >= 0 && blocks <= 8) || blocks == 8
+}
+
+/// ipv4_get_status_flags core (range tables verbatim).
+/// Returns (global, reserved, private, in_special_range);
+/// false last element means no special range matched.
+pub fn ipv4_status_flags(ip: &[i32]) -> (bool, bool, bool, bool) {
+    let mut global = false;
+    let mut reserved = false;
+    let mut private = false;
+    if ip[0] == 0 {
+        reserved = true;
+    } else if ip[0] == 0
+        && ip[1] == 0
+        && ip[2] == 0
+        && ip[3] == 0
+    {
+        reserved = true;
+    } else if ip[0] == 10 {
+        private = true;
+    } else if !(ip[0] == 100
+        && ip[1] >= 64
+        && ip[1] <= 127)
+    {
+        if ip[0] == 127 {
+            reserved = true;
+        } else if ip[0]
+            == 169
+            && ip[1] == 254
+        {
+            reserved = true;
+        } else if ip[0]
+            == 172
+            && ip[1] >= 16
+            && ip[1] <= 31
+        {
+            private = true;
+        } else if !(ip[0]
+            == 192
+            && ip[1] == 0
+            && ip[2] == 0)
+        {
+            if !(ip[0]
+                == 192
+                && ip[1]
+                    == 0
+                && ip[2]
+                    == 0
+                && ip[3]
+                    >= 0
+                && ip[3]
+                    <= 7)
+            {
+                if !(ip[0]
+                    == 192
+                    && ip[1]
+                        == 0
+                    && ip[2]
+                        == 2)
+                {
+                    if ip[0]
+                        == 192
+                        && ip[1]
+                            == 88
+                        && ip[2]
+                            == 99
+                    {
+                        global = true;
+                    } else if ip[0]
+                        == 192
+                        && ip[1]
+                            == 168
+                    {
+                        private = true;
+                    } else if !(ip[0]
+                        == 198
+                        && ip[1]
+                            >= 18
+                        && ip[1]
+                            <= 19)
+                    {
+                        if !(ip[0]
+                            == 198
+                            && ip[1]
+                                == 51
+                            && ip[2]
+                                == 100)
+                        {
+                            if !(ip[0]
+                                == 203
+                                && ip[1]
+                                    == 0
+                                && ip[2]
+                                    == 113)
+                            {
+                                if ip[0]
+                                    >= 240
+                                    && ip[1]
+                                        <= 255
+                                {
+                                    reserved = true;
+                                } else if ip[0]
+                                    == 255
+                                    && ip[1]
+                                        == 255
+                                    && ip[2]
+                                        == 255
+                                    && ip[3]
+                                        == 255
+                                {
+                                    reserved = true;
+                                } else {
+                                    return (global, reserved, private, false)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return (global, reserved, private, true);
+}
+
+/// ipv6_get_status_flags core (range tables verbatim).
+/// Returns (global, reserved, private, in_special_range);
+/// false last element means no special range matched.
+pub fn ipv6_status_flags(ip: &[i32]) -> (bool, bool, bool, bool) {
+    let mut global = false;
+    let mut reserved = false;
+    let mut private = false;
+    if ip[0] == 0
+        && ip[1] == 0
+        && ip[2] == 0
+        && ip[3] == 0
+        && ip[4] == 0
+        && ip[5] == 0
+        && ip[6] == 0
+        && ip[7] == 0
+    {
+        reserved = true;
+    } else if ip[0] == 0
+        && ip[1] == 0
+        && ip[2] == 0
+        && ip[3] == 0
+        && ip[4] == 0
+        && ip[5] == 0
+        && ip[6] == 0
+        && ip[7] == 1
+    {
+        reserved = true;
+    } else if ip[0] == 0x64
+        && ip[1] == 0xff9b
+    {
+        global = true;
+    } else if ip[0] == 0
+        && ip[1] == 0
+        && ip[2] == 0
+        && ip[3] == 0
+        && ip[4] == 0
+        && ip[5] == 0xffff
+    {
+        reserved = true;
+    } else if !(ip[0]
+        == 0x100
+        && ip[1] == 0
+        && ip[2] == 0
+        && ip[3] == 0)
+    {
+        if !(ip[0] == 0x2001
+            && ip[1] == 0)
+        {
+            if !(ip[0]
+                == 0x2001
+                && ip[1]
+                    <= 0x1ff)
+            {
+                if !(ip[0]
+                    == 0x2001
+                    && ip[1]
+                        == 0x2
+                    && ip[2]
+                        == 0)
+                {
+                    if !(ip[0]
+                        == 0x2001
+                        && ip[1]
+                            == 0xdb8)
+                    {
+                        if !(ip[0]
+                            == 0x2001
+                            && ip[1]
+                                >= 0x10
+                            && ip[1]
+                                <= 0x1f)
+                        {
+                            if !(ip[0]
+                                == 0x2002)
+                            {
+                                if ip[0]
+                                    >= 0xfc00
+                                    && ip[0]
+                                        <= 0xfdff
+                                {
+                                    private = true;
+                                } else if ip[0]
+                                    >= 0xfe80
+                                    && ip[0]
+                                        <= 0xfebf
+                                {
+                                    reserved = true;
+                                } else {
+                                    return (global, reserved, private, false)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return (global, reserved, private, true);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -220,5 +589,56 @@ mod tests {
         assert_eq!(ipv6_hostname_inner(b"["), None);
         assert_eq!(ipv6_hostname_inner(b""), None);
         assert_eq!(ipv6_hostname_inner(b"[::1"), None);
+    }
+    #[test]
+    fn ipv4_shapes() {
+        let mut ip = [0i32; 8];
+        assert!(validate_ipv4(b"192.168.0.1", &mut ip));
+        assert_eq!(&ip[..4], &[192, 168, 0, 1]);
+        assert!(validate_ipv4(b"0.0.0.0", &mut ip));
+        assert!(validate_ipv4(b"255.255.255.255", &mut ip));
+        assert!(!validate_ipv4(b"256.0.0.1", &mut ip));
+        assert!(!validate_ipv4(b"01.2.3.4", &mut ip));
+        assert!(!validate_ipv4(b"00.2.3.4", &mut ip));
+        assert!(!validate_ipv4(b"1.2.3", &mut ip));
+        assert!(!validate_ipv4(b"1.2.3.4.5", &mut ip));
+        assert!(!validate_ipv4(b"1.2.3.4 ", &mut ip));
+        assert!(!validate_ipv4(b"", &mut ip));
+        assert!(!validate_ipv4(b"1..2.3", &mut ip));
+        assert!(!validate_ipv4(b"1234.1.1.1", &mut ip));
+    }
+
+    #[test]
+    fn ipv6_shapes() {
+        assert!(validate_ipv6(b"::1", None));
+        assert!(validate_ipv6(b"::", None));
+        assert!(validate_ipv6(b"2001:db8::1", None));
+        assert!(validate_ipv6(b"1:2:3:4:5:6:7:8", None));
+        assert!(!validate_ipv6(b"1:2:3:4:5:6:7:8:9", None));
+        assert!(!validate_ipv6(b"1::2::3", None));
+        assert!(!validate_ipv6(b":1:2:3:4:5:6:7:8", None));
+        assert!(!validate_ipv6(b"12345::", None));
+        assert!(!validate_ipv6(b"gggg::", None));
+        assert!(!validate_ipv6(b"1.2.3.4", None));
+        assert!(validate_ipv6(b"::ffff:192.168.0.1", None));
+        assert!(validate_ipv6(b"::192.168.0.1", None));
+        assert!(!validate_ipv6(b"::ffff:999.1.1.1", None));
+        assert!(!validate_ipv6(b"", None));
+        let mut ip = [0i32; 8];
+        assert!(validate_ipv6(b"2001:db8::1", Some(&mut ip)));
+        assert_eq!(ip, [0x2001, 0xdb8, 0, 0, 0, 0, 0, 1]);
+        assert!(validate_ipv6(b"::ffff:192.168.0.1", Some(&mut ip)));
+        assert_eq!(ip, [0, 0, 0, 0, 0, 0xffff, 0xc0a8, 1]);
+    }
+
+    #[test]
+    fn ip_status_flags() {
+        assert_eq!(ipv4_status_flags(&[10, 0, 0, 1]), (false, false, true, true));
+        assert_eq!(ipv4_status_flags(&[192, 168, 1, 1]), (false, false, true, true));
+        assert_eq!(ipv4_status_flags(&[127, 0, 0, 1]), (false, true, false, true));
+        assert_eq!(ipv4_status_flags(&[8, 8, 8, 8]), (false, false, false, false));
+        assert_eq!(ipv6_status_flags(&[0, 0, 0, 0, 0, 0, 0, 1]), (false, true, false, true));
+        assert_eq!(ipv6_status_flags(&[0xfe80, 0, 0, 0, 0, 0, 0, 1]), (false, true, false, true));
+        assert_eq!(ipv6_status_flags(&[0x2001, 0xdb8, 0, 0, 0, 0, 0, 1]), (false, false, false, true));
     }
 }

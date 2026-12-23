@@ -3446,218 +3446,22 @@ unsafe extern "C" fn _php_filter_validate_ipv4(
     mut str_len: size_t,
     mut ip: *mut ::core::ffi::c_int,
 ) -> bool {
-    let mut end: *const ::core::ffi::c_char = str.offset(str_len as isize);
-    let mut num: ::core::ffi::c_int = 0;
-    let mut m: ::core::ffi::c_int = 0;
-    let mut n: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    while str < end {
-        let mut leading_zero: bool = false;
-        if (*str as ::core::ffi::c_int) < '0' as i32
-            || *str as ::core::ffi::c_int > '9' as i32
-        {
-            return false_0 != 0;
-        }
-        leading_zero = *str as ::core::ffi::c_int == '0' as i32;
-        m = 1 as ::core::ffi::c_int;
-        let fresh23 = str;
-        str = str.offset(1);
-        num = *fresh23 as ::core::ffi::c_int - '0' as i32;
-        while str < end
-            && (*str as ::core::ffi::c_int >= '0' as i32
-                && *str as ::core::ffi::c_int <= '9' as i32)
-        {
-            let fresh24 = str;
-            str = str.offset(1);
-            num = num * 10 as ::core::ffi::c_int
-                + (*fresh24 as ::core::ffi::c_int - '0' as i32);
-            if num > 255 as ::core::ffi::c_int
-                || {
-                    m += 1;
-                    m > 3 as ::core::ffi::c_int
-                }
-            {
-                return false_0 != 0;
-            }
-        }
-        if leading_zero as ::core::ffi::c_int != 0
-            && (num != 0 as ::core::ffi::c_int || m > 1 as ::core::ffi::c_int)
-        {
-            return false_0 != 0;
-        }
-        let fresh25 = n;
-        n = n + 1;
-        *ip.offset(fresh25 as isize) = num;
-        if n == 4 as ::core::ffi::c_int {
-            return str == end
-        } else if str >= end
-            || {
-                let fresh26 = str;
-                str = str.offset(1);
-                *fresh26 as ::core::ffi::c_int != '.' as i32
-            }
-        {
-            return false_0 != 0
-        }
-    }
-    return false_0 != 0;
+    let slice = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let out = ::core::slice::from_raw_parts_mut(ip, 4);
+    crate::validate_core::validate_ipv4(slice, out)
 }
 unsafe extern "C" fn _php_filter_validate_ipv6(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ip: *mut ::core::ffi::c_int,
 ) -> bool {
-    let mut compressed_pos: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-    let mut blocks: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut num: ::core::ffi::c_uint = 0;
-    let mut n: ::core::ffi::c_uint = 0;
-    let mut i: ::core::ffi::c_int = 0;
-    let mut ipv4: *const ::core::ffi::c_char = ::core::ptr::null::<
-        ::core::ffi::c_char,
-    >();
-    let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut ip4elm: [::core::ffi::c_int; 4] = [0; 4];
-    let mut s: *const ::core::ffi::c_char = str;
-    if memchr(str as *const ::core::ffi::c_void, ':' as i32, str_len).is_null() {
-        return 0 as ::core::ffi::c_int != 0;
-    }
-    ipv4 = memchr(str as *const ::core::ffi::c_void, '.' as i32, str_len)
-        as *const ::core::ffi::c_char;
-    if !ipv4.is_null() {
-        while ipv4 > str
-            && *ipv4.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
-                != ':' as i32
-        {
-            ipv4 = ipv4.offset(-1);
-        }
-        if !_php_filter_validate_ipv4(
-            ipv4,
-            str_len.wrapping_sub(ipv4.offset_from(str) as ::core::ffi::c_long as size_t),
-            &raw mut ip4elm as *mut ::core::ffi::c_int,
-        ) {
-            return 0 as ::core::ffi::c_int != 0;
-        }
-        str_len = ipv4.offset_from(str) as ::core::ffi::c_long as size_t;
-        if str_len < 2 as size_t {
-            return 0 as ::core::ffi::c_int != 0;
-        }
-        if *ipv4.offset(-(2 as ::core::ffi::c_int) as isize) as ::core::ffi::c_int
-            != ':' as i32
-        {
-            str_len = str_len.wrapping_sub(1);
-        }
-        blocks = 2 as ::core::ffi::c_int;
-    }
-    end = str.offset(str_len as isize);
-    while str < end {
-        if *str as ::core::ffi::c_int == ':' as i32 {
-            str = str.offset(1);
-            if str >= end {
-                return false_0 != 0;
-            }
-            if *str as ::core::ffi::c_int == ':' as i32 {
-                if compressed_pos >= 0 as ::core::ffi::c_int {
-                    return false_0 != 0;
-                }
-                if !ip.is_null() && blocks < 8 as ::core::ffi::c_int {
-                    *ip.offset(blocks as isize) = -(1 as ::core::ffi::c_int);
-                }
-                let fresh19 = blocks;
-                blocks = blocks + 1;
-                compressed_pos = fresh19;
-                str = str.offset(1);
-                if str == end {
-                    if blocks > 8 as ::core::ffi::c_int {
-                        return false_0 != 0;
-                    }
-                    break;
-                }
-            } else if str.offset(-(1 as ::core::ffi::c_int as isize)) == s {
-                return false_0 != 0
-            }
-        }
-        n = 0 as ::core::ffi::c_uint;
-        num = n;
-        while str < end {
-            if *str as ::core::ffi::c_int >= '0' as i32
-                && *str as ::core::ffi::c_int <= '9' as i32
-            {
-                num = (16 as ::core::ffi::c_uint)
-                    .wrapping_mul(num)
-                    .wrapping_add(
-                        (*str as ::core::ffi::c_int - '0' as i32) as ::core::ffi::c_uint,
-                    );
-            } else if *str as ::core::ffi::c_int >= 'a' as i32
-                && *str as ::core::ffi::c_int <= 'f' as i32
-            {
-                num = (16 as ::core::ffi::c_uint)
-                    .wrapping_mul(num)
-                    .wrapping_add(
-                        (*str as ::core::ffi::c_int - 'a' as i32) as ::core::ffi::c_uint,
-                    )
-                    .wrapping_add(10 as ::core::ffi::c_uint);
-            } else {
-                if !(*str as ::core::ffi::c_int >= 'A' as i32
-                    && *str as ::core::ffi::c_int <= 'F' as i32)
-                {
-                    break;
-                }
-                num = (16 as ::core::ffi::c_uint)
-                    .wrapping_mul(num)
-                    .wrapping_add(
-                        (*str as ::core::ffi::c_int - 'A' as i32) as ::core::ffi::c_uint,
-                    )
-                    .wrapping_add(10 as ::core::ffi::c_uint);
-            }
-            n = n.wrapping_add(1);
-            str = str.offset(1);
-        }
-        if !ip.is_null() && blocks < 8 as ::core::ffi::c_int {
-            *ip.offset(blocks as isize) = num as ::core::ffi::c_int;
-        }
-        if n < 1 as ::core::ffi::c_uint || n > 4 as ::core::ffi::c_uint {
-            return false_0 != 0;
-        }
-        blocks += 1;
-        if blocks > 8 as ::core::ffi::c_int {
-            return false_0 != 0;
-        }
-    }
-    if !ip.is_null() && !ipv4.is_null() {
-        i = 0 as ::core::ffi::c_int;
-        while i < 5 as ::core::ffi::c_int {
-            *ip.offset(i as isize) = 0 as ::core::ffi::c_int;
-            i += 1;
-        }
-        let fresh20 = i;
-        i = i + 1;
-        *ip.offset(fresh20 as isize) = 0xffff as ::core::ffi::c_int;
-        let fresh21 = i;
-        i = i + 1;
-        *ip.offset(fresh21 as isize) = 256 as ::core::ffi::c_int
-            * ip4elm[0 as ::core::ffi::c_int as usize]
-            + ip4elm[1 as ::core::ffi::c_int as usize];
-        let fresh22 = i;
-        i = i + 1;
-        *ip.offset(fresh22 as isize) = 256 as ::core::ffi::c_int
-            * ip4elm[2 as ::core::ffi::c_int as usize]
-            + ip4elm[3 as ::core::ffi::c_int as usize];
-    } else if !ip.is_null() && compressed_pos >= 0 as ::core::ffi::c_int
-        && blocks <= 8 as ::core::ffi::c_int
-    {
-        let mut offset: ::core::ffi::c_int = 8 as ::core::ffi::c_int - blocks;
-        i = 7 as ::core::ffi::c_int;
-        while i > compressed_pos + offset {
-            *ip.offset(i as isize) = *ip.offset((i - offset) as isize);
-            i -= 1;
-        }
-        i = compressed_pos + offset;
-        while i >= compressed_pos {
-            *ip.offset(i as isize) = 0 as ::core::ffi::c_int;
-            i -= 1;
-        }
-    }
-    return compressed_pos >= 0 as ::core::ffi::c_int && blocks <= 8 as ::core::ffi::c_int
-        || blocks == 8 as ::core::ffi::c_int;
+    let slice = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let out = if ip.is_null() {
+        None
+    } else {
+        Some(&mut *(ip as *mut [::core::ffi::c_int; 8]))
+    };
+    crate::validate_core::validate_ipv6(slice, out)
 }
 unsafe extern "C" fn ipv4_get_status_flags(
     mut ip: *const ::core::ffi::c_int,
@@ -3665,121 +3469,12 @@ unsafe extern "C" fn ipv4_get_status_flags(
     mut reserved: *mut bool,
     mut private: *mut bool,
 ) -> bool {
-    *global = false_0 != 0;
-    *reserved = false_0 != 0;
-    *private = false_0 != 0;
-    if *ip.offset(0 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int {
-        *reserved = true_0 != 0;
-    } else if *ip.offset(0 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(1 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(2 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(3 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-    {
-        *reserved = true_0 != 0;
-    } else if *ip.offset(0 as ::core::ffi::c_int as isize) == 10 as ::core::ffi::c_int {
-        *private = true_0 != 0;
-    } else if !(*ip.offset(0 as ::core::ffi::c_int as isize) == 100 as ::core::ffi::c_int
-        && *ip.offset(1 as ::core::ffi::c_int as isize) >= 64 as ::core::ffi::c_int
-        && *ip.offset(1 as ::core::ffi::c_int as isize) <= 127 as ::core::ffi::c_int)
-    {
-        if *ip.offset(0 as ::core::ffi::c_int as isize) == 127 as ::core::ffi::c_int {
-            *reserved = true_0 != 0;
-        } else if *ip.offset(0 as ::core::ffi::c_int as isize)
-            == 169 as ::core::ffi::c_int
-            && *ip.offset(1 as ::core::ffi::c_int as isize) == 254 as ::core::ffi::c_int
-        {
-            *reserved = true_0 != 0;
-        } else if *ip.offset(0 as ::core::ffi::c_int as isize)
-            == 172 as ::core::ffi::c_int
-            && *ip.offset(1 as ::core::ffi::c_int as isize) >= 16 as ::core::ffi::c_int
-            && *ip.offset(1 as ::core::ffi::c_int as isize) <= 31 as ::core::ffi::c_int
-        {
-            *private = true_0 != 0;
-        } else if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-            == 192 as ::core::ffi::c_int
-            && *ip.offset(1 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-            && *ip.offset(2 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int)
-        {
-            if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                == 192 as ::core::ffi::c_int
-                && *ip.offset(1 as ::core::ffi::c_int as isize)
-                    == 0 as ::core::ffi::c_int
-                && *ip.offset(2 as ::core::ffi::c_int as isize)
-                    == 0 as ::core::ffi::c_int
-                && *ip.offset(3 as ::core::ffi::c_int as isize)
-                    >= 0 as ::core::ffi::c_int
-                && *ip.offset(3 as ::core::ffi::c_int as isize)
-                    <= 7 as ::core::ffi::c_int)
-            {
-                if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                    == 192 as ::core::ffi::c_int
-                    && *ip.offset(1 as ::core::ffi::c_int as isize)
-                        == 0 as ::core::ffi::c_int
-                    && *ip.offset(2 as ::core::ffi::c_int as isize)
-                        == 2 as ::core::ffi::c_int)
-                {
-                    if *ip.offset(0 as ::core::ffi::c_int as isize)
-                        == 192 as ::core::ffi::c_int
-                        && *ip.offset(1 as ::core::ffi::c_int as isize)
-                            == 88 as ::core::ffi::c_int
-                        && *ip.offset(2 as ::core::ffi::c_int as isize)
-                            == 99 as ::core::ffi::c_int
-                    {
-                        *global = true_0 != 0;
-                    } else if *ip.offset(0 as ::core::ffi::c_int as isize)
-                        == 192 as ::core::ffi::c_int
-                        && *ip.offset(1 as ::core::ffi::c_int as isize)
-                            == 168 as ::core::ffi::c_int
-                    {
-                        *private = true_0 != 0;
-                    } else if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                        == 198 as ::core::ffi::c_int
-                        && *ip.offset(1 as ::core::ffi::c_int as isize)
-                            >= 18 as ::core::ffi::c_int
-                        && *ip.offset(1 as ::core::ffi::c_int as isize)
-                            <= 19 as ::core::ffi::c_int)
-                    {
-                        if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                            == 198 as ::core::ffi::c_int
-                            && *ip.offset(1 as ::core::ffi::c_int as isize)
-                                == 51 as ::core::ffi::c_int
-                            && *ip.offset(2 as ::core::ffi::c_int as isize)
-                                == 100 as ::core::ffi::c_int)
-                        {
-                            if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                                == 203 as ::core::ffi::c_int
-                                && *ip.offset(1 as ::core::ffi::c_int as isize)
-                                    == 0 as ::core::ffi::c_int
-                                && *ip.offset(2 as ::core::ffi::c_int as isize)
-                                    == 113 as ::core::ffi::c_int)
-                            {
-                                if *ip.offset(0 as ::core::ffi::c_int as isize)
-                                    >= 240 as ::core::ffi::c_int
-                                    && *ip.offset(1 as ::core::ffi::c_int as isize)
-                                        <= 255 as ::core::ffi::c_int
-                                {
-                                    *reserved = true_0 != 0;
-                                } else if *ip.offset(0 as ::core::ffi::c_int as isize)
-                                    == 255 as ::core::ffi::c_int
-                                    && *ip.offset(1 as ::core::ffi::c_int as isize)
-                                        == 255 as ::core::ffi::c_int
-                                    && *ip.offset(2 as ::core::ffi::c_int as isize)
-                                        == 255 as ::core::ffi::c_int
-                                    && *ip.offset(3 as ::core::ffi::c_int as isize)
-                                        == 255 as ::core::ffi::c_int
-                                {
-                                    *reserved = true_0 != 0;
-                                } else {
-                                    return false_0 != 0
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return true_0 != 0;
+    let slice = ::core::slice::from_raw_parts(ip, 4);
+    let (g, r, p, ret) = crate::validate_core::ipv4_status_flags(slice);
+    *global = g;
+    *reserved = r;
+    *private = p;
+    ret
 }
 unsafe extern "C" fn ipv6_get_status_flags(
     mut ip: *const ::core::ffi::c_int,
@@ -3787,100 +3482,12 @@ unsafe extern "C" fn ipv6_get_status_flags(
     mut reserved: *mut bool,
     mut private: *mut bool,
 ) -> bool {
-    *global = false_0 != 0;
-    *reserved = false_0 != 0;
-    *private = false_0 != 0;
-    if *ip.offset(0 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(1 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(2 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(3 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(4 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(5 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(6 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(7 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-    {
-        *reserved = true_0 != 0;
-    } else if *ip.offset(0 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(1 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(2 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(3 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(4 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(5 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(6 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(7 as ::core::ffi::c_int as isize) == 1 as ::core::ffi::c_int
-    {
-        *reserved = true_0 != 0;
-    } else if *ip.offset(0 as ::core::ffi::c_int as isize) == 0x64 as ::core::ffi::c_int
-        && *ip.offset(1 as ::core::ffi::c_int as isize) == 0xff9b as ::core::ffi::c_int
-    {
-        *global = true_0 != 0;
-    } else if *ip.offset(0 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(1 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(2 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(3 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(4 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(5 as ::core::ffi::c_int as isize) == 0xffff as ::core::ffi::c_int
-    {
-        *reserved = true_0 != 0;
-    } else if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-        == 0x100 as ::core::ffi::c_int
-        && *ip.offset(1 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(2 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int
-        && *ip.offset(3 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int)
-    {
-        if !(*ip.offset(0 as ::core::ffi::c_int as isize) == 0x2001 as ::core::ffi::c_int
-            && *ip.offset(1 as ::core::ffi::c_int as isize) == 0 as ::core::ffi::c_int)
-        {
-            if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                == 0x2001 as ::core::ffi::c_int
-                && *ip.offset(1 as ::core::ffi::c_int as isize)
-                    <= 0x1ff as ::core::ffi::c_int)
-            {
-                if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                    == 0x2001 as ::core::ffi::c_int
-                    && *ip.offset(1 as ::core::ffi::c_int as isize)
-                        == 0x2 as ::core::ffi::c_int
-                    && *ip.offset(2 as ::core::ffi::c_int as isize)
-                        == 0 as ::core::ffi::c_int)
-                {
-                    if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                        == 0x2001 as ::core::ffi::c_int
-                        && *ip.offset(1 as ::core::ffi::c_int as isize)
-                            == 0xdb8 as ::core::ffi::c_int)
-                    {
-                        if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                            == 0x2001 as ::core::ffi::c_int
-                            && *ip.offset(1 as ::core::ffi::c_int as isize)
-                                >= 0x10 as ::core::ffi::c_int
-                            && *ip.offset(1 as ::core::ffi::c_int as isize)
-                                <= 0x1f as ::core::ffi::c_int)
-                        {
-                            if !(*ip.offset(0 as ::core::ffi::c_int as isize)
-                                == 0x2002 as ::core::ffi::c_int)
-                            {
-                                if *ip.offset(0 as ::core::ffi::c_int as isize)
-                                    >= 0xfc00 as ::core::ffi::c_int
-                                    && *ip.offset(0 as ::core::ffi::c_int as isize)
-                                        <= 0xfdff as ::core::ffi::c_int
-                                {
-                                    *private = true_0 != 0;
-                                } else if *ip.offset(0 as ::core::ffi::c_int as isize)
-                                    >= 0xfe80 as ::core::ffi::c_int
-                                    && *ip.offset(0 as ::core::ffi::c_int as isize)
-                                        <= 0xfebf as ::core::ffi::c_int
-                                {
-                                    *reserved = true_0 != 0;
-                                } else {
-                                    return false_0 != 0
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return true_0 != 0;
+    let slice = ::core::slice::from_raw_parts(ip, 8);
+    let (g, r, p, ret) = crate::validate_core::ipv6_status_flags(slice);
+    *global = g;
+    *reserved = r;
+    *private = p;
+    ret
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_filter_validate_ip(
