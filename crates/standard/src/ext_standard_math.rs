@@ -4453,160 +4453,52 @@ pub unsafe extern "C" fn zif_rad2deg(
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_math_basetolong(
-    mut arg: *mut zval,
-    mut base: ::core::ffi::c_int,
+    arg: *mut zval,
+    base: ::core::ffi::c_int,
 ) -> zend_long {
-    let mut num: zend_long = 0 as zend_long;
-    let mut digit: zend_long = 0;
-    let mut onum: zend_long = 0;
-    let mut i: zend_long = 0;
-    let mut c: ::core::ffi::c_char = 0;
-    let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if zval_get_type(arg) as ::core::ffi::c_int != IS_STRING
         || base < 2 as ::core::ffi::c_int
         || base > 36 as ::core::ffi::c_int
     {
         return 0 as zend_long;
     }
-    s = &raw mut (*(*arg).value.str_0).val as *mut ::core::ffi::c_char;
-    i = (*(*arg).value.str_0).len as zend_long;
-    while i > 0 as zend_long {
-        let fresh18 = s;
-        s = s.offset(1);
-        c = *fresh18;
-        digit = (if c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32 {
-            c as ::core::ffi::c_int - '0' as i32
-        } else if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
-            c as ::core::ffi::c_int - 'A' as i32 + 10 as ::core::ffi::c_int
-        } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {
-            c as ::core::ffi::c_int - 'a' as i32 + 10 as ::core::ffi::c_int
-        } else {
-            base
-        }) as zend_long;
-        if !(digit >= base as zend_long) {
-            onum = num;
-            num = num * base as zend_long + digit;
-            if !(num > onum) {
-                php_error_docref(
-                    ::core::ptr::null::<::core::ffi::c_char>(),
-                    E_WARNING,
-                    b"Number %s is too big to fit in long\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                    s,
-                );
-                return ZEND_LONG_MAX as zend_long;
-            }
+    // SAFETY: arg is a live string zval; the warning suffix
+    // pointer stays inside its NUL-terminated buffer.
+    let bytes = ::core::slice::from_raw_parts(
+        (&raw const (*(*arg).value.str_0).val).cast::<u8>(),
+        (*(*arg).value.str_0).len,
+    );
+    match crate::math_core::base_to_long(bytes, base) {
+        Ok(num) => num,
+        Err(at) => {
+            php_error_docref(
+                ::core::ptr::null::<::core::ffi::c_char>(),
+                E_WARNING,
+                b"Number %s is too big to fit in long\0" as *const u8
+                    as *const ::core::ffi::c_char,
+                bytes.as_ptr().add(at).cast::<::core::ffi::c_char>(),
+            );
+            ZEND_LONG_MAX as zend_long
         }
-        i -= 1;
     }
-    return num;
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_math_basetozval(
-    mut str: *mut zend_string,
-    mut base: ::core::ffi::c_int,
-    mut ret: *mut zval,
+    str: *mut zend_string,
+    base: ::core::ffi::c_int,
+    ret: *mut zval,
 ) {
-    let mut num: zend_long = 0 as zend_long;
-    let mut fnum: ::core::ffi::c_double = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
-    let mut mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut c: ::core::ffi::c_char = 0;
-    let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut e: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut cutoff: zend_long = 0;
-    let mut cutlim: ::core::ffi::c_int = 0;
-    let mut invalidchars: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    s = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    e = s.offset((*str).len as isize);
-    while s < e
-        && *(*__ctype_b_loc()).offset(*s as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int
+    // SAFETY: str is a live zend_string; the space predicate
+    // reads the same locale ctype table as the C original.
+    let bytes = ::core::slice::from_raw_parts(
+        (&raw const (*str).val).cast::<u8>(),
+        (*str).len,
+    );
+    let (value, invalidchars) = crate::math_core::base_to_value(bytes, base, |byte| {
+        *(*__ctype_b_loc()).offset(byte as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             != 0
-    {
-        s = s.offset(1);
-    }
-    while s < e
-        && *(*__ctype_b_loc()).offset(*e.offset(-(1 as ::core::ffi::c_int) as isize)
-            as ::core::ffi::c_uchar as ::core::ffi::c_int
-            as isize) as ::core::ffi::c_int
-            & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-            != 0
-    {
-        e = e.offset(-1);
-    }
-    if e.offset_from(s) as ::core::ffi::c_long >= 2 as ::core::ffi::c_long {
-        if base == 16 as ::core::ffi::c_int
-            && *s.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '0' as i32
-            && (*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'x' as i32
-                || *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'X' as i32)
-        {
-            s = s.offset(2 as ::core::ffi::c_int as isize);
-        }
-        if base == 8 as ::core::ffi::c_int
-            && *s.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '0' as i32
-            && (*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'o' as i32
-                || *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'O' as i32)
-        {
-            s = s.offset(2 as ::core::ffi::c_int as isize);
-        }
-        if base == 2 as ::core::ffi::c_int
-            && *s.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '0' as i32
-            && (*s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'b' as i32
-                || *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == 'B' as i32)
-        {
-            s = s.offset(2 as ::core::ffi::c_int as isize);
-        }
-    }
-    cutoff = (ZEND_LONG_MAX / base as zend_long) as zend_long;
-    cutlim = (ZEND_LONG_MAX % base as zend_long) as ::core::ffi::c_int;
-    while s < e {
-        let fresh19 = s;
-        s = s.offset(1);
-        c = *fresh19;
-        if c as ::core::ffi::c_int >= '0' as i32 && c as ::core::ffi::c_int <= '9' as i32 {
-            c = (c as ::core::ffi::c_int - '0' as i32) as ::core::ffi::c_char;
-        } else if c as ::core::ffi::c_int >= 'A' as i32 && c as ::core::ffi::c_int <= 'Z' as i32 {
-            c = (c as ::core::ffi::c_int - ('A' as i32 - 10 as ::core::ffi::c_int))
-                as ::core::ffi::c_char;
-        } else if c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32 {
-            c = (c as ::core::ffi::c_int - ('a' as i32 - 10 as ::core::ffi::c_int))
-                as ::core::ffi::c_char;
-        } else {
-            invalidchars += 1;
-            continue;
-        }
-        if c as ::core::ffi::c_int >= base {
-            invalidchars += 1;
-        } else {
-            let mut current_block_27: u64;
-            match mode {
-                0 => {
-                    if num < cutoff || num == cutoff && c as ::core::ffi::c_int <= cutlim {
-                        num = num * base as zend_long + c as zend_long;
-                        current_block_27 = 2891135413264362348;
-                    } else {
-                        fnum = num as ::core::ffi::c_double;
-                        mode = 1 as ::core::ffi::c_int;
-                        current_block_27 = 2878796242487177133;
-                    }
-                }
-                1 => {
-                    current_block_27 = 2878796242487177133;
-                }
-                _ => {
-                    current_block_27 = 2891135413264362348;
-                }
-            }
-            match current_block_27 {
-                2878796242487177133 => {
-                    fnum = fnum * base as ::core::ffi::c_double
-                        + c as ::core::ffi::c_int as ::core::ffi::c_double;
-                }
-                _ => {}
-            }
-        }
-    }
+    });
     if invalidchars > 0 as ::core::ffi::c_int {
         zend_error(
             E_DEPRECATED,
@@ -4614,102 +4506,49 @@ pub unsafe extern "C" fn _php_math_basetozval(
                 as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if mode == 1 as ::core::ffi::c_int {
-        let mut __z: *mut zval = ret;
-        (*__z).value.dval = fnum;
-        (*__z).u1.type_info = IS_DOUBLE as uint32_t;
-    } else {
-        let mut __z_0: *mut zval = ret;
-        (*__z_0).value.lval = num;
-        (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    };
+    match value {
+        crate::math_core::BaseValue::Double(fnum) => {
+            (*ret).value.dval = fnum;
+            (*ret).u1.type_info = IS_DOUBLE as uint32_t;
+        }
+        crate::math_core::BaseValue::Long(num) => {
+            (*ret).value.lval = num;
+            (*ret).u1.type_info = IS_LONG as uint32_t;
+        }
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_math_longtobase(
-    mut arg: zend_long,
-    mut base: ::core::ffi::c_int,
+    arg: zend_long,
+    base: ::core::ffi::c_int,
 ) -> *mut zend_string {
-    static mut digits: [::core::ffi::c_char; 37] = unsafe {
-        ::core::mem::transmute::<[u8; 37], [::core::ffi::c_char; 37]>(
-            *b"0123456789abcdefghijklmnopqrstuvwxyz\0",
-        )
-    };
-    let mut buf: [::core::ffi::c_char; 65] = [0; 65];
-    let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut value: zend_ulong = 0;
     if base < 2 as ::core::ffi::c_int || base > 36 as ::core::ffi::c_int {
         return zend_empty_string as *mut zend_string;
     }
-    value = arg as zend_ulong;
-    ptr = (&raw mut buf as *mut ::core::ffi::c_char)
-        .offset(::core::mem::size_of::<[::core::ffi::c_char; 65]>() as usize as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize));
-    end = ptr;
-    *ptr = '\0' as i32 as ::core::ffi::c_char;
-    loop {
-        ptr = ptr.offset(-1);
-        *ptr = digits[value.wrapping_rem(base as zend_ulong) as usize];
-        value = value.wrapping_div(base as zend_ulong);
-        if !(value != 0) {
-            break;
-        }
-    }
-    return zend_string_init(
-        ptr,
-        end.offset_from(ptr) as ::core::ffi::c_long as size_t,
-        0 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
+    let mut buf = [0u8; 64];
+    let len = crate::math_core::long_to_base(arg as zend_ulong, base as u64, &mut buf);
+    zend_string_init(buf.as_ptr().cast(), len, 0 as ::core::ffi::c_int != 0)
+        as *mut zend_string
 }
 #[inline(always)]
 unsafe extern "C" fn _php_math_longtobase_pwr2(
-    mut arg: zend_long,
-    mut base_log2: ::core::ffi::c_int,
+    arg: zend_long,
+    base_log2: ::core::ffi::c_int,
 ) -> *mut zend_string {
-    static mut digits: [::core::ffi::c_char; 37] = unsafe {
-        ::core::mem::transmute::<[u8; 37], [::core::ffi::c_char; 37]>(
-            *b"0123456789abcdefghijklmnopqrstuvwxyz\0",
-        )
-    };
-    let mut value: zend_ulong = 0;
-    let mut len: size_t = 0;
-    let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    value = arg as zend_ulong;
-    if value == 0 as zend_ulong {
-        len = 1 as size_t;
-    } else {
-        len = (::core::mem::size_of::<zend_ulong>() as usize)
-            .wrapping_mul(8 as usize)
-            .wrapping_sub(zend_ulong_nlz(value) as usize)
-            .wrapping_add((base_log2 - 1 as ::core::ffi::c_int) as usize)
-            .wrapping_div(base_log2 as usize) as size_t;
-    }
-    ret = zend_string_alloc(len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
-    ptr = (&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(len as isize);
-    *ptr = '\0' as i32 as ::core::ffi::c_char;
-    loop {
-        ptr = ptr.offset(-1);
-        *ptr = digits[(value
-            & (((1 as ::core::ffi::c_int) << base_log2) - 1 as ::core::ffi::c_int) as zend_ulong)
-            as usize];
-        value >>= base_log2;
-        if !(value != 0) {
-            break;
-        }
-    }
-    return ret;
+    let value = arg as zend_ulong;
+    let len = crate::math_core::long_to_base_pwr2_len(value, base_log2 as usize);
+    let ret = zend_string_alloc(len, 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+    // SAFETY: ret has len+1 bytes; kernel writes len digits.
+    let out = ::core::slice::from_raw_parts_mut((&raw mut (*ret).val).cast::<u8>(), len + 1);
+    crate::math_core::write_long_to_base_pwr2(value, base_log2 as u32, &mut out[..len]);
+    out[len] = 0;
+    ret
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_math_zvaltobase(
-    mut arg: *mut zval,
-    mut base: ::core::ffi::c_int,
+    arg: *mut zval,
+    base: ::core::ffi::c_int,
 ) -> *mut zend_string {
-    static mut digits: [::core::ffi::c_char; 37] = unsafe {
-        ::core::mem::transmute::<[u8; 37], [::core::ffi::c_char; 37]>(
-            *b"0123456789abcdefghijklmnopqrstuvwxyz\0",
-        )
-    };
     if zval_get_type(arg) as ::core::ffi::c_int != IS_LONG
         && zval_get_type(arg) as ::core::ffi::c_int != IS_DOUBLE
         || base < 2 as ::core::ffi::c_int
@@ -4718,10 +4557,7 @@ pub unsafe extern "C" fn _php_math_zvaltobase(
         return zend_empty_string as *mut zend_string;
     }
     if zval_get_type(arg) as ::core::ffi::c_int == IS_DOUBLE {
-        let mut fvalue: ::core::ffi::c_double = floor((*arg).value.dval);
-        let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        let mut buf: [::core::ffi::c_char; 1077] = [0; 1077];
+        let fvalue: ::core::ffi::c_double = floor((*arg).value.dval);
         if fvalue == ::core::f32::INFINITY as ::core::ffi::c_double
             || fvalue == -::core::f32::INFINITY as ::core::ffi::c_double
         {
@@ -4732,29 +4568,12 @@ pub unsafe extern "C" fn _php_math_zvaltobase(
             );
             return ::core::ptr::null_mut::<zend_string>();
         }
-        ptr = (&raw mut buf as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<[::core::ffi::c_char; 1077]>() as usize as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize));
-        end = ptr;
-        *ptr = '\0' as i32 as ::core::ffi::c_char;
-        loop {
-            ptr = ptr.offset(-1);
-            *ptr =
-                digits[fmod(fvalue, base as ::core::ffi::c_double) as ::core::ffi::c_int as usize];
-            fvalue /= base as ::core::ffi::c_double;
-            if !(ptr > &raw mut buf as *mut ::core::ffi::c_char
-                && fabs(fvalue) >= 1 as ::core::ffi::c_int as ::core::ffi::c_double)
-            {
-                break;
-            }
-        }
-        return zend_string_init(
-            ptr,
-            end.offset_from(ptr) as ::core::ffi::c_long as size_t,
-            0 as ::core::ffi::c_int != 0,
-        ) as *mut zend_string;
+        let mut buf = [0u8; 1076];
+        let len = crate::math_core::double_to_base(fvalue, base, &mut buf);
+        return zend_string_init(buf.as_ptr().cast(), len, 0 as ::core::ffi::c_int != 0)
+            as *mut zend_string;
     }
-    return _php_math_longtobase((*arg).value.lval, base);
+    _php_math_longtobase((*arg).value.lval, base)
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_bindec(

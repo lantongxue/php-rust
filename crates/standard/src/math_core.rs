@@ -207,6 +207,165 @@ pub fn math_round(
     }
 }
 
+const BASE_DIGITS: &[u8; 36] = b"0123456789abcdefghijklmnopqrstuvwxyz";
+
+fn base_digit(byte: u8) -> Option<u8> {
+    match byte {
+        b'0'..=b'9' => Some(byte - b'0'),
+        b'A'..=b'Z' => Some(byte - b'A' + 10),
+        b'a'..=b'z' => Some(byte - b'a' + 10),
+        _ => None,
+    }
+}
+
+/// _php_math_basetolong core: digits at/above `base` (and
+/// non-digits) are skipped; on overflow returns Err(index) where
+/// index is just past the digit that overflowed, for the
+/// adapter's "Number %s is too big" warning suffix. Arithmetic
+/// wraps exactly as the C original's signed overflow did in
+/// practice, with the same num > onum check.
+pub fn base_to_long(bytes: &[u8], base: i32) -> Result<i64, usize> {
+    let mut num: i64 = 0;
+    for (i, &byte) in bytes.iter().enumerate() {
+        let digit = i64::from(base_digit(byte).unwrap_or(base as u8));
+        if digit < i64::from(base) {
+            let onum = num;
+            num = num.wrapping_mul(i64::from(base)).wrapping_add(digit);
+            if num <= onum {
+                return Err(i + 1);
+            }
+        }
+    }
+    Ok(num)
+}
+
+pub enum BaseValue {
+    Long(i64),
+    Double(f64),
+}
+
+/// _php_math_basetozval core: trims locale-space (predicate from
+/// the adapter's __ctype_b_loc table) at both ends, strips
+/// 0x/0o/0b prefixes for bases 16/8/2, accumulates in i64 until
+/// the cutoff then switches to f64. Returns the value and the
+/// invalid-character count for the adapter's deprecation.
+pub fn base_to_value(
+    bytes: &[u8],
+    base: i32,
+    is_space: impl Fn(u8) -> bool,
+) -> (BaseValue, i32) {
+    let mut start = 0;
+    let mut end = bytes.len();
+    while start < end && is_space(bytes[start]) {
+        start += 1;
+    }
+    while start < end && is_space(bytes[end - 1]) {
+        end -= 1;
+    }
+    let mut s = &bytes[start..end];
+    if s.len() >= 2 && s[0] == b'0' {
+        let prefix = match base {
+            16 => s[1] == b'x' || s[1] == b'X',
+            8 => s[1] == b'o' || s[1] == b'O',
+            2 => s[1] == b'b' || s[1] == b'B',
+            _ => false,
+        };
+        if prefix {
+            s = &s[2..];
+        }
+    }
+    let cutoff = i64::MAX / i64::from(base);
+    let cutlim = (i64::MAX % i64::from(base)) as i32;
+    let mut num: i64 = 0;
+    let mut fnum: f64 = 0.0;
+    let mut float_mode = false;
+    let mut invalidchars: i32 = 0;
+    for &byte in s {
+        let Some(digit) = base_digit(byte) else {
+            invalidchars += 1;
+            continue;
+        };
+        if i32::from(digit) >= base {
+            invalidchars += 1;
+            continue;
+        }
+        if !float_mode {
+            if num < cutoff || (num == cutoff && i32::from(digit) <= cutlim) {
+                num = num * i64::from(base) + i64::from(digit);
+                continue;
+            }
+            fnum = num as f64;
+            float_mode = true;
+        }
+        fnum = fnum * f64::from(base) + f64::from(digit);
+    }
+    if float_mode {
+        (BaseValue::Double(fnum), invalidchars)
+    } else {
+        (BaseValue::Long(num), invalidchars)
+    }
+}
+
+/// _php_math_longtobase core: writes the base-`base` digits of
+/// `value` (unsigned view, as the C original) at the start of
+/// `out` (at least 64 bytes) and returns their length.
+pub fn long_to_base(mut value: u64, base: u64, out: &mut [u8]) -> usize {
+    let mut rev = [0u8; 64];
+    let mut n = 0;
+    loop {
+        rev[n] = BASE_DIGITS[(value % base) as usize];
+        n += 1;
+        value /= base;
+        if value == 0 {
+            break;
+        }
+    }
+    for i in 0..n {
+        out[i] = rev[n - 1 - i];
+    }
+    n
+}
+
+/// _php_math_longtobase_pwr2 core: digit count for `value` in
+/// base 2^base_log2, matching the C nlz computation.
+pub fn long_to_base_pwr2_len(value: u64, base_log2: usize) -> usize {
+    if value == 0 {
+        1
+    } else {
+        (64 - value.leading_zeros() as usize + base_log2 - 1) / base_log2
+    }
+}
+
+/// Writes exactly `out.len()` base-2^base_log2 digits of `value`
+/// into `out` (adapter sized it with long_to_base_pwr2_len).
+pub fn write_long_to_base_pwr2(mut value: u64, base_log2: u32, out: &mut [u8]) {
+    let mask = (1u64 << base_log2) - 1;
+    for slot in out.iter_mut().rev() {
+        *slot = BASE_DIGITS[(value & mask) as usize];
+        value >>= base_log2;
+    }
+}
+
+/// _php_math_zvaltobase double-path core: writes base-`base`
+/// digits of floor(fvalue) (non-negative by construction of the
+/// caller) into `out` (1076 bytes in the adapter) and returns
+/// their length, with the C loop's buffer-full stop.
+pub fn double_to_base(mut fvalue: f64, base: i32, out: &mut [u8]) -> usize {
+    let mut rev = [0u8; 1076];
+    let mut n = 0;
+    loop {
+        rev[n] = BASE_DIGITS[(fvalue % f64::from(base)) as i32 as usize];
+        n += 1;
+        fvalue /= f64::from(base);
+        if !(n < out.len() && fvalue.abs() >= 1.0) {
+            break;
+        }
+    }
+    out[..n].copy_from_slice(&rev[..n]);
+    out[..n].reverse();
+    n
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -304,5 +463,49 @@ mod tests {
         assert_eq!(intpow10(0), 1.0);
         assert_eq!(intpow10(22), 1e22);
         assert_eq!(intpow10(23), 10f64.powf(23.0)); // libm pow, not the literal
+    }
+
+    #[test]
+    fn base_conversion_cases() {
+        // Oracle-measured base_convert/bindec/hexdec/dechex shapes.
+        assert_eq!(base_to_long(b"7b", 16), Ok(123));
+        assert_eq!(base_to_long(b"zz", 36), Ok(1295));
+        assert_eq!(base_to_long(b"12z3", 10), Ok(123));
+        assert!(base_to_long(b"fffffffffffffffff", 16).is_err());
+        let space = |b: u8| b == b' ' || b == b'\t';
+        match base_to_value(b"  0x1f  ", 16, space) {
+            (BaseValue::Long(n), 0) => assert_eq!(n, 31),
+            _ => panic!("expected long 31"),
+        }
+        match base_to_value(b"0b101", 2, space) {
+            (BaseValue::Long(n), 0) => assert_eq!(n, 5),
+            _ => panic!("expected long 5"),
+        }
+        match base_to_value(b"-123", 10, space) {
+            (BaseValue::Long(n), 1) => assert_eq!(n, 123),
+            _ => panic!("expected long 123 with 1 invalid"),
+        }
+        match base_to_value(b"fffffffffffffffff", 16, space) {
+            (BaseValue::Double(f), 0) => assert_eq!(f, 2.9514790517935283e20),
+            _ => panic!("expected double"),
+        }
+        let mut buf = [0u8; 64];
+        let n = long_to_base(123, 16, &mut buf);
+        assert_eq!(&buf[..n], b"7b");
+        let n = long_to_base(u64::MAX, 16, &mut buf);
+        assert_eq!(&buf[..n], b"ffffffffffffffff");
+        let n = long_to_base(0, 2, &mut buf);
+        assert_eq!(&buf[..n], b"0");
+        assert_eq!(long_to_base_pwr2_len(0, 4), 1);
+        assert_eq!(long_to_base_pwr2_len(255, 4), 2);
+        assert_eq!(long_to_base_pwr2_len(u64::MAX, 1), 64);
+        let mut out = [0u8; 16];
+        write_long_to_base_pwr2(u64::MAX, 4, &mut out);
+        assert_eq!(&out, b"ffffffffffffffff");
+        let mut big = vec![0u8; 1076];
+        let n = double_to_base(123.0, 16, &mut big);
+        assert_eq!(&big[..n], b"7b");
+        let n = double_to_base(0.0, 10, &mut big);
+        assert_eq!(&big[..n], b"0");
     }
 }
