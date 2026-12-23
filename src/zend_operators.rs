@@ -7090,14 +7090,17 @@ pub unsafe extern "C" fn string_compare_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {
-    if (zval_get_type(op1) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (zval_get_type(op2) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        if (*op1).value.str_0 == (*op2).value.str_0 {
-            return 0 as ::core::ffi::c_int
-        } else {
+    // pure-Rust line: dispatch in forbid zend-type-core.
+    let __decision = crate::zend_type_core::string_compare_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+        &|| (*op1).value.str_0 == (*op2).value.str_0,
+    );
+    if __decision == crate::zend_type_core::StringCompareDecision::SameString {
+        return 0 as ::core::ffi::c_int;
+    }
+    if __decision == crate::zend_type_core::StringCompareDecision::DirectStrings {
+        {
             return zend_binary_strcmp(
                 &raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char,
                 (*(*op1).value.str_0).len,
@@ -7132,14 +7135,17 @@ pub unsafe extern "C" fn string_case_compare_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {
-    if (zval_get_type(op1) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-        && (zval_get_type(op2) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        if (*op1).value.str_0 == (*op2).value.str_0 {
-            return 0 as ::core::ffi::c_int
-        } else {
+    // pure-Rust line: dispatch in forbid zend-type-core.
+    let __decision = crate::zend_type_core::string_compare_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+        &|| (*op1).value.str_0 == (*op2).value.str_0,
+    );
+    if __decision == crate::zend_type_core::StringCompareDecision::SameString {
+        return 0 as ::core::ffi::c_int;
+    }
+    if __decision == crate::zend_type_core::StringCompareDecision::DirectStrings {
+        {
             return zend_binary_strcasecmp(
                 &raw mut (*(*op1).value.str_0).val as *mut ::core::ffi::c_char,
                 (*(*op1).value.str_0).len,

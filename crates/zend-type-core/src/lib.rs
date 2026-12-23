@@ -987,9 +987,36 @@ pub fn compare_symbol_tables_equal(same_table: bool) -> bool {
     same_table
 }
 
+
+/// string_compare_function / string_case_compare_function
+/// dispatch: both operands already strings compare directly
+/// (identical zend_string pointer is equal without memcmp);
+/// anything else converts through tmp strings first. The
+/// same-pointer check is only consulted for two strings.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StringCompareDecision {
+    SameString,
+    DirectStrings,
+    TmpStrings,
+}
+
+pub fn string_compare_decision(
+    type1: i32,
+    type2: i32,
+    same_string: &dyn Fn() -> bool,
+) -> StringCompareDecision {
+    use StringCompareDecision::*;
+    // IS_STRING == 6
+    if type1 == 6 && type2 == 6 {
+        if same_string() { SameString } else { DirectStrings }
+    } else {
+        TmpStrings
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1483,5 +1510,15 @@ mod tests {
         assert_eq!(compare_objects_decision(false, &|| true), CallHandler);
         assert!(compare_symbol_tables_equal(true));
         assert!(!compare_symbol_tables_equal(false));
+    }
+
+    #[test]
+    fn string_compare_vectors() {
+        use StringCompareDecision::*;
+        assert_eq!(string_compare_decision(6, 6, &|| true), SameString);
+        assert_eq!(string_compare_decision(6, 6, &|| false), DirectStrings);
+        assert_eq!(string_compare_decision(6, 4, &|| panic!("consulted")), TmpStrings);
+        assert_eq!(string_compare_decision(4, 6, &|| panic!("consulted")), TmpStrings);
+        assert_eq!(string_compare_decision(7, 8, &|| panic!("consulted")), TmpStrings);
     }
 }
