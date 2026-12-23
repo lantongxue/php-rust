@@ -932,3 +932,59 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   下一步：约 13:32 CST 检查点合并 R565+；standard
   剩余内核（browscap/datetime/var 等评估）、zend 试点
   或类型层 safe 化设计（单独成轮）。
+- 第 21 轮（2026-12-23）：5 批改造 + 台账，一批一验证
+  一推送，只推 refactor/pure-rust。开工锁取得并验证
+  （holder 本轮 12:54 CST 启动、flock 复测持有；首测
+  与 holder 启动竞态报 LOCK_FREE、复测持有，如实记录）。
+  主线全程仍 R564（2a16b7b），无新推送、本轮无合并，
+  下个检查点约 13:32 CST 合并 R565+。
+  批次 1：browscap pattern 内核抽入 standard 新
+  browscap_core（forbid，单测 2；prefix/contains 预过滤
+  与通配 pattern 转 regex 写入，zend_tolower_map 由适配
+  层闭包传入，适配删约 110 行）。冒烟 get_browser
+  36 行一致（自备 browscap.ini，含 MSIE pattern 与
+  未匹配 false）、standard .phpt offset1240 40/40、
+  php -m 一致。89b8ad5。
+  批次 2：scanf ValidateFormat + BuildCharSet/CharInSet
+  抽入 standard 新 scanf_core（forbid，单测 2；错误以
+  枚举回适配层报 zend_value_error，locale isdigit 谓词
+  适配层传入，charset 分配尺寸两遍扫描与 C 一致，
+  适配删约 330 行）。冒烟 sscanf 65 行 stdout/stderr
+  一致（含 %n$ 混排/未闭合 [ /重复赋值等错误文案）、
+  offset1280 40 个双边一致（31/9 跳）、php -m 一致。
+  构建时主线 cargo 并行、未 OOM。61f4668。
+  批次 3：intval 字符串+base 内核入 math_core
+  （strtoll_base + intval_str_base，单测 math_core
+  3→4；0b 前缀剥离、0x/八进制、饱和溢出、非法 base
+  返回 0、NUL 截断，locale isspace 谓词适配层传入，
+  适配删约 216 行）。冒烟 36 行 stdout/stderr 一致
+  （含 base 1/37/-2/100、PHP_INT 边界）、offset1320
+  40 个双边一致（32/8 跳）、php -m 一致。0dd038c。
+  批次 4：mail header 校验内核抽入 standard 新
+  mail_core（forbid，单测 2；field value 错误枚举、
+  field name、multiple-CRLF 检测、log CRLF 空格化，
+  signed-char 比较保留）。冒烟首跑抓出 check_field_name
+  返回语义反转（C 版 true=非法，FAILURE!=0），适配层
+  取反修正后 mail() 12 行 stdout/stderr 一致（含
+  CRLF 注入拒绝与折行放行）、offset1360 40 个双边
+  一致（35/5 跳）、php -m 一致。5637b84。
+  批次 5：escapeshellcmd/arg 内核抽入 standard 新
+  exec_core（forbid，单测 2；mblen locale 多字节长度
+  适配层闭包传入，cmd_max_len 检查与分配保留适配层，
+  引号配对 memchr 语义保留）。冒烟 34 行一致（含
+  UTF-8、0xff、引号配对）、offset1400 40 个双边一致
+  （37/1 双边同失败/2 跳）、php -m 一致。b0a422b。
+  评估登记（无 safe 内核、不硬抽）：html escape/
+  unescape 与 entity 表、get_next_char charset 解码、
+  realloc 增长深耦合；zend_llist_sort 已委托第 13 轮
+  zend_sort 内核，剩余为分配/收集/重链编排；datetime
+  strptime 为 libc 编排；filter 流过滤器为 bucket 编排
+  （php_strtr 已 safe）。
+  度量：unsafe 101,512 → 101,522（新 forbid 模块行）、
+  extern "C" 99,696 → 99,694、*mut 534,957 → 534,903；
+  forbid crate 仍 9 个，crate 总数 84。收益在
+  browscap/scanf/intval/mail/exec 逻辑移入零 unsafe
+  核心、适配层变薄。
+  下一步：约 13:32 CST 检查点合并 R565+；standard
+  剩余内核（var/type/array 评估）、zend 试点或类型层
+  safe 化设计（单独成轮）。
