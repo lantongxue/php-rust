@@ -1066,9 +1066,68 @@ pub fn parent_walk_step(is_target: bool, is_null: bool) -> ParentWalkStep {
     }
 }
 
+
+/// zval_copy_ctor_func dispatch: arrays and strings dup,
+/// anything else is unreachable in C.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CopyCtorDecision {
+    Array,
+    String,
+    Unreachable,
+}
+
+pub fn copy_ctor_decision(zval_type: i32) -> CopyCtorDecision {
+    use CopyCtorDecision::*;
+    match zval_type {
+        7 => Array,  // IS_ARRAY
+        6 => String, // IS_STRING
+        _ => Unreachable,
+    }
+}
+
+/// zval_add_ref: a singly-referenced IS_REFERENCE unwraps
+/// into its inner zval (addref only when the inner type_info
+/// carries type flags), other counted zvals addref in place,
+/// non-counted zvals (type_flags == 0) do nothing. The
+/// refcount is only consulted for references.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AddRefDecision {
+    Noop,
+    UnwrapReference,
+    AddRef,
+}
+
+pub fn add_ref_decision(
+    type_flags_nonzero: bool,
+    zval_type: i32,
+    refcount: &dyn Fn() -> u32,
+) -> AddRefDecision {
+    use AddRefDecision::*;
+    if !type_flags_nonzero {
+        Noop
+    } else if zval_type == 10 && refcount() == 1 {
+        // IS_REFERENCE
+        UnwrapReference
+    } else {
+        AddRef
+    }
+}
+
+/// Inner addref after unwrap: only when the inner type_info
+/// has any Z_TYPE_FLAGS_MASK bit set.
+pub fn add_ref_inner_needs_addref(type_info: u32, type_flags_mask: u32) -> bool {
+    type_info & type_flags_mask != 0
+}
+
+/// zval_internal_ptr_dtor: internal zvals may only hold
+/// strings; anything else counted is a core error.
+pub fn internal_dtor_is_string(zval_type: i32) -> bool {
+    zval_type == 6 // IS_STRING
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1589,5 +1648,22 @@ mod tests {
         assert_eq!(parent_walk_step(true, true), Match);
         assert_eq!(parent_walk_step(false, true), End);
         assert_eq!(parent_walk_step(false, false), Continue);
+    }
+
+    #[test]
+    fn variables_vectors() {
+        use CopyCtorDecision::*;
+        use AddRefDecision::*;
+        assert_eq!(copy_ctor_decision(7), Array);
+        assert_eq!(copy_ctor_decision(6), String);
+        assert_eq!(copy_ctor_decision(4), Unreachable);
+        assert_eq!(add_ref_decision(false, 10, &|| panic!("consulted")), Noop);
+        assert_eq!(add_ref_decision(true, 10, &|| 1), UnwrapReference);
+        assert_eq!(add_ref_decision(true, 10, &|| 2), AddRef);
+        assert_eq!(add_ref_decision(true, 7, &|| panic!("consulted")), AddRef);
+        assert!(add_ref_inner_needs_addref(0x100, 0xff00));
+        assert!(!add_ref_inner_needs_addref(0x7, 0xff00));
+        assert!(internal_dtor_is_string(6));
+        assert!(!internal_dtor_is_string(7));
     }
 }
