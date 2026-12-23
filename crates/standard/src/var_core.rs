@@ -207,9 +207,89 @@ pub fn export_circular_literal() -> &'static [u8] {
     b"NULL"
 }
 
+/// php_var_export_ex indent decision: nested array/object
+/// headers and tails are preceded by newline + (level-1)
+/// spaces when level > 1; the object tail additionally
+/// requires !is_enum (enum export has no closing parens).
+pub fn export_indent(level: i32) -> bool {
+    level > 1
+}
+
+pub fn export_object_tail_indent(level: i32, is_enum: bool) -> bool {
+    level > 1 && !is_enum
+}
+
+/// php_var_export_ex IS_ARRAY header literal.
+pub fn export_array_header() -> &'static [u8] {
+    b"array (\n"
+}
+
+/// php_var_export_ex IS_OBJECT header dispatch: stdClass gets
+/// "(object) array(\n", enums get "\\<name>::<case>", other
+/// classes "\\<name>::__set_state(array(\n". The adapter
+/// appends backslash + class name for the latter two.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ExportObjectHeader {
+    StdClass,
+    EnumCase,
+    SetState,
+}
+
+pub fn export_object_header(is_stdclass: bool, is_enum: bool) -> ExportObjectHeader {
+    if is_stdclass {
+        ExportObjectHeader::StdClass
+    } else if is_enum {
+        ExportObjectHeader::EnumCase
+    } else {
+        ExportObjectHeader::SetState
+    }
+}
+
+pub fn export_object_header_literal(header: ExportObjectHeader) -> &'static [u8] {
+    match header {
+        ExportObjectHeader::StdClass => b"(object) array(\n",
+        ExportObjectHeader::EnumCase => b"::",
+        ExportObjectHeader::SetState => b"::__set_state(array(\n",
+    }
+}
+
+/// php_var_export_ex IS_OBJECT tail dispatch: stdClass closes
+/// with ")", other non-enum classes with "))", enums with
+/// nothing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ExportObjectTail {
+    SingleParen,
+    DoubleParen,
+    None,
+}
+
+pub fn export_object_tail(is_stdclass: bool, is_enum: bool) -> ExportObjectTail {
+    if is_stdclass {
+        ExportObjectTail::SingleParen
+    } else if !is_enum {
+        ExportObjectTail::DoubleParen
+    } else {
+        ExportObjectTail::None
+    }
+}
+
+pub fn export_object_tail_literal(tail: ExportObjectTail) -> &'static [u8] {
+    match tail {
+        ExportObjectTail::SingleParen => b")",
+        ExportObjectTail::DoubleParen => b"))",
+        ExportObjectTail::None => b"",
+    }
+}
+
+/// php_var_export_ex circular-reference warning text
+/// (NUL-terminated for zend_error %s-style format).
+pub fn export_circular_warning() -> &'static [u8] {
+    b"var_export does not handle circular references\0"
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
+    use super::{export_array_header, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -303,5 +383,32 @@ mod tests {
         assert_eq!(export_long_decision(i64::MIN + 1), ExportLongDecision::Direct);
         assert_eq!(export_long_decision(0), ExportLongDecision::Direct);
         assert_eq!(export_circular_literal(), b"NULL");
+    }
+
+    #[test]
+    fn export_header_vectors() {
+        assert!(!export_indent(0));
+        assert!(!export_indent(1));
+        assert!(export_indent(2));
+        assert!(export_indent(9));
+        assert!(export_object_tail_indent(2, false));
+        assert!(!export_object_tail_indent(2, true));
+        assert!(!export_object_tail_indent(1, false));
+        assert_eq!(export_array_header(), b"array (\n");
+        assert_eq!(export_object_header(true, false), ExportObjectHeader::StdClass);
+        assert_eq!(export_object_header(true, true), ExportObjectHeader::StdClass);
+        assert_eq!(export_object_header(false, true), ExportObjectHeader::EnumCase);
+        assert_eq!(export_object_header(false, false), ExportObjectHeader::SetState);
+        assert_eq!(export_object_header_literal(ExportObjectHeader::StdClass), b"(object) array(\n");
+        assert_eq!(export_object_header_literal(ExportObjectHeader::EnumCase), b"::");
+        assert_eq!(export_object_header_literal(ExportObjectHeader::SetState), b"::__set_state(array(\n");
+        assert_eq!(export_object_tail(true, false), ExportObjectTail::SingleParen);
+        assert_eq!(export_object_tail(true, true), ExportObjectTail::SingleParen);
+        assert_eq!(export_object_tail(false, false), ExportObjectTail::DoubleParen);
+        assert_eq!(export_object_tail(false, true), ExportObjectTail::None);
+        assert_eq!(export_object_tail_literal(ExportObjectTail::SingleParen), b")");
+        assert_eq!(export_object_tail_literal(ExportObjectTail::DoubleParen), b"))");
+        assert_eq!(export_object_tail_literal(ExportObjectTail::None), b"");
+        assert_eq!(export_circular_warning(), b"var_export does not handle circular references\0");
     }
 }

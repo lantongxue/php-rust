@@ -4264,7 +4264,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                         );
                         zend_error(
                             E_WARNING,
-                            b"var_export does not handle circular references\0" as *const u8
+                            crate::var_core::export_circular_warning().as_ptr()
                                 as *const ::core::ffi::c_char,
                         );
                         return SUCCESS;
@@ -4274,7 +4274,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                         (((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                             as uint32_t;
                 }
-                if level > 1 as ::core::ffi::c_int {
+                if crate::var_core::export_indent(level) {
                     smart_str_appendc(buf, '\n' as i32 as ::core::ffi::c_char);
                     let mut tmp_spaces: *mut ::core::ffi::c_char =
                         ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4289,10 +4289,11 @@ pub unsafe extern "C" fn php_var_export_ex(
                     smart_str_appendl(buf, tmp_spaces, tmp_spaces_len);
                     _efree(tmp_spaces as *mut ::core::ffi::c_void);
                 }
+                let lit = crate::var_core::export_array_header();
                 smart_str_appendl(
                     buf,
-                    b"array (\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    8 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 let mut __ht: *const HashTable = myht;
                 let mut __h: zend_ulong = 0;
@@ -4358,7 +4359,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                             as uint32_t;
                     zend_gc_delref(&raw mut (*myht).gc);
                 }
-                if level > 1 as ::core::ffi::c_int {
+                if crate::var_core::export_indent(level) {
                     let mut tmp_spaces_0: *mut ::core::ffi::c_char =
                         ::core::ptr::null_mut::<::core::ffi::c_char>();
                     let mut tmp_spaces_len_0: size_t = 0;
@@ -4386,14 +4387,15 @@ pub unsafe extern "C" fn php_var_export_ex(
                     zval_gc_flags((*zobj).gc.u.type_info) & GC_PROTECTED as uint32_t
                 } != 0
                 {
+                    let lit = crate::var_core::export_circular_literal();
                     smart_str_appendl(
                         buf,
-                        b"NULL\0" as *const u8 as *const ::core::ffi::c_char,
-                        4 as size_t,
+                        lit.as_ptr() as *const ::core::ffi::c_char,
+                        lit.len() as size_t,
                     );
                     zend_error(
                         E_WARNING,
-                        b"var_export does not handle circular references\0" as *const u8
+                        crate::var_core::export_circular_warning().as_ptr()
                             as *const ::core::ffi::c_char,
                     );
                     return SUCCESS;
@@ -4422,7 +4424,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                     }
                     return FAILURE;
                 }
-                if level > 1 as ::core::ffi::c_int {
+                if crate::var_core::export_indent(level) {
                     smart_str_appendc(buf, '\n' as i32 as ::core::ffi::c_char);
                     let mut tmp_spaces_1: *mut ::core::ffi::c_char =
                         ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4440,29 +4442,36 @@ pub unsafe extern "C" fn php_var_export_ex(
                 let mut ce: *mut zend_class_entry =
                     (*(*struc).value.obj).ce as *mut zend_class_entry;
                 let mut is_enum: bool = (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t != 0;
-                if ce == zend_standard_class_def {
+                let header = crate::var_core::export_object_header(
+                    ce == zend_standard_class_def,
+                    is_enum,
+                );
+                if header == crate::var_core::ExportObjectHeader::StdClass {
+                    let lit = crate::var_core::export_object_header_literal(header);
                     smart_str_appendl(
                         buf,
-                        b"(object) array(\n\0" as *const u8 as *const ::core::ffi::c_char,
-                        16 as size_t,
+                        lit.as_ptr() as *const ::core::ffi::c_char,
+                        lit.len() as size_t,
                     );
                 } else {
                     smart_str_appendc(buf, '\\' as i32 as ::core::ffi::c_char);
                     smart_str_append(buf, (*ce).name);
-                    if is_enum {
+                    if header == crate::var_core::ExportObjectHeader::EnumCase {
                         let mut zobj_0: *mut zend_object = (*struc).value.obj as *mut zend_object;
                         let mut case_name_zval: *mut zval = zend_enum_fetch_case_name(zobj_0);
+                        let lit = crate::var_core::export_object_header_literal(header);
                         smart_str_appendl(
                             buf,
-                            b"::\0" as *const u8 as *const ::core::ffi::c_char,
-                            2 as size_t,
+                            lit.as_ptr() as *const ::core::ffi::c_char,
+                            lit.len() as size_t,
                         );
                         smart_str_append(buf, (*case_name_zval).value.str_0);
                     } else {
+                        let lit = crate::var_core::export_object_header_literal(header);
                         smart_str_appendl(
                             buf,
-                            b"::__set_state(array(\n\0" as *const u8 as *const ::core::ffi::c_char,
-                            21 as size_t,
+                            lit.as_ptr() as *const ::core::ffi::c_char,
+                            lit.len() as size_t,
                         );
                     }
                 }
@@ -4619,7 +4628,7 @@ pub unsafe extern "C" fn php_var_export_ex(
                         !(((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) << GC_FLAGS_SHIFT)
                             as uint32_t;
                 }
-                if level > 1 as ::core::ffi::c_int && !is_enum {
+                if crate::var_core::export_object_tail_indent(level, is_enum) {
                     let mut tmp_spaces_2: *mut ::core::ffi::c_char =
                         ::core::ptr::null_mut::<::core::ffi::c_char>();
                     let mut tmp_spaces_len_2: size_t = 0;
@@ -4633,13 +4642,16 @@ pub unsafe extern "C" fn php_var_export_ex(
                     smart_str_appendl(buf, tmp_spaces_2, tmp_spaces_len_2);
                     _efree(tmp_spaces_2 as *mut ::core::ffi::c_void);
                 }
-                if ce == zend_standard_class_def {
-                    smart_str_appendc(buf, ')' as i32 as ::core::ffi::c_char);
-                } else if !is_enum {
+                let tail = crate::var_core::export_object_tail(
+                    ce == zend_standard_class_def,
+                    is_enum,
+                );
+                if tail != crate::var_core::ExportObjectTail::None {
+                    let lit = crate::var_core::export_object_tail_literal(tail);
                     smart_str_appendl(
                         buf,
-                        b"))\0" as *const u8 as *const ::core::ffi::c_char,
-                        2 as size_t,
+                        lit.as_ptr() as *const ::core::ffi::c_char,
+                        lit.len() as size_t,
                     );
                 }
                 current_block_250 = 14800950693471784367;
@@ -4649,10 +4661,11 @@ pub unsafe extern "C" fn php_var_export_ex(
                 struc = &raw mut (*(*struc).value.ref_0).val as *mut zval;
             }
             _ => {
+                let lit = crate::var_core::export_circular_literal();
                 smart_str_appendl(
                     buf,
-                    b"NULL\0" as *const u8 as *const ::core::ffi::c_char,
-                    4 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 current_block_250 = 14800950693471784367;
                 break;
