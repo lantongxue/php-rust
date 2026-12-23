@@ -642,3 +642,14 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   .phpt offset320 40 个双边一致（39 过/1 跳）、php -m 71
   模块。度量 unsafe 101,444 → 101,443、extern "C"
   99,720 → 99,716、*mut 535,360 → 535,296。
+- 第 14 轮（2026-12-23，用户 09:59 再次批准继续）：批次 1
+  explode 正/负 limit 范围内核抽入 string_codec_core
+  （forbid，单测 17 → 18，期望值 oracle 实测；无分隔符时
+  适配层仍插入原字符串本身、packed 初始化与 delayed-OOM
+  检查保留），适配文件删约 360 行。构建 RC=0、冒烟 27 行
+  逐字节一致（含 limit 0/1/负数/空串/多字节分隔符/大输入）、
+  standard .phpt offset360 40/40 双边一致、php -m 与
+  oracle 逐字节一致。度量 unsafe 101,443 → 101,447、
+  extern "C" 99,716 → 99,720（适配文件被 grep -I 判
+  binary 不计入，增量为核心注释字样）、*mut 535,296 →
+  535,283。

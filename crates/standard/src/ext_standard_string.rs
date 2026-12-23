@@ -5815,26 +5815,30 @@ pub unsafe extern "C" fn zif_wordwrap(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_explode(
-    mut delim: *const zend_string,
-    mut str: *mut zend_string,
-    mut return_value: *mut zval,
-    mut limit: zend_long,
+    delim: *const zend_string,
+    str: *mut zend_string,
+    return_value: *mut zval,
+    limit: zend_long,
 ) {
-    let mut p1: *const ::core::ffi::c_char = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    let mut endp: *const ::core::ffi::c_char =
-        (&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize);
-    let mut p2: *const ::core::ffi::c_char = zend_memnstr(
-        &raw mut (*str).val as *mut ::core::ffi::c_char,
-        &raw const (*delim).val as *const ::core::ffi::c_char,
+    // Pure-Rust line: splitting logic lives in string_codec_core;
+    // this adapter only materialises zend_strings into the array.
+    let delim_bytes = ::core::slice::from_raw_parts(
+        &raw const (*delim).val as *const u8,
         (*delim).len,
-        endp,
     );
+    let input = ::core::slice::from_raw_parts(
+        &raw const (*str).val as *const u8,
+        (*str).len,
+    );
+    let ranges = crate::string_codec_core::explode_ranges(delim_bytes, input, limit);
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if p2.is_null() {
+    if ranges.len() == 1 {
+        // Delimiter never occurred: insert the string itself,
+        // as the C original does.
         let mut __z: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string = str;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -5845,367 +5849,65 @@ pub unsafe extern "C" fn php_explode(
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
         zend_hash_next_index_insert_new((*return_value).value.arr as *mut HashTable, &raw mut tmp);
-    } else {
-        zend_hash_real_init_packed((*return_value).value.arr as *mut HashTable);
-        let mut __fill_ht: *mut HashTable = (*return_value).value.arr as *mut HashTable;
-        let mut __fill_val: *mut zval = (*__fill_ht)
-            .c2rust_unnamed
-            .arPacked
-            .offset((*__fill_ht).nNumUsed as isize);
-        let mut __fill_idx: uint32_t = (*__fill_ht).nNumUsed;
-        loop {
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                (*__fill_ht).nNumOfElements = (*__fill_ht)
-                    .nNumOfElements
-                    .wrapping_add(__fill_idx.wrapping_sub((*__fill_ht).nNumUsed));
-                (*__fill_ht).nNumUsed = __fill_idx;
-                (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
-                (*__fill_ht).nInternalPointer = 0 as uint32_t;
-                return;
-            }
-            if (__fill_idx >= (*__fill_ht).nTableSize) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                (*__fill_ht).nNumOfElements = (*__fill_ht)
-                    .nNumOfElements
-                    .wrapping_add(__fill_idx.wrapping_sub((*__fill_ht).nNumUsed));
-                (*__fill_ht).nNumUsed = __fill_idx;
-                (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
-                zend_hash_packed_grow(__fill_ht);
-                __fill_val = (*__fill_ht)
-                    .c2rust_unnamed
-                    .arPacked
-                    .offset(__fill_idx as isize) as *mut zval;
-            }
-            let mut __z_0: *mut zval = __fill_val;
-            let mut __s_0: *mut zend_string =
-                zend_string_init_fast(p1, p2.offset_from(p1) as ::core::ffi::c_long as size_t)
-                    as *mut zend_string;
-            (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-            (*__z_0).u1.type_info =
-                (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
-                    IS_INTERNED_STRING_EX
-                } else {
-                    IS_STRING_EX
-                }) as uint32_t;
-            __fill_val = __fill_val.offset(1);
-            __fill_idx = __fill_idx.wrapping_add(1);
-            p1 = p2.offset((*delim).len as isize);
-            p2 = zend_memnstr(
-                p1,
-                &raw const (*delim).val as *const ::core::ffi::c_char,
-                (*delim).len,
-                endp,
-            );
-            if !(!p2.is_null() && {
-                limit -= 1;
-                limit > 1 as zend_long
-            }) {
-                break;
-            }
+        return;
+    }
+    zend_hash_real_init_packed((*return_value).value.arr as *mut HashTable);
+    for (start, end) in ranges {
+        if executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
+        {
+            return;
         }
-        if p1 <= endp {
-            if (__fill_idx >= (*__fill_ht).nTableSize) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                (*__fill_ht).nNumOfElements = (*__fill_ht)
-                    .nNumOfElements
-                    .wrapping_add(__fill_idx.wrapping_sub((*__fill_ht).nNumUsed));
-                (*__fill_ht).nNumUsed = __fill_idx;
-                (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
-                zend_hash_packed_grow(__fill_ht);
-                __fill_val = (*__fill_ht)
-                    .c2rust_unnamed
-                    .arPacked
-                    .offset(__fill_idx as isize) as *mut zval;
-            }
-            let mut __z_1: *mut zval = __fill_val;
-            let mut __s_1: *mut zend_string =
-                zend_string_init_fast(p1, endp.offset_from(p1) as ::core::ffi::c_long as size_t)
-                    as *mut zend_string;
-            (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-            (*__z_1).u1.type_info =
-                (if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
-                    IS_INTERNED_STRING_EX
-                } else {
-                    IS_STRING_EX
-                }) as uint32_t;
-            __fill_val = __fill_val.offset(1);
-            __fill_idx = __fill_idx.wrapping_add(1);
-        }
-        (*__fill_ht).nNumOfElements = (*__fill_ht)
-            .nNumOfElements
-            .wrapping_add(__fill_idx.wrapping_sub((*__fill_ht).nNumUsed));
-        (*__fill_ht).nNumUsed = __fill_idx;
-        (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
-        (*__fill_ht).nInternalPointer = 0 as uint32_t;
-    };
+        let mut __s: *mut zend_string = zend_string_init_fast(
+            (&raw const (*str).val as *const ::core::ffi::c_char).offset(start as isize),
+            (end - start) as size_t,
+        ) as *mut zend_string;
+        tmp.value.str_0 = __s as *mut zend_string;
+        tmp.u1.type_info =
+            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                IS_INTERNED_STRING_EX
+            } else {
+                IS_STRING_EX
+            }) as uint32_t;
+        zend_hash_next_index_insert_new((*return_value).value.arr as *mut HashTable, &raw mut tmp);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_explode_negative_limit(
-    mut delim: *const zend_string,
-    mut str: *mut zend_string,
-    mut return_value: *mut zval,
-    mut limit: zend_long,
+    delim: *const zend_string,
+    str: *mut zend_string,
+    return_value: *mut zval,
+    limit: zend_long,
 ) {
-    let mut p1: *const ::core::ffi::c_char = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    let mut endp: *const ::core::ffi::c_char =
-        (&raw mut (*str).val as *mut ::core::ffi::c_char).offset((*str).len as isize);
-    let mut p2: *const ::core::ffi::c_char = zend_memnstr(
-        &raw mut (*str).val as *mut ::core::ffi::c_char,
-        &raw const (*delim).val as *const ::core::ffi::c_char,
+    // Pure-Rust line: splitting logic lives in string_codec_core.
+    let delim_bytes = ::core::slice::from_raw_parts(
+        &raw const (*delim).val as *const u8,
         (*delim).len,
-        endp,
     );
+    let input = ::core::slice::from_raw_parts(
+        &raw const (*str).val as *const u8,
+        (*str).len,
+    );
+    let ranges = crate::string_codec_core::explode_negative_ranges(delim_bytes, input, limit);
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    if !p2.is_null() {
-        let mut allocated: size_t = EXPLODE_ALLOC_STEP as size_t;
-        let mut found: size_t = 0 as size_t;
-        let mut i: zend_long = 0;
-        let mut to_return: zend_long = 0;
-        let mut positions: *mut *const ::core::ffi::c_char = (if 0 != 0 {
-            if allocated.wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 8 as size_t
-            {
-                _emalloc_8()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 16 as size_t
-            {
-                _emalloc_16()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 24 as size_t
-            {
-                _emalloc_24()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 32 as size_t
-            {
-                _emalloc_32()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 40 as size_t
-            {
-                _emalloc_40()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 48 as size_t
-            {
-                _emalloc_48()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 56 as size_t
-            {
-                _emalloc_56()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 64 as size_t
-            {
-                _emalloc_64()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 80 as size_t
-            {
-                _emalloc_80()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 96 as size_t
-            {
-                _emalloc_96()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 112 as size_t
-            {
-                _emalloc_112()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 128 as size_t
-            {
-                _emalloc_128()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 160 as size_t
-            {
-                _emalloc_160()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 192 as size_t
-            {
-                _emalloc_192()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 224 as size_t
-            {
-                _emalloc_224()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 256 as size_t
-            {
-                _emalloc_256()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 320 as size_t
-            {
-                _emalloc_320()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 384 as size_t
-            {
-                _emalloc_384()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 448 as size_t
-            {
-                _emalloc_448()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 512 as size_t
-            {
-                _emalloc_512()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 640 as size_t
-            {
-                _emalloc_640()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 768 as size_t
-            {
-                _emalloc_768()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 896 as size_t
-            {
-                _emalloc_896()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 1024 as size_t
-            {
-                _emalloc_1024()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 1280 as size_t
-            {
-                _emalloc_1280()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 1536 as size_t
-            {
-                _emalloc_1536()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 1792 as size_t
-            {
-                _emalloc_1792()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 2048 as size_t
-            {
-                _emalloc_2048()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 2560 as size_t
-            {
-                _emalloc_2560()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= 3072 as size_t
-            {
-                _emalloc_3072()
-            } else if allocated
-                .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-                <= ZEND_MM_MAX_LARGE_SIZE
-            {
-                _emalloc_large(
-                    allocated
-                        .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
-                )
-            } else {
-                _emalloc_huge(
-                    allocated
-                        .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
-                )
-            }
-        } else {
-            _emalloc(
-                allocated
-                    .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
-            )
-        })
-            as *mut *const ::core::ffi::c_char;
-        let fresh66 = found;
-        found = found.wrapping_add(1);
-        let ref mut fresh67 = *positions.offset(fresh66 as isize);
-        *fresh67 = p1;
-        loop {
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                _efree(positions as *mut ::core::ffi::c_void);
-                return;
-            }
-            if found >= allocated {
-                allocated = found.wrapping_add(EXPLODE_ALLOC_STEP as size_t);
-                positions = _erealloc(
-                    positions as *mut ::core::ffi::c_void,
-                    allocated
-                        .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t),
-                ) as *mut *const ::core::ffi::c_char;
-            }
-            p1 = p2.offset((*delim).len as isize);
-            let fresh68 = found;
-            found = found.wrapping_add(1);
-            let ref mut fresh69 = *positions.offset(fresh68 as isize);
-            *fresh69 = p1;
-            p2 = zend_memnstr(
-                p1,
-                &raw const (*delim).val as *const ::core::ffi::c_char,
-                (*delim).len,
-                endp,
-            );
-            if p2.is_null() {
-                break;
-            }
+    for (start, end) in ranges {
+        if executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
+        {
+            break;
         }
-        to_return = (limit as size_t).wrapping_add(found) as zend_long;
-        i = 0 as zend_long;
-        while i < to_return {
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-                != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                break;
-            }
-            let mut __z: *mut zval = &raw mut tmp;
-            let mut __s: *mut zend_string = zend_string_init(
-                *positions.offset(i as isize),
-                (*positions.offset((i + 1 as zend_long) as isize))
-                    .offset(-((*delim).len as isize))
-                    .offset_from(*positions.offset(i as isize))
-                    as ::core::ffi::c_long as size_t,
-                0 as ::core::ffi::c_int != 0,
-            ) as *mut zend_string;
-            (*__z).value.str_0 = __s as *mut zend_string;
-            (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-            zend_hash_next_index_insert_new(
-                (*return_value).value.arr as *mut HashTable,
-                &raw mut tmp,
-            );
-            i += 1;
-        }
-        _efree(positions as *mut ::core::ffi::c_void);
+        let mut __s: *mut zend_string = zend_string_init(
+            (&raw const (*str).val as *const ::core::ffi::c_char).offset(start as isize),
+            (end - start) as size_t,
+            0 as ::core::ffi::c_int != 0,
+        ) as *mut zend_string;
+        tmp.value.str_0 = __s as *mut zend_string;
+        tmp.u1.type_info = IS_STRING_EX as uint32_t;
+        zend_hash_next_index_insert_new((*return_value).value.arr as *mut HashTable, &raw mut tmp);
     }
 }
 pub const EXPLODE_ALLOC_STEP: ::core::ffi::c_int = 64 as ::core::ffi::c_int;

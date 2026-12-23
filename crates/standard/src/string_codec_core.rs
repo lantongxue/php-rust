@@ -1404,6 +1404,69 @@ pub fn substr_count(haystack: &[u8], needle: &[u8]) -> usize {
     count
 }
 
+fn find_delim(delim: &[u8], input: &[u8], from: usize) -> Option<usize> {
+    if delim.is_empty() || from > input.len() {
+        return None;
+    }
+    input[from..]
+        .windows(delim.len())
+        .position(|w| w == delim)
+        .map(|p| from + p)
+}
+
+/// explode core for limit > 1 (php_explode): piece ranges of
+/// `input` split on `delim`, at most `limit` pieces, the last
+/// piece holding the unsplit remainder. A single whole-input
+/// range means the delimiter never occurred.
+pub fn explode_ranges(delim: &[u8], input: &[u8], limit: i64) -> Vec<(usize, usize)> {
+    let mut ranges = Vec::new();
+    let mut start = 0usize;
+    let mut limit = limit;
+    loop {
+        match find_delim(delim, input, start) {
+            None => break,
+            Some(p) => {
+                ranges.push((start, p));
+                start = p + delim.len();
+                // php_explode continues only while another
+                // delimiter exists and --limit stays > 1; the
+                // remainder then becomes the final piece.
+                match find_delim(delim, input, start) {
+                    Some(_) if {
+                        limit -= 1;
+                        limit > 1
+                    } => {}
+                    _ => break,
+                }
+            }
+        }
+    }
+    ranges.push((start, input.len()));
+    ranges
+}
+
+/// explode core for limit < 0 (php_explode_negative_limit):
+/// all pieces except the last `-limit` ones. Empty when the
+/// delimiter never occurs or nothing would be returned.
+pub fn explode_negative_ranges(delim: &[u8], input: &[u8], limit: i64) -> Vec<(usize, usize)> {
+    let mut starts = vec![0usize];
+    let mut pos = 0usize;
+    while let Some(p) = find_delim(delim, input, pos) {
+        pos = p + delim.len();
+        starts.push(pos);
+    }
+    if starts.len() == 1 {
+        return Vec::new();
+    }
+    let to_return = starts.len() as i64 + limit;
+    if to_return <= 0 {
+        return Vec::new();
+    }
+    (0..to_return as usize)
+        .map(|i| (starts[i], starts[i + 1] - delim.len()))
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1684,6 +1747,35 @@ mod tests {
         let mut empty: Vec<u8> = Vec::new();
         ucwords_in_place(&mut empty, &mask);
         assert!(empty.is_empty());
+    }
+
+    #[test]
+    fn explode_cases() {
+        // Expected values measured on the C oracle.
+        fn pieces<'a>(delim: &[u8], input: &'a [u8], limit: i64) -> Vec<&'a [u8]> {
+            explode_ranges(delim, input, limit)
+                .into_iter()
+                .map(|(a, b)| &input[a..b])
+                .collect()
+        }
+        assert_eq!(pieces(b",", b"a,b,c", i64::MAX), [b"a".as_slice(), b"b", b"c"]);
+        assert_eq!(pieces(b",", b"a,b,c", 2), [b"a".as_slice(), b"b,c"]);
+        assert_eq!(pieces(b",", b"a,b,c", 3), [b"a".as_slice(), b"b", b"c"]);
+        assert_eq!(pieces(b",", b"abc", 5), [b"abc".as_slice()]);
+        assert_eq!(pieces(b",", b"a,", 5), [b"a".as_slice(), b""]);
+        assert_eq!(pieces(b",", b",a", 5), [b"".as_slice(), b"a"]);
+        assert_eq!(pieces(b"::", b"a::b::::c", i64::MAX), [b"a".as_slice(), b"b", b"", b"c"]);
+        fn neg<'a>(delim: &[u8], input: &'a [u8], limit: i64) -> Vec<&'a [u8]> {
+            explode_negative_ranges(delim, input, limit)
+                .into_iter()
+                .map(|(a, b)| &input[a..b])
+                .collect()
+        }
+        assert_eq!(neg(b",", b"a,b,c", -1), [b"a".as_slice(), b"b"]);
+        assert_eq!(neg(b",", b"a,b,c", -2), [b"a".as_slice()]);
+        assert!(neg(b",", b"a,b,c", -3).is_empty());
+        assert!(neg(b",", b"abc", -1).is_empty());
+        assert_eq!(neg(b"::", b"a::b::c", -1), [b"a".as_slice(), b"b"]);
     }
 
     #[test]
