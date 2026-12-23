@@ -661,3 +661,10 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   61 行逐字节一致（含数组形式/错误文案/str_split 边界）、
   standard .phpt offset400 40 个双边一致（39 过/1 跳）、
   php -m 与 oracle 逐字节一致。度量持平。
+  批次 3：strtok 扫描内核抽入 string_codec_core（forbid，
+  单测 19 → 20；全局 strtok_table 填充/清除循环删除，
+  strtok_string/strtok_last 状态与耗尽释放仍在适配层）。
+  构建 RC=0、冒烟 stdout/stderr 逐字节一致（含空分隔符/
+  全分隔符/耗尽后调用）、standard .phpt offset440 40/40
+  双边一致、php -m 与 oracle 逐字节一致。度量 *mut
+  535,283 → 535,287（核心注释字样），其余持平。

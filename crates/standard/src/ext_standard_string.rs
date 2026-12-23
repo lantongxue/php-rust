@@ -6816,74 +6816,29 @@ pub unsafe extern "C" fn zif_strtok(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    token = &raw mut (*tok).val as *mut ::core::ffi::c_char;
-    token_end = token.offset((*tok).len as isize);
-    while token < token_end {
-        let fresh70 = token;
-        token = token.offset(1);
-        basic_globals.strtok_table[*fresh70 as ::core::ffi::c_uchar as usize] =
-            1 as ::core::ffi::c_char;
-    }
-    loop {
-        if !(basic_globals.strtok_table[*p as ::core::ffi::c_uchar as usize] != 0) {
-            current_block = 5404178929002277151;
-            break;
-        }
-        p = p.offset(1);
-        if p >= pe {
-            current_block = 17387955714588048483;
-            break;
-        }
-        skipped = skipped.wrapping_add(1);
-    }
-    loop {
-        match current_block {
-            5404178929002277151 => {
-                p = p.offset(1);
-                if p < pe {
-                    if basic_globals.strtok_table[*p as ::core::ffi::c_uchar as usize] != 0 {
-                        current_block = 15459195849425531546;
-                        break;
-                    } else {
-                        current_block = 5404178929002277151;
-                    }
-                } else if p.offset_from(basic_globals.strtok_last) as ::core::ffi::c_long != 0 {
-                    current_block = 15459195849425531546;
-                    break;
-                } else {
-                    current_block = 17387955714588048483;
-                }
-            }
-            _ => {
-                (*return_value).u1.type_info = IS_FALSE as uint32_t;
-                zend_string_release(basic_globals.strtok_string as *mut zend_string);
-                basic_globals.strtok_string = ::core::ptr::null_mut::<zend_string>();
-                current_block = 3567897568976182940;
-                break;
-            }
-        }
-    }
-    match current_block {
-        15459195849425531546 => {
-            let mut __z_1: *mut zval = return_value;
+    // Pure-Rust line: token scanning lives in string_codec_core;
+    // the adapter owns the strtok_string/strtok_last state.
+    let remaining = ::core::slice::from_raw_parts(p as *const u8, pe.offset_from(p) as size_t);
+    let tok_bytes = ::core::slice::from_raw_parts(
+        &raw const (*tok).val as *const u8,
+        (*tok).len,
+    );
+    match crate::string_codec_core::strtok_next(remaining, tok_bytes) {
+        Some((start, end, next)) => {
             let mut __s: *mut zend_string = zend_string_init(
-                basic_globals.strtok_last.offset(skipped as isize),
-                (p.offset_from(basic_globals.strtok_last) as ::core::ffi::c_long as size_t)
-                    .wrapping_sub(skipped),
+                basic_globals.strtok_last.offset(start as isize),
+                (end - start) as size_t,
                 0 as ::core::ffi::c_int != 0,
             ) as *mut zend_string;
-            (*__z_1).value.str_0 = __s as *mut zend_string;
-            (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
-            basic_globals.strtok_last = p.offset(1 as ::core::ffi::c_int as isize);
+            (*return_value).value.str_0 = __s as *mut zend_string;
+            (*return_value).u1.type_info = IS_STRING_EX as uint32_t;
+            basic_globals.strtok_last = p.offset(next as isize);
         }
-        _ => {}
-    }
-    token = &raw mut (*tok).val as *mut ::core::ffi::c_char;
-    while token < token_end {
-        let fresh71 = token;
-        token = token.offset(1);
-        basic_globals.strtok_table[*fresh71 as ::core::ffi::c_uchar as usize] =
-            0 as ::core::ffi::c_char;
+        None => {
+            (*return_value).u1.type_info = IS_FALSE as uint32_t;
+            zend_string_release(basic_globals.strtok_string as *mut zend_string);
+            basic_globals.strtok_string = ::core::ptr::null_mut::<zend_string>();
+        }
     }
 }
 #[no_mangle]

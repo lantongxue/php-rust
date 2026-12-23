@@ -1513,6 +1513,26 @@ pub fn str_split_ranges(str_len: usize, width: usize) -> Vec<(usize, usize)> {
     ranges
 }
 
+/// strtok core: next token in `input` (the not yet consumed
+/// remainder) split on any byte in `tok`. Returns
+/// (token_start, token_end, next_offset) relative to `input`,
+/// or None when the remainder is all delimiter bytes (the
+/// adapter then ends tokenization). Leading delimiters are
+/// skipped; an empty `tok` yields the whole remainder.
+pub fn strtok_next(input: &[u8], tok: &[u8]) -> Option<(usize, usize, usize)> {
+    let mut table = [false; 256];
+    for &b in tok {
+        table[b as usize] = true;
+    }
+    let start = input.iter().position(|&b| !table[b as usize])?;
+    let end = input[start..]
+        .iter()
+        .position(|&b| table[b as usize])
+        .map(|p| start + p)
+        .unwrap_or(input.len());
+    Some((start, end, end + 1))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1850,6 +1870,19 @@ mod tests {
         assert_eq!(str_split_ranges(5, 2), [(0, 2), (2, 4), (4, 5)]);
         assert_eq!(str_split_ranges(4, 2), [(0, 2), (2, 4)]);
         assert_eq!(str_split_ranges(3, 9), [(0, 3)]);
+    }
+
+    #[test]
+    fn strtok_cases() {
+        // Expected values measured on the C oracle.
+        assert_eq!(strtok_next(b"a,b,,c", b","), Some((0, 1, 2)));
+        assert_eq!(strtok_next(b"b,,c", b","), Some((0, 1, 2)));
+        assert_eq!(strtok_next(b",c", b","), Some((1, 2, 3)));
+        assert_eq!(strtok_next(b",,", b","), None);
+        assert_eq!(strtok_next(b"abc", b""), Some((0, 3, 4)));
+        assert_eq!(strtok_next(b"  a b ", b" "), Some((2, 3, 4)));
+        assert_eq!(strtok_next(b"b ", b" "), Some((0, 1, 2)));
+        assert_eq!(strtok_next(b"", b","), None);
     }
 
     #[test]
