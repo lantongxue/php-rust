@@ -173,25 +173,25 @@ pub mod ext_dom_xml_document;
 pub mod ext_dom_xml_serializer;
 pub mod ext_dom_xpath;
 pub mod ext_dom_xpath_callbacks;
-pub mod ext_lexbor_php_lexbor;
-pub mod ext_lexbor_array_obj;
-pub mod ext_lexbor_array;
-pub mod ext_lexbor_avl;
-pub mod ext_lexbor_bst;
-pub mod ext_lexbor_conv;
-pub mod ext_lexbor_diyfp;
-pub mod ext_lexbor_dobject;
-pub mod ext_lexbor_dtoa;
-pub mod ext_lexbor_hash;
-pub mod ext_lexbor_mem;
-pub mod ext_lexbor_mraw;
-pub mod ext_lexbor_plog;
-pub mod ext_lexbor_print;
-pub mod ext_lexbor_serialize;
-pub mod ext_lexbor_shs;
-pub mod ext_lexbor_str;
-pub mod ext_lexbor_strtod;
-pub mod ext_lexbor_memory;
+pub use php_c2rust_lexbor_ext::ext_lexbor_php_lexbor; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_array_obj; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_array; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_avl; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_bst; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_conv; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_diyfp; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_dobject; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_dtoa; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_hash; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_mem; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_mraw; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_plog; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_print; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_serialize; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_shs; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_str; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_strtod; // pure-Rust line: crates/lexbor-ext
+pub use php_c2rust_lexbor_ext::ext_lexbor_memory; // pure-Rust line: crates/lexbor-ext
 pub use php_c2rust_gd::ext_gd_gd; // pure-Rust line: crates/gd
 pub use php_c2rust_gd::ext_gd_gd_compat; // pure-Rust line: crates/gd
 pub use php_c2rust_filter::ext_filter_filter; // pure-Rust line: crates/filter
