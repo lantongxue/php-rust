@@ -9959,38 +9959,6 @@ pub unsafe extern "C" fn _is_numeric_string_ex(
     }
     return result.type_;
 }
-#[inline(always)]
-unsafe extern "C" fn zend_memnstr_ex_pre(
-    mut td: *mut ::core::ffi::c_uint,
-    mut needle: *const ::core::ffi::c_char,
-    mut needle_len: size_t,
-    mut reverse: ::core::ffi::c_int,
-) {
-    let mut i: ::core::ffi::c_int = 0;
-    i = 0 as ::core::ffi::c_int;
-    while i < 256 as ::core::ffi::c_int {
-        *td.offset(i as isize) = needle_len.wrapping_add(1 as size_t)
-            as ::core::ffi::c_uint;
-        i += 1;
-    }
-    if reverse != 0 {
-        i = needle_len.wrapping_sub(1 as size_t) as ::core::ffi::c_int;
-        while i >= 0 as ::core::ffi::c_int {
-            *td.offset(*needle.offset(i as isize) as ::core::ffi::c_uchar as isize) = (i
-                + 1 as ::core::ffi::c_int) as ::core::ffi::c_uint;
-            i -= 1;
-        }
-    } else {
-        let mut i_0: size_t = 0;
-        i_0 = 0 as size_t;
-        while i_0 < needle_len {
-            *td.offset(*needle.offset(i_0 as isize) as ::core::ffi::c_uchar as isize) = (needle_len
-                as ::core::ffi::c_int as size_t)
-                .wrapping_sub(i_0) as ::core::ffi::c_uint;
-            i_0 = i_0.wrapping_add(1);
-        }
-    };
-}
 #[no_mangle]
 pub unsafe extern "C" fn zend_memnstr_ex(
     mut haystack: *const ::core::ffi::c_char,
@@ -9998,45 +9966,16 @@ pub unsafe extern "C" fn zend_memnstr_ex(
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    let mut td: [::core::ffi::c_uint; 256] = [0; 256];
-    let mut i: size_t = 0;
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if needle_len == 0 as size_t
-        || (end.offset_from(haystack) as ::core::ffi::c_long as size_t) < needle_len
-    {
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    }
-    zend_memnstr_ex_pre(
-        &raw mut td as *mut ::core::ffi::c_uint,
-        needle,
-        needle_len,
-        0 as ::core::ffi::c_int,
+    // pure-Rust line: logic in forbid zend_memnstr_core.
+    let haystack_len = end.offset_from(haystack) as size_t;
+    let found = crate::zend_memnstr_core::memnstr(
+        ::core::slice::from_raw_parts(haystack as *const u8, haystack_len),
+        ::core::slice::from_raw_parts(needle as *const u8, needle_len),
     );
-    p = haystack;
-    end = end.offset(-(needle_len as isize));
-    while p <= end {
-        i = 0 as size_t;
-        while i < needle_len {
-            if *needle.offset(i as isize) as ::core::ffi::c_int
-                != *p.offset(i as isize) as ::core::ffi::c_int
-            {
-                break;
-            }
-            i = i.wrapping_add(1);
-        }
-        if i == needle_len {
-            return p;
-        }
-        if (p == end) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            return ::core::ptr::null::<::core::ffi::c_char>();
-        }
-        p = p
-            .offset(
-                td[*p.offset(needle_len as isize) as ::core::ffi::c_uchar as usize]
-                    as isize,
-            );
-    }
-    return ::core::ptr::null::<::core::ffi::c_char>();
+    return match found {
+        Some(pos) => haystack.offset(pos as isize),
+        None => ::core::ptr::null::<::core::ffi::c_char>(),
+    };
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_memnrstr_ex(
@@ -10045,45 +9984,15 @@ pub unsafe extern "C" fn zend_memnrstr_ex(
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    let mut td: [::core::ffi::c_uint; 256] = [0; 256];
-    let mut i: size_t = 0;
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if needle_len == 0 as size_t
-        || (end.offset_from(haystack) as ::core::ffi::c_long as size_t) < needle_len
-    {
-        return ::core::ptr::null::<::core::ffi::c_char>();
-    }
-    zend_memnstr_ex_pre(
-        &raw mut td as *mut ::core::ffi::c_uint,
-        needle,
-        needle_len,
-        1 as ::core::ffi::c_int,
+    let haystack_len = end.offset_from(haystack) as size_t;
+    let found = crate::zend_memnstr_core::memnrstr(
+        ::core::slice::from_raw_parts(haystack as *const u8, haystack_len),
+        ::core::slice::from_raw_parts(needle as *const u8, needle_len),
     );
-    p = end;
-    p = p.offset(-(needle_len as isize));
-    while p >= haystack {
-        i = 0 as size_t;
-        while i < needle_len {
-            if *needle.offset(i as isize) as ::core::ffi::c_int
-                != *p.offset(i as isize) as ::core::ffi::c_int
-            {
-                break;
-            }
-            i = i.wrapping_add(1);
-        }
-        if i == needle_len {
-            return p;
-        }
-        if (p == haystack) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            return ::core::ptr::null::<::core::ffi::c_char>();
-        }
-        p = p
-            .offset(
-                -(td[*p.offset(-(1 as ::core::ffi::c_int) as isize)
-                    as ::core::ffi::c_uchar as usize] as isize),
-            );
-    }
-    return ::core::ptr::null::<::core::ffi::c_char>();
+    return match found {
+        Some(pos) => haystack.offset(pos as isize),
+        None => ::core::ptr::null::<::core::ffi::c_char>(),
+    };
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_dval_to_lval_slow(
