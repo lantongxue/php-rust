@@ -2416,6 +2416,54 @@ pub fn defined_vars_empty(symbol_table_null: bool) -> bool {
     symbol_table_null
 }
 
+
+/// get_resource_type: a null type name reports "Unknown".
+pub fn resource_type_is_unknown(type_name_null: bool) -> bool {
+    type_name_null
+}
+pub fn resource_unknown_literal() -> &'static [u8] {
+    b"Unknown"
+}
+/// get_resources mode: no type argument lists all, the
+/// literal "Unknown" lists only unknown-type resources,
+/// any other name resolves to a list-dtor id.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResourcesMode { All, UnknownOnly, Named }
+pub fn resources_mode(type_null: bool, type_is_unknown: bool) -> ResourcesMode {
+    if type_null {
+        ResourcesMode::All
+    } else if type_is_unknown {
+        ResourcesMode::UnknownOnly
+    } else {
+        ResourcesMode::Named
+    }
+}
+/// get_resources entry inclusion: only integer-keyed
+/// entries; unknown mode keeps type <= 0, named mode keeps
+/// exactly the resolved id.
+pub fn resource_included(
+    mode: ResourcesMode,
+    key_null: bool,
+    res_type: i32,
+    named_id: i32,
+) -> bool {
+    if !key_null {
+        return false;
+    }
+    match mode {
+        ResourcesMode::All => true,
+        ResourcesMode::UnknownOnly => res_type <= 0,
+        ResourcesMode::Named => res_type == named_id,
+    }
+}
+/// Named mode rejects a non-positive resolved id.
+pub fn resource_named_id_invalid(id: i32) -> bool {
+    id <= 0
+}
+pub fn resource_invalid_type_literal() -> &'static [u8] {
+    b"must be a valid resource type"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3592,6 +3640,31 @@ mod tests {
         assert_eq!(b(false, 1), B::Skip);
         assert_eq!(lit(), b"internal");
         assert!(empty(true) && !empty(false));
+    }
+
+    #[test]
+    fn resource_vectors() {
+        use super::{resource_type_is_unknown as unk,
+            resource_unknown_literal as ulit, resources_mode as mode,
+            ResourcesMode as M, resource_included as inc,
+            resource_named_id_invalid as inv,
+            resource_invalid_type_literal as ilit};
+        assert!(unk(true) && !unk(false));
+        assert_eq!(ulit(), b"Unknown");
+        assert_eq!(mode(true, false), M::All);
+        assert_eq!(mode(true, true), M::All);
+        assert_eq!(mode(false, true), M::UnknownOnly);
+        assert_eq!(mode(false, false), M::Named);
+        assert!(inc(M::All, true, -1, 0));
+        assert!(!inc(M::All, false, 1, 0));
+        assert!(inc(M::UnknownOnly, true, 0, 0));
+        assert!(inc(M::UnknownOnly, true, -3, 0));
+        assert!(!inc(M::UnknownOnly, true, 1, 0));
+        assert!(inc(M::Named, true, 7, 7));
+        assert!(!inc(M::Named, true, 7, 8));
+        assert!(!inc(M::Named, false, 7, 7));
+        assert!(inv(0) && inv(-1) && !inv(1));
+        assert_eq!(ilit(), b"must be a valid resource type");
     }
 
 }

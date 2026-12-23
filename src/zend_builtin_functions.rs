@@ -7978,7 +7978,7 @@ pub unsafe extern "C" fn zif_get_resource_type(
         return;
     }
     resource_type = zend_rsrc_list_get_rsrc_type((*z_resource_type).value.res);
-    if !resource_type.is_null() {
+    if !crate::zend_type_core::resource_type_is_unknown(resource_type.is_null()) {
         let mut _s: *const ::core::ffi::c_char = resource_type;
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string =
@@ -7988,10 +7988,14 @@ pub unsafe extern "C" fn zif_get_resource_type(
         return;
     } else {
         let mut _s_0: *const ::core::ffi::c_char =
-            b"Unknown\0" as *const u8 as *const ::core::ffi::c_char;
+            crate::zend_type_core::resource_unknown_literal().as_ptr()
+                as *const ::core::ffi::c_char;
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string =
-            zend_string_init(_s_0, strlen(_s_0), 0 as ::core::ffi::c_int != 0) as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_string_init(
+            _s_0,
+            crate::zend_type_core::resource_unknown_literal().len() as size_t,
+            0 as ::core::ffi::c_int != 0,
+        ) as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
@@ -8087,7 +8091,18 @@ pub unsafe extern "C" fn zif_get_resources(
     {
         return;
     }
-    if type_0.is_null() {
+    // pure-Rust line: resource mode/inclusion in forbid zend_type_core.
+    let __mode = crate::zend_type_core::resources_mode(
+        type_0.is_null(),
+        !type_0.is_null()
+            && zend_string_equals_cstr(
+                type_0,
+                crate::zend_type_core::resource_unknown_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
+                crate::zend_type_core::resource_unknown_literal().len() as size_t,
+            ),
+    );
+    if __mode == crate::zend_type_core::ResourcesMode::All {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -8139,7 +8154,7 @@ pub unsafe extern "C" fn zif_get_resources(
                 index = __h;
                 key = __key;
                 val = _z;
-                if key.is_null() {
+                if crate::zend_type_core::resource_included(__mode, key.is_null(), (*(*val).value.res).type_0, 0) {
                     zval_addref_p(val as *mut zval);
                     zend_hash_index_add_new(
                         (*return_value).value.arr as *mut HashTable,
@@ -8150,11 +8165,7 @@ pub unsafe extern "C" fn zif_get_resources(
             }
             _count = _count.wrapping_sub(1);
         }
-    } else if zend_string_equals_cstr(
-        type_0,
-        b"Unknown\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
-    ) {
+    } else if __mode == crate::zend_type_core::ResourcesMode::UnknownOnly {
         let mut __arr_0: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -8206,7 +8217,7 @@ pub unsafe extern "C" fn zif_get_resources(
                 index = __h_0;
                 key = __key_0;
                 val = _z_0;
-                if key.is_null() && (*(*val).value.res).type_0 <= 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::resource_included(__mode, key.is_null(), (*(*val).value.res).type_0, 0) {
                     zval_addref_p(val as *mut zval);
                     zend_hash_index_add_new(
                         (*return_value).value.arr as *mut HashTable,
@@ -8220,7 +8231,7 @@ pub unsafe extern "C" fn zif_get_resources(
     } else {
         let mut id: ::core::ffi::c_int =
             zend_fetch_list_dtor_id(&raw mut (*type_0).val as *mut ::core::ffi::c_char);
-        if id <= 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::resource_named_id_invalid(id) {
             zend_argument_value_error(
                 1 as uint32_t,
                 b"must be a valid resource type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8278,7 +8289,7 @@ pub unsafe extern "C" fn zif_get_resources(
                 index = __h_1;
                 key = __key_1;
                 val = _z_1;
-                if key.is_null() && (*(*val).value.res).type_0 == id {
+                if crate::zend_type_core::resource_included(__mode, key.is_null(), (*(*val).value.res).type_0, id) {
                     zval_addref_p(val as *mut zval);
                     zend_hash_index_add_new(
                         (*return_value).value.arr as *mut HashTable,
