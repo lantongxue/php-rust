@@ -3470,34 +3470,34 @@ unsafe extern "C" fn _build_trace_args(mut arg: *mut zval, mut str: *mut smart_s
     ) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
-        smart_str_appends(str, b", \0" as *const u8 as *const ::core::ffi::c_char);
+        smart_str_appends(str, crate::zend_type_core::trace_arg_separator_literal().as_ptr() as *const ::core::ffi::c_char);
     } else {
-        match zval_get_type(arg) as ::core::ffi::c_int {
-            IS_RESOURCE => {
+        match crate::zend_type_core::trace_arg_kind(zval_get_type(arg) as ::core::ffi::c_int) {
+            crate::zend_type_core::TraceArgKind::Resource => {
                 smart_str_appends(
                     str,
-                    b"Resource id #\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::zend_type_core::trace_resource_literal().as_ptr() as *const ::core::ffi::c_char,
                 );
                 smart_str_append_long(str, (*(*arg).value.res).handle);
-                smart_str_appends(str, b", \0" as *const u8 as *const ::core::ffi::c_char);
+                smart_str_appends(str, crate::zend_type_core::trace_arg_separator_literal().as_ptr() as *const ::core::ffi::c_char);
             }
-            IS_ARRAY => {
-                smart_str_appends(str, b"Array, \0" as *const u8 as *const ::core::ffi::c_char);
+            crate::zend_type_core::TraceArgKind::Array => {
+                smart_str_appends(str, crate::zend_type_core::trace_array_literal().as_ptr() as *const ::core::ffi::c_char);
             }
-            IS_OBJECT => {
+            crate::zend_type_core::TraceArgKind::Object => {
                 let mut class_name: *mut zend_string =
                     (*(*(*arg).value.obj).handlers)
                         .get_class_name
                         .expect("non-null function pointer")((*arg).value.obj);
-                smart_str_appends(str, b"Object(\0" as *const u8 as *const ::core::ffi::c_char);
+                smart_str_appends(str, crate::zend_type_core::trace_object_open_literal().as_ptr() as *const ::core::ffi::c_char);
                 smart_str_appends(str, &raw mut (*class_name).val as *mut ::core::ffi::c_char);
-                smart_str_appends(str, b"), \0" as *const u8 as *const ::core::ffi::c_char);
+                smart_str_appends(str, crate::zend_type_core::trace_object_close_literal().as_ptr() as *const ::core::ffi::c_char);
                 zend_string_release_ex(
                     class_name as *mut zend_string,
                     0 as ::core::ffi::c_int != 0,
                 );
             }
-            _ => {}
+            crate::zend_type_core::TraceArgKind::Other => {}
         }
     };
 }
@@ -3516,17 +3516,16 @@ unsafe extern "C" fn _build_trace_string(
         *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if !file.is_null() {
-        if (zval_get_type(file) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if !crate::zend_type_core::trace_field_is_string(
+            zval_get_type(file) as ::core::ffi::c_int,
+        ) {
             zend_error(
                 E_WARNING,
-                b"File name is not a string\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_file_not_string_literal().as_ptr() as *const ::core::ffi::c_char,
             );
             smart_str_appends(
                 str,
-                b"[unknown file]: \0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_unknown_file_literal().as_ptr() as *const ::core::ffi::c_char,
             );
         } else {
             let mut line: zend_long = 0 as zend_long;
@@ -3535,15 +3534,14 @@ unsafe extern "C" fn _build_trace_string(
                 *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
             ) as *mut zval;
             if !tmp.is_null() {
-                if (zval_get_type(tmp) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-                {
+                if crate::zend_type_core::trace_line_is_int(
+                    zval_get_type(tmp) as ::core::ffi::c_int,
+                ) {
                     line = (*tmp).value.lval;
                 } else {
                     zend_error(
                         E_WARNING,
-                        b"Line is not an int\0" as *const u8 as *const ::core::ffi::c_char,
+                        crate::zend_type_core::trace_line_not_int_literal().as_ptr() as *const ::core::ffi::c_char,
                     );
                 }
             }
@@ -3555,7 +3553,7 @@ unsafe extern "C" fn _build_trace_string(
     } else {
         smart_str_appends(
             str,
-            b"[internal function]: \0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::trace_internal_function_literal().as_ptr() as *const ::core::ffi::c_char,
         );
     }
     tmp = zend_hash_find(
@@ -3563,17 +3561,19 @@ unsafe extern "C" fn _build_trace_string(
         *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if !tmp.is_null() {
-        if zval_get_type(tmp) as ::core::ffi::c_int != IS_STRING {
+        if !crate::zend_type_core::trace_field_is_string(
+            zval_get_type(tmp) as ::core::ffi::c_int,
+        ) {
             zend_error(
                 E_WARNING,
-                b"Value for %s is not a string\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_value_not_string_format().as_ptr() as *const ::core::ffi::c_char,
                 &raw mut (**zend_known_strings
                     .offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
             );
             smart_str_appends(
                 str,
-                b"[unknown]\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_unknown_literal().as_ptr() as *const ::core::ffi::c_char,
             );
         } else {
             smart_str_appends(
@@ -3587,16 +3587,18 @@ unsafe extern "C" fn _build_trace_string(
         *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if !tmp.is_null() {
-        if zval_get_type(tmp) as ::core::ffi::c_int != IS_STRING {
+        if !crate::zend_type_core::trace_field_is_string(
+            zval_get_type(tmp) as ::core::ffi::c_int,
+        ) {
             zend_error(
                 E_WARNING,
-                b"Value for %s is not a string\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_value_not_string_format().as_ptr() as *const ::core::ffi::c_char,
                 &raw mut (**zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize))
                     .val as *mut ::core::ffi::c_char,
             );
             smart_str_appends(
                 str,
-                b"[unknown]\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_unknown_literal().as_ptr() as *const ::core::ffi::c_char,
             );
         } else {
             smart_str_appends(
@@ -3610,17 +3612,19 @@ unsafe extern "C" fn _build_trace_string(
         *zend_known_strings.offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if !tmp.is_null() {
-        if zval_get_type(tmp) as ::core::ffi::c_int != IS_STRING {
+        if !crate::zend_type_core::trace_field_is_string(
+            zval_get_type(tmp) as ::core::ffi::c_int,
+        ) {
             zend_error(
                 E_WARNING,
-                b"Value for %s is not a string\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_value_not_string_format().as_ptr() as *const ::core::ffi::c_char,
                 &raw mut (**zend_known_strings
                     .offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
             );
             smart_str_appends(
                 str,
-                b"[unknown]\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_unknown_literal().as_ptr() as *const ::core::ffi::c_char,
             );
         } else {
             smart_str_appends(
@@ -3635,10 +3639,9 @@ unsafe extern "C" fn _build_trace_string(
         *zend_known_strings.offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if !tmp.is_null() {
-        if (zval_get_type(tmp) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::trace_args_is_array(
+            zval_get_type(tmp) as ::core::ffi::c_int,
+        ) {
             let mut last_len: size_t = (*(*str).s).len;
             let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
             let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3694,7 +3697,7 @@ unsafe extern "C" fn _build_trace_string(
         } else {
             zend_error(
                 E_WARNING,
-                b"args element is not an array\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::trace_args_not_array_literal().as_ptr() as *const ::core::ffi::c_char,
             );
         }
     }
@@ -3750,13 +3753,12 @@ pub unsafe extern "C" fn zend_trace_to_string(
         {
             index = __h;
             frame = _z;
-            if (zval_get_type(frame) as ::core::ffi::c_int != 7 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if !crate::zend_type_core::trace_frame_is_array(
+                zval_get_type(frame) as ::core::ffi::c_int,
+            ) {
                 zend_error(
                     E_WARNING,
-                    b"Expected array for frame %lu\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::zend_type_core::trace_frame_not_array_format().as_ptr() as *const ::core::ffi::c_char,
                     index,
                 );
             } else {
@@ -3772,7 +3774,7 @@ pub unsafe extern "C" fn zend_trace_to_string(
         smart_str_append_long(&raw mut str, num as zend_long);
         smart_str_appends(
             &raw mut str,
-            b" {main}\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::trace_main_literal().as_ptr() as *const ::core::ffi::c_char,
         );
     }
     smart_str_0(&raw mut str);

@@ -3279,6 +3279,53 @@ pub fn backtrace_include_builds_filename(kind: BacktraceIncludeKind) -> bool {
     )
 }
 
+
+/// Trace-string building (zend_exceptions): frame field
+/// type checks. File/class/type/function must be strings
+/// (6), line an int (4), args/frame arrays (7).
+pub fn trace_field_is_string(zv_type: i32) -> bool { zv_type == 6 }
+pub fn trace_line_is_int(zv_type: i32) -> bool { zv_type == 4 }
+pub fn trace_args_is_array(zv_type: i32) -> bool { zv_type == 7 }
+pub fn trace_frame_is_array(zv_type: i32) -> bool { zv_type == 7 }
+/// Trace argument rendering fallback when the zval cannot
+/// be appended directly: resource (9), array (7), object
+/// (8), or nothing.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TraceArgKind { Resource, Array, Object, Other }
+pub fn trace_arg_kind(zv_type: i32) -> TraceArgKind {
+    match zv_type {
+        9 => TraceArgKind::Resource,
+        7 => TraceArgKind::Array,
+        8 => TraceArgKind::Object,
+        _ => TraceArgKind::Other,
+    }
+}
+/// Trace-string literals (NUL-terminated).
+pub fn trace_unknown_file_literal() -> &'static [u8] { b"[unknown file]: \0" }
+pub fn trace_internal_function_literal() -> &'static [u8] {
+    b"[internal function]: \0"
+}
+pub fn trace_unknown_literal() -> &'static [u8] { b"[unknown]\0" }
+pub fn trace_main_literal() -> &'static [u8] { b" {main}\0" }
+pub fn trace_file_not_string_literal() -> &'static [u8] {
+    b"File name is not a string\0"
+}
+pub fn trace_line_not_int_literal() -> &'static [u8] { b"Line is not an int\0" }
+pub fn trace_value_not_string_format() -> &'static [u8] {
+    b"Value for %s is not a string\0"
+}
+pub fn trace_args_not_array_literal() -> &'static [u8] {
+    b"args element is not an array\0"
+}
+pub fn trace_frame_not_array_format() -> &'static [u8] {
+    b"Expected array for frame %lu\0"
+}
+pub fn trace_resource_literal() -> &'static [u8] { b"Resource id #\0" }
+pub fn trace_array_literal() -> &'static [u8] { b"Array, \0" }
+pub fn trace_object_open_literal() -> &'static [u8] { b"Object(\0" }
+pub fn trace_object_close_literal() -> &'static [u8] { b"), \0" }
+pub fn trace_arg_separator_literal() -> &'static [u8] { b", \0" }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4852,5 +4899,23 @@ mod tests {
         assert_eq!(ik(0), IK::Unknown);
         assert!(bf(IK::Include) && bf(IK::RequireOnce));
         assert!(!bf(IK::Eval) && !bf(IK::Unknown));
+    }
+
+    #[test]
+    fn trace_string_vectors() {
+        use super::{trace_field_is_string as fs, trace_line_is_int as li,
+            trace_args_is_array as aa, trace_frame_is_array as fa,
+            trace_arg_kind as k, TraceArgKind as K};
+        assert!(fs(6) && !fs(4));
+        assert!(li(4) && !li(6));
+        assert!(aa(7) && fa(7) && !aa(8));
+        assert_eq!(k(9), K::Resource);
+        assert_eq!(k(7), K::Array);
+        assert_eq!(k(8), K::Object);
+        assert_eq!(k(4), K::Other);
+        assert_eq!(super::trace_unknown_file_literal(), b"[unknown file]: \0");
+        assert_eq!(super::trace_internal_function_literal(), b"[internal function]: \0");
+        assert_eq!(super::trace_main_literal(), b" {main}\0");
+        assert_eq!(super::trace_frame_not_array_format(), b"Expected array for frame %lu\0");
     }
 }
