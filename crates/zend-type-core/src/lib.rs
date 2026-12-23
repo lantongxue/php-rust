@@ -2052,6 +2052,30 @@ pub fn func_args_has_extra(arg_count: u32, first_extra: u32) -> bool {
     arg_count > first_extra
 }
 
+
+/// define()/defined() decisions (zend_builtin_functions.c):
+/// a name containing "::" is a class constant and rejected,
+/// the ignored case-insensitive flag warns, array values
+/// with type flags need validation before copying, and the
+/// boolean result mirrors registration/lookup success.
+pub fn define_class_constant_rejected(contains_colons: bool) -> bool { contains_colons }
+pub fn define_class_constant_literal() -> &'static [u8] { b"cannot be a class constant\0" }
+pub fn define_case_insensitive_warns(non_cs: bool) -> bool { non_cs }
+pub fn define_case_insensitive_literal() -> &'static [u8] {
+    b"define(): Argument #3 ($case_insensitive) is ignored since declaration of case-insensitive constants is no longer supported\0"
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DefineArrayDecision { ValidateAndCopy, PlainCopy }
+pub fn define_array_decision(is_array: bool, type_flags_nonzero: bool) -> DefineArrayDecision {
+    if is_array && type_flags_nonzero {
+        DefineArrayDecision::ValidateAndCopy
+    } else {
+        DefineArrayDecision::PlainCopy
+    }
+}
+pub fn define_result_is_true(registered: bool) -> bool { registered }
+pub fn defined_result_is_true(found: bool) -> bool { found }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3018,6 +3042,20 @@ mod tests {
         assert!(e(2, 2, 3));
         assert!(!e(1, 2, 3) && !e(2, 2, 2));
         assert!(h(3, 2) && !h(2, 2));
+    }
+
+    #[test]
+    fn define_vectors() {
+        use super::{define_class_constant_rejected as r, define_case_insensitive_warns as w,
+            define_array_decision as d, DefineArrayDecision as D,
+            define_result_is_true, defined_result_is_true};
+        assert!(r(true) && !r(false));
+        assert!(w(true) && !w(false));
+        assert_eq!(d(true, true), D::ValidateAndCopy);
+        assert_eq!(d(true, false), D::PlainCopy);
+        assert_eq!(d(false, true), D::PlainCopy);
+        assert!(define_result_is_true(true) && !define_result_is_true(false));
+        assert!(defined_result_is_true(true) && !defined_result_is_true(false));
     }
 
 }

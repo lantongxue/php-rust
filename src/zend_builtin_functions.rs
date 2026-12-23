@@ -5155,30 +5155,38 @@ pub unsafe extern "C" fn zif_define(
         }
         return;
     }
-    if !zend_memnstr(
-        &raw mut (*name).val as *mut ::core::ffi::c_char,
-        b"::\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t).wrapping_sub(1 as size_t),
-        (&raw mut (*name).val as *mut ::core::ffi::c_char).offset((*name).len as isize),
-    )
-    .is_null()
-    {
+    // pure-Rust line: define decisions in forbid zend_type_core.
+    if crate::zend_type_core::define_class_constant_rejected(
+        !zend_memnstr(
+            &raw mut (*name).val as *mut ::core::ffi::c_char,
+            b"::\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            (&raw mut (*name).val as *mut ::core::ffi::c_char).offset((*name).len as isize),
+        )
+        .is_null(),
+    ) {
         zend_argument_value_error(
             1 as uint32_t,
-            b"cannot be a class constant\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::define_class_constant_literal().as_ptr()
+                as *const ::core::ffi::c_char,
         );
         return;
     }
-    if non_cs {
+    if crate::zend_type_core::define_case_insensitive_warns(non_cs) {
         zend_error(
             E_WARNING,
-            b"define(): Argument #3 ($case_insensitive) is ignored since declaration of case-insensitive constants is no longer supported\0"
-                as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::define_case_insensitive_literal().as_ptr()
+                as *const ::core::ffi::c_char,
         );
     }
     val_free.u1.type_info = IS_UNDEF as uint32_t;
-    if zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
-        if (*val).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::define_array_decision(
+        zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY,
+        (*val).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int,
+    ) == crate::zend_type_core::DefineArrayDecision::ValidateAndCopy
+    {
+        if true {
             if !validate_constant_array_argument(
                 (*val).value.arr as *mut HashTable,
                 2 as ::core::ffi::c_int,
@@ -5213,7 +5221,9 @@ pub unsafe extern "C" fn zif_define(
         | (0x7fffff as ::core::ffi::c_int) << 8 as ::core::ffi::c_int)
         as uint32_t;
     c.name = zend_string_copy(name as *mut zend_string) as *mut zend_string;
-    if !zend_register_constant(&raw mut c).is_null() {
+    if crate::zend_type_core::define_result_is_true(
+        !zend_register_constant(&raw mut c).is_null(),
+    ) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
@@ -5290,13 +5300,11 @@ pub unsafe extern "C" fn zif_defined(
         }
         return;
     }
-    if !zend_get_constant_ex(
-        name,
-        zend_get_executed_scope(),
-        ZEND_FETCH_CLASS_SILENT as uint32_t,
-    )
-    .is_null()
-    {
+    // pure-Rust line: defined decision in forbid zend_type_core.
+    if crate::zend_type_core::defined_result_is_true(
+        !zend_get_constant_ex(name, zend_get_executed_scope(), ZEND_FETCH_CLASS_SILENT as uint32_t)
+            .is_null(),
+    ) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
