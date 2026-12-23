@@ -8608,42 +8608,20 @@ unsafe extern "C" fn zend_str_tolower_impl(
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    let mut p: *mut ::core::ffi::c_uchar = str as *mut ::core::ffi::c_uchar;
-    let mut q: *mut ::core::ffi::c_uchar = dest as *mut ::core::ffi::c_uchar;
-    let mut end: *mut ::core::ffi::c_uchar = p.offset(length as isize);
-    if length >= BLOCKCONV_STRIDE {
-        let blconv_offset: __m128i = _mm_set1_epi8(
-            (SCHAR_MIN - 'A' as i32) as ::core::ffi::c_schar as ::core::ffi::c_char,
-        ) as __m128i;
-        let blconv_threshold: __m128i = _mm_set1_epi8(
-            (SCHAR_MIN + ('Z' as i32 - 'A' as i32) + 1 as ::core::ffi::c_int)
-                as ::core::ffi::c_char,
-        ) as __m128i;
-        let blconv_delta: __m128i = _mm_set1_epi8(
-            ('a' as i32 - 'A' as i32) as ::core::ffi::c_char,
-        ) as __m128i;
-        loop {
-            let mut blconv_operand: __m128i = _mm_loadu_si128(p as *mut __m128i);
-            let mut blconv_mask: __m128i = _mm_cmplt_epi8(
-                _mm_add_epi8(blconv_operand, blconv_offset),
-                blconv_threshold,
-            );
-            let mut blconv_add: __m128i = _mm_and_si128(blconv_mask, blconv_delta);
-            let mut blconv_result: __m128i = _mm_add_epi8(blconv_operand, blconv_add);
-            _mm_storeu_si128(q as *mut __m128i_u, blconv_result);
-            p = p.offset(BLOCKCONV_STRIDE as isize);
-            q = q.offset(BLOCKCONV_STRIDE as isize);
-            if !(p.offset(BLOCKCONV_STRIDE as isize) <= end) {
-                break;
-            }
-        }
-    }
-    while p < end {
-        let fresh24 = p;
-        p = p.offset(1);
-        let fresh25 = q;
-        q = q.offset(1);
-        *fresh25 = zend_tolower_map[*fresh24 as usize];
+    // pure-Rust line: logic in forbid zend_case_core (scalar
+    // kernel replaces the SSE2 block conversion; maps are pure
+    // ASCII, verified entry by entry).
+    if dest as *const ::core::ffi::c_char == str {
+        crate::zend_case_core::case_map_in_place(
+            ::core::slice::from_raw_parts_mut(dest as *mut u8, length),
+            true,
+        );
+    } else {
+        crate::zend_case_core::case_map_copy(
+            ::core::slice::from_raw_parts_mut(dest as *mut u8, length),
+            ::core::slice::from_raw_parts(str as *const u8, length),
+            true,
+        );
     }
 }
 #[inline(always)]
@@ -8652,42 +8630,20 @@ unsafe extern "C" fn zend_str_toupper_impl(
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
-    let mut p: *mut ::core::ffi::c_uchar = str as *mut ::core::ffi::c_uchar;
-    let mut q: *mut ::core::ffi::c_uchar = dest as *mut ::core::ffi::c_uchar;
-    let mut end: *mut ::core::ffi::c_uchar = p.offset(length as isize);
-    if length >= BLOCKCONV_STRIDE {
-        let blconv_offset: __m128i = _mm_set1_epi8(
-            (SCHAR_MIN - 'a' as i32) as ::core::ffi::c_schar as ::core::ffi::c_char,
-        ) as __m128i;
-        let blconv_threshold: __m128i = _mm_set1_epi8(
-            (SCHAR_MIN + ('z' as i32 - 'a' as i32) + 1 as ::core::ffi::c_int)
-                as ::core::ffi::c_char,
-        ) as __m128i;
-        let blconv_delta: __m128i = _mm_set1_epi8(
-            ('A' as i32 - 'a' as i32) as ::core::ffi::c_char,
-        ) as __m128i;
-        loop {
-            let mut blconv_operand: __m128i = _mm_loadu_si128(p as *mut __m128i);
-            let mut blconv_mask: __m128i = _mm_cmplt_epi8(
-                _mm_add_epi8(blconv_operand, blconv_offset),
-                blconv_threshold,
-            );
-            let mut blconv_add: __m128i = _mm_and_si128(blconv_mask, blconv_delta);
-            let mut blconv_result: __m128i = _mm_add_epi8(blconv_operand, blconv_add);
-            _mm_storeu_si128(q as *mut __m128i_u, blconv_result);
-            p = p.offset(BLOCKCONV_STRIDE as isize);
-            q = q.offset(BLOCKCONV_STRIDE as isize);
-            if !(p.offset(BLOCKCONV_STRIDE as isize) <= end) {
-                break;
-            }
-        }
-    }
-    while p < end {
-        let fresh26 = p;
-        p = p.offset(1);
-        let fresh27 = q;
-        q = q.offset(1);
-        *fresh27 = zend_toupper_map[*fresh26 as usize];
+    // pure-Rust line: logic in forbid zend_case_core (scalar
+    // kernel replaces the SSE2 block conversion; maps are pure
+    // ASCII, verified entry by entry).
+    if dest as *const ::core::ffi::c_char == str {
+        crate::zend_case_core::case_map_in_place(
+            ::core::slice::from_raw_parts_mut(dest as *mut u8, length),
+            false,
+        );
+    } else {
+        crate::zend_case_core::case_map_copy(
+            ::core::slice::from_raw_parts_mut(dest as *mut u8, length),
+            ::core::slice::from_raw_parts(str as *const u8, length),
+            false,
+        );
     }
 }
 #[no_mangle]
@@ -8887,11 +8843,15 @@ pub unsafe extern "C" fn zend_str_tolower_dup_ex(
     mut source: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
+    // pure-Rust line: scan in forbid zend_case_core; allocation
+    // and prefix copy stay in this adapter.
     let mut p: *const ::core::ffi::c_uchar = source as *const ::core::ffi::c_uchar;
     let mut end: *const ::core::ffi::c_uchar = p.offset(length as isize);
-    while p < end {
-        if *p as ::core::ffi::c_int
-            != zend_tolower_map[*p as usize] as ::core::ffi::c_int
+    if let Some(first) = crate::zend_case_core::first_case_change(
+        ::core::slice::from_raw_parts(source as *const u8, length),
+        true,
+    ) {
+        p = p.offset(first as isize);
         {
             let mut res: *mut ::core::ffi::c_char = (if 0 != 0 {
                 if length.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -8983,7 +8943,6 @@ pub unsafe extern "C" fn zend_str_tolower_dup_ex(
             *res.offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
             return res;
         }
-        p = p.offset(1);
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
@@ -8992,11 +8951,15 @@ pub unsafe extern "C" fn zend_str_toupper_dup_ex(
     mut source: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
+    // pure-Rust line: scan in forbid zend_case_core; allocation
+    // and prefix copy stay in this adapter.
     let mut p: *const ::core::ffi::c_uchar = source as *const ::core::ffi::c_uchar;
     let mut end: *const ::core::ffi::c_uchar = p.offset(length as isize);
-    while p < end {
-        if *p as ::core::ffi::c_int
-            != zend_toupper_map[*p as usize] as ::core::ffi::c_int
+    if let Some(first) = crate::zend_case_core::first_case_change(
+        ::core::slice::from_raw_parts(source as *const u8, length),
+        false,
+    ) {
+        p = p.offset(first as isize);
         {
             let mut res: *mut ::core::ffi::c_char = (if 0 != 0 {
                 if length.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -9088,7 +9051,6 @@ pub unsafe extern "C" fn zend_str_toupper_dup_ex(
             *res.offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
             return res;
         }
-        p = p.offset(1);
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
@@ -9098,125 +9060,28 @@ unsafe extern "C" fn _zend_string_ftolower_ex(
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
+    // pure-Rust line: scan/map in forbid zend_case_core;
+    // allocation and refcounting stay in this adapter.
     let mut length: size_t = (*str).len;
-    let mut p: *mut ::core::ffi::c_uchar = &raw mut (*str).val
-        as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
-    let mut end: *mut ::core::ffi::c_uchar = p.offset(length as isize);
-    let blconv_offset: __m128i = _mm_set1_epi8(
-        (SCHAR_MIN - 'A' as i32) as ::core::ffi::c_schar as ::core::ffi::c_char,
-    ) as __m128i;
-    let blconv_threshold: __m128i = _mm_set1_epi8(
-        (SCHAR_MIN + ('Z' as i32 - 'A' as i32) + 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_char,
-    ) as __m128i;
-    while p.offset(BLOCKCONV_STRIDE as isize) <= end {
-        let mut blconv_operand: __m128i = _mm_loadu_si128(p as *mut __m128i);
-        let mut blconv_mask: __m128i = _mm_cmplt_epi8(
-            _mm_add_epi8(blconv_operand, blconv_offset),
-            blconv_threshold,
+    let src = ::core::slice::from_raw_parts(
+        &raw const (*str).val as *const ::core::ffi::c_char as *const u8,
+        length,
+    );
+    if let Some(first) = crate::zend_case_core::first_case_change(src, true) {
+        let mut res: *mut zend_string =
+            zend_string_falloc(length, persistent, fallible) as *mut zend_string;
+        if res.is_null() {
+            return ::core::ptr::null_mut::<zend_string>();
+        }
+        let dst = ::core::slice::from_raw_parts_mut(
+            &raw mut (*res).val as *mut ::core::ffi::c_char as *mut u8,
+            length,
         );
-        if _mm_movemask_epi8(blconv_mask) != 0 {
-            let mut res: *mut zend_string = zend_string_falloc(
-                length,
-                persistent,
-                fallible,
-            ) as *mut zend_string;
-            if (if 0 != 0 {
-                fallible as ::core::ffi::c_int
-            } else {
-                1 as ::core::ffi::c_int
-            }) != 0 && res.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            {
-                return ::core::ptr::null_mut::<zend_string>();
-            }
-            memcpy(
-                &raw mut (*res).val as *mut ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                &raw mut (*str).val as *mut ::core::ffi::c_char
-                    as *const ::core::ffi::c_void,
-                p
-                    .offset_from(
-                        &raw mut (*str).val as *mut ::core::ffi::c_char
-                            as *mut ::core::ffi::c_uchar,
-                    ) as ::core::ffi::c_long as size_t,
-            );
-            let mut q: *mut ::core::ffi::c_uchar = (&raw mut (*res).val
-                as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-                .offset(
-                    p
-                        .offset_from(
-                            &raw mut (*str).val as *mut ::core::ffi::c_char
-                                as *mut ::core::ffi::c_uchar,
-                        ) as ::core::ffi::c_long as isize,
-                );
-            let blconv_delta: __m128i = _mm_set1_epi8(
-                ('a' as i32 - 'A' as i32) as ::core::ffi::c_char,
-            ) as __m128i;
-            let mut blconv_add: __m128i = _mm_and_si128(blconv_mask, blconv_delta);
-            let mut blconv_result: __m128i = _mm_add_epi8(blconv_operand, blconv_add);
-            _mm_storeu_si128(q as *mut __m128i_u, blconv_result);
-            p = p.offset(BLOCKCONV_STRIDE as isize);
-            q = q.offset(BLOCKCONV_STRIDE as isize);
-            zend_str_tolower_impl(
-                q as *mut ::core::ffi::c_char,
-                p as *const ::core::ffi::c_char,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
-            );
-            *(&raw mut (*res).val as *mut ::core::ffi::c_char).offset(length as isize) = '\0'
-                as i32 as ::core::ffi::c_char;
-            return res;
-        }
-        p = p.offset(BLOCKCONV_STRIDE as isize);
-    }
-    while p < end {
-        if *p as ::core::ffi::c_int
-            != zend_tolower_map[*p as usize] as ::core::ffi::c_int
-        {
-            let mut res_0: *mut zend_string = zend_string_falloc(
-                length,
-                persistent,
-                fallible,
-            ) as *mut zend_string;
-            if (if 0 != 0 {
-                fallible as ::core::ffi::c_int
-            } else {
-                1 as ::core::ffi::c_int
-            }) != 0 && res_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            {
-                return ::core::ptr::null_mut::<zend_string>();
-            }
-            memcpy(
-                &raw mut (*res_0).val as *mut ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                &raw mut (*str).val as *mut ::core::ffi::c_char
-                    as *const ::core::ffi::c_void,
-                p
-                    .offset_from(
-                        &raw mut (*str).val as *mut ::core::ffi::c_char
-                            as *mut ::core::ffi::c_uchar,
-                    ) as ::core::ffi::c_long as size_t,
-            );
-            let mut q_0: *mut ::core::ffi::c_uchar = (&raw mut (*res_0).val
-                as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-                .offset(
-                    p
-                        .offset_from(
-                            &raw mut (*str).val as *mut ::core::ffi::c_char
-                                as *mut ::core::ffi::c_uchar,
-                        ) as ::core::ffi::c_long as isize,
-                );
-            while p < end {
-                let fresh28 = p;
-                p = p.offset(1);
-                let fresh29 = q_0;
-                q_0 = q_0.offset(1);
-                *fresh29 = zend_tolower_map[*fresh28 as usize];
-            }
-            *(&raw mut (*res_0).val as *mut ::core::ffi::c_char)
-                .offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
-            return res_0;
-        }
-        p = p.offset(1);
+        dst[..first].copy_from_slice(&src[..first]);
+        crate::zend_case_core::case_map_copy(&mut dst[first..], &src[first..], true);
+        *(&raw mut (*res).val as *mut ::core::ffi::c_char).offset(length as isize) =
+            ' ' as i32 as ::core::ffi::c_char;
+        return res;
     }
     return zend_string_copy(str as *mut zend_string) as *mut zend_string;
 }
@@ -9239,103 +9104,25 @@ pub unsafe extern "C" fn zend_string_toupper_ex(
     mut str: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
+    // pure-Rust line: scan/map in forbid zend_case_core;
+    // allocation and refcounting stay in this adapter.
     let mut length: size_t = (*str).len;
-    let mut p: *mut ::core::ffi::c_uchar = &raw mut (*str).val
-        as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
-    let mut end: *mut ::core::ffi::c_uchar = p.offset(length as isize);
-    let blconv_offset: __m128i = _mm_set1_epi8(
-        (SCHAR_MIN - 'a' as i32) as ::core::ffi::c_schar as ::core::ffi::c_char,
-    ) as __m128i;
-    let blconv_threshold: __m128i = _mm_set1_epi8(
-        (SCHAR_MIN + ('z' as i32 - 'a' as i32) + 1 as ::core::ffi::c_int)
-            as ::core::ffi::c_char,
-    ) as __m128i;
-    while p.offset(BLOCKCONV_STRIDE as isize) <= end {
-        let mut blconv_operand: __m128i = _mm_loadu_si128(p as *mut __m128i);
-        let mut blconv_mask: __m128i = _mm_cmplt_epi8(
-            _mm_add_epi8(blconv_operand, blconv_offset),
-            blconv_threshold,
+    let src = ::core::slice::from_raw_parts(
+        &raw const (*str).val as *const ::core::ffi::c_char as *const u8,
+        length,
+    );
+    if let Some(first) = crate::zend_case_core::first_case_change(src, false) {
+        let mut res: *mut zend_string =
+            zend_string_alloc(length, persistent) as *mut zend_string;
+        let dst = ::core::slice::from_raw_parts_mut(
+            &raw mut (*res).val as *mut ::core::ffi::c_char as *mut u8,
+            length,
         );
-        if _mm_movemask_epi8(blconv_mask) != 0 {
-            let mut res: *mut zend_string = zend_string_alloc(length, persistent)
-                as *mut zend_string;
-            memcpy(
-                &raw mut (*res).val as *mut ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                &raw mut (*str).val as *mut ::core::ffi::c_char
-                    as *const ::core::ffi::c_void,
-                p
-                    .offset_from(
-                        &raw mut (*str).val as *mut ::core::ffi::c_char
-                            as *mut ::core::ffi::c_uchar,
-                    ) as ::core::ffi::c_long as size_t,
-            );
-            let mut q: *mut ::core::ffi::c_uchar = (&raw mut (*res).val
-                as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-                .offset(
-                    p
-                        .offset_from(
-                            &raw mut (*str).val as *mut ::core::ffi::c_char
-                                as *mut ::core::ffi::c_uchar,
-                        ) as ::core::ffi::c_long as isize,
-                );
-            let blconv_delta: __m128i = _mm_set1_epi8(
-                ('A' as i32 - 'a' as i32) as ::core::ffi::c_char,
-            ) as __m128i;
-            let mut blconv_add: __m128i = _mm_and_si128(blconv_mask, blconv_delta);
-            let mut blconv_result: __m128i = _mm_add_epi8(blconv_operand, blconv_add);
-            _mm_storeu_si128(q as *mut __m128i_u, blconv_result);
-            p = p.offset(BLOCKCONV_STRIDE as isize);
-            q = q.offset(BLOCKCONV_STRIDE as isize);
-            zend_str_toupper_impl(
-                q as *mut ::core::ffi::c_char,
-                p as *const ::core::ffi::c_char,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
-            );
-            *(&raw mut (*res).val as *mut ::core::ffi::c_char).offset(length as isize) = '\0'
-                as i32 as ::core::ffi::c_char;
-            return res;
-        }
-        p = p.offset(BLOCKCONV_STRIDE as isize);
-    }
-    while p < end {
-        if *p as ::core::ffi::c_int
-            != zend_toupper_map[*p as usize] as ::core::ffi::c_int
-        {
-            let mut res_0: *mut zend_string = zend_string_alloc(length, persistent)
-                as *mut zend_string;
-            memcpy(
-                &raw mut (*res_0).val as *mut ::core::ffi::c_char
-                    as *mut ::core::ffi::c_void,
-                &raw mut (*str).val as *mut ::core::ffi::c_char
-                    as *const ::core::ffi::c_void,
-                p
-                    .offset_from(
-                        &raw mut (*str).val as *mut ::core::ffi::c_char
-                            as *mut ::core::ffi::c_uchar,
-                    ) as ::core::ffi::c_long as size_t,
-            );
-            let mut q_0: *mut ::core::ffi::c_uchar = (&raw mut (*res_0).val
-                as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar)
-                .offset(
-                    p
-                        .offset_from(
-                            &raw mut (*str).val as *mut ::core::ffi::c_char
-                                as *mut ::core::ffi::c_uchar,
-                        ) as ::core::ffi::c_long as isize,
-                );
-            while p < end {
-                let fresh30 = p;
-                p = p.offset(1);
-                let fresh31 = q_0;
-                q_0 = q_0.offset(1);
-                *fresh31 = zend_toupper_map[*fresh30 as usize];
-            }
-            *(&raw mut (*res_0).val as *mut ::core::ffi::c_char)
-                .offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
-            return res_0;
-        }
-        p = p.offset(1);
+        dst[..first].copy_from_slice(&src[..first]);
+        crate::zend_case_core::case_map_copy(&mut dst[first..], &src[first..], false);
+        *(&raw mut (*res).val as *mut ::core::ffi::c_char).offset(length as isize) =
+            ' ' as i32 as ::core::ffi::c_char;
+        return res;
     }
     return zend_string_copy(str as *mut zend_string) as *mut zend_string;
 }
