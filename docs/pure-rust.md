@@ -988,3 +988,56 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   下一步：约 13:32 CST 检查点合并 R565+；standard
   剩余内核（var/type/array 评估）、zend 试点或类型层
   safe 化设计（单独成轮）。
+- 第 22 轮（2026-12-23）：5 批改造 + 台账，一批一验证
+  一推送，只推 refactor/pure-rust。开工锁取得并验证
+  （holder 本轮 13:07 CST 启动、flock 复测持有；首测
+  与 holder 启动竞态报 FREE、复测持有，如实记录）。
+  主线全程仍 R564（2a16b7b），无新推送、本轮无合并，
+  下个检查点约 13:32 CST 合并 R565+。
+  批次 1：uniqid 格式化内核抽入 standard 新
+  uniqid_core（forbid，单测 1；%08x%05x 与 %.8F、
+  prefix 首个 NUL 截断的 %s 语义、负 sec/usec 无符号
+  打印保留，gettimeofday/随机种子/分配留适配层，
+  zend_strpprintf 声明删除改 zend_string_init）。
+  冒烟结构断言 6 行一致、standard .phpt offset1440
+  40 个双边一致（34/6 跳）、php -m 一致。243c97e。
+  批次 2：zend_inline_hash_func（DJBX33A）抽入
+  src/zend_hash_core（forbid，单测 1；C 的 8/4/3/2/1
+  展开与逐字节递推模 2^64 等价，>=0x80 字节符号
+  扩展与最高位置位保留，适配删约 110 行）。冒烟
+  字符串键数组/序列化 15 行一致、offset1480 40 个
+  双边一致（29/11 跳）、php -m 一致。0bdd150。
+  批次 3：php_array_data_shuffle Fisher-Yates 循环
+  抽入 standard 新 array_core（forbid，单测 1；随机
+  抽取/异常检查/交换闭包，迭代器分支的 hash 迭代器
+  更新在交换闭包内，打包/压缩留适配层）。冒烟固定
+  种子 shuffle 11 行一致（含引用元素）、offset1520
+  40 个双边一致（25/15 跳）、php -m 一致。4f8647f。
+  批次 4：php_array_pick_keys 选键位集循环抽入
+  array_core pick_indices（单测 1→2；补集约减、
+  连续重复失败计数与 attempts 上限、异常/超限错误
+  枚举回适配层抛错，位集堆/栈分配整段删除改
+  Vec<bool> 标记表）。冒烟固定种子 array_rand
+  15 行一致（含补集路径与错误文案）、offset1560
+  40 个双边一致（23/17 跳）、php -m 一致。d3e05ad。
+  批次 5：smart_str_append_escaped 长度计算与写入
+  抽入 src/zend_smart_str_core（forbid，单测 1 全
+  256 字节；\n\r\t\f\v\\ \e 两字节转义与 \xHH 大写
+  十六进制保留，smart_str 分配留适配层）。冒烟
+  ini 无效 quantity 警告 31 行一致（含 \x01\xFF
+  转义）、offset1600 40 个双边一致（33/7 跳）、
+  php -m 一致。批次 4/5 构建墙钟约 3 分钟（主线
+  并行争 CPU），无 OOM。96a44fc。
+  评估登记（无 safe 内核或单独成轮）：range 三分支
+  （char/long/double）与 hash 尺寸/溢出深耦合；
+  zend_ini_parse_quantity 435 行含 smart_str 错误
+  文案编排，单独成轮；get_debug_type 为已知字符串
+  分发、收益低；zend_cpuinfo 仅类型与 cpuid。
+  度量：unsafe 101,522 → 101,529（新 forbid 模块行）、
+  extern "C" 99,694 不变、*mut 534,903 → 534,899；
+  forbid crate 仍 9 个，crate 总数 84。收益在
+  uniqid/哈希/shuffle/array_rand/escaped 逻辑移入
+  零 unsafe 核心、适配层变薄。
+  下一步：约 13:32 CST 检查点合并 R565+；zend_ini
+  quantity 解析内核（单独成轮）或 standard/zend
+  剩余试点，或类型层 safe 化设计（单独成轮）。
