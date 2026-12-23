@@ -309,9 +309,78 @@ pub fn parse_quantity(
     (retval, None)
 }
 
+
+/// zend_ini_parse_bool: exact-length case-insensitive
+/// "true"/"yes"/"on" (zend_binary_strcasecmp ASCII tolower
+/// map), else atoi(value) != 0. atoi is (int)strtol: locale
+/// isspace skipping (passed in), sign, decimal digits with
+/// long saturation, then truncation to int.
+pub fn parse_bool(value: &[u8], isspace: &dyn Fn(u8) -> bool) -> bool {
+    fn eq_ci(value: &[u8], word: &[u8]) -> bool {
+        value.len() == word.len()
+            && value
+                .iter()
+                .zip(word.iter())
+                .all(|(&a, &b)| a.to_ascii_lowercase() == b)
+    }
+    if eq_ci(value, b"true") || eq_ci(value, b"yes") || eq_ci(value, b"on") {
+        return true;
+    }
+    let byte_at = |i: usize| -> u8 {
+        if i < value.len() {
+            value[i]
+        } else {
+            0
+        }
+    };
+    let mut i = 0usize;
+    while isspace(byte_at(i)) && i < value.len() {
+        i += 1;
+    }
+    let mut neg = false;
+    if byte_at(i) == b'-' {
+        neg = true;
+        i += 1;
+    } else if byte_at(i) == b'+' {
+        i += 1;
+    }
+    let mut acc: u64 = 0;
+    let mut any = false;
+    let mut saturated = false;
+    while byte_at(i).is_ascii_digit() {
+        any = true;
+        if !saturated {
+            match acc
+                .checked_mul(10)
+                .and_then(|v| v.checked_add((byte_at(i) - b'0') as u64))
+            {
+                Some(v) => acc = v,
+                None => saturated = true,
+            }
+        }
+        i += 1;
+    }
+    if !any {
+        return false;
+    }
+    // strtol saturation to LONG_MAX / LONG_MIN, then (int) cast.
+    let long_val: i64 = if saturated || acc > (i64::MAX as u64) + if neg { 1 } else { 0 } {
+        if neg {
+            i64::MIN
+        } else {
+            i64::MAX
+        }
+    } else if neg {
+        (acc as i64).wrapping_neg()
+    } else {
+        acc as i64
+    };
+    (long_val as i32) != 0
+}
+
 #[cfg(test)]
 mod tests {
-    use super::parse_quantity;
+    use super::{parse_bool, parse_quantity};
 
     fn isdigit(c: u8) -> bool {
         c.is_ascii_digit()
@@ -408,5 +477,35 @@ mod tests {
         let (v, e) = unsigned(b"18446744073709551616");
         assert_eq!(v, u64::MAX);
         assert!(e.is_some());
+    }
+
+    #[test]
+    fn parse_bool_vectors() {
+        let isspace = |c: u8| matches!(c, b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c);
+        for (input, want) in [
+            (&b"true"[..], true),
+            (b"True", true),
+            (b"yes", true),
+            (b"on", true),
+            (b"1", true),
+            (b"0", false),
+            (b"", false),
+            (b"false", false),
+            (b"off", false),
+            (b"-1", true),
+            (b" 1", true),
+            (b"truex", false),
+            (b"4294967296", false),
+            (b"4294967297", true),
+            (b"99999999999999999999", true),
+            (b"-4294967296", false),
+            (b"0x1", false),
+            (b"+1", true),
+            (b"  true", false),
+            (b"1abc", true),
+            (b"-0", false),
+        ] {
+            assert_eq!(parse_bool(input, &isspace), want, "input {:?}", String::from_utf8_lossy(input));
+        }
     }
 }

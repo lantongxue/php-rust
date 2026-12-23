@@ -2752,40 +2752,19 @@ pub unsafe extern "C" fn zend_ini_get_value(mut name: *mut zend_string) -> *mut 
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
-    if (*str).len
-        == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize).wrapping_sub(1 as usize)
-        && zend_binary_strcasecmp(
-            &raw mut (*str).val as *mut ::core::ffi::c_char,
-            (*str).len,
-            b"true\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) == 0
-        || (*str).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*str).val as *mut ::core::ffi::c_char,
-                (*str).len,
-                b"yes\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-        || (*str).len
-            == (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
-                .wrapping_sub(1 as usize)
-            && zend_binary_strcasecmp(
-                &raw mut (*str).val as *mut ::core::ffi::c_char,
-                (*str).len,
-                b"on\0" as *const u8 as *const ::core::ffi::c_char,
-                (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
-                    .wrapping_sub(1 as size_t),
-            ) == 0
-    {
-        return 1 as ::core::ffi::c_int != 0;
-    } else {
-        return atoi(&raw mut (*str).val as *mut ::core::ffi::c_char) != 0 as ::core::ffi::c_int;
+    // pure-Rust line: logic in forbid zend_ini_quantity_core;
+    // locale isspace passed in.
+    let bytes: &[u8] = ::core::slice::from_raw_parts(
+        &raw const (*str).val as *const u8,
+        (*str).len,
+    );
+    let isspace = |c: u8| -> bool {
+        *(*__ctype_b_loc()).offset(c as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
+            as ::core::ffi::c_int
+            & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
+            != 0
     };
+    return crate::zend_ini_quantity_core::parse_bool(bytes, &isspace);
 }
 unsafe extern "C" fn zend_ini_parse_quantity_internal(
     mut value: *mut zend_string,
