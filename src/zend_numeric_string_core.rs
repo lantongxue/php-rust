@@ -301,7 +301,7 @@ pub fn smart_strcmp_decision(a: &SmartSide, b: &SmartSide) -> Option<i32> {
 /// zend_print_ulong_to_buf / zend_print_long_to_buf live in
 /// the shared forbid php-zend-numeric-core crate (round 25);
 /// re-exported here for the existing adapter.
-pub use php_zend_numeric_core::{print_long_to_buf, print_ulong_to_buf};
+pub use php_zend_numeric_core::{print_long_to_buf, print_ulong_to_buf, single_digit_char};
 
 
 /// compare_long_to_string decision after is_numeric_string:

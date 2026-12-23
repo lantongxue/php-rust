@@ -9117,9 +9117,8 @@ pub unsafe extern "C" fn zend_compare_objects(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_long_to_str(mut num: zend_long) -> *mut zend_string {
-    if num as zend_ulong <= 9 as zend_ulong {
-        return zend_one_char_string[('0' as i32 as zend_uchar as ::core::ffi::c_int
-            + num as zend_uchar as ::core::ffi::c_int) as usize]
+    if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as zend_ulong as u64) {
+        return zend_one_char_string[c as usize]
     } else {
         let mut buf: [::core::ffi::c_char; 21] = [0; 21];
         let mut res: *mut ::core::ffi::c_char = zend_print_long_to_buf(
@@ -9148,9 +9147,8 @@ pub unsafe extern "C" fn zend_long_to_str(mut num: zend_long) -> *mut zend_strin
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ulong_to_str(mut num: zend_ulong) -> *mut zend_string {
-    if num <= 9 as zend_ulong {
-        return zend_one_char_string[('0' as i32 as zend_uchar as ::core::ffi::c_int
-            + num as zend_uchar as ::core::ffi::c_int) as usize]
+    if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as u64) {
+        return zend_one_char_string[c as usize]
     } else {
         let mut buf: [::core::ffi::c_char; 21] = [0; 21];
         let mut res: *mut ::core::ffi::c_char = zend_print_ulong_to_buf(
@@ -9203,9 +9201,8 @@ unsafe extern "C" fn zend_print_i64_to_buf(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_u64_to_str(mut num: uint64_t) -> *mut zend_string {
-    if num <= 9 as uint64_t {
-        return zend_one_char_string[('0' as i32 as zend_uchar as ::core::ffi::c_int
-            + num as zend_uchar as ::core::ffi::c_int) as usize]
+    if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as u64) {
+        return zend_one_char_string[c as usize]
     } else {
         let mut buf: [::core::ffi::c_char; 21] = [0; 21];
         let mut res: *mut ::core::ffi::c_char = zend_print_u64_to_buf(
@@ -9234,9 +9231,8 @@ pub unsafe extern "C" fn zend_u64_to_str(mut num: uint64_t) -> *mut zend_string 
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_i64_to_str(mut num: int64_t) -> *mut zend_string {
-    if num as uint64_t <= 9 as uint64_t {
-        return zend_one_char_string[('0' as i32 as zend_uchar as ::core::ffi::c_int
-            + num as zend_uchar as ::core::ffi::c_int) as usize]
+    if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as uint64_t as u64) {
+        return zend_one_char_string[c as usize]
     } else {
         let mut buf: [::core::ffi::c_char; 21] = [0; 21];
         let mut res: *mut ::core::ffi::c_char = zend_print_i64_to_buf(

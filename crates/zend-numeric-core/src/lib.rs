@@ -101,10 +101,22 @@ pub fn dval_incompatible(d: f64, l: i64) -> bool {
     !is_long_compatible(d, l) && !(d >= i64::MAX as f64 || d < i64::MIN as f64)
 }
 
+/// zend_long_to_str / zend_ulong_to_str / zend_u64_to_str /
+/// zend_i64_to_str one-char shortcut: values 0..=9 map to the
+/// interned one-char string '0'+num. Signed variants test the
+/// value cast to unsigned, so negatives never shortcut.
+pub fn single_digit_char(num: u64) -> Option<u8> {
+    if num <= 9 {
+        Some(b'0' + num as u8)
+    } else {
+        None
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
-        dval_incompatible, dval_to_lval_cap, dval_to_lval_classify, dval_to_lval_silent,
+        dval_incompatible, dval_to_lval_cap, single_digit_char, dval_to_lval_classify, dval_to_lval_silent,
         dval_to_lval_slow, is_long_compatible, print_long_to_buf, print_ulong_to_buf, DvalClass,
     };
 
@@ -151,5 +163,15 @@ mod tests {
         assert!(!dval_incompatible(2.0, 2));
         assert!(dval_incompatible(f64::NAN, 0));
         assert!(!dval_incompatible(1e30, dval_to_lval_slow(1e30)));
+    }
+
+    #[test]
+    fn single_digit_char_vectors() {
+        assert_eq!(single_digit_char(0), Some(b'0'));
+        assert_eq!(single_digit_char(9), Some(b'9'));
+        assert_eq!(single_digit_char(10), None);
+        assert_eq!(single_digit_char(u64::MAX), None);
+        assert_eq!(single_digit_char(-1i64 as u64), None);
+        assert_eq!(single_digit_char(i64::MIN as u64), None);
     }
 }
