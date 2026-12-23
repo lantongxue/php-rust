@@ -1699,6 +1699,39 @@ pub fn parse_spec_counts_finalize(
     (min_num_args, max_num_args, post_varargs)
 }
 
+
+/// zend_parse_va_args argument-count check and the
+/// zend_argument_count_error wording selection:
+/// qualifier ("exactly"/"at least"/"at most"), the
+/// bound reported, and the plural suffix.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ArgCountDecision { Ok, TooFew, TooMany }
+pub fn parse_arg_count_decision(num_args: u32, min_num_args: u32, max_num_args: u32) -> ArgCountDecision {
+    if num_args < min_num_args {
+        ArgCountDecision::TooFew
+    } else if num_args > max_num_args {
+        ArgCountDecision::TooMany
+    } else {
+        ArgCountDecision::Ok
+    }
+}
+pub fn parse_arg_count_error_parts(
+    num_args: u32,
+    min_num_args: u32,
+    max_num_args: u32,
+) -> (&'static [u8], u32, &'static [u8]) {
+    let qualifier: &'static [u8] = if min_num_args == max_num_args {
+        b"exactly\0"
+    } else if num_args < min_num_args {
+        b"at least\0"
+    } else {
+        b"at most\0"
+    };
+    let bound = if num_args < min_num_args { min_num_args } else { max_num_args };
+    let plural: &'static [u8] = if bound == 1 { b"\0" } else { b"s\0" };
+    (qualifier, bound, plural)
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2507,5 +2540,18 @@ mod tests {
         assert_eq!(parse_spec_counts_finalize(true, false, 1, 3, 0), (1, 3, 0));
         assert_eq!(parse_spec_counts_finalize(false, true, 0, 2, 2), (2, u32::MAX, 0));
         assert_eq!(parse_spec_counts_finalize(true, true, 1, 4, 3), (1, u32::MAX, 1));
+    }
+
+    #[test]
+    fn parse_arg_count_vectors() {
+        use super::{parse_arg_count_decision, parse_arg_count_error_parts, ArgCountDecision as D};
+        assert_eq!(parse_arg_count_decision(2, 1, 3), D::Ok);
+        assert_eq!(parse_arg_count_decision(0, 1, 3), D::TooFew);
+        assert_eq!(parse_arg_count_decision(4, 1, 3), D::TooMany);
+        assert_eq!(parse_arg_count_decision(1, 1, 1), D::Ok);
+        assert_eq!(parse_arg_count_error_parts(0, 1, 1), (&b"exactly\0"[..], 1, &b"\0"[..]));
+        assert_eq!(parse_arg_count_error_parts(0, 2, 3), (&b"at least\0"[..], 2, &b"s\0"[..]));
+        assert_eq!(parse_arg_count_error_parts(5, 1, 3), (&b"at most\0"[..], 3, &b"s\0"[..]));
+        assert_eq!(parse_arg_count_error_parts(5, 0, 1), (&b"at most\0"[..], 1, &b"\0"[..]));
     }
 }

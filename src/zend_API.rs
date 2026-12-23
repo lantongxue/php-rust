@@ -5085,35 +5085,35 @@ unsafe extern "C" fn zend_parse_va_args(
             max_num_args,
             post_varargs,
         );
-    if num_args < min_num_args || num_args > max_num_args {
+    if crate::zend_type_core::parse_arg_count_decision(num_args, min_num_args, max_num_args)
+        != crate::zend_type_core::ArgCountDecision::Ok
+    {
         if flags & ZEND_PARSE_PARAMS_QUIET == 0 {
             let mut func_name: *mut zend_string = get_active_function_or_method_name();
             zend_argument_count_error(
                 b"%s() expects %s %d argument%s, %d given\0" as *const u8
                     as *const ::core::ffi::c_char,
                 &raw mut (*func_name).val as *mut ::core::ffi::c_char,
-                if min_num_args == max_num_args {
-                    b"exactly\0" as *const u8 as *const ::core::ffi::c_char
-                } else if num_args < min_num_args {
-                    b"at least\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"at most\0" as *const u8 as *const ::core::ffi::c_char
-                },
-                if num_args < min_num_args {
-                    min_num_args
-                } else {
-                    max_num_args
-                },
-                if (if num_args < min_num_args {
-                    min_num_args
-                } else {
-                    max_num_args
-                }) == 1 as uint32_t
-                {
-                    b"\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"s\0" as *const u8 as *const ::core::ffi::c_char
-                },
+                crate::zend_type_core::parse_arg_count_error_parts(
+                    num_args,
+                    min_num_args,
+                    max_num_args,
+                )
+                .0
+                .as_ptr() as *const ::core::ffi::c_char,
+                crate::zend_type_core::parse_arg_count_error_parts(
+                    num_args,
+                    min_num_args,
+                    max_num_args,
+                )
+                .1,
+                crate::zend_type_core::parse_arg_count_error_parts(
+                    num_args,
+                    min_num_args,
+                    max_num_args,
+                )
+                .2
+                .as_ptr() as *const ::core::ffi::c_char,
                 num_args,
             );
             zend_string_release(func_name as *mut zend_string);
