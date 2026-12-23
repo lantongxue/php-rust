@@ -1,0 +1,14 @@
+[package]
+name = "php-c2rust-main"
+version = "0.1.0"
+edition = "2021"
+description = "PHP main/ translation (29 TUs: streams, SAPI, output, ini, rfc1867) split out of the main crate into its own crate (pure-Rust line); Zend FFI adapter layer, native dependency: none (libc only)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_main"
+path = "src/lib.rs"
+
+[dependencies]
+libc = "0.2"
+php-c2rust-opcache = { path = "../opcache" }

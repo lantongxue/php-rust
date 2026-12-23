@@ -72,26 +72,26 @@ pub mod zend_multibyte;
 pub mod zend_highlight;
 pub mod zend_signal;
 pub use php_c2rust_standard::ext_standard_string; // pure-Rust line: crates/standard
-pub mod main_streams;
-pub mod main_streams_plain_wrapper;
-pub mod main_fopen_wrappers;
-pub mod main_streams_transports;
-pub mod main_streams_filter;
-pub mod main_streams_cast;
-pub mod main_streams_glob_wrapper;
-pub mod main_streams_mmap;
-pub mod main_snprintf;
-pub mod main_safe_bcmp;
-pub mod main_spprintf;
-pub mod main_printf;
-pub mod main_php_glob;
-pub mod main_content_types;
-pub mod main_fastcgi;
-pub mod main_main;
-pub mod main_php_ini;
-pub mod main_ticks;
-pub mod main_streams_userspace;
-pub mod main_output;
+pub use php_c2rust_main::main_streams; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_streams_plain_wrapper; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_fopen_wrappers; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_streams_transports; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_streams_filter; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_streams_cast; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_streams_glob_wrapper; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_streams_mmap; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_snprintf; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_safe_bcmp; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_spprintf; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_printf; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_php_glob; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_content_types; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_fastcgi; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_main; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_php_ini; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_ticks; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_streams_userspace; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_output; // pure-Rust line: crates/main
 pub mod zend_optimizer;
 pub mod nop_removal;
 pub mod zend_call_graph;
@@ -113,16 +113,16 @@ pub mod zend_ssa;
 pub mod block_pass;
 pub mod sccp;
 pub mod zend_inference;
-pub mod main_streams_memory;
-pub mod main_streams_xp_socket;
-pub mod main_network;
+pub use php_c2rust_main::main_streams_memory; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_streams_xp_socket; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_network; // pure-Rust line: crates/main
 pub use php_c2rust_standard::ext_standard_info; // pure-Rust line: crates/standard
-pub mod main_open_temporary_file;
-pub mod main_variables;
-pub mod main_rfc1867;
-pub mod main_php_syslog;
-pub mod main_getopt;
-pub mod main_sapi;
+pub use php_c2rust_main::main_open_temporary_file; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_variables; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_rfc1867; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_php_syslog; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_getopt; // pure-Rust line: crates/main
+pub use php_c2rust_main::main_sapi; // pure-Rust line: crates/main
 pub use php_c2rust_standard::ext_standard_head; // pure-Rust line: crates/standard
 pub mod zend_system_id;
 pub use php_c2rust_uri::ext_uri_php_uri; // pure-Rust line: crates/uri

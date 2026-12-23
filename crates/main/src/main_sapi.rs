@@ -12,7 +12,7 @@
 //! do not call them (harness path unchanged).
 
 use ::core::ffi::{c_char, c_int, c_void};
-use crate::ext_opcache_zend_accelerator::{sapi_globals_struct, sapi_module_struct, HashTable, zval};
+use php_c2rust_opcache::ext_opcache_zend_accelerator::{sapi_globals_struct, sapi_module_struct, HashTable, zval}; // pure-Rust line round 12
 use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 
 extern "C" {

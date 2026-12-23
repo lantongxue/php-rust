@@ -567,3 +567,13 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   （d8233a3），约 11:18 CST 检查点再查 R564+。下一步：
   standard 剩余内核提取，或 src/ 核心（zend_*/main_*/
   sapi_*）按组件拆 crate 的评估与首批。
+  批次 4：main/ 29 TU（streams/SAPI/output/ini/rfc1867
+  等）自主 crate src/ 拆为 crates/main；sapi_globals/
+  sapi_module 为主 crate 生成垫片的 #[no_mangle] 静态，
+  extern 声明承接，类型依赖 php-c2rust-opcache，VaListImpl
+  用 valist 副本；PHP_C2RUST_BUILD_DATE 由 crates/main
+  自有 build.rs 发出（build_date.rs 逐字复制，首构建缺
+  env 报错后补）。构建 RC=0、冒烟逐字节一致（除既有
+  PHP_VERSION 8.5.14-dev vs oracle 8.5.15-dev）、
+  standard .phpt offset40 40/40 双边一致、php -m 71
+  模块、--info Build Date 正常。crate 总数 83 → 84。
