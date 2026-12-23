@@ -3573,10 +3573,11 @@ unsafe extern "C" fn zendi_try_get_long(
 ) -> zend_long {
     *failed = 0 as ::core::ffi::c_int != 0;
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_NULL | IS_FALSE => return 0 as zend_long,
-            IS_TRUE => return 1 as zend_long,
-            IS_DOUBLE => {
+        use crate::zend_type_core::TryGetLongDecision::*;
+        match crate::zend_type_core::try_get_long_decision(zval_get_type(op) as i32) {
+            Zero => return 0 as zend_long,
+            One => return 1 as zend_long,
+            DoubleValue => {
                 let mut dval: ::core::ffi::c_double = (*op).value.dval;
                 let mut lval: zend_long = zend_dval_to_lval_safe(dval);
                 if !executor_globals.exception.is_null() as ::core::ffi::c_int
@@ -3586,7 +3587,7 @@ unsafe extern "C" fn zendi_try_get_long(
                 }
                 return lval;
             }
-            IS_STRING => {
+            StringValue => {
                 let mut type_0: uint8_t = 0;
                 let mut lval_0: zend_long = 0;
                 let mut dval_0: ::core::ffi::c_double = 0.;
@@ -3603,12 +3604,18 @@ unsafe extern "C" fn zendi_try_get_long(
                     ::core::ptr::null_mut::<::core::ffi::c_int>(),
                     &raw mut trailing_data,
                 );
-                if type_0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+                use crate::zend_type_core::GetLongStringDecision;
+                if crate::zend_type_core::get_long_string_decision(type_0 as i32)
+                    == GetLongStringDecision::Zero
+                {
                     *failed = 1 as ::core::ffi::c_int != 0;
                     return 0 as zend_long;
                 }
                 if trailing_data as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                    if type_0 as ::core::ffi::c_int != IS_LONG {
+                    if crate::zend_type_core::try_get_long_trailing_copy(
+                        trailing_data,
+                        type_0 as i32,
+                    ) {
                         op_str = zend_string_copy((*op).value.str_0 as *mut zend_string)
                             as *mut zend_string;
                     }
@@ -3625,8 +3632,8 @@ unsafe extern "C" fn zendi_try_get_long(
                         return 0 as zend_long;
                     }
                 }
-                if (type_0 as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if crate::zend_type_core::get_long_string_decision(type_0 as i32)
+                    == GetLongStringDecision::LongValue
                 {
                     return lval_0
                 } else {
@@ -3647,7 +3654,7 @@ unsafe extern "C" fn zendi_try_get_long(
                     return lval_0;
                 }
             }
-            IS_OBJECT => {
+            ObjectCast => {
                 let mut dst: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3666,18 +3673,21 @@ unsafe extern "C" fn zendi_try_get_long(
                 }
                 return dst.value.lval;
             }
-            IS_RESOURCE | IS_ARRAY => {
+            Fail => {
                 *failed = 1 as ::core::ffi::c_int != 0;
                 return 0 as zend_long;
             }
-            IS_REFERENCE => {
+            Reference => {
                 op = &raw mut (*(*op).value.ref_0).val;
-                if !(zval_get_type(op) as ::core::ffi::c_int == IS_LONG) {
+                if !crate::zend_type_core::get_number_cast_usable(
+                    zval_get_type(op) as i32,
+                    IS_LONG,
+                ) {
                     continue;
                 }
                 return (*op).value.lval;
             }
-            _ => {
+            Unreachable => {
                 unreachable!();
             }
         }

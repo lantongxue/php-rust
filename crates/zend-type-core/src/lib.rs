@@ -756,9 +756,47 @@ pub fn get_number_cast_usable(dst_type: i32, target_type: i32) -> bool {
     dst_type == target_type
 }
 
+/// zendi_try_get_long dispatch on the zval type. IS_LONG
+/// itself never reaches the loop (caller fast path and the
+/// reference arm return it directly) and IS_UNDEF has no
+/// arm; both are Unreachable. Resource/array fail instead
+/// of converting, unlike zval_get_long_func.
+#[derive(Debug, PartialEq)]
+pub enum TryGetLongDecision {
+    Zero,
+    One,
+    DoubleValue,
+    StringValue,
+    ObjectCast,
+    Fail,
+    Reference,
+    Unreachable,
+}
+
+pub fn try_get_long_decision(zval_type: i32) -> TryGetLongDecision {
+    use TryGetLongDecision::*;
+    match zval_type {
+        1 | 2 => Zero,    // IS_NULL/IS_FALSE
+        3 => One,         // IS_TRUE
+        5 => DoubleValue, // IS_DOUBLE
+        6 => StringValue, // IS_STRING
+        8 => ObjectCast,  // IS_OBJECT
+        9 | 7 => Fail,    // IS_RESOURCE/IS_ARRAY
+        10 => Reference,  // IS_REFERENCE
+        _ => Unreachable,
+    }
+}
+
+/// zendi_try_get_long string arm: with trailing data the
+/// string is copied for the warning path only when the
+/// numeric type is not already IS_LONG.
+pub fn try_get_long_trailing_copy(trailing_data: bool, numeric_type: i32) -> bool {
+    trailing_data && numeric_type != 4 // IS_LONG
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1126,5 +1164,25 @@ mod tests {
         assert!(get_number_cast_usable(5, 5));
         assert!(!get_number_cast_usable(5, 4));
         assert!(!get_number_cast_usable(0, 4));
+    }
+    #[test]
+    fn try_get_long_vectors() {
+        use TryGetLongDecision::*;
+        assert_eq!(try_get_long_decision(1), Zero);
+        assert_eq!(try_get_long_decision(2), Zero);
+        assert_eq!(try_get_long_decision(3), One);
+        assert_eq!(try_get_long_decision(5), DoubleValue);
+        assert_eq!(try_get_long_decision(6), StringValue);
+        assert_eq!(try_get_long_decision(8), ObjectCast);
+        assert_eq!(try_get_long_decision(9), Fail);
+        assert_eq!(try_get_long_decision(7), Fail);
+        assert_eq!(try_get_long_decision(10), Reference);
+        for t in [0, 4, -1, 11] {
+            assert_eq!(try_get_long_decision(t), Unreachable);
+        }
+        assert!(try_get_long_trailing_copy(true, 5));
+        assert!(try_get_long_trailing_copy(true, 0));
+        assert!(!try_get_long_trailing_copy(true, 4));
+        assert!(!try_get_long_trailing_copy(false, 5));
     }
 }
