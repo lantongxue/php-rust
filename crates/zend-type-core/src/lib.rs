@@ -2663,6 +2663,35 @@ pub fn class_const_deprecated_aborts(exception_pending: bool) -> bool {
     exception_pending
 }
 
+
+/// Class-constant AST resolution tail of
+/// zend_get_class_constant_ex: a non-null result whose type
+/// is IS_CONSTANT_AST (11) must be updated once; the
+/// visited mark (0x80) means a self-referencing constant
+/// error, a failed update (ret != SUCCESS=0) nulls the
+/// result.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClassConstAst { NotAst, SelfReferencing, Update }
+pub fn class_const_ast_decision(
+    ret_null: bool,
+    ret_type: i32,
+    constant_flags: u32,
+) -> ClassConstAst {
+    if ret_null || ret_type != 11 {
+        ClassConstAst::NotAst
+    } else if constant_flags & 0x80 != 0 {
+        ClassConstAst::SelfReferencing
+    } else {
+        ClassConstAst::Update
+    }
+}
+pub fn class_const_ast_update_failed(ret: i32) -> bool {
+    ret != 0
+}
+pub fn class_const_self_referencing_format() -> &'static [u8] {
+    b"Cannot declare self-referencing constant %s::%s\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3951,6 +3980,20 @@ mod tests {
         assert_eq!(d(0x10, 0), D::Skip);
         assert!(t(2) && !t(1) && !t(0));
         assert!(a(true) && !a(false));
+    }
+
+    #[test]
+    fn class_const_ast_vectors() {
+        use super::{class_const_ast_decision as d, ClassConstAst as A,
+            class_const_ast_update_failed as f,
+            class_const_self_referencing_format as fmt};
+        assert_eq!(d(true, 11, 0x80), A::NotAst);
+        assert_eq!(d(false, 4, 0x80), A::NotAst);
+        assert_eq!(d(false, 11, 0x80), A::SelfReferencing);
+        assert_eq!(d(false, 11, 0), A::Update);
+        assert_eq!(d(false, 11, 0x7f), A::Update);
+        assert!(!f(0) && f(-1) && f(1));
+        assert_eq!(fmt(), b"Cannot declare self-referencing constant %s::%s\0");
     }
 
 }

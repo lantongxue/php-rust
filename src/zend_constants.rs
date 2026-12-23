@@ -2746,17 +2746,31 @@ pub unsafe extern "C" fn zend_get_class_constant_ex(
             match current_block {
                 16840001139917884514 => {}
                 _ => {
-                    if !ret_constant.is_null()
-                        && zval_get_type(ret_constant) as ::core::ffi::c_int == IS_CONSTANT_AST
+                    if crate::zend_type_core::class_const_ast_decision(
+                        ret_constant.is_null(),
+                        if ret_constant.is_null() {
+                            0
+                        } else {
+                            zval_get_type(ret_constant) as ::core::ffi::c_int
+                        },
+                        if ret_constant.is_null() {
+                            0
+                        } else {
+                            (*ret_constant).u2.constant_flags
+                        },
+                    ) != crate::zend_type_core::ClassConstAst::NotAst
                     {
                         let mut ret: zend_result = SUCCESS;
-                        if (*ret_constant).u2.constant_flags & IS_CONSTANT_VISITED_MARK as uint32_t
-                            != 0
+                        if crate::zend_type_core::class_const_ast_decision(
+                            ret_constant.is_null(),
+                            zval_get_type(ret_constant) as ::core::ffi::c_int,
+                            (*ret_constant).u2.constant_flags,
+                        ) == crate::zend_type_core::ClassConstAst::SelfReferencing
                         {
                             zend_throw_error(
                                 ::core::ptr::null_mut::<zend_class_entry>(),
-                                b"Cannot declare self-referencing constant %s::%s\0" as *const u8
-                                    as *const ::core::ffi::c_char,
+                                crate::zend_type_core::class_const_self_referencing_format()
+                                    .as_ptr() as *const ::core::ffi::c_char,
                                 &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                                 &raw mut (*constant_name).val as *mut ::core::ffi::c_char,
                             );
@@ -2767,11 +2781,9 @@ pub unsafe extern "C" fn zend_get_class_constant_ex(
                             ret = zend_update_class_constant(c, constant_name, (*c).ce);
                             (*ret_constant).u2.constant_flags &=
                                 !IS_CONSTANT_VISITED_MARK as uint32_t;
-                            if (ret as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-                                as ::core::ffi::c_int
-                                as ::core::ffi::c_long
-                                != 0
-                            {
+                            if crate::zend_type_core::class_const_ast_update_failed(
+                                ret as ::core::ffi::c_int,
+                            ) {
                                 ret_constant = ::core::ptr::null_mut::<zval>();
                             }
                         }
