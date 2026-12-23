@@ -6490,10 +6490,12 @@ unsafe extern "C" fn _class_exists_impl(
             ::core::ptr::null_mut::<zend_class_entry>()
         };
         if !ce.is_null() {
-            (*return_value).u1.type_info = (if (*ce).ce_flags & flags as uint32_t
-                == flags as uint32_t
-                && (*ce).ce_flags & skip_flags as uint32_t == 0
-            {
+            // pure-Rust line: flag decision in forbid zend_type_core.
+            (*return_value).u1.type_info = (if crate::zend_type_core::class_exists_flags_match(
+                (*ce).ce_flags,
+                flags,
+                skip_flags,
+            ) {
                 IS_TRUE
             } else {
                 IS_FALSE
@@ -6501,11 +6503,13 @@ unsafe extern "C" fn _class_exists_impl(
             return;
         }
     }
-    if !autoload {
-        if *(&raw mut (*name).val as *mut ::core::ffi::c_char)
-            .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '\\' as i32
-        {
+    if crate::zend_type_core::class_exists_lookup(autoload)
+        == crate::zend_type_core::ClassExistsLookup::HashOnly
+    {
+        if crate::zend_type_core::name_leading_backslash(
+            *(&raw mut (*name).val as *mut ::core::ffi::c_char)
+                .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int,
+        ) {
             lcname = zend_string_alloc(
                 (*name).len.wrapping_sub(1 as size_t),
                 0 as ::core::ffi::c_int != 0,
@@ -6526,9 +6530,9 @@ unsafe extern "C" fn _class_exists_impl(
         ce = zend_lookup_class(name);
     }
     if !ce.is_null() {
-        (*return_value).u1.type_info = (if (*ce).ce_flags & flags as uint32_t == flags as uint32_t
-            && (*ce).ce_flags & skip_flags as uint32_t == 0
-        {
+        (*return_value).u1.type_info =
+            (if crate::zend_type_core::class_exists_flags_match((*ce).ce_flags, flags, skip_flags)
+            {
             IS_TRUE
         } else {
             IS_FALSE
@@ -6889,10 +6893,11 @@ pub unsafe extern "C" fn zif_function_exists(
         }
         return;
     }
-    if *(&raw mut (*name).val as *mut ::core::ffi::c_char).offset(0 as ::core::ffi::c_int as isize)
-        as ::core::ffi::c_int
-        == '\\' as i32
-    {
+    // pure-Rust line: name decision in forbid zend_type_core.
+    if crate::zend_type_core::name_leading_backslash(
+        *(&raw mut (*name).val as *mut ::core::ffi::c_char).offset(0 as ::core::ffi::c_int as isize)
+            as ::core::ffi::c_int,
+    ) {
         lcname = zend_string_alloc(
             (*name).len.wrapping_sub(1 as size_t),
             0 as ::core::ffi::c_int != 0,
@@ -6908,7 +6913,8 @@ pub unsafe extern "C" fn zif_function_exists(
     }
     exists = zend_hash_exists(executor_globals.function_table, lcname as *mut zend_string);
     zend_string_release_ex(lcname as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    (*return_value).u1.type_info = (if exists as ::core::ffi::c_int != 0 {
+    (*return_value).u1.type_info =
+        (if crate::zend_type_core::exists_result_is_true(exists) {
         IS_TRUE
     } else {
         IS_FALSE

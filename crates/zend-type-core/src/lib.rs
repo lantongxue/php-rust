@@ -2076,6 +2076,22 @@ pub fn define_array_decision(is_array: bool, type_flags_nonzero: bool) -> Define
 pub fn define_result_is_true(registered: bool) -> bool { registered }
 pub fn defined_result_is_true(found: bool) -> bool { found }
 
+
+/// class_exists family decisions (zend_builtin_functions.c):
+/// the entry must carry every required flag and none of the
+/// skipped ones; without autoload only the class table is
+/// consulted, with a leading backslash stripped first.
+pub fn class_exists_flags_match(ce_flags: u32, flags: i32, skip_flags: i32) -> bool {
+    ce_flags & flags as u32 == flags as u32 && ce_flags & skip_flags as u32 == 0
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClassExistsLookup { HashOnly, Autoload }
+pub fn class_exists_lookup(autoload: bool) -> ClassExistsLookup {
+    if autoload { ClassExistsLookup::Autoload } else { ClassExistsLookup::HashOnly }
+}
+pub fn name_leading_backslash(first_byte: i32) -> bool { first_byte == '\\' as i32 }
+pub fn exists_result_is_true(exists: bool) -> bool { exists }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3056,6 +3072,20 @@ mod tests {
         assert_eq!(d(false, true), D::PlainCopy);
         assert!(define_result_is_true(true) && !define_result_is_true(false));
         assert!(defined_result_is_true(true) && !defined_result_is_true(false));
+    }
+
+    #[test]
+    fn class_exists_vectors() {
+        use super::{class_exists_flags_match as m, class_exists_lookup as l,
+            ClassExistsLookup as L, name_leading_backslash as b, exists_result_is_true};
+        assert!(m(0b101, 0b101, 0b010));
+        assert!(!m(0b100, 0b101, 0));
+        assert!(!m(0b111, 0b101, 0b010));
+        assert!(m(0, 0, 0));
+        assert_eq!(l(true), L::Autoload);
+        assert_eq!(l(false), L::HashOnly);
+        assert!(b('\\' as i32) && !b('A' as i32) && !b(0));
+        assert!(exists_result_is_true(true) && !exists_result_is_true(false));
     }
 
 }
