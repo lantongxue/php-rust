@@ -486,6 +486,10 @@ mod tests {
             b"$2x$04$abcdefghijklmnopqrstuuhR.sOLIGFLn1YE.KAdcFPWxRvkPyMhu"
         );
         assert_eq!(
+            blowfish_crypt(b"foo", b"$2y$04$0000000000000000000000").unwrap(),
+            b"$2y$04$000000000000000000000u2a2UpVexIt9k3FMJeAVr3c04F5tcI8K".to_vec()
+        );
+        assert_eq!(
             blowfish_crypt(b"password", b"$2y$03$abcdefghijklmnopqrstuu"),
             None
         );
@@ -1123,7 +1127,12 @@ pub fn blowfish_crypt(key: &[u8], setting: &[u8]) -> Option<Vec<u8>> {
         out_bytes[i * 4 + 4..i * 4 + 8].copy_from_slice(&r.to_be_bytes());
     }
     out_bytes[23] = 0;
-    let mut out = setting[..29].to_vec();
+    // Upstream re-encodes the decoded salt (BF_encode), so a
+    // non-canonical final salt char is normalized in output.
+    let mut out = setting[..7].to_vec();
+    let mut salt_padded = [0u8; 17];
+    salt_padded[..16].copy_from_slice(&salt_bytes);
+    bf_encode(&salt_padded, 22, &mut out);
     bf_encode(&out_bytes, 31, &mut out);
     Some(out)
 }
