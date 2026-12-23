@@ -522,3 +522,9 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   ncurses/bz2），crates/ext/build.rs 删除；构建 RC=0、
   冒烟 4 组逐字节一致、openssl/dba .phpt 各 40 双边
   一致、php -m 71 模块、ldd 原生库齐全。
+  批次 6：ctype 自主 crate src/ 拆为 crates/ctype（主 crate
+  re-export）；locale 语义评估结论：字符串路径读
+  `__ctype_b_loc` locale 表、原样保留，ASCII 表会改变非
+  C locale 行为、不替换。构建 RC=0 2m32s、冒烟逐字节
+  一致、ctype .phpt 40/40 双边一致、php -m 71 模块；
+  crate 总数 74 → 75。

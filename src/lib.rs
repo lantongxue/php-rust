@@ -130,7 +130,7 @@ pub mod ext_uri_php_uri_common;
 pub mod ext_uri_uri_parser_php_parse_url;
 pub mod ext_uri_uri_parser_rfc3986;
 pub mod ext_uri_uri_parser_whatwg;
-pub mod ext_ctype;
+pub use php_c2rust_ctype::ext_ctype; // pure-Rust line: crates/ctype
 pub mod ext_json;
 pub mod ext_json_encoder;
 pub mod ext_json_parser;

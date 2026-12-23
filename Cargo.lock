@@ -103,6 +103,7 @@ version = "0.1.0"
 dependencies = [
  "libc",
  "php-c2rust-apcu",
+ "php-c2rust-ctype",
  "php-c2rust-date",
  "php-c2rust-ext",
  "php-c2rust-fpm",
@@ -139,6 +140,10 @@ version = "0.1.0"
 dependencies = [
  "php-calendar-algorithms",
 ]
+
+[[package]]
+name = "php-c2rust-ctype"
+version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-curl"
