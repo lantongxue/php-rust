@@ -5036,17 +5036,17 @@ unsafe extern "C" fn zend_parse_va_args(
     spec_walk = type_spec;
     while *spec_walk != 0 {
         c = *spec_walk;
-        match c as ::core::ffi::c_int {
-            108 | 100 | 115 | 98 | 114 | 97 | 111 | 79 | 122 | 90 | 67 | 104 | 102 | 70 | 65
-            | 72 | 112 | 83 | 80 | 76 | 110 => {
+        match crate::zend_type_core::parse_spec_scan_decision(c as ::core::ffi::c_int) {
+            crate::zend_type_core::SpecScanDecision::Arg => {
                 max_num_args = max_num_args.wrapping_add(1);
             }
-            124 => {
+            crate::zend_type_core::SpecScanDecision::Optional => {
                 min_num_args = max_num_args;
                 have_optional_args = 1 as ::core::ffi::c_int != 0;
             }
-            47 | 33 => {}
-            42 | 43 => {
+            crate::zend_type_core::SpecScanDecision::Modifier => {}
+            crate::zend_type_core::SpecScanDecision::Varargs
+            | crate::zend_type_core::SpecScanDecision::VarargsPlus => {
                 if have_varargs {
                     zend_parse_parameters_debug_error(
                         b"only one varargs specifier (* or +) is permitted\0" as *const u8
@@ -5067,7 +5067,7 @@ unsafe extern "C" fn zend_parse_va_args(
                     return FAILURE;
                 }
             }
-            _ => {
+            crate::zend_type_core::SpecScanDecision::Bad => {
                 zend_parse_parameters_debug_error(
                     b"bad type specifier while parsing parameters\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -5077,13 +5077,14 @@ unsafe extern "C" fn zend_parse_va_args(
         }
         spec_walk = spec_walk.offset(1);
     }
-    if !have_optional_args {
-        min_num_args = max_num_args;
-    }
-    if have_varargs {
-        post_varargs = max_num_args.wrapping_sub(post_varargs);
-        max_num_args = UINT32_MAX as uint32_t;
-    }
+    (min_num_args, max_num_args, post_varargs) =
+        crate::zend_type_core::parse_spec_counts_finalize(
+            have_optional_args,
+            have_varargs,
+            min_num_args,
+            max_num_args,
+            post_varargs,
+        );
     if num_args < min_num_args || num_args > max_num_args {
         if flags & ZEND_PARSE_PARAMS_QUIET == 0 {
             let mut func_name: *mut zend_string = get_active_function_or_method_name();

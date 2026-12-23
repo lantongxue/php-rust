@@ -1659,6 +1659,46 @@ pub fn parse_cast_object_ok(result: i32, success: i32) -> bool {
     result == success
 }
 
+
+/// zend_parse_va_args type-spec scan classification
+/// (zend_API.c): argument specifiers count toward max,
+/// '|' marks optionals, '/' and '!' are modifiers, '*'
+/// and '+' are varargs ('+' also counts one required).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SpecScanDecision { Arg, Optional, Modifier, Varargs, VarargsPlus, Bad }
+pub fn parse_spec_scan_decision(c: i32) -> SpecScanDecision {
+    match c {
+        // l d s b r a o O z Z C h f F A H p S P L n
+        108 | 100 | 115 | 98 | 114 | 97 | 111 | 79 | 122 | 90 | 67 | 104 | 102 | 70 | 65
+        | 72 | 112 | 83 | 80 | 76 | 110 => SpecScanDecision::Arg,
+        124 => SpecScanDecision::Optional, // |
+        47 | 33 => SpecScanDecision::Modifier, // / !
+        42 => SpecScanDecision::Varargs, // *
+        43 => SpecScanDecision::VarargsPlus, // +
+        _ => SpecScanDecision::Bad,
+    }
+}
+
+/// zend_parse_va_args count finalization: without '|'
+/// min = max; with varargs post = max - post (wrapping)
+/// and max becomes UINT32_MAX. Returns (min, max, post).
+pub fn parse_spec_counts_finalize(
+    have_optional_args: bool,
+    have_varargs: bool,
+    mut min_num_args: u32,
+    mut max_num_args: u32,
+    mut post_varargs: u32,
+) -> (u32, u32, u32) {
+    if !have_optional_args {
+        min_num_args = max_num_args;
+    }
+    if have_varargs {
+        post_varargs = max_num_args.wrapping_sub(post_varargs);
+        max_num_args = u32::MAX;
+    }
+    (min_num_args, max_num_args, post_varargs)
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2448,5 +2488,24 @@ mod tests {
         assert_eq!(parse_arg_number_or_str_decision(8), N::ObjectCast);
         assert!(parse_cast_object_ok(0, 0));
         assert!(!parse_cast_object_ok(-1, 0));
+    }
+
+    #[test]
+    fn parse_spec_scan_vectors() {
+        use super::{parse_spec_scan_decision, parse_spec_counts_finalize, SpecScanDecision as D};
+        for c in [108,100,115,98,114,97,111,79,122,90,67,104,102,70,65,72,112,83,80,76,110] {
+            assert_eq!(parse_spec_scan_decision(c), D::Arg);
+        }
+        assert_eq!(parse_spec_scan_decision(124), D::Optional);
+        assert_eq!(parse_spec_scan_decision(47), D::Modifier);
+        assert_eq!(parse_spec_scan_decision(33), D::Modifier);
+        assert_eq!(parse_spec_scan_decision(42), D::Varargs);
+        assert_eq!(parse_spec_scan_decision(43), D::VarargsPlus);
+        assert_eq!(parse_spec_scan_decision(0), D::Bad);
+        assert_eq!(parse_spec_scan_decision(120), D::Bad);
+        assert_eq!(parse_spec_counts_finalize(false, false, 0, 3, 0), (3, 3, 0));
+        assert_eq!(parse_spec_counts_finalize(true, false, 1, 3, 0), (1, 3, 0));
+        assert_eq!(parse_spec_counts_finalize(false, true, 0, 2, 2), (2, u32::MAX, 0));
+        assert_eq!(parse_spec_counts_finalize(true, true, 1, 4, 3), (1, u32::MAX, 1));
     }
 }
