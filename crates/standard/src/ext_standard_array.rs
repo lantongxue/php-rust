@@ -24608,235 +24608,37 @@ pub unsafe extern "C" fn php_array_pick_keys(
         negative_bitset = 1 as ::core::ffi::c_int;
         num_req = num_avail as zend_long - num_req;
     }
-    bitset_len = zend_bitset_len(num_avail);
-    use_heap = ((bitset_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-        > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as usize)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0;
-    bitset = (if use_heap as ::core::ffi::c_int != 0 {
-        if 0 != 0 {
-            if (bitset_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 8 as usize
-            {
-                _emalloc_8()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 16 as usize
-            {
-                _emalloc_16()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 24 as usize
-            {
-                _emalloc_24()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 32 as usize
-            {
-                _emalloc_32()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 40 as usize
-            {
-                _emalloc_40()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 48 as usize
-            {
-                _emalloc_48()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 56 as usize
-            {
-                _emalloc_56()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 64 as usize
-            {
-                _emalloc_64()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 80 as usize
-            {
-                _emalloc_80()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 96 as usize
-            {
-                _emalloc_96()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 112 as usize
-            {
-                _emalloc_112()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 128 as usize
-            {
-                _emalloc_128()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 160 as usize
-            {
-                _emalloc_160()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 192 as usize
-            {
-                _emalloc_192()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 224 as usize
-            {
-                _emalloc_224()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 256 as usize
-            {
-                _emalloc_256()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 320 as usize
-            {
-                _emalloc_320()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 384 as usize
-            {
-                _emalloc_384()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 448 as usize
-            {
-                _emalloc_448()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 512 as usize
-            {
-                _emalloc_512()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 640 as usize
-            {
-                _emalloc_640()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 768 as usize
-            {
-                _emalloc_768()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 896 as usize
-            {
-                _emalloc_896()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 1024 as usize
-            {
-                _emalloc_1024()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 1280 as usize
-            {
-                _emalloc_1280()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 1536 as usize
-            {
-                _emalloc_1536()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 1792 as usize
-            {
-                _emalloc_1792()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 2048 as usize
-            {
-                _emalloc_2048()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 2560 as usize
-            {
-                _emalloc_2560()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= 3072 as usize
-            {
-                _emalloc_3072()
-            } else if (bitset_len as usize)
-                .wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                <= ZEND_MM_MAX_LARGE_SIZE
-            {
-                _emalloc_large(
-                    (bitset_len as size_t)
-                        .wrapping_mul(::core::mem::size_of::<zend_ulong>() as size_t),
-                )
-            } else {
-                _emalloc_huge(
-                    (bitset_len as size_t)
-                        .wrapping_mul(::core::mem::size_of::<zend_ulong>() as size_t),
-                )
-            }
-        } else {
-            _emalloc(
-                (bitset_len as size_t).wrapping_mul(::core::mem::size_of::<zend_ulong>() as size_t),
+    let picked = match crate::array_core::pick_indices(
+        num_avail,
+        num_req,
+        PHP_RANDOM_RANGE_ATTEMPTS,
+        |max| {
+            (*algo).range.expect("non-null function pointer")(
+                state,
+                0 as zend_long,
+                max as zend_long,
             )
+        },
+        || !executor_globals.exception.is_null(),
+    ) {
+        Ok(picked) => picked,
+        Err(crate::array_core::PickError::Exception) => {
+            return false_0 != 0;
         }
-    } else {
-        alloca_allocations.push(::std::vec::from_elem(
-            0,
-            (bitset_len as usize).wrapping_mul(::core::mem::size_of::<zend_ulong>() as usize)
-                as usize,
-        ));
-        alloca_allocations.last_mut().unwrap().as_mut_ptr() as *mut ::core::ffi::c_void
-    }) as zend_bitset;
-    zend_bitset_clear(bitset, bitset_len);
-    i = num_req;
-    let mut failures: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    loop {
-        if !(i != 0) {
-            current_block = 14612007084265645573;
-            break;
-        }
-        randval = (*algo).range.expect("non-null function pointer")(
-            state,
-            0 as zend_long,
-            num_avail.wrapping_sub(1 as uint32_t) as zend_long,
-        );
-        if !executor_globals.exception.is_null() {
-            current_block = 782896581385013239;
-            break;
-        }
-        if zend_bitset_in(bitset, randval as uint32_t) {
-            failures += 1;
-            if !(failures > PHP_RANDOM_RANGE_ATTEMPTS) {
-                continue;
-            }
+        Err(crate::array_core::PickError::Attempts) => {
             if !silent {
                 zend_throw_error(
                     random_ce_Random_BrokenRandomEngineError as *mut zend_class_entry,
-                    b"Failed to generate an acceptable random number in %d attempts\0" as *const u8
-                        as *const ::core::ffi::c_char,
+                    b"Failed to generate an acceptable random number in %d attempts\0"
+                        as *const u8 as *const ::core::ffi::c_char,
                     PHP_RANDOM_RANGE_ATTEMPTS,
                 );
             }
-            current_block = 782896581385013239;
-            break;
-        } else {
-            zend_bitset_incl(bitset, randval as uint32_t);
-            i -= 1;
-            failures = 0 as ::core::ffi::c_int;
-        }
-    }
-    match current_block {
-        782896581385013239 => {
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                _efree(bitset as *mut ::core::ffi::c_void);
-            }
             return false_0 != 0;
         }
-        _ => {
+    };
+    {
+        {
             zend_hash_real_init_packed((*retval).value.arr as *mut HashTable);
             let mut __fill_ht: *mut HashTable = (*retval).value.arr as *mut HashTable;
             let mut __fill_val: *mut zval = (*__fill_ht)
@@ -24884,8 +24686,7 @@ pub unsafe extern "C" fn php_array_pick_keys(
                 {
                     num_key = __h_0;
                     string_key = __key_0;
-                    if zend_bitset_in(bitset, i as uint32_t) as ::core::ffi::c_int ^ negative_bitset
-                        != 0
+                    if picked[i as usize] as ::core::ffi::c_int ^ negative_bitset != 0
                     {
                         if !string_key.is_null() {
                             let mut __z_7: *mut zval = __fill_val;
@@ -24917,12 +24718,9 @@ pub unsafe extern "C" fn php_array_pick_keys(
             (*__fill_ht).nNumUsed = __fill_idx;
             (*__fill_ht).nNextFreeElement = __fill_idx as zend_long;
             (*__fill_ht).nInternalPointer = 0 as uint32_t;
-            if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                _efree(bitset as *mut ::core::ffi::c_void);
-            }
             return true_0 != 0;
         }
-    };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_array_rand(

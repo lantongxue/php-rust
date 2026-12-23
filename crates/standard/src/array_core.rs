@@ -34,9 +34,51 @@ pub fn shuffle_indices(
     true
 }
 
+pub enum PickError {
+    /// The random draw raised an exception.
+    Exception,
+    /// More than `attempts` consecutive duplicate draws.
+    Attempts,
+}
+
+/// php_array_pick_keys selection loop (num_req already reduced
+/// to the complement when it exceeds half of num_avail): draw
+/// indices in [0, num_avail) until num_req distinct ones are
+/// marked, resetting the consecutive-failure count on each new
+/// index and giving up after more than `attempts` duplicates
+/// in a row. Returns the mark table indexed by position.
+pub fn pick_indices(
+    num_avail: u32,
+    num_req: i64,
+    attempts: i32,
+    mut range: impl FnMut(i64) -> i64,
+    mut has_exception: impl FnMut() -> bool,
+) -> Result<Vec<bool>, PickError> {
+    let mut picked = vec![false; num_avail as usize];
+    let mut i = num_req;
+    let mut failures: i32 = 0;
+    while i != 0 {
+        let randval = range(i64::from(num_avail) - 1);
+        if has_exception() {
+            return Err(PickError::Exception);
+        }
+        if picked[randval as usize] {
+            failures += 1;
+            if failures > attempts {
+                return Err(PickError::Attempts);
+            }
+        } else {
+            picked[randval as usize] = true;
+            i -= 1;
+            failures = 0;
+        }
+    }
+    Ok(picked)
+}
+
 #[cfg(test)]
 mod tests {
-    use super::shuffle_indices;
+    use super::{pick_indices, shuffle_indices, PickError};
 
     #[test]
     fn sequence_and_bail() {
@@ -75,5 +117,43 @@ mod tests {
         assert_eq!(swaps, [(0, 4)]);
         // n_elems 1: loop body never draws
         assert!(shuffle_indices(1, |_| panic!(), || false, |_, _| panic!()));
+    }
+
+    #[test]
+    fn pick_sequence() {
+        let draws = std::cell::RefCell::new(vec![3i64, 3, 1, 3, 0].into_iter());
+        let picked = pick_indices(
+            5,
+            3,
+            50,
+            |max| {
+                assert_eq!(max, 4);
+                draws.borrow_mut().next().unwrap()
+            },
+            || false,
+        )
+        .ok()
+        .unwrap();
+        assert_eq!(picked, [true, true, false, true, false]);
+        // attempts: 51 consecutive duplicates after first pick
+        let mut n = 0;
+        let err = pick_indices(
+            5,
+            2,
+            50,
+            |_| {
+                n += 1;
+                2
+            },
+            || false,
+        );
+        assert!(matches!(err, Err(PickError::Attempts)));
+        assert_eq!(n, 52);
+        // exception bails immediately
+        let err = pick_indices(5, 2, 50, |_| 1, || true);
+        assert!(matches!(err, Err(PickError::Exception)));
+        // num_req 0 (complement of full pick): no draws
+        let picked = pick_indices(3, 0, 50, |_| panic!(), || false).ok().unwrap();
+        assert_eq!(picked, [false, false, false]);
     }
 }
