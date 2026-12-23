@@ -3269,14 +3269,16 @@ pub unsafe extern "C" fn zend_make_printable_zval(
     mut expr: *mut zval,
     mut expr_copy: *mut zval,
 ) -> bool {
-    if zval_get_type(expr) as ::core::ffi::c_int == IS_STRING {
+    if !crate::zend_print_core::printable_needs_copy(zval_get_type(expr) as i32) {
         return 0 as ::core::ffi::c_int != 0;
     } else {
         let mut __z: *mut zval = expr_copy;
         let mut __s: *mut zend_string = zval_get_string_func(expr as *mut zval);
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info =
-            (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            (if crate::zend_print_core::printable_copy_interned(
+                zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0,
+            ) {
                 IS_INTERNED_STRING_EX
             } else {
                 IS_STRING_EX
@@ -3407,8 +3409,8 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
     mut expr: *mut zval,
     mut indent: ::core::ffi::c_int,
 ) {
-    match zval_get_type(expr) as ::core::ffi::c_int {
-        IS_ARRAY => {
+    match crate::zend_print_core::print_kind(zval_get_type(expr) as i32) {
+        crate::zend_print_core::PrintKind::Array => {
             smart_str_appends(
                 buf,
                 crate::zend_print_core::print_array_header().as_ptr()
@@ -3441,7 +3443,7 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                         as uint32_t;
             }
         }
-        IS_OBJECT => {
+        crate::zend_print_core::PrintKind::Object => {
             let mut properties: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
             let mut zobj: *mut zend_object = (*expr).value.obj as *mut zend_object;
             let mut guard: *mut uint32_t = zend_get_recursion_guard(zobj);
@@ -3521,10 +3523,10 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                 }
             }
         }
-        IS_LONG => {
+        crate::zend_print_core::PrintKind::Long => {
             smart_str_append_long(buf, (*expr).value.lval);
         }
-        IS_DOUBLE => {
+        crate::zend_print_core::PrintKind::Double => {
             smart_str_append_double(
                 buf,
                 (*expr).value.dval,
@@ -3532,13 +3534,13 @@ unsafe extern "C" fn zend_print_zval_r_to_buf(
                 false_0 != 0,
             );
         }
-        IS_REFERENCE => {
+        crate::zend_print_core::PrintKind::Reference => {
             zend_print_zval_r_to_buf(buf, &raw mut (*(*expr).value.ref_0).val, indent);
         }
-        IS_STRING => {
+        crate::zend_print_core::PrintKind::String => {
             smart_str_append(buf, (*expr).value.str_0);
         }
-        _ => {
+        crate::zend_print_core::PrintKind::Other => {
             let mut str: *mut zend_string = zval_get_string_func(expr as *mut zval);
             smart_str_append(buf, str);
             zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);

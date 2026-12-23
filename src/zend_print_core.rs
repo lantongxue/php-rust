@@ -155,10 +155,46 @@ pub fn print_flat_kind(zval_type: i32) -> PrintFlatKind {
     }
 }
 
+/// zend_print_zval_r_to_buf type dispatch (print_r).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PrintKind {
+    Array,
+    Object,
+    Long,
+    Double,
+    Reference,
+    String,
+    Other,
+}
+
+pub fn print_kind(zval_type: i32) -> PrintKind {
+    match zval_type {
+        7 => PrintKind::Array,      // IS_ARRAY
+        8 => PrintKind::Object,     // IS_OBJECT
+        4 => PrintKind::Long,       // IS_LONG
+        5 => PrintKind::Double,     // IS_DOUBLE
+        10 => PrintKind::Reference, // IS_REFERENCE
+        6 => PrintKind::String,     // IS_STRING
+        _ => PrintKind::Other,
+    }
+}
+
+/// zend_make_printable_zval decision: strings need no copy,
+/// everything else converts into the copy zval; the copy type
+/// is interned-string when the produced string is interned.
+pub fn printable_needs_copy(zval_type: i32) -> bool {
+    zval_type != 6 // IS_STRING
+}
+
+pub fn printable_copy_interned(string_is_interned: bool) -> bool {
+    string_is_interned
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
-        print_array_header, print_flat_array_header, print_flat_kind,
+        print_array_header, print_flat_array_header, print_kind, printable_copy_interned,
+        printable_needs_copy, PrintKind, print_flat_kind,
         print_flat_object_suffix, print_flat_separator, PrintFlatKind, print_hash_arrow, print_hash_close, print_hash_colon,
         print_hash_key, print_hash_newline, print_hash_open, print_visibility,
         print_visibility_literal, PrintHashKey, PrintVisibility, print_object_suffix, print_object_suffix_literal,
@@ -221,5 +257,22 @@ mod tests {
         assert_eq!(print_flat_kind(6), PrintFlatKind::String);
         assert_eq!(print_flat_kind(4), PrintFlatKind::Other);
         assert_eq!(print_flat_kind(0), PrintFlatKind::Other);
+    }
+
+    #[test]
+    fn print_kind_vectors() {
+        assert_eq!(print_kind(7), PrintKind::Array);
+        assert_eq!(print_kind(8), PrintKind::Object);
+        assert_eq!(print_kind(4), PrintKind::Long);
+        assert_eq!(print_kind(5), PrintKind::Double);
+        assert_eq!(print_kind(10), PrintKind::Reference);
+        assert_eq!(print_kind(6), PrintKind::String);
+        assert_eq!(print_kind(1), PrintKind::Other);
+        assert_eq!(print_kind(0), PrintKind::Other);
+        assert!(!printable_needs_copy(6));
+        assert!(printable_needs_copy(4));
+        assert!(printable_needs_copy(7));
+        assert!(printable_copy_interned(true));
+        assert!(!printable_copy_interned(false));
     }
 }
