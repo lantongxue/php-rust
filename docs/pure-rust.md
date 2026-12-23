@@ -1099,3 +1099,67 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   下一步：约 15:32 CST 检查点合并 R565+；standard/
   zend 剩余试点（zend_str_tolower 家族、var/type
   评估），或 zend 类型层 safe 化设计（单独成轮）。
+- 第 24 轮（2026-12-23）：5 批改造 + 台账，一批一验证
+  一推送，只推 refactor/pure-rust。开工锁取得并验证
+  （holder 本轮 15:07 CST 启动、flock 复测持有）。
+  批次 1 后主线 R565（6d28779，JIT stage 7 ir_ra）
+  推送，15:32 检查点双亲合并 d248cba（双亲
+  3cd0c30+6d28779，冲突仅 src/lib.rs，新文件
+  ext_opcache_jit_ir_ra.rs 迁入 crates/opcache，
+  README pure 状态更新至 R565）；合并验证构建
+  RC=0、php -m 一致、hash .phpt 40 个双边一致
+  （36/1 双边同失败/3 跳）。下个检查点约 17:39 CST
+  合并 R566+。插曲：批次 1 构建前等对方大构建
+  （RSS 约 4.4G）空窗约 24 分钟；其余批次构建
+  墙钟 40 秒–2 分 23 秒（CPU 受限、user 时间约
+  30 秒级），无 OOM、无重启。
+  批次 1：zend_str_tolower/toupper 家族抽入新
+  src/zend_case_core（forbid，单测 1 全 256 字节；
+  tolower/toupper 表逐项核对为纯 ASCII，标量内核
+  替代 SSE2 块转换，impl/dup_ex/string_ftolower_ex/
+  string_toupper_ex 扫描与映射入核，分配/refcount
+  留适配层，适配删约 213 行）。冒烟 strtolower/
+  strtoupper 全字节多长度+类名大小写 30 行一致、
+  reflection .phpt 40/40、standard offset1840/1880
+  双边一致（多环境跳过）、php -m 一致。3cd0c30。
+  批次 2：zend_atol 后缀倍率抽入
+  zend_ini_quantity_core atol_apply_suffix（单测
+  2→3，strtoll/strlen 留适配层）、
+  zend_string_only_has_ascii_alphanumeric 抽入
+  zend_case_core。冒烟 ini_parse_quantity/类名
+  24 行一致，memory_limit=1K/512k 警告字节数
+  双边一致（1024/524288）、standard offset1920
+  40 个双边一致（28/12 跳）、php -m 一致。9dca351。
+  批次 3：increment_string 扫描抽入 zend_case_core
+  increment_string_bytes（返回进位前缀字节，
+  deprecation/COW/分配留适配层；单测首版前缀
+  期望写错、按 last kind 修正）。冒烟 $s++ 家族
+  stdout 48 行+stderr 逐字节一致、standard
+  offset1960 40/40、php -m 一致。fc8ffc9。
+  批次 4：zendi_smart_streq/strcmp 判定抽入
+  zend_numeric_string_core（单测 1→2；溢出臂
+  strcmp 返回原始 oflow、streq 读作不等，同号
+  溢出等值/非有限等值回退内容比较，短路解析
+  与回退留适配层）。冒烟字符串 ==/<=> 25 行
+  一致（含溢出/1e400）、standard offset2000
+  40 个双边一致（37/2 双边同失败/1 跳）、
+  php -m 一致。de4292d。
+  批次 5：zend_print_long/ulong_to_buf 抽入
+  zend_numeric_string_core（单测 2→3，i64::MIN
+  二补数取负；其余 TU 的 static inline 副本
+  仍在，待逐个接内核）。冒烟 int 转字符串
+  28 行一致、standard offset2040 40 个双边
+  一致（37/3 跳）、php -m 一致。f2c5a2d。
+  度量：unsafe 101,535 → 101,546（合并 R565
+  带入为主）、extern "C" 99,692 → 99,620、
+  *mut 534,856 → 534,622；forbid crate 仍 9 个，
+  crate 总数 84。收益在 case/atol/increment/
+  smart compare/print 逻辑移入零 unsafe 核心、
+  适配层变薄。评估登记：zend_variables 为
+  refcount/dtor 编排、zend_float 仅类型与 FPU
+  初始化，均无 safe 内核可抽。
+  下一步：约 17:39 CST 检查点合并 R566+；
+  standard/zend 剩余试点（其余 TU 的
+  print_to_buf 副本接内核、compare_long/
+  double_to_string、var/type 评估），或 zend
+  类型层 safe 化设计（单独成轮）。
