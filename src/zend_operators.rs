@@ -5637,114 +5637,71 @@ pub unsafe extern "C" fn boolean_xor_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    let mut op1_val: ::core::ffi::c_int = 0;
-    let mut op2_val: ::core::ffi::c_int = 0;
-    let mut current_block_13: u64;
-    if zval_get_type(op1) as ::core::ffi::c_int == IS_FALSE {
-        op1_val = 0 as ::core::ffi::c_int;
-    } else if (zval_get_type(op1) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        op1_val = 1 as ::core::ffi::c_int;
-    } else {
-        if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
-            op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_FALSE {
-                op1_val = 0 as ::core::ffi::c_int;
-                current_block_13 = 5689001924483802034;
-            } else if (zval_get_type(op1) as ::core::ffi::c_int
-                == 3 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                op1_val = 1 as ::core::ffi::c_int;
-                current_block_13 = 5689001924483802034;
-            } else {
-                current_block_13 = 7746791466490516765;
-            }
-        } else {
-            current_block_13 = 7746791466490516765;
-        }
-        match current_block_13 {
-            5689001924483802034 => {}
-            _ => {
-                if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                    && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                {
-                    if (SUCCESS as ::core::ffi::c_int
-                        == (*(*(*op1).value.obj).handlers)
-                            .do_operation
-                            .expect(
-                                "non-null function pointer",
-                            )(
-                            15 as uint8_t,
-                            result as *mut zval,
-                            op1 as *mut zval,
-                            op2 as *mut zval,
-                        ) as ::core::ffi::c_int) as ::core::ffi::c_int
-                        as ::core::ffi::c_long != 0
+    // pure-Rust line: operand/result dispatch in forbid
+    // zend-type-core; reference deref, object do_operation
+    // (opcode 15) and zend_is_true stay in the adapter, in
+    // upstream order (op1 fully resolved before op2).
+    use crate::zend_type_core::BoolOperandDecision::*;
+    let mut vals = [false; 2];
+    for (i, op) in [op1, op2].into_iter().enumerate() {
+        let mut op = op;
+        loop {
+            match crate::zend_type_core::xor_operand_decision(
+                zval_get_type(op) as ::core::ffi::c_int,
+            ) {
+                False => { vals[i] = false; break; }
+                True => { vals[i] = true; break; }
+                DerefReference => {
+                    op = &raw mut (*(*op).value.ref_0).val as *mut zval;
+                    // Upstream dereferences once, then only
+                    // re-checks false/true before do_operation.
+                    match crate::zend_type_core::xor_operand_decision(
+                        zval_get_type(op) as ::core::ffi::c_int,
+                    ) {
+                        False => { vals[i] = false; break; }
+                        True => { vals[i] = true; break; }
+                        _ => {}
+                    }
+                    if zval_get_type(op) as ::core::ffi::c_int == IS_OBJECT
+                        && (*(*(*op).value.obj).handlers).do_operation.is_some()
+                        && SUCCESS as ::core::ffi::c_int
+                            == (*(*(*op).value.obj).handlers)
+                                .do_operation
+                                .expect("non-null function pointer")(
+                                15 as uint8_t,
+                                result as *mut zval,
+                                op1 as *mut zval,
+                                op2 as *mut zval,
+                            ) as ::core::ffi::c_int
                     {
                         return SUCCESS;
                     }
+                    vals[i] = zend_is_true(op);
+                    break;
                 }
-                op1_val = zend_is_true(op1) as ::core::ffi::c_int;
+                DoOperationOrIsTrue => {
+                    if (*(*(*op).value.obj).handlers).do_operation.is_some()
+                        && SUCCESS as ::core::ffi::c_int
+                            == (*(*(*op).value.obj).handlers)
+                                .do_operation
+                                .expect("non-null function pointer")(
+                                15 as uint8_t,
+                                result as *mut zval,
+                                op1 as *mut zval,
+                                op2 as *mut zval,
+                            ) as ::core::ffi::c_int
+                    {
+                        return SUCCESS;
+                    }
+                    vals[i] = zend_is_true(op);
+                    break;
+                }
+                IsTrue => { vals[i] = zend_is_true(op); break; }
             }
         }
     }
-    let mut current_block_26: u64;
-    if zval_get_type(op2) as ::core::ffi::c_int == IS_FALSE {
-        op2_val = 0 as ::core::ffi::c_int;
-    } else if (zval_get_type(op2) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        op2_val = 1 as ::core::ffi::c_int;
-    } else {
-        if zval_get_type(op2) as ::core::ffi::c_int == IS_REFERENCE {
-            op2 = &raw mut (*(*op2).value.ref_0).val as *mut zval;
-            if zval_get_type(op2) as ::core::ffi::c_int == IS_FALSE {
-                op2_val = 0 as ::core::ffi::c_int;
-                current_block_26 = 9520865839495247062;
-            } else if (zval_get_type(op2) as ::core::ffi::c_int
-                == 3 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                op2_val = 1 as ::core::ffi::c_int;
-                current_block_26 = 9520865839495247062;
-            } else {
-                current_block_26 = 5689316957504528238;
-            }
-        } else {
-            current_block_26 = 5689316957504528238;
-        }
-        match current_block_26 {
-            9520865839495247062 => {}
-            _ => {
-                if (zval_get_type(op2) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                    && (*(*(*op2).value.obj).handlers).do_operation.is_some()
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                    && (SUCCESS as ::core::ffi::c_int
-                        == (*(*(*op2).value.obj).handlers)
-                            .do_operation
-                            .expect(
-                                "non-null function pointer",
-                            )(
-                            15 as uint8_t,
-                            result as *mut zval,
-                            op1 as *mut zval,
-                            op2 as *mut zval,
-                        ) as ::core::ffi::c_int) as ::core::ffi::c_int
-                        as ::core::ffi::c_long != 0
-                {
-                    return SUCCESS;
-                }
-                op2_val = zend_is_true(op2) as ::core::ffi::c_int;
-            }
-        }
-    }
-    (*result).u1.type_info = (if op1_val ^ op2_val != 0 { IS_TRUE } else { IS_FALSE })
-        as uint32_t;
+    (*result).u1.type_info =
+        crate::zend_type_core::xor_result_type(vals[0], vals[1]) as uint32_t;
     return SUCCESS;
 }
 #[no_mangle]
@@ -5752,49 +5709,53 @@ pub unsafe extern "C" fn boolean_not_function(
     mut result: *mut zval,
     mut op1: *mut zval,
 ) -> zend_result {
-    if (zval_get_type(op1) as ::core::ffi::c_int) < IS_TRUE {
-        (*result).u1.type_info = IS_TRUE as uint32_t;
-    } else if (zval_get_type(op1) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-    {
-        (*result).u1.type_info = IS_FALSE as uint32_t;
-    } else {
-        if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
-            op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
-            if (zval_get_type(op1) as ::core::ffi::c_int) < IS_TRUE {
-                (*result).u1.type_info = IS_TRUE as uint32_t;
+    // pure-Rust line: operand/result dispatch in forbid
+    // zend-type-core (types below IS_TRUE are false);
+    // reference deref, object do_operation (opcode 14)
+    // and zend_is_true stay in the adapter.
+    use crate::zend_type_core::BoolOperandDecision::*;
+    let mut op1 = op1;
+    let mut derefed = false;
+    loop {
+        match crate::zend_type_core::not_operand_decision(
+            zval_get_type(op1) as ::core::ffi::c_int,
+        ) {
+            False => {
+                (*result).u1.type_info =
+                    crate::zend_type_core::not_result_type(false) as uint32_t;
                 return SUCCESS;
-            } else if (zval_get_type(op1) as ::core::ffi::c_int
-                == 3 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
-                (*result).u1.type_info = IS_FALSE as uint32_t;
+            }
+            True => {
+                (*result).u1.type_info =
+                    crate::zend_type_core::not_result_type(true) as uint32_t;
+                return SUCCESS;
+            }
+            DerefReference if !derefed => {
+                derefed = true;
+                op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
+            }
+            _ => {
+                if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT
+                    && (*(*(*op1).value.obj).handlers).do_operation.is_some()
+                    && SUCCESS as ::core::ffi::c_int
+                        == (*(*(*op1).value.obj).handlers)
+                            .do_operation
+                            .expect("non-null function pointer")(
+                            14 as uint8_t,
+                            result as *mut zval,
+                            op1 as *mut zval,
+                            ::core::ptr::null_mut::<zval>(),
+                        ) as ::core::ffi::c_int
+                {
+                    return SUCCESS;
+                }
+                (*result).u1.type_info = crate::zend_type_core::not_result_type(
+                    zend_is_true(op1),
+                ) as uint32_t;
                 return SUCCESS;
             }
         }
-        if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && (SUCCESS as ::core::ffi::c_int
-                == (*(*(*op1).value.obj).handlers)
-                    .do_operation
-                    .expect(
-                        "non-null function pointer",
-                    )(
-                    14 as uint8_t,
-                    result as *mut zval,
-                    op1 as *mut zval,
-                    ::core::ptr::null_mut::<zval>(),
-                ) as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
-            return SUCCESS;
-        }
-        (*result).u1.type_info = (if !zend_is_true(op1) { IS_TRUE } else { IS_FALSE })
-            as uint32_t;
     }
-    return SUCCESS;
 }
 #[no_mangle]
 pub unsafe extern "C" fn bitwise_not_function(

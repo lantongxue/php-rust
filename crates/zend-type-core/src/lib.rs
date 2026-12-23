@@ -417,12 +417,65 @@ pub fn not_identical_fast_decision(type1: i32, type2: i32) -> NotIdenticalDecisi
     }
 }
 
+/// boolean_xor_function / boolean_not_function operand
+/// dispatch on the zval type. The adapter dereferences a
+/// reference once and re-decides, tries the object
+/// do_operation handler (opcode 15 xor / 14 not) when the
+/// decision names it, and otherwise falls back to
+/// zend_is_true. xor names IS_FALSE/IS_TRUE exactly; not
+/// treats every type below IS_TRUE (undef/null/false) as
+/// false. The final xor/not result type is also decided
+/// here from the two operand truth values.
+#[derive(Debug, PartialEq)]
+pub enum BoolOperandDecision {
+    False,
+    True,
+    DerefReference,
+    DoOperationOrIsTrue,
+    IsTrue,
+}
+
+pub fn xor_operand_decision(zval_type: i32) -> BoolOperandDecision {
+    use BoolOperandDecision::*;
+    match zval_type {
+        2 => False,  // IS_FALSE
+        3 => True,   // IS_TRUE
+        10 => DerefReference, // IS_REFERENCE
+        8 => DoOperationOrIsTrue, // IS_OBJECT
+        _ => IsTrue,
+    }
+}
+
+pub fn not_operand_decision(zval_type: i32) -> BoolOperandDecision {
+    use BoolOperandDecision::*;
+    if zval_type < 3 {
+        False // IS_UNDEF / IS_NULL / IS_FALSE
+    } else if zval_type == 3 {
+        True // IS_TRUE
+    } else if zval_type == 10 {
+        DerefReference // IS_REFERENCE
+    } else if zval_type == 8 {
+        DoOperationOrIsTrue // IS_OBJECT
+    } else {
+        IsTrue
+    }
+}
+
+/// Result zval type (IS_TRUE=3 / IS_FALSE=2) for xor / not.
+pub fn xor_result_type(op1: bool, op2: bool) -> i32 {
+    if op1 ^ op2 { 3 } else { 2 }
+}
+
+pub fn not_result_type(op: bool) -> i32 {
+    if op { 2 } else { 3 }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-        compare_long_long, compare_slow_decision, convert_decision, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision,
-        type_name_by_const, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
+        compare_long_long, compare_slow_decision, convert_decision, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, xor_operand_decision, xor_result_type,
+        type_name_by_const, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
     };
 
     #[test]
@@ -639,5 +692,32 @@ mod tests {
         assert_eq!(not_identical_fast_decision(4, 4), Defer);
         assert_eq!(not_identical_fast_decision(6, 6), Defer);
         assert_eq!(not_identical_fast_decision(10, 10), Defer);
+    }
+
+    #[test]
+    fn bool_operand_vectors() {
+        use BoolOperandDecision::*;
+        assert_eq!(xor_operand_decision(2), False);
+        assert_eq!(xor_operand_decision(3), True);
+        assert_eq!(xor_operand_decision(10), DerefReference);
+        assert_eq!(xor_operand_decision(8), DoOperationOrIsTrue);
+        for t in [0, 1, 4, 5, 6, 7, 9] {
+            assert_eq!(xor_operand_decision(t), IsTrue);
+        }
+        for t in [0, 1, 2] {
+            assert_eq!(not_operand_decision(t), False);
+        }
+        assert_eq!(not_operand_decision(3), True);
+        assert_eq!(not_operand_decision(10), DerefReference);
+        assert_eq!(not_operand_decision(8), DoOperationOrIsTrue);
+        for t in [4, 5, 6, 7, 9] {
+            assert_eq!(not_operand_decision(t), IsTrue);
+        }
+        assert_eq!(xor_result_type(true, false), 3);
+        assert_eq!(xor_result_type(false, true), 3);
+        assert_eq!(xor_result_type(true, true), 2);
+        assert_eq!(xor_result_type(false, false), 2);
+        assert_eq!(not_result_type(true), 2);
+        assert_eq!(not_result_type(false), 3);
     }
 }
