@@ -8336,7 +8336,7 @@ pub unsafe extern "C" fn zif_get_loaded_extensions(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    if zendext {
+    if crate::zend_type_core::loaded_extensions_mode(zendext) == crate::zend_type_core::LoadedExtensionsMode::ZendExtensions {
         zend_llist_apply_with_argument(
             &raw mut zend_extensions,
             ::core::mem::transmute::<
@@ -8680,20 +8680,18 @@ pub unsafe extern "C" fn zif_get_defined_constants(
                 != 0)
             {
                 val = (*_z_0).value.ptr as *mut zend_constant;
-                if !(*val).name.is_null() {
-                    if (*val).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-                        == PHP_USER_CONSTANT as uint32_t
-                    {
-                        module_number = i;
-                        current_block_57 = 12997042908615822766;
-                    } else if (*val).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-                        > i as uint32_t
-                    {
-                        current_block_57 = 11636175345244025579;
-                    } else {
-                        module_number = ((*val).value.u2.constant_flags >> 8 as ::core::ffi::c_int)
-                            as ::core::ffi::c_int;
-                        current_block_57 = 12997042908615822766;
+                if crate::zend_type_core::defined_const_named((*val).name.is_null()) {
+                    match crate::zend_type_core::const_category_slot(
+                        (*val).value.u2.constant_flags,
+                        i,
+                    ) {
+                        Some(slot) => {
+                            module_number = slot;
+                            current_block_57 = 12997042908615822766;
+                        }
+                        None => {
+                            current_block_57 = 11636175345244025579;
+                        }
                     }
                     match current_block_57 {
                         11636175345244025579 => {}
@@ -8785,7 +8783,7 @@ pub unsafe extern "C" fn zif_get_defined_constants(
                 != 0)
             {
                 constant = (*_z_1).value.ptr as *mut zend_constant;
-                if !(*constant).name.is_null() {
+                if crate::zend_type_core::defined_const_named((*constant).name.is_null()) {
                     let mut _z1_0: *mut zval = &raw mut const_val_0;
                     let mut _z2_0: *const zval = &raw mut (*constant).value;
                     let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -10192,11 +10190,9 @@ pub unsafe extern "C" fn zif_extension_loaded(
         return;
     }
     lcname = zend_string_tolower(extension_name);
-    if zend_hash_exists(&raw mut module_registry, lcname as *mut zend_string) {
-        (*return_value).u1.type_info = IS_TRUE as uint32_t;
-    } else {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
-    }
+    (*return_value).u1.type_info = crate::zend_type_core::extension_loaded_type(
+        zend_hash_exists(&raw mut module_registry, lcname as *mut zend_string),
+    ) as uint32_t;
     zend_string_release_ex(lcname as *mut zend_string, 0 as ::core::ffi::c_int != 0);
 }
 #[no_mangle]
@@ -10238,11 +10234,19 @@ pub unsafe extern "C" fn zif_get_extension_funcs(
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_module_entry;
     }
-    if module.is_null() {
+    if crate::zend_type_core::extension_funcs_decision(
+        module.is_null(),
+        !module.is_null() && (*module).functions.is_null(),
+    ) == crate::zend_type_core::ExtensionFuncsDecision::NotFound
+    {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !(*module).functions.is_null() {
+    if crate::zend_type_core::extension_funcs_decision(
+        module.is_null(),
+        (*module).functions.is_null(),
+    ) == crate::zend_type_core::ExtensionFuncsDecision::Array
+    {
         let mut __arr: *mut zend_array = if 0 != 0 {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array

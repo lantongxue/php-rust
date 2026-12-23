@@ -2464,6 +2464,58 @@ pub fn resource_invalid_type_literal() -> &'static [u8] {
     b"must be a valid resource type"
 }
 
+
+/// get_defined_constants(true) category slot: user constants
+/// (module 0x7fffff) go to slot i (the "user" bucket after
+/// the registered modules), a module number beyond i is
+/// skipped, otherwise the module number is the slot.
+pub fn const_category_slot(constant_flags: u32, i: i32) -> Option<i32> {
+    let module = constant_flags >> 8;
+    if module == 0x7fffff {
+        Some(i)
+    } else if module > i as u32 {
+        None
+    } else {
+        Some(module as i32)
+    }
+}
+/// get_defined_constants only lists named constants.
+pub fn defined_const_named(name_null: bool) -> bool {
+    !name_null
+}
+/// get_loaded_extensions: true lists Zend extensions,
+/// false lists modules.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LoadedExtensionsMode { ZendExtensions, Modules }
+pub fn loaded_extensions_mode(zendext: bool) -> LoadedExtensionsMode {
+    if zendext {
+        LoadedExtensionsMode::ZendExtensions
+    } else {
+        LoadedExtensionsMode::Modules
+    }
+}
+/// extension_loaded result type: IS_TRUE=3 / IS_FALSE=2.
+pub fn extension_loaded_type(exists: bool) -> i32 {
+    if exists { 3 } else { 2 }
+}
+/// get_extension_funcs: unknown module is false, a module
+/// with a function table yields an array, without one the
+/// (still false) return is left for the caller scan.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ExtensionFuncsDecision { NotFound, Array, NoFunctions }
+pub fn extension_funcs_decision(
+    module_null: bool,
+    functions_null: bool,
+) -> ExtensionFuncsDecision {
+    if module_null {
+        ExtensionFuncsDecision::NotFound
+    } else if !functions_null {
+        ExtensionFuncsDecision::Array
+    } else {
+        ExtensionFuncsDecision::NoFunctions
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3665,6 +3717,28 @@ mod tests {
         assert!(!inc(M::Named, false, 7, 7));
         assert!(inv(0) && inv(-1) && !inv(1));
         assert_eq!(ilit(), b"must be a valid resource type");
+    }
+
+    #[test]
+    fn defined_constants_vectors() {
+        use super::{const_category_slot as slot, defined_const_named as named,
+            loaded_extensions_mode as mode, LoadedExtensionsMode as M,
+            extension_loaded_type as lt, extension_funcs_decision as fd,
+            ExtensionFuncsDecision as F};
+        assert_eq!(slot(0x7fffff00 | 1, 72), Some(72));
+        assert_eq!(slot(5 << 8, 72), Some(5));
+        assert_eq!(slot(0, 72), Some(0));
+        assert_eq!(slot(73 << 8, 72), None);
+        assert_eq!(slot(72 << 8, 72), Some(72));
+        assert!(named(false) && !named(true));
+        assert_eq!(mode(true), M::ZendExtensions);
+        assert_eq!(mode(false), M::Modules);
+        assert_eq!(lt(true), 3);
+        assert_eq!(lt(false), 2);
+        assert_eq!(fd(true, true), F::NotFound);
+        assert_eq!(fd(true, false), F::NotFound);
+        assert_eq!(fd(false, false), F::Array);
+        assert_eq!(fd(false, true), F::NoFunctions);
     }
 
 }
