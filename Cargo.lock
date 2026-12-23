@@ -191,6 +191,7 @@ dependencies = [
  "php-c2rust-ldap",
  "php-c2rust-lexbor-ext",
  "php-c2rust-libxml",
+ "php-c2rust-mbstring",
  "php-c2rust-mysqli",
  "php-c2rust-mysqlnd",
  "php-c2rust-odbc",
@@ -304,6 +305,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-libxml"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-mbstring"
 version = "0.1.0"
 
 [[package]]

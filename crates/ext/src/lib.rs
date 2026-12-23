@@ -61,46 +61,46 @@ pub use php_c2rust_pdo::ext_pdo_sqlite_sqlite_driver; // pure-Rust line: crates/
 pub use php_c2rust_pdo::ext_pdo_sqlite_sqlite_sql_parser; // pure-Rust line: crates/pdo
 pub use php_c2rust_pdo::ext_pdo_sqlite_sqlite_statement; // pure-Rust line: crates/pdo
 pub use php_c2rust_sqlite3::ext_sqlite3_sqlite3; // pure-Rust line: crates/sqlite3
-pub mod ext_mbstring_libmbfl_filters_html_entities;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_7bit;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_base64;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_cjk;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_htmlent;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_qprint;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_singlebyte;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_ucs2;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_ucs4;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_utf16;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_utf32;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_utf7;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_utf7imap;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_utf8;
-pub mod ext_mbstring_libmbfl_filters_mbfilter_uuencode;
-pub mod ext_mbstring_libmbfl_mbfl_mbfilter;
-pub mod ext_mbstring_libmbfl_mbfl_mbfilter_8bit;
-pub mod ext_mbstring_libmbfl_mbfl_mbfilter_pass;
-pub mod ext_mbstring_libmbfl_mbfl_mbfilter_wchar;
-pub mod ext_mbstring_libmbfl_mbfl_mbfl_convert;
-pub mod ext_mbstring_libmbfl_mbfl_mbfl_encoding;
-pub mod ext_mbstring_libmbfl_mbfl_mbfl_filter_output;
-pub mod ext_mbstring_libmbfl_mbfl_mbfl_language;
-pub mod ext_mbstring_libmbfl_mbfl_mbfl_memory_device;
-pub mod ext_mbstring_libmbfl_mbfl_mbfl_string;
-pub mod ext_mbstring_libmbfl_nls_nls_de;
-pub mod ext_mbstring_libmbfl_nls_nls_en;
-pub mod ext_mbstring_libmbfl_nls_nls_hy;
-pub mod ext_mbstring_libmbfl_nls_nls_ja;
-pub mod ext_mbstring_libmbfl_nls_nls_kr;
-pub mod ext_mbstring_libmbfl_nls_nls_neutral;
-pub mod ext_mbstring_libmbfl_nls_nls_ru;
-pub mod ext_mbstring_libmbfl_nls_nls_tr;
-pub mod ext_mbstring_libmbfl_nls_nls_ua;
-pub mod ext_mbstring_libmbfl_nls_nls_uni;
-pub mod ext_mbstring_libmbfl_nls_nls_zh;
-pub mod ext_mbstring_mb_gpc;
-pub mod ext_mbstring_mbstring;
-pub mod ext_mbstring_php_mbregex;
-pub mod ext_mbstring_php_unicode;
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_html_entities; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_7bit; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_base64; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_cjk; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_htmlent; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_qprint; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_singlebyte; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_ucs2; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_ucs4; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_utf16; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_utf32; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_utf7; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_utf7imap; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_utf8; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_filters_mbfilter_uuencode; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfilter; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfilter_8bit; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfilter_pass; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfilter_wchar; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfl_convert; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfl_encoding; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfl_filter_output; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfl_language; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfl_memory_device; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_mbfl_mbfl_string; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_de; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_en; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_hy; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_ja; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_kr; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_neutral; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_ru; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_tr; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_ua; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_uni; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_libmbfl_nls_nls_zh; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_mb_gpc; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_mbstring; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_php_mbregex; // pure-Rust line: crates/mbstring
+pub use php_c2rust_mbstring::ext_mbstring_php_unicode; // pure-Rust line: crates/mbstring
 pub use php_c2rust_zlib::ext_zlib_zlib; // pure-Rust line: crates/zlib
 pub use php_c2rust_zlib::ext_zlib_zlib_fopen_wrapper; // pure-Rust line: crates/zlib
 #[cfg(unix)]
