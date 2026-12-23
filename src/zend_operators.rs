@@ -4672,44 +4672,36 @@ unsafe extern "C" fn add_function_fast(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    let mut type_pair: uint8_t = ((zval_get_type(op1) as ::core::ffi::c_int)
-        << 4 as ::core::ffi::c_int | zval_get_type(op2) as ::core::ffi::c_int)
-        as uint8_t;
-    if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    // pure-Rust line: type-pair decision in forbid zend_arith_core.
+    let decision = crate::zend_arith_core::arith_fast_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    );
+    if decision == crate::zend_arith_core::ArithFastDecision::LongLong
     {
         fast_long_add_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleDouble
     {
         let mut __z: *mut zval = result;
         (*__z).value.dval = (*op1).value.dval + (*op2).value.dval;
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::LongDouble
     {
         let mut __z_0: *mut zval = result;
         (*__z_0).value.dval = (*op1).value.lval as ::core::ffi::c_double
             + (*op2).value.dval;
         (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleLong
     {
         let mut __z_1: *mut zval = result;
         (*__z_1).value.dval = (*op1).value.dval
             + (*op2).value.lval as ::core::ffi::c_double;
         (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (7 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 7 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::ArrayArray
     {
         add_function_array(result, op1, op2);
         return SUCCESS;
@@ -4820,35 +4812,29 @@ unsafe extern "C" fn sub_function_fast(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    let mut type_pair: uint8_t = ((zval_get_type(op1) as ::core::ffi::c_int)
-        << 4 as ::core::ffi::c_int | zval_get_type(op2) as ::core::ffi::c_int)
-        as uint8_t;
-    if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    // pure-Rust line: type-pair decision in forbid zend_arith_core.
+    let decision = crate::zend_arith_core::arith_fast_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    );
+    if decision == crate::zend_arith_core::ArithFastDecision::LongLong
     {
         fast_long_sub_function(result as *mut zval, op1 as *mut zval, op2 as *mut zval);
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleDouble
     {
         let mut __z: *mut zval = result;
         (*__z).value.dval = (*op1).value.dval - (*op2).value.dval;
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::LongDouble
     {
         let mut __z_0: *mut zval = result;
         (*__z_0).value.dval = (*op1).value.lval as ::core::ffi::c_double
             - (*op2).value.dval;
         (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleLong
     {
         let mut __z_1: *mut zval = result;
         (*__z_1).value.dval = (*op1).value.dval
@@ -4962,12 +4948,12 @@ unsafe extern "C" fn mul_function_fast(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    let mut type_pair: uint8_t = ((zval_get_type(op1) as ::core::ffi::c_int)
-        << 4 as ::core::ffi::c_int | zval_get_type(op2) as ::core::ffi::c_int)
-        as uint8_t;
-    if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    // pure-Rust line: type-pair decision in forbid zend_arith_core.
+    let decision = crate::zend_arith_core::arith_fast_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    );
+    if decision == crate::zend_arith_core::ArithFastDecision::LongLong
     {
         // pure-Rust line: overflow logic in forbid zend_arith_core.
         match crate::zend_arith_core::mul_long((*op1).value.lval, (*op2).value.lval) {
@@ -4981,26 +4967,20 @@ unsafe extern "C" fn mul_function_fast(
             }
         }
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleDouble
     {
         let mut __z: *mut zval = result;
         (*__z).value.dval = (*op1).value.dval * (*op2).value.dval;
         (*__z).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::LongDouble
     {
         let mut __z_0: *mut zval = result;
         (*__z_0).value.dval = (*op1).value.lval as ::core::ffi::c_double
             * (*op2).value.dval;
         (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleLong
     {
         let mut __z_1: *mut zval = result;
         (*__z_1).value.dval = (*op1).value.dval
@@ -5131,12 +5111,12 @@ unsafe extern "C" fn pow_function_base(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    let mut type_pair: uint8_t = ((zval_get_type(op1) as ::core::ffi::c_int)
-        << 4 as ::core::ffi::c_int | zval_get_type(op2) as ::core::ffi::c_int)
-        as uint8_t;
-    if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    // pure-Rust line: type-pair decision in forbid zend_arith_core.
+    let decision = crate::zend_arith_core::arith_fast_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    );
+    if decision == crate::zend_arith_core::ArithFastDecision::LongLong
     {
         // pure-Rust line: long pow loop in forbid zend_arith_core.
         match crate::zend_arith_core::pow_long(
@@ -5156,17 +5136,13 @@ unsafe extern "C" fn pow_function_base(
             }
         }
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleDouble
     {
         let mut __z_5: *mut zval = result;
         (*__z_5).value.dval = safe_pow((*op1).value.dval, (*op2).value.dval);
         (*__z_5).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::LongDouble
     {
         let mut __z_6: *mut zval = result;
         (*__z_6).value.dval = safe_pow(
@@ -5175,9 +5151,7 @@ unsafe extern "C" fn pow_function_base(
         );
         (*__z_6).u1.type_info = IS_DOUBLE as uint32_t;
         return SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleLong
     {
         let mut __z_7: *mut zval = result;
         (*__z_7).value.dval = safe_pow(
@@ -5278,12 +5252,12 @@ unsafe extern "C" fn div_function_base(
     mut op1: *const zval,
     mut op2: *const zval,
 ) -> zend_div_status {
-    let mut type_pair: uint8_t = ((zval_get_type(op1) as ::core::ffi::c_int)
-        << 4 as ::core::ffi::c_int | zval_get_type(op2) as ::core::ffi::c_int)
-        as uint8_t;
-    if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    // pure-Rust line: type-pair decision in forbid zend_arith_core.
+    let decision = crate::zend_arith_core::arith_fast_decision(
+        zval_get_type(op1) as i32,
+        zval_get_type(op2) as i32,
+    );
+    if decision == crate::zend_arith_core::ArithFastDecision::LongLong
     {
         // pure-Rust line: long div in forbid zend_arith_core.
         match crate::zend_arith_core::div_long((*op1).value.lval, (*op2).value.lval) {
@@ -5300,9 +5274,7 @@ unsafe extern "C" fn div_function_base(
             }
         }
         return DIV_SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleDouble
     {
         if (*op2).value.dval == 0 as ::core::ffi::c_int as ::core::ffi::c_double {
             return DIV_BY_ZERO;
@@ -5311,9 +5283,7 @@ unsafe extern "C" fn div_function_base(
         (*__z_2).value.dval = (*op1).value.dval / (*op2).value.dval;
         (*__z_2).u1.type_info = IS_DOUBLE as uint32_t;
         return DIV_SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (5 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::DoubleLong
     {
         if (*op2).value.lval == 0 as zend_long {
             return DIV_BY_ZERO;
@@ -5323,9 +5293,7 @@ unsafe extern "C" fn div_function_base(
             / (*op2).value.lval as ::core::ffi::c_double;
         (*__z_3).u1.type_info = IS_DOUBLE as uint32_t;
         return DIV_SUCCESS;
-    } else if (type_pair as ::core::ffi::c_int
-        == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | 5 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+    } else if decision == crate::zend_arith_core::ArithFastDecision::LongDouble
     {
         if (*op2).value.dval == 0 as ::core::ffi::c_int as ::core::ffi::c_double {
             return DIV_BY_ZERO;

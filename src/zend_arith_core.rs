@@ -227,9 +227,42 @@ pub fn bitwise_bytes(op: BitwiseOp, dst: &mut [u8], longer: &[u8], shorter: &[u8
     }
 }
 
+/// add/sub/mul/pow/div *_function_fast type-pair dispatch.
+/// Only long/double pairs (and array+array, add only) take
+/// the fast path; everything else is Slow (deref,
+/// do_operation, scalar conversion in the adapter). The
+/// decision is the same for every operator; operators
+/// without an array arm simply never see ArrayArray
+/// succeed because their slow path handles it -- add is
+/// the only caller whose fast body has that arm, and the
+/// others' chains fall through to Slow for (7,7) by
+/// construction of their match (they map ArrayArray to
+/// the slow return).
+#[derive(Debug, PartialEq)]
+pub enum ArithFastDecision {
+    LongLong,
+    DoubleDouble,
+    LongDouble,
+    DoubleLong,
+    ArrayArray,
+    Slow,
+}
+
+pub fn arith_fast_decision(type1: i32, type2: i32) -> ArithFastDecision {
+    use ArithFastDecision::*;
+    match (type1, type2) {
+        (4, 4) => LongLong,
+        (5, 5) => DoubleDouble,
+        (4, 5) => LongDouble,
+        (5, 4) => DoubleLong,
+        (7, 7) => ArrayArray,
+        _ => Slow,
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{
+    use super::{arith_fast_decision, ArithFastDecision,
         add_long, dec_long, div_long, inc_long, mod_long, mul_long, pow_long, shift_left_long,
         bitwise_bytes, bitwise_not_decision, bitwise_op_byte, bitwise_op_long, not_bytes, not_long, shift_right_long, sub_long,
         BitwiseNotDecision, BitwiseOp,
@@ -340,5 +373,17 @@ mod tests {
         assert_eq!(&dst, b"y{cd");
         bitwise_bytes(BitwiseOp::And, &mut dst[..2], b"abcd", b"xy");
         assert_eq!(&dst[..2], b"``");
+    }
+    #[test]
+    fn arith_fast_vectors() {
+        use ArithFastDecision::*;
+        assert_eq!(arith_fast_decision(4, 4), LongLong);
+        assert_eq!(arith_fast_decision(5, 5), DoubleDouble);
+        assert_eq!(arith_fast_decision(4, 5), LongDouble);
+        assert_eq!(arith_fast_decision(5, 4), DoubleLong);
+        assert_eq!(arith_fast_decision(7, 7), ArrayArray);
+        for (a, b) in [(1, 1), (6, 4), (4, 6), (8, 4), (10, 4), (7, 4), (2, 3)] {
+            assert_eq!(arith_fast_decision(a, b), Slow);
+        }
     }
 }
