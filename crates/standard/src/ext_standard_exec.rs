@@ -2901,17 +2901,18 @@ pub unsafe extern "C" fn zif_passthru(
 ) {
     php_exec_ex(execute_data, return_value, 3 as ::core::ffi::c_int);
 }
+unsafe fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
+    if (*str).len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
+    }
+}
 #[no_mangle]
 pub unsafe extern "C" fn php_escape_shell_cmd(
     mut unescaped_cmd: *const zend_string,
 ) -> *mut zend_string {
-    let mut x: size_t = 0;
-    let mut y: size_t = 0;
-    let mut cmd: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut l: size_t = (*unescaped_cmd).len;
-    let mut str: *const ::core::ffi::c_char =
-        &raw const (*unescaped_cmd).val as *const ::core::ffi::c_char;
     let mut estimate: uint64_t = (2 as uint64_t)
         .wrapping_mul(l as uint64_t)
         .wrapping_add(1 as uint64_t);
@@ -2926,88 +2927,19 @@ pub unsafe extern "C" fn php_escape_shell_cmd(
         );
         return zend_empty_string as *mut zend_string;
     }
-    cmd = zend_string_safe_alloc(2 as size_t, l, 0 as size_t, 0 as ::core::ffi::c_int != 0)
-        as *mut zend_string;
-    x = 0 as size_t;
-    y = 0 as size_t;
-    while x < l {
-        let mut mb_len: ::core::ffi::c_int = mblen(str.offset(x as isize), l.wrapping_sub(x));
-        if !(mb_len < 0 as ::core::ffi::c_int) {
-            if mb_len > 1 as ::core::ffi::c_int {
-                memcpy(
-                    (&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(y as isize)
-                        as *mut ::core::ffi::c_void,
-                    str.offset(x as isize) as *const ::core::ffi::c_void,
-                    mb_len as size_t,
-                );
-                y = y.wrapping_add(mb_len as size_t);
-                x = x.wrapping_add((mb_len - 1 as ::core::ffi::c_int) as size_t);
-            } else {
-                let mut current_block_20: u64;
-                match *str.offset(x as isize) as ::core::ffi::c_int {
-                    34 | 39 => {
-                        if !(p.is_null() && {
-                            p = memchr(
-                                str.offset(x as isize)
-                                    .offset(1 as ::core::ffi::c_int as isize)
-                                    as *const ::core::ffi::c_void,
-                                *str.offset(x as isize) as ::core::ffi::c_int,
-                                l.wrapping_sub(x).wrapping_sub(1 as size_t),
-                            ) as *const ::core::ffi::c_char;
-                            !p.is_null()
-                        }) {
-                            if !p.is_null()
-                                && *p as ::core::ffi::c_int
-                                    == *str.offset(x as isize) as ::core::ffi::c_int
-                            {
-                                p = ::core::ptr::null::<::core::ffi::c_char>();
-                            } else {
-                                let fresh0 = y;
-                                y = y.wrapping_add(1);
-                                *(&raw mut (*cmd).val as *mut ::core::ffi::c_char)
-                                    .offset(fresh0 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                            }
-                        }
-                        let fresh1 = y;
-                        y = y.wrapping_add(1);
-                        *(&raw mut (*cmd).val as *mut ::core::ffi::c_char)
-                            .offset(fresh1 as isize) = *str.offset(x as isize);
-                        current_block_20 = 18377268871191777778;
-                    }
-                    35 => {
-                        current_block_20 = 9783864503683448483;
-                    }
-                    38 | 59 | 96 | 124 | 42 | 63 | 126 | 60 | 62 | 94 | 40 | 41 | 91 | 93 | 123
-                    | 125 | 36 | 92 | 10 | -1 => {
-                        current_block_20 = 9783864503683448483;
-                    }
-                    _ => {
-                        current_block_20 = 10332630278079928236;
-                    }
-                }
-                match current_block_20 {
-                    9783864503683448483 => {
-                        let fresh2 = y;
-                        y = y.wrapping_add(1);
-                        *(&raw mut (*cmd).val as *mut ::core::ffi::c_char)
-                            .offset(fresh2 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                        current_block_20 = 10332630278079928236;
-                    }
-                    _ => {}
-                }
-                match current_block_20 {
-                    10332630278079928236 => {
-                        let fresh3 = y;
-                        y = y.wrapping_add(1);
-                        *(&raw mut (*cmd).val as *mut ::core::ffi::c_char)
-                            .offset(fresh3 as isize) = *str.offset(x as isize);
-                    }
-                    _ => {}
-                }
-            }
-        }
-        x = x.wrapping_add(1);
-    }
+    let mut cmd: *mut zend_string =
+        zend_string_safe_alloc(2 as size_t, l, 0 as size_t, 0 as ::core::ffi::c_int != 0)
+            as *mut zend_string;
+    let input = exec_string_slice(unescaped_cmd);
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*cmd).val as *mut u8,
+        2 * l + 1,
+    );
+    let y = crate::exec_core::escape_shell_cmd_write(
+        input,
+        |rest| mblen(rest.as_ptr() as *const ::core::ffi::c_char, rest.len()),
+        out,
+    );
     *(&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(y as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     if y > cmd_max_len.wrapping_add(1 as size_t) {
@@ -3030,12 +2962,7 @@ pub unsafe extern "C" fn php_escape_shell_cmd(
 pub unsafe extern "C" fn php_escape_shell_arg(
     mut unescaped_arg: *const zend_string,
 ) -> *mut zend_string {
-    let mut x: size_t = 0;
-    let mut y: size_t = 0 as size_t;
-    let mut cmd: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut l: size_t = (*unescaped_arg).len;
-    let mut str: *const ::core::ffi::c_char =
-        &raw const (*unescaped_arg).val as *const ::core::ffi::c_char;
     let mut estimate: uint64_t = (4 as uint64_t)
         .wrapping_mul(l as uint64_t)
         .wrapping_add(3 as uint64_t);
@@ -3050,55 +2977,19 @@ pub unsafe extern "C" fn php_escape_shell_arg(
         );
         return zend_empty_string as *mut zend_string;
     }
-    cmd = zend_string_safe_alloc(4 as size_t, l, 2 as size_t, 0 as ::core::ffi::c_int != 0)
-        as *mut zend_string;
-    let fresh4 = y;
-    y = y.wrapping_add(1);
-    *(&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(fresh4 as isize) =
-        '\'' as i32 as ::core::ffi::c_char;
-    x = 0 as size_t;
-    while x < l {
-        let mut mb_len: ::core::ffi::c_int = mblen(str.offset(x as isize), l.wrapping_sub(x));
-        if !(mb_len < 0 as ::core::ffi::c_int) {
-            if mb_len > 1 as ::core::ffi::c_int {
-                memcpy(
-                    (&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(y as isize)
-                        as *mut ::core::ffi::c_void,
-                    str.offset(x as isize) as *const ::core::ffi::c_void,
-                    mb_len as size_t,
-                );
-                y = y.wrapping_add(mb_len as size_t);
-                x = x.wrapping_add((mb_len - 1 as ::core::ffi::c_int) as size_t);
-            } else {
-                match *str.offset(x as isize) as ::core::ffi::c_int {
-                    39 => {
-                        let fresh5 = y;
-                        y = y.wrapping_add(1);
-                        *(&raw mut (*cmd).val as *mut ::core::ffi::c_char)
-                            .offset(fresh5 as isize) = '\'' as i32 as ::core::ffi::c_char;
-                        let fresh6 = y;
-                        y = y.wrapping_add(1);
-                        *(&raw mut (*cmd).val as *mut ::core::ffi::c_char)
-                            .offset(fresh6 as isize) = '\\' as i32 as ::core::ffi::c_char;
-                        let fresh7 = y;
-                        y = y.wrapping_add(1);
-                        *(&raw mut (*cmd).val as *mut ::core::ffi::c_char)
-                            .offset(fresh7 as isize) = '\'' as i32 as ::core::ffi::c_char;
-                    }
-                    _ => {}
-                }
-                let fresh8 = y;
-                y = y.wrapping_add(1);
-                *(&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(fresh8 as isize) =
-                    *str.offset(x as isize);
-            }
-        }
-        x = x.wrapping_add(1);
-    }
-    let fresh9 = y;
-    y = y.wrapping_add(1);
-    *(&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(fresh9 as isize) =
-        '\'' as i32 as ::core::ffi::c_char;
+    let mut cmd: *mut zend_string =
+        zend_string_safe_alloc(4 as size_t, l, 2 as size_t, 0 as ::core::ffi::c_int != 0)
+            as *mut zend_string;
+    let input = exec_string_slice(unescaped_arg);
+    let out = ::core::slice::from_raw_parts_mut(
+        &raw mut (*cmd).val as *mut u8,
+        4 * l + 3,
+    );
+    let y = crate::exec_core::escape_shell_arg_write(
+        input,
+        |rest| mblen(rest.as_ptr() as *const ::core::ffi::c_char, rest.len()),
+        out,
+    );
     *(&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(y as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     if y > cmd_max_len.wrapping_add(1 as size_t) {
