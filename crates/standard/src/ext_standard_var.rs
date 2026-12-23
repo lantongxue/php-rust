@@ -4859,70 +4859,34 @@ unsafe extern "C" fn php_add_var_hash(
 }
 #[inline]
 unsafe extern "C" fn php_var_serialize_long(mut buf: *mut smart_str, mut val: zend_long) {
-    let mut b: [::core::ffi::c_char; 32] = [0; 32];
-    let mut s: *mut ::core::ffi::c_char = zend_print_long_to_buf(
-        (&raw mut b as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        val,
-    );
-    let mut l: size_t = (&raw mut b as *mut ::core::ffi::c_char)
-        .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize))
-        .offset_from(s) as ::core::ffi::c_long as size_t;
-    let mut res: *mut ::core::ffi::c_char =
-        smart_str_extend(buf, (2 as size_t).wrapping_add(l).wrapping_add(1 as size_t));
-    res = zend_mempcpy(
-        res as *mut ::core::ffi::c_void,
-        b"i:\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-        2 as size_t,
-    ) as *mut ::core::ffi::c_char;
+    // pure-Rust line: i:<digits>; formatting in forbid var_core.
+    let (out, out_len) = crate::var_core::serialize_long(val);
+    let mut res: *mut ::core::ffi::c_char = smart_str_extend(buf, out_len as size_t);
     memcpy(
         res as *mut ::core::ffi::c_void,
-        s as *const ::core::ffi::c_void,
-        l,
+        out.as_ptr() as *const ::core::ffi::c_void,
+        out_len as size_t,
     );
-    *res.offset(l as isize) = ';' as i32 as ::core::ffi::c_char;
 }
+
 #[inline]
 unsafe extern "C" fn php_var_serialize_string(
     mut buf: *mut smart_str,
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) {
-    let mut b: [::core::ffi::c_char; 32] = [0; 32];
-    let mut s: *mut ::core::ffi::c_char = zend_print_long_to_buf(
-        (&raw mut b as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        len as zend_long,
-    );
-    let mut l: size_t = (&raw mut b as *mut ::core::ffi::c_char)
-        .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize))
-        .offset_from(s) as ::core::ffi::c_long as size_t;
+    // pure-Rust line: s:<len>:" header in forbid var_core;
+    // smart_str sizing keeps the original wrapping arithmetic
+    // (header length = 2 + digits + 2).
+    let (hdr, hdr_len) = crate::var_core::serialize_len_header(b's', len as zend_long);
     let mut res: *mut ::core::ffi::c_char = smart_str_extend(
         buf,
-        (2 as size_t)
-            .wrapping_add(l)
-            .wrapping_add(2 as size_t)
-            .wrapping_add(len)
-            .wrapping_add(2 as size_t),
+        (hdr_len as size_t).wrapping_add(len).wrapping_add(2 as size_t),
     );
     res = zend_mempcpy(
         res as *mut ::core::ffi::c_void,
-        b"s:\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-        2 as size_t,
-    ) as *mut ::core::ffi::c_char;
-    res = zend_mempcpy(
-        res as *mut ::core::ffi::c_void,
-        s as *const ::core::ffi::c_void,
-        l,
-    ) as *mut ::core::ffi::c_char;
-    res = zend_mempcpy(
-        res as *mut ::core::ffi::c_void,
-        b":\"\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-        2 as size_t,
+        hdr.as_ptr() as *const ::core::ffi::c_void,
+        hdr_len as size_t,
     ) as *mut ::core::ffi::c_char;
     res = zend_mempcpy(
         res as *mut ::core::ffi::c_void,
@@ -4935,12 +4899,12 @@ unsafe extern "C" fn php_var_serialize_string(
         2 as size_t,
     );
 }
+
 #[inline]
 unsafe extern "C" fn php_var_serialize_class_name(
     mut buf: *mut smart_str,
     mut struc: *mut zval,
 ) -> bool {
-    let mut b: [::core::ffi::c_char; 32] = [0; 32];
     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut incomplete_class: bool = 0 as ::core::ffi::c_int != 0;
     if (*(*struc).value.obj).ce == php_ce_incomplete_class {
@@ -4959,38 +4923,19 @@ unsafe extern "C" fn php_var_serialize_class_name(
             as *mut zend_string;
     }
     let mut class_name_len: size_t = (*class_name).len;
-    let mut s: *mut ::core::ffi::c_char = zend_print_long_to_buf(
-        (&raw mut b as *mut ::core::ffi::c_char)
-            .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        class_name_len as zend_long,
-    );
-    let mut l: size_t = (&raw mut b as *mut ::core::ffi::c_char)
-        .offset(::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize))
-        .offset_from(s) as ::core::ffi::c_long as size_t;
+    // pure-Rust line: O:<len>:" header in forbid var_core.
+    let (hdr, hdr_len) =
+        crate::var_core::serialize_len_header(b'O', class_name_len as zend_long);
     let mut res: *mut ::core::ffi::c_char = smart_str_extend(
         buf,
-        (2 as size_t)
-            .wrapping_add(l)
-            .wrapping_add(2 as size_t)
+        (hdr_len as size_t)
             .wrapping_add(class_name_len)
             .wrapping_add(2 as size_t),
     );
     res = zend_mempcpy(
         res as *mut ::core::ffi::c_void,
-        b"O:\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-        2 as size_t,
-    ) as *mut ::core::ffi::c_char;
-    res = zend_mempcpy(
-        res as *mut ::core::ffi::c_void,
-        s as *const ::core::ffi::c_void,
-        l,
-    ) as *mut ::core::ffi::c_char;
-    res = zend_mempcpy(
-        res as *mut ::core::ffi::c_void,
-        b":\"\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
-        2 as size_t,
+        hdr.as_ptr() as *const ::core::ffi::c_void,
+        hdr_len as size_t,
     ) as *mut ::core::ffi::c_char;
     res = zend_mempcpy(
         res as *mut ::core::ffi::c_void,

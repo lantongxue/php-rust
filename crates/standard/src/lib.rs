@@ -96,3 +96,4 @@ pub mod mail_core;
 pub mod exec_core;
 pub mod uniqid_core;
 pub mod array_core;
+pub mod var_core;
