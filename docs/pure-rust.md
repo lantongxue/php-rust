@@ -1041,3 +1041,61 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   下一步：约 13:32 CST 检查点合并 R565+；zend_ini
   quantity 解析内核（单独成轮）或 standard/zend
   剩余试点，或类型层 safe 化设计（单独成轮）。
+- 第 23 轮（2026-12-23）：5 批改造 + 台账，一批一验证
+  一推送，只推 refactor/pure-rust。开工锁取得并验证
+  （holder 本轮 13:25 CST 启动、flock 复测持有；首测
+  与 holder 启动竞态报 FREE、复测持有）。主线全程仍
+  R564（2a16b7b），13:32 检查点无新推送、本轮无合并，
+  下个检查点约 15:32 CST 合并 R565+。插曲：批次 1
+  构建前等 php-test 刷新构建空窗约 28 分钟，期间服务
+  重启杀掉锁 holder 与对方构建，工作树完好，重取锁
+  （13:53 CST）验证后构建 RC=0；批次 4 构建前又等
+  对方大构建（RSS 约 4.4G、CPU 受限）空窗约 50 分钟。
+  批次 1：zend_ini_parse_quantity 全逻辑抽入
+  src/zend_ini_quantity_core（forbid，单测 1 oracle
+  向量；strtoull base-0 八进制语义、ERANGE 饱和、
+  signed/unsigned 溢出调整、K/M/G 倍率、错误文案字节
+  全入核，locale isdigit 与 escaped 写入适配层闭包
+  传入，适配删约 466 行）。冒烟 ini_parse_quantity
+  199 行与 oracle 仅差既有 line162（zend_error %s
+  把 0xff 转 U+FFFD，与改前基线逐字节相同、非本批
+  引入）、standard .phpt offset1640 40 个双边一致
+  （26/1 双边同失败/13 跳）、php -m 一致。8433af9。
+  批次 2：zend_binary_strcmp/strncmp/strcasecmp/
+  strncasecmp 及 _l 变体抽入 src/zend_binary_strcmp_core
+  （forbid，单测 1；memcmp 幅度保留，zend_tolower_map
+  与 locale tolower 适配层闭包传入，适配删约 288 行）。
+  冒烟 strcmp 家族 43 行一致、offset1680 40 个双边
+  一致（23/17 跳）、php -m 一致。4b58158。
+  批次 3：_is_numeric_string_ex 状态机抽入
+  src/zend_numeric_string_core（forbid，单测 1；
+  前导零跳过、20 位 dp_or_e 状态机、19 位
+  long_min_digits strcmp 溢出转 double、尾随空白
+  记账、oflow/trailing 仅 length>0 时清零，
+  zend_strtod 适配层闭包传入，适配删约 191 行）。
+  冒烟 is_numeric/plus/intval/floatval 90 行一致
+  （首版冒烟被 TypeError 中断、改 try 后重跑如实
+  记录）、offset1720 40 个双边一致（26/14 跳）、
+  php -m 一致。18dc851。
+  批次 4：zend_memnstr_ex/zend_memnrstr_ex 及 shift
+  表抽入 src/zend_memnstr_core（forbid，单测 1 含
+  短输入朴素搜索全交叉验证；窗口后一字节读
+  terminator 以 0 建模，反向 shift 越界按 C 指针
+  出界结束）。冒烟 strpos 家族 116 行一致、
+  offset1760 40 个双边一致（21/1 双边同失败/18 跳）、
+  php -m 一致。1110f9d。
+  批次 5：zend_ini_parse_bool 抽入
+  zend_ini_quantity_core parse_bool（单测 1→2；
+  true/yes/on 精确长度 ASCII 不敏感、atoi 的
+  strtol 饱和与 int 截断保留，locale isspace
+  适配层闭包传入）。冒烟 display_errors 可观测
+  67 行 stdout/stderr 一致、offset1800 40 个双边
+  一致（18/22 跳）、php -m 一致。4e9f85c。
+  度量：unsafe 101,529 → 101,535（新 forbid 模块行）、
+  extern "C" 99,694 → 99,692、*mut 534,899 → 534,856；
+  forbid crate 仍 9 个，crate 总数 84。收益在 ini
+  quantity/bool、binary strcmp、numeric string、
+  memnstr 逻辑移入零 unsafe 核心、适配层变薄。
+  下一步：约 15:32 CST 检查点合并 R565+；standard/
+  zend 剩余试点（zend_str_tolower 家族、var/type
+  评估），或 zend 类型层 safe 化设计（单独成轮）。
