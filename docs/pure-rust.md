@@ -1391,3 +1391,63 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   剩余试点（zval_get_long/double 判定、shift
   operand 判定、var/type 剩余），或 zend 类型层
   safe 化设计（单独成轮）。
+- 第 30 轮（2026-12-23 18:40–19:02 CST）：主线仍
+  R565 6d28779，本轮无合并（约 19:39 CST 检查点
+  合并 R566+）。构建验证全走 VPS 统一脚本
+  （sync-pure-to-vps.sh + validate-pure-on-vps.sh
+  --skip-tests，冒烟与 offset .phpt 经 ssh 在 VPS
+  双边 diff；增量构建 64/74/73/73/68 秒）。
+  sccache 实测结论：无收益、不常开（干净全量
+  无缓存 339 秒，有缓存命中 394 秒，增量 64–65
+  对 71 秒；巨型 crate 串行长尾吃光收益，拆
+  crate 后可重测），后续轮次不要重复评估。
+  磁盘：留意 VPS/本地 target 增长与 bench/worktree
+  残留随手清理（每日定时任务兜底检查）。
+  批次 1：zval_get_long/double_func 判定入
+  zend-type-core（单测 14→15；get_long 的
+  IS_UNDEF=0 与 get_double 无此臂不对称保留，
+  string numeric 子判定与 cast 可用判定同入核）。
+  冒烟 59 行一致、standard offset3040 40 个双边
+  一致（39/0/1 跳）。25fea5d。首两版构建失败
+  （转发漏新符号 E0432、替换误伤
+  zendi_try_get_long 同名臂 E0308），旧二进制
+  结果作废重验，如实记录。
+  批次 2：zendi_try_get_long 判定入 zend-type-core
+  （单测 15→16；resource/array 失败而非转换、
+  trailing copy 条件保留）。冒烟 56 行一致、
+  offset3080 40 个双边一致（37/1 双边同失败/
+  2 跳）。7e4ab2e。同步时 VPS 有 sccache 基准
+  构建在跑，互斥拒绝、等约 6 分钟空窗后验证。
+  批次 3：shift long-operand 判定
+  （Direct/UnwrapDirect/Slow）入 zend-type-core
+  （单测 16→17）。冒烟 316 行一致、offset3120
+  40 个双边一致（36/1 双边同失败/3 跳）。
+  93afa7c。注：本批正则未限定函数区间，实际
+  接入的是 mod + shift_left（见批次 5 修正）。
+  批次 4：bitwise or/and/xor 入口判定
+  （both-long、reference unwrap）入
+  zend-type-core（单测 17→18），六处 operand
+  接 long_operand_decision。冒烟 379 行一致、
+  offset3160 40 个双边一致（38/0/2 跳）。
+  8c950b2。脚本首版断言失败（unwrap 形态在
+  文件中出现 8 处），改限定 bitwise 区间重跑。
+  批次 5：shift_right operand 接
+  long_operand_decision，并修正批次 3 误接
+  mod 的 opcode/错误串（6/"<<" 改回 5/"%"，
+  与批次 3 前原文核对）。冒烟 mod+shift_right
+  224 行一致、offset3200 40 个双边一致
+  （39/0/1 跳）。43dab02。
+  度量：unsafe 101,555 → 101,554、extern "C"
+  99,624 → 99,623、*mut 534,661 → 534,655；
+  forbid crate 11 个，crate 总数 86。收益在
+  get_long/double、try_get_long、shift/mod/
+  bitwise operand 判定整批移入零 unsafe 核心。
+  下一步：约 19:39 CST 检查点合并 R566+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug，纯
+  Rust 线经合并接收、不重复做）；构建验证
+  统一走 VPS 脚本，sccache 不常开，留意
+  target/残留清理；standard/zend 剩余试点
+  （var/type 剩余、div/pow operand 形态核对），
+  或 zend 类型层 safe 化设计（单独成轮）。
+  正则替换必须限定函数区间（批次 3 教训）。
