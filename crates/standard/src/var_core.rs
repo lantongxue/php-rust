@@ -287,9 +287,42 @@ pub fn export_circular_warning() -> &'static [u8] {
     b"var_export does not handle circular references\0"
 }
 
+/// php_array_element_export / php_object_element_export key
+/// dispatch: a NULL key prints the numeric index, a string key
+/// prints the (unmangled, for objects) escaped name in quotes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ExportKeyKind {
+    Index,
+    QuotedName,
+}
+
+pub fn export_key_kind(key_is_null: bool) -> ExportKeyKind {
+    if key_is_null {
+        ExportKeyKind::Index
+    } else {
+        ExportKeyKind::QuotedName
+    }
+}
+
+/// Element-export arrow literals: numeric keys and object
+/// elements use " => ", quoted array keys use "' => "
+/// (closing quote folded in).
+pub fn export_arrow_literal(kind: ExportKeyKind) -> &'static [u8] {
+    match kind {
+        ExportKeyKind::Index => b" => ",
+        ExportKeyKind::QuotedName => b"' => ",
+    }
+}
+
+/// Object elements always use the plain arrow (the closing
+/// quote is appended separately before it).
+pub fn export_object_arrow_literal() -> &'static [u8] {
+    b" => "
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{export_array_header, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
+    use super::{export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -410,5 +443,14 @@ mod tests {
         assert_eq!(export_object_tail_literal(ExportObjectTail::DoubleParen), b"))");
         assert_eq!(export_object_tail_literal(ExportObjectTail::None), b"");
         assert_eq!(export_circular_warning(), b"var_export does not handle circular references\0");
+    }
+
+    #[test]
+    fn export_element_vectors() {
+        assert_eq!(export_key_kind(true), ExportKeyKind::Index);
+        assert_eq!(export_key_kind(false), ExportKeyKind::QuotedName);
+        assert_eq!(export_arrow_literal(ExportKeyKind::Index), b" => ");
+        assert_eq!(export_arrow_literal(ExportKeyKind::QuotedName), b"' => ");
+        assert_eq!(export_object_arrow_literal(), b" => ");
     }
 }

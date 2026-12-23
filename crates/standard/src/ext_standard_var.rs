@@ -4035,7 +4035,9 @@ unsafe extern "C" fn php_array_element_export(
     mut level: ::core::ffi::c_int,
     mut buf: *mut smart_str,
 ) -> zend_result {
-    if key.is_null() {
+    if crate::var_core::export_key_kind(key.is_null())
+        == crate::var_core::ExportKeyKind::Index
+    {
         let mut tmp_spaces: *mut ::core::ffi::c_char =
             ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut tmp_spaces_len: size_t = 0;
@@ -4049,10 +4051,11 @@ unsafe extern "C" fn php_array_element_export(
         smart_str_appendl(buf, tmp_spaces, tmp_spaces_len);
         _efree(tmp_spaces as *mut ::core::ffi::c_void);
         smart_str_append_long(buf, index as zend_long);
+        let lit = crate::var_core::export_arrow_literal(crate::var_core::ExportKeyKind::Index);
         smart_str_appendl(
             buf,
-            b" => \0" as *const u8 as *const ::core::ffi::c_char,
-            4 as size_t,
+            lit.as_ptr() as *const ::core::ffi::c_char,
+            lit.len() as size_t,
         );
     } else {
         let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4083,10 +4086,12 @@ unsafe extern "C" fn php_array_element_export(
         _efree(tmp_spaces_0 as *mut ::core::ffi::c_void);
         smart_str_appendc(buf, '\'' as i32 as ::core::ffi::c_char);
         smart_str_append(buf, tmp_str);
+        let lit =
+            crate::var_core::export_arrow_literal(crate::var_core::ExportKeyKind::QuotedName);
         smart_str_appendl(
             buf,
-            b"' => \0" as *const u8 as *const ::core::ffi::c_char,
-            5 as size_t,
+            lit.as_ptr() as *const ::core::ffi::c_char,
+            lit.len() as size_t,
         );
         zend_string_free(ckey as *mut zend_string);
         zend_string_free(tmp_str as *mut zend_string);
@@ -4114,7 +4119,9 @@ unsafe extern "C" fn php_object_element_export(
     );
     smart_str_appendl(buf, tmp_spaces, tmp_spaces_len);
     _efree(tmp_spaces as *mut ::core::ffi::c_void);
-    if !key.is_null() {
+    if crate::var_core::export_key_kind(key.is_null())
+        == crate::var_core::ExportKeyKind::QuotedName
+    {
         let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let mut prop_name_len: size_t = 0;
@@ -4138,10 +4145,11 @@ unsafe extern "C" fn php_object_element_export(
     } else {
         smart_str_append_long(buf, index as zend_long);
     }
+    let lit = crate::var_core::export_object_arrow_literal();
     smart_str_appendl(
         buf,
-        b" => \0" as *const u8 as *const ::core::ffi::c_char,
-        4 as size_t,
+        lit.as_ptr() as *const ::core::ffi::c_char,
+        lit.len() as size_t,
     );
     let mut result: zend_result = php_var_export_ex(zv, level + 2 as ::core::ffi::c_int, buf);
     smart_str_appendc(buf, ',' as i32 as ::core::ffi::c_char);
