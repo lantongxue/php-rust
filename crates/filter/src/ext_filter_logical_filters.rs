@@ -1927,119 +1927,28 @@ unsafe extern "C" fn php_filter_parse_int(
     mut str_len: size_t,
     mut ret: *mut zend_long,
 ) -> bool {
-    let mut ctx_value: zend_long = 0;
-    let mut is_negative: bool = false_0 != 0;
-    let mut digit: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut end: *const ::core::ffi::c_char = str.offset(str_len as isize);
-    let mut current_block_2: u64;
-    match *str as ::core::ffi::c_int {
-        45 => {
-            is_negative = true_0 != 0;
-            current_block_2 = 3011712693135250152;
+    let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    match crate::validate_core::parse_int(src) {
+        Some(v) => {
+            *ret = v;
+            true_0 != 0
         }
-        43 => {
-            current_block_2 = 3011712693135250152;
-        }
-        _ => {
-            current_block_2 = 15240798224410183470;
-        }
+        None => false_0 != 0,
     }
-    match current_block_2 {
-        3011712693135250152 => {
-            str = str.offset(1);
-        }
-        _ => {}
-    }
-    if *str as ::core::ffi::c_int == '0' as i32
-        && str.offset(1 as ::core::ffi::c_int as isize) == end
-    {
-        return true_0 != 0;
-    }
-    if str < end && *str as ::core::ffi::c_int >= '1' as i32
-        && *str as ::core::ffi::c_int <= '9' as i32
-    {
-        let fresh0 = str;
-        str = str.offset(1);
-        ctx_value = ((if is_negative as ::core::ffi::c_int != 0 {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            1 as ::core::ffi::c_int
-        }) * (*fresh0 as ::core::ffi::c_int - '0' as i32)) as zend_long;
-    } else {
-        return false_0 != 0
-    }
-    if end.offset_from(str) as ::core::ffi::c_long
-        > (MAX_LENGTH_OF_LONG - 1 as ::core::ffi::c_int) as ::core::ffi::c_long
-        || SIZEOF_LONG == 4 as ::core::ffi::c_int
-            && end.offset_from(str) as ::core::ffi::c_long
-                == (MAX_LENGTH_OF_LONG - 1 as ::core::ffi::c_int) as ::core::ffi::c_long
-            && *str as ::core::ffi::c_int > '2' as i32
-    {
-        return false_0 != 0;
-    }
-    while str < end {
-        if *str as ::core::ffi::c_int >= '0' as i32
-            && *str as ::core::ffi::c_int <= '9' as i32
-        {
-            let fresh1 = str;
-            str = str.offset(1);
-            digit = *fresh1 as ::core::ffi::c_int - '0' as i32;
-            if !is_negative
-                && ctx_value
-                    <= (ZEND_LONG_MAX as zend_long - digit as zend_long)
-                        / 10 as zend_long
-            {
-                ctx_value = ctx_value * 10 as zend_long + digit as zend_long;
-            } else if is_negative as ::core::ffi::c_int != 0
-                && ctx_value
-                    >= (ZEND_LONG_MIN as zend_long + digit as zend_long)
-                        / 10 as zend_long
-            {
-                ctx_value = ctx_value * 10 as zend_long - digit as zend_long;
-            } else {
-                return false_0 != 0
-            }
-        } else {
-            return false_0 != 0
-        }
-    }
-    *ret = ctx_value;
-    return true_0 != 0;
 }
 unsafe extern "C" fn php_filter_parse_octal(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ret: *mut zend_long,
 ) -> bool {
-    let mut ctx_value: zend_ulong = 0 as zend_ulong;
-    let mut end: *const ::core::ffi::c_char = str.offset(str_len as isize);
-    while str < end {
-        if *str as ::core::ffi::c_int >= '0' as i32
-            && *str as ::core::ffi::c_int <= '7' as i32
-        {
-            let fresh2 = str;
-            str = str.offset(1);
-            let mut n: zend_ulong = (*fresh2 as ::core::ffi::c_int - '0' as i32)
-                as zend_ulong;
-            if ctx_value
-                > (!(0 as ::core::ffi::c_int as zend_long) as zend_ulong)
-                    .wrapping_div(8 as zend_ulong)
-                || {
-                    ctx_value = ctx_value.wrapping_mul(8 as zend_ulong);
-                    ctx_value
-                        > (!(0 as ::core::ffi::c_int as zend_long) as zend_ulong)
-                            .wrapping_sub(n)
-                }
-            {
-                return false_0 != 0;
-            }
-            ctx_value = ctx_value.wrapping_add(n);
-        } else {
-            return false_0 != 0
+    let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    match crate::validate_core::parse_octal(src) {
+        Some(v) => {
+            *ret = v;
+            true_0 != 0
         }
+        None => false_0 != 0,
     }
-    *ret = ctx_value as zend_long;
-    return true_0 != 0;
 }
 unsafe extern "C" fn php_filter_parse_hex(
     mut str: *const ::core::ffi::c_char,

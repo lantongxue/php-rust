@@ -509,6 +509,63 @@ pub fn ipv6_status_flags(ip: &[i32]) -> (bool, bool, bool, bool) {
     return (global, reserved, private, true);
 }
 
+/// php_filter_parse_int core: optional sign, no leading zeros
+/// (bare "0" ok), at most MAX_LENGTH_OF_LONG-1 digits after the
+/// first, overflow-checked accumulation. None on failure.
+pub fn parse_int(s: &[u8]) -> Option<i64> {
+    let (is_negative, rest) = match s.first() {
+        Some(b'-') => (true, &s[1..]),
+        Some(b'+') => (false, &s[1..]),
+        _ => (false, s),
+    };
+    if rest == b"0" {
+        return Some(0);
+    }
+    if rest.is_empty() || !(b'1'..=b'9').contains(&rest[0]) {
+        return None;
+    }
+    let mut ctx: i64 = (if is_negative { -1 } else { 1 }) * (rest[0] - b'0') as i64;
+    let tail = &rest[1..];
+    if tail.len() > 19 {
+        return None;
+    }
+    for &c in tail {
+        if !c.is_ascii_digit() {
+            return None;
+        }
+        let digit = (c - b'0') as i64;
+        if !is_negative && ctx <= (i64::MAX - digit) / 10 {
+            ctx = ctx * 10 + digit;
+        } else if is_negative && ctx >= (i64::MIN + digit) / 10 {
+            ctx = ctx * 10 - digit;
+        } else {
+            return None;
+        }
+    }
+    Some(ctx)
+}
+
+/// php_filter_parse_octal core: octal digits only (empty ok,
+/// value 0), overflow bound ULONG_MAX like parse_hex.
+pub fn parse_octal(s: &[u8]) -> Option<i64> {
+    let mut ctx: u64 = 0;
+    for &c in s {
+        if !(b'0'..=b'7').contains(&c) {
+            return None;
+        }
+        let n = (c - b'0') as u64;
+        if ctx > u64::MAX / 8 {
+            return None;
+        }
+        ctx = ctx.wrapping_mul(8);
+        if ctx > u64::MAX.wrapping_sub(n) {
+            return None;
+        }
+        ctx = ctx.wrapping_add(n);
+    }
+    Some(ctx as i64)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -640,5 +697,26 @@ mod tests {
         assert_eq!(ipv6_status_flags(&[0, 0, 0, 0, 0, 0, 0, 1]), (false, true, false, true));
         assert_eq!(ipv6_status_flags(&[0xfe80, 0, 0, 0, 0, 0, 0, 1]), (false, true, false, true));
         assert_eq!(ipv6_status_flags(&[0x2001, 0xdb8, 0, 0, 0, 0, 0, 1]), (false, false, false, true));
+    }
+    #[test]
+    fn int_octal_parse() {
+        assert_eq!(parse_int(b"0"), Some(0));
+        assert_eq!(parse_int(b"-0"), Some(0));
+        assert_eq!(parse_int(b"+0"), Some(0));
+        assert_eq!(parse_int(b"123"), Some(123));
+        assert_eq!(parse_int(b"-123"), Some(-123));
+        assert_eq!(parse_int(b"0123"), None);
+        assert_eq!(parse_int(b""), None);
+        assert_eq!(parse_int(b"-"), None);
+        assert_eq!(parse_int(b"12a"), None);
+        assert_eq!(parse_int(b"9223372036854775807"), Some(i64::MAX));
+        assert_eq!(parse_int(b"9223372036854775808"), None);
+        assert_eq!(parse_int(b"-9223372036854775808"), Some(i64::MIN));
+        assert_eq!(parse_int(b"-9223372036854775809"), None);
+        assert_eq!(parse_octal(b""), Some(0));
+        assert_eq!(parse_octal(b"777"), Some(511));
+        assert_eq!(parse_octal(b"8"), None);
+        assert_eq!(parse_octal(b"1777777777777777777777"), Some(-1));
+        assert_eq!(parse_octal(b"2000000000000000000000"), None);
     }
 }
