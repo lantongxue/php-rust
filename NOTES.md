@@ -18939,3 +18939,91 @@ only; refactor/pure-rust not touched this round.
 Push scope: src/ext_opcache_jit_ir.rs,
 src/ext_opcache_jit_ir_gcm.rs, src/lib.rs, README,
 NOTES.
+Round 564 (2026-12-23): OPcache JIT stage 6 — ir_sccp.c
+(3,943 lines: SCCP sparse conditional constant
+propagation with combo copy propagation, identity
+partitions, meet/fold/dead-load analysis and
+transformation, plus the iterative optimizer:
+CSE, fold, d2f/f2d/trunc/i2i promotion, ext
+promotion incl. induction variables, empty-diamond
+removal, MIN/MAX/ABS/COND phi optimization,
+split-if/split-if-cmp, merge/loop/condition/guard
+optimization) -> src/ext_opcache_jit_ir_sccp.rs
+(4,321 lines, 6 exported symbols ir_sccp,
+ir_iter_add_uses, ir_iter_cleanup, ir_iter_opt,
+ir_iter_replace, ir_iter_update_op); shared
+constants (IR_OPT_CFG, IR_OPT_IN_SCCP,
+IR_MEM2SSA_VARS, IR_OP_FLAG_MEM_MASK/LOAD) and
+ir_bitqueue_grow in ext_opcache_jit_ir.rs
+(6,221 -> 6,245 lines); lib.rs wires the module.
+IR_COMBO_COPY_PROPAGATION is 1 in C;
+IR_SCCP_TRACE/IR_DEBUG not defined, so trace
+helpers and the IR_DEBUG_SCCP dump map to nothing;
+#if 0 blocks map to nothing; IR_ASSERT kept as
+debug_assert. C quirks kept verbatim:
+ir_iter_add_related_uses reads use_insn from ref,
+not use; ir_promote_i2i COND arm compares
+cond->op2 == insn->op1. nm against the C
+ir_sccp.o: all 6 exported symbols present in the
+Rust binary (6/6). No stubs, no fake enable:
+gen-shim literal check still exactly the three
+zend_jit_op_array/script/blacklist_function abort
+stubs; tracing probe still degrades with
+enabled/on false, buffer 0/0, bogus setting warns
+identically to oracle.
+
+Unit probe vs C: extended probe (sccp_const,
+sccp_if_switch_const, sccp_loop, sccp_unreachable,
+sccp_diamond MIN/ABS/COND, sccp_split_if bool/cmp,
+sccp_mem_guard, iter_direct queue/update_op/opt/
+cleanup, iter_promote, iter_induction; each SCCP
+scenario build_def_use_lists + ir_sccp with raw
+insn/use-list dumps before/after plus ir_dump)
+against the standalone C IR library; outputs
+byte-identical, 34,502 lines, same md5
+(b8a4a4037e210eaebae225192c788f92 both sides).
+Probe artifact fixed on the probe side only,
+recorded plainly: C argument evaluation order for
+two ir_const_* calls in one ir_emit2 swapped
+constant refs (sequenced both sides). No
+translation change resulted.
+
+Local tests: dev symlinks missing after restart,
+env restored (symlinks, PostgreSQL, LDAP, snmpd,
+MariaDB; workspace o+x needed for PostgreSQL);
+pure-rust line concurrently building in its own
+clone slowed the run (environment contention, not
+a code issue). Baseline 1,194/1,194 (A 766,
+B 339, small 89). Final builds all RC=0 (4 bins +
+cdylibs, small, A, B scanner opt-level=0
+codegen-units=64, env -u TMPDIR); final first run
+1,194/1,195 — A 766/767 (new e2e
+round564_jit_stage6_ir_sccp passes; sole failure
+known parallel flake
+end_to_end_cli_server_head_size_round65,
+transport-endpoint-not-connected, single rerun
+passes, steady 1,195/1,195), B 339/339, small
+89/89. Scanner B md5 unchanged
+81f9e1ac7afef016cfd2b3cc0a734875. First-run
+numbers kept.
+
+Merged .phpt (sum asserted 22,765, uncovered 39
+com_dotnet Windows-only explicitly not done):
+first chunk run was killed by a service restart
+after phpdbg/snmp/opcache/z5 completed (kept;
+rest3/newsmall partial jsons discarded); env
+restored and the remaining chunks rerun cleanly.
+Merged complete run: oracle 19,681 pass / 306
+fail / 2,778 skip, Rust 19,683 / 304 / notrun 0,
+rust-only 0. Oracle-only 2 (socket_send,
+bug54514), both-fail 304. Opcache chunk 1,075:
+oracle 321/0/754, Rust identical.
+
+Next: JIT stage 7 — ir_ra.c (4,111 lines), then
+the ir_emit.c/DynASM decision and the zend_jit
+TU, still behind the degrade; phpinfo Rust
+identifier + H11 right after JIT completion. Main
+only; refactor/pure-rust not touched this round.
+Push scope: src/ext_opcache_jit_ir.rs,
+src/ext_opcache_jit_ir_sccp.rs, src/lib.rs,
+README, NOTES.
