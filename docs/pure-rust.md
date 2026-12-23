@@ -1769,3 +1769,50 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   分发、type 剩余），或 zend 类型层 safe 化
   设计（单独成轮）。正则替换必须限定函数区间并核对
   opcode/错误串。
+- 第 39 轮（2026-12-23 22:22–22:47 CST）：主线
+  每次 fetch 仍 R566（9fae4d3），无合并；下个检查点
+  约 23:39 CST 合并 R567+。构建验证全走 VPS 统一
+  脚本（src 批次增量约 74–84 秒，standard 批次
+  约 320 秒长尾）。sccache 不常开，VPS 剩 30G、
+  target 1.1G。parse_arg_impl spec 分发整批入
+  forbid zend-type-core（单测 39→43），并修一个
+  blowfish crypt 既有 bug。
+  批次 1：zend_parse_va_args spec 扫描分类与计数
+  收尾入核（单测 39→40）。冒烟 33 行一致、
+  standard offset880 40/40。01d972f。
+  批次 2：参数计数判定与错误措辞（exactly/at
+  least/at most、bound、复数）入核（单测
+  40→41）。冒烟 12 行一致、offset920 40 个
+  首跑 rust 独有失败 1（bcrypt_salt_dollar，
+  与本批无关、如实记录不替换）。0da368e。
+  批次 3：修 blowfish crypt 输出盐未规范化：
+  原直接拷贝 setting 前 29 字节，改对解码盐
+  BF_encode 重编码（补零垫至 17 字节防越界，
+  首版未垫在冒烟 panic abort、修正重验）；
+  单元向量锁定。冒烟 72 行一致、offset920
+  复跑 40 个双边一致（27/0/13 跳），该
+  rust 独有失败闭合。195691f。
+  批次 4：parse_arg_impl modifier（/ 分离、!
+  允许 null）与 separate dup 判定入核，引用
+  解包接 is_reference_type（单测 41→42）。
+  冒烟 76 行一致、offset960 40 个双边一致
+  （21/0/19 跳）。c29cc97。
+  批次 5：expected-type 字面量（14 处）、
+  or-null 后缀（3 处）、path null-bytes 判定
+  （2 处）入核（单测 42→43）。冒烟 18 行
+  一致、offset1000 40 个双边一致
+  （22/0/18 跳）。80e4902。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 parse spec/计数/
+  modifier/expected 判定整批移入零 unsafe
+  核心，及 bcrypt 盐规范化修复。
+  下一步：约 23:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（zend_parse_arg
+  wrapper 判定、parse_method_parameters 分发、
+  type 剩余），或 zend 类型层 safe 化设计
+  （单独成轮）。正则替换必须限定函数区间并核对
+  opcode/错误串。
