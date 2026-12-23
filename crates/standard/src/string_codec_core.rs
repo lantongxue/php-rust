@@ -1467,6 +1467,52 @@ pub fn explode_negative_ranges(delim: &[u8], input: &[u8], limit: i64) -> Vec<(u
         .collect()
 }
 
+/// substr_replace core, bounds: clamp `from`/`length` against
+/// `str_len` exactly as php_substr_replace does (negative from
+/// counts from the end, negative length stops that far from
+/// the end, both clamped into range).
+pub fn substr_replace_bounds(str_len: usize, from: i64, length: i64) -> (usize, usize) {
+    let len = str_len as i64;
+    let f = if from < 0 {
+        (len + from).max(0)
+    } else {
+        from.min(len)
+    };
+    let mut l = if length < 0 {
+        (len - f + length).max(0)
+    } else {
+        length
+    };
+    if l > len - f {
+        l = len - f;
+    }
+    (f as usize, l as usize)
+}
+
+/// substr_replace core, writing pass: `out` must be exactly
+/// `input.len() - length + repl.len()` bytes, with
+/// `(from, length)` from substr_replace_bounds.
+pub fn write_substr_replace(input: &[u8], repl: &[u8], from: usize, length: usize, out: &mut [u8]) {
+    debug_assert_eq!(out.len(), input.len() - length + repl.len());
+    out[..from].copy_from_slice(&input[..from]);
+    out[from..from + repl.len()].copy_from_slice(repl);
+    out[from + repl.len()..].copy_from_slice(&input[from + length..]);
+}
+
+/// str_split core: chunk ranges of `str_len` bytes in pieces
+/// of `width` (width >= 1, validated by the adapter). Empty
+/// input yields no ranges.
+pub fn str_split_ranges(str_len: usize, width: usize) -> Vec<(usize, usize)> {
+    let mut ranges = Vec::new();
+    let mut start = 0usize;
+    while start < str_len {
+        let end = (start + width).min(str_len);
+        ranges.push((start, end));
+        start = end;
+    }
+    ranges
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1776,6 +1822,34 @@ mod tests {
         assert!(neg(b",", b"a,b,c", -3).is_empty());
         assert!(neg(b",", b"abc", -1).is_empty());
         assert_eq!(neg(b"::", b"a::b::c", -1), [b"a".as_slice(), b"b"]);
+    }
+
+    #[test]
+    fn substr_replace_str_split_cases() {
+        // Expected values measured on the C oracle:
+        // substr_replace('abcdef','XX',from,length).
+        let cases: &[(i64, i64, &[u8])] = &[
+            (0, 6, b"XX"),
+            (2, 2, b"abXXef"),
+            (-2, 1, b"abcdXXf"),
+            (-9, 2, b"XXcdef"),
+            (9, 2, b"abcdefXX"),
+            (2, -1, b"abXXf"),
+            (2, -9, b"abXXcdef"),
+            (2, 99, b"abXX"),
+            (0, 0, b"XXabcdef"),
+            (-1, 0, b"abcdeXXf"),
+        ];
+        for &(from, length, expected) in cases {
+            let (f, l) = substr_replace_bounds(6, from, length);
+            let mut out = vec![0u8; 6 - l + 2];
+            write_substr_replace(b"abcdef", b"XX", f, l, &mut out);
+            assert_eq!(out, expected, "from {from} length {length}");
+        }
+        assert_eq!(str_split_ranges(0, 1), []);
+        assert_eq!(str_split_ranges(5, 2), [(0, 2), (2, 4), (4, 5)]);
+        assert_eq!(str_split_ranges(4, 2), [(0, 2), (2, 4)]);
+        assert_eq!(str_split_ranges(3, 9), [(0, 3)]);
     }
 
     #[test]

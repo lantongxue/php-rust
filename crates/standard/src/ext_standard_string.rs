@@ -11049,27 +11049,11 @@ pub unsafe extern "C" fn zif_substr_replace(
             );
             return;
         }
-        f = from_long;
-        if f < 0 as zend_long {
-            f = (*str).len as zend_long + f;
-            if f < 0 as zend_long {
-                f = 0 as zend_long;
-            }
-        } else if f as size_t > (*str).len {
-            f = (*str).len as zend_long;
-        }
-        if l < 0 as zend_long {
-            l = (*str).len as zend_long - f + l;
-            if l < 0 as zend_long {
-                l = 0 as zend_long;
-            }
-        }
-        if l as size_t > (*str).len {
-            l = (*str).len as zend_long;
-        }
-        if f + l > (*str).len as zend_long {
-            l = (*str).len.wrapping_sub(f as size_t) as zend_long;
-        }
+        // Pure-Rust line: bounds clamping lives in string_codec_core.
+        let (f_usize, l_usize) =
+            crate::string_codec_core::substr_replace_bounds((*str).len, from_long, l);
+        f = f_usize as zend_long;
+        l = l_usize as zend_long;
         let mut tmp_repl_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         if !repl_ht.is_null() {
             repl_idx = 0 as HashPosition;
@@ -11108,30 +11092,12 @@ pub unsafe extern "C" fn zif_substr_replace(
             0 as size_t,
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
-        memcpy(
-            &raw mut (*result).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            &raw mut (*str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
+        crate::string_codec_core::write_substr_replace(
+            ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len),
+            ::core::slice::from_raw_parts(&raw const (*repl_str).val as *const u8, (*repl_str).len),
             f as size_t,
-        );
-        if (*repl_str).len != 0 {
-            memcpy(
-                (&raw mut (*result).val as *mut ::core::ffi::c_char).offset(f as isize)
-                    as *mut ::core::ffi::c_void,
-                &raw mut (*repl_str).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-                (*repl_str).len,
-            );
-        }
-        memcpy(
-            (&raw mut (*result).val as *mut ::core::ffi::c_char)
-                .offset(f as isize)
-                .offset((*repl_str).len as isize) as *mut ::core::ffi::c_void,
-            (&raw mut (*str).val as *mut ::core::ffi::c_char)
-                .offset(f as isize)
-                .offset(l as isize) as *const ::core::ffi::c_void,
-            (*str)
-                .len
-                .wrapping_sub(f as size_t)
-                .wrapping_sub(l as size_t),
+            l as size_t,
+            ::core::slice::from_raw_parts_mut(&raw mut (*result).val as *mut u8, (*result).len),
         );
         *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset((*result).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
@@ -11234,28 +11200,12 @@ pub unsafe extern "C" fn zif_substr_replace(
                     }
                     if from_idx < (*from_ht).nNumUsed {
                         f = zval_get_long(tmp_from);
-                        if f < 0 as zend_long {
-                            f = (*orig_str).len as zend_long + f;
-                            if f < 0 as zend_long {
-                                f = 0 as zend_long;
-                            }
-                        } else if f > (*orig_str).len as zend_long {
-                            f = (*orig_str).len as zend_long;
-                        }
                         from_idx = from_idx.wrapping_add(1);
                     } else {
                         f = 0 as zend_long;
                     }
                 } else {
                     f = from_long;
-                    if f < 0 as zend_long {
-                        f = (*orig_str).len as zend_long + f;
-                        if f < 0 as zend_long {
-                            f = 0 as zend_long;
-                        }
-                    } else if f > (*orig_str).len as zend_long {
-                        f = (*orig_str).len as zend_long;
-                    }
                 }
                 if !len_ht.is_null() {
                     if (*len_ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
@@ -11291,18 +11241,11 @@ pub unsafe extern "C" fn zif_substr_replace(
                 } else {
                     l = (*orig_str).len as zend_long;
                 }
-                if l < 0 as zend_long {
-                    l = (*orig_str)
-                        .len
-                        .wrapping_sub(f as size_t)
-                        .wrapping_add(l as size_t) as zend_long;
-                    if l < 0 as zend_long {
-                        l = 0 as zend_long;
-                    }
-                }
-                if (f as size_t).wrapping_add(l as size_t) > (*orig_str).len {
-                    l = (*orig_str).len.wrapping_sub(f as size_t) as zend_long;
-                }
+                // Pure-Rust line: bounds clamping in string_codec_core.
+                let (f_usize, l_usize) =
+                    crate::string_codec_core::substr_replace_bounds((*orig_str).len, f, l);
+                f = f_usize as zend_long;
+                l = l_usize as zend_long;
                 result_len = (*orig_str).len.wrapping_sub(l as size_t);
                 if !repl_ht.is_null() {
                     if (*repl_ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
@@ -11340,33 +11283,12 @@ pub unsafe extern "C" fn zif_substr_replace(
                             0 as size_t,
                             0 as ::core::ffi::c_int != 0,
                         ) as *mut zend_string;
-                        memcpy(
-                            &raw mut (*result).val as *mut ::core::ffi::c_char
-                                as *mut ::core::ffi::c_void,
-                            &raw mut (*orig_str).val as *mut ::core::ffi::c_char
-                                as *const ::core::ffi::c_void,
+                        crate::string_codec_core::write_substr_replace(
+                            ::core::slice::from_raw_parts(&raw const (*orig_str).val as *const u8, (*orig_str).len),
+                            ::core::slice::from_raw_parts(&raw const (*repl_str_0).val as *const u8, (*repl_str_0).len),
                             f as size_t,
-                        );
-                        memcpy(
-                            (&raw mut (*result).val as *mut ::core::ffi::c_char).offset(f as isize)
-                                as *mut ::core::ffi::c_void,
-                            &raw mut (*repl_str_0).val as *mut ::core::ffi::c_char
-                                as *const ::core::ffi::c_void,
-                            (*repl_str_0).len,
-                        );
-                        memcpy(
-                            (&raw mut (*result).val as *mut ::core::ffi::c_char)
-                                .offset(f as isize)
-                                .offset((*repl_str_0).len as isize)
-                                as *mut ::core::ffi::c_void,
-                            (&raw mut (*orig_str).val as *mut ::core::ffi::c_char)
-                                .offset(f as isize)
-                                .offset(l as isize)
-                                as *const ::core::ffi::c_void,
-                            (*orig_str)
-                                .len
-                                .wrapping_sub(f as size_t)
-                                .wrapping_sub(l as size_t),
+                            l as size_t,
+                            ::core::slice::from_raw_parts_mut(&raw mut (*result).val as *mut u8, (*result).len),
                         );
                         zend_tmp_string_release(tmp_repl_str_0);
                     } else {
@@ -11376,24 +11298,18 @@ pub unsafe extern "C" fn zif_substr_replace(
                             0 as size_t,
                             0 as ::core::ffi::c_int != 0,
                         ) as *mut zend_string;
-                        memcpy(
-                            &raw mut (*result).val as *mut ::core::ffi::c_char
-                                as *mut ::core::ffi::c_void,
-                            &raw mut (*orig_str).val as *mut ::core::ffi::c_char
-                                as *const ::core::ffi::c_void,
+                        crate::string_codec_core::write_substr_replace(
+                            ::core::slice::from_raw_parts(
+                                &raw const (*orig_str).val as *const u8,
+                                (*orig_str).len,
+                            ),
+                            &[],
                             f as size_t,
-                        );
-                        memcpy(
-                            (&raw mut (*result).val as *mut ::core::ffi::c_char).offset(f as isize)
-                                as *mut ::core::ffi::c_void,
-                            (&raw mut (*orig_str).val as *mut ::core::ffi::c_char)
-                                .offset(f as isize)
-                                .offset(l as isize)
-                                as *const ::core::ffi::c_void,
-                            (*orig_str)
-                                .len
-                                .wrapping_sub(f as size_t)
-                                .wrapping_sub(l as size_t),
+                            l as size_t,
+                            ::core::slice::from_raw_parts_mut(
+                                &raw mut (*result).val as *mut u8,
+                                (*result).len,
+                            ),
                         );
                     }
                 } else {
@@ -11404,33 +11320,12 @@ pub unsafe extern "C" fn zif_substr_replace(
                         0 as size_t,
                         0 as ::core::ffi::c_int != 0,
                     ) as *mut zend_string;
-                    memcpy(
-                        &raw mut (*result).val as *mut ::core::ffi::c_char
-                            as *mut ::core::ffi::c_void,
-                        &raw mut (*orig_str).val as *mut ::core::ffi::c_char
-                            as *const ::core::ffi::c_void,
+                    crate::string_codec_core::write_substr_replace(
+                        ::core::slice::from_raw_parts(&raw const (*orig_str).val as *const u8, (*orig_str).len),
+                        ::core::slice::from_raw_parts(&raw const (*repl_str).val as *const u8, (*repl_str).len),
                         f as size_t,
-                    );
-                    memcpy(
-                        (&raw mut (*result).val as *mut ::core::ffi::c_char).offset(f as isize)
-                            as *mut ::core::ffi::c_void,
-                        &raw mut (*repl_str).val as *mut ::core::ffi::c_char
-                            as *const ::core::ffi::c_void,
-                        (*repl_str).len,
-                    );
-                    memcpy(
-                        (&raw mut (*result).val as *mut ::core::ffi::c_char)
-                            .offset(f as isize)
-                            .offset((*repl_str).len as isize)
-                            as *mut ::core::ffi::c_void,
-                        (&raw mut (*orig_str).val as *mut ::core::ffi::c_char)
-                            .offset(f as isize)
-                            .offset(l as isize)
-                            as *const ::core::ffi::c_void,
-                        (*orig_str)
-                            .len
-                            .wrapping_sub(f as size_t)
-                            .wrapping_sub(l as size_t),
+                        l as size_t,
+                        ::core::slice::from_raw_parts_mut(&raw mut (*result).val as *mut u8, (*result).len),
                     );
                 }
                 *(&raw mut (*result).val as *mut ::core::ffi::c_char)
@@ -18536,20 +18431,22 @@ pub unsafe extern "C" fn zif_str_split(
     }
     // SAFETY: the parsed Zend string lives throughout the call; appending to
     // the output array copies each chunk into a separate Zend string.
+    // Pure-Rust line: chunk ranges live in string_codec_core.
     let source = ::core::slice::from_raw_parts((&raw const (*str).val).cast::<u8>(), len);
-    let chunks = source.chunks_exact(width);
-    let tail = chunks.remainder();
-    for chunk in chunks {
-        // Keep the delayed-OOM check at the same point as the PHP loop.
-        if executor_globals.delayed_oom.state as ::core::ffi::c_uint
-            != ZEND_OOM_STATE_NONE as ::core::ffi::c_uint
+    for (start, end) in crate::string_codec_core::str_split_ranges(len, width) {
+        // Keep the delayed-OOM check at the same point as the PHP
+        // loop: before each full chunk, not before the tail.
+        if end - start == width
+            && executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                != ZEND_OOM_STATE_NONE as ::core::ffi::c_uint
         {
             return;
         }
-        add_next_index_stringl(return_value, chunk.as_ptr().cast(), chunk.len());
-    }
-    if !tail.is_empty() {
-        add_next_index_stringl(return_value, tail.as_ptr().cast(), tail.len());
+        add_next_index_stringl(
+            return_value,
+            source[start..end].as_ptr().cast(),
+            end - start,
+        );
     }
 }
 #[no_mangle]

@@ -653,3 +653,11 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   extern "C" 99,716 → 99,720（适配文件被 grep -I 判
   binary 不计入，增量为核心注释字样）、*mut 535,296 →
   535,283。
+  批次 2：substr_replace bounds/write + str_split ranges
+  内核抽入 string_codec_core（forbid，单测 18 → 19，期望
+  值 oracle 实测；标量/数组两路径 clamp 统一走 bounds、
+  四处 memcpy 三段拷贝统一走 write，str_split 的
+  delayed-OOM 检查点保留在整块之前）。构建 RC=0、冒烟
+  61 行逐字节一致（含数组形式/错误文案/str_split 边界）、
+  standard .phpt offset400 40 个双边一致（39 过/1 跳）、
+  php -m 与 oracle 逐字节一致。度量持平。
