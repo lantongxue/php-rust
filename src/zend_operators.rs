@@ -5207,75 +5207,22 @@ unsafe extern "C" fn pow_function_base(
         == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
             | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if (*op2).value.lval >= 0 as zend_long {
-            let mut l1: zend_long = 1 as zend_long;
-            let mut l2: zend_long = (*op1).value.lval;
-            let mut i: zend_long = (*op2).value.lval;
-            if i == 0 as zend_long {
+        // pure-Rust line: long pow loop in forbid zend_arith_core.
+        match crate::zend_arith_core::pow_long(
+            (*op1).value.lval,
+            (*op2).value.lval,
+            &|b, e| safe_pow(b, e),
+        ) {
+            crate::zend_arith_core::ArithResult::Long(v) => {
                 let mut __z: *mut zval = result;
-                (*__z).value.lval = 1 as ::core::ffi::c_long as zend_long;
+                (*__z).value.lval = v;
                 (*__z).u1.type_info = IS_LONG as uint32_t;
-                return SUCCESS;
-            } else if l2 == 0 as zend_long {
-                let mut __z_0: *mut zval = result;
-                (*__z_0).value.lval = 0 as zend_long;
-                (*__z_0).u1.type_info = IS_LONG as uint32_t;
-                return SUCCESS;
             }
-            while i >= 1 as zend_long {
-                let mut overflow: zend_long = 0;
-                let mut dval: ::core::ffi::c_double = 0.0f64;
-                if i % 2 as zend_long != 0 {
-                    i -= 1;
-                    let mut __tmpvar: ::core::ffi::c_long = 0;
-                    let (fresh8, fresh9) = l1.overflowing_mul(l2);
-                    *&raw mut __tmpvar = fresh8;
-                    overflow = fresh9 as zend_long;
-                    if overflow != 0 {
-                        dval = l1 as ::core::ffi::c_double * l2 as ::core::ffi::c_double;
-                    } else {
-                        l1 = __tmpvar as zend_long;
-                    }
-                    if overflow != 0 {
-                        let mut __z_1: *mut zval = result;
-                        (*__z_1).value.dval = dval
-                            * safe_pow(
-                                l2 as ::core::ffi::c_double,
-                                i as ::core::ffi::c_double,
-                            );
-                        (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
-                        return SUCCESS;
-                    }
-                } else {
-                    i /= 2 as zend_long;
-                    let mut __tmpvar_0: ::core::ffi::c_long = 0;
-                    let (fresh10, fresh11) = l2.overflowing_mul(l2);
-                    *&raw mut __tmpvar_0 = fresh10;
-                    overflow = fresh11 as zend_long;
-                    if overflow != 0 {
-                        dval = l2 as ::core::ffi::c_double * l2 as ::core::ffi::c_double;
-                    } else {
-                        l2 = __tmpvar_0 as zend_long;
-                    }
-                    if overflow != 0 {
-                        let mut __z_2: *mut zval = result;
-                        (*__z_2).value.dval = l1 as ::core::ffi::c_double
-                            * safe_pow(dval, i as ::core::ffi::c_double);
-                        (*__z_2).u1.type_info = IS_DOUBLE as uint32_t;
-                        return SUCCESS;
-                    }
-                }
+            crate::zend_arith_core::ArithResult::Double(v) => {
+                let mut __z: *mut zval = result;
+                (*__z).value.dval = v;
+                (*__z).u1.type_info = IS_DOUBLE as uint32_t;
             }
-            let mut __z_3: *mut zval = result;
-            (*__z_3).value.lval = l1;
-            (*__z_3).u1.type_info = IS_LONG as uint32_t;
-        } else {
-            let mut __z_4: *mut zval = result;
-            (*__z_4).value.dval = safe_pow(
-                (*op1).value.lval as ::core::ffi::c_double,
-                (*op2).value.lval as ::core::ffi::c_double,
-            );
-            (*__z_4).u1.type_info = IS_DOUBLE as uint32_t;
         }
         return SUCCESS;
     } else if (type_pair as ::core::ffi::c_int
@@ -5407,27 +5354,19 @@ unsafe extern "C" fn div_function_base(
         == (4 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
             | 4 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
-        if (*op2).value.lval == 0 as zend_long {
-            return DIV_BY_ZERO
-        } else if (*op2).value.lval == -(1 as ::core::ffi::c_int) as zend_long
-            && (*op1).value.lval == ZEND_LONG_MIN as zend_long
-        {
-            let mut __z: *mut zval = result;
-            (*__z).value.dval = (-(9223372036854775807 as ::core::ffi::c_long)
-                - 1 as ::core::ffi::c_long) as ::core::ffi::c_double
-                / -(1 as ::core::ffi::c_int) as ::core::ffi::c_double;
-            (*__z).u1.type_info = IS_DOUBLE as uint32_t;
-            return DIV_SUCCESS;
-        }
-        if (*op1).value.lval % (*op2).value.lval == 0 as zend_long {
-            let mut __z_0: *mut zval = result;
-            (*__z_0).value.lval = (*op1).value.lval / (*op2).value.lval;
-            (*__z_0).u1.type_info = IS_LONG as uint32_t;
-        } else {
-            let mut __z_1: *mut zval = result;
-            (*__z_1).value.dval = (*op1).value.lval as ::core::ffi::c_double
-                / (*op2).value.lval as ::core::ffi::c_double;
-            (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
+        // pure-Rust line: long div in forbid zend_arith_core.
+        match crate::zend_arith_core::div_long((*op1).value.lval, (*op2).value.lval) {
+            None => return DIV_BY_ZERO,
+            Some(crate::zend_arith_core::ArithResult::Long(v)) => {
+                let mut __z: *mut zval = result;
+                (*__z).value.lval = v;
+                (*__z).u1.type_info = IS_LONG as uint32_t;
+            }
+            Some(crate::zend_arith_core::ArithResult::Double(v)) => {
+                let mut __z: *mut zval = result;
+                (*__z).value.dval = v;
+                (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+            }
         }
         return DIV_SUCCESS;
     } else if (type_pair as ::core::ffi::c_int
@@ -5754,15 +5693,11 @@ pub unsafe extern "C" fn mod_function(
     if op1 == result {
         zval_ptr_dtor(result as *mut zval);
     }
-    if op2_lval == -(1 as ::core::ffi::c_int) as zend_long {
-        let mut __z: *mut zval = result;
-        (*__z).value.lval = 0 as zend_long;
-        (*__z).u1.type_info = IS_LONG as uint32_t;
-        return SUCCESS;
-    }
-    let mut __z_0: *mut zval = result;
-    (*__z_0).value.lval = op1_lval % op2_lval;
-    (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    // pure-Rust line: long mod in forbid zend_arith_core
+    // (op2_lval != 0 checked above).
+    let mut __z: *mut zval = result;
+    (*__z).value.lval = crate::zend_arith_core::mod_long(op1_lval, op2_lval).unwrap_or(0);
+    (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
 #[no_mangle]

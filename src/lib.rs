@@ -74,6 +74,7 @@ pub mod zend_binary_strcmp_core;
 pub mod zend_numeric_string_core;
 pub mod zend_memnstr_core;
 pub mod zend_case_core;
+pub mod zend_arith_core;
 pub mod zend_call_stack;
 pub mod zend_smart_str;
 pub mod zend_multibyte;

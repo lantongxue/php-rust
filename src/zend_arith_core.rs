@@ -1,0 +1,125 @@
+#![forbid(unsafe_code)]
+
+//! Safe kernels for Zend/zend_operators.c long arithmetic:
+//! pow_function_base long arm, div_function_base long arm,
+//! mod_function tail. The unsafe adapter owns zval reads and
+//! writes; safe_pow (with its deprecation error) is passed
+//! in as a closure.
+
+#[derive(Debug, PartialEq)]
+pub enum ArithResult {
+    Long(i64),
+    Double(f64),
+}
+
+/// Long ** long. Negative exponent goes through safe_pow as
+/// doubles; non-negative uses the C exponentiation loop with
+/// overflow falling back to safe_pow on the remaining
+/// exponent, exactly as upstream.
+pub fn pow_long(base: i64, exponent: i64, safe_pow: &dyn Fn(f64, f64) -> f64) -> ArithResult {
+    if exponent < 0 {
+        return ArithResult::Double(safe_pow(base as f64, exponent as f64));
+    }
+    let mut l1: i64 = 1;
+    let mut l2: i64 = base;
+    let mut i: i64 = exponent;
+    if i == 0 {
+        return ArithResult::Long(1);
+    } else if l2 == 0 {
+        return ArithResult::Long(0);
+    }
+    while i >= 1 {
+        if i % 2 != 0 {
+            i -= 1;
+            match l1.checked_mul(l2) {
+                Some(v) => l1 = v,
+                None => {
+                    let dval = l1 as f64 * l2 as f64;
+                    return ArithResult::Double(dval * safe_pow(l2 as f64, i as f64));
+                }
+            }
+        } else {
+            i /= 2;
+            match l2.checked_mul(l2) {
+                Some(v) => l2 = v,
+                None => {
+                    let dval = l2 as f64 * l2 as f64;
+                    return ArithResult::Double(l1 as f64 * safe_pow(dval, i as f64));
+                }
+            }
+        }
+    }
+    ArithResult::Long(l1)
+}
+
+/// Long / long: None is division by zero. Exact division
+/// stays long; LONG_MIN / -1 becomes double; anything else
+/// is double division.
+pub fn div_long(op1: i64, op2: i64) -> Option<ArithResult> {
+    if op2 == 0 {
+        return None;
+    }
+    if op2 == -1 && op1 == i64::MIN {
+        return Some(ArithResult::Double(i64::MIN as f64 / -1.0));
+    }
+    if op1 % op2 == 0 {
+        Some(ArithResult::Long(op1 / op2))
+    } else {
+        Some(ArithResult::Double(op1 as f64 / op2 as f64))
+    }
+}
+
+/// Long % long: None is modulo by zero; x % -1 is 0
+/// (avoids the LONG_MIN % -1 trap).
+pub fn mod_long(op1: i64, op2: i64) -> Option<i64> {
+    if op2 == 0 {
+        None
+    } else if op2 == -1 {
+        Some(0)
+    } else {
+        Some(op1 % op2)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{div_long, mod_long, pow_long, ArithResult};
+
+    fn pow(base: i64, exp: i64) -> ArithResult {
+        pow_long(base, exp, &|b, e| b.powf(e))
+    }
+
+    #[test]
+    fn pow_vectors() {
+        assert_eq!(pow(2, 10), ArithResult::Long(1024));
+        assert_eq!(pow(0, 0), ArithResult::Long(1));
+        assert_eq!(pow(0, 5), ArithResult::Long(0));
+        assert_eq!(pow(5, 0), ArithResult::Long(1));
+        assert_eq!(pow(-2, 3), ArithResult::Long(-8));
+        assert_eq!(pow(-2, 63), ArithResult::Long(i64::MIN));
+        assert_eq!(pow(2, 62), ArithResult::Long(1 << 62));
+        // overflow arms fall back to double
+        assert_eq!(pow(2, 63), ArithResult::Double(9223372036854775808.0));
+        assert_eq!(pow(10, 19), ArithResult::Double(1e19));
+        assert_eq!(pow(2, -2), ArithResult::Double(0.25));
+        assert_eq!(pow(1, i64::MAX), ArithResult::Long(1));
+        assert_eq!(pow(-1, i64::MAX), ArithResult::Long(-1));
+    }
+
+    #[test]
+    fn div_mod_vectors() {
+        assert_eq!(div_long(6, 3), Some(ArithResult::Long(2)));
+        assert_eq!(div_long(7, 2), Some(ArithResult::Double(3.5)));
+        assert_eq!(div_long(1, 0), None);
+        assert_eq!(
+            div_long(i64::MIN, -1),
+            Some(ArithResult::Double(9223372036854775808.0))
+        );
+        assert_eq!(div_long(-6, 3), Some(ArithResult::Long(-2)));
+        assert_eq!(mod_long(7, 3), Some(1));
+        assert_eq!(mod_long(-7, 3), Some(-1));
+        assert_eq!(mod_long(7, -3), Some(1));
+        assert_eq!(mod_long(i64::MIN, -1), Some(0));
+        assert_eq!(mod_long(1, 0), None);
+    }
+}
