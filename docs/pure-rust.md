@@ -1614,3 +1614,43 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   type 剩余），或 zend 类型层 safe 化设计
   （单独成轮）。正则替换必须限定函数区间并核对
   opcode/错误串。
+- 第 35 轮（2026-12-23 21:02–21:24 CST）：主线
+  每次 fetch 仍 R566 9fae4d3，无合并；下个检查点
+  约 21:39 CST 合并 R567+。构建验证全走 VPS
+  统一脚本（src 批次增量约 74 秒，standard 批次
+  约 320 秒长尾；sccache 不常开，VPS 剩 30G、
+  target 1.1G）。锁 21:02 验证持有（首次 flock
+  竞态报 FREE、复测 HELD）。
+  批次 1：string_compare/case_compare 分发
+  （同指针/直比/tmp 转换）入 zend-type-core
+  （单测 23→24）。冒烟 466 行一致、standard
+  offset80 40/40。7c4f37d。
+  批次 2：instanceof 分发/接口表扫描/父链步进
+  入 zend-type-core（单测 24→25），
+  zend_class_implements_interface 同接扫描。
+  冒烟 83 行一致、offset120 40/40。512a761。
+  批次 3：var_dump object 前缀（lazy proxy/ghost）
+  与 array/enum/object/resource 格式、递归/关闭
+  字面量、缩进判定入 var_core（单测 8→9）。
+  冒烟 57 行一致（含 lazy ghost/proxy）、
+  offset160 40/40。460f726。
+  批次 4：var_dump element/property key 分发、
+  可见性判定、uninitialized 判定与格式入
+  var_core（单测 9→10）。冒烟 60 行一致、
+  offset200 40/40。d462524。
+  批次 5：zval_copy_ctor/add_ref（含引用解包）/
+  internal_ptr_dtor 判定入 zend-type-core
+  （单测 25→26）。冒烟 63 行一致、offset240
+  40/40。377fb8a。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 compare/instanceof/
+  var_dump/variables 判定整批移入零 unsafe 核心。
+  下一步：约 21:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（debug_zval_dump 剩余、
+  type 剩余），或 zend 类型层 safe 化设计
+  （单独成轮）。正则替换必须限定函数区间并核对
+  opcode/错误串。
