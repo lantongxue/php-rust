@@ -1769,134 +1769,34 @@ pub unsafe extern "C" fn smart_str_frealloc(
 }
 pub const VK_ESCAPE: ::core::ffi::c_int = 27;
 unsafe extern "C" fn zend_compute_escaped_string_len(
-    mut s: *const ::core::ffi::c_char,
-    mut l: size_t,
+    s: *const ::core::ffi::c_char,
+    l: size_t,
 ) -> size_t {
-    let mut i: size_t = 0;
-    let mut len: size_t = l;
-    i = 0 as size_t;
-    while i < l {
-        let mut c: ::core::ffi::c_char = *s.offset(i as isize);
-        if c as ::core::ffi::c_int == '\n' as i32
-            || c as ::core::ffi::c_int == '\r' as i32
-            || c as ::core::ffi::c_int == '\t' as i32
-            || c as ::core::ffi::c_int == '\u{c}' as i32
-            || c as ::core::ffi::c_int == '\u{b}' as i32
-            || c as ::core::ffi::c_int == '\\' as i32
-            || c as ::core::ffi::c_int == VK_ESCAPE
-        {
-            len = len.wrapping_add(1 as size_t);
-        } else if (c as ::core::ffi::c_int) < 32 as ::core::ffi::c_int
-            || c as ::core::ffi::c_int > 126 as ::core::ffi::c_int
-        {
-            len = len.wrapping_add(3 as size_t);
-        }
-        i = i.wrapping_add(1);
-    }
-    return len;
+    let bytes = if l == 0 {
+        &[][..]
+    } else {
+        ::core::slice::from_raw_parts(s.cast::<u8>(), l)
+    };
+    crate::zend_smart_str_core::escaped_string_len(bytes)
 }
 #[no_mangle]
 pub unsafe extern "C" fn smart_str_append_escaped(
-    mut str: *mut smart_str,
-    mut s: *const ::core::ffi::c_char,
-    mut l: size_t,
+    str: *mut smart_str,
+    s: *const ::core::ffi::c_char,
+    l: size_t,
 ) {
-    let mut res: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut i: size_t = 0;
-    let mut len: size_t = zend_compute_escaped_string_len(s, l);
-    smart_str_alloc(str, len, 0 as ::core::ffi::c_int != 0);
-    res = (&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize)
-        as *mut ::core::ffi::c_char;
+    let bytes = if l == 0 {
+        &[][..]
+    } else {
+        ::core::slice::from_raw_parts(s.cast::<u8>(), l)
+    };
+    let len = crate::zend_smart_str_core::escaped_string_len(bytes);
+    smart_str_alloc(str, len, false);
+    let res = (&raw mut (*(*str).s).val as *mut ::core::ffi::c_char)
+        .offset((*(*str).s).len as isize) as *mut u8;
     (*(*str).s).len = (*(*str).s).len.wrapping_add(len);
-    i = 0 as size_t;
-    while i < l {
-        let mut c: ::core::ffi::c_uchar = *s.offset(i as isize) as ::core::ffi::c_uchar;
-        if (c as ::core::ffi::c_int) < 32 as ::core::ffi::c_int
-            || c as ::core::ffi::c_int == '\\' as i32
-            || c as ::core::ffi::c_int > 126 as ::core::ffi::c_int
-        {
-            let fresh0 = res;
-            res = res.offset(1);
-            *fresh0 = '\\' as i32 as ::core::ffi::c_char;
-            match c as ::core::ffi::c_int {
-                10 => {
-                    let fresh1 = res;
-                    res = res.offset(1);
-                    *fresh1 = 'n' as i32 as ::core::ffi::c_char;
-                }
-                13 => {
-                    let fresh2 = res;
-                    res = res.offset(1);
-                    *fresh2 = 'r' as i32 as ::core::ffi::c_char;
-                }
-                9 => {
-                    let fresh3 = res;
-                    res = res.offset(1);
-                    *fresh3 = 't' as i32 as ::core::ffi::c_char;
-                }
-                12 => {
-                    let fresh4 = res;
-                    res = res.offset(1);
-                    *fresh4 = 'f' as i32 as ::core::ffi::c_char;
-                }
-                11 => {
-                    let fresh5 = res;
-                    res = res.offset(1);
-                    *fresh5 = 'v' as i32 as ::core::ffi::c_char;
-                }
-                92 => {
-                    let fresh6 = res;
-                    res = res.offset(1);
-                    *fresh6 = '\\' as i32 as ::core::ffi::c_char;
-                }
-                VK_ESCAPE => {
-                    let fresh7 = res;
-                    res = res.offset(1);
-                    *fresh7 = 'e' as i32 as ::core::ffi::c_char;
-                }
-                _ => {
-                    let fresh8 = res;
-                    res = res.offset(1);
-                    *fresh8 = 'x' as i32 as ::core::ffi::c_char;
-                    if (c as ::core::ffi::c_int >> 4 as ::core::ffi::c_int)
-                        < 10 as ::core::ffi::c_int
-                    {
-                        let fresh9 = res;
-                        res = res.offset(1);
-                        *fresh9 = ((c as ::core::ffi::c_int >> 4 as ::core::ffi::c_int)
-                            + '0' as i32) as ::core::ffi::c_char;
-                    } else {
-                        let fresh10 = res;
-                        res = res.offset(1);
-                        *fresh10 = ((c as ::core::ffi::c_int >> 4 as ::core::ffi::c_int)
-                            + 'A' as i32
-                            - 10 as ::core::ffi::c_int)
-                            as ::core::ffi::c_char;
-                    }
-                    if (c as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)
-                        < 10 as ::core::ffi::c_int
-                    {
-                        let fresh11 = res;
-                        res = res.offset(1);
-                        *fresh11 = ((c as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)
-                            + '0' as i32) as ::core::ffi::c_char;
-                    } else {
-                        let fresh12 = res;
-                        res = res.offset(1);
-                        *fresh12 = ((c as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)
-                            + 'A' as i32
-                            - 10 as ::core::ffi::c_int)
-                            as ::core::ffi::c_char;
-                    }
-                }
-            }
-        } else {
-            let fresh13 = res;
-            res = res.offset(1);
-            *fresh13 = c as ::core::ffi::c_char;
-        }
-        i = i.wrapping_add(1);
-    }
+    let out = ::core::slice::from_raw_parts_mut(res, len);
+    crate::zend_smart_str_core::write_escaped(bytes, out);
 }
 #[no_mangle]
 pub unsafe extern "C" fn smart_str_append_double(
