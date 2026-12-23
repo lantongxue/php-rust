@@ -19537,3 +19537,99 @@ Main only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_ir_emit.rs,
 src/ext_opcache_jit_ir_ra.rs, README, NOTES.
+
+
+Round 569 (2026-12-24): OPcache JIT stage 8b
+chunk 3 — emit helpers translated
+(ir_emit_x86.h:4764-6855) into
+src/ext_opcache_jit_ir_emit.rs (3,364 ->
+5,156 lines, 36 pub unsafe fns): spill slots
+(ir_ref_spill_slot_offset, ir_vreg_spill_slot,
+ir_ref_spill_slot, ir_is_same_spill_slot,
+ir_var_spill_slot, ir_may_avoid_spill_load),
+ir_local_offset/ir_load_local_addr, load
+(ir_emit_mov_imm_int, ir_emit_load_imm_int,
+ir_emit_load_mem_int, ir_emit_load_imm_fp,
+ir_emit_load_mem_fp, ir_emit_load_mem,
+ir_resolve_label_syms,
+ir_emit_load_label_addr, ir_emit_load), store
+(ir_emit_store_mem_int/fp/imm,
+ir_emit_store_mem_int_const/fp_const,
+ir_emit_store_mem, ir_emit_store), mov family
+(ir_emit_mov, ir_emit_swap, ir_emit_mov_ext,
+ir_emit_fp_mov), fuse (ir_fuse_addr_const,
+ir_fuse_addr, ir_fuse_mem, ir_fuse_load,
+ir_fuse_imm, ir_emit_load_ex), frame
+(ir_emit_prologue, ir_emit_epilogue); full
+ir_backend_data struct added (generated header
+2342-2355), ir_mem_o/ir_mem_b added. The twelve
+deferred statics are real definitions now;
+extern block keeps only dasm_put (variadic, real
+definition in the dasm module, 300 call sites,
+c_int args, one isize ptrdiff lea) and
+zend_jit_snapshot_handler (zend_jit TU not yet
+translated). ASM macro switch(ir_type_size)
+mapped to match, C default IR_ASSERT(0)
+fallthrough to size-1 kept as debug_assert +
+size-1 arm; ir_fuse_addr default likewise.
+Module still unwired (per-op emit / ir_emit_code
+not translated), JIT still degraded-disabled,
+no fake enable, gen-shim still 3 zend_jit_*
+stubs. Probe: 397 new helpers_misc scenarios
+(spill frame x special, mov/load imm 6 types x
+7 values, load/store mem int/fp/imm x 10 mem
+forms, AVX on/off, mov/swap/ext/fp_mov, label
+resolution, const stores with fixed fake sym
+address, all LEA fuse rules, prologue/epilogue
+frame/preserved/AVX/red-zone/vararg), real dasm
+link/encode machine bytes; C/Rust 37,738 lines
+byte-identical (md5
+db827116702dcd75800d7e41aef8b0d0 both), exit 0,
+stderr empty. Incidents recorded: local rlib
+stale so probe used JIT-subset crate + libc shim
+(probe-only, not shipped); shim VaListImpl
+missing repr(C) segfaulted first dasm_put,
+fixed, baseline then matched R568 md5;
+transpiler first cut dropped b += 1 in
+ir_resolve_label_syms (would loop), caught by
+unused-mut warning, regenerated. VPS
+validate-main full (label r569, lock wait 61s
+behind pure line): incremental build 106s,
+cdylib 0s, small targets 8s, scanner A 123s,
+B 79s; local tests 1,198/1,200 first run
+(A 770/772 incl. new e2e
+round569_jit_stage8b_chunk3_helpers, B 339/339,
+small 89/89; 2 environment diffs:
+end_to_end_cli_server_listen_failure_round58
+bad-address wording, round540_enchant_landing
+provider order — none helpers-related; the
+router-unreadable root diff from round 568
+passed this run). .phpt 19 chunks 1,284s, merge
+assertion 22,765/22,804 (uncovered 39
+com_dotnet only, explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298, rust-only 7
+(same list as rounds 567/568: 6 mysqli ghsa
+fake-server known flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291; vs
+previous merged in/out all empty. VPS disk
+after: 18G free of 39G, main target 1.9G.
+VALIDATE_EXIT=1 solely from the local-tests
+environment diffs above.
+
+Next: JIT stage 8b per-op emit chunks
+(binop_int, imul3/min_max/overflow, mem/reg
+binop, mul/div/mod pwr2, shift, op_int,
+bit_count, abs/bool_not, mul_div_mod, op_fp,
+binop_sse2/avx, cmp/setcc, then remaining
+emit sections), ir_emit_code/thunk/exitgroup,
+then wire ext_opcache_jit_ir_emit into lib.rs;
+then ir_gdb.c, zend_jit TU + vm_helpers ABI +
+tls/protect lifecycle, still behind the degrade;
+only then genuine JIT enable + 606 jit .phpt
+execution parity; phpinfo Rust identifier + H11
+right after JIT completion, then Xdebug and
+the event extension (user queue 2026-12-23).
+Main only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_ir_emit.rs,
+README, NOTES.
