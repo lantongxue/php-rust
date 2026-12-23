@@ -2778,6 +2778,110 @@ pub fn const_string_type_info(gc_flags: u32) -> u32 {
     if gc_flags & 64 != 0 { 6 } else { 6 | (1 << 8) }
 }
 
+
+/// zend_attribute_attribute_get_flags: with no argument the
+/// target defaults to TARGET_ALL (127); the argument must be
+/// IS_LONG (4) and within ZEND_ATTRIBUTE_FLAGS (255, target
+/// bits plus IS_REPEATABLE 128).
+pub fn attribute_flags_default() -> u32 { 127 }
+pub fn attribute_flags_type_ok(zv_type: i32) -> bool { zv_type == 4 }
+pub fn attribute_flags_valid(flags: u32) -> bool { flags & !255 == 0 }
+pub fn attribute_flags_type_format() -> &'static [u8] {
+    b"Attribute::__construct(): Argument #1 ($flags) must be of type int, %s given\0"
+}
+pub fn attribute_flags_invalid_literal() -> &'static [u8] {
+    b"Invalid attribute flags specified\0"
+}
+/// validate_allow_dynamic_properties scope rejection, in
+/// check order: trait (2), interface (1), readonly class
+/// (1<<16), enum (1<<28); otherwise the class gains
+/// ALLOW_DYNAMIC_PROPERTIES (1<<15).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AllowDynDecision { Trait, Interface, ReadonlyClass, Enum, Allow }
+pub fn allow_dynamic_properties_decision(ce_flags: u32) -> AllowDynDecision {
+    if ce_flags & 2 != 0 {
+        AllowDynDecision::Trait
+    } else if ce_flags & 1 != 0 {
+        AllowDynDecision::Interface
+    } else if ce_flags & (1 << 16) != 0 {
+        AllowDynDecision::ReadonlyClass
+    } else if ce_flags & (1 << 28) != 0 {
+        AllowDynDecision::Enum
+    } else {
+        AllowDynDecision::Allow
+    }
+}
+pub fn allow_dynamic_properties_format(d: AllowDynDecision) -> Option<&'static [u8]> {
+    match d {
+        AllowDynDecision::Trait =>
+            Some(b"Cannot apply #[\\AllowDynamicProperties] to trait %s\0"),
+        AllowDynDecision::Interface =>
+            Some(b"Cannot apply #[\\AllowDynamicProperties] to interface %s\0"),
+        AllowDynDecision::ReadonlyClass =>
+            Some(b"Cannot apply #[\\AllowDynamicProperties] to readonly class %s\0"),
+        AllowDynDecision::Enum =>
+            Some(b"Cannot apply #[\\AllowDynamicProperties] to enum %s\0"),
+        AllowDynDecision::Allow => None,
+    }
+}
+pub fn allow_dynamic_properties_flag() -> u32 { 1 << 15 }
+/// validate_attribute scope rejection, in check order:
+/// trait (2), interface (1), enum (1<<28), explicit
+/// abstract class (1<<6).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ValidateAttrDecision { Trait, Interface, Enum, AbstractClass, Allow }
+pub fn validate_attribute_decision(ce_flags: u32) -> ValidateAttrDecision {
+    if ce_flags & 2 != 0 {
+        ValidateAttrDecision::Trait
+    } else if ce_flags & 1 != 0 {
+        ValidateAttrDecision::Interface
+    } else if ce_flags & (1 << 28) != 0 {
+        ValidateAttrDecision::Enum
+    } else if ce_flags & (1 << 6) != 0 {
+        ValidateAttrDecision::AbstractClass
+    } else {
+        ValidateAttrDecision::Allow
+    }
+}
+pub fn validate_attribute_format(d: ValidateAttrDecision) -> Option<&'static [u8]> {
+    match d {
+        ValidateAttrDecision::Trait =>
+            Some(b"Cannot apply #[\\Attribute] to trait %s\0"),
+        ValidateAttrDecision::Interface =>
+            Some(b"Cannot apply #[\\Attribute] to interface %s\0"),
+        ValidateAttrDecision::Enum =>
+            Some(b"Cannot apply #[\\Attribute] to enum %s\0"),
+        ValidateAttrDecision::AbstractClass =>
+            Some(b"Cannot apply #[\\Attribute] to abstract class %s\0"),
+        ValidateAttrDecision::Allow => None,
+    }
+}
+/// validate_deprecated: only class targets (1) are checked;
+/// a non-trait scope is rejected, a trait gains DEPRECATED
+/// (1<<11).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ValidateDeprecatedDecision { NotClassTarget, Reject, MarkDeprecated }
+pub fn validate_deprecated_decision(target: u32, ce_flags: u32) -> ValidateDeprecatedDecision {
+    if target != 1 {
+        ValidateDeprecatedDecision::NotClassTarget
+    } else if ce_flags & 2 == 0 {
+        ValidateDeprecatedDecision::Reject
+    } else {
+        ValidateDeprecatedDecision::MarkDeprecated
+    }
+}
+pub fn validate_deprecated_format() -> &'static [u8] {
+    b"Cannot apply #[\\Deprecated] to %s %s\0"
+}
+pub fn deprecated_ce_flag() -> u32 { 1 << 11 }
+/// validate_nodiscard: property hooks reject, otherwise the
+/// op_array gains NODISCARD (1<<29).
+pub fn nodiscard_rejected(has_prop_info_name: bool) -> bool { has_prop_info_name }
+pub fn nodiscard_format() -> &'static [u8] {
+    b"#[\\NoDiscard] is not supported for property hooks\0"
+}
+pub fn nodiscard_flag() -> u32 { 1 << 29 }
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4129,5 +4233,52 @@ mod tests {
         assert_eq!(ti(0), 262);
         assert_eq!(ti(128), 262);
         assert!(pers(1) && pers(0x101) && !pers(0) && !pers(0x100));
+    }
+
+    #[test]
+    fn attribute_validate_vectors() {
+        use super::{attribute_flags_default as def, attribute_flags_type_ok as tok,
+            attribute_flags_valid as valid, attribute_flags_type_format as tf,
+            attribute_flags_invalid_literal as inv,
+            allow_dynamic_properties_decision as adp, AllowDynDecision as AD,
+            allow_dynamic_properties_format as adf,
+            allow_dynamic_properties_flag as adflag,
+            validate_attribute_decision as va, ValidateAttrDecision as VA,
+            validate_attribute_format as vaf,
+            validate_deprecated_decision as vd, ValidateDeprecatedDecision as VD,
+            validate_deprecated_format as vdf, deprecated_ce_flag as dflag,
+            nodiscard_rejected as ndr, nodiscard_format as ndf, nodiscard_flag as ndflag};
+        assert_eq!(def(), 127);
+        assert!(tok(4) && !tok(6) && !tok(0));
+        assert!(valid(0) && valid(255) && valid(128) && !valid(256) && !valid(0x8000));
+        assert!(tf().starts_with(b"Attribute::__construct()"));
+        assert_eq!(inv(), b"Invalid attribute flags specified\0");
+        assert_eq!(adp(2), AD::Trait);
+        assert_eq!(adp(2 | 1), AD::Trait);
+        assert_eq!(adp(1), AD::Interface);
+        assert_eq!(adp(1 << 16), AD::ReadonlyClass);
+        assert_eq!(adp(1 << 28), AD::Enum);
+        assert_eq!(adp(0), AD::Allow);
+        assert_eq!(adp(1 << 15), AD::Allow);
+        assert!(adf(AD::Trait).unwrap().ends_with(b"to trait %s\0"));
+        assert!(adf(AD::Allow).is_none());
+        assert_eq!(adflag(), 1 << 15);
+        assert_eq!(va(2), VA::Trait);
+        assert_eq!(va(1), VA::Interface);
+        assert_eq!(va(1 << 28), VA::Enum);
+        assert_eq!(va(1 << 6), VA::AbstractClass);
+        assert_eq!(va((1 << 28) | (1 << 6)), VA::Enum);
+        assert_eq!(va(0), VA::Allow);
+        assert!(vaf(VA::AbstractClass).unwrap().ends_with(b"abstract class %s\0"));
+        assert!(vaf(VA::Allow).is_none());
+        assert_eq!(vd(2, 0), VD::NotClassTarget);
+        assert_eq!(vd(1, 0), VD::Reject);
+        assert_eq!(vd(1, 1), VD::Reject);
+        assert_eq!(vd(1, 2), VD::MarkDeprecated);
+        assert!(vdf().ends_with(b"to %s %s\0"));
+        assert_eq!(dflag(), 1 << 11);
+        assert!(ndr(true) && !ndr(false));
+        assert!(ndf().ends_with(b"property hooks\0"));
+        assert_eq!(ndflag(), 1 << 29);
     }
 }

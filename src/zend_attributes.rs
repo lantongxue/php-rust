@@ -2533,47 +2533,41 @@ pub unsafe extern "C" fn zend_attribute_attribute_get_flags(
         {
             return 0 as uint32_t;
         }
-        if zval_get_type(&raw mut flags) as ::core::ffi::c_int != IS_LONG {
+        if !crate::zend_type_core::attribute_flags_type_ok(zval_get_type(&raw mut flags) as ::core::ffi::c_int) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
-                b"Attribute::__construct(): Argument #1 ($flags) must be of type int, %s given\0"
-                    as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::attribute_flags_type_format().as_ptr()
+                    as *const ::core::ffi::c_char,
                 zend_zval_value_name(&raw mut flags),
             );
             zval_ptr_dtor(&raw mut flags);
             return 0 as uint32_t;
         }
         let mut flags_l: uint32_t = flags.value.lval as uint32_t;
-        if flags_l & !ZEND_ATTRIBUTE_FLAGS as uint32_t != 0 {
+        if !crate::zend_type_core::attribute_flags_valid(flags_l) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
-                b"Invalid attribute flags specified\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::attribute_flags_invalid_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
             );
             return 0 as uint32_t;
         }
         return flags_l;
     }
-    return ZEND_ATTRIBUTE_TARGET_ALL as uint32_t;
+    return crate::zend_type_core::attribute_flags_default();
 }
 unsafe extern "C" fn validate_allow_dynamic_properties(
     mut attr: *mut zend_attribute,
     mut target: uint32_t,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
-    let mut msg: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if (*scope).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
-        msg = b"Cannot apply #[\\AllowDynamicProperties] to trait %s\0" as *const u8
-            as *const ::core::ffi::c_char;
-    } else if (*scope).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
-        msg = b"Cannot apply #[\\AllowDynamicProperties] to interface %s\0" as *const u8
-            as *const ::core::ffi::c_char;
-    } else if (*scope).ce_flags & ZEND_ACC_READONLY_CLASS as uint32_t != 0 {
-        msg = b"Cannot apply #[\\AllowDynamicProperties] to readonly class %s\0" as *const u8
-            as *const ::core::ffi::c_char;
-    } else if (*scope).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
-        msg = b"Cannot apply #[\\AllowDynamicProperties] to enum %s\0" as *const u8
-            as *const ::core::ffi::c_char;
-    }
+    let mut msg: *const ::core::ffi::c_char =
+        match crate::zend_type_core::allow_dynamic_properties_format(
+            crate::zend_type_core::allow_dynamic_properties_decision((*scope).ce_flags),
+        ) {
+            Some(f) => f.as_ptr() as *const ::core::ffi::c_char,
+            None => ::core::ptr::null::<::core::ffi::c_char>(),
+        };
     if !msg.is_null() {
         return zend_strpprintf(
             0 as size_t,
@@ -2581,7 +2575,7 @@ unsafe extern "C" fn validate_allow_dynamic_properties(
             &raw mut (*(*scope).name).val as *mut ::core::ffi::c_char,
         );
     }
-    (*scope).ce_flags |= ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t;
+    (*scope).ce_flags |= crate::zend_type_core::allow_dynamic_properties_flag();
     return ::core::ptr::null_mut::<zend_string>();
 }
 unsafe extern "C" fn validate_attribute(
@@ -2589,20 +2583,13 @@ unsafe extern "C" fn validate_attribute(
     mut target: uint32_t,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
-    let mut msg: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if (*scope).ce_flags & ZEND_ACC_TRAIT as uint32_t != 0 {
-        msg =
-            b"Cannot apply #[\\Attribute] to trait %s\0" as *const u8 as *const ::core::ffi::c_char;
-    } else if (*scope).ce_flags & ZEND_ACC_INTERFACE as uint32_t != 0 {
-        msg = b"Cannot apply #[\\Attribute] to interface %s\0" as *const u8
-            as *const ::core::ffi::c_char;
-    } else if (*scope).ce_flags & ZEND_ACC_ENUM as uint32_t != 0 {
-        msg =
-            b"Cannot apply #[\\Attribute] to enum %s\0" as *const u8 as *const ::core::ffi::c_char;
-    } else if (*scope).ce_flags & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t != 0 {
-        msg = b"Cannot apply #[\\Attribute] to abstract class %s\0" as *const u8
-            as *const ::core::ffi::c_char;
-    }
+    let mut msg: *const ::core::ffi::c_char =
+        match crate::zend_type_core::validate_attribute_format(
+            crate::zend_type_core::validate_attribute_decision((*scope).ce_flags),
+        ) {
+            Some(f) => f.as_ptr() as *const ::core::ffi::c_char,
+            None => ::core::ptr::null::<::core::ffi::c_char>(),
+        };
     if !msg.is_null() {
         return zend_strpprintf(
             0 as size_t,
@@ -2617,20 +2604,27 @@ unsafe extern "C" fn validate_deprecated(
     mut target: uint32_t,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
-    if target != ZEND_ATTRIBUTE_TARGET_CLASS as uint32_t {
-        return ::core::ptr::null_mut::<zend_string>();
+    match crate::zend_type_core::validate_deprecated_decision(target, (*scope).ce_flags) {
+        crate::zend_type_core::ValidateDeprecatedDecision::NotClassTarget => {
+            return ::core::ptr::null_mut::<zend_string>();
+        }
+        crate::zend_type_core::ValidateDeprecatedDecision::MarkDeprecated => {
+            (*scope).ce_flags |= crate::zend_type_core::deprecated_ce_flag();
+            return ::core::ptr::null_mut::<zend_string>();
+        }
+        crate::zend_type_core::ValidateDeprecatedDecision::Reject => {}
     }
-    if (*scope).ce_flags & ZEND_ACC_TRAIT as uint32_t == 0 {
+    if true {
         let mut type_0: *const ::core::ffi::c_char = zend_get_object_type_case(scope, false_0 != 0);
         return zend_strpprintf(
             0 as size_t,
-            b"Cannot apply #[\\Deprecated] to %s %s\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::validate_deprecated_format().as_ptr()
+                as *const ::core::ffi::c_char,
             type_0,
             &raw mut (*(*scope).name).val as *mut ::core::ffi::c_char,
         );
     }
-    (*scope).ce_flags |= ZEND_ACC_DEPRECATED as uint32_t;
-    return ::core::ptr::null_mut::<zend_string>();
+    ::core::ptr::null_mut::<zend_string>()
 }
 #[no_mangle]
 pub unsafe extern "C" fn zim_Attribute___construct(
@@ -3037,19 +3031,19 @@ unsafe extern "C" fn validate_nodiscard(
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
     let mut prop_info_name: *const zend_string = compiler_globals.context.active_property_info_name;
-    if !prop_info_name.is_null() {
+    if crate::zend_type_core::nodiscard_rejected(!prop_info_name.is_null()) {
         return zend_string_init(
-            b"#[\\NoDiscard] is not supported for property hooks\0" as *const u8
+            crate::zend_type_core::nodiscard_format().as_ptr()
                 as *const ::core::ffi::c_char,
             strlen(
-                b"#[\\NoDiscard] is not supported for property hooks\0" as *const u8
+                crate::zend_type_core::nodiscard_format().as_ptr()
                     as *const ::core::ffi::c_char,
             ),
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
     }
     let mut op_array: *mut zend_op_array = compiler_globals.active_op_array;
-    (*op_array).fn_flags |= ZEND_ACC_NODISCARD as uint32_t;
+    (*op_array).fn_flags |= crate::zend_type_core::nodiscard_flag();
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[no_mangle]

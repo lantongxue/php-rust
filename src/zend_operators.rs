@@ -4285,9 +4285,13 @@ pub unsafe extern "C" fn convert_to_object(mut op: *mut zval) {
                 zend_unwrap_reference(op as *mut zval);
             }
             ConvertDecision::ScalarToObject => {
-                if ((*op).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
-                    as ::core::ffi::c_long != 0
-                {
+                // pure-Rust line: NAN warning only for IS_DOUBLE
+                // (the raw dval check alone misfires on long
+                // bit patterns such as -20).
+                if crate::zend_type_core::scalar_to_array_nan_warning(
+                    zval_get_type(op) as ::core::ffi::c_int,
+                    &|| (*op).value.dval.is_nan(),
+                ) {
                     zend_nan_coerced_to_type_warning(IS_OBJECT as uint8_t);
                 }
                 current_block_27 = 11584701595673473500;
