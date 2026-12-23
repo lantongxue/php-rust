@@ -2793,14 +2793,8 @@ unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
-    if (d.is_finite() as i32 == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as zend_long;
-    } else if d >= ZEND_LONG_MAX as ::core::ffi::c_double
-        || d < ZEND_LONG_MIN as ::core::ffi::c_double
-    {
-        return zend_dval_to_lval_slow(d);
-    }
-    return d as zend_long;
+    // pure-Rust line: logic in forbid php-zend-numeric-core.
+    php_zend_numeric_core::dval_to_lval_silent(d)
 }
 pub const TRACK_VARS_POST: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRACK_VARS_GET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

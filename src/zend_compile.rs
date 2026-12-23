@@ -25346,21 +25346,16 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval_silent(mut d: ::core::ffi::c_double) -> zend_long {
-    if (d.is_finite() as i32 == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as zend_long;
-    } else if d >= ZEND_LONG_MAX as ::core::ffi::c_double
-        || d < ZEND_LONG_MIN as ::core::ffi::c_double
-    {
-        return zend_dval_to_lval_slow(d);
-    }
-    return d as zend_long;
+    // pure-Rust line: logic in forbid php-zend-numeric-core.
+    php_zend_numeric_core::dval_to_lval_silent(d)
 }
 #[inline(always)]
 unsafe extern "C" fn zend_is_long_compatible(
     mut d: ::core::ffi::c_double,
     mut l: zend_long,
 ) -> bool {
-    return l as ::core::ffi::c_double == d;
+    // pure-Rust line: logic in forbid php-zend-numeric-core.
+    php_zend_numeric_core::is_long_compatible(d, l)
 }
 #[inline(always)]
 unsafe extern "C" fn is_numeric_string_ex(

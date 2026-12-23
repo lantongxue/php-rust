@@ -10,3 +10,4 @@ name = "php_c2rust_tidy"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-numeric-core = { path = "../zend-numeric-core" }

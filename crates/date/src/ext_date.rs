@@ -3575,16 +3575,18 @@ unsafe extern "C" fn instanceof_function(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_dval_to_lval(mut d: ::core::ffi::c_double) -> zend_long {
-    if (d.is_finite() as i32 == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        zend_oob_double_to_long_error(d);
-        return 0 as zend_long;
-    } else if d >= ZEND_LONG_MAX as ::core::ffi::c_double
-        || d < ZEND_LONG_MIN as ::core::ffi::c_double
-    {
-        zend_oob_double_to_long_error(d);
-        return zend_dval_to_lval_slow(d);
+    // pure-Rust line: classification in forbid php-zend-numeric-core.
+    match php_zend_numeric_core::dval_to_lval_classify(d) {
+        php_zend_numeric_core::DvalClass::InRange(v) => v,
+        php_zend_numeric_core::DvalClass::NonFinite => {
+            zend_oob_double_to_long_error(d);
+            0 as zend_long
+        }
+        php_zend_numeric_core::DvalClass::OutOfRange => {
+            zend_oob_double_to_long_error(d);
+            zend_dval_to_lval_slow(d)
+        }
     }
-    return d as zend_long;
 }
 #[inline(always)]
 unsafe extern "C" fn zval_get_long(mut op: *const zval) -> zend_long {

@@ -3080,21 +3080,9 @@ unsafe extern "C" fn zend_dval_to_lval_cap(
     mut d: ::core::ffi::c_double,
     mut s: *const zend_string,
 ) -> zend_long {
-    ({
-        let mut __x: *const zend_string = s as *const zend_string;
-    });
-    if (d.is_finite() as i32 == 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        return 0 as zend_long
-    } else if d >= ZEND_LONG_MAX as ::core::ffi::c_double
-        || d < ZEND_LONG_MIN as ::core::ffi::c_double
-    {
-        return if d > 0 as ::core::ffi::c_int as ::core::ffi::c_double {
-            ZEND_LONG_MAX as zend_long
-        } else {
-            ZEND_LONG_MIN as zend_long
-        }
-    }
-    return d as zend_long;
+    let _ = s;
+    // pure-Rust line: logic in forbid php-zend-numeric-core.
+    php_zend_numeric_core::dval_to_lval_cap(d)
 }
 #[inline(always)]
 unsafe extern "C" fn is_numeric_string_ex(
