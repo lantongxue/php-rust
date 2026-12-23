@@ -534,3 +534,8 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   json 缺 libc 依赖 E0433、补后 RC=0；冒烟逐字节一致、
   json .phpt 40（38 过/2 跳）、pcre 40/40 双边一致、
   php -m 71 模块；crate 总数 75 → 77。
+  批次 8：uri（5 TU）/random（10 TU，php-random-algorithms
+  依赖随迁，首构建 E0432 补后 RC=0）/spl（10 TU）自主
+  crate src/ 拆为独立 crate；冒烟逐字节一致、uri/random/
+  spl .phpt 各 40/40 双边一致、php -m 71 模块；crate
+  总数 77 → 80。

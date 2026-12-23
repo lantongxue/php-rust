@@ -117,8 +117,11 @@ dependencies = [
  "php-c2rust-lexbor-unicode",
  "php-c2rust-pcre",
  "php-c2rust-phpdbg",
+ "php-c2rust-random",
  "php-c2rust-redis",
+ "php-c2rust-spl",
  "php-c2rust-standard",
+ "php-c2rust-uri",
  "php-c2rust-uriparser",
  "php-hash-algorithms",
  "php-random-algorithms",
@@ -376,6 +379,13 @@ name = "php-c2rust-posix"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-random"
+version = "0.1.0"
+dependencies = [
+ "php-random-algorithms",
+]
+
+[[package]]
 name = "php-c2rust-readline"
 version = "0.1.0"
 
@@ -416,6 +426,10 @@ name = "php-c2rust-sodium"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-spl"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-sqlite3"
 version = "0.1.0"
 
@@ -449,6 +463,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-tokenizer"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-uri"
 version = "0.1.0"
 
 [[package]]

@@ -125,11 +125,11 @@ pub mod main_getopt;
 pub mod main_sapi;
 pub mod ext_standard_head;
 pub mod zend_system_id;
-pub mod ext_uri_php_uri;
-pub mod ext_uri_php_uri_common;
-pub mod ext_uri_uri_parser_php_parse_url;
-pub mod ext_uri_uri_parser_rfc3986;
-pub mod ext_uri_uri_parser_whatwg;
+pub use php_c2rust_uri::ext_uri_php_uri; // pure-Rust line: crates/uri
+pub use php_c2rust_uri::ext_uri_php_uri_common; // pure-Rust line: crates/uri
+pub use php_c2rust_uri::ext_uri_uri_parser_php_parse_url; // pure-Rust line: crates/uri
+pub use php_c2rust_uri::ext_uri_uri_parser_rfc3986; // pure-Rust line: crates/uri
+pub use php_c2rust_uri::ext_uri_uri_parser_whatwg; // pure-Rust line: crates/uri
 pub use php_c2rust_ctype::ext_ctype; // pure-Rust line: crates/ctype
 pub use php_c2rust_json::ext_json; // pure-Rust line: crates/json
 pub use php_c2rust_json::ext_json_encoder; // pure-Rust line: crates/json
@@ -192,26 +192,26 @@ pub fn init_mm_for_tests() -> std::sync::MutexGuard<'static, ()> {
     });
     guard
 }
-pub mod ext_random_csprng;
-pub mod ext_random_engine_mt19937;
-pub mod ext_random_engine_pcgoneseq128xslrr64;
-pub mod ext_random_engine_secure;
-pub mod ext_random_engine_user;
-pub mod ext_random_engine_xoshiro256starstar;
-pub mod ext_random_gammasection;
-pub mod ext_random_random;
-pub mod ext_random_randomizer;
-pub mod ext_random_zend_utils;
-pub mod ext_spl_array;
-pub mod ext_spl_directory;
-pub mod ext_spl_dllist;
-pub mod ext_spl_exceptions;
-pub mod ext_spl_fixedarray;
-pub mod ext_spl_functions;
-pub mod ext_spl_heap;
-pub mod ext_spl_iterators;
-pub mod ext_spl_observer;
-pub mod ext_spl_php_spl;
+pub use php_c2rust_random::ext_random_csprng; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_engine_mt19937; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_engine_secure; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_engine_user; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_engine_xoshiro256starstar; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_gammasection; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_random; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_randomizer; // pure-Rust line: crates/random
+pub use php_c2rust_random::ext_random_zend_utils; // pure-Rust line: crates/random
+pub use php_c2rust_spl::ext_spl_array; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_directory; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_dllist; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_exceptions; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_fixedarray; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_functions; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_heap; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_iterators; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_observer; // pure-Rust line: crates/spl
+pub use php_c2rust_spl::ext_spl_php_spl; // pure-Rust line: crates/spl
 pub mod ext_hash_hash;
 pub mod ext_hash_adler32;
 pub mod ext_hash_crc32;

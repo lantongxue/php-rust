@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-uri"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/uri translation (5 TUs) split out of the main crate into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: uriparser and lexbor url (translated crates)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_uri"
+path = "src/lib.rs"
+
+[dependencies]
