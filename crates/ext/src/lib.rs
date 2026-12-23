@@ -264,27 +264,27 @@ pub mod ext_bcmath_libbcmath_src_sub;
 pub mod ext_bcmath_libbcmath_src_zero;
 pub use php_c2rust_tokenizer::ext_tokenizer_tokenizer_data; // pure-Rust line: crates/tokenizer
 pub use php_c2rust_gmp::ext_gmp_gmp; // pure-Rust line: crates/gmp
-pub mod ext_fileinfo_fileinfo;
-pub mod ext_fileinfo_php_libmagic;
-pub mod ext_fileinfo_libmagic_apprentice;
-pub mod ext_fileinfo_libmagic_apptype;
-pub mod ext_fileinfo_libmagic_ascmagic;
-pub mod ext_fileinfo_libmagic_buffer;
-pub mod ext_fileinfo_libmagic_cdf_time;
-pub mod ext_fileinfo_libmagic_cdf;
-pub mod ext_fileinfo_libmagic_compress;
-pub mod ext_fileinfo_libmagic_der;
-pub mod ext_fileinfo_libmagic_encoding;
-pub mod ext_fileinfo_libmagic_fsmagic;
-pub mod ext_fileinfo_libmagic_funcs;
-pub mod ext_fileinfo_libmagic_is_csv;
-pub mod ext_fileinfo_libmagic_is_json;
-pub mod ext_fileinfo_libmagic_is_simh;
-pub mod ext_fileinfo_libmagic_is_tar;
-pub mod ext_fileinfo_libmagic_magic;
-pub mod ext_fileinfo_libmagic_print;
-pub mod ext_fileinfo_libmagic_readcdf;
-pub mod ext_fileinfo_libmagic_softmagic;
+pub use php_c2rust_fileinfo::ext_fileinfo_fileinfo; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_php_libmagic; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_apprentice; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_apptype; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_ascmagic; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_buffer; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_cdf_time; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_cdf; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_compress; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_der; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_encoding; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_fsmagic; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_funcs; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_is_csv; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_is_json; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_is_simh; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_is_tar; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_magic; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_print; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_readcdf; // pure-Rust line: crates/fileinfo
+pub use php_c2rust_fileinfo::ext_fileinfo_libmagic_softmagic; // pure-Rust line: crates/fileinfo
 // Round 531: ext/soap (7 C TUs, oracle rebuilt --enable-soap).
 pub use php_c2rust_soap::ext_soap_soap; // pure-Rust line: crates/soap
 pub use php_c2rust_soap::ext_soap_php_encoding; // pure-Rust line: crates/soap
@@ -304,25 +304,25 @@ pub use php_c2rust_ftp::ext_ftp_php_ftp; // pure-Rust line: crates/ftp
 // oracle rebuilt --enable-dba with gdbm/dbm/ndbm/db4/db1/
 // tcadb/lmdb + bundled cdb/inifile/flatfile; qdbm and
 // db2/db3 excluded both sides, config.m4 conflicts).
-pub mod ext_dba_dba;
-pub mod ext_dba_dba_cdb;
-pub mod ext_dba_dba_db1;
-pub mod ext_dba_dba_db2;
-pub mod ext_dba_dba_db3;
-pub mod ext_dba_dba_db4;
-pub mod ext_dba_dba_dbm;
-pub mod ext_dba_dba_flatfile;
-pub mod ext_dba_dba_gdbm;
-pub mod ext_dba_dba_inifile;
-pub mod ext_dba_dba_lmdb;
-pub mod ext_dba_dba_ndbm;
-pub mod ext_dba_dba_qdbm;
-pub mod ext_dba_dba_tcadb;
-pub mod ext_dba_libcdb_cdb;
-pub mod ext_dba_libcdb_cdb_make;
-pub mod ext_dba_libcdb_uint32;
-pub mod ext_dba_libflatfile_flatfile;
-pub mod ext_dba_libinifile_inifile;
+pub use php_c2rust_dba::ext_dba_dba; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_cdb; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_db1; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_db2; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_db3; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_db4; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_dbm; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_flatfile; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_gdbm; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_inifile; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_lmdb; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_ndbm; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_qdbm; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_dba_tcadb; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_libcdb_cdb; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_libcdb_cdb_make; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_libcdb_uint32; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_libflatfile_flatfile; // pure-Rust line: crates/dba
+pub use php_c2rust_dba::ext_dba_libinifile_inifile; // pure-Rust line: crates/dba
 // Round 535: ext/ffi (2 C TUs; oracle rebuilt --with-ffi,
 // system libffi 3.4.6, ffi.h in the multiarch include dir).
 pub use php_c2rust_ffi::ext_ffi_ffi; // pure-Rust line: crates/ffi

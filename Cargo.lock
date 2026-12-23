@@ -145,6 +145,10 @@ name = "php-c2rust-date"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-dba"
+version = "0.1.0"
+
+[[package]]
 name = "php-c2rust-dl-test"
 version = "0.1.0"
 
@@ -163,9 +167,11 @@ dependencies = [
  "php-c2rust-bz2",
  "php-c2rust-calendar",
  "php-c2rust-curl",
+ "php-c2rust-dba",
  "php-c2rust-enchant",
  "php-c2rust-exif",
  "php-c2rust-ffi",
+ "php-c2rust-fileinfo",
  "php-c2rust-filter",
  "php-c2rust-ftp",
  "php-c2rust-gd",
@@ -206,6 +212,10 @@ dependencies = [
 
 [[package]]
 name = "php-c2rust-ffi"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-fileinfo"
 version = "0.1.0"
 
 [[package]]

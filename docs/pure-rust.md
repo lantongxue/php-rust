@@ -472,3 +472,23 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   bcmath/mysqlnd/pdo/dom/mbstring/lexbor 大组；ctype 拆分前
   先评估 locale 语义；约 09:18 CST 检查点合并主线 R564+
   （如有新推送）。
+- 第 10 轮（2026-12-23）：继续组批拆 crates/ext 扩展为独立
+  crate（ext 留 re-export）：批次 1 `8b4f546` session/sockets/
+  openssl/soap（5/5/6/7 TU）；批次 2 `6a0558c` phar/mysqli
+  （各 9 TU）；批次 3 dba/fileinfo（19/21 TU）。每批 oracle
+  冒烟逐字节一致、相关 .phpt 切片（每扩展 40 个，mysqli
+  另加 offset 40 一组）双边一致（含双边同失败/同跳过项）、
+  php -m 71 模块。crate 总数 60 → 68，forbid crate 仍 9 个；
+  crates/ext 剩余 bcmath/dom/lexbor/mbstring/mysqlnd/pdo
+  大组。libssl/libcrypto/libxml2（soap）/libdb/libgdbm 等
+  原生 link 行暂仍由 crates/ext build.rs 发出，登记待随各
+  crate 隔离层一并迁走。插曲如实记录：批次 1 首构建被
+  服务重启杀掉（工作树完好），重取锁重建 RC=0（1m50s）；
+  推送首试因文件清单混入未跟踪目录条目被 GitHub 树创建
+  422 拒绝，剔除后成功；批次 2 等主线 cargo 空窗约 5 分钟。
+  主线仍 R563（d8233a3），本轮无合并，约 09:18 CST 检查点
+  再查 R564+。度量 unsafe 101,404 → 101,412（新 lib.rs
+  文档字样，改造本身持平——收益在结构隔离）、
+  extern "C" 99,718、*mut 535,336。下一步：拆 bcmath/
+  mysqlnd 大组，其后 pdo/dom/mbstring/lexbor；ctype 拆分前
+  先评估 locale 语义；或 standard 剩余内核。

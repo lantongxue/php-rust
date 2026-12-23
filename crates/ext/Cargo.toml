@@ -53,5 +53,7 @@ php-c2rust-openssl = { path = "../openssl" }
 php-c2rust-soap = { path = "../soap" }
 php-c2rust-phar = { path = "../phar" }
 php-c2rust-mysqli = { path = "../mysqli" }
+php-c2rust-dba = { path = "../dba" }
+php-c2rust-fileinfo = { path = "../fileinfo" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }
