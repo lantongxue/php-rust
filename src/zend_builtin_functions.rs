@@ -5741,15 +5741,15 @@ unsafe extern "C" fn add_class_vars(
         {
             key = (*_p).key as *mut zend_string;
             prop_info = (*_z).value.ptr as *mut zend_property_info;
-            if !((*prop_info).flags & ZEND_ACC_PROTECTED as uint32_t != 0
-                && !zend_check_protected((*prop_info).ce, scope)
-                || (*prop_info).flags & ZEND_ACC_PRIVATE as uint32_t != 0
-                    && (*prop_info).ce != scope
-                || (*prop_info).flags & ZEND_ACC_VIRTUAL as uint32_t != 0)
-            {
+            if crate::zend_type_core::class_var_included(
+                (*prop_info).flags,
+                (*prop_info).flags & ZEND_ACC_PROTECTED as uint32_t == 0
+                    || zend_check_protected((*prop_info).ce, scope),
+                (*prop_info).ce == scope,
+            ) {
                 prop = ::core::ptr::null_mut::<zval>();
-                if statics as ::core::ffi::c_int != 0
-                    && (*prop_info).flags & ZEND_ACC_STATIC as uint32_t != 0 as uint32_t
+                if crate::zend_type_core::class_var_source(statics, (*prop_info).flags)
+                    == crate::zend_type_core::ClassVarSource::Static
                 {
                     prop = (*ce)
                         .default_static_members_table
@@ -5758,8 +5758,8 @@ unsafe extern "C" fn add_class_vars(
                     if zval_get_type(prop) as ::core::ffi::c_int == IS_INDIRECT {
                         prop = (*prop).value.zv as *mut zval;
                     }
-                } else if !statics
-                    && (*prop_info).flags & ZEND_ACC_STATIC as uint32_t == 0 as uint32_t
+                } else if crate::zend_type_core::class_var_source(statics, (*prop_info).flags)
+                    == crate::zend_type_core::ClassVarSource::Instance
                 {
                     prop = default_properties_table.offset(
                         ((*prop_info).offset.wrapping_sub((40 as usize).wrapping_add(
@@ -5770,7 +5770,7 @@ unsafe extern "C" fn add_class_vars(
                     ) as *mut zval;
                 }
                 if !prop.is_null() {
-                    if zval_get_type(prop) as ::core::ffi::c_int == IS_UNDEF {
+                    if crate::zend_type_core::class_var_is_undef(zval_get_type(prop) as ::core::ffi::c_int) {
                         prop_copy.u1.type_info = IS_NULL as uint32_t;
                     } else {
                         let mut _z1: *mut zval = &raw mut prop_copy;
@@ -5797,8 +5797,7 @@ unsafe extern "C" fn add_class_vars(
                         }
                     }
                     prop = &raw mut prop_copy;
-                    if (*prop).u1.type_info & Z_TYPE_MASK as uint32_t == IS_CONSTANT_AST as uint32_t
-                    {
+                    if crate::zend_type_core::class_var_is_constant_ast((*prop).u1.type_info) {
                         if (zval_update_constant_ex(prop as *mut zval, ce) as ::core::ffi::c_int
                             != SUCCESS as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
@@ -5949,11 +5948,14 @@ pub unsafe extern "C" fn zif_get_object_vars(
         (*__z_1).u1.type_info = IS_ARRAY as uint32_t;
         return;
     }
-    if (*(*zobj).ce).default_properties_count == 0
-        && properties == (*zobj).properties
-        && zval_gc_flags((*properties).gc.u.type_info) & GC_PROTECTED as uint32_t == 0
-    {
-        let mut always_duplicate: bool = (*zobj).handlers != &raw const std_object_handlers;
+    if crate::zend_type_core::object_vars_fast_path(
+        (*(*zobj).ce).default_properties_count,
+        properties == (*zobj).properties,
+        zval_gc_flags((*properties).gc.u.type_info),
+    ) {
+        let mut always_duplicate: bool = crate::zend_type_core::object_vars_always_duplicate(
+            (*zobj).handlers == &raw const std_object_handlers,
+        );
         let mut __arr_0: *mut zend_array =
             zend_proptable_to_symtable(properties, always_duplicate) as *mut zend_array;
         let mut __z_2: *mut zval = return_value;
@@ -6232,9 +6234,11 @@ pub unsafe extern "C" fn zif_get_mangled_object_vars(
     }
     properties = zend_proptable_to_symtable(
         properties,
-        (*(*obj).ce).default_properties_count != 0
-            || (*obj).handlers != &raw const std_object_handlers
-            || zval_gc_flags((*properties).gc.u.type_info) & GC_PROTECTED as uint32_t != 0,
+        crate::zend_type_core::mangled_vars_duplicate(
+            (*(*obj).ce).default_properties_count,
+            (*obj).handlers == &raw const std_object_handlers,
+            zval_gc_flags((*properties).gc.u.type_info),
+        ),
     );
     let mut __arr_0: *mut zend_array = properties as *mut zend_array;
     let mut __z_1: *mut zval = return_value;

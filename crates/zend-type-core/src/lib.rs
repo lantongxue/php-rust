@@ -3003,6 +3003,71 @@ pub fn internal_attribute_not_marked_format() -> &'static [u8] {
     b"Classes must be first marked as attribute before being able to be registered as internal attribute class\0"
 }
 
+
+/// add_class_vars (get_class_vars) property inclusion:
+/// protected (2) needs the protected check to pass, private
+/// (4) needs the declaring class to be the scope, virtual
+/// (1<<9) properties are always excluded. The protected
+/// check result is passed in (adapter only calls it for
+/// protected properties, as in the original short-circuit).
+pub fn class_var_included(
+    prop_flags: u32,
+    protected_ok: bool,
+    same_scope: bool,
+) -> bool {
+    !(prop_flags & 2 != 0 && !protected_ok
+        || prop_flags & 4 != 0 && !same_scope
+        || prop_flags & (1 << 9) != 0)
+}
+/// add_class_vars value source: static pass takes static
+/// (16) properties, instance pass the rest.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ClassVarSource { Static, Instance, Skip }
+pub fn class_var_source(statics: bool, prop_flags: u32) -> ClassVarSource {
+    if statics && prop_flags & 16 != 0 {
+        ClassVarSource::Static
+    } else if !statics && prop_flags & 16 == 0 {
+        ClassVarSource::Instance
+    } else {
+        ClassVarSource::Skip
+    }
+}
+/// Uninitialized (IS_UNDEF=0) class vars report as null;
+/// IS_CONSTANT_AST (11, low byte of type_info) values are
+/// updated before reporting.
+pub fn class_var_is_undef(zv_type: i32) -> bool { zv_type == 0 }
+pub fn class_var_is_constant_ast(type_info: u32) -> bool {
+    type_info & 0xff == 11
+}
+/// get_object_vars fast path: no default properties, the
+/// properties table is the object's own, and it is not
+/// GC_PROTECTED (32 in GC flags). Always-duplicate when
+/// the handlers are not the standard ones.
+pub fn object_vars_fast_path(
+    default_properties_count: i32,
+    properties_is_own: bool,
+    properties_gc_flags: u32,
+) -> bool {
+    default_properties_count == 0
+        && properties_is_own
+        && properties_gc_flags & 32 == 0
+}
+pub fn object_vars_always_duplicate(handlers_is_std: bool) -> bool {
+    !handlers_is_std
+}
+/// get_mangled_object_vars duplicate decision: default
+/// properties exist, non-standard handlers, or a protected
+/// properties table.
+pub fn mangled_vars_duplicate(
+    default_properties_count: i32,
+    handlers_is_std: bool,
+    properties_gc_flags: u32,
+) -> bool {
+    default_properties_count != 0
+        || !handlers_is_std
+        || properties_gc_flags & 32 != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4467,5 +4532,29 @@ mod tests {
         assert!(ok(1) && !ok(2) && !ok(0));
         assert!(f1().starts_with(b"Only internal classes"));
         assert!(f2().starts_with(b"Classes must be first marked"));
+    }
+
+    #[test]
+    fn class_vars_vectors() {
+        use super::{class_var_included as inc, class_var_source as src,
+            ClassVarSource as S, class_var_is_undef as undef,
+            class_var_is_constant_ast as ast, object_vars_fast_path as fast,
+            object_vars_always_duplicate as dup, mangled_vars_duplicate as mdup};
+        assert!(inc(1, false, false));
+        assert!(inc(2, true, false) && !inc(2, false, true));
+        assert!(inc(4, false, true) && !inc(4, true, false));
+        assert!(!inc(1 << 9, true, true));
+        assert!(!inc(2 | (1 << 9), true, true));
+        assert_eq!(src(true, 16), S::Static);
+        assert_eq!(src(true, 0), S::Skip);
+        assert_eq!(src(false, 0), S::Instance);
+        assert_eq!(src(false, 16), S::Skip);
+        assert!(undef(0) && !undef(1));
+        assert!(ast(11) && ast(11 | (1 << 8)) && !ast(6));
+        assert!(fast(0, true, 0) && !fast(1, true, 0));
+        assert!(!fast(0, false, 0) && !fast(0, true, 32));
+        assert!(dup(false) && !dup(true));
+        assert!(mdup(1, true, 0) && mdup(0, false, 0) && mdup(0, true, 32));
+        assert!(!mdup(0, true, 0));
     }
 }
