@@ -3523,6 +3523,26 @@ pub fn exception_copy_addref(type_info: u32, flags_mask: u32) -> bool {
     type_info & flags_mask != 0
 }
 
+
+/// Exception::getPrevious return addref decision: no
+/// type flags -> none; reference (low byte 10) -> unwrap
+/// then addref if inner flags set; otherwise direct.
+#[derive(Debug, PartialEq, Eq)]
+pub enum PreviousAddref {
+    None,
+    Direct,
+    Unwrap,
+}
+pub fn exception_previous_addref(type_info: u32, flags_mask: u32) -> PreviousAddref {
+    if type_info & flags_mask == 0 {
+        PreviousAddref::None
+    } else if type_info & 0xff == 10 {
+        PreviousAddref::Unwrap
+    } else {
+        PreviousAddref::Direct
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5199,5 +5219,14 @@ mod tests {
         assert!(!n(0) && n(1) && n(3));
         assert!(u(10) && !u(8) && !u(1));
         assert!(a(0x100, 0xff00) && !a(0x08, 0xff00));
+    }
+
+    #[test]
+    fn exception_previous_addref_vectors() {
+        use super::{exception_previous_addref as p, PreviousAddref as P};
+        assert_eq!(p(4, 0xff00), P::None);
+        assert_eq!(p(0x100 | 8, 0xff00), P::Direct);
+        assert_eq!(p(0x100 | 10, 0xff00), P::Unwrap);
+        assert_eq!(p(10, 0xff00), P::None);
     }
 }
