@@ -3833,6 +3833,48 @@ pub fn error_display_suppressed(error_reporting: i32,
     error_reporting & t == 0 && t & (16 | 32) == 0
 }
 
+
+/// zend_throw_error dispatch: a null class defaults to
+/// Error, the unwind sentinel (-1) suppresses the throw,
+/// and the exception is thrown only with a live frame
+/// outside compilation (otherwise a noreturn error).
+/// zend_illegal_container_offset: BP_VAR_IS (3) isset
+/// wording, BP_VAR_UNSET (5) unset wording with the
+/// string-container special case, else access wording.
+pub fn throw_error_default_ce(ce_is_null: bool) -> bool {
+    ce_is_null
+}
+pub fn throw_error_suppressed(is_unwind_sentinel: bool) -> bool {
+    is_unwind_sentinel
+}
+pub fn throw_error_throws(has_frame: bool,
+    in_compilation: bool) -> bool {
+    has_frame && !in_compilation
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum IllegalOffset { Isset, UnsetString, Unset, Access }
+pub fn illegal_offset_kind(bp_type: i32,
+    container_is_string: bool) -> IllegalOffset {
+    match bp_type {
+        3 => IllegalOffset::Isset,
+        5 if container_is_string => IllegalOffset::UnsetString,
+        5 => IllegalOffset::Unset,
+        _ => IllegalOffset::Access,
+    }
+}
+pub fn illegal_offset_isset_format() -> &'static [u8] {
+    b"Cannot access offset of type %s in isset or empty\0"
+}
+pub fn illegal_offset_unset_string_literal() -> &'static [u8] {
+    b"Cannot unset string offsets\0"
+}
+pub fn illegal_offset_unset_format() -> &'static [u8] {
+    b"Cannot unset offset of type %s on %s\0"
+}
+pub fn illegal_offset_access_format() -> &'static [u8] {
+    b"Cannot access offset of type %s on %s\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5698,5 +5740,29 @@ mod tests {
         assert_eq!(lab(0), "Unknown error");
         assert!(s(0, 2) && !s(2, 2) && !s(0, 16) && !s(0, 32));
         assert!(s(8, 2) && s(0, 2 | (1 << 15)));
+    }
+
+    #[test]
+    fn throw_error_dispatch_vectors() {
+        use super::{throw_error_default_ce as d,
+            throw_error_suppressed as s,
+            throw_error_throws as t,
+            illegal_offset_kind as k, IllegalOffset as K,
+            illegal_offset_isset_format as fi,
+            illegal_offset_unset_string_literal as fu,
+            illegal_offset_unset_format as fun,
+            illegal_offset_access_format as fa};
+        assert!(d(true) && !d(false));
+        assert!(s(true) && !s(false));
+        assert!(t(true, false) && !t(true, true)
+            && !t(false, false));
+        assert_eq!(k(3, true), K::Isset);
+        assert_eq!(k(5, true), K::UnsetString);
+        assert_eq!(k(5, false), K::Unset);
+        assert_eq!(k(0, true), K::Access);
+        assert!(fi().starts_with(b"Cannot access offset"));
+        assert_eq!(fu(), b"Cannot unset string offsets\0");
+        assert!(fun().starts_with(b"Cannot unset offset"));
+        assert!(fa().starts_with(b"Cannot access offset of type %s on"));
     }
 }

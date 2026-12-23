@@ -4757,17 +4757,22 @@ pub unsafe extern "C" fn zend_throw_error(
     // Without this, TypeError messages (e.g. from
     // zend_argument_error_variadic) are unreadable: the exception
     // message is the literal "%s(): Argument #%d%s%s%s %s".
-    if exception_ce.is_null() {
+    if crate::zend_type_core::throw_error_default_ce(exception_ce.is_null()) {
         exception_ce = zend_ce_error;
     }
-    if executor_globals.exception
-        == -(1 as ::core::ffi::c_int) as uintptr_t as *mut ::core::ffi::c_void as *mut zend_object
-    {
+    if crate::zend_type_core::throw_error_suppressed(
+        executor_globals.exception
+            == -(1 as ::core::ffi::c_int) as uintptr_t as *mut ::core::ffi::c_void
+                as *mut zend_object,
+    ) {
         return;
     }
     let mut va = VaListImpl::from_va_list(args.clone());
     let mut message: *mut zend_string = zend_vstrpprintf(0 as size_t, format, va.as_va_list());
-    if !executor_globals.current_execute_data.is_null() && !compiler_globals.in_compilation {
+    if crate::zend_type_core::throw_error_throws(
+        !executor_globals.current_execute_data.is_null(),
+        compiler_globals.in_compilation,
+    ) {
         // Round 25: C (Zend/zend.c:1849-1852) uses "%S" here "so that
         // the message can contain null bytes" — the old code passed
         // (*message).val to the C-string zend_throw_exception, which
@@ -4799,37 +4804,41 @@ pub unsafe extern "C" fn zend_illegal_container_offset(
     mut offset: *const zval,
     mut type_0: ::core::ffi::c_int,
 ) {
-    match type_0 {
-        BP_VAR_IS => {
+    match crate::zend_type_core::illegal_offset_kind(
+        type_0,
+        zend_string_equals(
+            container as *const zend_string,
+            *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize),
+        ),
+    ) {
+        crate::zend_type_core::IllegalOffset::Isset => {
             zend_type_error(
-                b"Cannot access offset of type %s in isset or empty\0" as *const u8
+                crate::zend_type_core::illegal_offset_isset_format().as_ptr()
                     as *const ::core::ffi::c_char,
                 zend_zval_type_name(offset as *const zval),
             );
             return;
         }
-        BP_VAR_UNSET => {
-            if zend_string_equals(
-                container as *const zend_string,
-                *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize),
-            ) {
-                zend_throw_error(
-                    ::core::ptr::null_mut::<zend_class_entry>(),
-                    b"Cannot unset string offsets\0" as *const u8 as *const ::core::ffi::c_char,
-                );
-            } else {
-                zend_type_error(
-                    b"Cannot unset offset of type %s on %s\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                    zend_zval_type_name(offset as *const zval),
-                    &raw const (*container).val as *const ::core::ffi::c_char,
-                );
-            }
+        crate::zend_type_core::IllegalOffset::UnsetString => {
+            zend_throw_error(
+                ::core::ptr::null_mut::<zend_class_entry>(),
+                crate::zend_type_core::illegal_offset_unset_string_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
+            );
             return;
         }
-        _ => {
+        crate::zend_type_core::IllegalOffset::Unset => {
             zend_type_error(
-                b"Cannot access offset of type %s on %s\0" as *const u8
+                crate::zend_type_core::illegal_offset_unset_format().as_ptr()
+                    as *const ::core::ffi::c_char,
+                zend_zval_type_name(offset as *const zval),
+                &raw const (*container).val as *const ::core::ffi::c_char,
+            );
+            return;
+        }
+        crate::zend_type_core::IllegalOffset::Access => {
+            zend_type_error(
+                crate::zend_type_core::illegal_offset_access_format().as_ptr()
                     as *const ::core::ffi::c_char,
                 zend_zval_type_name(offset as *const zval),
                 &raw const (*container).val as *const ::core::ffi::c_char,
