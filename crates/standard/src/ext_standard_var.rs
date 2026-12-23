@@ -5469,14 +5469,19 @@ unsafe extern "C" fn php_var_serialize_intern(
         var_already = php_add_var_hash(var_hash, struc, in_rcn_array);
         var_already != 0
     } {
-        if var_already == -(1 as ::core::ffi::c_int) as zend_long {
+        // pure-Rust line: repeat dispatch in forbid var_core.
+        let repeat = crate::var_core::serialize_repeat_decision(
+            var_already,
+            &|| zval_get_type(struc) as i32,
+        );
+        if repeat == crate::var_core::SerializeRepeatDecision::Null {
             smart_str_appendl(
                 buf,
                 b"N;\0" as *const u8 as *const ::core::ffi::c_char,
                 2 as size_t,
             );
             return;
-        } else if zval_get_type(struc) as ::core::ffi::c_int == IS_REFERENCE {
+        } else if repeat == crate::var_core::SerializeRepeatDecision::Reference {
             smart_str_appendl(
                 buf,
                 b"R:\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5485,7 +5490,7 @@ unsafe extern "C" fn php_var_serialize_intern(
             smart_str_append_long(buf, var_already);
             smart_str_appendc(buf, ';' as i32 as ::core::ffi::c_char);
             return;
-        } else if zval_get_type(struc) as ::core::ffi::c_int == IS_OBJECT {
+        } else if repeat == crate::var_core::SerializeRepeatDecision::ObjectRef {
             smart_str_appendl(
                 buf,
                 b"r:\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5499,26 +5504,38 @@ unsafe extern "C" fn php_var_serialize_intern(
     loop {
         match zval_get_type(struc) as ::core::ffi::c_int {
             IS_FALSE => {
+                let lit = crate::var_core::serialize_scalar_literal(
+                    zval_get_type(struc) as i32,
+                )
+                .expect("scalar literal");
                 smart_str_appendl(
                     buf,
-                    b"b:0;\0" as *const u8 as *const ::core::ffi::c_char,
-                    4 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 return;
             }
             IS_TRUE => {
+                let lit = crate::var_core::serialize_scalar_literal(
+                    zval_get_type(struc) as i32,
+                )
+                .expect("scalar literal");
                 smart_str_appendl(
                     buf,
-                    b"b:1;\0" as *const u8 as *const ::core::ffi::c_char,
-                    4 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 return;
             }
             IS_NULL => {
+                let lit = crate::var_core::serialize_scalar_literal(
+                    zval_get_type(struc) as i32,
+                )
+                .expect("scalar literal");
                 smart_str_appendl(
                     buf,
-                    b"N;\0" as *const u8 as *const ::core::ffi::c_char,
-                    2 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 return;
             }
