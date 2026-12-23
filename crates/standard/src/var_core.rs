@@ -77,9 +77,36 @@ pub fn serialize_scalar_literal(zval_type: i32) -> Option<&'static [u8]> {
     })
 }
 
+/// php_var_serialize_intern IS_DOUBLE framing: the adapter runs
+/// zend_gcvt into its stack buffer and extends smart_str by
+/// payload_len + 3 (wrapping arithmetic kept there); this writes
+/// "d:<payload>;" into the extended region.
+pub fn serialize_double_frame(out: &mut [u8], payload: &[u8]) {
+    out[0] = b'd';
+    out[1] = b':';
+    out[2..2 + payload.len()].copy_from_slice(payload);
+    out[2 + payload.len()] = b';';
+}
+
+/// php_var_serialize_intern IS_ARRAY nested-data rcn flag:
+/// !is_root && (in_rcn_array || refcount > 1). The refcount read
+/// stays behind the closure so short-circuit order is upstream's.
+pub fn serialize_array_rcn(
+    is_root: bool,
+    in_rcn_array: bool,
+    refcount_gt_one: &dyn Fn() -> bool,
+) -> bool {
+    !is_root && (in_rcn_array || refcount_gt_one())
+}
+
+/// php_var_serialize_intern default arm literal.
+pub fn serialize_default_literal() -> &'static [u8] {
+    b"i:0;"
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, SerializeRepeatDecision};
+    use super::{serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -114,5 +141,21 @@ mod tests {
         assert_eq!(serialize_scalar_literal(1), Some(&b"N;"[..]));
         assert_eq!(serialize_scalar_literal(4), None);
         assert_eq!(serialize_scalar_literal(0), None);
+    }
+
+    #[test]
+    fn serialize_double_array_vectors() {
+        let mut out = [0u8; 16];
+        serialize_double_frame(&mut out, b"1.5");
+        assert_eq!(&out[..6], b"d:1.5;");
+        serialize_double_frame(&mut out, b"INF");
+        assert_eq!(&out[..6], b"d:INF;");
+        serialize_double_frame(&mut out, b"-0");
+        assert_eq!(&out[..5], b"d:-0;");
+        assert!(!serialize_array_rcn(true, true, &|| panic!("consulted")));
+        assert!(serialize_array_rcn(false, true, &|| panic!("consulted")));
+        assert!(serialize_array_rcn(false, false, &|| true));
+        assert!(!serialize_array_rcn(false, false, &|| false));
+        assert_eq!(serialize_default_literal(), b"i:0;");
     }
 }

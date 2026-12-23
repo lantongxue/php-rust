@@ -5557,18 +5557,17 @@ unsafe extern "C" fn php_var_serialize_intern(
                     buf,
                     (2 as size_t).wrapping_add(len).wrapping_add(1 as size_t),
                 );
-                res = zend_mempcpy(
-                    res as *mut ::core::ffi::c_void,
-                    b"d:\0" as *const u8 as *const ::core::ffi::c_char
-                        as *const ::core::ffi::c_void,
-                    2 as size_t,
-                ) as *mut ::core::ffi::c_char;
-                memcpy(
-                    res as *mut ::core::ffi::c_void,
-                    &raw mut tmp_str as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-                    len,
+                // pure-Rust line: double framing in forbid var_core.
+                crate::var_core::serialize_double_frame(
+                    ::core::slice::from_raw_parts_mut(
+                        res as *mut u8,
+                        (2 as size_t).wrapping_add(len).wrapping_add(1 as size_t),
+                    ),
+                    ::core::slice::from_raw_parts(
+                        &raw mut tmp_str as *const u8,
+                        len,
+                    ),
                 );
-                *res.offset(len as isize) = ';' as i32 as ::core::ffi::c_char;
                 return;
             }
             IS_STRING => {
@@ -6048,9 +6047,11 @@ unsafe extern "C" fn php_var_serialize_intern(
                     zend_array_count(myht),
                     0 as ::core::ffi::c_int != 0,
                     var_hash,
-                    !is_root
-                        && (in_rcn_array as ::core::ffi::c_int != 0
-                            || zend_gc_refcount(&raw mut (*myht).gc) > 1 as uint32_t),
+                    crate::var_core::serialize_array_rcn(
+                        is_root,
+                        in_rcn_array,
+                        &|| zend_gc_refcount(&raw mut (*myht).gc) > 1 as uint32_t,
+                    ),
                 );
                 return;
             }
@@ -6058,10 +6059,11 @@ unsafe extern "C" fn php_var_serialize_intern(
                 struc = &raw mut (*(*struc).value.ref_0).val as *mut zval;
             }
             _ => {
+                let lit = crate::var_core::serialize_default_literal();
                 smart_str_appendl(
                     buf,
-                    b"i:0;\0" as *const u8 as *const ::core::ffi::c_char,
-                    4 as size_t,
+                    lit.as_ptr() as *const ::core::ffi::c_char,
+                    lit.len() as size_t,
                 );
                 return;
             }
