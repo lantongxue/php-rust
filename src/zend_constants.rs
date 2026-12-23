@@ -2806,23 +2806,31 @@ pub unsafe extern "C" fn zend_get_constant_ex(
     let mut colon: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut name: *const ::core::ffi::c_char = &raw mut (*cname).val as *mut ::core::ffi::c_char;
     let mut name_len: size_t = (*cname).len;
-    if *name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '\\' as i32 {
+    if crate::zend_type_core::const_name_strip_leading_backslash(
+        *name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int,
+    ) {
         name = name.offset(1 as ::core::ffi::c_int as isize);
         name_len = name_len.wrapping_sub(1 as size_t);
         cname = ::core::ptr::null_mut::<zend_string>();
     }
     colon = zend_memrchr(name as *const ::core::ffi::c_void, ':' as i32, name_len)
         as *const ::core::ffi::c_char;
-    if !colon.is_null()
-        && colon > name
-        && *colon.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int == ':' as i32
+    if crate::zend_type_core::const_name_split(
+        !colon.is_null(),
+        !colon.is_null() && colon > name,
+        !colon.is_null()
+            && colon > name
+            && *colon.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
+                == ':' as i32,
+        false,
+    ) == crate::zend_type_core::ConstNameSplit::ClassConst
     {
-        let mut class_name_len: ::core::ffi::c_int =
-            (colon.offset_from(name) as ::core::ffi::c_long - 1 as ::core::ffi::c_long)
-                as ::core::ffi::c_int;
-        let mut const_name_len: size_t = name_len
-            .wrapping_sub(class_name_len as size_t)
-            .wrapping_sub(2 as size_t);
+        let (mut class_name_len, mut const_name_len) =
+            crate::zend_type_core::const_class_split_lens(
+                colon.offset_from(name) as i64,
+                name_len as u64,
+            );
+        let mut const_name_len: size_t = const_name_len as size_t;
         let mut constant_name: *mut zend_string = zend_string_init(
             colon.offset(1 as ::core::ffi::c_int as isize),
             const_name_len,
@@ -2842,23 +2850,22 @@ pub unsafe extern "C" fn zend_get_constant_ex(
     }
     colon = zend_memrchr(name as *const ::core::ffi::c_void, '\\' as i32, name_len)
         as *const ::core::ffi::c_char;
-    if !colon.is_null() {
-        let mut prefix_len: ::core::ffi::c_int =
-            colon.offset_from(name) as ::core::ffi::c_long as ::core::ffi::c_int;
-        let mut const_name_len_0: size_t = name_len
-            .wrapping_sub(prefix_len as size_t)
-            .wrapping_sub(1 as size_t);
+    if crate::zend_type_core::const_name_split(false, false, false, !colon.is_null())
+        == crate::zend_type_core::ConstNameSplit::Namespaced
+    {
+        let (mut prefix_len, const_name_len_0, lcname_len_0, use_heap_0) =
+            crate::zend_type_core::const_namespace_lens(
+                colon.offset_from(name) as i64,
+                name_len as u64,
+            );
+        let mut const_name_len_0: size_t = const_name_len_0 as size_t;
         let mut constant_name_0: *const ::core::ffi::c_char =
             colon.offset(1 as ::core::ffi::c_int as isize);
         let mut lcname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut lcname_len: size_t = 0;
         let mut use_heap: bool = false;
-        lcname_len =
-            ((prefix_len + 1 as ::core::ffi::c_int) as size_t).wrapping_add(const_name_len_0);
-        use_heap = (lcname_len.wrapping_add(1 as size_t)
-            > (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0;
+        lcname_len = lcname_len_0 as size_t;
+        use_heap = use_heap_0;
         lcname = (if use_heap as ::core::ffi::c_int != 0 {
             if 0 != 0 {
                 if lcname_len.wrapping_add(1 as size_t) <= 8 as size_t {
@@ -2950,21 +2957,22 @@ pub unsafe extern "C" fn zend_get_constant_ex(
         if use_heap as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             _efree(lcname as *mut ::core::ffi::c_void);
         }
-        if c.is_null() {
-            if flags & IS_CONSTANT_UNQUALIFIED_IN_NAMESPACE as uint32_t != 0 {
-                c = zend_get_constant_str_impl(constant_name_0, const_name_len_0);
-            }
+        if crate::zend_type_core::const_unqualified_fallback(c.is_null(), flags) {
+            c = zend_get_constant_str_impl(constant_name_0, const_name_len_0);
         }
-    } else if !cname.is_null() {
+    } else if crate::zend_type_core::const_plain_lookup(cname.is_null())
+        == crate::zend_type_core::ConstPlainLookup::ByPtr
+    {
         c = zend_get_constant_ptr(cname);
     } else {
         c = zend_get_constant_str_impl(name, name_len);
     }
     if c.is_null() {
-        if flags & ZEND_FETCH_CLASS_SILENT as uint32_t == 0 {
+        if crate::zend_type_core::const_undefined_throws(c.is_null(), flags) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
-                b"Undefined constant \"%s\"\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::const_undefined_format().as_ptr()
+                    as *const ::core::ffi::c_char,
                 name,
             );
         }

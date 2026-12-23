@@ -2692,6 +2692,62 @@ pub fn class_const_self_referencing_format() -> &'static [u8] {
     b"Cannot declare self-referencing constant %s::%s\0"
 }
 
+
+/// zend_get_constant_ex name parsing: a leading backslash
+/// is stripped (and the interned name dropped), a "::"
+/// splits class/constant, a namespace backslash builds a
+/// lowercased-prefix lookup name (heap above 32K), an
+/// unqualified-in-namespace fetch (0x800) falls back to the
+/// plain name, and an undefined constant throws unless
+/// silent (0x100).
+pub fn const_name_strip_leading_backslash(first_byte: i32) -> bool {
+    first_byte == '\\' as i32
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ConstNameSplit { ClassConst, Namespaced, Plain }
+pub fn const_name_split(
+    colon_found: bool,
+    colon_after_start: bool,
+    prev_is_colon: bool,
+    backslash_found: bool,
+) -> ConstNameSplit {
+    if colon_found && colon_after_start && prev_is_colon {
+        ConstNameSplit::ClassConst
+    } else if backslash_found {
+        ConstNameSplit::Namespaced
+    } else {
+        ConstNameSplit::Plain
+    }
+}
+/// (class_name_len, const_name_len) for a "::" split at
+/// colon offset (the second colon) in a name of name_len.
+pub fn const_class_split_lens(colon_offset: i64, name_len: u64) -> (i32, u64) {
+    let class_len = (colon_offset - 1) as i32;
+    (class_len, name_len - class_len as u64 - 2)
+}
+/// (prefix_len, const_name_len, lcname_len, use_heap) for a
+/// namespace split at backslash offset.
+pub fn const_namespace_lens(backslash_offset: i64, name_len: u64) -> (i32, u64, u64, bool) {
+    let prefix_len = backslash_offset as i32;
+    let const_len = name_len - prefix_len as u64 - 1;
+    let lcname_len = (prefix_len + 1) as u64 + const_len;
+    (prefix_len, const_len, lcname_len, lcname_len + 1 > 32 * 1024)
+}
+pub fn const_unqualified_fallback(c_null: bool, flags: u32) -> bool {
+    c_null && flags & 0x800 != 0
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ConstPlainLookup { ByPtr, ByStr }
+pub fn const_plain_lookup(cname_null: bool) -> ConstPlainLookup {
+    if cname_null { ConstPlainLookup::ByStr } else { ConstPlainLookup::ByPtr }
+}
+pub fn const_undefined_throws(c_null: bool, flags: u32) -> bool {
+    c_null && flags & 0x100 == 0
+}
+pub fn const_undefined_format() -> &'static [u8] {
+    b"Undefined constant \"%s\"\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3994,6 +4050,33 @@ mod tests {
         assert_eq!(d(false, 11, 0x7f), A::Update);
         assert!(!f(0) && f(-1) && f(1));
         assert_eq!(fmt(), b"Cannot declare self-referencing constant %s::%s\0");
+    }
+
+    #[test]
+    fn const_name_parse_vectors() {
+        use super::{const_name_strip_leading_backslash as strip,
+            const_name_split as split, ConstNameSplit as S,
+            const_class_split_lens as cl, const_namespace_lens as ns,
+            const_unqualified_fallback as fb, const_plain_lookup as pl,
+            ConstPlainLookup as P, const_undefined_throws as th,
+            const_undefined_format as fmt};
+        assert!(strip('\\' as i32) && !strip('A' as i32) && !strip(0));
+        assert_eq!(split(true, true, true, true), S::ClassConst);
+        assert_eq!(split(true, false, true, true), S::Namespaced);
+        assert_eq!(split(true, true, false, false), S::Plain);
+        assert_eq!(split(false, false, false, true), S::Namespaced);
+        assert_eq!(split(false, false, false, false), S::Plain);
+        assert_eq!(cl(5, 9), (4, 3));
+        assert_eq!(cl(1, 4), (0, 2));
+        assert_eq!(ns(3, 7), (3, 3, 7, false));
+        assert_eq!(ns(0, 40000).3, true);
+        assert_eq!(ns(0, 32768), (0, 32767, 32768, true));
+        assert_eq!(ns(0, 32767).3, false);
+        assert!(fb(true, 0x800) && !fb(true, 0) && !fb(false, 0x800));
+        assert_eq!(pl(false), P::ByPtr);
+        assert_eq!(pl(true), P::ByStr);
+        assert!(th(true, 0) && !th(true, 0x100) && !th(false, 0));
+        assert_eq!(fmt(), b"Undefined constant \"%s\"\0");
     }
 
 }
