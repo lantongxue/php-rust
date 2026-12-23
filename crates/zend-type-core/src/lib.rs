@@ -2306,6 +2306,63 @@ pub fn const_is_persistent(constant_flags: u32) -> bool {
     constant_flags & 0xff & 1 != 0
 }
 
+
+/// zend_register_*_constant flag packing: low byte flags,
+/// module number shifted into the high bytes.
+pub fn const_flags_pack(flags: i32, module_number: i32) -> u32 {
+    (flags & 0xff | module_number.wrapping_shl(8)) as u32
+}
+/// CONST_PERSISTENT (1) in a register-call flags argument.
+pub fn const_flags_persistent_arg(flags: i32) -> bool {
+    flags & 1 != 0
+}
+/// Bool constant type_info: IS_TRUE=3 / IS_FALSE=2.
+pub fn const_bool_type(bval: bool) -> i32 {
+    if bval { 3 } else { 2 }
+}
+/// zend_verify_const_access: public (1) always, private (4)
+/// same-scope only, otherwise the protected check decides.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ConstAccess { Public, Private, Protected }
+pub fn const_access_decision(constant_flags: u32) -> ConstAccess {
+    if constant_flags & 1 != 0 {
+        ConstAccess::Public
+    } else if constant_flags & 4 != 0 {
+        ConstAccess::Private
+    } else {
+        ConstAccess::Protected
+    }
+}
+/// PHP_USER_CONSTANT module number 0x7fffff in flags >> 8.
+pub fn const_is_user(constant_flags: u32) -> bool {
+    (constant_flags >> 8) == 0x7fffff
+}
+/// Deprecated-constant notice gate (zend_get_constant_ex):
+/// silent fetch (0x100) or no CONST_DEPRECATED (4, low byte)
+/// means no notice; CONST_RECURSIVE (16) already set means
+/// skip the re-entrant notice.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ConstDeprecated { NoNotice, Notice, RecursiveSkip }
+pub fn const_deprecated_decision(fetch_flags: u32, constant_flags: u32) -> ConstDeprecated {
+    if fetch_flags & 0x100 != 0 || constant_flags & 0xff & 4 == 0 {
+        ConstDeprecated::NoNotice
+    } else if constant_flags & 16 != 0 {
+        ConstDeprecated::RecursiveSkip
+    } else {
+        ConstDeprecated::Notice
+    }
+}
+/// zend_constant_add_attributes deprecated flag update,
+/// exact flag arithmetic of the original.
+pub fn const_set_deprecated(constant_flags: u32) -> u32 {
+    ((constant_flags & 0xff | 4) & 0xff) | ((constant_flags >> 8) << 8)
+}
+/// Global constant attribute flags: user constants are not
+/// persistent (0), others ZEND_ATTRIBUTE_PERSISTENT (1).
+pub fn const_attribute_flags(constant_flags: u32) -> u32 {
+    if const_is_user(constant_flags) { 0 } else { 1 }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -3425,6 +3482,37 @@ mod tests {
         assert!(!m(3 << 8 | 1, 4));
         assert!(m(0, 0));
         assert!(pe(1) && pe(0x101) && !pe(0) && !pe(0x100) && !pe(2));
+    }
+
+    #[test]
+    fn const_register_vectors() {
+        use super::{const_flags_pack as pack, const_flags_persistent_arg as pa,
+            const_bool_type as bt, const_access_decision as acc, ConstAccess as A,
+            const_is_user as user, const_deprecated_decision as dep,
+            ConstDeprecated as D, const_set_deprecated as sd,
+            const_attribute_flags as af};
+        assert_eq!(pack(1, 5), 0x501);
+        assert_eq!(pack(0x1ff, 0), 0xff);
+        assert_eq!(pack(0, 0x7fffff), 0x7fffff00);
+        assert!(pa(1) && pa(5) && !pa(0) && !pa(2));
+        assert_eq!(bt(true), 3);
+        assert_eq!(bt(false), 2);
+        assert_eq!(acc(1), A::Public);
+        assert_eq!(acc(5), A::Public);
+        assert_eq!(acc(4), A::Private);
+        assert_eq!(acc(2), A::Protected);
+        assert_eq!(acc(0), A::Protected);
+        assert!(user(0x7fffff00 | 1));
+        assert!(!user(0x100));
+        assert_eq!(dep(0, 4), D::Notice);
+        assert_eq!(dep(0x100, 4), D::NoNotice);
+        assert_eq!(dep(0, 0), D::NoNotice);
+        assert_eq!(dep(0, 4 | 16), D::RecursiveSkip);
+        assert_eq!(dep(0, 0x104), D::Notice);
+        assert_eq!(sd(0x501), 0x505);
+        assert_eq!(sd(0), 4);
+        assert_eq!(af(0x7fffff00), 0);
+        assert_eq!(af(0x100), 1);
     }
 
 }

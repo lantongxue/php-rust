@@ -2248,11 +2248,11 @@ pub unsafe extern "C" fn zend_register_null_constant(
     };
     c.value.u1.type_info = IS_NULL as uint32_t;
     c.value.u2.constant_flags =
-        (flags & 0xff as ::core::ffi::c_int | module_number << 8 as ::core::ffi::c_int) as uint32_t;
+        crate::zend_type_core::const_flags_pack(flags, module_number);
     c.name = zend_string_init_interned.expect("non-null function pointer")(
         name,
         name_len,
-        flags & CONST_PERSISTENT != 0,
+        crate::zend_type_core::const_flags_persistent_arg(flags),
     ) as *mut zend_string;
     return zend_register_constant(&raw mut c);
 }
@@ -2274,17 +2274,13 @@ pub unsafe extern "C" fn zend_register_bool_constant(
         filename: ::core::ptr::null_mut::<zend_string>(),
         attributes: ::core::ptr::null_mut::<HashTable>(),
     };
-    c.value.u1.type_info = (if bval as ::core::ffi::c_int != 0 {
-        IS_TRUE
-    } else {
-        IS_FALSE
-    }) as uint32_t;
+    c.value.u1.type_info = crate::zend_type_core::const_bool_type(bval) as uint32_t;
     c.value.u2.constant_flags =
-        (flags & 0xff as ::core::ffi::c_int | module_number << 8 as ::core::ffi::c_int) as uint32_t;
+        crate::zend_type_core::const_flags_pack(flags, module_number);
     c.name = zend_string_init_interned.expect("non-null function pointer")(
         name,
         name_len,
-        flags & CONST_PERSISTENT != 0,
+        crate::zend_type_core::const_flags_persistent_arg(flags),
     ) as *mut zend_string;
     return zend_register_constant(&raw mut c);
 }
@@ -2310,11 +2306,11 @@ pub unsafe extern "C" fn zend_register_long_constant(
     (*__z).value.lval = lval;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     c.value.u2.constant_flags =
-        (flags & 0xff as ::core::ffi::c_int | module_number << 8 as ::core::ffi::c_int) as uint32_t;
+        crate::zend_type_core::const_flags_pack(flags, module_number);
     c.name = zend_string_init_interned.expect("non-null function pointer")(
         name,
         name_len,
-        flags & CONST_PERSISTENT != 0,
+        crate::zend_type_core::const_flags_persistent_arg(flags),
     ) as *mut zend_string;
     return zend_register_constant(&raw mut c);
 }
@@ -2340,11 +2336,11 @@ pub unsafe extern "C" fn zend_register_double_constant(
     (*__z).value.dval = dval;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     c.value.u2.constant_flags =
-        (flags & 0xff as ::core::ffi::c_int | module_number << 8 as ::core::ffi::c_int) as uint32_t;
+        crate::zend_type_core::const_flags_pack(flags, module_number);
     c.name = zend_string_init_interned.expect("non-null function pointer")(
         name,
         name_len,
-        flags & CONST_PERSISTENT != 0,
+        crate::zend_type_core::const_flags_persistent_arg(flags),
     ) as *mut zend_string;
     return zend_register_constant(&raw mut c);
 }
@@ -2381,11 +2377,11 @@ pub unsafe extern "C" fn zend_register_stringl_constant(
             IS_STRING_EX
         }) as uint32_t;
     c.value.u2.constant_flags =
-        (flags & 0xff as ::core::ffi::c_int | module_number << 8 as ::core::ffi::c_int) as uint32_t;
+        crate::zend_type_core::const_flags_pack(flags, module_number);
     c.name = zend_string_init_interned.expect("non-null function pointer")(
         name,
         name_len,
-        flags & CONST_PERSISTENT != 0,
+        crate::zend_type_core::const_flags_persistent_arg(flags),
     ) as *mut zend_string;
     return zend_register_constant(&raw mut c);
 }
@@ -2467,14 +2463,14 @@ pub unsafe extern "C" fn zend_verify_const_access(
     mut c: *mut zend_class_constant,
     mut scope: *mut zend_class_entry,
 ) -> bool {
-    if (*c).value.u2.constant_flags & ZEND_ACC_PUBLIC as uint32_t != 0 {
-        return 1 as ::core::ffi::c_int != 0;
-    } else if (*c).value.u2.constant_flags & ZEND_ACC_PRIVATE as uint32_t != 0 {
-        return (*c).ce == scope;
-    } else {
-        return zend_check_protected((*c).ce, scope);
-    };
+    // pure-Rust line: access decision in forbid zend_type_core.
+    match crate::zend_type_core::const_access_decision((*c).value.u2.constant_flags) {
+        crate::zend_type_core::ConstAccess::Public => 1 as ::core::ffi::c_int != 0,
+        crate::zend_type_core::ConstAccess::Private => (*c).ce == scope,
+        crate::zend_type_core::ConstAccess::Protected => zend_check_protected((*c).ce, scope),
+    }
 }
+#[no_mangle]
 unsafe extern "C" fn zend_get_constant_str_impl(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -2937,10 +2933,10 @@ pub unsafe extern "C" fn zend_get_constant_ex(
         }
         return ::core::ptr::null_mut::<zval>();
     }
-    if flags & ZEND_FETCH_CLASS_SILENT as uint32_t == 0
-        && (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_DEPRECATED as uint32_t != 0
+    if crate::zend_type_core::const_deprecated_decision(flags, (*c).value.u2.constant_flags)
+        == crate::zend_type_core::ConstDeprecated::Notice
     {
-        if (*c).value.u2.constant_flags & CONST_RECURSIVE as uint32_t == 0 {
+        {
             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
             zend_deprecated_constant(c, (*c).name);
             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
@@ -3088,7 +3084,7 @@ pub unsafe extern "C" fn zend_register_constant(mut c: *mut zend_constant) -> *m
         name = (*c).name;
     }
     (*c).filename = ::core::ptr::null_mut::<zend_string>();
-    if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int == PHP_USER_CONSTANT as uint32_t {
+    if crate::zend_type_core::const_is_user((*c).value.u2.constant_flags) {
         let mut filename: *mut zend_string = zend_get_executed_filename_ex();
         if !filename.is_null() {
             (*c).filename = zend_string_copy(filename as *mut zend_string) as *mut zend_string;
@@ -3146,10 +3142,8 @@ pub unsafe extern "C" fn zend_constant_add_attributes(
         strlen(b"deprecated\0" as *const u8 as *const ::core::ffi::c_char),
     );
     if !deprecated_attribute.is_null() {
-        (*c).value.u2.constant_flags = ((*c).value.u2.constant_flags & 0xff as uint32_t
-            | ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t)
-            & 0xff as uint32_t
-            | ((*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int;
+        (*c).value.u2.constant_flags =
+            crate::zend_type_core::const_set_deprecated((*c).value.u2.constant_flags);
     }
 }
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
@@ -3160,13 +3154,8 @@ unsafe extern "C" fn zend_add_global_constant_attribute(
     mut name: *mut zend_string,
     mut argc: uint32_t,
 ) -> *mut zend_attribute {
-    let mut flags: uint32_t = (if (*c).value.u2.constant_flags >> 8 as ::core::ffi::c_int
-        == PHP_USER_CONSTANT as uint32_t
-    {
-        0 as ::core::ffi::c_int
-    } else {
-        ZEND_ATTRIBUTE_PERSISTENT
-    }) as uint32_t;
+    let mut flags: uint32_t =
+        crate::zend_type_core::const_attribute_flags((*c).value.u2.constant_flags);
     return zend_add_attribute(
         &raw mut (*c).attributes,
         name,
