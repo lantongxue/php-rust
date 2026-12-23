@@ -130,6 +130,7 @@ dependencies = [
  "php-hash-algorithms",
  "php-random-algorithms",
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -403,6 +404,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-pdo"
 version = "0.1.0"
+dependencies = [
+ "php-zend-type-core",
+]
 
 [[package]]
 name = "php-c2rust-pgsql"
@@ -495,6 +499,7 @@ name = "php-c2rust-spl"
 version = "0.1.0"
 dependencies = [
  "php-zend-numeric-core",
+ "php-zend-type-core",
 ]
 
 [[package]]
@@ -618,6 +623,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-zend-numeric-core"
+version = "0.1.0"
+
+[[package]]
+name = "php-zend-type-core"
 version = "0.1.0"
 
 [[package]]

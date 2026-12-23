@@ -1,0 +1,12 @@
+[package]
+name = "php-zend-type-core"
+version = "0.1.0"
+edition = "2021"
+description = "Safe Rust kernels for Zend type-name/identical/is-true dispatch shared across TUs (pure-Rust line round 26)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_zend_type_core"
+path = "src/lib.rs"
+
+[dependencies]

@@ -9649,49 +9649,34 @@ unsafe extern "C" fn zend_tmp_string_release(mut tmp: *mut zend_string) {
 }
 #[inline(always)]
 unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
-    let mut result: bool = 0 as ::core::ffi::c_int != 0;
+    // pure-Rust line: truthiness logic in forbid php-zend-type-core.
+    use crate::zend_type_core::{IsTrueDecision, IsTrueInput};
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_TRUE => {
-                result = 1 as ::core::ffi::c_int != 0;
-                break;
+        let input = match zval_get_type(op) as ::core::ffi::c_int {
+            IS_TRUE => IsTrueInput::True,
+            IS_LONG => IsTrueInput::Long((*op).value.lval),
+            IS_DOUBLE => IsTrueInput::Double((*op).value.dval),
+            IS_STRING => IsTrueInput::Str {
+                len: (*(*op).value.str_0).len as usize,
+                first: if (*(*op).value.str_0).len == 0 {
+                    0
+                } else {
+                    *(&raw mut (*(*op).value.str_0).val as *mut u8)
+                },
+            },
+            IS_ARRAY => IsTrueInput::Array(zend_hash_num_elements((*op).value.arr)),
+            IS_OBJECT => IsTrueInput::Object,
+            IS_RESOURCE => IsTrueInput::Resource((*(*op).value.res).handle),
+            IS_REFERENCE => IsTrueInput::Reference,
+            _ => IsTrueInput::Other,
+        };
+        match crate::zend_type_core::is_true_value(input) {
+            IsTrueDecision::Bool(b) => return b,
+            IsTrueDecision::NanBool(b) => {
+                zend_nan_coerced_to_type_warning(_IS_BOOL as uint8_t);
+                return b;
             }
-            IS_LONG => {
-                if (*op).value.lval != 0 {
-                    result = 1 as ::core::ffi::c_int != 0;
-                }
-                break;
-            }
-            IS_DOUBLE => {
-                if ((*op).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
-                    as ::core::ffi::c_long != 0
-                {
-                    zend_nan_coerced_to_type_warning(_IS_BOOL as uint8_t);
-                }
-                if (*op).value.dval != 0. {
-                    result = 1 as ::core::ffi::c_int != 0;
-                }
-                break;
-            }
-            IS_STRING => {
-                if (*(*op).value.str_0).len > 1 as size_t
-                    || (*(*op).value.str_0).len != 0
-                        && *(&raw mut (*(*op).value.str_0).val
-                            as *mut ::core::ffi::c_char)
-                            .offset(0 as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_int != '0' as i32
-                {
-                    result = 1 as ::core::ffi::c_int != 0;
-                }
-                break;
-            }
-            IS_ARRAY => {
-                if zend_hash_num_elements((*op).value.arr) != 0 {
-                    result = 1 as ::core::ffi::c_int != 0;
-                }
-                break;
-            }
-            IS_OBJECT => {
+            IsTrueDecision::Object => {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
                         zend_std_cast_object_tostring
@@ -9700,31 +9685,19 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
                                 *mut zval,
                                 ::core::ffi::c_int,
                             ) -> zend_result,
-                    )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    )) as ::core::ffi::c_int as ::core::ffi::c_long
+                    != 0
                 {
-                    result = 1 as ::core::ffi::c_int != 0;
+                    return true;
                 } else {
-                    result = zend_object_is_true(op as *const zval);
+                    return zend_object_is_true(op);
                 }
-                break;
             }
-            IS_RESOURCE => {
-                if ((*(*op).value.res).handle != 0) as ::core::ffi::c_int
-                    as ::core::ffi::c_long != 0
-                {
-                    result = 1 as ::core::ffi::c_int != 0;
-                }
-                break;
-            }
-            IS_REFERENCE => {
+            IsTrueDecision::Reference => {
                 op = &raw mut (*(*op).value.ref_0).val;
-            }
-            _ => {
-                break;
             }
         }
     }
-    return result;
 }
 #[inline(always)]
 unsafe extern "C" fn fast_long_increment_function(mut op1: *mut zval) {
