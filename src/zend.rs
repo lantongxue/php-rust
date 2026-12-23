@@ -3073,7 +3073,10 @@ unsafe extern "C" fn print_hash(
         smart_str_appendc(buf, ' ' as i32 as ::core::ffi::c_char);
         i += 1;
     }
-    smart_str_appends(buf, b"(\n\0" as *const u8 as *const ::core::ffi::c_char);
+    smart_str_appends(
+        buf,
+        crate::zend_print_core::print_hash_open().as_ptr() as *const ::core::ffi::c_char,
+    );
     indent += PRINT_ZVAL_INDENT;
     let mut __ht: *const HashTable = ht;
     let mut __h: zend_ulong = 0;
@@ -3120,8 +3123,10 @@ unsafe extern "C" fn print_hash(
                 i += 1;
             }
             smart_str_appendc(buf, '[' as i32 as ::core::ffi::c_char);
-            if !string_key.is_null() {
-                if is_object {
+            let key_kind =
+                crate::zend_print_core::print_hash_key(string_key.is_null(), is_object);
+            if key_kind != crate::zend_print_core::PrintHashKey::NumericKey {
+                if key_kind == crate::zend_print_core::PrintHashKey::ObjectProperty {
                     let mut prop_name: *const ::core::ffi::c_char =
                         ::core::ptr::null::<::core::ffi::c_char>();
                     let mut class_name: *const ::core::ffi::c_char =
@@ -3135,26 +3140,33 @@ unsafe extern "C" fn print_hash(
                     )
                         as ::core::ffi::c_int;
                     smart_str_appendl(buf, prop_name, prop_len);
-                    if !class_name.is_null() && mangled == SUCCESS as ::core::ffi::c_int {
-                        if *class_name.offset(0 as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_int
-                            == '*' as i32
-                        {
-                            smart_str_appends(
-                                buf,
-                                b":protected\0" as *const u8 as *const ::core::ffi::c_char,
-                            );
+                    let vis = crate::zend_print_core::print_visibility(
+                        class_name.is_null(),
+                        mangled == SUCCESS as ::core::ffi::c_int,
+                        if class_name.is_null() {
+                            0
                         } else {
-                            smart_str_appends(
-                                buf,
-                                b":\0" as *const u8 as *const ::core::ffi::c_char,
-                            );
-                            smart_str_appends(buf, class_name);
-                            smart_str_appends(
-                                buf,
-                                b":private\0" as *const u8 as *const ::core::ffi::c_char,
-                            );
-                        }
+                            *class_name.offset(0 as ::core::ffi::c_int as isize) as u8
+                        },
+                    );
+                    if vis == crate::zend_print_core::PrintVisibility::Protected {
+                        smart_str_appends(
+                            buf,
+                            crate::zend_print_core::print_visibility_literal(vis).as_ptr()
+                                as *const ::core::ffi::c_char,
+                        );
+                    } else if vis == crate::zend_print_core::PrintVisibility::Private {
+                        smart_str_appends(
+                            buf,
+                            crate::zend_print_core::print_hash_colon().as_ptr()
+                                as *const ::core::ffi::c_char,
+                        );
+                        smart_str_appends(buf, class_name);
+                        smart_str_appends(
+                            buf,
+                            crate::zend_print_core::print_visibility_literal(vis).as_ptr()
+                                as *const ::core::ffi::c_char,
+                        );
                     }
                 } else {
                     smart_str_append(buf, string_key);
@@ -3162,9 +3174,17 @@ unsafe extern "C" fn print_hash(
             } else {
                 smart_str_append_long(buf, num_key as zend_long);
             }
-            smart_str_appends(buf, b"] => \0" as *const u8 as *const ::core::ffi::c_char);
+            smart_str_appends(
+                buf,
+                crate::zend_print_core::print_hash_arrow().as_ptr()
+                    as *const ::core::ffi::c_char,
+            );
             zend_print_zval_r_to_buf(buf, tmp, indent + PRINT_ZVAL_INDENT);
-            smart_str_appends(buf, b"\n\0" as *const u8 as *const ::core::ffi::c_char);
+            smart_str_appends(
+                buf,
+                crate::zend_print_core::print_hash_newline().as_ptr()
+                    as *const ::core::ffi::c_char,
+            );
         }
         _count = _count.wrapping_sub(1);
     }
@@ -3174,7 +3194,10 @@ unsafe extern "C" fn print_hash(
         smart_str_appendc(buf, ' ' as i32 as ::core::ffi::c_char);
         i += 1;
     }
-    smart_str_appends(buf, b")\n\0" as *const u8 as *const ::core::ffi::c_char);
+    smart_str_appends(
+        buf,
+        crate::zend_print_core::print_hash_close().as_ptr() as *const ::core::ffi::c_char,
+    );
 }
 unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashTable) {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
