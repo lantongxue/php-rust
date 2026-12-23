@@ -3673,39 +3673,41 @@ pub unsafe extern "C" fn zend_wrong_parameter_error(
     mut expected_type: zend_expected_type,
     mut arg: *mut zval,
 ) {
-    match error_code {
-        ZPP_ERROR_WRONG_CALLBACK => {
+    // pure-Rust line: dispatch decision in forbid zend_type_core.
+    use crate::zend_type_core::WrongParameterDispatch as D;
+    match crate::zend_type_core::wrong_parameter_dispatch(error_code) {
+        Some(D::Callback) => {
             zend_wrong_callback_error(num, name);
         }
-        ZPP_ERROR_WRONG_CALLBACK_OR_NULL => {
+        Some(D::CallbackOrNull) => {
             zend_wrong_callback_or_null_error(num, name);
         }
-        ZPP_ERROR_WRONG_CLASS => {
+        Some(D::Class) => {
             zend_wrong_parameter_class_error(num, name, arg);
         }
-        ZPP_ERROR_WRONG_CLASS_OR_NULL => {
+        Some(D::ClassOrNull) => {
             zend_wrong_parameter_class_or_null_error(num, name, arg);
         }
-        ZPP_ERROR_WRONG_CLASS_OR_STRING => {
+        Some(D::ClassOrString) => {
             zend_wrong_parameter_class_or_string_error(num, name, arg);
         }
-        ZPP_ERROR_WRONG_CLASS_OR_STRING_OR_NULL => {
+        Some(D::ClassOrStringOrNull) => {
             zend_wrong_parameter_class_or_string_or_null_error(num, name, arg);
         }
-        ZPP_ERROR_WRONG_CLASS_OR_LONG => {
+        Some(D::ClassOrLong) => {
             zend_wrong_parameter_class_or_long_error(num, name, arg);
         }
-        ZPP_ERROR_WRONG_CLASS_OR_LONG_OR_NULL => {
+        Some(D::ClassOrLongOrNull) => {
             zend_wrong_parameter_class_or_long_or_null_error(num, name, arg);
         }
-        ZPP_ERROR_WRONG_ARG => {
+        Some(D::WrongArg) => {
             zend_wrong_parameter_type_error(num, expected_type, arg);
         }
-        ZPP_ERROR_UNEXPECTED_EXTRA_NAMED => {
+        Some(D::UnexpectedExtraNamed) => {
             zend_unexpected_extra_named_error();
         }
-        ZPP_ERROR_FAILURE => {}
-        _ => {
+        Some(D::Failure) => {}
+        None => {
             unreachable!();
         }
     };

@@ -1229,6 +1229,42 @@ pub fn nan_coerced_format() -> &'static [u8] {
     b"unexpected NAN value was coerced to %s\0"
 }
 
+
+/// zend_wrong_parameter_error dispatch (zend_API.c): maps a
+/// ZPP_ERROR_* code to the error routine arm. Code 10 is
+/// unused upstream and, like any unknown code, unreachable.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WrongParameterDispatch {
+    Callback,
+    CallbackOrNull,
+    Class,
+    ClassOrNull,
+    ClassOrString,
+    ClassOrStringOrNull,
+    ClassOrLong,
+    ClassOrLongOrNull,
+    WrongArg,
+    UnexpectedExtraNamed,
+    Failure,
+}
+
+pub fn wrong_parameter_dispatch(error_code: i32) -> Option<WrongParameterDispatch> {
+    Some(match error_code {
+        2 => WrongParameterDispatch::Callback,
+        12 => WrongParameterDispatch::CallbackOrNull,
+        3 => WrongParameterDispatch::Class,
+        4 => WrongParameterDispatch::ClassOrNull,
+        5 => WrongParameterDispatch::ClassOrString,
+        6 => WrongParameterDispatch::ClassOrStringOrNull,
+        7 => WrongParameterDispatch::ClassOrLong,
+        8 => WrongParameterDispatch::ClassOrLongOrNull,
+        9 => WrongParameterDispatch::WrongArg,
+        11 => WrongParameterDispatch::UnexpectedExtraNamed,
+        1 => WrongParameterDispatch::Failure,
+        _ => return None,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -1815,5 +1851,24 @@ mod tests {
         assert_eq!(oob_double_to_long_format(), b"The float %.*H is not representable as an int, cast occurred\0");
         assert_eq!(oob_string_to_long_format(), b"The float-string \"%s\" is not representable as an int, cast occurred\0");
         assert_eq!(nan_coerced_format(), b"unexpected NAN value was coerced to %s\0");
+    }
+
+    #[test]
+    fn wrong_parameter_dispatch_vectors() {
+        use super::{wrong_parameter_dispatch, WrongParameterDispatch::*};
+        assert_eq!(wrong_parameter_dispatch(1), Some(Failure));
+        assert_eq!(wrong_parameter_dispatch(2), Some(Callback));
+        assert_eq!(wrong_parameter_dispatch(3), Some(Class));
+        assert_eq!(wrong_parameter_dispatch(4), Some(ClassOrNull));
+        assert_eq!(wrong_parameter_dispatch(5), Some(ClassOrString));
+        assert_eq!(wrong_parameter_dispatch(6), Some(ClassOrStringOrNull));
+        assert_eq!(wrong_parameter_dispatch(7), Some(ClassOrLong));
+        assert_eq!(wrong_parameter_dispatch(8), Some(ClassOrLongOrNull));
+        assert_eq!(wrong_parameter_dispatch(9), Some(WrongArg));
+        assert_eq!(wrong_parameter_dispatch(10), None);
+        assert_eq!(wrong_parameter_dispatch(11), Some(UnexpectedExtraNamed));
+        assert_eq!(wrong_parameter_dispatch(12), Some(CallbackOrNull));
+        assert_eq!(wrong_parameter_dispatch(0), None);
+        assert_eq!(wrong_parameter_dispatch(-1), None);
     }
 }
