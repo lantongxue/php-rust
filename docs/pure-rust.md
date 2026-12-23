@@ -1163,3 +1163,63 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   print_to_buf 副本接内核、compare_long/
   double_to_string、var/type 评估），或 zend
   类型层 safe 化设计（单独成轮）。
+
+- 第 25 轮（2026-12-23 15:53–16:40 CST）：主线每次
+  fetch 仍 R565 6d28779，无新推送、本轮无合并（上次
+  合并约 15:39，约 17:39 CST 检查点合并 R566+）。
+  插曲：批次 1 首构建 json 适配变量 digits 与既有
+  static 同名 E0530，改名 buf_digits 后 RC=0（构建
+  墙钟 7 分钟、user 1m40s，CPU 受限）；批次 2 构建
+  中服务重启杀构建与锁 holder，工作树完好，重取锁
+  （16:12 CST）验证后重建 RC=0；批次 5 构建 9m12s
+  （user 2m07s，新依赖 crate 重编 + CPU 受限）。
+  批次 1：新建共享 forbid crate
+  crates/zend-numeric-core（php-zend-numeric-core，
+  单测 1），zend_print_long/ulong_to_buf 的 28 份
+  ulong + 23 份 long static-inline 副本（29 文件、
+  13 crate 加依赖）全部接内核，src
+  zend_numeric_string_core 改转发。冒烟 25 行一致、
+  standard offset2080 40 个双边一致（32/8 跳）、
+  json offset0 40 个（38/2 跳）、php -m 一致。
+  afaedb2。forbid crate 9→10、crate 总数 84→85。
+  批次 2：compare_long/double_to_string 判定 +
+  numeric_compare + cmp_sign 抽入
+  zend_numeric_string_core（单测 3→4；非 numeric
+  臂的字符串转换与 binary strcmp 留适配层）。冒烟
+  274 行一致、standard offset2120 40 个双边一致
+  （21/8 双边同失败/11 跳）、php -m 一致。53daead。
+  批次 3：新建 src/zend_arith_core（forbid，单测
+  2）：pow long 循环（溢出回退 safe_pow 闭包）、
+  div long（LONG_MIN/-1 转 double）、mod long
+  （x%-1=0）入核，适配删约 95 行。冒烟 28 行
+  stdout/stderr 一致（含 0**-1 deprecated）、
+  standard offset2160 40 个双边一致（32/8 跳）、
+  php -m 一致。760f359。
+  批次 4：add/sub/mul long 溢出转 double 入
+  zend_arith_core（单测 2→3），fast_long_add/sub
+  两处副本（operators/execute）与 mul_function_fast
+  long 臂接内核；VM handler 内 inline mul 副本
+  暂留（热路径多变体，登记）。冒烟 8 行一致、
+  standard offset2200 40 个双边一致（39/1 跳）、
+  php -m 一致。7f3706b。
+  批次 5：dval_to_lval 家族（classify/slow/silent/
+  cap/is_long_compatible/incompatible 判定）入
+  php-zend-numeric-core（单测 1→2），38 份副本
+  （14 文件，date/dom/main/spl/tidy 加依赖）+
+  zend_dval_to_lval_slow 本体接内核，错误报告留
+  适配层。冒烟 39 行 stdout/stderr 一致、standard
+  offset2240 首跑 40 个 oracle 36/0/4跳、rust
+  35/1/4跳，失败为 proc_open_array（proc_open
+  家族环境性，手动双边输出逐字节一致、重跑同
+  结果，如实记录未替换）、php -m 一致。c7ddade。
+  度量：unsafe 101,546 → 101,551（新 forbid 模块
+  行）、extern "C" 99,620 → 99,621、*mut
+  534,622 → 534,670（适配 copy 指针写法）；forbid
+  crate 10 个，crate 总数 85。收益在 66 份
+  static-inline 副本逻辑收敛到两个 forbid 内核、
+  compare/pow/div/mod/add/sub/mul 判定移入零
+  unsafe 核心。
+  下一步：约 17:39 CST 检查点合并 R566+；
+  standard/zend 剩余试点（VM inline mul 副本、
+  increment/decrement、var/type 评估），或 zend
+  类型层 safe 化设计（单独成轮）。
