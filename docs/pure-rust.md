@@ -2006,3 +2006,56 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   设计（单独成轮）。正则替换必须限定函数区间
   并核对 opcode/错误串；新内核记得补
   src/zend_type_core.rs shim re-export。
+
+- 第 44 轮（2026-12-23 23:58–次日 02:11 CST）：
+  主线 R567 5aa1557（JIT 8b chunk1 DynASM）于批次
+  边界双亲合并 cef86d8（冲突仅 src/lib.rs，dasm
+  文件迁 crates/opcache 未接线、与 ir_emit 同例；
+  README pure 状态更新 R567），合并验证构建 73 秒、
+  冒烟 13 行一致、offset2040 40 个双边一致
+  （37/0/3 跳）。下个检查点约 04:11 CST 合并
+  R568+。主线队列 JIT 收尾 → phpinfo+H11 →
+  Xdebug → event，纯 Rust 经合并接收、不重复做。
+  共享构建锁已落地：validate-pure 脚本 flock 排队
+  /opt/workspace/.build.lock；本轮与主线 r567/r567b/
+  r567c 全量验证串行，批次 2 锁等待 1759 秒、
+  批次 3 等待 1720 秒、批次 4 等待 371 秒，未并发。
+  服务重启两次丢锁（批次 1 验证中、批次 4 等待中），
+  树完好重拿锁验证 HELD 后重跑。VPS 剩 23G、
+  target 1.1G；sccache 不开。php -m 差仅 oracle 缺
+  apcu/imagick/redis，Rust 侧 71 模块。
+  批次 1：class const self/parent/static 分发与
+  scope 判定+字面量入 forbid zend-type-core
+  （单测 63→64；首版 len usize/u64 与 current_block
+  未初始化构建失败、旧结果作废，修正重验）。冒烟
+  15 行一致、offset1840 40 个双边一致（0/3 双边
+  同失败/37 跳）。6a3f873。
+  批次 2：class const outcome（undefined/access/
+  trait + silent）判定入核（单测 64→65）。冒烟
+  20 行一致、offset1880 40 个（0/8/32 跳）。
+  7ef8a17。
+  批次 3：deprecated class const gate 入核
+  （单测 65→66；首版多余 else 构建失败作废修正；
+  首版冒烟属性标注 define 语法错误双边同报，
+  修正后 deprecated 通知实测）。冒烟 11 行一致、
+  offset1920 40 个（28/0/12 跳）。f177417。
+  批次 4：class const AST 解析判定入核
+  （单测 66→67）。冒烟 12 行一致、offset1960
+  40/40。e19ee17。
+  批次 5：get_constant_ex 名字解析判定入核
+  （单测 67→68）。冒烟 13 行一致、offset2000
+  40 个（37/2 双边同失败/1 跳）。0a52e15。
+  度量：unsafe 101,583→101,599、extern "C"
+  99,627→99,636、*mut 534,699→534,788（上升为
+  合并 R567 dasm 带入）；forbid crate 11 个，
+  crate 总数 86。收益在 zend_constants
+  get_class_constant_ex/get_constant_ex 判定整批
+  移入零 unsafe 核心。
+  下一步：约 04:11 CST 检查点合并 R568+（双亲，
+  新 src/ext_* 迁入已拆 crate）；VPS 统一脚本验证
+  走共享构建锁排队、sccache 不开、留意 target
+  清理（VPS 剩 23G）；standard/zend 剩余试点
+  （zend_register_constant/add_attributes 其余判定、
+  builtin 尾部其余），或 zend 类型层 safe 化设计
+  （单独成轮）。正则替换必须限定函数区间并核对
+  opcode/错误串；新内核记得补 shim re-export。
