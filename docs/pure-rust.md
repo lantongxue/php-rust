@@ -1955,3 +1955,54 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   safe 化设计（单独成轮）。正则替换必须限定函数
   区间并核对 opcode/错误串；新内核记得补
   src/zend_type_core.rs shim re-export。
+
+- 第 43 轮（2026-12-23 23:46–次日约 00:10 CST）：
+  主线每次 fetch 仍 R566 9fae4d3，无合并；下个检查点
+  约 01:39 CST 合并 R567+（双亲）。用户 23:50 决定
+  主线编译验证也搬 VPS（独立目录
+  /opt/workspace/php-rust-main，与纯 Rust
+  /opt/workspace/php-rust 分开），两线共享构建锁
+  串行机制建立中；本轮未遇主线 VPS 构建并发，
+  下一轮起拿共享锁再构建、遇主线构建等空窗。
+  VPS 统一脚本验证，增量约 75 秒量级；sccache
+  不开，VPS 剩 30G、target 1.1G。php -m 差仅
+  oracle 缺 apcu/imagick/redis，Rust 侧 71 模块。
+  批次 1：special const（null/true/false）分类、
+  长度门、halt offset 名、module/persistent 判定
+  入 forbid zend-type-core（单测 58→59）。冒烟
+  22 行一致、offset1640 40 个双边一致
+  （26/0/14 跳）。19de29a。
+  批次 2：常量注册 flags 打包/persistent/bool
+  类型、verify access、user/deprecated/attribute
+  判定入核（单测 59→60）。冒烟 34 行一致、
+  offset1680 40 个双边一致（23/0/17 跳）。7a47844。
+  批次 3：get_declared_* flags/过滤/名字来源、
+  get_defined_functions deprecated/bucket、
+  get_defined_vars 空表判定入核（单测 60→61）。
+  冒烟 24 行一致、offset1720 40 个双边一致
+  （27/0/13 跳）。1deaa56。
+  批次 4：get_resource_type Unknown、get_resources
+  模式/入选/非法 id 判定入核（单测 61→62）。
+  冒烟 15 行一致、offset1760 40 个双边一致
+  （21/1 双边同失败/18 跳）。a87bcc0。
+  批次 5：get_defined_constants 分类槽位/命名
+  过滤、get_loaded_extensions 模式、
+  extension_loaded/get_extension_funcs 判定入核
+  （单测 62→63）。冒烟 19 行一致、offset1800
+  40 个双边一致（18/0/22 跳）。e67e264。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 constants/declared/
+  defined/resource/extension 判定整批移入零
+  unsafe 核心。
+  下一步：约 01:39 CST 检查点合并 R567+（双亲，
+  新 src/ext_* 迁入已拆 crate；主线队列 JIT 收尾
+  → phpinfo+H11 → Xdebug → event，纯 Rust 线经
+  合并接收、不重复做；主线构建验证搬 VPS 后
+  两线共享构建锁串行，机制细节到达后纳入流程）；
+  standard/zend 剩余试点（zend_constants
+  get_class_constant_ex/get_constant_ex 其余判定、
+  builtin 其余尾部），或 zend 类型层 safe 化
+  设计（单独成轮）。正则替换必须限定函数区间
+  并核对 opcode/错误串；新内核记得补
+  src/zend_type_core.rs shim re-export。
