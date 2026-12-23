@@ -1436,139 +1436,72 @@ pub const SCAN_NOZERO: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
 pub const SCAN_XOK: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const SCAN_PTOK: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const SCAN_EXPOK: ::core::ffi::c_int = 0x200 as ::core::ffi::c_int;
+unsafe fn scanf_format_slice<'a>(format: *mut ::core::ffi::c_char) -> &'a [u8] {
+    let len = strlen(format as *const ::core::ffi::c_char);
+    if len == 0 {
+        &[]
+    } else {
+        ::core::slice::from_raw_parts(format as *const u8, len)
+    }
+}
 unsafe extern "C" fn BuildCharSet(
     mut cset: *mut CharSet,
     mut format: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
-    let mut ch: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut start: ::core::ffi::c_char = 0;
-    let mut nranges: ::core::ffi::c_int = 0;
-    let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     memset(
         cset as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<CharSet>() as size_t,
     );
-    ch = format;
-    if *ch as ::core::ffi::c_int == '^' as i32 {
-        (*cset).exclude = 1 as ::core::ffi::c_int;
-        format = format.offset(1);
-        ch = format;
-    }
-    end = format.offset(1 as ::core::ffi::c_int as isize);
-    if *ch as ::core::ffi::c_int == ']' as i32 {
-        let fresh33 = end;
-        end = end.offset(1);
-        ch = fresh33;
-    }
-    nranges = 0 as ::core::ffi::c_int;
-    while *ch as ::core::ffi::c_int != ']' as i32 {
-        if *ch as ::core::ffi::c_int == '-' as i32 {
-            nranges += 1;
-        }
-        let fresh34 = end;
-        end = end.offset(1);
-        ch = fresh34;
-    }
+    let fmt = scanf_format_slice(format);
+    let (exclude, chars_cap, ranges_cap) = crate::scanf_core::charset_alloc_sizes(fmt);
+    (*cset).exclude = exclude as ::core::ffi::c_int;
     (*cset).chars = _safe_emalloc(
         ::core::mem::size_of::<::core::ffi::c_char>() as size_t,
-        (end.offset_from(format) as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
+        chars_cap,
         0 as size_t,
     ) as *mut ::core::ffi::c_char;
-    if nranges > 0 as ::core::ffi::c_int {
+    if ranges_cap > 0 {
         (*cset).ranges = _safe_emalloc(
             ::core::mem::size_of::<Range>() as size_t,
-            nranges as size_t,
+            ranges_cap,
             0 as size_t,
-        ) as *mut Range as *mut Range;
+        ) as *mut Range;
     } else {
         (*cset).ranges = ::core::ptr::null_mut::<Range>();
     }
-    (*cset).nranges = 0 as ::core::ffi::c_int;
-    (*cset).nchars = (*cset).nranges;
-    let fresh35 = format;
-    format = format.offset(1);
-    ch = fresh35;
-    start = *ch;
-    if *ch as ::core::ffi::c_int == ']' as i32 || *ch as ::core::ffi::c_int == '-' as i32 {
-        let fresh36 = (*cset).nchars;
-        (*cset).nchars = (*cset).nchars + 1;
-        *(*cset).chars.offset(fresh36 as isize) = *ch;
-        let fresh37 = format;
-        format = format.offset(1);
-        ch = fresh37;
-    }
-    while *ch as ::core::ffi::c_int != ']' as i32 {
-        if *format as ::core::ffi::c_int == '-' as i32 {
-            start = *ch;
-        } else if *ch as ::core::ffi::c_int == '-' as i32 {
-            if *format as ::core::ffi::c_int == ']' as i32 {
-                let fresh38 = (*cset).nchars;
-                (*cset).nchars = (*cset).nchars + 1;
-                *(*cset).chars.offset(fresh38 as isize) = start;
-                let fresh39 = (*cset).nchars;
-                (*cset).nchars = (*cset).nchars + 1;
-                *(*cset).chars.offset(fresh39 as isize) = *ch;
-            } else {
-                let fresh40 = format;
-                format = format.offset(1);
-                ch = fresh40;
-                if (start as ::core::ffi::c_int) < *ch as ::core::ffi::c_int {
-                    (*(*cset).ranges.offset((*cset).nranges as isize)).start = start;
-                    (*(*cset).ranges.offset((*cset).nranges as isize)).end = *ch;
-                } else {
-                    (*(*cset).ranges.offset((*cset).nranges as isize)).start = *ch;
-                    (*(*cset).ranges.offset((*cset).nranges as isize)).end = start;
-                }
-                (*cset).nranges += 1;
-            }
-        } else {
-            let fresh41 = (*cset).nchars;
-            (*cset).nchars = (*cset).nchars + 1;
-            *(*cset).chars.offset(fresh41 as isize) = *ch;
-        }
-        let fresh42 = format;
-        format = format.offset(1);
-        ch = fresh42;
-    }
-    return format;
+    let chars = ::core::slice::from_raw_parts_mut((*cset).chars as *mut u8, chars_cap);
+    // Range is repr(C) { start: c_char, end: c_char }, layout-identical
+    // to (i8, i8).
+    let ranges: &mut [(i8, i8)] = if ranges_cap > 0 {
+        ::core::slice::from_raw_parts_mut((*cset).ranges as *mut (i8, i8), ranges_cap)
+    } else {
+        &mut []
+    };
+    let (nchars, nranges, consumed) = crate::scanf_core::build_charset(fmt, chars, ranges);
+    (*cset).nchars = nchars as ::core::ffi::c_int;
+    (*cset).nranges = nranges as ::core::ffi::c_int;
+    format.offset(consumed as isize)
 }
 unsafe extern "C" fn CharInSet(
     mut cset: *mut CharSet,
     mut c: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let mut ch: ::core::ffi::c_char = c as ::core::ffi::c_char;
-    let mut i: ::core::ffi::c_int = 0;
-    let mut match_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    i = 0 as ::core::ffi::c_int;
-    while i < (*cset).nchars {
-        if *(*cset).chars.offset(i as isize) as ::core::ffi::c_int == ch as ::core::ffi::c_int {
-            match_0 = 1 as ::core::ffi::c_int;
-            break;
-        } else {
-            i += 1;
-        }
-    }
-    if match_0 == 0 {
-        i = 0 as ::core::ffi::c_int;
-        while i < (*cset).nranges {
-            if (*(*cset).ranges.offset(i as isize)).start as ::core::ffi::c_int
-                <= ch as ::core::ffi::c_int
-                && ch as ::core::ffi::c_int
-                    <= (*(*cset).ranges.offset(i as isize)).end as ::core::ffi::c_int
-            {
-                match_0 = 1 as ::core::ffi::c_int;
-                break;
-            } else {
-                i += 1;
-            }
-        }
-    }
-    return if (*cset).exclude != 0 {
-        (match_0 == 0) as ::core::ffi::c_int
+    let chars: &[u8] = if (*cset).nchars > 0 {
+        ::core::slice::from_raw_parts((*cset).chars as *const u8, (*cset).nchars as usize)
     } else {
-        match_0
+        &[]
     };
+    let ranges: &[(i8, i8)] = if (*cset).nranges > 0 {
+        ::core::slice::from_raw_parts(
+            (*cset).ranges as *const (i8, i8),
+            (*cset).nranges as usize,
+        )
+    } else {
+        &[]
+    };
+    crate::scanf_core::char_in_set((*cset).exclude != 0, chars, ranges, c)
+        as ::core::ffi::c_int
 }
 unsafe extern "C" fn ReleaseCharSet(mut cset: *mut CharSet) {
     _efree((*cset).chars as *mut ::core::ffi::c_void);
@@ -1582,337 +1515,74 @@ pub unsafe extern "C" fn ValidateFormat(
     mut numVars: ::core::ffi::c_int,
     mut totalSubs: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let mut current_block: u64;
-    let mut gotXpg: ::core::ffi::c_int = 0;
-    let mut gotSequential: ::core::ffi::c_int = 0;
-    let mut value: ::core::ffi::c_int = 0;
-    let mut i: ::core::ffi::c_int = 0;
-    let mut flags: ::core::ffi::c_int = 0;
-    let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut ch: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut staticAssign: [::core::ffi::c_int; 16] = [0; 16];
-    let mut nassign: *mut ::core::ffi::c_int = &raw mut staticAssign as *mut ::core::ffi::c_int;
-    let mut objIndex: ::core::ffi::c_int = 0;
-    let mut xpgSize: ::core::ffi::c_int = 0;
-    let mut nspace: ::core::ffi::c_int = STATIC_LIST_SIZE;
-    if numVars > nspace {
-        nassign = _safe_emalloc(
-            ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
-            numVars as size_t,
-            0 as size_t,
-        ) as *mut ::core::ffi::c_int;
-        nspace = numVars;
-    }
-    i = 0 as ::core::ffi::c_int;
-    while i < nspace {
-        *nassign.offset(i as isize) = 0 as ::core::ffi::c_int;
-        i += 1;
-    }
-    gotSequential = 0 as ::core::ffi::c_int;
-    gotXpg = gotSequential;
-    objIndex = gotXpg;
-    xpgSize = objIndex;
-    loop {
-        if !(*format as ::core::ffi::c_int != '\0' as i32) {
-            current_block = 54079586644752974;
-            break;
-        }
-        let fresh0 = format;
-        format = format.offset(1);
-        ch = fresh0;
-        flags = 0 as ::core::ffi::c_int;
-        if *ch as ::core::ffi::c_int != '%' as i32 {
-            continue;
-        }
-        let fresh1 = format;
-        format = format.offset(1);
-        ch = fresh1;
-        if *ch as ::core::ffi::c_int == '%' as i32 {
-            continue;
-        }
-        if *ch as ::core::ffi::c_int == '*' as i32 {
-            flags |= SCAN_SUPPRESS;
-            let fresh2 = format;
-            format = format.offset(1);
-            ch = fresh2;
-        } else {
-            if *(*__ctype_b_loc())
-                .offset(*ch as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
-                & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                != 0
-            {
-                value = strtoull(
-                    format.offset(-(1 as ::core::ffi::c_int as isize)),
-                    &raw mut end,
-                    10 as ::core::ffi::c_int,
-                ) as ::core::ffi::c_int;
-                if *end as ::core::ffi::c_int != '$' as i32 {
-                    current_block = 12318056043394793176;
-                } else {
-                    format = end.offset(1 as ::core::ffi::c_int as isize);
-                    let fresh3 = format;
-                    format = format.offset(1);
-                    ch = fresh3;
-                    gotXpg = 1 as ::core::ffi::c_int;
-                    if gotSequential != 0 {
-                        current_block = 1999548998663880205;
-                    } else {
-                        if value < 1 as ::core::ffi::c_int || numVars != 0 && value > numVars {
-                            current_block = 4352731362152245107;
-                            break;
-                        }
-                        if numVars == 0 as ::core::ffi::c_int {
-                            if value > SCAN_MAX_ARGS {
-                                current_block = 4352731362152245107;
-                                break;
-                            }
-                            xpgSize = if xpgSize > value { xpgSize } else { value };
-                        }
-                        objIndex = value - 1 as ::core::ffi::c_int;
-                        current_block = 8786624891922259153;
-                    }
-                }
-            } else {
-                current_block = 12318056043394793176;
-            }
-            match current_block {
-                8786624891922259153 => {}
-                _ => {
-                    match current_block {
-                        12318056043394793176 => {
-                            gotSequential = 1 as ::core::ffi::c_int;
-                            if gotXpg != 0 {
-                                current_block = 1999548998663880205;
-                            } else {
-                                current_block = 8786624891922259153;
-                            }
-                        }
-                        _ => {}
-                    }
-                    match current_block {
-                        8786624891922259153 => {}
-                        _ => {
-                            zend_value_error(
-                                b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                                b"cannot mix \"%\" and \"%n$\" conversion specifiers\0" as *const u8
-                                    as *const ::core::ffi::c_char,
-                            );
-                            current_block = 130097146015729854;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        if *(*__ctype_b_loc()).offset(*ch as zend_uchar as ::core::ffi::c_int as isize)
-            as ::core::ffi::c_int
+    use crate::scanf_core::ValidateError;
+    let fmt = scanf_format_slice(format);
+    let table = *__ctype_b_loc();
+    let result = crate::scanf_core::validate_format(fmt, numVars, |c| {
+        *table.offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             != 0
-        {
-            value = strtoull(
-                format.offset(-(1 as ::core::ffi::c_int as isize)),
-                &raw mut format,
-                10 as ::core::ffi::c_int,
-            ) as ::core::ffi::c_int;
-            flags |= SCAN_WIDTH;
-            let fresh4 = format;
-            format = format.offset(1);
-            ch = fresh4;
+    });
+    match result {
+        Ok(total) => {
+            if !totalSubs.is_null() {
+                *totalSubs = total;
+            }
+            SUCCESS as ::core::ffi::c_int
         }
-        if *ch as ::core::ffi::c_int == 'l' as i32
-            || *ch as ::core::ffi::c_int == 'L' as i32
-            || *ch as ::core::ffi::c_int == 'h' as i32
-        {
-            let fresh5 = format;
-            format = format.offset(1);
-            ch = fresh5;
-        }
-        if flags & SCAN_SUPPRESS == 0 && numVars != 0 && objIndex >= numVars {
-            current_block = 4352731362152245107;
-            break;
-        }
-        match *ch as ::core::ffi::c_int {
-            110 | 100 | 68 | 105 | 111 | 120 | 88 | 117 | 102 | 101 | 69 | 103 | 115 | 99 => {}
-            91 => {
-                if *format as ::core::ffi::c_int == '\0' as i32 {
-                    current_block = 12142540439648236178;
-                } else {
-                    let fresh6 = format;
-                    format = format.offset(1);
-                    ch = fresh6;
-                    if *ch as ::core::ffi::c_int == '^' as i32 {
-                        if *format as ::core::ffi::c_int == '\0' as i32 {
-                            current_block = 12142540439648236178;
-                        } else {
-                            let fresh7 = format;
-                            format = format.offset(1);
-                            ch = fresh7;
-                            current_block = 14945149239039849694;
-                        }
-                    } else {
-                        current_block = 14945149239039849694;
-                    }
-                    match current_block {
-                        12142540439648236178 => {}
-                        _ => {
-                            if *ch as ::core::ffi::c_int == ']' as i32 {
-                                if *format as ::core::ffi::c_int == '\0' as i32 {
-                                    current_block = 12142540439648236178;
-                                } else {
-                                    let fresh8 = format;
-                                    format = format.offset(1);
-                                    ch = fresh8;
-                                    current_block = 13281731871476506071;
-                                }
-                            } else {
-                                current_block = 13281731871476506071;
-                            }
-                            match current_block {
-                                12142540439648236178 => {}
-                                _ => loop {
-                                    if !(*ch as ::core::ffi::c_int != ']' as i32) {
-                                        current_block = 3546145585875536353;
-                                        break;
-                                    }
-                                    if *format as ::core::ffi::c_int == '\0' as i32 {
-                                        current_block = 12142540439648236178;
-                                        break;
-                                    }
-                                    let fresh9 = format;
-                                    format = format.offset(1);
-                                    ch = fresh9;
-                                },
-                            }
-                        }
-                    }
+        Err(e) => {
+            match e {
+                ValidateError::Mix => {
+                    zend_value_error(
+                        b"%s\0" as *const u8 as *const ::core::ffi::c_char,
+                        b"cannot mix \"%\" and \"%n$\" conversion specifiers\0" as *const u8
+                            as *const ::core::ffi::c_char,
+                    );
                 }
-                match current_block {
-                    3546145585875536353 => {}
-                    _ => {
+                ValidateError::UnmatchedBracket => {
+                    zend_value_error(
+                        b"Unmatched [ in format string\0" as *const u8
+                            as *const ::core::ffi::c_char,
+                    );
+                }
+                ValidateError::BadConversion(ch) => {
+                    zend_value_error(
+                        b"Bad scan conversion character \"%c\"\0" as *const u8
+                            as *const ::core::ffi::c_char,
+                        ch as ::core::ffi::c_int,
+                    );
+                }
+                ValidateError::OutOfRange { got_xpg } => {
+                    if got_xpg {
                         zend_value_error(
-                            b"Unmatched [ in format string\0" as *const u8
+                            b"%s\0" as *const u8 as *const ::core::ffi::c_char,
+                            b"\"%n$\" argument index out of range\0" as *const u8
                                 as *const ::core::ffi::c_char,
                         );
-                        current_block = 130097146015729854;
-                        break;
+                    } else {
+                        zend_value_error(
+                            b"Different numbers of variable names and field specifiers\0"
+                                as *const u8 as *const ::core::ffi::c_char,
+                        );
                     }
                 }
-            }
-            _ => {
-                zend_value_error(
-                    b"Bad scan conversion character \"%c\"\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                    *ch as ::core::ffi::c_int,
-                );
-                current_block = 130097146015729854;
-                break;
-            }
-        }
-        if flags & SCAN_SUPPRESS == 0 {
-            if objIndex >= nspace {
-                value = nspace;
-                if xpgSize != 0 {
-                    nspace = xpgSize;
-                } else {
-                    nspace += STATIC_LIST_SIZE;
-                }
-                if nassign == &raw mut staticAssign as *mut ::core::ffi::c_int {
-                    nassign = _safe_emalloc(
-                        nspace as size_t,
-                        ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
-                        0 as size_t,
-                    ) as *mut ::core::ffi::c_int;
-                    i = 0 as ::core::ffi::c_int;
-                    while i < STATIC_LIST_SIZE {
-                        *nassign.offset(i as isize) = staticAssign[i as usize];
-                        i += 1;
-                    }
-                } else {
-                    nassign = _erealloc(
-                        nassign as *mut ::core::ffi::c_void,
-                        (nspace as size_t)
-                            .wrapping_mul(::core::mem::size_of::<::core::ffi::c_int>() as size_t),
-                    ) as *mut ::core::ffi::c_int;
-                }
-                i = value;
-                while i < nspace {
-                    *nassign.offset(i as isize) = 0 as ::core::ffi::c_int;
-                    i += 1;
-                }
-            }
-            let ref mut fresh10 = *nassign.offset(objIndex as isize);
-            *fresh10 += 1;
-            objIndex += 1;
-        }
-    }
-    match current_block {
-        54079586644752974 => {
-            if numVars == 0 as ::core::ffi::c_int {
-                if xpgSize != 0 {
-                    numVars = xpgSize;
-                } else {
-                    numVars = objIndex;
-                }
-            }
-            if !totalSubs.is_null() {
-                *totalSubs = numVars;
-            }
-            i = 0 as ::core::ffi::c_int;
-            loop {
-                if !(i < numVars) {
-                    current_block = 8937240710477387595;
-                    break;
-                }
-                if *nassign.offset(i as isize) > 1 as ::core::ffi::c_int {
+                ValidateError::MultipleAssign => {
                     zend_value_error(
                         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                         b"Variable is assigned by multiple \"%n$\" conversion specifiers\0"
                             as *const u8 as *const ::core::ffi::c_char,
                     );
-                    current_block = 130097146015729854;
-                    break;
-                } else if xpgSize == 0 && *nassign.offset(i as isize) == 0 as ::core::ffi::c_int {
+                }
+                ValidateError::NotAssigned => {
                     zend_value_error(
                         b"Variable is not assigned by any conversion specifiers\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                    current_block = 130097146015729854;
-                    break;
-                } else {
-                    i += 1;
                 }
             }
-            match current_block {
-                130097146015729854 => {}
-                _ => {
-                    if nassign != &raw mut staticAssign as *mut ::core::ffi::c_int {
-                        _efree(nassign as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
-                    }
-                    return SUCCESS as ::core::ffi::c_int;
-                }
-            }
+            SCAN_ERROR_INVALID_FORMAT
         }
-        4352731362152245107 => {
-            if gotXpg != 0 {
-                zend_value_error(
-                    b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-                    b"\"%n$\" argument index out of range\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                );
-            } else {
-                zend_value_error(
-                    b"Different numbers of variable names and field specifiers\0" as *const u8
-                        as *const ::core::ffi::c_char,
-                );
-            }
-        }
-        _ => {}
     }
-    if nassign != &raw mut staticAssign as *mut ::core::ffi::c_int {
-        _efree(nassign as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
-    }
-    return SCAN_ERROR_INVALID_FORMAT;
 }
 pub const STATIC_LIST_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[no_mangle]
