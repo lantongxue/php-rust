@@ -898,3 +898,37 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   核心、适配层变薄。
   下一步：约 13:32 CST 检查点合并 R565+；standard
   剩余内核、zend 试点或类型层 safe 化设计（单独成轮）。
+- 第 20 轮（2026-12-23）：4 批改造 + 台账，一批一验证
+  一推送，只推 refactor/pure-rust。开工锁取得并验证
+  （holder 本轮 12:29 CST 启动、flock 复测持有）。主线
+  全程仍 R564（2a16b7b），无新推送、本轮无合并，下个
+  检查点约 13:32 CST 合并 R565+。crypt 家族整批抽入
+  standard 新 crypt_core（forbid，单测 4，oracle 实测
+  向量；压缩用 php-hash-algorithms 的 safe compress）：
+  批次 1：sha256 crypt 方案入核（rounds 越界返回 NULL、
+  strtoull 空白/符号/饱和语义、salt 16 截断保留，适配
+  2061→201 行）。冒烟 16 例逐字节一致、standard .phpt
+  offset1080 40 个双边一致（35/5 跳）、php -m 一致。
+  9757ae9。
+  批次 2：sha512 crypt 入核（同契约），删 sha256 文件
+  已无用的 zend_mempcpy/__php_stpncpy。冒烟 12 例一致、
+  offset1120 40 个双边一致（34/1 双边同失败/5 跳）、
+  php -m 一致。13259d5。
+  批次 3：传统/extended DES crypt 入核（salt 扰动交换
+  E 展开位 i/i+24、extended 长 key 折入、unsafe salt
+  字符与零 count 失败保留，freesec 1822→65 行，
+  _crypt_extended_init 变空操作）。冒烟 13 例一致、
+  offset1160 40 个双边一致（26/1 双边同失败/13 跳）、
+  php -m 一致。c5b287a。
+  批次 4：blowfish crypt（bcrypt）入核（P/S 表机械
+  提取、2a safety 位/2x sign-extended bug 语义保留、
+  输出 23 字节编码；适配保留 "*0"/"*1" magic 与
+  ERANGE/EINVAL，C 自检由 oracle 向量单测取代，
+  blowfish 3733→56 行）。冒烟 31 例一致、offset1200
+  40 个双边一致（28/12 跳）、php -m 一致。ea9cc8d。
+  度量：unsafe 101,539 → 101,512、extern "C" 99,720 →
+  99,696、*mut 535,285 → 534,957；forbid crate 仍 9 个，
+  crate 总数 84。
+  下一步：约 13:32 CST 检查点合并 R565+；standard
+  剩余内核（browscap/datetime/var 等评估）、zend 试点
+  或类型层 safe 化设计（单独成轮）。
