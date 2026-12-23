@@ -4877,46 +4877,58 @@ unsafe extern "C" fn zend_parse_arg(
     let mut expected_type: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     expected_type = zend_parse_arg_impl(arg, va, spec, &raw mut error, arg_num);
-    if !expected_type.is_null() {
-        if !executor_globals.exception.is_null() {
-            return FAILURE;
-        }
-        if flags & ZEND_PARSE_PARAMS_QUIET == 0
-            && (*expected_type as ::core::ffi::c_int != 0 || !error.is_null())
-        {
-            if !error.is_null() {
-                if strcmp(
+    match crate::zend_type_core::parse_arg_wrapper_decision(
+        !expected_type.is_null(),
+        !executor_globals.exception.is_null(),
+        flags & ZEND_PARSE_PARAMS_QUIET != 0,
+        !expected_type.is_null()
+            && *expected_type as ::core::ffi::c_int == 0,
+        !error.is_null(),
+    ) {
+        crate::zend_type_core::ParseArgWrapperDecision::Success => SUCCESS,
+        crate::zend_type_core::ParseArgWrapperDecision::FailureException
+        | crate::zend_type_core::ParseArgWrapperDecision::FailureSilent => FAILURE,
+        crate::zend_type_core::ParseArgWrapperDecision::ReportError => {
+            match crate::zend_type_core::parse_arg_error_kind(
+                strcmp(
                     error,
-                    b"must not contain any null bytes\0" as *const u8 as *const ::core::ffi::c_char,
-                ) == 0 as ::core::ffi::c_int
-                {
+                    crate::zend_type_core::parse_arg_null_bytes_message().as_ptr()
+                        as *const ::core::ffi::c_char,
+                ) == 0 as ::core::ffi::c_int,
+            ) {
+                crate::zend_type_core::ParseArgErrorKind::Value => {
                     zend_argument_value_error(
                         arg_num,
                         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                         error,
                     );
-                } else {
+                }
+                crate::zend_type_core::ParseArgErrorKind::Type => {
                     zend_argument_type_error(
                         arg_num,
                         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                         error,
                     );
                 }
-                _efree(error as *mut ::core::ffi::c_void);
-            } else {
-                zend_argument_type_error(
-                    arg_num,
-                    b"must be of type %s, %s given\0" as *const u8 as *const ::core::ffi::c_char,
-                    expected_type,
-                    zend_zval_value_name(arg),
-                );
             }
-        } else if !error.is_null() {
             _efree(error as *mut ::core::ffi::c_void);
+            FAILURE
         }
-        return FAILURE;
+        crate::zend_type_core::ParseArgWrapperDecision::ReportExpected => {
+            zend_argument_type_error(
+                arg_num,
+                crate::zend_type_core::parse_arg_must_be_format().as_ptr()
+                    as *const ::core::ffi::c_char,
+                expected_type,
+                zend_zval_value_name(arg),
+            );
+            FAILURE
+        }
+        crate::zend_type_core::ParseArgWrapperDecision::FailureFreeError => {
+            _efree(error as *mut ::core::ffi::c_void);
+            FAILURE
+        }
     }
-    return SUCCESS;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_parse_parameter(

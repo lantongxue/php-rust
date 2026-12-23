@@ -1788,6 +1788,60 @@ pub fn parse_arg_path_null_bytes(arg_type: i32) -> bool {
     arg_type == 6 // IS_STRING
 }
 
+
+/// zend_parse_arg wrapper outcome (zend_API.c): success
+/// when impl returns no expected type; a pending
+/// exception fails silently WITHOUT freeing error (kept
+/// as-is); otherwise report unless QUIET or the expected
+/// string is empty with no error, freeing error when it
+/// is not reported.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseArgWrapperDecision {
+    Success,
+    FailureException,
+    ReportError,
+    ReportExpected,
+    FailureFreeError,
+    FailureSilent,
+}
+pub fn parse_arg_wrapper_decision(
+    has_expected: bool,
+    has_exception: bool,
+    quiet: bool,
+    expected_empty: bool,
+    has_error: bool,
+) -> ParseArgWrapperDecision {
+    if !has_expected {
+        ParseArgWrapperDecision::Success
+    } else if has_exception {
+        ParseArgWrapperDecision::FailureException
+    } else if !quiet && (!expected_empty || has_error) {
+        if has_error {
+            ParseArgWrapperDecision::ReportError
+        } else {
+            ParseArgWrapperDecision::ReportExpected
+        }
+    } else if has_error {
+        ParseArgWrapperDecision::FailureFreeError
+    } else {
+        ParseArgWrapperDecision::FailureSilent
+    }
+}
+
+/// Reported parse error kind: the null-bytes message is a
+/// ValueError, every other formatted error a TypeError.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ParseArgErrorKind { Value, Type }
+pub fn parse_arg_error_kind(is_null_bytes_message: bool) -> ParseArgErrorKind {
+    if is_null_bytes_message { ParseArgErrorKind::Value } else { ParseArgErrorKind::Type }
+}
+pub fn parse_arg_null_bytes_message() -> &'static [u8] {
+    b"must not contain any null bytes\0"
+}
+pub fn parse_arg_must_be_format() -> &'static [u8] {
+    b"must be of type %s, %s given\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -2641,4 +2695,20 @@ mod tests {
         assert!(parse_arg_path_null_bytes(6));
         assert!(!parse_arg_path_null_bytes(4));
     }
+    #[test]
+    fn parse_arg_wrapper_vectors() {
+        use super::{parse_arg_wrapper_decision as d, parse_arg_error_kind, ParseArgWrapperDecision as D, ParseArgErrorKind as K};
+        assert_eq!(d(false, false, false, false, false), D::Success);
+        assert_eq!(d(false, true, true, true, true), D::Success);
+        assert_eq!(d(true, true, false, false, true), D::FailureException);
+        assert_eq!(d(true, false, false, false, true), D::ReportError);
+        assert_eq!(d(true, false, false, true, true), D::ReportError);
+        assert_eq!(d(true, false, false, false, false), D::ReportExpected);
+        assert_eq!(d(true, false, true, false, true), D::FailureFreeError);
+        assert_eq!(d(true, false, false, true, false), D::FailureSilent);
+        assert_eq!(d(true, false, true, false, false), D::FailureSilent);
+        assert_eq!(parse_arg_error_kind(true), K::Value);
+        assert_eq!(parse_arg_error_kind(false), K::Type);
+    }
+
 }
