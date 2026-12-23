@@ -1654,3 +1654,41 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   type 剩余），或 zend 类型层 safe 化设计
   （单独成轮）。正则替换必须限定函数区间并核对
   opcode/错误串。
+- 第 36 轮（2026-12-23 21:23–21:48 CST）：主线
+  每次 fetch 仍 R566 9fae4d3，21:39 检查点无新
+  推送、无合并；下个检查点约 23:39 CST 合并
+  R567+。构建验证全走 VPS 统一脚本（standard
+  批次增量约 306 秒，src 批次较快；sccache
+  不常开，VPS 剩 30G、target 1.1G）。锁 21:23
+  验证持有（holder 本轮启动、flock 复测 HELD）。
+  批次 1：debug element/property dump 可见性/
+  uninitialized 判定与格式入 var_core（单测
+  10→11）。冒烟 64 行一致、standard offset280
+  40 个双边一致（39/0/1 跳）。1aa125a。
+  批次 2：php_debug_zval_dump 复合格式/缩进判定
+  入 var_core（单测 11→12）。冒烟 39 行一致、
+  offset320 40 个双边一致（39/0/1 跳）。2bca73e。
+  批次 3：zend_zval_value_name/type_name 分发
+  入 zend-type-core（单测 26→27；首版单测
+  import 漏 super:: 修正如实记录）。冒烟 18 行
+  一致、offset360 40/40。7238e3a。
+  批次 4：wrong_parameters_count/none 措辞判定
+  与格式入 zend-type-core（单测 27→28）。冒烟
+  10 行一致、offset400 40 个双边一致
+  （39/0/1 跳）。58e17e3。
+  批次 5：operators 转换错误格式入
+  zend-type-core（单测 28→29）。冒烟 stdout/
+  stderr 一致、offset440 40/40。0b3eede。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 debug dump/value name/
+  参数计数/转换错误判定与格式整批移入零
+  unsafe 核心。
+  下一步：约 23:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（type 剩余、wrong
+  parameter 分发），或 zend 类型层 safe 化设计
+  （单独成轮）。正则替换必须限定函数区间并核对
+  opcode/错误串。
