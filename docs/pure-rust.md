@@ -1732,3 +1732,40 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   parameter 分发核对），或 zend 类型层 safe 化
   设计（单独成轮）。正则替换必须限定函数区间并核对
   opcode/错误串。
+- 第 38 轮（2026-12-23 22:07–22:22 CST）：主线
+  每次 fetch 仍 R566（9fae4d3），无合并；下个检查点
+  约 23:39 CST 合并 R567+。构建验证全走 VPS 统一
+  脚本（增量约 74–80 秒）。sccache 不常开，VPS
+  剩 30G、target 1.1G。parse parameter 分发整批
+  入 forbid zend-type-core（单测 34→39）。
+  批次 1：parse_arg bool/long/double 快路径判定入核
+  （单测 34→35）。冒烟 37 行一致、standard
+  offset680 40/40。de806a6。
+  批次 2：number/str/string/path 分发与 NUL 拒绝
+  判定入核（单测 35→36）。冒烟 29 行一致、
+  offset720 40/40。4b2681a。
+  批次 3：array/array_ht/object/resource/zval_deref
+  分发与 separate/delref 判定入核（单测 36→37）。
+  冒烟首版 sort 字面量双边同 fatal（rc255、输出
+  一致），修正后 55 行一致、offset760 40 个
+  双边一致（37/0/3 跳）。72d9f4e。
+  批次 4：weak/strict 分发（strict_types 5 处、
+  bool/long/double weak、double 范围拒绝、numeric
+  string 判定）入核（单测 37→38）。冒烟 36 行
+  一致、offset800 40/40。652f410。
+  批次 5：str_weak/number_slow/number_or_str 分发、
+  cast_object 判定、strict 5 处入核（单测
+  38→39）。冒烟 21 行一致、offset840 40/40。
+  308e203。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 parse parameter 快/慢/
+  weak 分发整批移入零 unsafe 核心。
+  下一步：约 23:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（parse_arg_impl spec
+  分发、type 剩余），或 zend 类型层 safe 化
+  设计（单独成轮）。正则替换必须限定函数区间并核对
+  opcode/错误串。
