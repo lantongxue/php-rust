@@ -19027,3 +19027,110 @@ only; refactor/pure-rust not touched this round.
 Push scope: src/ext_opcache_jit_ir.rs,
 src/ext_opcache_jit_ir_sccp.rs, src/lib.rs,
 README, NOTES.
+
+Round 565 (2026-12-23): OPcache JIT stage 7 — ir_ra.c
+(4,111 lines: virtual-register assignment, live-range
+computation, coalescing with dessa moves, linear-scan
+register allocation with splitting/spilling) ->
+src/ext_opcache_jit_ir_ra.rs (5,457 lines, 9 exported
+symbols ir_allocate_spill_slot,
+ir_assign_virtual_registers, ir_coalesce,
+ir_compute_dessa_moves, ir_compute_live_ranges,
+ir_gen_dessa_moves, ir_reg_alloc, ir_reg_is_int,
+ir_regs_number); lib.rs wires the module. ir_ra.c
+calls four symbols from the not-yet-translated
+ir_emit TU (ir_get_call_conv_dsc, ir_scratch_regset,
+ir_get_target_constraints, ir_fix_stack_frame), so
+the exact dependency closure was translated
+faithfully ahead of the ir_emit stage into the same
+file: x86_64 call-convention descriptors
+(ms/sysv/preserve_none) and scratch regsets,
+ir_call_proto, ir_get_param_reg, ir_get_args_regs,
+ir_may_fuse_addr/imm, ir_add_const_tmp_reg,
+ir_get_target_constraints (ir_emit_x86.h),
+ir_resolve_sym_name/ir_sym_addr, ir_call_used_stack,
+ir_preallocate_call_stack, ir_fix_param_spills,
+ir_fix_stack_frame. The rest of ir_emit
+(matcher/DynASM emitter) remains the next stage.
+IR_BITSET_LIVENESS is commented out in C, so the
+bitset liveness variant maps to nothing and the
+linked-list variant is translated; IR_DEBUG/trace
+parts map to nothing; #if 0 blocks map to nothing;
+IR_ASSERT kept as debug_assert. Rule enum:
+IR_FIRST_RULE = IR_LAST_OP = 121, so CMP_INT = 122
+(an off-by-one in the first draft was caught by the
+probe constraints dump and fixed). nm against the C
+ir_ra.o: all 9 exported symbols present in the Rust
+binary (9/9), plus the emit-closure symbols. No new
+stubs, no fake enable: gen-shim still exactly the
+three zend_jit_op_array/script/blacklist_function
+abort stubs; tracing/function probes still degrade
+with enabled/on false, buffer 0/0, disable/bogus
+byte-identical to oracle.
+
+Unit probe vs C: extended probe (ra_straight,
+ra_diamond_loop, ra_pressure, each with and without
+manually-set identical rules, plus ra_call and
+ir_regs_number/ir_reg_is_int; pipeline
+build_def_use_lists + build_cfg + dominators +
+find_loops + gcm + prev_refs + schedule, then
+assign_virtual_registers / compute_live_ranges /
+coalesce / gen_dessa_moves / reg_alloc with vreg,
+rules, live-interval, regs and block dumps after
+each stage, plus per-insn target-constraints dump
+and ir_dump_live_ranges/ir_dump_codegen) against
+the standalone C IR library; outputs byte-identical,
+37,095 lines, same md5
+(9465683308942b39a730b48fd282abc9 both sides).
+Probe artifacts fixed on the probe side only,
+recorded plainly: dead FP def removed (C derefs a
+null interval), VADDR+LOAD replaced by VLOAD (the
+no-rules path gives VADDR a vreg but no interval),
+ir_build_prev_refs added before ir_schedule, rules
+array allocated with ir_mem_calloc on the Rust side
+(ir_free uses efree). No translation change resulted
+from those; the one translation fix was the rule
+enum off-by-one above.
+
+Local tests: two service restarts this round
+(symlinks/servers restored each time, workspace o+x
+needed for PostgreSQL). Baseline attempt 1: php
+build killed by OOM under parallel pure-rust build
+contention (BUILD_PHP_RC=101), then restart killed
+scanner A at 583 ok; attempt 2 clean: builds all
+RC=0, baseline 1,195/1,195 (A 767, B 339, small
+89). Final builds all RC=0 (4 bins + cdylibs,
+small, A, B scanner opt-level=0 codegen-units=64,
+env -u TMPDIR); final A 768/768 first run (new e2e
+round565_jit_stage7_ir_ra passes), then restart
+killed B at 85 ok; env restored and B + remaining
+small rerun: B 338/339 (sole failure
+end_to_end_cli_datetime_types_oop_round171, snmp
+"Created directory: /var/lib/snmp" stderr pollution
+after restart, single rerun passes), small 89/89.
+Final first-run-equivalent 1,195/1,196, steady
+1,196/1,196. Scanner B md5 unchanged
+81f9e1ac7afef016cfd2b3cc0a734875. First-run numbers
+kept.
+
+Merged .phpt (sum asserted 22,765, uncovered 39
+com_dotnet Windows-only explicitly not done):
+first run oracle 19,680 pass / 307 fail / 2,778
+skip, Rust 19,683 / 304 / notrun 0, rust-only 1
+(ext/xml/tests/oom_xml_parse_attributes.phpt,
+memory-pressure flake; xml chunk single rerun
+66/0/9 both sides, steady rust-only 0).
+Oracle-only 4 (bug13727, snmp-object-errno-errstr,
+proc_open_multiplex, bug54514), both-fail 303.
+Opcache chunk 1,075: oracle 321/0/754, Rust
+identical.
+
+Next: JIT stage 8 — ir_emit.c/DynASM decision, then
+the zend_jit TU + vm_helpers ABI + tls/protect
+lifecycle, still behind the degrade; only then
+genuine JIT enable + 606 jit .phpt execution parity;
+phpinfo Rust identifier + H11 right after JIT
+completion. Main only; refactor/pure-rust not
+touched this round. Push scope:
+src/ext_opcache_jit_ir_ra.rs, src/lib.rs, README,
+NOTES.
