@@ -3476,6 +3476,22 @@ pub fn throw_not_throwable_literal() -> &'static [u8] {
     b"Cannot throw objects that do not implement Throwable\0"
 }
 
+
+/// Exception::__wakeup property sanitization: a non-null
+/// (1) message that is not a string (6) is unset; a
+/// non-null code that is neither int (4) nor string (6)
+/// is unset. Type-mask form, as upstream.
+pub fn exception_wakeup_unset_message(zv_type: i32) -> bool {
+    zv_type != 1 && (1u32 << 6) & (1u32 << zv_type) == 0
+}
+pub fn exception_wakeup_unset_code(zv_type: i32) -> bool {
+    zv_type != 1 && ((1u32 << 4) | (1u32 << 6)) & (1u32 << zv_type) == 0
+}
+/// Exception::__clone always throws.
+pub fn exception_clone_literal() -> &'static [u8] {
+    b"Cannot clone object using __clone()\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5119,5 +5135,15 @@ mod tests {
         assert!(tm(true, 8) && tm(false, 4) && !tm(false, 8));
         assert!(tt(true, true) && tt(false, false) && !tt(false, true));
         assert_eq!(super::exception_uncaught_format(), b"Uncaught %S\n  thrown\0");
+    }
+
+    #[test]
+    fn exception_wakeup_vectors() {
+        use super::{exception_wakeup_unset_message as um,
+            exception_wakeup_unset_code as uc};
+        assert!(!um(6) && !um(1) && um(4) && um(7));
+        assert!(!uc(4) && !uc(6) && !uc(1) && uc(5) && uc(7));
+        assert_eq!(super::exception_clone_literal(),
+            b"Cannot clone object using __clone()\0");
     }
 }

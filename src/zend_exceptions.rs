@@ -2953,7 +2953,7 @@ pub unsafe extern "C" fn zim_Exception___clone(
 ) {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
-        b"Cannot clone object using __clone()\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::exception_clone_literal().as_ptr() as *const ::core::ffi::c_char,
         0 as zend_long,
     );
 }
@@ -3085,11 +3085,9 @@ pub unsafe extern "C" fn zim_Exception___wakeup(
     {
         pvalue = &raw mut (*(*pvalue).value.ref_0).val as *mut zval;
     }
-    if zval_get_type(pvalue) as ::core::ffi::c_int != IS_NULL
-        && ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as ::core::ffi::c_uint
-            & (1 as ::core::ffi::c_uint) << zval_get_type(pvalue) as ::core::ffi::c_int
-            == 0
-    {
+    if crate::zend_type_core::exception_wakeup_unset_message(
+        zval_get_type(pvalue) as ::core::ffi::c_int,
+    ) {
         zend_unset_property(
             i_get_exception_base((*object).value.obj),
             (*object).value.obj as *mut zend_object,
@@ -3112,13 +3110,9 @@ pub unsafe extern "C" fn zim_Exception___wakeup(
     {
         pvalue = &raw mut (*(*pvalue).value.ref_0).val as *mut zval;
     }
-    if zval_get_type(pvalue) as ::core::ffi::c_int != IS_NULL
-        && ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int
-            | (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_uint
-            & (1 as ::core::ffi::c_uint) << zval_get_type(pvalue) as ::core::ffi::c_int
-            == 0
-    {
+    if crate::zend_type_core::exception_wakeup_unset_code(
+        zval_get_type(pvalue) as ::core::ffi::c_int,
+    ) {
         zend_unset_property(
             i_get_exception_base((*object).value.obj),
             (*object).value.obj as *mut zend_object,
