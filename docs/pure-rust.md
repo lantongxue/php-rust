@@ -1544,3 +1544,37 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   分发、serialize double/array 头、type 剩余），
   或 zend 类型层 safe 化设计（单独成轮）。正则
   替换必须限定函数区间并核对 opcode/错误串。
+- 第 33 轮（2026-12-23 20:11–20:45 CST）：主线
+  每次 fetch 仍 R566 9fae4d3，无合并；下个检查点
+  约 21:39 CST 合并 R567+。构建验证全走 VPS
+  统一脚本（standard 批次增量约 308–321 秒，
+  src 批次 66 秒；sccache 不常开，VPS 剩 30G、
+  target 1.1G）。
+  批次 1：serialize double 帧/array rcn 判定/默认
+  字面量入 var_core（单测 2→3）。冒烟 33 行一致、
+  standard offset3680 40/40。c9c4656。
+  批次 2：var_dump 标量格式/引用前缀/unknown 入
+  var_core（单测 3→4，引用前缀 11 处接）。冒烟
+  59 行一致、offset3720 40/40。396134c。
+  批次 3：debug_zval_dump 标量格式/packed/array
+  头/string 尾入 var_core（单测 4→5）。冒烟 41 行
+  一致、offset3760 40/40。8dfd9a4。
+  批次 4：var_export 标量字面量/long_min 分发/
+  circular 字面量入 var_core（单测 5→6）。冒烟
+  53 行一致、offset3800 40/40。7db7dc7。
+  批次 5：新建 src/zend_print_core（forbid，单测
+  1），print_r Array/RECURSION 字面量与 enum 后缀
+  分发入核。冒烟 65 行一致、offset3840 40 个
+  双边一致（32/0/8 跳）。38ed430。
+  度量：unsafe 101,581 → 101,583（新增 forbid
+  行）、extern "C" 99,627 不变、*mut
+  534,702 → 534,699；forbid crate 11 个，crate
+  总数 86。
+  下一步：约 21:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（var_export array/object
+  头、print_hash 分发、type 剩余），或 zend 类型层
+  safe 化设计（单独成轮）。正则替换必须限定函数
+  区间并核对 opcode/错误串。
