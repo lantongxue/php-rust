@@ -236,26 +236,26 @@ pub use php_c2rust_hash::ext_hash_snefru; // pure-Rust line: crates/hash
 pub use php_c2rust_hash::ext_hash_tiger; // pure-Rust line: crates/hash
 pub use php_c2rust_hash::ext_hash_whirlpool; // pure-Rust line: crates/hash
 pub use php_c2rust_hash::ext_hash_xxhash; // pure-Rust line: crates/hash
-pub mod ext_opcache_zend_accelerator_api;
-pub mod ext_opcache_zend_accelerator_debug;
-pub mod ext_opcache_zend_accelerator_hash;
-pub mod ext_opcache_shared_alloc_shm;
-pub mod ext_opcache_shared_alloc_posix;
-pub mod ext_opcache_shared_alloc_mmap;
-pub mod ext_opcache_zend_accelerator_blacklist;
-pub mod ext_opcache_zend_accelerator_util_funcs;
-pub mod ext_opcache_zend_persist_calc;
-pub mod ext_opcache_zend_shared_alloc;
-pub mod ext_opcache_zend_accelerator_module;
-pub mod ext_opcache_zend_persist;
-pub mod ext_opcache_zend_file_cache;
-pub mod ext_opcache_zend_accelerator;
-pub mod ext_opcache_jit_ir_strtab;
-pub mod ext_opcache_jit_ir;
-pub mod ext_opcache_jit_ir_patch;
-pub mod ext_opcache_jit_ir_perf;
-pub mod ext_opcache_jit_ir_save;
-pub mod ext_opcache_jit_ir_check;
-pub mod ext_opcache_jit_ir_cfg;
-pub mod ext_opcache_jit_ir_dump;
-pub mod ext_opcache_jit_ir_gcm;
+pub use php_c2rust_opcache::ext_opcache_zend_accelerator_api; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_accelerator_debug; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_accelerator_hash; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_shared_alloc_shm; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_shared_alloc_posix; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_shared_alloc_mmap; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_accelerator_blacklist; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_accelerator_util_funcs; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_persist_calc; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_shared_alloc; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_accelerator_module; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_persist; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_file_cache; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_zend_accelerator; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_strtab; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_patch; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_perf; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_save; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_check; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_cfg; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_dump; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_gcm; // pure-Rust line: crates/opcache

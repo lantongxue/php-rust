@@ -539,3 +539,31 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   crate src/ 拆为独立 crate；冒烟逐字节一致、uri/random/
   spl .phpt 各 40/40 双边一致、php -m 71 模块；crate
   总数 77 → 80。
+- 第 12 轮（2026-12-23 09:18 CST 起）：开工先处理排他锁
+  ——第 10 轮残留 holder（sleep 7200，07:49 起）确认残留
+  后终止，取得本轮 flock 并验证持有（flock -n 失败 +
+  holder 启动时间为本轮）才动手。批次 1 `013d493` hash
+  22 TU 自主 crate src/ 拆为 crates/hash（依赖
+  php-hash-algorithms）；构建 RC=0 4m25s、冒烟 64 行逐
+  字节一致、hash .phpt 86 双边 77 过/2 双边同失败/7 跳。
+  批次 2 `5bae1a8` reflection 1 TU 拆为 crates/reflection
+  （ZEND_ACC_STRICT_TYPES 本地 const 副本）+ standard 4 TU
+  （basic_functions/head/info/string）迁入 crates/standard
+  （valist 副本、自引用 php_c2rust_standard:: 改 crate::，
+  首构建 E0432/E0433 修复后 RC=0）；冒烟逐字节一致（含
+  strict_types Reflection invoke）、reflection .phpt 40/40、
+  standard .phpt 40（39 过/1 跳）双边一致。批次 3 opcache
+  23 TU 拆为 crates/opcache：JIT 耦合评估结论为内部
+  crate::ext_opcache_* 引用在新 crate 内原样有效，
+  crate::zend_alloc:: 由 extern 垫片（_emalloc/_ecalloc/
+  _erealloc/_efree）承接，VaListImpl 用 valist 副本，libc
+  依赖随迁（首构建 size_t 导入错误修复后 RC=0）；冒烟逐
+  字节一致、opcache .phpt 两组各 40 双边一致（2 过/38 跳
+  与 10 过/30 跳，CLI 下多为同跳过）。src/ ext_* TU 自此
+  归零。crate 总数 80 → 83，forbid crate 仍 9 个。度量
+  unsafe 101,424 → 101,435（新 lib.rs/垫片文档字样，改造
+  本身持平——收益在结构隔离）、extern "C" 99,718 →
+  99,720、*mut 535,336 → 535,360。主线仍 R563
+  （d8233a3），约 11:18 CST 检查点再查 R564+。下一步：
+  standard 剩余内核提取，或 src/ 核心（zend_*/main_*/
+  sapi_*）按组件拆 crate 的评估与首批。
