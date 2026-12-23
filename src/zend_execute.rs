@@ -29531,15 +29531,16 @@ unsafe extern "C" fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
                 result = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
-                let mut __tmpvar: zend_long = 0;
-                let (fresh237, fresh238) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
-                *&raw mut __tmpvar = fresh237;
-                overflow = fresh238 as zend_long;
-                if overflow != 0 {
-                    (*result).value.dval = (*op1).value.lval as ::core::ffi::c_double
-                        * (*op2).value.lval as ::core::ffi::c_double;
-                } else {
-                    (*result).value.lval = __tmpvar as zend_long;
+                // pure-Rust line: overflow logic in forbid zend_arith_core.
+                match crate::zend_arith_core::mul_long((*op1).value.lval, (*op2).value.lval) {
+                    crate::zend_arith_core::ArithResult::Long(v) => {
+                        (*result).value.lval = v;
+                        overflow = 0;
+                    }
+                    crate::zend_arith_core::ArithResult::Double(v) => {
+                        (*result).value.dval = v;
+                        overflow = 1;
+                    }
                 }
                 (*result).u1.type_info =
                     (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
@@ -47649,15 +47650,16 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
                 result = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
-                let mut __tmpvar: zend_long = 0;
-                let (fresh235, fresh236) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
-                *&raw mut __tmpvar = fresh235;
-                overflow = fresh236 as zend_long;
-                if overflow != 0 {
-                    (*result).value.dval = (*op1).value.lval as ::core::ffi::c_double
-                        * (*op2).value.lval as ::core::ffi::c_double;
-                } else {
-                    (*result).value.lval = __tmpvar as zend_long;
+                // pure-Rust line: overflow logic in forbid zend_arith_core.
+                match crate::zend_arith_core::mul_long((*op1).value.lval, (*op2).value.lval) {
+                    crate::zend_arith_core::ArithResult::Long(v) => {
+                        (*result).value.lval = v;
+                        overflow = 0;
+                    }
+                    crate::zend_arith_core::ArithResult::Double(v) => {
+                        (*result).value.dval = v;
+                        overflow = 1;
+                    }
                 }
                 (*result).u1.type_info =
                     (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
@@ -48884,15 +48886,16 @@ unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
         as *mut zval;
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    let mut __tmpvar: zend_long = 0;
-    let (fresh20, fresh21) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
-    *&raw mut __tmpvar = fresh20;
-    overflow = fresh21 as zend_long;
-    if overflow != 0 {
-        (*result).value.dval =
-            (*op1).value.lval as ::core::ffi::c_double * (*op2).value.lval as ::core::ffi::c_double;
-    } else {
-        (*result).value.lval = __tmpvar as zend_long;
+    // pure-Rust line: overflow logic in forbid zend_arith_core.
+    match crate::zend_arith_core::mul_long((*op1).value.lval, (*op2).value.lval) {
+        crate::zend_arith_core::ArithResult::Long(v) => {
+            (*result).value.lval = v;
+            overflow = 0;
+        }
+        crate::zend_arith_core::ArithResult::Double(v) => {
+            (*result).value.dval = v;
+            overflow = 1;
+        }
     }
     (*result).u1.type_info = (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
@@ -50058,15 +50061,16 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
                 result = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
-                let mut __tmpvar: zend_long = 0;
-                let (fresh233, fresh234) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
-                *&raw mut __tmpvar = fresh233;
-                overflow = fresh234 as zend_long;
-                if overflow != 0 {
-                    (*result).value.dval = (*op1).value.lval as ::core::ffi::c_double
-                        * (*op2).value.lval as ::core::ffi::c_double;
-                } else {
-                    (*result).value.lval = __tmpvar as zend_long;
+                // pure-Rust line: overflow logic in forbid zend_arith_core.
+                match crate::zend_arith_core::mul_long((*op1).value.lval, (*op2).value.lval) {
+                    crate::zend_arith_core::ArithResult::Long(v) => {
+                        (*result).value.lval = v;
+                        overflow = 0;
+                    }
+                    crate::zend_arith_core::ArithResult::Double(v) => {
+                        (*result).value.dval = v;
+                        overflow = 1;
+                    }
                 }
                 (*result).u1.type_info =
                     (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
@@ -51083,15 +51087,16 @@ unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    let mut __tmpvar: zend_long = 0;
-    let (fresh18, fresh19) = (*op1).value.lval.overflowing_mul((*op2).value.lval);
-    *&raw mut __tmpvar = fresh18;
-    overflow = fresh19 as zend_long;
-    if overflow != 0 {
-        (*result).value.dval =
-            (*op1).value.lval as ::core::ffi::c_double * (*op2).value.lval as ::core::ffi::c_double;
-    } else {
-        (*result).value.lval = __tmpvar as zend_long;
+    // pure-Rust line: overflow logic in forbid zend_arith_core.
+    match crate::zend_arith_core::mul_long((*op1).value.lval, (*op2).value.lval) {
+        crate::zend_arith_core::ArithResult::Long(v) => {
+            (*result).value.lval = v;
+            overflow = 0;
+        }
+        crate::zend_arith_core::ArithResult::Double(v) => {
+            (*result).value.dval = v;
+            overflow = 1;
+        }
     }
     (*result).u1.type_info = (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
