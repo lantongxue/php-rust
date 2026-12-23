@@ -19343,3 +19343,87 @@ the event extension (user queue 2026-12-23). Main only;
 refactor/pure-rust not touched this round.
 Push scope: src/ext_opcache_jit_ir_emit.rs,
 README, NOTES.
+
+Round 567 (2026-12-24): OPcache JIT stage 8b
+chunk 1 — DynASM x86 encoding engine translated;
+mainline build/validation moved to Hong Kong VPS
+(user decision 2026-12-23 late evening: stop JIT
+local validation, move the work first, then resume
+JIT). JIT still degraded-disabled, no fake enable,
+emit module still unwired (14 generated-header
+statics not yet complete), gen-shim still exactly
+the three zend_jit_op_array/script/
+blacklist_function abort stubs.
+
+Code: new src/ext_opcache_jit_ir_dasm.rs
+(2,634 lines), all 9 dasm_* symbols defined and
+wired, nm exports match C ir_emit.o 9/9;
+dasm_actions[29126] byte table mechanically
+extracted with assertions (29,126 bytes,
+md5/byte-sum checked); type layouts match C.
+Key fix: dasm_put must be Rust variadic converted
+to VaListImpl; passing VaList by value segfaults.
+src/ext_opcache_jit_ir_emit.rs and src/lib.rs
+adjusted for wiring of the engine only.
+Probe: dasm_misc 41 scenarios added, C/Rust
+output 37,196 lines byte-identical (same md5).
+Probe incident recorded honestly: bare byte 0xf8
+is LABEL_LG action, not a literal; ESC escaping
+made both sides agree; probe scaffold abort did
+not enter shipped code.
+
+Migration: local validation stopped mid-round
+(18/19 .phpt chunks done locally, rest3 pending),
+working tree synced to VPS /opt/workspace/
+php-rust-main (separate from pure-Rust tree),
+shared flock build lock /opt/workspace/.build.lock
+serializes both lines; sync-main/validate-main
+scripts in ~/workspace/php-rust-remote (local only,
+not pushed). VPS php-src pinned to the local
+commit 5aa0a775 and oracle rebuilt (first VPS run
+against a newer php-src gave 22,868 tests and 66
+rust-only, almost all new upstream tests —
+version drift, not regression; recorded, not
+hidden). Token stays local; VPS holds no
+credentials.
+
+VPS validation (first full run, label r567/r567b/
+r567c): clean four-binary build 1,285s (giant
+php_c2rust_ext crate serial tail; cdylib 2s,
+small test targets 9s, scanner A 134s, B 85s);
+local tests first run 1,185/1,198 (13 environment
+diffs: MariaDB running vs mysqli failure-path
+tests, HOME, odbc/gettext/imagick/firebird asset
+paths), after environment alignment (stop MariaDB
+during local tests, HOME/LANG, asset dirs synced,
+bind mount for /home/hatch/workspace) 1,196/1,198
+— remaining enchant provider order and cli-server
+bad-address message wording are environment diffs;
+local machine 1,198/1,198 (A 770, B 339, small
+89; baseline 1,197/1,197). .phpt full merge on
+VPS: set 22,765/22,804 (uncovered 39 com_dotnet
+only, explicitly not doing), oracle
+20,237 pass / 295 fail / 2,233 skip, rust
+20,234 / 298, rust-only 7 (6 mysqli ghsa
+fake-server known flake class +
+php_cli_server_ipv4_error_message environment
+wording), oracle-only 4, both-fail 291; opcache
+chunk 321/0/754 identical both sides. Services
+live on VPS cut skips by ~545 vs local.
+VPS disk after: 25G free of 39G, main target
+1.8G; target cleanup discipline unchanged.
+
+Next: resume JIT stage 8b — matcher, emit
+helpers, per-op emit chunks, ir_emit_code/thunk/
+exitgroup, then wire ext_opcache_jit_ir_emit
+into lib.rs; then ir_gdb.c, zend_jit TU +
+vm_helpers ABI + tls/protect lifecycle, still
+behind the degrade; only then genuine JIT enable
++ 606 jit .phpt execution parity; phpinfo Rust
+identifier + H11 right after JIT completion, then
+Xdebug and the event extension (user queue
+2026-12-23). Main only; refactor/pure-rust not
+touched this round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_ir_dasm.rs,
+src/ext_opcache_jit_ir_emit.rs, src/lib.rs,
+README, NOTES.

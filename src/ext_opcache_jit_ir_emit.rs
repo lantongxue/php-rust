@@ -134,13 +134,12 @@ pub unsafe fn ir_spill_pos_to_offset(ctx: *const ir_ctx, offset: i32) -> i32 {
     }
 }
 
-/// Opaque DynASM encoder state (dynasm/dasm_proto.h:
-/// `typedef struct dasm_State dasm_State`); the full
-/// definition is stage 8b (dasm_x86.h).
-#[repr(C)]
-pub struct dasm_State {
-    _private: [u8; 0],
-}
+/// DynASM encoder state: full definition landed in
+/// stage 8b chunk 1 (round 567,
+/// ext_opcache_jit_ir_dasm); re-exported so this
+/// module's ir_common_backend_data uses the real
+/// type.
+pub use crate::ext_opcache_jit_ir_dasm::dasm_State;
 
 /// `typedef struct _ir_copy` (ir_emit.c:58-62).
 #[repr(C)]
