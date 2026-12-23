@@ -2151,3 +2151,71 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   必须限定函数区间并核对 opcode/错误串；
   新内核记得补 shim re-export；锁 holder
   可能被服务重启杀掉，每批边界复核 HELD。
+
+- 第 46 轮（2026-12-24 04:38–06:33 CST）：10 批 +
+  合并 + 台账，每批一验证一推送，只推
+  refactor/pure-rust。锁开工验证 HELD（holder
+  04:38 起）；批次 6 验证等待中服务重启丢锁，
+  树完好，06:11 重拿并验证 HELD 后重跑验证
+  （构建 7 秒增量，VPS 树重启前已同步）。
+  主线 R570–R572 轮中推送，06:24 检查点双亲
+  合并 c4b1ff9（零冲突，emit 改动经 rename
+  落入 crates/opcache，README 纯 Rust 状态
+  更新 R572）；合并验证构建 70 秒、等锁 0、
+  冒烟 8 行一致、offset2960 40 个双边一致
+  （39/0/1 跳）。合并后零落后、领先 366；
+  下个检查点约 08:24 合并 R573+。VPS 构建
+  68–72 秒；等锁批次 2 为 1965 秒、批次 3
+  为 1485 秒、批次 6 同步被拒 6 次后等锁
+  584 秒，其余 0，未并发。VPS 剩 12–14G、
+  target 1.1G；sccache 不开。php -m 差仅
+  oracle 缺 apcu/imagick/redis，Rust 侧 71
+  模块。zend-type-core 单测 83→93。
+  批次 1：Exception construct spec/失败门/
+  zero-lineno（83→84；首版正则只匹配 1 处、
+  部分应用后 fixup 补齐）。冒烟 19 行、
+  offset2720 40 个（37/1 双边同失败/2 跳）。
+  368d9c7。
+  批次 2：getter none-args/unwrap/addref
+  （84→85）。冒烟 24 行、offset2760 40 个
+  （35/4 双边同失败/1 跳）。934a2a3。
+  批次 3：getPrevious addref（85→86；单测
+  名重名改名）。冒烟 15 行、offset2800 40/40。
+  54e3585。
+  批次 4：save/restore/clear/handle 判定
+  （86→87）。冒烟 3 行、offset2840 40 个
+  （37/3 双边同失败）。3783188。
+  批次 5：throw_exception_internal 判定
+  （87→88）。冒烟 2 行、offset2880 40 个
+  （39/0/1 跳）。b690b18。
+  批次 6：default-new trace/location 判定
+  （88→89）。冒烟 8 行、offset2920 40/40。
+  54593a0。
+  批次 7：register 字面量/throw 判定
+  （89→90）。冒烟 31 行、offset3000 40 个
+  （37/2 双边同失败/1 跳）。566f732。
+  批次 8：set_previous chain 判定（90→91）。
+  冒烟 3 行、offset3040 40 个（37/1/2 跳）。
+  df694cb。
+  批次 9：Uncaught 格式/exit-ce（91→92）。
+  冒烟 6 行双边同 255、offset3080 40 个
+  （39/1 双边同失败）。1a0dc77。
+  批次 10：exception_error tostring 门
+  （92→93）。冒烟 1 行、offset3120 40 个
+  （36/0/4 跳）。95d1116。
+  度量：unsafe 101,664→101,680、extern "C"
+  99,638 不变、*mut 534,939→535,025（上升
+  为合并 R570–R572 JIT emit 带入，改造本身
+  持平）；forbid crate 11 个，crate 总数 86。
+  收益在 zend_exceptions 剩余判定整批移入
+  零 unsafe 核心。
+  下一步：约 08:24 CST 检查点合并 R573+
+  （双亲，新 src/ext_* 迁入已拆 crate）；VPS
+  统一脚本验证走共享锁排队、sccache 不开、
+  留意 target 清理（VPS 剩约 13G）；zend
+  剩余试点（zend_exceptions arginfo/其余、
+  zend_errors/zend_execute 判定），或 zend
+  类型层 safe 化设计（单独成轮）。正则替换
+  必须限定函数区间并核对 opcode/错误串；
+  新内核记得补 shim re-export；锁 holder
+  可能被服务重启杀掉，每批边界复核 HELD。
