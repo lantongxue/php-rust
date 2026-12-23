@@ -2640,16 +2640,13 @@ pub unsafe extern "C" fn zend_exception_set_previous(
             1 as ::core::ffi::c_int != 0,
             &raw mut rv,
         ) as *mut zval;
-        if (zval_get_type(ancestor) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::exception_unwrap_reference(zval_get_type(ancestor) as ::core::ffi::c_int) {
             ancestor = &raw mut (*(*ancestor).value.ref_0).val as *mut zval;
         }
         while crate::zend_type_core::exception_ancestor_is_object(
             zval_get_type(ancestor) as ::core::ffi::c_int,
         ) {
-            if (*ancestor).value.obj == (*ex).value.obj {
+            if crate::zend_type_core::exception_ancestor_cycle((*ancestor).value.obj == (*ex).value.obj) {
                 zend_object_release(add_previous);
                 return;
             }
@@ -2661,10 +2658,7 @@ pub unsafe extern "C" fn zend_exception_set_previous(
                 1 as ::core::ffi::c_int != 0,
                 &raw mut rv,
             ) as *mut zval;
-            if (zval_get_type(ancestor) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::exception_unwrap_reference(zval_get_type(ancestor) as ::core::ffi::c_int) {
                 ancestor = &raw mut (*(*ancestor).value.ref_0).val as *mut zval;
             }
         }
@@ -2677,10 +2671,7 @@ pub unsafe extern "C" fn zend_exception_set_previous(
             1 as ::core::ffi::c_int != 0,
             &raw mut rv,
         ) as *mut zval;
-        if (zval_get_type(previous) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::exception_unwrap_reference(zval_get_type(previous) as ::core::ffi::c_int) {
             previous = &raw mut (*(*previous).value.ref_0).val as *mut zval;
         }
         if crate::zend_type_core::exception_previous_is_null(
@@ -2697,7 +2688,7 @@ pub unsafe extern "C" fn zend_exception_set_previous(
             return;
         }
         ex = previous;
-        if !((*ex).value.obj != add_previous) {
+        if !crate::zend_type_core::exception_chain_continue((*ex).value.obj == add_previous) {
             break;
         }
     }

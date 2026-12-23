@@ -3673,6 +3673,16 @@ pub fn throw_error_update_severity(has_ce: bool, is_error_exception: bool) -> bo
     has_ce && is_error_exception
 }
 
+
+/// zend_exception_set_previous chain walk: ancestor
+/// cycle detection and loop continuation.
+pub fn exception_ancestor_cycle(same_object: bool) -> bool {
+    same_object
+}
+pub fn exception_chain_continue(same_object: bool) -> bool {
+    !same_object
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5431,5 +5441,13 @@ mod tests {
         assert!(rm(true) && !rm(false));
         assert!(us(true, true) && !us(true, false)
             && !us(false, true));
+    }
+
+    #[test]
+    fn exception_chain_vectors() {
+        use super::{exception_ancestor_cycle as c,
+            exception_chain_continue as k};
+        assert!(c(true) && !c(false));
+        assert!(!k(true) && k(false));
     }
 }
