@@ -9924,206 +9924,40 @@ pub unsafe extern "C" fn _is_numeric_string_ex(
     mut oflow_info: *mut ::core::ffi::c_int,
     mut trailing_data: *mut bool,
 ) -> uint8_t {
-    let mut current_block: u64;
-    let mut ptr: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut digits: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut dp_or_e: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut local_dval: ::core::ffi::c_double = 0.0f64;
-    let mut type_0: uint8_t = 0;
-    let mut tmp_lval: zend_ulong = 0 as zend_ulong;
-    let mut neg: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if length == 0 {
-        return 0 as uint8_t;
-    }
+    // pure-Rust line: logic in forbid zend_numeric_string_core;
+    // zend_strtod passed in as a closure.
+    let bytes: &[u8] = ::core::slice::from_raw_parts(str as *const u8, length);
+    let strtod = |start: usize| -> (::core::ffi::c_double, usize) {
+        let mut endptr: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
+        let v = zend_strtod(str.offset(start as isize), &raw mut endptr);
+        (v, endptr.offset_from(str) as usize)
+    };
+    let result = crate::zend_numeric_string_core::is_numeric_string_ex(
+        bytes,
+        !dval.is_null(),
+        allow_errors,
+        &strtod,
+    );
     if !oflow_info.is_null() {
-        *oflow_info = 0 as ::core::ffi::c_int;
+        if let Some(v) = result.oflow_info {
+            *oflow_info = v;
+        }
     }
     if !trailing_data.is_null() {
-        *trailing_data = false_0 != 0;
-    }
-    while *str as ::core::ffi::c_int == ' ' as i32
-        || *str as ::core::ffi::c_int == '\t' as i32
-        || *str as ::core::ffi::c_int == '\n' as i32
-        || *str as ::core::ffi::c_int == '\r' as i32
-        || *str as ::core::ffi::c_int == '\u{b}' as i32
-        || *str as ::core::ffi::c_int == '\u{c}' as i32
-    {
-        str = str.offset(1);
-        length = length.wrapping_sub(1);
-    }
-    ptr = str;
-    if *ptr as ::core::ffi::c_int == '-' as i32 {
-        neg = 1 as ::core::ffi::c_int;
-        ptr = ptr.offset(1);
-    } else if *ptr as ::core::ffi::c_int == '+' as i32 {
-        ptr = ptr.offset(1);
-    }
-    if *ptr as ::core::ffi::c_int >= '0' as i32
-        && *ptr as ::core::ffi::c_int <= '9' as i32
-    {
-        while *ptr as ::core::ffi::c_int == '0' as i32 {
-            ptr = ptr.offset(1);
-        }
-        type_0 = IS_LONG as uint8_t;
-        current_block = 11042950489265723346;
-    } else if *ptr as ::core::ffi::c_int == '.' as i32
-        && (*ptr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            >= '0' as i32
-            && *ptr.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                <= '9' as i32)
-    {
-        current_block = 8028079373048471178;
-    } else {
-        return 0 as uint8_t
-    }
-    loop {
-        match current_block {
-            11042950489265723346 => {
-                if !(digits >= MAX_LENGTH_OF_LONG
-                    && (!dval.is_null() || allow_errors as ::core::ffi::c_int != 0))
-                {
-                    current_block = 7897494190774984906;
-                } else {
-                    current_block = 18153031941552419006;
-                }
-            }
-            _ => {
-                type_0 = IS_DOUBLE as uint8_t;
-                if !dval.is_null() {
-                    local_dval = zend_strtod(str, &raw mut ptr);
-                    break;
-                } else {
-                    if !(!allow_errors && dp_or_e != -(1 as ::core::ffi::c_int)) {
-                        break;
-                    }
-                    let fresh3 = ptr;
-                    ptr = ptr.offset(1);
-                    dp_or_e = if *fresh3 as ::core::ffi::c_int == '.' as i32 {
-                        1 as ::core::ffi::c_int
-                    } else {
-                        2 as ::core::ffi::c_int
-                    };
-                }
-                current_block = 7897494190774984906;
-            }
-        }
-        match current_block {
-            7897494190774984906 => {
-                if *ptr as ::core::ffi::c_int >= '0' as i32
-                    && *ptr as ::core::ffi::c_int <= '9' as i32
-                {
-                    tmp_lval = tmp_lval
-                        .wrapping_mul(10 as zend_ulong)
-                        .wrapping_add(*ptr as zend_ulong)
-                        .wrapping_sub('0' as i32 as zend_ulong);
-                    digits += 1;
-                    ptr = ptr.offset(1);
-                    current_block = 11042950489265723346;
-                    continue;
-                } else {
-                    if *ptr as ::core::ffi::c_int == '.' as i32
-                        && dp_or_e < 1 as ::core::ffi::c_int
-                    {
-                        current_block = 8028079373048471178;
-                        continue;
-                    }
-                    if (*ptr as ::core::ffi::c_int == 'e' as i32
-                        || *ptr as ::core::ffi::c_int == 'E' as i32)
-                        && dp_or_e < 2 as ::core::ffi::c_int
-                    {
-                        let mut e: *const ::core::ffi::c_char = ptr
-                            .offset(1 as ::core::ffi::c_int as isize);
-                        if *e as ::core::ffi::c_int == '-' as i32
-                            || *e as ::core::ffi::c_int == '+' as i32
-                        {
-                            let fresh2 = e;
-                            e = e.offset(1);
-                            ptr = fresh2;
-                        }
-                        if *e as ::core::ffi::c_int >= '0' as i32
-                            && *e as ::core::ffi::c_int <= '9' as i32
-                        {
-                            current_block = 8028079373048471178;
-                            continue;
-                        }
-                    }
-                }
-            }
-            _ => {}
-        }
-        if !(digits >= MAX_LENGTH_OF_LONG) {
-            break;
-        }
-        if !oflow_info.is_null() {
-            *oflow_info = if *str as ::core::ffi::c_int == '-' as i32 {
-                -(1 as ::core::ffi::c_int)
-            } else {
-                1 as ::core::ffi::c_int
-            };
-        }
-        dp_or_e = -(1 as ::core::ffi::c_int);
-        current_block = 8028079373048471178;
-    }
-    if ptr != str.offset(length as isize) {
-        let mut endptr: *const ::core::ffi::c_char = ptr;
-        while *endptr as ::core::ffi::c_int == ' ' as i32
-            || *endptr as ::core::ffi::c_int == '\t' as i32
-            || *endptr as ::core::ffi::c_int == '\n' as i32
-            || *endptr as ::core::ffi::c_int == '\r' as i32
-            || *endptr as ::core::ffi::c_int == '\u{b}' as i32
-            || *endptr as ::core::ffi::c_int == '\u{c}' as i32
-        {
-            endptr = endptr.offset(1);
-            length = length.wrapping_sub(1);
-        }
-        if ptr != str.offset(length as isize) {
-            if !allow_errors {
-                return 0 as uint8_t;
-            }
-            if !trailing_data.is_null() {
-                *trailing_data = true_0 != 0;
-            }
+        if let Some(v) = result.trailing_data {
+            *trailing_data = v;
         }
     }
-    if type_0 as ::core::ffi::c_int == IS_LONG {
-        if digits == MAX_LENGTH_OF_LONG - 1 as ::core::ffi::c_int {
-            let mut cmp: ::core::ffi::c_int = strcmp(
-                ptr.offset(-digits as isize) as *const ::core::ffi::c_char,
-                &raw const long_min_digits as *const ::core::ffi::c_char,
-            );
-            if !(cmp < 0 as ::core::ffi::c_int
-                || cmp == 0 as ::core::ffi::c_int
-                    && *str as ::core::ffi::c_int == '-' as i32)
-            {
-                if !dval.is_null() {
-                    *dval = zend_strtod(
-                        str,
-                        ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
-                    );
-                }
-                if !oflow_info.is_null() {
-                    *oflow_info = if *str as ::core::ffi::c_int == '-' as i32 {
-                        -(1 as ::core::ffi::c_int)
-                    } else {
-                        1 as ::core::ffi::c_int
-                    };
-                }
-                return IS_DOUBLE as uint8_t;
-            }
-        }
+    if result.type_ == crate::zend_numeric_string_core::IS_LONG {
         if !lval.is_null() {
-            if neg != 0 {
-                tmp_lval = tmp_lval.wrapping_neg();
-            }
-            *lval = tmp_lval as zend_long;
+            *lval = result.lval;
         }
-        return IS_LONG as uint8_t;
-    } else {
+    } else if result.type_ == crate::zend_numeric_string_core::IS_DOUBLE {
         if !dval.is_null() {
-            *dval = local_dval;
+            *dval = result.dval;
         }
-        return IS_DOUBLE as uint8_t;
-    };
+    }
+    return result.type_;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_memnstr_ex_pre(
