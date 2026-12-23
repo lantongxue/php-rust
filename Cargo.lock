@@ -109,11 +109,13 @@ dependencies = [
  "php-c2rust-fpm",
  "php-c2rust-imagick",
  "php-c2rust-intl",
+ "php-c2rust-json",
  "php-c2rust-lexbor",
  "php-c2rust-lexbor-encoding-multi",
  "php-c2rust-lexbor-encoding-single",
  "php-c2rust-lexbor-html",
  "php-c2rust-lexbor-unicode",
+ "php-c2rust-pcre",
  "php-c2rust-phpdbg",
  "php-c2rust-redis",
  "php-c2rust-standard",
@@ -277,6 +279,13 @@ name = "php-c2rust-intl"
 version = "0.1.0"
 
 [[package]]
+name = "php-c2rust-json"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "php-c2rust-ldap"
 version = "0.1.0"
 
@@ -337,6 +346,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-c2rust-pcntl"
+version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-pcre"
 version = "0.1.0"
 
 [[package]]

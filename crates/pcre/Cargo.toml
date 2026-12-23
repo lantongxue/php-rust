@@ -1,0 +1,12 @@
+[package]
+name = "php-c2rust-pcre"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/pcre translation (1 TU) split out of the main crate into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: PCRE2 10.44 (link lines still in root build.rs)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_pcre"
+path = "src/lib.rs"
+
+[dependencies]

@@ -528,3 +528,9 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   C locale 行为、不替换。构建 RC=0 2m32s、冒烟逐字节
   一致、ctype .phpt 40/40 双边一致、php -m 71 模块；
   crate 总数 74 → 75。
+  批次 7：json（4 TU，libc 依赖随迁）/pcre（1 TU，PCRE2
+  link 行暂留根 build.rs，其还管 fcontext asm 与
+  export-dynamic）自主 crate src/ 拆为独立 crate；首构建
+  json 缺 libc 依赖 E0433、补后 RC=0；冒烟逐字节一致、
+  json .phpt 40（38 过/2 跳）、pcre 40/40 双边一致、
+  php -m 71 模块；crate 总数 75 → 77。

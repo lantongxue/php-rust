@@ -10,7 +10,7 @@ license = "PHP-3.01"
 # extension modules live in crates/ext (php-c2rust-ext); the main
 # crate is back to its round-19 size. See crates/ext/src/lib.rs.
 [workspace]
-members = [".", "crates/hash-algorithms", "crates/calendar-algorithms", "crates/random-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/quoted-printable", "crates/uuencode", "crates/metaphone", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm", "crates/apcu", "crates/imagick", "crates/calendar", "crates/sysvmsg", "crates/sysvsem", "crates/sysvshm", "crates/shmop", "crates/gettext", "crates/enchant", "crates/tidy", "crates/iconv", "crates/bz2", "crates/ftp", "crates/zip", "crates/exif", "crates/gmp", "crates/posix", "crates/simplexml", "crates/xmlreader", "crates/xmlwriter", "crates/ldap", "crates/pgsql", "crates/snmp", "crates/sqlite3", "crates/gd", "crates/odbc", "crates/pcntl", "crates/ffi", "crates/readline", "crates/sodium", "crates/tokenizer", "crates/xml", "crates/xsl", "crates/libxml", "crates/curl", "crates/filter", "crates/zlib", "crates/session", "crates/sockets", "crates/openssl", "crates/soap", "crates/phar", "crates/mysqli", "crates/dba", "crates/fileinfo", "crates/bcmath", "crates/mysqlnd", "crates/pdo", "crates/lexbor-ext", "crates/dom", "crates/mbstring", "crates/ctype"]
+members = [".", "crates/hash-algorithms", "crates/calendar-algorithms", "crates/random-algorithms", "crates/password-kdf", "crates/ext", "crates/lexbor", "crates/lexbor-unicode", "crates/lexbor-encoding-multi", "crates/lexbor-encoding-single", "crates/uriparser", "crates/lexbor-html", "crates/intl", "crates/date", "crates/standard", "crates/redis", "crates/quoted-printable", "crates/uuencode", "crates/metaphone", "crates/dl_test", "crates/skeleton", "crates/zend_test", "crates/phpdbg", "crates/fpm", "crates/apcu", "crates/imagick", "crates/calendar", "crates/sysvmsg", "crates/sysvsem", "crates/sysvshm", "crates/shmop", "crates/gettext", "crates/enchant", "crates/tidy", "crates/iconv", "crates/bz2", "crates/ftp", "crates/zip", "crates/exif", "crates/gmp", "crates/posix", "crates/simplexml", "crates/xmlreader", "crates/xmlwriter", "crates/ldap", "crates/pgsql", "crates/snmp", "crates/sqlite3", "crates/gd", "crates/odbc", "crates/pcntl", "crates/ffi", "crates/readline", "crates/sodium", "crates/tokenizer", "crates/xml", "crates/xsl", "crates/libxml", "crates/curl", "crates/filter", "crates/zlib", "crates/session", "crates/sockets", "crates/openssl", "crates/soap", "crates/phar", "crates/mysqli", "crates/dba", "crates/fileinfo", "crates/bcmath", "crates/mysqlnd", "crates/pdo", "crates/lexbor-ext", "crates/dom", "crates/mbstring", "crates/ctype", "crates/json", "crates/pcre"]
 
 [lib]
 name = "php_c2rust"
@@ -46,6 +46,8 @@ php-random-algorithms = { path = "crates/random-algorithms" }
 libc = "0.2"
 php-c2rust-ext = { path = "crates/ext" }
 php-c2rust-ctype = { path = "crates/ctype" } # pure-Rust line round 11
+php-c2rust-pcre = { path = "crates/pcre" }
+php-c2rust-json = { path = "crates/json" }
 # Round 501: lexbor encoding/url/unicode/punycode. The generated data
 # tables (unicode res.h 206,549 C lines, encoding multi.c 298,309,
 # single.c 13,748) translate to ~694k lines of Rust statics; in

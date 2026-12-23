@@ -131,11 +131,11 @@ pub mod ext_uri_uri_parser_php_parse_url;
 pub mod ext_uri_uri_parser_rfc3986;
 pub mod ext_uri_uri_parser_whatwg;
 pub use php_c2rust_ctype::ext_ctype; // pure-Rust line: crates/ctype
-pub mod ext_json;
-pub mod ext_json_encoder;
-pub mod ext_json_parser;
-pub mod ext_json_scanner;
-pub mod ext_pcre;
+pub use php_c2rust_json::ext_json; // pure-Rust line: crates/json
+pub use php_c2rust_json::ext_json_encoder; // pure-Rust line: crates/json
+pub use php_c2rust_json::ext_json_parser; // pure-Rust line: crates/json
+pub use php_c2rust_json::ext_json_scanner; // pure-Rust line: crates/json
+pub use php_c2rust_pcre::ext_pcre; // pure-Rust line: crates/pcre
 pub mod ext_reflection;
 pub mod zend_alloc_shim;
 pub mod zend_alloc_shim_generated;
