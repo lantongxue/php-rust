@@ -985,6 +985,372 @@ pub fn lcfirst_byte(byte: u8) -> u8 {
     byte.to_ascii_lowercase()
 }
 
+#[derive(Clone, Copy)]
+pub enum CharMaskWarning {
+    MissingStart,
+    MissingEnd,
+    Descending,
+    Invalid,
+}
+pub fn fill_char_mask(input: &[u8], mask: &mut [u8; 256], mut warn: impl FnMut(CharMaskWarning)) -> bool {
+    mask.fill(0);
+    let mut ok = true;
+    let mut i = 0;
+    while let Some(&byte) = input.get(i) {
+        match &input[i..] {
+            [first, b'.', b'.', last, ..] if first <= last => {
+                mask[usize::from(*first)..=usize::from(*last)].fill(1);
+                i += 4;
+                continue;
+            }
+            [b'.', b'.', ..] => {
+                let warning = if i == 0 {
+                    CharMaskWarning::MissingStart
+                } else if let Some(&end) = input.get(i + 2) {
+                    if input[i - 1] > end {
+                        CharMaskWarning::Descending
+                    } else {
+                        CharMaskWarning::Invalid
+                    }
+                } else {
+                    CharMaskWarning::MissingEnd
+                };
+                warn(warning);
+                ok = false;
+            }
+            _ => mask[usize::from(byte)] = 1,
+        }
+        // Advance one byte after a warning, exactly as for a literal byte.
+        i += 1;
+    }
+    ok
+}
+pub fn trim_bytes(bytes: &[u8], left: bool, right: bool, matches: impl Fn(u8) -> bool) -> &[u8] {
+    let start = if left {
+        bytes.iter().position(|&byte| !matches(byte)).unwrap_or(bytes.len())
+    } else {
+        0
+    };
+    let remaining = &bytes[start..];
+    let end = if right {
+        remaining.iter().rposition(|&byte| !matches(byte)).map_or(0, |i| i + 1)
+    } else {
+        remaining.len()
+    };
+    &remaining[..end]
+}
+pub fn is_default_trim_byte(byte: u8) -> bool {
+    matches!(byte, b' ' | b'\n' | b'\r' | b'\t' | 0x0b | 0)
+}
+pub fn strip_c_slashes_in_place(bytes: &mut [u8]) -> usize {
+    fn hex(byte: u8) -> Option<u8> {
+        match byte {
+            b'0'..=b'9' => Some(byte - b'0'),
+            b'a'..=b'f' => Some(byte - b'a' + 10),
+            b'A'..=b'F' => Some(byte - b'A' + 10),
+            _ => None,
+        }
+    }
+
+    let Some(mut read) = bytes.iter().position(|&byte| byte == b'\\') else {
+        return bytes.len();
+    };
+    let mut written = read;
+    while read < bytes.len() {
+        if bytes[read] != b'\\' {
+            let len = bytes[read..]
+                .iter()
+                .position(|&byte| byte == b'\\')
+                .unwrap_or(bytes.len() - read);
+            bytes.copy_within(read..read + len, written);
+            read += len;
+            written += len;
+            continue;
+        }
+        read += 1;
+        let Some(&first) = bytes.get(read) else {
+            bytes[written] = b'\\';
+            written += 1;
+            break;
+        };
+        read += 1;
+        let byte = match first {
+            b'n' => b'\n',
+            b'r' => b'\r',
+            b'a' => 7,
+            b't' => b'\t',
+            b'v' => 11,
+            b'b' => 8,
+            b'f' => 12,
+            b'x' => {
+                if let Some(first) = bytes.get(read).copied().and_then(hex) {
+                    read += 1;
+                    if let Some(second) = bytes.get(read).copied().and_then(hex) {
+                        read += 1;
+                        (first << 4) | second
+                    } else {
+                        first
+                    }
+                } else {
+                    b'x'
+                }
+            }
+            b'0'..=b'7' => {
+                let mut value = first - b'0';
+                for _ in 0..2 {
+                    let Some(&(next @ b'0'..=b'7')) = bytes.get(read) else { break; };
+                    // PHP keeps only the low byte of a three-digit octal value.
+                    value = value.wrapping_mul(8).wrapping_add(next - b'0');
+                    read += 1;
+                }
+                value
+            }
+            other => other,
+        };
+        bytes[written] = byte;
+        written += 1;
+    }
+    written
+}
+pub fn write_addcslashes(
+    input: &[u8],
+    flags: &[u8; 256],
+    output: &mut [::core::mem::MaybeUninit<u8>],
+) -> usize {
+    let capacity = output.len();
+    let mut tail = output;
+    let mut input = input;
+    while let Some((&byte, rest)) = input.split_first() {
+        if flags[usize::from(byte)] == 0 {
+            // Copy an entire unescaped run rather than writing each byte.
+            let run = 1 + rest
+                .iter()
+                .position(|&b| flags[usize::from(b)] != 0)
+                .unwrap_or(rest.len());
+            tail[..run].write_copy_of_slice(&input[..run]);
+            tail = &mut tail[run..];
+            input = &input[run..];
+            continue;
+        }
+        input = rest;
+        let fixed = match byte {
+            b'\n' => Some(b'n'),
+            b'\t' => Some(b't'),
+            b'\r' => Some(b'r'),
+            7 => Some(b'a'),
+            11 => Some(b'v'),
+            8 => Some(b'b'),
+            12 => Some(b'f'),
+            32..=126 => Some(byte),
+            _ => None,
+        };
+        if let Some(second) = fixed {
+            tail[..2].write_copy_of_slice(&[b'\\', second]);
+            tail = &mut tail[2..];
+        } else {
+            tail[..4].write_copy_of_slice(&[
+                b'\\',
+                b'0' + (byte >> 6),
+                b'0' + ((byte >> 3) & 7),
+                b'0' + (byte & 7),
+            ]);
+            tail = &mut tail[4..];
+        }
+    }
+    tail[0].write(0);
+    capacity - tail.len()
+}
+pub mod stripslashes_bytes {
+    #[inline]
+    fn next_slash(bytes: &[u8]) -> usize {
+        // Check many bytes at once without target-specific intrinsics or alignment
+        // requirements. The word test only detects presence; locate the exact byte
+        // inside a matching block so the result doesn't depend on endianness.
+        const SLASH: u64 = u64::from_ne_bytes([b'\\'; 8]);
+        const LO: u64 = u64::from_ne_bytes([1; 8]);
+        const HI: u64 = u64::from_ne_bytes([0x80; 8]);
+
+        #[inline]
+        fn has_slash(word: [u8; 8]) -> bool {
+            let word = u64::from_ne_bytes(word) ^ SLASH;
+            ((word.wrapping_sub(LO) & !word) & HI) != 0
+        }
+
+        let (blocks, tail) = bytes.as_chunks::<32>();
+        for (index, block) in blocks.iter().enumerate() {
+            let (words, _) = block.as_chunks::<8>();
+            let hit = has_slash(words[0])
+                | has_slash(words[1])
+                | has_slash(words[2])
+                | has_slash(words[3]);
+            if hit {
+                return 32 * index + block.iter().position(|&byte| byte == b'\\').unwrap();
+            }
+        }
+        32 * blocks.len()
+            + tail.iter().position(|&byte| byte == b'\\').unwrap_or(tail.len())
+    }
+
+    pub fn in_place(bytes: &mut [u8]) -> usize {
+        let mut read = next_slash(bytes);
+        let mut written = read;
+        while read < bytes.len() {
+            // Decode one local block before scanning again. This avoids a full
+            // block search for each escape when backslashes are common.
+            let end = read + 32.min(bytes.len() - read);
+            while read < end {
+                let mut byte = bytes[read];
+                read += 1;
+                if byte == b'\\' {
+                    // An unpaired trailing backslash is discarded.
+                    let Some(&escaped) = bytes.get(read) else {
+                        return written;
+                    };
+                    byte = if escaped == b'0' { 0 } else { escaped };
+                    read += 1;
+                }
+                // At least one consumed byte is still ahead of this write.
+                bytes[written] = byte;
+                written += 1;
+            }
+
+            let run = next_slash(&bytes[read..]);
+            if run != 0 {
+                bytes.copy_within(read..read + run, written);
+            }
+            written += run;
+            read += run;
+        }
+        written
+    }
+}
+pub fn count_string_bytes(bytes: &[u8]) -> [i32; 256] {
+    // Preserve the previous release build's signed 32-bit counters.
+    let mut counts = [0i32; 256];
+    for &byte in bytes {
+        let count = &mut counts[usize::from(byte)];
+        *count = count.wrapping_add(1);
+    }
+    counts
+}
+pub fn select_counted_bytes(counts: &[i32; 256], present: bool, output: &mut [u8; 256]) -> usize {
+    let mut len = 0;
+    for (byte, &count) in (0..=u8::MAX).zip(counts) {
+        if (count != 0) == present {
+            output[len] = byte;
+            len += 1;
+        }
+    }
+    len
+}
+pub fn fill_string_pattern(dst: &mut [::core::mem::MaybeUninit<u8>], pattern: &[u8]) {
+    if dst.is_empty() {
+        return;
+    }
+    debug_assert!(!pattern.is_empty());
+    if let [byte] = pattern {
+        dst.fill(::core::mem::MaybeUninit::new(*byte));
+        return;
+    }
+    let mut filled = dst.len().min(pattern.len());
+    dst[..filled].write_copy_of_slice(&pattern[..filled]);
+    while filled < dst.len() {
+        // The initialized prefix starts at the beginning of the pattern.
+        let copy = filled.min(dst.len() - filled);
+        dst.copy_within(..copy, filled);
+        filled += copy;
+    }
+}
+pub fn write_repeated_string(input: &[u8], output: &mut [::core::mem::MaybeUninit<u8>]) {
+    let (nul, bytes) = output.split_last_mut().expect("Zend string terminator");
+    fill_string_pattern(bytes, input);
+    nul.write(0);
+}
+pub fn write_padded_string(
+    input: &[u8],
+    pattern: &[u8],
+    left: usize,
+    output: &mut [::core::mem::MaybeUninit<u8>],
+) {
+
+    let (nul, bytes) = output.split_last_mut().expect("Zend string terminator");
+    let (left_pad, rest) = bytes.split_at_mut(left);
+    let (body, right_pad) = rest.split_at_mut(input.len());
+    fill_string_pattern(left_pad, pattern);
+    body.write_copy_of_slice(input);
+    fill_string_pattern(right_pad, pattern);
+    nul.write(0);
+}
+pub fn word_count_bounds(bytes: &[u8], mask: &[u8; 256]) -> (usize, usize) {
+    let start = usize::from(bytes.first().is_some_and(|&byte| {
+        matches!(byte, b'\'' | b'-') && mask[usize::from(byte)] == 0
+    }));
+    let end = bytes.len()
+        - usize::from(bytes.last() == Some(&b'-') && mask[usize::from(b'-')] == 0);
+    (start, end)
+}
+pub fn word_count_step(
+    bytes: &[u8],
+    mask: &[u8; 256],
+    offset: &mut usize,
+    end: usize,
+    is_alpha: impl Fn(u8) -> bool,
+) -> Option<::core::ops::Range<usize>> {
+    let start = *offset;
+    let len = bytes[start..end]
+        .iter()
+        .take_while(|&&byte| {
+            is_alpha(byte) || mask[usize::from(byte)] != 0 || matches!(byte, b'\'' | b'-')
+        })
+        .count();
+    let stop = start + len;
+    *offset = stop + usize::from(stop < end);
+    (len != 0).then_some(start..stop)
+}
+pub fn substr_compare_start(haystack_len: usize, offset: i64) -> Option<usize> {
+    if offset < 0 {
+        let distance = usize::try_from(offset.unsigned_abs()).unwrap_or(usize::MAX);
+        Some(haystack_len.saturating_sub(distance))
+    } else {
+        usize::try_from(offset).ok().filter(|&start| start <= haystack_len)
+    }
+}
+pub fn substr_compare_ascii_case_insensitive(lhs: &[u8], rhs: &[u8], limit: usize) -> i32 {
+    let lhs = &lhs[..lhs.len().min(limit)];
+    let rhs = &rhs[..rhs.len().min(limit)];
+    let common = lhs.len().min(rhs.len());
+    let prefix = common.min(8);
+    // Small comparisons and early mismatches should not pay for a full block.
+    let byte_difference = |a: &[u8], b: &[u8]| {
+        a.iter().zip(b).find_map(|(&a, &b)| {
+            let diff = i32::from(a.to_ascii_lowercase()) - i32::from(b.to_ascii_lowercase());
+            (diff != 0).then_some(diff)
+        })
+    };
+    if let Some(diff) = byte_difference(&lhs[..prefix], &rhs[..prefix]) {
+        return diff;
+    }
+    let (left, left_tail) = lhs[prefix..common].as_chunks::<32>();
+    let (right, right_tail) = rhs[prefix..common].as_chunks::<32>();
+    for (a, b) in left.iter().zip(right) {
+        // Accumulate all folded-byte differences in a block so the compiler
+        // can compare the block together. Recover the first exact difference.
+        let any = a.iter().zip(b).fold(0, |acc, (&x, &y)| {
+            acc | (x.to_ascii_lowercase() ^ y.to_ascii_lowercase())
+        });
+        if any != 0 {
+            return byte_difference(a, b).expect("different folded bytes");
+        }
+    }
+    if let Some(diff) = byte_difference(left_tail, right_tail) {
+        return diff;
+    }
+    match lhs.len().cmp(&rhs.len()) {
+        ::core::cmp::Ordering::Less => -1,
+        ::core::cmp::Ordering::Equal => 0,
+        ::core::cmp::Ordering::Greater => 1,
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;

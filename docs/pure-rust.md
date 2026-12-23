@@ -584,3 +584,16 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   256 值全量断言）；构建 RC=0、冒烟逐字节一致（含
   256 字节 ucfirst/lcfirst 全量）、standard .phpt
   offset80 40/40 双边一致、php -m 71 模块。
+  批次 6：适配文件内 15 个已 forbid 的安全助手迁入
+  string_codec_core（fill_char_mask/CharMaskWarning、
+  trim_bytes、is_default_trim_byte、strip_c_slashes_in_place、
+  write_addcslashes、stripslashes_bytes、count_string_bytes、
+  select_counted_bytes、fill_string_pattern、
+  write_repeated_string、write_padded_string、
+  word_count_bounds/step、substr_compare_start/
+  ascii_case_insensitive；首构建 CharMaskWarning 的 derive
+  遗留在适配文件报错、随迁修复）；构建 RC=0、单测 15
+  通过、冒烟逐字节一致（trim/addcslashes/stripcslashes/
+  count_chars/str_repeat/str_pad/str_word_count/
+  substr_compare/charmask 警告）、standard .phpt
+  offset120 40/40 双边一致、php -m 71 模块。
