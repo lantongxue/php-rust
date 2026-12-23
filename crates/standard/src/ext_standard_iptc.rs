@@ -2575,59 +2575,19 @@ pub unsafe extern "C" fn zif_iptcparse(
         }
         return;
     }
-    buffer = str as *mut ::core::ffi::c_uchar;
-    while inx < str_len {
-        if *buffer.offset(inx as isize) as ::core::ffi::c_int == 0x1c as ::core::ffi::c_int
-            && (*buffer.offset(inx.wrapping_add(1 as size_t) as isize) as ::core::ffi::c_int
-                == 0x1 as ::core::ffi::c_int
-                || *buffer.offset(inx.wrapping_add(1 as size_t) as isize) as ::core::ffi::c_int
-                    == 0x2 as ::core::ffi::c_int)
-        {
-            break;
-        }
-        inx = inx.wrapping_add(1);
+    // Tag scan lives in the forbid image_core; this adapter builds
+    // the "%d#%03d" keyed array in tag order, or false when empty.
+    let src = ::core::slice::from_raw_parts(str as *const u8, str_len);
+    let tags = crate::image_core::iptc_parse(src);
+    if tags.is_empty() {
+        (*return_value).u1.type_info = IS_FALSE as uint32_t;
+        return;
     }
-    while inx < str_len {
-        let fresh3 = inx;
-        inx = inx.wrapping_add(1);
-        if *buffer.offset(fresh3 as isize) as ::core::ffi::c_int != 0x1c as ::core::ffi::c_int {
-            break;
-        }
-        if inx.wrapping_add(4 as size_t) >= str_len {
-            break;
-        }
-        let fresh4 = inx;
-        inx = inx.wrapping_add(1);
-        dataset = *buffer.offset(fresh4 as isize);
-        let fresh5 = inx;
-        inx = inx.wrapping_add(1);
-        recnum = *buffer.offset(fresh5 as isize);
-        if *buffer.offset(inx as isize) as ::core::ffi::c_int
-            & 0x80 as ::core::ffi::c_int as ::core::ffi::c_uchar as ::core::ffi::c_int
-            != 0
-        {
-            if inx.wrapping_add(6 as size_t) >= str_len {
-                break;
-            }
-            len = (((*buffer.offset(inx.wrapping_add(2 as size_t) as isize) as zend_long)
-                << 24 as ::core::ffi::c_int)
-                + ((*buffer.offset(inx.wrapping_add(3 as size_t) as isize) as zend_long)
-                    << 16 as ::core::ffi::c_int)
-                + ((*buffer.offset(inx.wrapping_add(4 as size_t) as isize) as zend_long)
-                    << 8 as ::core::ffi::c_int)
-                + *buffer.offset(inx.wrapping_add(5 as size_t) as isize) as zend_long)
-                as size_t;
-            inx = inx.wrapping_add(6 as size_t);
-        } else {
-            len = ((*buffer.offset(inx as isize) as ::core::ffi::c_ushort as ::core::ffi::c_int)
-                << 8 as ::core::ffi::c_int
-                | *buffer.offset(inx.wrapping_add(1 as size_t) as isize) as ::core::ffi::c_ushort
-                    as ::core::ffi::c_int) as size_t;
-            inx = inx.wrapping_add(2 as size_t);
-        }
-        if len > str_len || inx.wrapping_add(len) > str_len {
-            break;
-        }
+    let mut __arr_0: *mut zend_array = _zend_new_array(0 as uint32_t) as *mut zend_array;
+    let mut __z_0: *mut zval = return_value;
+    (*__z_0).value.arr = __arr_0 as *mut zend_array;
+    (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
+    for (dataset, recnum, start, end) in tags {
         ap_php_snprintf(
             &raw mut key as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t,
@@ -2635,35 +2595,13 @@ pub unsafe extern "C" fn zif_iptcparse(
             dataset as ::core::ffi::c_uint,
             recnum as ::core::ffi::c_uint,
         );
-        if tagsfound == 0 as ::core::ffi::c_uint {
-            let mut __arr_0: *mut zend_array = if 0 != 0 {
-                if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
-                    _zend_new_array_0() as *mut zend_array
-                } else {
-                    _zend_new_array(0 as uint32_t) as *mut zend_array
-                }
-            } else {
-                _zend_new_array(0 as uint32_t) as *mut zend_array
-            };
-            let mut __z_0: *mut zval = return_value;
-            (*__z_0).value.arr = __arr_0 as *mut zend_array;
-            (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-        }
         element = zend_hash_str_find(
             (*return_value).value.arr,
             &raw mut key as *mut ::core::ffi::c_char,
             strlen(&raw mut key as *mut ::core::ffi::c_char),
         ) as *mut zval;
         if element.is_null() {
-            let mut __arr_1: *mut zend_array = if 0 != 0 {
-                if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
-                    _zend_new_array_0() as *mut zend_array
-                } else {
-                    _zend_new_array(0 as uint32_t) as *mut zend_array
-                }
-            } else {
-                _zend_new_array(0 as uint32_t) as *mut zend_array
-            };
+            let mut __arr_1: *mut zend_array = _zend_new_array(0 as uint32_t) as *mut zend_array;
             let mut __z_1: *mut zval = &raw mut values;
             (*__z_1).value.arr = __arr_1 as *mut zend_array;
             (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
@@ -2676,15 +2614,9 @@ pub unsafe extern "C" fn zif_iptcparse(
         }
         add_next_index_stringl(
             element,
-            (buffer as *mut ::core::ffi::c_char).offset(inx as isize),
-            len,
+            (str as *mut ::core::ffi::c_char).offset(start as isize),
+            (end - start) as size_t,
         );
-        inx = inx.wrapping_add(len);
-        tagsfound = tagsfound.wrapping_add(1);
-    }
-    if tagsfound == 0 {
-        (*return_value).u1.type_info = IS_FALSE as uint32_t;
-        return;
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

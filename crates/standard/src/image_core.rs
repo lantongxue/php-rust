@@ -114,6 +114,59 @@ pub fn swf_dim(a: &[u8]) -> GfxInfo {
     }
 }
 
+
+/// iptcparse scan: find the first 0x1c tag marker (record 1 or 2),
+/// then walk dataset blocks. Returns (first, second, value range)
+/// per tag in order; the adapter builds the "%d#%03d" keyed array
+/// (C names the bytes dataset/recnum in that order) or false when
+/// empty. The initial scan reads one byte past a trailing 0x1c in
+/// C (the zend_string NUL terminator); that byte is 0 here.
+pub fn iptc_parse(src: &[u8]) -> Vec<(u8, u8, usize, usize)> {
+    let str_len = src.len();
+    let at = |i: usize| -> u8 { src.get(i).copied().unwrap_or(0) };
+    let mut inx = 0usize;
+    while inx < str_len {
+        if src[inx] == 0x1c && (at(inx + 1) == 0x1 || at(inx + 1) == 0x2) {
+            break;
+        }
+        inx += 1;
+    }
+    let mut tags = Vec::new();
+    while inx < str_len {
+        if src[inx] != 0x1c {
+            break;
+        }
+        inx += 1;
+        if inx + 4 >= str_len {
+            break;
+        }
+        let dataset = src[inx];
+        inx += 1;
+        let recnum = src[inx];
+        inx += 1;
+        let len: usize;
+        if src[inx] & 0x80 != 0 {
+            if inx + 6 >= str_len {
+                break;
+            }
+            len = ((src[inx + 2] as i64) << 24)
+                .wrapping_add((src[inx + 3] as i64) << 16)
+                .wrapping_add((src[inx + 4] as i64) << 8)
+                .wrapping_add(src[inx + 5] as i64) as usize;
+            inx += 6;
+        } else {
+            len = (((src[inx] as u16) << 8) | src[inx + 1] as u16) as usize;
+            inx += 2;
+        }
+        if len > str_len || inx + len > str_len {
+            break;
+        }
+        tags.push((dataset, recnum, inx, inx + len));
+        inx += len;
+    }
+    tags
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -175,5 +228,28 @@ mod tests {
         let s = swf_dim(&a);
         assert_eq!((s.width, s.height), (100, 60));
         assert_eq!(swf_get_bits(&[0b1010_0000], 0, 4), 0b1010);
+    }
+
+    #[test]
+    fn iptc_rules() {
+        // junk prefix, two tags (one repeated key), extended length
+        let mut d = b"junk".to_vec();
+        d.extend([0x1c, 2, 5, 0, 3]);
+        d.extend(b"abc");
+        d.extend([0x1c, 2, 5, 0, 2]);
+        d.extend(b"de");
+        d.extend([0x1c, 1, 90, 0x80, 0, 0, 0, 0, 4]);
+        d.extend(b"wxyz");
+        assert_eq!(
+            iptc_parse(&d),
+            vec![(2, 5, 9, 12), (2, 5, 17, 19), (1, 90, 28, 32)]
+        );
+        assert!(iptc_parse(b"no tags here").is_empty());
+        assert!(iptc_parse(&[0x1c]).is_empty());
+        // truncated value breaks the walk, earlier tags kept
+        let mut d = vec![0x1c, 2, 0, 0, 1, b'a', 0x1c, 2, 1, 0, 9, b'b'];
+        assert_eq!(iptc_parse(&d), vec![(2, 0, 5, 6)]);
+        d.truncate(5);
+        assert!(iptc_parse(&d).is_empty());
     }
 }
