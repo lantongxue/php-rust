@@ -11841,23 +11841,19 @@ pub unsafe extern "C" fn zif_quotemeta(
         0 as size_t,
         0 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    p = &raw mut (*old).val as *mut ::core::ffi::c_char;
-    q = &raw mut (*str).val as *mut ::core::ffi::c_char;
-    while p != old_end {
-        c = *p;
-        match c as ::core::ffi::c_int {
-            46 | 92 | 43 | 42 | 63 | 91 | 94 | 93 | 36 | 40 | 41 => {
-                let fresh78 = q;
-                q = q.offset(1);
-                *fresh78 = '\\' as i32 as ::core::ffi::c_char;
-            }
-            _ => {}
-        }
-        let fresh79 = q;
-        q = q.offset(1);
-        *fresh79 = c;
-        p = p.offset(1);
-    }
+    // Pure-Rust line: quotemeta loop lives in string_codec_core.
+    q = (&raw mut (*str).val as *mut ::core::ffi::c_char).offset(
+        crate::string_codec_core::write_quotemeta(
+            ::core::slice::from_raw_parts(
+                &raw mut (*old).val as *const ::core::ffi::c_char as *const u8,
+                (*old).len,
+            ),
+            ::core::slice::from_raw_parts_mut(
+                &raw mut (*str).val as *mut ::core::ffi::c_char as *mut u8,
+                (*old).len * 2,
+            ),
+        ) as isize,
+    );
     *q = '\0' as i32 as ::core::ffi::c_char;
     let mut __z_1: *mut zval = return_value;
     let mut __s_0: *mut zend_string = zend_string_truncate(
@@ -12371,18 +12367,14 @@ pub unsafe extern "C" fn zif_ucwords(
     ) as *mut zend_string;
     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
-    r = &raw mut (*(*return_value).value.str_0).val as *mut ::core::ffi::c_char;
-    *r = zend_toupper_map[*r as ::core::ffi::c_uchar as usize] as ::core::ffi::c_char;
-    r_end = r
-        .offset((*(*return_value).value.str_0).len as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize));
-    while r < r_end as *mut ::core::ffi::c_char {
-        let fresh80 = r;
-        r = r.offset(1);
-        if mask[*fresh80 as ::core::ffi::c_uchar as usize] != 0 {
-            *r = zend_toupper_map[*r as ::core::ffi::c_uchar as usize] as ::core::ffi::c_char;
-        }
-    }
+    // Pure-Rust line: ucwords loop lives in string_codec_core.
+    crate::string_codec_core::ucwords_in_place(
+        ::core::slice::from_raw_parts_mut(
+            &raw mut (*(*return_value).value.str_0).val as *mut ::core::ffi::c_char as *mut u8,
+            (*(*return_value).value.str_0).len,
+        ),
+        &mask,
+    );
 }
 use crate::byte_map_core;
 

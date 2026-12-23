@@ -619,3 +619,10 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   长度 0..300 往返 + strict 边界逐字节一致、standard .phpt
   offset200 40/40 双边一致、php -m 71 模块。度量 unsafe
   101,441 → 101,444（forbid/注释字样）、extern "C"/*mut 持平。
+  批次 3：quotemeta/ucwords 内核抽入 string_codec_core
+  （forbid，单测 15 → 16，期望值 oracle 实测；ucwords 用
+  ASCII toupper 映射与 zend_toupper_map 一致），zif 适配层
+  只剩分配+调用。构建 RC=0、冒烟全 256 字节 quotemeta +
+  ucwords 分隔符组合逐字节一致、standard .phpt offset240
+  40/40 双边一致、php -m 71 模块。度量持平（适配文件
+  ext_standard_string.rs 被 grep -I 判 binary 不计入）。

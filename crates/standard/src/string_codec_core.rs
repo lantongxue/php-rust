@@ -1351,6 +1351,36 @@ pub fn substr_compare_ascii_case_insensitive(lhs: &[u8], rhs: &[u8], limit: usiz
         ::core::cmp::Ordering::Greater => 1,
     }
 }
+/// quotemeta core: writes `input` into `out` (at least
+/// `2 * input.len()` bytes) with a backslash before each of
+/// `. \ + * ? [ ^ ] $ ( )`, returning the number of bytes written.
+pub fn write_quotemeta(input: &[u8], out: &mut [u8]) -> usize {
+    let mut q = 0usize;
+    for &c in input {
+        if matches!(c, b'.' | b'\\' | b'+' | b'*' | b'?' | b'[' | b'^' | b']' | b'$' | b'(' | b')') {
+            out[q] = b'\\';
+            q += 1;
+        }
+        out[q] = c;
+        q += 1;
+    }
+    q
+}
+
+/// ucwords core: uppercases (ASCII map, as zend_toupper_map) the first
+/// byte and every byte following a delimiter in `mask`, in place.
+pub fn ucwords_in_place(bytes: &mut [u8], mask: &[u8; 256]) {
+    if bytes.is_empty() {
+        return;
+    }
+    bytes[0] = ucfirst_byte(bytes[0]);
+    for i in 0..bytes.len() - 1 {
+        if mask[bytes[i] as usize] != 0 {
+            bytes[i + 1] = ucfirst_byte(bytes[i + 1]);
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1612,5 +1642,24 @@ mod tests {
             assert_eq!(ucfirst_byte(b), if b.is_ascii_lowercase() { b - 32 } else { b });
             assert_eq!(lcfirst_byte(b), if b.is_ascii_uppercase() { b + 32 } else { b });
         }
+    }
+
+    #[test]
+    fn quotemeta_ucwords_cases() {
+        // Expected values measured on the C oracle.
+        let mut out = [0u8; 64];
+        let n = write_quotemeta(b"a.b\\c+d*e?f[g^h]i$j(k)l", &mut out);
+        assert_eq!(&out[..n], br"a\.b\\c\+d\*e\?f\[g\^h\]i\$j\(k\)l");
+        assert_eq!(write_quotemeta(b"", &mut out), 0);
+        let mut mask = [0u8; 256];
+        for &d in b" \t\r\n\x0c\x0b" {
+            mask[d as usize] = 1;
+        }
+        let mut s = b"hello world\tfoo-bar baz".to_vec();
+        ucwords_in_place(&mut s, &mask);
+        assert_eq!(s, b"Hello World\tFoo-bar Baz");
+        let mut empty: Vec<u8> = Vec::new();
+        ucwords_in_place(&mut empty, &mask);
+        assert!(empty.is_empty());
     }
 }
