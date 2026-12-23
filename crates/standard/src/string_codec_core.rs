@@ -1381,6 +1381,29 @@ pub fn ucwords_in_place(bytes: &mut [u8], mask: &[u8; 256]) {
     }
 }
 
+/// substr_count core: non-overlapping occurrences of `needle`
+/// (non-empty) in `haystack`.
+pub fn substr_count(haystack: &[u8], needle: &[u8]) -> usize {
+    if needle.len() == 1 {
+        return haystack.iter().filter(|&&b| b == needle[0]).count();
+    }
+    let mut count = 0usize;
+    let mut pos = 0usize;
+    while pos + needle.len() <= haystack.len() {
+        match haystack[pos..]
+            .windows(needle.len())
+            .position(|w| w == needle)
+        {
+            Some(found) => {
+                count += 1;
+                pos += found + needle.len();
+            }
+            None => break,
+        }
+    }
+    count
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1661,5 +1684,16 @@ mod tests {
         let mut empty: Vec<u8> = Vec::new();
         ucwords_in_place(&mut empty, &mask);
         assert!(empty.is_empty());
+    }
+
+    #[test]
+    fn substr_count_cases() {
+        // Expected values measured on the C oracle.
+        assert_eq!(substr_count(b"aaaa", b"aa"), 2);
+        assert_eq!(substr_count(b"aaa", b"aa"), 1);
+        assert_eq!(substr_count(b"hello world", b"o"), 2);
+        assert_eq!(substr_count(b"hello", b"z"), 0);
+        assert_eq!(substr_count(b"", b"a"), 0);
+        assert_eq!(substr_count(b"abcabcabc", b"abc"), 3);
     }
 }

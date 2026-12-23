@@ -626,3 +626,8 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   ucwords 分隔符组合逐字节一致、standard .phpt offset240
   40/40 双边一致、php -m 71 模块。度量持平（适配文件
   ext_standard_string.rs 被 grep -I 判 binary 不计入）。
+  批次 4：substr_count 计数内核抽入 string_codec_core
+  （forbid，单测 16 → 17，非重叠计数语义不变，offset/length
+  校验仍在适配层）。构建 RC=0、冒烟含 offset/length/错误
+  文案逐字节一致、standard .phpt offset280 40 个双边一致
+  （39 过/1 跳）、php -m 71 模块。度量持平。

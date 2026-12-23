@@ -17854,20 +17854,11 @@ pub unsafe extern "C" fn zif_substr_count(
     } else {
         length = haystack_len as zend_long;
     }
-    if needle_len == 1 as size_t {
-        count = count_chars(p, length, *needle.offset(0 as ::core::ffi::c_int as isize));
-    } else {
-        count = 0 as zend_long;
-        endp = p.offset(length as isize);
-        loop {
-            p = zend_memnstr(p, needle, needle_len, endp) as *mut ::core::ffi::c_char;
-            if p.is_null() {
-                break;
-            }
-            p = p.offset(needle_len as isize);
-            count += 1;
-        }
-    }
+    // Pure-Rust line: counting loop lives in string_codec_core.
+    count = crate::string_codec_core::substr_count(
+        ::core::slice::from_raw_parts(p as *const u8, length as size_t),
+        ::core::slice::from_raw_parts(needle as *const u8, needle_len),
+    ) as zend_long;
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = count;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
