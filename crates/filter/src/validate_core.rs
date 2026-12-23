@@ -566,6 +566,51 @@ pub fn parse_octal(s: &[u8]) -> Option<i64> {
     Some(ctx as i64)
 }
 
+/// php_filter_validate_email patterns (PCRE orchestration stays
+/// in the adapter; the pattern bytes live here). Unicode variant
+/// adds \pL\pN and the u modifier.
+pub const EMAIL_REGEXP_UNICODE: &[u8] = b"/^(?!(?:(?:\\x22?\\x5C[\\x00-\\x7E]\\x22?)|(?:\\x22?[^\\x5C\\x22]\\x22?)){255,})(?!(?:(?:\\x22?\\x5C[\\x00-\\x7E]\\x22?)|(?:\\x22?[^\\x5C\\x22]\\x22?)){65,}@)(?:(?:[\\x21\\x23-\\x27\\x2A\\x2B\\x2D\\x2F-\\x39\\x3D\\x3F\\x5E-\\x7E\\pL\\pN]+)|(?:\\x22(?:[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x21\\x23-\\x5B\\x5D-\\x7F\\pL\\pN]|(?:\\x5C[\\x00-\\x7F]))*\\x22))(?:\\.(?:(?:[\\x21\\x23-\\x27\\x2A\\x2B\\x2D\\x2F-\\x39\\x3D\\x3F\\x5E-\\x7E\\pL\\pN]+)|(?:\\x22(?:[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x21\\x23-\\x5B\\x5D-\\x7F\\pL\\pN]|(?:\\x5C[\\x00-\\x7F]))*\\x22)))*@(?:(?:(?!.*[^.]{64,})(?:(?:(?:xn--)?[a-z0-9]+(?:-+[a-z0-9]+)*\\.){1,126}){1,}(?:(?:[a-z][a-z0-9]*)|(?:(?:xn--)[a-z0-9]+))(?:-+[a-z0-9]+)*)|(?:\\[(?:(?:IPv6:(?:(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){7})|(?:(?!(?:.*[a-f0-9][:\\]]){7,})(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,5})?::(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,5})?)))|(?:(?:IPv6:(?:(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){5}:)|(?:(?!(?:.*[a-f0-9]:){5,})(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,3})?::(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,3}:)?)))?(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9]{2})|(?:[1-9]?[0-9]))(?:\\.(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9]{2})|(?:[1-9]?[0-9]))){3}))\\]))$/iDu";
+pub const EMAIL_REGEXP: &[u8] = b"/^(?!(?:(?:\\x22?\\x5C[\\x00-\\x7E]\\x22?)|(?:\\x22?[^\\x5C\\x22]\\x22?)){255,})(?!(?:(?:\\x22?\\x5C[\\x00-\\x7E]\\x22?)|(?:\\x22?[^\\x5C\\x22]\\x22?)){65,}@)(?:(?:[\\x21\\x23-\\x27\\x2A\\x2B\\x2D\\x2F-\\x39\\x3D\\x3F\\x5E-\\x7E]+)|(?:\\x22(?:[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x21\\x23-\\x5B\\x5D-\\x7F]|(?:\\x5C[\\x00-\\x7F]))*\\x22))(?:\\.(?:(?:[\\x21\\x23-\\x27\\x2A\\x2B\\x2D\\x2F-\\x39\\x3D\\x3F\\x5E-\\x7E]+)|(?:\\x22(?:[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x21\\x23-\\x5B\\x5D-\\x7F]|(?:\\x5C[\\x00-\\x7F]))*\\x22)))*@(?:(?:(?!.*[^.]{64,})(?:(?:(?:xn--)?[a-z0-9]+(?:-+[a-z0-9]+)*\\.){1,126}){1,}(?:(?:[a-z][a-z0-9]*)|(?:(?:xn--)[a-z0-9]+))(?:-+[a-z0-9]+)*)|(?:\\[(?:(?:IPv6:(?:(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){7})|(?:(?!(?:.*[a-f0-9][:\\]]){7,})(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,5})?::(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,5})?)))|(?:(?:IPv6:(?:(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){5}:)|(?:(?!(?:.*[a-f0-9]:){5,})(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,3})?::(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,3}:)?)))?(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9]{2})|(?:[1-9]?[0-9]))(?:\\.(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9]{2})|(?:[1-9]?[0-9]))){3}))\\]))$/iD";
+
+/// php_filter_boolean core: trim space/tab/CR/VT/LF both ends,
+/// then 1/0/on/no/yes/off/true/false (case-insensitive via the
+/// adapter's locale tolower). Returns 1, 0, or -1 for invalid;
+/// empty after trim is 0.
+pub fn parse_boolean(s: &[u8], lower: impl Fn(u8) -> u8) -> i32 {
+    let ws = |c: u8| matches!(c, b' ' | b'\t' | b'\r' | 0x0b | b'\n');
+    let mut start = 0;
+    while start < s.len() && ws(s[start]) {
+        start += 1;
+    }
+    let mut end = s.len();
+    if end > start {
+        while ws(s[end - 1]) {
+            end -= 1;
+            if end == start {
+                break;
+            }
+        }
+    }
+    let t = &s[start..end];
+    let eq = |word: &[u8]| {
+        t.len() == word.len()
+            && t.iter().zip(word).all(|(&c, &w)| lower(c) == w)
+    };
+    match t.len() {
+        0 => 0,
+        1 if t == b"1" => 1,
+        1 if t == b"0" => 0,
+        2 if eq(b"on") => 1,
+        2 if eq(b"no") => 0,
+        3 if eq(b"yes") => 1,
+        3 if eq(b"off") => 0,
+        4 if eq(b"true") => 1,
+        5 if eq(b"false") => 0,
+        _ => -1,
+    }
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -718,5 +763,24 @@ mod tests {
         assert_eq!(parse_octal(b"8"), None);
         assert_eq!(parse_octal(b"1777777777777777777777"), Some(-1));
         assert_eq!(parse_octal(b"2000000000000000000000"), None);
+    }
+    #[test]
+    fn boolean_parse() {
+        let lower = |c: u8| c.to_ascii_lowercase();
+        assert_eq!(parse_boolean(b"", lower), 0);
+        assert_eq!(parse_boolean(b"  \t\r\n", lower), 0);
+        assert_eq!(parse_boolean(b"1", lower), 1);
+        assert_eq!(parse_boolean(b"0", lower), 0);
+        assert_eq!(parse_boolean(b" ON ", lower), 1);
+        assert_eq!(parse_boolean(b"No", lower), 0);
+        assert_eq!(parse_boolean(b"yEs", lower), 1);
+        assert_eq!(parse_boolean(b"off", lower), 0);
+        assert_eq!(parse_boolean(b"TRUE", lower), 1);
+        assert_eq!(parse_boolean(b"False", lower), 0);
+        assert_eq!(parse_boolean(b"2", lower), -1);
+        assert_eq!(parse_boolean(b"truthy", lower), -1);
+        assert_eq!(parse_boolean(b"\x0ctrue", lower), -1);
+        assert_eq!(EMAIL_REGEXP_UNICODE.len(), 1097);
+        assert_eq!(EMAIL_REGEXP.len(), 1072);
     }
 }

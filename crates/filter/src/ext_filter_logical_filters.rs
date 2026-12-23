@@ -59,11 +59,7 @@ extern "C" {
         __s: *const ::core::ffi::c_char,
         __accept: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
+    fn __ctype_tolower_loc() -> *mut *const ::core::ffi::c_int;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
@@ -2170,130 +2166,15 @@ pub unsafe extern "C" fn php_filter_boolean(
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
-    let mut str: *const ::core::ffi::c_char = &raw mut (*(*value).value.str_0).val
-        as *mut ::core::ffi::c_char;
-    let mut len: size_t = (*(*value).value.str_0).len;
-    let mut ret: ::core::ffi::c_int = 0;
-    while len > 0 as size_t
-        && (*str as ::core::ffi::c_int == ' ' as i32
-            || *str as ::core::ffi::c_int == '\t' as i32
-            || *str as ::core::ffi::c_int == '\r' as i32
-            || *str as ::core::ffi::c_int == '\u{b}' as i32
-            || *str as ::core::ffi::c_int == '\n' as i32)
-    {
-        str = str.offset(1);
-        len = len.wrapping_sub(1);
-    }
-    if len < 1 as size_t && 0 as ::core::ffi::c_int != 0 {
-        if !executor_globals.exception.is_null() {
-            return SUCCESS
-        } else if flags & FILTER_THROW_ON_FAILURE as zend_long != 0 {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_NULL as uint32_t;
-            return FAILURE;
-        } else if flags & FILTER_NULL_ON_FAILURE as zend_long != 0 {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_NULL as uint32_t;
-        } else {
-            zval_ptr_dtor(value as *mut zval);
-            (*value).u1.type_info = IS_FALSE as uint32_t;
-        }
-        return SUCCESS;
-    }
-    if len > 0 as size_t {
-        while *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-            == ' ' as i32
-            || *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '\t' as i32
-            || *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '\r' as i32
-            || *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '\u{b}' as i32
-            || *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '\n' as i32
-        {
-            len = len.wrapping_sub(1);
-        }
-    }
-    match len {
-        0 => {
-            ret = 0 as ::core::ffi::c_int;
-        }
-        1 => {
-            if *str as ::core::ffi::c_int == '1' as i32 {
-                ret = 1 as ::core::ffi::c_int;
-            } else if *str as ::core::ffi::c_int == '0' as i32 {
-                ret = 0 as ::core::ffi::c_int;
-            } else {
-                ret = -(1 as ::core::ffi::c_int);
-            }
-        }
-        2 => {
-            if strncasecmp(
-                str,
-                b"on\0" as *const u8 as *const ::core::ffi::c_char,
-                2 as size_t,
-            ) == 0 as ::core::ffi::c_int
-            {
-                ret = 1 as ::core::ffi::c_int;
-            } else if strncasecmp(
-                str,
-                b"no\0" as *const u8 as *const ::core::ffi::c_char,
-                2 as size_t,
-            ) == 0 as ::core::ffi::c_int
-            {
-                ret = 0 as ::core::ffi::c_int;
-            } else {
-                ret = -(1 as ::core::ffi::c_int);
-            }
-        }
-        3 => {
-            if strncasecmp(
-                str,
-                b"yes\0" as *const u8 as *const ::core::ffi::c_char,
-                3 as size_t,
-            ) == 0 as ::core::ffi::c_int
-            {
-                ret = 1 as ::core::ffi::c_int;
-            } else if strncasecmp(
-                str,
-                b"off\0" as *const u8 as *const ::core::ffi::c_char,
-                3 as size_t,
-            ) == 0 as ::core::ffi::c_int
-            {
-                ret = 0 as ::core::ffi::c_int;
-            } else {
-                ret = -(1 as ::core::ffi::c_int);
-            }
-        }
-        4 => {
-            if strncasecmp(
-                str,
-                b"true\0" as *const u8 as *const ::core::ffi::c_char,
-                4 as size_t,
-            ) == 0 as ::core::ffi::c_int
-            {
-                ret = 1 as ::core::ffi::c_int;
-            } else {
-                ret = -(1 as ::core::ffi::c_int);
-            }
-        }
-        5 => {
-            if strncasecmp(
-                str,
-                b"false\0" as *const u8 as *const ::core::ffi::c_char,
-                5 as size_t,
-            ) == 0 as ::core::ffi::c_int
-            {
-                ret = 0 as ::core::ffi::c_int;
-            } else {
-                ret = -(1 as ::core::ffi::c_int);
-            }
-        }
-        _ => {
-            ret = -(1 as ::core::ffi::c_int);
-        }
-    }
+    let slice = ::core::slice::from_raw_parts(
+        &raw const (*(*value).value.str_0).val as *const u8,
+        (*(*value).value.str_0).len,
+    );
+    let table = *__ctype_tolower_loc();
+    let mut ret: ::core::ffi::c_int = crate::validate_core::parse_boolean(
+        slice,
+        |c: u8| *table.offset(c as isize) as u8,
+    );
     if ret == -(1 as ::core::ffi::c_int) {
         if !executor_globals.exception.is_null() {
             return SUCCESS
@@ -3244,31 +3125,11 @@ pub unsafe extern "C" fn php_filter_validate_email(
     let mut capture_count: uint32_t = 0;
     let mut sregexp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut rc: ::core::ffi::c_int = 0;
-    let regexp0: [::core::ffi::c_char; 1098] = ::core::mem::transmute::<
-        [u8; 1098],
-        [::core::ffi::c_char; 1098],
-    >(
-        *b"/^(?!(?:(?:\\x22?\\x5C[\\x00-\\x7E]\\x22?)|(?:\\x22?[^\\x5C\\x22]\\x22?)){255,})(?!(?:(?:\\x22?\\x5C[\\x00-\\x7E]\\x22?)|(?:\\x22?[^\\x5C\\x22]\\x22?)){65,}@)(?:(?:[\\x21\\x23-\\x27\\x2A\\x2B\\x2D\\x2F-\\x39\\x3D\\x3F\\x5E-\\x7E\\pL\\pN]+)|(?:\\x22(?:[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x21\\x23-\\x5B\\x5D-\\x7F\\pL\\pN]|(?:\\x5C[\\x00-\\x7F]))*\\x22))(?:\\.(?:(?:[\\x21\\x23-\\x27\\x2A\\x2B\\x2D\\x2F-\\x39\\x3D\\x3F\\x5E-\\x7E\\pL\\pN]+)|(?:\\x22(?:[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x21\\x23-\\x5B\\x5D-\\x7F\\pL\\pN]|(?:\\x5C[\\x00-\\x7F]))*\\x22)))*@(?:(?:(?!.*[^.]{64,})(?:(?:(?:xn--)?[a-z0-9]+(?:-+[a-z0-9]+)*\\.){1,126}){1,}(?:(?:[a-z][a-z0-9]*)|(?:(?:xn--)[a-z0-9]+))(?:-+[a-z0-9]+)*)|(?:\\[(?:(?:IPv6:(?:(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){7})|(?:(?!(?:.*[a-f0-9][:\\]]){7,})(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,5})?::(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,5})?)))|(?:(?:IPv6:(?:(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){5}:)|(?:(?!(?:.*[a-f0-9]:){5,})(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,3})?::(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,3}:)?)))?(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9]{2})|(?:[1-9]?[0-9]))(?:\\.(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9]{2})|(?:[1-9]?[0-9]))){3}))\\]))$/iDu\0",
-    );
-    let regexp1: [::core::ffi::c_char; 1073] = ::core::mem::transmute::<
-        [u8; 1073],
-        [::core::ffi::c_char; 1073],
-    >(
-        *b"/^(?!(?:(?:\\x22?\\x5C[\\x00-\\x7E]\\x22?)|(?:\\x22?[^\\x5C\\x22]\\x22?)){255,})(?!(?:(?:\\x22?\\x5C[\\x00-\\x7E]\\x22?)|(?:\\x22?[^\\x5C\\x22]\\x22?)){65,}@)(?:(?:[\\x21\\x23-\\x27\\x2A\\x2B\\x2D\\x2F-\\x39\\x3D\\x3F\\x5E-\\x7E]+)|(?:\\x22(?:[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x21\\x23-\\x5B\\x5D-\\x7F]|(?:\\x5C[\\x00-\\x7F]))*\\x22))(?:\\.(?:(?:[\\x21\\x23-\\x27\\x2A\\x2B\\x2D\\x2F-\\x39\\x3D\\x3F\\x5E-\\x7E]+)|(?:\\x22(?:[\\x01-\\x08\\x0B\\x0C\\x0E-\\x1F\\x21\\x23-\\x5B\\x5D-\\x7F]|(?:\\x5C[\\x00-\\x7F]))*\\x22)))*@(?:(?:(?!.*[^.]{64,})(?:(?:(?:xn--)?[a-z0-9]+(?:-+[a-z0-9]+)*\\.){1,126}){1,}(?:(?:[a-z][a-z0-9]*)|(?:(?:xn--)[a-z0-9]+))(?:-+[a-z0-9]+)*)|(?:\\[(?:(?:IPv6:(?:(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){7})|(?:(?!(?:.*[a-f0-9][:\\]]){7,})(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,5})?::(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,5})?)))|(?:(?:IPv6:(?:(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){5}:)|(?:(?!(?:.*[a-f0-9]:){5,})(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,3})?::(?:[a-f0-9]{1,4}(?::[a-f0-9]{1,4}){0,3}:)?)))?(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9]{2})|(?:[1-9]?[0-9]))(?:\\.(?:(?:25[0-5])|(?:2[0-4][0-9])|(?:1[0-9]{2})|(?:[1-9]?[0-9]))){3}))\\]))$/iD\0",
-    );
-    let mut regexp: *const ::core::ffi::c_char = ::core::ptr::null::<
-        ::core::ffi::c_char,
-    >();
-    let mut regexp_len: size_t = 0;
-    if flags & FILTER_FLAG_EMAIL_UNICODE as zend_long != 0 {
-        regexp = &raw const regexp0 as *const ::core::ffi::c_char;
-        regexp_len = (::core::mem::size_of::<[::core::ffi::c_char; 1098]>() as usize)
-            .wrapping_sub(1 as usize) as size_t;
+    let regexp: &[u8] = if flags & FILTER_FLAG_EMAIL_UNICODE as zend_long != 0 {
+        crate::validate_core::EMAIL_REGEXP_UNICODE
     } else {
-        regexp = &raw const regexp1 as *const ::core::ffi::c_char;
-        regexp_len = (::core::mem::size_of::<[::core::ffi::c_char; 1073]>() as usize)
-            .wrapping_sub(1 as usize) as size_t;
-    }
+        crate::validate_core::EMAIL_REGEXP
+    };
     if (*(*value).value.str_0).len > 320 as size_t {
         if !executor_globals.exception.is_null() {
             return SUCCESS
@@ -3285,7 +3146,7 @@ pub unsafe extern "C" fn php_filter_validate_email(
         }
         return SUCCESS;
     }
-    sregexp = zend_string_init(regexp, regexp_len, 0 as ::core::ffi::c_int != 0)
+    sregexp = zend_string_init(regexp.as_ptr() as *const ::core::ffi::c_char, regexp.len(), 0 as ::core::ffi::c_int != 0)
         as *mut zend_string;
     re = pcre_get_compiled_regex(sregexp, &raw mut capture_count);
     zend_string_release_ex(sregexp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
