@@ -4604,7 +4604,7 @@ pub unsafe extern "C" fn zend_exception_uncaught_error(
     let mut exception_str: *mut zend_string = zval_get_string(&raw mut exception_zv);
     zend_error_noreturn(
         E_ERROR,
-        b"%s: Uncaught %s\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::exception_uncaught_prefix_format().as_ptr() as *const ::core::ffi::c_char,
         &raw mut (*prefix).val as *mut ::core::ffi::c_char,
         &raw mut (*exception_str).val as *mut ::core::ffi::c_char,
     );
@@ -4665,11 +4665,11 @@ pub unsafe extern "C" fn zend_throw_graceful_exit() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_is_unwind_exit(mut ex: *const zend_object) -> bool {
-    return (*ex).ce == &raw mut zend_ce_unwind_exit;
+    return crate::zend_type_core::is_unwind_exit_ce((*ex).ce == &raw mut zend_ce_unwind_exit);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_is_graceful_exit(mut ex: *const zend_object) -> bool {
-    return (*ex).ce == &raw mut zend_ce_graceful_exit;
+    return crate::zend_type_core::is_graceful_exit_ce((*ex).ce == &raw mut zend_ce_graceful_exit);
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
