@@ -320,9 +320,58 @@ pub fn export_object_arrow_literal() -> &'static [u8] {
     b" => "
 }
 
+
+/// php_var_dump_object_prefix: lazy objects print a
+/// "lazy proxy "/"lazy ghost " prefix, others nothing. The
+/// proxy check is only consulted for lazy objects.
+pub fn var_dump_object_prefix(is_lazy: bool, is_proxy: &dyn Fn() -> bool) -> &'static [u8] {
+    if !is_lazy {
+        b"\0"
+    } else if is_proxy() {
+        b"lazy proxy \0"
+    } else {
+        b"lazy ghost \0"
+    }
+}
+
+/// php_var_dump composite formats and fixed literals
+/// (NUL-terminated for php_printf/php_output_write).
+pub fn var_dump_array_format() -> &'static [u8] {
+    b"%sarray(%d) {\n\0"
+}
+
+pub fn var_dump_enum_format() -> &'static [u8] {
+    b"%senum(%s::%s)\n\0"
+}
+
+pub fn var_dump_object_format() -> &'static [u8] {
+    b"%s%sobject(%s)#%d (%d) {\n\0"
+}
+
+pub fn var_dump_resource_format() -> &'static [u8] {
+    b"%sresource(%ld) of type (%s)\n\0"
+}
+
+pub fn var_dump_unknown_resource_type() -> &'static [u8] {
+    b"Unknown\0"
+}
+
+pub fn var_dump_recursion_literal() -> &'static [u8] {
+    b"*RECURSION*\n\0"
+}
+
+pub fn var_dump_close_literal() -> &'static [u8] {
+    b"}\n\0"
+}
+
+/// Closing-brace indent is printed only below the top level.
+pub fn var_dump_close_indent(level: i32) -> bool {
+    level > 1
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
+    use super::{var_dump_object_prefix, var_dump_array_format, var_dump_enum_format, var_dump_object_format, var_dump_resource_format, var_dump_unknown_resource_type, var_dump_recursion_literal, var_dump_close_literal, var_dump_close_indent, export_arrow_literal, export_array_header, export_key_kind, export_object_arrow_literal, ExportKeyKind, export_circular_warning, export_indent, export_object_header, export_object_header_literal, export_object_tail, export_object_tail_indent, export_object_tail_literal, ExportObjectHeader, ExportObjectTail, serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, export_circular_literal, export_long_decision, export_scalar_literal, ExportLongDecision, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -452,5 +501,21 @@ mod tests {
         assert_eq!(export_arrow_literal(ExportKeyKind::Index), b" => ");
         assert_eq!(export_arrow_literal(ExportKeyKind::QuotedName), b"' => ");
         assert_eq!(export_object_arrow_literal(), b" => ");
+    }
+
+    #[test]
+    fn var_dump_object_vectors() {
+        assert_eq!(var_dump_object_prefix(false, &|| panic!("consulted")), b"\0");
+        assert_eq!(var_dump_object_prefix(true, &|| true), b"lazy proxy \0");
+        assert_eq!(var_dump_object_prefix(true, &|| false), b"lazy ghost \0");
+        assert_eq!(var_dump_array_format(), b"%sarray(%d) {\n\0");
+        assert_eq!(var_dump_enum_format(), b"%senum(%s::%s)\n\0");
+        assert_eq!(var_dump_object_format(), b"%s%sobject(%s)#%d (%d) {\n\0");
+        assert_eq!(var_dump_resource_format(), b"%sresource(%ld) of type (%s)\n\0");
+        assert_eq!(var_dump_unknown_resource_type(), b"Unknown\0");
+        assert_eq!(var_dump_recursion_literal(), b"*RECURSION*\n\0");
+        assert_eq!(var_dump_close_literal(), b"}\n\0");
+        assert!(!var_dump_close_indent(1));
+        assert!(var_dump_close_indent(2));
     }
 }
