@@ -130,9 +130,53 @@ pub fn var_dump_unknown_format() -> &'static [u8] {
     b"%sUNKNOWN:0\n\0"
 }
 
+/// php_debug_zval_dump scalar formats/literals (NUL-terminated):
+/// bool/null written via php_output_write, long via php_printf,
+/// double via php_printf_unchecked in the adapter.
+pub fn debug_scalar_format(zval_type: i32) -> Option<&'static [u8]> {
+    Some(match zval_type {
+        2 => b"bool(false)\n\0",  // IS_FALSE
+        3 => b"bool(true)\n\0",   // IS_TRUE
+        1 => b"NULL\n\0",         // IS_NULL
+        4 => b"int(%ld)\n\0",     // IS_LONG
+        5 => b"float(%.*H)\n\0",  // IS_DOUBLE
+        _ => return None,
+    })
+}
+
+/// php_debug_zval_dump array packed marker.
+pub fn debug_packed_prefix(packed: bool) -> &'static [u8] {
+    if packed { b"packed \0" } else { b"\0" }
+}
+
+/// php_debug_zval_dump array header format by type_flags:
+/// refcounted vs interned (format strings verbatim upstream).
+pub fn debug_array_format(type_flags_nonzero: bool) -> &'static [u8] {
+    if type_flags_nonzero {
+        b"array(%d) %srefcount(%u){\n\0"
+    } else {
+        b"array(%d) %sinterned {\n\0"
+    }
+}
+
+/// php_debug_zval_dump string tail by type_flags: refcount
+/// printf format vs interned literal.
+pub fn debug_string_tail(type_flags_nonzero: bool) -> &'static [u8] {
+    if type_flags_nonzero {
+        b"\" refcount(%u)\n\0"
+    } else {
+        b"\" interned\n\0"
+    }
+}
+
+/// php_debug_zval_dump default arm literal.
+pub fn debug_unknown_literal() -> &'static [u8] {
+    b"UNKNOWN:0\n\0"
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, SerializeRepeatDecision};
+    use super::{serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, debug_array_format, debug_packed_prefix, debug_scalar_format, debug_string_tail, debug_unknown_literal, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -197,5 +241,22 @@ mod tests {
         assert_eq!(var_dump_scalar_format(6), None);
         assert_eq!(var_dump_scalar_format(0), None);
         assert_eq!(var_dump_unknown_format(), b"%sUNKNOWN:0\n\0");
+    }
+
+    #[test]
+    fn debug_dump_vectors() {
+        assert_eq!(debug_scalar_format(2), Some(&b"bool(false)\n\0"[..]));
+        assert_eq!(debug_scalar_format(3), Some(&b"bool(true)\n\0"[..]));
+        assert_eq!(debug_scalar_format(1), Some(&b"NULL\n\0"[..]));
+        assert_eq!(debug_scalar_format(4), Some(&b"int(%ld)\n\0"[..]));
+        assert_eq!(debug_scalar_format(5), Some(&b"float(%.*H)\n\0"[..]));
+        assert_eq!(debug_scalar_format(7), None);
+        assert_eq!(debug_packed_prefix(true), b"packed \0");
+        assert_eq!(debug_packed_prefix(false), b"\0");
+        assert_eq!(debug_array_format(true), b"array(%d) %srefcount(%u){\n\0");
+        assert_eq!(debug_array_format(false), b"array(%d) %sinterned {\n\0");
+        assert_eq!(debug_string_tail(true), b"\" refcount(%u)\n\0");
+        assert_eq!(debug_string_tail(false), b"\" interned\n\0");
+        assert_eq!(debug_unknown_literal(), b"UNKNOWN:0\n\0");
     }
 }

@@ -3642,28 +3642,38 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
     match zval_get_type(struc) as ::core::ffi::c_int {
         IS_FALSE => {
             let mut __str: *const ::core::ffi::c_char =
-                b"bool(false)\n\0" as *const u8 as *const ::core::ffi::c_char;
+                crate::var_core::debug_scalar_format(zval_get_type(struc) as i32)
+                        .expect("debug scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char;
             php_output_write(__str, strlen(__str));
         }
         IS_TRUE => {
             let mut __str_0: *const ::core::ffi::c_char =
-                b"bool(true)\n\0" as *const u8 as *const ::core::ffi::c_char;
+                crate::var_core::debug_scalar_format(zval_get_type(struc) as i32)
+                        .expect("debug scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char;
             php_output_write(__str_0, strlen(__str_0));
         }
         IS_NULL => {
             let mut __str_1: *const ::core::ffi::c_char =
-                b"NULL\n\0" as *const u8 as *const ::core::ffi::c_char;
+                crate::var_core::debug_scalar_format(zval_get_type(struc) as i32)
+                        .expect("debug scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char;
             php_output_write(__str_1, strlen(__str_1));
         }
         IS_LONG => {
             php_printf(
-                b"int(%ld)\n\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::var_core::debug_scalar_format(zval_get_type(struc) as i32)
+                        .expect("debug scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char,
                 (*struc).value.lval,
             );
         }
         IS_DOUBLE => {
             php_printf_unchecked(
-                b"float(%.*H)\n\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::var_core::debug_scalar_format(zval_get_type(struc) as i32)
+                        .expect("debug scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char,
                 core_globals.serialize_precision as ::core::ffi::c_int,
                 (*struc).value.dval,
             );
@@ -3679,12 +3689,14 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
             );
             if (*struc).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
                 php_printf(
-                    b"\" refcount(%u)\n\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::var_core::debug_string_tail(true).as_ptr()
+                        as *const ::core::ffi::c_char,
                     zval_refcount_p(struc),
                 );
             } else {
                 let mut __str_2: *const ::core::ffi::c_char =
-                    b"\" interned\n\0" as *const u8 as *const ::core::ffi::c_char;
+                    crate::var_core::debug_string_tail(false).as_ptr()
+                        as *const ::core::ffi::c_char;
                 php_output_write(__str_2, strlen(__str_2));
             }
         }
@@ -3702,21 +3714,22 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
                     << GC_FLAGS_SHIFT) as uint32_t;
             }
             count = zend_hash_num_elements(myht);
-            packed = (if (*myht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
-                b"packed \0" as *const u8 as *const ::core::ffi::c_char
-            } else {
-                b"\0" as *const u8 as *const ::core::ffi::c_char
-            }) as *mut ::core::ffi::c_char;
+            packed = crate::var_core::debug_packed_prefix(
+                (*myht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t,
+            )
+            .as_ptr() as *mut ::core::ffi::c_char;
             if (*struc).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
                 php_printf(
-                    b"array(%d) %srefcount(%u){\n\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::var_core::debug_array_format(true).as_ptr()
+                        as *const ::core::ffi::c_char,
                     count,
                     packed,
                     zval_refcount_p(struc).wrapping_sub(1 as uint32_t),
                 );
             } else {
                 php_printf(
-                    b"array(%d) %sinterned {\n\0" as *const u8 as *const ::core::ffi::c_char,
+                    crate::var_core::debug_array_format(false).as_ptr()
+                        as *const ::core::ffi::c_char,
                     count,
                     packed,
                 );
@@ -3945,7 +3958,8 @@ pub unsafe extern "C" fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::
         }
         _ => {
             let mut __str_8: *const ::core::ffi::c_char =
-                b"UNKNOWN:0\n\0" as *const u8 as *const ::core::ffi::c_char;
+                crate::var_core::debug_unknown_literal().as_ptr()
+                        as *const ::core::ffi::c_char;
             php_output_write(__str_8, strlen(__str_8));
         }
     };
