@@ -4396,7 +4396,14 @@ pub unsafe extern "C" fn zend_exception_error(
     executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
     zval_ptr_dtor(&raw mut executor_globals.last_fatal_error_backtrace);
     executor_globals.last_fatal_error_backtrace.u1.type_info = IS_UNDEF as uint32_t;
-    if ce_exception == zend_ce_parse_error || ce_exception == zend_ce_compile_error {
+    if crate::zend_type_core::exception_error_kind(
+        ce_exception == zend_ce_parse_error,
+        ce_exception == zend_ce_compile_error,
+        false,
+        false,
+        false,
+    ) == crate::zend_type_core::ExceptionErrorKind::ParseOrCompile
+    {
         let mut message: *mut zend_string = zval_get_string(zend_read_property_ex(
             i_get_exception_base(exception.value.obj),
             exception.value.obj as *mut zend_object,
@@ -4421,16 +4428,21 @@ pub unsafe extern "C" fn zend_exception_error(
             1 as ::core::ffi::c_int != 0,
             &raw mut rv,
         ));
-        let mut type_0: ::core::ffi::c_int = (if ce_exception == zend_ce_parse_error {
-            E_PARSE
-        } else {
-            E_COMPILE_ERROR
-        }) | E_DONT_BAIL;
+        let mut type_0: ::core::ffi::c_int = crate::zend_type_core::exception_error_severity(
+            ce_exception == zend_ce_parse_error,
+        );
         zend_observer_error_notify(type_0, file, line as uint32_t, message);
         zend_error_cb.expect("non-null function pointer")(type_0, file, line as uint32_t, message);
         zend_string_release_ex(file as *mut zend_string, 0 as ::core::ffi::c_int != 0);
         zend_string_release_ex(message as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    } else if instanceof_function(ce_exception, zend_ce_throwable) {
+    } else if crate::zend_type_core::exception_error_kind(
+        false,
+        false,
+        instanceof_function(ce_exception, zend_ce_throwable),
+        false,
+        false,
+    ) == crate::zend_type_core::ExceptionErrorKind::Throwable
+    {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4451,10 +4463,12 @@ pub unsafe extern "C" fn zend_exception_error(
             {
                 zend_unwrap_reference(&raw mut tmp);
             }
-            if zval_get_type(&raw mut tmp) as ::core::ffi::c_int != IS_STRING {
+            if !crate::zend_type_core::exception_tostring_is_string(
+                zval_get_type(&raw mut tmp) as ::core::ffi::c_int,
+            ) {
                 zend_error(
                     E_WARNING,
-                    b"%s::__toString() must return a string\0" as *const u8
+                    crate::zend_type_core::exception_tostring_not_string_format().as_ptr() as *const u8
                         as *const ::core::ffi::c_char,
                     &raw mut (*(*ce_exception).name).val as *mut ::core::ffi::c_char,
                 );
@@ -4478,9 +4492,10 @@ pub unsafe extern "C" fn zend_exception_error(
             let mut __z_0: *mut zval = &raw mut zv;
             (*__z_0).value.obj = executor_globals.exception as *mut zend_object;
             (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
-            if instanceof_function(ce_exception, zend_ce_exception) as ::core::ffi::c_int != 0
-                || instanceof_function(ce_exception, zend_ce_error) as ::core::ffi::c_int != 0
-            {
+            if crate::zend_type_core::exception_nested_reads_file(
+                instanceof_function(ce_exception, zend_ce_exception),
+                instanceof_function(ce_exception, zend_ce_error),
+            ) {
                 file_0 = zval_get_string(zend_read_property_ex(
                     i_get_exception_base(zv.value.obj),
                     zv.value.obj as *mut zend_object,
@@ -4500,13 +4515,16 @@ pub unsafe extern "C" fn zend_exception_error(
             }
             zend_error_va(
                 E_WARNING,
-                if !file_0.is_null() && (*file_0).len > 0 as size_t {
+                if crate::zend_type_core::exception_file_usable(
+                    !file_0.is_null(),
+                    if file_0.is_null() { 0 } else { (*file_0).len },
+                ) {
                     file_0
                 } else {
                     ::core::ptr::null_mut::<zend_string>()
                 },
                 line_0 as uint32_t,
-                b"Uncaught %s in exception handling during call to %s::__toString()\0" as *const u8
+                crate::zend_type_core::exception_uncaught_nested_format().as_ptr() as *const u8
                     as *const ::core::ffi::c_char,
                 &raw mut (*(*(*zv.value.obj).ce).name).val as *mut ::core::ffi::c_char,
                 &raw mut (*(*ce_exception).name).val as *mut ::core::ffi::c_char,
@@ -4540,24 +4558,32 @@ pub unsafe extern "C" fn zend_exception_error(
             &raw mut rv,
         ));
         zend_error_va(
-            severity | E_DONT_BAIL,
-            if !file_0.is_null() && (*file_0).len > 0 as size_t {
+            crate::zend_type_core::exception_severity_dont_bail(severity),
+            if crate::zend_type_core::exception_file_usable(
+                !file_0.is_null(),
+                if file_0.is_null() { 0 } else { (*file_0).len },
+            ) {
                 file_0
             } else {
                 ::core::ptr::null_mut::<zend_string>()
             },
             line_0 as uint32_t,
-            b"Uncaught %S\n  thrown\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::exception_uncaught_format().as_ptr() as *const u8 as *const ::core::ffi::c_char,
             str,
         );
         zend_string_release_ex(str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
         zend_string_release_ex(file_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
-    } else if !(ce_exception == &raw mut zend_ce_unwind_exit
-        || ce_exception == &raw mut zend_ce_graceful_exit)
+    } else if crate::zend_type_core::exception_error_kind(
+        false,
+        false,
+        false,
+        ce_exception == &raw mut zend_ce_unwind_exit,
+        ce_exception == &raw mut zend_ce_graceful_exit,
+    ) == crate::zend_type_core::ExceptionErrorKind::Uncaught
     {
         zend_error(
             severity,
-            b"Uncaught exception %s\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::exception_uncaught_named_format().as_ptr() as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*ce_exception).name).val as *mut ::core::ffi::c_char,
         );
     }
@@ -4601,19 +4627,29 @@ pub unsafe extern "C" fn zend_exception_uncaught_error(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_throw_exception_object(mut exception: *mut zval) {
-    if exception.is_null() || zval_get_type(exception) as ::core::ffi::c_int != IS_OBJECT {
+    if crate::zend_type_core::throw_object_missing(
+        exception.is_null(),
+        if exception.is_null() {
+            0
+        } else {
+            zval_get_type(exception) as ::core::ffi::c_int
+        },
+    ) {
         zend_error_noreturn(
             E_CORE_ERROR,
-            b"Need to supply an object when throwing an exception\0" as *const u8
+            crate::zend_type_core::throw_need_object_literal().as_ptr() as *const u8
                 as *const ::core::ffi::c_char,
         );
     }
     let mut exception_ce: *mut zend_class_entry =
         (*(*exception).value.obj).ce as *mut zend_class_entry;
-    if exception_ce.is_null() || !instanceof_function(exception_ce, zend_ce_throwable) {
+    if crate::zend_type_core::throw_object_not_throwable(
+        exception_ce.is_null(),
+        !exception_ce.is_null() && instanceof_function(exception_ce, zend_ce_throwable),
+    ) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
-            b"Cannot throw objects that do not implement Throwable\0" as *const u8
+            crate::zend_type_core::throw_not_throwable_literal().as_ptr() as *const u8
                 as *const ::core::ffi::c_char,
         );
         zval_ptr_dtor(exception as *mut zval);

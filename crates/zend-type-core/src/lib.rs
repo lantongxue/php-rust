@@ -3402,6 +3402,80 @@ pub fn error_exception_update_lineno(lineno_is_null: bool) -> bool {
     !lineno_is_null
 }
 
+
+/// zend_exception_error dispatch: ParseError/CompileError
+/// report as E_PARSE (4) / E_COMPILE_ERROR (64), both with
+/// E_DONT_BAIL (1<<15); Throwables go through __toString;
+/// unwind/graceful exits stay silent; anything else is an
+/// uncaught-exception error.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ExceptionErrorKind { ParseOrCompile, Throwable, SilentExit, Uncaught }
+pub fn exception_error_kind(
+    is_parse_error: bool,
+    is_compile_error: bool,
+    is_throwable: bool,
+    is_unwind_exit: bool,
+    is_graceful_exit: bool,
+) -> ExceptionErrorKind {
+    if is_parse_error || is_compile_error {
+        ExceptionErrorKind::ParseOrCompile
+    } else if is_throwable {
+        ExceptionErrorKind::Throwable
+    } else if is_unwind_exit || is_graceful_exit {
+        ExceptionErrorKind::SilentExit
+    } else {
+        ExceptionErrorKind::Uncaught
+    }
+}
+pub fn exception_error_severity(is_parse_error: bool) -> i32 {
+    (if is_parse_error { 4 } else { 64 }) | (1 << 15)
+}
+pub fn exception_severity_dont_bail(severity: i32) -> i32 {
+    severity | (1 << 15)
+}
+/// The __toString result must be a string (6).
+pub fn exception_tostring_is_string(zv_type: i32) -> bool { zv_type == 6 }
+/// File/line are read for the nested-uncaught warning only
+/// for Exception/Error instances.
+pub fn exception_nested_reads_file(
+    is_exception: bool,
+    is_error: bool,
+) -> bool {
+    is_exception || is_error
+}
+/// A non-empty file string is passed to the error
+/// reporter, otherwise null.
+pub fn exception_file_usable(has_file: bool, len: usize) -> bool {
+    has_file && len > 0
+}
+/// zend_throw_exception_object gates.
+pub fn throw_object_missing(is_null: bool, zv_type: i32) -> bool {
+    is_null || zv_type != 8
+}
+pub fn throw_object_not_throwable(
+    ce_null: bool,
+    is_throwable: bool,
+) -> bool {
+    ce_null || !is_throwable
+}
+/// Uncaught-message literals (NUL-terminated).
+pub fn exception_tostring_not_string_format() -> &'static [u8] {
+    b"%s::__toString() must return a string\0"
+}
+pub fn exception_uncaught_nested_format() -> &'static [u8] {
+    b"Uncaught %s in exception handling during call to %s::__toString()\0"
+}
+pub fn exception_uncaught_format() -> &'static [u8] { b"Uncaught %S\n  thrown\0" }
+pub fn exception_uncaught_named_format() -> &'static [u8] {
+    b"Uncaught exception %s\0"
+}
+pub fn throw_need_object_literal() -> &'static [u8] {
+    b"Need to supply an object when throwing an exception\0"
+}
+pub fn throw_not_throwable_literal() -> &'static [u8] {
+    b"Cannot throw objects that do not implement Throwable\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5026,5 +5100,24 @@ mod tests {
         assert!(pn(1) && !pn(8));
         assert!(uc(5) && !uc(0));
         assert!(ul(false) && !ul(true));
+    }
+
+    #[test]
+    fn exception_error_vectors() {
+        use super::{exception_error_kind as k, ExceptionErrorKind as K,
+            exception_error_severity as sev, exception_severity_dont_bail as db,
+            exception_file_usable as fu, throw_object_missing as tm,
+            throw_object_not_throwable as tt};
+        assert_eq!(k(true, false, true, false, false), K::ParseOrCompile);
+        assert_eq!(k(false, false, true, false, false), K::Throwable);
+        assert_eq!(k(false, false, false, true, false), K::SilentExit);
+        assert_eq!(k(false, false, false, false, false), K::Uncaught);
+        assert_eq!(sev(true), 4 | (1 << 15));
+        assert_eq!(sev(false), 64 | (1 << 15));
+        assert_eq!(db(1), 1 | (1 << 15));
+        assert!(fu(true, 3) && !fu(true, 0) && !fu(false, 3));
+        assert!(tm(true, 8) && tm(false, 4) && !tm(false, 8));
+        assert!(tt(true, true) && tt(false, false) && !tt(false, true));
+        assert_eq!(super::exception_uncaught_format(), b"Uncaught %S\n  thrown\0");
     }
 }
