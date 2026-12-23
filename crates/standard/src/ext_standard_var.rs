@@ -3106,57 +3106,52 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
         match zval_get_type(struc) as ::core::ffi::c_int {
             IS_FALSE => {
                 php_printf(
-                    b"%sbool(false)\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_scalar_format(zval_get_type(struc) as i32)
+                        .expect("scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char,
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                 );
                 break;
             }
             IS_TRUE => {
                 php_printf(
-                    b"%sbool(true)\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_scalar_format(zval_get_type(struc) as i32)
+                        .expect("scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char,
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                 );
                 break;
             }
             IS_NULL => {
                 php_printf(
-                    b"%sNULL\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_scalar_format(zval_get_type(struc) as i32)
+                        .expect("scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char,
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                 );
                 break;
             }
             IS_LONG => {
                 php_printf(
-                    b"%sint(%ld)\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_scalar_format(zval_get_type(struc) as i32)
+                        .expect("scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char,
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                     (*struc).value.lval,
                 );
                 break;
             }
             IS_DOUBLE => {
                 php_printf_unchecked(
-                    b"%sfloat(%.*H)\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_scalar_format(zval_get_type(struc) as i32)
+                        .expect("scalar format")
+                        .as_ptr() as *const ::core::ffi::c_char,
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                     core_globals.serialize_precision as ::core::ffi::c_int,
                     (*struc).value.dval,
                 );
@@ -3165,11 +3160,8 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
             IS_STRING => {
                 php_printf(
                     b"%sstring(%zd) \"\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                     (*(*struc).value.str_0).len,
                 );
                 php_output_write(
@@ -3198,11 +3190,8 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                 count = zend_hash_num_elements(myht);
                 php_printf(
                     b"%sarray(%d) {\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                     count,
                 );
                 let mut __ht: *const HashTable = myht;
@@ -3281,11 +3270,8 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                         zend_enum_fetch_case_name((*struc).value.obj as *mut zend_object);
                     php_printf(
                         b"%senum(%s::%s)\n\0" as *const u8 as *const ::core::ffi::c_char,
-                        if is_ref != 0 {
-                            b"&\0" as *const u8 as *const ::core::ffi::c_char
-                        } else {
-                            b"\0" as *const u8 as *const ::core::ffi::c_char
-                        },
+                        crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                         &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
                         &raw mut (*(*case_name_zval).value.str_0).val as *mut ::core::ffi::c_char,
                     );
@@ -3321,11 +3307,8 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                     php_var_dump_object_prefix((*struc).value.obj as *mut zend_object);
                 php_printf(
                     b"%s%sobject(%s)#%d (%d) {\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                     prefix,
                     &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                     (*(*struc).value.obj).handle,
@@ -3434,11 +3417,8 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
                     zend_rsrc_list_get_rsrc_type((*struc).value.res);
                 php_printf(
                     b"%sresource(%ld) of type (%s)\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                     (*(*struc).value.res).handle,
                     if !type_name.is_null() {
                         type_name
@@ -3456,12 +3436,10 @@ pub unsafe extern "C" fn php_var_dump(mut struc: *mut zval, mut level: ::core::f
             }
             _ => {
                 php_printf(
-                    b"%sUNKNOWN:0\n\0" as *const u8 as *const ::core::ffi::c_char,
-                    if is_ref != 0 {
-                        b"&\0" as *const u8 as *const ::core::ffi::c_char
-                    } else {
-                        b"\0" as *const u8 as *const ::core::ffi::c_char
-                    },
+                    crate::var_core::var_dump_unknown_format().as_ptr()
+                        as *const ::core::ffi::c_char,
+                    crate::var_core::var_dump_ref_prefix(is_ref != 0).as_ptr()
+                        as *const ::core::ffi::c_char,
                 );
                 break;
             }

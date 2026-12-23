@@ -104,9 +104,35 @@ pub fn serialize_default_literal() -> &'static [u8] {
     b"i:0;"
 }
 
+/// php_var_dump reference prefix: "&" when the dumped zval came
+/// through a reference with refcount > 1, else empty. Returned
+/// NUL-terminated for php_printf %s.
+pub fn var_dump_ref_prefix(is_ref: bool) -> &'static [u8] {
+    if is_ref { b"&\0" } else { b"\0" }
+}
+
+/// php_var_dump scalar/unknown printf formats (NUL-terminated).
+/// IS_DOUBLE goes through php_printf_unchecked in the adapter,
+/// the rest through php_printf; argument passing stays there.
+pub fn var_dump_scalar_format(zval_type: i32) -> Option<&'static [u8]> {
+    Some(match zval_type {
+        2 => b"%sbool(false)\n\0",   // IS_FALSE
+        3 => b"%sbool(true)\n\0",    // IS_TRUE
+        1 => b"%sNULL\n\0",          // IS_NULL
+        4 => b"%sint(%ld)\n\0",      // IS_LONG
+        5 => b"%sfloat(%.*H)\n\0",   // IS_DOUBLE
+        _ => return None,
+    })
+}
+
+/// php_var_dump default arm format.
+pub fn var_dump_unknown_format() -> &'static [u8] {
+    b"%sUNKNOWN:0\n\0"
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, SerializeRepeatDecision};
+    use super::{serialize_array_rcn, serialize_default_literal, serialize_double_frame, serialize_len_header, serialize_long, serialize_repeat_decision, serialize_scalar_literal, var_dump_ref_prefix, var_dump_scalar_format, var_dump_unknown_format, SerializeRepeatDecision};
 
     #[test]
     fn serialize_vectors() {
@@ -157,5 +183,19 @@ mod tests {
         assert!(serialize_array_rcn(false, false, &|| true));
         assert!(!serialize_array_rcn(false, false, &|| false));
         assert_eq!(serialize_default_literal(), b"i:0;");
+    }
+
+    #[test]
+    fn var_dump_vectors() {
+        assert_eq!(var_dump_ref_prefix(true), b"&\0");
+        assert_eq!(var_dump_ref_prefix(false), b"\0");
+        assert_eq!(var_dump_scalar_format(2), Some(&b"%sbool(false)\n\0"[..]));
+        assert_eq!(var_dump_scalar_format(3), Some(&b"%sbool(true)\n\0"[..]));
+        assert_eq!(var_dump_scalar_format(1), Some(&b"%sNULL\n\0"[..]));
+        assert_eq!(var_dump_scalar_format(4), Some(&b"%sint(%ld)\n\0"[..]));
+        assert_eq!(var_dump_scalar_format(5), Some(&b"%sfloat(%.*H)\n\0"[..]));
+        assert_eq!(var_dump_scalar_format(6), None);
+        assert_eq!(var_dump_scalar_format(0), None);
+        assert_eq!(var_dump_unknown_format(), b"%sUNKNOWN:0\n\0");
     }
 }
