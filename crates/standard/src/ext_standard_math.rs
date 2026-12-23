@@ -1810,172 +1810,29 @@ unsafe extern "C" fn zval_get_double(mut op: *const zval) -> ::core::ffi::c_doub
 pub static mut rounding_mode_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
-unsafe extern "C" fn php_intpow10(mut power: ::core::ffi::c_int) -> ::core::ffi::c_double {
-    if power < 0 as ::core::ffi::c_int || power > 22 as ::core::ffi::c_int {
-        return pow(10.0f64, power as ::core::ffi::c_double);
-    }
-    static mut powers: [::core::ffi::c_double; 23] = [
-        1e0f64, 1e1f64, 1e2f64, 1e3f64, 1e4f64, 1e5f64, 1e6f64, 1e7f64, 1e8f64, 1e9f64, 1e10f64,
-        1e11f64, 1e12f64, 1e13f64, 1e14f64, 1e15f64, 1e16f64, 1e17f64, 1e18f64, 1e19f64, 1e20f64,
-        1e21f64, 1e22f64,
-    ];
-    return powers[power as usize];
-}
-#[inline(always)]
-unsafe extern "C" fn php_round_get_basic_edge_case(
-    mut integral: ::core::ffi::c_double,
-    mut exponent: ::core::ffi::c_double,
-    mut places: ::core::ffi::c_int,
-) -> ::core::ffi::c_double {
-    return if places > 0 as ::core::ffi::c_int {
-        fabs((integral + copysign(0.5f64, integral)) / exponent)
-    } else {
-        fabs((integral + copysign(0.5f64, integral)) * exponent)
-    };
-}
-#[inline(always)]
-unsafe extern "C" fn php_round_get_zero_edge_case(
-    mut integral: ::core::ffi::c_double,
-    mut exponent: ::core::ffi::c_double,
-    mut places: ::core::ffi::c_int,
-) -> ::core::ffi::c_double {
-    return if places > 0 as ::core::ffi::c_int {
-        fabs(integral / exponent)
-    } else {
-        fabs(integral * exponent)
-    };
+unsafe extern "C" fn php_intpow10(power: ::core::ffi::c_int) -> ::core::ffi::c_double {
+    crate::math_core::intpow10(power)
 }
 #[inline]
 unsafe extern "C" fn php_round_helper(
-    mut integral: ::core::ffi::c_double,
-    mut value: ::core::ffi::c_double,
-    mut exponent: ::core::ffi::c_double,
-    mut places: ::core::ffi::c_int,
-    mut mode: ::core::ffi::c_int,
+    integral: ::core::ffi::c_double,
+    value: ::core::ffi::c_double,
+    exponent: ::core::ffi::c_double,
+    places: ::core::ffi::c_int,
+    mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
-    let mut value_abs: ::core::ffi::c_double = fabs(value);
-    let mut edge_case: ::core::ffi::c_double = 0.;
-    match mode {
-        PHP_ROUND_HALF_UP => {
-            edge_case = php_round_get_basic_edge_case(integral, exponent, places);
-            if value_abs >= edge_case {
-                return integral + copysign(1.0f64, integral);
-            }
-            return integral;
-        }
-        PHP_ROUND_HALF_DOWN => {
-            edge_case = php_round_get_basic_edge_case(integral, exponent, places);
-            if value_abs > edge_case {
-                return integral + copysign(1.0f64, integral);
-            }
-            return integral;
-        }
-        PHP_ROUND_CEILING => {
-            edge_case = php_round_get_zero_edge_case(integral, exponent, places);
-            if value > 0.0f64 && value_abs > edge_case {
-                return integral + 1.0f64;
-            }
-            return integral;
-        }
-        PHP_ROUND_FLOOR => {
-            edge_case = php_round_get_zero_edge_case(integral, exponent, places);
-            if value < 0.0f64 && value_abs > edge_case {
-                return integral - 1.0f64;
-            }
-            return integral;
-        }
-        PHP_ROUND_TOWARD_ZERO => return integral,
-        PHP_ROUND_AWAY_FROM_ZERO => {
-            edge_case = php_round_get_zero_edge_case(integral, exponent, places);
-            if value_abs > edge_case {
-                return integral + copysign(1.0f64, integral);
-            }
-            return integral;
-        }
-        PHP_ROUND_HALF_EVEN => {
-            edge_case = php_round_get_basic_edge_case(integral, exponent, places);
-            if value_abs > edge_case {
-                return integral + copysign(1.0f64, integral);
-            } else if (value_abs == edge_case) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                let mut even: bool = fmod(integral, 2.0f64) == 0.;
-                if !even {
-                    return integral + copysign(1.0f64, integral);
-                }
-            }
-            return integral;
-        }
-        PHP_ROUND_HALF_ODD => {
-            edge_case = php_round_get_basic_edge_case(integral, exponent, places);
-            if value_abs > edge_case {
-                return integral + copysign(1.0f64, integral);
-            } else if (value_abs == edge_case) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                let mut even_0: bool = fmod(integral, 2.0f64) == 0.;
-                if even_0 {
-                    return integral + copysign(1.0f64, integral);
-                }
-            }
-            return integral;
-        }
-        _ => {
-            unreachable!();
-        }
-    };
+    crate::math_core::round_helper(integral, value, exponent, places, mode)
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_math_round(
-    mut value: ::core::ffi::c_double,
-    mut places: ::core::ffi::c_int,
-    mut mode: ::core::ffi::c_int,
+    value: ::core::ffi::c_double,
+    places: ::core::ffi::c_int,
+    mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
-    let mut exponent: ::core::ffi::c_double = 0.;
-    let mut tmp_value: ::core::ffi::c_double = 0.;
-    let mut tmp_value2: ::core::ffi::c_double = 0.;
-    if value.is_finite() as i32 == 0 || value == 0.0f64 {
-        return value;
-    }
-    if places == 0 as ::core::ffi::c_int && value == trunc(value) {
-        return value;
-    }
-    places = if places < INT_MIN + 1 as ::core::ffi::c_int {
-        INT_MIN + 1 as ::core::ffi::c_int
-    } else {
-        places
-    };
-    exponent = php_intpow10(abs(places));
-    if value >= 0.0f64 {
-        tmp_value = floor(if places > 0 as ::core::ffi::c_int {
-            value * exponent
-        } else {
-            value / exponent
-        });
-        tmp_value2 = tmp_value + 1.0f64;
-    } else {
-        tmp_value = ceil(if places > 0 as ::core::ffi::c_int {
-            value * exponent
-        } else {
-            value / exponent
-        });
-        tmp_value2 = tmp_value - 1.0f64;
-    }
-    if (if places > 0 as ::core::ffi::c_int {
-        tmp_value2 / exponent
-    } else {
-        tmp_value2 * exponent
-    }) == value
-    {
-        tmp_value = tmp_value2;
-    }
-    if fabs(tmp_value) >= 1e16f64 {
-        return value;
-    }
-    tmp_value = php_round_helper(tmp_value, value, exponent, places, mode);
-    if abs(places) < 23 as ::core::ffi::c_int {
-        if places > 0 as ::core::ffi::c_int {
-            tmp_value = tmp_value / exponent;
-        } else {
-            tmp_value = tmp_value * exponent;
-        }
-    } else {
+    crate::math_core::math_round(value, places, mode, |tmp_value, places| {
+        // |places| >= 23 rescale stays here: snprintf + zend_strtod
+        // format/locale machinery, C fallback to value on
+        // non-finite results.
         let mut buf: [::core::ffi::c_char; 40] = [0; 40];
         ap_php_snprintf(
             &raw mut buf as *mut ::core::ffi::c_char,
@@ -1984,16 +1841,17 @@ pub unsafe extern "C" fn _php_math_round(
             tmp_value,
             -places,
         );
-        buf[39 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
-        tmp_value = zend_strtod(
+        buf[39 as usize] = '\0' as i32 as ::core::ffi::c_char;
+        let rescaled = zend_strtod(
             &raw mut buf as *mut ::core::ffi::c_char,
             ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
         );
-        if tmp_value.is_finite() as i32 == 0 || tmp_value.is_nan() as i32 != 0 {
-            tmp_value = value;
+        if rescaled.is_finite() && !rescaled.is_nan() {
+            rescaled
+        } else {
+            value
         }
-    }
-    return tmp_value;
+    })
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_abs(
