@@ -2882,6 +2882,54 @@ pub fn nodiscard_format() -> &'static [u8] {
 }
 pub fn nodiscard_flag() -> u32 { 1 << 29 }
 
+
+/// get_attribute/get_attribute_str scan match: same offset
+/// and equal lowercased name (adapter evaluates the string
+/// compare; it is a pure comparison).
+pub fn attribute_match(attr_offset: u32, offset: u32, lcname_equal: bool) -> bool {
+    attr_offset == offset && lcname_equal
+}
+/// zend_get_attribute_value index gate.
+pub fn attribute_value_in_range(i: u32, argc: u32) -> bool {
+    i < argc
+}
+/// zend_get_attribute_value copy decision: no type flags
+/// (Z_TYPE_FLAGS_MASK 0xff00) means a plain copy; otherwise
+/// addref unless the counted value is persistent
+/// (GC_PERSISTENT 128 in GC flags) and not an object
+/// (GC type 8), which goes through the copy ctor.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AttributeValueCopy { Plain, AddRef, CopyCtor }
+pub fn attribute_value_copy_decision(
+    type_info: u32,
+    gc_flags: u32,
+    gc_type: i32,
+) -> AttributeValueCopy {
+    if type_info & 0xff00 == 0 {
+        AttributeValueCopy::Plain
+    } else if gc_flags & 128 == 0 || gc_type == 8 {
+        AttributeValueCopy::AddRef
+    } else {
+        AttributeValueCopy::CopyCtor
+    }
+}
+/// IS_CONSTANT_AST (11) values are updated in place; a
+/// failed update destructs and fails.
+pub fn attribute_value_is_constant_ast(zv_type: i32) -> bool {
+    zv_type == 11
+}
+/// zend_get_attribute_object dummy frame fn_flags: strict
+/// types (attribute flag 2) maps to ACC_STRICT_TYPES
+/// (1<<31), always plus CALL_VIA_TRAMPOLINE (1<<18).
+pub fn attribute_object_fn_flags(attr_flags: u32) -> u32 {
+    (if attr_flags & 2 != 0 { 1 << 31 } else { 0 }) | (1 << 18)
+}
+/// Named attribute arguments go to named_params, positional
+/// ones to the args array (argc counts positional only).
+pub fn attribute_arg_is_named(name_null: bool) -> bool {
+    !name_null
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4280,5 +4328,27 @@ mod tests {
         assert!(ndr(true) && !ndr(false));
         assert!(ndf().ends_with(b"property hooks\0"));
         assert_eq!(ndflag(), 1 << 29);
+    }
+
+    #[test]
+    fn attribute_get_vectors() {
+        use super::{attribute_match as m, attribute_value_in_range as r,
+            attribute_value_copy_decision as c, AttributeValueCopy as C,
+            attribute_value_is_constant_ast as ast,
+            attribute_object_fn_flags as ff, attribute_arg_is_named as named};
+        assert!(m(0, 0, true) && m(3, 3, true));
+        assert!(!m(0, 1, true) && !m(0, 0, false));
+        assert!(r(0, 1) && r(2, 3) && !r(3, 3) && !r(0, 0));
+        assert_eq!(c(6, 128, 6), C::Plain);
+        assert_eq!(c(6 | (1 << 8), 0, 6), C::AddRef);
+        assert_eq!(c(6 | (1 << 8), 128, 8), C::AddRef);
+        assert_eq!(c(6 | (1 << 8), 128, 6), C::CopyCtor);
+        assert_eq!(c(6 | (1 << 8), 128 | 64, 7), C::CopyCtor);
+        assert!(ast(11) && !ast(6) && !ast(0));
+        assert_eq!(ff(0), 1 << 18);
+        assert_eq!(ff(2), (1 << 31) | (1 << 18));
+        assert_eq!(ff(1), 1 << 18);
+        assert_eq!(ff(3), (1 << 31) | (1 << 18));
+        assert!(named(false) && !named(true));
     }
 }

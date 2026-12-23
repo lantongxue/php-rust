@@ -3164,9 +3164,11 @@ unsafe extern "C" fn get_attribute(
                 != 0)
             {
                 attr = (*_z).value.ptr as *mut zend_attribute;
-                if (*attr).offset == offset
-                    && zend_string_equals((*attr).lcname, lcname) as ::core::ffi::c_int != 0
-                {
+                if crate::zend_type_core::attribute_match(
+                    (*attr).offset,
+                    offset,
+                    zend_string_equals((*attr).lcname, lcname) as ::core::ffi::c_int != 0,
+                ) {
                     return attr;
                 }
             }
@@ -3200,9 +3202,11 @@ unsafe extern "C" fn get_attribute_str(
                 != 0)
             {
                 attr = (*_z).value.ptr as *mut zend_attribute;
-                if (*attr).offset == offset
-                    && zend_string_equals_cstr((*attr).lcname, str, len) as ::core::ffi::c_int != 0
-                {
+                if crate::zend_type_core::attribute_match(
+                    (*attr).offset,
+                    offset,
+                    zend_string_equals_cstr((*attr).lcname, str, len) as ::core::ffi::c_int != 0,
+                ) {
                     return attr;
                 }
             }
@@ -3251,7 +3255,7 @@ pub unsafe extern "C" fn zend_get_attribute_value(
     mut i: uint32_t,
     mut scope: *mut zend_class_entry,
 ) -> zend_result {
-    if i >= (*attr).argc {
+    if !crate::zend_type_core::attribute_value_in_range(i, (*attr).argc) {
         return FAILURE;
     }
     let mut _z1: *mut zval = ret;
@@ -3261,20 +3265,26 @@ pub unsafe extern "C" fn zend_get_attribute_value(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-        if (zval_gc_flags((*_gc).gc.u.type_info)
-            & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-            == 0
-            || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+    // GC fields are only read for counted values, as in the
+    // original (plain scalars have no counted pointer).
+    let (_gc_flags, _gc_type) = if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 {
+        (
+            zval_gc_flags((*_gc).gc.u.type_info),
+            zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int,
+        )
+    } else {
+        (0, 0)
+    };
+    match crate::zend_type_core::attribute_value_copy_decision(_t, _gc_flags, _gc_type) {
+        crate::zend_type_core::AttributeValueCopy::Plain => {}
+        crate::zend_type_core::AttributeValueCopy::AddRef => {
             zend_gc_addref(&raw mut (*_gc).gc);
-        } else {
+        }
+        crate::zend_type_core::AttributeValueCopy::CopyCtor => {
             zval_copy_ctor_func(_z1 as *mut zval);
         }
     }
-    if zval_get_type(ret) as ::core::ffi::c_int == IS_CONSTANT_AST {
+    if crate::zend_type_core::attribute_value_is_constant_ast(zval_get_type(ret) as ::core::ffi::c_int) {
         if SUCCESS as ::core::ffi::c_int
             != zval_update_constant_ex(ret, scope) as ::core::ffi::c_int
         {
@@ -3342,12 +3352,7 @@ pub unsafe extern "C" fn zend_get_attribute_object(
         );
         (*(*call).func).type_0 = ZEND_USER_FUNCTION as uint8_t;
         (*(*call).func).op_array.fn_flags =
-            (if (*attribute_data).flags & ZEND_ATTRIBUTE_STRICT_TYPES as uint32_t != 0 {
-                ZEND_ACC_STRICT_TYPES
-            } else {
-                0 as ::core::ffi::c_uint
-            }) as uint32_t;
-        (*(*call).func).op_array.fn_flags |= ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t;
+            crate::zend_type_core::attribute_object_fn_flags((*attribute_data).flags);
         (*(*call).func).op_array.filename = filename;
         executor_globals.current_execute_data = call as *mut _zend_execute_data;
     }
@@ -3546,11 +3551,12 @@ pub unsafe extern "C" fn zend_get_attribute_object(
                 current_block = 9649850435694871360;
                 break;
             } else {
-                if !(*(&raw mut (*attribute_data).args as *mut zend_attribute_arg)
-                    .offset(i as isize))
-                .name
-                .is_null()
-                {
+                if crate::zend_type_core::attribute_arg_is_named(
+                    (*(&raw mut (*attribute_data).args as *mut zend_attribute_arg)
+                        .offset(i as isize))
+                    .name
+                    .is_null(),
+                ) {
                     if named_params.is_null() {
                         named_params = if 0 != 0 {
                             if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
