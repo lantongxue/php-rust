@@ -106,9 +106,32 @@ pub fn mul_long(op1: i64, op2: i64) -> ArithResult {
     }
 }
 
+/// Long + 1 with overflow to double (fast_long_increment_function;
+/// upstream overflow arm writes (double)ZEND_LONG_MAX + 1.0, which
+/// rounds to 2^63, same value as the double arm here).
+pub fn inc_long(op1: i64) -> ArithResult {
+    match op1.checked_add(1) {
+        Some(v) => ArithResult::Long(v),
+        None => ArithResult::Double(op1 as f64 + 1.0),
+    }
+}
+
+/// Long - 1 with overflow to double (fast_long_decrement_function;
+/// upstream overflow arm writes (double)ZEND_LONG_MIN - 1.0, which
+/// rounds to -2^63, same value as the double arm here).
+pub fn dec_long(op1: i64) -> ArithResult {
+    match op1.checked_sub(1) {
+        Some(v) => ArithResult::Long(v),
+        None => ArithResult::Double(op1 as f64 - 1.0),
+    }
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{add_long, div_long, mod_long, mul_long, pow_long, sub_long, ArithResult};
+    use super::{
+        add_long, dec_long, div_long, inc_long, mod_long, mul_long, pow_long, sub_long,
+        ArithResult,
+    };
 
     fn pow(base: i64, exp: i64) -> ArithResult {
         pow_long(base, exp, &|b, e| b.powf(e))
@@ -157,5 +180,17 @@ mod tests {
         assert_eq!(mul_long(6, 7), ArithResult::Long(42));
         assert_eq!(mul_long(i64::MAX, 2), ArithResult::Double(1.8446744073709552e19));
         assert_eq!(mul_long(i64::MIN, -1), ArithResult::Double(9223372036854775808.0));
+    }
+
+    #[test]
+    fn inc_dec_vectors() {
+        assert_eq!(inc_long(0), ArithResult::Long(1));
+        assert_eq!(inc_long(-1), ArithResult::Long(0));
+        assert_eq!(inc_long(i64::MAX - 1), ArithResult::Long(i64::MAX));
+        assert_eq!(inc_long(i64::MAX), ArithResult::Double(9223372036854775808.0));
+        assert_eq!(dec_long(0), ArithResult::Long(-1));
+        assert_eq!(dec_long(1), ArithResult::Long(0));
+        assert_eq!(dec_long(i64::MIN + 1), ArithResult::Long(i64::MIN));
+        assert_eq!(dec_long(i64::MIN), ArithResult::Double(-9223372036854775808.0));
     }
 }

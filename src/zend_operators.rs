@@ -7966,17 +7966,18 @@ pub unsafe extern "C" fn increment_function(mut op1: *mut zval) -> zend_result {
                 {
                     IS_LONG => {
                         zval_ptr_dtor_str(op1 as *mut zval);
-                        if lval == ZEND_LONG_MAX as zend_long {
-                            let mut d: ::core::ffi::c_double = lval
-                                as ::core::ffi::c_double;
-                            let mut __z_0: *mut zval = op1;
-                            (*__z_0).value.dval = d
-                                + 1 as ::core::ffi::c_int as ::core::ffi::c_double;
-                            (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
-                        } else {
-                            let mut __z_1: *mut zval = op1;
-                            (*__z_1).value.lval = lval + 1 as zend_long;
-                            (*__z_1).u1.type_info = IS_LONG as uint32_t;
+                        // pure-Rust line: overflow logic in forbid zend_arith_core.
+                        match crate::zend_arith_core::inc_long(lval) {
+                            crate::zend_arith_core::ArithResult::Long(v) => {
+                                let mut __z_1: *mut zval = op1;
+                                (*__z_1).value.lval = v;
+                                (*__z_1).u1.type_info = IS_LONG as uint32_t;
+                            }
+                            crate::zend_arith_core::ArithResult::Double(v) => {
+                                let mut __z_0: *mut zval = op1;
+                                (*__z_0).value.dval = v;
+                                (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+                            }
                         }
                     }
                     IS_DOUBLE => {
@@ -8273,16 +8274,18 @@ pub unsafe extern "C" fn decrement_function(mut op1: *mut zval) -> zend_result {
             {
                 IS_LONG => {
                     zval_ptr_dtor_str(op1 as *mut zval);
-                    if lval == ZEND_LONG_MIN as zend_long {
-                        let mut d: ::core::ffi::c_double = lval as ::core::ffi::c_double;
-                        let mut __z_0: *mut zval = op1;
-                        (*__z_0).value.dval = d
-                            - 1 as ::core::ffi::c_int as ::core::ffi::c_double;
-                        (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
-                    } else {
-                        let mut __z_1: *mut zval = op1;
-                        (*__z_1).value.lval = lval - 1 as zend_long;
-                        (*__z_1).u1.type_info = IS_LONG as uint32_t;
+                    // pure-Rust line: overflow logic in forbid zend_arith_core.
+                    match crate::zend_arith_core::dec_long(lval) {
+                        crate::zend_arith_core::ArithResult::Long(v) => {
+                            let mut __z_1: *mut zval = op1;
+                            (*__z_1).value.lval = v;
+                            (*__z_1).u1.type_info = IS_LONG as uint32_t;
+                        }
+                        crate::zend_arith_core::ArithResult::Double(v) => {
+                            let mut __z_0: *mut zval = op1;
+                            (*__z_0).value.dval = v;
+                            (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+                        }
                     }
                 }
                 IS_DOUBLE => {
@@ -9724,36 +9727,30 @@ unsafe extern "C" fn i_zend_is_true(mut op: *const zval) -> bool {
 }
 #[inline(always)]
 unsafe extern "C" fn fast_long_increment_function(mut op1: *mut zval) {
-    let mut lresult: ::core::ffi::c_long = 0;
-    let (fresh17, fresh18) = (*op1)
-        .value
-        .lval
-        .overflowing_add(1 as ::core::ffi::c_int as ::core::ffi::c_long);
-    *&raw mut lresult = fresh17;
-    if fresh18 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        let mut __z: *mut zval = op1;
-        (*__z).value.dval = 9223372036854775807 as ::core::ffi::c_long
-            as ::core::ffi::c_double + 1.0f64;
-        (*__z).u1.type_info = IS_DOUBLE as uint32_t;
-    } else {
-        (*op1).value.lval = lresult as zend_long;
+    // pure-Rust line: overflow logic in forbid zend_arith_core.
+    match crate::zend_arith_core::inc_long((*op1).value.lval) {
+        crate::zend_arith_core::ArithResult::Long(v) => {
+            (*op1).value.lval = v;
+        }
+        crate::zend_arith_core::ArithResult::Double(v) => {
+            let mut __z: *mut zval = op1;
+            (*__z).value.dval = v;
+            (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        }
     };
 }
 #[inline(always)]
 unsafe extern "C" fn fast_long_decrement_function(mut op1: *mut zval) {
-    let mut lresult: ::core::ffi::c_long = 0;
-    let (fresh19, fresh20) = (*op1)
-        .value
-        .lval
-        .overflowing_sub(1 as ::core::ffi::c_int as ::core::ffi::c_long);
-    *&raw mut lresult = fresh19;
-    if fresh20 as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        let mut __z: *mut zval = op1;
-        (*__z).value.dval = (-(9223372036854775807 as ::core::ffi::c_long)
-            - 1 as ::core::ffi::c_long) as ::core::ffi::c_double - 1.0f64;
-        (*__z).u1.type_info = IS_DOUBLE as uint32_t;
-    } else {
-        (*op1).value.lval = lresult as zend_long;
+    // pure-Rust line: overflow logic in forbid zend_arith_core.
+    match crate::zend_arith_core::dec_long((*op1).value.lval) {
+        crate::zend_arith_core::ArithResult::Long(v) => {
+            (*op1).value.lval = v;
+        }
+        crate::zend_arith_core::ArithResult::Double(v) => {
+            let mut __z: *mut zval = op1;
+            (*__z).value.dval = v;
+            (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        }
     };
 }
 #[inline(always)]
