@@ -10,3 +10,4 @@ name = "php_c2rust_session"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-numeric-core = { path = "../zend-numeric-core" }

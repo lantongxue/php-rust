@@ -10,4 +10,5 @@ name = "php_c2rust_opcache"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-numeric-core = { path = "../zend-numeric-core" }
 libc = "0.2"

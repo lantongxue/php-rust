@@ -298,35 +298,10 @@ pub fn smart_strcmp_decision(a: &SmartSide, b: &SmartSide) -> Option<i32> {
 }
 
 
-/// zend_print_ulong_to_buf: digits written backwards ending
-/// with a NUL at buf[20]; returns the start index. The
-/// adapter copies buf[start..=20] to the caller's end pointer.
-pub fn print_ulong_to_buf(num: u64) -> ([u8; 21], usize) {
-    let mut buf = [0u8; 21];
-    let mut pos = 20usize;
-    let mut n = num;
-    loop {
-        pos -= 1;
-        buf[pos] = b'0' + (n % 10) as u8;
-        n /= 10;
-        if n == 0 {
-            break;
-        }
-    }
-    (buf, pos)
-}
-
-/// zend_print_long_to_buf: sign handled via two's-complement
-/// negation, so i64::MIN prints correctly.
-pub fn print_long_to_buf(num: i64) -> ([u8; 21], usize) {
-    if num < 0 {
-        let (mut buf, start) = print_ulong_to_buf((!(num as u64)).wrapping_add(1));
-        buf[start - 1] = b'-';
-        (buf, start - 1)
-    } else {
-        print_ulong_to_buf(num as u64)
-    }
-}
+/// zend_print_ulong_to_buf / zend_print_long_to_buf live in
+/// the shared forbid php-zend-numeric-core crate (round 25);
+/// re-exported here for the existing adapter.
+pub use php_zend_numeric_core::{print_long_to_buf, print_ulong_to_buf};
 
 #[cfg(test)]
 mod tests {

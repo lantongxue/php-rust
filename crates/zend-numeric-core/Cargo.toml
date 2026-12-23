@@ -1,0 +1,12 @@
+[package]
+name = "php-zend-numeric-core"
+version = "0.1.0"
+edition = "2021"
+description = "Safe Rust kernels for Zend numeric helpers shared across TUs (pure-Rust line round 25)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_zend_numeric_core"
+path = "src/lib.rs"
+
+[dependencies]

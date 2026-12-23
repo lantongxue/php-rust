@@ -2782,32 +2782,24 @@ unsafe extern "C" fn zend_print_ulong_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: zend_ulong,
 ) -> *mut ::core::ffi::c_char {
-    *buf = '\0' as i32 as ::core::ffi::c_char;
-    loop {
-        buf = buf.offset(-1);
-        *buf = (num.wrapping_rem(10 as zend_ulong) as ::core::ffi::c_char as ::core::ffi::c_int
-            + '0' as i32) as ::core::ffi::c_char;
-        num = num.wrapping_div(10 as zend_ulong);
-        if !(num > 0 as zend_ulong) {
-            break;
-        }
-    }
-    return buf;
+    // pure-Rust line: logic in forbid php-zend-numeric-core.
+    let (buf_digits, start) = php_zend_numeric_core::print_ulong_to_buf(num);
+    let len = 21 - start;
+    let res = buf.offset(-((len - 1) as isize));
+    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
+    return res;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_print_long_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: zend_long,
 ) -> *mut ::core::ffi::c_char {
-    if num < 0 as zend_long {
-        let mut result: *mut ::core::ffi::c_char =
-            zend_print_ulong_to_buf(buf, (!(num as zend_ulong)).wrapping_add(1 as zend_ulong));
-        result = result.offset(-1);
-        *result = '-' as i32 as ::core::ffi::c_char;
-        return result;
-    } else {
-        return zend_print_ulong_to_buf(buf, num as zend_ulong);
-    };
+    // pure-Rust line: logic in forbid php-zend-numeric-core.
+    let (buf_digits, start) = php_zend_numeric_core::print_long_to_buf(num);
+    let len = 21 - start;
+    let res = buf.offset(-((len - 1) as isize));
+    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
+    return res;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {

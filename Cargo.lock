@@ -129,6 +129,7 @@ dependencies = [
  "php-c2rust-uriparser",
  "php-hash-algorithms",
  "php-random-algorithms",
+ "php-zend-numeric-core",
 ]
 
 [[package]]
@@ -241,6 +242,9 @@ dependencies = [
 [[package]]
 name = "php-c2rust-ffi"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-fileinfo"
@@ -249,6 +253,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-filter"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-fpm"
@@ -291,12 +298,16 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-intl"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-json"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-zend-numeric-core",
 ]
 
 [[package]]
@@ -367,6 +378,7 @@ name = "php-c2rust-opcache"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-zend-numeric-core",
 ]
 
 [[package]]
@@ -388,6 +400,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-pgsql"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-phar"
@@ -398,6 +413,7 @@ name = "php-c2rust-phpdbg"
 version = "0.1.0"
 dependencies = [
  "libc",
+ "php-zend-numeric-core",
 ]
 
 [[package]]
@@ -418,14 +434,23 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-redis"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-reflection"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-session"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-shmop"
@@ -446,6 +471,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-soap"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-sockets"
@@ -473,6 +501,7 @@ dependencies = [
  "php-password-kdf",
  "php-quoted-printable",
  "php-uuencode",
+ "php-zend-numeric-core",
 ]
 
 [[package]]
@@ -522,6 +551,9 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-zend-test"
 version = "0.1.0"
+dependencies = [
+ "php-zend-numeric-core",
+]
 
 [[package]]
 name = "php-c2rust-zip"
@@ -569,6 +601,10 @@ version = "0.1.0"
 
 [[package]]
 name = "php-uuencode"
+version = "0.1.0"
+
+[[package]]
+name = "php-zend-numeric-core"
 version = "0.1.0"
 
 [[package]]

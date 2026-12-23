@@ -9943,11 +9943,11 @@ unsafe extern "C" fn zend_print_ulong_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: zend_ulong,
 ) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid zend_numeric_string_core.
-    let (digits, start) = crate::zend_numeric_string_core::print_ulong_to_buf(num);
+    // pure-Rust line: logic in forbid php-zend-numeric-core.
+    let (buf_digits, start) = php_zend_numeric_core::print_ulong_to_buf(num);
     let len = 21 - start;
     let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(digits[start..].as_ptr(), res as *mut u8, len);
+    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
     return res;
 }
 #[inline(always)]
@@ -9955,11 +9955,11 @@ unsafe extern "C" fn zend_print_long_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: zend_long,
 ) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: logic in forbid zend_numeric_string_core.
-    let (digits, start) = crate::zend_numeric_string_core::print_long_to_buf(num);
+    // pure-Rust line: logic in forbid php-zend-numeric-core.
+    let (buf_digits, start) = php_zend_numeric_core::print_long_to_buf(num);
     let len = 21 - start;
     let res = buf.offset(-((len - 1) as isize));
-    ::core::ptr::copy_nonoverlapping(digits[start..].as_ptr(), res as *mut u8, len);
+    ::core::ptr::copy_nonoverlapping(buf_digits[start..].as_ptr(), res as *mut u8, len);
     return res;
 }
 #[inline(always)]
