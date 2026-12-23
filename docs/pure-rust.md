@@ -1265,3 +1265,40 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   standard/zend 剩余试点（compare 判定、var/type
   剩余、boolean 转换），或 zend 类型层 safe 化
   设计（单独成轮）。
+- 第 27 轮（2026-12-23 16:53–17:22 CST）：主线仍
+  R565，无合并（17:39 检查点合并 R566+）。
+  批次 1：zend_compare 快速分发 + 数值比较臂入
+  zend-type-core（单测 4→5，NaN 大于一切语义
+  保留；首构建 re-export 漏新符号 E0432，补后
+  RC=0）。冒烟 24×24 <=> 矩阵 85 行一致、
+  standard offset2480 40 个双边一致（18/14 双边
+  同失败 mail 环境/8 跳）、php -m 一致。fd46f75。
+  批次 2：zend_compare 慢路径判定入核（单测
+  5→6，bool 臂指名 zend_is_true 侧、副作用只
+  发生一次）。冒烟 15×15 矩阵 44 行一致、
+  offset2520 40 个双边一致（37/3 跳）。864534a。
+  批次 3：convert_to_long/double/boolean 分发
+  判定入核（单测 6→7，boolean 标量值走
+  is_true_value，dtor/release 顺序留适配层；首
+  构建 bool as f64 E0606 修正）。冒烟 73 行
+  stdout/stderr 一致、offset2560 40 个双边一致
+  （37/3 跳）。e11d63f。
+  批次 4：_convert_to_string/convert_to_array/
+  convert_to_object 分发入核（单测 7→8，object
+  臂本体保留）。冒烟 112 行 stdout/stderr 一致
+  （首版未捕获 Error 只出 21 行、改 try 重跑）、
+  offset2600 40 个双边一致（37/3 跳）。788ab87。
+  批次 5：fast_is_not_identical 快捷判定入核
+  （单测 8→9），operators/execute 两份副本全接。
+  冒烟 !== 矩阵 13 行一致、offset2640 40 个
+  双边一致（38/2 跳）。4ae330c。
+  度量：unsafe 101,552 → 101,553、extern "C"
+  99,621 → 99,622、*mut 534,662 → 534,651；
+  forbid crate 11 个，crate 总数 86。收益在
+  compare/convert/identical 判定整批移入零
+  unsafe 核心。
+  下一步：约 17:39 CST 检查点合并 R566+；
+  standard/zend 剩余试点（boolean_xor、var/type
+  剩余），或 zend 类型层 safe 化设计（单独成轮）。
+  注：远程 VPS 构建分工已连通待验证，正式切换
+  在轮次边界进行（本地保留克隆与推送）。
