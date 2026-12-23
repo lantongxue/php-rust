@@ -2,8 +2,8 @@
 //! (pure-Rust line round 26); kernels live there so extension
 //! crates can wire their static-inline copies too.
 pub use php_zend_type_core::{
-    compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-    compare_long_long, compare_slow_decision, convert_decision, identical_decision, is_true_value, legacy_type_known_id,
+    compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
+    compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id,
     not_identical_fast_decision, not_operand_decision, not_result_type, xor_operand_decision, xor_result_type,
-    type_name_by_const, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
+    type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
 };

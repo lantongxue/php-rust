@@ -7561,11 +7561,9 @@ pub unsafe extern "C" fn is_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    (*result).u1.type_info = (if zend_is_identical(op1, op2) as ::core::ffi::c_int != 0 {
-        IS_TRUE
-    } else {
-        IS_FALSE
-    }) as uint32_t;
+    (*result).u1.type_info = crate::zend_type_core::identical_bool_result_type(
+        zend_is_identical(op1, op2), false,
+    ) as uint32_t;
     return SUCCESS;
 }
 #[no_mangle]
@@ -7574,11 +7572,9 @@ pub unsafe extern "C" fn is_not_identical_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    (*result).u1.type_info = (if !zend_is_identical(op1, op2) {
-        IS_TRUE
-    } else {
-        IS_FALSE
-    }) as uint32_t;
+    (*result).u1.type_info = crate::zend_type_core::identical_bool_result_type(
+        zend_is_identical(op1, op2), true,
+    ) as uint32_t;
     return SUCCESS;
 }
 #[no_mangle]
@@ -7587,11 +7583,9 @@ pub unsafe extern "C" fn is_equal_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    (*result).u1.type_info = (if zend_compare(op1, op2) == 0 as ::core::ffi::c_int {
-        IS_TRUE
-    } else {
-        IS_FALSE
-    }) as uint32_t;
+    (*result).u1.type_info = crate::zend_type_core::compare_bool_result_type(
+        crate::zend_type_core::CompareBoolOp::Equal, zend_compare(op1, op2),
+    ) as uint32_t;
     return SUCCESS;
 }
 #[no_mangle]
@@ -7600,11 +7594,9 @@ pub unsafe extern "C" fn is_not_equal_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    (*result).u1.type_info = (if zend_compare(op1, op2) != 0 as ::core::ffi::c_int {
-        IS_TRUE
-    } else {
-        IS_FALSE
-    }) as uint32_t;
+    (*result).u1.type_info = crate::zend_type_core::compare_bool_result_type(
+        crate::zend_type_core::CompareBoolOp::NotEqual, zend_compare(op1, op2),
+    ) as uint32_t;
     return SUCCESS;
 }
 #[no_mangle]
@@ -7613,11 +7605,9 @@ pub unsafe extern "C" fn is_smaller_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    (*result).u1.type_info = (if zend_compare(op1, op2) < 0 as ::core::ffi::c_int {
-        IS_TRUE
-    } else {
-        IS_FALSE
-    }) as uint32_t;
+    (*result).u1.type_info = crate::zend_type_core::compare_bool_result_type(
+        crate::zend_type_core::CompareBoolOp::Smaller, zend_compare(op1, op2),
+    ) as uint32_t;
     return SUCCESS;
 }
 #[no_mangle]
@@ -7626,11 +7616,9 @@ pub unsafe extern "C" fn is_smaller_or_equal_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    (*result).u1.type_info = (if zend_compare(op1, op2) <= 0 as ::core::ffi::c_int {
-        IS_TRUE
-    } else {
-        IS_FALSE
-    }) as uint32_t;
+    (*result).u1.type_info = crate::zend_type_core::compare_bool_result_type(
+        crate::zend_type_core::CompareBoolOp::SmallerOrEqual, zend_compare(op1, op2),
+    ) as uint32_t;
     return SUCCESS;
 }
 #[no_mangle]

@@ -470,12 +470,38 @@ pub fn not_result_type(op: bool) -> i32 {
     if op { 2 } else { 3 }
 }
 
+/// is_equal / is_not_equal / is_smaller /
+/// is_smaller_or_equal result type from a zend_compare
+/// return value, and the identical/not-identical pair
+/// from zend_is_identical. IS_TRUE=3, IS_FALSE=2.
+#[derive(Debug, PartialEq, Clone, Copy)]
+pub enum CompareBoolOp {
+    Equal,
+    NotEqual,
+    Smaller,
+    SmallerOrEqual,
+}
+
+pub fn compare_bool_result_type(op: CompareBoolOp, cmp: i32) -> i32 {
+    let v = match op {
+        CompareBoolOp::Equal => cmp == 0,
+        CompareBoolOp::NotEqual => cmp != 0,
+        CompareBoolOp::Smaller => cmp < 0,
+        CompareBoolOp::SmallerOrEqual => cmp <= 0,
+    };
+    if v { 3 } else { 2 }
+}
+
+pub fn identical_bool_result_type(identical: bool, negate: bool) -> i32 {
+    if identical != negate { 3 } else { 2 }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
-        compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
-        compare_long_long, compare_slow_decision, convert_decision, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, xor_operand_decision, xor_result_type,
-        type_name_by_const, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
+        compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
+        compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, xor_operand_decision, xor_result_type,
+        type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
     };
 
     #[test]
@@ -719,5 +745,19 @@ mod tests {
         assert_eq!(xor_result_type(false, false), 2);
         assert_eq!(not_result_type(true), 2);
         assert_eq!(not_result_type(false), 3);
+    }
+
+    #[test]
+    fn compare_bool_vectors() {
+        assert_eq!(compare_bool_result_type(CompareBoolOp::Equal, 0), 3);
+        assert_eq!(compare_bool_result_type(CompareBoolOp::Equal, -1), 2);
+        assert_eq!(compare_bool_result_type(CompareBoolOp::NotEqual, 1), 3);
+        assert_eq!(compare_bool_result_type(CompareBoolOp::Smaller, -5), 3);
+        assert_eq!(compare_bool_result_type(CompareBoolOp::Smaller, 0), 2);
+        assert_eq!(compare_bool_result_type(CompareBoolOp::SmallerOrEqual, 0), 3);
+        assert_eq!(compare_bool_result_type(CompareBoolOp::SmallerOrEqual, 2), 2);
+        assert_eq!(identical_bool_result_type(true, false), 3);
+        assert_eq!(identical_bool_result_type(true, true), 2);
+        assert_eq!(identical_bool_result_type(false, true), 3);
     }
 }
