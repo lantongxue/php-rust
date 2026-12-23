@@ -1816,3 +1816,46 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   type 剩余），或 zend 类型层 safe 化设计
   （单独成轮）。正则替换必须限定函数区间并核对
   opcode/错误串。
+- 第 40 轮（2026-12-23 22:47–23:05 CST）：主线
+  每次 fetch 仍 R566（9fae4d3），无合并；下个检查点
+  约 23:39 CST 合并 R567+。构建验证全走 VPS 统一
+  脚本（增量约 80–86 秒）。sccache 不常开，VPS 剩
+  30G、target 1.1G。parse wrapper/method 参数分发
+  整批入 forbid zend-type-core（单测 43→48）。
+  批次 1：zend_parse_arg wrapper 判定（exception
+  时不释放 error 保留）与错误种类（null-bytes 为
+  ValueError）入核（单测 43→44）。冒烟 27 行一致、
+  standard offset1040 40 个双边一致（29/0/11 跳）。
+  7a3f955。
+  批次 2：zend_parse_va_args 循环判定（'|' 跳过、
+  varargs 计数/填充/失败清指针、frame 超限、计数
+  错误报告、debug 字面量）入核（单测 44→45）。
+  冒烟 66 行一致、offset1080 40 个双边一致
+  （35/0/5 跳）。b5cf838。
+  批次 3：zend_parse_method_parameters/_ex 分发与
+  ce 派生错误判定入核（单测 45→46；_ex 错误参数
+  顺序与非 _ex 相反的既有形态保留未改）。冒烟 43
+  行一致、offset1120 40 个双边一致（35/0/5 跳）。
+  08be427。
+  批次 4：zend_parse_arg_class 判定、null 参数
+  deprecated 部件、debug_error 分隔符入核（单测
+  46→47）。冒烟 47 行一致、offset1160 40 个双边
+  一致（27/0/13 跳）。1538b97。
+  批次 5：strict slow gate（prev/current frame
+  共 10 处）、exception pending、fallback 类型
+  字面量、str_or_long 结果入核（单测 47→48）。
+  冒烟 strict_types 36 行一致、offset1200 40 个
+  双边一致（28/0/12 跳）。a261276。
+  度量：unsafe 101,583 不变、extern "C" 99,627
+  不变、*mut 534,699 不变；forbid crate 11 个，
+  crate 总数 86。收益在 parse wrapper/va-args
+  循环/method 分发/class/strict gate 整批移入零
+  unsafe 核心。
+  下一步：约 23:39 CST 检查点合并 R567+
+  （双亲，新 src/ext_* 迁入已拆 crate；主线
+  队列 JIT 收尾 → phpinfo+H11 → Xdebug →
+  event，纯 Rust 线经合并接收、不重复做）；
+  standard/zend 剩余试点（type 剩余、zend_API
+  其余判定），或 zend 类型层 safe 化设计
+  （单独成轮）。正则替换必须限定函数区间并核对
+  opcode/错误串。
