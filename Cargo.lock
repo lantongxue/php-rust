@@ -107,6 +107,7 @@ dependencies = [
  "php-c2rust-date",
  "php-c2rust-ext",
  "php-c2rust-fpm",
+ "php-c2rust-hash",
  "php-c2rust-imagick",
  "php-c2rust-intl",
  "php-c2rust-json",
@@ -268,6 +269,13 @@ version = "0.1.0"
 [[package]]
 name = "php-c2rust-gmp"
 version = "0.1.0"
+
+[[package]]
+name = "php-c2rust-hash"
+version = "0.1.0"
+dependencies = [
+ "php-hash-algorithms",
+]
 
 [[package]]
 name = "php-c2rust-iconv"

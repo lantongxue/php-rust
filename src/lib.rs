@@ -212,30 +212,30 @@ pub use php_c2rust_spl::ext_spl_heap; // pure-Rust line: crates/spl
 pub use php_c2rust_spl::ext_spl_iterators; // pure-Rust line: crates/spl
 pub use php_c2rust_spl::ext_spl_observer; // pure-Rust line: crates/spl
 pub use php_c2rust_spl::ext_spl_php_spl; // pure-Rust line: crates/spl
-pub mod ext_hash_hash;
-pub mod ext_hash_adler32;
-pub mod ext_hash_crc32;
-pub mod ext_hash_fnv;
-pub mod ext_hash_gost;
-pub mod ext_hash_haval;
-pub mod ext_hash_joaat;
-pub mod ext_hash_md;
-pub mod ext_hash_murmur;
-pub mod ext_hash_murmur_pmurhash128;
-pub mod ext_hash_ripemd;
-pub mod ext_hash_sha;
-pub mod ext_hash_sha3;
-pub mod ext_hash_sha3_keccakhash;
-pub mod ext_hash_sha3_keccakp1600_opt64;
-pub mod ext_hash_sha3_keccaksponge;
+pub use php_c2rust_hash::ext_hash_hash; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_adler32; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_crc32; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_fnv; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_gost; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_haval; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_joaat; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_md; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_murmur; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_murmur_pmurhash128; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_ripemd; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_sha; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_sha3; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_sha3_keccakhash; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_sha3_keccakp1600_opt64; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_sha3_keccaksponge; // pure-Rust line: crates/hash
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-pub mod ext_hash_sha_ni;
+pub use php_c2rust_hash::ext_hash_sha_ni; // pure-Rust line: crates/hash
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-pub mod ext_hash_sha_sse2;
-pub mod ext_hash_snefru;
-pub mod ext_hash_tiger;
-pub mod ext_hash_whirlpool;
-pub mod ext_hash_xxhash;
+pub use php_c2rust_hash::ext_hash_sha_sse2; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_snefru; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_tiger; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_whirlpool; // pure-Rust line: crates/hash
+pub use php_c2rust_hash::ext_hash_xxhash; // pure-Rust line: crates/hash
 pub mod ext_opcache_zend_accelerator_api;
 pub mod ext_opcache_zend_accelerator_debug;
 pub mod ext_opcache_zend_accelerator_hash;

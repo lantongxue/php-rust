@@ -1,0 +1,13 @@
+[package]
+name = "php-c2rust-hash"
+version = "0.1.0"
+edition = "2021"
+description = "PHP ext/hash translation (22 TUs) split out of the main crate into its own crate (pure-Rust line: one extension per crate); Zend FFI adapter layer, native dependency: none (algorithms in forbid php-hash-algorithms)"
+license = "PHP-3.01"
+
+[lib]
+name = "php_c2rust_hash"
+path = "src/lib.rs"
+
+[dependencies]
+php-hash-algorithms = { path = "../hash-algorithms" }
