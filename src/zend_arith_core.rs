@@ -151,11 +151,50 @@ pub fn shift_right_long(op1: i64, op2: i64) -> Option<i64> {
     }
 }
 
+/// bitwise_not_function dispatch on the zval type; the
+/// adapter owns the double-to-long conversion (exception
+/// check), string allocation / one-char interned table,
+/// reference deref, object do_operation (opcode 13) and
+/// the type error.
+#[derive(Debug, PartialEq)]
+pub enum BitwiseNotDecision {
+    Long,
+    Double,
+    Str,
+    DerefReference,
+    DoOperationOrTypeError,
+}
+
+pub fn bitwise_not_decision(zval_type: i32) -> BitwiseNotDecision {
+    use BitwiseNotDecision::*;
+    match zval_type {
+        4 => Long,   // IS_LONG
+        5 => Double, // IS_DOUBLE
+        6 => Str,    // IS_STRING
+        10 => DerefReference, // IS_REFERENCE
+        _ => DoOperationOrTypeError,
+    }
+}
+
+/// ~long.
+pub fn not_long(op1: i64) -> i64 {
+    !op1
+}
+
+/// ~string bytes, in place over the destination buffer
+/// (same length as the source, checked by the adapter).
+pub fn not_bytes(dst: &mut [u8], src: &[u8]) {
+    for (d, s) in dst.iter_mut().zip(src.iter()) {
+        *d = !*s;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
         add_long, dec_long, div_long, inc_long, mod_long, mul_long, pow_long, shift_left_long,
-        shift_right_long, sub_long,
+        bitwise_not_decision, not_bytes, not_long, shift_right_long, sub_long,
+        BitwiseNotDecision,
         ArithResult,
     };
 
@@ -233,5 +272,22 @@ mod tests {
         assert_eq!(shift_right_long(-1, 64), Some(-1));
         assert_eq!(shift_right_long(1, 64), Some(0));
         assert_eq!(shift_right_long(1, -1), None);
+    }
+
+    #[test]
+    fn bitwise_not_vectors() {
+        use BitwiseNotDecision::*;
+        assert_eq!(bitwise_not_decision(4), Long);
+        assert_eq!(bitwise_not_decision(5), Double);
+        assert_eq!(bitwise_not_decision(6), Str);
+        assert_eq!(bitwise_not_decision(10), DerefReference);
+        for t in [0, 1, 2, 3, 7, 8, 9] {
+            assert_eq!(bitwise_not_decision(t), DoOperationOrTypeError);
+        }
+        assert_eq!(not_long(0), -1);
+        assert_eq!(not_long(-1), 0);
+        let mut dst = [0u8; 4];
+        not_bytes(&mut dst, &[0, 0xff, 0x0f, b'a']);
+        assert_eq!(dst, [0xff, 0, 0xf0, !b'a']);
     }
 }

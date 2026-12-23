@@ -5762,15 +5762,22 @@ pub unsafe extern "C" fn bitwise_not_function(
     mut result: *mut zval,
     mut op1: *mut zval,
 ) -> zend_result {
+    // pure-Rust line: dispatch + ~long/~bytes in forbid
+    // zend_arith_core; conversion, allocation, deref,
+    // do_operation (opcode 13) and type error in adapter.
+    use crate::zend_arith_core::BitwiseNotDecision::*;
     loop {
-        match zval_get_type(op1) as ::core::ffi::c_int {
-            IS_LONG => {
+        match crate::zend_arith_core::bitwise_not_decision(
+            zval_get_type(op1) as ::core::ffi::c_int,
+        ) {
+            Long => {
                 let mut __z: *mut zval = result;
-                (*__z).value.lval = !(*op1).value.lval;
+                (*__z).value.lval =
+                    crate::zend_arith_core::not_long((*op1).value.lval);
                 (*__z).u1.type_info = IS_LONG as uint32_t;
                 return SUCCESS;
             }
-            IS_DOUBLE => {
+            Double => {
                 let mut lval: zend_long = zend_dval_to_lval_safe((*op1).value.dval);
                 if !executor_globals.exception.is_null() {
                     if result != op1 {
@@ -5779,65 +5786,61 @@ pub unsafe extern "C" fn bitwise_not_function(
                     return FAILURE;
                 }
                 let mut __z_0: *mut zval = result;
-                (*__z_0).value.lval = !lval;
+                (*__z_0).value.lval = crate::zend_arith_core::not_long(lval);
                 (*__z_0).u1.type_info = IS_LONG as uint32_t;
                 return SUCCESS;
             }
-            IS_STRING => {
-                let mut i: size_t = 0;
+            Str => {
                 if (*(*op1).value.str_0).len == 1 as size_t {
-                    let mut not: zend_uchar = !(*(&raw mut (*(*op1).value.str_0).val
-                        as *mut ::core::ffi::c_char) as ::core::ffi::c_int)
-                        as zend_uchar;
-                    let mut _c: ::core::ffi::c_char = not as ::core::ffi::c_char;
+                    let mut src = [0u8; 1];
+                    src[0] = *(&raw mut (*(*op1).value.str_0).val
+                        as *mut ::core::ffi::c_char) as u8;
+                    let mut dst = [0u8; 1];
+                    crate::zend_arith_core::not_bytes(&mut dst, &src);
                     let mut __z_1: *mut zval = result;
-                    let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar
-                        as usize];
+                    let mut __s: *mut zend_string =
+                        zend_one_char_string[dst[0] as usize];
                     (*__z_1).value.str_0 = __s as *mut zend_string;
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
+                    let len = (*(*op1).value.str_0).len;
                     let mut __z_2: *mut zval = result;
                     let mut __s_0: *mut zend_string = zend_string_alloc(
-                        (*(*op1).value.str_0).len,
+                        len,
                         0 as ::core::ffi::c_int != 0,
                     ) as *mut zend_string;
                     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
                     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
-                    i = 0 as size_t;
-                    while i < (*(*op1).value.str_0).len {
-                        *(&raw mut (*(*result).value.str_0).val
-                            as *mut ::core::ffi::c_char)
-                            .offset(i as isize) = !(*(&raw mut (*(*op1).value.str_0).val
-                            as *mut ::core::ffi::c_char)
-                            .offset(i as isize) as ::core::ffi::c_int)
-                            as ::core::ffi::c_char;
-                        i = i.wrapping_add(1);
-                    }
+                    crate::zend_arith_core::not_bytes(
+                        ::core::slice::from_raw_parts_mut(
+                            &raw mut (*(*result).value.str_0).val as *mut u8,
+                            len,
+                        ),
+                        ::core::slice::from_raw_parts(
+                            &raw mut (*(*op1).value.str_0).val as *const u8,
+                            len,
+                        ),
+                    );
                     *(&raw mut (*(*result).value.str_0).val as *mut ::core::ffi::c_char)
-                        .offset(i as isize) = 0 as ::core::ffi::c_char;
+                        .offset(len as isize) = 0 as ::core::ffi::c_char;
                 }
                 return SUCCESS;
             }
-            IS_REFERENCE => {
+            DerefReference => {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             }
-            _ => {
-                if (zval_get_type(op1) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            DoOperationOrTypeError => {
+                if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT
                     && (*(*(*op1).value.obj).handlers).do_operation.is_some()
-                        as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                    && (SUCCESS as ::core::ffi::c_int
+                    && SUCCESS as ::core::ffi::c_int
                         == (*(*(*op1).value.obj).handlers)
                             .do_operation
-                            .expect(
-                                "non-null function pointer",
-                            )(
+                            .expect("non-null function pointer")(
                             13 as uint8_t,
                             result as *mut zval,
                             op1 as *mut zval,
                             ::core::ptr::null_mut::<zval>(),
-                        ) as ::core::ffi::c_int) as ::core::ffi::c_int
-                        as ::core::ffi::c_long != 0
+                        ) as ::core::ffi::c_int
                 {
                     return SUCCESS;
                 }
@@ -5852,7 +5855,7 @@ pub unsafe extern "C" fn bitwise_not_function(
                 return FAILURE;
             }
         }
-    };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn bitwise_or_function(
