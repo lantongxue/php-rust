@@ -67,6 +67,7 @@ pub mod zend_vm_opcodes;
 pub use php_c2rust_standard::ext_standard_basic_functions; // pure-Rust line: crates/standard
 pub mod zend_sort;
 pub mod zend_sort_core;
+pub mod zend_hash_core;
 pub mod zend_call_stack;
 pub mod zend_smart_str;
 pub mod zend_multibyte;
