@@ -2608,15 +2608,19 @@ pub unsafe extern "C" fn zend_exception_set_previous(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut base_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    if exception.is_null() || add_previous.is_null() {
+    if crate::zend_type_core::exception_set_previous_missing(
+        exception.is_null(),
+        add_previous.is_null(),
+    ) {
         return;
     }
-    if exception == add_previous
-        || zend_is_unwind_exit(exception) as ::core::ffi::c_int != 0
-        || zend_is_graceful_exit(exception) as ::core::ffi::c_int != 0
-        || zend_is_unwind_exit(add_previous) as ::core::ffi::c_int != 0
-        || zend_is_graceful_exit(add_previous) as ::core::ffi::c_int != 0
-    {
+    if crate::zend_type_core::exception_set_previous_rejected(
+        exception == add_previous,
+        zend_is_unwind_exit(exception),
+        zend_is_graceful_exit(exception),
+        zend_is_unwind_exit(add_previous),
+        zend_is_graceful_exit(add_previous),
+    ) {
         zend_object_release(add_previous);
         return;
     }
@@ -2642,7 +2646,9 @@ pub unsafe extern "C" fn zend_exception_set_previous(
         {
             ancestor = &raw mut (*(*ancestor).value.ref_0).val as *mut zval;
         }
-        while zval_get_type(ancestor) as ::core::ffi::c_int == IS_OBJECT {
+        while crate::zend_type_core::exception_ancestor_is_object(
+            zval_get_type(ancestor) as ::core::ffi::c_int,
+        ) {
             if (*ancestor).value.obj == (*ex).value.obj {
                 zend_object_release(add_previous);
                 return;
@@ -2677,7 +2683,9 @@ pub unsafe extern "C" fn zend_exception_set_previous(
         {
             previous = &raw mut (*(*previous).value.ref_0).val as *mut zval;
         }
-        if zval_get_type(previous) as ::core::ffi::c_int == IS_NULL {
+        if crate::zend_type_core::exception_previous_is_null(
+            zval_get_type(previous) as ::core::ffi::c_int,
+        ) {
             zend_update_property_ex(
                 base_ce,
                 (*ex).value.obj as *mut zend_object,
@@ -2963,7 +2971,7 @@ pub unsafe extern "C" fn zend_update_exception_properties(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut object: *mut zval = &raw mut (*execute_data).This;
-    if !message.is_null() {
+    if crate::zend_type_core::exception_update_message(!message.is_null()) {
         let mut __z: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string = message;
         (*__z).value.str_0 = __s as *mut zend_string;
@@ -2985,7 +2993,7 @@ pub unsafe extern "C" fn zend_update_exception_properties(
             return FAILURE;
         }
     }
-    if code != 0 {
+    if crate::zend_type_core::exception_update_code(code) {
         let mut __z_0: *mut zval = &raw mut tmp;
         (*__z_0).value.lval = code;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
@@ -3001,7 +3009,7 @@ pub unsafe extern "C" fn zend_update_exception_properties(
             return FAILURE;
         }
     }
-    if !previous.is_null() {
+    if crate::zend_type_core::exception_update_previous(!previous.is_null()) {
         zval_addref_p(previous as *mut zval);
         zend_update_property_num_checked(
             zend_ce_exception,
@@ -3174,7 +3182,7 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
     if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
-    if !filename.is_null() {
+    if crate::zend_type_core::error_exception_update_filename(!filename.is_null()) {
         let mut __z_0: *mut zval = &raw mut tmp;
         let mut __s: *mut zend_string = filename;
         (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -3196,7 +3204,7 @@ pub unsafe extern "C" fn zim_ErrorException___construct(
             return;
         }
     }
-    if !lineno_is_null {
+    if crate::zend_type_core::error_exception_update_lineno(lineno_is_null) {
         let mut __z_1: *mut zval = &raw mut tmp;
         (*__z_1).value.lval = lineno;
         (*__z_1).u1.type_info = IS_LONG as uint32_t;

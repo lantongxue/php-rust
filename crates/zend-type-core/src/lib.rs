@@ -3361,6 +3361,47 @@ pub fn exception_gettraceasstring_name() -> &'static [u8] {
     b"gettraceasstring\0"
 }
 
+
+/// zend_exception_set_previous gates: missing operands
+/// no-op; self-linking or unwind/graceful exits are
+/// rejected (and released); the ancestor chain walk
+/// continues while entries are objects (8) and rejects
+/// on a cycle back to the exception; attachment happens
+/// at the first null (1) previous slot.
+pub fn exception_set_previous_missing(
+    exception_null: bool,
+    add_previous_null: bool,
+) -> bool {
+    exception_null || add_previous_null
+}
+pub fn exception_set_previous_rejected(
+    same_object: bool,
+    exception_unwind: bool,
+    exception_graceful: bool,
+    add_unwind: bool,
+    add_graceful: bool,
+) -> bool {
+    same_object
+        || exception_unwind
+        || exception_graceful
+        || add_unwind
+        || add_graceful
+}
+pub fn exception_ancestor_is_object(zv_type: i32) -> bool { zv_type == 8 }
+pub fn exception_previous_is_null(zv_type: i32) -> bool { zv_type == 1 }
+/// zend_update_exception_properties gates: message/code/
+/// previous are written only when provided (code non-zero).
+pub fn exception_update_message(has_message: bool) -> bool { has_message }
+pub fn exception_update_code(code: i64) -> bool { code != 0 }
+pub fn exception_update_previous(has_previous: bool) -> bool { has_previous }
+/// ErrorException constructor extra gates.
+pub fn error_exception_update_filename(has_filename: bool) -> bool {
+    has_filename
+}
+pub fn error_exception_update_lineno(lineno_is_null: bool) -> bool {
+    !lineno_is_null
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -4969,5 +5010,21 @@ mod tests {
         assert!(fmt(false).starts_with(b"%S in"));
         assert_eq!(ns(1), b"\n\nNext \0");
         assert_eq!(ns(0), b"\0");
+    }
+
+    #[test]
+    fn exception_previous_vectors() {
+        use super::{exception_set_previous_missing as miss,
+            exception_set_previous_rejected as rej, exception_ancestor_is_object as ao,
+            exception_previous_is_null as pn, exception_update_code as uc,
+            error_exception_update_lineno as ul};
+        assert!(miss(true, false) && miss(false, true) && !miss(false, false));
+        assert!(rej(true, false, false, false, false));
+        assert!(rej(false, false, false, false, true));
+        assert!(!rej(false, false, false, false, false));
+        assert!(ao(8) && !ao(1));
+        assert!(pn(1) && !pn(8));
+        assert!(uc(5) && !uc(0));
+        assert!(ul(false) && !ul(true));
     }
 }
