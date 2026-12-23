@@ -1302,3 +1302,39 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   剩余），或 zend 类型层 safe 化设计（单独成轮）。
   注：远程 VPS 构建分工已连通待验证，正式切换
   在轮次边界进行（本地保留克隆与推送）。
+- 第 28 轮（2026-12-23 17:21–17:44 CST）：主线仍
+  R565（17:39 检查点无新推送），无合并（下个检查点
+  约 19:39 合并 R566+）。VPS 切换未验证：VPS 仅
+  apt 装完、无 Rust/PHP/克隆，本轮本地低内存配方
+  构建验证，token 未上 VPS、未阻塞改造。
+  批次 1：boolean_xor/not operand+result 判定入
+  zend-type-core（单测 9→10；xor 精确 false/true、
+  not 低于 IS_TRUE 皆 false 的不对称保留，deref/
+  do_operation/zend_is_true 留适配层）。冒烟 15×15
+  xor+not+引用 338 行一致、standard offset2680 40
+  个双边一致（37/1 双边同失败/2 跳）。3c5869f。
+  批次 2：shift_left/right long 内核入 zend_arith_core
+  （单测 4→5，负移位 None 交适配层抛错、≥64 左 0
+  右符号扩展）。冒烟 118 行一致、offset2720 40 个
+  双边一致（33/5 双边同失败/2 跳）。3f1a25a。
+  批次 3：bitwise_not 判定+~long/~bytes 入
+  zend_arith_core（单测 5→6）。冒烟 20 行一致、
+  offset2760 40 个双边一致（35/4 双边同失败/1 跳）。
+  13cfc3b。
+  批次 4：bitwise or/and/xor long+byte 内核入
+  zend_arith_core（单测 6→7；or 结果长者长、and/xor
+  短者长，尾部拷贝语义保留；首版单测期望字节写错
+  修正）。冒烟 68 行一致、offset2800 40/40。1750463。
+  批次 5：compare/identical bool 结果判定入
+  zend-type-core（单测 10→11），6 个 wrapper 全接。
+  冒烟 11×11×6 726 行一致、offset2840 40 个双边
+  一致（37/3 双边同失败）。4e177c9。
+  度量：unsafe 101,553 → 101,554、extern "C"
+  99,622 → 99,623、*mut 534,651 → 534,652；forbid
+  crate 11 个，crate 总数 86。收益在 boolean/shift/
+  bitwise/compare 判定整批移入零 unsafe 核心。
+  下一步：约 19:39 CST 检查点合并 R566+；VPS
+  工具链+克隆+首次验证通过后在轮次边界切换构建；
+  standard/zend 剩余试点（increment/decrement 判定、
+  concat 判定、var/type 剩余），或 zend 类型层
+  safe 化设计（单独成轮）。
