@@ -56,7 +56,11 @@
 //! ir_emit_mem_op_int, ir_emit_abs_int,
 //! ir_emit_bool_not, ir_emit_bool_not_int and
 //! ir_emit_mul_div_mod
-//! (ir_emit_x86.h:14305-17487), at the end of
+//! (ir_emit_x86.h:14305-17487), and chunk 5
+//! (round 574) adds ir_rodata, ir_emit_op_fp,
+//! ir_emit_binop_sse2, ir_emit_binop_avx and
+//! ir_emit_cmp_int_common
+//! (ir_emit_x86.h:17488-19738), at the end of
 //! this file. Wiring is still deferred, plainly: the
 //! remaining per-op emit functions and
 //! ir_emit_code/thunk/exitgroup (the rest of the
@@ -65,7 +69,7 @@
 //! entry points and it is not yet added to lib.rs;
 //! the JIT stays degraded-disabled, no fake
 //! enable. The file is compile- and probe-verified
-//! standalone (see NOTES rounds 566-572).
+//! standalone (see NOTES rounds 566-574).
 //! `zend_jit_snapshot_handler` remains an extern to
 //! the not-yet-translated zend_jit TU
 //! (IR_SNAPSHOT_HANDLER, ir_php.h), the only extern
@@ -17970,6 +17974,2471 @@ pub unsafe fn ir_emit_mul_div_mod(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_i
             } else {
                 ir_emit_store(ctx, type_, def, IR_REG_RDX);
             }
+        }
+    }
+}
+
+/// ir_rodata (ir_emit_x86.h:17488-17502).
+pub unsafe fn ir_rodata(ctx: *mut ir_ctx)
+{
+    let data = (*ctx).data as *mut ir_backend_data;
+    let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
+
+    dasm_put(Dst, 15823);
+    if (*data).rodata_label == 0 {
+        let label: c_int = { (*data).rodata_label = (*ctx).cfg_blocks_count as c_int + (*ctx).consts_count + 2; (*data).rodata_label };
+        //=>label:
+        dasm_put(Dst, 15825, label);
+    }
+}
+
+/// ir_emit_op_fp (ir_emit_x86.h:17504-17617).
+pub unsafe fn ir_emit_op_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+{
+    let data = (*ctx).data as *mut ir_backend_data;
+    let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
+    let type_: ir_type = (*insn).type_ as ir_type;
+    let op1: ir_ref = (*insn).op1;
+    let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
+    let mut op1_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[1];
+
+    debug_assert!(def_reg != IR_REG_NONE);
+
+    if op1_reg != IR_REG_NONE && ir_reg_spilled(op1_reg) {
+        op1_reg = ir_reg_num(op1_reg);
+        ir_emit_load(ctx, type_, op1_reg, op1);
+    }
+    if def_reg != op1_reg {
+        if op1_reg != IR_REG_NONE {
+            ir_emit_fp_mov(ctx, type_, def_reg, op1_reg);
+        } else {
+            ir_emit_load(ctx, type_, def_reg, op1);
+        }
+    }
+    if (*insn).op == IR_NEG {
+        if (*insn).type_ as ir_type == IR_DOUBLE as ir_type {
+            if !(*data).double_neg_const {
+                (*data).double_neg_const = true;
+                ir_rodata(ctx);
+                //->double_neg_const:
+                dasm_put(Dst, 15827);
+            }
+            if (*ctx).mflags & IR_X86_AVX != 0 {
+                // vxorpd xmm(def_reg-IR_REG_FP_FIRST), xmm(def_reg-IR_REG_FP_FIRST), [->double_neg_const]
+                dasm_put(Dst, 15849, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int);
+            } else {
+                // xorpd xmm(def_reg-IR_REG_FP_FIRST), [->double_neg_const]
+                dasm_put(Dst, 15861, (def_reg - IR_REG_FP_FIRST) as c_int);
+            }
+        } else {
+            debug_assert!((*insn).type_ as ir_type == IR_FLOAT as ir_type);
+            if !(*data).float_neg_const {
+                (*data).float_neg_const = true;
+                ir_rodata(ctx);
+                //->float_neg_const:
+                dasm_put(Dst, 15871);
+            }
+            if (*ctx).mflags & IR_X86_AVX != 0 {
+                // vxorps xmm(def_reg-IR_REG_FP_FIRST), xmm(def_reg-IR_REG_FP_FIRST), [->float_neg_const]
+                dasm_put(Dst, 15893, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int);
+            } else {
+                // xorps xmm(def_reg-IR_REG_FP_FIRST), [->float_neg_const]
+                dasm_put(Dst, 15905, (def_reg - IR_REG_FP_FIRST) as c_int);
+            }
+        }
+    } else {
+        debug_assert!((*insn).op == IR_ABS);
+        if (*insn).type_ as ir_type == IR_DOUBLE as ir_type {
+            if !(*data).double_abs_const {
+                (*data).double_abs_const = true;
+                ir_rodata(ctx);
+                //->double_abs_const:
+                dasm_put(Dst, 15914);
+            }
+            if (*ctx).mflags & IR_X86_AVX != 0 {
+                // vandpd xmm(def_reg-IR_REG_FP_FIRST), xmm(def_reg-IR_REG_FP_FIRST), [->double_abs_const]
+                dasm_put(Dst, 15943, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int);
+            } else {
+                // andpd xmm(def_reg-IR_REG_FP_FIRST), [->double_abs_const]
+                dasm_put(Dst, 15955, (def_reg - IR_REG_FP_FIRST) as c_int);
+            }
+        } else {
+            debug_assert!((*insn).type_ as ir_type == IR_FLOAT as ir_type);
+            if !(*data).float_abs_const {
+                (*data).float_abs_const = true;
+                ir_rodata(ctx);
+                //->float_abs_const:
+                dasm_put(Dst, 15965);
+            }
+            if (*ctx).mflags & IR_X86_AVX != 0 {
+                // vandps xmm(def_reg-IR_REG_FP_FIRST), xmm(def_reg-IR_REG_FP_FIRST), [->float_abs_const]
+                dasm_put(Dst, 15990, (def_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int);
+            } else {
+                // andps xmm(def_reg-IR_REG_FP_FIRST), [->float_abs_const]
+                dasm_put(Dst, 16002, (def_reg - IR_REG_FP_FIRST) as c_int);
+            }
+        }
+    }
+    if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
+        ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
+    }
+}
+
+/// ir_emit_binop_sse2 (ir_emit_x86.h:17619-18352).
+pub unsafe fn ir_emit_binop_sse2(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+{
+    let data = (*ctx).data as *mut ir_backend_data;
+    let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
+    let type_: ir_type = (*insn).type_ as ir_type;
+    let op1: ir_ref = (*insn).op1;
+    let op2: ir_ref = (*insn).op2;
+    let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
+    let mut op1_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[1];
+    let mut op2_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[2];
+
+    debug_assert!(def_reg != IR_REG_NONE);
+
+    if op1_reg != IR_REG_NONE && ir_reg_spilled(op1_reg) {
+        op1_reg = ir_reg_num(op1_reg);
+        ir_emit_load(ctx, type_, op1_reg, op1);
+    }
+    if def_reg != op1_reg {
+        if op1_reg != IR_REG_NONE {
+            ir_emit_fp_mov(ctx, type_, def_reg, op1_reg);
+        } else {
+            ir_emit_load(ctx, type_, def_reg, op1);
+        }
+        if op1 == op2 {
+            op2_reg = def_reg;
+        }
+    }
+    if op2_reg != IR_REG_NONE {
+        if ir_reg_spilled(op2_reg) {
+            op2_reg = ir_reg_num(op2_reg);
+            if op1 != op2 {
+                ir_emit_load(ctx, type_, op2_reg, op2);
+            }
+        }
+        match (*insn).op {
+            IR_ADD => {
+                // ASM_SSE2_REG_REG_OP adds, type, def_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16011, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16022, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_SUB => {
+                // ASM_SSE2_REG_REG_OP subs, type, def_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16033, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16044, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_MUL => {
+                // ASM_SSE2_REG_REG_OP muls, type, def_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16055, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16066, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_DIV => {
+                // ASM_SSE2_REG_REG_OP divs, type, def_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16077, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16088, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_MIN => {
+                // ASM_SSE2_REG_REG_OP mins, type, def_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16099, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16110, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_MAX => {
+                // ASM_SSE2_REG_REG_OP maxs, type, def_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16121, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16132, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            _ => {
+                debug_assert!(false, "NIY binary op");
+                // ASM_SSE2_REG_REG_OP adds, type, def_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16011, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16022, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+        }
+    } else if ir_is_const_ref(op2) {
+        let label: c_int = ir_get_const_label(ctx, op2);
+
+        match (*insn).op {
+            IR_ADD => {
+                // ASM_SSE2_REG_TXT_OP adds, type, def_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16143, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16153, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_SUB => {
+                // ASM_SSE2_REG_TXT_OP subs, type, def_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16163, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16173, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_MUL => {
+                // ASM_SSE2_REG_TXT_OP muls, type, def_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16183, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16193, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_DIV => {
+                // ASM_SSE2_REG_TXT_OP divs, type, def_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16203, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16213, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_MIN => {
+                // ASM_SSE2_REG_TXT_OP mins, type, def_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16223, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16233, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_MAX => {
+                // ASM_SSE2_REG_TXT_OP maxs, type, def_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16243, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16253, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            _ => {
+                debug_assert!(false, "NIY binary op");
+                // ASM_SSE2_REG_TXT_OP adds, type, def_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16143, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16153, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+        }
+    } else {
+        let mem: ir_mem;
+
+        if ir_rule(ctx, op2) & IR_FUSED != 0 {
+            mem = ir_fuse_load(ctx, def, op2);
+        } else {
+            mem = ir_ref_spill_slot(ctx, op2);
+        }
+        match (*insn).op {
+            IR_ADD => {
+                // ASM_SSE2_REG_MEM_OP adds, type, def_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16263, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16274, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16285, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16298, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16311, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16324, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16337, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16353, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16369, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16382, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16395, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16411, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16427, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16440, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16453, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16469, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16285, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16298, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16485, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16501, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_SUB => {
+                // ASM_SSE2_REG_MEM_OP subs, type, def_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16517, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16528, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16539, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16552, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16565, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16578, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16591, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16607, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16623, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16636, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16649, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16665, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16681, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16694, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16707, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16723, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16539, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16552, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16739, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16755, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_MUL => {
+                // ASM_SSE2_REG_MEM_OP muls, type, def_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16771, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16782, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16793, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16806, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16819, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16832, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16845, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16861, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16877, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16890, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16903, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16919, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16935, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16948, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16961, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16977, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16793, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16806, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16993, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17009, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_DIV => {
+                // ASM_SSE2_REG_MEM_OP divs, type, def_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17025, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17036, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17047, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17060, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17073, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17086, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17099, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17115, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17131, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17144, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17157, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17173, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17189, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17202, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17215, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17231, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17047, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17060, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17247, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17263, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_MIN => {
+                // ASM_SSE2_REG_MEM_OP mins, type, def_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17279, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17290, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17301, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17314, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17327, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17340, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17353, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17369, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17385, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17398, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17411, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17427, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17443, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17456, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17469, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17485, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17301, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17314, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17501, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17517, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_MAX => {
+                // ASM_SSE2_REG_MEM_OP maxs, type, def_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17533, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17544, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17555, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17568, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17581, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17594, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17607, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17623, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17639, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17652, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17665, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17681, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17697, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17710, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17723, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17739, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17555, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17568, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17755, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17771, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            _ => {
+                debug_assert!(false, "NIY binary op");
+                // ASM_SSE2_REG_MEM_OP adds, type, def_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16263, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16274, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16285, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16298, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16311, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16324, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16337, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16353, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16369, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16382, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16395, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16411, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16427, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16440, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16453, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16469, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16285, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16298, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 16485, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 16501, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+        }
+    }
+    if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
+        ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
+    }
+}
+
+/// ir_emit_binop_avx (ir_emit_x86.h:18354-19077).
+pub unsafe fn ir_emit_binop_avx(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
+{
+    let data = (*ctx).data as *mut ir_backend_data;
+    let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
+    let type_: ir_type = (*insn).type_ as ir_type;
+    let op1: ir_ref = (*insn).op1;
+    let op2: ir_ref = (*insn).op2;
+    let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
+    let mut op1_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[1];
+    let mut op2_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[2];
+
+    debug_assert!(def_reg != IR_REG_NONE && op1_reg != IR_REG_NONE);
+
+    if ir_reg_spilled(op1_reg) {
+        op1_reg = ir_reg_num(op1_reg);
+        ir_emit_load(ctx, type_, op1_reg, op1);
+    }
+    if op2_reg != IR_REG_NONE {
+        if ir_reg_spilled(op2_reg) {
+            op2_reg = ir_reg_num(op2_reg);
+            if op1 != op2 {
+                ir_emit_load(ctx, type_, op2_reg, op2);
+            }
+        }
+        match (*insn).op {
+            IR_ADD => {
+                // ASM_AVX_REG_REG_REG_OP vadds, type, def_reg, op1_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17787, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17799, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_SUB => {
+                // ASM_AVX_REG_REG_REG_OP vsubs, type, def_reg, op1_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17811, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17823, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_MUL => {
+                // ASM_AVX_REG_REG_REG_OP vmuls, type, def_reg, op1_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17835, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17847, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_DIV => {
+                // ASM_AVX_REG_REG_REG_OP vdivs, type, def_reg, op1_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17859, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17871, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_MIN => {
+                // ASM_AVX_REG_REG_REG_OP vmins, type, def_reg, op1_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17883, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17895, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            IR_MAX => {
+                // ASM_AVX_REG_REG_REG_OP vmaxs, type, def_reg, op1_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17907, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17919, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+            _ => {
+                debug_assert!(false, "NIY binary op");
+                // ASM_AVX_REG_REG_REG_OP vadds, type, def_reg, op1_reg, op2_reg
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17787, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17799, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, (op2_reg - IR_REG_FP_FIRST) as c_int);
+                    }
+            }
+        }
+    } else if ir_is_const_ref(op2) {
+        let label: c_int = ir_get_const_label(ctx, op2);
+
+        match (*insn).op {
+            IR_ADD => {
+                // ASM_AVX_REG_REG_TXT_OP vadds, type, def_reg, op1_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17931, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17942, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_SUB => {
+                // ASM_AVX_REG_REG_TXT_OP vsubs, type, def_reg, op1_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17953, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17964, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_MUL => {
+                // ASM_AVX_REG_REG_TXT_OP vmuls, type, def_reg, op1_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17975, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17986, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_DIV => {
+                // ASM_AVX_REG_REG_TXT_OP vdivs, type, def_reg, op1_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17997, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18008, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_MIN => {
+                // ASM_AVX_REG_REG_TXT_OP vmins, type, def_reg, op1_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18019, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18030, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            IR_MAX => {
+                // ASM_AVX_REG_REG_TXT_OP vmaxs, type, def_reg, op1_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18041, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18052, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+            _ => {
+                debug_assert!(false, "NIY binary op");
+                // ASM_AVX_REG_REG_TXT_OP vadds, type, def_reg, op1_reg, [=>label]
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 17931, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 17942, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, label);
+                    }
+            }
+        }
+    } else {
+        let mem: ir_mem;
+
+        if ir_rule(ctx, op2) & IR_FUSED != 0 {
+            mem = ir_fuse_load(ctx, def, op2);
+        } else {
+            mem = ir_ref_spill_slot(ctx, op2);
+        }
+        match (*insn).op {
+            IR_ADD => {
+                // ASM_AVX_REG_REG_MEM_OP vadds, type, def_reg, op1_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18063, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18075, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18087, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18101, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18115, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18129, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18143, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18160, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18177, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18191, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18205, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18222, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18239, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18253, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18267, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18284, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18087, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18101, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18301, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18318, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_SUB => {
+                // ASM_AVX_REG_REG_MEM_OP vsubs, type, def_reg, op1_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18335, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18347, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18359, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18373, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18387, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18401, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18415, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18432, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18449, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18463, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18477, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18494, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18511, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18525, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18539, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18556, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18359, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18373, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18573, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18590, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_MUL => {
+                // ASM_AVX_REG_REG_MEM_OP vmuls, type, def_reg, op1_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18607, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18619, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18631, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18645, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18659, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18673, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18687, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18704, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18721, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18735, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18749, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18766, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18783, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18797, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18811, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18828, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18631, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18645, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18845, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18862, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_DIV => {
+                // ASM_AVX_REG_REG_MEM_OP vdivs, type, def_reg, op1_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18879, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18891, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18903, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18917, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18931, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18945, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18959, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18976, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18993, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19007, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19021, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19038, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19055, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19069, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19083, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19100, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18903, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18917, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19117, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19134, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_MIN => {
+                // ASM_AVX_REG_REG_MEM_OP vmins, type, def_reg, op1_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19151, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19163, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19175, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19189, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19203, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19217, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19231, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19248, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19265, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19279, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19293, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19310, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19327, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19341, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19355, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19372, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19175, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19189, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19389, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19406, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            IR_MAX => {
+                // ASM_AVX_REG_REG_MEM_OP vmaxs, type, def_reg, op1_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19423, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19435, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19447, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19461, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19475, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19489, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19503, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19520, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19537, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19551, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19565, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19582, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19599, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19613, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19627, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19644, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19447, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19461, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 19661, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 19678, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+            _ => {
+                debug_assert!(false, "NIY binary op");
+                // ASM_AVX_REG_REG_MEM_OP vadds, type, def_reg, op1_reg, mem
+                    {
+                        let offset: i32 = ir_mem_offset(mem);
+                        let base: i32 = ir_mem_base(mem) as i32;
+                        let index: i32 = ir_mem_index(mem) as i32;
+                        let scale: i32 = ir_mem_scale(mem);
+                    if index == IR_REG_NONE as i32 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18063, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18075, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18087, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18101, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 8 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18115, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18129, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18143, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18160, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 4 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18177, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18191, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18205, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18222, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else if scale == 2 {
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18239, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18253, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18267, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18284, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        } else {
+                            debug_assert!(scale == 1);
+                            if base == IR_REG_NONE as i32 {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18087, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18101, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, offset);
+                    }
+                            } else {
+                    if type_ == IR_DOUBLE as ir_type {
+                dasm_put(Dst, 18301, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    } else {
+                        debug_assert!(type_ == IR_FLOAT as ir_type);
+                dasm_put(Dst, 18318, (op1_reg - IR_REG_FP_FIRST) as c_int, (def_reg - IR_REG_FP_FIRST) as c_int, index as c_int, base as c_int, offset);
+                    }
+                            }
+                        }
+                    }
+            }
+        }
+    }
+    if ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
+        ir_emit_store(ctx, (*insn).type_ as ir_type, def, def_reg);
+    }
+}
+
+/// ir_emit_cmp_int_common (ir_emit_x86.h:19079-19738).
+pub unsafe fn ir_emit_cmp_int_common(ctx: *mut ir_ctx, type_: ir_type, root: ir_ref, insn: *mut ir_insn, mut op1_reg: ir_reg, op1: ir_ref, mut op2_reg: ir_reg, op2: ir_ref)
+{
+    let data = (*ctx).data as *mut ir_backend_data;
+    let Dst = &mut (*data).dasm_state as *mut *mut dasm_State;
+
+    if op1_reg != IR_REG_NONE {
+        if op2_reg != IR_REG_NONE {
+            // ASM_REG_REG_OP cmp, type, op1_reg, op2_reg
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 4729, op2_reg as c_int, op1_reg as c_int);
+                    }
+                    2 => {
+            dasm_put(Dst, 4737, op2_reg as c_int, op1_reg as c_int);
+                    }
+                    4 => {
+            dasm_put(Dst, 4738, op2_reg as c_int, op1_reg as c_int);
+                    }
+                    8 => {
+            dasm_put(Dst, 4746, op2_reg as c_int, op1_reg as c_int);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 4729, op2_reg as c_int, op1_reg as c_int);
+                    }
+                }
+        } else if ir_is_const_ref(op2) && !ir_is_sym_const((*(*ctx).ir_base.offset(op2 as isize)).op) && (*(*ctx).ir_base.offset(op2 as isize)).val().u64_ == 0 {
+            // ASM_REG_REG_OP test, type, op1_reg, op1_reg
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 8436, op1_reg as c_int, op1_reg as c_int);
+                    }
+                    2 => {
+            dasm_put(Dst, 8444, op1_reg as c_int, op1_reg as c_int);
+                    }
+                    4 => {
+            dasm_put(Dst, 8445, op1_reg as c_int, op1_reg as c_int);
+                    }
+                    8 => {
+            dasm_put(Dst, 8453, op1_reg as c_int, op1_reg as c_int);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 8436, op1_reg as c_int, op1_reg as c_int);
+                    }
+                }
+        } else if ir_is_const_ref(op2) {
+            let val: i32 = ir_fuse_imm(ctx, op2);
+            // ASM_REG_IMM_OP cmp, type, op1_reg, val
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19695, op1_reg as c_int, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 19703, op1_reg as c_int, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 19712, op1_reg as c_int, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 19720, op1_reg as c_int, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19695, op1_reg as c_int, val & 0xff);
+                    }
+                }
+        } else {
+            let mem: ir_mem;
+
+            if ir_rule(ctx, op2) & IR_FUSED != 0 {
+                mem = ir_fuse_load(ctx, root, op2);
+            } else {
+                mem = ir_ref_spill_slot(ctx, op2);
+            }
+            // ASM_REG_MEM_OP cmp, type, op1_reg, mem
+                {
+                    let offset: i32 = ir_mem_offset(mem);
+                    let base: i32 = ir_mem_base(mem) as i32;
+                    let index: i32 = ir_mem_index(mem) as i32;
+                    let scale: i32 = ir_mem_scale(mem);
+                if index == IR_REG_NONE as i32 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19728, op1_reg as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19736, op1_reg as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19737, op1_reg as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19745, op1_reg as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19728, op1_reg as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19753, op1_reg as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19763, op1_reg as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19764, op1_reg as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19774, op1_reg as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19753, op1_reg as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    } else if scale == 8 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19784, op1_reg as c_int, index as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19794, op1_reg as c_int, index as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19795, op1_reg as c_int, index as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19805, op1_reg as c_int, index as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19784, op1_reg as c_int, index as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19815, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19828, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19829, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19842, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19815, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    } else if scale == 4 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19855, op1_reg as c_int, index as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19865, op1_reg as c_int, index as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19866, op1_reg as c_int, index as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19876, op1_reg as c_int, index as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19855, op1_reg as c_int, index as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19886, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19899, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19900, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19913, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19886, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    } else if scale == 2 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19926, op1_reg as c_int, index as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19936, op1_reg as c_int, index as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19937, op1_reg as c_int, index as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19947, op1_reg as c_int, index as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19926, op1_reg as c_int, index as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19957, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19970, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19971, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19984, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19957, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    } else {
+                        debug_assert!(scale == 1);
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19753, op1_reg as c_int, index as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 19763, op1_reg as c_int, index as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 19764, op1_reg as c_int, index as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 19774, op1_reg as c_int, index as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19753, op1_reg as c_int, index as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 19997, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20010, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20011, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20024, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 19997, op1_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    }
+                }
+        }
+    } else if ir_is_const_ref(op1) {
+        debug_assert!(false);
+    } else {
+        let mem: ir_mem;
+
+        if ir_rule(ctx, op1) & IR_FUSED != 0 {
+            mem = ir_fuse_load(ctx, root, op1);
+        } else {
+            mem = ir_ref_spill_slot(ctx, op1);
+        }
+        if op2_reg != IR_REG_NONE {
+            // ASM_MEM_REG_OP cmp, type, mem, op2_reg
+                {
+                    let offset: i32 = ir_mem_offset(mem);
+                    let base: i32 = ir_mem_base(mem) as i32;
+                    let index: i32 = ir_mem_index(mem) as i32;
+                    let scale: i32 = ir_mem_scale(mem);
+                if index == IR_REG_NONE as i32 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20037, op2_reg as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20045, op2_reg as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20046, op2_reg as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20054, op2_reg as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20037, op2_reg as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20062, op2_reg as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20072, op2_reg as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20073, op2_reg as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20083, op2_reg as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20062, op2_reg as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    } else if scale == 8 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20093, op2_reg as c_int, index as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20103, op2_reg as c_int, index as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20104, op2_reg as c_int, index as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20114, op2_reg as c_int, index as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20093, op2_reg as c_int, index as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20124, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20137, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20138, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20151, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20124, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    } else if scale == 4 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20164, op2_reg as c_int, index as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20174, op2_reg as c_int, index as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20175, op2_reg as c_int, index as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20185, op2_reg as c_int, index as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20164, op2_reg as c_int, index as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20195, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20208, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20209, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20222, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20195, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    } else if scale == 2 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20235, op2_reg as c_int, index as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20245, op2_reg as c_int, index as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20246, op2_reg as c_int, index as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20256, op2_reg as c_int, index as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20235, op2_reg as c_int, index as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20266, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20279, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20280, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20293, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20266, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    } else {
+                        debug_assert!(scale == 1);
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20062, op2_reg as c_int, index as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20072, op2_reg as c_int, index as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20073, op2_reg as c_int, index as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20083, op2_reg as c_int, index as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20062, op2_reg as c_int, index as c_int, offset);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 20306, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    2 => {
+            dasm_put(Dst, 20319, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    4 => {
+            dasm_put(Dst, 20320, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    8 => {
+            dasm_put(Dst, 20333, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 20306, op2_reg as c_int, index as c_int, base as c_int, offset);
+                    }
+                }
+                        }
+                    }
+                }
+        } else {
+            let val: i32 = ir_fuse_imm(ctx, op2);
+            // ASM_MEM_IMM_OP cmp, type, mem, val
+                {
+                    let offset: i32 = ir_mem_offset(mem);
+                    let base: i32 = ir_mem_base(mem) as i32;
+                    let index: i32 = ir_mem_index(mem) as i32;
+                    let scale: i32 = ir_mem_scale(mem);
+                if index == IR_REG_NONE as i32 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14197, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14203, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20346, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20353, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14197, offset, val & 0xff);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14224, base as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14233, base as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20361, base as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20370, base as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14224, base as c_int, offset, val & 0xff);
+                    }
+                }
+                        }
+                    } else if scale == 8 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14261, index as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14270, index as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20379, index as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20389, index as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14261, index as c_int, offset, val & 0xff);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14299, index as c_int, base as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14311, index as c_int, base as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20399, index as c_int, base as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20411, index as c_int, base as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14299, index as c_int, base as c_int, offset, val & 0xff);
+                    }
+                }
+                        }
+                    } else if scale == 4 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14348, index as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14357, index as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20423, index as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20433, index as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14348, index as c_int, offset, val & 0xff);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14386, index as c_int, base as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14398, index as c_int, base as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20443, index as c_int, base as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20455, index as c_int, base as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14386, index as c_int, base as c_int, offset, val & 0xff);
+                    }
+                }
+                        }
+                    } else if scale == 2 {
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14435, index as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14444, index as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20467, index as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20477, index as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14435, index as c_int, offset, val & 0xff);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14473, index as c_int, base as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14485, index as c_int, base as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20487, index as c_int, base as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20499, index as c_int, base as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14473, index as c_int, base as c_int, offset, val & 0xff);
+                    }
+                }
+                        }
+                    } else {
+                        debug_assert!(scale == 1);
+                        if base == IR_REG_NONE as i32 {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14224, index as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14233, index as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20361, index as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20370, index as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14224, index as c_int, offset, val & 0xff);
+                    }
+                }
+                        } else {
+                match ir_type_size[type_ as usize] {
+                    1 => {
+            dasm_put(Dst, 14522, index as c_int, base as c_int, offset, val & 0xff);
+                    }
+                    2 => {
+            dasm_put(Dst, 14534, index as c_int, base as c_int, offset, val & 0xffff);
+                    }
+                    4 => {
+            dasm_put(Dst, 20511, index as c_int, base as c_int, offset, val);
+                    }
+                    8 => {
+            dasm_put(Dst, 20523, index as c_int, base as c_int, offset, val);
+                    }
+                    _ => {
+                        debug_assert!(false);
+            dasm_put(Dst, 14522, index as c_int, base as c_int, offset, val & 0xff);
+                    }
+                }
+                        }
+                    }
+                }
         }
     }
 }

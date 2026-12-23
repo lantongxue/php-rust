@@ -20012,3 +20012,89 @@ refactor/pure-rust not touched this round
 Push scope: src/ext_opcache_jit_ir_emit.rs,
 README, NOTES.
 
+Round 574 (2026-12-24): OPcache JIT stage 8b
+per-op emit chunk 5. Generated header
+ir_emit_x86.h:17488-19738 (2,251 lines C)
+hand-translated into
+src/ext_opcache_jit_ir_emit.rs (17,976 ->
+20,445 lines, 5 functions): ir_rodata,
+ir_emit_op_fp (NEG/ABS, neg/abs const
+labels, AVX on/off), ir_emit_binop_sse2 and
+ir_emit_binop_avx (ADD/SUB/MUL/DIV/MIN/MAX,
+reg/const-label/fused-mem/spill forms),
+ir_emit_cmp_int_common (reg-reg, test-zero
+const, imm const, reg-mem and mem-reg/mem-imm
+forms across type sizes). Emit module still
+unwired (remaining per-op emit and
+ir_emit_code not translated), JIT still
+degraded-disabled, no fake enable, gen-shim
+still 3 zend_jit_* stubs. Probe: 108 new
+perop5 scenarios (rodata fresh/again; op_fp
+op x type x AVX, mov/load/spill variants;
+sse2/avx op x type reg and const-label,
+mov/load/op1-spill/op2-spill/fused/fused-
+const/op2-slot/same/def-spill; cmp reg/
+test0/imm/mem/fused/memreg/memimm across
+type sizes), real dasm link/encode machine
+bytes; C/Rust 38,472 lines byte-identical
+(same md5), exit 0; baseline before
+scenarios reproduced round 573's 38,362
+identical. Incidents recorded: transpiler
+needed IR_DOUBLE/IR_FLOAT comparison casts
+(340 type errors, fixed in the transpiler
+and regenerated, as in prior chunks); probe
+scaffold kept the neg/abs const flags across
+scenarios, so the second reference to a
+global const label encoded the previous
+encode's pointer and differed between the
+two probe processes — hreset now clears the
+four const flags on both sides like
+rodata_label, after which output is
+byte-identical (scaffold only, no shipped
+code). Old validate-main r571/r572 dirs
+deleted under the lock before validation.
+VPS validate-main full (label r574, lock wait
+70s): incremental build 104s, cdylib 0s,
+small targets 8s, scanner A build 123s,
+B 78s; local tests 1,203/1,205 first run
+(A 775/777 incl. new e2e round574_jit_
+stage8b_perop_chunk5, B 339/339, small
+89/89; 2 failures verified by name in the
+VPS local-tests log: end_to_end_cli_server_
+listen_failure_round58 bad-address wording,
+round540_enchant_landing provider order —
+the two environment diffs, none per-op-
+related; the known R65 head-size flake
+passed this round). .phpt 19 chunks 1,273s,
+merge assertion 22,765/22,804 (uncovered 39
+com_dotnet only, explicitly not doing):
+oracle 20,236/295/2,234, rust 20,233/298,
+rust-only 7 (same list as rounds 567-573:
+6 mysqli ghsa fake-server flake class +
+cli-server IPv4 wording), oracle-only 4,
+both-fail 291; vs previous merged in/out
+all empty. LEFTOVER_DAEMONS_KILLED=1.
+VPS disk after: 8.4G free of 39G (below the
+10G cleanup threshold; old validate
+artifacts being cleaned under the lock),
+main target 1.9G, validate-main-r574 257M.
+VALIDATE_EXIT=1 solely from the local-tests
+diffs above.
+
+Next: JIT stage 8b per-op emit chunk 6
+(cmp/setcc family remainder, cond/return/
+sext/zext/trunc and remaining emit
+sections), ir_emit_code/thunk/exitgroup,
+then wire ext_opcache_jit_ir_emit into
+lib.rs; then ir_gdb.c, zend_jit TU +
+vm_helpers ABI + tls/protect lifecycle,
+still behind the degrade; only then genuine
+JIT enable + 606 jit .phpt execution parity;
+phpinfo Rust identifier + H11 right after
+JIT completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_ir_emit.rs,
+README, NOTES.
+
