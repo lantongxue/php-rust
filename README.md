@@ -10,51 +10,53 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-24，第 569 轮）
+## 当前状态（2026-12-24，第 570 轮）
 
-- 第 569 轮完成：**OPcache JIT 第 8b 阶段
-  chunk 3，emit helpers（发射辅助）翻译**
-  （JIT 本身仍降级禁用，不假装启用）。
-  生成头文件 ir_emit_x86.h:4764-6855 手写
-  翻译进 `ext_opcache_jit_ir_emit.rs`
-  （现 5,156 行）：spill 槽、mov/load/store
-  各 type 与 mem 形态、mov/swap/mov_ext/
-  fp_mov、fuse addr/mem/load/imm、
-  load_ex、prologue/epilogue，共 36 个
-  函数；原 12 个 deferred 静态量全部改为
-  真定义，extern 只剩 dasm_put（真定义在
-  dasm 模块）与 zend_jit_snapshot_handler。
-  emit 模块仍未接线（per-op emit 与
-  ir_emit_code 未译），gen-shim 仍 3 个
-  zend_jit_* 降级 stub。单元探针新增 397 个
-  helpers 场景（真实 dasm 编码机器字节），
-  与 C 版逐字节一致（37,738 行）。
+- 第 570 轮完成：**OPcache JIT 第 8b 阶段
+  per-op emit chunk 1**（JIT 本身仍降级禁用，
+  不假装启用）。生成头文件
+  ir_emit_x86.h:6856-8701 手写翻译进
+  `ext_opcache_jit_ir_emit.rs`（现 7,401 行）：
+  ir_emit_binop_int（reg/imm/mem 三分支，
+  add/sub/mul/or/and/xor 及 overflow 变体）、
+  ir_emit_imul3、ir_emit_min_max_int、
+  ir_emit_overflow、ir_emit_overflow_and_branch，
+  共 5 个函数；生成的 switch 形状保留为 match，
+  只 assert 后落入首 case 的 C default 映射为
+  debug_assert + 首 case 体。emit 模块仍未接线
+  （其余 per-op emit 与 ir_emit_code 未译），
+  gen-shim 仍 3 个 zend_jit_* 降级 stub。
+  单元探针新增 172 个 per-op 场景（真实 dasm
+  编码机器字节），与 C 版逐字节一致
+  （37,912 行）。
 - **构建验证在香港 VPS**（本地只改代码与
-  推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 106 秒，本地测试
-  1,198/1,200 首跑（A 770/772 含新 e2e、
-  B 339/339、小目标 89/89；2 个环境差异：
-  cli-server 坏地址文案、enchant provider
-  顺序，均与 helpers 无关）。
+  推送，与纯 Rust 线共享构建锁串行）：增量
+  四二进制构建 104 秒，本地测试 1,199/1,201
+  首跑（A 771/773 含新 e2e、B 339/339、
+  小目标 89/89；2 个环境差异：cli-server
+  坏地址文案、enchant provider 顺序，均与
+  per-op emit 无关）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,284 秒）：C 版 20,237 过 / 295 失败 /
+  1,270 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败 **7**（与第 567/568 轮同一
+  Rust 独有失败 **7**（与第 567-569 轮同一
   名单：6 个 mysqli ghsa 假服务器已知抖动
   类 + 1 个 cli-server IPv4 错误文案环境
   差异），oracle 独有 4，双边同失败 291；
   与上一轮 merged 相比进出名单全空。
-- 下一步：JIT 第 8b per-op emit 分块
-  （binop/op_int/op_fp/cmp 等），其后
-  ir_emit_code/thunk/exitgroup、接线，
-  再 ir_gdb、zend_jit TU + vm_helpers ABI +
-  tls/protect 生命周期，仍在降级禁用之后；
-  phpinfo Rust 标识与 H11 退出码在 JIT
-  完成后紧接着做，其后 Xdebug、event 扩展。
-  框架路线 Composer → Laravel → Symfony →
-  WordPress 已走完，WordPress 剩余组亦已收尾。
+- 下一步：JIT 第 8b per-op emit 后续分块
+  （mem/reg binop、mul/div/mod pwr2、shift、
+  op_int、bit_count、abs/bool_not、op_fp、
+  cmp/setcc 等），其后 ir_emit_code/thunk/
+  exitgroup、接线，再 ir_gdb、zend_jit TU +
+  vm_helpers ABI + tls/protect 生命周期，仍在
+  降级禁用之后；phpinfo Rust 标识与 H11
+  退出码在 JIT 完成后紧接着做，其后 Xdebug、
+  event 扩展。框架路线 Composer → Laravel →
+  Symfony → WordPress 已走完，WordPress
+  剩余组亦已收尾。
 
 ## 已落地
 
