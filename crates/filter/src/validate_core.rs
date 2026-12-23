@@ -611,6 +611,111 @@ pub fn parse_boolean(s: &[u8], lower: impl Fn(u8) -> u8) -> i32 {
 }
 
 
+/// php_filter_float input trim: leading/trailing space, tab, CR,
+/// VT, LF (the original's explicit list, not locale isspace).
+pub fn trim_float_input(s: &[u8]) -> &[u8] {
+    let ws = |c: u8| matches!(c, b' ' | b'\t' | b'\r' | 0x0b | b'\n');
+    let mut start = 0;
+    while start < s.len() && ws(s[start]) {
+        start += 1;
+    }
+    let mut end = s.len();
+    while end > start && ws(s[end - 1]) {
+        end -= 1;
+    }
+    &s[start..end]
+}
+
+/// php_filter_float scan/normalize core: validate the trimmed
+/// input as a float with the given decimal separator and
+/// optional thousand separators, writing the normalized form
+/// (decimal separator rewritten to '.') into `out`. Returns the
+/// written length, or None on any invalid shape or trailing
+/// junk. `tsd_sep` is the thousand-separator byte set up to its
+/// first NUL; a NUL input byte always counts as a separator,
+/// matching the original strchr(tsd_sep, 0) terminator hit.
+/// Reads at end-of-input see `end_byte`, the byte just past the
+/// trimmed input (a trimmed whitespace byte or the zend_string
+/// NUL terminator), matching the original pointer reads; a
+/// decimal separator matching it consumes past the end and
+/// fails, as in the original.
+pub fn scan_float(
+    s: &[u8],
+    dec_sep: u8,
+    allow_thousand: bool,
+    tsd_sep: &[u8],
+    end_byte: u8,
+    out: &mut [u8],
+) -> Option<usize> {
+    let at = |i: usize| -> u8 { s.get(i).copied().unwrap_or(end_byte) };
+    let mut i = 0usize;
+    let mut w = 0usize;
+    if i < s.len() && (at(i) == b'+' || at(i) == b'-') {
+        out[w] = at(i);
+        w += 1;
+        i += 1;
+    }
+    let mut first = true;
+    loop {
+        let mut n = 0usize;
+        while i < s.len() && at(i).is_ascii_digit() {
+            n += 1;
+            out[w] = at(i);
+            w += 1;
+            i += 1;
+        }
+        if i == s.len() || at(i) == dec_sep || at(i) == b'e' || at(i) == b'E' {
+            if !first && n != 3 {
+                return None;
+            }
+            if at(i) == dec_sep {
+                if i >= s.len() {
+                    return None;
+                }
+                out[w] = b'.';
+                w += 1;
+                i += 1;
+                while i < s.len() && at(i).is_ascii_digit() {
+                    out[w] = at(i);
+                    w += 1;
+                    i += 1;
+                }
+            }
+            if at(i) == b'e' || at(i) == b'E' {
+                if i >= s.len() {
+                    return None;
+                }
+                out[w] = at(i);
+                w += 1;
+                i += 1;
+                if i < s.len() && (at(i) == b'+' || at(i) == b'-') {
+                    out[w] = at(i);
+                    w += 1;
+                    i += 1;
+                }
+                while i < s.len() && at(i).is_ascii_digit() {
+                    out[w] = at(i);
+                    w += 1;
+                    i += 1;
+                }
+            }
+            break;
+        }
+        if !(allow_thousand && (at(i) == 0 || tsd_sep.contains(&at(i)))) {
+            return None;
+        }
+        if if first { n < 1 || n > 3 } else { n != 3 } {
+            return None;
+        }
+        first = false;
+        i += 1;
+    }
+    if i != s.len() {
+        return None;
+    }
+    Some(w)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -783,4 +888,32 @@ mod tests {
         assert_eq!(EMAIL_REGEXP_UNICODE.len(), 1097);
         assert_eq!(EMAIL_REGEXP.len(), 1072);
     }
+    #[test]
+    fn float_trim_and_scan() {
+        assert_eq!(trim_float_input(b" \t\r\x0b\n1.5 \n"), b"1.5");
+        assert_eq!(trim_float_input(b"   "), b"");
+        let mut out = [0u8; 64];
+        let scan = |s: &[u8], dec: u8, allow: bool, tsd: &[u8], out: &mut [u8]| {
+            scan_float(s, dec, allow, tsd, 0, out).map(|w| out[..w].to_vec())
+        };
+        assert_eq!(scan(b"-1,234.5e+2", b'.', true, b"',.", &mut out).unwrap(), b"-1234.5e+2");
+        assert_eq!(scan(b"1,23", b'.', true, b"',.", &mut out), None);
+        assert_eq!(scan(b"1234,567", b'.', true, b"',.", &mut out), None);
+        assert_eq!(scan(b"1,234", b'.', false, b"',.", &mut out), None);
+        assert_eq!(scan(b"1\x00234", b'.', true, b"',.", &mut out).unwrap(), b"1234");
+        assert_eq!(scan(b"1,5", b',', false, b"", &mut out).unwrap(), b"1.5");
+        assert_eq!(scan(b"1\x005", 0, false, b"", &mut out).unwrap(), b"1.5");
+        assert_eq!(scan(b"1.5x", b'.', false, b"", &mut out), None);
+        assert_eq!(scan(b".5", b'.', false, b"", &mut out).unwrap(), b".5");
+        assert_eq!(scan(b"5.", b'.', false, b"", &mut out).unwrap(), b"5.");
+        assert_eq!(scan(b"1e", b'.', false, b"", &mut out).unwrap(), b"1e");
+        // end_byte is the trimmed trailing byte: dec_sep NUL does
+        // not match it, dec_sep newline does and overruns.
+        assert_eq!(
+            scan_float(b"-3", 0, false, b"", b'\n', &mut out).map(|w| out[..w].to_vec()).unwrap(),
+            b"-3"
+        );
+        assert_eq!(scan_float(b"1.5", b'\n', false, b"", b'\n', &mut out), None);
+    }
+
 }

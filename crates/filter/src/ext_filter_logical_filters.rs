@@ -2235,15 +2235,11 @@ pub unsafe extern "C" fn php_filter_float(
     let mut n: ::core::ffi::c_int = 0;
     len = (*(*value).value.str_0).len;
     str = &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char;
-    while len > 0 as size_t
-        && (*str as ::core::ffi::c_int == ' ' as i32
-            || *str as ::core::ffi::c_int == '\t' as i32
-            || *str as ::core::ffi::c_int == '\r' as i32
-            || *str as ::core::ffi::c_int == '\u{b}' as i32
-            || *str as ::core::ffi::c_int == '\n' as i32)
     {
-        str = str.offset(1);
-        len = len.wrapping_sub(1);
+        let src = ::core::slice::from_raw_parts(str as *const u8, len);
+        let trimmed = crate::validate_core::trim_float_input(src);
+        str = str.add(trimmed.as_ptr().offset_from(src.as_ptr()) as usize);
+        len = trimmed.len();
     }
     if len < 1 as size_t && 1 as ::core::ffi::c_int != 0 {
         if !executor_globals.exception.is_null() {
@@ -2260,21 +2256,6 @@ pub unsafe extern "C" fn php_filter_float(
             (*value).u1.type_info = IS_FALSE as uint32_t;
         }
         return SUCCESS;
-    }
-    if len > 0 as size_t {
-        while *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-            == ' ' as i32
-            || *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '\t' as i32
-            || *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '\r' as i32
-            || *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '\u{b}' as i32
-            || *str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
-                == '\n' as i32
-        {
-            len = len.wrapping_sub(1);
-        }
     }
     end = str.offset(len as isize);
     decimal = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2466,101 +2447,33 @@ pub unsafe extern "C" fn php_filter_float(
         _emalloc(len.wrapping_add(1 as size_t))
     }) as *mut ::core::ffi::c_char;
     num = p;
-    if str < end
-        && (*str as ::core::ffi::c_int == '+' as i32
-            || *str as ::core::ffi::c_int == '-' as i32)
     {
-        let fresh6 = str;
-        str = str.offset(1);
-        let fresh7 = p;
-        p = p.offset(1);
-        *fresh7 = *fresh6;
-    }
-    let mut first: bool = true_0 != 0;
-    loop {
-        n = 0 as ::core::ffi::c_int;
-        while str < end && *str as ::core::ffi::c_int >= '0' as i32
-            && *str as ::core::ffi::c_int <= '9' as i32
-        {
-            n += 1;
-            let fresh8 = str;
-            str = str.offset(1);
-            let fresh9 = p;
-            p = p.offset(1);
-            *fresh9 = *fresh8;
-        }
-        if str == end || *str as ::core::ffi::c_int == dec_sep as ::core::ffi::c_int
-            || *str as ::core::ffi::c_int == 'e' as i32
-            || *str as ::core::ffi::c_int == 'E' as i32
-        {
-            if !first && n != 3 as ::core::ffi::c_int {
+        let src = ::core::slice::from_raw_parts(str as *const u8, len);
+        let tsd_full = ::core::slice::from_raw_parts(
+            tsd_sep as *const u8,
+            if thousand_set != 0 { thousand_len } else { 3 },
+        );
+        let tsd = match tsd_full.iter().position(|&c| c == 0) {
+            Some(z) => &tsd_full[..z],
+            None => tsd_full,
+        };
+        let out = ::core::slice::from_raw_parts_mut(num as *mut u8, len + 1);
+        match crate::validate_core::scan_float(
+            src,
+            dec_sep as u8,
+            flags & FILTER_FLAG_ALLOW_THOUSAND as zend_long != 0,
+            tsd,
+            *end as u8,
+            out,
+        ) {
+            Some(w) => {
+                p = num.add(w);
+                str = end;
+                current_block = 4338462691184853296;
+            }
+            None => {
                 current_block = 297269164980893549;
-                break;
             }
-            if *str as ::core::ffi::c_int == dec_sep as ::core::ffi::c_int {
-                let fresh10 = p;
-                p = p.offset(1);
-                *fresh10 = '.' as i32 as ::core::ffi::c_char;
-                str = str.offset(1);
-                while str < end && *str as ::core::ffi::c_int >= '0' as i32
-                    && *str as ::core::ffi::c_int <= '9' as i32
-                {
-                    let fresh11 = str;
-                    str = str.offset(1);
-                    let fresh12 = p;
-                    p = p.offset(1);
-                    *fresh12 = *fresh11;
-                }
-            }
-            if *str as ::core::ffi::c_int == 'e' as i32
-                || *str as ::core::ffi::c_int == 'E' as i32
-            {
-                let fresh13 = str;
-                str = str.offset(1);
-                let fresh14 = p;
-                p = p.offset(1);
-                *fresh14 = *fresh13;
-                if str < end
-                    && (*str as ::core::ffi::c_int == '+' as i32
-                        || *str as ::core::ffi::c_int == '-' as i32)
-                {
-                    let fresh15 = str;
-                    str = str.offset(1);
-                    let fresh16 = p;
-                    p = p.offset(1);
-                    *fresh16 = *fresh15;
-                }
-                while str < end && *str as ::core::ffi::c_int >= '0' as i32
-                    && *str as ::core::ffi::c_int <= '9' as i32
-                {
-                    let fresh17 = str;
-                    str = str.offset(1);
-                    let fresh18 = p;
-                    p = p.offset(1);
-                    *fresh18 = *fresh17;
-                }
-            }
-            current_block = 4338462691184853296;
-            break;
-        } else {
-            if !(flags & FILTER_FLAG_ALLOW_THOUSAND as zend_long != 0
-                && !strchr(tsd_sep, *str as ::core::ffi::c_int).is_null())
-            {
-                current_block = 297269164980893549;
-                break;
-            }
-            if if first as ::core::ffi::c_int != 0 {
-                (n < 1 as ::core::ffi::c_int || n > 3 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int
-            } else {
-                (n != 3 as ::core::ffi::c_int) as ::core::ffi::c_int
-            } != 0
-            {
-                current_block = 297269164980893549;
-                break;
-            }
-            first = false_0 != 0;
-            str = str.offset(1);
         }
     }
     match current_block {
