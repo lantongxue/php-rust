@@ -4555,29 +4555,31 @@ unsafe extern "C" fn __zval_get_string_func(
     mut op: *mut zval,
     mut try_0: bool,
 ) -> *mut zend_string {
+    // pure-Rust line: conversion dispatch in forbid zend-type-core.
+    use crate::zend_type_core::GetStringDecision::*;
     loop {
-        match zval_get_type(op) as ::core::ffi::c_int {
-            IS_UNDEF | IS_NULL | IS_FALSE => return zend_empty_string as *mut zend_string,
-            IS_TRUE => return zend_one_char_string['1' as i32 as usize],
-            IS_RESOURCE => {
+        match crate::zend_type_core::get_string_decision(zval_get_type(op) as i32) {
+            Empty => return zend_empty_string as *mut zend_string,
+            One => return zend_one_char_string['1' as i32 as usize],
+            Resource => {
                 return zend_strpprintf(
                     0 as size_t,
                     b"Resource id #%ld\0" as *const u8 as *const ::core::ffi::c_char,
                     (*(*op).value.res).handle,
                 );
             }
-            IS_LONG => return zend_long_to_str((*op).value.lval),
-            IS_DOUBLE => return zend_double_to_str((*op).value.dval),
-            IS_ARRAY => {
+            Long => return zend_long_to_str((*op).value.lval),
+            Double => return zend_double_to_str((*op).value.dval),
+            Array => {
                 zend_error(
                     E_WARNING,
                     b"Array to string conversion\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                return if try_0 as ::core::ffi::c_int != 0
-                    && !executor_globals.exception.is_null() as ::core::ffi::c_int
-                        as ::core::ffi::c_long != 0
-                {
+                return if crate::zend_type_core::get_string_array_is_null(
+                    try_0,
+                    !executor_globals.exception.is_null(),
+                ) {
                     ::core::ptr::null_mut::<zend_string>()
                 } else {
                     *zend_known_strings
@@ -4586,7 +4588,7 @@ unsafe extern "C" fn __zval_get_string_func(
                         ) as *mut zend_string
                 };
             }
-            IS_OBJECT => {
+            Object => {
                 let mut tmp: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4610,20 +4612,20 @@ unsafe extern "C" fn __zval_get_string_func(
                             as *mut ::core::ffi::c_char,
                     );
                 }
-                return if try_0 as ::core::ffi::c_int != 0 {
+                return if crate::zend_type_core::get_string_object_is_null(try_0) {
                     ::core::ptr::null_mut::<zend_string>()
                 } else {
                     zend_empty_string as *mut zend_string
                 };
             }
-            IS_REFERENCE => {
+            DerefReference => {
                 op = &raw mut (*(*op).value.ref_0).val as *mut zval;
             }
-            IS_STRING => {
+            Str => {
                 return zend_string_copy((*op).value.str_0 as *mut zend_string)
                     as *mut zend_string;
             }
-            _ => {
+            Unreachable => {
                 unreachable!();
             }
         }

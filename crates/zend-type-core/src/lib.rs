@@ -873,9 +873,54 @@ pub fn object_do_operation_applies(
     zval_type == 8 && has_do_operation() // IS_OBJECT
 }
 
+/// __zval_get_string_func dispatch: which conversion arm a
+/// zval type takes. Adapter owns the string materialisation,
+/// warnings, cast_object call and reference dereference.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GetStringDecision {
+    Empty,       // IS_UNDEF/IS_NULL/IS_FALSE -> ""
+    One,         // IS_TRUE -> "1"
+    Resource,    // "Resource id #handle"
+    Long,
+    Double,
+    Array,       // warning + "Array" (or null, see below)
+    Object,      // cast_object, else error (or null/empty)
+    DerefReference,
+    Str,
+    Unreachable,
+}
+
+pub fn get_string_decision(zval_type: i32) -> GetStringDecision {
+    use GetStringDecision::*;
+    match zval_type {
+        0 | 1 | 2 => Empty,   // IS_UNDEF/IS_NULL/IS_FALSE
+        3 => One,             // IS_TRUE
+        9 => Resource,        // IS_RESOURCE
+        4 => Long,            // IS_LONG
+        5 => Double,          // IS_DOUBLE
+        7 => Array,           // IS_ARRAY
+        8 => Object,          // IS_OBJECT
+        10 => DerefReference, // IS_REFERENCE
+        6 => Str,             // IS_STRING
+        _ => Unreachable,
+    }
+}
+
+/// Array arm result: null only in try mode when the warning
+/// left a pending exception; otherwise "Array".
+pub fn get_string_array_is_null(try_mode: bool, exception_pending: bool) -> bool {
+    try_mode && exception_pending
+}
+
+/// Object arm failure result: null in try mode, "" otherwise
+/// (note: no exception check here, unlike the array arm).
+pub fn get_string_object_is_null(try_mode: bool) -> bool {
+    try_mode
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1317,5 +1362,27 @@ mod tests {
             assert!(!object_do_operation_applies(t, &|| { calls.set(calls.get()+1); true }));
             assert_eq!(calls.get(), 0);
         }
+    }
+
+    #[test]
+    fn get_string_vectors() {
+        use GetStringDecision::*;
+        assert_eq!(get_string_decision(0), Empty);
+        assert_eq!(get_string_decision(1), Empty);
+        assert_eq!(get_string_decision(2), Empty);
+        assert_eq!(get_string_decision(3), One);
+        assert_eq!(get_string_decision(9), Resource);
+        assert_eq!(get_string_decision(4), Long);
+        assert_eq!(get_string_decision(5), Double);
+        assert_eq!(get_string_decision(7), Array);
+        assert_eq!(get_string_decision(8), Object);
+        assert_eq!(get_string_decision(10), DerefReference);
+        assert_eq!(get_string_decision(6), Str);
+        for t in [11, 12, -1, 99] { assert_eq!(get_string_decision(t), Unreachable); }
+        assert!(get_string_array_is_null(true, true));
+        assert!(!get_string_array_is_null(true, false));
+        assert!(!get_string_array_is_null(false, true));
+        assert!(get_string_object_is_null(true));
+        assert!(!get_string_object_is_null(false));
     }
 }
