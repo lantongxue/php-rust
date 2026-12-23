@@ -4908,7 +4908,9 @@ pub unsafe extern "C" fn zend_user_exception_handler() {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut old_exception: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    if zend_is_unwind_exit(executor_globals.exception) {
+    if crate::zend_type_core::user_exception_handler_skip(zend_is_unwind_exit(
+        executor_globals.exception,
+    )) {
         return;
     }
     old_exception = executor_globals.exception;
@@ -4939,7 +4941,9 @@ pub unsafe extern "C" fn zend_user_exception_handler() {
         == SUCCESS as ::core::ffi::c_int
     {
         zval_ptr_dtor(&raw mut retval2);
-        if !executor_globals.exception.is_null() {
+        if crate::zend_type_core::user_exception_handler_release_new(
+            !executor_globals.exception.is_null(),
+        ) {
             zend_object_release(executor_globals.exception);
             executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
         }
@@ -4947,12 +4951,14 @@ pub unsafe extern "C" fn zend_user_exception_handler() {
     } else {
         executor_globals.exception = old_exception;
     }
-    if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
-        == IS_UNDEF
     {
         let mut tmp: *mut zval =
             zend_stack_top(&raw mut executor_globals.user_exception_handlers) as *mut zval;
-        if !tmp.is_null() {
+        if crate::zend_type_core::user_exception_handler_restore_stack(
+            zval_get_type(&raw mut executor_globals.user_exception_handler)
+                as ::core::ffi::c_int,
+            !tmp.is_null(),
+        ) {
             let mut _z1_0: *mut zval = &raw mut executor_globals.user_exception_handler;
             let mut _z2_0: *const zval = tmp;
             let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -4971,7 +4977,9 @@ pub unsafe extern "C" fn zend_execute_script(
 ) -> zend_result {
     let mut op_array: *mut zend_op_array =
         zend_compile_file.expect("non-null function pointer")(file_handle, type_0);
-    if !(*file_handle).opened_path.is_null() {
+    if crate::zend_type_core::execute_script_record_included(
+        !(*file_handle).opened_path.is_null(),
+    ) {
         zend_hash_add_empty_element(
             &raw mut executor_globals.included_files,
             (*file_handle).opened_path,
@@ -4980,21 +4988,25 @@ pub unsafe extern "C" fn zend_execute_script(
     let mut ret: zend_result = SUCCESS;
     if !op_array.is_null() {
         zend_execute(op_array, retval as *mut zval);
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-            != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::execute_script_handle_oom(
+            executor_globals.delayed_oom.state as ::core::ffi::c_int,
+        ) {
             zend_handle_delayed_oom();
         }
         zend_exception_restore();
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int
-                != IS_UNDEF
-            {
+        if crate::zend_type_core::execute_script_report(
+            !executor_globals.exception.is_null(),
+        ) {
+            if crate::zend_type_core::execute_script_user_handler(
+                !executor_globals.exception.is_null(),
+                zval_get_type(&raw mut executor_globals.user_exception_handler)
+                    as ::core::ffi::c_int,
+            ) {
                 zend_user_exception_handler();
             }
-            if !executor_globals.exception.is_null() {
+            if crate::zend_type_core::execute_script_report(
+                !executor_globals.exception.is_null(),
+            ) {
                 ret = zend_exception_error(executor_globals.exception, E_ERROR);
             }
         }
@@ -5075,7 +5087,7 @@ pub unsafe extern "C" fn zend_execute_script(
         } else {
             _efree(op_array as *mut ::core::ffi::c_void);
         }
-    } else if type_0 == ZEND_REQUIRE {
+    } else if crate::zend_type_core::execute_script_require_failed(type_0) {
         ret = FAILURE;
     }
     return ret;

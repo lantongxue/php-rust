@@ -3875,6 +3875,45 @@ pub fn illegal_offset_access_format() -> &'static [u8] {
     b"Cannot access offset of type %s on %s\0"
 }
 
+
+/// zend_user_exception_handler / zend_execute_script
+/// decisions: unwind-exit skips the user handler; a
+/// successful handler call releases any new exception
+/// and the old one, a failed call restores the old
+/// exception; the stacked handler is restored only when
+/// the slot is IS_UNDEF (0) and a stack entry exists.
+/// Script execution records included files, handles
+/// delayed OOM in any non-NONE state, and reports an
+/// unhandled exception after the user handler chance.
+pub fn user_exception_handler_skip(is_unwind: bool) -> bool {
+    is_unwind
+}
+pub fn user_exception_handler_release_new(
+    has_exception: bool) -> bool {
+    has_exception
+}
+pub fn user_exception_handler_restore_stack(
+    handler_type: i32, has_stack_entry: bool) -> bool {
+    handler_type == 0 && has_stack_entry
+}
+pub fn execute_script_record_included(
+    has_opened_path: bool) -> bool {
+    has_opened_path
+}
+pub fn execute_script_handle_oom(oom_state: i32) -> bool {
+    oom_state != 0
+}
+pub fn execute_script_user_handler(has_exception: bool,
+    handler_type: i32) -> bool {
+    has_exception && handler_type != 0
+}
+pub fn execute_script_report(has_exception: bool) -> bool {
+    has_exception
+}
+pub fn execute_script_require_failed(type_: i32) -> bool {
+    type_ == 8
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5764,5 +5803,25 @@ mod tests {
         assert_eq!(fu(), b"Cannot unset string offsets\0");
         assert!(fun().starts_with(b"Cannot unset offset"));
         assert!(fa().starts_with(b"Cannot access offset of type %s on"));
+    }
+
+    #[test]
+    fn user_exception_handler_vectors() {
+        use super::{user_exception_handler_skip as sk,
+            user_exception_handler_release_new as rn,
+            user_exception_handler_restore_stack as rs,
+            execute_script_record_included as ri,
+            execute_script_handle_oom as ho,
+            execute_script_user_handler as uh,
+            execute_script_report as rp,
+            execute_script_require_failed as rf};
+        assert!(sk(true) && !sk(false));
+        assert!(rn(true) && !rn(false));
+        assert!(rs(0, true) && !rs(0, false) && !rs(6, true));
+        assert!(ri(true) && !ri(false));
+        assert!(ho(1) && ho(2) && !ho(0));
+        assert!(uh(true, 6) && !uh(true, 0) && !uh(false, 6));
+        assert!(rp(true) && !rp(false));
+        assert!(rf(8) && !rf(1) && !rf(0));
     }
 }
