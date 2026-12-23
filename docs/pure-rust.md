@@ -682,3 +682,51 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   RC=0、冒烟 stdout/stderr 逐字节一致（含数字键/空键
   警告/__toString 值）、standard .phpt offset520 40/40
   双边一致、php -m 与 oracle 逐字节一致。度量持平。
+- 第 15 轮（2026-12-23）：开工验证排他锁真正拿到
+  （holder 本轮 11:06 CST 启动、flock -n 复测持有）；
+  主线每次 fetch 仍 R563 `d8233a3`，无新推送、本轮无
+  合并（上次合并 07:18，检查点约 13:18 CST 合并
+  R564+ 如有推送）。setlocale/localeconv 评估：libc
+  编排（setlocale 调用、lconv 字段搬运），无 safe 内核
+  可抽，保留适配层；php_str_replace_in_subject 数组
+  路径同理为 hash 迭代/引用计数编排，内核已在
+  php_str_to_str/php_char_to_str 侧。
+  批次 1：新建 crates/standard math_core（forbid 模块），
+  number_format 写入内核（分组/小数点/零填充/符号，
+  float 与 long 两路径共用；zend_safe_addmult 溢出尺寸
+  与 %.*F locale 渲染保留适配层，单测 1）。构建
+  RC=0、冒烟 81 行逐字节一致（含 INF/NAN/负 places/
+  PHP_INT_MIN）、standard .phpt offset560 40 个双边
+  一致（39 过/1 跳）、php -m 与 oracle 逐字节一致。
+  提交 44517e3。
+  批次 2：substr_compare 大小写敏感 memcmp 幅度内核
+  binary_strncmp_limit 抽入 string_codec_core（forbid，
+  单测 22 → 23；同指针捷径保留适配层，extern
+  zend_binary_strncmp 声明删除）。构建 RC=0、冒烟
+  15 行逐字节一致（含 0xff 幅度/负 offset/错误文案）、
+  standard .phpt offset600 40/40 双边一致、php -m
+  一致。提交 3c83d52。
+  批次 3：round 内核抽入 math_core（intpow10 精确表+
+  libm pow、round_helper 八模式、math_round 主体；
+  |places|>=23 的 snprintf+zend_strtod 重缩放保留适配
+  层闭包，单测 1 → 2，pow(10,23) 与字面量 1e23 不同
+  为 libm 忠实行为、期望值已按此修正）。构建 RC=0、
+  冒烟 498 行逐字节一致（八种 RoundingMode × places
+  -2/0/2/5 × 15 值 + 大 places/INF/NAN；首版冒烟误用
+  不存在的 PHP_ROUND_CEILING 常量双边同错、已改
+  RoundingMode 重跑）、standard .phpt offset640 40 个
+  双边一致（38 过/2 跳）、php -m 一致。提交 50c9cb2。
+  批次 4：base 转换内核抽入 math_core（basetolong
+  跳字/溢出后缀位置、basetozval locale 空格谓词+
+  0x/0o/0b 前缀+cutoff 转 double、longtobase/pwr2/
+  double_to_base 写入；警告/弃用文案与 zval 写入保留
+  适配层，单测 2 → 3）。构建 RC=0、冒烟 21 行
+  stdout/stderr 逐字节一致（含负号弃用、超长转
+  double、dechex(-1)）、standard .phpt offset680
+  40/40 双边一致、php -m 一致。提交 7c01b15。
+  度量：unsafe 101,447 → 101,444、extern "C"
+  99,720 → 99,718、*mut 535,287 → 535,258；forbid
+  crate 仍 9 个（math_core/string_codec_core 为
+  standard 内 forbid 模块），crate 总数 84。下一步：
+  检查点合并 R564+；standard 剩余（array 逻辑内核/
+  fgetcsv locale 耦合评估）、zend 试点或类型层设计。
