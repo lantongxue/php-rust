@@ -136,43 +136,43 @@ pub use php_c2rust_curl::ext_curl_share; // pure-Rust line: crates/curl
 pub use php_c2rust_curl::ext_curl_curl_file; // pure-Rust line: crates/curl
 pub use php_c2rust_zip::ext_zip_php_zip; // pure-Rust line: crates/zip
 pub use php_c2rust_zip::ext_zip_zip_stream; // pure-Rust line: crates/zip
-pub mod ext_dom_attr;
-pub mod ext_dom_cdatasection;
-pub mod ext_dom_characterdata;
-pub mod ext_dom_comment;
-pub mod ext_dom_css_selectors;
-pub mod ext_dom_document;
-pub mod ext_dom_documentfragment;
-pub mod ext_dom_documenttype;
-pub mod ext_dom_dom_iterators;
-pub mod ext_dom_domexception;
-pub mod ext_dom_domimplementation;
-pub mod ext_dom_element;
-pub mod ext_dom_entity;
-pub mod ext_dom_entityreference;
-pub mod ext_dom_html5_parser;
-pub mod ext_dom_html5_serializer;
-pub mod ext_dom_html_collection;
-pub mod ext_dom_html_document;
-pub mod ext_dom_infra;
-pub mod ext_dom_inner_outer_html_mixin;
-pub mod ext_dom_namednodemap;
-pub mod ext_dom_namespace_compat;
-pub mod ext_dom_node;
-pub mod ext_dom_nodelist;
-pub mod ext_dom_notation;
-pub mod ext_dom_obj_map;
-pub mod ext_dom_php_dom;
-pub mod ext_dom_private_data;
-pub mod ext_dom_processinginstruction;
-pub mod ext_dom_selectors_adapted;
-pub mod ext_dom_text;
-pub mod ext_dom_token_list;
-pub mod ext_dom_tree;
-pub mod ext_dom_xml_document;
-pub mod ext_dom_xml_serializer;
-pub mod ext_dom_xpath;
-pub mod ext_dom_xpath_callbacks;
+pub use php_c2rust_dom::ext_dom_attr; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_cdatasection; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_characterdata; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_comment; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_css_selectors; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_document; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_documentfragment; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_documenttype; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_dom_iterators; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_domexception; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_domimplementation; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_element; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_entity; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_entityreference; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_html5_parser; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_html5_serializer; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_html_collection; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_html_document; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_infra; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_inner_outer_html_mixin; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_namednodemap; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_namespace_compat; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_node; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_nodelist; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_notation; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_obj_map; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_php_dom; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_private_data; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_processinginstruction; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_selectors_adapted; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_text; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_token_list; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_tree; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_xml_document; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_xml_serializer; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_xpath; // pure-Rust line: crates/dom
+pub use php_c2rust_dom::ext_dom_xpath_callbacks; // pure-Rust line: crates/dom
 pub use php_c2rust_lexbor_ext::ext_lexbor_php_lexbor; // pure-Rust line: crates/lexbor-ext
 pub use php_c2rust_lexbor_ext::ext_lexbor_array_obj; // pure-Rust line: crates/lexbor-ext
 pub use php_c2rust_lexbor_ext::ext_lexbor_array; // pure-Rust line: crates/lexbor-ext

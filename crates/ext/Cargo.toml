@@ -59,5 +59,6 @@ php-c2rust-bcmath = { path = "../bcmath" }
 php-c2rust-mysqlnd = { path = "../mysqlnd" }
 php-c2rust-pdo = { path = "../pdo" }
 php-c2rust-lexbor-ext = { path = "../lexbor-ext" }
+php-c2rust-dom = { path = "../dom" }
 # The pinned low-level API accepts Zend allocator callbacks.
 zlib-rs = { version = "=0.6.10", default-features = false, features = ["std", "__internal-api"] }
