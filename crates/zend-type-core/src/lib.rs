@@ -918,9 +918,46 @@ pub fn get_string_object_is_null(try_mode: bool) -> bool {
     try_mode
 }
 
+/// add_function_array preparation: array union writes into
+/// result, duplicating op1's array unless result already is
+/// op1 with a sole reference. Self-union is a no-op.
+/// `refcount` is consulted only when result is op1 and the
+/// arrays differ, preserving adapter read order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AddArrayDecision {
+    Noop,        // result == op1 and same array
+    DupToResult, // result != op1: dup op1 array into result
+    DupInPlace,  // result == op1, refcount > 1: dup + delref
+    MergeOnly,   // result == op1, sole ref: merge directly
+}
+
+pub fn add_array_decision(
+    result_is_op1: bool,
+    same_array: bool,
+    refcount: &dyn Fn() -> u32,
+) -> AddArrayDecision {
+    use AddArrayDecision::*;
+    if result_is_op1 && same_array {
+        Noop
+    } else if !result_is_op1 {
+        DupToResult
+    } else if refcount() > 1 {
+        DupInPlace
+    } else {
+        MergeOnly
+    }
+}
+
+/// convert_scalar_to_array NaN warning: only a double NaN
+/// coerced to array warns. `is_nan` consulted only for
+/// IS_DOUBLE.
+pub fn scalar_to_array_nan_warning(zval_type: i32, is_nan: &dyn Fn() -> bool) -> bool {
+    zval_type == 5 && is_nan() // IS_DOUBLE
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
+    use super::{add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
         compare_bool_result_type, compare_double_double, compare_double_long, compare_fast_decision, compare_long_double,
         compare_long_long, compare_slow_decision, convert_decision, identical_bool_result_type, identical_decision, is_true_value, legacy_type_known_id, not_identical_fast_decision, not_operand_decision, not_result_type, concat_operand_decision, concat_result_decision, concat_overflow, ConcatOperandDecision, ConcatResultDecision, scalar_to_number_decision, ScalarToNumberDecision, increment_decision, decrement_decision, inc_dec_string_decision, IncDecDecision, IncDecStringDecision, xor_operand_decision, xor_result_type,
         type_name_by_const, CompareBoolOp, CompareFastDecision, CompareSlowDecision, ConvertDecision, IdenticalDecision, BoolOperandDecision, IsTrueDecision, IsTrueInput, NotIdenticalDecision,
@@ -1384,5 +1421,24 @@ mod tests {
         assert!(!get_string_array_is_null(false, true));
         assert!(get_string_object_is_null(true));
         assert!(!get_string_object_is_null(false));
+    }
+
+    #[test]
+    fn add_array_vectors() {
+        use AddArrayDecision::*;
+        assert_eq!(add_array_decision(true, true, &|| 5), Noop);
+        assert_eq!(add_array_decision(false, true, &|| 5), DupToResult);
+        assert_eq!(add_array_decision(false, false, &|| 1), DupToResult);
+        assert_eq!(add_array_decision(true, false, &|| 2), DupInPlace);
+        assert_eq!(add_array_decision(true, false, &|| 1), MergeOnly);
+        assert_eq!(add_array_decision(true, false, &|| 0), MergeOnly);
+        let calls = std::cell::Cell::new(0);
+        assert_eq!(add_array_decision(false, false, &|| { calls.set(calls.get()+1); 9 }), DupToResult);
+        assert_eq!(calls.get(), 0);
+        assert!(scalar_to_array_nan_warning(5, &|| true));
+        assert!(!scalar_to_array_nan_warning(5, &|| false));
+        let calls = std::cell::Cell::new(0);
+        assert!(!scalar_to_array_nan_warning(4, &|| { calls.set(calls.get()+1); true }));
+        assert_eq!(calls.get(), 0);
     }
 }

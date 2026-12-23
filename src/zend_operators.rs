@@ -4129,10 +4129,10 @@ pub unsafe extern "C" fn _try_convert_to_string(mut op: *mut zval) -> bool {
     return 1 as ::core::ffi::c_int != 0;
 }
 unsafe extern "C" fn convert_scalar_to_array(mut op: *mut zval) {
-    if (zval_get_type(op) as ::core::ffi::c_int == 5 as ::core::ffi::c_int
-        && (*op).value.dval.is_nan() as i32 != 0) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
+    if crate::zend_type_core::scalar_to_array_nan_warning(
+        zval_get_type(op) as i32,
+        &|| (*op).value.dval.is_nan(),
+    ) {
         zend_nan_coerced_to_type_warning(IS_ARRAY as uint8_t);
     }
     let mut ht: *mut HashTable = if 0 != 0 {
@@ -4664,27 +4664,29 @@ unsafe extern "C" fn add_function_array(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    if result == op1 && (*op1).value.arr == (*op2).value.arr {
-        return;
-    }
-    if result != op1 {
-        let mut __arr: *mut zend_array = zend_array_dup((*op1).value.arr)
-            as *mut zend_array;
-        let mut __z: *mut zval = result;
-        (*__z).value.arr = __arr as *mut zend_array;
-        (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    } else {
-        let mut __zv: *mut zval = result;
-        let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
-        if (zend_gc_refcount(&raw mut (*_arr).gc) > 1 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long != 0
-        {
+    // pure-Rust line: preparation decision in forbid zend-type-core.
+    match crate::zend_type_core::add_array_decision(
+        result == op1,
+        (*op1).value.arr == (*op2).value.arr,
+        &|| zend_gc_refcount(&raw mut (*(*op1).value.arr).gc),
+    ) {
+        crate::zend_type_core::AddArrayDecision::Noop => return,
+        crate::zend_type_core::AddArrayDecision::DupToResult => {
+            let mut __arr: *mut zend_array = zend_array_dup((*op1).value.arr)
+                as *mut zend_array;
+            let mut __z: *mut zval = result;
+            (*__z).value.arr = __arr as *mut zend_array;
+            (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+        }
+        crate::zend_type_core::AddArrayDecision::DupInPlace => {
+            let mut _arr: *mut zend_array = (*result).value.arr as *mut zend_array;
             let mut __arr_0: *mut zend_array = zend_array_dup(_arr) as *mut zend_array;
-            let mut __z_0: *mut zval = __zv;
+            let mut __z_0: *mut zval = result;
             (*__z_0).value.arr = __arr_0 as *mut zend_array;
             (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
             zend_gc_try_delref(&raw mut (*_arr).gc);
         }
+        crate::zend_type_core::AddArrayDecision::MergeOnly => {}
     }
     zend_hash_merge(
         (*result).value.arr as *mut HashTable,
