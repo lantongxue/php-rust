@@ -2734,39 +2734,16 @@ pub unsafe extern "C" fn php_url_free(mut theurl: *mut php_url) {
     _efree(theurl as *mut ::core::ffi::c_void);
 }
 unsafe extern "C" fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
-    let mut s: *mut ::core::ffi::c_uchar = str as *mut ::core::ffi::c_uchar;
-    let mut e: *mut ::core::ffi::c_uchar = (str as *mut ::core::ffi::c_uchar).offset(len as isize);
-    while s < e {
-        if *(*__ctype_b_loc()).offset(*s as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    let buf = ::core::slice::from_raw_parts_mut(str as *mut u8, len);
+    crate::url_core::replace_controlchars(buf, |c| {
+        *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & _IScntrl as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             != 0
-        {
-            *s = '_' as i32 as ::core::ffi::c_uchar;
-        }
-        s = s.offset(1);
-    }
+    });
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_url_parse(mut str: *const ::core::ffi::c_char) -> *mut php_url {
     return php_url_parse_ex(str, strlen(str));
-}
-unsafe extern "C" fn binary_strcspn(
-    mut s: *const ::core::ffi::c_char,
-    mut e: *const ::core::ffi::c_char,
-    mut chars: *const ::core::ffi::c_char,
-) -> *const ::core::ffi::c_char {
-    while *chars != 0 {
-        let mut p: *const ::core::ffi::c_char = memchr(
-            s as *const ::core::ffi::c_void,
-            *chars as ::core::ffi::c_int,
-            e.offset_from(s) as ::core::ffi::c_long as size_t,
-        ) as *const ::core::ffi::c_char;
-        if !p.is_null() {
-            e = p;
-        }
-        chars = chars.offset(1);
-    }
-    return e;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_url_parse_ex(
@@ -2782,410 +2759,81 @@ pub unsafe extern "C" fn php_url_parse_ex2(
     mut length: size_t,
     mut has_port: *mut bool,
 ) -> *mut php_url {
-    let mut current_block: u64;
-    let mut port_buf: [::core::ffi::c_char; 6] = [0; 6];
+    // State machine lives in the forbid url_core; this adapter owns
+    // allocation and materialises each range into a zend_string,
+    // running php_replace_controlchars on it exactly as C does.
+    // Locale ctype predicates are handed in so non-C-locale
+    // behaviour is unchanged.
+    let src = ::core::slice::from_raw_parts(str as *const u8, length);
+    let (parts, hp) = crate::url_core::parse_url(
+        src,
+        |c| {
+            *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                & _ISalpha as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
+                != 0
+        },
+        |c| {
+            *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
+                != 0
+        },
+        |c| {
+            *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
+                != 0
+        },
+    );
+    *has_port = hp;
     let mut ret: *mut php_url =
         _ecalloc(1 as size_t, ::core::mem::size_of::<php_url>() as size_t) as *mut php_url;
-    let mut s: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut e: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut pp: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    let mut ue: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    *has_port = 0 as ::core::ffi::c_int != 0;
-    s = str;
-    ue = s.offset(length as isize);
-    e = memchr(s as *const ::core::ffi::c_void, ':' as i32, length) as *const ::core::ffi::c_char;
-    if !e.is_null() && e != s {
-        p = s;
-        loop {
-            if !(p < e) {
-                current_block = 2979737022853876585;
-                break;
-            }
-            if *(*__ctype_b_loc()).offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                as ::core::ffi::c_int
-                & _ISalpha as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                == 0
-                && *(*__ctype_b_loc())
-                    .offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int
-                    & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                    == 0
-                && *p as ::core::ffi::c_int != '+' as i32
-                && *p as ::core::ffi::c_int != '.' as i32
-                && *p as ::core::ffi::c_int != '-' as i32
-            {
-                if e.offset(1 as ::core::ffi::c_int as isize) < ue
-                    && e < binary_strcspn(s, ue, b"?#\0" as *const u8 as *const ::core::ffi::c_char)
-                {
-                    current_block = 750453240292703331;
-                    break;
-                }
-                if !(s.offset(1 as ::core::ffi::c_int as isize) < ue
-                    && *s as ::core::ffi::c_int == '/' as i32
-                    && *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                        == '/' as i32)
-                {
-                    current_block = 14506069167406927793;
-                    break;
-                }
-                s = s.offset(2 as ::core::ffi::c_int as isize);
-                e = ::core::ptr::null::<::core::ffi::c_char>();
-                current_block = 18248007386477225568;
-                break;
-            } else {
-                p = p.offset(1);
-            }
+    let parts = match parts {
+        Some(parts) => parts,
+        None => {
+            // C php_url_free()s the partially filled struct; here no
+            // component was materialised yet, so freeing ret alone
+            // is the same observable behaviour.
+            _efree(ret as *mut ::core::ffi::c_void);
+            return ::core::ptr::null_mut::<php_url>();
         }
-        match current_block {
-            750453240292703331 => {}
-            14506069167406927793 => {}
-            18248007386477225568 => {}
-            _ => {
-                if e.offset(1 as ::core::ffi::c_int as isize) == ue {
-                    (*ret).scheme = zend_string_init(
-                        s,
-                        e.offset_from(s) as ::core::ffi::c_long as size_t,
-                        0 as ::core::ffi::c_int != 0,
-                    ) as *mut zend_string;
-                    php_replace_controlchars(
-                        &raw mut (*(*ret).scheme).val as *mut ::core::ffi::c_char,
-                        (*(*ret).scheme).len,
-                    );
-                    return ret;
-                }
-                if *e.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != '/' as i32 {
-                    p = e.offset(1 as ::core::ffi::c_int as isize);
-                    while p < ue
-                        && *(*__ctype_b_loc())
-                            .offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                            as ::core::ffi::c_int
-                            & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort
-                                as ::core::ffi::c_int
-                            != 0
-                    {
-                        p = p.offset(1);
-                    }
-                    if (p == ue || *p as ::core::ffi::c_int == '/' as i32)
-                        && (p.offset_from(e) as ::core::ffi::c_long) < 7 as ::core::ffi::c_long
-                    {
-                        current_block = 750453240292703331;
-                    } else {
-                        (*ret).scheme = zend_string_init(
-                            s,
-                            e.offset_from(s) as ::core::ffi::c_long as size_t,
-                            0 as ::core::ffi::c_int != 0,
-                        ) as *mut zend_string;
-                        php_replace_controlchars(
-                            &raw mut (*(*ret).scheme).val as *mut ::core::ffi::c_char,
-                            (*(*ret).scheme).len,
-                        );
-                        s = e.offset(1 as ::core::ffi::c_int as isize);
-                        current_block = 14506069167406927793;
-                    }
-                } else {
-                    (*ret).scheme = zend_string_init(
-                        s,
-                        e.offset_from(s) as ::core::ffi::c_long as size_t,
-                        0 as ::core::ffi::c_int != 0,
-                    ) as *mut zend_string;
-                    php_replace_controlchars(
-                        &raw mut (*(*ret).scheme).val as *mut ::core::ffi::c_char,
-                        (*(*ret).scheme).len,
-                    );
-                    if e.offset(2 as ::core::ffi::c_int as isize) < ue
-                        && *e.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                            == '/' as i32
-                    {
-                        s = e.offset(3 as ::core::ffi::c_int as isize);
-                        if (*(*ret).scheme).len
-                            == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
-                                .wrapping_sub(1 as usize)
-                            && zend_binary_strcasecmp(
-                                &raw mut (*(*ret).scheme).val as *mut ::core::ffi::c_char,
-                                (*(*ret).scheme).len,
-                                b"file\0" as *const u8 as *const ::core::ffi::c_char,
-                                (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                                    .wrapping_sub(1 as size_t),
-                            ) == 0
-                        {
-                            if e.offset(3 as ::core::ffi::c_int as isize) < ue
-                                && *e.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                                    == '/' as i32
-                            {
-                                if e.offset(5 as ::core::ffi::c_int as isize) < ue
-                                    && *e.offset(5 as ::core::ffi::c_int as isize)
-                                        as ::core::ffi::c_int
-                                        == ':' as i32
-                                {
-                                    s = e.offset(4 as ::core::ffi::c_int as isize);
-                                }
-                                current_block = 14506069167406927793;
-                            } else {
-                                current_block = 18248007386477225568;
-                            }
-                        } else {
-                            current_block = 18248007386477225568;
-                        }
-                    } else {
-                        s = e.offset(1 as ::core::ffi::c_int as isize);
-                        current_block = 14506069167406927793;
-                    }
-                }
-            }
-        }
-    } else if !e.is_null() {
-        current_block = 750453240292703331;
-    } else if s.offset(1 as ::core::ffi::c_int as isize) < ue
-        && *s as ::core::ffi::c_int == '/' as i32
-        && *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
-    {
-        s = s.offset(2 as ::core::ffi::c_int as isize);
-        current_block = 18248007386477225568;
-    } else {
-        current_block = 14506069167406927793;
-    }
-    match current_block {
-        750453240292703331 => {
-            p = e.offset(1 as ::core::ffi::c_int as isize);
-            pp = p;
-            while pp < ue
-                && (pp.offset_from(p) as ::core::ffi::c_long) < 6 as ::core::ffi::c_long
-                && *(*__ctype_b_loc())
-                    .offset(*pp as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-                    as ::core::ffi::c_int
-                    & _ISdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-                    != 0
-            {
-                pp = pp.offset(1);
-            }
-            if pp.offset_from(p) as ::core::ffi::c_long > 0 as ::core::ffi::c_long
-                && (pp.offset_from(p) as ::core::ffi::c_long) < 6 as ::core::ffi::c_long
-                && (pp == ue || *pp as ::core::ffi::c_int == '/' as i32)
-            {
-                let mut port: zend_long = 0;
-                let mut end: *mut ::core::ffi::c_char =
-                    ::core::ptr::null_mut::<::core::ffi::c_char>();
-                memcpy(
-                    &raw mut port_buf as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-                    p as *const ::core::ffi::c_void,
-                    pp.offset_from(p) as ::core::ffi::c_long as size_t,
+    };
+    unsafe fn init_part(
+        str: *const ::core::ffi::c_char,
+        range: Option<(usize, usize)>,
+    ) -> *mut zend_string {
+        match range {
+            Some((a, b)) => {
+                let s = zend_string_init(
+                    str.add(a),
+                    (b - a) as size_t,
+                    0 as ::core::ffi::c_int != 0,
+                ) as *mut zend_string;
+                php_replace_controlchars(
+                    &raw mut (*s).val as *mut ::core::ffi::c_char,
+                    (*s).len,
                 );
-                port_buf[pp.offset_from(p) as ::core::ffi::c_long as usize] =
-                    '\0' as i32 as ::core::ffi::c_char;
-                port = strtoll(
-                    &raw mut port_buf as *mut ::core::ffi::c_char,
-                    &raw mut end,
-                    10 as ::core::ffi::c_int,
-                ) as zend_long;
-                if port >= 0 as zend_long
-                    && port <= 65535 as zend_long
-                    && end != &raw mut port_buf as *mut ::core::ffi::c_char
-                {
-                    *has_port = 1 as ::core::ffi::c_int != 0;
-                    (*ret).port = port as ::core::ffi::c_ushort;
-                    if s.offset(1 as ::core::ffi::c_int as isize) < ue
-                        && *s as ::core::ffi::c_int == '/' as i32
-                        && *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                            == '/' as i32
-                    {
-                        s = s.offset(2 as ::core::ffi::c_int as isize);
-                    }
-                } else {
-                    php_url_free(ret);
-                    return ::core::ptr::null_mut::<php_url>();
-                }
-                current_block = 18248007386477225568;
-            } else if p == pp && pp == ue {
-                php_url_free(ret);
-                return ::core::ptr::null_mut::<php_url>();
-            } else if s.offset(1 as ::core::ffi::c_int as isize) < ue
-                && *s as ::core::ffi::c_int == '/' as i32
-                && *s.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
-            {
-                s = s.offset(2 as ::core::ffi::c_int as isize);
-                current_block = 18248007386477225568;
-            } else {
-                current_block = 14506069167406927793;
+                s
             }
+            None => ::core::ptr::null_mut::<zend_string>(),
         }
-        _ => {}
     }
-    match current_block {
-        18248007386477225568 => {
-            e = binary_strcspn(s, ue, b"/?#\0" as *const u8 as *const ::core::ffi::c_char);
-            p = zend_memrchr(
-                s as *const ::core::ffi::c_void,
-                '@' as i32,
-                e.offset_from(s) as ::core::ffi::c_long as size_t,
-            ) as *const ::core::ffi::c_char;
-            if !p.is_null() {
-                pp = memchr(
-                    s as *const ::core::ffi::c_void,
-                    ':' as i32,
-                    p.offset_from(s) as ::core::ffi::c_long as size_t,
-                ) as *const ::core::ffi::c_char;
-                if !pp.is_null() {
-                    (*ret).user = zend_string_init(
-                        s,
-                        pp.offset_from(s) as ::core::ffi::c_long as size_t,
-                        0 as ::core::ffi::c_int != 0,
-                    ) as *mut zend_string;
-                    php_replace_controlchars(
-                        &raw mut (*(*ret).user).val as *mut ::core::ffi::c_char,
-                        (*(*ret).user).len,
-                    );
-                    pp = pp.offset(1);
-                    (*ret).pass = zend_string_init(
-                        pp,
-                        p.offset_from(pp) as ::core::ffi::c_long as size_t,
-                        0 as ::core::ffi::c_int != 0,
-                    ) as *mut zend_string;
-                    php_replace_controlchars(
-                        &raw mut (*(*ret).pass).val as *mut ::core::ffi::c_char,
-                        (*(*ret).pass).len,
-                    );
-                } else {
-                    (*ret).user = zend_string_init(
-                        s,
-                        p.offset_from(s) as ::core::ffi::c_long as size_t,
-                        0 as ::core::ffi::c_int != 0,
-                    ) as *mut zend_string;
-                    php_replace_controlchars(
-                        &raw mut (*(*ret).user).val as *mut ::core::ffi::c_char,
-                        (*(*ret).user).len,
-                    );
-                }
-                s = p.offset(1 as ::core::ffi::c_int as isize);
-            }
-            if s < ue
-                && *s as ::core::ffi::c_int == '[' as i32
-                && *e.offset(-(1 as ::core::ffi::c_int as isize)) as ::core::ffi::c_int
-                    == ']' as i32
-            {
-                p = ::core::ptr::null::<::core::ffi::c_char>();
-            } else {
-                p = zend_memrchr(
-                    s as *const ::core::ffi::c_void,
-                    ':' as i32,
-                    e.offset_from(s) as ::core::ffi::c_long as size_t,
-                ) as *const ::core::ffi::c_char;
-            }
-            if !p.is_null() {
-                if (*ret).port == 0 {
-                    p = p.offset(1);
-                    if e.offset_from(p) as ::core::ffi::c_long > 5 as ::core::ffi::c_long {
-                        php_url_free(ret);
-                        return ::core::ptr::null_mut::<php_url>();
-                    } else if e.offset_from(p) as ::core::ffi::c_long > 0 as ::core::ffi::c_long {
-                        let mut port_0: zend_long = 0;
-                        let mut end_0: *mut ::core::ffi::c_char =
-                            ::core::ptr::null_mut::<::core::ffi::c_char>();
-                        memcpy(
-                            &raw mut port_buf as *mut ::core::ffi::c_char
-                                as *mut ::core::ffi::c_void,
-                            p as *const ::core::ffi::c_void,
-                            e.offset_from(p) as ::core::ffi::c_long as size_t,
-                        );
-                        port_buf[e.offset_from(p) as ::core::ffi::c_long as usize] =
-                            '\0' as i32 as ::core::ffi::c_char;
-                        port_0 = strtoll(
-                            &raw mut port_buf as *mut ::core::ffi::c_char,
-                            &raw mut end_0,
-                            10 as ::core::ffi::c_int,
-                        ) as zend_long;
-                        if port_0 >= 0 as zend_long
-                            && port_0 <= 65535 as zend_long
-                            && end_0 != &raw mut port_buf as *mut ::core::ffi::c_char
-                        {
-                            *has_port = 1 as ::core::ffi::c_int != 0;
-                            (*ret).port = port_0 as ::core::ffi::c_ushort;
-                        } else {
-                            php_url_free(ret);
-                            return ::core::ptr::null_mut::<php_url>();
-                        }
-                    }
-                    p = p.offset(-1);
-                }
-            } else {
-                p = e;
-            }
-            if (p.offset_from(s) as ::core::ffi::c_long) < 1 as ::core::ffi::c_long {
-                php_url_free(ret);
-                return ::core::ptr::null_mut::<php_url>();
-            }
-            (*ret).host = zend_string_init(
-                s,
-                p.offset_from(s) as ::core::ffi::c_long as size_t,
-                0 as ::core::ffi::c_int != 0,
-            ) as *mut zend_string;
-            php_replace_controlchars(
-                &raw mut (*(*ret).host).val as *mut ::core::ffi::c_char,
-                (*(*ret).host).len,
-            );
-            if e == ue {
-                return ret;
-            }
-            s = e;
+    unsafe fn init_part2(
+        str: *const ::core::ffi::c_char,
+        part: crate::url_core::UrlPart,
+    ) -> *mut zend_string {
+        match part {
+            crate::url_core::UrlPart::Absent => ::core::ptr::null_mut::<zend_string>(),
+            crate::url_core::UrlPart::Empty => zend_empty_string as *mut zend_string,
+            crate::url_core::UrlPart::Range(a, b) => init_part(str, Some((a, b))),
         }
-        _ => {}
     }
-    e = ue;
-    p = memchr(
-        s as *const ::core::ffi::c_void,
-        '#' as i32,
-        e.offset_from(s) as ::core::ffi::c_long as size_t,
-    ) as *const ::core::ffi::c_char;
-    if !p.is_null() {
-        p = p.offset(1);
-        if p < e {
-            (*ret).fragment = zend_string_init(
-                p,
-                e.offset_from(p) as ::core::ffi::c_long as size_t,
-                0 as ::core::ffi::c_int != 0,
-            ) as *mut zend_string;
-            php_replace_controlchars(
-                &raw mut (*(*ret).fragment).val as *mut ::core::ffi::c_char,
-                (*(*ret).fragment).len,
-            );
-        } else {
-            (*ret).fragment = zend_empty_string as *mut zend_string;
-        }
-        e = p.offset(-(1 as ::core::ffi::c_int as isize));
-    }
-    p = memchr(
-        s as *const ::core::ffi::c_void,
-        '?' as i32,
-        e.offset_from(s) as ::core::ffi::c_long as size_t,
-    ) as *const ::core::ffi::c_char;
-    if !p.is_null() {
-        p = p.offset(1);
-        if p < e {
-            (*ret).query = zend_string_init(
-                p,
-                e.offset_from(p) as ::core::ffi::c_long as size_t,
-                0 as ::core::ffi::c_int != 0,
-            ) as *mut zend_string;
-            php_replace_controlchars(
-                &raw mut (*(*ret).query).val as *mut ::core::ffi::c_char,
-                (*(*ret).query).len,
-            );
-        } else {
-            (*ret).query = zend_empty_string as *mut zend_string;
-        }
-        e = p.offset(-(1 as ::core::ffi::c_int as isize));
-    }
-    if s < e || s == ue {
-        (*ret).path = zend_string_init(
-            s,
-            e.offset_from(s) as ::core::ffi::c_long as size_t,
-            0 as ::core::ffi::c_int != 0,
-        ) as *mut zend_string;
-        php_replace_controlchars(
-            &raw mut (*(*ret).path).val as *mut ::core::ffi::c_char,
-            (*(*ret).path).len,
-        );
-    }
+    (*ret).scheme = init_part(str, parts.scheme);
+    (*ret).user = init_part(str, parts.user);
+    (*ret).pass = init_part(str, parts.pass);
+    (*ret).host = init_part(str, parts.host);
+    (*ret).port = parts.port;
+    (*ret).path = init_part(str, parts.path);
+    (*ret).query = init_part2(str, parts.query);
+    (*ret).fragment = init_part2(str, parts.fragment);
     return ret;
 }
 #[no_mangle]
