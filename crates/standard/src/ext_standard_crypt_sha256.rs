@@ -83,35 +83,6 @@ pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type uintptr_t = usize;
 pub type zend_ulong = uint64_t;
-#[inline(always)]
-unsafe extern "C" fn zend_mempcpy(
-    mut dest: *mut ::core::ffi::c_void,
-    mut src: *const ::core::ffi::c_void,
-    mut n: size_t,
-) -> *mut ::core::ffi::c_void {
-    return mempcpy(dest, src, n);
-}
-#[no_mangle]
-pub unsafe extern "C" fn __php_stpncpy(
-    mut dst: *mut ::core::ffi::c_char,
-    mut src: *const ::core::ffi::c_char,
-    mut len: size_t,
-) -> *mut ::core::ffi::c_char {
-    let mut n: size_t = strlen(src);
-    let mut current_block_1: u64;
-    if n > len {
-        current_block_1 = 792017965103506125;
-    } else {
-        current_block_1 = 8258075665625361029;
-    }
-    match current_block_1 {
-        792017965103506125 => {
-            n = len;
-        }
-        _ => {}
-    }
-    return strncpy(dst, src, len).offset(n as isize);
-}
 #[no_mangle]
 pub unsafe extern "C" fn php_sha256_crypt_r(
     key: *const ::core::ffi::c_char,
