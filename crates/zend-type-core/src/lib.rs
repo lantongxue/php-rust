@@ -3793,6 +3793,46 @@ pub fn error_in_eval(has_frame: bool, has_func: bool,
         && extended == 1
 }
 
+
+/// get_filename_lineno dispatch: core types (16, 32)
+/// have no location; the located types (1, 2, 4, 8, 64,
+/// 128, 256, 512, 1024, 4096, 8192, 16384) take the
+/// compiled location while compiling, else the executed
+/// location while executing, else none. The default
+/// callback label masks E_DONT_BAIL via E_ALL first, and
+/// display is suppressed when the type is outside
+/// error_reporting unless it is a core type.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ErrorLocation { None, Compiled, Executed }
+pub fn error_location(type_: i32, compiling: bool,
+    executing: bool) -> ErrorLocation {
+    match type_ {
+        1 | 2 | 4 | 8 | 64 | 128 | 256 | 512 | 1024 | 4096
+        | 8192 | 16384 => {
+            if compiling { ErrorLocation::Compiled }
+            else if executing { ErrorLocation::Executed }
+            else { ErrorLocation::None }
+        }
+        _ => ErrorLocation::None,
+    }
+}
+pub fn error_type_label(type_: i32) -> &'static str {
+    match error_type_masked(type_) {
+        1 | 16 | 64 | 256 => "Fatal error",
+        4096 => "Recoverable fatal error",
+        2 | 512 | 32 | 128 => "Warning",
+        4 => "Parse error",
+        8 | 1024 => "Notice",
+        8192 | 16384 => "Deprecated",
+        _ => "Unknown error",
+    }
+}
+pub fn error_display_suppressed(error_reporting: i32,
+    type_: i32) -> bool {
+    let t = error_type_masked(type_);
+    error_reporting & t == 0 && t & (16 | 32) == 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5635,5 +5675,28 @@ mod tests {
         assert!(!e(false, true, 2, 73, 1));
         assert!(!e(true, false, 2, 73, 1));
         assert!(!e(true, true, 2, 72, 1));
+    }
+
+    #[test]
+    fn error_location_vectors() {
+        use super::{error_location as l, ErrorLocation as L,
+            error_type_label as lab,
+            error_display_suppressed as s};
+        assert_eq!(l(16, true, true), L::None);
+        assert_eq!(l(32, true, true), L::None);
+        assert_eq!(l(2, true, true), L::Compiled);
+        assert_eq!(l(2, false, true), L::Executed);
+        assert_eq!(l(2, false, false), L::None);
+        assert_eq!(l(16384, false, true), L::Executed);
+        assert_eq!(l(999, true, true), L::None);
+        assert_eq!(lab(1 | (1 << 15)), "Fatal error");
+        assert_eq!(lab(4096), "Recoverable fatal error");
+        assert_eq!(lab(512), "Warning");
+        assert_eq!(lab(4), "Parse error");
+        assert_eq!(lab(1024), "Notice");
+        assert_eq!(lab(16384), "Deprecated");
+        assert_eq!(lab(0), "Unknown error");
+        assert!(s(0, 2) && !s(2, 2) && !s(0, 16) && !s(0, 32));
+        assert!(s(8, 2) && s(0, 2 | (1 << 15)));
     }
 }

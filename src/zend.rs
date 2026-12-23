@@ -4536,26 +4536,20 @@ unsafe extern "C" fn get_filename_lineno(
     mut filename: *mut *mut zend_string,
     mut lineno: *mut uint32_t,
 ) {
-    match type_0 {
-        E_CORE_ERROR | E_CORE_WARNING => {
-            *filename = ::core::ptr::null_mut::<zend_string>();
-            *lineno = 0 as uint32_t;
+    match crate::zend_type_core::error_location(
+        type_0,
+        zend_is_compiling(),
+        zend_is_executing(),
+    ) {
+        crate::zend_type_core::ErrorLocation::Compiled => {
+            *filename = zend_get_compiled_filename();
+            *lineno = zend_get_compiled_lineno() as uint32_t;
         }
-        E_PARSE | E_COMPILE_ERROR | E_COMPILE_WARNING | E_ERROR | E_NOTICE | E_DEPRECATED
-        | E_WARNING | E_USER_ERROR | E_USER_WARNING | E_USER_NOTICE | E_USER_DEPRECATED
-        | E_RECOVERABLE_ERROR => {
-            if zend_is_compiling() {
-                *filename = zend_get_compiled_filename();
-                *lineno = zend_get_compiled_lineno() as uint32_t;
-            } else if zend_is_executing() {
-                *filename = zend_get_executed_filename_ex();
-                *lineno = zend_get_executed_lineno();
-            } else {
-                *filename = ::core::ptr::null_mut::<zend_string>();
-                *lineno = 0 as uint32_t;
-            }
+        crate::zend_type_core::ErrorLocation::Executed => {
+            *filename = zend_get_executed_filename_ex();
+            *lineno = zend_get_executed_lineno();
         }
-        _ => {
+        crate::zend_type_core::ErrorLocation::None => {
             *filename = ::core::ptr::null_mut::<zend_string>();
             *lineno = 0 as uint32_t;
         }
@@ -6827,15 +6821,7 @@ unsafe extern "C" fn zend_random_bytes_insecure_impl(
 // label (round 16: uncaught exceptions printed "Warning: Uncaught ..."
 // instead of "Fatal error: ...").
 pub fn zend_error_type_label(type_0: ::core::ffi::c_int) -> &'static str {
-    match type_0 & E_ALL {
-        E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR => "Fatal error",
-        E_RECOVERABLE_ERROR => "Recoverable fatal error",
-        E_WARNING | E_USER_WARNING | E_CORE_WARNING | E_COMPILE_WARNING => "Warning",
-        E_PARSE => "Parse error",
-        E_NOTICE | E_USER_NOTICE => "Notice",
-        E_DEPRECATED | E_USER_DEPRECATED => "Deprecated",
-        _ => "Unknown error",
-    }
+    crate::zend_type_core::error_type_label(type_0)
 }
 
 // Default error callback (see step 10 above): print the PHP-style
@@ -6850,10 +6836,10 @@ unsafe extern "C" fn zend_error_cb_default(
     // the type is in EG(error_reporting) (or is a core error). Without
     // this, `@` and error_reporting(0) suppress nothing: lcg_value()
     // printed 200 deprecations the oracle suppresses.
-    let type_ = type_0 & E_ALL;
-    if (executor_globals.error_reporting & type_) == 0
-        && (type_ & (E_CORE_ERROR | E_CORE_WARNING)) == 0
-    {
+    if crate::zend_type_core::error_display_suppressed(
+        executor_globals.error_reporting,
+        type_0,
+    ) {
         return;
     }
     let label = zend_error_type_label(type_0);
