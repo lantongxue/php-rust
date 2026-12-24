@@ -32943,7 +32943,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CONST_HANDLER(
         }
         func = fcc.function_handler;
         object_or_called_scope = fcc.called_scope as *mut ::core::ffi::c_void;
-        if (*func).common.fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+        if crate::zend_type_core::fn_is_closure((*func).common.fn_flags) {
             zend_gc_addref(
                 &raw mut (*((func as *mut ::core::ffi::c_char)
                     .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
@@ -32951,7 +32951,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CONST_HANDLER(
                     .gc,
             );
             call_info |= ZEND_CALL_CLOSURE as uint32_t;
-            if (*func).common.fn_flags & ZEND_ACC_FAKE_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::fn_is_fake_closure((*func).common.fn_flags) {
                 call_info |= ZEND_CALL_FAKE_CLOSURE as uint32_t;
             }
             if !fcc.object.is_null() {
@@ -32979,22 +32979,19 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CONST_HANDLER(
             opline = (*execute_data).opline as *const zend_op;
             return opline;
         }
-        if ((*func).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*func).op_array.run_time_cache__ptr as uintptr_t
-                & 1 as ::core::ffi::c_long as uintptr_t
-                != 0
-            {
+        if crate::zend_type_core::init_fcall_needs_rtc(
+            (*func).type_0 as ::core::ffi::c_int,
+            (if crate::zend_type_core::ptr_is_map_tagged(
+                (*func).op_array.run_time_cache__ptr as uintptr_t,
+            ) {
                 *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*func).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
                 (*func).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache(&raw mut (*func).op_array);
         }
     } else {
@@ -39937,7 +39934,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
         }
         func = fcc.function_handler;
         object_or_called_scope = fcc.called_scope as *mut ::core::ffi::c_void;
-        if (*func).common.fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+        if crate::zend_type_core::fn_is_closure((*func).common.fn_flags) {
             zend_gc_addref(
                 &raw mut (*((func as *mut ::core::ffi::c_char)
                     .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
@@ -39945,7 +39942,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
                     .gc,
             );
             call_info |= ZEND_CALL_CLOSURE as uint32_t;
-            if (*func).common.fn_flags & ZEND_ACC_FAKE_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::fn_is_fake_closure((*func).common.fn_flags) {
                 call_info |= ZEND_CALL_FAKE_CLOSURE as uint32_t;
             }
             if !fcc.object.is_null() {
@@ -39977,22 +39974,19 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
             opline = (*execute_data).opline as *const zend_op;
             return opline;
         }
-        if ((*func).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*func).op_array.run_time_cache__ptr as uintptr_t
-                & 1 as ::core::ffi::c_long as uintptr_t
-                != 0
-            {
+        if crate::zend_type_core::init_fcall_needs_rtc(
+            (*func).type_0 as ::core::ffi::c_int,
+            (if crate::zend_type_core::ptr_is_map_tagged(
+                (*func).op_array.run_time_cache__ptr as uintptr_t,
+            ) {
                 *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*func).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
                 (*func).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache(&raw mut (*func).op_array);
         }
     } else {
