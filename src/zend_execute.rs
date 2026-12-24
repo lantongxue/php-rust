@@ -24563,7 +24563,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
                 rc_dtor_func((*retval_ptr).value.counted);
             }
         }
-    } else if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+    } else if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = retval_ptr;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -24781,7 +24781,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
                 rc_dtor_func((*retval_ptr).value.counted);
             }
         }
-    } else if (*opline).op1_type as ::core::ffi::c_int & (IS_CONST | IS_TMP_VAR) != 0 {
+    } else if crate::zend_type_core::operand_is_const_or_tmp((*opline).op1_type as ::core::ffi::c_int) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = retval_ptr;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -24972,7 +24972,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return_value = (*execute_data).return_value;
     let mut current_block_72: u64;
-    if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0
+    if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST)
         || IS_CONST == IS_VAR && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
@@ -25384,7 +25384,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
         return_value = &raw mut observer_retval;
     }
     let mut current_block_88: u64;
-    if (*opline).op1_type as ::core::ffi::c_int & (IS_CONST | IS_TMP_VAR) != 0
+    if crate::zend_type_core::operand_is_const_or_tmp((*opline).op1_type as ::core::ffi::c_int)
         || (*opline).op1_type as ::core::ffi::c_int == IS_VAR
             && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
@@ -25822,7 +25822,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     retval = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+    if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
         let mut _z1: *mut zval = &raw mut (*generator).retval;
         let mut _z2: *const zval = retval;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -25981,7 +25981,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
         execute_data,
         opline,
     );
-    if (*opline).op1_type as ::core::ffi::c_int & (IS_CONST | IS_TMP_VAR) != 0 {
+    if crate::zend_type_core::operand_is_const_or_tmp((*opline).op1_type as ::core::ffi::c_int) {
         let mut _z1: *mut zval = &raw mut (*generator).retval;
         let mut _z2: *const zval = retval;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -31057,7 +31057,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -31892,7 +31892,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -34596,7 +34596,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CONST != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -37959,7 +37959,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -38788,7 +38788,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -40975,7 +40975,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CONST != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -41549,7 +41549,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -43019,7 +43019,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CONST != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -44192,7 +44192,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CV_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -45013,7 +45013,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CV_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -47142,7 +47142,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CONST != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -64929,7 +64929,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
                 rc_dtor_func((*retval_ptr).value.counted);
             }
         }
-    } else if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+    } else if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = retval_ptr;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -65115,7 +65115,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return_value = (*execute_data).return_value;
     let mut current_block_75: u64;
-    if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0
+    if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR)
         || IS_TMP_VAR == IS_VAR && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
@@ -65532,7 +65532,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
     retval = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
-    if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+    if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
         let mut _z1: *mut zval = &raw mut (*generator).retval;
         let mut _z2: *const zval = retval;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -67469,7 +67469,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -67488,7 +67488,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -68218,7 +68218,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_TMP_VAR != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -69167,7 +69167,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -69186,7 +69186,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -69841,7 +69841,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_TMP_VAR != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -70473,7 +70473,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_UNUSED_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -71357,7 +71357,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_TMP_VAR != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -71778,7 +71778,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CV_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -71797,7 +71797,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CV_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_NULL_HANDLER(execute_data, opline);
@@ -72443,7 +72443,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_TMP_VAR != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -73308,7 +73308,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
                 rc_dtor_func((*retval_ptr).value.counted);
             }
         }
-    } else if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+    } else if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = retval_ptr;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -73494,7 +73494,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return_value = (*execute_data).return_value;
     let mut current_block_75: u64;
-    if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0
+    if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR)
         || IS_VAR == IS_VAR && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
@@ -73911,7 +73911,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
     retval = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+    if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
         let mut _z1: *mut zval = &raw mut (*generator).retval;
         let mut _z2: *const zval = retval;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -77737,7 +77737,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_DIM_W_SPEC_VAR_CONST_HANDLER(execute_data, opline);
@@ -77952,7 +77952,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_OBJ_W_SPEC_VAR_CONST_HANDLER(execute_data, opline);
@@ -85394,7 +85394,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_VAR != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -87688,7 +87688,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_DIM_W_SPEC_VAR_TMPVAR_HANDLER(execute_data, opline);
@@ -87912,7 +87912,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_OBJ_W_SPEC_VAR_TMPVAR_HANDLER(execute_data, opline);
@@ -93627,7 +93627,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_VAR != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -95088,7 +95088,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_DIM_W_SPEC_VAR_UNUSED_HANDLER(execute_data, opline);
@@ -99732,7 +99732,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_VAR != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -101418,7 +101418,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CV_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_DIM_W_SPEC_VAR_CV_HANDLER(execute_data, opline);
@@ -101631,7 +101631,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CV_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_OBJ_W_SPEC_VAR_CV_HANDLER(execute_data, opline);
@@ -107460,7 +107460,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_VAR != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -129138,7 +129138,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
                 rc_dtor_func((*retval_ptr).value.counted);
             }
         }
-    } else if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+    } else if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
         let mut _z1: *mut zval = return_value;
         let mut _z2: *const zval = retval_ptr;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -129324,7 +129324,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return_value = (*execute_data).return_value;
     let mut current_block_72: u64;
-    if IS_CV & (IS_CONST | IS_TMP_VAR) != 0
+    if crate::zend_type_core::operand_is_const_or_tmp(IS_CV)
         || IS_CV == IS_VAR && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
@@ -129726,7 +129726,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
     let mut generator: *mut zend_generator = zend_get_running_generator(execute_data);
     (*execute_data).opline = opline as *const zend_op;
     retval = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
-    if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+    if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
         let mut _z1: *mut zval = &raw mut (*generator).retval;
         let mut _z2: *const zval = retval;
         let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -135332,7 +135332,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CONST_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_DIM_W_SPEC_CV_CONST_HANDLER(execute_data, opline);
@@ -136368,7 +136368,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CONST_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_OBJ_W_SPEC_CV_CONST_HANDLER(execute_data, opline);
@@ -143801,7 +143801,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CV != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -147510,7 +147510,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_DIM_W_SPEC_CV_TMPVAR_HANDLER(execute_data, opline);
@@ -148542,7 +148542,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_OBJ_W_SPEC_CV_TMPVAR_HANDLER(execute_data, opline);
@@ -155158,7 +155158,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CV != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -156823,7 +156823,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_DIM_W_SPEC_CV_UNUSED_HANDLER(execute_data, opline);
@@ -160525,7 +160525,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CV != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
@@ -163651,7 +163651,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CV_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_DIM_W_SPEC_CV_CV_HANDLER(execute_data, opline);
@@ -164664,7 +164664,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CV_HANDLER(
         != 0) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+        if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
             return zend_use_tmp_in_write_context_helper_SPEC(execute_data, opline);
         }
         return ZEND_FETCH_OBJ_W_SPEC_CV_CV_HANDLER(execute_data, opline);
@@ -171376,7 +171376,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
     zval_ptr_dtor(&raw mut (*generator).key);
     if IS_CV != IS_UNUSED {
         if crate::zend_type_core::fn_returns_by_ref((*(*execute_data).func).op_array.fn_flags) {
-            if IS_CV & (IS_CONST | IS_TMP_VAR) != 0 {
+            if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
                 let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
                 zend_error(
                     E_NOTICE,
