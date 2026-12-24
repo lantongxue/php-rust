@@ -5393,6 +5393,60 @@ pub fn dim_list_scalar_warn(is_list: bool, ztype: i32)
     is_list && ztype > 1
 }
 
+
+/// zend_execute.c zend_fetch_property_address
+/// decisions: const prop names (op type 1) use the
+/// cache slot, unused containers (0) skip the object
+/// check, CV containers (8) warn on undefined; slot
+/// offsets >= 16 are real property slots, 1..15 are
+/// magic markers; guarded prop flags are bits
+/// 7|10|11|12 with readonly at bit 7.
+pub fn prop_op_is_const(op_type: u32) -> bool {
+    op_type == 1
+}
+pub fn prop_op_not_const(op_type: u32) -> bool {
+    op_type != 1
+}
+pub fn container_op_used(op_type: u32) -> bool {
+    op_type != 0
+}
+pub fn container_op_is_cv(op_type: u32) -> bool {
+    op_type == 8
+}
+pub fn prop_container_not_object(ztype: i32) -> bool {
+    ztype != 8
+}
+pub fn prop_ref_to_object(outer: i32, inner: i32)
+    -> bool {
+    outer == 10 && inner == 8
+}
+pub fn prop_offset_is_slot(offset: i64) -> bool {
+    offset >= 16
+}
+pub fn prop_offset_not_magic(offset: i64) -> bool {
+    !(offset > 0 && offset < 16)
+}
+pub fn prop_flags_guarded(flags: u32) -> bool {
+    flags & ((1 << 7) | (1 << 10) | (1 << 11)
+        | (1 << 12)) != 0
+}
+pub fn prop_flags_readonly(flags: u32) -> bool {
+    flags & (1 << 7) != 0
+}
+pub fn prop_fetch_flags(flags: u32) -> u32 {
+    flags & 3
+}
+pub fn prop_refcount_shared(rc: u32) -> bool {
+    rc > 1
+}
+pub fn prop_gc_not_immutable(flags: u32) -> bool {
+    flags & (1 << 6) == 0
+}
+pub fn prop_ptr_single_ref(ztype: i32, rc: u32)
+    -> bool {
+    ztype == 10 && rc == 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8077,5 +8131,36 @@ mod tests {
         assert!(oo(3, -4) && !oo(3, -3));
         assert!(lw(true, 4) && !lw(true, 1));
         assert!(!lw(false, 4));
+    }
+
+    #[test]
+    fn prop_fetch_vectors() {
+        use super::{prop_op_is_const as ic,
+            prop_op_not_const as nc, container_op_used as us,
+            container_op_is_cv as cv,
+            prop_container_not_object as no,
+            prop_ref_to_object as ro,
+            prop_offset_is_slot as sl,
+            prop_offset_not_magic as nm,
+            prop_flags_guarded as gd,
+            prop_flags_readonly as rd,
+            prop_fetch_flags as ff,
+            prop_refcount_shared as sh,
+            prop_gc_not_immutable as ni,
+            prop_ptr_single_ref as sr};
+        assert!(ic(1) && !ic(2) && nc(2) && !nc(1));
+        assert!(us(8) && !us(0));
+        assert!(cv(8) && !cv(1));
+        assert!(no(7) && !no(8));
+        assert!(ro(10, 8) && !ro(10, 7) && !ro(8, 8));
+        assert!(sl(16) && !sl(15));
+        assert!(nm(0) && nm(16) && !nm(1) && !nm(15));
+        assert!(gd(1 << 7) && gd(1 << 12) && !gd(1 << 8));
+        assert!(rd(1 << 7) && !rd(1 << 10));
+        assert_eq!(ff(7), 3);
+        assert_eq!(ff(4), 0);
+        assert!(sh(2) && !sh(1));
+        assert!(ni(0) && !ni(1 << 6));
+        assert!(sr(10, 1) && !sr(10, 2) && !sr(8, 1));
     }
 }
