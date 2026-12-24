@@ -5840,6 +5840,14 @@ pub fn init_array_not_packed(extended_value: u32)
     extended_value & (1 << 1) != 0
 }
 
+
+/// zend_execute.c ISSET_ISEMPTY handler decisions:
+/// extended_value bit 0 (ZEND_ISEMPTY) clear means
+/// isset semantics, set means empty semantics.
+pub fn isset_mode(extended_value: u32) -> bool {
+    extended_value & 1 == 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8803,5 +8811,12 @@ mod tests {
         assert_eq!(sz((5 << 2) | 2), 5);
         assert!(np(2) && np(6));
         assert!(!np(0) && !np(4) && !np(1));
+    }
+
+    #[test]
+    fn isset_isempty_vectors() {
+        use super::isset_mode as im;
+        assert!(im(0) && im(2) && im(4));
+        assert!(!im(1) && !im(3));
     }
 }

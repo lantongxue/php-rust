@@ -21307,7 +21307,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_STATIC_PROP_SPEC_HANDLER(
         opline,
         execute_data,
     );
-    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+    if crate::zend_type_core::isset_mode((*opline).extended_value) {
         result = !value.is_null()
             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -33962,7 +33962,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
                 if IS_CONST == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -34048,7 +34048,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -40521,7 +40521,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
                 {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -40607,7 +40607,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -43020,12 +43020,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CONST_UNUSED_HANDLER(
         zend_tmp_string_release(tmp_name);
     }
     if value.is_null() {
-        result = (*opline).extended_value & ZEND_ISEMPTY as uint32_t != 0;
+        result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
         if zval_get_type(value) as ::core::ffi::c_int == IS_INDIRECT {
             value = (*value).value.zv as *mut zval;
         }
-        if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+        if crate::zend_type_core::isset_mode((*opline).extended_value) {
             if zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
                 value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             }
@@ -46754,7 +46754,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
                 if IS_CV == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -46838,7 +46838,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -56894,7 +56894,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
                 if IS_CONST == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -56980,7 +56980,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -60903,7 +60903,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
                 {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -60989,7 +60989,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -61983,12 +61983,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
             .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
     );
     if value.is_null() {
-        result = (*opline).extended_value & ZEND_ISEMPTY as uint32_t != 0;
+        result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
         if zval_get_type(value) as ::core::ffi::c_int == IS_INDIRECT {
             value = (*value).value.zv as *mut zval;
         }
-        if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+        if crate::zend_type_core::isset_mode((*opline).extended_value) {
             if zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
                 value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             }
@@ -64584,7 +64584,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
                 if IS_CV == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -64668,7 +64668,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -143895,7 +143895,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
                 if IS_CONST == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -143981,7 +143981,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -155457,7 +155457,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
                 {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -155543,7 +155543,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
@@ -161154,12 +161154,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CV_UNUSED_HANDLER(
         zend_tmp_string_release(tmp_name);
     }
     if value.is_null() {
-        result = (*opline).extended_value & ZEND_ISEMPTY as uint32_t != 0;
+        result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
         if zval_get_type(value) as ::core::ffi::c_int == IS_INDIRECT {
             value = (*value).value.zv as *mut zval;
         }
-        if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+        if crate::zend_type_core::isset_mode((*opline).extended_value) {
             if zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
                 value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             }
@@ -171808,7 +171808,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
                 if IS_CV == IS_CONST && (*offset).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
                     offset = offset.offset(1);
                 }
-                if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                if crate::zend_type_core::isset_mode((*opline).extended_value) {
                     result = zend_isset_dim_slow(container, offset, execute_data);
                 } else {
                     result = zend_isempty_dim_slow(container, offset, execute_data);
@@ -171892,7 +171892,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
                         }
                         _ => {}
                     }
-                    if (*opline).extended_value & ZEND_ISEMPTY as uint32_t == 0 {
+                    if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = !value.is_null()
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
                             && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
