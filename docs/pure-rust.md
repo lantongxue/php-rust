@@ -2283,3 +2283,92 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   函数区间并核对 opcode/错误串；新内核记得补
   shim re-export；锁 holder 可能被服务重启
   杀掉，每批边界复核 HELD。
+- 第 48 轮（2026-12-24 08:31–10:38 CST）：13 批 +
+  合并 + 台账，每批一验证一推送，只推
+  refactor/pure-rust。锁开工验证 HELD（holder
+  16411）；批次 8 验证排队中运行时重启丢锁与
+  批次进程，树完好（b8 已应用未推），重拿锁
+  （holder 1998）验证 HELD 后只重跑验证+推送
+  （构建 7 秒增量，VPS 树重启前已同步），未
+  重复应用脚本。主线 R576–R578 轮中推送，
+  10:30 检查点后双亲合并 ab7aeb1（父
+  c896f37+133cad4，零冲突，JIT emit 改动经
+  rename 落入 crates/opcache，README 纯 Rust
+  状态更新 R578）；合并验证构建 72 秒、等锁
+  0、冒烟 2 行一致、offset80 40 个双边一致
+  （40/0/0）。合并后零落后 R578、领先 395；
+  下个检查点约 12:30 合并 R579+。VPS 构建
+  70–72 秒；等锁批次 3 为 1622 秒（主线
+  R576 全量验证，sync 被拒 5 次）、批次 8
+  重跑等锁 131 秒、批次 13 为 1607 秒（主线
+  R578 全量验证，sync 被拒 6 次），其余 0，
+  未并发。VPS 剩 26G、target 1.1G；sccache
+  不开。php -m 差仅 oracle 缺
+  apcu/imagick/redis，Rust 侧 71 模块。
+  zend-type-core 单测 101→114。本轮转入此前
+  零接线的 src/zend_execute_API.rs 判定。
+  批次 1：active class/function name 与 arg
+  name 判定（101→102）。冒烟 7 行、offset3520
+  40 个（32/0/8 跳）。5efc11c。
+  批次 2：executed filename/lineno/scope 与
+  is_executing 判定（102→103）。冒烟 10 行、
+  offset3560 40 个（31/2 双边同失败/7 跳）。
+  00f9cad。
+  批次 3：class lookup 判定与 valid-chars 表
+  移入核心（103→104）。冒烟 12 行、offset3600
+  40 个（38/0/2 跳）。31b1e59。
+  批次 4：class fetch error 判定/格式/字面量
+  （104→105）。冒烟 13 行双边 rc255 一致、
+  offset3640 40 个（39/0/1 跳）。4da5104。
+  批次 5：symbol table attach/detach 与
+  set_local_var 判定（105→106；force 分支
+  count 断言首跑失败、回滚树后修正重跑）。
+  冒烟 14 行、offset3680 40 个（40/0/0）。
+  2060e8e。
+  批次 6：called scope/this object、eval wrap
+  与 timeout 判定（106→107；CalledScope 枚举
+  名与既有内核冲突、改名 CalledScopePick）。
+  冒烟 4 行双边 rc255 一致、offset3720 40 个
+  （40/0/0）。3651dca。
+  批次 7：zend_call_function 头部判定
+  （107→108）。冒烟 6 行、offset3760 40 个
+  （40/0/0）。e161d00。
+  批次 8：non-persistent clean、observer
+  fcall end、zval dtor、rethrow 判定
+  （108→109）。冒烟 5 行、offset3800 40 个
+  （39/0/1 跳）。ce6f930。
+  批次 9：destructor sweep、throw_or_error、
+  shutdown destructors 判定（109→110）。冒烟
+  3 行、offset3840 40 个（31/0/9 跳）。
+  6c2b2e4。
+  批次 10：zval_update_constant 判定
+  （110→111；适配层保留 gc 解引用短路）。
+  冒烟 11 行、offset3880 40 个（38/0/2 跳）。
+  ad61d42。
+  批次 11：known call 与 method_if_exists
+  判定（111→112）。冒烟 11 行、offset3920
+  24 个（23/0/1 跳，切片末尾）。2ce31e2。
+  批次 12：executor shutdown 判定
+  （112→113）。冒烟 4 行、offset0 40 个
+  （39/0/1 跳）。bcb5518。
+  批次 13：VM stack push/calc/free 与
+  object/array release、GC root 判定
+  （113→114）。冒烟 2 行、offset40 40 个
+  （40/0/0）。c896f37。
+  度量：unsafe 101,709→101,759、extern "C"
+  99,638 不变、*mut 535,152→535,477（上升为
+  合并 R576–R578 JIT emit 带入，改造本身
+  持平）；forbid crate 11 个，crate 总数 86。
+  收益在 zend_execute_API.c 判定整批移入零
+  unsafe 核心（该文件接线 0→144 处）。
+  下一步：约 12:30 CST 检查点合并 R579+
+  （双亲，新 src/ext_* 迁入已拆 crate）；VPS
+  统一脚本验证走共享锁排队、sccache 不开、
+  留意 target 清理（VPS 剩 26G）；zend 剩余
+  试点（zend_execute 判定、zend_exceptions
+  arginfo 为数据表无内核可抽、已评估登记），
+  或 zend 类型层 safe 化设计（单独成轮）。
+  正则替换必须限定函数区间并核对 opcode/
+  错误串；新内核记得补 shim re-export；锁
+  holder 可能被服务重启杀掉，每批边界复核
+  HELD。
