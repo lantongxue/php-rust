@@ -5806,6 +5806,27 @@ pub fn fn_is_fake_closure(fn_flags: u32) -> bool {
     fn_flags & (1 << 23) != 0
 }
 
+
+/// zend_execute.c SEND_VAL/SEND_VAL_EX handler
+/// decisions: the first 13 arguments carry their
+/// by-ref bit in quick_arg_flags at position
+/// (arg_num + 3) * 2, later arguments fall back to
+/// zend_check_arg_send_type; a copied zval addrefs
+/// when its type_info has refcounted flags (0xff00).
+pub fn quick_arg_by_ref(quick_arg_flags: u32,
+    arg_num: u32) -> Option<bool> {
+    if arg_num <= 12 {
+        Some(quick_arg_flags
+            >> arg_num.wrapping_add(3).wrapping_mul(2)
+            & 1 != 0)
+    } else {
+        None
+    }
+}
+pub fn zval_type_info_addref(type_info: u32) -> bool {
+    type_info & 0xff00 != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8746,5 +8767,17 @@ mod tests {
         assert!(cl(1 << 22) && !cl(1 << 23));
         assert!(fc((1 << 22) | (1 << 23)));
         assert!(!fc(1 << 22) && !cl(0));
+    }
+
+    #[test]
+    fn send_val_vectors() {
+        use super::{quick_arg_by_ref as qb,
+            zval_type_info_addref as za};
+        assert_eq!(qb(1 << 6, 0), Some(true));
+        assert_eq!(qb(0, 0), Some(false));
+        assert_eq!(qb(1 << 30, 12), Some(true));
+        assert_eq!(qb(u32::MAX, 13), None);
+        assert!(za(0xff00) && za(0x100));
+        assert!(!za(0xff) && !za(0));
     }
 }

@@ -33059,10 +33059,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_CONST_CONST_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_CONST == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::zval_type_info_addref((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     }
@@ -33100,14 +33097,11 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_CONST_HANDLER(
         arg_num = (*opline).op2.num;
     }
     let mut current_block_13: u64;
-    if (arg_num <= 12 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if (*(*(*execute_data).call).func).quick_arg_flags
-            >> arg_num
-                .wrapping_add(3 as uint32_t)
-                .wrapping_mul(2 as uint32_t)
-            & 1 as uint32_t
-            != 0
-        {
+    if let Some(by_ref) = crate::zend_type_core::quick_arg_by_ref(
+        (*(*(*execute_data).call).func).quick_arg_flags,
+        arg_num,
+    ) {
+        if by_ref {
             current_block_13 = 10599921512955367680;
         } else {
             current_block_13 = 8236137900636309791;
@@ -33136,10 +33130,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_CONST_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_CONST == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::zval_type_info_addref((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     }
