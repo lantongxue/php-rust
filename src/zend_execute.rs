@@ -3843,12 +3843,12 @@ unsafe extern "C" fn zend_vm_stack_push_call_frame_ex(
     mut object_or_called_scope: *mut ::core::ffi::c_void,
 ) -> *mut zend_execute_data {
     let mut call: *mut zend_execute_data = executor_globals.vm_stack_top as *mut zend_execute_data;
-    if (used_stack as size_t
-        > (executor_globals.vm_stack_end as *mut ::core::ffi::c_char)
-            .offset_from(call as *mut ::core::ffi::c_char) as ::core::ffi::c_long
-            as size_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::vm_stack_extend_needed(
+        used_stack,
+        (executor_globals.vm_stack_end as *mut ::core::ffi::c_char)
+            .offset_from(call as *mut ::core::ffi::c_char)
+            as uint32_t,
+    ) {
         call = zend_vm_stack_extend(used_stack as size_t) as *mut zend_execute_data;
         zend_vm_init_call_frame(
             call,
@@ -3870,22 +3870,24 @@ unsafe extern "C" fn zend_vm_calc_used_stack(
     mut num_args: uint32_t,
     mut func: *mut zend_function,
 ) -> uint32_t {
-    let mut used_stack: uint32_t = (ZEND_CALL_FRAME_SLOT as uint32_t)
-        .wrapping_add(num_args)
-        .wrapping_add((*func).common.T);
-    if ((*func).type_0 as ::core::ffi::c_int != 1 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        used_stack = used_stack.wrapping_add(((*func).op_array.last_var as uint32_t).wrapping_sub(
-            (if (*func).op_array.num_args < num_args {
-                (*func).op_array.num_args
-            } else {
-                num_args
-            }),
-        ));
-    }
-    return (used_stack as usize).wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t;
+    return (crate::zend_type_core::vm_calc_used_slots(
+        ZEND_CALL_FRAME_SLOT as uint32_t,
+        num_args,
+        (*func).common.T,
+        (*func).type_0 as ::core::ffi::c_int,
+        if (*func).type_0 as ::core::ffi::c_int != 1 {
+            (*func).op_array.last_var as uint32_t
+        } else {
+            0 as uint32_t
+        },
+        if (*func).type_0 as ::core::ffi::c_int != 1 {
+            (*func).op_array.num_args
+        } else {
+            0 as uint32_t
+        },
+    ) as usize).wrapping_mul(
+        ::core::mem::size_of::<zval>() as usize,
+    ) as uint32_t;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_push_call_frame(
@@ -3908,15 +3910,14 @@ unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
     mut call_info: uint32_t,
     mut call: *mut zend_execute_data,
 ) {
-    if (call_info & ((1 as ::core::ffi::c_int) << 19 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        let mut count: uint32_t = (*call)
-            .This
-            .u2
-            .num_args
-            .wrapping_sub((*(*call).func).op_array.num_args);
+    if crate::zend_type_core::vm_extra_args_applies(
+        call_info,
+    ) {
+        let mut count: uint32_t =
+            crate::zend_type_core::vm_extra_args_count(
+                (*call).This.u2.num_args,
+                (*(*call).func).op_array.num_args,
+            );
         let mut p: *mut zval = (call as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT
                 + ((*(*call).func).op_array.last_var as uint32_t)
@@ -3936,7 +3937,9 @@ unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
 #[inline(always)]
 unsafe extern "C" fn zend_vm_stack_free_args(mut call: *mut zend_execute_data) {
     let mut num_args: uint32_t = (*call).This.u2.num_args;
-    if (num_args > 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::vm_free_args_applies(
+        num_args,
+    ) {
         let mut p: *mut zval = (call as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
@@ -3955,10 +3958,9 @@ unsafe extern "C" fn zend_vm_stack_free_call_frame_ex(
     mut call_info: uint32_t,
     mut call: *mut zend_execute_data,
 ) {
-    if (call_info & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t != 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::vm_frame_allocated(
+        call_info,
+    ) {
         let mut p: zend_vm_stack = executor_globals.vm_stack;
         let mut prev: zend_vm_stack = (*p).prev;
         executor_globals.vm_stack_top = (*prev).top;
@@ -3979,12 +3981,13 @@ unsafe extern "C" fn zend_vm_stack_extend_call_frame(
     mut passed_args: uint32_t,
     mut additional_args: uint32_t,
 ) {
-    if (executor_globals
-        .vm_stack_end
-        .offset_from(executor_globals.vm_stack_top) as ::core::ffi::c_long as uint32_t
-        > additional_args) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::vm_extend_frame_fits(
+        executor_globals
+            .vm_stack_end
+            .offset_from(executor_globals.vm_stack_top)
+            as uint32_t,
+        additional_args,
+    ) {
         executor_globals.vm_stack_top = executor_globals
             .vm_stack_top
             .offset(additional_args as isize);
@@ -4004,20 +4007,20 @@ unsafe extern "C" fn zend_get_bad_ptr() -> *mut ::core::ffi::c_void {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_store_ctor_failed(mut obj: *mut zend_object) {
-    (*obj).gc.u.type_info |=
-        (((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
+    (*obj).gc.u.type_info =
+        crate::zend_type_core::object_ctor_failed_type_info(
+            (*obj).gc.u.type_info,
+        );
 }
 #[inline(always)]
 unsafe extern "C" fn zend_object_release(mut obj: *mut zend_object) {
-    if zend_gc_delref(&raw mut (*obj).gc) == 0 as uint32_t {
+    if crate::zend_type_core::object_release_destroy(
+        zend_gc_delref(&raw mut (*obj).gc),
+    ) {
         zend_objects_store_del(obj);
-    } else if ((*(obj as *mut zend_refcounted)).gc.u.type_info
-        & (0xfffffc00 as uint32_t
-            | (((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as uint32_t)
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    } else if crate::zend_type_core::gc_possible_root_applies(
+        (*(obj as *mut zend_refcounted)).gc.u.type_info,
+    ) {
         gc_possible_root(obj as *mut zend_refcounted);
     }
 }
@@ -4045,29 +4048,39 @@ unsafe extern "C" fn zend_check_method_accessible(
     mut fn_0: *const zend_function,
     mut scope: *const zend_class_entry,
 ) -> bool {
-    if (*fn_0).common.fn_flags & ZEND_ACC_PUBLIC as uint32_t == 0
-        && (*fn_0).common.scope != scope as *mut zend_class_entry
-        && (((*fn_0).common.fn_flags
-            & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::method_accessible_denied(
+        (*fn_0).common.fn_flags,
+        (*fn_0).common.scope
+            == scope as *mut zend_class_entry,
+        (*fn_0).common.fn_flags
+            & ZEND_ACC_PUBLIC as uint32_t
             != 0
-            || !zend_check_protected(
-                (if !(*fn_0).common.prototype.is_null() {
+            || (*fn_0).common.scope
+                == scope as *mut zend_class_entry
+            || (*fn_0).common.fn_flags
+                & ((1 as ::core::ffi::c_int)
+                    << 2 as ::core::ffi::c_int)
+                    as uint32_t
+                != 0
+            || zend_check_protected(
+                if !(*fn_0).common.prototype.is_null() {
                     (*(*fn_0).common.prototype).common.scope
                 } else {
                     (*fn_0).common.scope
-                }),
+                },
                 scope,
-            ) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
-    {
+            ),
+    ) {
         return false_0 != 0;
     }
     return true_0 != 0;
 }
 #[inline(always)]
 unsafe extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
-    return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
+    return crate::zend_type_core::call_stack_overflowed(
+        zend_call_stack_position() as uintptr_t,
+        stack_limit as uintptr_t,
+    );
 }
 pub const CONST_DEPRECATED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
@@ -4152,29 +4165,14 @@ pub unsafe extern "C" fn zend_vm_stack_extend(mut size: size_t) -> *mut ::core::
     stack = executor_globals.vm_stack;
     (*stack).top = executor_globals.vm_stack_top;
     stack = zend_vm_stack_new_page(
-        if (size
-            < executor_globals.vm_stack_page_size.wrapping_sub(
-                (::core::mem::size_of::<_zend_vm_stack>() as size_t)
-                    .wrapping_add(::core::mem::size_of::<zval>() as size_t)
-                    .wrapping_sub(1 as size_t)
-                    .wrapping_div(::core::mem::size_of::<zval>() as size_t)
-                    .wrapping_mul(::core::mem::size_of::<zval>() as size_t),
-            )) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
-            executor_globals.vm_stack_page_size
-        } else {
-            size.wrapping_add(
-                ZEND_VM_STACK_HEADER_SLOTS.wrapping_mul(::core::mem::size_of::<zval>() as size_t),
-            )
-            .wrapping_add(
-                executor_globals
-                    .vm_stack_page_size
-                    .wrapping_sub(1 as size_t),
-            ) & !executor_globals
-                .vm_stack_page_size
-                .wrapping_sub(1 as size_t)
-        },
+        crate::zend_type_core::vm_extend_page_size(
+            size,
+            executor_globals.vm_stack_page_size,
+            ZEND_VM_STACK_HEADER_SLOTS
+                .wrapping_mul(
+                    ::core::mem::size_of::<zval>() as size_t,
+                ),
+        ),
         stack,
     );
     executor_globals.vm_stack = stack;

@@ -4576,6 +4576,47 @@ pub fn cast_addref_const(op1_type: i32) -> bool {
     op1_type == 1
 }
 
+
+/// zend_execute.c VM stack/access decisions: extra
+/// args free under call flag 1<<19, count is passed
+/// minus declared; a stack extend page is one page
+/// when the request fits page minus header, else the
+/// request plus header rounded up to page size;
+/// ctor-failed sets flag bit 1<<8; a method is
+/// inaccessible when not public (1<<0), scope differs
+/// and it is private (1<<2) or protected check fails;
+/// stack overflow is position at or below the limit.
+pub fn vm_extra_args_applies(call_info: u32) -> bool {
+    call_info & (1 << 19) != 0
+}
+pub fn vm_extra_args_count(num_args: u32,
+    declared: u32) -> u32 {
+    num_args.wrapping_sub(declared)
+}
+pub fn vm_extend_page_size(size: usize,
+    page_size: usize, header_bytes: usize) -> usize {
+    if size < page_size.wrapping_sub(header_bytes) {
+        page_size
+    } else {
+        size.wrapping_add(header_bytes)
+            .wrapping_add(page_size.wrapping_sub(1))
+            & !page_size.wrapping_sub(1)
+    }
+}
+pub fn object_ctor_failed_type_info(type_info: u32)
+    -> u32 {
+    type_info | (1 << 8)
+}
+pub fn method_accessible_denied(fn_flags: u32,
+    same_scope: bool, protected_ok: bool) -> bool {
+    fn_flags & (1 << 0) == 0 && !same_scope
+        && (fn_flags & (1 << 2) != 0 || !protected_ok)
+}
+pub fn call_stack_overflowed(position: usize,
+    limit: usize) -> bool {
+    position <= limit
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6855,5 +6896,26 @@ mod tests {
             && sc(false, false, 1 << 5)
             && !sc(false, false, 0));
         assert!(ac(1) && !ac(8));
+    }
+
+    #[test]
+    fn vm_stack_access_vectors() {
+        use super::{vm_extra_args_applies as ea,
+            vm_extra_args_count as ec,
+            vm_extend_page_size as ps,
+            object_ctor_failed_type_info as cf,
+            method_accessible_denied as md,
+            call_stack_overflowed as so};
+        assert!(ea(1 << 19) && !ea(1 << 18));
+        assert_eq!(ec(5, 2), 3);
+        assert_eq!(ps(100, 4096, 32), 4096);
+        assert_eq!(ps(5000, 4096, 32), 8192);
+        assert_eq!(cf(8), 8 | (1 << 8));
+        assert!(!md(1, false, false));
+        assert!(!md(2, true, false));
+        assert!(md(4, false, true));
+        assert!(md(2, false, false));
+        assert!(!md(2, false, true));
+        assert!(so(10, 10) && !so(11, 10));
     }
 }
