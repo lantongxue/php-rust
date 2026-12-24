@@ -10,49 +10,48 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-24，第 590 轮）
+## 当前状态（2026-12-24，第 591 轮）
 
-- 第 590 轮完成：**OPcache JIT——
-  zend_jit_ir chunk 10**（JIT 本身仍降级
+- 第 591 轮完成：**OPcache JIT——
+  zend_jit_ir chunk 11**（JIT 本身仍降级
   禁用，不假装启用）。zend_jit_ir.c
-  11498-12581 行（1,084 行 C）忠实翻译进
+  12582-13828 行（1,247 行 C）忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 23,352 行）：bind_global、free、
-  echo、strlen、count、in_array、rope、
-  zval_copy_deref_reg、zval_copy_deref、
-  fetch_dimension_address_inner。延后并
-  明记响亮 abort stub：fetch_global/
-  rope_end/undefined_long_key_ex/
-  hash_index_lookup_rw(_no_packed)/
-  symtable_find/lookup_rw/lookup_w/
-  hash_lookup_rw/fetch_dim_r/isset/is/rw/w
-  与 assign_dim_fetch_w helpers。
-  zend_hash_num_elements 为上游 static
-  inline，本地同法定义。单元探针扩 96 个
-  jitir10 场景，与 C 版逐字节一致
-  （62,931 行；热 trace exit_point 路径
-  未跑，NOTES 明记）。
+  （现 26,041 行）：fetch_dim_read、
+  prepare_array_update、fetch_dim、
+  isset_isempty_dim、assign_dim、
+  assign_dim_op，另 may_avoid_refcounting
+  自 zend_jit.c 提前。延后并明记响亮
+  abort stub：fetch_dim_str/obj helpers、
+  invalid_array_use/access、
+  prepare_assign_dim_ref、zval_array_dup、
+  isset/assign_dim(_op) helpers。
+  zend_array_element_type、
+  zend_hash_next_index_insert 为真实
+  extern。单元探针扩 70 个 jitir11 场景，
+  与 C 版逐字节一致（66,134 行；热
+  trace exit_point 路径未跑，NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 108 秒，本地测试
-  1,219/1,221 首跑（A 791/793 含新 e2e
+  增量四二进制构建 96 秒，本地测试
+  1,220/1,222 首跑（A 792/794 含新 e2e
   通过、B 339/339、小目标 89/89；2 个
   失败为 cli-server 坏地址文案、enchant
   provider 顺序两个环境差异）。VPS
-  盘剩 21G/39G（target 1.9G）。
+  盘剩 20G/39G（target 1.9G）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,263 秒）：C 版 20,237 过 / 295 失败 /
+  1,178 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-589 轮
+  Rust 独有失败首跑 **7**（第 567-590 轮
   同一名单：6 个 mysqli ghsa 假服务器
   已知抖动类 + 1 个 cli-server IPv4
   错误文案环境差异），oracle 独有 4，
   双边同失败 291；与上一轮 merged 相比
   进出全空。
-- 下一步：zend_jit_ir chunk 11 起继续
-  （zend_jit_ir.c 余约 5,625 行、
+- 下一步：zend_jit_ir chunk 12 起继续
+  （zend_jit_ir.c 余约 4,378 行、
   zend_jit_trace.c 9,081、zend_jit.c
   4,139、zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498）+ vm_helpers
