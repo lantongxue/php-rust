@@ -5488,6 +5488,45 @@ pub fn static_fetch_flags(extended: u32) -> u32 {
     extended & 3
 }
 
+
+/// zend_execute.c frame setup decisions: $this is an
+/// object (8) or undefined; symtable cache is full at
+/// ptr >= limit; delayed OOM pending when state != 0;
+/// fn_flags bit 8 clear means no variadic-by-ref
+/// opline skip, bit 18 clear allows extra-arg copy;
+/// run_time_cache pointers with low bit set are map
+/// indirections; user functions have type 2.
+pub fn this_is_object(ztype: i32) -> bool {
+    ztype == 8
+}
+pub fn symtable_cache_full(ptr: usize, limit: usize)
+    -> bool {
+    ptr >= limit
+}
+pub fn oom_state_pending(state: u32) -> bool {
+    state != 0
+}
+pub fn fn_flag_bit_clear(flags: u32, bit: u32) -> bool {
+    flags & (1 << bit) == 0
+}
+pub fn extra_args_present(num_args: u32, first: u32)
+    -> bool {
+    num_args > first
+}
+pub fn run_time_cache_is_map(ptr: usize) -> bool {
+    ptr & 1 != 0
+}
+pub fn func_is_user(func_type: i32) -> bool {
+    func_type == 2
+}
+pub fn cv_range_nonempty(first: u32, last: u32) -> bool {
+    first < last
+}
+pub fn extra_args_delta(last_var: u32, t: u32,
+    first: u32) -> u64 {
+    last_var.wrapping_add(t).wrapping_sub(first) as u64
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8227,5 +8266,27 @@ mod tests {
         assert_eq!(ff(7), 3);
         assert_eq!(cs(0xff), 0xfc);
         assert_eq!(sf(0xff), 3);
+    }
+
+    #[test]
+    fn frame_setup_vectors() {
+        use super::{this_is_object as to,
+            symtable_cache_full as sf,
+            oom_state_pending as op,
+            fn_flag_bit_clear as fc,
+            extra_args_present as ea,
+            run_time_cache_is_map as rm,
+            func_is_user as fu, cv_range_nonempty as cv,
+            extra_args_delta as ed};
+        assert!(to(8) && !to(1));
+        assert!(sf(5, 5) && sf(6, 5) && !sf(4, 5));
+        assert!(op(1) && !op(0));
+        assert!(fc(0, 8) && !fc(1 << 8, 8));
+        assert!(fc(1 << 8, 18));
+        assert!(ea(3, 2) && !ea(2, 2));
+        assert!(rm(0x101) && !rm(0x100));
+        assert!(fu(2) && !fu(1));
+        assert!(cv(1, 3) && !cv(3, 3));
+        assert_eq!(ed(5, 2, 3), 4);
     }
 }

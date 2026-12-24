@@ -11720,11 +11720,10 @@ unsafe extern "C" fn zend_fetch_this_var(
         as *mut zval;
     match type_0 {
         BP_VAR_R => {
-            if (zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
-                == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::this_is_object(
+                zval_get_type(&raw mut (*execute_data).This)
+                    as ::core::ffi::c_int,
+            ) {
                 let mut __z: *mut zval = result;
                 (*__z).value.obj = (*execute_data).This.value.obj;
                 (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -11738,11 +11737,10 @@ unsafe extern "C" fn zend_fetch_this_var(
             }
         }
         BP_VAR_IS => {
-            if (zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
-                == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::this_is_object(
+                zval_get_type(&raw mut (*execute_data).This)
+                    as ::core::ffi::c_int,
+            ) {
                 let mut __z_0: *mut zval = result;
                 (*__z_0).value.obj = (*execute_data).This.value.obj;
                 (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -11785,7 +11783,10 @@ pub unsafe extern "C" fn execute_internal(
 #[no_mangle]
 pub unsafe extern "C" fn zend_clean_and_cache_symbol_table(mut symbol_table: *mut zend_array) {
     zend_symtable_clean(symbol_table as *mut HashTable);
-    if executor_globals.symtable_cache_ptr >= executor_globals.symtable_cache_limit {
+    if crate::zend_type_core::symtable_cache_full(
+        executor_globals.symtable_cache_ptr as usize,
+        executor_globals.symtable_cache_limit as usize,
+    ) {
         zend_array_destroy(symbol_table as *mut HashTable);
     } else {
         let fresh11 = executor_globals.symtable_cache_ptr;
@@ -11813,11 +11814,9 @@ pub unsafe extern "C" fn zend_fcall_interrupt(mut call: *mut zend_execute_data) 
     zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, false_0 != 0);
     if zend_atomic_bool_load_ex(&raw mut executor_globals.timed_out) {
         zend_timeout();
-    } else if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    } else if crate::zend_type_core::oom_state_pending(
+        executor_globals.delayed_oom.state as uint32_t,
+    ) {
         zend_handle_delayed_oom();
     } else if zend_interrupt_function.is_some() {
         zend_interrupt_function.expect("non-null function pointer")(call as *mut zend_execute_data);
@@ -11832,19 +11831,18 @@ unsafe extern "C" fn zend_copy_extra_args(mut execute_data: *mut zend_execute_da
     let mut delta: size_t = 0;
     let mut count: uint32_t = 0;
     let mut type_flags: uint32_t = 0 as uint32_t;
-    if ((*op_array).fn_flags & ((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) as uint32_t
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::fn_flag_bit_clear((*op_array).fn_flags, 8) {
         (*execute_data).opline = (*execute_data).opline.offset(first_extra_arg as isize);
     }
     src = (execute_data as *mut zval).offset(
         (ZEND_CALL_FRAME_SLOT + num_args.wrapping_sub(1 as uint32_t) as ::core::ffi::c_int)
             as isize,
     );
-    delta = ((*op_array).last_var as uint32_t)
-        .wrapping_add((*op_array).T)
-        .wrapping_sub(first_extra_arg) as size_t;
+    delta = crate::zend_type_core::extra_args_delta(
+        (*op_array).last_var as uint32_t,
+        (*op_array).T,
+        first_extra_arg,
+    ) as size_t;
     count = num_args.wrapping_sub(first_extra_arg);
     if (delta != 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         delta = (delta as ::core::ffi::c_ulong)
@@ -11866,7 +11864,7 @@ unsafe extern "C" fn zend_copy_extra_args(mut execute_data: *mut zend_execute_da
                 break;
             }
         }
-        if type_flags & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_refcounted(type_flags) {
             (*execute_data).This.u1.type_info |=
                 ((1 as ::core::ffi::c_int) << 19 as ::core::ffi::c_int) as uint32_t;
         }
@@ -11892,7 +11890,7 @@ unsafe extern "C" fn zend_init_cvs(
     mut last: uint32_t,
     mut execute_data: *mut zend_execute_data,
 ) {
-    if (first < last) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::cv_range_nonempty(first, last) {
         let mut count: uint32_t = last.wrapping_sub(first);
         let mut var: *mut zval = (execute_data as *mut zval)
             .offset((ZEND_CALL_FRAME_SLOT + first as ::core::ffi::c_int) as isize);
@@ -11920,27 +11918,19 @@ unsafe extern "C" fn i_init_func_execute_data(
     (*execute_data).return_value = return_value;
     first_extra_arg = (*op_array).num_args;
     num_args = (*execute_data).This.u2.num_args;
-    if (num_args > first_extra_arg) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::extra_args_present(num_args, first_extra_arg) {
         if !may_be_trampoline
-            || ((*op_array).fn_flags
-                & ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t
-                == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            || crate::zend_type_core::fn_flag_bit_clear((*op_array).fn_flags, 18)
         {
             zend_copy_extra_args(execute_data);
         }
-    } else if ((*op_array).fn_flags
-        & ((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) as uint32_t
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    } else if crate::zend_type_core::fn_flag_bit_clear((*op_array).fn_flags, 8) {
         (*execute_data).opline = (*execute_data).opline.offset(num_args as isize);
     }
     zend_init_cvs(num_args, (*op_array).last_var as uint32_t, execute_data);
-    (*execute_data).run_time_cache = (if (*op_array).run_time_cache__ptr as uintptr_t
-        & 1 as ::core::ffi::c_long as uintptr_t
-        != 0
-    {
+    (*execute_data).run_time_cache = (if crate::zend_type_core::run_time_cache_is_map(
+        (*op_array).run_time_cache__ptr as uintptr_t,
+    ) {
         *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
@@ -11962,7 +11952,9 @@ unsafe extern "C" fn init_func_run_time_cache_i(mut op_array: *mut zend_op_array
         0 as ::core::ffi::c_int,
         (*op_array).cache_size as size_t,
     );
-    if (*op_array).run_time_cache__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t != 0 {
+    if crate::zend_type_core::run_time_cache_is_map(
+        (*op_array).run_time_cache__ptr as uintptr_t,
+    ) {
         let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
             as *mut ::core::ffi::c_char)
             .offset((*op_array).run_time_cache__ptr as intptr_t as isize)
