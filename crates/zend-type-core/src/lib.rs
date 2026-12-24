@@ -8970,4 +8970,10 @@ mod tests {
         assert!(crate::type_info_has_flags(0xff00));
         assert!(crate::type_info_has_flags(0x0107));
     }
+
+    #[test]
+    fn type_info_flags_z3_cases() {
+        assert!(!crate::type_info_has_flags(6));
+        assert!(crate::type_info_has_flags(0x4006));
+    }
 }
