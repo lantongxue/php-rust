@@ -12293,7 +12293,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 | ZEND_INIT_METHOD_CALL
                 | ZEND_INIT_STATIC_METHOD_CALL
                 | ZEND_NEW => {
-                    if level == 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::level_is_zero(level) {
                         num_args = 0 as uint32_t;
                         do_exit = 1 as ::core::ffi::c_int;
                     }
@@ -12308,7 +12308,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 | ZEND_SEND_VAR_NO_REF
                 | ZEND_SEND_VAR_NO_REF_EX
                 | ZEND_SEND_USER => {
-                    if level == 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::level_is_zero(level) {
                         if (*opline).op2_type as ::core::ffi::c_int != IS_CONST {
                             num_args = (*opline).op2.num;
                         }
@@ -12316,7 +12316,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                     }
                 }
                 ZEND_SEND_ARRAY | ZEND_SEND_UNPACK | ZEND_CHECK_UNDEF_ARGS => {
-                    if level == 0 as ::core::ffi::c_int {
+                    if crate::zend_type_core::level_is_zero(level) {
                         do_exit = 1 as ::core::ffi::c_int;
                     }
                 }
@@ -12349,7 +12349,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                     | ZEND_INIT_METHOD_CALL
                     | ZEND_INIT_STATIC_METHOD_CALL
                     | ZEND_NEW => {
-                        if level == 0 as ::core::ffi::c_int {
+                        if crate::zend_type_core::level_is_zero(level) {
                             do_exit = 1 as ::core::ffi::c_int;
                         }
                         level -= 1;
@@ -12465,7 +12465,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                     | ZEND_INIT_STATIC_METHOD_CALL
                     | ZEND_INIT_PARENT_PROPERTY_HOOK_CALL
                     | ZEND_NEW => {
-                        if level == 0 as ::core::ffi::c_int {
+                        if crate::zend_type_core::level_is_zero(level) {
                             (*call).This.u2.num_args = 0 as uint32_t;
                             do_exit = 1 as ::core::ffi::c_int;
                         }
@@ -12480,7 +12480,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                     | ZEND_SEND_VAR_NO_REF
                     | ZEND_SEND_VAR_NO_REF_EX
                     | ZEND_SEND_USER => {
-                        if level == 0 as ::core::ffi::c_int {
+                        if crate::zend_type_core::level_is_zero(level) {
                             if (*opline).op2_type as ::core::ffi::c_int != IS_CONST {
                                 (*call).This.u2.num_args = (*opline).op2.num;
                             }
@@ -12488,7 +12488,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                         }
                     }
                     ZEND_SEND_ARRAY | ZEND_SEND_UNPACK | ZEND_CHECK_UNDEF_ARGS => {
-                        if level == 0 as ::core::ffi::c_int {
+                        if crate::zend_type_core::level_is_zero(level) {
                             do_exit = 1 as ::core::ffi::c_int;
                         }
                     }
@@ -12522,7 +12522,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                         | ZEND_INIT_STATIC_METHOD_CALL
                         | ZEND_INIT_PARENT_PROPERTY_HOOK_CALL
                         | ZEND_NEW => {
-                            if level == 0 as ::core::ffi::c_int {
+                            if crate::zend_type_core::level_is_zero(level) {
                                 do_exit = 1 as ::core::ffi::c_int;
                             }
                             level -= 1;
@@ -35185,7 +35185,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
         }
         return opline;
     }
-    if (*opline).extended_value != 0 {
+    if crate::zend_type_core::extended_value_nonzero((*opline).extended_value) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -43413,7 +43413,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_CONST_UNUSED_HANDLER(
             zend_type_error(
                 b"%s(): Argument #1 ($value) must be of type Countable|array, %s given\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if (*opline).extended_value != 0 {
+                if crate::zend_type_core::extended_value_nonzero((*opline).extended_value) {
                     b"sizeof\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"count\0" as *const u8 as *const ::core::ffi::c_char
@@ -62117,7 +62117,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
             zend_type_error(
                 b"%s(): Argument #1 ($value) must be of type Countable|array, %s given\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if (*opline).extended_value != 0 {
+                if crate::zend_type_core::extended_value_nonzero((*opline).extended_value) {
                     b"sizeof\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"count\0" as *const u8 as *const ::core::ffi::c_char
@@ -68624,7 +68624,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
         }
         return opline;
     }
-    if (*opline).extended_value != 0 {
+    if crate::zend_type_core::extended_value_nonzero((*opline).extended_value) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -85808,7 +85808,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
         }
         return opline;
     }
-    if (*opline).extended_value != 0 {
+    if crate::zend_type_core::extended_value_nonzero((*opline).extended_value) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -144443,7 +144443,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
         }
         return opline;
     }
-    if (*opline).extended_value != 0 {
+    if crate::zend_type_core::extended_value_nonzero((*opline).extended_value) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -161235,7 +161235,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_CV_UNUSED_HANDLER(
             zend_type_error(
                 b"%s(): Argument #1 ($value) must be of type Countable|array, %s given\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if (*opline).extended_value != 0 {
+                if crate::zend_type_core::extended_value_nonzero((*opline).extended_value) {
                     b"sizeof\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"count\0" as *const u8 as *const ::core::ffi::c_char

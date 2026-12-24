@@ -6103,6 +6103,12 @@ pub fn result_is_zero(result: i32) -> bool { result == 0 }
 
 /// Operand value_type word is nonzero.
 pub fn value_type_nonzero(value_type: u32) -> bool { value_type != 0 }
+
+/// Opline extended_value is nonzero.
+pub fn extended_value_nonzero(extended_value: u32) -> bool { extended_value != 0 }
+
+/// Nesting/error level is zero.
+pub fn level_is_zero(level: i32) -> bool { level == 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9449,5 +9455,17 @@ mod tests {
     fn value_type_nonzero_cases() {
         assert!(!crate::value_type_nonzero(0));
         assert!(crate::value_type_nonzero(4));
+    }
+
+    #[test]
+    fn extended_value_nonzero_cases() {
+        assert!(!crate::extended_value_nonzero(0));
+        assert!(crate::extended_value_nonzero(1));
+    }
+
+    #[test]
+    fn level_is_zero_cases() {
+        assert!(crate::level_is_zero(0));
+        assert!(!crate::level_is_zero(2));
     }
 }
