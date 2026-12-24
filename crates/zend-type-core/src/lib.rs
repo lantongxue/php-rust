@@ -6008,6 +6008,11 @@ pub fn fetch_class_is_parent(op1_num: u32) -> bool {
 pub fn fetch_class_is_self(op1_num: u32) -> bool {
     op1_num & 0xf == 1
 }
+
+/// Private visibility test (bit 2 of acc flags).
+pub fn acc_is_private(flags: u32) -> bool {
+    flags & (1 << 2) != 0
+}
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9193,5 +9198,12 @@ mod tests {
         assert!(crate::fetch_class_is_self(1));
         assert!(!crate::fetch_class_is_self(2));
         assert!(!crate::fetch_class_is_self(0));
+    }
+
+    #[test]
+    fn acc_is_private_cases() {
+        assert!(crate::acc_is_private(1 << 2));
+        assert!(!crate::acc_is_private(1));
+        assert!(!crate::acc_is_private(0));
     }
 }

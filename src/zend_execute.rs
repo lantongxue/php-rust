@@ -32835,7 +32835,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -32864,7 +32864,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -39799,7 +39799,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -39828,7 +39828,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -41817,7 +41817,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -41849,7 +41849,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -46014,7 +46014,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -46046,7 +46046,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -83078,7 +83078,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -83110,7 +83110,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -92950,7 +92950,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -92982,7 +92982,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -96979,7 +96979,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -97011,7 +97011,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -106828,7 +106828,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -106860,7 +106860,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -113725,7 +113725,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -113757,7 +113757,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -120554,7 +120554,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -120586,7 +120586,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -121515,7 +121515,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -121547,7 +121547,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
@@ -127945,7 +127945,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
             }
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
-                && (*(*ce).constructor).common.fn_flags & ZEND_ACC_PRIVATE as uint32_t != 0
+                && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
@@ -127977,7 +127977,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
             }
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+    if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
         if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
