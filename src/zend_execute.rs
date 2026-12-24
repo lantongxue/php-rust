@@ -13582,8 +13582,7 @@ unsafe extern "C" fn _zend_quick_get_constant(
             if (zval_gc_flags((*_gc).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
                 == 0
-                || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int
-                    == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
+                || crate::zend_type_core::zval_type_is_object(zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int)) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -33414,7 +33413,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
         if (zval_gc_flags((*_gc).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
-            || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            || crate::zend_type_core::zval_type_is_object(zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -36980,7 +36979,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
         if (zval_gc_flags((*_gc).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
-            || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            || crate::zend_type_core::zval_type_is_object(zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -84627,7 +84626,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
         if (zval_gc_flags((*_gc).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
-            || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            || crate::zend_type_core::zval_type_is_object(zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -86739,7 +86738,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
         if (zval_gc_flags((*_gc).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
-            || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            || crate::zend_type_core::zval_type_is_object(zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -113668,8 +113667,7 @@ unsafe extern "C" fn ZEND_FETCH_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
             if (zval_gc_flags((*_gc).gc.u.type_info)
                 & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
                 == 0
-                || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int
-                    == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
+                || crate::zend_type_core::zval_type_is_object(zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int)) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -113999,7 +113997,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
         if (zval_gc_flags((*_gc).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
-            || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            || crate::zend_type_core::zval_type_is_object(zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -114971,7 +114969,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
         if (zval_gc_flags((*_gc).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
             == 0
-            || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
+            || crate::zend_type_core::zval_type_is_object(zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
