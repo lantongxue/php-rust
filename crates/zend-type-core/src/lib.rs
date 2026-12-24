@@ -9081,4 +9081,9 @@ mod tests {
         assert!(crate::ptr_is_present(false));
         assert!(!crate::ptr_is_present(true));
     }
+
+    #[test]
+    fn ptr_absence_variants_cases() {
+        assert!(crate::ptr_is_absent(true) && crate::ptr_is_present(false));
+    }
 }
