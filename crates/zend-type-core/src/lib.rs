@@ -5346,6 +5346,53 @@ pub fn dim_retval_not_object(ztype: i32) -> bool {
     ztype != 8
 }
 
+
+/// zend_execute.c zend_fetch_dimension_address_read
+/// decisions: BP_VAR_IS=3 suppresses warnings and
+/// yields null; string offsets accept long dims (4)
+/// directly and cast double dims (5) silently;
+/// interned strings need no refcount guard; type_info
+/// low byte 10 is a reference, high flags mean the
+/// value is refcounted; negative offsets count back.
+pub fn bp_is_is(bp_type: i32) -> bool {
+    bp_type == 3
+}
+pub fn bp_not_is(bp_type: i32) -> bool {
+    bp_type != 3
+}
+pub fn dim_not_long(ztype: i32) -> bool {
+    ztype != 4
+}
+pub fn dim_is_double(ztype: i32) -> bool {
+    ztype == 5
+}
+pub fn str_not_interned(flags: u32, interned: u32)
+    -> bool {
+    flags & interned == 0
+}
+pub fn type_info_refcounted(type_info: u32) -> bool {
+    type_info & 0xff00 != 0
+}
+pub fn type_info_is_reference(type_info: u32) -> bool {
+    type_info & 0xff == 10
+}
+pub fn dim_offset_negative(offset: i64) -> bool {
+    offset < 0
+}
+pub fn dim_offset_out_of_range(len: u64, offset: i64)
+    -> bool {
+    let need = if offset < 0 {
+        (offset as u64).wrapping_neg()
+    } else {
+        (offset as u64).wrapping_add(1)
+    };
+    len < need
+}
+pub fn dim_list_scalar_warn(is_list: bool, ztype: i32)
+    -> bool {
+    is_list && ztype > 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8007,5 +8054,28 @@ mod tests {
         assert!(ce(1, 1) && !ce(1, 0) && !ce(2, 1));
         assert!(nr(8) && !nr(10));
         assert!(no(7) && !no(8));
+    }
+
+    #[test]
+    fn dim_read_vectors() {
+        use super::{bp_is_is as ii, bp_not_is as ni,
+            dim_not_long as nl, dim_is_double as id,
+            str_not_interned as si,
+            type_info_refcounted as rc,
+            type_info_is_reference as ir,
+            dim_offset_negative as on,
+            dim_offset_out_of_range as oo,
+            dim_list_scalar_warn as lw};
+        assert!(ii(3) && !ii(0) && ni(0) && !ni(3));
+        assert!(nl(6) && !nl(4));
+        assert!(id(5) && !id(4));
+        assert!(si(0, 64) && !si(64, 64));
+        assert!(rc(0x100) && !rc(7));
+        assert!(ir(10) && ir(0x10a) && !ir(7));
+        assert!(on(-1) && !on(0));
+        assert!(oo(3, 3) && !oo(3, 2));
+        assert!(oo(3, -4) && !oo(3, -3));
+        assert!(lw(true, 4) && !lw(true, 1));
+        assert!(!lw(false, 4));
     }
 }

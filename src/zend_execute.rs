@@ -9159,18 +9159,18 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
     if !slow {
         's_123: {
             let mut current_block_20: u64;
-            if !((zval_get_type(container) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0)
+            if crate::zend_type_core::dim_container_dispatch(
+                zval_get_type(container) as ::core::ffi::c_int,
+            ) != crate::zend_type_core::DimContainer::Array
             {
-                if (zval_get_type(container) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
+                if crate::zend_type_core::dim_container_dispatch(
+                    zval_get_type(container) as ::core::ffi::c_int,
+                ) == crate::zend_type_core::DimContainer::Reference
                 {
                     container = &raw mut (*(*container).value.ref_0).val as *mut zval;
-                    if (zval_get_type(container) as ::core::ffi::c_int == 7 as ::core::ffi::c_int)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
+                    if crate::zend_type_core::dim_container_dispatch(
+                        zval_get_type(container) as ::core::ffi::c_int,
+                    ) == crate::zend_type_core::DimContainer::Array
                     {
                         current_block_20 = 4083201216578859554;
                     } else {
@@ -9194,13 +9194,12 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                 execute_data,
             );
             let mut _z3: *mut zval = retval;
-            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-                if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
-                    as ::core::ffi::c_long
-                    != 0
-                {
+            if crate::zend_type_core::type_info_refcounted((*_z3).u1.type_info) {
+                if crate::zend_type_core::type_info_is_reference(
+                    (*_z3).u1.type_info,
+                ) {
                     _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_refcounted((*_z3).u1.type_info) {
                         zval_addref_p(_z3 as *mut zval);
                     }
                 } else {
@@ -9217,17 +9216,16 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
         }
     }
     if !is_list
-        && (zval_get_type(container) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::dim_container_dispatch(
+            zval_get_type(container) as ::core::ffi::c_int,
+        ) == crate::zend_type_core::DimContainer::Str
     {
         let mut str: *mut zend_string = (*container).value.str_0 as *mut zend_string;
         let mut offset: zend_long = 0;
         loop {
-            if (zval_get_type(dim) as ::core::ffi::c_int != 4 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::dim_not_long(
+                zval_get_type(dim) as ::core::ffi::c_int,
+            ) {
                 match zval_get_type(dim) as ::core::ffi::c_int {
                     IS_STRING => {
                         trailing_data = false_0 != 0;
@@ -9250,11 +9248,17 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                         }
                     }
                     IS_UNDEF => {
-                        if zval_gc_flags((*str).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+                        if crate::zend_type_core::str_not_interned(
+                        zval_gc_flags((*str).gc.u.type_info),
+                        IS_STR_INTERNED as uint32_t,
+                    ) {
                             zend_gc_addref(&raw mut (*str).gc);
                         }
                         _zval_undefined_op2(execute_data);
-                        if zval_gc_flags((*str).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0
+                        if crate::zend_type_core::str_not_interned(
+                        zval_gc_flags((*str).gc.u.type_info),
+                        IS_STR_INTERNED as uint32_t,
+                    )
                             && (zend_gc_delref(&raw mut (*str).gc) == 0 as uint32_t)
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
@@ -9288,7 +9292,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
         }
         match current_block {
             7427571413727699167 => {
-                if type_0 == BP_VAR_IS {
+                if crate::zend_type_core::bp_is_is(type_0) {
                     (*result).u1.type_info = IS_NULL as uint32_t;
                     return;
                 }
@@ -9297,15 +9301,21 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                 return;
             }
             2675227967775284156 => {
-                if type_0 != BP_VAR_IS {
-                    if zval_gc_flags((*str).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+                if crate::zend_type_core::bp_not_is(type_0) {
+                    if crate::zend_type_core::str_not_interned(
+                        zval_gc_flags((*str).gc.u.type_info),
+                        IS_STR_INTERNED as uint32_t,
+                    ) {
                         zend_gc_addref(&raw mut (*str).gc);
                     }
                     zend_error(
                         E_WARNING,
                         b"String offset cast occurred\0" as *const u8 as *const ::core::ffi::c_char,
                     );
-                    if zval_gc_flags((*str).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0
+                    if crate::zend_type_core::str_not_interned(
+                        zval_gc_flags((*str).gc.u.type_info),
+                        IS_STR_INTERNED as uint32_t,
+                    )
                         && (zend_gc_delref(&raw mut (*str).gc) == 0 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -9315,7 +9325,9 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                         return;
                     }
                 }
-                if zval_get_type(dim) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::dim_is_double(
+                    zval_get_type(dim) as ::core::ffi::c_int,
+                ) {
                     offset = zend_dval_to_lval_silent((*dim).value.dval);
                 } else {
                     offset = zval_get_long_func(dim, false_0 != 0);
@@ -9323,7 +9335,10 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
             }
             7205609094909031804 => {
                 if trailing_data as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                    if zval_gc_flags((*str).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0 {
+                    if crate::zend_type_core::str_not_interned(
+                        zval_gc_flags((*str).gc.u.type_info),
+                        IS_STR_INTERNED as uint32_t,
+                    ) {
                         zend_gc_addref(&raw mut (*str).gc);
                     }
                     zend_error(
@@ -9332,7 +9347,10 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                             as *const ::core::ffi::c_char,
                         &raw mut (*(*dim).value.str_0).val as *mut ::core::ffi::c_char,
                     );
-                    if zval_gc_flags((*str).gc.u.type_info) & IS_STR_INTERNED as uint32_t == 0
+                    if crate::zend_type_core::str_not_interned(
+                        zval_gc_flags((*str).gc.u.type_info),
+                        IS_STR_INTERNED as uint32_t,
+                    )
                         && (zend_gc_delref(&raw mut (*str).gc) == 0 as uint32_t)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -9345,15 +9363,8 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
             }
             _ => {}
         }
-        if ((*str).len
-            < (if offset < 0 as zend_long {
-                (offset as size_t).wrapping_neg()
-            } else {
-                (offset as size_t).wrapping_add(1 as size_t)
-            })) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
-            if type_0 != BP_VAR_IS {
+        if crate::zend_type_core::dim_offset_out_of_range((*str).len as u64, offset) {
+            if crate::zend_type_core::bp_not_is(type_0) {
                 zend_error(
                     E_WARNING,
                     b"Uninitialized string offset %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -9370,7 +9381,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
             let mut c: zend_uchar = 0;
             let mut real_offset: zend_long = 0;
             real_offset =
-                if (offset < 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::dim_offset_negative(offset) {
                     (*str).len as zend_long + offset
                 } else {
                     offset
@@ -9383,9 +9394,9 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
-    } else if (zval_get_type(container) as ::core::ffi::c_int == 8 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
+    } else if crate::zend_type_core::dim_container_dispatch(
+        zval_get_type(container) as ::core::ffi::c_int,
+    ) == crate::zend_type_core::DimContainer::Object
     {
         let mut obj: *mut zend_object = (*container).value.obj as *mut zend_object;
         zend_gc_addref(&raw mut (*obj).gc);
@@ -9394,13 +9405,13 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
         } else {
             1 as ::core::ffi::c_int
         }) != 0
-            && (zval_get_type(dim) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && crate::zend_type_core::dim_type_is_undef(
+                zval_get_type(dim) as ::core::ffi::c_int,
+            )
         {
             dim = _zval_undefined_op2(execute_data);
         }
-        if dim_type == IS_CONST && (*dim).u2.extra == ZEND_EXTRA_VALUE as uint32_t {
+        if crate::zend_type_core::dim_const_extra(dim_type, (*dim).u2.extra) {
             dim = dim.offset(1);
         }
         retval = (*(*obj).handlers)
@@ -9411,13 +9422,12 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
         if !retval.is_null() {
             if result != retval {
                 let mut _z3_0: *mut zval = retval;
-                if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-                    if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
-                        as ::core::ffi::c_int as ::core::ffi::c_long
-                        != 0
-                    {
+                if crate::zend_type_core::type_info_refcounted((*_z3_0).u1.type_info) {
+                    if crate::zend_type_core::type_info_is_reference(
+                        (*_z3_0).u1.type_info,
+                    ) {
                         _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                        if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                        if crate::zend_type_core::type_info_refcounted((*_z3_0).u1.type_info) {
                             zval_addref_p(_z3_0 as *mut zval);
                         }
                     } else {
@@ -9430,9 +9440,9 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
                 let mut _t_0: uint32_t = (*_z2_0).u1.type_info;
                 (*_z1_0).value.counted = _gc_0;
                 (*_z1_0).u1.type_info = _t_0;
-            } else if (zval_get_type(retval) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            } else if crate::zend_type_core::dim_container_dispatch(
+                zval_get_type(retval) as ::core::ffi::c_int,
+            ) == crate::zend_type_core::DimContainer::Reference
             {
                 zend_unwrap_reference(result as *mut zval);
             }
@@ -9446,10 +9456,10 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
             zend_objects_store_del(obj);
         }
     } else {
-        if type_0 != BP_VAR_IS
-            && (zval_get_type(container) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+        if crate::zend_type_core::bp_not_is(type_0)
+            && crate::zend_type_core::dim_type_is_undef(
+                zval_get_type(container) as ::core::ffi::c_int,
+            )
         {
             container = _zval_undefined_op1(execute_data);
         }
@@ -9458,22 +9468,23 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
         } else {
             1 as ::core::ffi::c_int
         }) != 0
-            && (zval_get_type(dim) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
+            && crate::zend_type_core::dim_type_is_undef(
+                zval_get_type(dim) as ::core::ffi::c_int,
+            )
         {
             _zval_undefined_op2(execute_data);
         }
-        if is_list as ::core::ffi::c_int != 0
-            && zval_get_type(container) as ::core::ffi::c_int > IS_NULL
-        {
+        if crate::zend_type_core::dim_list_scalar_warn(
+            is_list,
+            zval_get_type(container) as ::core::ffi::c_int,
+        ) {
             zend_error(
                 E_WARNING,
                 b"Cannot use %s as array\0" as *const u8 as *const ::core::ffi::c_char,
                 zend_zval_type_name(container),
             );
         }
-        if !is_list && type_0 != BP_VAR_IS {
+        if !is_list && crate::zend_type_core::bp_not_is(type_0) {
             zend_error(
                 E_WARNING,
                 b"Trying to access array offset on %s\0" as *const u8 as *const ::core::ffi::c_char,
