@@ -7214,7 +7214,9 @@ unsafe extern "C" fn zend_get_prop_not_accepting_double(
     let mut _list: *mut zend_property_info_list =
         ::core::ptr::null_mut::<zend_property_info_list>();
     if !(*_source_list).ptr.is_null() {
-        if (*_source_list).list & 0x1 as ::core::ffi::c_int as uintptr_t != 0 {
+        if crate::zend_type_core::source_list_is_list(
+            (*_source_list).list,
+        ) {
             _list = ((*_source_list).list & !(0x1 as ::core::ffi::c_int) as uintptr_t)
                 as *mut zend_property_info_list;
             _prop = &raw mut (*_list).ptr as *mut *mut _zend_property_info
@@ -7227,7 +7229,9 @@ unsafe extern "C" fn zend_get_prop_not_accepting_double(
         }
         while _prop < _end {
             prop = *_prop;
-            if (*prop).type_0.type_mask & MAY_BE_DOUBLE as uint32_t == 0 {
+            if crate::zend_type_core::prop_not_accepting_double(
+                (*prop).type_0.type_mask,
+            ) {
                 return prop;
             }
             _prop = _prop.offset(1);
@@ -7241,26 +7245,36 @@ unsafe extern "C" fn zend_throw_incdec_ref_error(
     mut opline: *const zend_op,
 ) -> zend_long {
     let mut type_str: *mut zend_string = zend_type_to_string((*error_prop).type_0);
-    if (*opline).opcode as ::core::ffi::c_int & 1 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::incdec_is_increment(
+        (*opline).opcode as ::core::ffi::c_int,
+    ) {
         zend_type_error(
-            b"Cannot increment a reference held by property %s::$%s of type %s past its maximal value\0"
-                as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::incdec_ref_error_literal(
+                true,
+            )
+            .as_ptr() as *const ::core::ffi::c_char,
             &raw mut (*(*(*error_prop).ce).name).val as *mut ::core::ffi::c_char,
             zend_get_unmangled_property_name((*error_prop).name),
             &raw mut (*type_str).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(type_str as *mut zend_string);
-        return ZEND_LONG_MAX as zend_long;
+        return crate::zend_type_core::incdec_clamp_value(
+            true,
+        );
     } else {
         zend_type_error(
-            b"Cannot decrement a reference held by property %s::$%s of type %s past its minimal value\0"
-                as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::incdec_ref_error_literal(
+                false,
+            )
+            .as_ptr() as *const ::core::ffi::c_char,
             &raw mut (*(*(*error_prop).ce).name).val as *mut ::core::ffi::c_char,
             zend_get_unmangled_property_name((*error_prop).name),
             &raw mut (*type_str).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(type_str as *mut zend_string);
-        return ZEND_LONG_MIN as zend_long;
+        return crate::zend_type_core::incdec_clamp_value(
+            false,
+        );
     };
 }
 unsafe extern "C" fn zend_throw_incdec_prop_error(
@@ -7268,26 +7282,36 @@ unsafe extern "C" fn zend_throw_incdec_prop_error(
     mut opline: *const zend_op,
 ) -> zend_long {
     let mut type_str: *mut zend_string = zend_type_to_string((*prop).type_0);
-    if (*opline).opcode as ::core::ffi::c_int & 1 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::incdec_is_increment(
+        (*opline).opcode as ::core::ffi::c_int,
+    ) {
         zend_type_error(
-            b"Cannot increment property %s::$%s of type %s past its maximal value\0" as *const u8
-                as *const ::core::ffi::c_char,
+            crate::zend_type_core::incdec_prop_error_literal(
+                true,
+            )
+            .as_ptr() as *const ::core::ffi::c_char,
             &raw mut (*(*(*prop).ce).name).val as *mut ::core::ffi::c_char,
             zend_get_unmangled_property_name((*prop).name),
             &raw mut (*type_str).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(type_str as *mut zend_string);
-        return ZEND_LONG_MAX as zend_long;
+        return crate::zend_type_core::incdec_clamp_value(
+            true,
+        );
     } else {
         zend_type_error(
-            b"Cannot decrement property %s::$%s of type %s past its minimal value\0" as *const u8
-                as *const ::core::ffi::c_char,
+            crate::zend_type_core::incdec_prop_error_literal(
+                false,
+            )
+            .as_ptr() as *const ::core::ffi::c_char,
             &raw mut (*(*(*prop).ce).name).val as *mut ::core::ffi::c_char,
             zend_get_unmangled_property_name((*prop).name),
             &raw mut (*type_str).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(type_str as *mut zend_string);
-        return ZEND_LONG_MIN as zend_long;
+        return crate::zend_type_core::incdec_clamp_value(
+            false,
+        );
     };
 }
 unsafe extern "C" fn zend_incdec_typed_ref(
@@ -7311,18 +7335,19 @@ unsafe extern "C" fn zend_incdec_typed_ref(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::type_info_has_flags(_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
-    if (*opline).opcode as ::core::ffi::c_int & 1 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::incdec_is_increment(
+        (*opline).opcode as ::core::ffi::c_int,
+    ) {
         increment_function(var_ptr as *mut zval);
     } else {
         decrement_function(var_ptr as *mut zval);
     }
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-        && zval_get_type(copy) as ::core::ffi::c_int == IS_LONG
+    if crate::zend_type_core::incdec_result_double(
+        zval_get_type(var_ptr) as ::core::ffi::c_int,
+    ) && zval_get_type(copy) as ::core::ffi::c_int == IS_LONG
     {
         let mut error_prop: *mut zend_property_info = zend_get_prop_not_accepting_double(ref_0);
         if !error_prop.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -7372,20 +7397,23 @@ unsafe extern "C" fn zend_incdec_typed_prop(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::type_info_has_flags(_t) {
         zend_gc_addref(&raw mut (*_gc).gc);
     }
-    if (*opline).opcode as ::core::ffi::c_int & 1 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::incdec_is_increment(
+        (*opline).opcode as ::core::ffi::c_int,
+    ) {
         increment_function(var_ptr as *mut zval);
     } else {
         decrement_function(var_ptr as *mut zval);
     }
-    if (zval_get_type(var_ptr) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-        && zval_get_type(copy) as ::core::ffi::c_int == IS_LONG
+    if crate::zend_type_core::incdec_result_double(
+        zval_get_type(var_ptr) as ::core::ffi::c_int,
+    ) && zval_get_type(copy) as ::core::ffi::c_int == IS_LONG
     {
-        if (*prop_info).type_0.type_mask & MAY_BE_DOUBLE as uint32_t == 0 {
+        if crate::zend_type_core::prop_not_accepting_double(
+            (*prop_info).type_0.type_mask,
+        ) {
             let mut val: zend_long = zend_throw_incdec_prop_error(prop_info, opline);
             let mut __z: *mut zval = var_ptr;
             (*__z).value.lval = val;
@@ -7417,10 +7445,9 @@ unsafe extern "C" fn zend_pre_incdec_property_zval(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    if (zval_get_type(prop) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::incdec_result_long(
+        zval_get_type(prop) as ::core::ffi::c_int,
+    ) {
         if (*opline).opcode as ::core::ffi::c_int & 1 as ::core::ffi::c_int
             == 0 as ::core::ffi::c_int
         {
@@ -7486,7 +7513,7 @@ unsafe extern "C" fn zend_pre_incdec_property_zval(
         let mut _t: uint32_t = (*_z2).u1.type_info;
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
-        if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t) {
             zend_gc_addref(&raw mut (*_gc).gc);
         }
     }
@@ -7497,10 +7524,9 @@ unsafe extern "C" fn zend_post_incdec_property_zval(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    if (zval_get_type(prop) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::incdec_result_long(
+        zval_get_type(prop) as ::core::ffi::c_int,
+    ) {
         let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval;
@@ -7559,7 +7585,7 @@ unsafe extern "C" fn zend_post_incdec_property_zval(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::type_info_has_flags(_t) {
                 zend_gc_addref(&raw mut (*_gc).gc);
             }
             if (*opline).opcode as ::core::ffi::c_int & 1 as ::core::ffi::c_int

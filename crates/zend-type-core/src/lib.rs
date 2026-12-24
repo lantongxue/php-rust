@@ -5123,6 +5123,49 @@ pub fn string_offset_extends(offset: i64, len: usize)
     offset as usize >= len
 }
 
+
+/// zend_execute.c inc/dec property decisions: even
+/// opcodes increment, odd decrement; overflow errors
+/// clamp to i64 max/min with ref/prop wording; a
+/// typed property not accepting double lacks the
+/// MAY_BE_DOUBLE bit (1<<5); reference source lists
+/// tag list pointers with bit 0; double results
+/// (type 5) need the type re-check.
+pub fn incdec_is_increment(opcode: i32) -> bool {
+    opcode & 1 == 0
+}
+pub fn incdec_clamp_value(increment: bool) -> i64 {
+    if increment { i64::MAX } else { i64::MIN }
+}
+pub fn incdec_ref_error_literal(increment: bool)
+    -> &'static [u8] {
+    if increment {
+        b"Cannot increment a reference held by property %s::$%s of type %s past its maximal value\0"
+    } else {
+        b"Cannot decrement a reference held by property %s::$%s of type %s past its minimal value\0"
+    }
+}
+pub fn incdec_prop_error_literal(increment: bool)
+    -> &'static [u8] {
+    if increment {
+        b"Cannot increment property %s::$%s of type %s past its maximal value\0"
+    } else {
+        b"Cannot decrement property %s::$%s of type %s past its minimal value\0"
+    }
+}
+pub fn prop_not_accepting_double(type_mask: u32) -> bool {
+    type_mask & (1 << 5) == 0
+}
+pub fn source_list_is_list(list: usize) -> bool {
+    list & 1 != 0
+}
+pub fn incdec_result_double(ztype: i32) -> bool {
+    ztype == 5
+}
+pub fn incdec_result_long(ztype: i32) -> bool {
+    ztype == 4
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7675,5 +7718,26 @@ mod tests {
         assert_eq!(lk(1), StringAssignLen::One);
         assert_eq!(lk(2), StringAssignLen::Multi);
         assert!(ex(3, 3) && !ex(2, 3));
+    }
+
+    #[test]
+    fn incdec_prop_vectors() {
+        use super::{incdec_is_increment as ii,
+            incdec_clamp_value as cv,
+            incdec_ref_error_literal as rl,
+            incdec_prop_error_literal as pl,
+            prop_not_accepting_double as nd,
+            source_list_is_list as sl,
+            incdec_result_double as rd,
+            incdec_result_long as rg};
+        assert!(ii(34) && !ii(35));
+        assert_eq!(cv(true), i64::MAX);
+        assert_eq!(cv(false), i64::MIN);
+        assert!(rl(true).starts_with(b"Cannot increment"));
+        assert!(rl(false).starts_with(b"Cannot decrement"));
+        assert!(pl(true).starts_with(b"Cannot increment property"));
+        assert!(nd(1 << 4) && !nd(1 << 5));
+        assert!(sl(0x1001) && !sl(0x1000));
+        assert!(rd(5) && rg(4) && !rd(4));
     }
 }
