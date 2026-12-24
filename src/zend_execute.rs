@@ -32878,10 +32878,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
         }
     } else {
         if IS_CONST == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -39844,10 +39842,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
         }
     } else {
         if IS_CONST == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -41867,10 +41863,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
         }
     } else {
         if IS_CONST == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -46066,10 +46060,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
         }
     } else {
         if IS_CONST == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -83132,10 +83124,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
         }
     } else {
         if IS_VAR == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -93006,10 +92996,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
         }
     } else {
         if IS_VAR == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -97037,10 +97025,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
         }
     } else {
         if IS_VAR == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -106888,10 +106874,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
         }
     } else {
         if IS_VAR == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -113787,10 +113771,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
         }
     } else {
         if IS_UNUSED == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -120618,10 +120600,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
         }
     } else {
         if IS_UNUSED == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -121581,10 +121561,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
         }
     } else {
         if IS_UNUSED == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
@@ -128013,10 +127991,8 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
         }
     } else {
         if IS_UNUSED == IS_UNUSED
-            && ((*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                == ZEND_FETCH_CLASS_PARENT as uint32_t
-                || (*opline).op1.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t)
+            && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
+                || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
             if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
