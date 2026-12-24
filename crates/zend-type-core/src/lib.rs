@@ -5553,6 +5553,24 @@ pub fn observer_extension_active(ext: i32) -> bool {
     ext != -1
 }
 
+
+/// zend_execute.c fetch_function/init_code decisions:
+/// user functions (type 2) with a null run-time cache
+/// need cache init on fetch; code frames attach a
+/// symbol table when they declare variables; execute
+/// data init dispatches on the HAS_SYMBOL_TABLE bit.
+pub fn fetch_cache_init_needed(func_type: i32,
+    cache_null: bool) -> bool {
+    func_type == 2 && cache_null
+}
+pub fn code_attach_symtable(last_var: i32) -> bool {
+    last_var != 0
+}
+pub fn init_dispatch_is_code(type_info: u32,
+    symtable_bit: u32) -> bool {
+    type_info & symtable_bit != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8330,5 +8348,18 @@ mod tests {
         assert_eq!(tc(true, 0x808),
             (1 << 16) | (1 << 17) | (1 << 20) | 0x808);
         assert!(oa(0) && oa(3) && !oa(-1));
+    }
+
+    #[test]
+    fn fetch_init_code_vectors() {
+        use super::{fetch_cache_init_needed as fc,
+            code_attach_symtable as ca,
+            init_dispatch_is_code as id};
+        assert!(fc(2, true) && !fc(2, false));
+        assert!(!fc(1, true) && !fc(3, true));
+        assert!(ca(1) && ca(-1) && !ca(0));
+        assert!(id(1 << 20, 1 << 20));
+        assert!(!id(1 << 16, 1 << 20));
+        assert!(!id(0, 1 << 20));
     }
 }

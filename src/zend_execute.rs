@@ -11974,10 +11974,9 @@ pub unsafe extern "C" fn zend_fetch_function(mut name: *mut zend_string) -> *mut
         zend_hash_find(executor_globals.function_table, name as *mut zend_string) as *mut zval;
     if !zv.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut fbc: *mut zend_function = (*zv).value.func as *mut zend_function;
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
+        if crate::zend_type_core::fetch_cache_init_needed(
+            (*fbc).type_0 as i32,
+            (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
@@ -11987,9 +11986,8 @@ pub unsafe extern "C" fn zend_fetch_function(mut name: *mut zend_string) -> *mut
             } else {
                 (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache_i(&raw mut (*fbc).op_array);
         }
         return fbc;
@@ -12005,10 +12003,9 @@ pub unsafe extern "C" fn zend_fetch_function_str(
         zend_hash_str_find(executor_globals.function_table, name, len) as *mut zval;
     if !zv.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut fbc: *mut zend_function = (*zv).value.func as *mut zend_function;
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
+        if crate::zend_type_core::fetch_cache_init_needed(
+            (*fbc).type_0 as i32,
+            (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
@@ -12018,9 +12015,8 @@ pub unsafe extern "C" fn zend_fetch_function_str(
             } else {
                 (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache_i(&raw mut (*fbc).op_array);
         }
         return fbc;
@@ -12051,7 +12047,7 @@ unsafe extern "C" fn i_init_code_execute_data(
     (*execute_data).opline = (*op_array).opcodes;
     (*execute_data).call = ::core::ptr::null_mut::<zend_execute_data>();
     (*execute_data).return_value = return_value;
-    if (*op_array).last_var != 0 {
+    if crate::zend_type_core::code_attach_symtable((*op_array).last_var) {
         zend_attach_symbol_table(execute_data as *mut zend_execute_data);
     }
     if (*op_array).run_time_cache__ptr.is_null() {
@@ -12188,7 +12184,10 @@ pub unsafe extern "C" fn zend_init_execute_data(
     mut op_array: *mut zend_op_array,
     mut return_value: *mut zval,
 ) {
-    if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0 {
+    if crate::zend_type_core::init_dispatch_is_code(
+        (*execute_data).This.u1.type_info,
+        ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t,
+    ) {
         zend_init_code_execute_data(execute_data, op_array, return_value);
     } else {
         zend_init_func_execute_data(execute_data, op_array, return_value);
