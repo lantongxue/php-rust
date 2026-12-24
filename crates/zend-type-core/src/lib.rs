@@ -5297,6 +5297,55 @@ pub fn slow_index_is_long(t: u8) -> bool {
     t == 4
 }
 
+
+/// zend_execute.c zend_fetch_dimension_address
+/// container dispatch: array (7) fetches directly,
+/// reference (10) unwraps, empty types (<=2: undef,
+/// null, false) auto-vivify except under unset (5),
+/// string (6) and object (8) take their own paths.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DimContainer {
+    Array,
+    Reference,
+    Empty,
+    Str,
+    Object,
+    Other,
+}
+pub fn dim_container_dispatch(ztype: i32)
+    -> DimContainer {
+    match ztype {
+        7 => DimContainer::Array,
+        10 => DimContainer::Reference,
+        6 => DimContainer::Str,
+        8 => DimContainer::Object,
+        t if t <= 2 => DimContainer::Empty,
+        _ => DimContainer::Other,
+    }
+}
+pub fn bp_not_unset(bp_type: i32) -> bool {
+    bp_type != 5
+}
+pub fn bp_is_unset(bp_type: i32) -> bool {
+    bp_type == 5
+}
+pub fn dim_type_is_undef(ztype: i32) -> bool {
+    ztype == 0
+}
+pub fn dim_type_is_false(ztype: i32) -> bool {
+    ztype == 2
+}
+pub fn dim_const_extra(dim_type: i32, extra: u32)
+    -> bool {
+    dim_type == 1 && extra == 1
+}
+pub fn dim_retval_not_reference(ztype: i32) -> bool {
+    ztype != 10
+}
+pub fn dim_retval_not_object(ztype: i32) -> bool {
+    ztype != 8
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7934,5 +7983,29 @@ mod tests {
         assert!(hp(1 << 2) && !hp(0));
         assert!(pr(2, 3) && !pr(3, 3));
         assert!(ss(6) && sl(4));
+    }
+
+    #[test]
+    fn dim_container_vectors() {
+        use super::{dim_container_dispatch as dd,
+            DimContainer as D, bp_not_unset as nu,
+            bp_is_unset as iu, dim_type_is_undef as un,
+            dim_type_is_false as fa, dim_const_extra as ce,
+            dim_retval_not_reference as nr,
+            dim_retval_not_object as no};
+        assert_eq!(dd(7), D::Array);
+        assert_eq!(dd(10), D::Reference);
+        assert_eq!(dd(6), D::Str);
+        assert_eq!(dd(8), D::Object);
+        assert_eq!(dd(0), D::Empty);
+        assert_eq!(dd(1), D::Empty);
+        assert_eq!(dd(2), D::Empty);
+        assert_eq!(dd(4), D::Other);
+        assert!(nu(1) && !nu(5) && iu(5) && !iu(0));
+        assert!(un(0) && !un(1));
+        assert!(fa(2) && !fa(3));
+        assert!(ce(1, 1) && !ce(1, 0) && !ce(2, 1));
+        assert!(nr(8) && !nr(10));
+        assert!(no(7) && !no(8));
     }
 }
