@@ -34228,13 +34228,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 7243668552610404133;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 7243668552610404133;
         }
     } else {
@@ -34257,13 +34257,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
             match current_block {
                 7243668552610404133 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_CONST == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -40784,13 +40783,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 7224953509777685805;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 7224953509777685805;
         }
     } else {
@@ -40813,13 +40812,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
             match current_block {
                 7224953509777685805 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_TMP_VAR | IS_VAR == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -46984,13 +46982,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 5406952326005695068;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 5406952326005695068;
         }
     } else {
@@ -47013,13 +47011,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
             match current_block {
                 5406952326005695068 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_CV == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -57117,13 +57114,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 11389850968623648701;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 11389850968623648701;
         }
     } else {
@@ -57146,13 +57143,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
             match current_block {
                 11389850968623648701 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_CONST == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -61134,13 +61130,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 14613083453299515588;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 14613083453299515588;
         }
     } else {
@@ -61163,13 +61159,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
             match current_block {
                 14613083453299515588 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_TMP_VAR | IS_VAR == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -64804,13 +64799,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 5807679730712750685;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 5807679730712750685;
         }
     } else {
@@ -64833,13 +64828,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
             match current_block {
                 5807679730712750685 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_CV == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -114402,13 +114396,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 18096222536370274490;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 18096222536370274490;
         }
     } else {
@@ -114431,13 +114425,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
             match current_block {
                 18096222536370274490 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_CONST == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -120804,13 +120797,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 9302129120155729387;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 9302129120155729387;
         }
     } else {
@@ -120833,13 +120826,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
             match current_block {
                 9302129120155729387 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_TMP_VAR | IS_VAR == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -128196,13 +128188,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 14372144362503490621;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 14372144362503490621;
         }
     } else {
@@ -128225,13 +128217,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
             match current_block {
                 14372144362503490621 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_CV == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -143775,13 +143766,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 6446965271713211762;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 6446965271713211762;
         }
     } else {
@@ -143804,13 +143795,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
             match current_block {
                 6446965271713211762 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_CONST == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -155306,13 +155296,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 11680205928505680233;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 11680205928505680233;
         }
     } else {
@@ -155335,13 +155325,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
             match current_block {
                 11680205928505680233 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_TMP_VAR | IS_VAR == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
@@ -171580,13 +171569,13 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
                 != 0
             {
                 result =
-                    ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+                    (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
                 current_block = 4400693856637305014;
             } else {
                 current_block = 11812396948646013369;
             }
         } else {
-            result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t) as ::core::ffi::c_int;
+            result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value)) as ::core::ffi::c_int;
             current_block = 4400693856637305014;
         }
     } else {
@@ -171609,13 +171598,12 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
             match current_block {
                 4400693856637305014 => {}
                 _ => {
-                    result = ((*opline).extended_value & ZEND_ISEMPTY as uint32_t
-                        ^ (*(*(*container).value.obj).handlers)
+                    result = (crate::zend_type_core::isempty_flag_value((*opline).extended_value) ^ (*(*(*container).value.obj).handlers)
                             .has_property
                             .expect("non-null function pointer")(
                             (*container).value.obj as *mut zend_object,
                             name,
-                            ((*opline).extended_value & ZEND_ISEMPTY as uint32_t)
+                            (crate::zend_type_core::isempty_flag_value((*opline).extended_value))
                                 as ::core::ffi::c_int,
                             (if IS_CV == IS_CONST {
                                 ((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
