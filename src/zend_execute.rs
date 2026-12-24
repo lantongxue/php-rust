@@ -78319,9 +78319,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                             3987546579858704325 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -78362,9 +78360,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                     5706756074976664429 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -79043,9 +79039,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                             17361824072236961576 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -79086,9 +79080,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                     10039040677092069627 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -79775,9 +79767,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                             17547914175173039413 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -79818,9 +79808,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                     7733190310342277386 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -80507,9 +80495,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                             7475855232511759433 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -80550,9 +80536,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                     43504605087654633 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -88329,9 +88313,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                             11201919655101921876 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -88372,9 +88354,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                     3389376353282638026 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -89049,9 +89029,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                             566196651944486349 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -89092,9 +89070,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                     5224487792864838618 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -89777,9 +89753,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                             1743723756402639239 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -89820,9 +89794,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                     14807216851948096519 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -90505,9 +90477,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                             10816161249515977565 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -90548,9 +90518,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                     8586458486126453671 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -102090,9 +102058,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                             8869844985448092329 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -102133,9 +102099,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                     3051118359556334663 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -102806,9 +102770,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                             767832370446304598 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -102849,9 +102811,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                     5649744855441165893 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -103530,9 +103490,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                             2092992934395443421 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -103573,9 +103531,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                     6441587744484162986 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -104254,9 +104210,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                             12228254039514853114 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -104297,9 +104251,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                     2400207877537245647 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -110154,9 +110106,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                             9642877097079060721 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -110197,9 +110147,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                     18027772792727332854 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -110874,9 +110822,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                             812546619788082718 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -110917,9 +110863,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                     16297944237160268560 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -111602,9 +111546,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                             11070360554049472163 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -111645,9 +111587,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                     14564683344744521634 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -112330,9 +112270,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                             3289912724129364545 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -112373,9 +112311,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                     15226321247362825295 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -116960,9 +116896,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                             3172880222816903195 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -117003,9 +116937,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                     885684841883064748 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -117676,9 +117608,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                             1677219088614232296 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -117719,9 +117649,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                     14787648730389107147 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -118400,9 +118328,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                             8531595833207411047 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -118443,9 +118369,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                     6771974861070613076 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -119124,9 +119048,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                             18180068205110710461 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -119167,9 +119089,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                     890470364530770654 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -124444,9 +124364,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                             4259460231940094743 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -124487,9 +124405,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                     14879792004485976057 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -125156,9 +125072,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                             14176309374919977764 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -125199,9 +125113,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                     13627895813325243120 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -125876,9 +125788,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                             7755119066623356211 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -125919,9 +125829,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                     16060117088040293266 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -126596,9 +126504,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                             14544290862475145011 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -126639,9 +126545,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                     5623637730695201635 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -136988,9 +136892,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                             7442234060711739975 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -137031,9 +136933,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                     438781388130864122 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -137709,9 +137609,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                             14283757505679943873 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -137752,9 +137650,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                     6270916670822818569 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -138438,9 +138334,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                             18290555376948366429 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -138481,9 +138375,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                     2241438892832871160 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -139167,9 +139059,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                             17743860081399353833 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -139210,9 +139100,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                     10648867156674827383 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -149217,9 +149105,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                             9694074438373391580 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -149260,9 +149146,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                     8007263492134690966 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -149934,9 +149818,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                             6255921110736361036 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -149977,9 +149859,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                     13070577929318793675 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -150659,9 +150539,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                             16578691271300603378 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -150702,9 +150580,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                     14543967631423357910 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -151384,9 +151260,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                             17411539670451030048 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -151427,9 +151301,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                     3368184622625719082 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -165400,9 +165272,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                             7429089577554408931 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -165443,9 +165313,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                     6568629147061780757 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -166113,9 +165981,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                             4740941369322524169 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -166156,9 +166022,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                     13735661713975453700 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -166834,9 +166698,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                             15502856228661322531 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -166877,9 +166739,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                     8125751086800698503 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
@@ -167555,9 +167415,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                             16342885589859593929 => {}
                             _ => {
                                 if (*(*zobj).ce).__set.is_null()
-                                    && (*(*zobj).ce).ce_flags
-                                        & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                        != 0
+                                    && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
@@ -167598,9 +167456,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                     15266318417724179305 => {}
                                     _ => {
                                         if (*(*zobj).ce).__set.is_null()
-                                            && (*(*zobj).ce).ce_flags
-                                                & ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t
-                                                != 0
+                                            && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
                                                 if ((*value).u1.type_info & 0xff00 as uint32_t
