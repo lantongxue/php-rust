@@ -3904,34 +3904,37 @@ pub unsafe extern "C" fn get_active_class_name(
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if !zend_is_executing() {
         if !space.is_null() {
-            *space = b"\0" as *const u8 as *const ::core::ffi::c_char;
+            *space = crate::zend_type_core::active_empty_literal()
+                .as_ptr() as *const ::core::ffi::c_char;
         }
-        return b"\0" as *const u8 as *const ::core::ffi::c_char;
+        return crate::zend_type_core::active_empty_literal()
+            .as_ptr() as *const ::core::ffi::c_char;
     }
     func = zend_active_function();
-    match (*func).type_0 as ::core::ffi::c_int {
-        ZEND_USER_FUNCTION | ZEND_INTERNAL_FUNCTION => {
+    if crate::zend_type_core::active_class_applies(
+        (*func).type_0 as ::core::ffi::c_int,
+    ) {
             let mut ce: *mut zend_class_entry = (*func).common.scope;
             if !space.is_null() {
-                *space = if !ce.is_null() {
-                    b"::\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"\0" as *const u8 as *const ::core::ffi::c_char
-                };
+                *space = crate::zend_type_core::active_class_space_literal(
+                    !ce.is_null(),
+                )
+                .as_ptr() as *const ::core::ffi::c_char;
             }
             return if !ce.is_null() {
                 &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
             } else {
-                b"\0" as *const u8 as *const ::core::ffi::c_char
+                crate::zend_type_core::active_empty_literal().as_ptr()
+                    as *const ::core::ffi::c_char
             };
-        }
-        _ => {
+    } else {
             if !space.is_null() {
-                *space = b"\0" as *const u8 as *const ::core::ffi::c_char;
+                *space = crate::zend_type_core::active_empty_literal()
+                    .as_ptr() as *const ::core::ffi::c_char;
             }
-            return b"\0" as *const u8 as *const ::core::ffi::c_char;
-        }
-    };
+            return crate::zend_type_core::active_empty_literal()
+                .as_ptr() as *const ::core::ffi::c_char;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn get_active_function_name() -> *const ::core::ffi::c_char {
@@ -3940,19 +3943,20 @@ pub unsafe extern "C" fn get_active_function_name() -> *const ::core::ffi::c_cha
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     func = zend_active_function();
-    match (*func).type_0 as ::core::ffi::c_int {
-        ZEND_USER_FUNCTION => {
-            let mut function_name: *mut zend_string = (*func).common.function_name;
-            if !function_name.is_null() {
-                return &raw mut (*function_name).val as *mut ::core::ffi::c_char;
-            } else {
-                return b"main\0" as *const u8 as *const ::core::ffi::c_char;
-            }
-        }
-        ZEND_INTERNAL_FUNCTION => {
+    match crate::zend_type_core::active_function_name_decision(
+        (*func).type_0 as ::core::ffi::c_int,
+        !(*func).common.function_name.is_null(),
+    ) {
+        crate::zend_type_core::ActiveFunctionName::Name => {
             return &raw mut (*(*func).common.function_name).val as *mut ::core::ffi::c_char;
         }
-        _ => return ::core::ptr::null::<::core::ffi::c_char>(),
+        crate::zend_type_core::ActiveFunctionName::Main => {
+            return crate::zend_type_core::active_main_literal().as_ptr()
+                as *const ::core::ffi::c_char;
+        }
+        crate::zend_type_core::ActiveFunctionName::Null => {
+            return ::core::ptr::null::<::core::ffi::c_char>();
+        }
     };
 }
 #[no_mangle]
@@ -3962,9 +3966,9 @@ pub unsafe extern "C" fn zend_active_function_ex(
     let mut func: *mut zend_function = (*execute_data).func;
     if (*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
         let mut op: *const zend_op = (*execute_data).opline as *const zend_op;
-        if (*op).opcode as ::core::ffi::c_int >= ZEND_FRAMELESS_ICALL_0
-            && (*op).opcode as ::core::ffi::c_int <= ZEND_FRAMELESS_ICALL_3
-        {
+        if crate::zend_type_core::frameless_icall_opcode(
+            (*op).opcode as ::core::ffi::c_int,
+        ) {
             func = *zend_flf_functions.offset((*op).extended_value as isize);
         }
     }
@@ -3978,21 +3982,32 @@ pub unsafe extern "C" fn get_active_function_or_method_name() -> *mut zend_strin
 pub unsafe extern "C" fn get_function_or_method_name(
     mut func: *const zend_function,
 ) -> *mut zend_string {
-    if !(*func).common.scope.is_null() && !(*func).common.function_name.is_null() {
-        return zend_create_member_string(
-            (*(*func).common.scope).name,
-            (*func).common.function_name,
-        );
+    match crate::zend_type_core::function_or_method_name_decision(
+        !(*func).common.scope.is_null(),
+        !(*func).common.function_name.is_null(),
+    ) {
+        crate::zend_type_core::FunctionOrMethodName::Member => {
+            return zend_create_member_string(
+                (*(*func).common.scope).name,
+                (*func).common.function_name,
+            );
+        }
+        crate::zend_type_core::FunctionOrMethodName::Name => {
+            return zend_string_copy((*func).common.function_name as *mut zend_string)
+                as *mut zend_string;
+        }
+        crate::zend_type_core::FunctionOrMethodName::Main => {
+            return zend_string_init(
+                crate::zend_type_core::active_main_literal().as_ptr()
+                    as *const ::core::ffi::c_char,
+                strlen(
+                    crate::zend_type_core::active_main_literal().as_ptr()
+                        as *const ::core::ffi::c_char,
+                ),
+                0 as ::core::ffi::c_int != 0,
+            ) as *mut zend_string;
+        }
     }
-    return if !(*func).common.function_name.is_null() {
-        zend_string_copy((*func).common.function_name as *mut zend_string) as *mut zend_string
-    } else {
-        zend_string_init(
-            b"main\0" as *const u8 as *const ::core::ffi::c_char,
-            strlen(b"main\0" as *const u8 as *const ::core::ffi::c_char),
-            0 as ::core::ffi::c_int != 0,
-        ) as *mut zend_string
-    };
 }
 #[no_mangle]
 pub unsafe extern "C" fn get_active_function_arg_name(
@@ -4009,12 +4024,21 @@ pub unsafe extern "C" fn get_function_arg_name(
     mut func: *const zend_function,
     mut arg_num: uint32_t,
 ) -> *const ::core::ffi::c_char {
-    if func.is_null() || arg_num == 0 as uint32_t || (*func).common.num_args < arg_num {
+    if crate::zend_type_core::arg_name_rejected(
+        func.is_null(),
+        arg_num,
+        if func.is_null() {
+            0 as uint32_t
+        } else {
+            (*func).common.num_args
+        },
+    ) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
-    if (*func).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
-        || (*func).common.fn_flags & ZEND_ACC_USER_ARG_INFO as uint32_t != 0
-    {
+    if crate::zend_type_core::arg_name_user_info(
+        (*func).type_0 as ::core::ffi::c_int,
+        (*func).common.fn_flags,
+    ) {
         return &raw mut (*(*(*func)
             .common
             .arg_info

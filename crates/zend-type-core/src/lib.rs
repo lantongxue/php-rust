@@ -3944,6 +3944,59 @@ pub fn activate_clear_map_ptr(map_ptr_last: usize) -> bool {
     map_ptr_last != 0
 }
 
+
+/// zend_execute_API.c active-name decisions: class name
+/// applies to user (2) and internal (1) functions, space
+/// is "::" only with a scope; function name is the name,
+/// "main" for a nameless user function, null otherwise;
+/// frameless icall opcodes are 204..=207; member string
+/// needs scope and name; arg name rejects a null function,
+/// arg 0 and arg past num_args, and reads user arg_info
+/// for user functions or the USER_ARG_INFO flag (1<<26).
+pub fn active_class_applies(func_type: i32) -> bool {
+    func_type == 2 || func_type == 1
+}
+pub fn active_class_space_literal(has_scope: bool)
+    -> &'static [u8] {
+    if has_scope { b"::\0" } else { b"\0" }
+}
+pub fn active_empty_literal() -> &'static [u8] { b"\0" }
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ActiveFunctionName { Name, Main, Null }
+pub fn active_function_name_decision(func_type: i32,
+    has_name: bool) -> ActiveFunctionName {
+    match func_type {
+        2 if has_name => ActiveFunctionName::Name,
+        2 => ActiveFunctionName::Main,
+        1 => ActiveFunctionName::Name,
+        _ => ActiveFunctionName::Null,
+    }
+}
+pub fn active_main_literal() -> &'static [u8] { b"main\0" }
+pub fn frameless_icall_opcode(opcode: i32) -> bool {
+    (204..=207).contains(&opcode)
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FunctionOrMethodName { Member, Name, Main }
+pub fn function_or_method_name_decision(has_scope: bool,
+    has_name: bool) -> FunctionOrMethodName {
+    if has_scope && has_name {
+        FunctionOrMethodName::Member
+    } else if has_name {
+        FunctionOrMethodName::Name
+    } else {
+        FunctionOrMethodName::Main
+    }
+}
+pub fn arg_name_rejected(func_is_null: bool, arg_num: u32,
+    num_args: u32) -> bool {
+    func_is_null || arg_num == 0 || num_args < arg_num
+}
+pub fn arg_name_user_info(func_type: i32, fn_flags: u32)
+    -> bool {
+    func_type == 2 || fn_flags & (1 << 26) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5872,5 +5925,36 @@ mod tests {
         assert_eq!(vl(0, 0, 0, 0), 20);
         assert_eq!(vf(), b"    with %s v%s, %s, by %s\n\0");
         assert!(a(1) && a(99) && !a(0));
+    }
+
+    #[test]
+    fn active_name_vectors() {
+        use super::{active_class_applies as ca,
+            active_class_space_literal as sp,
+            active_empty_literal as em,
+            active_function_name_decision as fn_,
+            ActiveFunctionName as AF,
+            active_main_literal as mn,
+            frameless_icall_opcode as fl,
+            function_or_method_name_decision as fm,
+            FunctionOrMethodName as FM,
+            arg_name_rejected as ar,
+            arg_name_user_info as au};
+        assert!(ca(2) && ca(1) && !ca(0) && !ca(3));
+        assert_eq!(sp(true), b"::\0");
+        assert_eq!(sp(false), b"\0");
+        assert_eq!(em(), b"\0");
+        assert_eq!(fn_(2, true), AF::Name);
+        assert_eq!(fn_(2, false), AF::Main);
+        assert_eq!(fn_(1, false), AF::Name);
+        assert_eq!(fn_(0, true), AF::Null);
+        assert_eq!(mn(), b"main\0");
+        assert!(fl(204) && fl(207) && !fl(203) && !fl(208));
+        assert_eq!(fm(true, true), FM::Member);
+        assert_eq!(fm(false, true), FM::Name);
+        assert_eq!(fm(true, false), FM::Main);
+        assert!(ar(true, 1, 1) && ar(false, 0, 1));
+        assert!(ar(false, 2, 1) && !ar(false, 1, 1));
+        assert!(au(2, 0) && au(1, 1 << 26) && !au(1, 0));
     }
 }
