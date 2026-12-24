@@ -21953,3 +21953,265 @@ only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 590 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 10. Translated
+zend_jit_ir.c:11498-12581 (1,084 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 23,352 lines): zend_jit_bind_global,
+zend_jit_free, zend_jit_echo,
+zend_jit_strlen, zend_jit_count,
+zend_jit_in_array, zend_jit_rope,
+zend_jit_zval_copy_deref_reg,
+zend_jit_zval_copy_deref,
+zend_jit_fetch_dimension_address_inner.
+New constants: BP_VAR_R/W/RW/IS/UNSET,
+MAY_BE_ARRAY_PACKED/NUMERIC_HASH/
+KEY_LONG, MAY_BE_PACKED_GUARD, HT_MAX_SIZE,
+Z_TYPE_FLAGS_MASK, IS_STRING_EX,
+ZEND_FE_FREE/ROPE_INIT/ROPE_END,
+EG symbol_table offsets (304/320/328),
+SIZEOF_BUCKET/BUCKET_KEY_OFFSET,
+HashTable u.flags/arData/arPacked/nNumUsed
+offsets, zend_string len/val offsets,
+zval u2.fe_iter_idx offset (all measured);
+BP_JIT_IS type c_int -> u32 (no other
+uses). Deferred loud abort stubs, recorded:
+zend_jit_fetch_global_helper,
+zend_jit_rope_end,
+zend_jit_undefined_long_key_ex,
+zend_jit_hash_index_lookup_rw,
+zend_jit_hash_index_lookup_rw_no_packed,
+zend_jit_symtable_find,
+zend_jit_symtable_lookup_rw,
+zend_jit_symtable_lookup_w,
+zend_jit_hash_lookup_rw,
+zend_jit_fetch_dim_r_helper,
+zend_jit_fetch_dim_isset_helper,
+zend_jit_fetch_dim_is_helper,
+zend_jit_fetch_dim_rw_helper,
+zend_jit_fetch_dim_w_helper,
+zend_jit_assign_dim_fetch_w_helper
+(helpers/vm_helpers chunks; builders only
+take their addresses). Real externs:
+zend_write (function-pointer variable,
+zend.h:343; ir_CONST_FUNC bakes in its
+current value), zend_hash_find (chunk 8),
+zend_hash_find_known_hash, zend_hash_lookup,
+zend_hash_index_find, _zend_hash_index_find,
+zend_hash_iterator_del;
+zend_hash_num_elements is a static inline
+upstream (ht->nNumOfElements), defined
+locally the same way. Preserved upstream
+quirks: bind_global emits the ZVAL_REF
+store twice when both mask blocks run;
+free names the fe_iter_idx == -1 test
+if_exists; in_array comment says
+zend_hash_find_ex but code calls
+zend_hash_find/known_hash; count runs the
+may_throw check even on the IS_CONST path;
+fetch_dimension_address_inner if_type
+init IS_UNUSED, reset to IS_UNDEF in the
+other-type branch, BP_JIT_IS dead-code
+branch kept. JIT still degraded-disabled,
+no fake enable.
+Probe: 96 new jitir10 scenarios
+(bind_global info matrix, free/FE_FREE,
+echo const/tmp/cv, strlen/count const/reg/
+cv, in_array plain/const/exit/smart-branch,
+rope init/add/end, zval_copy_deref_reg
+long/double, zval_copy_deref mem/reg,
+fetch_dimension_address_inner 57 scenarios:
+long packed/numeric/both x R/IS/RW/W/
+UNSET/JIT_IS, const dim, range, long|string,
+string const/non-const, other-type helpers,
+exits, result_type_guard, of_ref tail,
+dead BP_JIT_IS; NOT run: hot-trace
+exit-point paths, fetch_dim_inner hot
+BP_VAR_R with no exit_addr and
+MAY_BE_PACKED_GUARD, which need live trace
+state the probe does not fabricate; probe
+stub semantics both sides:
+zend_hash_num_elements functional reading
+nNumOfElements@28, zend_hash_find always
+NULL, deferred helpers loud abort),
+C/Rust output 62,931 lines byte-identical
+(md5 6992997bceece1dd49ce21f0ebb020e6
+both). Probe incidents recorded: reg
+scenarios need ra setup (jit_set_Z_LVAL/
+jit_Z_LVAL deref jj.ra), smart-branch
+needs predecessor setup both sides (Rust
+unreachable!() where C ZEND_UNREACHABLE
+fell through), copy_deref_reg vals print
+split from the call (C printf argument
+evaluation read vals before the call),
+dim reg scenario sets var_info[3] to
+MAY_BE_LONG (C hit ZEND_UNREACHABLE with
+type 0). Splice fix: duplicate
+ZEND_ASSIGN_DIM constant removed (already
+defined chunk 5).
+VPS validate-main full (label r590,
+LOCK_WAIT_SECS=65): incremental
+four-binary build 108s, cdylib 0s, local
+tests first run 1,219/1,221 (A 791/793
+incl. new e2e round590_jit_zend_jit_ir_
+chunk10 passing, B 339/339, small 89/89;
+the 2 failures are the two known
+environment diffs, cli-server bad-address
+wording and enchant provider order),
+.phpt 19 chunks 1,263s, merge assertion
+22,765/22,804 (uncovered 39 com_dotnet
+only, explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298,
+rust-only 7 first run (the rounds
+567-589 list: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs prev
+merged in/out all empty. VPS disk 21G
+free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_ir chunk 11 from line 12582
+(zend_jit_ir.c remaining ~5,625 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
+
+Round 591 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 11. Translated
+zend_jit_ir.c:12582-13828 (1,247 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 26,041 lines):
+zend_jit_fetch_dim_read,
+zend_jit_prepare_array_update,
+zend_jit_fetch_dim,
+zend_jit_isset_isempty_dim,
+zend_jit_assign_dim,
+zend_jit_assign_dim_op; plus
+zend_jit_may_avoid_refcounting pulled
+forward from zend_jit.c:511-547.
+New constants: ZEND_FETCH_DIM_R/OBJ_R/
+DIM_W/DIM_RW/DIM_FUNC_ARG/OBJ_FUNC_ARG/
+DIM_UNSET, ZEND_ISSET_ISEMPTY_DIM_OBJ,
+ZEND_OP_DATA, ZEND_FETCH_LIST_W,
+ZEND_ISEMPTY, ZEND_EXTRA_VALUE,
+MAY_HAVE_DTOR,
+SSA_VAR_INFO_AVOID_REFCOUNTING_BIT;
+_ir_call_4 added to imports. Deferred loud
+abort stubs (helpers chunk; only their
+addresses are taken):
+zend_jit_fetch_dim_str_offset_r_helper,
+zend_jit_fetch_dim_str_r_helper,
+zend_jit_fetch_dim_str_is_helper,
+zend_jit_fetch_dim_obj_r_helper,
+zend_jit_fetch_dim_obj_is_helper,
+zend_jit_fetch_dim_obj_w_helper,
+zend_jit_fetch_dim_obj_rw_helper,
+zend_jit_invalid_array_use,
+zend_jit_invalid_array_access,
+zend_jit_prepare_assign_dim_ref,
+zend_jit_zval_array_dup,
+zend_jit_isset_dim_helper,
+zend_jit_assign_dim_helper,
+zend_jit_assign_dim_op_helper. Real
+externs: zend_hash_next_index_insert
+(address only), zend_array_element_type
+(called at JIT-compile time).
+Preserved upstream quirks: fetch_dim_read
+not-found exit setup restores result stack
+info before the exit-addr check and returns
+0 without restoring the op1 stack reg;
+if_type reset to IS_UNDEF not IR_UNUSED;
+empty Z_MODE(res_addr) != IS_REG branch;
+RC-inference block kept unconditional
+(macro defined in this build);
+may_avoid_refcounting fallthroughs merged
+into following arms with guard first;
+isset false path merges unconditionally;
+commented-out FETCH_DIM_UNSET case kept.
+JIT still degraded-disabled, no fake
+enable.
+Probe: 70 new jitir11 scenarios
+(may_avoid_refcounting opcode matrix,
+zend_array_element_type functional matrix
+both sides, fetch_dim_read array/string/
+object/invalid/undef/ref/of_ref/list/is
+matrix, prepare_array_update ref/rc/
+undef-null matrix, fetch_dim W/RW/UNSET/
+LIST_W/append/object/const, isset array/
+string/object/smart-branch with
+predecessor setup/exit_addr,
+assign_dim append/object/result/const,
+assign_dim_op add/sub-append/bw_or/
+concat/object/ref-elem/undef; NOT run:
+hot-trace exit-point paths -- fetch_dim_read
+hot non-concrete guard and result_type_guard
+block, assign_dim hot undef-val guard,
+assign_dim_op dim_type not-found exit --
+which need live trace state the probe does
+not fabricate), C/Rust output 66,134 lines
+byte-identical (md5
+76d03b61cc675599656b9721f40ebf70 both).
+Probe incidents recorded: smart-branch
+labels are block indices (1/2 with
+predecessor setup, not 11/22; Rust
+unreachable!() where C fell through),
+assign_dim_op dim_type IS_LONG triggered
+the not-found exit-point path (segfault in
+zend_jit_trace_get_exit_point), scenarios
+use IS_UNKNOWN, classify name for
+zend_jit_assign_op_to_typed_ref aligned to
+the earlier chunk's assign_op_typed_ref.
+VPS validate-main full (label r591,
+LOCK_WAIT_SECS=56; local polling process
+killed by a runtime restart, remote
+validate ran to completion, numbers read
+from the VPS log): incremental
+four-binary build 96s, cdylib 0s, local
+tests first run 1,220/1,222 (A 792/794
+incl. new e2e round591_jit_zend_jit_ir_
+chunk11 passing, B 339/339, small 89/89;
+the 2 failures are the two known
+environment diffs, cli-server bad-address
+wording and enchant provider order),
+.phpt 19 chunks 1,178s, merge assertion
+22,765/22,804 (uncovered 39 com_dotnet
+only, explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298,
+rust-only 7 first run (the rounds
+567-590 list: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs prev
+merged in/out all empty. VPS disk 20G
+free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_ir chunk 12 from line 13830
+(zend_jit_ir.c remaining ~4,378 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
