@@ -10,51 +10,52 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 597 轮）
+## 当前状态（2026-12-25，第 598 轮）
 
-- 第 597 轮完成：**OPcache JIT——
-  zend_jit_trace 主函数 chunk**（JIT 本身仍
-  降级禁用，不假装启用）。
-  zend_jit_trace.c 4123-7439 行（3,317 行 C，
-  整个 zend_jit_trace 函数）忠实翻译进
+- 第 598 轮完成：**OPcache JIT——
+  zend_jit_trace.c 尾段，文件齐全**
+  （JIT 本身仍降级禁用，不假装启用）。
+  zend_jit_trace.c 7440-9081 行（1,642 行 C）
+  忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 57,088 行）：prologue、build_tssa
-  接入、trace name/start、寄存器分配与
-  frame 初始化、INLINE 前置段与主循环
-  switch 全部 arm、handler fallback、
-  done 段、ENTER/BACK/END/INIT_CALL/
-  DO_ICALL 记录、finish 段、
-  jit_failure/jit_cleanup 与 bailout
-  清理；zend_ssa_cv_info、zend_may_overflow、
-  zend_jit_reset_dirty_func_infos 自
-  zend_jit.c 提前真身，本块无延后 stub
-  （dump_trace 仍延后到文件尾段）。
-  单元探针扩 trace4 4 场景，与 C 版
-  逐字节一致（89,104 行；未跑路径
+  （现 61,835 行）：escape_name/exit_to_vm、
+  compile_root_trace、stop/blacklist 辅助、
+  blacklist_function 真身、is_bad_root、
+  dump_trace 真身（替换 abort stub）、
+  dump_ref_snapshot/dump_exit_info、
+  trace_hot_root/hot_side 真身、
+  blacklist_trace_exit、exit_is_bad/hot、
+  compile_side_trace、trace_exit 真身、
+  trace_supported、setup/restart hot
+  counters、init/reset/free/restart caches。
+  zend_jit_trace.c 就此全译。延后：
+  zend_jit_trace_execute 响亮 abort stub
+  （vm_helpers 块替换）、unprotect/protect
+  仍 shim（zend_jit.c 块替换）。
+  单元探针扩 trace5 23 场景，与 C 版
+  逐字节一致（89,327 行；未跑路径
   NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 93 秒，本地测试
-  首跑 1,226/1,228（A 798/800、
+  增量四二进制构建 91 秒，本地测试
+  首跑 1,227/1,229（A 799/801、
   B 339/339、小目标 89/89；失败为
   cli-server 坏地址文案、enchant
   provider 顺序两个已知环境差异）。
-  VPS 盘剩 19G/39G（target 1.9G）。
+  VPS 盘剩 18G/39G（target 1.9G）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,098 秒）：C 版 20,237 过 / 295 失败 /
+  1,107 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-596 轮
+  Rust 独有失败首跑 **7**（第 567-597 轮
   同一名单：6 个 mysqli ghsa 假服务器
   已知抖动类 + 1 个 cli-server IPv4
   错误文案环境差异），oracle 独有 4，
   双边同失败 291；与上一轮 merged 相比
   进出全空。
-- 下一步：zend_jit_trace.c 尾段约 1,642 行
-  （7440-9081，含 dump_trace 真身替换
-  abort stub）；其后 zend_jit.c 4,139、
-  zend_jit_vm_helpers.c 1,427、
+- 下一步：zend_jit.c 4,139 行；
+  其后 zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498 + vm_helpers
   ABI + tls/protect 生命周期，仍在降级
   禁用之后，真启用验收在其后；phpinfo
