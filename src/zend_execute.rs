@@ -85180,8 +85180,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
                         b"Cannot unset offset in a non-array variable\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                } else if (zval_get_type(container) as ::core::ffi::c_int
-                    == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+                } else if (crate::zend_type_core::zval_type_is_false(zval_get_type(container) as ::core::ffi::c_int)) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -93407,8 +93406,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
                         b"Cannot unset offset in a non-array variable\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                } else if (zval_get_type(container) as ::core::ffi::c_int
-                    == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+                } else if (crate::zend_type_core::zval_type_is_false(zval_get_type(container) as ::core::ffi::c_int)) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -107249,8 +107247,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
                         b"Cannot unset offset in a non-array variable\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                } else if (zval_get_type(container) as ::core::ffi::c_int
-                    == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+                } else if (crate::zend_type_core::zval_type_is_false(zval_get_type(container) as ::core::ffi::c_int)) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -142913,8 +142910,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
                         b"Cannot unset offset in a non-array variable\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                } else if (zval_get_type(container) as ::core::ffi::c_int
-                    == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+                } else if (crate::zend_type_core::zval_type_is_false(zval_get_type(container) as ::core::ffi::c_int)) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -154390,8 +154386,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
                         b"Cannot unset offset in a non-array variable\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                } else if (zval_get_type(container) as ::core::ffi::c_int
-                    == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+                } else if (crate::zend_type_core::zval_type_is_false(zval_get_type(container) as ::core::ffi::c_int)) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -170637,8 +170632,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
                         b"Cannot unset offset in a non-array variable\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                } else if (zval_get_type(container) as ::core::ffi::c_int
-                    == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+                } else if (crate::zend_type_core::zval_type_is_false(zval_get_type(container) as ::core::ffi::c_int)) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
