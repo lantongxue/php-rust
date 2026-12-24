@@ -894,6 +894,7 @@ pub struct ir_ctx {
     pub stack_frame_size: i32,
     pub call_stack_size: i32,
     pub used_preserved_regs: u64,
+    pub ret_slot: i32,
     pub rodata_offset: u32,
     pub jmp_table_offset: u32,
     pub entries_count: u32,
