@@ -5726,6 +5726,21 @@ pub fn call_info_release_this(call_info: u32) -> bool {
     call_info & (1 << 22) != 0
 }
 
+
+/// zend_execute.c INIT_FCALL* handler decisions: on a
+/// run-time-cache miss a user function (type 2) whose
+/// run_time_cache slot is still null gets it
+/// initialised; the slot pointer's low bit tags a
+/// map_ptr_base-relative offset instead of a direct
+/// pointer.
+pub fn init_fcall_needs_rtc(func_type: i32,
+    rtc_is_null: bool) -> bool {
+    func_type == 2 && rtc_is_null
+}
+pub fn ptr_is_map_tagged(ptr: usize) -> bool {
+    ptr & 1 != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8618,5 +8633,15 @@ mod tests {
         use super::call_info_release_this as rt;
         assert!(rt(1 << 22) && rt((1 << 22) | 1));
         assert!(!rt(1 << 21) && !rt(0));
+    }
+
+    #[test]
+    fn init_fcall_vectors() {
+        use super::{init_fcall_needs_rtc as nr,
+            ptr_is_map_tagged as mt};
+        assert!(nr(2, true));
+        assert!(!nr(2, false) && !nr(1, true));
+        assert!(mt(1) && mt(0x101));
+        assert!(!mt(0) && !mt(0x100));
     }
 }

@@ -23125,22 +23125,19 @@ unsafe extern "C" fn ZEND_INIT_FCALL_BY_NAME_SPEC_CONST_HANDLER(
             return zend_undefined_function_helper_SPEC(execute_data, opline);
         }
         fbc = (*func).value.func as *mut zend_function;
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
-                & 1 as ::core::ffi::c_long as uintptr_t
-                != 0
-            {
+        if crate::zend_type_core::init_fcall_needs_rtc(
+            (*fbc).type_0 as ::core::ffi::c_int,
+            (if crate::zend_type_core::ptr_is_map_tagged(
+                (*fbc).op_array.run_time_cache__ptr as uintptr_t,
+            ) {
                 *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
                 (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache(&raw mut (*fbc).op_array);
         }
         let ref mut fresh196 = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
@@ -23294,22 +23291,19 @@ unsafe extern "C" fn ZEND_INIT_NS_FCALL_BY_NAME_SPEC_CONST_HANDLER(
             }
         }
         fbc = (*func).value.func as *mut zend_function;
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
-                & 1 as ::core::ffi::c_long as uintptr_t
-                != 0
-            {
+        if crate::zend_type_core::init_fcall_needs_rtc(
+            (*fbc).type_0 as ::core::ffi::c_int,
+            (if crate::zend_type_core::ptr_is_map_tagged(
+                (*fbc).op_array.run_time_cache__ptr as uintptr_t,
+            ) {
                 *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
                 (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache(&raw mut (*fbc).op_array);
         }
         let ref mut fresh191 = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
@@ -23346,22 +23340,19 @@ unsafe extern "C" fn ZEND_INIT_FCALL_SPEC_CONST_HANDLER(
         func = zend_hash_find_known_hash(executor_globals.function_table, (*fname).value.str_0)
             as *mut zval;
         fbc = (*func).value.func as *mut zend_function;
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
-                & 1 as ::core::ffi::c_long as uintptr_t
-                != 0
-            {
+        if crate::zend_type_core::init_fcall_needs_rtc(
+            (*fbc).type_0 as ::core::ffi::c_int,
+            (if crate::zend_type_core::ptr_is_map_tagged(
+                (*fbc).op_array.run_time_cache__ptr as uintptr_t,
+            ) {
                 *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*fbc).op_array.run_time_cache__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
                 (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache(&raw mut (*fbc).op_array);
         }
         let ref mut fresh195 = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
