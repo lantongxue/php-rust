@@ -7465,7 +7465,7 @@ unsafe extern "C" fn zend_pre_incdec_property_zval(
         }
     } else {
         let mut current_block_21: u64;
-        if zval_get_type(prop) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(prop) as ::core::ffi::c_int) {
             let mut ref_0: *mut zend_reference = (*prop).value.ref_0;
             prop = &raw mut (*(*prop).value.ref_0).val as *mut zval;
             if !(*ref_0).sources.ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -7548,7 +7548,7 @@ unsafe extern "C" fn zend_post_incdec_property_zval(
             (*__z_0).u1.type_info = IS_LONG as uint32_t;
         }
     } else {
-        if zval_get_type(prop) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(prop) as ::core::ffi::c_int) {
             let mut ref_0: *mut zend_reference = (*prop).value.ref_0;
             prop = &raw mut (*(*prop).value.ref_0).val as *mut zval;
             if !(*ref_0).sources.ptr.is_null() {
@@ -9628,7 +9628,7 @@ unsafe extern "C" fn zend_find_array_dim_slow(
             hval = (*(*offset).value.res).handle as zend_ulong;
             current_block = 6209948631852464276;
         } else {
-            if zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF {
+            if crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int) {
                 _zval_undefined_op2(execute_data);
             } else {
                 zend_illegal_array_offset_isset(offset);
@@ -9910,10 +9910,10 @@ unsafe extern "C" fn zend_array_key_exists_error(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    if zval_get_type(key) as ::core::ffi::c_int == IS_UNDEF {
+    if crate::zend_type_core::ztype_is_undef(zval_get_type(key) as ::core::ffi::c_int) {
         _zval_undefined_op1(execute_data);
     }
-    if zval_get_type(subject) as ::core::ffi::c_int == IS_UNDEF {
+    if crate::zend_type_core::ztype_is_undef(zval_get_type(subject) as ::core::ffi::c_int) {
         _zval_undefined_op2(execute_data);
     }
     if executor_globals.exception.is_null() {
@@ -9927,7 +9927,7 @@ unsafe extern "C" fn zend_array_key_exists_error(
 #[inline(always)]
 unsafe extern "C" fn promotes_to_array(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int <= IS_FALSE
-        || zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+        || crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*val).value.ref_0).val) as ::core::ffi::c_int <= IS_FALSE;
 }
 #[inline(always)]
@@ -9994,7 +9994,7 @@ unsafe extern "C" fn zend_handle_fetch_obj_flags(
         1 => {
             if zval_get_type(ptr) as ::core::ffi::c_int != IS_REFERENCE {
                 if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
-                    if zval_get_type(ptr) as ::core::ffi::c_int == IS_UNDEF {
+                    if crate::zend_type_core::ztype_is_undef(zval_get_type(ptr) as ::core::ffi::c_int) {
                         if !crate::zend_type_core::type_mask_bit_set((*prop_info).type_0.type_mask, _ZEND_TYPE_NULLABLE_BIT as uint32_t)
                         {
                             zend_throw_access_uninit_prop_by_ref_error(prop_info);
@@ -11179,7 +11179,7 @@ pub unsafe extern "C" fn zend_assign_to_typed_ref_ex(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut ref_0: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
-    if zval_get_type(orig_value) as ::core::ffi::c_int == IS_REFERENCE {
+    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_value) as ::core::ffi::c_int) {
         ref_0 = (*orig_value).value.counted;
         orig_value = &raw mut (*(*orig_value).value.ref_0).val as *mut zval;
     }
@@ -11331,7 +11331,7 @@ pub unsafe extern "C" fn zend_verify_prop_assignable_by_ref_ex(
     mut context: zend_verify_prop_assignable_by_ref_context,
 ) -> bool {
     let mut val: *mut zval = orig_val;
-    if zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+    if crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
         && !(*(*val).value.ref_0).sources.ptr.is_null()
     {
         let mut result: ::core::ffi::c_int = 0;
@@ -13836,7 +13836,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
         while i < num_args {
             let mut arg: *mut zval = (call as *mut zval)
                 .offset((ZEND_CALL_FRAME_SLOT + i as ::core::ffi::c_int) as isize);
-            if zval_get_type(arg) as ::core::ffi::c_int == IS_UNDEF {
+            if crate::zend_type_core::ztype_is_undef(zval_get_type(arg) as ::core::ffi::c_int) {
                 let mut opline: *mut zend_op =
                     (*op_array).opcodes.offset(i as isize) as *mut zend_op;
                 if crate::zend_type_core::opcode_is_recv_init(
@@ -13967,7 +13967,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
         while i_0 < num_args_0 {
             let mut arg_0: *mut zval = (call as *mut zval)
                 .offset((ZEND_CALL_FRAME_SLOT + i_0 as ::core::ffi::c_int) as isize);
-            if zval_get_type(arg_0) as ::core::ffi::c_int == IS_UNDEF {
+            if crate::zend_type_core::ztype_is_undef(zval_get_type(arg_0) as ::core::ffi::c_int) {
                 let mut arg_info: *mut zend_internal_arg_info =
                     (*fbc).internal_function.arg_info.offset(i_0 as isize)
                         as *mut zend_internal_arg_info;
@@ -18727,7 +18727,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                         __h = (*_p).h;
                         __key = (*_p).key as *mut zend_string;
                         if 0 as ::core::ffi::c_int != 0
-                            && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
+                            && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z) as ::core::ffi::c_int)
                         {
                             _z = (*_z).value.zv as *mut zval;
                         }
@@ -18805,7 +18805,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                     __h_0 = (*_p_0).h;
                     __key_0 = (*_p_0).key as *mut zend_string;
                     if 0 as ::core::ffi::c_int != 0
-                        && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+                        && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z_0) as ::core::ffi::c_int)
                     {
                         _z_0 = (*_z_0).value.zv as *mut zval;
                     }
@@ -18868,7 +18868,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                         arg_num,
                         ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
                     ) {
-                        if zval_get_type(arg) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(arg) as ::core::ffi::c_int) {
                             zval_addref_p(arg as *mut zval);
                             let mut __z_2: *mut zval = top;
                             (*__z_2).value.ref_0 = (*arg).value.ref_0;
@@ -19819,7 +19819,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
         != 0
     {
         if crate::zend_type_core::operand_is_var_or_cv((*opline).op1_type as ::core::ffi::c_int)
-            && zval_get_type(args) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(args) as ::core::ffi::c_int)
         {
             args = &raw mut (*(*args).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_array(zval_get_type(args) as ::core::ffi::c_int))
@@ -19968,7 +19968,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                                     must_wrap = 1 as ::core::ffi::c_int != 0;
                                 }
                             }
-                        } else if zval_get_type(arg) as ::core::ffi::c_int == IS_REFERENCE
+                        } else if crate::zend_type_core::zval_type_is_reference(zval_get_type(arg) as ::core::ffi::c_int)
                             && (*(*(*execute_data).call).func).common.fn_flags
                                 & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t
                                 == 0
@@ -20193,7 +20193,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
                 if 0 as ::core::ffi::c_int != 0
-                    && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+                    && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z_0) as ::core::ffi::c_int)
                 {
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
@@ -20259,7 +20259,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                             must_wrap_0 = 1 as ::core::ffi::c_int != 0;
                         }
                     }
-                } else if zval_get_type(arg) as ::core::ffi::c_int == IS_REFERENCE
+                } else if crate::zend_type_core::zval_type_is_reference(zval_get_type(arg) as ::core::ffi::c_int)
                     && (*(*(*execute_data).call).func).common.fn_flags
                         & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t
                         == 0
@@ -20659,7 +20659,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
                         __h = (*_p).h;
                         __key = (*_p).key as *mut zend_string;
                         if 0 as ::core::ffi::c_int != 0
-                            && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+                            && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z_0) as ::core::ffi::c_int)
                         {
                             _z_0 = (*_z_0).value.zv as *mut zval;
                         }
@@ -21284,7 +21284,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_STATIC_PROP_SPEC_HANDLER(
     if crate::zend_type_core::isset_mode((*opline).extended_value) {
         result = crate::zend_type_core::ptr_is_present(value.is_null())
             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                 || zval_get_type(&raw mut (*(*value).value.ref_0).val) as ::core::ffi::c_int
                     != IS_NULL);
     } else {
@@ -23775,7 +23775,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
             while _p != _end as *mut Bucket {
                 let mut _z: *mut zval = &raw mut (*_p).val;
                 if 0 as ::core::ffi::c_int != 0
-                    && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
+                    && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z) as ::core::ffi::c_int)
                 {
                     _z = (*_z).value.zv as *mut zval;
                 }
@@ -23839,7 +23839,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
             while _p_0 != _end_0 as *mut Bucket {
                 let mut _z_0: *mut zval = &raw mut (*_p_0).val;
                 if 0 as ::core::ffi::c_int != 0
-                    && zval_get_type(_z_0) as ::core::ffi::c_int == IS_INDIRECT
+                    && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z_0) as ::core::ffi::c_int)
                 {
                     _z_0 = (*_z_0).value.zv as *mut zval;
                 }
@@ -25085,7 +25085,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
         retval_ptr = zend_get_bad_ptr() as *mut zval;
         if IS_CONST == IS_VAR {
             if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int))
             {
                 zend_error(
                     E_NOTICE,
@@ -25208,7 +25208,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
             11739054925370445424 => {}
             _ => {
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int) {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
@@ -25514,7 +25514,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
         );
         if (*opline).op1_type as ::core::ffi::c_int == IS_VAR {
             if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int))
             {
                 zend_error(
                     E_NOTICE,
@@ -25643,7 +25643,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
             12705158477165241210 => {}
             _ => {
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int) {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
@@ -26141,7 +26141,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_CONST_HANDLER(
             != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
         {
             value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(value) as ::core::ffi::c_int))
@@ -26492,7 +26492,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_CONST_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(obj) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(obj) as ::core::ffi::c_int)
         {
             obj = &raw mut (*(*obj).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(obj) as ::core::ffi::c_int))
@@ -27619,7 +27619,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CONST_HANDLER(
     if IS_CONST == IS_VAR || IS_CONST == IS_CV {
         array_ptr = zend_get_bad_ptr() as *mut zval;
         array_ref = array_ptr;
-        if zval_get_type(array_ref) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(array_ref) as ::core::ffi::c_int) {
             array_ptr = &raw mut (*(*array_ref).value.ref_0).val as *mut zval;
         }
     } else {
@@ -28127,7 +28127,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CONST_HANDLER(
     value = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
     if (IS_CONST == IS_VAR || IS_CONST == IS_CV)
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         if IS_CONST == IS_VAR {
             ref_0 = (*value).value.ref_0;
@@ -28282,7 +28282,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
     value = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
     if IS_CONST & (IS_VAR | IS_CV) != 0
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         if crate::zend_type_core::operand_has_var_bit(IS_CONST) {
             ref_0 = (*value).value.ref_0;
@@ -28512,7 +28512,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CONST_HANDLER(
     if zval_get_type(val) as ::core::ffi::c_int > IS_NULL {
         's_57: {
             if (IS_CONST == IS_CV || IS_CONST == IS_VAR)
-                && zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
             {
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
                 if zval_get_type(val) as ::core::ffi::c_int <= IS_NULL {
@@ -28961,7 +28961,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
             }
             break;
         } else if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
         {
             val = &raw mut (*(*val).value.ref_0).val as *mut zval;
         } else {
@@ -29016,7 +29016,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_CONST_HANDLER(
     } else {
         let mut strict: bool = false;
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
         {
             value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(value) as ::core::ffi::c_int))
@@ -29132,7 +29132,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
     if (*opline).extended_value >> zval_get_type(value) as uint32_t & 1 as uint32_t != 0 {
         current_block_17 = 3849824336535257841;
     } else if IS_CONST & (IS_CV | IS_VAR) != 0
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
         if (*opline).extended_value >> zval_get_type(value) as uint32_t & 1 as uint32_t != 0 {
@@ -31081,7 +31081,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -31516,7 +31516,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -32239,7 +32239,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
     {
         's_99: {
             if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -32685,7 +32685,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 {
                     's_206: {
                         if IS_CONST & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -33420,7 +33420,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -33707,7 +33707,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 6043517192516578895;
                 } else if IS_CONST == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -33999,7 +33999,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -34174,7 +34174,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -34615,7 +34615,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                 let mut current_block_51: u64;
                 if IS_CONST == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -34641,7 +34641,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -34821,7 +34821,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -35027,7 +35027,7 @@ unsafe extern "C" fn ZEND_MATCH_SPEC_CONST_CONST_HANDLER(
             ) as *mut zval;
             current_block = 17407779659766490442;
             break;
-        } else if zval_get_type(op) as ::core::ffi::c_int == IS_REFERENCE {
+        } else if crate::zend_type_core::zval_type_is_reference(zval_get_type(op) as ::core::ffi::c_int) {
             op = &raw mut (*(*op).value.ref_0).val as *mut zval;
         } else {
             if !(((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
@@ -35236,7 +35236,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
         }
         (*execute_data).opline = opline as *const zend_op;
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
         {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int))
@@ -35469,7 +35469,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
             u2: C2RustUnnamed { next: 0 },
         };
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
         {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int))
@@ -35556,7 +35556,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if 0 as ::core::ffi::c_int != 0
-                && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
+                && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z) as ::core::ffi::c_int)
             {
                 _z = (*_z).value.zv as *mut zval;
             }
@@ -37977,7 +37977,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -38408,7 +38408,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -39133,7 +39133,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
     {
         's_102: {
             if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -39609,7 +39609,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 {
                     's_215: {
                         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -39940,7 +39940,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -40225,7 +40225,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 4325416968601732026;
                 } else if IS_TMP_VAR | IS_VAR == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -40520,7 +40520,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -40703,7 +40703,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -40988,7 +40988,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                 let mut current_block_51: u64;
                 if IS_CONST == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -41014,7 +41014,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -41194,7 +41194,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -41362,9 +41362,9 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
             }
             current_block_73 = 15970011996474399071;
         }
-    } else if zval_get_type(retval) as ::core::ffi::c_int == IS_INDIRECT {
+    } else if crate::zend_type_core::ztype_is_indirect(zval_get_type(retval) as ::core::ffi::c_int) {
         retval = (*retval).value.zv as *mut zval;
-        if zval_get_type(retval) as ::core::ffi::c_int == IS_UNDEF {
+        if crate::zend_type_core::ztype_is_undef(zval_get_type(retval) as ::core::ffi::c_int) {
             if zend_string_equals(
                 name,
                 *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
@@ -41630,7 +41630,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
                 {
                     's_206: {
                         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -42400,7 +42400,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -42685,7 +42685,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 5723002840992432702;
                 } else if IS_UNUSED == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -42914,11 +42914,11 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CONST_UNUSED_HANDLER(
     if value.is_null() {
         result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
-        if zval_get_type(value) as ::core::ffi::c_int == IS_INDIRECT {
+        if crate::zend_type_core::ztype_is_indirect(zval_get_type(value) as ::core::ffi::c_int) {
             value = (*value).value.zv as *mut zval;
         }
         if crate::zend_type_core::isset_mode((*opline).extended_value) {
-            if zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int) {
                 value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             }
             result = zval_get_type(value) as ::core::ffi::c_int > IS_NULL;
@@ -43030,7 +43030,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                 let mut current_block_51: u64;
                 if IS_CONST == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -43056,7 +43056,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -43236,7 +43236,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -43369,7 +43369,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_CONST_UNUSED_HANDLER(
                     break;
                 }
             } else if IS_CONST & (IS_VAR | IS_CV) != 0 as ::core::ffi::c_int
-                && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
             {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
                 continue;
@@ -43472,7 +43472,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CONST_UNUSED_HANDLER(
                 }
                 break;
             } else if IS_CONST & (IS_VAR | IS_CV) != 0 as ::core::ffi::c_int
-                && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
             {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             } else {
@@ -44202,7 +44202,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -44629,7 +44629,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -45346,7 +45346,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
     {
         's_99: {
             if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -45802,7 +45802,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                 {
                     's_206: {
                         if IS_CV & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -46119,7 +46119,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -46405,7 +46405,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 7049262677038063461;
-                } else if IS_CV == IS_CV && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                } else if IS_CV == IS_CV && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -46695,7 +46695,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -46869,7 +46869,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
                 != 0
     {
         if IS_CONST & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -47147,7 +47147,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                 let mut current_block_51: u64;
                 if IS_CONST == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -47173,7 +47173,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -47353,7 +47353,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -48710,7 +48710,7 @@ unsafe extern "C" fn ZEND_MATCH_SPEC_TMPVARCV_CONST_HANDLER(
             ) as *mut zval;
             current_block = 17407779659766490442;
             break;
-        } else if zval_get_type(op) as ::core::ffi::c_int == IS_REFERENCE {
+        } else if crate::zend_type_core::zval_type_is_reference(zval_get_type(op) as ::core::ffi::c_int) {
             op = &raw mut (*(*op).value.ref_0).val as *mut zval;
         } else {
             if !((((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
@@ -52404,7 +52404,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_TMPVAR_HANDLER(
             != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
         {
             value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(value) as ::core::ffi::c_int))
@@ -52537,7 +52537,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_TMPVAR_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(obj) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(obj) as ::core::ffi::c_int)
         {
             obj = &raw mut (*(*obj).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(obj) as ::core::ffi::c_int))
@@ -53221,7 +53221,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
             }
             break;
         } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
         {
             val = &raw mut (*(*val).value.ref_0).val as *mut zval;
         } else {
@@ -53280,7 +53280,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_TMPVAR_HANDLER(
     } else {
         let mut strict: bool = false;
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
         {
             value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(value) as ::core::ffi::c_int))
@@ -53404,7 +53404,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
     if (*opline).extended_value >> zval_get_type(value) as uint32_t & 1 as uint32_t != 0 {
         current_block_17 = 3464694017683014685;
     } else if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR) != 0
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
         if (*opline).extended_value >> zval_get_type(value) as uint32_t & 1 as uint32_t != 0 {
@@ -54930,7 +54930,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -55368,7 +55368,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -56061,7 +56061,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
     {
         's_105: {
             if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -56802,7 +56802,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -56980,7 +56980,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -57291,7 +57291,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_CONST_HANDLER(
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(expr) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(expr) as ::core::ffi::c_int)
         {
             expr = &raw mut (*(*expr).value.ref_0).val as *mut zval;
         } else {
@@ -58947,7 +58947,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -59381,7 +59381,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -60073,7 +60073,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
     {
         's_108: {
             if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -60789,7 +60789,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -60975,7 +60975,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -61293,7 +61293,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_VAR_HANDLER(
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(expr) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(expr) as ::core::ffi::c_int)
         {
             expr = &raw mut (*(*expr).value.ref_0).val as *mut zval;
         } else {
@@ -61475,9 +61475,9 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
             }
             current_block_74 = 2631791190359682872;
         }
-    } else if zval_get_type(retval) as ::core::ffi::c_int == IS_INDIRECT {
+    } else if crate::zend_type_core::ztype_is_indirect(zval_get_type(retval) as ::core::ffi::c_int) {
         retval = (*retval).value.zv as *mut zval;
-        if zval_get_type(retval) as ::core::ffi::c_int == IS_UNDEF {
+        if crate::zend_type_core::ztype_is_undef(zval_get_type(retval) as ::core::ffi::c_int) {
             if zend_string_equals(
                 name,
                 *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
@@ -61780,11 +61780,11 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
     if value.is_null() {
         result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
-        if zval_get_type(value) as ::core::ffi::c_int == IS_INDIRECT {
+        if crate::zend_type_core::ztype_is_indirect(zval_get_type(value) as ::core::ffi::c_int) {
             value = (*value).value.zv as *mut zval;
         }
         if crate::zend_type_core::isset_mode((*opline).extended_value) {
-            if zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int) {
                 value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             }
             result = zval_get_type(value) as ::core::ffi::c_int > IS_NULL;
@@ -61922,7 +61922,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_UNUSED_HANDLER(
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(expr) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(expr) as ::core::ffi::c_int)
         {
             expr = &raw mut (*(*expr).value.ref_0).val as *mut zval;
         } else {
@@ -62055,7 +62055,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
                     break;
                 }
             } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0 as ::core::ffi::c_int
-                && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
             {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
                 continue;
@@ -62187,7 +62187,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_TMPVAR_UNUSED_HANDLER(
                 }
                 break;
             } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0 as ::core::ffi::c_int
-                && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
             {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             } else {
@@ -62641,7 +62641,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -63071,7 +63071,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -63758,7 +63758,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
     {
         's_105: {
             if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -64445,7 +64445,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -64622,7 +64622,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
                 != 0
     {
         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -65198,7 +65198,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
         retval_ptr = zend_get_bad_ptr() as *mut zval;
         if IS_TMP_VAR == IS_VAR {
             if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int))
             {
                 zend_error(
                     E_NOTICE,
@@ -65327,7 +65327,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
             15514718523126015390 => {}
             _ => {
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int) {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
@@ -66043,7 +66043,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_TMP_HANDLER(
     if IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV {
         array_ptr = zend_get_bad_ptr() as *mut zval;
         array_ref = array_ptr;
-        if zval_get_type(array_ref) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(array_ref) as ::core::ffi::c_int) {
             array_ptr = &raw mut (*(*array_ref).value.ref_0).val as *mut zval;
         }
     } else {
@@ -66579,7 +66579,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_TMP_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
     if (IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV)
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         if IS_TMP_VAR == IS_VAR {
             ref_0 = (*value).value.ref_0;
@@ -66741,7 +66741,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
     if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         if crate::zend_type_core::operand_has_var_bit(IS_TMP_VAR) {
             ref_0 = (*value).value.ref_0;
@@ -66970,7 +66970,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_TMP_HANDLER(
     if zval_get_type(val) as ::core::ffi::c_int > IS_NULL {
         's_60: {
             if (IS_TMP_VAR == IS_CV || IS_TMP_VAR == IS_VAR)
-                && zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
             {
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
                 if zval_get_type(val) as ::core::ffi::c_int <= IS_NULL {
@@ -67722,7 +67722,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -68012,7 +68012,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 3021178429524041882;
                 } else if IS_CONST == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -68206,7 +68206,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 let mut current_block_51: u64;
                 if IS_TMP_VAR == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -68232,7 +68232,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -68415,7 +68415,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -68642,7 +68642,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
         }
         (*execute_data).opline = opline as *const zend_op;
         if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
-            && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
         {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int))
@@ -68885,7 +68885,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
             u2: C2RustUnnamed { next: 0 },
         };
         if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
-            && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
         {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int))
@@ -68977,7 +68977,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if 0 as ::core::ffi::c_int != 0
-                && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
+                && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z) as ::core::ffi::c_int)
             {
                 _z = (*_z).value.zv as *mut zval;
             }
@@ -69343,7 +69343,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -69631,7 +69631,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 1511210525095440938;
                 } else if IS_TMP_VAR | IS_VAR == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -69827,7 +69827,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 let mut current_block_51: u64;
                 if IS_TMP_VAR == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -69853,7 +69853,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -70036,7 +70036,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -70860,7 +70860,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -71148,7 +71148,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 5470962410481189231;
                 } else if IS_UNUSED == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -71342,7 +71342,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 let mut current_block_51: u64;
                 if IS_TMP_VAR == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -71368,7 +71368,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -71551,7 +71551,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -71943,7 +71943,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -72232,7 +72232,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 6737490778961096283;
-                } else if IS_CV == IS_CV && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                } else if IS_CV == IS_CV && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -72426,7 +72426,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 let mut current_block_51: u64;
                 if IS_TMP_VAR == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -72452,7 +72452,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -72635,7 +72635,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -72712,7 +72712,7 @@ unsafe extern "C" fn ZEND_BIND_LEXICAL_SPEC_TMP_CV_HANDLER(
     closure = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
     if (*opline).extended_value & ZEND_BIND_REF as uint32_t != 0 {
         var = _get_zval_ptr_cv_BP_VAR_W((*opline).op2.var, execute_data);
-        if zval_get_type(var) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(var) as ::core::ffi::c_int) {
             zval_addref_p(var as *mut zval);
         } else {
             let mut _z: *mut zval = var;
@@ -73570,7 +73570,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
         retval_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
         if IS_VAR == IS_VAR {
             if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int))
             {
                 zend_error(
                     E_NOTICE,
@@ -73699,7 +73699,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
             15514718523126015390 => {}
             _ => {
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int) {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
@@ -74439,7 +74439,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_VAR_HANDLER(
     if IS_VAR == IS_VAR || IS_VAR == IS_CV {
         array_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
         array_ref = array_ptr;
-        if zval_get_type(array_ref) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(array_ref) as ::core::ffi::c_int) {
             array_ptr = &raw mut (*(*array_ref).value.ref_0).val as *mut zval;
         }
     } else {
@@ -75889,7 +75889,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_VAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     value = _get_zval_ptr_var((*opline).op1.var, execute_data);
     if (IS_VAR == IS_VAR || IS_VAR == IS_CV)
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         if IS_VAR == IS_VAR {
             ref_0 = (*value).value.ref_0;
@@ -76050,7 +76050,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
     let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
     (*execute_data).opline = opline as *const zend_op;
     value = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    if IS_VAR & (IS_VAR | IS_CV) != 0 && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+    if IS_VAR & (IS_VAR | IS_CV) != 0 && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         if crate::zend_type_core::operand_has_var_bit(IS_VAR) {
             ref_0 = (*value).value.ref_0;
@@ -76279,7 +76279,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_VAR_HANDLER(
     if zval_get_type(val) as ::core::ffi::c_int > IS_NULL {
         's_60: {
             if (IS_VAR == IS_CV || IS_VAR == IS_VAR)
-                && zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
             {
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
                 if zval_get_type(val) as ::core::ffi::c_int <= IS_NULL {
@@ -76798,7 +76798,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -77318,7 +77318,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -77466,7 +77466,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -78047,7 +78047,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -78763,7 +78763,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -79487,7 +79487,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -80211,7 +80211,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -81024,7 +81024,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -81164,7 +81164,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -81412,7 +81412,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -81553,7 +81553,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -81802,7 +81802,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -81943,7 +81943,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -82180,7 +82180,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -82317,7 +82317,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -82761,7 +82761,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
                 {
                     's_206: {
                         if IS_CONST & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -83611,7 +83611,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_VAR_CONST_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
     varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+    if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
         zval_addref_p(varptr as *mut zval);
     } else {
         let mut _z: *mut zval = varptr;
@@ -83767,7 +83767,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
         6450597802325118133 => {}
         _ => {
             varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-            if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
@@ -84045,7 +84045,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
         != 0
     {
         varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-        if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
             zval_addref_p(varptr as *mut zval);
         } else {
             let mut _z: *mut zval = varptr;
@@ -84582,7 +84582,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -84872,7 +84872,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 7721378213775280037;
                 } else if IS_CONST == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -85047,7 +85047,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
         ht = ::core::ptr::null_mut::<HashTable>();
         current_block = 2313342891305258544;
     } else {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
@@ -85182,7 +85182,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 1226493351999457941;
                     } else if IS_CONST == IS_CV
-                        && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                        && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
                         key = zend_empty_string as *mut zend_string;
@@ -85260,7 +85260,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_VAR == IS_CV
@@ -85367,7 +85367,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                 let mut current_block_51: u64;
                 if IS_VAR == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -85393,7 +85393,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -85576,7 +85576,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_VAR & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -85808,7 +85808,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
         }
         (*execute_data).opline = opline as *const zend_op;
         if IS_VAR & (IS_VAR | IS_CV) != 0
-            && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
         {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int))
@@ -86051,7 +86051,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
             u2: C2RustUnnamed { next: 0 },
         };
         if IS_VAR & (IS_VAR | IS_CV) != 0
-            && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
         {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int))
@@ -86143,7 +86143,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if 0 as ::core::ffi::c_int != 0
-                && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
+                && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z) as ::core::ffi::c_int)
             {
                 _z = (*_z).value.zv as *mut zval;
             }
@@ -86718,7 +86718,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -87245,7 +87245,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -87396,7 +87396,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -88008,7 +88008,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -88720,7 +88720,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -89440,7 +89440,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -90160,7 +90160,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -90965,7 +90965,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -91101,7 +91101,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -91348,7 +91348,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -91485,7 +91485,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -91733,7 +91733,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -91870,7 +91870,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -92106,7 +92106,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -92239,7 +92239,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -92582,7 +92582,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
                 {
                     's_215: {
                         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -92797,7 +92797,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -93085,7 +93085,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 10729961645681521812;
                 } else if IS_TMP_VAR | IS_VAR == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -93261,7 +93261,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
         ht = ::core::ptr::null_mut::<HashTable>();
         current_block = 8999673375984351920;
     } else {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
@@ -93398,7 +93398,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 716976304112037306;
                     } else if IS_TMP_VAR | IS_VAR == IS_CV
-                        && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                        && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
                         key = zend_empty_string as *mut zend_string;
@@ -93479,7 +93479,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_VAR == IS_CV
@@ -93590,7 +93590,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                 let mut current_block_51: u64;
                 if IS_VAR == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -93616,7 +93616,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -93799,7 +93799,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_VAR & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -95153,7 +95153,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -95289,7 +95289,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -95531,7 +95531,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -95668,7 +95668,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -95911,7 +95911,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -96048,7 +96048,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -96279,7 +96279,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -96412,7 +96412,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -96613,7 +96613,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
                 {
                     's_206: {
                         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -98021,7 +98021,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_VAR_UNUSED_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
     varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+    if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
         zval_addref_p(varptr as *mut zval);
     } else {
         let mut _z: *mut zval = varptr;
@@ -98177,7 +98177,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
         6450597802325118133 => {}
         _ => {
             varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-            if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
@@ -98478,7 +98478,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
         6450597802325118133 => {}
         _ => {
             varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-            if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
@@ -98756,7 +98756,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
         != 0
     {
         varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-        if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
             zval_addref_p(varptr as *mut zval);
         } else {
             let mut _z: *mut zval = varptr;
@@ -99105,7 +99105,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -99393,7 +99393,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 914337862214473033;
                 } else if IS_UNUSED == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -99693,7 +99693,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                 let mut current_block_51: u64;
                 if IS_VAR == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -99719,7 +99719,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -99902,7 +99902,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_VAR & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -100071,7 +100071,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_VAR_UNUSED_HANDLER(
             (*__z).value.ref_0 = (*op1).value.ref_0;
             (*__z).u1.type_info = IS_REFERENCE_EX as uint32_t;
         } else {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int) {
                 zval_addref_p(op1 as *mut zval);
             } else {
                 let mut _z: *mut zval = op1;
@@ -100460,7 +100460,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -100977,7 +100977,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -101124,7 +101124,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -101702,7 +101702,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -102410,7 +102410,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -103126,7 +103126,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -103842,7 +103842,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -104645,7 +104645,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -104781,7 +104781,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -105027,7 +105027,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -105164,7 +105164,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -105411,7 +105411,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -105548,7 +105548,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -105783,7 +105783,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -105916,7 +105916,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -106429,7 +106429,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
                 {
                     's_206: {
                         if IS_CV & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -106628,7 +106628,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -106917,7 +106917,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 13941295756386834950;
-                } else if IS_CV == IS_CV && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                } else if IS_CV == IS_CV && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -107092,7 +107092,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
         ht = ::core::ptr::null_mut::<HashTable>();
         current_block = 3207964458902901841;
     } else {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
@@ -107227,7 +107227,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 14364617914054449444;
                     } else if IS_CV == IS_CV
-                        && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                        && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
                         key = zend_empty_string as *mut zend_string;
@@ -107304,7 +107304,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_VAR == IS_CV
@@ -107411,7 +107411,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                 let mut current_block_51: u64;
                 if IS_VAR == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -107437,7 +107437,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -107620,7 +107620,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_VAR & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -107891,7 +107891,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_UNUSED_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(obj) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(obj) as ::core::ffi::c_int)
         {
             obj = &raw mut (*(*obj).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(obj) as ::core::ffi::c_int))
@@ -108166,7 +108166,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -108374,7 +108374,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -108518,7 +108518,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -108643,7 +108643,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -109225,7 +109225,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -109698,7 +109698,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -110410,7 +110410,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -111130,7 +111130,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -111850,7 +111850,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -112774,7 +112774,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CONST_HANDLER(
                 ) as *mut zend_class_entry;
                 break;
             } else if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(class_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(class_name) as ::core::ffi::c_int)
             {
                 class_name = &raw mut (*(*class_name).value.ref_0).val as *mut zval;
             } else {
@@ -112831,7 +112831,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
     {
         's_99: {
             if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -113287,7 +113287,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                 {
                     's_206: {
                         if IS_CONST & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -113963,7 +113963,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_UNUSED == IS_CV
@@ -114046,7 +114046,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -114207,7 +114207,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                 let mut current_block_51: u64;
                 if IS_UNUSED == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -114233,7 +114233,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -114411,7 +114411,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_UNUSED & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -114913,7 +114913,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -115124,7 +115124,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -115271,7 +115271,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -115399,7 +115399,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -115977,7 +115977,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -116451,7 +116451,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -117159,7 +117159,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -117875,7 +117875,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -118591,7 +118591,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -119517,7 +119517,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_TMPVAR_HANDLER(
                 ) as *mut zend_class_entry;
                 break;
             } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-                && zval_get_type(class_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(class_name) as ::core::ffi::c_int)
             {
                 class_name = &raw mut (*(*class_name).value.ref_0).val as *mut zval;
             } else {
@@ -119576,7 +119576,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
     {
         's_102: {
             if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -120062,7 +120062,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                 {
                     's_215: {
                         if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -120322,7 +120322,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_UNUSED == IS_CV
@@ -120408,7 +120408,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -120573,7 +120573,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                 let mut current_block_51: u64;
                 if IS_UNUSED == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -120599,7 +120599,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -120777,7 +120777,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_UNUSED & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -120917,7 +120917,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
                 ) as *mut zend_class_entry;
                 break;
             } else if IS_UNUSED & (IS_VAR | IS_CV) != 0
-                && zval_get_type(class_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(class_name) as ::core::ffi::c_int)
             {
                 class_name = &raw mut (*(*class_name).value.ref_0).val as *mut zval;
             } else {
@@ -121037,7 +121037,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
                 {
                     's_206: {
                         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -121601,7 +121601,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                 let mut current_block_51: u64;
                 if IS_UNUSED == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -121627,7 +121627,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -121805,7 +121805,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_UNUSED & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -121997,7 +121997,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
                 }
                 break;
             } else if IS_UNUSED & (IS_VAR | IS_CV) != 0 as ::core::ffi::c_int
-                && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
             {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             } else {
@@ -122369,7 +122369,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -122576,7 +122576,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -122719,7 +122719,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -122843,7 +122843,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -123409,7 +123409,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -123875,7 +123875,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -124579,7 +124579,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -125291,7 +125291,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -126003,7 +126003,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -126917,7 +126917,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CV_HANDLER(
                 ) as *mut zend_class_entry;
                 break;
             } else if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(class_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(class_name) as ::core::ffi::c_int)
             {
                 class_name = &raw mut (*(*class_name).value.ref_0).val as *mut zval;
             } else {
@@ -126974,7 +126974,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
     {
         's_99: {
             if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -127430,7 +127430,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                 {
                     's_206: {
                         if IS_CV & (IS_VAR | IS_CV) != 0
-                            && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                            && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
                         {
                             function_name =
                                 &raw mut (*(*function_name).value.ref_0).val as *mut zval;
@@ -127674,7 +127674,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_UNUSED == IS_CV
@@ -127756,7 +127756,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
                 != 0
     {
         if IS_UNUSED & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -127917,7 +127917,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                 let mut current_block_51: u64;
                 if IS_UNUSED == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -127943,7 +127943,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -128121,7 +128121,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_UNUSED & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -129324,7 +129324,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
         retval_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
         if IS_CV == IS_VAR {
             if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int))
             {
                 zend_error(
                     E_NOTICE,
@@ -129447,7 +129447,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
             11739054925370445424 => {}
             _ => {
                 if crate::zend_type_core::ptr_is_present(return_value.is_null()) {
-                    if zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(retval_ptr) as ::core::ffi::c_int) {
                         zval_addref_p(retval_ptr as *mut zval);
                     } else {
                         let mut _z: *mut zval = retval_ptr;
@@ -129770,7 +129770,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_CV_HANDLER(
             != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
         {
             value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(value) as ::core::ffi::c_int))
@@ -130009,7 +130009,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_CV_HANDLER(
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
     {
-        if IS_CV & (IS_VAR | IS_CV) != 0 && zval_get_type(obj) as ::core::ffi::c_int == IS_REFERENCE
+        if IS_CV & (IS_VAR | IS_CV) != 0 && crate::zend_type_core::zval_type_is_reference(zval_get_type(obj) as ::core::ffi::c_int)
         {
             obj = &raw mut (*(*obj).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(obj) as ::core::ffi::c_int))
@@ -130737,7 +130737,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CV_HANDLER(
     if IS_CV == IS_VAR || IS_CV == IS_CV {
         array_ptr = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
         array_ref = array_ptr;
-        if zval_get_type(array_ref) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(array_ref) as ::core::ffi::c_int) {
             array_ptr = &raw mut (*(*array_ref).value.ref_0).val as *mut zval;
         }
     } else {
@@ -131243,7 +131243,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     value = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
     if (IS_CV == IS_VAR || IS_CV == IS_CV)
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         if IS_CV == IS_VAR {
             ref_0 = (*value).value.ref_0;
@@ -131396,7 +131396,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
     let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
     (*execute_data).opline = opline as *const zend_op;
     value = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
-    if IS_CV & (IS_VAR | IS_CV) != 0 && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
+    if IS_CV & (IS_VAR | IS_CV) != 0 && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int) {
         if crate::zend_type_core::operand_has_var_bit(IS_CV) {
             ref_0 = (*value).value.ref_0;
         }
@@ -131625,7 +131625,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CV_HANDLER(
     if zval_get_type(val) as ::core::ffi::c_int > IS_NULL {
         's_57: {
             if (IS_CV == IS_CV || IS_CV == IS_VAR)
-                && zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
             {
                 val = &raw mut (*(*val).value.ref_0).val as *mut zval;
                 if zval_get_type(val) as ::core::ffi::c_int <= IS_NULL {
@@ -132010,7 +132010,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
             }
             break;
         } else if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int)
         {
             val = &raw mut (*(*val).value.ref_0).val as *mut zval;
         } else {
@@ -132065,7 +132065,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_CV_HANDLER(
     } else {
         let mut strict: bool = false;
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
         {
             value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(value) as ::core::ffi::c_int))
@@ -132181,7 +132181,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
     if (*opline).extended_value >> zval_get_type(value) as uint32_t & 1 as uint32_t != 0 {
         current_block_17 = 3237360713586002293;
     } else if IS_CV & (IS_CV | IS_VAR) != 0
-        && zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE
+        && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         value = &raw mut (*(*value).value.ref_0).val as *mut zval;
         if (*opline).extended_value >> zval_get_type(value) as uint32_t & 1 as uint32_t != 0 {
@@ -134226,7 +134226,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -134736,7 +134736,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -134881,7 +134881,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -135300,7 +135300,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -135882,7 +135882,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -136355,7 +136355,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -137068,7 +137068,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -137789,7 +137789,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -138510,7 +138510,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -139320,7 +139320,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -139460,7 +139460,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -139705,7 +139705,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -139846,7 +139846,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -140092,7 +140092,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -140233,7 +140233,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -140467,7 +140467,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -140604,7 +140604,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -141270,7 +141270,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
     {
         's_99: {
             if IS_CONST & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -141836,7 +141836,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_CV_CONST_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
     varptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-    if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+    if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
         zval_addref_p(varptr as *mut zval);
     } else {
         let mut _z: *mut zval = varptr;
@@ -141983,7 +141983,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
         14072441030219150333 => {}
         _ => {
             varptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-            if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
@@ -142235,7 +142235,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -142521,7 +142521,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 3760777327175391346;
                 } else if IS_CONST == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -142697,7 +142697,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
         ht = ::core::ptr::null_mut::<HashTable>();
         current_block = 7299853210223195687;
     } else {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
@@ -142832,7 +142832,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 7635575636361195081;
                     } else if IS_CONST == IS_CV
-                        && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                        && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
                         key = zend_empty_string as *mut zend_string;
@@ -142907,7 +142907,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_CV == IS_CV
@@ -143107,7 +143107,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -143281,7 +143281,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -143581,7 +143581,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_CONST_HANDLER(
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(expr) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(expr) as ::core::ffi::c_int)
         {
             expr = &raw mut (*(*expr).value.ref_0).val as *mut zval;
         } else {
@@ -143699,7 +143699,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                 let mut current_block_51: u64;
                 if IS_CV == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -143725,7 +143725,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -143903,7 +143903,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -144363,7 +144363,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
             return opline;
         }
         (*execute_data).opline = opline as *const zend_op;
-        if IS_CV & (IS_VAR | IS_CV) != 0 && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+        if IS_CV & (IS_VAR | IS_CV) != 0 && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
         {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int))
@@ -144595,7 +144595,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        if IS_CV & (IS_VAR | IS_CV) != 0 && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+        if IS_CV & (IS_VAR | IS_CV) != 0 && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
         {
             op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int))
@@ -144682,7 +144682,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if 0 as ::core::ffi::c_int != 0
-                && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT
+                && crate::zend_type_core::ztype_is_indirect(zval_get_type(_z) as ::core::ffi::c_int)
             {
                 _z = (*_z).value.zv as *mut zval;
             }
@@ -146356,7 +146356,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -146873,7 +146873,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -147021,7 +147021,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -147466,7 +147466,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -148044,7 +148044,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -148518,7 +148518,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -149227,7 +149227,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -149944,7 +149944,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -150661,7 +150661,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -151463,7 +151463,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -151599,7 +151599,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -151843,7 +151843,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -151980,7 +151980,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -152225,7 +152225,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -152362,7 +152362,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -152595,7 +152595,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -152728,7 +152728,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -153292,7 +153292,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
     {
         's_102: {
             if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -153695,7 +153695,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -153979,7 +153979,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 6429099147188049082;
                 } else if IS_TMP_VAR | IS_VAR == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -154156,7 +154156,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
         ht = ::core::ptr::null_mut::<HashTable>();
         current_block = 12457722750302071643;
     } else {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
@@ -154293,7 +154293,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 10528547058381855637;
                     } else if IS_TMP_VAR | IS_VAR == IS_CV
-                        && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                        && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
                         key = zend_empty_string as *mut zend_string;
@@ -154371,7 +154371,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_CV == IS_CV
@@ -154576,7 +154576,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -154758,7 +154758,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -155042,7 +155042,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                 let mut current_block_51: u64;
                 if IS_CV == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -155068,7 +155068,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -155246,7 +155246,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -155984,7 +155984,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_VAR_HANDLER(
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(expr) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(expr) as ::core::ffi::c_int)
         {
             expr = &raw mut (*(*expr).value.ref_0).val as *mut zval;
         } else {
@@ -156400,9 +156400,9 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
             }
             current_block_73 = 15970011996474399071;
         }
-    } else if zval_get_type(retval) as ::core::ffi::c_int == IS_INDIRECT {
+    } else if crate::zend_type_core::ztype_is_indirect(zval_get_type(retval) as ::core::ffi::c_int) {
         retval = (*retval).value.zv as *mut zval;
-        if zval_get_type(retval) as ::core::ffi::c_int == IS_UNDEF {
+        if crate::zend_type_core::ztype_is_undef(zval_get_type(retval) as ::core::ffi::c_int) {
             if zend_string_equals(
                 name,
                 *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
@@ -156809,7 +156809,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -156945,7 +156945,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -157184,7 +157184,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -157321,7 +157321,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -157561,7 +157561,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -157698,7 +157698,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -157926,7 +157926,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -158059,7 +158059,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -158611,7 +158611,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_CV_UNUSED_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
     varptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-    if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+    if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
         zval_addref_p(varptr as *mut zval);
     } else {
         let mut _z: *mut zval = varptr;
@@ -158758,7 +158758,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
         14072441030219150333 => {}
         _ => {
             varptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-            if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
@@ -159050,7 +159050,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
         14072441030219150333 => {}
         _ => {
             varptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-            if zval_get_type(varptr) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int) {
                 zval_addref_p(varptr as *mut zval);
             } else {
                 let mut _z: *mut zval = varptr;
@@ -159302,7 +159302,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -159586,7 +159586,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 9005073223965016041;
                 } else if IS_UNUSED == IS_CV
-                    && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                    && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -159820,7 +159820,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_CV_SPEC_CV_UNUSED_SET_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     if 0 as ::core::ffi::c_int == 0 {
         if zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                 || zval_get_type(&raw mut (*(*value).value.ref_0).val) as ::core::ffi::c_int
                     != IS_NULL)
         {
@@ -159975,7 +159975,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_CV_SPEC_CV_UNUSED_EMPTY_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     if 1 as ::core::ffi::c_int == 0 {
         if zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                 || zval_get_type(&raw mut (*(*value).value.ref_0).val) as ::core::ffi::c_int
                     != IS_NULL)
         {
@@ -160151,11 +160151,11 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CV_UNUSED_HANDLER(
     if value.is_null() {
         result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
-        if zval_get_type(value) as ::core::ffi::c_int == IS_INDIRECT {
+        if crate::zend_type_core::ztype_is_indirect(zval_get_type(value) as ::core::ffi::c_int) {
             value = (*value).value.zv as *mut zval;
         }
         if crate::zend_type_core::isset_mode((*opline).extended_value) {
-            if zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int) {
                 value = &raw mut (*(*value).value.ref_0).val as *mut zval;
             }
             result = zval_get_type(value) as ::core::ffi::c_int > IS_NULL;
@@ -160289,7 +160289,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_UNUSED_HANDLER(
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(expr) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(expr) as ::core::ffi::c_int)
         {
             expr = &raw mut (*(*expr).value.ref_0).val as *mut zval;
         } else {
@@ -160407,7 +160407,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                 let mut current_block_51: u64;
                 if IS_CV == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -160433,7 +160433,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -160611,7 +160611,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
@@ -160793,7 +160793,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_CV_UNUSED_HANDLER(
             (*__z).value.ref_0 = (*op1).value.ref_0;
             (*__z).u1.type_info = IS_REFERENCE_EX as uint32_t;
         } else {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE {
+            if crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int) {
                 zval_addref_p(op1 as *mut zval);
             } else {
                 let mut _z: *mut zval = op1;
@@ -161052,7 +161052,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_CV_UNUSED_HANDLER(
                     break;
                 }
             } else if IS_CV & (IS_VAR | IS_CV) != 0 as ::core::ffi::c_int
-                && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
             {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
                 continue;
@@ -161183,7 +161183,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CV_UNUSED_HANDLER(
                 }
                 break;
             } else if IS_CV & (IS_VAR | IS_CV) != 0 as ::core::ffi::c_int
-                && zval_get_type(op1) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(op1) as ::core::ffi::c_int)
             {
                 op1 = &raw mut (*(*op1).value.ref_0).val as *mut zval;
             } else {
@@ -162519,7 +162519,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -163026,7 +163026,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -163170,7 +163170,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -163588,7 +163588,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -164154,7 +164154,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -164620,7 +164620,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -165325,7 +165325,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -166038,7 +166038,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -166751,7 +166751,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(object) as ::core::ffi::c_int == IS_REFERENCE
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(object) as ::core::ffi::c_int)
             && zval_get_type(&raw mut (*(*object).value.ref_0).val) as ::core::ffi::c_int
                 == IS_OBJECT
         {
@@ -167551,7 +167551,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -167687,7 +167687,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -167930,7 +167930,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -168067,7 +168067,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -168311,7 +168311,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -168448,7 +168448,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -168680,7 +168680,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                     as ::core::ffi::c_long
                     != 0
                 {
-                    if zval_get_type(orig_object_ptr) as ::core::ffi::c_int == IS_REFERENCE
+                    if crate::zend_type_core::zval_type_is_reference(zval_get_type(orig_object_ptr) as ::core::ffi::c_int)
                         && !(*(*orig_object_ptr).value.ref_0).sources.ptr.is_null()
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
@@ -168813,7 +168813,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                             as ::core::ffi::c_int
                                             as isize,
                                     ) as *mut zval;
-                                if zval_get_type(free_op_data) as ::core::ffi::c_int == IS_REFERENCE
+                                if crate::zend_type_core::zval_type_is_reference(zval_get_type(free_op_data) as ::core::ffi::c_int)
                                 {
                                     if (*value).u1.v.type_flags as ::core::ffi::c_int
                                         != 0 as ::core::ffi::c_int
@@ -169545,7 +169545,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
     {
         's_99: {
             if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(function_name) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(function_name) as ::core::ffi::c_int)
             {
                 function_name = &raw mut (*(*function_name).value.ref_0).val as *mut zval;
                 if (crate::zend_type_core::zval_type_is_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -169926,7 +169926,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
         && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
-        if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(expr_ptr) as ::core::ffi::c_int) {
             zval_addref_p(expr_ptr as *mut zval);
         } else {
             let mut _z: *mut zval = expr_ptr;
@@ -170211,7 +170211,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 13222793108640712848;
-                } else if IS_CV == IS_CV && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                } else if IS_CV == IS_CV && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
                     str = zend_empty_string as *mut zend_string;
@@ -170387,7 +170387,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
         ht = ::core::ptr::null_mut::<HashTable>();
         current_block = 616862823888237201;
     } else {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
@@ -170522,7 +170522,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 615919961369654801;
                     } else if IS_CV == IS_CV
-                        && zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF
+                        && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
                         key = zend_empty_string as *mut zend_string;
@@ -170596,7 +170596,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE {
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int) {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if zval_get_type(container) as ::core::ffi::c_int != IS_OBJECT {
                 if IS_CV == IS_CV
@@ -170794,7 +170794,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
                     if crate::zend_type_core::isset_mode((*opline).extended_value) {
                         result = crate::zend_type_core::ptr_is_present(value.is_null())
                             && zval_get_type(value) as ::core::ffi::c_int > IS_NULL
-                            && (!(zval_get_type(value) as ::core::ffi::c_int == IS_REFERENCE)
+                            && (!(crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int))
                                 || zval_get_type(&raw mut (*(*value).value.ref_0).val)
                                     as ::core::ffi::c_int
                                     != IS_NULL);
@@ -170967,7 +170967,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
                 != 0
     {
         if IS_CV & (IS_VAR | IS_CV) != 0
-            && zval_get_type(container) as ::core::ffi::c_int == IS_REFERENCE
+            && crate::zend_type_core::zval_type_is_reference(zval_get_type(container) as ::core::ffi::c_int)
         {
             container = &raw mut (*(*container).value.ref_0).val as *mut zval;
             if (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -171244,7 +171244,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                 let mut current_block_51: u64;
                 if IS_CV == IS_VAR {
                     if crate::zend_type_core::extended_returns_function((*opline).extended_value)
-                        && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
+                        && !(crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int))
                     {
                         zend_error(
                             E_NOTICE,
@@ -171270,7 +171270,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                 }
                 match current_block_51 {
                     18153031941552419006 => {
-                        if zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE {
+                        if crate::zend_type_core::zval_type_is_reference(zval_get_type(value_ptr) as ::core::ffi::c_int) {
                             zval_addref_p(value_ptr as *mut zval);
                         } else {
                             let mut _z: *mut zval = value_ptr;
@@ -171448,7 +171448,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                 (*_z1_3).value.counted = _gc_3;
                 (*_z1_3).u1.type_info = _t_3;
             } else if IS_CV & (IS_VAR | IS_CV) != 0
-                && zval_get_type(value_0) as ::core::ffi::c_int == IS_REFERENCE
+                && crate::zend_type_core::zval_type_is_reference(zval_get_type(value_0) as ::core::ffi::c_int)
             {
                 let mut _z1_4: *mut zval = &raw mut (*generator).value;
                 let mut _z2_4: *const zval = &raw mut (*(*value_0).value.ref_0).val;
