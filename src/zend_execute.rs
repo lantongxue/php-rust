@@ -6678,7 +6678,7 @@ unsafe extern "C" fn get_deprecation_suffix_from_attribute(
             false_0 != 0,
             ::core::ptr::null_mut::<zval>(),
         );
-        if zval_get_type(z) as ::core::ffi::c_int == IS_STRING {
+        if crate::zend_type_core::zval_type_is_string(zval_get_type(z) as ::core::ffi::c_int) {
             message = (*z).value.str_0 as *mut zend_string;
         }
         z = zend_read_property_ex(
@@ -6689,7 +6689,7 @@ unsafe extern "C" fn get_deprecation_suffix_from_attribute(
             false_0 != 0,
             ::core::ptr::null_mut::<zval>(),
         );
-        if zval_get_type(z) as ::core::ffi::c_int == IS_STRING {
+        if crate::zend_type_core::zval_type_is_string(zval_get_type(z) as ::core::ffi::c_int) {
             since = (*z).value.str_0 as *mut zend_string;
         }
         *message_suffix = zend_strpprintf_unchecked(
@@ -6803,7 +6803,7 @@ unsafe extern "C" fn get_nodiscard_suffix_from_attribute(
             false_0 != 0,
             ::core::ptr::null_mut::<zval>(),
         );
-        if zval_get_type(z) as ::core::ffi::c_int == IS_STRING {
+        if crate::zend_type_core::zval_type_is_string(zval_get_type(z) as ::core::ffi::c_int) {
             message = (*z).value.str_0 as *mut zend_string;
         }
         *message_suffix = zend_strpprintf_unchecked(
@@ -7347,7 +7347,7 @@ unsafe extern "C" fn zend_incdec_typed_ref(
     }
     if crate::zend_type_core::incdec_result_double(
         zval_get_type(var_ptr) as ::core::ffi::c_int,
-    ) && zval_get_type(copy) as ::core::ffi::c_int == IS_LONG
+    ) && crate::zend_type_core::zval_type_is_long(zval_get_type(copy) as ::core::ffi::c_int)
     {
         let mut error_prop: *mut zend_property_info = zend_get_prop_not_accepting_double(ref_0);
         if !error_prop.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -7409,7 +7409,7 @@ unsafe extern "C" fn zend_incdec_typed_prop(
     }
     if crate::zend_type_core::incdec_result_double(
         zval_get_type(var_ptr) as ::core::ffi::c_int,
-    ) && zval_get_type(copy) as ::core::ffi::c_int == IS_LONG
+    ) && crate::zend_type_core::zval_type_is_long(zval_get_type(copy) as ::core::ffi::c_int)
     {
         if crate::zend_type_core::prop_not_accepting_double(
             (*prop_info).type_0.type_mask,
@@ -9607,7 +9607,7 @@ unsafe extern "C" fn zend_find_array_dim_slow(
 ) -> *mut zval {
     let mut current_block: u64;
     let mut hval: zend_ulong = 0;
-    if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+    if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
         zend_gc_try_addref(&raw mut (*ht).gc);
         hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
         if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
@@ -9620,15 +9620,15 @@ unsafe extern "C" fn zend_find_array_dim_slow(
             return ::core::ptr::null_mut::<zval>();
         }
     } else {
-        if zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
+        if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
             current_block = 5218910452368542987;
-        } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+        } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
             hval = 0 as zend_ulong;
             current_block = 6209948631852464276;
-        } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+        } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
             hval = 1 as zend_ulong;
             current_block = 6209948631852464276;
-        } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+        } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
             zend_use_resource_as_offset(offset);
             hval = (*(*offset).value.res).handle as zend_ulong;
             current_block = 6209948631852464276;
@@ -9706,7 +9706,7 @@ unsafe extern "C" fn zend_isset_dim_slow(
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
             }
             if (zval_get_type(offset) as ::core::ffi::c_int) < IS_STRING
-                || zval_get_type(offset) as ::core::ffi::c_int == IS_STRING
+                || crate::zend_type_core::zval_type_is_string(zval_get_type(offset) as ::core::ffi::c_int)
                     && IS_LONG
                         == is_numeric_string(
                             &raw mut (*(*offset).value.str_0).val as *mut ::core::ffi::c_char,
@@ -9776,7 +9776,7 @@ unsafe extern "C" fn zend_isempty_dim_slow(
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
             }
             if (zval_get_type(offset) as ::core::ffi::c_int) < IS_STRING
-                || zval_get_type(offset) as ::core::ffi::c_int == IS_STRING
+                || crate::zend_type_core::zval_type_is_string(zval_get_type(offset) as ::core::ffi::c_int)
                     && IS_LONG
                         == is_numeric_string(
                             &raw mut (*(*offset).value.str_0).val as *mut ::core::ffi::c_char,
@@ -9846,7 +9846,7 @@ unsafe extern "C" fn zend_array_key_exists_fast(
             != 0
         {
             key = &raw mut (*(*key).value.ref_0).val as *mut zval;
-        } else if zval_get_type(key) as ::core::ffi::c_int == IS_DOUBLE {
+        } else if crate::zend_type_core::zval_type_is_double(zval_get_type(key) as ::core::ffi::c_int) {
             current_block = 5720623009719927633;
             break;
         } else {
@@ -9856,13 +9856,13 @@ unsafe extern "C" fn zend_array_key_exists_fast(
     }
     match current_block {
         13513818773234778473 => {
-            if zval_get_type(key) as ::core::ffi::c_int == IS_FALSE {
+            if crate::zend_type_core::zval_type_is_false(zval_get_type(key) as ::core::ffi::c_int) {
                 hval = 0 as zend_ulong;
                 current_block = 626043268884305677;
-            } else if zval_get_type(key) as ::core::ffi::c_int == IS_TRUE {
+            } else if crate::zend_type_core::zval_type_is_true(zval_get_type(key) as ::core::ffi::c_int) {
                 hval = 1 as zend_ulong;
                 current_block = 626043268884305677;
-            } else if zval_get_type(key) as ::core::ffi::c_int == IS_RESOURCE {
+            } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(key) as ::core::ffi::c_int) {
                 zend_use_resource_as_offset(key);
                 hval = (*(*key).value.res).handle as zend_ulong;
                 current_block = 626043268884305677;
@@ -13192,7 +13192,7 @@ unsafe extern "C" fn zend_init_dynamic_call_array(
             );
             return ::core::ptr::null_mut::<zend_execute_data>();
         }
-        if zval_get_type(obj) as ::core::ffi::c_int == IS_STRING {
+        if crate::zend_type_core::zval_type_is_string(zval_get_type(obj) as ::core::ffi::c_int) {
             let mut called_scope: *mut zend_class_entry = zend_fetch_class_by_name(
                 (*obj).value.str_0 as *mut zend_string,
                 ::core::ptr::null_mut::<zend_string>(),
@@ -16351,7 +16351,7 @@ unsafe extern "C" fn zend_fetch_static_prop_helper_SPEC(
             as ::core::ffi::c_long
             != 0
     {
-        if zval_get_type(prop) as ::core::ffi::c_int == IS_OBJECT {
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(prop) as ::core::ffi::c_int) {
             current_block = 3685330142636918899;
         } else {
             if type_0 != BP_VAR_UNSET || zval_get_type(prop) as ::core::ffi::c_int != IS_UNDEF {
@@ -19900,7 +19900,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
             != 0
         {
             len = (*op2).value.lval;
-        } else if zval_get_type(op2) as ::core::ffi::c_int == IS_NULL {
+        } else if crate::zend_type_core::zval_type_is_null(zval_get_type(op2) as ::core::ffi::c_int) {
             len = count.wrapping_sub(skip) as zend_long;
         } else if crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags)
             || !zend_parse_arg_long_weak(op2, &raw mut len, 3 as uint32_t)
@@ -20831,7 +20831,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
                         zval_addref_p(_pz_1 as *mut zval);
                     }
                     let mut num_key: zend_ulong = 0;
-                    if zval_get_type(&raw mut key_0) as ::core::ffi::c_int == IS_STRING
+                    if crate::zend_type_core::zval_type_is_string(zval_get_type(&raw mut key_0) as ::core::ffi::c_int)
                         && !_zend_handle_numeric_str(
                             &raw mut (*key_0.value.str_0).val as *mut ::core::ffi::c_char,
                             (*key_0.value.str_0).len,
@@ -24202,7 +24202,7 @@ unsafe extern "C" fn ZEND_ECHO_SPEC_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     z = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    if zval_get_type(z) as ::core::ffi::c_int == IS_STRING {
+    if crate::zend_type_core::zval_type_is_string(zval_get_type(z) as ::core::ffi::c_int) {
         let mut str: *mut zend_string = (*z).value.str_0 as *mut zend_string;
         if (*str).len != 0 as size_t {
             zend_write.expect("non-null function pointer")(
@@ -28786,7 +28786,7 @@ unsafe extern "C" fn ZEND_DECLARE_LAMBDA_FUNCTION_SPEC_CONST_HANDLER(
         .op_array
         .dynamic_func_defs
         .offset((*opline).op2.num as isize) as *mut zend_function;
-    if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+    if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
         called_scope = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
         if ((*func).common.fn_flags
             & ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t
@@ -28842,7 +28842,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
         return opline;
     }
     loop {
-        if zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
+        if crate::zend_type_core::zval_type_is_array(zval_get_type(val) as ::core::ffi::c_int) {
             let mut _z1: *mut zval = &raw mut (*generator).values;
             let mut _z2: *const zval = val;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -28855,7 +28855,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
             (*generator).values.u2.fe_pos = 0 as uint32_t;
             break;
         } else if IS_CONST != IS_CONST
-            && zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
+            && crate::zend_type_core::zval_type_is_object(zval_get_type(val) as ::core::ffi::c_int)
             && (*(*(*val).value.obj).ce).get_iterator.is_some()
         {
             let mut ce: *mut zend_class_entry = (*(*val).value.obj).ce as *mut zend_class_entry;
@@ -32820,7 +32820,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -32852,7 +32852,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -32868,7 +32868,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -33724,16 +33724,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
         }
         match current_block {
             2103801789718498838 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 6043517192516578895;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 6043517192516578895;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 6043517192516578895;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 6043517192516578895;
@@ -34900,7 +34900,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -35046,11 +35046,11 @@ unsafe extern "C" fn ZEND_MATCH_SPEC_CONST_CONST_HANDLER(
         .value
         .arr as *mut HashTable;
     loop {
-        if zval_get_type(op) as ::core::ffi::c_int == IS_LONG {
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(op) as ::core::ffi::c_int) {
             jump_zv = zend_hash_index_find(jumptable, (*op).value.lval as zend_ulong) as *mut zval;
             current_block = 17407779659766490442;
             break;
-        } else if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
+        } else if crate::zend_type_core::zval_type_is_string(zval_get_type(op) as ::core::ffi::c_int) {
             jump_zv = zend_hash_find_ex(
                 jumptable,
                 (*op).value.str_0 as *mut zend_string,
@@ -39770,7 +39770,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -39802,7 +39802,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -39818,7 +39818,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -40252,16 +40252,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
         }
         match current_block {
             2103801789718498838 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 4325416968601732026;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 4325416968601732026;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 4325416968601732026;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 4325416968601732026;
@@ -41285,7 +41285,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
             (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval,
         );
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -41788,7 +41788,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -41823,7 +41823,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -41839,7 +41839,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -42716,16 +42716,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
         }
         match current_block {
             2103801789718498838 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 5723002840992432702;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 5723002840992432702;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 5723002840992432702;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 5723002840992432702;
@@ -43327,7 +43327,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -43371,11 +43371,11 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_CONST_UNUSED_HANDLER(
     op1 = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
     loop {
-        if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY {
+        if crate::zend_type_core::zval_type_is_array(zval_get_type(op1) as ::core::ffi::c_int) {
             count = zend_hash_num_elements((*op1).value.arr) as zend_long;
             break;
         } else {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(op1) as ::core::ffi::c_int) {
                 let mut zobj: *mut zend_object = (*op1).value.obj as *mut zend_object;
                 if (*(*zobj).handlers).count_elements.is_some() {
                     if SUCCESS as ::core::ffi::c_int
@@ -43503,7 +43503,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CONST_UNUSED_HANDLER(
         op1 = (opline as *mut ::core::ffi::c_char)
             .offset((*opline).op1.constant as int32_t as isize) as *mut zval;
         loop {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(op1) as ::core::ffi::c_int) {
                 let mut __z_0: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
@@ -45971,7 +45971,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -46006,7 +46006,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -46022,7 +46022,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -46448,16 +46448,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
         }
         match current_block {
             2103801789718498838 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 7049262677038063461;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 7049262677038063461;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 7049262677038063461;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 7049262677038063461;
@@ -47455,7 +47455,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -48754,11 +48754,11 @@ unsafe extern "C" fn ZEND_MATCH_SPEC_TMPVARCV_CONST_HANDLER(
         .value
         .arr as *mut HashTable;
     loop {
-        if zval_get_type(op) as ::core::ffi::c_int == IS_LONG {
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(op) as ::core::ffi::c_int) {
             jump_zv = zend_hash_index_find(jumptable, (*op).value.lval as zend_ulong) as *mut zval;
             current_block = 17407779659766490442;
             break;
-        } else if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
+        } else if crate::zend_type_core::zval_type_is_string(zval_get_type(op) as ::core::ffi::c_int) {
             jump_zv = zend_hash_find_ex(
                 jumptable,
                 (*op).value.str_0 as *mut zend_string,
@@ -49372,7 +49372,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_HANDLER(
         BP_VAR_R,
         execute_data,
     );
-    result = zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY
+    result = crate::zend_type_core::zval_type_is_array(zval_get_type(op1) as ::core::ffi::c_int)
         && zend_hash_num_elements((*op1).value.arr) == 0 as uint32_t;
     if crate::zend_type_core::operand_is_tmp_or_var((*opline).op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(
@@ -49403,7 +49403,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPZ_HAND
         BP_VAR_R,
         execute_data,
     );
-    result = zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY
+    result = crate::zend_type_core::zval_type_is_array(zval_get_type(op1) as ::core::ffi::c_int)
         && zend_hash_num_elements((*op1).value.arr) == 0 as uint32_t;
     if crate::zend_type_core::operand_is_tmp_or_var((*opline).op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(
@@ -49445,7 +49445,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPNZ_HAN
         BP_VAR_R,
         execute_data,
     );
-    result = zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY
+    result = crate::zend_type_core::zval_type_is_array(zval_get_type(op1) as ::core::ffi::c_int)
         && zend_hash_num_elements((*op1).value.arr) == 0 as uint32_t;
     if crate::zend_type_core::operand_is_tmp_or_var((*opline).op1_type as ::core::ffi::c_int) {
         zval_ptr_dtor_nogc(
@@ -52043,7 +52043,7 @@ unsafe extern "C" fn ZEND_ECHO_SPEC_TMPVAR_HANDLER(
     let mut z: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     z = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    if zval_get_type(z) as ::core::ffi::c_int == IS_STRING {
+    if crate::zend_type_core::zval_type_is_string(zval_get_type(z) as ::core::ffi::c_int) {
         let mut str: *mut zend_string = (*z).value.str_0 as *mut zend_string;
         if (*str).len != 0 as size_t {
             zend_write.expect("non-null function pointer")(
@@ -53122,7 +53122,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
         return opline;
     }
     loop {
-        if zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
+        if crate::zend_type_core::zval_type_is_array(zval_get_type(val) as ::core::ffi::c_int) {
             let mut _z1: *mut zval = &raw mut (*generator).values;
             let mut _z2: *const zval = val;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -53140,7 +53140,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
             );
             break;
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
-            && zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
+            && crate::zend_type_core::zval_type_is_object(zval_get_type(val) as ::core::ffi::c_int)
             && (*(*(*val).value.obj).ce).get_iterator.is_some()
         {
             let mut ce: *mut zend_class_entry = (*(*val).value.obj).ce as *mut zend_class_entry;
@@ -53760,7 +53760,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
             }
         }
         3 => {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 called_scope = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 called_scope = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -57295,7 +57295,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     expr = _get_zval_ptr_var((*opline).op1.var, execute_data);
     loop {
-        if zval_get_type(expr) as ::core::ffi::c_int == IS_OBJECT {
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
             if IS_CONST == IS_CONST {
                 ce = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
@@ -61304,7 +61304,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_VAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     expr = _get_zval_ptr_var((*opline).op1.var, execute_data);
     loop {
-        if zval_get_type(expr) as ::core::ffi::c_int == IS_OBJECT {
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
             if IS_VAR == IS_CONST {
                 ce = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
@@ -61934,7 +61934,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     expr = _get_zval_ptr_var((*opline).op1.var, execute_data);
     loop {
-        if zval_get_type(expr) as ::core::ffi::c_int == IS_OBJECT {
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
             if IS_UNUSED == IS_CONST {
                 ce = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
@@ -62083,11 +62083,11 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
     loop {
-        if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY {
+        if crate::zend_type_core::zval_type_is_array(zval_get_type(op1) as ::core::ffi::c_int) {
             count = zend_hash_num_elements((*op1).value.arr) as zend_long;
             break;
         } else {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(op1) as ::core::ffi::c_int) {
                 let mut zobj: *mut zend_object = (*op1).value.obj as *mut zend_object;
                 if (*(*zobj).handlers).count_elements.is_some() {
                     if SUCCESS as ::core::ffi::c_int
@@ -62244,7 +62244,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_TMPVAR_UNUSED_HANDLER(
         (*execute_data).opline = opline as *const zend_op;
         op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
         loop {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(op1) as ::core::ffi::c_int) {
                 let mut __z_0: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
@@ -68078,16 +68078,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
         }
         match current_block {
             5388205036907793036 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 3021178429524041882;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 3021178429524041882;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 3021178429524041882;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 3021178429524041882;
@@ -68543,7 +68543,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -69699,16 +69699,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
         }
         match current_block {
             5388205036907793036 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 1511210525095440938;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 1511210525095440938;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 1511210525095440938;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 1511210525095440938;
@@ -70168,7 +70168,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
             (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval,
         );
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -71217,16 +71217,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
         }
         match current_block {
             5388205036907793036 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 5470962410481189231;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 5470962410481189231;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 5470962410481189231;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 5470962410481189231;
@@ -71680,7 +71680,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -72304,16 +72304,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
         }
         match current_block {
             5388205036907793036 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 6737490778961096283;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 6737490778961096283;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 6737490778961096283;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 6737490778961096283;
@@ -72766,7 +72766,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -82983,7 +82983,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -83018,7 +83018,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -83034,7 +83034,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -84968,16 +84968,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
         }
         match current_block {
             5388205036907793036 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 7721378213775280037;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 7721378213775280037;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 7721378213775280037;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 7721378213775280037;
@@ -85270,7 +85270,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
                         != 0
                 {
                     offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                } else if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     current_block = 15125582407903384992;
                     break;
                 } else {
@@ -85280,16 +85280,16 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
             }
             match current_block {
                 11057878835866523405 => {
-                    if zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
+                    if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
                         key = zend_empty_string as *mut zend_string;
                         current_block = 11584701595673473500;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                    } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
                         current_block = 1226493351999457941;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                    } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 1 as zend_ulong;
                         current_block = 1226493351999457941;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                    } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                         zend_use_resource_as_offset(offset);
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 1226493351999457941;
@@ -85741,7 +85741,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -92845,7 +92845,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -92880,7 +92880,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -92896,7 +92896,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -93205,16 +93205,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
         }
         match current_block {
             5388205036907793036 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 10729961645681521812;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 10729961645681521812;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 10729961645681521812;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 10729961645681521812;
@@ -93510,7 +93510,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
                         != 0
                 {
                     offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                } else if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     current_block = 15125582407903384992;
                     break;
                 } else {
@@ -93520,16 +93520,16 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
             }
             match current_block {
                 11057878835866523405 => {
-                    if zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
+                    if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
                         key = zend_empty_string as *mut zend_string;
                         current_block = 11584701595673473500;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                    } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
                         current_block = 716976304112037306;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                    } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 1 as zend_ulong;
                         current_block = 716976304112037306;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                    } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                         zend_use_resource_as_offset(offset);
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 716976304112037306;
@@ -93990,7 +93990,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
             (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval,
         );
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -96874,7 +96874,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -96909,7 +96909,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -96925,7 +96925,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -99528,16 +99528,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
         }
         match current_block {
             5388205036907793036 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 914337862214473033;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 914337862214473033;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 914337862214473033;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 914337862214473033;
@@ -100102,7 +100102,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -106713,7 +106713,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -106748,7 +106748,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -106764,7 +106764,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -107075,16 +107075,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
         }
         match current_block {
             5388205036907793036 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 13941295756386834950;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 13941295756386834950;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 13941295756386834950;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 13941295756386834950;
@@ -107376,7 +107376,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
                         != 0
                 {
                     offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                } else if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     current_block = 15125582407903384992;
                     break;
                 } else {
@@ -107386,16 +107386,16 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
             }
             match current_block {
                 11057878835866523405 => {
-                    if zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
+                    if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
                         key = zend_empty_string as *mut zend_string;
                         current_block = 11584701595673473500;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                    } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
                         current_block = 14364617914054449444;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                    } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 1 as zend_ulong;
                         current_block = 14364617914054449444;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                    } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                         zend_use_resource_as_offset(offset);
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 14364617914054449444;
@@ -107844,7 +107844,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -108280,7 +108280,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_UNUSED_HANDLER(
             }
         }
         3 => {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 called_scope = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 called_scope = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -112943,7 +112943,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CONST_HANDLER(
         class_name = (opline as *mut ::core::ffi::c_char)
             .offset((*opline).op2.constant as int32_t as isize) as *mut zval;
         loop {
-            if zval_get_type(class_name) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh134 = (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -112951,7 +112951,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CONST_HANDLER(
                     .ce;
                 *fresh134 = (*(*class_name).value.obj).ce;
                 break;
-            } else if zval_get_type(class_name) as ::core::ffi::c_int == IS_STRING {
+            } else if crate::zend_type_core::zval_type_is_string(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh135 = (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -113592,7 +113592,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -113627,7 +113627,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -113643,7 +113643,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -114652,7 +114652,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -119706,7 +119706,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_TMPVAR_HANDLER(
     } else {
         class_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
         loop {
-            if zval_get_type(class_name) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh129 = (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -119714,7 +119714,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_TMPVAR_HANDLER(
                     .ce;
                 *fresh129 = (*(*class_name).value.obj).ce;
                 break;
-            } else if zval_get_type(class_name) as ::core::ffi::c_int == IS_STRING {
+            } else if crate::zend_type_core::zval_type_is_string(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh130 = (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -120403,7 +120403,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -120438,7 +120438,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -120454,7 +120454,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -121039,7 +121039,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
             (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval,
         );
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -121109,7 +121109,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
     } else {
         class_name = ::core::ptr::null_mut::<zval>();
         loop {
-            if zval_get_type(class_name) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh124 = (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -121117,7 +121117,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
                     .ce;
                 *fresh124 = (*(*class_name).value.obj).ce;
                 break;
-            } else if zval_get_type(class_name) as ::core::ffi::c_int == IS_STRING {
+            } else if crate::zend_type_core::zval_type_is_string(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh125 = (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -121364,7 +121364,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -121399,7 +121399,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -121415,7 +121415,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -122065,7 +122065,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -122197,7 +122197,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
         (*execute_data).opline = opline as *const zend_op;
         op1 = ::core::ptr::null_mut::<zval>();
         loop {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(op1) as ::core::ffi::c_int) {
                 let mut __z_0: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
@@ -122245,7 +122245,7 @@ unsafe extern "C" fn ZEND_GET_CALLED_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+    if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
         let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval;
@@ -127127,7 +127127,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CV_HANDLER(
             .offset((*opline).op2.var as ::core::ffi::c_int as isize)
             as *mut zval;
         loop {
-            if zval_get_type(class_name) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh119 = (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -127135,7 +127135,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CV_HANDLER(
                     .ce;
                 *fresh119 = (*(*class_name).value.obj).ce;
                 break;
-            } else if zval_get_type(class_name) as ::core::ffi::c_int == IS_STRING {
+            } else if crate::zend_type_core::zval_type_is_string(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh120 = (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -127776,7 +127776,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                 opline = (*execute_data).opline as *const zend_op;
                 return opline;
             }
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
                 && (*(*execute_data).This.value.obj).ce != (*(*ce).constructor).common.scope
                 && crate::zend_type_core::acc_is_private((*(*ce).constructor).common.fn_flags)
             {
@@ -127811,7 +127811,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
         }
     }
     if !crate::zend_type_core::fn_is_static((*fbc).common.fn_flags) {
-        if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int)
             && instanceof_function((*(*execute_data).This.value.obj).ce, ce) as ::core::ffi::c_int
                 != 0
         {
@@ -127827,7 +127827,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
             && (crate::zend_type_core::fetch_class_is_parent((*opline).op1.num)
                 || crate::zend_type_core::fetch_class_is_self((*opline).op1.num))
         {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 ce = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 ce = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -128400,7 +128400,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -128877,7 +128877,7 @@ unsafe extern "C" fn ZEND_ECHO_SPEC_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     z = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    if zval_get_type(z) as ::core::ffi::c_int == IS_STRING {
+    if crate::zend_type_core::zval_type_is_string(zval_get_type(z) as ::core::ffi::c_int) {
         let mut str: *mut zend_string = (*z).value.str_0 as *mut zend_string;
         if (*str).len != 0 as size_t {
             zend_write.expect("non-null function pointer")(
@@ -132103,7 +132103,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
         return opline;
     }
     loop {
-        if zval_get_type(val) as ::core::ffi::c_int == IS_ARRAY {
+        if crate::zend_type_core::zval_type_is_array(zval_get_type(val) as ::core::ffi::c_int) {
             let mut _z1: *mut zval = &raw mut (*generator).values;
             let mut _z2: *const zval = val;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -132116,7 +132116,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
             (*generator).values.u2.fe_pos = 0 as uint32_t;
             break;
         } else if IS_CV != IS_CONST
-            && zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
+            && crate::zend_type_core::zval_type_is_object(zval_get_type(val) as ::core::ffi::c_int)
             && (*(*(*val).value.obj).ce).get_iterator.is_some()
         {
             let mut ce: *mut zend_class_entry = (*(*val).value.obj).ce as *mut zend_class_entry;
@@ -132701,7 +132701,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_CV_HANDLER(
             }
         }
         3 => {
-            if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int) {
                 called_scope = (*(*execute_data).This.value.obj).ce as *mut zend_class_entry;
             } else {
                 called_scope = (*execute_data).This.value.ce as *mut zend_class_entry;
@@ -132939,7 +132939,7 @@ unsafe extern "C" fn ZEND_BIND_INIT_STATIC_OR_JMP_SPEC_CV_HANDLER(
     }
     value = ((*ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char)
         .offset((*opline).extended_value as isize) as *mut zval;
-    if zval_get_type(value) as ::core::ffi::c_int == IS_NULL {
+    if crate::zend_type_core::zval_type_is_null(zval_get_type(value) as ::core::ffi::c_int) {
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
         return opline;
     } else {
@@ -142767,16 +142767,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
         }
         match current_block {
             2103801789718498838 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 3760777327175391346;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 3760777327175391346;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 3760777327175391346;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 3760777327175391346;
@@ -143070,7 +143070,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
                         != 0
                 {
                     offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                } else if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     current_block = 15125582407903384992;
                     break;
                 } else {
@@ -143080,16 +143080,16 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
             }
             match current_block {
                 11057878835866523405 => {
-                    if zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
+                    if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
                         key = zend_empty_string as *mut zend_string;
                         current_block = 11584701595673473500;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                    } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
                         current_block = 7635575636361195081;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                    } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 1 as zend_ulong;
                         current_block = 7635575636361195081;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                    } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                         zend_use_resource_as_offset(offset);
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 7635575636361195081;
@@ -143789,7 +143789,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_CONST_HANDLER(
     expr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     loop {
-        if zval_get_type(expr) as ::core::ffi::c_int == IS_OBJECT {
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
             if IS_CONST == IS_CONST {
                 ce = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
@@ -144213,7 +144213,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -154254,16 +154254,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
         }
         match current_block {
             2103801789718498838 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 6429099147188049082;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 6429099147188049082;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 6429099147188049082;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 6429099147188049082;
@@ -154560,7 +154560,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
                         != 0
                 {
                     offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                } else if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     current_block = 15125582407903384992;
                     break;
                 } else {
@@ -154570,16 +154570,16 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
             }
             match current_block {
                 11057878835866523405 => {
-                    if zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
+                    if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
                         key = zend_empty_string as *mut zend_string;
                         current_block = 11584701595673473500;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                    } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
                         current_block = 10528547058381855637;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                    } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 1 as zend_ulong;
                         current_block = 10528547058381855637;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                    } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                         zend_use_resource_as_offset(offset);
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 10528547058381855637;
@@ -155587,7 +155587,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
             (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval,
         );
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -156221,7 +156221,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_VAR_HANDLER(
     expr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     loop {
-        if zval_get_type(expr) as ::core::ffi::c_int == IS_OBJECT {
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
             if IS_VAR == IS_CONST {
                 ce = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
@@ -159874,16 +159874,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
         }
         match current_block {
             2103801789718498838 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 9005073223965016041;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 9005073223965016041;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 9005073223965016041;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 9005073223965016041;
@@ -160537,7 +160537,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_UNUSED_HANDLER(
     expr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     loop {
-        if zval_get_type(expr) as ::core::ffi::c_int == IS_OBJECT {
+        if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
             if IS_UNUSED == IS_CONST {
                 ce = *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
@@ -160959,7 +160959,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;
@@ -161311,11 +161311,11 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_CV_UNUSED_HANDLER(
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     loop {
-        if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY {
+        if crate::zend_type_core::zval_type_is_array(zval_get_type(op1) as ::core::ffi::c_int) {
             count = zend_hash_num_elements((*op1).value.arr) as zend_long;
             break;
         } else {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(op1) as ::core::ffi::c_int) {
                 let mut zobj: *mut zend_object = (*op1).value.obj as *mut zend_object;
                 if (*(*zobj).handlers).count_elements.is_some() {
                     if SUCCESS as ::core::ffi::c_int
@@ -161471,7 +161471,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CV_UNUSED_HANDLER(
         op1 = (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
         loop {
-            if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT {
+            if crate::zend_type_core::zval_type_is_object(zval_get_type(op1) as ::core::ffi::c_int) {
                 let mut __z_0: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
@@ -170527,16 +170527,16 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
         }
         match current_block {
             2103801789718498838 => {
-                if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
                     current_block = 13222793108640712848;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 0 as zend_ulong;
                     current_block = 13222793108640712848;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                     hval = 1 as zend_ulong;
                     current_block = 13222793108640712848;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                     zend_use_resource_as_offset(offset);
                     hval = (*(*offset).value.res).handle as zend_ulong;
                     current_block = 13222793108640712848;
@@ -170829,7 +170829,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
                         != 0
                 {
                     offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-                } else if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
+                } else if crate::zend_type_core::zval_type_is_double(zval_get_type(offset) as ::core::ffi::c_int) {
                     current_block = 15125582407903384992;
                     break;
                 } else {
@@ -170839,16 +170839,16 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
             }
             match current_block {
                 11057878835866523405 => {
-                    if zval_get_type(offset) as ::core::ffi::c_int == IS_NULL {
+                    if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
                         key = zend_empty_string as *mut zend_string;
                         current_block = 11584701595673473500;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_FALSE {
+                    } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
                         current_block = 615919961369654801;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_TRUE {
+                    } else if crate::zend_type_core::zval_type_is_true(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 1 as zend_ulong;
                         current_block = 615919961369654801;
-                    } else if zval_get_type(offset) as ::core::ffi::c_int == IS_RESOURCE {
+                    } else if crate::zend_type_core::zval_type_is_resource(zval_get_type(offset) as ::core::ffi::c_int) {
                         zend_use_resource_as_offset(offset);
                         hval = (*(*offset).value.res).handle as zend_ulong;
                         current_block = 615919961369654801;
@@ -171825,7 +171825,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
         if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
-        if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
+        if crate::zend_type_core::zval_type_is_long(zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int)
             && (*generator).key.value.lval > (*generator).largest_used_integer_key
         {
             (*generator).largest_used_integer_key = (*generator).key.value.lval;

@@ -6066,6 +6066,17 @@ pub fn bp_var_is_unset(type_0: i32) -> bool { type_0 == 5 }
 /// ZEND_EXTRA_VALUE marker / user class type tests.
 pub fn extra_is_extra_value(extra: u32) -> bool { extra == 1 }
 pub fn ce_is_user_class(type_0: i32) -> bool { type_0 == 2 }
+
+/// Zval type tag tests.
+pub fn zval_type_is_null(t: i32) -> bool { t == 1 }
+pub fn zval_type_is_false(t: i32) -> bool { t == 2 }
+pub fn zval_type_is_true(t: i32) -> bool { t == 3 }
+pub fn zval_type_is_long(t: i32) -> bool { t == 4 }
+pub fn zval_type_is_double(t: i32) -> bool { t == 5 }
+pub fn zval_type_is_string(t: i32) -> bool { t == 6 }
+pub fn zval_type_is_array(t: i32) -> bool { t == 7 }
+pub fn zval_type_is_object(t: i32) -> bool { t == 8 }
+pub fn zval_type_is_resource(t: i32) -> bool { t == 9 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9349,5 +9360,19 @@ mod tests {
         assert!(!crate::extra_is_extra_value(0));
         assert!(crate::ce_is_user_class(2));
         assert!(!crate::ce_is_user_class(1));
+    }
+
+    #[test]
+    fn zval_type_tag_cases() {
+        assert!(crate::zval_type_is_null(1));
+        assert!(crate::zval_type_is_false(2));
+        assert!(crate::zval_type_is_true(3));
+        assert!(crate::zval_type_is_long(4));
+        assert!(crate::zval_type_is_double(5));
+        assert!(crate::zval_type_is_string(6));
+        assert!(crate::zval_type_is_array(7));
+        assert!(crate::zval_type_is_object(8));
+        assert!(crate::zval_type_is_resource(9));
+        assert!(!crate::zval_type_is_object(7));
     }
 }
