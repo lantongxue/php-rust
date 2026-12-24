@@ -18733,7 +18733,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                 let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
                 while _count > 0 as uint32_t {
                     let mut _z: *mut zval = __z;
-                    if (*__ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::hash_is_packed((*__ht).u.flags) {
                         __z = __z.offset(1);
                         __h = _idx as zend_ulong;
                         _idx = _idx.wrapping_add(1);
@@ -18811,7 +18811,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
             let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
             while _count_0 > 0 as uint32_t {
                 let mut _z_0: *mut zval = __z_1;
-                if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::hash_is_packed((*__ht_0).u.flags) {
                     __z_1 = __z_1.offset(1);
                     __h_0 = _idx_0 as zend_ulong;
                     _idx_0 = _idx_0.wrapping_add(1);
@@ -20203,7 +20203,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
         let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
         while _count_0 > 0 as uint32_t {
             let mut _z_0: *mut zval = __z;
-            if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::hash_is_packed((*__ht_0).u.flags) {
                 __z = __z.offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
@@ -20574,9 +20574,9 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
         {
             let mut ht: *mut HashTable = (*op1).value.arr as *mut HashTable;
             let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
-            if (*ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t
+            if crate::zend_type_core::hash_is_packed((*ht).u.flags)
                 && (zend_hash_num_elements(result_ht) == 0 as uint32_t
-                    || (*result_ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t)
+                    || crate::zend_type_core::hash_is_packed((*result_ht).u.flags))
             {
                 if (*result_ht)
                     .nNumUsed
@@ -20669,7 +20669,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
                 let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
                 while _count > 0 as uint32_t {
                     let mut _z_0: *mut zval = __z;
-                    if (*__ht_0).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::hash_is_packed((*__ht_0).u.flags) {
                         __z = __z.offset(1);
                         __h = _idx_0 as zend_ulong;
                         _idx_0 = _idx_0.wrapping_add(1);
@@ -75150,7 +75150,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
     }
     fe_ht = (*array).value.arr as *mut HashTable;
     pos = (*array).u2.fe_pos as HashPosition;
-    if (*fe_ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::hash_is_packed((*fe_ht).u.flags) {
         value = (*fe_ht).c2rust_unnamed.arPacked.offset(pos as isize) as *mut zval;
         loop {
             if (pos >= (*fe_ht).nNumUsed) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -75293,7 +75293,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
             array as *mut zval,
         );
         fe_ht = (*array).value.arr as *mut HashTable;
-        if (*fe_ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::hash_is_packed((*fe_ht).u.flags) {
             value = (*fe_ht).c2rust_unnamed.arPacked.offset(pos as isize) as *mut zval;
             loop {
                 if (pos >= (*fe_ht).nNumUsed) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -107994,7 +107994,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     fe_ht = (*array).value.arr as *mut HashTable;
     pos = (*array).u2.fe_pos as HashPosition;
-    if (*fe_ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::hash_is_packed((*fe_ht).u.flags) {
         value = (*fe_ht).c2rust_unnamed.arPacked.offset(pos as isize) as *mut zval;
         loop {
             if (pos >= (*fe_ht).nNumUsed) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -108071,7 +108071,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_USED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     fe_ht = (*array).value.arr as *mut HashTable;
     pos = (*array).u2.fe_pos as HashPosition;
-    if (*fe_ht).u.flags & HASH_FLAG_PACKED as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::hash_is_packed((*fe_ht).u.flags) {
         value = (*fe_ht).c2rust_unnamed.arPacked.offset(pos as isize) as *mut zval;
         loop {
             if (pos >= (*fe_ht).nNumUsed) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
