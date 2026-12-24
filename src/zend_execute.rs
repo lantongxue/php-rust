@@ -9990,7 +9990,7 @@ unsafe extern "C" fn zend_handle_fetch_obj_flags(
             }
         }
         1 => {
-            if zval_get_type(ptr) as ::core::ffi::c_int != IS_REFERENCE {
+            if crate::zend_type_core::zval_type_not_reference(zval_get_type(ptr) as ::core::ffi::c_int) {
                 if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                     if crate::zend_type_core::ztype_is_undef(zval_get_type(ptr) as ::core::ffi::c_int) {
                         if !crate::zend_type_core::type_mask_bit_set((*prop_info).type_0.type_mask, _ZEND_TYPE_NULLABLE_BIT as uint32_t)

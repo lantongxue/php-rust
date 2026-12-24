@@ -6257,6 +6257,13 @@ pub fn c_bool_is_false(flag: i32) -> bool { flag == 0 }
 pub fn gc_delref_reaches_zero(rc: u32) -> bool { rc == 0 }
 /// GC refcount is zero (u32).
 pub fn gc_refcount_is_zero(rc: u32) -> bool { rc == 0 }
+
+/// Zval type is not IS_REFERENCE (10).
+pub fn zval_type_not_reference(t: i32) -> bool { t != 10 }
+/// Zval type is not IS_NULL (1).
+pub fn zval_type_not_null(t: i32) -> bool { t != 1 }
+/// Zval type is not IS_INDIRECT (12).
+pub fn zval_type_not_indirect(t: i32) -> bool { t != 12 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9811,5 +9818,12 @@ mod tests {
     fn gc_zero_cases() {
         assert!(crate::gc_delref_reaches_zero(0)); assert!(!crate::gc_delref_reaches_zero(2));
         assert!(crate::gc_refcount_is_zero(0)); assert!(!crate::gc_refcount_is_zero(1));
+    }
+
+    #[test]
+    fn zval_type_not_ref_null_cases() {
+        assert!(crate::zval_type_not_reference(8)); assert!(!crate::zval_type_not_reference(10));
+        assert!(crate::zval_type_not_null(4)); assert!(!crate::zval_type_not_null(1));
+        assert!(crate::zval_type_not_indirect(8)); assert!(!crate::zval_type_not_indirect(12));
     }
 }
