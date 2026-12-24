@@ -8707,8 +8707,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                                 (dim != ::core::ptr::null_mut::<::core::ffi::c_void>() as *mut zval)
                                     as ::core::ffi::c_int
                             }) != 0
-                                && (zval_get_type(dim) as ::core::ffi::c_int
-                                    == 0 as ::core::ffi::c_int)
+                                && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
@@ -9028,8 +9027,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                                         as *mut zval)
                                         as ::core::ffi::c_int
                                 }) != 0
-                                    && (zval_get_type(dim) as ::core::ffi::c_int
-                                        == 0 as ::core::ffi::c_int)
+                                    && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -32721,8 +32719,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_CONST == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -39652,8 +39649,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                                 break 's_215;
                             }
                         } else if IS_TMP_VAR | IS_VAR == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -41676,8 +41672,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_UNUSED == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -45856,8 +45851,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_CV == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -82851,8 +82845,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_CONST == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -92685,8 +92678,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
                                 break 's_215;
                             }
                         } else if IS_TMP_VAR | IS_VAR == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -96719,8 +96711,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_UNUSED == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -106547,8 +106538,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_CV == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -113421,8 +113411,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_CONST == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -120212,8 +120201,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                                 break 's_215;
                             }
                         } else if IS_TMP_VAR | IS_VAR == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -121188,8 +121176,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_UNUSED == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
@@ -127596,8 +127583,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                                 break 's_206;
                             }
                         } else if IS_CV == IS_CV
-                            && (zval_get_type(function_name) as ::core::ffi::c_int
-                                == 0 as ::core::ffi::c_int)
+                            && (crate::zend_type_core::ztype_is_undef(zval_get_type(function_name) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
