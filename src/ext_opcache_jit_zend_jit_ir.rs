@@ -74,18 +74,20 @@ use ::core::ffi::{c_char, c_int, c_void};
 
 use crate::ext_opcache_jit_ir::{
     ctx_control, ir_bind, ir_binding_find, ir_build_def_use_lists, ir_code_buffer,
-    ir_const_double, ir_const_i64, ir_const_u32, ir_const_u8, ir_ctx, ir_emit2, ir_emit_n,
-    ir_fold1, ir_fold2, ir_free, ir_init, ir_insn, ir_insn_op, ir_opt, ir_proto_2,
-    ir_reg_name, ir_reg_num, ir_set_op, ir_type, ir_unique_const_addr, _ir_call, _ir_call_1,
-    _ir_call_2, _ir_call_3, _ir_end, _ir_end_list, _ir_exitcall, _ir_guard, _ir_guard_not,
-    _ir_if, _ir_if_false, _ir_if_true, _ir_if_true_cold, _ir_ijmp, _ir_load, _ir_merge_2,
-    _ir_merge_list, _ir_param, _ir_phi_2, _ir_return, _ir_rload, _ir_rstore, _ir_snapshot,
-    _ir_snapshot_set_op, _ir_start, _ir_store, _ir_tailcall, _ir_tailcall_1, _ir_tailcall_3,
-    _ir_unreachable, IR_ADDR, IR_ADD, IR_AND, IR_BOOL, IR_CALL, IR_COPY, IR_DIV, IR_DOUBLE, IR_EQ,
-    IR_FUNC_ADDR, IR_GE, IR_I16, IR_I32, IR_I64, IR_LE, IR_LOAD, IR_LOOP_BEGIN, IR_LT,
-    IR_MERGE, IR_NE, IR_NULL, IR_OR, IR_PHI, IR_REG_SPILL_LOAD, IR_REG_SPILL_SPECIAL,
-    IR_RLOAD, IR_SEXT, IR_START, IR_SUB, IR_U32, IR_U8, IR_UNUSED, IR_VARARG_FUNC, IR_VOID,
-    IR_ZEXT,
+    ir_const_double, ir_const_i64, ir_const_u32, ir_const_u8, ir_ctx, ir_emit1, ir_emit2,
+    ir_emit_n, ir_fold1, ir_fold2, ir_free, ir_init, ir_insn, ir_insn_op, ir_opt, ir_proto_2,
+    ir_reg_name, ir_reg_num, ir_set_op, ir_type, ir_unique_const_addr, _ir_begin, _ir_call,
+    _ir_call_1, _ir_call_2, _ir_call_3, _ir_case_default, _ir_case_val, _ir_end, _ir_end_list,
+    _ir_entry, _ir_exitcall, _ir_guard, _ir_guard_not, _ir_if, _ir_if_false, _ir_if_false_cold,
+    _ir_if_true, _ir_if_true_cold, _ir_ijmp, _ir_load, _ir_loop_end, _ir_merge_2, _ir_merge_list,
+    _ir_merge_n, _ir_merge_set_op, _ir_param, _ir_phi_2, _ir_return, _ir_rload, _ir_rstore,
+    _ir_snapshot, _ir_snapshot_set_op, _ir_start, _ir_store, _ir_tailcall, _ir_tailcall_1,
+    _ir_tailcall_3, _ir_unreachable, IR_ADDR, IR_ADD, IR_AND, IR_BEGIN, IR_BOOL, IR_CALL, IR_COPY,
+    IR_DIV, IR_DOUBLE, IR_END, IR_EQ, IR_FUNC_ADDR, IR_GE, IR_I16, IR_I32, IR_I64, IR_IF, IR_LE,
+    IR_LOAD, IR_LOOP_BEGIN, IR_LOOP_END, IR_LT, IR_MERGE, IR_NE, IR_NOP, IR_NULL, IR_OR, IR_PARAM,
+    IR_PHI, IR_PI, IR_REG_SPILL_LOAD, IR_REG_SPILL_SPECIAL, IR_RETURN, IR_RLOAD, IR_SEXT,
+    IR_START, IR_SUB, IR_SWITCH, IR_TRAP, IR_U32, IR_U8, IR_UNREACHABLE, IR_UNUSED,
+    IR_VARARG_FUNC, IR_VOID, IR_ZEXT,
 };
 use crate::ext_opcache_jit_ir_cfg::{
     ir_build_cfg, ir_build_dominators_tree, ir_find_loops, ir_schedule_blocks,
@@ -95,8 +97,10 @@ use crate::ext_opcache_jit_ir_emit::{
     ir_emit_code, ir_emit_exitgroup, ir_get_spill_slot_offset, ir_match,
 };
 use crate::ext_opcache_jit_ir_gcm::{ir_gcm, ir_schedule};
-use crate::ext_opcache_jit_ir_gdb::ir_gdb_register;
-use crate::ext_opcache_jit_ir_perf::{ir_perf_jitdump_register, ir_perf_map_register};
+use crate::ext_opcache_jit_ir_gdb::{ir_gdb_register, ir_gdb_unregister_all};
+use crate::ext_opcache_jit_ir_perf::{
+    ir_perf_jitdump_close, ir_perf_jitdump_open, ir_perf_jitdump_register, ir_perf_map_register,
+};
 use crate::ext_opcache_jit_ir_ra::{
     ir_assign_virtual_registers, ir_coalesce, ir_compute_live_ranges, ir_reg_alloc,
 };
@@ -277,16 +281,24 @@ pub struct zend_string {
     pub val: [c_char; 1],
 }
 
-/// `zend_basic_block` view: sizeof 64, flags@8,
-/// predecessors_count@24 (measured).
+/// `zend_basic_block` view: sizeof 64, successors@0,
+/// flags@8, start@12, len@16, successors_count@20,
+/// predecessors_count@24, predecessor_offset@28,
+/// idom@32 (measured 2026-12-24).
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct zend_basic_block {
-    pub _pad0: [u8; 8],
+    pub successors: *mut c_int,
     pub flags: u32,
-    pub _pad1: [u8; 12],
+    pub start: c_int,
+    pub len: c_int,
+    pub successors_count: c_int,
     pub predecessors_count: c_int,
-    pub _pad2: [u8; 64 - 28],
+    pub predecessor_offset: c_int,
+    pub idom: c_int,
+    pub _pad2: [u8; 48 - 36],
+    pub successors_storage: [c_int; 2],
+    pub _pad3: [u8; 64 - 56],
 }
 
 /// `zend_cfg` view: sizeof 40, blocks@8 (measured).
@@ -4659,4 +4671,1641 @@ pub unsafe fn zend_jit_calc_trace_prologue_size() {
     }
 
     zend_jit_trace_prologue_size = size;
+}
+
+// ---- zend_jit_ir.c:3290-4676 (chunk 4: hybrid sp_adj,
+// ---- setup/shutdown, PHP control-flow reconstruction,
+// ---- bb_start/bb_end, cond_jmp/set_cond, exception and
+// ---- undef checks, recv/osr/continue entries, handler/
+// ---- tail_handler/call, spill/load/store var family,
+// ---- update_regs).
+//
+// Build constants measured 2026-12-24 against the C
+// oracle headers: ZEND_VM_KIND == ZEND_VM_KIND_HYBRID,
+// GCC_GLOBAL_REGS == 1, ZEND_USE_ABS_CONST_ADDR == 0
+// (RT_CONSTANT is opline-relative), HAVE_CAPSTONE not
+// defined, _WIN64/ZTS blocks not compiled. Branches on
+// those are kept in C shape. zend_jit_jmp_frameless_
+// helper and zend_jit_undefined_op_helper
+// (zend_jit_helpers.c) land with the helpers chunk;
+// loud abort stubs until then (round-582 pattern), so
+// zend_jit_jmp_frameless / zend_jit_type_check_undef /
+// zend_jit_zval_check_undef are translated but cannot
+// run yet, and zend_jit_setup is not callable until
+// zend_jit_assign_to_variable lands (setup_stubs).
+// Nothing here enables JIT.
+
+pub const ZEND_BB_ENTRY: u32 = 1 << 4;
+pub const ZEND_BB_RECV_ENTRY: u32 = 1 << 12;
+pub const ZEND_BB_REACHABLE: u32 = 1 << 31;
+pub const ZEND_FUNC_RECURSIVE_DIRECTLY: u32 = 1 << 8;
+pub const IS_SMART_BRANCH_JMPZ: u8 = 1 << 4;
+pub const ZEND_JMP_FL_HIT: zend_long = 2;
+pub const IR_X86_CLDEMOTE: u32 = 1 << 8;
+pub const HASH_FLAG_PACKED: u32 = 1 << 2;
+// opcode numbers (zend_vm_opcodes.h, measured)
+pub const ZEND_ASSIGN_DIM: u8 = 23;
+pub const ZEND_ASSIGN_OBJ: u8 = 24;
+pub const ZEND_ASSIGN_STATIC_PROP: u8 = 25;
+pub const ZEND_ASSIGN_DIM_OP: u8 = 27;
+pub const ZEND_ASSIGN_OBJ_OP: u8 = 28;
+pub const ZEND_ASSIGN_STATIC_PROP_OP: u8 = 29;
+pub const ZEND_ASSIGN_OBJ_REF: u8 = 32;
+pub const ZEND_ASSIGN_STATIC_PROP_REF: u8 = 33;
+pub const ZEND_DO_FCALL: u8 = 60;
+pub const ZEND_RETURN: u8 = 62;
+pub const ZEND_INCLUDE_OR_EVAL: u8 = 73;
+pub const ZEND_FE_RESET_R: u8 = 77;
+pub const ZEND_CATCH: u8 = 107;
+pub const ZEND_THROW: u8 = 108;
+pub const ZEND_DO_UCALL: u8 = 130;
+pub const ZEND_DO_FCALL_BY_NAME: u8 = 131;
+pub const ZEND_GENERATOR_CREATE: u8 = 139;
+pub const ZEND_YIELD: u8 = 160;
+pub const ZEND_FAST_CALL: u8 = 162;
+pub const ZEND_FAST_RET: u8 = 163;
+pub const ZEND_YIELD_FROM: u8 = 166;
+pub const ZEND_SWITCH_LONG: u8 = 187;
+pub const ZEND_SWITCH_STRING: u8 = 188;
+pub const ZEND_MATCH: u8 = 195;
+pub const ZEND_MATCH_ERROR: u8 = 197;
+pub const ZEND_VERIFY_NEVER_TYPE: u8 = 201;
+pub const ZEND_FRAMELESS_ICALL_3: u8 = 207;
+pub const ZEND_DECLARE_ATTRIBUTED_CONST: u8 = 210;
+// EG(uninitialized_zval) offset (measured offsetof = 0)
+pub const EG_UNINITIALIZED_ZVAL_OFFSET: usize = 0;
+
+extern "C" {
+    fn execute_ex(execute_data: *mut c_void);
+    static mut zend_touch_vm_stack_data: Option<unsafe extern "C" fn(*mut c_void)>;
+    fn zend_cpu_supports(feature: c_int) -> c_int;
+}
+
+// zend_jit_helpers.c bodies land with the helpers
+// chunk; loud abort stubs until then (round-582
+// pattern), never silent no-ops. The builders below
+// only take their addresses as IR constants.
+jit_deferred_abort!(zend_jit_jmp_frameless_helper);
+jit_deferred_abort!(zend_jit_undefined_op_helper);
+
+// Z_LOAD/Z_STORE (zend_jit_internal.h:66-73): macros
+// over the caller's jit->ra.
+pub unsafe fn z_load(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> u32 {
+    if !(*jit).ra.is_null() && (*(*jit).ra.add(z_ssa_var(addr) as usize)).ref_ != 0 {
+        (*(*jit).ra.add(z_ssa_var(addr) as usize)).flags & (ZREG_LOAD as u32)
+    } else {
+        0
+    }
+}
+pub unsafe fn z_store(jit: *mut zend_jit_ctx, addr: zend_jit_addr) -> u32 {
+    if !(*jit).ra.is_null() && (*(*jit).ra.add(z_ssa_var(addr) as usize)).ref_ != 0 {
+        (*(*jit).ra.add(z_ssa_var(addr) as usize)).flags & (ZREG_STORE as u32)
+    } else {
+        0
+    }
+}
+
+// ir_MERGE_WITH (ir_builder.h:632)
+unsafe fn merge_with(jit: *mut zend_jit_ctx, src2: ir_ref) {
+    let end = _ir_end(jctx(jit));
+    _ir_merge_2(jctx(jit), end, src2);
+}
+
+// !defined(ZEND_WIN32) && !defined(IR_TARGET_AARCH64)
+// block (zend_jit_ir.c:3291-3342).
+pub static mut zend_jit_hybrid_vm_sp_adj: usize = 0;
+
+#[repr(C)]
+pub struct zend_jit_unwind_arg {
+    pub cnt: c_int,
+    pub _pad: c_int,
+    pub cfa: [usize; 3],
+}
+
+extern "C" {
+    fn _Unwind_Backtrace(
+        trace: Option<unsafe extern "C" fn(*mut c_void, *mut c_void) -> c_int>,
+        arg: *mut c_void,
+    ) -> c_int;
+    fn _Unwind_GetCFA(ctx: *mut c_void) -> usize;
+}
+
+pub unsafe extern "C" fn zend_jit_unwind_cb(ctx: *mut c_void, a: *mut c_void) -> c_int {
+    let arg = a as *mut zend_jit_unwind_arg;
+    (*arg).cfa[(*arg).cnt as usize] = _Unwind_GetCFA(ctx);
+    (*arg).cnt += 1;
+    if (*arg).cnt == 3 {
+        return 5; // _URC_END_OF_STACK
+    }
+    0 // _URC_NO_REASON
+}
+
+pub unsafe extern "C" fn zend_jit_touch_vm_stack_data(_vm_stack_data: *mut c_void) {
+    let mut arg: zend_jit_unwind_arg = core::mem::zeroed();
+    _Unwind_Backtrace(
+        Some(zend_jit_unwind_cb),
+        &raw mut arg as *mut c_void,
+    );
+    if arg.cnt == 3 {
+        zend_jit_hybrid_vm_sp_adj = arg.cfa[2] - arg.cfa[1];
+    }
+}
+
+#[inline(never)]
+pub unsafe fn zend_jit_set_sp_adj_vm() {
+    let orig_zend_touch_vm_stack_data = zend_touch_vm_stack_data;
+    zend_touch_vm_stack_data = Some(zend_jit_touch_vm_stack_data);
+    execute_ex(core::ptr::null_mut()); // set sp_adj[SP_ADJ_VM]
+    zend_touch_vm_stack_data = orig_zend_touch_vm_stack_data;
+}
+
+// zend_cpu_supports_sse2/avx (zend_cpuinfo.h static
+// inlines over zend_cpu_supports; feature values
+// measured in zend_cpuinfo.rs) and
+// zend_cpu_supports_cldemote (PHP_HAVE_BUILTIN_CPU_
+// SUPPORTS + GCC >= 11 in this build: __builtin_cpu_
+// supports("cldemote"), CPUID.7:ECX bit 25).
+pub unsafe fn zend_cpu_supports_sse2() -> c_int {
+    zend_cpu_supports(2214592512u32 as c_int)
+}
+pub unsafe fn zend_cpu_supports_avx() -> c_int {
+    zend_cpu_supports(268435456)
+}
+pub unsafe fn zend_cpu_supports_cldemote() -> c_int {
+    let cpuid = ::core::arch::x86_64::__cpuid_count(7, 0);
+    ((cpuid.ecx >> 25) & 1) as c_int
+}
+
+pub unsafe fn zend_jit_setup(reattached: bool) {
+    // IR_TARGET_X86 block not compiled on x86_64.
+    // IR_TARGET_X64:
+    allowed_opt_flags = 0;
+    if zend_cpu_supports_avx() != 0 {
+        allowed_opt_flags |= ZEND_JIT_CPU_AVX;
+    }
+    if zend_cpu_supports_cldemote() != 0 {
+        default_mflags |= IR_X86_CLDEMOTE;
+    }
+    // ZTS block not compiled (non-ZTS build).
+    if ZEND_VM_KIND == ZEND_VM_KIND_HYBRID {
+        zend_jit_set_sp_adj_vm(); // set zend_jit_hybrid_vm_sp_adj
+    }
+    if jit_globals.debug & (ZEND_JIT_DEBUG_ASM | ZEND_JIT_DEBUG_ASM_STUBS) != 0 {
+        zend_jit_setup_disasm();
+    }
+    if jit_globals.debug & ZEND_JIT_DEBUG_PERF_DUMP != 0 {
+        ir_perf_jitdump_open();
+    }
+    let debug = jit_globals.debug;
+    if debug & ZEND_JIT_DEBUG_ASM_STUBS == 0 {
+        jit_globals.debug &= !(ZEND_JIT_DEBUG_IR_SRC
+            | ZEND_JIT_DEBUG_IR_FINAL
+            | ZEND_JIT_DEBUG_IR_CODEGEN
+            | ZEND_JIT_DEBUG_IR_AFTER_SCCP
+            | ZEND_JIT_DEBUG_IR_AFTER_CFG
+            | ZEND_JIT_DEBUG_IR_AFTER_GCM
+            | ZEND_JIT_DEBUG_IR_AFTER_SCHEDULE
+            | ZEND_JIT_DEBUG_IR_AFTER_REGS);
+    }
+    zend_jit_calc_trace_prologue_size();
+    if !reattached {
+        zend_jit_setup_stubs();
+    }
+    jit_globals.debug = debug;
+    // _WIN64 unwinder block not compiled.
+}
+
+pub unsafe fn zend_jit_shutdown_ir() {
+    if jit_globals.debug & ZEND_JIT_DEBUG_PERF_DUMP != 0 {
+        ir_perf_jitdump_close();
+    }
+    if jit_globals.debug & ZEND_JIT_DEBUG_GDB != 0 {
+        ir_gdb_unregister_all();
+    }
+    // HAVE_CAPSTONE not defined: no ir_disasm_free.
+}
+
+/* PHP control flow reconstruction helpers */
+pub unsafe fn jit_if_ex(jit: *mut zend_jit_ctx, condition: ir_ref, true_block: ir_ref) -> ir_ref {
+    let ref_ = _ir_if(jctx(jit), condition);
+    /* op3 is used as a temporary storage for PHP BB number to reconstruct PHP control flow.
+     *
+     * It's used in jit_IF_TRUE_FALSE_ex() to select IF_TRUE or IF_FALSE instructions
+     * to start target block
+     */
+    ir_set_op(jctx(jit), ref_, 3, true_block);
+    ref_
+}
+
+pub unsafe fn jit_if_true_false_ex(jit: *mut zend_jit_ctx, if_ref: ir_ref, true_block: ir_ref) {
+    debug_assert!(jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE);
+    debug_assert!(if_ref != 0);
+    debug_assert!((*(*jit).ctx.ir_base.add(if_ref as usize)).op == IR_IF);
+    debug_assert!((*(*jit).ctx.ir_base.add(if_ref as usize)).op3 != 0);
+    if (*(*jit).ctx.ir_base.add(if_ref as usize)).op3 == true_block {
+        _ir_if_true(jctx(jit), if_ref);
+    } else {
+        _ir_if_false(jctx(jit), if_ref);
+    }
+}
+
+pub unsafe fn _zend_jit_add_predecessor_ref(
+    jit: *mut zend_jit_ctx,
+    b: c_int,
+    pred: c_int,
+    mut ref_: ir_ref,
+) {
+    debug_assert!(jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE);
+    let bb = (*(*jit).ssa).cfg.blocks.add(b as usize);
+    let mut p = (*(*jit).ssa)
+        .cfg
+        .predecessors
+        .add((*bb).predecessor_offset as usize);
+    let mut r = (*jit).bb_edges.add(*(*jit).bb_predecessors.add(b as usize) as usize);
+    let mut i = 0;
+    while i < (*bb).predecessors_count {
+        if *p == pred {
+            debug_assert!(*r == IR_UNUSED || *r == ref_);
+            let header = *(*jit).bb_start_ref.add(b as usize);
+            if header != 0 {
+                /* this is back edge */
+                debug_assert!((*(*jit).ctx.ir_base.add(header as usize)).op == IR_LOOP_BEGIN);
+                if (*(*jit).ctx.ir_base.add(ref_ as usize)).op == IR_END {
+                    (*(*jit).ctx.ir_base.add(ref_ as usize)).op = IR_LOOP_END;
+                } else if (*(*jit).ctx.ir_base.add(ref_ as usize)).op == IR_IF {
+                    jit_if_true_false_ex(jit, ref_, b);
+                    ref_ = _ir_loop_end(jctx(jit));
+                } else if (*(*jit).ctx.ir_base.add(ref_ as usize)).op == IR_SWITCH {
+                    zend_jit_case_start(jit, pred, b, ref_);
+                    ref_ = _ir_loop_end(jctx(jit));
+                } else if (*(*jit).ctx.ir_base.add(ref_ as usize)).op == IR_UNREACHABLE {
+                    _ir_begin(jctx(jit), ref_);
+                    ref_ = _ir_loop_end(jctx(jit));
+                } else {
+                    unreachable!()
+                }
+                _ir_merge_set_op(jctx(jit), header, i + 1, ref_);
+            }
+            *r = ref_;
+            return;
+        }
+        i += 1;
+        p = p.add(1);
+        r = r.add(1);
+    }
+    unreachable!()
+}
+
+pub unsafe fn _zend_jit_merge_smart_branch_inputs(
+    jit: *mut zend_jit_ctx,
+    true_label: u32,
+    false_label: u32,
+    true_inputs: ir_ref,
+    false_inputs: ir_ref,
+) {
+    let mut true_path = IR_UNUSED;
+    let mut false_path = IR_UNUSED;
+
+    debug_assert!(jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE);
+    if true_inputs != 0 {
+        debug_assert!((*(*jit).ctx.ir_base.add(true_inputs as usize)).op == IR_END);
+        if (*(*jit).ctx.ir_base.add(true_inputs as usize)).op2 == 0 {
+            true_path = true_inputs;
+        } else {
+            _ir_merge_list(jctx(jit), true_inputs);
+            true_path = _ir_end(jctx(jit));
+        }
+    }
+    if false_inputs != 0 {
+        debug_assert!((*(*jit).ctx.ir_base.add(false_inputs as usize)).op == IR_END);
+        if (*(*jit).ctx.ir_base.add(false_inputs as usize)).op2 == 0 {
+            false_path = false_inputs;
+        } else {
+            _ir_merge_list(jctx(jit), false_inputs);
+            false_path = _ir_end(jctx(jit));
+        }
+    }
+
+    if true_label == false_label && true_path != 0 && false_path != 0 {
+        _ir_merge_2(jctx(jit), true_path, false_path);
+        let end = _ir_end(jctx(jit));
+        _zend_jit_add_predecessor_ref(jit, true_label as c_int, (*jit).b, end);
+    } else if true_path == 0 && false_path == 0 {
+        /* dead code */
+        true_path = _ir_end(jctx(jit));
+        _zend_jit_add_predecessor_ref(jit, true_label as c_int, (*jit).b, true_path);
+    } else {
+        if true_path != 0 {
+            _zend_jit_add_predecessor_ref(jit, true_label as c_int, (*jit).b, true_path);
+        }
+        if false_path != 0 {
+            _zend_jit_add_predecessor_ref(jit, false_label as c_int, (*jit).b, false_path);
+        }
+    }
+
+    (*jit).b = -1;
+}
+
+pub unsafe fn _zend_jit_fix_merges(jit: *mut zend_jit_ctx) {
+    debug_assert!(jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE);
+    let count = (*(*jit).ssa).cfg.blocks_count;
+    let mut p = (*jit).bb_start_ref;
+    let mut i = 0;
+    while i < count {
+        let ref_ = *p;
+        if ref_ != 0 {
+            let insn = (*jit).ctx.ir_base.add(ref_ as usize);
+            if (*insn).op == IR_MERGE || (*insn).op == IR_LOOP_BEGIN {
+                let n = (*insn).inputs_count as ir_ref;
+                /* Remove IS_UNUSED inputs */
+                let mut j: ir_ref = 0;
+                let mut k: ir_ref = 0;
+                // insn->ops + 1 (ir.h: ops overlays op1..)
+                let mut q = &raw mut (*insn).op1;
+                let mut r = q;
+                while j < n {
+                    if *q != 0 {
+                        if q != r {
+                            *r = *q;
+                            let mut phi = insn.add(1 + ((n >> 2) as usize));
+                            while (*phi).op == IR_PI {
+                                phi = phi.add(1);
+                            }
+                            while (*phi).op == IR_PHI {
+                                crate::ext_opcache_jit_ir::ir_insn_set_op(
+                                    phi,
+                                    k + 2,
+                                    ir_insn_op(phi, j + 2),
+                                );
+                                phi = phi.add(1 + (((n + 1) >> 2) as usize));
+                            }
+                        }
+                        k += 1;
+                        r = r.add(1);
+                    }
+                    j += 1;
+                    q = q.add(1);
+                }
+                if k != n {
+                    /* BEGIN reads op2 as a label, so clear the vacated inputs */
+                    while r != q {
+                        *r = IR_UNUSED;
+                        r = r.add(1);
+                    }
+                    if k <= 1 {
+                        (*insn).op = IR_BEGIN;
+                        (*insn).inputs_count = 0;
+                    } else {
+                        (*insn).inputs_count = k as u16;
+                    }
+                    let mut n2 = 1 + (n >> 2);
+                    let mut k2 = 1 + (k >> 2);
+                    while k2 != n2 {
+                        // (insn+k2)->optx = IR_NOP
+                        let tail = insn.add(k2 as usize);
+                        (*tail).op = IR_NOP;
+                        (*tail).type_ = 0;
+                        (*tail).inputs_count = 0;
+                        k2 += 1;
+                    }
+                    let mut phi = insn.add(1 + ((n >> 2) as usize));
+                    while (*phi).op == IR_PI {
+                        phi = phi.add(1);
+                    }
+                    while (*phi).op == IR_PHI {
+                        if k <= 1 {
+                            (*phi).op = IR_COPY;
+                            (*phi).op1 = (*phi).op2;
+                            (*phi).op2 = 1;
+                            (*phi).inputs_count = 0;
+                        } else {
+                            (*phi).inputs_count = (k + 1) as u16;
+                        }
+                        n2 = 1 + ((n + 1) >> 2);
+                        k2 = 1 + ((k + 1) >> 2);
+                        while k2 != n2 {
+                            let tail = phi.add(k2 as usize);
+                            (*tail).op = IR_NOP;
+                            (*tail).type_ = 0;
+                            (*tail).inputs_count = 0;
+                            k2 += 1;
+                        }
+                        phi = phi.add(1 + (((n + 1) >> 2) as usize));
+                    }
+                }
+            }
+        }
+        i += 1;
+        p = p.add(1);
+    }
+}
+
+pub unsafe fn zend_jit_case_start(
+    jit: *mut zend_jit_ctx,
+    switch_b: c_int,
+    case_b: c_int,
+    switch_ref: ir_ref,
+) {
+    let bb = (*(*jit).ssa).cfg.blocks.add(switch_b as usize);
+    let opline = (*(*jit).op_array)
+        .opcodes
+        .add(((*bb).start + (*bb).len - 1) as usize);
+
+    if (*opline).opcode == ZEND_SWITCH_LONG
+        || (*opline).opcode == ZEND_SWITCH_STRING
+        || (*opline).opcode == ZEND_MATCH
+    {
+        // HashTable *jumptable = Z_ARRVAL_P(RT_CONSTANT(opline, opline->op2));
+        // RT_CONSTANT (non-abs): (zval*)((char*)opline + (int32_t)node.constant)
+        let zv_const = (opline as *const u8).add((*opline).op2.constant as i32 as isize as usize)
+            as *const zval;
+        let jumptable = (*zv_const).value.ptr as *mut HashTable;
+        // ZEND_OFFSET_TO_OPLINE(opline, opline->extended_value)
+        let default_opline = (opline as *const u8)
+            .add((*opline).extended_value as i32 as isize as usize)
+            as *const zend_op;
+        let default_b = *(*(*jit).ssa)
+            .cfg
+            .map
+            .add(default_opline.offset_from((*(*jit).op_array).opcodes) as usize)
+            as c_int;
+        let mut list = IR_UNUSED;
+        let mut first = true;
+
+        // ZEND_HASH_FOREACH_VAL(jumptable, zv): packed
+        // iterates arPacked zvals, non-packed Bucket.val
+        // (Bucket sizeof 32, val@0 measured); HashTable
+        // u.flags@8, arData/arPacked@16 (measured).
+        let ht_flags = *((jumptable as *const u8).add(8) as *const u32);
+        let ar_packed = *((jumptable as *const u8).add(16) as *const *mut zval);
+        let n_used = *(jumptable as *const u32) as usize; // nNumUsed@0
+        let mut idx_i = 0usize;
+        while idx_i < n_used {
+            let zv: *mut zval = if ht_flags & HASH_FLAG_PACKED != 0 {
+                ar_packed.add(idx_i)
+            } else {
+                (ar_packed as *mut u8).add(idx_i * 32) as *mut zval
+            };
+            if z_type_p(zv) != IS_UNDEF {
+                let target = (opline as *const u8).add(z_lval_p(zv) as i32 as isize as usize)
+                    as *const zend_op;
+                let b = *(*(*jit).ssa)
+                    .cfg
+                    .map
+                    .add(target.offset_from((*(*jit).op_array).opcodes) as usize)
+                    as c_int;
+                if b == case_b {
+                    if !first {
+                        list = _ir_end_list(jctx(jit), list);
+                    }
+                    let idx = if ht_flags & HASH_FLAG_PACKED != 0 {
+                        ir_const_i64(jctx(jit), idx_i as i64)
+                    } else {
+                        ir_const_i64(jctx(jit), idx_i as i64)
+                    };
+                    _ir_case_val(jctx(jit), switch_ref, idx);
+                    first = false;
+                }
+            }
+            idx_i += 1;
+        }
+        if default_b == case_b {
+            if !first {
+                list = _ir_end_list(jctx(jit), list);
+            }
+            if (*(*jit).ctx.ir_base.add(switch_ref as usize)).op3 != 0 {
+                /* op3 may contain a list of additional "default" path inputs for MATCH */
+                let ref_ = (*(*jit).ctx.ir_base.add(switch_ref as usize)).op3;
+                (*(*jit).ctx.ir_base.add(switch_ref as usize)).op3 = IS_UNDEF as ir_ref;
+                debug_assert!((*(*jit).ctx.ir_base.add(ref_ as usize)).op == IR_END);
+                let mut end = ref_;
+                while (*(*jit).ctx.ir_base.add(end as usize)).op2 != 0 {
+                    debug_assert!((*(*jit).ctx.ir_base.add(end as usize)).op == IR_END);
+                    end = (*(*jit).ctx.ir_base.add(end as usize)).op2;
+                }
+                (*(*jit).ctx.ir_base.add(end as usize)).op2 = list;
+                list = ref_;
+            }
+            _ir_case_default(jctx(jit), switch_ref);
+        }
+        if list != 0 {
+            list = _ir_end_list(jctx(jit), list);
+            _ir_merge_list(jctx(jit), list);
+        }
+    } else {
+        unreachable!()
+    }
+}
+
+pub unsafe fn zend_jit_bb_start(jit: *mut zend_jit_ctx, b: c_int) -> c_int {
+    debug_assert!(jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE);
+    debug_assert!(b < (*(*jit).ssa).cfg.blocks_count);
+    let bb = (*(*jit).ssa).cfg.blocks.add(b as usize);
+    debug_assert!((*bb).flags & ZEND_BB_REACHABLE != 0);
+    let n = (*bb).predecessors_count;
+    let mut bb_start: ir_ref;
+
+    if n == 0 {
+        /* pass */
+        debug_assert!(ctx_control(jctx(jit)) != 0);
+        // ZEND_DEBUG block not compiled (release build).
+        bb_start = 1;
+        if (*(*jit).ssa).cfg.flags & ZEND_FUNC_RECURSIVE_DIRECTLY != 0 {
+            /* prvent END/BEGIN merging */
+            let end = _ir_end(jctx(jit));
+            let begin = ir_emit1(jctx(jit), IR_BEGIN as u32, end);
+            crate::ext_opcache_jit_ir::set_ctx_control(jctx(jit), begin);
+            bb_start = ctx_control(jctx(jit));
+        }
+    } else if n == 1 {
+        debug_assert!(ctx_control(jctx(jit)) == 0);
+        let pred = *(*(*jit).ssa)
+            .cfg
+            .predecessors
+            .add((*bb).predecessor_offset as usize);
+        let ref_ = *(*jit).bb_edges.add(*(*jit).bb_predecessors.add(b as usize) as usize);
+        if ref_ == IR_UNUSED {
+            if ctx_control(jctx(jit)) == 0 {
+                _ir_begin(jctx(jit), IR_UNUSED); /* unreachable block */
+            }
+        } else {
+            let op = (*(*jit).ctx.ir_base.add(ref_ as usize)).op;
+            if op == IR_IF {
+                if ctx_control(jctx(jit)) == 0 {
+                    jit_if_true_false_ex(jit, ref_, b);
+                } else {
+                    let entry_path = _ir_end(jctx(jit));
+                    jit_if_true_false_ex(jit, ref_, b);
+                    merge_with(jit, entry_path);
+                }
+            } else if op == IR_SWITCH {
+                zend_jit_case_start(jit, pred, b, ref_);
+            } else {
+                if ctx_control(jctx(jit)) == 0 {
+                    debug_assert!(op == IR_END || op == IR_UNREACHABLE || op == IR_RETURN);
+                    if (*(*(*jit).ssa).cfg.blocks.add(b as usize)).flags & ZEND_BB_RECV_ENTRY != 0
+                        && (*(*jit).ssa).cfg.flags & ZEND_FUNC_RECURSIVE_DIRECTLY != 0
+                    {
+                        /* prvent END/BEGIN merging */
+                        let begin = ir_emit1(jctx(jit), IR_BEGIN as u32, ref_);
+                        crate::ext_opcache_jit_ir::set_ctx_control(jctx(jit), begin);
+                    } else {
+                        _ir_begin(jctx(jit), ref_);
+                    }
+                } else {
+                    merge_with(jit, ref_);
+                }
+            }
+        }
+        bb_start = ctx_control(jctx(jit));
+    } else {
+        let mut forward_edges_count = 0;
+        let mut back_edges_count = 0;
+        let mut entry_path = IR_UNUSED;
+        // ALLOCA_FLAG(use_heap) / do_alloca: heap buffer
+        // via emalloc (alloca only affects lifetime).
+        let pred_refs = _emalloc((n as usize) * core::mem::size_of::<ir_ref>()) as *mut ir_ref;
+
+        debug_assert!(ctx_control(jctx(jit)) == 0);
+        if ctx_control(jctx(jit)) != 0 {
+            entry_path = _ir_end(jctx(jit));
+        }
+        let mut i = 0;
+        let mut p = (*(*jit).ssa)
+            .cfg
+            .predecessors
+            .add((*bb).predecessor_offset as usize);
+        while i < n {
+            let pred = *p;
+            if *(*jit).bb_start_ref.add(pred as usize) != 0 {
+                /* forward edge */
+                forward_edges_count += 1;
+                let ref_ = *(*jit)
+                    .bb_edges
+                    .add((*(*jit).bb_predecessors.add(b as usize) + i) as usize);
+                if ref_ == IR_UNUSED {
+                    /* dead edge */
+                    *pred_refs.add(i as usize) = IR_UNUSED;
+                } else {
+                    let op = (*(*jit).ctx.ir_base.add(ref_ as usize)).op;
+                    if op == IR_IF {
+                        jit_if_true_false_ex(jit, ref_, b);
+                        *pred_refs.add(i as usize) = _ir_end(jctx(jit));
+                    } else if op == IR_SWITCH {
+                        zend_jit_case_start(jit, pred, b, ref_);
+                        *pred_refs.add(i as usize) = _ir_end(jctx(jit));
+                    } else {
+                        debug_assert!(op == IR_END || op == IR_UNREACHABLE || op == IR_RETURN);
+                        *pred_refs.add(i as usize) = ref_;
+                    }
+                }
+            } else {
+                /* backward edge */
+                back_edges_count += 1;
+                *pred_refs.add(i as usize) = IR_UNUSED;
+            }
+            p = p.add(1);
+            i += 1;
+        }
+
+        if (*bb).flags & ZEND_BB_LOOP_HEADER != 0 {
+            debug_assert!(back_edges_count != 0);
+            debug_assert!(forward_edges_count != 0);
+            _ir_merge_n(jctx(jit), n, pred_refs);
+            (*(*jit).ctx.ir_base.add(ctx_control(jctx(jit)) as usize)).op = IR_LOOP_BEGIN;
+            bb_start = ctx_control(jctx(jit));
+            if entry_path != 0 {
+                merge_with(jit, entry_path);
+            }
+        } else {
+            // ZEND_ASSERT(back_edges_count != 0) is
+            // commented out upstream.
+            /* edges from exceptional blocks may be counted as back edges */
+            _ir_merge_n(jctx(jit), n, pred_refs);
+            bb_start = ctx_control(jctx(jit));
+            if entry_path != 0 {
+                merge_with(jit, entry_path);
+            }
+        }
+        _efree(pred_refs as *mut c_void);
+    }
+    (*jit).b = b;
+    *(*jit).bb_start_ref.add(b as usize) = bb_start;
+
+    if (*bb).flags & ZEND_BB_ENTRY != 0
+        || ((*bb).idom >= 0
+            && *(*jit).bb_start_ref.add((*bb).idom as usize) < (*jit).ctx.fold_cse_limit)
+    {
+        (*jit).ctx.fold_cse_limit = bb_start;
+    }
+
+    1
+}
+
+pub unsafe fn zend_jit_bb_end(jit: *mut zend_jit_ctx, b: c_int) -> c_int {
+    debug_assert!(jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE);
+    if (*jit).b != b {
+        return 1;
+    }
+
+    let bb = (*(*jit).ssa).cfg.blocks.add(b as usize);
+    debug_assert!((*bb).successors_count != 0);
+    let succ: c_int;
+    if (*bb).successors_count == 1 {
+        succ = *(*bb).successors.add(0);
+    } else {
+        let opline = (*(*jit).op_array)
+            .opcodes
+            .add(((*bb).start + (*bb).len - 1) as usize);
+        /* Use only the following successor of SWITCH and FE_RESET_R */
+        debug_assert!(
+            (*opline).opcode == ZEND_SWITCH_LONG
+                || (*opline).opcode == ZEND_SWITCH_STRING
+                || (*opline).opcode == ZEND_MATCH
+                || (*opline).opcode == ZEND_FE_RESET_R
+        );
+        succ = b + 1;
+    }
+    let end = _ir_end(jctx(jit));
+    _zend_jit_add_predecessor_ref(jit, succ, b, end);
+    (*jit).b = -1;
+    1
+}
+
+pub unsafe fn jit_cmp_ip(jit: *mut zend_jit_ctx, op: u8, next_opline: *const zend_op) -> ir_ref {
+    // #if 1 branch upstream.
+    let ref_ = jit_ip32(jit);
+    let c = ir_const_u32(jctx(jit), next_opline as usize as u32);
+    cmpop(jit, op, ref_, c)
+}
+
+pub unsafe fn zend_jit_jmp_frameless(
+    jit: *mut zend_jit_ctx,
+    opline: *const zend_op,
+    exit_addr: *const c_void,
+    guard: zend_long,
+) -> c_int {
+    // JIT: CACHED_PTR(opline->extended_value)
+    let ex_rtc = jit_ex(jit, EX_RUN_TIME_CACHE_OFFSET);
+    let rtc = _ir_load(jctx(jit), IR_ADDR as ir_type, ex_rtc);
+    let cache_slot_ref = jit_add_offset(jit, rtc, (*opline).extended_value as usize);
+    let cache_result = _ir_load(jctx(jit), IR_LONG as ir_type, cache_slot_ref);
+
+    // JIT: if (UNEXPECTED(!result))
+    let if_ref = _ir_if(jctx(jit), cache_result);
+    _ir_if_false_cold(jctx(jit), if_ref);
+    // zval *func_name_zv = RT_CONSTANT(opline, opline->op1)
+    let func_name_zv = (opline as *const u8).add((*opline).op1.constant as i32 as isize as usize);
+    // C evaluates ir_CALL_2 arguments right-to-left:
+    // ir_CONST_ADDR before ir_CONST_FC_FUNC.
+    let name_ref = jit_const_addr(jit, func_name_zv as usize);
+    let func = jit_const_func(jit, zend_jit_jmp_frameless_helper as usize, IR_FASTCALL_FUNC);
+    let function_result = _ir_call_2(
+        jctx(jit),
+        IR_LONG as ir_type,
+        func,
+        name_ref,
+        cache_slot_ref,
+    );
+    merge_with_empty_true(jit, if_ref);
+
+    let phi_result = _ir_phi_2(jctx(jit), IR_LONG as ir_type, function_result, cache_result);
+
+    if !exit_addr.is_null() {
+        // ir_GUARD arguments evaluate right-to-left.
+        let addr = jit_const_addr(jit, exit_addr as usize);
+        let c = ir_const_i64(jctx(jit), guard);
+        let eq = cmpop(jit, IR_EQ, phi_result, c);
+        _ir_guard(jctx(jit), eq, addr);
+    } else {
+        debug_assert!((*jit).b >= 0);
+        let bb = (*(*jit).ssa).cfg.blocks.add((*jit).b as usize);
+        // JIT: if (result == ZEND_JMP_FL_HIT)
+        let c = ir_const_i64(jctx(jit), ZEND_JMP_FL_HIT);
+        let eq = cmpop(jit, IR_EQ, phi_result, c);
+        let ref_ = jit_if_ex(jit, eq, *(*bb).successors.add(0));
+        _zend_jit_add_predecessor_ref(jit, *(*bb).successors.add(0), (*jit).b, ref_);
+        _zend_jit_add_predecessor_ref(jit, *(*bb).successors.add(1), (*jit).b, ref_);
+        (*jit).b = -1;
+    }
+
+    1
+}
+
+pub unsafe fn zend_jit_cond_jmp(
+    jit: *mut zend_jit_ctx,
+    next_opline: *const zend_op,
+    target_block: c_int,
+) -> c_int {
+    debug_assert!((*jit).b >= 0);
+    let bb = (*(*jit).ssa).cfg.blocks.add((*jit).b as usize);
+
+    debug_assert!((*bb).successors_count == 2);
+    if *(*bb).successors.add(0) == *(*bb).successors.add(1) {
+        let end = _ir_end(jctx(jit));
+        _zend_jit_add_predecessor_ref(jit, *(*bb).successors.add(0), (*jit).b, end);
+        (*jit).b = -1;
+        zend_jit_set_last_valid_opline(jit, next_opline);
+        return 1;
+    }
+
+    let cmp = jit_cmp_ip(jit, IR_NE, next_opline);
+    let ref_ = jit_if_ex(jit, cmp, target_block);
+
+    _zend_jit_add_predecessor_ref(jit, *(*bb).successors.add(0), (*jit).b, ref_);
+    _zend_jit_add_predecessor_ref(jit, *(*bb).successors.add(1), (*jit).b, ref_);
+
+    (*jit).b = -1;
+    zend_jit_set_last_valid_opline(jit, next_opline);
+
+    1
+}
+
+pub unsafe fn zend_jit_set_cond(
+    jit: *mut zend_jit_ctx,
+    opline: *const zend_op,
+    next_opline: *const zend_op,
+    var: u32,
+) -> c_int {
+    let op = if (*opline).result_type & IS_SMART_BRANCH_JMPZ != 0 {
+        IR_EQ
+    } else {
+        IR_NE
+    };
+    // ir_ADD_U32 arguments evaluate right-to-left:
+    // ir_CONST_U32(IS_FALSE) before jit_CMP_IP.
+    let c = ir_const_u32(jctx(jit), IS_FALSE as u32);
+    let cmp = jit_cmp_ip(jit, op, next_opline);
+    let zext = ir_fold1(jctx(jit), ir_opt(IR_ZEXT as u32, IR_U32 as u32), cmp);
+    let ref_ = binop(jit, IR_ADD, IR_U32, zext, c);
+
+    // EX_VAR(var) = ...
+    let fp = jit_fp(jit);
+    let dst = jit_add_offset(jit, fp, (var as usize) + 8); // offsetof(zval, u1.type_info)
+    _ir_store(jctx(jit), dst, ref_);
+
+    zend_jit_reset_last_valid_opline(jit);
+    zend_jit_set_ip(jit, next_opline.sub(1))
+}
+
+/* PHP JIT handlers */
+pub unsafe fn zend_jit_check_exception(jit: *mut zend_jit_ctx) {
+    // ir_GUARD_NOT arguments evaluate right-to-left:
+    // jit_STUB_ADDR before jit_EG_exception/load.
+    let addr = jit_stub_addr(jit, jit_stub_id::jit_stub_exception_handler);
+    let eg = jit_eg_exception(jit);
+    let val = _ir_load(jctx(jit), IR_ADDR as ir_type, eg);
+    _ir_guard_not(jctx(jit), val, addr);
+}
+
+pub unsafe fn zend_jit_check_exception_undef_result(
+    jit: *mut zend_jit_ctx,
+    opline: *const zend_op,
+) {
+    let addr = jit_stub_addr(
+        jit,
+        if (*opline).result_type & (IS_TMP_VAR | IS_VAR) != 0 {
+            jit_stub_id::jit_stub_exception_handler_undef
+        } else {
+            jit_stub_id::jit_stub_exception_handler
+        },
+    );
+    let eg = jit_eg_exception(jit);
+    let val = _ir_load(jctx(jit), IR_ADDR as ir_type, eg);
+    _ir_guard_not(jctx(jit), val, addr);
+}
+
+pub unsafe fn zend_jit_type_check_undef(
+    jit: *mut zend_jit_ctx,
+    type_: ir_ref,
+    var: u32,
+    opline: *const zend_op,
+    check_exception: bool,
+    in_cold_path: bool,
+    undef_result: bool,
+) {
+    let if_def = _ir_if(jctx(jit), type_);
+    if !in_cold_path {
+        _ir_if_false_cold(jctx(jit), if_def);
+    } else {
+        _ir_if_false(jctx(jit), if_def);
+    }
+    if !opline.is_null() {
+        jit_set_ex_opline(jit, opline);
+    }
+    // ir_CALL_1 arguments evaluate right-to-left.
+    let c = ir_const_u32(jctx(jit), var);
+    let func = jit_const_func(jit, zend_jit_undefined_op_helper as usize, IR_FASTCALL_FUNC);
+    _ir_call_1(jctx(jit), IR_VOID as ir_type, func, c);
+    if check_exception {
+        if undef_result {
+            zend_jit_check_exception_undef_result(jit, opline);
+        } else {
+            zend_jit_check_exception(jit);
+        }
+    }
+    merge_with_empty_true(jit, if_def);
+}
+
+pub unsafe fn zend_jit_zval_check_undef(
+    jit: *mut zend_jit_ctx,
+    ref_: ir_ref,
+    var: u32,
+    opline: *const zend_op,
+    check_exception: bool,
+) -> ir_ref {
+    let t = jit_z_type_ref(jit, ref_);
+    let if_def = _ir_if(jctx(jit), t);
+    _ir_if_false_cold(jctx(jit), if_def);
+
+    if !opline.is_null() {
+        jit_set_ex_opline(jit, opline);
+    }
+
+    // ir_CALL_1 arguments evaluate right-to-left.
+    let c = ir_const_u32(jctx(jit), var);
+    let func = jit_const_func(jit, zend_jit_undefined_op_helper as usize, IR_FASTCALL_FUNC);
+    _ir_call_1(jctx(jit), IR_VOID as ir_type, func, c);
+
+    if check_exception {
+        zend_jit_check_exception(jit);
+    }
+
+    let ref2 = jit_eg(jit, EG_UNINITIALIZED_ZVAL_OFFSET);
+
+    merge_with_empty_true(jit, if_def);
+
+    _ir_phi_2(jctx(jit), IR_ADDR as ir_type, ref2, ref_)
+}
+
+pub unsafe fn zend_jit_recv_entry(jit: *mut zend_jit_ctx, b: c_int) {
+    let bb = (*(*jit).ssa).cfg.blocks.add(b as usize);
+    debug_assert!((*bb).predecessors_count > 0);
+
+    let pred = *(*jit).bb_predecessors.add(b as usize);
+    let ref_ = *(*jit).bb_edges.add(pred as usize);
+
+    debug_assert!(ref_ != 0);
+    debug_assert!((*(*jit).ctx.ir_base.add(ref_ as usize)).op == IR_END);
+
+    /* Insert a MERGE block with additional ENTRY input between predecessor and this one */
+    _ir_entry(jctx(jit), ref_, (*bb).start);
+    if GCC_GLOBAL_REGS == 0 && ZEND_VM_KIND != ZEND_VM_KIND_TAILCALL {
+        /* 2 and 3 are hardcoded reference to IR_PARAMs */
+        debug_assert!((*(*jit).ctx.ir_base.add(2)).op == IR_PARAM);
+        debug_assert!((*(*jit).ctx.ir_base.add(2)).op3 == 1);
+        jit_store_fp(jit, 2);
+        debug_assert!((*(*jit).ctx.ir_base.add(3)).op == IR_PARAM);
+        debug_assert!((*(*jit).ctx.ir_base.add(3)).op3 == 2);
+        jit_store_ip(jit, 3);
+    }
+
+    merge_with(jit, ref_);
+    *(*jit).bb_edges.add(pred as usize) = _ir_end(jctx(jit));
+}
+
+pub unsafe fn zend_jit_osr_entry(jit: *mut zend_jit_ctx, b: c_int) {
+    let bb = (*(*jit).ssa).cfg.blocks.add(b as usize);
+    let ref_ = _ir_end(jctx(jit));
+
+    /* Insert a MERGE block with additional ENTRY input between predecessor and this one */
+    _ir_entry(jctx(jit), ref_, (*bb).start);
+    if GCC_GLOBAL_REGS == 0 && ZEND_VM_KIND != ZEND_VM_KIND_TAILCALL {
+        /* 2 and 3 are hardcoded reference to IR_PARAMs */
+        debug_assert!((*(*jit).ctx.ir_base.add(2)).op == IR_PARAM);
+        debug_assert!((*(*jit).ctx.ir_base.add(2)).op3 == 1);
+        jit_store_fp(jit, 2);
+        debug_assert!((*(*jit).ctx.ir_base.add(3)).op == IR_PARAM);
+        debug_assert!((*(*jit).ctx.ir_base.add(3)).op3 == 2);
+        jit_store_ip(jit, 3);
+    }
+
+    merge_with(jit, ref_);
+}
+
+pub unsafe fn zend_jit_continue_entry(
+    jit: *mut zend_jit_ctx,
+    src: ir_ref,
+    label: u32,
+) -> ir_ref {
+    _ir_entry(jctx(jit), src, label as ir_ref);
+    if GCC_GLOBAL_REGS == 0 && ZEND_VM_KIND != ZEND_VM_KIND_TAILCALL {
+        /* 2 and 3 are hardcoded reference to IR_PARAMs */
+        debug_assert!((*(*jit).ctx.ir_base.add(2)).op == IR_PARAM);
+        debug_assert!((*(*jit).ctx.ir_base.add(2)).op3 == 1);
+        jit_store_fp(jit, 2);
+        debug_assert!((*(*jit).ctx.ir_base.add(3)).op == IR_PARAM);
+        debug_assert!((*(*jit).ctx.ir_base.add(3)).op3 == 2);
+        jit_store_ip(jit, 3);
+    }
+    _ir_end(jctx(jit))
+}
+
+pub unsafe fn zend_jit_handler(
+    jit: *mut zend_jit_ctx,
+    opline: *const zend_op,
+    may_throw: c_int,
+) -> c_int {
+    zend_jit_set_ip(jit, opline);
+    if GCC_GLOBAL_REGS != 0 {
+        let handler = zend_get_opcode_handler_func(opline);
+        let func = jit_const_func(jit, handler as usize, 0);
+        _ir_call(jctx(jit), IR_VOID as ir_type, func);
+    } else if ZEND_VM_KIND == ZEND_VM_KIND_TAILCALL {
+        let handler = zend_get_opcode_handler_func(opline);
+        let func = jit_const_func(jit, handler as usize, IR_FASTCALL_FUNC);
+        let fp = jit_fp(jit);
+        let ip = jit_ip(jit);
+        let mut ip_ref = _ir_call_2(jctx(jit), IR_ADDR as ir_type, func, fp, ip);
+        if zend_interrupt_function.is_some() {
+            let c = jit_const_addr(jit, !ZEND_VM_ENTER_BIT);
+            ip_ref = binop(jit, IR_AND, IR_ADDR, ip_ref, c);
+        }
+        jit_store_ip(jit, ip_ref);
+    } else {
+        let handler = (*opline).handler;
+        let func = jit_const_func(jit, handler as usize, IR_FASTCALL_FUNC);
+        let fp = jit_fp(jit);
+        let ip = jit_ip(jit);
+        let mut ip_ref = _ir_call_2(jctx(jit), IR_ADDR as ir_type, func, fp, ip);
+        if zend_interrupt_function.is_some() {
+            let c = jit_const_addr(jit, !ZEND_VM_ENTER_BIT);
+            ip_ref = binop(jit, IR_AND, IR_ADDR, ip_ref, c);
+        }
+        jit_store_ip(jit, ip_ref);
+    }
+    if may_throw != 0 {
+        zend_jit_check_exception(jit);
+    }
+    /* Skip the following OP_DATA */
+    match (*opline).opcode {
+        ZEND_ASSIGN_DIM
+        | ZEND_ASSIGN_OBJ
+        | ZEND_ASSIGN_STATIC_PROP
+        | ZEND_ASSIGN_DIM_OP
+        | ZEND_ASSIGN_OBJ_OP
+        | ZEND_ASSIGN_STATIC_PROP_OP
+        | ZEND_ASSIGN_STATIC_PROP_REF
+        | ZEND_ASSIGN_OBJ_REF
+        | ZEND_FRAMELESS_ICALL_3
+        | ZEND_DECLARE_ATTRIBUTED_CONST => {
+            zend_jit_set_last_valid_opline(jit, opline.add(2));
+        }
+        _ => {
+            zend_jit_set_last_valid_opline(jit, opline.add(1));
+        }
+    }
+    1
+}
+
+pub unsafe fn zend_jit_tail_handler(jit: *mut zend_jit_ctx, opline: *const zend_op) -> c_int {
+    zend_jit_set_ip(jit, opline);
+    if ZEND_VM_KIND == ZEND_VM_KIND_HYBRID {
+        if (*opline).opcode == ZEND_DO_UCALL
+            || (*opline).opcode == ZEND_DO_FCALL_BY_NAME
+            || (*opline).opcode == ZEND_DO_FCALL
+            || (*opline).opcode == ZEND_RETURN
+        {
+            /* Use inlined HYBRID VM handler */
+            let handler = (*opline).handler;
+            let func = jit_const_func(jit, handler as usize, 0);
+            _ir_tailcall(jctx(jit), IR_VOID as ir_type, func);
+        } else {
+            let handler = zend_get_opcode_handler_func(opline);
+            let func = jit_const_func(jit, handler as usize, 0);
+            _ir_call(jctx(jit), IR_VOID as ir_type, func);
+            let ip = jit_ip(jit);
+            let ref_ = _ir_load(jctx(jit), IR_ADDR as ir_type, ip);
+            _ir_tailcall(jctx(jit), IR_VOID as ir_type, ref_);
+        }
+    } else {
+        let handler = (*opline).handler;
+        if GCC_GLOBAL_REGS != 0 || ZEND_VM_KIND == ZEND_VM_KIND_TAILCALL {
+            let func = jit_const_opcode_handler_func(
+                jit,
+                core::mem::transmute::<*const c_void, zend_vm_opcode_handler_t>(handler),
+            );
+            zend_jit_tailcall_handler(jit, func);
+        } else if (*(*jit).ssa).cfg.flags & ZEND_FUNC_RECURSIVE_DIRECTLY != 0
+            && ((*opline).opcode == ZEND_CATCH
+                || (*opline).opcode == ZEND_FAST_CALL
+                || (*opline).opcode == ZEND_FAST_RET
+                || (*opline).opcode == ZEND_MATCH_ERROR
+                || (*opline).opcode == ZEND_THROW
+                || (*opline).opcode == ZEND_VERIFY_NEVER_TYPE)
+        {
+            let func = jit_const_opcode_handler_func(
+                jit,
+                core::mem::transmute::<*const c_void, zend_vm_opcode_handler_t>(handler),
+            );
+            let fp = jit_fp(jit);
+            let ip = jit_ip(jit);
+            let ip_ref = _ir_call_2(jctx(jit), IR_ADDR as ir_type, func, fp, ip);
+            zend_jit_vm_enter(jit, ip_ref);
+        } else {
+            let func = jit_const_opcode_handler_func(
+                jit,
+                core::mem::transmute::<*const c_void, zend_vm_opcode_handler_t>(handler),
+            );
+            let fp = jit_fp(jit);
+            let ip = jit_ip(jit);
+            crate::ext_opcache_jit_ir::_ir_tailcall_2(
+                jctx(jit),
+                IR_ADDR as ir_type,
+                func,
+                fp,
+                ip,
+            );
+        }
+    }
+    if (*jit).b >= 0 {
+        let bb = (*(*jit).ssa).cfg.blocks.add((*jit).b as usize);
+        if (*bb).successors_count > 0
+            && ((*opline).opcode == ZEND_DO_FCALL
+                || (*opline).opcode == ZEND_DO_UCALL
+                || (*opline).opcode == ZEND_DO_FCALL_BY_NAME
+                || (*opline).opcode == ZEND_INCLUDE_OR_EVAL
+                || (*opline).opcode == ZEND_GENERATOR_CREATE
+                || (*opline).opcode == ZEND_YIELD
+                || (*opline).opcode == ZEND_YIELD_FROM
+                || (*opline).opcode == ZEND_FAST_CALL)
+        {
+            /* Add a fake control edge from UNREACHABLE to the following ENTRY */
+            let succ: c_int;
+            if (*bb).successors_count == 1 {
+                succ = *(*bb).successors.add(0);
+                debug_assert!(
+                    (*(*(*jit).ssa).cfg.blocks.add(succ as usize)).flags & ZEND_BB_ENTRY != 0
+                );
+            } else {
+                /* Use only the following successor of FAST_CALL */
+                debug_assert!((*opline).opcode == ZEND_FAST_CALL);
+                succ = (*jit).b + 1;
+                /* we need an entry */
+                (*(*(*jit).ssa).cfg.blocks.add(succ as usize)).flags |= ZEND_BB_ENTRY;
+            }
+            let mut ref_ = (*jit).ctx.insns_count - 1;
+            debug_assert!(
+                (*(*jit).ctx.ir_base.add(ref_ as usize)).op == IR_UNREACHABLE
+                    || (*(*jit).ctx.ir_base.add(ref_ as usize)).op == IR_RETURN
+            );
+            ref_ = zend_jit_continue_entry(
+                jit,
+                ref_,
+                (*(*(*jit).ssa).cfg.blocks.add(succ as usize)).start as u32,
+            );
+            _zend_jit_add_predecessor_ref(jit, succ, (*jit).b, ref_);
+        }
+        (*jit).b = -1;
+        zend_jit_reset_last_valid_opline(jit);
+    }
+    1
+}
+
+pub unsafe fn zend_jit_call(
+    jit: *mut zend_jit_ctx,
+    opline: *const zend_op,
+    _next_block: u32,
+) -> c_int {
+    zend_jit_tail_handler(jit, opline)
+}
+
+// STACK_MEM_TYPE(JIT_G(current_frame)->stack, slot)
+// read/write (zend_jit_internal.h macro over the
+// current trace frame; caller checks non-null).
+unsafe fn jit_current_stack_mem_type(slot: u32) -> u8 {
+    stack_mem_type(
+        &raw mut (*jit_globals.current_frame).stack as *mut zend_jit_trace_stack,
+        slot,
+    )
+}
+unsafe fn jit_set_current_stack_mem_type(slot: u32, type_: u8) {
+    (*(&raw mut (*jit_globals.current_frame).stack as *mut zend_jit_trace_stack)
+        .add(slot as usize))
+    .mem_type = type_;
+}
+
+pub unsafe fn zend_jit_spill_store(
+    jit: *mut zend_jit_ctx,
+    src: zend_jit_addr,
+    dst: zend_jit_addr,
+    info: u32,
+    set_type: bool,
+) -> c_int {
+    debug_assert!(z_mode(src) == IS_REG);
+    debug_assert!(z_mode(dst) == IS_MEM_ZVAL);
+
+    if info & MAY_BE_ANY == MAY_BE_LONG {
+        let val = zend_jit_use_reg(jit, src);
+        jit_set_z_lval(jit, dst, val);
+        if set_type
+            && (z_reg(dst) != ZREG_FP
+                || jit_globals.current_frame.is_null()
+                || jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_LONG)
+        {
+            jit_set_z_type_info(jit, dst, IS_LONG as u32);
+        }
+    } else if info & MAY_BE_ANY == MAY_BE_DOUBLE {
+        let val = zend_jit_use_reg(jit, src);
+        jit_set_z_dval(jit, dst, val);
+        if set_type
+            && (z_reg(dst) != ZREG_FP
+                || jit_globals.current_frame.is_null()
+                || jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_DOUBLE)
+        {
+            jit_set_z_type_info(jit, dst, IS_DOUBLE as u32);
+        }
+    } else {
+        unreachable!()
+    }
+    1
+}
+
+pub unsafe fn zend_jit_spill_store_inv(
+    jit: *mut zend_jit_ctx,
+    src: zend_jit_addr,
+    dst: zend_jit_addr,
+    info: u32,
+) -> c_int {
+    debug_assert!(z_mode(src) == IS_REG);
+    debug_assert!(z_mode(dst) == IS_MEM_ZVAL);
+
+    if z_load(jit, src) != 0 || z_store(jit, src) != 0 {
+        /* it's not necessary to store register if it was previously loaded or already stored */
+        return 1;
+    }
+
+    if info & MAY_BE_ANY == MAY_BE_LONG {
+        let val = zend_jit_use_reg(jit, src);
+        jit_set_z_lval(jit, dst, val);
+        if z_reg(dst) != ZREG_FP || jit_globals.current_frame.is_null() {
+            jit_set_z_type_info(jit, dst, IS_LONG as u32);
+        } else if jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_LONG {
+            /* invalidate memory type */
+            jit_set_current_stack_mem_type(ex_var_to_num(z_offset(dst)), IS_UNKNOWN);
+            jit_set_z_type_info(jit, dst, IS_LONG as u32);
+        }
+    } else if info & MAY_BE_ANY == MAY_BE_DOUBLE {
+        let val = zend_jit_use_reg(jit, src);
+        jit_set_z_dval(jit, dst, val);
+        if z_reg(dst) != ZREG_FP || jit_globals.current_frame.is_null() {
+            jit_set_z_type_info(jit, dst, IS_DOUBLE as u32);
+        } else if jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_DOUBLE {
+            /* invalidate memory type */
+            jit_set_current_stack_mem_type(ex_var_to_num(z_offset(dst)), IS_UNKNOWN);
+            jit_set_z_type_info(jit, dst, IS_DOUBLE as u32);
+        }
+    } else {
+        unreachable!()
+    }
+    1
+}
+
+pub unsafe fn zend_jit_load_reg(
+    jit: *mut zend_jit_ctx,
+    src: zend_jit_addr,
+    dst: zend_jit_addr,
+    info: u32,
+) -> c_int {
+    debug_assert!(z_mode(src) == IS_MEM_ZVAL);
+    debug_assert!(z_mode(dst) == IS_REG);
+
+    if info & MAY_BE_ANY == MAY_BE_LONG {
+        let val = jit_z_lval(jit, src);
+        zend_jit_def_reg(jit, dst, val);
+    } else if info & MAY_BE_ANY == MAY_BE_DOUBLE {
+        let val = jit_z_dval(jit, src);
+        zend_jit_def_reg(jit, dst, val);
+    } else {
+        unreachable!()
+    }
+    1
+}
+
+pub unsafe fn zend_jit_store_var(
+    jit: *mut zend_jit_ctx,
+    info: u32,
+    var: c_int,
+    ssa_var: c_int,
+    set_type: bool,
+) -> c_int {
+    let src = zend_addr_reg(ssa_var);
+    let dst = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+    zend_jit_spill_store(jit, src, dst, info, set_type)
+}
+
+pub unsafe fn zend_jit_store_ref(
+    jit: *mut zend_jit_ctx,
+    info: u32,
+    var: c_int,
+    src: ir_ref,
+    set_type: bool,
+) -> c_int {
+    let dst = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+
+    if info & MAY_BE_ANY == MAY_BE_LONG {
+        jit_set_z_lval(jit, dst, src);
+        if set_type
+            && (z_reg(dst) != ZREG_FP
+                || jit_globals.current_frame.is_null()
+                || jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_LONG)
+        {
+            jit_set_z_type_info(jit, dst, IS_LONG as u32);
+        }
+    } else if info & MAY_BE_ANY == MAY_BE_DOUBLE {
+        jit_set_z_dval(jit, dst, src);
+        if set_type
+            && (z_reg(dst) != ZREG_FP
+                || jit_globals.current_frame.is_null()
+                || jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_DOUBLE)
+        {
+            jit_set_z_type_info(jit, dst, IS_DOUBLE as u32);
+        }
+    } else {
+        unreachable!()
+    }
+    1
+}
+
+pub unsafe fn zend_jit_deopt_rload(
+    jit: *mut zend_jit_ctx,
+    type_: ir_type,
+    reg: i32,
+) -> ir_ref {
+    let mut ref_ = ctx_control(jctx(jit));
+    loop {
+        let insn = (*jit).ctx.ir_base.add(ref_ as usize);
+        if (*insn).op == IR_RLOAD && (*insn).op2 == reg {
+            debug_assert!((*insn).type_ as ir_type == type_);
+            return ref_;
+        } else if (*insn).op == IR_START {
+            break;
+        }
+        ref_ = (*insn).op1;
+    }
+    _ir_rload(jctx(jit), type_, reg)
+}
+
+/* Same as zend_jit_deopt_rload(), but 'reg' may be spilled on C stack */
+pub unsafe fn zend_jit_deopt_rload_spilled(
+    jit: *mut zend_jit_ctx,
+    type_: ir_type,
+    reg: i8,
+    offset: i32,
+) -> ir_ref {
+    debug_assert!(reg >= 0);
+
+    if ir_reg_spilled(reg) {
+        let base = zend_jit_deopt_rload(jit, type_, ir_reg_num(reg) as i32);
+        let addr = jit_add_offset(jit, base, offset as usize);
+        _ir_load(jctx(jit), type_, addr)
+    } else {
+        zend_jit_deopt_rload(jit, type_, reg as i32)
+    }
+}
+
+pub unsafe fn zend_jit_store_const_long(
+    jit: *mut zend_jit_ctx,
+    var: c_int,
+    val: zend_long,
+) -> c_int {
+    let dst = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+    let src = ir_const_i64(jctx(jit), val);
+
+    if !(*jit).ra.is_null() && (*(*jit).ra.add(var as usize)).ref_ == IR_NULL {
+        zend_jit_def_reg(jit, zend_addr_reg(var), src);
+    }
+    jit_set_z_lval(jit, dst, src);
+    jit_set_z_type_info(jit, dst, IS_LONG as u32);
+    1
+}
+
+pub unsafe fn zend_jit_store_const_double(
+    jit: *mut zend_jit_ctx,
+    var: c_int,
+    val: f64,
+) -> c_int {
+    let dst = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+    let src = ir_const_double(jctx(jit), val);
+
+    if !(*jit).ra.is_null() && (*(*jit).ra.add(var as usize)).ref_ == IR_NULL {
+        zend_jit_def_reg(jit, zend_addr_reg(var), src);
+    }
+    jit_set_z_dval(jit, dst, src);
+    jit_set_z_type_info(jit, dst, IS_DOUBLE as u32);
+    1
+}
+
+pub unsafe fn zend_jit_store_type(jit: *mut zend_jit_ctx, var: c_int, type_: u8) -> c_int {
+    let dst = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+    debug_assert!(type_ <= IS_DOUBLE);
+    jit_set_z_type_info(jit, dst, type_ as u32);
+    1
+}
+
+pub unsafe fn zend_jit_store_reg(
+    jit: *mut zend_jit_ctx,
+    info: u32,
+    var: c_int,
+    reg: i8,
+    in_mem: bool,
+    set_type: bool,
+) -> c_int {
+    let dst = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+
+    if info & MAY_BE_ANY == MAY_BE_LONG {
+        let src = zend_jit_deopt_rload(jit, IR_LONG as ir_type, reg as i32);
+        if !(*jit).ra.is_null() && (*(*jit).ra.add(var as usize)).ref_ == IR_NULL {
+            zend_jit_def_reg(jit, zend_addr_reg(var), src);
+        } else if !in_mem {
+            jit_set_z_lval(jit, dst, src);
+            if set_type
+                && (z_reg(dst) != ZREG_FP
+                    || jit_globals.current_frame.is_null()
+                    || jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_LONG)
+            {
+                jit_set_z_type_info(jit, dst, IS_LONG as u32);
+            }
+        }
+    } else if info & MAY_BE_ANY == MAY_BE_DOUBLE {
+        let src = zend_jit_deopt_rload(jit, IR_DOUBLE as ir_type, reg as i32);
+        if !(*jit).ra.is_null() && (*(*jit).ra.add(var as usize)).ref_ == IR_NULL {
+            zend_jit_def_reg(jit, zend_addr_reg(var), src);
+        } else if !in_mem {
+            jit_set_z_dval(jit, dst, src);
+            if set_type
+                && (z_reg(dst) != ZREG_FP
+                    || jit_globals.current_frame.is_null()
+                    || jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_DOUBLE)
+            {
+                jit_set_z_type_info(jit, dst, IS_DOUBLE as u32);
+            }
+        }
+    } else {
+        unreachable!()
+    }
+    1
+}
+
+pub unsafe fn zend_jit_store_spill_slot(
+    jit: *mut zend_jit_ctx,
+    info: u32,
+    var: c_int,
+    reg: i8,
+    offset: i32,
+    set_type: bool,
+) -> c_int {
+    let dst = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+
+    if info & MAY_BE_ANY == MAY_BE_LONG {
+        let base = _ir_rload(jctx(jit), IR_ADDR as ir_type, reg as ir_ref);
+        let addr = jit_add_offset(jit, base, offset as usize);
+        let src = _ir_load(jctx(jit), IR_LONG as ir_type, addr);
+        if !(*jit).ra.is_null() && (*(*jit).ra.add(var as usize)).ref_ == IR_NULL {
+            zend_jit_def_reg(jit, zend_addr_reg(var), src);
+        } else {
+            jit_set_z_lval(jit, dst, src);
+            if set_type
+                && (z_reg(dst) != ZREG_FP
+                    || jit_globals.current_frame.is_null()
+                    || jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_LONG)
+            {
+                jit_set_z_type_info(jit, dst, IS_LONG as u32);
+            }
+        }
+    } else if info & MAY_BE_ANY == MAY_BE_DOUBLE {
+        let base = _ir_rload(jctx(jit), IR_ADDR as ir_type, reg as ir_ref);
+        let addr = jit_add_offset(jit, base, offset as usize);
+        let src = _ir_load(jctx(jit), IR_DOUBLE as ir_type, addr);
+        if !(*jit).ra.is_null() && (*(*jit).ra.add(var as usize)).ref_ == IR_NULL {
+            zend_jit_def_reg(jit, zend_addr_reg(var), src);
+        } else {
+            jit_set_z_dval(jit, dst, src);
+            if set_type
+                && (z_reg(dst) != ZREG_FP
+                    || jit_globals.current_frame.is_null()
+                    || jit_current_stack_mem_type(ex_var_to_num(z_offset(dst))) != IS_DOUBLE)
+            {
+                jit_set_z_type_info(jit, dst, IS_DOUBLE as u32);
+            }
+        }
+    } else {
+        unreachable!()
+    }
+    1
+}
+
+pub unsafe fn zend_jit_store_var_type(jit: *mut zend_jit_ctx, var: c_int, type_: u32) -> c_int {
+    let dst = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+    jit_set_z_type_info(jit, dst, type_);
+    1
+}
+
+pub unsafe fn zend_jit_zval_try_addref(jit: *mut zend_jit_ctx, var_addr: zend_jit_addr) -> c_int {
+    let if_refcounted = jit_if_refcounted(jit, var_addr);
+    _ir_if_false(jctx(jit), if_refcounted);
+    let end1 = _ir_end(jctx(jit));
+    _ir_if_true(jctx(jit), if_refcounted);
+    let ptr = jit_z_ptr(jit, var_addr);
+    jit_gc_addref(jit, ptr);
+    merge_with(jit, end1);
+    1
+}
+
+pub unsafe fn zend_jit_store_var_if_necessary(
+    jit: *mut zend_jit_ctx,
+    var: c_int,
+    src: zend_jit_addr,
+    info: u32,
+) -> c_int {
+    if z_mode(src) == IS_REG && z_store(jit, src) != 0 {
+        let dst = zend_addr_mem_zval(ZREG_FP as i32, var as usize);
+        return zend_jit_spill_store(jit, src, dst, info, true);
+    }
+    1
+}
+
+pub unsafe fn zend_jit_store_var_if_necessary_ex(
+    jit: *mut zend_jit_ctx,
+    var: c_int,
+    src: zend_jit_addr,
+    info: u32,
+    old: zend_jit_addr,
+    old_info: u32,
+) -> c_int {
+    if z_mode(src) == IS_REG && z_store(jit, src) != 0 {
+        let dst = zend_addr_mem_zval(ZREG_FP as i32, var as usize);
+        let mut set_type = true;
+
+        if info & (MAY_BE_ANY | MAY_BE_REF | MAY_BE_UNDEF)
+            == old_info & (MAY_BE_ANY | MAY_BE_REF | MAY_BE_UNDEF)
+        {
+            if z_mode(old) != IS_REG || z_load(jit, old) != 0 || z_store(jit, old) != 0 {
+                if !jit_globals.current_frame.is_null() {
+                    let mem_type = jit_current_stack_mem_type(ex_var_to_num(var as u32));
+                    if mem_type != IS_UNKNOWN
+                        && info & (MAY_BE_ANY | MAY_BE_REF | MAY_BE_UNDEF)
+                            == (1u32 << mem_type)
+                    {
+                        set_type = false;
+                    }
+                } else {
+                    set_type = false;
+                }
+            }
+        }
+        return zend_jit_spill_store(jit, src, dst, info, set_type);
+    }
+    1
+}
+
+pub unsafe fn zend_jit_load_var(
+    jit: *mut zend_jit_ctx,
+    info: u32,
+    var: c_int,
+    ssa_var: c_int,
+) -> c_int {
+    let src = zend_addr_mem_zval(ZREG_FP as i32, ex_num_to_var(var) as usize);
+    let dst = zend_addr_reg(ssa_var);
+    zend_jit_load_reg(jit, src, dst, info)
+}
+
+pub unsafe fn zend_jit_invalidate_var_if_necessary(
+    jit: *mut zend_jit_ctx,
+    op_type: u8,
+    addr: zend_jit_addr,
+    op: znode_op,
+) -> c_int {
+    if op_type & (IS_TMP_VAR | IS_VAR) != 0
+        && z_mode(addr) == IS_REG
+        && z_load(jit, addr) == 0
+        && z_store(jit, addr) == 0
+    {
+        /* Invalidate operand type to prevent incorrect destuction by exception_handler_free_op1_op2() */
+        let dst = zend_addr_mem_zval(ZREG_FP as i32, op.var as usize);
+        jit_set_z_type_info(jit, dst, IS_UNDEF as u32);
+    }
+    1
+}
+
+pub unsafe fn zend_jit_update_regs(
+    jit: *mut zend_jit_ctx,
+    var: u32,
+    src: zend_jit_addr,
+    mut dst: zend_jit_addr,
+    info: u32,
+) -> c_int {
+    if !zend_jit_same_addr(src, dst) {
+        if z_mode(src) == IS_REG {
+            if z_mode(dst) == IS_REG {
+                let val = zend_jit_use_reg(jit, src);
+                zend_jit_def_reg(jit, dst, val);
+                if z_load(jit, src) == 0 && z_store(jit, src) == 0 && z_store(jit, dst) != 0 {
+                    let var_addr = zend_addr_mem_zval(ZREG_FP as i32, var as usize);
+                    if zend_jit_spill_store(
+                        jit,
+                        dst,
+                        var_addr,
+                        info,
+                        jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE
+                            || jit_globals.current_frame.is_null()
+                            || jit_current_stack_mem_type(ex_var_to_num(var)) == IS_UNKNOWN
+                            || (1u32
+                                << jit_current_stack_mem_type(ex_var_to_num(var)))
+                                != (info & MAY_BE_ANY),
+                    ) == 0
+                    {
+                        return 0;
+                    }
+                }
+            } else if z_mode(dst) == IS_MEM_ZVAL {
+                if z_load(jit, src) == 0 && z_store(jit, src) == 0 {
+                    if zend_jit_spill_store(
+                        jit,
+                        src,
+                        dst,
+                        info,
+                        jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE
+                            || jit_globals.current_frame.is_null()
+                            || jit_current_stack_mem_type(ex_var_to_num(var)) == IS_UNKNOWN
+                            || (1u32
+                                << jit_current_stack_mem_type(ex_var_to_num(var)))
+                                != (info & MAY_BE_ANY),
+                    ) == 0
+                    {
+                        return 0;
+                    }
+                }
+            } else {
+                unreachable!()
+            }
+        } else if z_mode(src) == IS_MEM_ZVAL {
+            if z_mode(dst) == IS_REG {
+                if zend_jit_load_reg(jit, src, dst, info) == 0 {
+                    return 0;
+                }
+            } else {
+                unreachable!()
+            }
+        } else {
+            unreachable!()
+        }
+    } else if z_mode(dst) == IS_REG && z_store(jit, dst) != 0 {
+        dst = zend_addr_mem_zval(ZREG_FP as i32, var as usize);
+        if zend_jit_spill_store(
+            jit,
+            src,
+            dst,
+            info,
+            jit_globals.trigger != ZEND_JIT_ON_HOT_TRACE
+                || jit_globals.current_frame.is_null()
+                || jit_current_stack_mem_type(ex_var_to_num(var)) == IS_UNKNOWN
+                || (1u32 << jit_current_stack_mem_type(ex_var_to_num(var)))
+                    != (info & MAY_BE_ANY),
+        ) == 0
+        {
+            return 0;
+        }
+    }
+    1
 }
