@@ -24604,7 +24604,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
         }
     } else if IS_CONST == IS_CV {
         let mut current_block_54: u64;
-        if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             if !((*retval_ptr).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -24639,7 +24639,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
                 }
             } else {
                 retval_ptr = &raw mut (*(*retval_ptr).value.ref_0).val as *mut zval;
-                if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
                     zval_addref_p(retval_ptr as *mut zval);
                 }
                 current_block_54 = 11777552016271000781;
@@ -24751,7 +24751,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
             } else {
                 _efree(ref_1 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             zval_addref_p(retval_ptr as *mut zval);
         }
     } else {
@@ -24822,7 +24822,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
         }
     } else if (*opline).op1_type as ::core::ffi::c_int == IS_CV {
         let mut current_block_58: u64;
-        if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             if !((*retval_ptr).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -24857,7 +24857,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
                 }
             } else {
                 retval_ptr = &raw mut (*(*retval_ptr).value.ref_0).val as *mut zval;
-                if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
                     zval_addref_p(retval_ptr as *mut zval);
                 }
                 current_block_58 = 17233182392562552756;
@@ -24969,7 +24969,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
             } else {
                 _efree(ref_1 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             zval_addref_p(retval_ptr as *mut zval);
         }
     } else {
@@ -34883,7 +34883,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -34894,7 +34894,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_CONST == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -34920,7 +34920,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -41283,7 +41283,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -41294,7 +41294,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_CONST == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -41318,7 +41318,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         zval_ptr_dtor_nogc(
@@ -43331,7 +43331,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -43342,7 +43342,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_CONST == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -43366,7 +43366,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -47476,7 +47476,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -47487,7 +47487,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_CONST == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -47511,7 +47511,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -65092,7 +65092,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
         }
     } else if IS_TMP_VAR == IS_CV {
         let mut current_block_54: u64;
-        if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             if !((*retval_ptr).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -65127,7 +65127,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
                 }
             } else {
                 retval_ptr = &raw mut (*(*retval_ptr).value.ref_0).val as *mut zval;
-                if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
                     zval_addref_p(retval_ptr as *mut zval);
                 }
                 current_block_54 = 11777552016271000781;
@@ -65239,7 +65239,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
             } else {
                 _efree(ref_1 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             zval_addref_p(retval_ptr as *mut zval);
         }
     } else {
@@ -68608,7 +68608,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -68619,7 +68619,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_TMP_VAR == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -68645,7 +68645,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -70231,7 +70231,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -70242,7 +70242,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_TMP_VAR == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -70266,7 +70266,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         zval_ptr_dtor_nogc(
@@ -71747,7 +71747,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -71758,7 +71758,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_TMP_VAR == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -71782,7 +71782,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -72833,7 +72833,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -72844,7 +72844,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_TMP_VAR == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -72868,7 +72868,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -73471,7 +73471,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
         }
     } else if IS_VAR == IS_CV {
         let mut current_block_54: u64;
-        if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             if !((*retval_ptr).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -73506,7 +73506,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
                 }
             } else {
                 retval_ptr = &raw mut (*(*retval_ptr).value.ref_0).val as *mut zval;
-                if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
                     zval_addref_p(retval_ptr as *mut zval);
                 }
                 current_block_54 = 11777552016271000781;
@@ -73618,7 +73618,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
             } else {
                 _efree(ref_1 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             zval_addref_p(retval_ptr as *mut zval);
         }
     } else {
@@ -83364,7 +83364,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_CONST_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -83725,7 +83725,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
                     zval_addref_p(arg as *mut zval);
                 }
             } else {
@@ -84252,7 +84252,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -84496,7 +84496,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -85846,7 +85846,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
                 zval_ptr_dtor_nogc(
@@ -85862,7 +85862,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_VAR == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -85888,7 +85888,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -94133,7 +94133,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
                 zval_ptr_dtor_nogc(
@@ -94149,7 +94149,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_VAR == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -94173,7 +94173,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         zval_ptr_dtor_nogc(
@@ -97549,7 +97549,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_UNUSED_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -97910,7 +97910,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
                     zval_addref_p(arg as *mut zval);
                 }
             } else {
@@ -98228,7 +98228,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
                     zval_addref_p(arg as *mut zval);
                 }
             } else {
@@ -98755,7 +98755,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -99056,7 +99056,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -99300,7 +99300,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -100263,7 +100263,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
                 zval_ptr_dtor_nogc(
@@ -100279,7 +100279,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_VAR == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -100303,7 +100303,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -108049,7 +108049,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
                 zval_ptr_dtor_nogc(
@@ -108065,7 +108065,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_VAR == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -108089,7 +108089,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -114907,7 +114907,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -114918,7 +114918,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_UNUSED == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -114944,7 +114944,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -121337,7 +121337,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -121348,7 +121348,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_UNUSED == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -121372,7 +121372,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         zval_ptr_dtor_nogc(
@@ -122369,7 +122369,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -122380,7 +122380,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_UNUSED == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -122404,7 +122404,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -128749,7 +128749,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -128760,7 +128760,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_UNUSED == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -128784,7 +128784,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -129659,7 +129659,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
         }
     } else if IS_CV == IS_CV {
         let mut current_block_54: u64;
-        if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             if !((*retval_ptr).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -129694,7 +129694,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
                 }
             } else {
                 retval_ptr = &raw mut (*(*retval_ptr).value.ref_0).val as *mut zval;
-                if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
                     zval_addref_p(retval_ptr as *mut zval);
                 }
                 current_block_54 = 11777552016271000781;
@@ -129806,7 +129806,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
             } else {
                 _efree(ref_1 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*retval_ptr).u1.type_info) {
             zval_addref_p(retval_ptr as *mut zval);
         }
     } else {
@@ -142496,7 +142496,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_CONST_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -142909,7 +142909,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -144618,7 +144618,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -144629,7 +144629,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_CV == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -144655,7 +144655,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -156043,7 +156043,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -156054,7 +156054,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_CV == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -156078,7 +156078,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         zval_ptr_dtor_nogc(
@@ -159379,7 +159379,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_UNUSED_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -159792,7 +159792,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -160084,7 +160084,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*arg).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) {
             zval_addref_p(arg as *mut zval);
         }
     } else {
@@ -161431,7 +161431,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -161442,7 +161442,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_CV == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -161466,7 +161466,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG
@@ -172354,7 +172354,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                 let mut _t_4: uint32_t = (*_z2_4).u1.type_info;
                 (*_z1_4).value.counted = _gc_4;
                 (*_z1_4).u1.type_info = _t_4;
-                if _t_4 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_has_flags(_t_4) {
                     zend_gc_addref(&raw mut (*_gc_4).gc);
                 }
             } else {
@@ -172365,7 +172365,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                 (*_z1_5).value.counted = _gc_5;
                 (*_z1_5).u1.type_info = _t_5;
                 if IS_CV == IS_CV {
-                    if (*value_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_has_flags((*value_0).u1.type_info) {
                         zval_addref_p(value_0 as *mut zval);
                     }
                 }
@@ -172389,7 +172389,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
         let mut _t_6: uint32_t = (*_z2_6).u1.type_info;
         (*_z1_6).value.counted = _gc_6;
         (*_z1_6).u1.type_info = _t_6;
-        if _t_6 & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::type_info_has_flags(_t_6) {
             zend_gc_addref(&raw mut (*_gc_6).gc);
         }
         if zval_get_type(&raw mut (*generator).key) as ::core::ffi::c_int == IS_LONG

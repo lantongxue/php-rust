@@ -9113,4 +9113,9 @@ mod tests {
     fn bool_result_variants_cases() {
         assert!(crate::bool_result_is_true(2));
     }
+
+    #[test]
+    fn type_info_flags_more_cases() {
+        assert!(crate::type_info_has_flags(0x100));
+    }
 }
