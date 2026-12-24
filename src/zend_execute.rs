@@ -31152,8 +31152,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                         != 0
                     {
                         current_block = 7739067273021524657;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -31585,8 +31584,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                         != 0
                     {
                         current_block = 11809964704146615143;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -38050,8 +38048,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                         != 0
                     {
                         current_block = 3278900034154984838;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -38481,8 +38478,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                         != 0
                     {
                         current_block = 10505014575456817424;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -44281,8 +44277,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                         != 0
                     {
                         current_block = 11921282696722474529;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -44708,8 +44703,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                         != 0
                     {
                         current_block = 7844221466824644609;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -55014,8 +55008,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                         != 0
                     {
                         current_block = 3637437922942430788;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -55450,8 +55443,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                         != 0
                     {
                         current_block = 16165184814592470125;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -59031,8 +59023,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                         != 0
                     {
                         current_block = 2957680626691524493;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -59465,8 +59456,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                         != 0
                     {
                         current_block = 522843539602942583;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -62728,8 +62718,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                         != 0
                     {
                         current_block = 9668032896353081499;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -63158,8 +63147,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                         != 0
                     {
                         current_block = 10307277945853659056;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -108762,8 +108750,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                         != 0
                     {
                         current_block = 1782092411644177354;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -109342,8 +109329,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                         != 0
                     {
                         current_block = 3392521297260913717;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -115523,8 +115509,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                         != 0
                     {
                         current_block = 14339153709584345287;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -116101,8 +116086,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                         != 0
                     {
                         current_block = 15358486486590823704;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -122974,8 +122958,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                         != 0
                     {
                         current_block = 16531114828227958493;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -123540,8 +123523,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                         != 0
                     {
                         current_block = 16772387720754543770;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -135441,8 +135423,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                         != 0
                     {
                         current_block = 13651506663558087566;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -136021,8 +136002,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                         != 0
                     {
                         current_block = 15922476482141067160;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -147613,8 +147593,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                         != 0
                     {
                         current_block = 16615644021017422588;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -148191,8 +148170,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                         != 0
                     {
                         current_block = 8222491167964569709;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -163745,8 +163723,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                         != 0
                     {
                         current_block = 15456627459641344132;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -164311,8 +164288,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                         != 0
                     {
                         current_block = 5022214511909836495;
-                    } else if (prop_offset as intptr_t > 0 as intptr_t
-                        && (prop_offset as intptr_t) < 16 as intptr_t)
+                    } else if crate::zend_type_core::prop_offset_is_magic(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
