@@ -22530,3 +22530,97 @@ only; refactor/pure-rust not touched
 this round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 594 (2026-12-25): OPcache JIT zend_jit_trace
+chunk 1. zend_jit_trace.c:1-1329 translated into
+src/ext_opcache_jit_zend_jit_ir.rs (now 38,625
+lines), in four parts: (A) star_desc,
+trace_startup, get_exit_point (real body
+replacing the loud abort stub; delayed_call_chain
+forces RESTORE_CALL, non-immutable op_array via
+extension op_array@152, stack trim of trailing
+UNKNOWN slots, backwards reuse scan, MAX_EXITS
+returns 512 recording nothing), add_code,
+find_trace (scans [1, TRACE_NUM) only),
+trace_name (TRACE-<num>$ scope/func/file,
+both-NULL gives "$$" quirk), may_exit
+(smart-branch group, NEW/FETCH_OBJ/RETURN arms,
+DO_UCALL/DO_FCALL_BY_NAME #if 0 upstream),
+stop_description table (upstream "prcessed" typo
+kept), smart_str header-inline family;
+(B) type_to_info(_ex), var_may_alias,
+add_op_guard, frame_size/call_frame/ret_frame/
+send_type, build_ssa, reset/record_dirty_
+func_info pulled forward from zend_jit.c;
+(C) add_phis/add_call_phis/add_ret_phis (phi
+alloc block duplicated verbatim as upstream,
+call/ret phis overwrite pre-existing phis),
+is_false_loop, copy_ssa_var_info (goto copy_info
+labelled block, definition_phi fallthrough);
+(D) propagate_range/copy_ssa_var_range/
+restrict_ssa_var_info, find_return_ssa_var,
+find_init_fcall_op, is_checked_guard,
+find_trampoline_num_args, zend_tssa view,
+inc/dec_call_level pulled forward from
+zend_jit.c. Deferred loud abort stubs:
+zend_jit_build_cfg, zend_jit_op_array_analyze1/2
+(zend_jit.c chunk). JIT stays degraded-disabled,
+no fake enable. Probe: trace1a 58 + 1b 59 +
+1c 73 + 1d 66 scenarios, C/Rust byte-identical
+87,117 lines (same md5
+877f40a5f32740735e58021dd9edc576). Probe
+incidents, recorded honestly: first full run
+segfaulted both sides in trace1b send_type
+arg_num=0 cases -- arg_num is uint32_t upstream
+so arg_info[arg_num-1] wraps to a huge index
+(UB; real SEND arg_num >= 1); those two
+scenarios removed both sides and marked not
+run, send_type arg_num=0 stays unrun.
+Functional probe stubs both sides:
+zend_shared_alloc (calloc semantics, flagged),
+smart_str_ferealloc/frealloc, zend_dfg_
+add_use_def_op subset. NOT run: build_ssa
+opt_level >= OPT_FUNC (analyze1/2 abort stubs,
+analyze_calls/build_call_map/init_func_return_
+info/dump_op_array abort stubs) and == INLINE
+(build_cfg abort stub), startup alloc failures,
+star_desc no-start-bit (ZEND_UNREACHABLE),
+propagate_range NO_ALIAS inference call (abort
+stub both sides; real definition in
+src/zend_inference.rs), restrict real
+parent/child ce pair, hot-trace paths.
+VPS validation (validate-main r594,
+LOCK_WAIT_SECS=0, first run): incremental
+four-binary build 99s, cdylib 0s, local tests
+first run 1,223/1,225 (A 795/797 incl. new e2e
+round594 passing, B 339/339, small 89/89; the
+2 failures are the two known environment diffs,
+cli-server bad-address wording and enchant
+provider order). .phpt 19 chunks 1,197s, merge
+assertion 22,765/22,804 (uncovered 39
+com_dotnet only, explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298, rust-only 7
+first run (the rounds 567-593 list: 6 mysqli
+ghsa fake-server flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291; vs prev
+merged (r593) in/out all empty. VPS disk 19G
+free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_trace.c remaining ~7,752 lines
+(build_tssa 1330-2828 next), then zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI +
+tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable + 606 jit
+.phpt execution parity; phpinfo Rust identifier
++ H11 right after JIT completion, then Xdebug
+and the event extension (user queue
+2026-12-23). php-test refresh cancelled by user
+2026-12-24, not refreshed. Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.

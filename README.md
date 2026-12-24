@@ -10,59 +10,56 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-25，第 593 轮）
+## 当前状态（2026-12-25，第 594 轮）
 
-- 第 593 轮完成：**OPcache JIT——
-  zend_jit_ir chunk 13，zend_jit_ir.c
-  全文件收尾**（JIT 本身仍降级禁用，
-  不假装启用）。zend_jit_ir.c
-  15238-18205 行（2,968 行 C）忠实翻译进
+- 第 594 轮完成：**OPcache JIT——
+  zend_jit_trace chunk 1**（JIT 本身仍
+  降级禁用，不假装启用）。
+  zend_jit_trace.c 1-1329 行（1,329 行 C，
+  含此前已提前翻译的 exit-point 分配与
+  op_len/needs_arg_dtor）忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 35,592 行）：assign_obj_op、
-  incdec_obj、fetch_static_prop、
-  switch/match、zend_jit_start/finish、
-  type/scalar/noref/trace_opline guards、
-  guard/fetch_reference、fetch_indirect_var、
-  trace_handler、deoptimizer/trace start、
-  preserve_parent_regs、trace begin/end
-  loop、trace_gen_phi、trace_return、
-  link_side_trace、trace_link_to_root、
-  opline/var/may_be_in_reg 寄存器支持、
-  frameless observer/interrupt/icall0-3，
-  另 zend_jit_supported_binary_op 自
-  zend_jit.c 提前。延后并明记响亮
-  abort stub：typed-prop 与 obj
-  assign/incdec helpers、
-  uninit_static_prop、
-  handle_fetch_obj_flags、
-  zend_jit_func_name（zend_jit.c）、
-  trace_add_code/may_exit
-  （zend_jit_trace.c）。单元探针扩
-  jitir13a 100 + 13b 56 + 13c 49 +
-  13d 155 场景，与 C 版逐字节一致
-  （86,733 行；hot-trace guard 与
-  exit-point 路径、switch trace 形状、
-  finish debug 路径未跑，NOTES 明记）。
+  （现 38,625 行）：star_desc、
+  trace_startup、get_exit_point（真身替换
+  响亮 abort stub）、add_code、find_trace、
+  trace_name、may_exit、type_to_info、
+  var_may_alias、add_op_guard、frame
+  size/call/ret/send_type、build_ssa、
+  add_phis/add_call_phis/add_ret_phis、
+  is_false_loop、copy_ssa_var_info、
+  propagate/copy/restrict range、
+  find_return_ssa_var、find_init_fcall_op、
+  is_checked_guard、find_trampoline_num_args，
+  另 reset/record_dirty_func_info 与
+  inc/dec_call_level 自 zend_jit.c 提前。
+  延后并明记响亮 abort stub：
+  zend_jit_build_cfg、op_array_analyze1/2
+  （zend_jit.c）。单元探针扩 trace1a 58 +
+  1b 59 + 1c 73 + 1d 66 场景，与 C 版
+  逐字节一致（87,117 行；build_ssa
+  opt_level>=OPT_FUNC/INLINE、send_type
+  arg_num=0 上游 UB、hot-trace 路径未跑，
+  NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 96 秒，本地测试
-  首跑 1,222/1,224（A 794/796、
+  增量四二进制构建 99 秒，本地测试
+  首跑 1,223/1,225（A 795/797、
   B 339/339、小目标 89/89；2 个失败为
   cli-server 坏地址文案、enchant
   provider 顺序两个已知环境差异）。
-  VPS 盘剩 20G/39G（target 1.9G）。
+  VPS 盘剩 19G/39G（target 1.9G）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,184 秒）：C 版 20,237 过 / 295 失败 /
+  1,197 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-592 轮
+  Rust 独有失败首跑 **7**（第 567-593 轮
   同一名单：6 个 mysqli ghsa 假服务器
   已知抖动类 + 1 个 cli-server IPv4
   错误文案环境差异），oracle 独有 4，
   双边同失败 291；与上一轮 merged 相比
   进出全空。
-- 下一步：zend_jit_trace.c 9,081 行起
+- 下一步：zend_jit_trace.c 余约 7,752 行
   继续（其后 zend_jit.c 4,139、
   zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498）+ vm_helpers
@@ -70,6 +67,7 @@
   禁用之后，真启用验收在其后；phpinfo
   Rust 标识与 H11 退出码在 JIT 完成后
   紧接着做，其后 Xdebug、event 扩展。
+  php-test 更新已按用户决定取消。
   框架路线 Composer → Laravel → Symfony →
   WordPress 已走完，WordPress 剩余组亦已
   收尾。
