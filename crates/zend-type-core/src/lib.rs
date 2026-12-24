@@ -3914,6 +3914,36 @@ pub fn execute_script_require_failed(type_: i32) -> bool {
     type_ == 8
 }
 
+
+/// zend.c lifecycle decisions: zenderror throws only
+/// with no pending exception; bailout without an address
+/// exits -1 with its format; extension version info
+/// length is the 20-byte frame plus the four field
+/// lengths, formatted "    with %s v%s, %s, by %s\n";
+/// activation zeroes the map_ptr table only when
+/// entries exist.
+pub fn zenderror_throws(has_exception: bool) -> bool {
+    !has_exception
+}
+pub fn bailout_without_address(has_address: bool) -> bool {
+    !has_address
+}
+pub fn bailout_no_address_format() -> &'static [u8] {
+    b"%s(%d) : Bailed out without a bailout address!\0"
+}
+pub fn bailout_exit_code() -> i32 { -1 }
+pub fn version_info_length(name: usize, version: usize,
+    copyright: usize, author: usize) -> u32 {
+    (20usize.wrapping_add(name).wrapping_add(version)
+        .wrapping_add(copyright).wrapping_add(author)) as u32
+}
+pub fn version_info_format() -> &'static [u8] {
+    b"    with %s v%s, %s, by %s\n\0"
+}
+pub fn activate_clear_map_ptr(map_ptr_last: usize) -> bool {
+    map_ptr_last != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5823,5 +5853,24 @@ mod tests {
         assert!(uh(true, 6) && !uh(true, 0) && !uh(false, 6));
         assert!(rp(true) && !rp(false));
         assert!(rf(8) && !rf(1) && !rf(0));
+    }
+
+    #[test]
+    fn zend_lifecycle_vectors() {
+        use super::{zenderror_throws as z,
+            bailout_without_address as b,
+            bailout_no_address_format as bf,
+            bailout_exit_code as bc,
+            version_info_length as vl,
+            version_info_format as vf,
+            activate_clear_map_ptr as a};
+        assert!(z(false) && !z(true));
+        assert!(b(false) && !b(true));
+        assert!(bf().starts_with(b"%s(%d) : Bailed out"));
+        assert_eq!(bc(), -1);
+        assert_eq!(vl(4, 3, 2, 1), 30);
+        assert_eq!(vl(0, 0, 0, 0), 20);
+        assert_eq!(vf(), b"    with %s v%s, %s, by %s\n\0");
+        assert!(a(1) && a(99) && !a(0));
     }
 }

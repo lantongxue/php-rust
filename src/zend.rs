@@ -3916,7 +3916,9 @@ pub unsafe extern "C" fn zend_set_utility_values(mut utility_values: *mut zend_u
 #[no_mangle]
 pub unsafe extern "C" fn zenderror(mut error: *const ::core::ffi::c_char) {
     compiler_globals.parse_error = 0 as uint8_t;
-    if !executor_globals.exception.is_null() {
+    if !crate::zend_type_core::zenderror_throws(
+        !executor_globals.exception.is_null(),
+    ) {
         return;
     }
     zend_throw_exception(zend_ce_parse_error, error, 0 as zend_long);
@@ -3926,15 +3928,17 @@ pub unsafe extern "C" fn _zend_bailout(
     mut filename: *const ::core::ffi::c_char,
     mut lineno: uint32_t,
 ) -> ! {
-    if executor_globals.bailout.is_null() {
+    if crate::zend_type_core::bailout_without_address(
+        !executor_globals.bailout.is_null(),
+    ) {
         zend_output_debug_string(
             1 as ::core::ffi::c_int != 0,
-            b"%s(%d) : Bailed out without a bailout address!\0" as *const u8
+            crate::zend_type_core::bailout_no_address_format().as_ptr()
                 as *const ::core::ffi::c_char,
             filename,
             lineno,
         );
-        exit(-(1 as ::core::ffi::c_int));
+        exit(crate::zend_type_core::bailout_exit_code());
     }
     gc_protect(1 as ::core::ffi::c_int != 0);
     compiler_globals.unclean_shutdown = 1 as ::core::ffi::c_int != 0;
@@ -3955,17 +3959,19 @@ pub unsafe extern "C" fn zend_get_page_size() -> size_t {
 pub unsafe extern "C" fn zend_append_version_info(mut extension: *const zend_extension) {
     let mut new_info: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut new_info_length: uint32_t = 0;
-    new_info_length = (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as usize)
-        .wrapping_add(strlen((*extension).name) as usize)
-        .wrapping_add(strlen((*extension).version) as usize)
-        .wrapping_add(strlen((*extension).copyright) as usize)
-        .wrapping_add(strlen((*extension).author) as usize) as uint32_t;
+    new_info_length = crate::zend_type_core::version_info_length(
+        strlen((*extension).name) as usize,
+        strlen((*extension).version) as usize,
+        strlen((*extension).copyright) as usize,
+        strlen((*extension).author) as usize,
+    );
     new_info =
         malloc(new_info_length.wrapping_add(1 as uint32_t) as size_t) as *mut ::core::ffi::c_char;
     ap_php_snprintf(
         new_info,
         new_info_length as size_t,
-        b"    with %s v%s, %s, by %s\n\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::version_info_format().as_ptr()
+            as *const ::core::ffi::c_char,
         (*extension).name,
         (*extension).version,
         (*extension).copyright,
@@ -3991,7 +3997,9 @@ pub unsafe extern "C" fn zend_activate() {
     init_compiler();
     init_executor();
     startup_scanner();
-    if compiler_globals.map_ptr_last != 0 {
+    if crate::zend_type_core::activate_clear_map_ptr(
+        compiler_globals.map_ptr_last,
+    ) {
         memset(
             (compiler_globals.map_ptr_real_base as *mut *mut ::core::ffi::c_void)
                 .offset(zend_map_ptr_static_size as isize) as *mut ::core::ffi::c_void,
