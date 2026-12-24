@@ -20463,9 +20463,10 @@ unsafe extern "C" fn ZEND_RECV_NOTYPE_SPEC_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut arg_num: uint32_t = (*opline).op1.num;
-    if (arg_num > (*execute_data).This.u2.num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::recv_arg_missing(
+        arg_num,
+        (*execute_data).This.u2.num_args,
+    ) {
         return zend_missing_arg_helper_SPEC(execute_data, opline);
     }
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
@@ -23429,7 +23430,10 @@ unsafe extern "C" fn ZEND_RECV_INIT_SPEC_CONST_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval;
         let mut current_block_55: u64;
-        if arg_num > (*execute_data).This.u2.num_args {
+        if crate::zend_type_core::recv_arg_missing(
+            arg_num,
+            (*execute_data).This.u2.num_args,
+        ) {
             let mut default_value: *mut zval = (opline as *mut ::core::ffi::c_char)
                 .offset((*opline).op2.constant as int32_t as isize)
                 as *mut zval;
@@ -23641,17 +23645,18 @@ unsafe extern "C" fn ZEND_RECV_SPEC_UNUSED_HANDLER(
 ) -> *const zend_op {
     let mut arg_num: uint32_t = (*opline).op1.num;
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (arg_num > (*execute_data).This.u2.num_args) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::recv_arg_missing(
+        arg_num,
+        (*execute_data).This.u2.num_args,
+    ) {
         return zend_missing_arg_helper_SPEC(execute_data, opline);
     }
     param = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if ((*opline).op2.num & (1 as uint32_t) << zval_get_type(param) as ::core::ffi::c_int == 0)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::recv_type_mask_miss(
+        (*opline).op2.num,
+        zval_get_type(param) as ::core::ffi::c_int,
+    ) {
         return zend_verify_recv_arg_type_helper_SPEC(execute_data, opline, param);
     }
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
