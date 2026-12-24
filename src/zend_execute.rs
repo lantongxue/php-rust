@@ -10640,10 +10640,7 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
     let mut property_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut op1_type: uint8_t = (*opline).op1_type;
     let mut op2_type: uint8_t = (*opline).op2_type;
-    if (op2_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::op_is_const_i32(op2_type as ::core::ffi::c_int) {
         let mut class_name: *mut zval = (opline as *mut ::core::ffi::c_char)
             .offset((*opline).op2.constant as int32_t as isize)
             as *mut zval;
@@ -10659,7 +10656,7 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
                 (ZEND_FETCH_CLASS_DEFAULT | ZEND_FETCH_CLASS_EXCEPTION) as uint32_t,
             );
             if ce.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+                if crate::zend_type_core::op_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
                     zval_ptr_dtor_nogc(
                         (execute_data as *mut ::core::ffi::c_char)
                             .offset((*opline).op1.var as ::core::ffi::c_int as isize)
@@ -10668,11 +10665,9 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
                 }
                 return ::core::ptr::null_mut::<zval>();
             }
-            if (op1_type as ::core::ffi::c_int
-                != (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::op_not_const_i32(
+                op1_type as ::core::ffi::c_int,
+            ) {
                 let ref mut fresh14 =
                     *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
                         .offset(cache_slot as isize)
@@ -10682,13 +10677,10 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
             }
         }
     } else {
-        if (op2_type as ::core::ffi::c_int == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::op_is_unused_i32(op2_type as ::core::ffi::c_int) {
             ce = zend_fetch_class(::core::ptr::null_mut::<zend_string>(), (*opline).op2.num);
             if ce.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-                if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+                if crate::zend_type_core::op_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
                     zval_ptr_dtor_nogc(
                         (execute_data as *mut ::core::ffi::c_char)
                             .offset((*opline).op1.var as ::core::ffi::c_int as isize)
@@ -10704,9 +10696,7 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
                 .value
                 .ce as *mut zend_class_entry;
         }
-        if (op1_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if crate::zend_type_core::op_is_const_i32(op1_type as ::core::ffi::c_int)
             && (*(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
                 .offset(cache_slot as isize) as *mut *mut ::core::ffi::c_void)
                 .offset(0 as ::core::ffi::c_int as isize)
@@ -10731,10 +10721,7 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
             return result;
         }
     }
-    if (op1_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::op_is_const_i32(op1_type as ::core::ffi::c_int) {
         name = (*((opline as *mut ::core::ffi::c_char)
             .offset((*opline).op1.constant as int32_t as isize) as *mut zval))
             .value
@@ -10751,18 +10738,18 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
             execute_data,
             opline,
         );
-        if (zval_get_type(varname) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if crate::zend_type_core::dim_container_dispatch(
+            zval_get_type(varname) as ::core::ffi::c_int,
+        ) == crate::zend_type_core::DimContainer::Str
         {
             name = (*varname).value.str_0 as *mut zend_string;
             tmp_name = ::core::ptr::null_mut::<zend_string>();
         } else {
-            if op1_type as ::core::ffi::c_int == IS_CV
-                && (zval_get_type(varname) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-            {
+            if crate::zend_type_core::container_op_is_cv(
+                op1_type as ::core::ffi::c_int as uint32_t,
+            ) && crate::zend_type_core::dim_type_is_undef(
+                zval_get_type(varname) as ::core::ffi::c_int,
+            ) {
                 zval_undefined_cv((*opline).op1.var, execute_data);
             }
             name = zval_get_tmp_string(varname as *mut zval, &raw mut tmp_name);
@@ -10771,7 +10758,7 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
             zend_std_get_static_property_with_info(ce, name, fetch_type, &raw mut property_info)
                 as *mut zval;
         zend_tmp_string_release(tmp_name);
-        if op1_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0 {
+        if crate::zend_type_core::op_is_tmp_or_var(op1_type as ::core::ffi::c_int) {
             zval_ptr_dtor_nogc(
                 (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).op1.var as ::core::ffi::c_int as isize)
@@ -10786,10 +10773,9 @@ unsafe extern "C" fn zend_fetch_static_property_address_ex(
     if (op1_type as ::core::ffi::c_int == (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
-        && ((*(*property_info).ce).ce_flags
-            & ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint32_t
-            == 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::static_prop_cacheable(
+            (*(*property_info).ce).ce_flags,
+        )
     {
         let mut slot: *mut *mut ::core::ffi::c_void = ((*execute_data).run_time_cache
             as *mut ::core::ffi::c_char)
@@ -10822,13 +10808,10 @@ unsafe extern "C" fn zend_fetch_static_property_address(
 ) -> *mut zval {
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut property_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
-    if (*opline).op1_type as ::core::ffi::c_int == IS_CONST
-        && ((*opline).op2_type as ::core::ffi::c_int == IS_CONST
-            || (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED
-                && ((*opline).op2.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                    == ZEND_FETCH_CLASS_SELF as uint32_t
-                    || (*opline).op2.num & ZEND_FETCH_CLASS_MASK as uint32_t
-                        == ZEND_FETCH_CLASS_PARENT as uint32_t))
+    if crate::zend_type_core::op_is_const_i32((*opline).op1_type as ::core::ffi::c_int)
+        && (crate::zend_type_core::op_is_const_i32((*opline).op2_type as ::core::ffi::c_int)
+            || crate::zend_type_core::op_is_unused_i32((*opline).op2_type as ::core::ffi::c_int)
+                && crate::zend_type_core::fetch_class_self_or_parent((*opline).op2.num))
         && !(*(((*execute_data).run_time_cache as *mut ::core::ffi::c_char).offset(
             (cache_slot as usize)
                 .wrapping_add(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
@@ -10852,11 +10835,13 @@ unsafe extern "C" fn zend_fetch_static_property_address(
         ) as *mut *mut ::core::ffi::c_void)
             .offset(0 as ::core::ffi::c_int as isize)
             as *mut zend_property_info;
-        if (fetch_type == BP_VAR_R || fetch_type == BP_VAR_RW)
-            && (zval_get_type(result) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            && (*property_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
+        if crate::zend_type_core::fetch_read_or_rw(fetch_type)
+            && crate::zend_type_core::dim_type_is_undef(
+                zval_get_type(result) as ::core::ffi::c_int,
+            )
+            && crate::zend_type_core::prop_type_mask_typed(
+                (*property_info).type_0.type_mask,
+            )
         {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
@@ -10879,9 +10864,11 @@ unsafe extern "C" fn zend_fetch_static_property_address(
             return ::core::ptr::null_mut::<zval>();
         }
     }
-    flags &= ZEND_FETCH_OBJ_FLAGS;
+    flags = crate::zend_type_core::fetch_obj_flags_i32(flags);
     if flags != 0
-        && (*property_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
+        && crate::zend_type_core::prop_type_mask_typed(
+            (*property_info).type_0.type_mask,
+        )
     {
         zend_handle_fetch_obj_flags(
             ::core::ptr::null_mut::<zval>(),
@@ -10907,10 +10894,10 @@ pub unsafe extern "C" fn zend_fetch_static_property(
     execute_data = ex;
     let mut opline: *const zend_op = ::core::ptr::null::<zend_op>();
     opline = (*execute_data).opline as *const zend_op;
-    let mut cache_slot: uint32_t = (*opline).extended_value & !ZEND_FETCH_OBJ_FLAGS as uint32_t;
+    let mut cache_slot: uint32_t = crate::zend_type_core::static_cache_slot((*opline).extended_value);
     let mut flags: uint32_t = 0 as uint32_t;
-    if fetch_type == BP_VAR_W {
-        flags = (*opline).extended_value & ZEND_FETCH_OBJ_FLAGS as uint32_t;
+    if !crate::zend_type_core::bp_not_write(fetch_type) {
+        flags = crate::zend_type_core::static_fetch_flags((*opline).extended_value);
     }
     result = zend_fetch_static_property_address_ex(
         &raw mut property_info,
@@ -10921,7 +10908,9 @@ pub unsafe extern "C" fn zend_fetch_static_property(
     );
     if !result.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if flags != 0
-            && (*property_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
+            && crate::zend_type_core::prop_type_mask_typed(
+            (*property_info).type_0.type_mask,
+        )
         {
             zend_handle_fetch_obj_flags(
                 ::core::ptr::null_mut::<zval>(),

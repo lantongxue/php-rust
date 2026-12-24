@@ -5447,6 +5447,47 @@ pub fn prop_ptr_single_ref(ztype: i32, rc: u32)
     ztype == 10 && rc == 1
 }
 
+
+/// zend_execute.c static property fetch decisions:
+/// op types const=1, tmp/var bits 2|4 need cleanup,
+/// unused=0 resolves self/parent/static by fetch
+/// class mask 0xf (self=1, parent=2); cacheable
+/// only when ce_flags bit 1 is clear; typed props
+/// carry type_mask bits below 1<<25.
+pub fn op_is_const_i32(op_type: i32) -> bool {
+    op_type == 1
+}
+pub fn op_not_const_i32(op_type: i32) -> bool {
+    op_type != 1
+}
+pub fn op_is_tmp_or_var(op_type: i32) -> bool {
+    op_type & ((1 << 1) | (1 << 2)) != 0
+}
+pub fn op_is_unused_i32(op_type: i32) -> bool {
+    op_type == 0
+}
+pub fn fetch_class_self_or_parent(num: u32) -> bool {
+    num & 0xf == 1 || num & 0xf == 2
+}
+pub fn static_prop_cacheable(ce_flags: u32) -> bool {
+    ce_flags & (1 << 1) == 0
+}
+pub fn fetch_read_or_rw(fetch_type: i32) -> bool {
+    fetch_type == 0 || fetch_type == 2
+}
+pub fn prop_type_mask_typed(type_mask: u32) -> bool {
+    type_mask & ((1 << 25) - 1) != 0
+}
+pub fn fetch_obj_flags_i32(flags: i32) -> i32 {
+    flags & 3
+}
+pub fn static_cache_slot(extended: u32) -> u32 {
+    extended & !3
+}
+pub fn static_fetch_flags(extended: u32) -> u32 {
+    extended & 3
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8162,5 +8203,29 @@ mod tests {
         assert!(sh(2) && !sh(1));
         assert!(ni(0) && !ni(1 << 6));
         assert!(sr(10, 1) && !sr(10, 2) && !sr(8, 1));
+    }
+
+    #[test]
+    fn static_prop_vectors() {
+        use super::{op_is_const_i32 as ic,
+            op_not_const_i32 as nc, op_is_tmp_or_var as tv,
+            op_is_unused_i32 as un,
+            fetch_class_self_or_parent as sp,
+            static_prop_cacheable as ca,
+            fetch_read_or_rw as rr,
+            prop_type_mask_typed as tm,
+            fetch_obj_flags_i32 as ff,
+            static_cache_slot as cs,
+            static_fetch_flags as sf};
+        assert!(ic(1) && !ic(8) && nc(8) && !nc(1));
+        assert!(tv(2) && tv(4) && !tv(1) && !tv(8));
+        assert!(un(0) && !un(1));
+        assert!(sp(1) && sp(2) && sp(0x21) && !sp(3));
+        assert!(ca(0) && ca(1) && !ca(2));
+        assert!(rr(0) && rr(2) && !rr(1) && !rr(5));
+        assert!(tm(1) && tm(1 << 24) && !tm(1 << 25));
+        assert_eq!(ff(7), 3);
+        assert_eq!(cs(0xff), 0xfc);
+        assert_eq!(sf(0xff), 3);
     }
 }
