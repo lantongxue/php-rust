@@ -5527,6 +5527,32 @@ pub fn extra_args_delta(last_var: u32, t: u32,
     last_var.wrapping_add(t).wrapping_sub(first) as u64
 }
 
+
+/// zend_execute.c execute_ex/zend_execute decisions:
+/// handler return pointers with low bit set request
+/// VM re-entry (interrupt check); top-code call info
+/// is CODE(1<<16)|TOP(1<<17)|HAS_SYMBOL_TABLE(1<<20)
+/// plus HAS_THIS when an object is present; observer
+/// extension slot -1 means inactive.
+pub fn vm_enter_bit_set(ptr: usize) -> bool {
+    ptr & 1 != 0
+}
+pub fn vm_strip_enter_bit(ptr: usize) -> usize {
+    ptr & !1
+}
+pub fn top_code_call_info(has_this: bool,
+    has_this_bit: u32) -> u32 {
+    let base = (1 << 16) | (1 << 17) | (1 << 20);
+    if has_this {
+        base | has_this_bit
+    } else {
+        base
+    }
+}
+pub fn observer_extension_active(ext: i32) -> bool {
+    ext != -1
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8288,5 +8314,21 @@ mod tests {
         assert!(fu(2) && !fu(1));
         assert!(cv(1, 3) && !cv(3, 3));
         assert_eq!(ed(5, 2, 3), 4);
+    }
+
+    #[test]
+    fn execute_ex_vectors() {
+        use super::{vm_enter_bit_set as eb,
+            vm_strip_enter_bit as sb,
+            top_code_call_info as tc,
+            observer_extension_active as oa};
+        assert!(eb(0x101) && !eb(0x100));
+        assert_eq!(sb(0x101), 0x100);
+        assert_eq!(sb(0x100), 0x100);
+        assert_eq!(tc(false, 0x808),
+            (1 << 16) | (1 << 17) | (1 << 20));
+        assert_eq!(tc(true, 0x808),
+            (1 << 16) | (1 << 17) | (1 << 20) | 0x808);
+        assert!(oa(0) && oa(3) && !oa(-1));
     }
 }

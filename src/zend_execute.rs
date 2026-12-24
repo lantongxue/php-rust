@@ -172833,8 +172833,10 @@ pub unsafe extern "C" fn execute_ex(mut ex: *mut zend_execute_data) {
         as ::core::ffi::c_long
         != 0
     {
-        opline = (zend_interrupt_helper_SPEC(execute_data, opline) as uintptr_t
-            & !ZEND_VM_ENTER_BIT) as *mut zend_op;
+        opline = crate::zend_type_core::vm_strip_enter_bit(
+            zend_interrupt_helper_SPEC(execute_data, opline)
+                as uintptr_t,
+        ) as *mut zend_op;
     }
     if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -172849,19 +172851,19 @@ pub unsafe extern "C" fn execute_ex(mut ex: *mut zend_execute_data) {
             execute_data as *mut _zend_execute_data,
             opline as *const _zend_op,
         ) as *const zend_op;
-        if (opline as uintptr_t & 1 as ::core::ffi::c_int as uintptr_t != 0) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
-            opline = (opline as uintptr_t & !ZEND_VM_ENTER_BIT) as *const zend_op;
+        if crate::zend_type_core::vm_enter_bit_set(opline as uintptr_t) {
+            opline = crate::zend_type_core::vm_strip_enter_bit(opline as uintptr_t)
+                as *const zend_op;
             if !opline.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
                 if zend_atomic_bool_load_ex(&raw mut executor_globals.vm_interrupt)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
-                    opline = (zend_interrupt_helper_SPEC(execute_data, opline) as uintptr_t
-                        & !ZEND_VM_ENTER_BIT) as *mut zend_op;
+                    opline = crate::zend_type_core::vm_strip_enter_bit(
+                        zend_interrupt_helper_SPEC(execute_data, opline)
+                            as uintptr_t,
+                    ) as *mut zend_op;
                 }
             } else {
                 return;
@@ -172888,10 +172890,13 @@ pub unsafe extern "C" fn zend_execute(
         object_or_called_scope =
             zend_get_called_scope(executor_globals.current_execute_data as *mut zend_execute_data)
                 as *mut ::core::ffi::c_void;
-        call_info = (ZEND_CALL_TOP_CODE | ZEND_CALL_HAS_SYMBOL_TABLE) as uint32_t;
+        call_info = crate::zend_type_core::top_code_call_info(
+            false, ZEND_CALL_HAS_THIS as uint32_t,
+        );
     } else {
-        call_info =
-            (ZEND_CALL_TOP_CODE | ZEND_CALL_HAS_SYMBOL_TABLE | ZEND_CALL_HAS_THIS) as uint32_t;
+        call_info = crate::zend_type_core::top_code_call_info(
+            true, ZEND_CALL_HAS_THIS as uint32_t,
+        );
     }
     execute_data = zend_vm_stack_push_call_frame(
         call_info,
@@ -172907,7 +172912,9 @@ pub unsafe extern "C" fn zend_execute(
     (*execute_data).prev_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     i_init_code_execute_data(execute_data, op_array, return_value);
-    if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+    if crate::zend_type_core::observer_extension_active(
+        zend_observer_fcall_op_array_extension,
+    ) {
         zend_observer_fcall_begin(execute_data);
     }
     zend_execute_ex.expect("non-null function pointer")(execute_data as *mut zend_execute_data);
