@@ -5590,6 +5590,30 @@ pub fn fn_flag_bit_set(fn_flags: u32, bit: u32) -> bool {
     fn_flags & bit != 0
 }
 
+
+/// zend_execute.c live-vars / unfinished-execution
+/// decisions: live ranges starting after the current
+/// op are skipped; FREE_ON_RETURN on FE_FREE/FREE
+/// defers cleanup past catch; opcode 149
+/// (HANDLE_EXCEPTION) reads opline_before_exception.
+pub fn live_range_starts_after(start: u32,
+    op_num: u32) -> bool {
+    start > op_num
+}
+pub fn free_on_return_gate(extended_value: u32,
+    bit: u32, opcode: i32, fe_free: i32,
+    free: i32) -> bool {
+    extended_value & bit != 0
+        && (opcode == fe_free || opcode == free)
+}
+pub fn opcode_is_handle_exception(opcode: i32) -> bool {
+    opcode == 149
+}
+pub fn func_type_is_internal(func_type: i32,
+    internal: i32) -> bool {
+    func_type == internal
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8394,5 +8418,20 @@ mod tests {
         assert!(!sb(60, true) && !sb(0, false));
         assert!(ci(0x10, 0x10) && !ci(0x10, 0x20));
         assert!(ff(0x4, 0x4) && !ff(0, 0x4));
+    }
+
+    #[test]
+    fn live_vars_vectors() {
+        use super::{live_range_starts_after as lr,
+            free_on_return_gate as fr,
+            opcode_is_handle_exception as he,
+            func_type_is_internal as fi};
+        assert!(lr(5, 4) && !lr(4, 4) && !lr(3, 4));
+        assert!(fr(1, 1, 10, 10, 11));
+        assert!(fr(1, 1, 11, 10, 11));
+        assert!(!fr(0, 1, 10, 10, 11));
+        assert!(!fr(1, 1, 12, 10, 11));
+        assert!(he(149) && !he(148));
+        assert!(fi(1, 1) && !fi(2, 1));
     }
 }

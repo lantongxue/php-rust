@@ -12606,7 +12606,7 @@ unsafe extern "C" fn cleanup_live_vars(
             .live_range
             .offset(i as isize)
             as *mut zend_live_range;
-        if (*range).start > op_num {
+        if crate::zend_type_core::live_range_starts_after((*range).start, op_num) {
             break;
         }
         if op_num < (*range).end {
@@ -12621,10 +12621,13 @@ unsafe extern "C" fn cleanup_live_vars(
                         .op_array
                         .opcodes
                         .offset((*range).end as isize);
-                    if (*final_op).extended_value & ZEND_FREE_ON_RETURN as uint32_t != 0
-                        && ((*final_op).opcode as ::core::ffi::c_int == ZEND_FE_FREE
-                            || (*final_op).opcode as ::core::ffi::c_int == ZEND_FREE)
-                    {
+                    if crate::zend_type_core::free_on_return_gate(
+                        (*final_op).extended_value,
+                        ZEND_FREE_ON_RETURN as uint32_t,
+                        (*final_op).opcode as i32,
+                        ZEND_FE_FREE,
+                        ZEND_FREE,
+                    ) {
                         if catch_op_num < (*range).end.wrapping_add((*final_op).op2.num) {
                             current_block_51 = 11174649648027449784;
                         } else {
@@ -12748,10 +12751,16 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
     if (*execute_data).func.is_null() {
         return ::core::ptr::null_mut::<HashTable>();
     }
-    if (*execute_data).This.u1.type_info & ZEND_CALL_RELEASE_THIS as uint32_t != 0 {
+    if crate::zend_type_core::call_info_bit_set(
+        (*execute_data).This.u1.type_info,
+        ZEND_CALL_RELEASE_THIS as uint32_t,
+    ) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*execute_data).This.value.obj);
     }
-    if (*execute_data).This.u1.type_info & ZEND_CALL_CLOSURE as uint32_t != 0 {
+    if crate::zend_type_core::call_info_bit_set(
+        (*execute_data).This.u1.type_info,
+        ZEND_CALL_CLOSURE as uint32_t,
+    ) {
         zend_get_gc_buffer_add_obj(
             gc_buffer,
             ((*execute_data).func as *mut ::core::ffi::c_char)
@@ -12759,11 +12768,17 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
                 as *mut zend_object,
         );
     }
-    if !((*(*execute_data).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION) {
+    if crate::zend_type_core::func_type_is_internal(
+        (*(*execute_data).func).common.type_0 as i32,
+        ZEND_INTERNAL_FUNCTION,
+    ) {
         return ::core::ptr::null_mut::<HashTable>();
     }
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
-    if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t == 0 {
+    if !crate::zend_type_core::call_info_bit_set(
+        (*execute_data).This.u1.type_info,
+        ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t,
+    ) {
         let mut i: uint32_t = 0;
         let mut num_cvs: uint32_t = (*(*execute_data).func).op_array.last_var as uint32_t;
         i = 0 as uint32_t;
@@ -12776,7 +12791,10 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
             i = i.wrapping_add(1);
         }
     }
-    if (*execute_data).This.u1.type_info & ZEND_CALL_FREE_EXTRA_ARGS as uint32_t != 0 {
+    if crate::zend_type_core::call_info_bit_set(
+        (*execute_data).This.u1.type_info,
+        ZEND_CALL_FREE_EXTRA_ARGS as uint32_t,
+    ) {
         let mut zv: *mut zval = (execute_data as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT
                 + ((*op_array).last_var as uint32_t).wrapping_add((*op_array).T)
@@ -12795,7 +12813,10 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
             zend_get_gc_buffer_add_zval(gc_buffer, fresh13);
         }
     }
-    if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+    if crate::zend_type_core::call_info_bit_set(
+        (*execute_data).This.u1.type_info,
+        ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t,
+    ) {
         let mut extra_named_params: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -12808,10 +12829,9 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
         zend_get_gc_buffer_add_zval(gc_buffer, &raw mut extra_named_params);
     }
     let mut op_num: uint32_t = 0;
-    if ((*(*execute_data).opline).opcode as ::core::ffi::c_int == 149 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::opcode_is_handle_exception(
+        (*(*execute_data).opline).opcode as i32,
+    ) {
         op_num = executor_globals
             .opline_before_exception
             .offset_from((*op_array).opcodes) as ::core::ffi::c_long as uint32_t;
@@ -12828,7 +12848,7 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
         while i_0 < (*op_array).last_live_range as uint32_t {
             let mut range: *const zend_live_range =
                 (*op_array).live_range.offset(i_0 as isize) as *mut zend_live_range;
-            if (*range).start > op_num {
+            if crate::zend_type_core::live_range_starts_after((*range).start, op_num) {
                 break;
             }
             if op_num < (*range).end {
