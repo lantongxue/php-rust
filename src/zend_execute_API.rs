@@ -5107,25 +5107,24 @@ pub unsafe extern "C" fn zend_call_known_function(
     fcic.object = object;
     fcic.called_scope = called_scope;
     let mut result: zend_result = zend_call_function(&raw mut fci, &raw mut fcic);
-    if (result as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::known_call_failed(
+        result as ::core::ffi::c_int,
+    ) {
         if executor_globals.exception.is_null() {
             zend_error_noreturn(
                 E_CORE_ERROR,
-                b"Couldn't execute method %s%s%s\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::couldnt_execute_format()
+                    .as_ptr() as *const ::core::ffi::c_char,
                 if !(*fn_0).common.scope.is_null() {
                     &raw mut (*(*(*fn_0).common.scope).name).val as *mut ::core::ffi::c_char
                         as *const ::core::ffi::c_char
                 } else {
                     b"\0" as *const u8 as *const ::core::ffi::c_char
                 },
-                if !(*fn_0).common.scope.is_null() {
-                    b"::\0" as *const u8 as *const ::core::ffi::c_char
-                } else {
-                    b"\0" as *const u8 as *const ::core::ffi::c_char
-                },
+                crate::zend_type_core::known_scope_separator(
+                    !(*fn_0).common.scope.is_null(),
+                )
+                .as_ptr() as *const ::core::ffi::c_char,
                 &raw mut (*(*fn_0).common.function_name).val as *mut ::core::ffi::c_char,
             );
         }
@@ -5193,15 +5192,13 @@ pub unsafe extern "C" fn zend_call_method_if_exists(
     let mut __s: *mut zend_string = method_name;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info =
-        (if zval_gc_flags((*__s).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
-            IS_INTERNED_STRING_EX
-        } else {
-            IS_STRING_EX
-        }) as uint32_t;
+        crate::zend_type_core::method_string_type_info(
+            zval_gc_flags((*__s).gc.u.type_info),
+        );
     if !zend_is_callable_ex(
         &raw mut zval_method,
         object,
-        ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as uint32_t,
+        crate::zend_type_core::method_if_exists_flags(),
         ::core::ptr::null_mut::<*mut zend_string>(),
         &raw mut fcc,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),

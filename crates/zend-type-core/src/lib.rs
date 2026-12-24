@@ -4388,6 +4388,28 @@ pub fn constant_eval_failed(result: i32) -> bool {
     result != 0
 }
 
+
+/// zend_execute_API.c known-call decisions: FAILURE is
+/// -1; the couldn't-execute message joins scope and
+/// method with "::" only when scoped; method-if-exists
+/// probes callability with flag 1<<1 and builds the
+/// method zval as interned string (6) or refcounted
+/// string (6 | 1<<8) by the immutable gc flag (1<<6).
+pub fn known_call_failed(result: i32) -> bool {
+    result == -1
+}
+pub fn couldnt_execute_format() -> &'static [u8] {
+    b"Couldn't execute method %s%s%s\0"
+}
+pub fn known_scope_separator(has_scope: bool)
+    -> &'static [u8] {
+    if has_scope { b"::\0" } else { b"\0" }
+}
+pub fn method_if_exists_flags() -> u32 { 1 << 1 }
+pub fn method_string_type_info(gc_flags: u32) -> u32 {
+    if gc_flags & (1 << 6) != 0 { 6 } else { 6 | (1 << 8) }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6562,5 +6584,21 @@ mod tests {
         assert!(!cc(0x100, 0, 7));
         assert!(rc(0) && !rc(1 << 6));
         assert!(ef(-1) && !ef(0));
+    }
+
+    #[test]
+    fn known_call_vectors() {
+        use super::{known_call_failed as kf,
+            couldnt_execute_format as cf,
+            known_scope_separator as ks,
+            method_if_exists_flags as mf,
+            method_string_type_info as mt};
+        assert!(kf(-1) && !kf(0));
+        assert!(cf().starts_with(b"Couldn't execute"));
+        assert_eq!(ks(true), b"::\0");
+        assert_eq!(ks(false), b"\0");
+        assert_eq!(mf(), 2);
+        assert_eq!(mt(1 << 6), 6);
+        assert_eq!(mt(0), 262);
     }
 }
