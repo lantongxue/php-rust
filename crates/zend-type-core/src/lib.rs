@@ -5179,6 +5179,42 @@ pub fn overloaded_result_is_rv(same: bool) -> bool {
     same
 }
 
+
+/// zend_execute.c undefined-access decisions: fetch
+/// types with bits 1<<3|1<<1 target the global symbol
+/// table, otherwise rebuild when the call lacks one
+/// (1<<20); immutable arrays (gc flag 1<<6) skip the
+/// copy-on-write check; error wording literals.
+pub fn fetch_targets_global(fetch_type: i32) -> bool {
+    fetch_type & ((1 << 3) | (1 << 1)) != 0
+}
+pub fn call_has_symbol_table(type_info: u32) -> bool {
+    type_info & (1 << 20) != 0
+}
+pub fn array_not_immutable(gc_flags: u32) -> bool {
+    gc_flags & (1 << 6) == 0
+}
+pub fn undefined_key_literal(string_key: bool)
+    -> &'static [u8] {
+    if string_key {
+        b"Undefined array key \"%s\"\0"
+    } else {
+        b"Undefined array key %ld\0"
+    }
+}
+pub fn param_must_be_ref_fragments(has_scope: bool,
+    has_arg_name: bool) -> (&'static [u8], &'static [u8],
+    &'static [u8]) {
+    (
+        if has_scope { b"::\0" } else { b"\0" },
+        if has_arg_name { b" ($\0" } else { b"\0" },
+        if has_arg_name { b")\0" } else { b"\0" },
+    )
+}
+pub fn stack_size_error_literal() -> &'static [u8] {
+    b"Maximum call stack size of %zu bytes (zend.max_allowed_stack_size - zend.reserved_stack_size) reached. Infinite recursion?\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7760,5 +7796,23 @@ mod tests {
             overloaded_result_is_rv as rv};
         assert!(eh(true) && !eh(false));
         assert!(rv(true) && !rv(false));
+    }
+
+    #[test]
+    fn undefined_access_vectors() {
+        use super::{fetch_targets_global as fg,
+            call_has_symbol_table as hs,
+            array_not_immutable as ai,
+            undefined_key_literal as uk,
+            param_must_be_ref_fragments as pf,
+            stack_size_error_literal as se};
+        assert!(fg(1 << 3) && fg(1 << 1) && !fg(1));
+        assert!(hs(1 << 20) && !hs(0));
+        assert!(ai(0) && !ai(1 << 6));
+        assert_eq!(uk(false), &b"Undefined array key %ld\0"[..]);
+        assert!(uk(true).starts_with(b"Undefined array key \""));
+        assert_eq!(pf(true, true).0, &b"::\0"[..]);
+        assert_eq!(pf(false, false).1, &b"\0"[..]);
+        assert!(se().starts_with(b"Maximum call stack"));
     }
 }

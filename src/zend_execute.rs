@@ -7893,15 +7893,14 @@ unsafe extern "C" fn zend_get_target_symbol_table(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut HashTable {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if (fetch_type
-        & ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int
-            | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int)
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::fetch_targets_global(
+        fetch_type,
+    ) {
         ht = &raw mut executor_globals.symbol_table as *mut HashTable;
     } else {
-        if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t == 0 {
+        if !crate::zend_type_core::call_has_symbol_table(
+            (*execute_data).This.u1.type_info,
+        ) {
             zend_rebuild_symbol_table();
         }
         ht = (*execute_data).symbol_table as *mut HashTable;
@@ -7912,7 +7911,8 @@ unsafe extern "C" fn zend_get_target_symbol_table(
 unsafe extern "C" fn zend_undefined_offset(mut lval: zend_long) {
     zend_error(
         E_WARNING,
-        b"Undefined array key %ld\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::undefined_key_literal(false)
+            .as_ptr() as *const ::core::ffi::c_char,
         lval,
     );
 }
@@ -7920,7 +7920,8 @@ unsafe extern "C" fn zend_undefined_offset(mut lval: zend_long) {
 unsafe extern "C" fn zend_undefined_index(mut offset: *const zend_string) {
     zend_error(
         E_WARNING,
-        b"Undefined array key \"%s\"\0" as *const u8 as *const ::core::ffi::c_char,
+        crate::zend_type_core::undefined_key_literal(true)
+            .as_ptr() as *const ::core::ffi::c_char,
         &raw const (*offset).val as *const ::core::ffi::c_char,
     );
 }
@@ -7929,11 +7930,15 @@ pub unsafe extern "C" fn zend_undefined_offset_write(
     mut ht: *mut HashTable,
     mut lval: zend_long,
 ) -> *mut zval {
-    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::array_not_immutable(
+        zval_gc_flags((*ht).gc.u.type_info),
+    ) {
         zend_gc_addref(&raw mut (*ht).gc);
     }
     zend_undefined_offset(lval);
-    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+    if crate::zend_type_core::array_not_immutable(
+        zval_gc_flags((*ht).gc.u.type_info),
+    )
         && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
     {
         if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
@@ -7956,12 +7961,16 @@ pub unsafe extern "C" fn zend_undefined_index_write(
     mut offset: *mut zend_string,
 ) -> *mut zval {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::array_not_immutable(
+        zval_gc_flags((*ht).gc.u.type_info),
+    ) {
         zend_gc_addref(&raw mut (*ht).gc);
     }
     zend_string_addref(offset as *mut zend_string);
     zend_undefined_index(offset);
-    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+    if crate::zend_type_core::array_not_immutable(
+        zval_gc_flags((*ht).gc.u.type_info),
+    )
         && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
     {
         if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
@@ -8028,28 +8037,28 @@ pub unsafe extern "C" fn zend_param_must_be_ref(
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if !(*func).common.scope.is_null() {
-            b"::\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::param_must_be_ref_fragments(
+            !(*func).common.scope.is_null(),
+            !arg_name.is_null(),
+        )
+        .0.as_ptr() as *const ::core::ffi::c_char,
         &raw mut (*(*func).common.function_name).val as *mut ::core::ffi::c_char,
         arg_num,
-        if !arg_name.is_null() {
-            b" ($\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::param_must_be_ref_fragments(
+            !(*func).common.scope.is_null(),
+            !arg_name.is_null(),
+        )
+        .1.as_ptr() as *const ::core::ffi::c_char,
         if !arg_name.is_null() {
             arg_name
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if !arg_name.is_null() {
-            b")\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::param_must_be_ref_fragments(
+            !(*func).common.scope.is_null(),
+            !arg_name.is_null(),
+        )
+        .2.as_ptr() as *const ::core::ffi::c_char,
     );
 }
 #[inline(never)]
