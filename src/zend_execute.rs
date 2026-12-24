@@ -33462,10 +33462,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_CONST == IS_VAR || IS_CONST == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -40012,10 +40009,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_CONST == IS_VAR || IS_CONST == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -42482,10 +42476,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_CONST == IS_VAR || IS_CONST == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -46231,10 +46222,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_CONST == IS_VAR || IS_CONST == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -67908,10 +67896,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -69534,10 +69519,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -71055,10 +71037,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -72143,10 +72122,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = zend_get_bad_ptr() as *mut zval;
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -84855,10 +84831,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_VAR == IS_VAR || IS_VAR == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -93137,10 +93110,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_VAR == IS_VAR || IS_VAR == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -99477,10 +99447,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_VAR == IS_VAR || IS_VAR == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -107069,10 +107036,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_VAR == IS_VAR || IS_VAR == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -142964,10 +142928,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_CV == IS_VAR || IS_CV == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -154509,10 +154470,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_CV == IS_VAR || IS_CV == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -160145,10 +160103,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_CV == IS_VAR || IS_CV == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
@@ -170855,10 +170810,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
     };
     (*execute_data).opline = opline as *const zend_op;
     if (IS_CV == IS_VAR || IS_CV == IS_CV)
-        && ((*opline).extended_value
-            & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        && crate::zend_type_core::add_array_element_by_ref((*opline).extended_value)
     {
         expr_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
         if zval_get_type(expr_ptr) as ::core::ffi::c_int == IS_REFERENCE {
