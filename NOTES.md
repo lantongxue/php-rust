@@ -22349,3 +22349,184 @@ only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 593 (2026-12-25): OPcache JIT
+zend_jit_ir chunk 13, the file tail
+(zend_jit_ir.c:15238-18205, 2,968 lines
+C), translated into
+src/ext_opcache_jit_zend_jit_ir.rs (now
+35,592 lines). zend_jit_ir.c is now fully
+translated. JIT still degraded-disabled,
+no fake enable (check_support still
+FAILURE, gen-shim zend_jit_* stubs loud).
+Functions: zend_jit_assign_obj_op,
+zend_jit_incdec_obj,
+zend_jit_fetch_static_prop,
+zend_jit_switch (SWITCH_LONG /
+SWITCH_STRING / MATCH complete),
+zend_jit_start, zend_jit_finish,
+zend_jit_type_guard,
+zend_jit_scalar_type_guard,
+zend_jit_noref_guard,
+zend_jit_trace_opline_guard,
+zend_jit_guard_reference,
+zend_jit_fetch_reference,
+zend_jit_fetch_indirect_var,
+zend_jit_trace_handler,
+zend_jit_deoptimizer_start,
+zend_jit_trace_start,
+zend_jit_preserve_parent_regs,
+zend_jit_trace_begin_loop,
+zend_jit_trace_gen_phi,
+zend_jit_trace_end_loop,
+zend_jit_trace_return,
+zend_jit_link_side_trace,
+zend_jit_trace_link_to_root
+(zend_jit_trace_allocate_exit_group was
+already landed in chunk 1, not
+redefined), zend_jit_opline_supports_reg
+(48 opcode cases),
+zend_jit_var_supports_reg,
+zend_jit_may_be_in_reg,
+jit_frameless_observer,
+jit_frameless_interrupt_check,
+jit_frameless_icall0/1/2/3.
+zend_jit_supported_binary_op pulled
+forward from zend_jit.c:1401-1426
+(compile-time call from supports_reg;
+abort stub would disable the family).
+Deferred loud abort stubs (address only
+taken as IR constants, land with their
+TUs): zend_jit_invalid_property_assign_op,
+zend_jit_invalid_property_incdec,
+zend_jit_assign_op_to_typed_prop,
+zend_jit_assign_obj_op_helper,
+zend_jit_inc/dec_typed_prop,
+zend_jit_pre/post_inc/dec_typed_prop,
+zend_jit_pre/post_inc/dec_obj_helper
+(zend_jit_helpers.c),
+zend_jit_uninit_static_prop,
+zend_handle_fetch_obj_flags (helpers),
+zend_jit_func_name (zend_jit.c),
+zend_jit_trace_add_code,
+zend_jit_trace_may_exit
+(zend_jit_trace.c). Real externs:
+zend_fetch_static_property,
+zend_is_smart_branch,
+zend_error_noreturn (variadic),
+zend_flf_functions/handlers pointer
+vars, zend_frameless_observed_call.
+New constants/views: PRE/POST_INC/DEC_OBJ
+132-135, FETCH_STATIC_PROP_* 173-178,
+POW/ASSIGN_OP/QM_ASSIGN/
+ADD_ARRAY_ELEMENT/STRLEN/
+ADD_ARRAY_UNPACK/UNSET_CV/BIND_STATIC/
+COUNT opcodes, IR_ENTRY_BR_TARGET,
+IR_GEN_CACHE_DEMOTE (duplicate of emit
+module's, kept module-local),
+IS_TRACE_PACKED/REFERENCE/INDIRECT,
+CG_ARENA_OFFSET=360,
+EG_JIT_TRACE_NUM_OFFSET=528 (both
+layout-derived, probe offsetof scenarios
+verify), zend_arena view +
+arena_alloc/calloc, zend_string_copy,
+worklist/bitset views and helpers,
+ssa_op2_info mirroring ssa_op1_info.
+Upstream quirks preserved: incdec_obj
+res_info checks IS_UNDEF not IS_UNUSED;
+post-incdec non-long unused-result still
+copies to res_addr=0; overflow side-exit
+with NULL exit returns 0 with stack type
+already changed; assign_obj_op cache
+slot from (opline+1)->extended_value;
+observer_handler uninitialized upstream
+(dead store overwritten by callee) gets
+IR_UNUSED initializer in Rust, never
+read. Note: ssa_op1/2_info always use
+the RT_CONSTANT (byte-offset) shape
+where C CRT_CONSTANT picks CT shape
+when ZEND_ACC_DONE_PASS_TWO is clear;
+JIT runs after pass two, so RT shape is
+the in-context one; probe sets the flag.
+Probe: jitir13a 100 + 13b 56 + 13c 49 +
+13d 155 scenarios, C/Rust byte-identical
+86,733 lines (same md5
+9a7a05f76186c474941d474e5f1b515c).
+Functional zend_hash_index_find /
+find_known_hash scan semantics both
+sides for switch jumptables. Probe
+incidents, recorded honestly: first
+full run segfaulted both sides in
+jitir13d and diverged in jitir13c
+finish lines. Causes were scaffold, not
+translation: (1) finish entry raw bytes
+differ by encoding (C rel32 jmp, Rust
+movabs) because dasm-buffer-to-handler
+distance differs between probe layouts;
+now classify the jump target
+(undef_long_key both sides). (2) C
+crash in opline_supports_reg
+assign_op_const: CRT_CONSTANT took the
+CT (literals-index) shape because
+fn_flags lacked ZEND_ACC_DONE_PASS_TWO;
+probe fresh now sets it both sides.
+(3) both sides crashed in frameless
+icall2 frame scenario:
+jit_set_Z_TYPE_INFO stack slot
+EX_VAR_TO_NUM(var) underflows for var
+offsets 32/48/64 (call frame slot is 5
+zvals = 80 bytes); frame scenarios now
+use var offsets 112/128/144/160. NOT
+run: hot-trace guards and exit-point
+paths (type/scalar/noref/trace_opline
+guards and all add_guard=1 arms,
+trace_handler via trace_may_exit stub,
+packed/class guard in assign_obj_op/
+incdec_obj, overflow side-exit, switch
+trace!=NULL shape, hot-trace
+no-interrupt), fetch_static_prop op2
+IS_CONST class name (lookup_class_ex
+stub), finish debug-name/trace/gdb/
+perf/entries paths, observer-enabled
+icall path, COUNT/STRLEN const array
+(zend_array_type_info stub),
+supported_binary_op out-of-switch arm.
+VPS validation (validate-main r593,
+LOCK_WAIT_SECS=0, first run): incremental
+four-binary build 96s, cdylib 0s, local
+tests first run 1,222/1,224 (A 794/796
+incl. new e2e round593 passing, B
+339/339, small 89/89; the 2 failures are
+the two known environment diffs,
+cli-server bad-address wording and
+enchant provider order). .phpt 19
+chunks 1,184s, merge assertion
+22,765/22,804 (uncovered 39 com_dotnet
+only, explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298,
+rust-only 7 first run (the rounds
+567-592 list: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs prev
+merged (r592b) in/out all empty. VPS
+disk 20G free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs only).
+
+Next: zend_jit_trace.c 9,081 lines,
+then zend_jit.c 4,139,
+zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers
+ABI + tls/protect lifecycle, still
+behind the degrade; only then genuine
+JIT enable + 606 jit .phpt execution
+parity; phpinfo Rust identifier + H11
+right after JIT completion, then Xdebug
+and the event extension (user queue
+2026-12-23). php-test refresh cancelled
+by user 2026-12-24, not refreshed. Main
+only; refactor/pure-rust not touched
+this round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.

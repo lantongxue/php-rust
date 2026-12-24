@@ -10,58 +10,61 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-24，第 592 轮）
+## 当前状态（2026-12-25，第 593 轮）
 
-- 第 592 轮完成：**OPcache JIT——
-  zend_jit_ir chunk 12**（JIT 本身仍降级
-  禁用，不假装启用）。zend_jit_ir.c
-  13830-15237 行（1,408 行 C）忠实翻译进
+- 第 593 轮完成：**OPcache JIT——
+  zend_jit_ir chunk 13，zend_jit_ir.c
+  全文件收尾**（JIT 本身仍降级禁用，
+  不假装启用）。zend_jit_ir.c
+  15238-18205 行（2,968 行 C）忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 29,285 行）：fe_reset、packed_guard、
-  fe_fetch、load_this、fetch_this、
-  class_guard、fetch_obj、fetch_obj_func_arg、
-  assign_obj，另 zend_get_known_property_info
-  与 zend_may_be_dynamic_property 自
-  zend_jit.c 提前（编译期调用，不能只留
-  stub）。延后并明记响亮 abort stub：
-  invalid_property_*、fetch_obj_*_slow/
-  dynamic helpers、check_array_promotion、
-  create_typed_ref、extract_helper、
-  assign_to_typed_prop、assign_obj_helper。
-  单元探针扩 71 个 jitir12 场景，与 C 版
-  逐字节一致（71,338 行；packed/class
-  guard 与热 trace exit_point 路径未跑，
-  NOTES 明记）。
+  （现 35,592 行）：assign_obj_op、
+  incdec_obj、fetch_static_prop、
+  switch/match、zend_jit_start/finish、
+  type/scalar/noref/trace_opline guards、
+  guard/fetch_reference、fetch_indirect_var、
+  trace_handler、deoptimizer/trace start、
+  preserve_parent_regs、trace begin/end
+  loop、trace_gen_phi、trace_return、
+  link_side_trace、trace_link_to_root、
+  opline/var/may_be_in_reg 寄存器支持、
+  frameless observer/interrupt/icall0-3，
+  另 zend_jit_supported_binary_op 自
+  zend_jit.c 提前。延后并明记响亮
+  abort stub：typed-prop 与 obj
+  assign/incdec helpers、
+  uninit_static_prop、
+  handle_fetch_obj_flags、
+  zend_jit_func_name（zend_jit.c）、
+  trace_add_code/may_exit
+  （zend_jit_trace.c）。单元探针扩
+  jitir13a 100 + 13b 56 + 13c 49 +
+  13d 155 场景，与 C 版逐字节一致
+  （86,733 行；hot-trace guard 与
+  exit-point 路径、switch trace 形状、
+  finish debug 路径未跑，NOTES 明记）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  首跑构建链接失败（zend_hash_find_ptr
-  上游为 static inline、无链接符号，改
-  模块内本地实现后全量重跑）：增量四
-  二进制构建 106 秒，本地测试首跑
-  1,220/1,223（A 792/795、B 339/339、
-  小目标 89/89；3 个失败为 cli-server
-  坏地址文案、enchant provider 顺序两个
-  环境差异 + 新 e2e 期望漏写状态行，
-  修正后只重跑本地测试段 1,220/1,223，
-  第三个失败换为已知 R65 head-size
-  抖动，php 二进制未变、.phpt 用首跑
-  全量数字）。VPS 盘剩 20G/39G
-  （target 1.9G）。
+  增量四二进制构建 96 秒，本地测试
+  首跑 1,222/1,224（A 794/796、
+  B 339/339、小目标 89/89；2 个失败为
+  cli-server 坏地址文案、enchant
+  provider 顺序两个已知环境差异）。
+  VPS 盘剩 20G/39G（target 1.9G）。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,337 秒）：C 版 20,237 过 / 295 失败 /
+  1,184 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败首跑 **7**（第 567-591 轮
+  Rust 独有失败首跑 **7**（第 567-592 轮
   同一名单：6 个 mysqli ghsa 假服务器
   已知抖动类 + 1 个 cli-server IPv4
   错误文案环境差异），oracle 独有 4，
   双边同失败 291；与上一轮 merged 相比
   进出全空。
-- 下一步：zend_jit_ir chunk 13 起继续
-  （zend_jit_ir.c 余约 2,970 行、
-  zend_jit_trace.c 9,081、zend_jit.c
-  4,139、zend_jit_vm_helpers.c 1,427、
+- 下一步：zend_jit_trace.c 9,081 行起
+  继续（其后 zend_jit.c 4,139、
+  zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498）+ vm_helpers
   ABI + tls/protect 生命周期，仍在降级
   禁用之后，真启用验收在其后；phpinfo
