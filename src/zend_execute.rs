@@ -2718,7 +2718,7 @@ pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
-    if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
+    if crate::zend_type_core::ce_flags_bit_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
         && !(*ce).mutable_data__ptr.is_null()
     {
         let mut mutable_data: *mut zend_class_mutable_data =
@@ -5555,8 +5555,7 @@ unsafe extern "C" fn zend_assign_to_typed_prop(
         }
         if crate::zend_type_core::ppp_set_denied(
             (*info).flags,
-            (*info).flags & ZEND_ACC_PPP_SET_MASK as uint32_t
-                == 0
+            crate::zend_type_core::prop_flags_mask_clear((*info).flags, ZEND_ACC_PPP_SET_MASK as uint32_t)
                 || zend_asymmetric_property_has_set_access(
                     info as *const zend_property_info,
                 ),
@@ -26661,7 +26660,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_CONST_HANDLER(
                     as *const zend_op;
                 return opline;
             }
-            if (*opline).extended_value == IS_ARRAY as uint32_t {
+            if crate::zend_type_core::extended_value_is_array((*opline).extended_value) {
                 zend_cast_zval_to_array(result, expr, IS_CONST as uint8_t);
             } else {
                 zend_cast_zval_to_object(result, expr, IS_CONST as uint8_t);
@@ -29170,7 +29169,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
     }
     match current_block_17 {
         3849824336535257841 => {
-            if (*opline).extended_value != MAY_BE_RESOURCE as uint32_t
+            if crate::zend_type_core::extended_value_not_resource((*opline).extended_value, MAY_BE_RESOURCE as uint32_t)
                 || !zend_rsrc_list_get_rsrc_type((*value).value.res).is_null() as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
@@ -42342,7 +42341,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_CONST_UNUSED_HANDLER(
         (*result).value.obj as *mut zend_object
     ) as *mut zend_function;
     if constructor.is_null() {
-        if ((*opline).extended_value == 0 as uint32_t
+        if (crate::zend_type_core::extended_value_is_zero((*opline).extended_value)
             && (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
                 == 60 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -43734,7 +43733,7 @@ unsafe extern "C" fn ZEND_INIT_PARENT_PROPERTY_HOOK_CALL_SPEC_CONST_UNUSED_HANDL
         opline = (*execute_data).opline as *const zend_op;
         return opline;
     }
-    if (*prop_info).flags & ZEND_ACC_PRIVATE as uint32_t != 0 {
+    if crate::zend_type_core::prop_flags_bit_set((*prop_info).flags, ZEND_ACC_PRIVATE as uint32_t) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Cannot access private property %s::$%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -53450,7 +53449,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
     }
     match current_block_17 {
         3464694017683014685 => {
-            if (*opline).extended_value != MAY_BE_RESOURCE as uint32_t
+            if crate::zend_type_core::extended_value_not_resource((*opline).extended_value, MAY_BE_RESOURCE as uint32_t)
                 || !zend_rsrc_list_get_rsrc_type((*value).value.res).is_null() as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
@@ -65841,7 +65840,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_TMP_HANDLER(
                     as *const zend_op;
                 return opline;
             }
-            if (*opline).extended_value == IS_ARRAY as uint32_t {
+            if crate::zend_type_core::extended_value_is_array((*opline).extended_value) {
                 zend_cast_zval_to_array(result, expr, IS_TMP_VAR as uint8_t);
             } else {
                 zend_cast_zval_to_object(result, expr, IS_TMP_VAR as uint8_t);
@@ -74225,7 +74224,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_VAR_HANDLER(
                     as *const zend_op;
                 return opline;
             }
-            if (*opline).extended_value == IS_ARRAY as uint32_t {
+            if crate::zend_type_core::extended_value_is_array((*opline).extended_value) {
                 zend_cast_zval_to_array(result, expr, IS_VAR as uint8_t);
             } else {
                 zend_cast_zval_to_object(result, expr, IS_VAR as uint8_t);
@@ -99072,7 +99071,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_VAR_UNUSED_HANDLER(
         (*result).value.obj as *mut zend_object
     ) as *mut zend_function;
     if constructor.is_null() {
-        if ((*opline).extended_value == 0 as uint32_t
+        if (crate::zend_type_core::extended_value_is_zero((*opline).extended_value)
             && (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
                 == 60 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -121516,7 +121515,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_UNUSED_UNUSED_HANDLER(
         (*result).value.obj as *mut zend_object
     ) as *mut zend_function;
     if constructor.is_null() {
-        if ((*opline).extended_value == 0 as uint32_t
+        if (crate::zend_type_core::extended_value_is_zero((*opline).extended_value)
             && (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
                 == 60 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -130229,7 +130228,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_CV_HANDLER(
                     as *const zend_op;
                 return opline;
             }
-            if (*opline).extended_value == IS_ARRAY as uint32_t {
+            if crate::zend_type_core::extended_value_is_array((*opline).extended_value) {
                 zend_cast_zval_to_array(result, expr, IS_CV as uint8_t);
             } else {
                 zend_cast_zval_to_object(result, expr, IS_CV as uint8_t);
@@ -132271,7 +132270,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
     }
     match current_block_17 {
         3237360713586002293 => {
-            if (*opline).extended_value != MAY_BE_RESOURCE as uint32_t
+            if crate::zend_type_core::extended_value_not_resource((*opline).extended_value, MAY_BE_RESOURCE as uint32_t)
                 || !zend_rsrc_list_get_rsrc_type((*value).value.res).is_null() as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0

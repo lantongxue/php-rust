@@ -6181,6 +6181,19 @@ pub fn len_positive(len: i64) -> bool { len > 0 }
 pub fn last_var_positive(last_var: i32) -> bool { last_var > 0 }
 /// Count is positive.
 pub fn count_u32_positive(count: u32) -> bool { count > 0 }
+
+/// Class-entry flags bit is set.
+pub fn ce_flags_bit_set(ce_flags: u32, bit: u32) -> bool { ce_flags & bit != 0 }
+/// Property flags bit is set.
+pub fn prop_flags_bit_set(flags: u32, bit: u32) -> bool { flags & bit != 0 }
+/// Property flags mask is clear.
+pub fn prop_flags_mask_clear(flags: u32, mask: u32) -> bool { flags & mask == 0 }
+/// Extended value is IS_ARRAY (7).
+pub fn extended_value_is_array(extended_value: u32) -> bool { extended_value == 7 }
+/// Extended value is not MAY_BE_RESOURCE.
+pub fn extended_value_not_resource(extended_value: u32, may_be_resource: u32) -> bool { extended_value != may_be_resource }
+/// Extended value is zero.
+pub fn extended_value_is_zero(extended_value: u32) -> bool { extended_value == 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9648,5 +9661,16 @@ mod tests {
         assert!(crate::last_var_positive(1));
         assert!(crate::count_u32_positive(1));
         assert!(!crate::count_u32_positive(0));
+    }
+
+    #[test]
+    fn ce_prop_extended_cases() {
+        assert!(crate::ce_flags_bit_set(2, 2));
+        assert!(crate::prop_flags_bit_set(4, 4));
+        assert!(crate::prop_flags_mask_clear(0, 7));
+        assert!(crate::extended_value_is_array(7));
+        assert!(!crate::extended_value_is_array(6));
+        assert!(crate::extended_value_not_resource(7, 128));
+        assert!(crate::extended_value_is_zero(0));
     }
 }
