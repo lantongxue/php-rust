@@ -31959,7 +31959,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_CONST != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -31990,7 +31990,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CONST != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -32117,7 +32117,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_CONST != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_CONST == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -32148,7 +32148,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_CONST != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_CONST == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -37641,7 +37641,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
         if IS_CONST != IS_CONST
-            && ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -37672,7 +37672,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 zend_string_release_ex(op1_str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -38857,7 +38857,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_CONST != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -38888,7 +38888,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -39015,7 +39015,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_CONST != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_TMP_VAR | IS_VAR == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -39046,7 +39046,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_TMP_VAR | IS_VAR != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_CONST == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -43896,7 +43896,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
         if IS_CONST != IS_CONST
-            && ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -43927,7 +43927,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
                 zend_string_release_ex(op1_str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CV != IS_CONST
-            && ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -45080,7 +45080,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_CONST != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -45111,7 +45111,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CV != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -45238,7 +45238,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_CONST != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_CV == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -45269,7 +45269,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_CV != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_CONST == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -53837,7 +53837,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
         if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -53868,7 +53868,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 zend_string_release_ex(op1_str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CONST != IS_CONST
-            && ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -55797,7 +55797,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -55828,7 +55828,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CONST != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -55955,7 +55955,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_TMP_VAR | IS_VAR != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_CONST == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -55986,7 +55986,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_CONST != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_TMP_VAR | IS_VAR == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -57823,7 +57823,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
         if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -57854,7 +57854,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 zend_string_release_ex(op1_str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -59812,7 +59812,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -59843,7 +59843,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -59970,7 +59970,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_TMP_VAR | IS_VAR != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_TMP_VAR | IS_VAR == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -60001,7 +60001,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_TMP_VAR | IS_VAR != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_TMP_VAR | IS_VAR == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -62359,7 +62359,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
         if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -62390,7 +62390,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 zend_string_release_ex(op1_str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CV != IS_CONST
-            && ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -63505,7 +63505,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -63536,7 +63536,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CV != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -63663,7 +63663,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_TMP_VAR | IS_VAR != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_CV == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -63694,7 +63694,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_CV != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_TMP_VAR | IS_VAR == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -133188,7 +133188,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
         if IS_CV != IS_CONST
-            && ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -133219,7 +133219,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
                 zend_string_release_ex(op1_str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CONST != IS_CONST
-            && ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -141119,7 +141119,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_CV != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CONST == IS_CONST || IS_CONST == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -141150,7 +141150,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CONST != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -141277,7 +141277,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_CV != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_CONST == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -141308,7 +141308,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_CONST != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_CV == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -145478,7 +145478,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
         if IS_CV != IS_CONST
-            && ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -145509,7 +145509,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 zend_string_release_ex(op1_str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -153154,7 +153154,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_CV != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_TMP_VAR | IS_VAR == IS_CONST || IS_TMP_VAR | IS_VAR == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -153185,7 +153185,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -153312,7 +153312,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_CV != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_TMP_VAR | IS_VAR == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -153343,7 +153343,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_TMP_VAR | IS_VAR != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_CV == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -161518,7 +161518,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str).gc.u.type_info), zval_gc_flags((*op2_str).gc.u.type_info));
         if IS_CV != IS_CONST
-            && ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -161549,7 +161549,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
                 zend_string_release_ex(op1_str as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CV != IS_CONST
-            && ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -169426,7 +169426,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
         let mut str_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut flags: uint32_t = crate::zend_type_core::concat_copyable_properties(zval_gc_flags((*op1_str_0).gc.u.type_info), zval_gc_flags((*op2_str_0).gc.u.type_info));
         if IS_CV != IS_CONST
-            && ((*op1_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op1_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -169457,7 +169457,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
                 zend_string_release_ex(op1_str_0 as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
         } else if IS_CV != IS_CONST
-            && ((*op2_str_0).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+            && (crate::zend_type_core::len_is_zero((*op2_str_0).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
         {
             if IS_CV == IS_CONST || IS_CV == IS_CV {
                 let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -169584,7 +169584,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
     }
     let mut current_block_144: u64;
     if IS_CV != IS_CONST {
-        if ((*op1_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::len_is_zero((*op1_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             if IS_CV == IS_CONST {
                 if ((*op2).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -169615,7 +169615,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
     match current_block_144 {
         14851765859726653900 => {
             if IS_CV != IS_CONST {
-                if ((*op2_str).len == 0 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                if (crate::zend_type_core::len_is_zero((*op2_str).len)) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
                     if IS_CV == IS_CONST {
                         if ((*op1).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
