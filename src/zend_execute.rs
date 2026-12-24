@@ -10506,7 +10506,7 @@ unsafe extern "C" fn zend_assign_to_property_reference(
                 execute_data,
             );
         } else if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-            && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t
+            && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
         {
             variable_ptr = zend_assign_to_typed_property_reference(
                 prop_info,
@@ -16147,7 +16147,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_OP_SPEC_HANDLER(
     }
     match current_block_43 {
         14434620278749266018 => {
-            if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
                 zend_binary_assign_op_typed_prop(prop_info, prop, value, opline, execute_data);
             } else {
                 zend_binary_op(prop, prop, value, opline);
@@ -16237,7 +16237,7 @@ unsafe extern "C" fn ZEND_PRE_INC_STATIC_PROP_SPEC_HANDLER(
     }
     zend_pre_incdec_property_zval(
         prop,
-        if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
             prop_info
         } else {
             ::core::ptr::null_mut::<zend_property_info>()
@@ -16302,7 +16302,7 @@ unsafe extern "C" fn ZEND_POST_INC_STATIC_PROP_SPEC_HANDLER(
     }
     zend_post_incdec_property_zval(
         prop,
-        if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+        if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
             prop_info
         } else {
             ::core::ptr::null_mut::<zend_property_info>()
@@ -16554,7 +16554,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CONST_HANDLER(
             .op1
             .constant as int32_t as isize,
     ) as *mut zval;
-    if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
         value = zend_assign_to_typed_prop(prop_info, prop, value, &raw mut garbage, execute_data);
     } else {
         value = zend_assign_to_variable_ex(
@@ -16630,7 +16630,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_TMP_HANDLER(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
     );
-    if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
         value = zend_assign_to_typed_prop(prop_info, prop, value, &raw mut garbage, execute_data);
         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var as ::core::ffi::c_int
@@ -16710,7 +16710,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_VAR_HANDLER(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
     );
-    if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
         value = zend_assign_to_typed_prop(prop_info, prop, value, &raw mut garbage, execute_data);
         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var as ::core::ffi::c_int
@@ -16786,7 +16786,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CV_HANDLER(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
     );
-    if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+    if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
         value = zend_assign_to_typed_prop(prop_info, prop, value, &raw mut garbage, execute_data);
     } else {
         value = zend_assign_to_variable_ex(
@@ -16920,7 +16920,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_REF_SPEC_HANDLER(
         {
             prop = &raw mut executor_globals.uninitialized_zval;
         }
-    } else if (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t != 0 as uint32_t {
+    } else if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
         prop = zend_assign_to_typed_property_reference(
             prop_info,
             prop,
@@ -77491,8 +77491,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CONST_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -77631,8 +77630,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CONST_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -78637,8 +78635,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -79356,8 +79353,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -80083,8 +80079,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -80810,8 +80805,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -87449,8 +87443,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -87592,8 +87585,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -88625,8 +88617,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -89340,8 +89331,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -90063,8 +90053,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -90786,8 +90775,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -101224,8 +101212,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CV_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -101363,8 +101350,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CV_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -102362,8 +102348,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -103073,8 +103058,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -103792,8 +103776,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -104511,8 +104494,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -108650,8 +108632,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -108786,8 +108767,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -110396,8 +110376,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -111111,8 +111090,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -111834,8 +111812,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -112557,8 +112534,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -115426,8 +115402,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -115565,8 +115540,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -117171,8 +117145,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -117882,8 +117855,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -118601,8 +118573,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -119320,8 +119291,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -122905,8 +122875,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -123040,8 +123009,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -124622,8 +124590,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -125329,8 +125296,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -126044,8 +126010,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -126759,8 +126724,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -135091,8 +135055,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CONST_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -135228,8 +135191,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CONST_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -137133,8 +137095,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -137849,8 +137810,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -138573,8 +138533,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -139297,8 +139256,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -147263,8 +147221,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -147403,8 +147360,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -149327,8 +149283,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -150039,8 +149994,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -150759,8 +150713,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -151479,8 +151432,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -163462,8 +163414,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CV_HANDLER(
                             zend_pre_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -163598,8 +163549,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CV_HANDLER(
                             zend_post_incdec_property_zval(
                                 zptr,
                                 if crate::zend_type_core::ptr_is_present(prop_info.is_null())
-                                    && (*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    && crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                                 {
                                     prop_info
                                 } else {
@@ -165475,8 +165425,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -166183,8 +166132,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -166899,8 +166847,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }
@@ -167615,8 +167562,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         prop_offset = (*prop_info).offset as uintptr_t;
-                        if !((*prop_info).type_0.type_mask & _ZEND_TYPE_MASK as uint32_t
-                            != 0 as uint32_t)
+                        if !crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask)
                         {
                             prop_info = ::core::ptr::null_mut::<zend_property_info>();
                         }

@@ -6043,6 +6043,11 @@ pub fn info_is_may_be_double(info: u32) -> bool { info == (1 << 5) }
 pub fn type_info_flags_nonzero(type_info: u32) -> bool {
     type_info & 0xff00 != 0
 }
+
+/// Typed property mask carries a real type (low 25 bits).
+pub fn prop_type_mask_has_type(type_mask: u32) -> bool {
+    type_mask & ((1 << 25) - 1) != 0
+}
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9289,5 +9294,12 @@ mod tests {
         assert!(crate::type_info_flags_nonzero(0x100));
         assert!(!crate::type_info_flags_nonzero(0xff));
         assert!(!crate::type_info_flags_nonzero(0));
+    }
+
+    #[test]
+    fn prop_type_mask_has_type_cases() {
+        assert!(crate::prop_type_mask_has_type(1 << 4));
+        assert!(!crate::prop_type_mask_has_type(0));
+        assert!(!crate::prop_type_mask_has_type(1 << 25));
     }
 }
