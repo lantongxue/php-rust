@@ -29070,7 +29070,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_CONST_HANDLER(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            if (zval_get_type(value) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_null(zval_get_type(value) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -33711,7 +33711,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -40239,7 +40239,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -42703,7 +42703,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -46435,7 +46435,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -53374,7 +53374,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_TMPVAR_HANDLER(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            if (zval_get_type(value) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_null(zval_get_type(value) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -68065,7 +68065,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -69686,7 +69686,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -71204,7 +71204,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -72291,7 +72291,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -84955,7 +84955,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -93192,7 +93192,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -99515,7 +99515,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -107062,7 +107062,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -132331,7 +132331,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_CV_HANDLER(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            if (zval_get_type(value) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            if (crate::zend_type_core::zval_type_is_null(zval_get_type(value) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -142754,7 +142754,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -154241,7 +154241,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -159861,7 +159861,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -170514,7 +170514,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
                     != 0
             {
                 offset = &raw mut (*(*offset).value.ref_0).val as *mut zval;
-            } else if (zval_get_type(offset) as ::core::ffi::c_int == 1 as ::core::ffi::c_int)
+            } else if (crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
