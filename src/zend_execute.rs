@@ -4982,9 +4982,9 @@ pub unsafe extern "C" fn zend_verify_arg_error(
         &raw mut given_msg,
     );
     if crate::zend_type_core::verify_arg_caller_user(
-        !ptr.is_null(),
-        !ptr.is_null() && !(*ptr).func.is_null(),
-        if !ptr.is_null() && !(*ptr).func.is_null() {
+        crate::zend_type_core::ptr_is_present(ptr.is_null()),
+        crate::zend_type_core::ptr_is_present(ptr.is_null()) && !(*ptr).func.is_null(),
+        if crate::zend_type_core::ptr_is_present(ptr.is_null()) && !(*ptr).func.is_null() {
             (*(*ptr).func).common.type_0 as ::core::ffi::c_int
         } else {
             1
@@ -5891,9 +5891,9 @@ unsafe extern "C" fn zend_verify_variadic_arg_type(
 pub unsafe extern "C" fn zend_missing_arg_error(mut execute_data: *const zend_execute_data) {
     let mut ptr: *const zend_execute_data = (*execute_data).prev_execute_data;
     if crate::zend_type_core::verify_arg_caller_user(
-        !ptr.is_null(),
-        !ptr.is_null() && !(*ptr).func.is_null(),
-        if !ptr.is_null() && !(*ptr).func.is_null() {
+        crate::zend_type_core::ptr_is_present(ptr.is_null()),
+        crate::zend_type_core::ptr_is_present(ptr.is_null()) && !(*ptr).func.is_null(),
+        if crate::zend_type_core::ptr_is_present(ptr.is_null()) && !(*ptr).func.is_null() {
             (*(*ptr).func).common.type_0 as ::core::ffi::c_int
         } else {
             1
@@ -10262,7 +10262,7 @@ unsafe extern "C" fn zend_fetch_property_address(
                 }
                 ptr = zend_hash_find_known_hash((*zobj).properties, (*prop_ptr).value.str_0)
                     as *mut zval;
-                if !ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_present(ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     (*result).value.zv = ptr as *mut zval;
                     (*result).u1.type_info = IS_INDIRECT as uint32_t;
                     return;
@@ -10285,7 +10285,7 @@ unsafe extern "C" fn zend_fetch_property_address(
     ptr = (*(*zobj).handlers)
         .get_property_ptr_ptr
         .expect("non-null function pointer")(zobj, name, type_0, cache_slot) as *mut zval;
-    if ptr.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
         ptr = (*(*zobj).handlers)
             .read_property
             .expect("non-null function pointer")(
@@ -27483,7 +27483,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_CONST_HANDLER(
                 }
             }
             let mut properties: *mut HashTable = (*zobj).properties;
-            if !properties.is_null() {
+            if crate::zend_type_core::ptr_is_present(properties.is_null()) {
                 if (zend_gc_refcount(&raw mut (*properties).gc) > 1 as uint32_t)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
@@ -65898,7 +65898,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_TMP_HANDLER(
                 }
             }
             let mut properties: *mut HashTable = (*zobj).properties;
-            if !properties.is_null() {
+            if crate::zend_type_core::ptr_is_present(properties.is_null()) {
                 if (zend_gc_refcount(&raw mut (*properties).gc) > 1 as uint32_t)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
@@ -74284,7 +74284,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_VAR_HANDLER(
                 }
             }
             let mut properties: *mut HashTable = (*zobj).properties;
-            if !properties.is_null() {
+            if crate::zend_type_core::ptr_is_present(properties.is_null()) {
                 if (zend_gc_refcount(&raw mut (*properties).gc) > 1 as uint32_t)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
@@ -130601,7 +130601,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_CV_HANDLER(
                 }
             }
             let mut properties: *mut HashTable = (*zobj).properties;
-            if !properties.is_null() {
+            if crate::zend_type_core::ptr_is_present(properties.is_null()) {
                 if (zend_gc_refcount(&raw mut (*properties).gc) > 1 as uint32_t)
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
