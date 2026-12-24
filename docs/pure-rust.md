@@ -2478,3 +2478,48 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   错误串；新内核补 shim re-export；每批
   边界复核锁 HELD；validate 查 BUILD_EXIT=0；
   推送确认成功前不 reset。
+- 第 51 轮（2026-12-24 16:14–17:20 CST）：
+  zend_execute fetch/init/unfinished/dynamic-call/
+  named-arg/undef-args/VM handler 判定 7 批入
+  forbid zend-type-core（单测 138→145），每批
+  oracle 冒烟逐字节一致、standard .phpt 40 个
+  双边一致、php -m Rust 71 模块（差仅 oracle
+  缺 apcu/imagick/redis）：fetch function/init
+  code 3ddbe69（offset1160 27/0/13 跳）、
+  unfinished calls 8bebc0c（offset1200
+  28/0/12 跳；cleanup opcode 集多 209 不对称
+  如实保留）、live vars/unfinished execution
+  8debd0c（offset1240 40/0/0；验证中运行时
+  重启丢锁、树完整、重拿锁 HELD 后
+  finish-batch 重验，构建 8 秒增量）、dynamic
+  call 2fc8795（offset1280 31/0/9 跳）、named
+  arg 5d8bcb4（offset1320 32/0/8 跳）、undef
+  args 0f5792f（offset1360 35/0/5 跳）、VM
+  call handler dc60177（offset1400
+  37/1 双边同失败/2 跳，等锁 1744 秒）。
+  合并：约 17:12 检查点双亲合并主线
+  R584+R585（470731c+4161a50，JIT
+  zend_jit_ir chunk4-5、仍降级），零冲突
+  （rename 落入 crates/opcache），合并验证
+  冒烟 4 行、offset1440 40 个（34/0/6 跳）、
+  构建 76 秒、等锁 0，push_merge 全 sha
+  推送 777a031，零落后、领先 433。
+  构建 71–101 秒；共享锁等锁 b7 1744 秒
+  （主线全量验证），其余 0，未并发；
+  sccache 不开，VPS 剩 24G、target 1.1G。
+  度量：unsafe 101,981→102,061、extern "C"
+  99,667→99,680、*mut 535,958→536,099（上升
+  为合并 R584–R585 JIT 带入，改造本身持平）；
+  forbid crate grep lib.rs 命中 12 个，crate
+  总数 86。
+  下一步：约 19:12 CST 检查点合并 R586+
+  （双亲 push_merge 全 sha，新 src/ext_*
+  迁入已拆 crate）；VPS 统一脚本验证走共享
+  锁排队、sccache 不开、留意 target 清理
+  （VPS 剩 24G）；zend_execute VM handler
+  剩余判定（DO_FCALL_BY_NAME/INIT_* handler）
+  或 zend 类型层 safe 化设计（单独成轮）。
+  正则限定函数区间并核对 opcode/错误串；
+  新内核补 shim re-export；每批边界复核锁
+  HELD；validate 查 BUILD_EXIT=0；推送确认
+  成功前不 reset；内核注意 usize/u64 cast。
