@@ -33339,10 +33339,10 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
                         return opline;
                     }
                     let mut is_constant_deprecated: bool =
-                        (*c).value.u2.constant_flags & ZEND_ACC_DEPRECATED as uint32_t != 0;
-                    if is_constant_deprecated as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                        && (*c).value.u2.constant_flags & CONST_RECURSIVE as uint32_t == 0
-                    {
+                        crate::zend_type_core::class_const_is_deprecated((*c).value.u2.constant_flags);
+                    if crate::zend_type_core::class_const_deprecated_warn(
+                        (*c).value.u2.constant_flags,
+                    ) {
                         if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
@@ -36878,10 +36878,10 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
                         return opline;
                     }
                     let mut is_constant_deprecated: bool =
-                        (*c).value.u2.constant_flags & ZEND_ACC_DEPRECATED as uint32_t != 0;
-                    if is_constant_deprecated as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                        && (*c).value.u2.constant_flags & CONST_RECURSIVE as uint32_t == 0
-                    {
+                        crate::zend_type_core::class_const_is_deprecated((*c).value.u2.constant_flags);
+                    if crate::zend_type_core::class_const_deprecated_warn(
+                        (*c).value.u2.constant_flags,
+                    ) {
                         if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
@@ -84732,10 +84732,10 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
                         return opline;
                     }
                     let mut is_constant_deprecated: bool =
-                        (*c).value.u2.constant_flags & ZEND_ACC_DEPRECATED as uint32_t != 0;
-                    if is_constant_deprecated as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                        && (*c).value.u2.constant_flags & CONST_RECURSIVE as uint32_t == 0
-                    {
+                        crate::zend_type_core::class_const_is_deprecated((*c).value.u2.constant_flags);
+                    if crate::zend_type_core::class_const_deprecated_warn(
+                        (*c).value.u2.constant_flags,
+                    ) {
                         if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
@@ -86818,10 +86818,10 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
                         return opline;
                     }
                     let mut is_constant_deprecated: bool =
-                        (*c).value.u2.constant_flags & ZEND_ACC_DEPRECATED as uint32_t != 0;
-                    if is_constant_deprecated as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                        && (*c).value.u2.constant_flags & CONST_RECURSIVE as uint32_t == 0
-                    {
+                        crate::zend_type_core::class_const_is_deprecated((*c).value.u2.constant_flags);
+                    if crate::zend_type_core::class_const_deprecated_warn(
+                        (*c).value.u2.constant_flags,
+                    ) {
                         if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
@@ -114306,10 +114306,10 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
                         return opline;
                     }
                     let mut is_constant_deprecated: bool =
-                        (*c).value.u2.constant_flags & ZEND_ACC_DEPRECATED as uint32_t != 0;
-                    if is_constant_deprecated as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                        && (*c).value.u2.constant_flags & CONST_RECURSIVE as uint32_t == 0
-                    {
+                        crate::zend_type_core::class_const_is_deprecated((*c).value.u2.constant_flags);
+                    if crate::zend_type_core::class_const_deprecated_warn(
+                        (*c).value.u2.constant_flags,
+                    ) {
                         if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }
@@ -115248,10 +115248,10 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
                         return opline;
                     }
                     let mut is_constant_deprecated: bool =
-                        (*c).value.u2.constant_flags & ZEND_ACC_DEPRECATED as uint32_t != 0;
-                    if is_constant_deprecated as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                        && (*c).value.u2.constant_flags & CONST_RECURSIVE as uint32_t == 0
-                    {
+                        crate::zend_type_core::class_const_is_deprecated((*c).value.u2.constant_flags);
+                    if crate::zend_type_core::class_const_deprecated_warn(
+                        (*c).value.u2.constant_flags,
+                    ) {
                         if (*(*c).ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
                             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
                         }

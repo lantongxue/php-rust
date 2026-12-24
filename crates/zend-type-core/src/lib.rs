@@ -5861,6 +5861,22 @@ pub fn fn_returns_by_ref(fn_flags: u32) -> bool {
     fn_flags & (1 << 12) != 0
 }
 
+
+/// zend_execute.c FETCH_CLASS_CONSTANT handler
+/// decisions: a class constant is deprecated when
+/// constant_flags carries DEPRECATED (1<<11); the
+/// warning fires once per fetch unless the
+/// CONST_RECURSIVE guard (1<<4) is already set.
+pub fn class_const_is_deprecated(constant_flags: u32)
+    -> bool {
+    constant_flags & (1 << 11) != 0
+}
+pub fn class_const_deprecated_warn(constant_flags: u32)
+    -> bool {
+    class_const_is_deprecated(constant_flags)
+        && constant_flags & (1 << 4) == 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8840,5 +8856,15 @@ mod tests {
         assert!(fc(0x2) && fc(0x3));
         assert!(!fc(0x1) && !fc(0));
         assert!(rb(1 << 12) && !rb(1 << 11) && !rb(0));
+    }
+
+    #[test]
+    fn fetch_class_constant_vectors() {
+        use super::{class_const_is_deprecated as cd,
+            class_const_deprecated_warn as cw};
+        assert!(cd(1 << 11) && !cd(1 << 4));
+        assert!(cw(1 << 11));
+        assert!(!cw((1 << 11) | (1 << 4)));
+        assert!(!cw(0));
     }
 }
