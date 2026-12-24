@@ -31350,7 +31350,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -38248,7 +38248,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -43620,7 +43620,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
         if arg_count > first_extra_arg {
             while i < first_extra_arg {
                 q = p;
-                if ((*q).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                if (crate::zend_type_core::type_info_is_nonzero((*q).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     if (crate::zend_type_core::zval_type_is_reference(zval_get_type(q) as ::core::ffi::c_int))
@@ -43660,7 +43660,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
         }
         while i < arg_count {
             q = p;
-            if ((*q).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if (crate::zend_type_core::type_info_is_nonzero((*q).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if (crate::zend_type_core::zval_type_is_reference(zval_get_type(q) as ::core::ffi::c_int))
@@ -44481,7 +44481,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -55219,7 +55219,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -59237,7 +59237,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -62937,7 +62937,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -108990,7 +108990,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -115756,7 +115756,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -122263,7 +122263,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
         if arg_count > first_extra_arg {
             while i < first_extra_arg {
                 q = p;
-                if ((*q).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+                if (crate::zend_type_core::type_info_is_nonzero((*q).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     if (crate::zend_type_core::zval_type_is_reference(zval_get_type(q) as ::core::ffi::c_int))
@@ -122303,7 +122303,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
         }
         while i < arg_count {
             q = p;
-            if ((*q).u1.type_info != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+            if (crate::zend_type_core::type_info_is_nonzero((*q).u1.type_info)) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 if (crate::zend_type_core::zval_type_is_reference(zval_get_type(q) as ::core::ffi::c_int))
@@ -123214,7 +123214,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -135688,7 +135688,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -147865,7 +147865,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
@@ -164004,7 +164004,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                     retval = (zobj as *mut ::core::ffi::c_char)
                                         .offset(prop_offset as isize)
                                         as *mut zval;
-                                    if ((*retval).u1.type_info != 0 as uint32_t)
+                                    if (crate::zend_type_core::type_info_is_nonzero((*retval).u1.type_info))
                                         as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
