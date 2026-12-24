@@ -24991,7 +24991,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
     return_value = (*execute_data).return_value;
     let mut current_block_72: u64;
     if IS_CONST & (IS_CONST | IS_TMP_VAR) != 0
-        || IS_CONST == IS_VAR && (*opline).extended_value == ZEND_RETURNS_VALUE as uint32_t
+        || IS_CONST == IS_VAR && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
             E_NOTICE,
@@ -25106,7 +25106,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
     } else {
         retval_ptr = zend_get_bad_ptr() as *mut zval;
         if IS_CONST == IS_VAR {
-            if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+            if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                 && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
             {
                 zend_error(
@@ -25404,7 +25404,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
     let mut current_block_88: u64;
     if (*opline).op1_type as ::core::ffi::c_int & (IS_CONST | IS_TMP_VAR) != 0
         || (*opline).op1_type as ::core::ffi::c_int == IS_VAR
-            && (*opline).extended_value == ZEND_RETURNS_VALUE as uint32_t
+            && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
             E_NOTICE,
@@ -25535,7 +25535,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
             execute_data,
         );
         if (*opline).op1_type as ::core::ffi::c_int == IS_VAR {
-            if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+            if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                 && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
             {
                 zend_error(
@@ -34654,7 +34654,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
                 let mut value_ptr: *mut zval = zend_get_bad_ptr() as *mut zval;
                 let mut current_block_51: u64;
                 if IS_CONST == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -41045,7 +41045,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
                 let mut value_ptr: *mut zval = zend_get_bad_ptr() as *mut zval;
                 let mut current_block_51: u64;
                 if IS_CONST == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -43091,7 +43091,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
                 let mut value_ptr: *mut zval = zend_get_bad_ptr() as *mut zval;
                 let mut current_block_51: u64;
                 if IS_CONST == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -47227,7 +47227,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
                 let mut value_ptr: *mut zval = zend_get_bad_ptr() as *mut zval;
                 let mut current_block_51: u64;
                 if IS_CONST == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -65206,7 +65206,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
     return_value = (*execute_data).return_value;
     let mut current_block_75: u64;
     if IS_TMP_VAR & (IS_CONST | IS_TMP_VAR) != 0
-        || IS_TMP_VAR == IS_VAR && (*opline).extended_value == ZEND_RETURNS_VALUE as uint32_t
+        || IS_TMP_VAR == IS_VAR && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
             E_NOTICE,
@@ -65324,7 +65324,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
     } else {
         retval_ptr = zend_get_bad_ptr() as *mut zval;
         if IS_TMP_VAR == IS_VAR {
-            if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+            if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                 && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
             {
                 zend_error(
@@ -68334,7 +68334,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 let mut value_ptr: *mut zval = zend_get_bad_ptr() as *mut zval;
                 let mut current_block_51: u64;
                 if IS_TMP_VAR == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -69957,7 +69957,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 let mut value_ptr: *mut zval = zend_get_bad_ptr() as *mut zval;
                 let mut current_block_51: u64;
                 if IS_TMP_VAR == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -71473,7 +71473,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 let mut value_ptr: *mut zval = zend_get_bad_ptr() as *mut zval;
                 let mut current_block_51: u64;
                 if IS_TMP_VAR == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -72559,7 +72559,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 let mut value_ptr: *mut zval = zend_get_bad_ptr() as *mut zval;
                 let mut current_block_51: u64;
                 if IS_TMP_VAR == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -73585,7 +73585,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
     return_value = (*execute_data).return_value;
     let mut current_block_75: u64;
     if IS_VAR & (IS_CONST | IS_TMP_VAR) != 0
-        || IS_VAR == IS_VAR && (*opline).extended_value == ZEND_RETURNS_VALUE as uint32_t
+        || IS_VAR == IS_VAR && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
             E_NOTICE,
@@ -73703,7 +73703,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
     } else {
         retval_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
         if IS_VAR == IS_VAR {
-            if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+            if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                 && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
             {
                 zend_error(
@@ -85537,7 +85537,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                     _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
                 let mut current_block_51: u64;
                 if IS_VAR == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -93794,7 +93794,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                     _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
                 let mut current_block_51: u64;
                 if IS_VAR == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -94816,7 +94816,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_VAR_VAR_HANDLER(
         );
         variable_ptr = &raw mut executor_globals.uninitialized_zval;
     } else if IS_VAR == IS_VAR
-        && (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+        && crate::zend_type_core::extended_returns_function((*opline).extended_value)
         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -99910,7 +99910,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                     _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
                 let mut current_block_51: u64;
                 if IS_VAR == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -106420,7 +106420,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_VAR_CV_HANDLER(
         );
         variable_ptr = &raw mut executor_globals.uninitialized_zval;
     } else if IS_CV == IS_VAR
-        && (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+        && crate::zend_type_core::extended_returns_function((*opline).extended_value)
         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -107662,7 +107662,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                     _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
                 let mut current_block_51: u64;
                 if IS_VAR == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -114496,7 +114496,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
                 let mut value_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut current_block_51: u64;
                 if IS_UNUSED == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -120899,7 +120899,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
                 let mut value_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut current_block_51: u64;
                 if IS_UNUSED == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -121929,7 +121929,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
                 let mut value_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut current_block_51: u64;
                 if IS_UNUSED == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -128282,7 +128282,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
                 let mut value_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
                 let mut current_block_51: u64;
                 if IS_UNUSED == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -129575,7 +129575,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
     return_value = (*execute_data).return_value;
     let mut current_block_72: u64;
     if IS_CV & (IS_CONST | IS_TMP_VAR) != 0
-        || IS_CV == IS_VAR && (*opline).extended_value == ZEND_RETURNS_VALUE as uint32_t
+        || IS_CV == IS_VAR && crate::zend_type_core::extended_returns_value((*opline).extended_value)
     {
         zend_error(
             E_NOTICE,
@@ -129689,7 +129689,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
     } else {
         retval_ptr = _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
         if IS_CV == IS_VAR {
-            if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+            if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                 && !(zval_get_type(retval_ptr) as ::core::ffi::c_int == IS_REFERENCE)
             {
                 zend_error(
@@ -144111,7 +144111,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
                     _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
                 let mut current_block_51: u64;
                 if IS_CV == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -155501,7 +155501,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
                     _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
                 let mut current_block_51: u64;
                 if IS_CV == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -156332,7 +156332,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_CV_VAR_HANDLER(
         );
         variable_ptr = &raw mut executor_globals.uninitialized_zval;
     } else if IS_VAR == IS_VAR
-        && (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+        && crate::zend_type_core::extended_returns_function((*opline).extended_value)
         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -160877,7 +160877,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
                     _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
                 let mut current_block_51: u64;
                 if IS_CV == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
@@ -169575,7 +169575,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_CV_CV_HANDLER(
         );
         variable_ptr = &raw mut executor_globals.uninitialized_zval;
     } else if IS_CV == IS_VAR
-        && (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+        && crate::zend_type_core::extended_returns_function((*opline).extended_value)
         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
@@ -171761,7 +171761,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
                     _get_zval_ptr_cv_BP_VAR_W((*opline).op1.var, execute_data);
                 let mut current_block_51: u64;
                 if IS_CV == IS_VAR {
-                    if (*opline).extended_value == ZEND_RETURNS_FUNCTION as uint32_t
+                    if crate::zend_type_core::extended_returns_function((*opline).extended_value)
                         && !(zval_get_type(value_ptr) as ::core::ffi::c_int == IS_REFERENCE)
                     {
                         zend_error(
