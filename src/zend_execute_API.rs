@@ -2988,18 +2988,24 @@ pub unsafe extern "C" fn init_executor() {
     executor_globals.active = 1 as ::core::ffi::c_int != 0;
 }
 unsafe extern "C" fn zval_call_destructor(mut zv: *mut zval) -> ::core::ffi::c_int {
-    if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
+    if crate::zend_type_core::dtor_deref_indirect(
+        zval_get_type(zv) as ::core::ffi::c_int,
+    ) {
         zv = (*zv).value.zv as *mut zval;
     }
-    if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT && zval_refcount_p(zv) == 1 as uint32_t
-    {
-        return ZEND_HASH_APPLY_REMOVE;
-    } else {
-        return ZEND_HASH_APPLY_KEEP;
-    };
+    return crate::zend_type_core::call_destructor_apply(
+        zval_get_type(zv) as ::core::ffi::c_int,
+        if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT {
+            zval_refcount_p(zv)
+        } else {
+            0 as uint32_t
+        },
+    );
 }
 unsafe extern "C" fn zend_unclean_zval_ptr_dtor(mut zv: *mut zval) {
-    if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
+    if crate::zend_type_core::dtor_deref_indirect(
+        zval_get_type(zv) as ::core::ffi::c_int,
+    ) {
         zv = (*zv).value.zv as *mut zval;
     }
     i_zval_ptr_dtor(zv as *mut zval);
@@ -3026,16 +3032,20 @@ unsafe extern "C" fn zend_throw_or_error(
     let mut va = crate::zend_API::VaListImpl::from_va_list(args.clone());
     let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     crate::zend::zend_vspprintf(&raw mut message, 0, format, va.as_va_list());
-    if fetch_type & ZEND_FETCH_CLASS_EXCEPTION != 0 {
+    if crate::zend_type_core::throw_or_error_throws(
+        fetch_type,
+    ) {
         zend_throw_error(
             exception_ce as *mut zend_class_entry,
-            b"%s\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::percent_s_format().as_ptr()
+                as *const ::core::ffi::c_char,
             message,
         );
     } else {
         zend_error_noreturn(
             E_ERROR,
-            b"%s\0" as *const u8 as *const ::core::ffi::c_char,
+            crate::zend_type_core::percent_s_format().as_ptr()
+                as *const ::core::ffi::c_char,
             message,
         );
     }
@@ -3072,7 +3082,10 @@ pub unsafe extern "C" fn shutdown_destructors() {
                     zval_call_destructor as unsafe extern "C" fn(*mut zval) -> ::core::ffi::c_int,
                 )),
             );
-            if !(symbols != zend_hash_num_elements(&raw mut executor_globals.symbol_table)) {
+            if !crate::zend_type_core::shutdown_destructors_repeat(
+                symbols,
+                zend_hash_num_elements(&raw mut executor_globals.symbol_table),
+            ) {
                 break;
             }
         }

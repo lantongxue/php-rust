@@ -4334,6 +4334,30 @@ pub fn rethrow_swap_opline(opcode: i32) -> bool {
     opcode != 149
 }
 
+
+/// zend_execute_API.c destructor/shutdown decisions:
+/// indirect (12) zvals deref before destruction; the
+/// destructor sweep removes only objects (8) at
+/// refcount one; throw-or-error throws when the fetch
+/// exception flag (0x200) is set, else fatals, both
+/// through "%s"; the shutdown loop repeats while the
+/// symbol count keeps changing.
+pub fn dtor_deref_indirect(zv_type: i32) -> bool {
+    zv_type == 12
+}
+pub fn call_destructor_apply(zv_type: i32,
+    refcount: u32) -> i32 {
+    if zv_type == 8 && refcount == 1 { 1 } else { 0 }
+}
+pub fn throw_or_error_throws(fetch_type: i32) -> bool {
+    fetch_type & 0x200 != 0
+}
+pub fn percent_s_format() -> &'static [u8] { b"%s\0" }
+pub fn shutdown_destructors_repeat(before: u32,
+    after: u32) -> bool {
+    before != after
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6472,5 +6496,21 @@ mod tests {
         assert!(dc(1) && !dc(0));
         assert!(dr(1, 0) && !dr(1, 1) && !dr(0, 0));
         assert!(rs(148) && !rs(149));
+    }
+
+    #[test]
+    fn destructor_shutdown_vectors() {
+        use super::{dtor_deref_indirect as di,
+            call_destructor_apply as ca,
+            throw_or_error_throws as tt,
+            percent_s_format as pf,
+            shutdown_destructors_repeat as sr};
+        assert!(di(12) && !di(8));
+        assert_eq!(ca(8, 1), 1);
+        assert_eq!(ca(8, 2), 0);
+        assert_eq!(ca(4, 1), 0);
+        assert!(tt(0x200) && !tt(0x100));
+        assert_eq!(pf(), b"%s\0");
+        assert!(sr(3, 2) && !sr(2, 2));
     }
 }
