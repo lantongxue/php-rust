@@ -4154,6 +4154,57 @@ pub fn fetch_static_no_scope_literal() -> &'static [u8] {
     b"Cannot access \"static\" when no class scope is active\0"
 }
 
+
+/// zend_execute_API.c symbol-table decisions: the
+/// HAS_SYMBOL_TABLE call flag is 1<<20; compiled vars
+/// exist iff last_var is nonzero; attach copies through
+/// an indirect (12) entry, copies a plain entry, or
+/// creates an undef entry; detach deletes undef (0)
+/// vars and updates the rest; set_local_var walks to
+/// the first user frame, scans compiled vars only
+/// without a symbol table, and forces a rebuild only
+/// when asked.
+pub fn symtable_present(type_info: u32) -> bool {
+    type_info & (1 << 20) != 0
+}
+pub fn symtable_flag_bit() -> u32 { 1 << 20 }
+pub fn compiled_vars_present(last_var: i32) -> bool {
+    last_var != 0
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum AttachVar { Indirect, Plain, Create }
+pub fn attach_var_decision(found: bool, zv_type: i32)
+    -> AttachVar {
+    if !found {
+        AttachVar::Create
+    } else if zv_type == 12 {
+        AttachVar::Indirect
+    } else {
+        AttachVar::Plain
+    }
+}
+pub fn detach_var_delete(var_type: i32) -> bool {
+    var_type == 0
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SetLocalVar { Scan, ForceRebuild, UpdateInd, Fail }
+pub fn set_local_var_decision(has_frame: bool,
+    has_symtable: bool, force: bool) -> SetLocalVar {
+    if !has_frame {
+        SetLocalVar::Fail
+    } else if has_symtable {
+        SetLocalVar::UpdateInd
+    } else if force {
+        SetLocalVar::ForceRebuild
+    } else {
+        SetLocalVar::Scan
+    }
+}
+pub fn set_local_var_name_match(hash_equal: bool,
+    content_equal: bool) -> bool {
+    hash_equal && content_equal
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6197,5 +6248,30 @@ mod tests {
         assert!(pa().starts_with(b"Cannot access \"parent\""));
         assert!(pp().ends_with(b"has no parent\0"));
         assert!(sa().starts_with(b"Cannot access \"static\""));
+    }
+
+    #[test]
+    fn symbol_table_vectors() {
+        use super::{symtable_present as sp,
+            symtable_flag_bit as fb,
+            compiled_vars_present as cv,
+            attach_var_decision as av, AttachVar as AV,
+            detach_var_delete as dd,
+            set_local_var_decision as sl,
+            SetLocalVar as SL,
+            set_local_var_name_match as nm};
+        assert!(sp(1 << 20) && !sp(0) && !sp(1 << 19));
+        assert_eq!(fb(), 1 << 20);
+        assert!(cv(1) && !cv(0));
+        assert_eq!(av(false, 12), AV::Create);
+        assert_eq!(av(true, 12), AV::Indirect);
+        assert_eq!(av(true, 4), AV::Plain);
+        assert!(dd(0) && !dd(4));
+        assert_eq!(sl(false, true, true), SL::Fail);
+        assert_eq!(sl(true, true, false), SL::UpdateInd);
+        assert_eq!(sl(true, false, true), SL::ForceRebuild);
+        assert_eq!(sl(true, false, false), SL::Scan);
+        assert!(nm(true, true) && !nm(true, false));
+        assert!(!nm(false, true));
     }
 }

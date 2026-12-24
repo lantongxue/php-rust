@@ -6175,25 +6175,35 @@ pub unsafe extern "C" fn zend_rebuild_symbol_table() -> *mut zend_array {
     let mut symbol_table: *mut zend_array = ::core::ptr::null_mut::<zend_array>();
     ex = executor_globals.current_execute_data as *mut zend_execute_data;
     while !ex.is_null()
-        && ((*ex).func.is_null()
-            || !((*(*ex).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION))
+        && crate::zend_type_core::executed_frame_skip(
+            (*ex).func.is_null(),
+            if (*ex).func.is_null() {
+                0 as ::core::ffi::c_int
+            } else {
+                (*(*ex).func).common.type_0 as ::core::ffi::c_int
+            },
+        )
     {
         ex = (*ex).prev_execute_data as *mut zend_execute_data;
     }
     if ex.is_null() {
         return ::core::ptr::null_mut::<zend_array>();
     }
-    if (*ex).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t != 0 {
+    if crate::zend_type_core::symtable_present(
+        (*ex).This.u1.type_info,
+    ) {
         return (*ex).symbol_table;
     }
-    (*ex).This.u1.type_info |= ((1 as ::core::ffi::c_int) << 20 as ::core::ffi::c_int) as uint32_t;
+    (*ex).This.u1.type_info |= crate::zend_type_core::symtable_flag_bit();
     if executor_globals.symtable_cache_ptr
         > &raw mut executor_globals.symtable_cache as *mut *mut zend_array
     {
         executor_globals.symtable_cache_ptr = executor_globals.symtable_cache_ptr.offset(-1);
         (*ex).symbol_table = *executor_globals.symtable_cache_ptr;
         symbol_table = (*ex).symbol_table;
-        if (*(*ex).func).op_array.last_var == 0 {
+        if !crate::zend_type_core::compiled_vars_present(
+            (*(*ex).func).op_array.last_var,
+        ) {
             return symbol_table;
         }
         zend_hash_extend(
@@ -6212,12 +6222,16 @@ pub unsafe extern "C" fn zend_rebuild_symbol_table() -> *mut zend_array {
             _zend_new_array((*(*ex).func).op_array.last_var as uint32_t)
         }) as *mut zend_array;
         symbol_table = (*ex).symbol_table;
-        if (*(*ex).func).op_array.last_var == 0 {
+        if !crate::zend_type_core::compiled_vars_present(
+            (*(*ex).func).op_array.last_var,
+        ) {
             return symbol_table;
         }
         zend_hash_real_init_mixed(symbol_table as *mut HashTable);
     }
-    if ((*(*ex).func).op_array.last_var != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::compiled_vars_present(
+        (*(*ex).func).op_array.last_var,
+    ) {
         let mut str: *mut *mut zend_string = (*(*ex).func).op_array.vars;
         let mut end: *mut *mut zend_string = str.offset((*(*ex).func).op_array.last_var as isize);
         let mut var: *mut zval =
@@ -6237,7 +6251,9 @@ pub unsafe extern "C" fn zend_rebuild_symbol_table() -> *mut zend_array {
 pub unsafe extern "C" fn zend_attach_symbol_table(mut execute_data: *mut zend_execute_data) {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
     let mut ht: *mut HashTable = (*execute_data).symbol_table as *mut HashTable;
-    if ((*op_array).last_var != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::compiled_vars_present(
+        (*op_array).last_var,
+    ) {
         let mut str: *mut *mut zend_string = (*op_array).vars;
         let mut end: *mut *mut zend_string = str.offset((*op_array).last_var as isize);
         let mut var: *mut zval = (execute_data as *mut zval)
@@ -6245,7 +6261,11 @@ pub unsafe extern "C" fn zend_attach_symbol_table(mut execute_data: *mut zend_ex
         loop {
             let mut zv: *mut zval = zend_hash_find_known_hash(ht, *str) as *mut zval;
             if !zv.is_null() {
-                if zval_get_type(zv) as ::core::ffi::c_int == IS_INDIRECT {
+                if crate::zend_type_core::attach_var_decision(
+                    true,
+                    zval_get_type(zv) as ::core::ffi::c_int,
+                ) == crate::zend_type_core::AttachVar::Indirect
+                {
                     let mut val: *mut zval = (*zv).value.zv as *mut zval;
                     let mut _z1: *mut zval = var;
                     let mut _z2: *const zval = val;
@@ -6279,13 +6299,17 @@ pub unsafe extern "C" fn zend_attach_symbol_table(mut execute_data: *mut zend_ex
 pub unsafe extern "C" fn zend_detach_symbol_table(mut execute_data: *mut zend_execute_data) {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
     let mut ht: *mut HashTable = (*execute_data).symbol_table as *mut HashTable;
-    if ((*op_array).last_var != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::compiled_vars_present(
+        (*op_array).last_var,
+    ) {
         let mut str: *mut *mut zend_string = (*op_array).vars;
         let mut end: *mut *mut zend_string = str.offset((*op_array).last_var as isize);
         let mut var: *mut zval = (execute_data as *mut zval)
             .offset((ZEND_CALL_FRAME_SLOT + 0 as ::core::ffi::c_int) as isize);
         loop {
-            if zval_get_type(var) as ::core::ffi::c_int == IS_UNDEF {
+            if crate::zend_type_core::detach_var_delete(
+                zval_get_type(var) as ::core::ffi::c_int,
+            ) {
                 zend_hash_del(ht, *str);
             } else {
                 zend_hash_update(ht, *str, var as *mut zval);
@@ -6308,23 +6332,33 @@ pub unsafe extern "C" fn zend_set_local_var(
     let mut execute_data: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     while !execute_data.is_null()
-        && ((*execute_data).func.is_null()
-            || !((*(*execute_data).func).common.type_0 as ::core::ffi::c_int
-                != ZEND_INTERNAL_FUNCTION))
+        && crate::zend_type_core::executed_frame_skip(
+            (*execute_data).func.is_null(),
+            if (*execute_data).func.is_null() {
+                0 as ::core::ffi::c_int
+            } else {
+                (*(*execute_data).func).common.type_0 as ::core::ffi::c_int
+            },
+        )
     {
         execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
     }
     if !execute_data.is_null() {
-        if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t == 0 {
+        if !crate::zend_type_core::symtable_present(
+            (*execute_data).This.u1.type_info,
+        ) {
             let mut h: zend_ulong = zend_string_hash_val(name as *mut zend_string);
             let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
-            if ((*op_array).last_var != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::compiled_vars_present(
+        (*op_array).last_var,
+    ) {
                 let mut str: *mut *mut zend_string = (*op_array).vars;
                 let mut end: *mut *mut zend_string = str.offset((*op_array).last_var as isize);
                 loop {
-                    if (**str).h == h
-                        && zend_string_equal_content(*str, name) as ::core::ffi::c_int != 0
-                    {
+                    if crate::zend_type_core::set_local_var_name_match(
+                        (**str).h == h,
+                        zend_string_equal_content(*str, name),
+                    ) {
                         let mut var: *mut zval = (execute_data as *mut zval).offset(
                             (ZEND_CALL_FRAME_SLOT
                                 + str.offset_from((*op_array).vars) as ::core::ffi::c_long
@@ -6356,7 +6390,12 @@ pub unsafe extern "C" fn zend_set_local_var(
                     }
                 }
             }
-            if force {
+            if crate::zend_type_core::set_local_var_decision(
+                true,
+                false,
+                force,
+            ) == crate::zend_type_core::SetLocalVar::ForceRebuild
+            {
                 let mut symbol_table: *mut zend_array = zend_rebuild_symbol_table();
                 if !symbol_table.is_null() {
                     zend_hash_update(
@@ -6388,23 +6427,33 @@ pub unsafe extern "C" fn zend_set_local_var_str(
     let mut execute_data: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     while !execute_data.is_null()
-        && ((*execute_data).func.is_null()
-            || !((*(*execute_data).func).common.type_0 as ::core::ffi::c_int
-                != ZEND_INTERNAL_FUNCTION))
+        && crate::zend_type_core::executed_frame_skip(
+            (*execute_data).func.is_null(),
+            if (*execute_data).func.is_null() {
+                0 as ::core::ffi::c_int
+            } else {
+                (*(*execute_data).func).common.type_0 as ::core::ffi::c_int
+            },
+        )
     {
         execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
     }
     if !execute_data.is_null() {
-        if (*execute_data).This.u1.type_info & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t == 0 {
+        if !crate::zend_type_core::symtable_present(
+            (*execute_data).This.u1.type_info,
+        ) {
             let mut h: zend_ulong = zend_hash_func(name, len);
             let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
-            if ((*op_array).last_var != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::compiled_vars_present(
+        (*op_array).last_var,
+    ) {
                 let mut str: *mut *mut zend_string = (*op_array).vars;
                 let mut end: *mut *mut zend_string = str.offset((*op_array).last_var as isize);
                 loop {
-                    if (**str).h == h
-                        && zend_string_equals_cstr(*str, name, len) as ::core::ffi::c_int != 0
-                    {
+                    if crate::zend_type_core::set_local_var_name_match(
+                        (**str).h == h,
+                        zend_string_equals_cstr(*str, name, len),
+                    ) {
                         let mut var: *mut zval = (execute_data as *mut zval).offset(
                             (ZEND_CALL_FRAME_SLOT
                                 + str.offset_from((*op_array).vars) as ::core::ffi::c_long
@@ -6436,7 +6485,12 @@ pub unsafe extern "C" fn zend_set_local_var_str(
                     }
                 }
             }
-            if force {
+            if crate::zend_type_core::set_local_var_decision(
+                true,
+                false,
+                force,
+            ) == crate::zend_type_core::SetLocalVar::ForceRebuild
+            {
                 let mut symbol_table: *mut zend_array = zend_rebuild_symbol_table();
                 if !symbol_table.is_null() {
                     zend_hash_str_update(
