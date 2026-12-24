@@ -3118,7 +3118,7 @@ unsafe extern "C" fn fast_is_not_identical_function(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_unwrap_reference(mut op: *mut zval) {
-    if zval_refcount_p(op) == 1 as uint32_t {
+    if crate::zend_type_core::refcount_is_one(zval_refcount_p(op)) {
         let mut _z: *mut zval = op;
         let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
         ref_0 = (*_z).value.ref_0;
@@ -8769,7 +8769,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                                             &raw mut (*(*ce_0).name).val as *mut ::core::ffi::c_char,
                                         );
                                     }
-                                } else if (zval_refcount_p(retval) == 1 as uint32_t)
+                                } else if (crate::zend_type_core::refcount_is_one(zval_refcount_p(retval)))
                                     as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
@@ -14586,7 +14586,7 @@ unsafe extern "C" fn zend_string_fextend(
 ) -> *mut zend_string {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-        if (zend_gc_refcount(&raw mut (*s).gc) == 1 as uint32_t) as ::core::ffi::c_int
+        if (crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*s).gc))) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -20594,7 +20594,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
-                                && (zval_refcount_p(val) == 1 as uint32_t) as ::core::ffi::c_int
+                                && (crate::zend_type_core::refcount_is_one(zval_refcount_p(val))) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                             {
@@ -20670,7 +20670,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
                         if (crate::zend_type_core::zval_type_is_reference(zval_get_type(val) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
-                            && (zval_refcount_p(val) == 1 as uint32_t) as ::core::ffi::c_int
+                            && (crate::zend_type_core::refcount_is_one(zval_refcount_p(val))) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                         {
@@ -31998,7 +31998,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
         } else if IS_CONST != IS_CONST
             && IS_CONST != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
@@ -37680,7 +37680,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
         } else if IS_CONST != IS_CONST
             && IS_CONST != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str).gc))
         {
             let mut len: size_t = (*op1_str).len;
             if (len
@@ -38890,7 +38890,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
         } else if IS_CONST != IS_CONST
             && IS_CONST != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
@@ -41902,7 +41902,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CONST_UNUSED_HANDLER(
             {
                 ref_0 = (*retval_ref).value.ref_0;
             } else {
-                if zval_refcount_p(retval_ref) == 1 as uint32_t {
+                if crate::zend_type_core::refcount_is_one(zval_refcount_p(retval_ref)) {
                     let mut _z: *mut zval = retval_ref;
                     let mut ref_1: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
                     ref_1 = (*_z).value.ref_0;
@@ -43927,7 +43927,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
         } else if IS_CONST != IS_CONST
             && IS_CONST != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str).gc))
         {
             let mut len: size_t = (*op1_str).len;
             if (len
@@ -45105,7 +45105,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
         } else if IS_CONST != IS_CONST
             && IS_CONST != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
@@ -53860,7 +53860,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
             && IS_TMP_VAR | IS_VAR != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str).gc))
         {
             let mut len: size_t = (*op1_str).len;
             if (len
@@ -55816,7 +55816,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
             && IS_TMP_VAR | IS_VAR != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
@@ -57841,7 +57841,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
             && IS_TMP_VAR | IS_VAR != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str).gc))
         {
             let mut len: size_t = (*op1_str).len;
             if (len
@@ -59826,7 +59826,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
             && IS_TMP_VAR | IS_VAR != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
@@ -62371,7 +62371,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
             && IS_TMP_VAR | IS_VAR != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str).gc))
         {
             let mut len: size_t = (*op1_str).len;
             if (len
@@ -63513,7 +63513,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
         } else if IS_TMP_VAR | IS_VAR != IS_CONST
             && IS_TMP_VAR | IS_VAR != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
@@ -70529,7 +70529,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_TMP_UNUSED_HANDLER(
             {
                 ref_0 = (*retval_ref).value.ref_0;
             } else {
-                if zval_refcount_p(retval_ref) == 1 as uint32_t {
+                if crate::zend_type_core::refcount_is_one(zval_refcount_p(retval_ref)) {
                     let mut _z: *mut zval = retval_ref;
                     let mut ref_1: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
                     ref_1 = (*_z).value.ref_0;
@@ -96875,7 +96875,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_VAR_UNUSED_HANDLER(
             {
                 ref_0 = (*retval_ref).value.ref_0;
             } else {
-                if zval_refcount_p(retval_ref) == 1 as uint32_t {
+                if crate::zend_type_core::refcount_is_one(zval_refcount_p(retval_ref)) {
                     let mut _z: *mut zval = retval_ref;
                     let mut ref_1: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
                     ref_1 = (*_z).value.ref_0;
@@ -99545,7 +99545,7 @@ unsafe extern "C" fn ZEND_SEPARATE_SPEC_VAR_UNUSED_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if (zval_refcount_p(var_ptr) == 1 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+        if (crate::zend_type_core::refcount_is_one(zval_refcount_p(var_ptr))) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             let mut _z: *mut zval = var_ptr;
@@ -133086,7 +133086,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
         } else if IS_CV != IS_CONST
             && IS_CV != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str).gc))
         {
             let mut len: size_t = (*op1_str).len;
             if (len
@@ -140999,7 +140999,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
         } else if IS_CV != IS_CONST
             && IS_CV != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
@@ -145357,7 +145357,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
         } else if IS_CV != IS_CONST
             && IS_CV != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str).gc))
         {
             let mut len: size_t = (*op1_str).len;
             if (len
@@ -153015,7 +153015,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
         } else if IS_CV != IS_CONST
             && IS_CV != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
@@ -158224,7 +158224,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CV_UNUSED_HANDLER(
             {
                 ref_0 = (*retval_ref).value.ref_0;
             } else {
-                if zval_refcount_p(retval_ref) == 1 as uint32_t {
+                if crate::zend_type_core::refcount_is_one(zval_refcount_p(retval_ref)) {
                     let mut _z: *mut zval = retval_ref;
                     let mut ref_1: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
                     ref_1 = (*_z).value.ref_0;
@@ -161376,7 +161376,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
         } else if IS_CV != IS_CONST
             && IS_CV != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str).gc))
         {
             let mut len: size_t = (*op1_str).len;
             if (len
@@ -169266,7 +169266,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
         } else if IS_CV != IS_CONST
             && IS_CV != IS_CV
             && !crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*op1_str_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-            && zend_gc_refcount(&raw mut (*op1_str_0).gc) == 1 as uint32_t
+            && crate::zend_type_core::refcount_is_one(zend_gc_refcount(&raw mut (*op1_str_0).gc))
         {
             let mut len: size_t = (*op1_str_0).len;
             str_0 = zend_string_extend(
