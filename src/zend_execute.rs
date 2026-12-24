@@ -4829,7 +4829,7 @@ pub unsafe extern "C" fn zend_cannot_pass_by_reference(mut arg_num: uint32_t) {
         crate::zend_type_core::cannot_pass_fragments(
             !param_name.is_null(),
         )
-        .0 as *const u8 as *const ::core::ffi::c_char,
+        .0.as_ptr() as *const ::core::ffi::c_char,
         if !param_name.is_null() {
             param_name
         } else {
@@ -4838,7 +4838,7 @@ pub unsafe extern "C" fn zend_cannot_pass_by_reference(mut arg_num: uint32_t) {
         crate::zend_type_core::cannot_pass_fragments(
             !param_name.is_null(),
         )
-        .1 as *const u8 as *const ::core::ffi::c_char,
+        .1.as_ptr() as *const ::core::ffi::c_char,
     );
     zend_string_release(func_name as *mut zend_string);
 }
