@@ -10,62 +10,72 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-24，第 580 轮）
+## 当前状态（2026-12-24，第 581 轮）
 
-- 第 580 轮完成：**OPcache JIT 第 8b 阶段
-  尾段，生成头文件翻译齐全，emit 已接线**
+- 第 581 轮完成：**OPcache JIT——ir_gdb
+  全译 + zend_jit_ir 起步（chunk 1）**
   （JIT 本身仍降级禁用，不假装启用）。
-  生成头文件 ir_emit_x86.h:30292-31209
-  手写翻译进 `ext_opcache_jit_ir_emit.rs`
-  （30,764 → 31,936 行）：_ir_next_block、
-  ir_emit_code（逐块分发全部 rule、rodata
-  常量发射、dasm link/encode 入 code_buffer
-  或 mmap、entries/block-addr 标签回填、
-  cache demote）、ir_emit_exitgroup、
-  ir_needs_thunk、ir_emit_thunk、
-  ir_fix_thunk，共 6 个函数；emit 模块已
-  接入 lib.rs，VPS php 二进制 nm 可见
-  ir_emit_code 等 5 个 T 符号。接线使
-  zend_jit_snapshot_handler（zend_jit_ir.c
-  未译）成为链接必需：首跑 validate 链接
-  失败如实记录，已在 zend_alloc_shim.rs
-  加同类响亮 abort stub（gen-shim 3 个
-  zend_jit_* stub 仍在，
-  zend_jit_check_support 仍报 FAILURE，
-  无入口调用 emit）。单元探针新增 30 个
-  整函数场景（O0/O1 流水线 ir_emit_code
-  编码真实机器字节并实际执行、错误路径、
-  thunk/exitgroup），与 C 版逐字节一致
-  （39,469 行）。
+  ir_gdb.c（676 行）手写翻译进
+  `ext_opcache_jit_ir_gdb.rs`（758 行）：
+  ELF64/DWARF JIT 调试注册全集
+  （secthdr/symtab/eh_frame/debug_info/
+  debug_abbrev/debug_line、register/
+  unregister/present/init），IR 库翻译单元
+  就此齐全；`__jit_debug_descriptor`/
+  `__jit_debug_register_code` 为 extern
+  （IR_EXTERNAL_GDB_ENTRY，本构建由
+  Zend/zend_gdb.c 定义、已译）。zend_jit_ir
+  chunk 1 进 `ext_opcache_jit_zend_jit_ir.rs`
+  （1,431 行）：zend_jit_internal.h/
+  zend_jit.h 类型子集（实测布局）、
+  zend_jit_ctx/reg_var、32 个 stub id、
+  const/func/proto/stub 地址缓存、
+  jit_SNAPSHOT/jit_SIDE_EXIT、trace 常量、
+  exit point 复制、ref snapshot 解析，
+  **真 zend_jit_snapshot_handler 落地替换
+  第 580 轮响亮 abort stub**，另含
+  zend_jit_trace.c 头部 traces/exit_groups
+  与 exit 地址分配、allocate_exit_group、
+  dasm_buf 全局。延后并明记：zend_jit_stubs[]
+  表与 31 个 stub 前向声明（随 stub 本体
+  落地，不造假 stub）、aarch64 veneer 块、
+  ZTS TLS 块（本目标不编译，同 C 版）。
+  单元探针扩 20 个场景组（gdb 7 例 ELF
+  逐字节、jitir 13 组含 handler
+  plain/const/spill、FIXED 复制、
+  METHOD_CALL poly），C 侧 include 真
+  zend_jit TU，与 C 版逐字节一致
+  （39,532 行）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：增量
-  四二进制构建 102 秒，本地测试 1,208/1,211
-  首跑（A 780/783 含新 e2e、B 339/339、
-  小目标 89/89；3 个失败为 cli-server 坏
+  四二进制构建 111 秒，本地测试 1,210/1,212
+  首跑（A 782/784 含新 e2e、B 339/339、
+  小目标 89/89；2 个失败为 cli-server 坏
   地址文案、enchant provider 顺序两个环境
-  差异 + 已知 R65 head-size 服务器抖动，
-  均与尾段无关）。VPS 盘剩 26G/39G。
+  差异，R65 抖动本轮未现）。VPS 盘剩
+  24G/39G。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,276 秒）：C 版 20,237 过 / 295 失败 /
+  1,232 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败 **7**（与第 567-579 轮同一
+  Rust 独有失败 **7**（与第 567-580 轮同一
   名单：6 个 mysqli ghsa 假服务器已知抖动
   类 + 1 个 cli-server IPv4 错误文案环境
   差异），oracle 独有 4，双边同失败 291；
   与上一轮 merged 相比进出名单全空。
-- 下一步：ir_gdb，其后 zend_jit TU
-  （zend_jit_ir.c 18,205 行、
+- 下一步：zend_jit_ir chunk 2 起继续
+  （zend_jit_ir.c 余约 17,290 行、
   zend_jit_trace.c 9,081、zend_jit.c 4,139、
-  zend_jit_vm_helpers.c 1,427）+
-  vm_helpers ABI + tls/protect 生命周期，
-  仍在降级禁用之后，真启用验收在其后；
-  phpinfo Rust 标识与 H11 退出码在 JIT
-  完成后紧接着做，其后 Xdebug、event
-  扩展。框架路线 Composer → Laravel →
-  Symfony → WordPress 已走完，WordPress
-  剩余组亦已收尾。
+  zend_jit_vm_helpers.c 1,427、
+  zend_jit_helpers.c 3,498）+ vm_helpers
+  ABI + tls/protect 生命周期，仍在降级
+  禁用之后，真启用验收在其后；phpinfo
+  Rust 标识与 H11 退出码在 JIT 完成后
+  紧接着做，其后 Xdebug、event 扩展。
+  框架路线 Composer → Laravel → Symfony →
+  WordPress 已走完，WordPress 剩余组亦已
+  收尾。
 
 ## 已落地
 
