@@ -4219,10 +4219,9 @@ unsafe extern "C" fn _get_zval_ptr_var_deref(
 ) -> *mut zval {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(ret) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_reference(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
         ret = &raw mut (*(*ret).value.ref_0).val as *mut zval;
     }
     return ret;
@@ -4268,20 +4267,22 @@ unsafe extern "C" fn _get_zval_cv_lookup(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
     let mut current_block_6: u64;
-    match type_0 {
-        BP_VAR_R | BP_VAR_UNSET => {
+    match crate::zend_type_core::cv_lookup_dispatch(
+        type_0,
+    ) {
+        crate::zend_type_core::CvLookup::WarnUninitialized => {
             ptr = zval_undefined_cv(var, execute_data);
             current_block_6 = 13513818773234778473;
         }
-        BP_VAR_IS => {
+        crate::zend_type_core::CvLookup::SilentUninitialized => {
             ptr = &raw mut executor_globals.uninitialized_zval;
             current_block_6 = 13513818773234778473;
         }
-        BP_VAR_RW => {
+        crate::zend_type_core::CvLookup::WarnThenNull => {
             zval_undefined_cv(var, execute_data);
             current_block_6 = 4906571382439590850;
         }
-        BP_VAR_W => {
+        crate::zend_type_core::CvLookup::Null => {
             current_block_6 = 4906571382439590850;
         }
         _ => {
@@ -4304,11 +4305,10 @@ unsafe extern "C" fn _get_zval_ptr_cv(
 ) -> *mut zval {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(ret) as ::core::ffi::c_int == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        if type_0 == BP_VAR_W {
+    if crate::zend_type_core::ztype_is_undef(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
+        if crate::zend_type_core::cv_write_kind(type_0) {
             (*ret).u1.type_info = IS_NULL as uint32_t;
         } else {
             return _get_zval_cv_lookup(ret, var, type_0, execute_data);
@@ -4324,21 +4324,19 @@ unsafe extern "C" fn _get_zval_ptr_cv_deref(
 ) -> *mut zval {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(ret) as ::core::ffi::c_int == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
-        if type_0 == BP_VAR_W {
+    if crate::zend_type_core::ztype_is_undef(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
+        if crate::zend_type_core::cv_write_kind(type_0) {
             (*ret).u1.type_info = IS_NULL as uint32_t;
             return ret;
         } else {
             return _get_zval_cv_lookup(ret, var, type_0, execute_data);
         }
     }
-    if (zval_get_type(ret) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_reference(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
         ret = &raw mut (*(*ret).value.ref_0).val as *mut zval;
     }
     return ret;
@@ -4350,10 +4348,9 @@ unsafe extern "C" fn _get_zval_ptr_cv_BP_VAR_R(
 ) -> *mut zval {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(ret) as ::core::ffi::c_int == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_undef(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
         return zval_undefined_cv(var, execute_data);
     }
     return ret;
@@ -4365,16 +4362,14 @@ unsafe extern "C" fn _get_zval_ptr_cv_deref_BP_VAR_R(
 ) -> *mut zval {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(ret) as ::core::ffi::c_int == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_undef(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
         return zval_undefined_cv(var, execute_data);
     }
-    if (zval_get_type(ret) as ::core::ffi::c_int == 10 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_reference(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
         ret = &raw mut (*(*ret).value.ref_0).val as *mut zval;
     }
     return ret;
@@ -4395,10 +4390,9 @@ unsafe extern "C" fn _get_zval_ptr_cv_BP_VAR_RW(
 ) -> *mut zval {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(ret) as ::core::ffi::c_int == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_undef(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
         zval_undefined_cv(var, execute_data);
         (*ret).u1.type_info = IS_NULL as uint32_t;
         return ret;
@@ -4412,7 +4406,9 @@ unsafe extern "C" fn _get_zval_ptr_cv_BP_VAR_W(
 ) -> *mut zval {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    if zval_get_type(ret) as ::core::ffi::c_int == IS_UNDEF {
+    if crate::zend_type_core::ztype_is_undef(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
         (*ret).u1.type_info = IS_NULL as uint32_t;
     }
     return ret;
@@ -4424,14 +4420,18 @@ unsafe extern "C" fn _get_zval_ptr_tmpvarcv(
     mut type_0: ::core::ffi::c_int,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    if op_type & (IS_TMP_VAR | IS_VAR) != 0 {
-        if op_type == IS_TMP_VAR {
+    match crate::zend_type_core::operand_fetch_dispatch(
+        op_type, true,
+    ) {
+        crate::zend_type_core::OperandFetch::Tmp => {
             return _get_zval_ptr_tmp(node.var, execute_data);
-        } else {
+        }
+        crate::zend_type_core::OperandFetch::VarDeref => {
             return _get_zval_ptr_var_deref(node.var, execute_data);
         }
-    } else {
-        return _get_zval_ptr_cv_deref(node.var, type_0, execute_data);
+        _ => {
+            return _get_zval_ptr_cv_deref(node.var, type_0, execute_data);
+        }
     };
 }
 #[inline(always)]
@@ -4442,16 +4442,31 @@ unsafe extern "C" fn _get_zval_ptr(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *mut zval {
-    if op_type & (IS_TMP_VAR | IS_VAR) != 0 {
-        if ZEND_DEBUG == 0 || op_type == IS_VAR {
+    if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, false,
+    ) == crate::zend_type_core::OperandFetch::Tmp
+        || crate::zend_type_core::operand_fetch_dispatch(
+            op_type, false,
+        ) == crate::zend_type_core::OperandFetch::Var
+    {
+        if ZEND_DEBUG == 0
+            || crate::zend_type_core::operand_fetch_dispatch(
+                op_type, false,
+            ) == crate::zend_type_core::OperandFetch::Var
+        {
             return _get_zval_ptr_var(node.var, execute_data);
         } else {
             return _get_zval_ptr_tmp(node.var, execute_data);
         }
-    } else if op_type == IS_CONST {
+    } else if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, false,
+    ) == crate::zend_type_core::OperandFetch::Const
+    {
         return (opline as *mut ::core::ffi::c_char).offset(node.constant as int32_t as isize)
             as *mut zval;
-    } else if op_type == IS_CV {
+    } else if crate::zend_type_core::operand_is_cv(
+        op_type,
+    ) {
         return _get_zval_ptr_cv(node.var, type_0, execute_data);
     } else {
         return ::core::ptr::null_mut::<zval>();
@@ -4464,16 +4479,31 @@ unsafe extern "C" fn _get_op_data_zval_ptr_r(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *mut zval {
-    if op_type & (IS_TMP_VAR | IS_VAR) != 0 {
-        if ZEND_DEBUG == 0 || op_type == IS_VAR {
+    if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, false,
+    ) == crate::zend_type_core::OperandFetch::Tmp
+        || crate::zend_type_core::operand_fetch_dispatch(
+            op_type, false,
+        ) == crate::zend_type_core::OperandFetch::Var
+    {
+        if ZEND_DEBUG == 0
+            || crate::zend_type_core::operand_fetch_dispatch(
+                op_type, false,
+            ) == crate::zend_type_core::OperandFetch::Var
+        {
             return _get_zval_ptr_var(node.var, execute_data);
         } else {
             return _get_zval_ptr_tmp(node.var, execute_data);
         }
-    } else if op_type == IS_CONST {
+    } else if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, false,
+    ) == crate::zend_type_core::OperandFetch::Const
+    {
         return (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
             .offset(node.constant as int32_t as isize) as *mut zval;
-    } else if op_type == IS_CV {
+    } else if crate::zend_type_core::operand_is_cv(
+        op_type,
+    ) {
         return _get_zval_ptr_cv_BP_VAR_R(node.var, execute_data);
     } else {
         return ::core::ptr::null_mut::<zval>();
@@ -4487,16 +4517,30 @@ unsafe extern "C" fn _get_zval_ptr_deref(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *mut zval {
-    if op_type & (IS_TMP_VAR | IS_VAR) != 0 {
-        if op_type == IS_TMP_VAR {
+    if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, true,
+    ) == crate::zend_type_core::OperandFetch::Tmp
+        || crate::zend_type_core::operand_fetch_dispatch(
+            op_type, true,
+        ) == crate::zend_type_core::OperandFetch::VarDeref
+    {
+        if crate::zend_type_core::operand_fetch_dispatch(
+            op_type, true,
+        ) == crate::zend_type_core::OperandFetch::Tmp
+        {
             return _get_zval_ptr_tmp(node.var, execute_data);
         } else {
             return _get_zval_ptr_var_deref(node.var, execute_data);
         }
-    } else if op_type == IS_CONST {
+    } else if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, true,
+    ) == crate::zend_type_core::OperandFetch::Const
+    {
         return (opline as *mut ::core::ffi::c_char).offset(node.constant as int32_t as isize)
             as *mut zval;
-    } else if op_type == IS_CV {
+    } else if crate::zend_type_core::operand_is_cv(
+        op_type,
+    ) {
         return _get_zval_ptr_cv_deref(node.var, type_0, execute_data);
     } else {
         return ::core::ptr::null_mut::<zval>();
@@ -4509,16 +4553,30 @@ unsafe extern "C" fn _get_op_data_zval_ptr_deref_r(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *mut zval {
-    if op_type & (IS_TMP_VAR | IS_VAR) != 0 {
-        if op_type == IS_TMP_VAR {
+    if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, true,
+    ) == crate::zend_type_core::OperandFetch::Tmp
+        || crate::zend_type_core::operand_fetch_dispatch(
+            op_type, true,
+        ) == crate::zend_type_core::OperandFetch::VarDeref
+    {
+        if crate::zend_type_core::operand_fetch_dispatch(
+            op_type, true,
+        ) == crate::zend_type_core::OperandFetch::Tmp
+        {
             return _get_zval_ptr_tmp(node.var, execute_data);
         } else {
             return _get_zval_ptr_var_deref(node.var, execute_data);
         }
-    } else if op_type == IS_CONST {
+    } else if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, true,
+    ) == crate::zend_type_core::OperandFetch::Const
+    {
         return (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
             .offset(node.constant as int32_t as isize) as *mut zval;
-    } else if op_type == IS_CV {
+    } else if crate::zend_type_core::operand_is_cv(
+        op_type,
+    ) {
         return _get_zval_ptr_cv_deref_BP_VAR_R(node.var, execute_data);
     } else {
         return ::core::ptr::null_mut::<zval>();
@@ -4532,16 +4590,31 @@ unsafe extern "C" fn _get_zval_ptr_undef(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *mut zval {
-    if op_type & (IS_TMP_VAR | IS_VAR) != 0 {
-        if ZEND_DEBUG == 0 || op_type == IS_VAR {
+    if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, false,
+    ) == crate::zend_type_core::OperandFetch::Tmp
+        || crate::zend_type_core::operand_fetch_dispatch(
+            op_type, false,
+        ) == crate::zend_type_core::OperandFetch::Var
+    {
+        if ZEND_DEBUG == 0
+            || crate::zend_type_core::operand_fetch_dispatch(
+                op_type, false,
+            ) == crate::zend_type_core::OperandFetch::Var
+        {
             return _get_zval_ptr_var(node.var, execute_data);
         } else {
             return _get_zval_ptr_tmp(node.var, execute_data);
         }
-    } else if op_type == IS_CONST {
+    } else if crate::zend_type_core::operand_fetch_dispatch(
+        op_type, false,
+    ) == crate::zend_type_core::OperandFetch::Const
+    {
         return (opline as *mut ::core::ffi::c_char).offset(node.constant as int32_t as isize)
             as *mut zval;
-    } else if op_type == IS_CV {
+    } else if crate::zend_type_core::operand_is_cv(
+        op_type,
+    ) {
         return (execute_data as *mut ::core::ffi::c_char)
             .offset(node.var as ::core::ffi::c_int as isize) as *mut zval;
     } else {
@@ -4555,10 +4628,9 @@ unsafe extern "C" fn _get_zval_ptr_ptr_var(
 ) -> *mut zval {
     let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset(var as ::core::ffi::c_int as isize) as *mut zval;
-    if (zval_get_type(ret) as ::core::ffi::c_int == 12 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::ztype_is_indirect(
+        zval_get_type(ret) as ::core::ffi::c_int,
+    ) {
         ret = (*ret).value.zv as *mut zval;
     }
     return ret;
@@ -4570,7 +4642,7 @@ unsafe extern "C" fn _get_zval_ptr_ptr(
     mut type_0: ::core::ffi::c_int,
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    if op_type == IS_CV {
+    if crate::zend_type_core::operand_is_cv(op_type) {
         return _get_zval_ptr_cv(node.var, type_0, execute_data);
     } else {
         return _get_zval_ptr_ptr_var(node.var, execute_data);

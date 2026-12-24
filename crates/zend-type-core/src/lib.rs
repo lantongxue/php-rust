@@ -4617,6 +4617,71 @@ pub fn call_stack_overflowed(position: usize,
     position <= limit
 }
 
+
+/// zend_execute.c operand-fetch decisions: undef is
+/// type 0, indirect is type 12; CV lookup by BP_VAR
+/// kind (R=0, W=1, RW=2, IS=3, UNSET=5) warns and
+/// returns uninitialized for R/UNSET, silently
+/// uninitialized for IS, warns then nulls for RW,
+/// nulls for W; operand dispatch keys on IS_CONST=1,
+/// IS_TMP_VAR=2, IS_VAR=4, IS_CV=8.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CvLookup {
+    WarnUninitialized,
+    SilentUninitialized,
+    WarnThenNull,
+    Null,
+    Keep,
+}
+pub fn ztype_is_undef(ztype: i32) -> bool {
+    ztype == 0
+}
+pub fn ztype_is_indirect(ztype: i32) -> bool {
+    ztype == 12
+}
+pub fn cv_lookup_dispatch(bp_var: i32) -> CvLookup {
+    match bp_var {
+        0 | 5 => CvLookup::WarnUninitialized,
+        3 => CvLookup::SilentUninitialized,
+        2 => CvLookup::WarnThenNull,
+        1 => CvLookup::Null,
+        _ => CvLookup::Keep,
+    }
+}
+pub fn cv_write_kind(bp_var: i32) -> bool {
+    bp_var == 1
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum OperandFetch {
+    Tmp,
+    Var,
+    VarDeref,
+    Const,
+    Cv,
+    Null,
+}
+pub fn operand_fetch_dispatch(op_type: i32,
+    deref: bool) -> OperandFetch {
+    if op_type & (2 | 4) != 0 {
+        if op_type == 2 {
+            OperandFetch::Tmp
+        } else if deref {
+            OperandFetch::VarDeref
+        } else {
+            OperandFetch::Var
+        }
+    } else if op_type == 1 {
+        OperandFetch::Const
+    } else if op_type == 8 {
+        OperandFetch::Cv
+    } else {
+        OperandFetch::Null
+    }
+}
+pub fn operand_is_cv(op_type: i32) -> bool {
+    op_type == 8
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6917,5 +6982,31 @@ mod tests {
         assert!(md(2, false, false));
         assert!(!md(2, false, true));
         assert!(so(10, 10) && !so(11, 10));
+    }
+
+    #[test]
+    fn operand_fetch_vectors() {
+        use super::{ztype_is_undef as un,
+            ztype_is_indirect as ind,
+            cv_lookup_dispatch as cl, CvLookup,
+            cv_write_kind as wk,
+            operand_fetch_dispatch as of, OperandFetch,
+            operand_is_cv as ic};
+        assert!(un(0) && !un(1));
+        assert!(ind(12) && !ind(10));
+        assert_eq!(cl(0), CvLookup::WarnUninitialized);
+        assert_eq!(cl(5), CvLookup::WarnUninitialized);
+        assert_eq!(cl(3), CvLookup::SilentUninitialized);
+        assert_eq!(cl(2), CvLookup::WarnThenNull);
+        assert_eq!(cl(1), CvLookup::Null);
+        assert_eq!(cl(4), CvLookup::Keep);
+        assert!(wk(1) && !wk(0));
+        assert_eq!(of(2, true), OperandFetch::Tmp);
+        assert_eq!(of(4, true), OperandFetch::VarDeref);
+        assert_eq!(of(4, false), OperandFetch::Var);
+        assert_eq!(of(1, false), OperandFetch::Const);
+        assert_eq!(of(8, false), OperandFetch::Cv);
+        assert_eq!(of(0, false), OperandFetch::Null);
+        assert!(ic(8) && !ic(4));
     }
 }
