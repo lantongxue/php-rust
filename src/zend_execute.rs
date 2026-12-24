@@ -9719,7 +9719,7 @@ unsafe extern "C" fn zend_isset_dim_slow(
                 return 0 as ::core::ffi::c_int != 0;
             }
         }
-        if (lval < 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::lval_negative(lval) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             lval += (*(*container).value.str_0).len as zend_long;
         }
         if (lval >= 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -9789,7 +9789,7 @@ unsafe extern "C" fn zend_isempty_dim_slow(
                 return 1 as ::core::ffi::c_int != 0;
             }
         }
-        if (lval < 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::lval_negative(lval) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             lval += (*(*container).value.str_0).len as zend_long;
         }
         if (lval >= 0 as zend_long) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -11062,7 +11062,7 @@ pub unsafe extern "C" fn zend_verify_ref_assignable_zval(
             let mut result: ::core::ffi::c_int =
                 i_zend_verify_type_assignable_zval(prop, zv, strict);
             if !crate::zend_type_core::result_is_zero(result) {
-                if result < 0 as ::core::ffi::c_int {
+                if crate::zend_type_core::result_i32_negative(result) {
                     if first_prop.is_null() {
                         first_prop = prop;
                         let mut _z1: *mut zval = &raw mut coerced_value;
@@ -11340,10 +11340,10 @@ pub unsafe extern "C" fn zend_verify_prop_assignable_by_ref_ex(
         let mut result: ::core::ffi::c_int = 0;
         val = &raw mut (*(*val).value.ref_0).val as *mut zval;
         result = i_zend_verify_type_assignable_zval(prop_info, val, strict);
-        if result > 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::result_i32_positive(result) {
             return 1 as ::core::ffi::c_int != 0;
         }
-        if result < 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::result_i32_negative(result) {
             let mut tmp: zval = _zval_struct {
                 value: _zend_value { lval: 0 },
                 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -12395,7 +12395,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 ),
             );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while crate::zend_type_core::count_u32_positive(_count) {
                 if !((crate::zend_type_core::ztype_is_undef(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
@@ -15752,7 +15752,7 @@ unsafe extern "C" fn zend_is_smaller_helper_SPEC(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if ret < 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::ret_i32_negative(ret) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -15774,7 +15774,7 @@ unsafe extern "C" fn zend_is_smaller_helper_SPEC(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if !(ret < 0 as ::core::ffi::c_int) {
+        if !(crate::zend_type_core::ret_i32_negative(ret)) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -15795,7 +15795,7 @@ unsafe extern "C" fn zend_is_smaller_helper_SPEC(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if ret < 0 as ::core::ffi::c_int {
+            .type_info = (if crate::zend_type_core::ret_i32_negative(ret) {
             IS_TRUE
         } else {
             IS_FALSE
@@ -17060,7 +17060,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
     } else if (crate::zend_type_core::call_info_bit_clear(call_info, (1 as uint32_t) << 17)) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if (*(*execute_data).func).op_array.last_var > 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::last_var_positive((*(*execute_data).func).op_array.last_var) {
             zend_detach_symbol_table(execute_data as *mut zend_execute_data);
             call_info |= ZEND_CALL_NEEDS_REATTACH as uint32_t;
         }
@@ -17147,7 +17147,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
         execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
         zend_vm_stack_free_call_frame_ex(call_info, old_execute_data as *mut zend_execute_data);
         if crate::zend_type_core::call_info_bit_set(call_info, ZEND_CALL_NEEDS_REATTACH as uint32_t) {
-            if (*(*execute_data).func).op_array.last_var > 0 as ::core::ffi::c_int {
+            if crate::zend_type_core::last_var_positive((*(*execute_data).func).op_array.last_var) {
                 zend_attach_symbol_table(execute_data as *mut zend_execute_data);
             } else {
                 (*execute_data).This.u1.type_info |=
@@ -17201,7 +17201,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
         return ZEND_VM_ENTER_BIT as *const zend_op;
     } else {
         let mut symbol_table: *mut zend_array = (*execute_data).symbol_table;
-        if (*(*execute_data).func).op_array.last_var > 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::last_var_positive((*(*execute_data).func).op_array.last_var) {
             zend_detach_symbol_table(execute_data as *mut zend_execute_data);
             call_info |= ZEND_CALL_NEEDS_REATTACH as uint32_t;
         }
@@ -17214,7 +17214,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
                         != 0
                 {
                     if (*old_execute_data).symbol_table == symbol_table {
-                        if (*(*old_execute_data).func).op_array.last_var > 0 as ::core::ffi::c_int {
+                        if crate::zend_type_core::last_var_positive((*(*old_execute_data).func).op_array.last_var) {
                             zend_attach_symbol_table(old_execute_data as *mut zend_execute_data);
                         } else {
                             (*old_execute_data).This.u1.type_info |=
@@ -18718,7 +18718,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                     .offset((_idx as size_t).wrapping_mul(_size) as isize)
                     as *mut zval;
                 let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
-                while _count > 0 as uint32_t {
+                while crate::zend_type_core::count_u32_positive(_count) {
                     let mut _z: *mut zval = __z;
                     if crate::zend_type_core::hash_is_packed((*__ht).u.flags) {
                         __z = __z.offset(1);
@@ -18796,7 +18796,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                 .offset((_idx_0 as size_t).wrapping_mul(_size_0) as isize)
                 as *mut zval;
             let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
-            while _count_0 > 0 as uint32_t {
+            while crate::zend_type_core::count_u32_positive(_count_0) {
                 let mut _z_0: *mut zval = __z_1;
                 if crate::zend_type_core::hash_is_packed((*__ht_0).u.flags) {
                     __z_1 = __z_1.offset(1);
@@ -19913,10 +19913,10 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
             opline = (*execute_data).opline as *const zend_op;
             return opline;
         }
-        if len < 0 as zend_long {
+        if crate::zend_type_core::len_negative(len) {
             len += count.wrapping_sub(skip) as zend_long;
         }
-        if skip < count && len > 0 as zend_long {
+        if skip < count && crate::zend_type_core::len_positive(len) {
             if len > count.wrapping_sub(skip) as zend_long {
                 len = count.wrapping_sub(skip) as zend_long;
             }
@@ -19940,7 +19940,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                 ),
             );
             let mut _z: *mut zval = (*__ht).c2rust_unnamed.arPacked as *mut zval;
-            while _count > 0 as uint32_t {
+            while crate::zend_type_core::count_u32_positive(_count) {
                 if !((crate::zend_type_core::ztype_is_undef(zval_get_type(_z) as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0)
@@ -20185,7 +20185,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
             .offset((_idx as size_t).wrapping_mul(_size_0) as isize)
             as *mut zval;
         let mut _count_0: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx);
-        while _count_0 > 0 as uint32_t {
+        while crate::zend_type_core::count_u32_positive(_count_0) {
             let mut _z_0: *mut zval = __z;
             if crate::zend_type_core::hash_is_packed((*__ht_0).u.flags) {
                 __z = __z.offset(1);
@@ -20650,7 +20650,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
                     .offset((_idx_0 as size_t).wrapping_mul(_size) as isize)
                     as *mut zval;
                 let mut _count: uint32_t = (*__ht_0).nNumUsed.wrapping_sub(_idx_0);
-                while _count > 0 as uint32_t {
+                while crate::zend_type_core::count_u32_positive(_count) {
                     let mut _z_0: *mut zval = __z;
                     if crate::zend_type_core::hash_is_packed((*__ht_0).u.flags) {
                         __z = __z.offset(1);

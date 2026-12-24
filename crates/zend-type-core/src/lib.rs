@@ -6164,6 +6164,23 @@ pub fn prop_offset_is_negative(offset: i64) -> bool { offset < 0 }
 
 /// Property offset is in the magic range (0, 16).
 pub fn prop_offset_is_magic(offset: i64) -> bool { offset > 0 && offset < 16 }
+
+/// Result code is negative.
+pub fn result_i32_negative(result: i32) -> bool { result < 0 }
+/// Result code is positive.
+pub fn result_i32_positive(result: i32) -> bool { result > 0 }
+/// Return code is negative.
+pub fn ret_i32_negative(ret: i32) -> bool { ret < 0 }
+/// Long value is negative.
+pub fn lval_negative(lval: i64) -> bool { lval < 0 }
+/// Length is negative.
+pub fn len_negative(len: i64) -> bool { len < 0 }
+/// Length is positive.
+pub fn len_positive(len: i64) -> bool { len > 0 }
+/// Last-var count is positive.
+pub fn last_var_positive(last_var: i32) -> bool { last_var > 0 }
+/// Count is positive.
+pub fn count_u32_positive(count: u32) -> bool { count > 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9618,5 +9635,18 @@ mod tests {
         assert!(crate::prop_offset_is_magic(8));
         assert!(!crate::prop_offset_is_magic(0));
         assert!(!crate::prop_offset_is_magic(16));
+    }
+
+    #[test]
+    fn sign_decision_cases() {
+        assert!(crate::result_i32_negative(-1));
+        assert!(crate::result_i32_positive(1));
+        assert!(crate::ret_i32_negative(-2));
+        assert!(crate::lval_negative(-3));
+        assert!(crate::len_negative(-1));
+        assert!(crate::len_positive(2));
+        assert!(crate::last_var_positive(1));
+        assert!(crate::count_u32_positive(1));
+        assert!(!crate::count_u32_positive(0));
     }
 }
