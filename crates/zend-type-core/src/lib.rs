@@ -9021,4 +9021,10 @@ mod tests {
         assert!(!crate::exception_is_pending(true));
         assert!(crate::exception_is_pending(false));
     }
+
+    #[test]
+    fn type_info_flags_variants_cases() {
+        assert!(crate::type_info_has_flags(0x8006));
+        assert!(!crate::type_info_has_flags(6));
+    }
 }
