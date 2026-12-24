@@ -12207,7 +12207,7 @@ pub unsafe extern "C" fn zend_vm_stack_copy_call_frame(
     *new_call = *call;
     (*new_call).This.u1.type_info |=
         ((1 as ::core::ffi::c_int) << 18 as ::core::ffi::c_int) as uint32_t;
-    if passed_args != 0 {
+    if crate::zend_type_core::passed_args_nonzero(passed_args) {
         let mut src: *mut zval = (call as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
@@ -12224,7 +12224,7 @@ pub unsafe extern "C" fn zend_vm_stack_copy_call_frame(
             passed_args = passed_args.wrapping_sub(1);
             src = src.offset(1);
             dst = dst.offset(1);
-            if !(passed_args != 0) {
+            if !(crate::zend_type_core::passed_args_nonzero(passed_args)) {
                 break;
             }
         }
@@ -113596,7 +113596,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
                 .offset((*opline).result.num as isize) as *mut *mut ::core::ffi::c_void,
         )
         .wrapping_add(1 as uint32_t);
-        if (arg_num == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::arg_num_is_zero(arg_num)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             (*(*execute_data).call).This.u1.type_info = ((*(*execute_data).call).This.u1.type_info
                 as ::core::ffi::c_uint
                 & !((1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int))
@@ -121381,7 +121381,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_HANDLER(
                 .offset((*opline).result.num as isize) as *mut *mut ::core::ffi::c_void,
         )
         .wrapping_add(1 as uint32_t);
-        if (arg_num == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::arg_num_is_zero(arg_num)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             (*(*execute_data).call).This.u1.type_info = ((*(*execute_data).call).This.u1.type_info
                 as ::core::ffi::c_uint
                 & !((1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int))
@@ -121445,7 +121445,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_QUICK_HANDLER(
                 .offset((*opline).result.num as isize) as *mut *mut ::core::ffi::c_void,
         )
         .wrapping_add(1 as uint32_t);
-        if (arg_num == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if (crate::zend_type_core::arg_num_is_zero(arg_num)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             (*(*execute_data).call).This.u1.type_info = ((*(*execute_data).call).This.u1.type_info
                 as ::core::ffi::c_uint
                 & !((1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int))
