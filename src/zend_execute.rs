@@ -3928,7 +3928,7 @@ unsafe extern "C" fn zend_vm_stack_free_extra_args_ex(
             i_zval_ptr_dtor(p as *mut zval);
             p = p.offset(1);
             count = count.wrapping_sub(1);
-            if !(count != 0) {
+            if !(crate::zend_type_core::count_nonzero(count)) {
                 break;
             }
         }
@@ -11858,7 +11858,7 @@ unsafe extern "C" fn zend_copy_extra_args(mut execute_data: *mut zend_execute_da
             (*src).u1.type_info = IS_UNDEF as uint32_t;
             src = src.offset(-1);
             count = count.wrapping_sub(1);
-            if !(count != 0) {
+            if !(crate::zend_type_core::count_nonzero(count)) {
                 break;
             }
         }
@@ -11875,7 +11875,7 @@ unsafe extern "C" fn zend_copy_extra_args(mut execute_data: *mut zend_execute_da
             } else {
                 src = src.offset(-1);
                 count = count.wrapping_sub(1);
-                if !(count != 0) {
+                if !(crate::zend_type_core::count_nonzero(count)) {
                     break;
                 }
             }
@@ -11896,7 +11896,7 @@ unsafe extern "C" fn zend_init_cvs(
             (*var).u1.type_info = IS_UNDEF as uint32_t;
             var = var.offset(1);
             count = count.wrapping_sub(1);
-            if !(count != 0) {
+            if !(crate::zend_type_core::count_nonzero(count)) {
                 break;
             }
         }
@@ -29769,7 +29769,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
                     }
                 }
                 (*result).u1.type_info =
-                    (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
+                    (if crate::zend_type_core::overflow_nonzero(overflow) { IS_DOUBLE } else { IS_LONG }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
             } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
@@ -47718,7 +47718,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
                     }
                 }
                 (*result).u1.type_info =
-                    (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
+                    (if crate::zend_type_core::overflow_nonzero(overflow) { IS_DOUBLE } else { IS_LONG }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
             } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
@@ -48953,7 +48953,7 @@ unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
             overflow = 1;
         }
     }
-    (*result).u1.type_info = (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
+    (*result).u1.type_info = (if crate::zend_type_core::overflow_nonzero(overflow) { IS_DOUBLE } else { IS_LONG }) as uint32_t;
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
@@ -50129,7 +50129,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
                     }
                 }
                 (*result).u1.type_info =
-                    (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
+                    (if crate::zend_type_core::overflow_nonzero(overflow) { IS_DOUBLE } else { IS_LONG }) as uint32_t;
                 opline = opline.offset(1 as ::core::ffi::c_int as isize);
                 return opline;
             } else if ((*op2).u1.type_info == 5 as uint32_t) as ::core::ffi::c_int
@@ -51154,7 +51154,7 @@ unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
             overflow = 1;
         }
     }
-    (*result).u1.type_info = (if overflow != 0 { IS_DOUBLE } else { IS_LONG }) as uint32_t;
+    (*result).u1.type_info = (if crate::zend_type_core::overflow_nonzero(overflow) { IS_DOUBLE } else { IS_LONG }) as uint32_t;
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
