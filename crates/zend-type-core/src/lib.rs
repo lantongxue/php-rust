@@ -5632,6 +5632,33 @@ pub fn name_has_leading_backslash(first: i32) -> bool {
     first == 92
 }
 
+
+/// zend_execute.c named-argument decisions: offset
+/// -1 (u32::MAX) is unknown; offset == num_args goes
+/// to extra_named_params (variadic); offset beyond
+/// current args extends the frame; a non-UNDEF slot
+/// means the named parameter overwrites.
+pub fn named_arg_unknown(offset: u32) -> bool {
+    offset == u32::MAX
+}
+pub fn named_arg_is_extra(offset: u32,
+    num_args: u32) -> bool {
+    offset == num_args
+}
+pub fn named_arg_extends_frame(offset: u32,
+    current_num_args: u32) -> bool {
+    offset >= current_num_args
+}
+pub fn arg_slot_occupied(zv_type: i32) -> bool {
+    zv_type != 0
+}
+pub fn arg_offset_cacheable(func_type: i32,
+    user_type: i32, refcount_null: bool,
+    fn_flags: u32, closure_bit: u32) -> bool {
+    func_type == user_type
+        && (refcount_null || fn_flags & closure_bit == 0)
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8463,5 +8490,22 @@ mod tests {
         assert!(ns(8) && !ns(6));
         assert!(no(6) && !no(8));
         assert!(bs(92) && !bs(97));
+    }
+
+    #[test]
+    fn named_arg_vectors() {
+        use super::{named_arg_unknown as un,
+            named_arg_is_extra as ex,
+            named_arg_extends_frame as ef,
+            arg_slot_occupied as oc,
+            arg_offset_cacheable as ac};
+        assert!(un(u32::MAX) && !un(0));
+        assert!(ex(2, 2) && !ex(1, 2));
+        assert!(ef(2, 2) && ef(3, 2) && !ef(1, 2));
+        assert!(oc(4) && !oc(0));
+        assert!(ac(2, 2, true, 0x8, 0x8));
+        assert!(ac(2, 2, false, 0, 0x8));
+        assert!(!ac(2, 2, false, 0x8, 0x8));
+        assert!(!ac(1, 2, true, 0, 0x8));
     }
 }

@@ -13666,10 +13666,13 @@ unsafe extern "C" fn zend_get_arg_offset_by_name(
             let mut arg_info: *mut zend_arg_info =
                 (*fbc).common.arg_info.offset(i as isize) as *mut zend_arg_info;
             if zend_string_equals(arg_name, (*arg_info).name) {
-                if (*fbc).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
-                    && ((*fbc).op_array.refcount.is_null()
-                        || (*fbc).op_array.fn_flags & ZEND_ACC_CLOSURE as uint32_t == 0)
-                {
+                if crate::zend_type_core::arg_offset_cacheable(
+                    (*fbc).type_0 as i32,
+                    ZEND_USER_FUNCTION,
+                    (*fbc).op_array.refcount.is_null(),
+                    (*fbc).op_array.fn_flags,
+                    ZEND_ACC_CLOSURE as uint32_t,
+                ) {
                     *cache_slot = unique_id;
                     *(cache_slot.offset(1 as ::core::ffi::c_int as isize) as *mut uintptr_t) =
                         i as uintptr_t;
@@ -13694,7 +13697,10 @@ unsafe extern "C" fn zend_get_arg_offset_by_name(
             i_0 = i_0.wrapping_add(1);
         }
     }
-    if (*fbc).common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0 {
+    if crate::zend_type_core::fn_flag_bit_set(
+        (*fbc).common.fn_flags,
+        ZEND_ACC_VARIADIC as uint32_t,
+    ) {
         if (*fbc).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
             && ((*fbc).op_array.refcount.is_null()
                 || (*fbc).op_array.fn_flags & ZEND_ACC_CLOSURE as uint32_t == 0)
@@ -13719,10 +13725,7 @@ pub unsafe extern "C" fn zend_handle_named_arg(
     let mut call: *mut zend_execute_data = *call_ptr;
     let mut fbc: *mut zend_function = (*call).func;
     let mut arg_offset: uint32_t = zend_get_arg_offset_by_name(fbc, arg_name, cache_slot);
-    if (arg_offset == -(1 as ::core::ffi::c_int) as uint32_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::named_arg_unknown(arg_offset) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Unknown named parameter $%s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -13731,8 +13734,11 @@ pub unsafe extern "C" fn zend_handle_named_arg(
         return ::core::ptr::null_mut::<zval>();
     }
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (arg_offset == (*fbc).common.num_args) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if (*call).This.u1.type_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t == 0 {
+    if crate::zend_type_core::named_arg_is_extra(arg_offset, (*fbc).common.num_args) {
+        if !crate::zend_type_core::call_info_bit_set(
+            (*call).This.u1.type_info,
+            ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t,
+        ) {
             (*call).This.u1.type_info |=
                 ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t;
             (*call).extra_named_params = (if 0 != 0 {
@@ -13762,7 +13768,7 @@ pub unsafe extern "C" fn zend_handle_named_arg(
         return arg;
     }
     let mut current_num_args: uint32_t = (*call).This.u2.num_args;
-    if arg_offset >= current_num_args {
+    if crate::zend_type_core::named_arg_extends_frame(arg_offset, current_num_args) {
         let mut new_num_args: uint32_t = arg_offset.wrapping_add(1 as uint32_t);
         (*call).This.u2.num_args = new_num_args;
         let mut num_extra_args: uint32_t = new_num_args.wrapping_sub(current_num_args);
@@ -13790,10 +13796,7 @@ pub unsafe extern "C" fn zend_handle_named_arg(
     } else {
         arg = (call as *mut zval)
             .offset((ZEND_CALL_FRAME_SLOT + arg_offset as ::core::ffi::c_int) as isize);
-        if !(zval_get_type(arg) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::arg_slot_occupied(zval_get_type(arg) as i32) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Named parameter $%s overwrites previous argument\0" as *const u8
