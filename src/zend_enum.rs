@@ -1840,13 +1840,13 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
 #[inline(always)]
 unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
     if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
-        && !(*ce).mutable_data__ptr.is_null()
+        && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
-        if !mutable_data.is_null() && !(*mutable_data).constants_table.is_null() {
+        if crate::zend_type_core::ptr_is_present(mutable_data.is_null()) && crate::zend_type_core::ptr_is_present((*mutable_data).constants_table.is_null()) {
             return (*mutable_data).constants_table;
         } else {
             return zend_separate_class_constants_table(ce);
@@ -1860,7 +1860,7 @@ unsafe extern "C" fn zend_class_set_backed_enum_table(
     mut ce: *mut zend_class_entry,
     mut backed_enum_table: *mut HashTable,
 ) {
-    if !(*ce).mutable_data__ptr.is_null() && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+    if crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null()) && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         let mut mutable_data: *mut zend_class_mutable_data =
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
@@ -1872,7 +1872,7 @@ unsafe extern "C" fn zend_class_set_backed_enum_table(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_class_backed_enum_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
-    if !(*ce).mutable_data__ptr.is_null() && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
+    if crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null()) && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         let mut mutable_data: *mut zend_class_mutable_data =
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
@@ -2329,7 +2329,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2439,7 +2439,7 @@ unsafe extern "C" fn zend_hash_add_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_add(ht, key, &raw mut tmp);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2452,7 +2452,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2466,7 +2466,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -3055,7 +3055,7 @@ pub unsafe extern "C" fn zend_enum_new(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     (*zname).u2.extra = 0 as uint32_t;
-    if !backing_value_zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(backing_value_zv.is_null()) {
         let mut prop: *mut zval = (&raw mut (*zobj).properties_table as *mut zval)
             .offset(1 as ::core::ffi::c_int as isize)
             as *mut zval;
@@ -3117,7 +3117,7 @@ unsafe extern "C" fn zend_verify_enum_properties(mut ce: *const zend_class_entry
     }
 }
 unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
-    if !(*ce).constructor.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3125,7 +3125,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).destructor.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).destructor.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3133,7 +3133,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__destruct\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).clone.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).clone.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3141,7 +3141,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__clone\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).__get.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).__get.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3149,7 +3149,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__get\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).__set.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).__set.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3157,7 +3157,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__set\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).__unset.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).__unset.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3165,7 +3165,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__unset\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).__isset.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).__isset.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3173,7 +3173,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__isset\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).__tostring.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).__tostring.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3181,7 +3181,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__toString\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).__debugInfo.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).__debugInfo.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3189,7 +3189,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).__serialize.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).__serialize.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3197,7 +3197,7 @@ unsafe extern "C" fn zend_verify_enum_magic_methods(mut ce: *const zend_class_en
             b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !(*ce).__unserialize.is_null() {
+    if crate::zend_type_core::ptr_is_present((*ce).__unserialize.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
             b"Enum %s cannot include magic method %s\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3513,7 +3513,7 @@ pub unsafe extern "C" fn zend_enum_build_backed_enum_table(
                     let mut long_key: zend_long = (*case_value).value.lval;
                     let mut existing_case_name: *const zval =
                         zend_hash_index_find(backed_enum_table, long_key as zend_ulong);
-                    if !existing_case_name.is_null() {
+                    if crate::zend_type_core::ptr_is_present(existing_case_name.is_null()) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Duplicate value in enum %s for cases %s and %s\0" as *const u8
@@ -3541,7 +3541,7 @@ pub unsafe extern "C" fn zend_enum_build_backed_enum_table(
                         (*case_value).value.str_0 as *mut zend_string;
                     let mut existing_case_name_0: *const zval =
                         zend_hash_find(backed_enum_table, string_key as *mut zend_string);
-                    if !existing_case_name_0.is_null() {
+                    if crate::zend_type_core::ptr_is_present(existing_case_name_0.is_null()) {
                         zend_throw_error(
                             ::core::ptr::null_mut::<zend_class_entry>(),
                             b"Duplicate value in enum %s for cases %s and %s\0" as *const u8
@@ -3659,7 +3659,7 @@ pub unsafe extern "C" fn zend_enum_get_case_by_value(
         }
     }
     let mut backed_enum_table: *const HashTable = zend_class_backed_enum_table(ce);
-    if !backed_enum_table.is_null() {
+    if crate::zend_type_core::ptr_is_present(backed_enum_table.is_null()) {
         case_name_zv = ::core::ptr::null_mut::<zval>();
         if (*ce).enum_backing_type == IS_LONG as uint32_t {
             case_name_zv =
@@ -3668,7 +3668,7 @@ pub unsafe extern "C" fn zend_enum_get_case_by_value(
             case_name_zv =
                 zend_hash_find(backed_enum_table, string_key as *mut zend_string) as *mut zval;
         }
-        if !case_name_zv.is_null() {
+        if crate::zend_type_core::ptr_is_present(case_name_zv.is_null()) {
             let mut c: *mut zend_class_constant = zend_hash_find_ptr(
                 zend_class_constants_table(ce),
                 (*case_name_zv).value.str_0 as *mut zend_string,
@@ -3930,7 +3930,7 @@ unsafe extern "C" fn zend_enum_from_base(
             }
             return;
         }
-        if string_key.is_null() {
+        if crate::zend_type_core::ptr_is_absent(string_key.is_null()) {
             release_string = true_0 != 0;
             string_key = zend_long_to_str(long_key);
         }
@@ -3944,7 +3944,7 @@ unsafe extern "C" fn zend_enum_from_base(
             zend_string_release(string_key as *mut zend_string);
         }
         return;
-    } else if case_obj.is_null() {
+    } else if crate::zend_type_core::ptr_is_absent(case_obj.is_null()) {
         if release_string {
             zend_string_release(string_key as *mut zend_string);
         }
@@ -4457,7 +4457,7 @@ unsafe extern "C" fn create_enum_case_ast(
     let mut size: size_t = (::core::mem::size_of::<zend_ast_ref>() as size_t)
         .wrapping_add(zend_ast_size(3 as uint32_t))
         .wrapping_add(
-            ((if !value.is_null() {
+            ((if crate::zend_type_core::ptr_is_present(value.is_null()) {
                 3 as ::core::ffi::c_int
             } else {
                 2 as ::core::ffi::c_int
@@ -4592,7 +4592,7 @@ unsafe extern "C" fn create_enum_case_ast(
     ))
     .u2
     .lineno = 0 as uint32_t;
-    if !value.is_null() {
+    if crate::zend_type_core::ptr_is_present(value.is_null()) {
         let ref mut fresh12 =
             *(&raw mut (*ast).child as *mut *mut zend_ast).offset(2 as ::core::ffi::c_int as isize);
         *fresh12 = p as *mut zend_ast;
@@ -4629,7 +4629,7 @@ pub unsafe extern "C" fn zend_enum_add_case(
     mut case_name: *mut zend_string,
     mut value: *mut zval,
 ) {
-    if !value.is_null() {
+    if crate::zend_type_core::ptr_is_present(value.is_null()) {
         if zval_get_type(value) as ::core::ffi::c_int == IS_STRING
             && zval_gc_flags((*(*value).value.str_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t
                 == 0

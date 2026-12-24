@@ -1842,7 +1842,7 @@ unsafe extern "C" fn zend_parse_arg_object(
     if (zval_get_type(arg) as ::core::ffi::c_int == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
-        && (ce.is_null()
+        && (crate::zend_type_core::ptr_is_absent(ce.is_null())
             || (instanceof_function((*(*arg).value.obj).ce, ce) as ::core::ffi::c_int
                 != 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                 as ::core::ffi::c_long
@@ -1889,7 +1889,7 @@ unsafe extern "C" fn zend_parse_arg_obj_or_str(
         as ::core::ffi::c_long
         != 0
     {
-        if base_ce.is_null()
+        if crate::zend_type_core::ptr_is_absent(base_ce.is_null())
             || instanceof_function((*(*arg).value.obj).ce, base_ce) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
@@ -2305,7 +2305,7 @@ unsafe extern "C" fn zend_valid_closure_binding(
     let mut func: *mut zend_function = &raw mut (*closure).func;
     let mut is_fake_closure: bool =
         (*func).common.fn_flags & ZEND_ACC_FAKE_CLOSURE as uint32_t != 0 as uint32_t;
-    if !newthis.is_null() {
+    if crate::zend_type_core::ptr_is_present(newthis.is_null()) {
         if (*func).common.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 {
             zend_error(
                 E_WARNING,
@@ -2315,7 +2315,7 @@ unsafe extern "C" fn zend_valid_closure_binding(
             return 0 as ::core::ffi::c_int != 0;
         }
         if is_fake_closure as ::core::ffi::c_int != 0
-            && !(*func).common.scope.is_null()
+            && crate::zend_type_core::ptr_is_present((*func).common.scope.is_null())
             && !instanceof_function((*(*newthis).value.obj).ce, (*func).common.scope)
         {
             zend_error(
@@ -2330,7 +2330,7 @@ unsafe extern "C" fn zend_valid_closure_binding(
             return 0 as ::core::ffi::c_int != 0;
         }
     } else if is_fake_closure as ::core::ffi::c_int != 0
-        && !(*func).common.scope.is_null()
+        && crate::zend_type_core::ptr_is_present((*func).common.scope.is_null())
         && (*func).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0
     {
         zend_error(
@@ -2350,7 +2350,7 @@ unsafe extern "C" fn zend_valid_closure_binding(
         );
         return 0 as ::core::ffi::c_int != 0;
     }
-    if !scope.is_null()
+    if crate::zend_type_core::ptr_is_present(scope.is_null())
         && scope != (*func).common.scope
         && (*scope).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
     {
@@ -2363,7 +2363,7 @@ unsafe extern "C" fn zend_valid_closure_binding(
         return 0 as ::core::ffi::c_int != 0;
     }
     if is_fake_closure as ::core::ffi::c_int != 0 && scope != (*func).common.scope {
-        if (*func).common.scope.is_null() {
+        if crate::zend_type_core::ptr_is_absent((*func).common.scope.is_null()) {
             zend_error(
                 E_WARNING,
                 b"Cannot rebind scope of closure created from function, this will be an error in PHP 9\0"
@@ -2818,9 +2818,9 @@ unsafe extern "C" fn do_closure_bind(
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut called_scope: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut closure: *mut zend_closure = (*zclosure).value.obj as *mut zend_closure;
-    if !scope_obj.is_null() {
+    if crate::zend_type_core::ptr_is_present(scope_obj.is_null()) {
         ce = (*scope_obj).ce as *mut zend_class_entry;
-    } else if !scope_str.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(scope_str.is_null()) {
         if zend_string_equals(
             scope_str,
             *zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize),
@@ -2828,7 +2828,7 @@ unsafe extern "C" fn do_closure_bind(
             ce = (*closure).func.common.scope;
         } else {
             ce = zend_lookup_class(scope_str);
-            if ce.is_null() {
+            if crate::zend_type_core::ptr_is_absent(ce.is_null()) {
                 zend_error(
                     E_WARNING,
                     b"Class \"%s\" not found\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2844,7 +2844,7 @@ unsafe extern "C" fn do_closure_bind(
     if !zend_valid_closure_binding(closure, newthis, ce) {
         return;
     }
-    if !newthis.is_null() {
+    if crate::zend_type_core::ptr_is_present(newthis.is_null()) {
         called_scope = (*(*newthis).value.obj).ce as *mut zend_class_entry;
     } else {
         called_scope = ce;
@@ -3155,8 +3155,8 @@ pub unsafe extern "C" fn zim_Closure_getCurrent(
         return;
     }
     let mut prev_ex: *mut zend_execute_data = (*execute_data).prev_execute_data;
-    if prev_ex.is_null()
-        || (*prev_ex).func.is_null()
+    if crate::zend_type_core::ptr_is_absent(prev_ex.is_null())
+        || crate::zend_type_core::ptr_is_absent((*prev_ex).func.is_null())
         || (*(*prev_ex).func).common.fn_flags
             & (ZEND_ACC_CLOSURE | ZEND_ACC_FAKE_CLOSURE) as uint32_t
             != ZEND_ACC_CLOSURE as uint32_t
@@ -3413,7 +3413,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
         _zend_new_array(8 as uint32_t)
     };
     if (*closure).func.op_array.fn_flags & ZEND_ACC_FAKE_CLOSURE as uint32_t != 0 {
-        if !(*closure).func.common.scope.is_null() {
+        if crate::zend_type_core::ptr_is_present((*closure).func.common.scope.is_null()) {
             let mut class_name: *mut zend_string = (*(*closure).func.common.scope).name;
             let mut func_name: *mut zend_string = (*closure).func.common.function_name;
             let mut combined: *mut zend_string = zend_string_concat3(
@@ -3488,7 +3488,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
         );
     }
     if (*closure).func.type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
-        && !(*closure).func.op_array.static_variables.is_null()
+        && crate::zend_type_core::ptr_is_present((*closure).func.op_array.static_variables.is_null())
     {
         let mut var: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3582,7 +3582,7 @@ unsafe extern "C" fn zend_closure_get_debug_info(
             &raw mut (*closure).this_ptr,
         );
     }
-    if !arg_info.is_null()
+    if crate::zend_type_core::ptr_is_present(arg_info.is_null())
         && ((*closure).func.common.num_args != 0
             || (*closure).func.common.fn_flags & ZEND_ACC_VARIADIC as uint32_t != 0)
     {
@@ -4724,8 +4724,8 @@ unsafe extern "C" fn zend_create_closure_ex(
 
     closure = (*res).value.obj as *mut zend_closure;
 
-    if scope.is_null()
-        && !this_ptr.is_null()
+    if crate::zend_type_core::ptr_is_absent(scope.is_null())
+        && crate::zend_type_core::ptr_is_present(this_ptr.is_null())
         && zval_get_type(this_ptr) as ::core::ffi::c_int != IS_UNDEF
     {
         /* use dummy scope if we're binding an object without specifying a scope */
@@ -4743,7 +4743,7 @@ unsafe extern "C" fn zend_create_closure_ex(
         (*closure).func.common.fn_flags &= !ZEND_ACC_IMMUTABLE as uint32_t;
 
         zend_string_addref((*closure).func.op_array.function_name);
-        if !(*closure).func.op_array.refcount.is_null() {
+        if crate::zend_type_core::ptr_is_present((*closure).func.op_array.refcount.is_null()) {
             *(*closure).func.op_array.refcount += 1;
         }
 
@@ -4761,18 +4761,18 @@ unsafe extern "C" fn zend_create_closure_ex(
                 (*func).op_array.static_variables_ptr__ptr as *mut ::core::ffi::c_void
             }) as *mut HashTable;
         if !is_fake {
-            if ht.is_null() {
+            if crate::zend_type_core::ptr_is_absent(ht.is_null()) {
                 ht = (*closure).func.op_array.static_variables;
             }
             // ZEND_MAP_PTR_INIT(closure->func.op_array.static_variables_ptr,
             //     ht ? zend_array_dup(ht) : NULL)
-            (*closure).func.op_array.static_variables_ptr__ptr = if ht.is_null() {
+            (*closure).func.op_array.static_variables_ptr__ptr = if crate::zend_type_core::ptr_is_absent(ht.is_null()) {
                 ::core::ptr::null_mut::<HashTable>()
             } else {
                 zend_array_dup(ht)
             };
-        } else if !(*func).op_array.static_variables.is_null() {
-            if ht.is_null() {
+        } else if crate::zend_type_core::ptr_is_present((*func).op_array.static_variables.is_null()) {
+            if crate::zend_type_core::ptr_is_absent(ht.is_null()) {
                 ht = zend_array_dup((*func).op_array.static_variables);
                 // ZEND_MAP_PTR_SET(func->op_array.static_variables_ptr, ht)
                 if (*func).op_array.static_variables_ptr__ptr as uintptr_t
@@ -4804,11 +4804,11 @@ unsafe extern "C" fn zend_create_closure_ex(
         } else {
             (*func).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
         }) as *mut ::core::ffi::c_void;
-        if ptr.is_null()
+        if crate::zend_type_core::ptr_is_absent(ptr.is_null())
             || (*func).common.scope != scope
             || (*func).common.fn_flags & ZEND_ACC_HEAP_RT_CACHE as uint32_t != 0
         {
-            if ptr.is_null()
+            if crate::zend_type_core::ptr_is_absent(ptr.is_null())
                 && (*func).common.fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0
                 && ((*func).common.scope == scope
                     || (*func).common.fn_flags & ZEND_ACC_IMMUTABLE as uint32_t == 0)
@@ -4865,7 +4865,7 @@ unsafe extern "C" fn zend_create_closure_ex(
         }
         (*closure).func.internal_function.handler = Some(zend_closure_internal_handler);
         zend_string_addref((*closure).func.op_array.function_name);
-        if (*func).common.scope.is_null() {
+        if crate::zend_type_core::ptr_is_absent((*func).common.scope.is_null()) {
             /* if it's a free function, we won't set scope & this since they're meaningless */
             this_ptr = ::core::ptr::null_mut::<zval>();
             scope = ::core::ptr::null_mut::<zend_class_entry>();
@@ -4877,9 +4877,9 @@ unsafe extern "C" fn zend_create_closure_ex(
      * If the closure is unscoped or static, it has no bound object. */
     (*closure).func.common.scope = scope;
     (*closure).called_scope = called_scope;
-    if !scope.is_null() {
+    if crate::zend_type_core::ptr_is_present(scope.is_null()) {
         (*closure).func.common.fn_flags |= ZEND_ACC_PUBLIC as uint32_t;
-        if !this_ptr.is_null()
+        if crate::zend_type_core::ptr_is_present(this_ptr.is_null())
             && zval_get_type(this_ptr) as ::core::ffi::c_int == IS_OBJECT
             && (*closure).func.common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0
         {
@@ -4963,7 +4963,7 @@ unsafe extern "C" fn zend_create_closure_from_callable(
     mptr = fcc.function_handler;
     if (*mptr).common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
         /* For Closure::fromCallable([$closure, "__invoke"]) return $closure. */
-        if !fcc.object.is_null()
+        if crate::zend_type_core::ptr_is_present(fcc.object.is_null())
             && (*fcc.object).ce == zend_ce_closure
             && zend_string_equals(
                 (*mptr).common.function_name,
@@ -4989,7 +4989,7 @@ unsafe extern "C" fn zend_create_closure_from_callable(
             return SUCCESS;
         }
 
-        if (*mptr).common.scope.is_null() {
+        if crate::zend_type_core::ptr_is_absent((*mptr).common.scope.is_null()) {
             return FAILURE;
         }
         if (*mptr).common.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 {
@@ -5028,7 +5028,7 @@ unsafe extern "C" fn zend_create_closure_from_callable(
         mptr = &raw mut call as *mut zend_internal_function as *mut zend_function;
     }
 
-    if !fcc.object.is_null() {
+    if crate::zend_type_core::ptr_is_present(fcc.object.is_null()) {
         // ZVAL_OBJ(&instance, fcc.object)
         instance.value.obj = fcc.object;
         instance.u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -5120,7 +5120,7 @@ pub unsafe extern "C" fn zim_Closure_fromCallable(
     }
 
     if zend_create_closure_from_callable(return_value, callable, &raw mut error) == FAILURE {
-        if !error.is_null() {
+        if crate::zend_type_core::ptr_is_present(error.is_null()) {
             zend_type_error(
                 b"Failed to create closure from callable: %s " as *const u8
                     as *const ::core::ffi::c_char,

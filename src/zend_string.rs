@@ -1447,7 +1447,7 @@ pub unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1513,7 +1513,7 @@ pub unsafe extern "C" fn zend_string_safe_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1559,7 +1559,7 @@ pub unsafe extern "C" fn zend_string_finit(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2273,7 +2273,7 @@ pub unsafe extern "C" fn zend_new_interned_string_permanent(
     }
     zend_string_hash_val(str as *mut zend_string);
     ret = zend_interned_string_ht_lookup(str, &raw mut interned_strings_permanent);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         zend_string_release(str as *mut zend_string);
         return ret;
     }
@@ -2295,12 +2295,12 @@ pub unsafe extern "C" fn zend_new_interned_string_request(
     }
     zend_string_hash_val(str as *mut zend_string);
     ret = zend_interned_string_ht_lookup(str, &raw mut interned_strings_permanent);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         zend_string_release(str as *mut zend_string);
         return ret;
     }
     ret = zend_interned_string_ht_lookup(str, &raw mut compiler_globals.interned_strings);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         zend_string_release(str as *mut zend_string);
         return ret;
     }
@@ -2322,7 +2322,7 @@ pub unsafe extern "C" fn zend_string_init_interned_permanent(
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     ret = zend_interned_string_ht_lookup_ex(h, str, size, &raw mut interned_strings_permanent);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
     ret = zend_string_init(str, size, permanent) as *mut zend_string;
@@ -2341,7 +2341,7 @@ pub unsafe extern "C" fn zend_string_init_existing_interned_permanent(
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     let mut ret: *mut zend_string =
         zend_interned_string_ht_lookup_ex(h, str, size, &raw mut interned_strings_permanent);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
     ret = zend_string_finit(
@@ -2350,7 +2350,7 @@ pub unsafe extern "C" fn zend_string_init_existing_interned_permanent(
         permanent,
         compiler_globals.interned_strings_fallible,
     ) as *mut zend_string;
-    if ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return ::core::ptr::null_mut::<zend_string>();
     }
     (*ret).h = h;
@@ -2364,12 +2364,12 @@ pub unsafe extern "C" fn zend_string_init_interned_request(
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     ret = zend_interned_string_ht_lookup_ex(h, str, size, &raw mut interned_strings_permanent);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
     ret =
         zend_interned_string_ht_lookup_ex(h, str, size, &raw mut compiler_globals.interned_strings);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
     ret = zend_string_init(str, size, permanent) as *mut zend_string;
@@ -2388,12 +2388,12 @@ pub unsafe extern "C" fn zend_string_init_existing_interned_request(
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     let mut ret: *mut zend_string =
         zend_interned_string_ht_lookup_ex(h, str, size, &raw mut interned_strings_permanent);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
     ret =
         zend_interned_string_ht_lookup_ex(h, str, size, &raw mut compiler_globals.interned_strings);
-    if !ret.is_null() {
+    if crate::zend_type_core::ptr_is_present(ret.is_null()) {
         return ret;
     }
     ret = zend_string_finit(
@@ -2402,7 +2402,7 @@ pub unsafe extern "C" fn zend_string_init_existing_interned_request(
         permanent,
         compiler_globals.interned_strings_fallible,
     ) as *mut zend_string;
-    if ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return ::core::ptr::null_mut::<zend_string>();
     }
     (*ret).h = h;

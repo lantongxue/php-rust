@@ -1476,7 +1476,7 @@ unsafe extern "C" fn zend_check_method_accessible(
             != 0) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
             || !zend_check_protected(
-                (if !(*fn_0).common.prototype.is_null() {
+                (if crate::zend_type_core::ptr_is_present((*fn_0).common.prototype.is_null()) {
                     (*(*fn_0).common.prototype).common.scope
                 } else {
                     (*fn_0).common.scope
@@ -1520,7 +1520,7 @@ pub unsafe extern "C" fn zend_object_std_init(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) {
-    if !(*object).properties.is_null() {
+    if crate::zend_type_core::ptr_is_present((*object).properties.is_null()) {
         if (zval_gc_flags((*(*object).properties).gc.u.type_info)
             & ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as uint32_t
             == 0) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -1679,7 +1679,7 @@ pub unsafe extern "C" fn zend_object_std_dtor(mut object: *mut zend_object) {
 #[no_mangle]
 pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_object) {
     let mut destructor: *mut zend_function = (*(*object).ce).destructor as *mut zend_function;
-    if !destructor.is_null() {
+    if crate::zend_type_core::ptr_is_present(destructor.is_null()) {
         if (zend_object_is_lazy(object) as ::core::ffi::c_int != 0
             || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
@@ -1693,7 +1693,7 @@ pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_objec
         let mut old_opline_before_exception: *const zend_op = ::core::ptr::null::<zend_op>();
         if (*destructor).common.fn_flags & (ZEND_ACC_PRIVATE | ZEND_ACC_PROTECTED) as uint32_t != 0
         {
-            if !executor_globals.current_execute_data.is_null() {
+            if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
                 let mut scope: *mut zend_class_entry = zend_get_executed_scope();
                 if !zend_check_method_accessible(destructor, scope) {
                     zend_throw_error(
@@ -1702,12 +1702,12 @@ pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_objec
                             as *const ::core::ffi::c_char,
                         zend_visibility_string((*destructor).common.fn_flags),
                         &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
-                        if !scope.is_null() {
+                        if crate::zend_type_core::ptr_is_present(scope.is_null()) {
                             b"scope \0" as *const u8 as *const ::core::ffi::c_char
                         } else {
                             b"global scope\0" as *const u8 as *const ::core::ffi::c_char
                         },
-                        if !scope.is_null() {
+                        if crate::zend_type_core::ptr_is_present(scope.is_null()) {
                             &raw mut (*(*scope).name).val as *mut ::core::ffi::c_char
                                 as *const ::core::ffi::c_char
                         } else {
@@ -1729,7 +1729,7 @@ pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_objec
         }
         zend_gc_addref(&raw mut (*object).gc);
         old_exception = ::core::ptr::null_mut::<zend_object>();
-        if !executor_globals.exception.is_null() {
+        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             if executor_globals.exception == object {
                 zend_error_noreturn(
                     E_CORE_ERROR,
@@ -1737,8 +1737,8 @@ pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_objec
                         as *const ::core::ffi::c_char,
                 );
             } else {
-                if !executor_globals.current_execute_data.is_null() {
-                    if !(*executor_globals.current_execute_data).func.is_null()
+                if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
+                    if crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
                         && (*(*executor_globals.current_execute_data).func)
                             .common
                             .type_0 as ::core::ffi::c_int
@@ -1761,13 +1761,13 @@ pub unsafe extern "C" fn zend_objects_destroy_object(mut object: *mut zend_objec
             object,
             ::core::ptr::null_mut::<zval>(),
         );
-        if !old_exception.is_null() {
-            if !executor_globals.current_execute_data.is_null() {
+        if crate::zend_type_core::ptr_is_present(old_exception.is_null()) {
+            if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
                 (*executor_globals.current_execute_data).opline =
                     &raw mut executor_globals.exception_op as *mut zend_op;
                 executor_globals.opline_before_exception = old_opline_before_exception;
             }
-            if !executor_globals.exception.is_null() {
+            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                 zend_exception_set_previous(executor_globals.exception, old_exception);
             } else {
                 executor_globals.exception = old_exception;
@@ -2130,7 +2130,7 @@ pub unsafe extern "C" fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mu
                 .wrapping_add(zend_object_properties_size(ce)),
         )
     }) as *mut zend_object;
-    if object.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(object.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return ::core::ptr::null_mut::<zend_object>();
     }
     _zend_object_std_init(object, ce);
@@ -2171,7 +2171,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
                 break;
             }
         }
-    } else if !(*old_object).properties.is_null() && !has_clone_method {
+    } else if crate::zend_type_core::ptr_is_present((*old_object).properties.is_null()) && !has_clone_method {
         if ((*old_object).handlers == &raw const std_object_handlers) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2187,7 +2187,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
             return;
         }
     }
-    if !(*old_object).properties.is_null()
+    if crate::zend_type_core::ptr_is_present((*old_object).properties.is_null())
         && (zend_hash_num_elements((*old_object).properties) != 0) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
@@ -2200,7 +2200,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
         };
         let mut num_key: zend_ulong = 0;
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        if (*new_object).properties.is_null() {
+        if crate::zend_type_core::ptr_is_absent((*new_object).properties.is_null()) {
             (*new_object).properties = if 0 != 0 {
                 if zend_hash_num_elements((*old_object).properties) <= HT_MIN_SIZE as uint32_t {
                     _zend_new_array_0()
@@ -2267,7 +2267,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
                 if has_clone_method {
                     new_prop.u2.extra |= IS_PROP_REINITABLE as uint32_t;
                 }
-                if !key.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_present(key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     _zend_hash_append(
                         (*new_object).properties,
                         key as *mut zend_string,
@@ -2306,7 +2306,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
     let mut new_object: *mut zend_object = (*(*old_object).handlers)
         .clone_obj
         .expect("non-null function pointer")(old_object);
-    if executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         if (*(*new_object).ce).ce_flags & ZEND_ACC_HAS_READONLY_PROPS as uint32_t != 0 {
             let mut i: uint32_t = 0 as uint32_t;
             while i < (*(*new_object).ce).default_properties_count as uint32_t {
@@ -2373,7 +2373,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
                         break;
                     }
                 }
-                if key.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     key = zend_long_to_str(num_key as zend_long);
                     (*(*new_object).handlers)
                         .write_property
@@ -2394,7 +2394,7 @@ pub unsafe extern "C" fn zend_objects_clone_obj_with(
                         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
                     );
                 }
-                if !executor_globals.exception.is_null() as ::core::ffi::c_int
+                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
