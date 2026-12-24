@@ -21388,3 +21388,261 @@ only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 586 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 6. Translated
+zend_jit_ir.c:6289-7602 (1,314 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 11,275 lines): jit_ZVAL_DEREF_ref/
+jit_ZVAL_DEREF, jit_ZVAL_INDIRECT_DEREF_
+ref/jit_ZVAL_INDIRECT_DEREF,
+zend_jit_simple_assign,
+zend_jit_assign_to_variable_call,
+zend_jit_assign_to_variable (real body
+replacing the round-582 loud abort stub),
+zend_jit_qm_assign, zend_jit_assign,
+zend_jit_cmp_op, zend_jit_cmp_long_long/
+long_double/double_long/double_double/
+slow, zend_jit_cmp, zend_jit_identical.
+zend_jit_is_constant_cmp_long_long
+(zend_jit.c:175-247) translated with this
+chunk since cmp_long_long needs it at
+compile time (pure range logic). New
+constants IS_INDIRECT=12 and opcodes
+IS_IDENTICAL/NOT_IDENTICAL/IS_EQUAL/
+IS_NOT_EQUAL/IS_SMALLER/IS_SMALLER_OR_
+EQUAL/ASSIGN/JMPZ/JMPNZ/JMPZ_EX/JMPNZ_EX/
+CASE/CASE_STRICT (measured); imports
+ir_const_addr/ir_const_i32/IR_TRUE added.
+Deferred loud abort stubs, recorded: the
+eight zend_jit_assign_const/tmp/var/cv_
+to_typed_ref and _to_typed_ref2 helpers
+(helpers chunk; builders only take their
+addresses). zend_compare/zend_is_identical
+are real Zend externs (address taken as IR
+constant; is_identical also called at
+JIT-compile time on const zvals, as in C).
+Preserved upstream quirks: simple_assign
+passes var_info -1 for the const res copy;
+identical's op2 IS_REG spill in the
+non-const branch does not assign op2_addr
+(only the identical-call branch does);
+cmp_long_long skip_comparison unused.
+JIT still degraded-disabled, no fake
+enable. Probe: 51 new jitir6 scenarios
+(deref/indirect-deref, simple_assign
+const/const+res/undef/ref-cv/ref-var+res/
+plain, assign_to_variable_call undef/tmp/
+const/var-ref/cv-noref/cv-ref,
+assign_to_variable long/ref/ref_addr/
+string-rc1/array-rcn/any-rc1+undef/
+object-rcn, qm_assign, assign, assign_any,
+cmp ll/ld/dl/dd/any-slow/long-any/ld-any/
+exit-guard/not-identical-guard/case/smart/
+const-true/const-smaller-smart, identical
+always-true/always-false/ll/dd/any-call/
+not-identical-any/ref/undef-cv/exit/
+const-const/const-true/smart), C/Rust
+output 44,753 lines byte-identical (md5
+e25a0e9cbab7c4a3f18a13d980ed2724 both).
+Probe incidents recorded: smart-branch
+scenarios first segfaulted both sides at
+the same point (jit->b -1 without bb
+successor setup), fixed by smart setup
+for smart non-exit cases; edges printf
+argument evaluation order differed (C
+read edges before the call), fixed by
+capturing ret first; one sed label fix.
+Probe stubs zend_compare/zend_is_identical
+made functional (type/lval) both sides.
+VPS validate-main full (label r586,
+LOCK_WAIT_SECS=0; sync first refused
+while pure line cargo ran, retried after
+it finished): incremental four-binary
+build 111s, cdylib 0s, local tests first
+run 1,215/1,217 (A 787/789 incl. new e2e
+round586_jit_zend_jit_ir_chunk6 passing,
+B 339/339, small 89/89; 2 failures are
+the two known environment diffs,
+cli-server bad-address wording and
+enchant provider order, named in the VPS
+local-tests log), .phpt 19 chunks 1,198s,
+merge assertion 22,765/22,804 (uncovered
+39 com_dotnet only, explicitly not
+doing): oracle 20,237/295/2,233, rust
+20,234/298, rust-only 7 (same list as
+rounds 567-585: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291;
+rust-only/oracle-only/both-fail in/out vs
+prev merged all empty. VPS disk 22G free
+of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+from the local-test environment diffs.
+
+Next: zend_jit_ir chunk 7 from line 7603
+(zend_jit_ir.c remaining ~10,603 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
+
+Round 587 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 7. Translated
+zend_jit_ir.c:7603-8860 (1,258 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 13,732 lines): zend_jit_bool_jmpznz,
+zend_jit_defined, zend_jit_escape_if_undef,
+zend_jit_restore_zval,
+zend_jit_guard_fetch_result_type,
+zend_jit_fetch_constant,
+zend_jit_type_check,
+zend_jit_isset_isempty_cv,
+zend_jit_stack_check,
+zend_jit_free_trampoline,
+zend_jit_push_call_frame,
+zend_jit_func_guard,
+zend_jit_init_fcall_guard.
+get_ssa_var_info (zend_inference.h) and
+zend_vm_calc_used_stack (zend_execute.h)
+translated with this chunk since RES_INFO
+and push_call_frame need them at compile
+time. New constants BOOL_NOT/BOOL/
+FETCH_LIST_R/FETCH_CONSTANT/FETCH_DIM_IS/
+FETCH_OBJ_IS/INIT_FCALL/INIT_METHOD_CALL/
+INIT_STATIC_METHOD_CALL opcodes,
+CACHE_SPECIAL, MAY_BE_ARRAY_KEY_ANY/
+OF_ANY, ZEND_ACC_IMMUTABLE/FAKE_CLOSURE,
+ZEND_CALL_HAS_THIS/RELEASE_THIS/CLOSURE/
+DYNAMIC/NESTED_FUNCTION/FRAME_SLOT and
+measured field offsets (EG zend_constants/
+vm_stack_top/vm_stack_end, execute_data
+This type_info/num_args, op_array
+num_args/opcodes, zend_closure layout);
+imports IR_SHR/IR_TRUNC/IR_GT/IR_ULE/
+IR_UGE/IR_MIN/IR_COPY_HARD added.
+Deferred loud abort stubs, recorded:
+zend_jit_nan_coerced_to_type_warning,
+zend_jit_check_constant,
+zend_jit_get_constant,
+zend_jit_free_trampoline_helper,
+zend_jit_extend_stack_helper,
+zend_jit_int_extend_stack_helper,
+zend_jit_init_func_run_time_cache_helper
+(helpers/vm-helpers chunks; builders only
+take their addresses) and the signed
+zend_jit_is_persistent_constant stub
+(zend_jit.c chunk; fetch_constant cannot
+run until then). zend_is_true and
+zend_accel_in_shm are real Zend/opcache
+externs. ir_CONST_ADDR now maps to the
+deduping jit_CONST_ADDR everywhere per
+the zend_jit_ir.c:94 macro redefinition,
+including 8 round-586 exit-address sites
+that used raw ir_const_addr (probe still
+byte-identical). Preserved upstream
+quirks: bool exit_addr set-bool always
+adds IS_FALSE ignoring set_bool_not;
+generic-path ir_END_list guarded by
+if (end_inputs) while long/double paths
+are not; defined exit smart-branch
+polarity flips with cache state;
+escape_if_undef var parameter unused;
+fetch_constant else branch stores an
+address in an ir_ref-typed variable;
+isset_isempty_cv res_addr reassigned the
+same value in the else branch; type_check
+undef/false path ends into end_inputs
+only if (if_def); push_call_frame
+op_array parameter unused upstream;
+unknown-func comment sign opposite the
+code. JIT still degraded-disabled, no
+fake enable. Probe: 56 new jitir7
+scenarios (bool_jmpznz BOOL/BOOL_NOT/
+JMPZ/JMPNZ/JMPZ_EX/JMPNZ_EX x
+long/double/bool/null/undef/any/ref/
+const-true/const-false/const-double/
+const-nan, exit-addr and label paths,
+defined CV/const, escape_if_undef,
+restore_zval, type_check masks,
+isset_isempty_cv isset/empty,
+free_trampoline, push_call_frame
+user/internal/closure/this, func_guard,
+init_fcall_guard early return;
+fetch_constant/guard_fetch_result_type/
+stack_check not run, compile-time abort
+stubs on the Rust side), C/Rust output
+46,433 lines byte-identical (md5
+f0015d283526ff4c8eaefa4ca24a799c both).
+Probe incidents recorded: one
+let ref_ needed mut (type_check);
+zend_is_true/zend_accel_in_shm probe
+stubs made functional both sides
+(truthiness for const scenarios, not in
+SHM), replacing abort stubs; a stale
+build-rust.log and a duplicate
+zend_accel_in_shm stub in stubs.c cost
+several build iterations, recorded.
+VPS validate-main full (label r587,
+LOCK_WAIT_SECS=61; sync first refused
+twice while pure line cargo ran):
+incremental four-binary build 98s,
+cdylib 0s, .phpt 19 chunks 1,184s,
+merge assertion 22,765/22,804
+(uncovered 39 com_dotnet only,
+explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298,
+rust-only 7 (same list as rounds
+567-586: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291;
+rust-only/oracle-only/both-fail in/out
+vs prev merged all empty. First-run
+incident recorded: scanner A build
+failed (exit 101) from an e2e splice
+escaping error in the new
+round587 test code line (regex stopped
+at the first embedded quote), so local
+tests did not run in label r587; the
+.phpt numbers above are that first run.
+After fixing the e2e line, sync and
+validate-main --phpt none (label r587b,
+LOCK_WAIT_SECS=59) ran local tests
+first run 1,216/1,218 (A 788/790 incl.
+new e2e round587_jit_zend_jit_ir_chunk7
+passing, B 339/339, small 89/89; the 2
+failures named in the VPS local-tests
+log are the two known environment
+diffs, cli-server bad-address wording
+and enchant provider order). VPS disk
+22G free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=0/1,
+BIG_TMP_FILES_DELETED=1/0.
+VALIDATE_EXIT=1 both labels (scanner
+build failure, then environment diffs).
+
+Next: zend_jit_ir chunk 8 from line 8862
+(zend_jit_ir.c remaining ~9,345 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
