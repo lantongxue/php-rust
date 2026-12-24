@@ -5215,6 +5215,47 @@ pub fn stack_size_error_literal() -> &'static [u8] {
     b"Maximum call stack size of %zu bytes (zend.max_allowed_stack_size - zend.reserved_stack_size) reached. Infinite recursion?\0"
 }
 
+
+/// zend_execute.c slow index conversion decisions:
+/// dim types dispatch undef 0 / null 1 / false 2 /
+/// true 3 / double 5 / resource 9, anything else is
+/// an illegal offset; bool dims become 0/1; string
+/// containers (6) with unused op2 (0) reject the
+/// append form; null offset deprecation wording.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SlowIndex {
+    Undef,
+    Null,
+    False,
+    True,
+    Double,
+    Resource,
+    Illegal,
+}
+pub fn slow_index_dispatch(ztype: i32) -> SlowIndex {
+    match ztype {
+        0 => SlowIndex::Undef,
+        1 => SlowIndex::Null,
+        2 => SlowIndex::False,
+        3 => SlowIndex::True,
+        5 => SlowIndex::Double,
+        9 => SlowIndex::Resource,
+        _ => SlowIndex::Illegal,
+    }
+}
+pub fn bool_offset_value(is_true: bool) -> i64 {
+    if is_true { 1 } else { 0 }
+}
+pub fn dim_container_is_string(ztype: i32) -> bool {
+    ztype == 6
+}
+pub fn op2_is_unused(op2_type: i32) -> bool {
+    op2_type == 0
+}
+pub fn null_offset_literal() -> &'static [u8] {
+    b"Using null as an array offset is deprecated, use an empty string instead\0"
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7814,5 +7855,24 @@ mod tests {
         assert_eq!(pf(true, true).0, &b"::\0"[..]);
         assert_eq!(pf(false, false).1, &b"\0"[..]);
         assert!(se().starts_with(b"Maximum call stack"));
+    }
+
+    #[test]
+    fn slow_index_vectors() {
+        use super::{slow_index_dispatch as sd, SlowIndex,
+            bool_offset_value as bv,
+            dim_container_is_string as cs,
+            op2_is_unused as ou, null_offset_literal as nl};
+        assert_eq!(sd(0), SlowIndex::Undef);
+        assert_eq!(sd(1), SlowIndex::Null);
+        assert_eq!(sd(2), SlowIndex::False);
+        assert_eq!(sd(3), SlowIndex::True);
+        assert_eq!(sd(5), SlowIndex::Double);
+        assert_eq!(sd(9), SlowIndex::Resource);
+        assert_eq!(sd(7), SlowIndex::Illegal);
+        assert_eq!(bv(true), 1);
+        assert_eq!(bv(false), 0);
+        assert!(cs(6) && ou(0) && !ou(1));
+        assert!(nl().starts_with(b"Using null"));
     }
 }

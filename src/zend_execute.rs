@@ -8116,11 +8116,12 @@ unsafe extern "C" fn zend_binary_assign_op_dim_slow(
     mut opline: *const zend_op,
     mut execute_data: *mut zend_execute_data,
 ) {
-    if (zval_get_type(container) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
-        if (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED {
+    if crate::zend_type_core::dim_container_is_string(
+        zval_get_type(container) as ::core::ffi::c_int,
+    ) {
+        if crate::zend_type_core::op2_is_unused(
+            (*opline).op2_type as ::core::ffi::c_int,
+        ) {
             zend_use_new_element_for_string();
         } else {
             zend_check_string_offset(dim, BP_VAR_RW, execute_data);
@@ -8137,13 +8138,19 @@ unsafe extern "C" fn slow_index_convert(
     mut value: *mut zend_value,
     mut execute_data: *mut zend_execute_data,
 ) -> uint8_t {
-    match zval_get_type(dim) as ::core::ffi::c_int {
-        IS_UNDEF => {
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    match crate::zend_type_core::slow_index_dispatch(
+        zval_get_type(dim) as ::core::ffi::c_int,
+    ) {
+        crate::zend_type_core::SlowIndex::Undef => {
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            ) {
                 zend_gc_addref(&raw mut (*ht).gc);
             }
             _zval_undefined_op2(execute_data);
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            )
                 && zend_gc_delref(&raw mut (*ht).gc) == 0
             {
                 zend_array_destroy(ht);
@@ -8153,13 +8160,17 @@ unsafe extern "C" fn slow_index_convert(
                 return IS_NULL as uint8_t;
             }
         }
-        IS_NULL => {}
-        IS_DOUBLE => {
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+        crate::zend_type_core::SlowIndex::Null => {}
+        crate::zend_type_core::SlowIndex::Double => {
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            ) {
                 zend_gc_addref(&raw mut (*ht).gc);
             }
             (*value).lval = zend_dval_to_lval_safe((*dim).value.dval);
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            )
                 && zend_gc_delref(&raw mut (*ht).gc) == 0
             {
                 zend_array_destroy(ht);
@@ -8170,12 +8181,16 @@ unsafe extern "C" fn slow_index_convert(
             }
             return IS_LONG as uint8_t;
         }
-        IS_RESOURCE => {
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+        crate::zend_type_core::SlowIndex::Resource => {
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            ) {
                 zend_gc_addref(&raw mut (*ht).gc);
             }
             zend_use_resource_as_offset(dim);
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            )
                 && zend_gc_delref(&raw mut (*ht).gc) == 0
             {
                 zend_array_destroy(ht);
@@ -8187,11 +8202,11 @@ unsafe extern "C" fn slow_index_convert(
             (*value).lval = (*(*dim).value.res).handle;
             return IS_LONG as uint8_t;
         }
-        IS_FALSE => {
+        crate::zend_type_core::SlowIndex::False => {
             (*value).lval = 0 as zend_long;
             return IS_LONG as uint8_t;
         }
-        IS_TRUE => {
+        crate::zend_type_core::SlowIndex::True => {
             (*value).lval = 1 as zend_long;
             return IS_LONG as uint8_t;
         }
@@ -8203,7 +8218,7 @@ unsafe extern "C" fn slow_index_convert(
     zend_gc_try_addref(&raw mut (*ht).gc);
     zend_error(
         E_DEPRECATED,
-        b"Using null as an array offset is deprecated, use an empty string instead\0" as *const u8
+        crate::zend_type_core::null_offset_literal().as_ptr()
             as *const ::core::ffi::c_char,
     );
     if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
@@ -8225,13 +8240,19 @@ unsafe extern "C" fn slow_index_convert_w(
     mut value: *mut zend_value,
     mut execute_data: *mut zend_execute_data,
 ) -> uint8_t {
-    match zval_get_type(dim) as ::core::ffi::c_int {
-        IS_UNDEF => {
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+    match crate::zend_type_core::slow_index_dispatch(
+        zval_get_type(dim) as ::core::ffi::c_int,
+    ) {
+        crate::zend_type_core::SlowIndex::Undef => {
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            ) {
                 zend_gc_addref(&raw mut (*ht).gc);
             }
             _zval_undefined_op2(execute_data);
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            )
                 && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
             {
                 if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
@@ -8243,13 +8264,17 @@ unsafe extern "C" fn slow_index_convert_w(
                 return IS_NULL as uint8_t;
             }
         }
-        IS_NULL => {}
-        IS_DOUBLE => {
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+        crate::zend_type_core::SlowIndex::Null => {}
+        crate::zend_type_core::SlowIndex::Double => {
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            ) {
                 zend_gc_addref(&raw mut (*ht).gc);
             }
             (*value).lval = zend_dval_to_lval_safe((*dim).value.dval);
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            )
                 && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
             {
                 if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
@@ -8262,12 +8287,16 @@ unsafe extern "C" fn slow_index_convert_w(
             }
             return IS_LONG as uint8_t;
         }
-        IS_RESOURCE => {
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+        crate::zend_type_core::SlowIndex::Resource => {
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            ) {
                 zend_gc_addref(&raw mut (*ht).gc);
             }
             zend_use_resource_as_offset(dim);
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+            if crate::zend_type_core::array_not_immutable(
+                zval_gc_flags((*ht).gc.u.type_info),
+            )
                 && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
             {
                 if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
@@ -8281,11 +8310,11 @@ unsafe extern "C" fn slow_index_convert_w(
             (*value).lval = (*(*dim).value.res).handle;
             return IS_LONG as uint8_t;
         }
-        IS_FALSE => {
+        crate::zend_type_core::SlowIndex::False => {
             (*value).lval = 0 as zend_long;
             return IS_LONG as uint8_t;
         }
-        IS_TRUE => {
+        crate::zend_type_core::SlowIndex::True => {
             (*value).lval = 1 as zend_long;
             return IS_LONG as uint8_t;
         }
@@ -8297,7 +8326,7 @@ unsafe extern "C" fn slow_index_convert_w(
     zend_gc_try_addref(&raw mut (*ht).gc);
     zend_error(
         E_DEPRECATED,
-        b"Using null as an array offset is deprecated, use an empty string instead\0" as *const u8
+        crate::zend_type_core::null_offset_literal().as_ptr()
             as *const ::core::ffi::c_char,
     );
     if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
