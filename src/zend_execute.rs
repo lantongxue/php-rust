@@ -16987,13 +16987,12 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
         executor_globals.current_execute_data =
             (*execute_data).prev_execute_data as *mut _zend_execute_data;
         i_free_compiled_variables(execute_data);
-        if (call_info & ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t != 0)
+        if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 21))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_object_release((*execute_data).This.value.obj as *mut zend_object);
-        } else if (call_info & ((1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+        } else if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 22)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_object_release(
@@ -17022,26 +17021,25 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
         executor_globals.current_execute_data =
             (*execute_data).prev_execute_data as *mut _zend_execute_data;
         i_free_compiled_variables(execute_data);
-        if (call_info & ((1 as ::core::ffi::c_int) << 20 as ::core::ffi::c_int) as uint32_t != 0)
+        if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 20))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_clean_and_cache_symbol_table((*execute_data).symbol_table);
         }
-        if (call_info & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
+        if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 27))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_free_extra_named_params((*execute_data).extra_named_params);
         }
         zend_vm_stack_free_extra_args_ex(call_info, execute_data as *mut zend_execute_data);
-        if (call_info & ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t != 0)
+        if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 21))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_object_release((*execute_data).This.value.obj as *mut zend_object);
-        } else if (call_info & ((1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int) as uint32_t
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+        } else if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 22)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             zend_object_release(
@@ -17152,7 +17150,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
             (*execute_data).prev_execute_data as *mut _zend_execute_data;
         execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
         zend_vm_stack_free_call_frame_ex(call_info, old_execute_data as *mut zend_execute_data);
-        if call_info & ZEND_CALL_NEEDS_REATTACH as uint32_t != 0 {
+        if crate::zend_type_core::call_info_bit_set(call_info, ZEND_CALL_NEEDS_REATTACH as uint32_t) {
             if (*(*execute_data).func).op_array.last_var > 0 as ::core::ffi::c_int {
                 zend_attach_symbol_table(execute_data as *mut zend_execute_data);
             } else {
@@ -17183,21 +17181,19 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
             != 0) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if (call_info & ((1 as ::core::ffi::c_int) << 20 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+            if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 20)) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 zend_clean_and_cache_symbol_table((*execute_data).symbol_table);
             }
             zend_vm_stack_free_extra_args_ex(call_info, execute_data as *mut zend_execute_data);
-            if (call_info & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t
-                != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+            if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 27)) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 zend_free_extra_named_params((*execute_data).extra_named_params);
             }
         }
-        if (call_info & ((1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int) as uint32_t != 0)
+        if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 22))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -17214,7 +17210,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
             zend_detach_symbol_table(execute_data as *mut zend_execute_data);
             call_info |= ZEND_CALL_NEEDS_REATTACH as uint32_t;
         }
-        if call_info & ZEND_CALL_NEEDS_REATTACH as uint32_t != 0 {
+        if crate::zend_type_core::call_info_bit_set(call_info, ZEND_CALL_NEEDS_REATTACH as uint32_t) {
             old_execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
             while !old_execute_data.is_null() {
                 if !(*old_execute_data).func.is_null()
@@ -22216,7 +22212,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
         (*__z_1).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z_1).u1.type_info = IS_ARRAY as uint32_t;
     }
-    if (call_info & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
+    if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 27))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -22322,7 +22318,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
         executor_globals.current_execute_data =
             (*call).prev_execute_data as *mut _zend_execute_data;
         zend_vm_stack_free_args(call as *mut zend_execute_data);
-        if (call_info & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
+        if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 27))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -22336,11 +22332,11 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
     if execute_data.is_null()
         || (*execute_data).func.is_null()
         || !((*(*execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
-        || call_info & ZEND_CALL_TOP as uint32_t != 0
+        || crate::zend_type_core::call_info_bit_set(call_info, ZEND_CALL_TOP as uint32_t)
     {
         return ZEND_VM_ENTER_BIT as *const zend_op;
     }
-    if (call_info & ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t != 0)
+    if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 21))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -22452,7 +22448,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
         (*__z_1).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z_1).u1.type_info = IS_ARRAY as uint32_t;
     }
-    if (call_info & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
+    if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 27))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -22570,7 +22566,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
         executor_globals.current_execute_data =
             (*call).prev_execute_data as *mut _zend_execute_data;
         zend_vm_stack_free_args(call as *mut zend_execute_data);
-        if (call_info & ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t != 0)
+        if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 27))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -22584,11 +22580,11 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
     if execute_data.is_null()
         || (*execute_data).func.is_null()
         || !((*(*execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
-        || call_info & ZEND_CALL_TOP as uint32_t != 0
+        || crate::zend_type_core::call_info_bit_set(call_info, ZEND_CALL_TOP as uint32_t)
     {
         return ZEND_VM_ENTER_BIT as *const zend_op;
     }
-    if (call_info & ((1 as ::core::ffi::c_int) << 21 as ::core::ffi::c_int) as uint32_t != 0)
+    if (crate::zend_type_core::call_info_bit_set(call_info, (1 as uint32_t) << 21))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
