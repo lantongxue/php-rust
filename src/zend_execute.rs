@@ -5891,10 +5891,15 @@ unsafe extern "C" fn zend_verify_variadic_arg_type(
 #[no_mangle]
 pub unsafe extern "C" fn zend_missing_arg_error(mut execute_data: *const zend_execute_data) {
     let mut ptr: *const zend_execute_data = (*execute_data).prev_execute_data;
-    if !ptr.is_null()
-        && !(*ptr).func.is_null()
-        && (*(*ptr).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
-    {
+    if crate::zend_type_core::verify_arg_caller_user(
+        !ptr.is_null(),
+        !ptr.is_null() && !(*ptr).func.is_null(),
+        if !ptr.is_null() && !(*ptr).func.is_null() {
+            (*(*ptr).func).common.type_0 as ::core::ffi::c_int
+        } else {
+            1
+        },
+    ) {
         zend_throw_error(
             zend_ce_argument_count_error as *mut zend_class_entry,
             b"Too few arguments to function %s%s%s(), %d passed in %s on line %d and %s %d expected\0"
@@ -5905,23 +5910,20 @@ pub unsafe extern "C" fn zend_missing_arg_error(mut execute_data: *const zend_ex
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
-            if !(*(*execute_data).func).common.scope.is_null() {
-                b"::\0" as *const u8 as *const ::core::ffi::c_char
-            } else {
-                b"\0" as *const u8 as *const ::core::ffi::c_char
-            },
+            crate::zend_type_core::missing_arg_scope_separator(
+                !(*(*execute_data).func).common.scope.is_null(),
+            )
+            .as_ptr() as *const ::core::ffi::c_char,
             &raw mut (*(*(*execute_data).func).common.function_name).val
                 as *mut ::core::ffi::c_char,
             (*execute_data).This.u2.num_args,
             &raw mut (*(*(*ptr).func).op_array.filename).val as *mut ::core::ffi::c_char,
             (*(*ptr).opline).lineno,
-            if (*(*execute_data).func).common.required_num_args
-                == (*(*execute_data).func).common.num_args
-            {
-                b"exactly\0" as *const u8 as *const ::core::ffi::c_char
-            } else {
-                b"at least\0" as *const u8 as *const ::core::ffi::c_char
-            },
+            crate::zend_type_core::missing_arg_expected_literal(
+                (*(*execute_data).func).common.required_num_args,
+                (*(*execute_data).func).common.num_args,
+            )
+            .as_ptr() as *const ::core::ffi::c_char,
             (*(*execute_data).func).common.required_num_args,
         );
     } else {
@@ -5935,21 +5937,18 @@ pub unsafe extern "C" fn zend_missing_arg_error(mut execute_data: *const zend_ex
             } else {
                 b"\0" as *const u8 as *const ::core::ffi::c_char
             },
-            if !(*(*execute_data).func).common.scope.is_null() {
-                b"::\0" as *const u8 as *const ::core::ffi::c_char
-            } else {
-                b"\0" as *const u8 as *const ::core::ffi::c_char
-            },
+            crate::zend_type_core::missing_arg_scope_separator(
+                !(*(*execute_data).func).common.scope.is_null(),
+            )
+            .as_ptr() as *const ::core::ffi::c_char,
             &raw mut (*(*(*execute_data).func).common.function_name).val
                 as *mut ::core::ffi::c_char,
             (*execute_data).This.u2.num_args,
-            if (*(*execute_data).func).common.required_num_args
-                == (*(*execute_data).func).common.num_args
-            {
-                b"exactly\0" as *const u8 as *const ::core::ffi::c_char
-            } else {
-                b"at least\0" as *const u8 as *const ::core::ffi::c_char
-            },
+            crate::zend_type_core::missing_arg_expected_literal(
+                (*(*execute_data).func).common.required_num_args,
+                (*(*execute_data).func).common.num_args,
+            )
+            .as_ptr() as *const ::core::ffi::c_char,
             (*(*execute_data).func).common.required_num_args,
         );
     };
@@ -5997,11 +5996,10 @@ pub unsafe extern "C" fn zend_verify_never_error(mut zf: *const zend_function) {
         b"%s(): never-returning %s must not implicitly return\0" as *const u8
             as *const ::core::ffi::c_char,
         &raw mut (*func_name).val as *mut ::core::ffi::c_char,
-        if !(*zf).common.scope.is_null() {
-            b"method\0" as *const u8 as *const ::core::ffi::c_char
-        } else {
-            b"function\0" as *const u8 as *const ::core::ffi::c_char
-        },
+        crate::zend_type_core::never_error_kind_literal(
+            !(*zf).common.scope.is_null(),
+        )
+        .as_ptr() as *const ::core::ffi::c_char,
     );
     zend_string_release(func_name as *mut zend_string);
 }
@@ -6013,16 +6011,16 @@ unsafe extern "C" fn zend_check_class_constant_type(
     mut c: *const zend_class_constant,
     mut constant: *mut zval,
 ) -> bool {
-    if ((*c).type_0.type_mask & (1 as uint32_t) << zval_get_type(constant) as ::core::ffi::c_int
-        != 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::type_mask_direct_match(
+        (*c).type_0.type_mask,
+        zval_get_type(constant) as ::core::ffi::c_int,
+    ) {
         return 1 as ::core::ffi::c_int != 0;
     }
-    if ((*c).type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t & MAY_BE_STATIC as uint32_t != 0
-        || (*c).type_0.type_mask & _ZEND_TYPE_KIND_MASK as uint32_t != 0 as uint32_t)
-        && zval_get_type(constant) as ::core::ffi::c_int == IS_OBJECT
-        && zend_check_and_resolve_property_or_class_constant_class_type(
+    if crate::zend_type_core::class_const_class_check_applies(
+        (*c).type_0.type_mask,
+        zval_get_type(constant) as ::core::ffi::c_int,
+    ) && zend_check_and_resolve_property_or_class_constant_class_type(
             (*c).ce,
             (*c).type_0,
             (*(*constant).value.obj).ce,

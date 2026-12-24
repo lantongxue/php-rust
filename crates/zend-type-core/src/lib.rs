@@ -4930,6 +4930,43 @@ pub fn recv_arg_type_check(mask: u32) -> bool {
     mask & ((1 << 25) - 1) != 0
 }
 
+
+/// zend_execute.c missing-arg/class-const decisions:
+/// scope separator and exactly/at-least wording,
+/// never-returning method/function wording; class
+/// constant types match directly, or via static/kind
+/// class check for objects.
+pub fn missing_arg_scope_separator(scope_present: bool)
+    -> &'static [u8] {
+    if scope_present {
+        b"::\0"
+    } else {
+        b"\0"
+    }
+}
+pub fn missing_arg_expected_literal(required: u32,
+    num_args: u32) -> &'static [u8] {
+    if required == num_args {
+        b"exactly\0"
+    } else {
+        b"at least\0"
+    }
+}
+pub fn never_error_kind_literal(scope_present: bool)
+    -> &'static [u8] {
+    if scope_present {
+        b"method\0"
+    } else {
+        b"function\0"
+    }
+}
+pub fn class_const_class_check_applies(mask: u32,
+    ztype: i32) -> bool {
+    (type_mask_may_be_static(mask)
+        || type_mask_has_kind(mask))
+        && ztype == 8
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7381,5 +7418,21 @@ mod tests {
         assert!(rr(true, true) && !rr(true, false));
         assert!(ir(true, true) && !ir(true, false));
         assert!(rc(16) && !rc(1 << 25));
+    }
+
+    #[test]
+    fn missing_arg_const_vectors() {
+        use super::{missing_arg_scope_separator as ss,
+            missing_arg_expected_literal as el,
+            never_error_kind_literal as nk,
+            class_const_class_check_applies as ca};
+        assert_eq!(ss(true), &b"::\0"[..]);
+        assert_eq!(ss(false), &b"\0"[..]);
+        assert_eq!(el(2, 2), &b"exactly\0"[..]);
+        assert_eq!(el(1, 3), &b"at least\0"[..]);
+        assert_eq!(nk(true), &b"method\0"[..]);
+        assert_eq!(nk(false), &b"function\0"[..]);
+        assert!(ca(1 << 15, 8) && ca(1 << 24, 8));
+        assert!(!ca(1 << 15, 7) && !ca(16, 8));
     }
 }
