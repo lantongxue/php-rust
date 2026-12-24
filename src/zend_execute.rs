@@ -13848,16 +13848,17 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
             if zval_get_type(arg) as ::core::ffi::c_int == IS_UNDEF {
                 let mut opline: *mut zend_op =
                     (*op_array).opcodes.offset(i as isize) as *mut zend_op;
-                if ((*opline).opcode as ::core::ffi::c_int == 64 as ::core::ffi::c_int)
-                    as ::core::ffi::c_int as ::core::ffi::c_long
-                    != 0
-                {
+                if crate::zend_type_core::opcode_is_recv_init(
+                    (*opline).opcode as i32,
+                ) {
                     let mut default_value: *mut zval = (opline as *mut ::core::ffi::c_char)
                         .offset((*opline).op2.constant as int32_t as isize)
                         as *mut zval;
-                    if (*default_value).u1.type_info & Z_TYPE_MASK as uint32_t
-                        == IS_CONSTANT_AST as uint32_t
-                    {
+                    if crate::zend_type_core::default_is_constant_ast(
+                        (*default_value).u1.type_info,
+                        Z_TYPE_MASK as uint32_t,
+                        IS_CONSTANT_AST as uint32_t,
+                    ) {
                         if if (*op_array).run_time_cache__ptr as uintptr_t
                             & 1 as ::core::ffi::c_long as uintptr_t
                             != 0
@@ -13914,11 +13915,10 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                             let mut ret: zend_result =
                                 zval_update_constant_ex(&raw mut tmp, (*fbc).op_array.scope);
                             end_fake_frame(call, old);
-                            if (ret as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
-                                as ::core::ffi::c_int
-                                as ::core::ffi::c_long
-                                != 0
-                            {
+                            if crate::zend_type_core::result_is_failure(
+                                ret as i32,
+                                FAILURE as i32,
+                            ) {
                                 zval_ptr_dtor_nogc(&raw mut tmp);
                                 return FAILURE;
                             }
@@ -13965,7 +13965,10 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
         }
         return SUCCESS;
     } else {
-        if (*fbc).common.fn_flags & ZEND_ACC_USER_ARG_INFO as uint32_t != 0 {
+        if crate::zend_type_core::fn_flag_bit_set(
+            (*fbc).common.fn_flags,
+            ZEND_ACC_USER_ARG_INFO as uint32_t,
+        ) {
             return SUCCESS;
         }
         let mut num_args_0: uint32_t = (*call).This.u2.num_args;
@@ -13977,7 +13980,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                 let mut arg_info: *mut zend_internal_arg_info =
                     (*fbc).internal_function.arg_info.offset(i_0 as isize)
                         as *mut zend_internal_arg_info;
-                if i_0 < (*fbc).common.required_num_args {
+                if crate::zend_type_core::undef_arg_required(i_0, (*fbc).common.required_num_args) {
                     let mut old_1: *mut zend_execute_data =
                         start_fake_frame(call, ::core::ptr::null::<zend_op>());
                     zend_argument_error(

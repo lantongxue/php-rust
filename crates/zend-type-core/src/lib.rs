@@ -5659,6 +5659,27 @@ pub fn arg_offset_cacheable(func_type: i32,
         && (refcount_null || fn_flags & closure_bit == 0)
 }
 
+
+/// zend_execute.c undef-args decisions: opcode 64
+/// (RECV_INIT) carries a default value; constant-AST
+/// defaults need update; internal required args
+/// below required_num_args error when undef.
+pub fn opcode_is_recv_init(opcode: i32) -> bool {
+    opcode == 64
+}
+pub fn default_is_constant_ast(type_info: u32,
+    type_mask: u32, ast_type: u32) -> bool {
+    type_info & type_mask == ast_type
+}
+pub fn undef_arg_required(index: u32,
+    required_num_args: u32) -> bool {
+    index < required_num_args
+}
+pub fn result_is_failure(ret: i32,
+    failure: i32) -> bool {
+    ret == failure
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8507,5 +8528,18 @@ mod tests {
         assert!(ac(2, 2, false, 0, 0x8));
         assert!(!ac(2, 2, false, 0x8, 0x8));
         assert!(!ac(1, 2, true, 0, 0x8));
+    }
+
+    #[test]
+    fn undef_args_vectors() {
+        use super::{opcode_is_recv_init as ri,
+            default_is_constant_ast as ca,
+            undef_arg_required as ur,
+            result_is_failure as rf};
+        assert!(ri(64) && !ri(63));
+        assert!(ca(0x1f, 0xf, 0xf));
+        assert!(!ca(0x16, 0xf, 0xf));
+        assert!(ur(0, 1) && !ur(1, 1));
+        assert!(rf(-1, -1) && !rf(0, -1));
     }
 }
