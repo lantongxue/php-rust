@@ -32006,7 +32006,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -32024,7 +32024,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -32037,7 +32037,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -37697,7 +37697,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -37715,7 +37715,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -37728,7 +37728,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -38925,7 +38925,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -38943,7 +38943,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -38956,7 +38956,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -43551,7 +43551,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CONST_UNUSED_HANDLER(
                     as *mut zval;
                 let mut __s_0: *mut zend_string = (*(*(*op1).value.obj).ce).name;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_0).gc);
@@ -43977,7 +43977,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -43995,7 +43995,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -44008,7 +44008,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -45173,7 +45173,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -45191,7 +45191,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -45204,7 +45204,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -53782,7 +53782,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
                 as *mut zval;
             let mut __s_0: *mut zend_string = (*scope).name;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-            if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_0).gc);
@@ -53812,7 +53812,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
                 as *mut zval;
             let mut __s_1: *mut zend_string = (*(*scope).c2rust_unnamed.parent).name;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-            if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_1).gc);
@@ -53830,7 +53830,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
                 as *mut zval;
             let mut __s_2: *mut zend_string = (*called_scope).name;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-            if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_2).gc);
@@ -53940,7 +53940,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -53958,7 +53958,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -53971,7 +53971,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -55912,7 +55912,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -55930,7 +55930,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -55943,7 +55943,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -57943,7 +57943,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -57961,7 +57961,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -57974,7 +57974,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -59944,7 +59944,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -59962,7 +59962,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -59975,7 +59975,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -62340,7 +62340,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_TMPVAR_UNUSED_HANDLER(
                     as *mut zval;
                 let mut __s_0: *mut zend_string = (*(*(*op1).value.obj).ce).name;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_0).gc);
@@ -62496,7 +62496,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -62514,7 +62514,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -62527,7 +62527,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -63654,7 +63654,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -63672,7 +63672,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -63685,7 +63685,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -108492,7 +108492,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_UNUSED_HANDLER(
                 as *mut zval;
             let mut __s_0: *mut zend_string = (*scope).name;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-            if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_0).gc);
@@ -108522,7 +108522,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_UNUSED_HANDLER(
                 as *mut zval;
             let mut __s_1: *mut zend_string = (*(*scope).c2rust_unnamed.parent).name;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-            if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_1).gc);
@@ -108540,7 +108540,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_UNUSED_HANDLER(
                 as *mut zval;
             let mut __s_2: *mut zend_string = (*called_scope).name;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-            if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_2).gc);
@@ -122545,7 +122545,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
                     as *mut zval;
                 let mut __s_0: *mut zend_string = (*(*(*op1).value.obj).ce).name;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_0).gc);
@@ -122605,7 +122605,7 @@ unsafe extern "C" fn ZEND_GET_CALLED_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
             as *mut zval;
         let mut __s_0: *mut zend_string = (*(*execute_data).This.value.ce).name;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-        if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+        if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
             zend_gc_addref(&raw mut (*__s_0).gc);
@@ -133051,7 +133051,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_CV_HANDLER(
                 as *mut zval;
             let mut __s_0: *mut zend_string = (*scope).name;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-            if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_0).gc);
@@ -133081,7 +133081,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_CV_HANDLER(
                 as *mut zval;
             let mut __s_1: *mut zend_string = (*(*scope).c2rust_unnamed.parent).name;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-            if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_1).gc);
@@ -133099,7 +133099,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_CV_HANDLER(
                 as *mut zval;
             let mut __s_2: *mut zend_string = (*called_scope).name;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
-            if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+            if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
                 zend_gc_addref(&raw mut (*__s_2).gc);
@@ -133696,7 +133696,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -133714,7 +133714,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -133727,7 +133727,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -141691,7 +141691,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -141709,7 +141709,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -141722,7 +141722,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -146057,7 +146057,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -146075,7 +146075,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -146088,7 +146088,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -153793,7 +153793,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -153811,7 +153811,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -153824,7 +153824,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -161987,7 +161987,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CV_UNUSED_HANDLER(
                     as *mut zval;
                 let mut __s_0: *mut zend_string = (*(*(*op1).value.obj).ce).name;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
-                if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_0).gc);
@@ -162185,7 +162185,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -162203,7 +162203,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -162216,7 +162216,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -170157,7 +170157,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
                 let mut __s_0: *mut zend_string = op2_str_0;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info =
-                    (if zval_gc_flags((*__s_0).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX
@@ -170175,7 +170175,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
                     as *mut zval;
                 let mut __s_1: *mut zend_string = op1_str_0;
                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
-                if zval_gc_flags((*__s_1).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
                     zend_gc_addref(&raw mut (*__s_1).gc);
@@ -170188,7 +170188,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
                 let mut __s_2: *mut zend_string = op1_str_0;
                 (*__z_2).value.str_0 = __s_2 as *mut zend_string;
                 (*__z_2).u1.type_info =
-                    (if zval_gc_flags((*__s_2).gc.u.type_info) & IS_STR_INTERNED as uint32_t != 0 {
+                    (if crate::zend_type_core::str_gc_is_interned(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
                         IS_INTERNED_STRING_EX
                     } else {
                         IS_STRING_EX

@@ -9027,4 +9027,10 @@ mod tests {
         assert!(crate::type_info_has_flags(0x8006));
         assert!(!crate::type_info_has_flags(6));
     }
+
+    #[test]
+    fn str_gc_interned_variants_cases() {
+        assert!(crate::str_gc_is_interned(0xff, 0x80));
+        assert!(!crate::str_gc_is_interned(0x7f, 0x80));
+    }
 }
