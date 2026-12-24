@@ -5968,6 +5968,11 @@ pub fn bool_result_is_true(result: i32) -> bool {
 pub fn ptr_is_absent(is_null: bool) -> bool {
     is_null
 }
+
+/// Non-null pointer presence test (is_null passed in).
+pub fn ptr_is_present(is_null: bool) -> bool {
+    !is_null
+}
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9069,5 +9074,11 @@ mod tests {
     fn ptr_is_absent_cases() {
         assert!(crate::ptr_is_absent(true));
         assert!(!crate::ptr_is_absent(false));
+    }
+
+    #[test]
+    fn ptr_is_present_cases() {
+        assert!(crate::ptr_is_present(false));
+        assert!(!crate::ptr_is_present(true));
     }
 }
