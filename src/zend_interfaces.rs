@@ -1945,7 +1945,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -1991,7 +1991,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2005,7 +2005,7 @@ unsafe extern "C" fn zend_hash_str_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_str_find(ht, str, len);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2408,21 +2408,21 @@ pub unsafe extern "C" fn zend_call_method(
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
     }
-    if obj_ce.is_null() {
-        obj_ce = (if !object.is_null() {
+    if crate::zend_type_core::ptr_is_absent(obj_ce.is_null()) {
+        obj_ce = (if crate::zend_type_core::ptr_is_present(object.is_null()) {
             (*object).ce
         } else {
             ::core::ptr::null_mut::<zend_class_entry>()
         }) as *mut zend_class_entry;
     }
-    if fn_proxy.is_null() || (*fn_proxy).is_null() {
-        if !obj_ce.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(fn_proxy.is_null()) || crate::zend_type_core::ptr_is_absent((*fn_proxy).is_null()) {
+        if crate::zend_type_core::ptr_is_present(obj_ce.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             fn_0 = zend_hash_str_find_ptr_lc(
                 &raw mut (*obj_ce).function_table,
                 function_name,
                 function_name_len,
             ) as *mut zend_function;
-            if fn_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(fn_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_error_noreturn(
                     E_CORE_ERROR,
                     b"Couldn't find implementation for method %s::%s\0" as *const u8
@@ -2433,7 +2433,7 @@ pub unsafe extern "C" fn zend_call_method(
             }
         } else {
             fn_0 = zend_fetch_function_str(function_name, function_name_len);
-            if fn_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent(fn_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_error_noreturn(
                     E_CORE_ERROR,
                     b"Couldn't find implementation for function %s\0" as *const u8
@@ -2442,13 +2442,13 @@ pub unsafe extern "C" fn zend_call_method(
                 );
             }
         }
-        if !fn_proxy.is_null() {
+        if crate::zend_type_core::ptr_is_present(fn_proxy.is_null()) {
             *fn_proxy = fn_0;
         }
     } else {
         fn_0 = *fn_proxy;
     }
-    if !object.is_null() {
+    if crate::zend_type_core::ptr_is_present(object.is_null()) {
         called_scope = (*object).ce as *mut zend_class_entry;
     } else {
         called_scope = obj_ce;
@@ -2492,7 +2492,7 @@ unsafe extern "C" fn zend_user_it_dtor(mut _iter: *mut zend_object_iterator) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_user_it_valid(mut _iter: *mut zend_object_iterator) -> zend_result {
-    if !_iter.is_null() {
+    if crate::zend_type_core::ptr_is_present(_iter.is_null()) {
         let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
         let mut object: *mut zval = &raw mut (*iter).it.data;
         let mut more: zval = _zval_struct {
@@ -2735,7 +2735,7 @@ pub unsafe extern "C" fn zend_user_it_get_new_iterator(
     } else {
         ::core::ptr::null_mut::<zend_class_entry>()
     }) as *mut zend_class_entry;
-    if ce_it.is_null()
+    if crate::zend_type_core::ptr_is_absent(ce_it.is_null())
         || (*ce_it).get_iterator.is_none()
         || (*ce_it).get_iterator
             == Some(
@@ -2748,13 +2748,13 @@ pub unsafe extern "C" fn zend_user_it_get_new_iterator(
             )
             && iterator.value.obj == (*object).value.obj
     {
-        if executor_globals.exception.is_null() {
+        if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
             zend_throw_exception_ex(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 0 as zend_long,
                 b"Objects returned by %s::getIterator() must be traversable or implement interface Iterator\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if !ce.is_null() {
+                if crate::zend_type_core::ptr_is_present(ce.is_null()) {
                     &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char
                 } else {
                     &raw mut (*(*(*(*object).value.obj).ce).name).val
@@ -2935,7 +2935,7 @@ unsafe extern "C" fn zend_implement_aggregate(
                     ) -> *mut zend_object_iterator,
             )
     {
-        if (*class_type).c2rust_unnamed.parent.is_null()
+        if crate::zend_type_core::ptr_is_absent((*class_type).c2rust_unnamed.parent.is_null())
             || (*(*class_type).c2rust_unnamed.parent).get_iterator != (*class_type).get_iterator
         {
             return SUCCESS as ::core::ffi::c_int;
@@ -3113,7 +3113,7 @@ unsafe extern "C" fn zend_implement_iterator(
                     ) -> *mut zend_object_iterator,
             )
     {
-        if (*class_type).c2rust_unnamed.parent.is_null()
+        if crate::zend_type_core::ptr_is_absent((*class_type).c2rust_unnamed.parent.is_null())
             || (*(*class_type).c2rust_unnamed.parent).get_iterator != (*class_type).get_iterator
         {
             return SUCCESS as ::core::ffi::c_int;
@@ -3345,7 +3345,7 @@ pub unsafe extern "C" fn zend_user_serialize(
         zval_ptr_dtor(&raw mut retval);
     }
     if result as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
-        && executor_globals.exception.is_null()
+        && crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
     {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3393,7 +3393,7 @@ pub unsafe extern "C" fn zend_user_unserialize(
         &raw mut zdata,
     );
     zval_ptr_dtor(&raw mut zdata);
-    if !executor_globals.exception.is_null() {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     } else {
         return SUCCESS as ::core::ffi::c_int;
@@ -3403,7 +3403,7 @@ unsafe extern "C" fn zend_implement_serializable(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    if !(*class_type).c2rust_unnamed.parent.is_null()
+    if crate::zend_type_core::ptr_is_present((*class_type).c2rust_unnamed.parent.is_null())
         && ((*(*class_type).c2rust_unnamed.parent).serialize.is_some()
             || (*(*class_type).c2rust_unnamed.parent).unserialize.is_some())
         && !zend_class_implements_interface(
@@ -3454,7 +3454,7 @@ unsafe extern "C" fn zend_implement_serializable(
             >;
     }
     if (*class_type).ce_flags & ZEND_ACC_EXPLICIT_ABSTRACT_CLASS as uint32_t == 0
-        && ((*class_type).__serialize.is_null() || (*class_type).__unserialize.is_null())
+        && (crate::zend_type_core::ptr_is_absent((*class_type).__serialize.is_null()) || crate::zend_type_core::ptr_is_absent((*class_type).__unserialize.is_null()))
     {
         zend_error(
             E_DEPRECATED,
@@ -3462,7 +3462,7 @@ unsafe extern "C" fn zend_implement_serializable(
                 as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
         );
-        if !executor_globals.exception.is_null() {
+        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zend_exception_uncaught_error(
                 b"During inheritance of %s, while implementing Serializable\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -3565,7 +3565,7 @@ pub unsafe extern "C" fn zend_create_internal_iterator_zval(
             obj as *mut zval,
             0 as ::core::ffi::c_int,
         ) as *mut zend_object_iterator;
-    if iter.is_null() {
+    if crate::zend_type_core::ptr_is_absent(iter.is_null()) {
         return FAILURE;
     }
     let mut intern: *mut zend_internal_iterator =
@@ -3579,7 +3579,7 @@ pub unsafe extern "C" fn zend_create_internal_iterator_zval(
 }
 unsafe extern "C" fn zend_internal_iterator_free(mut obj: *mut zend_object) {
     let mut intern: *mut zend_internal_iterator = obj as *mut zend_internal_iterator;
-    if !(*intern).iter.is_null() {
+    if crate::zend_type_core::ptr_is_present((*intern).iter.is_null()) {
         zend_iterator_dtor((*intern).iter as *mut zend_object_iterator);
     }
     zend_object_std_dtor(&raw mut (*intern).std);
@@ -3588,7 +3588,7 @@ unsafe extern "C" fn zend_internal_iterator_fetch(
     mut This: *mut zval,
 ) -> *mut zend_internal_iterator {
     let mut intern: *mut zend_internal_iterator = (*This).value.obj as *mut zend_internal_iterator;
-    if (*intern).iter.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*intern).iter.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"The InternalIterator object has not been properly initialized\0" as *const u8
@@ -3608,7 +3608,7 @@ unsafe extern "C" fn zend_internal_iterator_ensure_rewound(
             (*(*iter).funcs).rewind.expect("non-null function pointer")(
                 iter as *mut zend_object_iterator,
             );
-            if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
                 return FAILURE;
@@ -3641,7 +3641,7 @@ pub unsafe extern "C" fn zim_InternalIterator_current(
     }
     let mut intern: *mut zend_internal_iterator =
         zend_internal_iterator_fetch(&raw mut (*execute_data).This);
-    if intern.is_null() {
+    if crate::zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
     }
     if zend_internal_iterator_ensure_rewound(intern) as ::core::ffi::c_int
@@ -3654,7 +3654,7 @@ pub unsafe extern "C" fn zim_InternalIterator_current(
         .expect("non-null function pointer")(
         (*intern).iter as *mut zend_object_iterator
     ) as *mut zval;
-    if !data.is_null() {
+    if crate::zend_type_core::ptr_is_present(data.is_null()) {
         let mut _z3: *mut zval = data;
         if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
             if ((*_z3).u1.type_info & 0xff as uint32_t == 10 as uint32_t) as ::core::ffi::c_int
@@ -3692,7 +3692,7 @@ pub unsafe extern "C" fn zim_InternalIterator_key(
     }
     let mut intern: *mut zend_internal_iterator =
         zend_internal_iterator_fetch(&raw mut (*execute_data).This);
-    if intern.is_null() {
+    if crate::zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
     }
     if zend_internal_iterator_ensure_rewound(intern) as ::core::ffi::c_int
@@ -3728,7 +3728,7 @@ pub unsafe extern "C" fn zim_InternalIterator_next(
     }
     let mut intern: *mut zend_internal_iterator =
         zend_internal_iterator_fetch(&raw mut (*execute_data).This);
-    if intern.is_null() {
+    if crate::zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
     }
     if zend_internal_iterator_ensure_rewound(intern) as ::core::ffi::c_int
@@ -3755,7 +3755,7 @@ pub unsafe extern "C" fn zim_InternalIterator_valid(
     }
     let mut intern: *mut zend_internal_iterator =
         zend_internal_iterator_fetch(&raw mut (*execute_data).This);
-    if intern.is_null() {
+    if crate::zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
     }
     if zend_internal_iterator_ensure_rewound(intern) as ::core::ffi::c_int
@@ -3789,7 +3789,7 @@ pub unsafe extern "C" fn zim_InternalIterator_rewind(
     }
     let mut intern: *mut zend_internal_iterator =
         zend_internal_iterator_fetch(&raw mut (*execute_data).This);
-    if intern.is_null() {
+    if crate::zend_type_core::ptr_is_absent(intern.is_null()) {
         return;
     }
     (*intern).rewind_called = 1 as ::core::ffi::c_int != 0;

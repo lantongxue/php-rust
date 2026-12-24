@@ -2126,7 +2126,7 @@ unsafe extern "C" fn zend_string_falloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ret;
     }
@@ -2238,7 +2238,7 @@ unsafe extern "C" fn zend_string_frealloc(
             } else {
                 1 as ::core::ffi::c_int
             }) != 0
-                && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
             {
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -2253,7 +2253,7 @@ unsafe extern "C" fn zend_string_frealloc(
     } else {
         1 as ::core::ffi::c_int
     }) != 0
-        && ret.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+        && crate::zend_type_core::ptr_is_absent(ret.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
     {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2350,7 +2350,7 @@ unsafe extern "C" fn zend_hash_next_index_insert_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_next_index_insert(ht, &raw mut tmp);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2363,7 +2363,7 @@ unsafe extern "C" fn zend_hash_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find(ht, key);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -2568,7 +2568,7 @@ unsafe extern "C" fn validate_allow_dynamic_properties(
             Some(f) => f.as_ptr() as *const ::core::ffi::c_char,
             None => ::core::ptr::null::<::core::ffi::c_char>(),
         };
-    if !msg.is_null() {
+    if crate::zend_type_core::ptr_is_present(msg.is_null()) {
         return zend_strpprintf(
             0 as size_t,
             msg,
@@ -2590,7 +2590,7 @@ unsafe extern "C" fn validate_attribute(
             Some(f) => f.as_ptr() as *const ::core::ffi::c_char,
             None => ::core::ptr::null::<::core::ffi::c_char>(),
         };
-    if !msg.is_null() {
+    if crate::zend_type_core::ptr_is_present(msg.is_null()) {
         return zend_strpprintf(
             0 as size_t,
             msg,
@@ -2978,7 +2978,7 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
         }
         return;
     }
-    if !message.is_null() {
+    if crate::zend_type_core::ptr_is_present(message.is_null()) {
         let mut __z_1: *mut zval = &raw mut value;
         let mut __s: *mut zend_string = message;
         (*__z_1).value.str_0 = __s as *mut zend_string;
@@ -2998,10 +2998,10 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
-    if !since.is_null() {
+    if crate::zend_type_core::ptr_is_present(since.is_null()) {
         let mut __z_2: *mut zval = &raw mut value;
         let mut __s_0: *mut zend_string = since;
         (*__z_2).value.str_0 = __s_0 as *mut zend_string;
@@ -3021,7 +3021,7 @@ pub unsafe extern "C" fn zim_Deprecated___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
 }
@@ -3031,7 +3031,7 @@ unsafe extern "C" fn validate_nodiscard(
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
     let mut prop_info_name: *const zend_string = compiler_globals.context.active_property_info_name;
-    if crate::zend_type_core::nodiscard_rejected(!prop_info_name.is_null()) {
+    if crate::zend_type_core::nodiscard_rejected(crate::zend_type_core::ptr_is_present(prop_info_name.is_null())) {
         return zend_string_init(
             crate::zend_type_core::nodiscard_format().as_ptr()
                 as *const ::core::ffi::c_char,
@@ -3117,7 +3117,7 @@ pub unsafe extern "C" fn zim_NoDiscard___construct(
         }
         return;
     }
-    if !message.is_null() {
+    if crate::zend_type_core::ptr_is_present(message.is_null()) {
         let mut __z_0: *mut zval = &raw mut value;
         let mut __s: *mut zend_string = message;
         (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -3137,7 +3137,7 @@ pub unsafe extern "C" fn zim_NoDiscard___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return;
     }
 }
@@ -3146,7 +3146,7 @@ unsafe extern "C" fn get_attribute(
     mut lcname: *mut zend_string,
     mut offset: uint32_t,
 ) -> *mut zend_attribute {
-    if !attributes.is_null() {
+    if crate::zend_type_core::ptr_is_present(attributes.is_null()) {
         let mut attr: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
         let mut __ht: *const HashTable = attributes;
         let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -3184,7 +3184,7 @@ unsafe extern "C" fn get_attribute_str(
     mut len: size_t,
     mut offset: uint32_t,
 ) -> *mut zend_attribute {
-    if !attributes.is_null() {
+    if crate::zend_type_core::ptr_is_present(attributes.is_null()) {
         let mut attr: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
         let mut __ht: *const HashTable = attributes;
         let mut _idx: zend_ulong = 0 as zend_ulong;
@@ -3304,7 +3304,7 @@ pub unsafe extern "C" fn zend_get_attribute_object(
 ) -> zend_result {
     let mut current_block: u64;
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
-    if !filename.is_null() {
+    if crate::zend_type_core::ptr_is_present(filename.is_null()) {
         let mut dummy_func: zend_function = _zend_function { type_0: 0 };
         let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
         memset(
@@ -3557,7 +3557,7 @@ pub unsafe extern "C" fn zend_get_attribute_object(
                     .name
                     .is_null(),
                 ) {
-                    if named_params.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(named_params.is_null()) {
                         named_params = if 0 != 0 {
                             if 0 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
                                 _zend_new_array_0()
@@ -3602,10 +3602,10 @@ pub unsafe extern "C" fn zend_get_attribute_object(
         i_0 = i_0.wrapping_add(1);
     }
     _efree(args as *mut ::core::ffi::c_void);
-    if !named_params.is_null() {
+    if crate::zend_type_core::ptr_is_present(named_params.is_null()) {
         zend_array_destroy(named_params);
     }
-    if !filename.is_null() {
+    if crate::zend_type_core::ptr_is_present(filename.is_null()) {
         executor_globals.current_execute_data =
             (*call).prev_execute_data as *mut _zend_execute_data;
         zend_vm_stack_free_call_frame(call);
@@ -3680,7 +3680,7 @@ unsafe extern "C" fn attr_free(mut v: *mut zval) {
     let mut persistent: bool = crate::zend_type_core::attribute_persistent((*attr).flags);
     zend_string_release((*attr).name as *mut zend_string);
     zend_string_release((*attr).lcname as *mut zend_string);
-    if !(*attr).validation_error.is_null() {
+    if crate::zend_type_core::ptr_is_present((*attr).validation_error.is_null()) {
         zend_string_release((*attr).validation_error as *mut zend_string);
     }
     let mut i: uint32_t = 0 as uint32_t;
@@ -3723,7 +3723,7 @@ pub unsafe extern "C" fn zend_add_attribute(
     mut lineno: uint32_t,
 ) -> *mut zend_attribute {
     let mut persistent: bool = crate::zend_type_core::attribute_persistent(flags);
-    if (*attributes).is_null() {
+    if crate::zend_type_core::ptr_is_absent((*attributes).is_null()) {
         *attributes = (if persistent as ::core::ffi::c_int != 0 {
             __zend_malloc(::core::mem::size_of::<HashTable>() as size_t)
         } else if 0 != 0 {
@@ -6522,7 +6522,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 13513313485015141255;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -6564,14 +6564,14 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
-    return if !(*str).s.is_null() {
+    return if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
         (*(*str).s).len
     } else {
         0 as size_t
@@ -6579,7 +6579,7 @@ unsafe extern "C" fn smart_str_get_len(mut str: *mut smart_str) -> size_t {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_trim_to_size_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() && (*str).a > (*(*str).s).len {
+    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) && (*str).a > (*(*str).s).len {
         (*str).s = zend_string_realloc((*str).s as *mut zend_string, (*(*str).s).len, persistent)
             as *mut zend_string;
         (*str).a = (*(*str).s).len;
@@ -6590,7 +6590,7 @@ unsafe extern "C" fn smart_str_extract_ex(
     mut str: *mut smart_str,
     mut persistent: bool,
 ) -> *mut zend_string {
-    if !(*str).s.is_null() {
+    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
         let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         smart_str_0(str);
         smart_str_trim_to_size_ex(str, persistent);

@@ -1624,7 +1624,7 @@ unsafe extern "C" fn zend_observer_fcall_install(mut execute_data: *mut zend_exe
     >(ZEND_OBSERVER_NOT_OBSERVED);
     let mut has_handlers: bool = false_0 != 0;
     let mut element: *mut zend_llist_element = (*list).head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut init: zend_observer_fcall_init = None;
         memcpy(
             &raw mut init as *mut ::core::ffi::c_void,
@@ -2018,7 +2018,7 @@ pub unsafe extern "C" fn zend_observer_fcall_end_all() {
     let mut original_execute_data: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     executor_globals.current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
-    while !execute_data.is_null() {
+    while crate::zend_type_core::ptr_is_present(execute_data.is_null()) {
         executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
         call_end_observers(execute_data, ::core::ptr::null_mut::<zval>());
         execute_data = *prev_observed_frame(execute_data);
@@ -2044,7 +2044,7 @@ pub unsafe extern "C" fn _zend_observer_function_declared_notify(
         return;
     }
     let mut element: *mut zend_llist_element = zend_observer_function_declared_callbacks.head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut callback: zend_observer_function_declared_cb = *(&raw mut (*element).data
             as *mut ::core::ffi::c_char
             as *mut zend_observer_function_declared_cb);
@@ -2071,7 +2071,7 @@ pub unsafe extern "C" fn _zend_observer_class_linked_notify(
         return;
     }
     let mut element: *mut zend_llist_element = zend_observer_class_linked_callbacks.head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut callback: zend_observer_class_linked_cb = *(&raw mut (*element).data
             as *mut ::core::ffi::c_char
             as *mut zend_observer_class_linked_cb);
@@ -2095,7 +2095,7 @@ pub unsafe extern "C" fn _zend_observer_error_notify(
     mut message: *mut zend_string,
 ) {
     let mut element: *mut zend_llist_element = zend_observer_error_callbacks.head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut callback: zend_observer_error_cb =
             *(&raw mut (*element).data as *mut ::core::ffi::c_char as *mut zend_observer_error_cb);
         callback.expect("non-null function pointer")(type_0, error_filename, error_lineno, message);
@@ -2137,7 +2137,7 @@ pub unsafe extern "C" fn zend_observer_fiber_init_notify(
     let mut callback: zend_observer_fiber_init_handler = None;
     (*initializing).top_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
     element = zend_observer_fiber_init.head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         callback = *(&raw mut (*element).data as *mut ::core::ffi::c_char
             as *mut zend_observer_fiber_init_handler);
         callback.expect("non-null function pointer")(initializing);
@@ -2157,7 +2157,7 @@ pub unsafe extern "C" fn zend_observer_fiber_switch_notify(
         zend_observer_fcall_end_all();
     }
     element = zend_observer_fiber_switch.head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         callback = *(&raw mut (*element).data as *mut ::core::ffi::c_char
             as *mut zend_observer_fiber_switch_handler);
         callback.expect("non-null function pointer")(from, to);
@@ -2173,7 +2173,7 @@ pub unsafe extern "C" fn zend_observer_fiber_destroy_notify(
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     let mut callback: zend_observer_fiber_destroy_handler = None;
     element = zend_observer_fiber_destroy.head;
-    while !element.is_null() {
+    while crate::zend_type_core::ptr_is_present(element.is_null()) {
         callback = *(&raw mut (*element).data as *mut ::core::ffi::c_char
             as *mut zend_observer_fiber_destroy_handler);
         callback.expect("non-null function pointer")(destroying);
@@ -2211,7 +2211,7 @@ unsafe extern "C" fn zend_observer_fcall_has_no_observers(
     {
         return true_0 != 0;
     }
-    if runtime_cache__ptr.is_null() {
+    if crate::zend_type_core::ptr_is_absent(runtime_cache__ptr.is_null()) {
         return true_0 != 0;
     }
     *handler = ((if runtime_cache__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t != 0 {

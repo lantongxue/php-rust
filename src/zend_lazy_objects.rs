@@ -1433,7 +1433,7 @@ unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) ->
     if zend_lazy_object_must_init(object) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return zend_lazy_object_get_properties(object);
     }
-    if (*object).properties.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*object).properties.is_null()) {
         return rebuild_object_properties_internal(object);
     }
     return (*object).properties;
@@ -1472,7 +1472,7 @@ unsafe extern "C" fn zend_class_default_properties_table(
     mut ce: *mut zend_class_entry,
 ) -> *mut zval {
     if (*ce).ce_flags & ZEND_ACC_HAS_AST_PROPERTIES as uint32_t != 0
-        && !(*ce).mutable_data__ptr.is_null()
+        && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
@@ -1573,10 +1573,10 @@ unsafe extern "C" fn zend_fcc_addref(mut fcc: *mut zend_fcall_info_cache) {
         (*(*fcc).function_handler).common.function_name = ::core::ptr::null_mut::<zend_string>();
         (*fcc).function_handler = copy;
     }
-    if !(*fcc).object.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).object).gc);
     }
-    if !(*fcc).closure.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_gc_addref(&raw mut (*(*fcc).closure).gc);
     }
 }
@@ -1594,11 +1594,11 @@ unsafe extern "C" fn zend_fcc_dup(
 }
 #[inline(always)]
 unsafe extern "C" fn zend_fcc_dtor(mut fcc: *mut zend_fcall_info_cache) {
-    if !(*fcc).object.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_object_release((*fcc).object);
     }
     zend_release_fcall_info_cache(fcc);
-    if !(*fcc).closure.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_object_release((*fcc).closure);
     }
     *fcc = empty_fcall_info_cache;
@@ -1741,7 +1741,7 @@ unsafe extern "C" fn zend_hash_index_add_new_ptr(
     tmp.value.ptr = pData;
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
-    return if !zv.is_null() { (*zv).value.ptr } else { NULL };
+    return if crate::zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 #[inline(always)]
 unsafe extern "C" fn zend_hash_index_find_ptr(
@@ -1750,7 +1750,7 @@ unsafe extern "C" fn zend_hash_index_find_ptr(
 ) -> *mut ::core::ffi::c_void {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_index_find(ht, h);
-    if !zv.is_null() {
+    if crate::zend_type_core::ptr_is_present(zv.is_null()) {
         return (*zv).value.ptr;
     } else {
         return NULL;
@@ -1936,7 +1936,7 @@ pub unsafe extern "C" fn zend_class_can_be_lazy(mut ce: *const zend_class_entry)
         return false_0 != 0;
     }
     let mut parent: *mut zend_class_entry = (*ce).c2rust_unnamed.parent as *mut zend_class_entry;
-    while !parent.is_null() {
+    while crate::zend_type_core::ptr_is_present(parent.is_null()) {
         if ((*parent).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int
             && parent != zend_standard_class_def) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -1955,7 +1955,7 @@ unsafe extern "C" fn zlo_hash_remove_dyn_props_func(mut pDest: *mut zval) -> ::c
     return ZEND_HASH_APPLY_REMOVE;
 }
 unsafe extern "C" fn zlo_is_iterating(mut object: *mut zend_object) -> bool {
-    if !(*object).properties.is_null()
+    if crate::zend_type_core::ptr_is_present((*object).properties.is_null())
         && (*(*object).properties).u.v.nIteratorsCount as ::core::ffi::c_int != 0
     {
         return true_0 != 0;
@@ -1990,7 +1990,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
     }
     let mut parent: *mut zend_class_entry =
         (*reflection_ce).c2rust_unnamed.parent as *mut zend_class_entry;
-    while !parent.is_null() {
+    while crate::zend_type_core::ptr_is_present(parent.is_null()) {
         if ((*parent).type_0 as ::core::ffi::c_int == 1 as ::core::ffi::c_int
             && parent != zend_standard_class_def) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -2008,7 +2008,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
         parent = (*parent).c2rust_unnamed.parent as *mut zend_class_entry;
     }
     let mut lazy_properties_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if obj.is_null() {
+    if crate::zend_type_core::ptr_is_absent(obj.is_null()) {
         if ((*reflection_ce).ce_flags
             & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
                 | (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int
@@ -2043,7 +2043,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             (*p).u2.extra = 0 as uint32_t;
             let mut prop_info: *mut zend_property_info =
                 *(*(*obj).ce).properties_info_table.offset(i as isize) as *mut zend_property_info;
-            if !prop_info.is_null() {
+            if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                 let mut p_0: *mut zval = (&raw mut (*obj).properties_table as *mut zval).offset(
                     ((*prop_info).offset.wrapping_sub((40 as usize).wrapping_add(
                         (::core::mem::size_of::<zval>() as usize).wrapping_mul(0 as usize),
@@ -2096,7 +2096,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
                         .dtor_obj
                         .expect("non-null function pointer")(obj);
                     zend_gc_delref(&raw mut (*obj).gc);
-                    if !executor_globals.exception.is_null() {
+                    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
                         return ::core::ptr::null_mut::<zend_object>();
                     }
                 }
@@ -2104,7 +2104,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
         }
         (*obj).gc.u.type_info &=
             !(((1 as ::core::ffi::c_int) << 8 as ::core::ffi::c_int) << GC_FLAGS_SHIFT) as uint32_t;
-        if !(*obj).properties.is_null() {
+        if crate::zend_type_core::ptr_is_present((*obj).properties.is_null()) {
             if (zend_gc_refcount(&raw mut (*(*obj).properties).gc) > 1 as uint32_t)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
@@ -2131,7 +2131,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
         while i_0 < (*reflection_ce).default_properties_count {
             let mut prop_info_0: *mut zend_property_info =
                 *(*(*obj).ce).properties_info_table.offset(i_0 as isize) as *mut zend_property_info;
-            if !prop_info_0.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_present(prop_info_0.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 let mut p_1: *mut zval = (&raw mut (*obj).properties_table as *mut zval).offset(
                     ((*prop_info_0)
                         .offset
@@ -2302,7 +2302,7 @@ unsafe extern "C" fn zend_lazy_object_revert_init(
         while i < (*ce).default_properties_count {
             let mut prop_info: *mut zend_property_info =
                 *(*ce).properties_info_table.offset(i as isize) as *mut zend_property_info;
-            if !prop_info.is_null() {
+            if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
                 let mut p: *mut zval = properties_table.offset(
                     ((*prop_info).offset.wrapping_sub((40 as usize).wrapping_add(
                         (::core::mem::size_of::<zval>() as usize).wrapping_mul(0 as usize),
@@ -2328,17 +2328,17 @@ unsafe extern "C" fn zend_lazy_object_revert_init(
         }
         _efree(properties_table_snapshot as *mut ::core::ffi::c_void);
     }
-    if !properties_snapshot.is_null() {
+    if crate::zend_type_core::ptr_is_present(properties_snapshot.is_null()) {
         if (*obj).properties != properties_snapshot {
-            if !(*obj).properties.is_null() {
+            if crate::zend_type_core::ptr_is_present((*obj).properties.is_null()) {
                 zend_array_release((*obj).properties as *mut zend_array);
             }
             (*obj).properties = properties_snapshot;
-        } else if !properties_snapshot.is_null() {
+        } else if crate::zend_type_core::ptr_is_present(properties_snapshot.is_null()) {
             zend_array_release(properties_snapshot as *mut zend_array);
         }
-    } else if !(*obj).properties.is_null() {
-        if !(*obj).properties.is_null() {
+    } else if crate::zend_type_core::ptr_is_present((*obj).properties.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*obj).properties.is_null()) {
             zend_array_release((*obj).properties as *mut zend_array);
         }
         (*obj).properties = ::core::ptr::null_mut::<HashTable>();
@@ -2393,7 +2393,7 @@ unsafe extern "C" fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *
         &raw mut zobj,
         named_params,
     );
-    if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
             | (IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY))
             as uint32_t;
@@ -2456,7 +2456,7 @@ unsafe extern "C" fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *
                 .properties_info_table
                 .offset(i as isize)
                 as *mut zend_property_info;
-            if !prop_info.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_present(prop_info.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 let mut prop: *mut zval = (&raw mut (*obj).properties_table as *mut zval).offset(
                     ((*prop_info).offset.wrapping_sub((40 as usize).wrapping_add(
                         (::core::mem::size_of::<zval>() as usize).wrapping_mul(0 as usize),
@@ -2506,7 +2506,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
     (*obj).extra_flags =
         ((*obj).extra_flags as ::core::ffi::c_uint & !IS_OBJ_LAZY_UNINITIALIZED) as uint32_t;
     let mut properties_snapshot: *mut HashTable = (*obj).properties;
-    if !properties_snapshot.is_null() {
+    if crate::zend_type_core::ptr_is_present(properties_snapshot.is_null()) {
         zend_gc_try_addref(&raw mut (*properties_snapshot).gc);
     }
     let mut properties_table_snapshot: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2737,7 +2737,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
         &raw mut zobj,
         named_params,
     );
-    if !executor_globals.exception.is_null() {
+    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         zend_lazy_object_revert_init(obj, properties_table_snapshot, properties_snapshot);
     } else if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_NULL {
         zend_lazy_object_revert_init(obj, properties_table_snapshot, properties_snapshot);
@@ -2747,7 +2747,7 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
                 as *const ::core::ffi::c_char,
         );
     } else {
-        if !properties_table_snapshot.is_null() {
+        if crate::zend_type_core::ptr_is_present(properties_table_snapshot.is_null()) {
             let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
             while i_0 < (*(*obj).ce).default_properties_count {
                 let mut p: *mut zval = properties_table_snapshot.offset(i_0 as isize) as *mut zval;
@@ -2756,8 +2756,8 @@ pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mu
             }
             _efree(properties_table_snapshot as *mut ::core::ffi::c_void);
         }
-        if !properties_snapshot.is_null() {
-            if !properties_snapshot.is_null() {
+        if crate::zend_type_core::ptr_is_present(properties_snapshot.is_null()) {
+            if crate::zend_type_core::ptr_is_present(properties_snapshot.is_null()) {
                 zend_array_release(properties_snapshot as *mut zend_array);
             }
         }
@@ -2791,8 +2791,8 @@ pub unsafe extern "C" fn zend_lazy_object_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
     let mut tmp: *mut zend_object = zend_lazy_object_init(object);
-    if tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if !(*object).properties.is_null() {
+    if crate::zend_type_core::ptr_is_absent(tmp.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_present((*object).properties.is_null()) {
             return (*object).properties;
         }
         (*object).properties = if 0 != 0 {
@@ -2839,7 +2839,7 @@ pub unsafe extern "C" fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -
         (*p).u2.extra = 0 as uint32_t;
         let mut prop_info: *mut zend_property_info =
             *(*ce).properties_info_table.offset(i as isize) as *mut zend_property_info;
-        if !prop_info.is_null() {
+        if crate::zend_type_core::ptr_is_present(prop_info.is_null()) {
             let mut p_0: *mut zval = (&raw mut (*new_proxy).properties_table as *mut zval).offset(
                 ((*prop_info).offset.wrapping_sub((40 as usize).wrapping_add(
                     (::core::mem::size_of::<zval>() as usize).wrapping_mul(0 as usize),
@@ -2978,15 +2978,15 @@ pub unsafe extern "C" fn zend_lazy_object_get_gc(
         return ::core::ptr::null_mut::<HashTable>();
     }
     let mut fcc: *mut zend_fcall_info_cache = &raw mut (*info).u.initializer.fcc;
-    if !(*fcc).object.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fcc).object.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).object as *mut zend_object);
     }
-    if !(*fcc).closure.is_null() {
+    if crate::zend_type_core::ptr_is_present((*fcc).closure.is_null()) {
         zend_get_gc_buffer_add_obj(gc_buffer, (*fcc).closure as *mut zend_object);
     }
     zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*info).u.initializer.zv);
     let mut ht: *mut zend_array = ::core::ptr::null_mut::<zend_array>();
-    if !(*zobj).properties.is_null() && zend_hash_num_elements((*zobj).properties) > 0 as uint32_t {
+    if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) && zend_hash_num_elements((*zobj).properties) > 0 as uint32_t {
         ht = (*zobj).properties as *mut zend_array;
     } else {
         let mut prop: *mut zval = &raw mut (*zobj).properties_table as *mut zval;
