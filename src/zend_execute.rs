@@ -2383,13 +2383,13 @@ unsafe extern "C" fn zend_gc_addref(mut p: *mut zend_refcounted_h) -> uint32_t {
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_addref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::gc_type_not_immutable((*p).u.type_info) {
         (*p).refcount = (*p).refcount.wrapping_add(1);
     }
 }
 #[inline(always)]
 unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
-    if (*p).u.type_info & GC_IMMUTABLE as uint32_t == 0 {
+    if crate::zend_type_core::gc_type_not_immutable((*p).u.type_info) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
@@ -7358,8 +7358,7 @@ unsafe extern "C" fn zend_incdec_typed_ref(
     } else if !zend_verify_ref_assignable_zval(
         ref_0,
         var_ptr,
-        (*(*execute_data).func).common.fn_flags & (1 as uint32_t) << 31 as ::core::ffi::c_int
-            != 0 as uint32_t,
+        crate::zend_type_core::fn_flag_bit_set((*(*execute_data).func).common.fn_flags, (1 as uint32_t) << 31),
     ) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -7421,8 +7420,7 @@ unsafe extern "C" fn zend_incdec_typed_prop(
     } else if !zend_verify_property_type(
         prop_info,
         var_ptr,
-        (*(*execute_data).func).common.fn_flags & (1 as uint32_t) << 31 as ::core::ffi::c_int
-            != 0 as uint32_t,
+        crate::zend_type_core::fn_flag_bit_set((*(*execute_data).func).common.fn_flags, (1 as uint32_t) << 31),
     ) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -16434,8 +16432,7 @@ unsafe extern "C" fn ZEND_FETCH_STATIC_PROP_FUNC_ARG_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         return ZEND_FETCH_STATIC_PROP_W_SPEC_HANDLER(execute_data, opline);
@@ -31052,8 +31049,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
@@ -31883,8 +31879,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
@@ -37950,8 +37945,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
@@ -38775,8 +38769,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
@@ -41502,8 +41495,7 @@ unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut fetch_type: ::core::ffi::c_int =
-        if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             BP_VAR_W
@@ -41536,8 +41528,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
@@ -44179,8 +44170,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
@@ -44996,8 +44986,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CONST) {
@@ -61624,8 +61613,7 @@ unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_TMPVAR_UNUSED_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut fetch_type: ::core::ffi::c_int =
-        if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             BP_VAR_W
@@ -67440,8 +67428,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
@@ -67459,8 +67446,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
@@ -69138,8 +69124,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
@@ -69157,8 +69142,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
@@ -70444,8 +70428,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
@@ -71749,8 +71732,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
@@ -71768,8 +71750,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
@@ -77708,8 +77689,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
@@ -77923,8 +77903,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
@@ -84062,8 +84041,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
         arg = ((*execute_data).call as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
@@ -87651,8 +87629,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
@@ -87875,8 +87852,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
@@ -95043,8 +95019,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
@@ -98777,8 +98752,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
         arg = ((*execute_data).call as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         varptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
@@ -101373,8 +101347,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
@@ -101586,8 +101559,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
@@ -109616,8 +109588,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_UNUSED & (IS_CONST | IS_TMP_VAR) != 0 {
@@ -116367,8 +116338,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_UNUSED & (IS_CONST | IS_TMP_VAR) != 0 {
@@ -123796,8 +123766,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if IS_UNUSED & (IS_CONST | IS_TMP_VAR) != 0 {
@@ -135243,8 +135212,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
@@ -136275,8 +136243,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
@@ -147409,8 +147376,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
@@ -148437,8 +148403,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
@@ -156568,8 +156533,7 @@ unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut fetch_type: ::core::ffi::c_int =
-        if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-            != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+        if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             BP_VAR_W
@@ -156710,8 +156674,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
@@ -163538,8 +163501,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
@@ -164547,8 +164509,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    if ((*(*execute_data).call).This.u1.type_info & (1 as uint32_t) << 31 as ::core::ffi::c_int
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
+    if crate::zend_type_core::type_info_top_bit_set((*(*execute_data).call).This.u1.type_info) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if crate::zend_type_core::operand_is_const_or_tmp(IS_CV) {
