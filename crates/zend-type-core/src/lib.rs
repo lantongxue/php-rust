@@ -6086,6 +6086,9 @@ pub fn c_bool_is_true(flag: i32) -> bool { flag != 0 }
 
 /// String length is zero (empty string).
 pub fn len_is_zero(len: usize) -> bool { len == 0 }
+
+/// zval type_info word is zero (undef slot).
+pub fn type_info_is_zero(type_info: u32) -> bool { type_info == 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9401,5 +9404,11 @@ mod tests {
     fn len_is_zero_cases() {
         assert!(crate::len_is_zero(0));
         assert!(!crate::len_is_zero(3));
+    }
+
+    #[test]
+    fn type_info_is_zero_cases() {
+        assert!(crate::type_info_is_zero(0));
+        assert!(!crate::type_info_is_zero(6));
     }
 }
