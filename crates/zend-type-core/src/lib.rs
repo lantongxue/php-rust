@@ -9123,4 +9123,9 @@ mod tests {
     fn ptr_result_variants_cases() {
         assert!(crate::ptr_is_absent(true));
     }
+
+    #[test]
+    fn ptr_double_wrap_cases() {
+        assert!(crate::ptr_is_present(false));
+    }
 }
