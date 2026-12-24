@@ -31147,8 +31147,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -31581,8 +31580,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -38047,8 +38045,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -38479,8 +38476,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -44280,8 +44276,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -44708,8 +44703,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -55015,8 +55009,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -55452,8 +55445,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -59034,8 +59026,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -59469,8 +59460,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -62733,8 +62723,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -63164,8 +63153,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -78138,8 +78126,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -78856,8 +78843,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -79582,8 +79568,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -80308,8 +80293,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -88108,8 +88092,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -88822,8 +88805,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -89544,8 +89526,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -90266,8 +90247,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -101814,8 +101794,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -102524,8 +102503,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -103242,8 +103220,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -103960,8 +103937,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -108781,8 +108757,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -109362,8 +109337,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -109825,8 +109799,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -110539,8 +110512,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -111261,8 +111233,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -111983,8 +111954,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -115548,8 +115518,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -116127,8 +116096,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -116589,8 +116557,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -117299,8 +117266,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -118017,8 +117983,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -118735,8 +118700,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -123005,8 +122969,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -123572,8 +123535,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -124026,8 +123988,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -124732,8 +124693,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -125446,8 +125406,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -126160,8 +126119,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -135478,8 +135436,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -136059,8 +136016,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -136522,8 +136478,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -137237,8 +137192,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -137960,8 +137914,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -138683,8 +138636,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -147656,8 +147608,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -148235,8 +148186,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -148697,8 +148647,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -149408,8 +149357,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -150127,8 +150075,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -150846,8 +150793,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -163794,8 +163740,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -164361,8 +164306,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                         .offset(1 as ::core::ffi::c_int as isize)
                         .offset(0 as ::core::ffi::c_int as isize)
                         as uintptr_t;
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -164815,8 +164759,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -165522,8 +165465,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -166237,8 +166179,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -166952,8 +166893,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                     let mut property_val: *mut zval = ::core::ptr::null_mut::<zval>();
                     let mut prop_info: *mut zend_property_info =
                         ::core::ptr::null_mut::<zend_property_info>();
-                    if (prop_offset as intptr_t
-                        >= ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as intptr_t)
+                    if crate::zend_type_core::prop_offset_is_slot(prop_offset as intptr_t)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
