@@ -6124,6 +6124,11 @@ pub fn short_circuiting_type_is_zero(t: u32) -> bool { t == 0 }
 pub fn overflow_nonzero(overflow: i64) -> bool { overflow != 0 }
 /// Count is nonzero.
 pub fn count_nonzero(count: u32) -> bool { count != 0 }
+
+/// Argument count is nonzero.
+pub fn num_args_nonzero(num_args: u32) -> bool { num_args != 0 }
+/// Flags word is nonzero.
+pub fn flags_word_nonzero(flags: u32) -> bool { flags != 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9506,5 +9511,13 @@ mod tests {
         assert!(!crate::overflow_nonzero(0));
         assert!(crate::count_nonzero(3));
         assert!(!crate::count_nonzero(0));
+    }
+
+    #[test]
+    fn num_args_flags_cases() {
+        assert!(crate::num_args_nonzero(2));
+        assert!(!crate::num_args_nonzero(0));
+        assert!(crate::flags_word_nonzero(8));
+        assert!(!crate::flags_word_nonzero(0));
     }
 }

@@ -3947,7 +3947,7 @@ unsafe extern "C" fn zend_vm_stack_free_args(mut call: *mut zend_execute_data) {
             zval_ptr_dtor_nogc(p as *mut zval);
             p = p.offset(1);
             num_args = num_args.wrapping_sub(1);
-            if !(num_args != 0) {
+            if !(crate::zend_type_core::num_args_nonzero(num_args)) {
                 break;
             }
         }
@@ -12371,7 +12371,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 zend_get_gc_buffer_add_zval(buf, p as *mut zval);
                 p = p.offset(1);
                 num_args = num_args.wrapping_sub(1);
-                if !(num_args != 0) {
+                if !(crate::zend_type_core::num_args_nonzero(num_args)) {
                     break;
                 }
             }
@@ -22136,7 +22136,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
     let mut num_args: uint32_t = (*execute_data).This.u2.num_args;
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     (*execute_data).opline = opline as *const zend_op;
-    if num_args != 0 {
+    if crate::zend_type_core::num_args_nonzero(num_args) {
         let mut p: *mut zval = (execute_data as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
@@ -22372,7 +22372,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
     let mut num_args: uint32_t = (*execute_data).This.u2.num_args;
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     (*execute_data).opline = opline as *const zend_op;
-    if num_args != 0 {
+    if crate::zend_type_core::num_args_nonzero(num_args) {
         let mut p: *mut zval = (execute_data as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
