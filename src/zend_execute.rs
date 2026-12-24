@@ -10547,7 +10547,7 @@ unsafe extern "C" fn zend_assign_to_property_reference(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root(_p as *mut zend_refcounted);
@@ -11164,7 +11164,7 @@ unsafe extern "C" fn i_zval_ptr_dtor_noref(mut zval_ptr: *mut zval) {
     if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         let mut _p: *mut zend_refcounted_h = &raw mut (*ref_0).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -11322,7 +11322,7 @@ pub unsafe extern "C" fn zend_assign_to_typed_ref(
     );
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -16584,7 +16584,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -16665,7 +16665,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -16746,7 +16746,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -16819,7 +16819,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -16953,7 +16953,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_REF_SPEC_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root(_p as *mut zend_refcounted);
@@ -78930,7 +78930,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -79664,7 +79664,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -80398,7 +80398,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -81124,7 +81124,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -81487,7 +81487,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -81876,7 +81876,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -82269,7 +82269,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -82646,7 +82646,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -82720,7 +82720,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_UNUSED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -82781,7 +82781,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_USED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -88952,7 +88952,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -89682,7 +89682,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -90412,7 +90412,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -91134,7 +91134,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -91491,7 +91491,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -91875,7 +91875,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -92263,7 +92263,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -92635,7 +92635,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -94477,7 +94477,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_UNUSED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -94537,7 +94537,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_USED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -94836,7 +94836,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_UNUSED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -94896,7 +94896,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_USED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -94978,7 +94978,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_VAR_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root(_p as *mut zend_refcounted);
@@ -95707,7 +95707,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -96086,7 +96086,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -96469,7 +96469,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -96836,7 +96836,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -102737,7 +102737,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -103463,7 +103463,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -104189,7 +104189,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -104907,7 +104907,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -105264,7 +105264,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -105647,7 +105647,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -106034,7 +106034,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -106405,7 +106405,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -106478,7 +106478,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -106538,7 +106538,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_USED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -106620,7 +106620,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_VAR_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root(_p as *mut zend_refcounted);
@@ -110823,7 +110823,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -111553,7 +111553,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -112283,7 +112283,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -113005,7 +113005,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -117633,7 +117633,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -118359,7 +118359,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -119085,7 +119085,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -119803,7 +119803,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -125125,7 +125125,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -125847,7 +125847,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -126569,7 +126569,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -127283,7 +127283,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -137682,7 +137682,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -138413,7 +138413,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -139144,7 +139144,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -139867,7 +139867,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -140227,7 +140227,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -140613,7 +140613,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -141003,7 +141003,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -141377,7 +141377,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -141448,7 +141448,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -141506,7 +141506,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_USED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -149923,7 +149923,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -150650,7 +150650,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -151377,7 +151377,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -152096,7 +152096,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -152450,7 +152450,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -152831,7 +152831,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -153216,7 +153216,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -153585,7 +153585,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -156298,7 +156298,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_UNUSED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -156355,7 +156355,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_USED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -156566,7 +156566,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_UNUSED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -156623,7 +156623,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_USED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -156702,7 +156702,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_CV_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root(_p as *mut zend_refcounted);
@@ -157827,7 +157827,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -158203,7 +158203,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -158583,7 +158583,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -158947,7 +158947,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -160564,7 +160564,7 @@ unsafe extern "C" fn ZEND_UNSET_CV_SPEC_CV_UNUSED_HANDLER(
         (*var).u1.type_info = IS_UNDEF as uint32_t;
         (*execute_data).opline = opline as *const zend_op;
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root(_p as *mut zend_refcounted);
@@ -166130,7 +166130,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -166853,7 +166853,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -167576,7 +167576,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -168291,7 +168291,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -168645,7 +168645,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -169025,7 +169025,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -169409,7 +169409,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -169777,7 +169777,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                     }
                     if !garbage.is_null() {
                         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-                        if zend_gc_delref(_p) == 0 as uint32_t {
+                        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                             rc_dtor_func(_p as *mut zend_refcounted);
                         } else {
                             gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -169847,7 +169847,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_UNUSED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -169904,7 +169904,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_USED_HANDLER(
         }
         if !garbage.is_null() {
             let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-            if zend_gc_delref(_p) == 0 as uint32_t {
+            if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
                 rc_dtor_func(_p as *mut zend_refcounted);
             } else {
                 gc_check_possible_root_no_ref(_p as *mut zend_refcounted);
@@ -169983,7 +169983,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_CV_CV_HANDLER(
     }
     if !garbage.is_null() {
         let mut _p: *mut zend_refcounted_h = &raw mut (*garbage).gc;
-        if zend_gc_delref(_p) == 0 as uint32_t {
+        if crate::zend_type_core::gc_ref_reached_zero(zend_gc_delref(_p)) {
             rc_dtor_func(_p as *mut zend_refcounted);
         } else {
             gc_check_possible_root(_p as *mut zend_refcounted);
