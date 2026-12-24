@@ -10238,7 +10238,7 @@ unsafe extern "C" fn zend_fetch_property_address(
                         return;
                     }
                     flags = crate::zend_type_core::prop_fetch_flags(flags);
-                    if flags != 0 {
+                    if crate::zend_type_core::flags_word_nonzero(flags) {
                         zend_handle_fetch_obj_flags(
                             result,
                             ptr,
@@ -10414,7 +10414,7 @@ unsafe extern "C" fn zend_fetch_property_address(
             (*result).value.zv = ptr as *mut zval;
             (*result).u1.type_info = IS_INDIRECT as uint32_t;
             flags &= ZEND_FETCH_OBJ_FLAGS as uint32_t;
-            if flags != 0 {
+            if crate::zend_type_core::flags_word_nonzero(flags) {
                 let mut prop_info_0: *mut zend_property_info = *cache_slot
                     .offset(2 as ::core::ffi::c_int as isize)
                     .offset(0 as ::core::ffi::c_int as isize)
@@ -10863,7 +10863,7 @@ unsafe extern "C" fn zend_fetch_static_property_address(
         }
     }
     flags = crate::zend_type_core::fetch_obj_flags_i32(flags);
-    if flags != 0
+    if crate::zend_type_core::flags_i32_nonzero(flags)
         && crate::zend_type_core::prop_type_mask_typed(
             (*property_info).type_0.type_mask,
         )
@@ -10905,7 +10905,7 @@ pub unsafe extern "C" fn zend_fetch_static_property(
         execute_data,
     );
     if crate::zend_type_core::ptr_is_present(result.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if flags != 0
+        if crate::zend_type_core::flags_word_nonzero(flags)
             && crate::zend_type_core::prop_type_mask_typed(
             (*property_info).type_0.type_mask,
         )
