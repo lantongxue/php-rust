@@ -261,3 +261,4 @@ pub mod ext_opcache_jit_ir_gcm;
 pub mod ext_opcache_jit_ir_sccp;
 pub mod ext_opcache_jit_ir_ra;
 pub mod ext_opcache_jit_ir_dasm;
+pub mod ext_opcache_jit_ir_emit;

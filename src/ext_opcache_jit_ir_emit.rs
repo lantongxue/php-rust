@@ -113,19 +113,22 @@
 //! lives in ext_opcache_jit_ir_ra from round
 //! 565, as do ir_preallocate_call_stack and
 //! ir_fix_stack_frame just after it), at the
-//! end of this file. Per-op emit is now
-//! complete; what remains of the generated
-//! header is _ir_next_block, ir_emit_code,
-//! ir_emit_exitgroup, ir_needs_thunk,
-//! ir_emit_thunk and ir_fix_thunk
-//! (ir_emit_x86.h:30292-31209). Wiring is
-//! still deferred, plainly: ir_emit_code is
-//! not translated yet, so nothing calls into
-//! this module from the JIT entry points and
-//! it is not yet added to lib.rs; the JIT
-//! stays degraded-disabled, no fake enable.
-//! The file is compile- and probe-verified
-//! standalone (see NOTES rounds 566-579).
+//! end of this file. Round 580 adds the tail of
+//! the generated header (_ir_next_block,
+//! ir_emit_code, ir_emit_exitgroup,
+//! ir_needs_thunk, ir_emit_thunk and
+//! ir_fix_thunk, ir_emit_x86.h:30292-31209),
+//! completing ir_emit_x86.h, and wires the
+//! module into lib.rs. Plainly: nothing calls
+//! into this module from the JIT entry points
+//! yet (zend_jit TU not translated), the
+//! gen-shim zend_jit_op_array/script/
+//! blacklist stubs stay loud and
+//! zend_jit_check_support still reports
+//! FAILURE, so the JIT stays
+//! degraded-disabled, no fake enable. The
+//! file is compile- and probe-verified (see
+//! NOTES rounds 566-580).
 //! `zend_jit_snapshot_handler` remains an extern to
 //! the not-yet-translated zend_jit TU
 //! (IR_SNAPSHOT_HANDLER, ir_php.h), the only extern
@@ -186,6 +189,12 @@ use crate::ext_opcache_jit_ir_ra::{
     IR_SSE_RINT, IR_SSE_SQRT, IR_SSE_TRUNC, IR_STATIC_ALLOCA, IR_STORE_FP,
     IR_STORE_INT, IR_TESTCC_INT, IR_TEST_AND_BRANCH_INT, IR_TEST_INT,
     IR_USE_FRAME_POINTER, IR_VSTORE_FP, IR_VSTORE_INT,
+};
+use crate::ext_opcache_jit_ir_dasm::{
+    dasm_actions, dasm_encode, dasm_free, dasm_getpclabel,
+    dasm_growpc, dasm_init, dasm_link, dasm_setup,
+    dasm_setupglobal, DASM_MAXSECTION, DASM_S_NOMEM,
+    DASM_S_OK,
 };
 use crate::ext_opcache_jit_ir_strtab::ir_strtab_find;
 
@@ -30762,3 +30771,1166 @@ pub unsafe fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)
     ir_fix_stack_frame(ctx);
 }
 
+
+// ---- Emit tail (round 580): ir_emit_x86.h:30292-31209 ----
+// _ir_next_block, ir_emit_code, ir_emit_exitgroup,
+// ir_needs_thunk, ir_emit_thunk, ir_fix_thunk, plus the
+// dasm_labels global-label array (ir_emit_x86.h:30290)
+// and the flag/error constants they read. This completes
+// the generated header; the module is wired into lib.rs
+// this round. The JIT stays degraded-disabled (the
+// gen-shim zend_jit_op_array/script/blacklist stubs and
+// the FAILURE zend_jit_check_support are untouched), no
+// fake enable; zend_jit_snapshot_handler remains the
+// only extern besides dasm_put.
+
+pub const IR_GEN_ENDBR: u32 = 1 << 13; // ir.h:568
+pub const IR_GEN_CACHE_DEMOTE: u32 = 1 << 14; // ir.h:569
+pub const IR_SKIP_PROLOGUE: u32 = 1 << 15; // ir.h:571
+pub const IR_START_BR_TARGET: u32 = 1 << 16; // ir.h:572
+pub const IR_ENTRY_BR_TARGET: u32 = 1 << 17; // ir.h:573
+pub const IR_X86_CLDEMOTE: u32 = 1 << 8; // ir.h:998
+pub const IR_ERROR_CODE_MEM_OVERFLOW: i32 = 1; // ir.h:1076
+pub const IR_ERROR_FIXED_STACK_FRAME_OVERFLOW: i32 = 2; // ir.h:1077
+pub const IR_ERROR_UNSUPPORTED_CODE_RULE: i32 = 3; // ir.h:1078
+pub const IR_ERROR_LINK: i32 = 4; // ir.h:1079
+pub const IR_ERROR_ENCODE: i32 = 5; // ir.h:1080
+pub const IR_ERROR_TOO_LARGE: i32 = 6; // ir.h:1081
+/// ir_lb_MAX (ir_emit_x86.h:1457-1466, .globals ir_lb).
+pub const ir_lb_MAX: usize = 7;
+
+/// static void *dasm_labels[ir_lb_MAX]
+/// (ir_emit_x86.h:30290).
+static mut dasm_labels: [*mut c_void; ir_lb_MAX] =
+    [core::ptr::null_mut(); ir_lb_MAX];
+
+/// IR_IS_SIGNED_32BIT (ir_emit_x86.h:1515).
+pub fn ir_is_signed_32bit(val: isize) -> bool {
+    val <= 0x7fffffff && val >= (-2147483647 - 1)
+}
+
+/// struct _ir_loader layout (ir.h:919-938) for the
+/// add_label slot (last field); the resolve_sym_name
+/// layout shim above covers the earlier slot.
+#[repr(C)]
+struct ir_loader_add_label_layout {
+    default_func_flags: u32,
+    _pad: u32,
+    _fns: [*mut c_void; 15],
+    add_label: Option<
+        unsafe extern "C" fn(*mut c_void, *const c_char, *mut c_void) -> bool,
+    >,
+}
+
+/// _ir_next_block (ir_emit_x86.h:30292-30301).
+pub unsafe fn _ir_next_block(ctx: *mut ir_ctx, mut _b: u32) -> u32 {
+    _b += 1;
+    let mut b = *(*ctx).cfg_schedule.add(_b as usize);
+    /* Check for empty ENTRY block */
+    while b != 0
+        && ((*(*ctx).cfg_blocks.add(b as usize)).flags
+            & (IR_BB_START | IR_BB_EMPTY))
+            == IR_BB_EMPTY
+    {
+        _b += 1;
+        b = *(*ctx).cfg_schedule.add(_b as usize);
+    }
+    b
+}
+
+/// ir_emit_code (ir_emit_x86.h:30303-31064).
+#[no_mangle]
+pub unsafe extern "C" fn ir_emit_code(
+    ctx: *mut ir_ctx,
+    size_ptr: *mut usize,
+) -> *mut c_void {
+    let mut _b: u32;
+    let mut b: u32;
+    let mut n: u32;
+    let mut target: u32;
+    let mut bb: *mut ir_block;
+    let mut i: ir_ref;
+    let mut insn: *mut ir_insn;
+    let mut rule: *mut u32;
+    let mut data = ir_backend_data {
+        ra_data: ir_reg_alloc_data {
+            cc: ir_get_call_conv_dsc((*ctx).flags),
+            unused_slot_4: 0,
+            unused_slot_2: 0,
+            unused_slot_1: 0,
+            handled: core::ptr::null_mut(),
+        },
+        dasm_state: core::ptr::null_mut(),
+        emit_constants: core::ptr::null_mut(),
+        rodata_label: 0,
+        jmp_table_label: 0,
+        double_neg_const: false,
+        float_neg_const: false,
+        double_abs_const: false,
+        float_abs_const: false,
+        double_zero_const: false,
+        u2d_const: false,
+        u2f_const: false,
+        resolved_label_syms: false,
+    };
+    let Dst: *mut *mut dasm_State = &mut data.dasm_state;
+    let mut ret: c_int;
+    let mut entry: *mut c_void;
+    let mut size: usize;
+    let mut igoto_dup_ref: ir_ref = IR_UNUSED;
+    let mut igoto_dup_block: u32 = 0;
+
+    (*ctx).data = &mut data as *mut ir_backend_data as *mut c_void;
+
+    if (*ctx).live_intervals.is_null() {
+        (*ctx).stack_frame_size = 0;
+        (*ctx).call_stack_size = 0;
+        (*ctx).used_preserved_regs = 0;
+        ir_allocate_unique_spill_slots(ctx);
+    }
+
+    if (*ctx).fixed_stack_frame_size != -1 {
+        if (*ctx).fixed_stack_red_zone != 0 {
+            debug_assert!(
+                (*ctx).fixed_stack_red_zone
+                    == (*ctx).fixed_stack_frame_size
+                        + (*ctx).fixed_call_stack_size
+            );
+        }
+        if (*ctx).stack_frame_size > (*ctx).fixed_stack_frame_size {
+            // TODO: report error to caller
+            // (IR_DEBUG_MESSAGES not defined)
+            (*ctx).data = core::ptr::null_mut();
+            (*ctx).status = IR_ERROR_FIXED_STACK_FRAME_OVERFLOW;
+            return core::ptr::null_mut();
+        }
+        (*ctx).stack_frame_size = (*ctx).fixed_stack_frame_size;
+        (*ctx).call_stack_size = (*ctx).fixed_call_stack_size;
+    }
+
+    data.dasm_state = core::ptr::null_mut();
+    dasm_init(&mut data.dasm_state, DASM_MAXSECTION);
+    dasm_setupglobal(
+        &mut data.dasm_state,
+        core::ptr::addr_of_mut!(dasm_labels) as *mut *mut c_void,
+        ir_lb_MAX as u32,
+    );
+    dasm_setup(
+        &mut data.dasm_state,
+        dasm_actions.as_ptr() as *const c_void,
+    );
+    /* labels for each block + for each constant + rodata
+       label + jmp_table label + for each entry */
+    dasm_growpc(
+        &mut data.dasm_state,
+        (*ctx).cfg_blocks_count
+            + 1
+            + (*ctx).consts_count as u32
+            + 1
+            + 1
+            + 1
+            + (*ctx).entries_count,
+    );
+    if (*data.dasm_state).status != DASM_S_OK {
+        debug_assert!((*data.dasm_state).status == DASM_S_NOMEM);
+        dasm_free(&mut data.dasm_state);
+        (*ctx).data = core::ptr::null_mut();
+        (*ctx).status = IR_ERROR_TOO_LARGE;
+        return core::ptr::null_mut();
+    }
+
+    data.emit_constants = ir_bitset_malloc((*ctx).consts_count as u32);
+
+    if ((*ctx).flags & IR_GEN_ENDBR) != 0
+        && ((*ctx).flags & IR_START_BR_TARGET) != 0
+    {
+        // endbr64 (X64)
+        dasm_put(Dst, 29071);
+    }
+
+    if ((*ctx).flags & IR_SKIP_PROLOGUE) == 0 {
+        ir_emit_prologue(ctx);
+    }
+    if ((*ctx).flags & IR_FUNCTION) != 0 {
+        ir_emit_load_params(ctx);
+    }
+
+    if (*ctx).cfg_schedule.is_null() {
+        let list = ir_mem_malloc(
+            core::mem::size_of::<u32>()
+                * ((*ctx).cfg_blocks_count as usize + 2),
+        ) as *mut u32;
+        (*ctx).cfg_schedule = list;
+        b = 0;
+        while b <= (*ctx).cfg_blocks_count {
+            *list.add(b as usize) = b;
+            b += 1;
+        }
+        *list.add((*ctx).cfg_blocks_count as usize + 1) = 0;
+    }
+
+    _b = 1;
+    'blocks: while _b <= (*ctx).cfg_blocks_count {
+        b = *(*ctx).cfg_schedule.add(_b as usize);
+        bb = (*ctx).cfg_blocks.add(b as usize);
+        debug_assert!((*bb).flags & IR_BB_UNREACHABLE == 0);
+        if ((*bb).flags & (IR_BB_START | IR_BB_ENTRY | IR_BB_EMPTY))
+            == IR_BB_EMPTY
+        {
+            _b += 1;
+            continue 'blocks;
+        }
+        if (*bb).flags & IR_BB_ALIGN_LOOP != 0 {
+            // .align IR_LOOP_ALIGNMENT
+            dasm_put(Dst, 29078);
+        }
+        // =>b:
+        dasm_put(Dst, 15825, b as c_int);
+
+        i = (*bb).start;
+        insn = (*ctx).ir_base.offset(i as isize);
+        if (*bb).flags & IR_BB_ENTRY != 0 {
+            let label = (*ctx).cfg_blocks_count
+                + (*ctx).consts_count as u32
+                + 4
+                + (*insn).op3 as u32;
+            // =>label:
+            dasm_put(Dst, 15825, label as c_int);
+            if ((*ctx).flags & IR_GEN_ENDBR) != 0
+                && ((*ctx).flags & IR_ENTRY_BR_TARGET) != 0
+            {
+                // endbr64 (X64)
+                dasm_put(Dst, 29071);
+            }
+            ir_emit_prologue(ctx);
+            *(*ctx).entries.add((*insn).op3 as usize) = i as u32;
+        }
+
+        /* skip first instruction */
+        n = ir_insn_len(insn);
+        i += n as ir_ref;
+        insn = insn.add(n as usize);
+        rule = (*ctx).rules.offset(i as isize);
+
+        while i <= (*bb).end {
+            if (*rule) & (IR_FUSED | IR_SKIPPED) == 0 {
+                match (*rule) & IR_RULE_MASK {
+                    x if x == IR_VAR as u32 || x == IR_PARAM as u32 || x == IR_PI as u32 || x == IR_PHI as u32 || x == IR_SNAPSHOT as u32 || x == IR_VA_END as u32 => {
+                    }
+                    x if x == IR_LEA_OB || x == IR_LEA_SI || x == IR_LEA_SIB || x == IR_LEA_IB || x == IR_LEA_OB_I || x == IR_LEA_I_OB || x == IR_LEA_SI_O || x == IR_LEA_SIB_O || x == IR_LEA_IB_O || x == IR_LEA_OB_SI || x == IR_LEA_SI_OB || x == IR_LEA_B_SI || x == IR_LEA_SI_B || x == IR_LEA_B_SI_O || x == IR_LEA_SI_B_O || x == IR_LEA_SYM_O || x == IR_LEA_O_SYM => {
+                        ir_emit_lea(ctx, i, (*insn).type_ as ir_type);
+                    }
+                    x if x == IR_MUL_PWR2 || x == IR_DIV_PWR2 || x == IR_MOD_PWR2 => {
+                        ir_emit_mul_div_mod_pwr2(ctx, i, insn);
+                    }
+                    x if x == IR_BIT_OP => {
+                        ir_emit_bit_op(ctx, i, insn);
+                    }
+                    x if x == IR_SDIV_PWR2 => {
+                        ir_emit_sdiv_pwr2(ctx, i, insn);
+                    }
+                    x if x == IR_SMOD_PWR2 => {
+                        ir_emit_smod_pwr2(ctx, i, insn);
+                    }
+                    x if x == IR_SHIFT => {
+                        ir_emit_shift(ctx, i, insn);
+                    }
+                    x if x == IR_SHIFT_CONST => {
+                        ir_emit_shift_const(ctx, i, insn);
+                    }
+                    x if x == IR_BIT_COUNT => {
+                        ir_emit_bit_count(ctx, i, insn);
+                    }
+                    x if x == IR_CTPOP as u32 => {
+                        ir_emit_ctpop(ctx, i, insn);
+                    }
+                    x if x == IR_INC || x == IR_DEC || x == IR_OP_INT => {
+                        ir_emit_op_int(ctx, i, insn, *rule);
+                    }
+                    x if x == IR_ABS_INT => {
+                        ir_emit_abs_int(ctx, i, insn);
+                    }
+                    x if x == IR_BOOL_NOT => {
+                        ir_emit_bool_not(ctx, i, insn);
+                    }
+                    x if x == IR_BOOL_NOT_INT => {
+                        ir_emit_bool_not_int(ctx, i, insn);
+                    }
+                    x if x == IR_OP_FP => {
+                        ir_emit_op_fp(ctx, i, insn);
+                    }
+                    x if x == IR_IMUL3 => {
+                        ir_emit_imul3(ctx, i, insn);
+                    }
+                    x if x == IR_BINOP_INT => {
+                        ir_emit_binop_int(ctx, i, insn);
+                    }
+                    x if x == IR_BINOP_SSE2 => {
+                        ir_emit_binop_sse2(ctx, i, insn);
+                    }
+                    x if x == IR_BINOP_AVX => {
+                        ir_emit_binop_avx(ctx, i, insn);
+                    }
+                    x if x == IR_MUL_INT || x == IR_DIV_INT || x == IR_MOD_INT => {
+                        ir_emit_mul_div_mod(ctx, i, insn);
+                    }
+                    x if x == IR_CMP_INT => {
+                        ir_emit_cmp_int(ctx, i, insn);
+                    }
+                    x if x == IR_TESTCC_INT => {
+                        ir_emit_testcc_int(ctx, i, insn);
+                    }
+                    x if x == IR_SETCC_INT => {
+                        ir_emit_setcc_int(ctx, i, insn);
+                    }
+                    x if x == IR_CMP_FP => {
+                        ir_emit_cmp_fp(ctx, i, insn);
+                    }
+                    x if x == IR_SEXT as u32 => {
+                        ir_emit_sext(ctx, i, insn);
+                    }
+                    x if x == IR_ZEXT as u32 => {
+                        ir_emit_zext(ctx, i, insn);
+                    }
+                    x if x == IR_TRUNC as u32 => {
+                        ir_emit_trunc(ctx, i, insn);
+                    }
+                    x if x == IR_BITCAST as u32 || x == IR_PROTO as u32 => {
+                        ir_emit_bitcast(ctx, i, insn);
+                    }
+                    x if x == IR_INT2FP as u32 => {
+                        ir_emit_int2fp(ctx, i, insn);
+                    }
+                    x if x == IR_FP2INT as u32 => {
+                        ir_emit_fp2int(ctx, i, insn);
+                    }
+                    x if x == IR_FP2FP as u32 => {
+                        ir_emit_fp2fp(ctx, i, insn);
+                    }
+                    x if x == IR_COPY_INT => {
+                        ir_emit_copy_int(ctx, i, insn);
+                    }
+                    x if x == IR_COPY_FP => {
+                        ir_emit_copy_fp(ctx, i, insn);
+                    }
+                    x if x == IR_CMP_AND_STORE_INT => {
+                        ir_emit_cmp_and_store_int(ctx, i, insn);
+                    }
+                    x if x == IR_CMP_AND_BRANCH_INT => {
+                        ir_emit_cmp_and_branch_int(ctx, b, i, insn, _ir_next_block(ctx, _b));
+                    }
+                    x if x == IR_CMP_AND_BRANCH_FP => {
+                        ir_emit_cmp_and_branch_fp(ctx, b, i, insn, _ir_next_block(ctx, _b));
+                    }
+                    x if x == IR_TEST_AND_BRANCH_INT => {
+                        ir_emit_test_and_branch_int(ctx, b, i, insn, _ir_next_block(ctx, _b));
+                    }
+                    x if x == IR_JCC_INT => {
+                        let mut op =
+                            (*(*ctx).ir_base.offset((*insn).op2 as isize)).op;
+                        if op == IR_ADD
+                            || op == IR_SUB
+                            || op == IR_OR
+                            || op == IR_AND
+                            || op == IR_XOR
+                        {
+                            op = IR_NE;
+                        } else {
+                            debug_assert!(op >= IR_EQ && op <= IR_UGT);
+                        }
+                        ir_emit_jcc(
+                            ctx,
+                            b,
+                            i,
+                            insn,
+                            _ir_next_block(ctx, _b),
+                            op,
+                            true,
+                            true,
+                        );
+                    }
+                    x if x == IR_GUARD_CMP_INT => {
+                        if ir_emit_guard_cmp_int(
+                            ctx,
+                            b,
+                            i,
+                            insn,
+                            _ir_next_block(ctx, _b),
+                        ) {
+                            _b += 1;
+                            continue 'blocks;
+                        }
+                    }
+                    x if x == IR_GUARD_CMP_FP => {
+                        if ir_emit_guard_cmp_fp(
+                            ctx,
+                            b,
+                            i,
+                            insn,
+                            _ir_next_block(ctx, _b),
+                        ) {
+                            _b += 1;
+                            continue 'blocks;
+                        }
+                    }
+                    x if x == IR_GUARD_TEST_INT => {
+                        if ir_emit_guard_test_int(
+                            ctx,
+                            b,
+                            i,
+                            insn,
+                            _ir_next_block(ctx, _b),
+                        ) {
+                            _b += 1;
+                            continue 'blocks;
+                        }
+                    }
+                    x if x == IR_GUARD_JCC_INT => {
+                        if ir_emit_guard_jcc_int(
+                            ctx,
+                            b,
+                            i,
+                            insn,
+                            _ir_next_block(ctx, _b),
+                        ) {
+                            _b += 1;
+                            continue 'blocks;
+                        }
+                    }
+                    x if x == IR_IF_INT => {
+                        ir_emit_if_int(ctx, b, i, insn, _ir_next_block(ctx, _b));
+                    }
+                    x if x == IR_COND as u32 => {
+                        ir_emit_cond(ctx, i, insn);
+                    }
+                    x if x == IR_COND_TEST_INT => {
+                        ir_emit_cond_test_int(ctx, i, insn);
+                    }
+                    x if x == IR_COND_CMP_INT => {
+                        ir_emit_cond_cmp_int(ctx, i, insn);
+                    }
+                    x if x == IR_COND_CMP_FP => {
+                        ir_emit_cond_cmp_fp(ctx, i, insn);
+                    }
+                    x if x == IR_SWITCH as u32 => {
+                        ir_emit_switch(ctx, b, i, insn);
+                    }
+                    x if x == IR_MIN_MAX_INT => {
+                        ir_emit_min_max_int(ctx, i, insn);
+                    }
+                    x if x == IR_OVERFLOW as u32 => {
+                        ir_emit_overflow(ctx, i, insn);
+                    }
+                    x if x == IR_OVERFLOW_AND_BRANCH => {
+                        ir_emit_overflow_and_branch(
+                            ctx,
+                            b,
+                            i,
+                            insn,
+                            _ir_next_block(ctx, _b),
+                        );
+                    }
+                    x if x == IR_END as u32 || x == IR_LOOP_END as u32 => {
+                        if (*bb).flags & IR_BB_OSR_ENTRY_LOADS != 0 {
+                            ir_emit_osr_entry_loads(ctx, b as c_int, bb);
+                        }
+                        if (*bb).flags & IR_BB_DESSA_MOVES != 0 {
+                            ir_emit_dessa_moves(ctx, b as c_int, bb);
+                        }
+                        // do { ... } while (0)
+                        {
+                            let mut succ =
+                                *(*ctx).cfg_edges.add((*bb).successors as usize);
+                            if (*bb).successors_count == 2 {
+                                if (*(*ctx).cfg_blocks.add(succ as usize))
+                                    .flags
+                                    & IR_BB_ENTRY
+                                    != 0
+                                {
+                                    succ = *(*ctx)
+                                        .cfg_edges
+                                        .add((*bb).successors as usize + 1);
+                                } else {
+                                    debug_assert!(
+                                        (*(*ctx).cfg_blocks.add(
+                                            *(*ctx).cfg_edges.add(
+                                                (*bb).successors as usize + 1,
+                                            ) as usize,
+                                        ))
+                                        .flags
+                                            & IR_BB_ENTRY
+                                            != 0
+                                    );
+                                }
+                            } else {
+                                debug_assert!((*bb).successors_count == 1);
+                            }
+                            target = ir_skip_empty_target_blocks(ctx, succ);
+                            if target != _ir_next_block(ctx, _b) {
+                                // jmp =>target
+                                dasm_put(Dst, 4860, target as c_int);
+                            }
+                        }
+                    }
+                    x if x == IR_RETURN_VOID => {
+                        ir_emit_return_void(ctx);
+                    }
+                    x if x == IR_RETURN_INT => {
+                        ir_emit_return_int(ctx, i, insn);
+                    }
+                    x if x == IR_RETURN_FP => {
+                        ir_emit_return_fp(ctx, i, insn);
+                    }
+                    x if x == IR_CALL as u32 => {
+                        ir_emit_call(ctx, i, insn);
+                    }
+                    x if x == IR_TAILCALL as u32 => {
+                        ir_emit_tailcall(ctx, i, insn);
+                    }
+                    x if x == IR_IGOTO_DUP => {
+                        if (*bb).flags & IR_BB_DESSA_MOVES != 0 {
+                            ir_emit_dessa_moves(ctx, b as c_int, bb);
+                        }
+                        debug_assert!(igoto_dup_ref == 0 && igoto_dup_block == 0);
+                        igoto_dup_ref = i;
+                        igoto_dup_block = b;
+                        b = *(*ctx).cfg_edges.add((*bb).successors as usize);
+                        bb = (*ctx).cfg_blocks.add(b as usize);
+                        i = (*bb).start;
+                        insn = (*ctx).ir_base.offset(i as isize);
+                        rule = (*ctx).rules.offset(i as isize);
+                    }
+                    x if x == IR_IGOTO as u32 || x == IR_IJMP as u32 => {
+                        // IR_IGOTO falls through to IR_IJMP unless
+                        // it closes an IGOTO_DUP pair.
+                        let mut dup_closed = false;
+                        if x == IR_IGOTO as u32 {
+                            if ((*(*ctx).ir_base.offset((*insn).op1 as isize))
+                                .op
+                                == IR_MERGE
+                                || (*(*ctx).ir_base.offset((*insn).op1 as isize))
+                                    .op
+                                    == IR_LOOP_BEGIN)
+                                && (*(*ctx).rules.offset(
+                                    (*(*ctx).ir_base.offset((*insn).op1 as isize))
+                                        .op1 as isize,
+                                ) & IR_RULE_MASK)
+                                    == IR_IGOTO_DUP
+                                && igoto_dup_ref != 0
+                            {
+                                ir_emit_ijmp(ctx, i, insn);
+                                b = igoto_dup_block;
+                                bb = (*ctx).cfg_blocks.add(b as usize);
+                                i = igoto_dup_ref;
+                                insn = (*ctx).ir_base.offset(i as isize);
+                                rule = (*ctx).rules.offset(i as isize);
+                                igoto_dup_block = 0;
+                                igoto_dup_ref = 0;
+                                dup_closed = true;
+                            } else {
+                                debug_assert!(
+                                    igoto_dup_ref == 0 && igoto_dup_block == 0
+                                );
+                            }
+                        }
+                        if !dup_closed {
+                            ir_emit_ijmp(ctx, i, insn);
+                        }
+                    }
+                    x if x == IR_MEM_OP_INT
+                        || x == IR_MEM_INC
+                        || x == IR_MEM_DEC =>
+                    {
+                        ir_emit_mem_op_int(ctx, i, insn, *rule);
+                    }
+                    x if x == IR_MEM_BINOP_INT => {
+                        ir_emit_mem_binop_int(ctx, i, insn);
+                    }
+                    x if x == IR_MEM_MUL_PWR2
+                        || x == IR_MEM_DIV_PWR2
+                        || x == IR_MEM_MOD_PWR2 =>
+                    {
+                        ir_emit_mem_mul_div_mod_pwr2(ctx, i, insn);
+                    }
+                    x if x == IR_MEM_SHIFT => {
+                        ir_emit_mem_shift(ctx, i, insn);
+                    }
+                    x if x == IR_MEM_SHIFT_CONST => {
+                        ir_emit_mem_shift_const(ctx, i, insn);
+                    }
+                    x if x == IR_REG_BINOP_INT => {
+                        ir_emit_reg_binop_int(ctx, i, insn);
+                    }
+                    x if x == IR_VADDR as u32 => {
+                        ir_emit_vaddr(ctx, i, insn);
+                    }
+                    x if x == IR_VLOAD as u32 || x == IR_VLOAD_v as u32 => {
+                        ir_emit_vload(ctx, i, insn);
+                    }
+                    x if x == IR_VSTORE_INT => {
+                        ir_emit_vstore_int(ctx, i, insn);
+                    }
+                    x if x == IR_VSTORE_FP => {
+                        ir_emit_vstore_fp(ctx, i, insn);
+                    }
+                    x if x == IR_RLOAD as u32 => {
+                        ir_emit_rload(ctx, i, insn);
+                    }
+                    x if x == IR_RSTORE as u32 => {
+                        ir_emit_rstore(ctx, i, insn);
+                    }
+                    x if x == IR_LOAD_INT => {
+                        ir_emit_load_int(ctx, i, insn);
+                    }
+                    x if x == IR_LOAD_FP => {
+                        ir_emit_load_fp(ctx, i, insn);
+                    }
+                    x if x == IR_STORE_INT => {
+                        ir_emit_store_int(ctx, i, insn);
+                    }
+                    x if x == IR_STORE_FP => {
+                        ir_emit_store_fp(ctx, i, insn);
+                    }
+                    x if x == IR_ALLOCA as u32 => {
+                        ir_emit_alloca(ctx, i, insn);
+                    }
+                    x if x == IR_VA_START as u32 => {
+                        ir_emit_va_start(ctx, i, insn);
+                    }
+                    x if x == IR_VA_COPY as u32 => {
+                        ir_emit_va_copy(ctx, i, insn);
+                    }
+                    x if x == IR_VA_ARG as u32 => {
+                        ir_emit_va_arg(ctx, i, insn);
+                    }
+                    x if x == IR_AFREE as u32 => {
+                        ir_emit_afree(ctx, i, insn);
+                    }
+                    x if x == IR_BLOCK_BEGIN as u32 => {
+                        ir_emit_block_begin(ctx, i, insn);
+                    }
+                    x if x == IR_BLOCK_END as u32 => {
+                        ir_emit_block_end(ctx, i, insn);
+                    }
+                    x if x == IR_FRAME_ADDR as u32 => {
+                        ir_emit_frame_addr(ctx, i);
+                    }
+                    x if x == IR_EXITCALL as u32 => {
+                        ir_emit_exitcall(ctx, i, insn);
+                    }
+                    x if x == IR_GUARD as u32 || x == IR_GUARD_NOT as u32 => {
+                        if ir_emit_guard(ctx, b, i, insn, _ir_next_block(ctx, _b))
+                        {
+                            _b += 1;
+                            continue 'blocks;
+                        }
+                    }
+                    x if x == IR_GUARD_OVERFLOW => {
+                        if ir_emit_guard_overflow(ctx, b, i, insn) {
+                            _b += 1;
+                            continue 'blocks;
+                        }
+                    }
+                    x if x == IR_SSE_SQRT => {
+                        ir_emit_sse_sqrt(ctx, i, insn);
+                    }
+                    x if x == IR_SSE_RINT => {
+                        ir_emit_sse_round(ctx, i, insn, 4);
+                    }
+                    x if x == IR_SSE_FLOOR => {
+                        ir_emit_sse_round(ctx, i, insn, 9);
+                    }
+                    x if x == IR_SSE_CEIL => {
+                        ir_emit_sse_round(ctx, i, insn, 10);
+                    }
+                    x if x == IR_SSE_TRUNC => {
+                        ir_emit_sse_round(ctx, i, insn, 11);
+                    }
+                    x if x == IR_SSE_NEARBYINT => {
+                        ir_emit_sse_round(ctx, i, insn, 12);
+                    }
+                    x if x == IR_TLS as u32 => {
+                        ir_emit_tls(ctx, i, insn);
+                    }
+                    x if x == IR_TRAP as u32 => {
+                        // int3
+                        dasm_put(Dst, 29081);
+                    }
+                    _ => {
+                        debug_assert!(false, "NIY rule/instruction");
+                        ir_mem_free(data.emit_constants as *mut c_void);
+                        dasm_free(&mut data.dasm_state);
+                        (*ctx).data = core::ptr::null_mut();
+                        (*ctx).status = IR_ERROR_UNSUPPORTED_CODE_RULE;
+                        return core::ptr::null_mut();
+                    }
+                }
+            }
+            n = ir_insn_len(insn);
+            i += n as ir_ref;
+            insn = insn.add(n as usize);
+            rule = rule.add(n as usize);
+        }
+        // next_block:
+        _b += 1;
+    }
+
+    if data.rodata_label != 0 {
+        // .rodata
+        dasm_put(Dst, 15823);
+    }
+    // IR_BITSET_FOREACH(data.emit_constants,
+    // ir_bitset_len(ctx->consts_count), i)
+    {
+        let mut set = data.emit_constants;
+        let len = ir_bitset_len((*ctx).consts_count as u32);
+        let mut _i: u32 = 0;
+        while _i < len {
+            let mut _x = *set;
+            while _x != 0 {
+                i = (IR_BITSET_BITS * _i + _x.trailing_zeros()) as ir_ref;
+                _x &= _x - 1;
+                insn = (*ctx).ir_base.offset(-(i as isize));
+                if ir_is_type_fp((*insn).type_) {
+                    let label = (*ctx).cfg_blocks_count as i32 + i;
+                    if data.rodata_label == 0 {
+                        data.rodata_label = (*ctx).cfg_blocks_count as c_int
+                            + (*ctx).consts_count
+                            + 2;
+                        // .rodata
+                        dasm_put(Dst, 15823);
+                        // =>data.rodata_label:
+                        dasm_put(Dst, 15825, data.rodata_label);
+                    }
+                    if (*insn).type_ == IR_DOUBLE {
+                        // .align 8; =>label:
+                        // .dword insn->val.u32, insn->val.u32_hi
+                        dasm_put(
+                            Dst,
+                            29083,
+                            label,
+                            (*insn).op2 as u32 as c_int,
+                            (*insn).op3 as u32 as c_int,
+                        );
+                    } else {
+                        debug_assert!((*insn).type_ == IR_FLOAT);
+                        // .align 4; =>label:; .dword insn->val.u32
+                        dasm_put(Dst, 29089, label, (*insn).op2 as u32 as c_int);
+                    }
+                } else if (*insn).op == IR_STR {
+                    let label = (*ctx).cfg_blocks_count as i32 + i;
+                    let str_ = ir_get_str(ctx, (*insn).val().str_);
+                    let mut j: isize = 0;
+                    if data.rodata_label == 0 {
+                        data.rodata_label = (*ctx).cfg_blocks_count as c_int
+                            + (*ctx).consts_count
+                            + 2;
+                        // .rodata
+                        dasm_put(Dst, 15823);
+                        // =>data.rodata_label:
+                        dasm_put(Dst, 15825, data.rodata_label);
+                    }
+                    // .align 8; =>label:
+                    dasm_put(Dst, 29094, label);
+                    while *str_.offset(j) != 0 {
+                        let c = *str_.offset(j);
+                        // .byte c
+                        dasm_put(Dst, 31, c as c_int);
+                        j += 1;
+                    }
+                    // .byte 0
+                    dasm_put(Dst, 12780);
+                } else {
+                    debug_assert!(false);
+                }
+            }
+            set = set.add(1);
+            _i += 1;
+        }
+    }
+    if data.rodata_label != 0 {
+        // .code
+        dasm_put(Dst, 15847);
+    }
+    ir_mem_free(data.emit_constants as *mut c_void);
+
+    if (*ctx).status != 0 {
+        dasm_free(&mut data.dasm_state);
+        (*ctx).data = core::ptr::null_mut();
+        return core::ptr::null_mut();
+    }
+
+    if (*data.dasm_state).status != DASM_S_OK {
+        debug_assert!((*data.dasm_state).status == DASM_S_NOMEM);
+        dasm_free(&mut data.dasm_state);
+        (*ctx).data = core::ptr::null_mut();
+        (*ctx).status = IR_ERROR_TOO_LARGE;
+        return core::ptr::null_mut();
+    }
+
+    ret = dasm_link(&mut data.dasm_state, size_ptr);
+    if ret != DASM_S_OK {
+        debug_assert!(ret == DASM_S_NOMEM);
+        dasm_free(&mut data.dasm_state);
+        (*ctx).data = core::ptr::null_mut();
+        (*ctx).status = if ret == DASM_S_NOMEM {
+            IR_ERROR_TOO_LARGE
+        } else {
+            IR_ERROR_LINK
+        };
+        return core::ptr::null_mut();
+    }
+    size = *size_ptr;
+
+    if !(*ctx).code_buffer.is_null() {
+        entry = (*(*ctx).code_buffer).pos;
+        entry = ir_aligned_size(entry as usize, 16) as *mut c_void;
+        if (entry as *mut u8) > ((*(*ctx).code_buffer).end as *mut u8)
+            || size
+                > ((*(*ctx).code_buffer).end as *mut u8)
+                    .offset_from(entry as *mut u8) as usize
+        {
+            dasm_free(&mut data.dasm_state);
+            (*ctx).data = core::ptr::null_mut();
+            (*ctx).status = IR_ERROR_CODE_MEM_OVERFLOW;
+            return core::ptr::null_mut();
+        }
+        (*(*ctx).code_buffer).pos = (entry as *mut u8).add(size) as *mut c_void;
+    } else {
+        entry = ir_mem_mmap(size);
+        if entry.is_null() {
+            dasm_free(&mut data.dasm_state);
+            (*ctx).data = core::ptr::null_mut();
+            (*ctx).status = IR_ERROR_CODE_MEM_OVERFLOW;
+            return core::ptr::null_mut();
+        }
+        ir_mem_unprotect(entry, size);
+    }
+
+    ret = dasm_encode(&mut data.dasm_state, entry);
+    if ret != DASM_S_OK {
+        debug_assert!(false);
+        dasm_free(&mut data.dasm_state);
+        if !(*ctx).code_buffer.is_null() {
+            if (*(*ctx).code_buffer).pos
+                == (entry as *mut u8).add(size) as *mut c_void
+            {
+                /* rollback */
+                (*(*ctx).code_buffer).pos = entry;
+            }
+        } else {
+            ir_mem_unmap(entry, size);
+        }
+        (*ctx).data = core::ptr::null_mut();
+        (*ctx).status = IR_ERROR_ENCODE;
+        return core::ptr::null_mut();
+    }
+
+    if data.jmp_table_label != 0 {
+        let offset =
+            dasm_getpclabel(&mut data.dasm_state, data.jmp_table_label as u32);
+        (*ctx).jmp_table_offset = offset as u32;
+    } else {
+        (*ctx).jmp_table_offset = 0;
+    }
+    if data.rodata_label != 0 {
+        let offset =
+            dasm_getpclabel(&mut data.dasm_state, data.rodata_label as u32);
+        (*ctx).rodata_offset = offset as u32;
+    } else {
+        (*ctx).rodata_offset = 0;
+    }
+
+    if (*ctx).entries_count != 0 {
+        /* For all entries */
+        i = (*ctx).entries_count as ir_ref;
+        loop {
+            i -= 1;
+            let insn = (*ctx)
+                .ir_base
+                .offset(*(*ctx).entries.add(i as usize) as isize);
+            let offset = dasm_getpclabel(
+                &mut data.dasm_state,
+                (*ctx).cfg_blocks_count
+                    + (*ctx).consts_count as u32
+                    + 4
+                    + (*insn).op3 as u32,
+            );
+            (*insn).op3 = offset;
+            if i == 0 {
+                break;
+            }
+        }
+    }
+
+    if ((*ctx).flags2 & IR_HAS_BLOCK_ADDR) != 0
+        && !(*ctx).loader.is_null()
+        && (*((*ctx).loader as *mut ir_loader_add_label_layout))
+            .add_label
+            .is_some()
+    {
+        b = 1;
+        bb = (*ctx).cfg_blocks.add(b as usize);
+        while b <= (*ctx).cfg_blocks_count {
+            let insn = (*ctx).ir_base.offset((*bb).start as isize);
+            if (*insn).op == IR_BEGIN && (*insn).op2 != 0 {
+                debug_assert!(
+                    (*(*ctx).ir_base.offset((*insn).op2 as isize)).op == IR_LABEL
+                );
+                // val.u32_hi = 0
+                (*(*ctx).ir_base.offset((*insn).op2 as isize)).op3 = 0;
+                let loader =
+                    (*ctx).loader as *mut ir_loader_add_label_layout;
+                let add_label = (*loader).add_label.unwrap();
+                add_label(
+                    loader as *mut c_void,
+                    ir_get_str(
+                        ctx,
+                        (*(*ctx).ir_base.offset((*insn).op2 as isize))
+                            .val()
+                            .str_,
+                    ),
+                    (entry as *mut u8).add(dasm_getpclabel(
+                        &mut data.dasm_state,
+                        ir_skip_empty_target_blocks(ctx, b),
+                    ) as usize) as *mut c_void,
+                );
+            }
+            bb = bb.add(1);
+            b += 1;
+        }
+    } else if data.resolved_label_syms {
+        b = 1;
+        bb = (*ctx).cfg_blocks.add(b as usize);
+        while b <= (*ctx).cfg_blocks_count {
+            let insn = (*ctx).ir_base.offset((*bb).start as isize);
+            if (*insn).op == IR_BEGIN && (*insn).op2 != 0 {
+                debug_assert!(
+                    (*(*ctx).ir_base.offset((*insn).op2 as isize)).op == IR_LABEL
+                );
+                // val.u32_hi = 0
+                (*(*ctx).ir_base.offset((*insn).op2 as isize)).op3 = 0;
+            }
+            bb = bb.add(1);
+            b += 1;
+        }
+    }
+
+    dasm_free(&mut data.dasm_state);
+
+    ir_mem_flush(entry, size);
+
+    // __GNUC__ cache demote (ir_emit_x86.h:31039-31051):
+    // _cldemote via inline asm .byte 0x0f,0x1c,0x06 with
+    // the address in RSI ("S" constraint).
+    if ((*ctx).flags & IR_GEN_CACHE_DEMOTE) != 0
+        && ((*ctx).mflags & IR_X86_CLDEMOTE) != 0
+    {
+        let start = entry as usize;
+        let mut p = start & !0x3fusize;
+        loop {
+            core::arch::asm!(
+                ".byte 0x0f, 0x1c, 0x06",
+                in("rsi") p,
+                options(nostack, preserves_flags)
+            );
+            p += 64;
+            if p >= start + size {
+                break;
+            }
+        }
+    }
+
+    if (*ctx).code_buffer.is_null() {
+        ir_mem_protect(entry, size);
+    }
+
+    (*ctx).data = core::ptr::null_mut();
+    entry
+}
+
+/// ir_emit_exitgroup (ir_emit_x86.h:31066-31128).
+#[no_mangle]
+pub unsafe extern "C" fn ir_emit_exitgroup(
+    first_exit_point: u32,
+    exit_points_per_group: u32,
+    exit_addr: *const c_void,
+    code_buffer: *mut ir_code_buffer,
+    size_ptr: *mut usize,
+) -> *const c_void {
+    let mut entry: *mut c_void;
+    let mut size: usize = 0;
+    let mut i: u32;
+    let mut dasm_state: *mut dasm_State = core::ptr::null_mut();
+    let Dst: *mut *mut dasm_State = &mut dasm_state;
+    let mut ret: c_int;
+
+    debug_assert!(!code_buffer.is_null());
+    debug_assert!(
+        core::mem::size_of::<*mut c_void>() == 4
+            || ir_may_use_32bit_addr(code_buffer as *mut ir_code_buffer, exit_addr as *mut c_void)
+    );
+
+    dasm_init(&mut dasm_state, DASM_MAXSECTION);
+    dasm_setupglobal(
+        &mut dasm_state,
+        core::ptr::addr_of_mut!(dasm_labels) as *mut *mut c_void,
+        ir_lb_MAX as u32,
+    );
+    dasm_setup(&mut dasm_state, dasm_actions.as_ptr() as *const c_void);
+
+    i = 0;
+    while i < exit_points_per_group - 1 {
+        // push byte i; .byte 0xeb, (4*(per_group-i)-6)
+        dasm_put(
+            Dst,
+            29098,
+            i as c_int,
+            (4 * (exit_points_per_group - i) - 6) as c_int,
+        );
+        i += 1;
+    }
+    // push byte i; add aword [r4], first_exit_point;
+    // jmp aword &exit_addr
+    dasm_put(
+        Dst,
+        29104,
+        i as c_int,
+        first_exit_point as c_int,
+        exit_addr as isize,
+    );
+
+    ret = dasm_link(&mut dasm_state, &mut size);
+    if ret != DASM_S_OK {
+        debug_assert!(false);
+        dasm_free(&mut dasm_state);
+        return core::ptr::null();
+    }
+
+    entry = (*code_buffer).pos;
+    entry = ir_aligned_size(entry as usize, 16) as *mut c_void;
+    if (entry as *mut u8) > ((*code_buffer).end as *mut u8)
+        || size
+            > ((*code_buffer).end as *mut u8).offset_from(entry as *mut u8)
+                as usize
+    {
+        dasm_free(&mut dasm_state);
+        return core::ptr::null();
+    }
+    (*code_buffer).pos = (entry as *mut u8).add(size) as *mut c_void;
+
+    ret = dasm_encode(&mut dasm_state, entry);
+    if ret != DASM_S_OK {
+        debug_assert!(false);
+        dasm_free(&mut dasm_state);
+        if (*code_buffer).pos == (entry as *mut u8).add(size) as *mut c_void {
+            /* rollback */
+            (*code_buffer).pos = entry;
+        }
+        return core::ptr::null();
+    }
+
+    dasm_free(&mut dasm_state);
+
+    ir_mem_flush(entry, size);
+
+    *size_ptr = size;
+    entry as *const c_void
+}
+
+/// ir_needs_thunk (ir_emit_x86.h:31130-31133).
+#[no_mangle]
+pub unsafe extern "C" fn ir_needs_thunk(
+    code_buffer: *const ir_code_buffer,
+    addr: *mut c_void,
+) -> bool {
+    core::mem::size_of::<*mut c_void>() == 8
+        && !ir_may_use_32bit_addr(code_buffer as *mut ir_code_buffer, addr)
+}
+
+/// ir_emit_thunk (ir_emit_x86.h:31135-31187).
+#[no_mangle]
+pub unsafe extern "C" fn ir_emit_thunk(
+    code_buffer: *mut ir_code_buffer,
+    addr: *mut c_void,
+    size_ptr: *mut usize,
+) -> *mut c_void {
+    let entry: *mut c_void;
+    let mut size: usize = 0;
+    let mut dasm_state: *mut dasm_State = core::ptr::null_mut();
+    let Dst: *mut *mut dasm_State = &mut dasm_state;
+    let mut ret: c_int;
+
+    dasm_init(&mut dasm_state, DASM_MAXSECTION);
+    dasm_setupglobal(
+        &mut dasm_state,
+        core::ptr::addr_of_mut!(dasm_labels) as *mut *mut c_void,
+        ir_lb_MAX as u32,
+    );
+    dasm_setup(&mut dasm_state, dasm_actions.as_ptr() as *const c_void);
+
+    // .code
+    dasm_put(Dst, 15847);
+    // jmp aword [>1]; 1: .aword &addr (X64)
+    dasm_put(
+        Dst,
+        29116,
+        (addr as isize) as u32 as c_int,
+        (((addr as isize) as u64) >> 32) as u32 as c_int,
+    );
+
+    ret = dasm_link(&mut dasm_state, &mut size);
+    if ret != DASM_S_OK {
+        debug_assert!(false);
+        dasm_free(&mut dasm_state);
+        return core::ptr::null_mut();
+    }
+
+    if size
+        > ((*code_buffer).end as *mut u8)
+            .offset_from((*code_buffer).pos as *mut u8) as usize
+    {
+        dasm_free(&mut dasm_state);
+        return core::ptr::null_mut();
+    }
+
+    entry = (*code_buffer).pos;
+    ret = dasm_encode(&mut dasm_state, entry);
+    if ret != DASM_S_OK {
+        debug_assert!(false);
+        dasm_free(&mut dasm_state);
+        return core::ptr::null_mut();
+    }
+
+    *size_ptr = size;
+    (*code_buffer).pos = ((*code_buffer).pos as *mut u8).add(size) as *mut c_void;
+
+    dasm_free(&mut dasm_state);
+    ir_mem_flush(entry, size);
+
+    entry
+}
+
+/// ir_fix_thunk (ir_emit_x86.h:31189-31209).
+#[no_mangle]
+pub unsafe extern "C" fn ir_fix_thunk(thunk_entry: *mut c_void, addr: *mut c_void) {
+    let code = thunk_entry as *mut u8;
+
+    if core::mem::size_of::<*mut c_void>() == 8
+        && !ir_is_signed_32bit((addr as *mut u8).offset_from(code.add(5)))
+    {
+        debug_assert!(*code == 0xff && *code.add(1) == 0x25);
+        let offset_ptr = code.add(2) as *mut i32;
+        let addr_ptr =
+            code.add(6).offset(*offset_ptr as isize) as *mut *mut c_void;
+        *addr_ptr = addr;
+    } else {
+        // unaligned_int32_t store (IR_SET_ALIGNED(1, ...))
+        *code = 0xe9;
+        let addr_ptr = code.add(1) as *mut i32;
+        core::ptr::write_unaligned(
+            addr_ptr,
+            (addr as *mut u8).offset_from(code.add(5)) as i32,
+        );
+    }
+}

@@ -20622,3 +20622,112 @@ refactor/pure-rust not touched this round
 (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_ir_emit.rs,
 README, NOTES.
+
+Round 580 (2026-12-24): OPcache JIT stage 8b
+tail, generated header complete, emit wired.
+Generated header ir_emit_x86.h:30292-31209
+(918 lines C) hand-translated into
+src/ext_opcache_jit_ir_emit.rs (30,764 ->
+31,936 lines, 6 functions): _ir_next_block,
+ir_emit_code (763 lines: per-block dispatch
+over every rule, rodata constant emission,
+dasm link/encode into code_buffer or mmap,
+entries/block-addr label fixups, cache
+demote), ir_emit_exitgroup, ir_needs_thunk,
+ir_emit_thunk, ir_fix_thunk; plus the
+dasm_labels global array (ir_emit_x86.h:30290),
+ir_lb_MAX, the IR_GEN_ENDBR / IR_GEN_CACHE_DEMOTE
+/ IR_SKIP_PROLOGUE / IR_START_BR_TARGET /
+IR_ENTRY_BR_TARGET / IR_X86_CLDEMOTE flag
+constants, the IR_ERROR_* codes and
+ir_is_signed_32bit. goto next_block maps to a
+labeled continue with the for-loop increment
+made explicit; IR_IGOTO fallthrough to IR_IJMP
+maps to a dup_closed flag guarding the shared
+body. The emit module is now wired into
+lib.rs (pub mod after ext_opcache_jit_ir_dasm);
+nm on the VPS php binary shows ir_emit_code /
+ir_emit_exitgroup / ir_emit_thunk /
+ir_fix_thunk / ir_needs_thunk as T symbols.
+Wiring made the zend_jit_snapshot_handler
+extern (zend_jit_ir.c:797, not yet translated)
+link-required: first validate build failed at
+link with that one undefined symbol, recorded
+honestly; a loud abort stub joined the
+hand-written zend_alloc_shim.rs next to
+zend_jit_check_support (same class as the 3
+gen-shim zend_jit_op_array/script/
+blacklist_function stubs, which stay). JIT
+still degraded-disabled, no fake enable:
+nothing calls into emit from the JIT entry
+points yet and zend_jit_check_support still
+reports FAILURE. Probe: 30 new tail scenarios
+(whole-function ir_emit_code through the O0
+and O1 pipelines into an executable code
+buffer: straight/diamond-loop/fp-const/
+register-pressure functions byte-dumped and
+executed, endbr and skip-prologue variants,
+fixed-stack-overflow / unsupported-rule /
+code-buffer-overflow error paths,
+exitgroup per-group 1-5, thunk, thunk
+overflow, fix_thunk near/far, needs_thunk),
+C/Rust output 39,469 lines byte-identical
+(same md5). Probe incidents recorded: the
+diamond exec f(0) looped forever in the C
+probe first run (body = phi + a with a = 0),
+changed to f(30); the Rust probe segfaulted
+executing the first function because the code
+buffer was left RW by ir_mem_unprotect (the C
+side's pkey RWX mapping masked it), fixed by
+ir_mem_protect before execution and
+unprotect on every buffer reset, both sides;
+err_rule first used rule 0x5a which is IR_TLS
+with a real dispatch case, changed to 127
+(IR_TEST_INT rule, no case). VPS
+validate-main full (label r580, lock wait
+0s): incremental four-binary build 102s,
+cdylib 0s, small targets 9s, scanner A build
+124s, B 77s; local tests first run
+1,208/1,211 (A 780/783 incl. new e2e
+round580_jit_stage8b_emit_tail_wired,
+B 339/339, small 89/89; 3 failures verified
+by name in the VPS local-tests log:
+end_to_end_cli_server_listen_failure_round58
+bad-address wording, round540_enchant_
+landing provider order -- the two
+environment diffs -- plus the known R65
+head-size server flake
+end_to_end_cli_server_head_size_round65,
+none tail-related). .phpt 19 chunks 1,276s,
+merge assertion 22,765/22,804 (uncovered
+39 com_dotnet only, explicitly not doing):
+oracle 20,237/295/2,233, rust
+20,234/298, rust-only 7 (same list as
+rounds 567-579: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs previous
+merged in/out all empty.
+LEFTOVER_DAEMONS_KILLED=2,
+BIG_TMP_FILES_DELETED=1. VPS disk after:
+26G free of 39G. VALIDATE_EXIT=1 solely
+from the local-tests diffs above. The local
+validate poller was killed by a runtime
+restart mid-.phpt; the remote validate
+(setsid) ran to completion and the numbers
+above are from the VPS log.
+
+Next: ir_gdb.c, then zend_jit TU
+(zend_jit_ir.c 18,205 lines,
+zend_jit_trace.c 9,081, zend_jit.c 4,139,
+zend_jit_vm_helpers.c 1,427) + vm_helpers
+ABI + tls/protect lifecycle, still behind
+the degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo Rust
+identifier + H11 right after JIT completion,
+then Xdebug and the event extension (user
+queue 2026-12-23). Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_ir_emit.rs,
+src/lib.rs, src/zend_alloc_shim.rs,
+README, NOTES.
