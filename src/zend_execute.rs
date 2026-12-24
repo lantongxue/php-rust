@@ -5292,10 +5292,10 @@ pub unsafe extern "C" fn zend_asymmetric_visibility_property_modification_error(
         &raw mut (*(*(*prop_info).ce).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*prop_info).name).val as *mut ::core::ffi::c_char,
         crate::zend_type_core::asymmetric_scope_literal(
-            !scope.is_null(),
+            crate::zend_type_core::ptr_is_present(scope.is_null()),
         )
         .as_ptr() as *const ::core::ffi::c_char,
-        if !scope.is_null() {
+        if crate::zend_type_core::ptr_is_present(scope.is_null()) {
             &raw mut (*(*scope).name).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -5379,7 +5379,7 @@ unsafe extern "C" fn zend_ce_from_type(
         } else {
             ::core::ptr::null_mut::<zend_class_entry>()
         };
-        if ce.is_null() {
+        if crate::zend_type_core::ptr_is_absent(ce.is_null()) {
             ce = zend_lookup_class_ex(
                 name,
                 ::core::ptr::null_mut::<zend_string>(),
@@ -5403,8 +5403,8 @@ unsafe extern "C" fn zend_check_intersection_for_property_or_class_constant_clas
         list_type = _list;
         let mut ce: *const zend_class_entry = zend_ce_from_type(scope, list_type);
         if !crate::zend_type_core::intersection_member_ok(
-            !ce.is_null(),
-            !ce.is_null() && instanceof_function(value_ce, ce),
+            crate::zend_type_core::ptr_is_present(ce.is_null()),
+            crate::zend_type_core::ptr_is_present(ce.is_null()) && instanceof_function(value_ce, ce),
         ) {
             return crate::zend_type_core::c_bool_is_true(false_0);
         }
@@ -5449,8 +5449,8 @@ unsafe extern "C" fn zend_check_and_resolve_property_or_class_constant_class_typ
                 } else {
                     let mut ce: *const zend_class_entry = zend_ce_from_type(scope, list_type);
                     if crate::zend_type_core::union_member_ok(
-                        !ce.is_null(),
-                        !ce.is_null()
+                        crate::zend_type_core::ptr_is_present(ce.is_null()),
+                        crate::zend_type_core::ptr_is_present(ce.is_null())
                             && instanceof_function(value_ce, ce),
                     ) {
                         return crate::zend_type_core::c_bool_is_true(true_0);
@@ -5639,7 +5639,7 @@ unsafe extern "C" fn zend_fetch_ce_from_type(
         } else {
             ::core::ptr::null_mut::<zend_class_entry>()
         };
-        if ce.is_null() {
+        if crate::zend_type_core::ptr_is_absent(ce.is_null()) {
             ce = zend_lookup_class_ex(
                 name,
                 ::core::ptr::null_mut::<zend_string>(),
@@ -5673,7 +5673,7 @@ unsafe extern "C" fn zend_check_intersection_type_from_list(
     while _list < _end {
         list_type = _list;
         ce = zend_fetch_ce_from_type(list_type);
-        if ce.is_null() || !instanceof_function(arg_ce, ce) {
+        if crate::zend_type_core::ptr_is_absent(ce.is_null()) || !instanceof_function(arg_ce, ce) {
             return crate::zend_type_core::c_bool_is_true(false_0);
         }
         _list = _list.offset(1);
@@ -5723,8 +5723,8 @@ unsafe extern "C" fn zend_check_type_slow(
                     } else {
                         ce = zend_fetch_ce_from_type(list_type);
                         if crate::zend_type_core::union_member_ok(
-                            !ce.is_null(),
-                            !ce.is_null()
+                            crate::zend_type_core::ptr_is_present(ce.is_null()),
+                            crate::zend_type_core::ptr_is_present(ce.is_null())
                                 && instanceof_function(
                                     (*(*arg).value.obj).ce,
                                     ce,
@@ -5739,8 +5739,8 @@ unsafe extern "C" fn zend_check_type_slow(
         } else {
             ce = zend_fetch_ce_from_type(type_0);
             if crate::zend_type_core::union_member_ok(
-                !ce.is_null(),
-                !ce.is_null()
+                crate::zend_type_core::ptr_is_present(ce.is_null()),
+                crate::zend_type_core::ptr_is_present(ce.is_null())
                     && instanceof_function(
                         (*(*arg).value.obj).ce,
                         ce,
@@ -8463,7 +8463,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
                     }
                 } else {
                     retval = _zend_hash_index_find(ht, hval) as *mut zval;
-                    if retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_absent(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         current_block = 5809082716450735637;
                     } else {
                         current_block = 13586036798005543211;
@@ -8543,7 +8543,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
                         0 as ::core::ffi::c_int
                     } != 0,
                 ) as *mut zval;
-                if retval.is_null() {
+                if crate::zend_type_core::ptr_is_absent(retval.is_null()) {
                     let mut current_block_18: u64;
                     match type_0 {
                         BP_VAR_R => {
@@ -8737,7 +8737,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
                                         as *const u8 as *const ::core::ffi::c_char,
                                     &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
                                 );
-                            } else if (!retval.is_null()
+                            } else if (crate::zend_type_core::ptr_is_present(retval.is_null())
                                 && zval_get_type(retval) as ::core::ffi::c_int
                                     != 0 as ::core::ffi::c_int)
                                 as ::core::ffi::c_int
@@ -9063,7 +9063,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
             (*container).value.arr as *mut HashTable,
             &raw mut executor_globals.uninitialized_zval,
         ) as *mut zval;
-        if retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_absent(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_cannot_add_element();
             (*result).u1.type_info = IS_UNDEF as uint32_t;
             return;
@@ -9076,7 +9076,7 @@ unsafe extern "C" fn zend_fetch_dimension_address(
             type_0,
             execute_data,
         );
-        if retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+        if crate::zend_type_core::ptr_is_absent(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             (*result).u1.type_info = IS_NULL as uint32_t;
             return;
         }
@@ -9414,7 +9414,7 @@ unsafe extern "C" fn zend_fetch_dimension_address_read(
             .expect("non-null function pointer")(
             obj, dim as *mut zval, type_0, result as *mut zval
         ) as *mut zval;
-        if !retval.is_null() {
+        if crate::zend_type_core::ptr_is_present(retval.is_null()) {
             if result != retval {
                 let mut _z3_0: *mut zval = retval;
                 if crate::zend_type_core::type_info_refcounted((*_z3_0).u1.type_info) {
@@ -19209,7 +19209,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
             let mut iter: *mut zend_object_iterator =
                 ::core::ptr::null_mut::<zend_object_iterator>();
             let mut have_named_params_0: bool = crate::zend_type_core::c_bool_is_true(0);
-            if ce.is_null() || (*ce).get_iterator.is_none() {
+            if crate::zend_type_core::ptr_is_absent(ce.is_null()) || (*ce).get_iterator.is_none() {
                 zend_type_error(
                     b"Only arrays and Traversables can be unpacked, %s given\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -20684,7 +20684,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
                         {
                             zval_addref_p(_pz_0 as *mut zval);
                         }
-                        if !key.is_null() {
+                        if crate::zend_type_core::ptr_is_present(key.is_null()) {
                             zend_hash_update(result_ht, key as *mut zend_string, val as *mut zval);
                         } else if zend_hash_next_index_insert(result_ht, val as *mut zval).is_null()
                         {
@@ -20704,7 +20704,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
             let mut ce: *mut zend_class_entry = (*(*op1).value.obj).ce as *mut zend_class_entry;
             let mut iter: *mut zend_object_iterator =
                 ::core::ptr::null_mut::<zend_object_iterator>();
-            if ce.is_null() || (*ce).get_iterator.is_none() {
+            if crate::zend_type_core::ptr_is_absent(ce.is_null()) || (*ce).get_iterator.is_none() {
                 zend_type_error(
                     b"Only arrays and Traversables can be unpacked, %s given\0" as *const u8
                         as *const ::core::ffi::c_char,
@@ -21178,7 +21178,7 @@ unsafe extern "C" fn zend_fe_fetch_object_helper_SPEC(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                if value.is_null() {
+                if crate::zend_type_core::ptr_is_absent(value.is_null()) {
                     current_block = 17967742626184761009;
                 } else {
                     if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
@@ -21288,7 +21288,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_STATIC_PROP_SPEC_HANDLER(
                 || zval_get_type(&raw mut (*(*value).value.ref_0).val) as ::core::ffi::c_int
                     != IS_NULL);
     } else {
-        result = value.is_null() || !i_zend_is_true(value);
+        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
     }
     if crate::zend_type_core::c_bool_is_true(1)
         && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
@@ -31292,7 +31292,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -31668,7 +31668,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -34083,7 +34083,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
@@ -34418,7 +34418,7 @@ unsafe extern "C" fn ZEND_DECLARE_CLASS_DELAYED_SPEC_CONST_CONST_HANDLER(
         *(((*execute_data).run_time_cache as *mut ::core::ffi::c_char)
             .offset((*opline).extended_value as isize) as *mut *mut ::core::ffi::c_void)
             .offset(0 as ::core::ffi::c_int as isize) as *mut zend_class_entry;
-    if ce.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ce.is_null()) {
         let mut lcname: *mut zval = (opline as *mut ::core::ffi::c_char)
             .offset((*opline).op1.constant as int32_t as isize)
             as *mut zval;
@@ -38184,7 +38184,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -38558,7 +38558,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -40609,7 +40609,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
@@ -41316,7 +41316,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         IS_CONST == IS_CONST,
     ) as *mut zval;
     let mut current_block_73: u64;
-    if retval.is_null() {
+    if crate::zend_type_core::ptr_is_absent(retval.is_null()) {
         if zend_string_equals(
             name,
             *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
@@ -42331,7 +42331,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_CONST_UNUSED_HANDLER(
         .expect("non-null function pointer")(
         (*result).value.obj as *mut zend_object
     ) as *mut zend_function;
-    if constructor.is_null() {
+    if crate::zend_type_core::ptr_is_absent(constructor.is_null()) {
         if (crate::zend_type_core::extended_value_is_zero((*opline).extended_value)
             && (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
                 == 60 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -42911,7 +42911,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CONST_UNUSED_HANDLER(
     if IS_CONST != IS_CONST {
         zend_tmp_string_release(tmp_name);
     }
-    if value.is_null() {
+    if crate::zend_type_core::ptr_is_absent(value.is_null()) {
         result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
         if crate::zend_type_core::ztype_is_indirect(zval_get_type(value) as ::core::ffi::c_int) {
@@ -44409,7 +44409,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -44779,7 +44779,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -46779,7 +46779,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
@@ -53638,7 +53638,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
     }
     fetch_type = (*opline).op1.num;
     scope = (*(*execute_data).func).op_array.scope;
-    if scope.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(scope.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*execute_data).opline = opline as *const zend_op;
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -55141,7 +55141,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -55520,7 +55520,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -56886,7 +56886,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
@@ -57287,7 +57287,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_CONST_HANDLER(
                     .value
                     .ce as *mut zend_class_entry;
             }
-            result = !ce.is_null()
+            result = crate::zend_type_core::ptr_is_present(ce.is_null())
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
@@ -59154,7 +59154,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -59531,7 +59531,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -60878,7 +60878,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
@@ -61289,7 +61289,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_VAR_HANDLER(
                     .value
                     .ce as *mut zend_class_entry;
             }
-            result = !ce.is_null()
+            result = crate::zend_type_core::ptr_is_present(ce.is_null())
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
@@ -61429,7 +61429,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         IS_TMP_VAR | IS_VAR == IS_CONST,
     ) as *mut zval;
     let mut current_block_74: u64;
-    if retval.is_null() {
+    if crate::zend_type_core::ptr_is_absent(retval.is_null()) {
         if zend_string_equals(
             name,
             *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
@@ -61777,7 +61777,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
     );
-    if value.is_null() {
+    if crate::zend_type_core::ptr_is_absent(value.is_null()) {
         result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
         if crate::zend_type_core::ztype_is_indirect(zval_get_type(value) as ::core::ffi::c_int) {
@@ -61918,7 +61918,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_UNUSED_HANDLER(
                     .value
                     .ce as *mut zend_class_entry;
             }
-            result = !ce.is_null()
+            result = crate::zend_type_core::ptr_is_present(ce.is_null())
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if (IS_TMP_VAR | IS_VAR) & (IS_VAR | IS_CV) != 0
@@ -62848,7 +62848,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -63221,7 +63221,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -64529,7 +64529,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
@@ -75672,7 +75672,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                             opline = (*execute_data).opline as *const zend_op;
                             return opline;
                         }
-                        if value.is_null() {
+                        if crate::zend_type_core::ptr_is_absent(value.is_null()) {
                             current_block = 899102286595341527;
                         } else {
                             if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
@@ -77114,7 +77114,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CONST_HANDLER(
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
                         as *mut zval;
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_cannot_add_element();
                     current_block = 14988631263025628987;
                 } else {
@@ -77126,7 +77126,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CONST_HANDLER(
                 } else {
                     var_ptr = zend_fetch_dimension_address_inner_RW(ht, dim, execute_data);
                 }
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 14988631263025628987;
                 } else {
                     current_block = 13472856163611868459;
@@ -87035,7 +87035,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
                         as *mut zval;
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_cannot_add_element();
                     current_block = 13990024224396891309;
                 } else {
@@ -87047,7 +87047,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
                 } else {
                     var_ptr = zend_fetch_dimension_address_inner_RW(ht, dim, execute_data);
                 }
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 13990024224396891309;
                 } else {
                     current_block = 13472856163611868459;
@@ -94790,7 +94790,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_UNUSED_HANDLER(
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
                         as *mut zval;
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_cannot_add_element();
                     current_block = 17261262698036760081;
                 } else {
@@ -94802,7 +94802,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_UNUSED_HANDLER(
                 } else {
                     var_ptr = zend_fetch_dimension_address_inner_RW(ht, dim, execute_data);
                 }
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 17261262698036760081;
                 } else {
                     current_block = 13472856163611868459;
@@ -99036,7 +99036,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_VAR_UNUSED_HANDLER(
         .expect("non-null function pointer")(
         (*result).value.obj as *mut zend_object
     ) as *mut zend_function;
-    if constructor.is_null() {
+    if crate::zend_type_core::ptr_is_absent(constructor.is_null()) {
         if (crate::zend_type_core::extended_value_is_zero((*opline).extended_value)
             && (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
                 == 60 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -100775,7 +100775,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CV_HANDLER(
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
                         as *mut zval;
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_cannot_add_element();
                     current_block = 16906735667458392784;
                 } else {
@@ -100787,7 +100787,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CV_HANDLER(
                 } else {
                     var_ptr = zend_fetch_dimension_address_inner_RW(ht, dim, execute_data);
                 }
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 16906735667458392784;
                 } else {
                     current_block = 13472856163611868459;
@@ -108041,7 +108041,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_UNUSED_HANDLER(
     }
     fetch_type = (*opline).op1.num;
     scope = (*(*execute_data).func).op_array.scope;
-    if scope.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(scope.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*execute_data).opline = opline as *const zend_op;
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -108854,7 +108854,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -109377,7 +109377,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -115606,7 +115606,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -116127,7 +116127,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -121464,7 +121464,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_UNUSED_UNUSED_HANDLER(
         .expect("non-null function pointer")(
         (*result).value.obj as *mut zend_object
     ) as *mut zend_function;
-    if constructor.is_null() {
+    if crate::zend_type_core::ptr_is_absent(constructor.is_null()) {
         if (crate::zend_type_core::extended_value_is_zero((*opline).extended_value)
             && (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
                 == 60 as ::core::ffi::c_int) as ::core::ffi::c_int as ::core::ffi::c_long
@@ -123050,7 +123050,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -123559,7 +123559,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -132402,7 +132402,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_CV_HANDLER(
     }
     fetch_type = (*opline).op1.num;
     scope = (*(*execute_data).func).op_array.scope;
-    if scope.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent(scope.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         (*execute_data).opline = opline as *const zend_op;
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -134539,7 +134539,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CONST_HANDLER(
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
                         as *mut zval;
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_cannot_add_element();
                     current_block = 18204989203349011128;
                 } else {
@@ -134551,7 +134551,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CONST_HANDLER(
                 } else {
                     var_ptr = zend_fetch_dimension_address_inner_RW(ht, dim, execute_data);
                 }
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 18204989203349011128;
                 } else {
                     current_block = 13472856163611868459;
@@ -135510,7 +135510,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -136033,7 +136033,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -143191,7 +143191,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
@@ -143577,7 +143577,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_CONST_HANDLER(
                     .value
                     .ce as *mut zend_class_entry;
             }
-            result = !ce.is_null()
+            result = crate::zend_type_core::ptr_is_present(ce.is_null())
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if IS_CV & (IS_VAR | IS_CV) != 0
@@ -146670,7 +146670,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
                         as *mut zval;
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_cannot_add_element();
                     current_block = 8333643693280675667;
                 } else {
@@ -146682,7 +146682,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
                 } else {
                     var_ptr = zend_fetch_dimension_address_inner_RW(ht, dim, execute_data);
                 }
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 8333643693280675667;
                 } else {
                     current_block = 13472856163611868459;
@@ -147672,7 +147672,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -148193,7 +148193,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -154665,7 +154665,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
@@ -155980,7 +155980,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_VAR_HANDLER(
                     .value
                     .ce as *mut zend_class_entry;
             }
-            result = !ce.is_null()
+            result = crate::zend_type_core::ptr_is_present(ce.is_null())
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if IS_CV & (IS_VAR | IS_CV) != 0
@@ -156189,7 +156189,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_UNUSED_HANDLER(
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
                         as *mut zval;
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_cannot_add_element();
                     current_block = 9757093477072513648;
                 } else {
@@ -156201,7 +156201,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_UNUSED_HANDLER(
                 } else {
                     var_ptr = zend_fetch_dimension_address_inner_RW(ht, dim, execute_data);
                 }
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 9757093477072513648;
                 } else {
                     current_block = 13472856163611868459;
@@ -156354,7 +156354,7 @@ unsafe extern "C" fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         IS_CV == IS_CONST,
     ) as *mut zval;
     let mut current_block_73: u64;
-    if retval.is_null() {
+    if crate::zend_type_core::ptr_is_absent(retval.is_null()) {
         if zend_string_equals(
             name,
             *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
@@ -160148,7 +160148,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CV_UNUSED_HANDLER(
     if IS_CV != IS_CONST {
         zend_tmp_string_release(tmp_name);
     }
-    if value.is_null() {
+    if crate::zend_type_core::ptr_is_absent(value.is_null()) {
         result = !crate::zend_type_core::isset_mode((*opline).extended_value);
     } else {
         if crate::zend_type_core::ztype_is_indirect(zval_get_type(value) as ::core::ffi::c_int) {
@@ -160285,7 +160285,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_UNUSED_HANDLER(
                     .value
                     .ce as *mut zend_class_entry;
             }
-            result = !ce.is_null()
+            result = crate::zend_type_core::ptr_is_present(ce.is_null())
                 && instanceof_function((*(*expr).value.obj).ce, ce) as ::core::ffi::c_int != 0;
             break;
         } else if IS_CV & (IS_VAR | IS_CV) != 0
@@ -162831,7 +162831,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CV_HANDLER(
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
                         as *mut zval;
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     zend_cannot_add_element();
                     current_block = 3451780833787268705;
                 } else {
@@ -162843,7 +162843,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CV_HANDLER(
                 } else {
                     var_ptr = zend_fetch_dimension_address_inner_RW(ht, dim, execute_data);
                 }
-                if var_ptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                if crate::zend_type_core::ptr_is_absent(var_ptr.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                     current_block = 3451780833787268705;
                 } else {
                     current_block = 13472856163611868459;
@@ -163794,7 +163794,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -164303,7 +164303,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                             _ => {
                                 retval = zend_hash_find_known_hash((*zobj).properties, name)
                                     as *mut zval;
-                                if !retval.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                                if crate::zend_type_core::ptr_is_present(retval.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                                     != 0
                                 {
                                     let mut idx_0: uintptr_t = (retval as *mut ::core::ffi::c_char)
@@ -170878,7 +170878,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
                             return opline;
                         }
                     } else {
-                        result = value.is_null() || !i_zend_is_true(value);
+                        result = crate::zend_type_core::ptr_is_absent(value.is_null()) || !i_zend_is_true(value);
                     }
                 }
             }
