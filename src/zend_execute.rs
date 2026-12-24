@@ -78148,7 +78148,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 4648416882177955232;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -78866,7 +78866,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 4237845586258269260;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -79592,7 +79592,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 3753065164667367403;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -80318,7 +80318,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 3623012683630651473;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -88118,7 +88118,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 8658943028745503073;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -88832,7 +88832,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 6102907341191293007;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -89554,7 +89554,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 10752881486276341426;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -90276,7 +90276,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 8919328247839567669;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -101824,7 +101824,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 2512856299094192721;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -102534,7 +102534,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 2889401185866819462;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -103252,7 +103252,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 14239364417932794688;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -103970,7 +103970,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 9662245274045667915;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -109835,7 +109835,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 9470678009424555436;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -110549,7 +110549,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 7902557232128087305;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -111271,7 +111271,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 4562000220028344409;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -111993,7 +111993,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 2327314756135932589;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -116599,7 +116599,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 12288748726571552190;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -117309,7 +117309,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 15481648093524142131;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -118027,7 +118027,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 16958554247505078848;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -118745,7 +118745,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 6869332168027913453;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -124036,7 +124036,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 7427802668563728019;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -124742,7 +124742,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 4187765164544192510;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -125456,7 +125456,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 7272504585780573602;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -126170,7 +126170,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 7888311454865615819;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -136532,7 +136532,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 11448037407481852791;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -137247,7 +137247,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 8400293383022068144;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -137970,7 +137970,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 4136159165806775103;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -138693,7 +138693,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 8381425951262193340;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -148707,7 +148707,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 18075036165276560443;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -149418,7 +149418,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 17550254002267831835;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -150137,7 +150137,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 5398011678231816048;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -150856,7 +150856,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 8499564860282381808;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -164825,7 +164825,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 11581219127604282932;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -165532,7 +165532,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 1290697590231409156;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -166247,7 +166247,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 1123760904239776245;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -166962,7 +166962,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                             .offset(0 as ::core::ffi::c_int as isize)
                             as *mut zend_property_info;
                         current_block = 1450211879822672311;
-                    } else if ((prop_offset as intptr_t) < 0 as intptr_t) as ::core::ffi::c_int
+                    } else if crate::zend_type_core::prop_offset_is_negative(prop_offset as intptr_t) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {

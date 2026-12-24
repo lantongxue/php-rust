@@ -6158,6 +6158,9 @@ pub fn type_mask_bit_clear(type_mask: u32, bit: u32) -> bool { type_mask & bit =
 
 /// Operand type is IS_CONST or IS_TMP_VAR.
 pub fn operand_is_const_or_tmp(op_type: i32) -> bool { op_type & ((1 << 0) | (1 << 1)) != 0 }
+
+/// Property offset is negative (dynamic / magic path).
+pub fn prop_offset_is_negative(offset: i64) -> bool { offset < 0 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9598,5 +9601,12 @@ mod tests {
         assert!(crate::operand_is_const_or_tmp(2));
         assert!(!crate::operand_is_const_or_tmp(4));
         assert!(!crate::operand_is_const_or_tmp(8));
+    }
+
+    #[test]
+    fn prop_offset_is_negative_cases() {
+        assert!(crate::prop_offset_is_negative(-1));
+        assert!(!crate::prop_offset_is_negative(0));
+        assert!(!crate::prop_offset_is_negative(16));
     }
 }
