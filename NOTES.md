@@ -21253,3 +21253,116 @@ round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
 
+Round 585 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 5. Translated
+zend_jit_ir.c:4677-6290 (1,614 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 9,272 lines): jit_observer_fcall_
+is_unobserved_start/end (incl. the
+jit_observer_fcall_is_unobserved_data
+struct at 4672-4675), jit_observer_fcall_
+begin/end, zend_jit_inc_dec,
+zend_jit_math_long_long/long_double/
+double_long/double_double,
+zend_jit_math_helper, zend_jit_math,
+zend_jit_add_arrays,
+zend_jit_long_math_helper/long_math,
+zend_jit_concat_helper/concat,
+zend_jit_assign_op. New measured offsets:
+CG map_ptr_base 512 (compiler_globals
+sizeof 616), EG current_observed_frame
+536, func type 0 / fn_flags 4 /
+run_time_cache__ptr 56, zend_reference
+val 8; zend_ssa_range repr(C) sizeof 24.
+Deferred loud abort stubs, recorded:
+zend_jit_trace_get_exit_point (body in
+zend_jit_trace.c; called at JIT-compile
+time, so inc_dec/math MAY_BE_GUARD
+overflow paths cannot run until the trace
+chunk) and zend_jit_pre_inc/pre_dec/
+pre_inc_typed_ref/pre_dec_typed_ref/
+post_inc_typed_ref/post_dec_typed_ref,
+zend_jit_add_arrays_helper,
+zend_jit_fast_assign_concat_helper,
+zend_jit_fast_concat_helper,
+zend_jit_fast_concat_tmp_helper,
+zend_jit_assign_op_to_typed_ref(_tmp)
+(helpers chunk; builders only take their
+addresses). No plain zend_jit_post_inc/
+post_dec helpers exist upstream (an early
+draft stub pair was removed). Upstream
+zend_jit_math_long_long has
+ZEND_UNREACHABLE for ZEND_DIV yet DIV
+reaches it from zend_jit_math_helper
+(assign_op/assign_dim_op): latent UB,
+gcc measured emitting IR_MUL with swapped
+operands in the probe; Rust uses sane
+IR_DIV with a comment instead of encoding
+the UB accident, and the div long/long
+probe scenario was dropped as unreachable
+upstream. JIT still degraded-disabled, no
+fake enable. Probe: 34 new jitir5
+scenarios (observer null/internal/
+closure/map-ptr, inc_dec pre/post long/
+double/any/ref, math add/sub/mul/div
+long/double mixes + any + overflow,
+add_arrays, long_math bw/shift/mod +
+const shift/mod + range, concat
+string/any/self, assign_op add/concat/
+bw_and/ref/mod), C/Rust output 42,796
+lines byte-identical (md5
+5dcdb18f1e334b6fa9958bd525eb1a14 both).
+Probe incidents recorded: Rust scenario
+held a stale JJ pointer across j4_fresh
+(jj_new reallocates; C jj is a static
+struct) corrupting the first dump, fixed
+by re-reading JJ after each fresh;
+observer extension probe stubs were
+function symbols, changed to int globals
+5/7 both sides; get_binary_op probe stub
+returns add_function both sides; CG/EG
+classify overlap resolved by bounding CG
+to its 616-byte struct. VPS
+validate-main full (label r585,
+LOCK_WAIT_SECS=0; sync first refused
+while pure line cargo ran, retried after
+it finished): incremental four-binary
+build 123s, cdylib 0s, local tests first
+run 1,214/1,216 (A 786/788 incl. new e2e
+round585_jit_zend_jit_ir_chunk5 passing,
+B 339/339, small 89/89; 2 failures are
+the two known environment diffs,
+cli-server bad-address wording and
+enchant provider order, named in the VPS
+local-tests log; R65 head-size flake
+passed this round), .phpt 19 chunks
+1,309s, merge assertion 22,765/22,804
+(uncovered 39 com_dotnet only, explicitly
+not doing): oracle 20,237/295/2,233,
+rust 20,234/298, rust-only 7 (same list
+as rounds 567-584: 6 mysqli ghsa
+fake-server flake class + cli-server IPv4
+wording), oracle-only 4, both-fail 291;
+rust-only in/out vs prev merged empty,
+oracle-only out new_oom/gh23425 (oracle
+flakes from r584). VPS disk 22G free of
+39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+from the local-test environment diffs.
+
+Next: zend_jit_ir chunk 6 from line 6291
+(zend_jit_ir.c remaining ~11,915 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.

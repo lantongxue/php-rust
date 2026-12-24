@@ -10,62 +10,53 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-24，第 584 轮）
+## 当前状态（2026-12-24，第 585 轮）
 
-- 第 584 轮完成：**OPcache JIT——
-  zend_jit_ir chunk 4**（JIT 本身仍降级
+- 第 585 轮完成：**OPcache JIT——
+  zend_jit_ir chunk 5**（JIT 本身仍降级
   禁用，不假装启用）。zend_jit_ir.c
-  3290-4676 行（1,387 行 C）忠实翻译进
+  4677-6290 行（1,614 行 C）忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 6,311 行）：hybrid sp_adj 块
-  （unwind 回调/touch_vm_stack_data/
-  set_sp_adj_vm）、zend_jit_setup/
-  shutdown_ir、jit_IF_ex/IF_TRUE_FALSE_ex、
-  predecessor-ref 与 smart-branch 合并、
-  fix_merges、case_start、bb_start/bb_end、
-  CMP_IP、jmp_frameless、cond_jmp、
-  set_cond、check_exception
-  （含 undef_result）、type_check_undef、
-  zval_check_undef、recv/osr/continue
-  入口、handler、tail_handler、
-  zend_jit_call，以及 spill/load/store
-  变量家族（spill_store(_inv)、load_reg、
-  store_var/ref/const/type/reg/spill_slot、
-  deopt_rload(_spilled)、zval_try_addref、
-  store_var_if_necessary(_ex)、load_var、
-  invalidate_var_if_necessary、update_regs）。
-  延后并明记：zend_jit_jmp_frameless_helper
-  与 zend_jit_undefined_op_helper 在
-  helpers chunk，先留响亮 abort stub
-  （构建器只取地址，frameless/undef 检查
-  已翻译但暂不可运行）；zend_jit_setup
-  已翻译但 assign_to_variable 未落地前
-  暂不可端到端调用。单元探针扩 50 个
-  jitir4 场景，与 C 版逐字节一致
-  （41,690 行）。
+  （现 9,272 行）：observer fcall
+  unobserved start/end 与 begin/end、
+  zend_jit_inc_dec、math long/double
+  家族与 math_helper/math、add_arrays、
+  long_math_helper/long_math、
+  concat_helper/concat、assign_op。
+  延后并明记响亮 abort stub：
+  zend_jit_trace_get_exit_point（trace
+  chunk 落地，inc_dec/math 的 MAY_BE_GUARD
+  溢出路径在此之前不可运行）与
+  pre/post inc/dec、concat/add-arrays/
+  assign-op typed-ref 等 helpers（helpers
+  chunk，构建器只取地址）。上游
+  zend_jit_math_long_long 对 DIV 是
+  ZEND_UNREACHABLE 却实际可达（潜伏 UB，
+  gcc 实测发 IR_MUL），Rust 用合理的
+  IR_DIV 并注释，不编码 UB 事故。单元
+  探针扩 34 个 jitir5 场景，与 C 版逐
+  字节一致（42,796 行）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：
-  增量四二进制构建 167 秒，本地测试
-  1,212/1,215 首跑（A 784/787 含新 e2e
-  通过、B 339/339、小目标 89/89；3 个
+  增量四二进制构建 123 秒，本地测试
+  1,214/1,216 首跑（A 786/788 含新 e2e
+  通过、B 339/339、小目标 89/89；2 个
   失败为 cli-server 坏地址文案、enchant
-  provider 顺序两个环境差异，加已知
-  R65 cli-server 头大小抖动）。VPS 盘剩
-  23G/39G。
+  provider 顺序两个环境差异，R65 头大小
+  抖动本轮通过）。VPS 盘剩 22G/39G。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,647 秒）：C 版 20,235 过 / 297 失败 /
+  1,309 秒）：C 版 20,237 过 / 295 失败 /
   2,233 跳过，Rust 版 20,234 / 298，
-  Rust 独有失败 **7**（与第 567-583 轮同一
+  Rust 独有失败 **7**（与第 567-584 轮同一
   名单：6 个 mysqli ghsa 假服务器已知抖动
   类 + 1 个 cli-server IPv4 错误文案环境
-  差异），oracle 独有 6（本轮新进 2 个为
-  C 版自身抖动 new_oom/gh23425），双边同
-  失败 291；rust-only 与上一轮 merged
-  相比进出名单全空。
-- 下一步：zend_jit_ir chunk 5 起继续
-  （zend_jit_ir.c 余约 13,529 行、
+  差异），oracle 独有 4，双边同失败 291；
+  rust-only 与上一轮 merged 相比进出
+  名单全空。
+- 下一步：zend_jit_ir chunk 6 起继续
+  （zend_jit_ir.c 余约 11,915 行、
   zend_jit_trace.c 9,081、zend_jit.c 4,139、
   zend_jit_vm_helpers.c 1,427、
   zend_jit_helpers.c 3,498）+ vm_helpers
