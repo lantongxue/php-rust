@@ -2583,3 +2583,58 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   每批边界复核锁 HELD；validate 查
   BUILD_EXIT=0；推送确认成功前不 reset；
   内核注意 usize/u64 cast。
+
+- 第 53 轮（2026-12-24 19:03–21:20 CST）：
+  21 批 + 合并 + 台账，每批一验证一推送，
+  只推 refactor/pure-rust。zend_execute
+  handler 判定整批入 forbid zend-type-core
+  （单测 162→183）：type-info flags
+  b156b2c（206 处）/54d1ca9（147 处）/
+  ecff0e1（82 处）/f6e155b（90 处）、
+  result-type used 5ba8439（65 处）、
+  gc delref zero ce89cdc（97 处）、
+  interned 9707377（47 处）/9614d5d
+  （65 处）、exception pending c73cd51
+  （508 处）、type flags 628f114（30 处）/
+  23a56bc、bool result aadb339（91 处）/
+  273391b、ptr absent f65a0a6（207 处；
+  首版子串碰撞 inc_filename/catch_ce
+  构建失败、修复重验）/75cfa33、ptr
+  present b0eb5ce（146 处）/ce1771b、
+  mutable array 3a01656（77 处）、object
+  ptr cb8d757、double-wrap unwrap
+  c85d369、prop offset bc7da5c（24 处；
+  内核 i64→u64→usize 两次 cast 修正，
+  全局替换误伤 concat_overflow 已恢复）。
+  每批冒烟逐字节一致、standard 40 个
+  .phpt 双边一致 offset2240–3080 步进 40、
+  php -m Rust 71 模块差仅 oracle 缺
+  apcu/imagick/redis。b8 验证中运行时
+  重启丢锁、树完好、重拿 HELD 后
+  finish-batch 重验。合并：约 21:00
+  检查点双亲合并主线 R588+R589
+  （78847dd+791dc61，JIT zend_jit_ir
+  chunk8-9、仍降级），零冲突（rename
+  落入 crates/opcache），合并验证冒烟
+  8 行、offset3080 40 个（39/1 双边同
+  失败）、构建 76 秒、等锁 0，push_merge
+  全 sha 推送 cbe3e52，零落后、领先 476。
+  构建 56–76 秒；等锁 b6 约 15 分钟
+  同步被拒、b8 重跑 177 秒、b9 85 秒、
+  b21 1508 秒，其余 0，未并发；sccache
+  不开，VPS 剩 23G、target 1.1G。
+  度量：unsafe 102,096→102,155、extern
+  "C" 99,687→99,701、*mut
+  536,161→536,341（上升为合并
+  R588–R589 JIT 带入，改造本身持平）；
+  forbid crate grep lib.rs 命中 12 个，
+  crate 总数 86。
+  下一步：约 23:00 CST 检查点合并 R590+
+  （双亲 push_merge 全 sha，新 src/ext_*
+  迁入已拆 crate）；zend_execute 剩余
+  handler 判定或 zend 类型层 safe 化设计
+  （单独成轮）。正则须词边界防子串碰撞；
+  新内核补 shim re-export；每批边界复核
+  锁 HELD；validate 查 BUILD_EXIT=0；
+  推送确认成功前不 reset；内核注意
+  usize/u64 cast，勿全局替换 MAX。
