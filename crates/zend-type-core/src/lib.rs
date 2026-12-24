@@ -5979,6 +5979,12 @@ pub fn ptr_is_present(is_null: bool) -> bool {
 pub fn array_gc_is_mutable(gc_flags: u32, immutable_flag: u32) -> bool {
     gc_flags & immutable_flag == 0
 }
+
+/// Declared property offset test: anything but the dynamic
+/// property offset sentinel (passed in).
+pub fn prop_offset_is_declared(prop_offset: usize, dynamic_offset: usize) -> bool {
+    prop_offset != dynamic_offset
+}
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9127,5 +9133,11 @@ mod tests {
     #[test]
     fn ptr_double_wrap_cases() {
         assert!(crate::ptr_is_present(false));
+    }
+
+    #[test]
+    fn prop_offset_is_declared_cases() {
+        assert!(crate::prop_offset_is_declared(16, usize::MAX));
+        assert!(!crate::prop_offset_is_declared(usize::MAX, usize::MAX));
     }
 }

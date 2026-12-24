@@ -31260,7 +31260,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                             as *mut zval))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -31643,7 +31643,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                             as *mut zval))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -38179,7 +38179,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                         name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -38560,7 +38560,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                         name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -44437,7 +44437,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                         name = (*_get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -44814,7 +44814,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                         name = (*_get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -55197,7 +55197,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                             as *mut zval))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -55583,7 +55583,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                             as *mut zval))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -59232,7 +59232,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                         name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -59616,7 +59616,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                         name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -62949,7 +62949,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                         name = (*_get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -63329,7 +63329,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                         name = (*_get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -109218,7 +109218,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                             as *mut zval))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -109748,7 +109748,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                             as *mut zval))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -116035,7 +116035,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                         name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -116563,7 +116563,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                         name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -123547,7 +123547,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                         name = (*_get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -124063,7 +124063,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                         name = (*_get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -136077,7 +136077,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                             as *mut zval))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -136607,7 +136607,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                             as *mut zval))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -148325,7 +148325,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                         name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -148853,7 +148853,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                         name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -164552,7 +164552,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                         name = (*_get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
@@ -165068,7 +165068,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                         name = (*_get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data))
                             .value
                             .str_0 as *mut zend_string;
-                        if !(prop_offset == ZEND_DYNAMIC_PROPERTY_OFFSET) {
+                        if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
                             let mut idx: uintptr_t =
                                 (-(prop_offset as intptr_t) - 2 as intptr_t) as uintptr_t;
                             if (idx
