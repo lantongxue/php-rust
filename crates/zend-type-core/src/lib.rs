@@ -9108,4 +9108,9 @@ mod tests {
     fn ptr_obj_variants_cases() {
         assert!(crate::ptr_is_absent(true));
     }
+
+    #[test]
+    fn bool_result_variants_cases() {
+        assert!(crate::bool_result_is_true(2));
+    }
 }

@@ -29218,7 +29218,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result != 0 {
+            if crate::zend_type_core::bool_result_is_true(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -29263,7 +29263,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -29279,7 +29279,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result != 0 {
+            if crate::zend_type_core::bool_result_is_true(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -29324,7 +29324,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -34301,7 +34301,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -34344,7 +34344,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -40861,7 +40861,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -40904,7 +40904,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -47057,7 +47057,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -47100,7 +47100,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -53581,7 +53581,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result != 0 {
+            if crate::zend_type_core::bool_result_is_true(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -53626,7 +53626,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -53642,7 +53642,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result != 0 {
+            if crate::zend_type_core::bool_result_is_true(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -53687,7 +53687,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -57195,7 +57195,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -57238,7 +57238,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -61216,7 +61216,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -61259,7 +61259,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -64882,7 +64882,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -64925,7 +64925,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -114607,7 +114607,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -114650,7 +114650,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -121037,7 +121037,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -121080,7 +121080,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -128449,7 +128449,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -128492,7 +128492,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -132859,7 +132859,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result != 0 {
+            if crate::zend_type_core::bool_result_is_true(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -132904,7 +132904,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -132920,7 +132920,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if result != 0 {
+            if crate::zend_type_core::bool_result_is_true(result) {
                 opline = opline.offset(2 as ::core::ffi::c_int as isize);
             } else {
                 opline = (opline.offset(1 as ::core::ffi::c_int as isize)
@@ -132965,7 +132965,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
                 .u1
-                .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+                .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
             opline = opline.offset(1 as ::core::ffi::c_int as isize);
         }
         return opline;
@@ -144061,7 +144061,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -144104,7 +144104,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -155624,7 +155624,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -155667,7 +155667,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
@@ -171938,7 +171938,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        if result != 0 {
+        if crate::zend_type_core::bool_result_is_true(result) {
             opline = opline.offset(2 as ::core::ffi::c_int as isize);
         } else {
             opline = (opline.offset(1 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_char)
@@ -171981,7 +171981,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval))
             .u1
-            .type_info = (if result != 0 { IS_TRUE } else { IS_FALSE }) as uint32_t;
+            .type_info = (if crate::zend_type_core::bool_result_is_true(result) { IS_TRUE } else { IS_FALSE }) as uint32_t;
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
     }
     return opline;
