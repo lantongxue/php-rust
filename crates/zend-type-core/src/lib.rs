@@ -5166,6 +5166,19 @@ pub fn incdec_result_long(ztype: i32) -> bool {
     ztype == 4
 }
 
+
+/// zend_execute.c overloaded-property decisions:
+/// extension handlers dispatch only when registered;
+/// target symbol table picks the active table only
+/// for the global scope marker handled by the caller.
+pub fn extension_handler_registered(present: bool)
+    -> bool {
+    present
+}
+pub fn overloaded_result_is_rv(same: bool) -> bool {
+    same
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7739,5 +7752,13 @@ mod tests {
         assert!(nd(1 << 4) && !nd(1 << 5));
         assert!(sl(0x1001) && !sl(0x1000));
         assert!(rd(5) && rg(4) && !rd(4));
+    }
+
+    #[test]
+    fn overloaded_prop_vectors() {
+        use super::{extension_handler_registered as eh,
+            overloaded_result_is_rv as rv};
+        assert!(eh(true) && !eh(false));
+        assert!(rv(true) && !rv(false));
     }
 }
