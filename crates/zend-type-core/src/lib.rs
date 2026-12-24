@@ -4999,6 +4999,53 @@ pub fn binary_op_succeeded(result: i32) -> bool {
     result == 0
 }
 
+
+/// zend_execute.c string-offset/deprecation decisions:
+/// offset dispatch by type (long 4 direct, string 6
+/// numeric, double 5 cast-warn, undef 0 warn-then-cast,
+/// null/false/true 1/2/3 cast, reference 10 unwrap,
+/// else illegal); trailing numeric data warns except
+/// on unset (BP_VAR_UNSET=5); deprecation suffix
+/// fragments key on since/message presence.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum StringOffset {
+    Long,
+    NumericString,
+    DoubleCast,
+    UndefCast,
+    ScalarCast,
+    Unwrap,
+    Illegal,
+}
+pub fn string_offset_dispatch(ztype: i32)
+    -> StringOffset {
+    match ztype {
+        4 => StringOffset::Long,
+        6 => StringOffset::NumericString,
+        5 => StringOffset::DoubleCast,
+        0 => StringOffset::UndefCast,
+        1 | 2 | 3 => StringOffset::ScalarCast,
+        10 => StringOffset::Unwrap,
+        _ => StringOffset::Illegal,
+    }
+}
+pub fn string_offset_trailing_warn(trailing: bool,
+    bp_var: i32) -> bool {
+    trailing && bp_var != 5
+}
+pub fn deprecation_suffix_fragments(since_len: usize,
+    message_len: usize)
+    -> (&'static [u8], &'static [u8]) {
+    (
+        if since_len > 0 { b" since \0" } else { b"\0" },
+        if message_len > 0 { b", \0" } else { b"\0" },
+    )
+}
+pub fn attribute_suffix_applies(attributes_present: bool,
+    attribute_present: bool, argc: u32) -> bool {
+    attributes_present && attribute_present && argc > 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7489,5 +7536,28 @@ mod tests {
         assert!(cf(8, 6) && !cf(8, 4) && !cf(1, 6));
         assert!(of(2) && of(4) && !of(8));
         assert!(bs(0) && !bs(-1));
+    }
+
+    #[test]
+    fn string_offset_vectors() {
+        use super::{string_offset_dispatch as sd,
+            StringOffset,
+            string_offset_trailing_warn as tw,
+            deprecation_suffix_fragments as df,
+            attribute_suffix_applies as aa};
+        assert_eq!(sd(4), StringOffset::Long);
+        assert_eq!(sd(6), StringOffset::NumericString);
+        assert_eq!(sd(5), StringOffset::DoubleCast);
+        assert_eq!(sd(0), StringOffset::UndefCast);
+        assert_eq!(sd(2), StringOffset::ScalarCast);
+        assert_eq!(sd(10), StringOffset::Unwrap);
+        assert_eq!(sd(7), StringOffset::Illegal);
+        assert!(tw(true, 0) && !tw(true, 5)
+            && !tw(false, 0));
+        assert_eq!(df(3, 4),
+            (&b" since \0"[..], &b", \0"[..]));
+        assert_eq!(df(0, 0), (&b"\0"[..], &b"\0"[..]));
+        assert!(aa(true, true, 1));
+        assert!(!aa(true, true, 0) && !aa(false, true, 1));
     }
 }

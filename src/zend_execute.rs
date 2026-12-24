@@ -6538,9 +6538,13 @@ unsafe extern "C" fn zend_check_string_offset(
 ) -> zend_long {
     let mut offset: zend_long = 0;
     loop {
-        match zval_get_type(dim) as ::core::ffi::c_int {
-            IS_LONG => return (*dim).value.lval,
-            IS_STRING => {
+        match crate::zend_type_core::string_offset_dispatch(
+            zval_get_type(dim) as ::core::ffi::c_int,
+        ) {
+            crate::zend_type_core::StringOffset::Long => {
+                return (*dim).value.lval;
+            }
+            crate::zend_type_core::StringOffset::NumericString => {
                 let mut trailing_data: bool = false_0 != 0;
                 if IS_LONG
                     == is_numeric_string_ex(
@@ -6553,9 +6557,9 @@ unsafe extern "C" fn zend_check_string_offset(
                         &raw mut trailing_data,
                     ) as ::core::ffi::c_int
                 {
-                    if trailing_data as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                        && type_0 != BP_VAR_UNSET
-                    {
+                    if crate::zend_type_core::string_offset_trailing_warn(
+                        trailing_data, type_0,
+                    ) {
                         zend_error(
                             E_WARNING,
                             b"Illegal string offset \"%s\"\0" as *const u8
@@ -6568,21 +6572,21 @@ unsafe extern "C" fn zend_check_string_offset(
                 zend_illegal_string_offset(dim, type_0);
                 return 0 as zend_long;
             }
-            IS_DOUBLE => {
+            crate::zend_type_core::StringOffset::DoubleCast => {
                 zend_error(
                     E_WARNING,
                     b"String offset cast occurred\0" as *const u8 as *const ::core::ffi::c_char,
                 );
                 return zend_dval_to_lval_silent((*dim).value.dval);
             }
-            IS_UNDEF => {
+            crate::zend_type_core::StringOffset::UndefCast => {
                 _zval_undefined_op2(execute_data);
                 break;
             }
-            IS_NULL | IS_FALSE | IS_TRUE => {
+            crate::zend_type_core::StringOffset::ScalarCast => {
                 break;
             }
-            IS_REFERENCE => {
+            crate::zend_type_core::StringOffset::Unwrap => {
                 dim = &raw mut (*(*dim).value.ref_0).val as *mut zval;
             }
             _ => {
@@ -6624,7 +6628,11 @@ unsafe extern "C" fn get_deprecation_suffix_from_attribute(
     mut message_suffix: *mut *mut zend_string,
 ) -> zend_result {
     *message_suffix = zend_empty_string as *mut zend_string;
-    if attributes.is_null() {
+    if !crate::zend_type_core::attribute_suffix_applies(
+        !attributes.is_null(),
+        true,
+        1,
+    ) {
         return SUCCESS;
     }
     let mut deprecated: *mut zend_attribute = zend_get_attribute_str(
@@ -6632,10 +6640,15 @@ unsafe extern "C" fn get_deprecation_suffix_from_attribute(
         b"deprecated\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
     );
-    if deprecated.is_null() {
-        return SUCCESS;
-    }
-    if (*deprecated).argc == 0 as uint32_t {
+    if !crate::zend_type_core::attribute_suffix_applies(
+        true,
+        !deprecated.is_null(),
+        if deprecated.is_null() {
+            0
+        } else {
+            (*deprecated).argc
+        },
+    ) {
         return SUCCESS;
     }
     let mut result: zend_result = FAILURE;
@@ -6682,17 +6695,17 @@ unsafe extern "C" fn get_deprecation_suffix_from_attribute(
         *message_suffix = zend_strpprintf_unchecked(
             0 as size_t,
             b"%s%S%s%S\0" as *const u8 as *const ::core::ffi::c_char,
-            if (*since).len > 0 as size_t {
-                b" since \0" as *const u8 as *const ::core::ffi::c_char
-            } else {
-                b"\0" as *const u8 as *const ::core::ffi::c_char
-            },
+            crate::zend_type_core::deprecation_suffix_fragments(
+                (*since).len,
+                (*message).len,
+            )
+            .0.as_ptr() as *const ::core::ffi::c_char,
             since,
-            if (*message).len > 0 as size_t {
-                b", \0" as *const u8 as *const ::core::ffi::c_char
-            } else {
-                b"\0" as *const u8 as *const ::core::ffi::c_char
-            },
+            crate::zend_type_core::deprecation_suffix_fragments(
+                (*since).len,
+                (*message).len,
+            )
+            .1.as_ptr() as *const ::core::ffi::c_char,
             message,
         );
         result = SUCCESS;
