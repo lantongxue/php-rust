@@ -5571,6 +5571,25 @@ pub fn init_dispatch_is_code(type_info: u32,
     type_info & symtable_bit != 0
 }
 
+
+/// zend_execute.c unfinished-calls decisions: when
+/// scanning backwards from a DO_* / SEND_* / NEW
+/// opcode the scan steps back one opline first;
+/// call-info and fn-flag bits gate GC buffer adds.
+pub fn unfinished_step_back_opcode(opcode: i32,
+    cleanup: bool) -> bool {
+    matches!(opcode, 61 | 59 | 69 | 128 | 118 | 112
+        | 113 | 68)
+        || (cleanup && opcode == 209)
+}
+pub fn call_info_bit_set(type_info: u32,
+    bit: u32) -> bool {
+    type_info & bit != 0
+}
+pub fn fn_flag_bit_set(fn_flags: u32, bit: u32) -> bool {
+    fn_flags & bit != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8361,5 +8380,19 @@ mod tests {
         assert!(id(1 << 20, 1 << 20));
         assert!(!id(1 << 16, 1 << 20));
         assert!(!id(0, 1 << 20));
+    }
+
+    #[test]
+    fn unfinished_calls_vectors() {
+        use super::{unfinished_step_back_opcode as sb,
+            call_info_bit_set as ci,
+            fn_flag_bit_set as ff};
+        for op in [61, 59, 69, 128, 118, 112, 113, 68] {
+            assert!(sb(op, false) && sb(op, true));
+        }
+        assert!(!sb(209, false) && sb(209, true));
+        assert!(!sb(60, true) && !sb(0, false));
+        assert!(ci(0x10, 0x10) && !ci(0x10, 0x20));
+        assert!(ff(0x4, 0x4) && !ff(0, 0x4));
     }
 }

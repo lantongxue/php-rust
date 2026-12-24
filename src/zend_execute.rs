@@ -12268,17 +12268,10 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
     let mut level: ::core::ffi::c_int = 0;
     let mut do_exit: ::core::ffi::c_int = 0;
     let mut num_args: uint32_t = 0;
-    if ((*opline).opcode as ::core::ffi::c_int == 61 as ::core::ffi::c_int
-        || (*opline).opcode as ::core::ffi::c_int == 59 as ::core::ffi::c_int
-        || (*opline).opcode as ::core::ffi::c_int == 69 as ::core::ffi::c_int
-        || (*opline).opcode as ::core::ffi::c_int == 128 as ::core::ffi::c_int
-        || (*opline).opcode as ::core::ffi::c_int == 118 as ::core::ffi::c_int
-        || (*opline).opcode as ::core::ffi::c_int == 112 as ::core::ffi::c_int
-        || (*opline).opcode as ::core::ffi::c_int == 113 as ::core::ffi::c_int
-        || (*opline).opcode as ::core::ffi::c_int == 68 as ::core::ffi::c_int)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::unfinished_step_back_opcode(
+        (*opline).opcode as i32,
+        false,
+    ) {
         opline = opline.offset(-1);
     }
     loop {
@@ -12385,10 +12378,16 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 }
             }
         }
-        if (*call).This.u1.type_info & ZEND_CALL_RELEASE_THIS as uint32_t != 0 {
+        if crate::zend_type_core::call_info_bit_set(
+            (*call).This.u1.type_info,
+            ZEND_CALL_RELEASE_THIS as uint32_t,
+        ) {
             zend_get_gc_buffer_add_obj(buf, (*call).This.value.obj);
         }
-        if (*call).This.u1.type_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+        if crate::zend_type_core::call_info_bit_set(
+            (*call).This.u1.type_info,
+            ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t,
+        ) {
             let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
             let mut __ht: *const HashTable = (*call).extra_named_params;
             let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -12412,7 +12411,10 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 _count = _count.wrapping_sub(1);
             }
         }
-        if (*(*call).func).common.fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+        if crate::zend_type_core::fn_flag_bit_set(
+            (*(*call).func).common.fn_flags,
+            ZEND_ACC_CLOSURE as uint32_t,
+        ) {
             zend_get_gc_buffer_add_obj(
                 buf,
                 ((*call).func as *mut ::core::ffi::c_char)
@@ -12438,18 +12440,10 @@ unsafe extern "C" fn cleanup_unfinished_calls(
             .offset(op_num as isize);
         let mut level: ::core::ffi::c_int = 0;
         let mut do_exit: ::core::ffi::c_int = 0;
-        if ((*opline).opcode as ::core::ffi::c_int == 61 as ::core::ffi::c_int
-            || (*opline).opcode as ::core::ffi::c_int == 59 as ::core::ffi::c_int
-            || (*opline).opcode as ::core::ffi::c_int == 69 as ::core::ffi::c_int
-            || (*opline).opcode as ::core::ffi::c_int == 128 as ::core::ffi::c_int
-            || (*opline).opcode as ::core::ffi::c_int == 118 as ::core::ffi::c_int
-            || (*opline).opcode as ::core::ffi::c_int == 112 as ::core::ffi::c_int
-            || (*opline).opcode as ::core::ffi::c_int == 113 as ::core::ffi::c_int
-            || (*opline).opcode as ::core::ffi::c_int == 209 as ::core::ffi::c_int
-            || (*opline).opcode as ::core::ffi::c_int == 68 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::unfinished_step_back_opcode(
+            (*opline).opcode as i32,
+            true,
+        ) {
             opline = opline.offset(-1);
         }
         loop {
@@ -12544,13 +12538,22 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                 }
             }
             zend_vm_stack_free_args((*execute_data).call);
-            if (*call).This.u1.type_info & ZEND_CALL_RELEASE_THIS as uint32_t != 0 {
+            if crate::zend_type_core::call_info_bit_set(
+            (*call).This.u1.type_info,
+            ZEND_CALL_RELEASE_THIS as uint32_t,
+        ) {
                 zend_object_release((*call).This.value.obj as *mut zend_object);
             }
-            if (*call).This.u1.type_info & ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t != 0 {
+            if crate::zend_type_core::call_info_bit_set(
+            (*call).This.u1.type_info,
+            ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t,
+        ) {
                 zend_free_extra_named_params((*call).extra_named_params);
             }
-            if (*(*call).func).common.fn_flags & ZEND_ACC_CLOSURE as uint32_t != 0 {
+            if crate::zend_type_core::fn_flag_bit_set(
+            (*(*call).func).common.fn_flags,
+            ZEND_ACC_CLOSURE as uint32_t,
+        ) {
                 zend_object_release(
                     ((*call).func as *mut ::core::ffi::c_char)
                         .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
