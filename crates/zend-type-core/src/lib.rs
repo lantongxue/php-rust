@@ -4436,6 +4436,64 @@ pub fn table_compact_move(j: u32, i: u32) -> bool {
     j != i
 }
 
+
+/// zend_execute_API.c VM stack/release decisions: a
+/// call frame extends the stack when used exceeds the
+/// remaining space; used slots are frame slot plus args
+/// plus temporaries, plus compiled vars beyond the
+/// passed args for user functions; allocated frames
+/// carry 1<<18; object/array release destroys at
+/// refcount zero unless immutable (1<<6), and possible
+/// GC roots have no type/flag bits outside the mask.
+pub fn vm_stack_extend_needed(used: u32, avail: u32)
+    -> bool {
+    used > avail
+}
+pub fn vm_calc_used_slots(frame_slot: u32, num_args: u32,
+    t: u32, func_type: i32, last_var: u32,
+    op_num_args: u32) -> u32 {
+    let mut used = frame_slot
+        .wrapping_add(num_args)
+        .wrapping_add(t);
+    if func_type != 1 {
+        used = used.wrapping_add(
+            last_var.wrapping_sub(
+                if op_num_args < num_args {
+                    op_num_args
+                } else {
+                    num_args
+                },
+            ),
+        );
+    }
+    used
+}
+pub fn vm_free_args_applies(num_args: u32) -> bool {
+    num_args > 0
+}
+pub fn vm_frame_allocated(call_info: u32) -> bool {
+    call_info & (1 << 18) != 0
+}
+pub fn vm_extend_frame_fits(avail: u32,
+    additional: u32) -> bool {
+    avail > additional
+}
+pub fn active_function_internal(func_type: i32) -> bool {
+    func_type == 1
+}
+pub fn object_release_destroy(refcount: u32) -> bool {
+    refcount == 0
+}
+pub fn gc_possible_root_applies(type_info: u32) -> bool {
+    type_info & (0xfffffc00 | (1 << 4)) == 0
+}
+pub fn array_release_applies(gc_flags: u32) -> bool {
+    gc_flags & (1 << 6) == 0
+}
+pub fn hash_release_persistent(gc_flags: u32) -> bool {
+    gc_flags & (1 << 7) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6642,5 +6700,31 @@ mod tests {
         assert_eq!(eg(1), 5);
         assert!(pb(3, 3) && !pb(2, 3));
         assert!(tm(2, 1) && !tm(1, 1));
+    }
+
+    #[test]
+    fn vm_stack_vectors() {
+        use super::{vm_stack_extend_needed as en,
+            vm_calc_used_slots as cu,
+            vm_free_args_applies as fa,
+            vm_frame_allocated as al,
+            vm_extend_frame_fits as ef,
+            active_function_internal as ai,
+            object_release_destroy as od,
+            gc_possible_root_applies as gr,
+            array_release_applies as ar,
+            hash_release_persistent as hp};
+        assert!(en(10, 9) && !en(9, 9));
+        assert_eq!(cu(5, 2, 3, 1, 9, 1), 10);
+        assert_eq!(cu(5, 2, 3, 2, 4, 1), 13);
+        assert_eq!(cu(5, 1, 0, 2, 4, 3), 9);
+        assert!(fa(1) && !fa(0));
+        assert!(al(1 << 18) && !al(0));
+        assert!(ef(3, 2) && !ef(2, 2));
+        assert!(ai(1) && !ai(2));
+        assert!(od(0) && !od(1));
+        assert!(gr(7) && !gr(1 << 4) && !gr(0x400));
+        assert!(ar(0) && !ar(1 << 6));
+        assert!(hp(1 << 7) && !hp(0));
     }
 }
