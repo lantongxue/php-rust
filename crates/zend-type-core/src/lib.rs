@@ -9103,4 +9103,9 @@ mod tests {
         assert!(crate::array_gc_is_mutable(0, 0x40));
         assert!(!crate::array_gc_is_mutable(0x40, 0x40));
     }
+
+    #[test]
+    fn ptr_obj_variants_cases() {
+        assert!(crate::ptr_is_absent(true));
+    }
 }

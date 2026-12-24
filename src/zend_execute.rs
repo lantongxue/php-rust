@@ -77051,7 +77051,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -77572,7 +77572,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -77719,7 +77719,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -78315,7 +78315,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 3987546579858704325;
                             } else {
@@ -79041,7 +79041,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 17361824072236961576;
                             } else {
@@ -79775,7 +79775,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 17547914175173039413;
                             } else {
@@ -80509,7 +80509,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 7475855232511759433;
                             } else {
@@ -87040,7 +87040,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -87568,7 +87568,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -87718,7 +87718,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -88341,7 +88341,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 11201919655101921876;
                             } else {
@@ -89063,7 +89063,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 566196651944486349;
                             } else {
@@ -89793,7 +89793,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 1743723756402639239;
                             } else {
@@ -90523,7 +90523,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 10816161249515977565;
                             } else {
@@ -100873,7 +100873,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -101391,7 +101391,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -101537,7 +101537,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -102126,7 +102126,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 8869844985448092329;
                             } else {
@@ -102844,7 +102844,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 767832370446304598;
                             } else {
@@ -103570,7 +103570,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 2092992934395443421;
                             } else {
@@ -104296,7 +104296,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 12228254039514853114;
                             } else {
@@ -108649,7 +108649,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -108857,7 +108857,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -109000,7 +109000,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -110208,7 +110208,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 9642877097079060721;
                             } else {
@@ -110930,7 +110930,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 812546619788082718;
                             } else {
@@ -111660,7 +111660,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 11070360554049472163;
                             } else {
@@ -112390,7 +112390,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 3289912724129364545;
                             } else {
@@ -115461,7 +115461,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -115672,7 +115672,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -115818,7 +115818,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -117022,7 +117022,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 3172880222816903195;
                             } else {
@@ -117740,7 +117740,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 1677219088614232296;
                             } else {
@@ -118466,7 +118466,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 8531595833207411047;
                             } else {
@@ -119192,7 +119192,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 18180068205110710461;
                             } else {
@@ -122985,7 +122985,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -123192,7 +123192,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -123334,7 +123334,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -124514,7 +124514,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 4259460231940094743;
                             } else {
@@ -125228,7 +125228,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 14176309374919977764;
                             } else {
@@ -125950,7 +125950,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 7755119066623356211;
                             } else {
@@ -126672,7 +126672,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 14544290862475145011;
                             } else {
@@ -134909,7 +134909,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -135420,7 +135420,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -135564,7 +135564,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CONST_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -137067,7 +137067,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 7442234060711739975;
                             } else {
@@ -137790,7 +137790,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 14283757505679943873;
                             } else {
@@ -138521,7 +138521,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 18290555376948366429;
                             } else {
@@ -139252,7 +139252,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 17743860081399353833;
                             } else {
@@ -147125,7 +147125,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -147643,7 +147643,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -147790,7 +147790,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -149312,7 +149312,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 9694074438373391580;
                             } else {
@@ -150031,7 +150031,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 6255921110736361036;
                             } else {
@@ -150758,7 +150758,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 16578691271300603378;
                             } else {
@@ -151485,7 +151485,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 17411539670451030048;
                             } else {
@@ -163393,7 +163393,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -163901,7 +163901,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -164044,7 +164044,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CV_HANDLER(
                         2 as ::core::ffi::c_int,
                         cache_slot,
                     ) as *mut zval;
-                    if !zptr.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
                         if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
@@ -165519,7 +165519,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 7429089577554408931;
                             } else {
@@ -166234,7 +166234,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 4740941369322524169;
                             } else {
@@ -166957,7 +166957,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 15502856228661322531;
                             } else {
@@ -167680,7 +167680,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                             != 0
                         {
                             zobj = zend_lazy_object_init(zobj);
-                            if zobj.is_null() {
+                            if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
                                 value = &raw mut executor_globals.uninitialized_zval;
                                 current_block = 16342885589859593929;
                             } else {
