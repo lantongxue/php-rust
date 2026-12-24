@@ -5185,32 +5185,13 @@ pub unsafe extern "C" fn zend_call_method_if_exists(
     zend_release_fcall_info_cache(&raw mut fcc);
     return SUCCESS;
 }
-static mut valid_chars: [uint32_t; 8] = [
-    0 as ::core::ffi::c_int as uint32_t,
-    0x3ff0000 as ::core::ffi::c_int as uint32_t,
-    0x97fffffe as ::core::ffi::c_uint,
-    0x7fffffe as ::core::ffi::c_int as uint32_t,
-    0xffffffff as ::core::ffi::c_uint,
-    0xffffffff as ::core::ffi::c_uint,
-    0xffffffff as ::core::ffi::c_uint,
-    0xffffffff as ::core::ffi::c_uint,
-];
 #[no_mangle]
 pub unsafe extern "C" fn zend_is_valid_class_name(mut name: *mut zend_string) -> bool {
     let mut i: size_t = 0 as size_t;
     while i < (*name).len {
         let mut c: ::core::ffi::c_uchar = *(&raw mut (*name).val as *mut ::core::ffi::c_char)
             .offset(i as isize) as ::core::ffi::c_uchar;
-        if valid_chars[(c as usize)
-            .wrapping_div((::core::mem::size_of::<uint32_t>() as usize).wrapping_mul(8 as usize))
-            as usize]
-            >> (c as usize
-                & (::core::mem::size_of::<uint32_t>() as usize)
-                    .wrapping_mul(8 as usize)
-                    .wrapping_sub(1 as usize))
-            & 1 as uint32_t
-            == 0
-        {
+        if !crate::zend_type_core::class_name_char_valid(c) {
             return 0 as ::core::ffi::c_int != 0;
         }
         i = i.wrapping_add(1);
@@ -5228,12 +5209,12 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
     let mut lc_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut autoload_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ce_cache: uint32_t = 0 as uint32_t;
-    if zstr_has_ce_cache(name) as ::core::ffi::c_int != 0
-        && ((zend_gc_refcount(&raw mut (*name).gc).wrapping_sub(1 as uint32_t) as usize)
-            .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-            < compiler_globals.map_ptr_last) as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
+    if crate::zend_type_core::lookup_cache_usable(
+        zstr_has_ce_cache(name),
+        zend_gc_refcount(&raw mut (*name).gc),
+        ::core::mem::size_of::<*mut ::core::ffi::c_void>(),
+        compiler_globals.map_ptr_last,
+    ) {
         ce_cache = zend_gc_refcount(&raw mut (*name).gc);
         ce = *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(ce_cache as isize)
             as *mut *mut ::core::ffi::c_void as *mut *mut zend_class_entry);
@@ -5241,19 +5222,25 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
             return ce;
         }
     }
-    if !key.is_null() {
-        lc_name = key;
-    } else {
+    match crate::zend_type_core::lookup_name_decision(
+        !key.is_null(),
+        (*name).len,
         if (*name).len == 0 {
+            0 as uint8_t
+        } else {
+            *(&raw mut (*name).val as *mut ::core::ffi::c_char)
+                .offset(0 as ::core::ffi::c_int as isize)
+                as uint8_t
+        },
+    ) {
+        crate::zend_type_core::LookupName::Key => {
+            lc_name = key;
+        }
+        crate::zend_type_core::LookupName::Empty
+        | crate::zend_type_core::LookupName::BackslashOnly => {
             return ::core::ptr::null_mut::<zend_class_entry>();
         }
-        if *(&raw mut (*name).val as *mut ::core::ffi::c_char)
-            .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == '\\' as i32
-        {
-            if (*name).len == 1 as size_t {
-                return ::core::ptr::null_mut::<zend_class_entry>();
-            }
+        crate::zend_type_core::LookupName::StripBackslash => {
             lc_name = zend_string_alloc(
                 (*name).len.wrapping_sub(1 as size_t),
                 0 as ::core::ffi::c_int != 0,
@@ -5264,7 +5251,8 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
                     .offset(1 as ::core::ffi::c_int as isize),
                 (*name).len.wrapping_sub(1 as size_t),
             );
-        } else {
+        }
+        crate::zend_type_core::LookupName::Tolower => {
             lc_name = zend_string_tolower(name);
         }
     }
@@ -5278,10 +5266,10 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
             == 0) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
-            if flags & ZEND_FETCH_CLASS_ALLOW_UNLINKED as uint32_t != 0
-                || flags & ZEND_FETCH_CLASS_ALLOW_NEARLY_LINKED as uint32_t != 0
-                    && (*ce).ce_flags & ZEND_ACC_NEARLY_LINKED as uint32_t != 0
-            {
+            if crate::zend_type_core::lookup_unlinked_allowed(
+                flags,
+                (*ce).ce_flags,
+            ) {
                 if compiler_globals.unlinked_uses.is_null() {
                     compiler_globals.unlinked_uses = (if 0 != 0 {
                         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -5369,10 +5357,11 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
             }
             return ::core::ptr::null_mut::<zend_class_entry>();
         }
-        if ce_cache != 0
-            && (!compiler_globals.in_compilation
-                || (*ce).ce_flags & ZEND_ACC_IMMUTABLE as uint32_t != 0)
-        {
+        if crate::zend_type_core::lookup_ce_cache_store(
+            ce_cache,
+            compiler_globals.in_compilation,
+            (*ce).ce_flags,
+        ) {
             let ref mut fresh1 = *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                 .offset(ce_cache as isize)
                 as *mut *mut ::core::ffi::c_void
@@ -5381,9 +5370,10 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
         }
         return ce;
     }
-    if flags & ZEND_FETCH_CLASS_NO_AUTOLOAD as uint32_t != 0
-        || zend_is_compiling() as ::core::ffi::c_int != 0
-    {
+    if crate::zend_type_core::lookup_no_autoload(
+        flags,
+        zend_is_compiling(),
+    ) {
         if key.is_null() {
             zend_string_release_ex(lc_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
         }
@@ -5395,7 +5385,11 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
         }
         return ::core::ptr::null_mut::<zend_class_entry>();
     }
-    if key.is_null() && !zstr_has_ce_cache(name) && !zend_is_valid_class_name(name) {
+    if crate::zend_type_core::lookup_invalid_name_rejected(
+        !key.is_null(),
+        zstr_has_ce_cache(name),
+        zend_is_valid_class_name(name),
+    ) {
         zend_string_release_ex(lc_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
         return ::core::ptr::null_mut::<zend_class_entry>();
     }

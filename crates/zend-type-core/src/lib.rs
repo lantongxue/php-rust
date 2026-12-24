@@ -4039,6 +4039,70 @@ pub fn is_executing_decision(has_current: bool) -> bool {
     has_current
 }
 
+
+/// zend_execute_API.c class lookup decisions: the
+/// valid-chars table admits digits, letters, underscore,
+/// backslash and bytes >= 0x80; the ce cache is usable
+/// when (refcount - 1) / ptr_size is below map_ptr_last;
+/// a leading backslash is stripped, a lone backslash or
+/// empty name fails; unlinked classes need the allow
+/// flag (0x400) or nearly-linked allow (0x800) plus the
+/// nearly-linked ce flag (1<<20); the cache is stored
+/// outside compilation or for immutable (1<<7) classes;
+/// autoload is skipped for NO_AUTOLOAD (0x80) or while
+/// compiling, and invalid names never autoload.
+pub fn class_name_char_valid(c: u8) -> bool {
+    const VALID: [u32; 8] = [
+        0, 0x3ff0000, 0x97fffffe, 0x7fffffe,
+        0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff,
+    ];
+    VALID[(c as usize) / 32] >> (c as usize & 31) & 1 != 0
+}
+pub fn lookup_cache_usable(has_cache: bool, refcount: u32,
+    ptr_size: usize, map_ptr_last: usize) -> bool {
+    has_cache
+        && (refcount.wrapping_sub(1) as usize) / ptr_size
+            < map_ptr_last
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum LookupName {
+    Key, Empty, BackslashOnly, StripBackslash, Tolower,
+}
+pub fn lookup_name_decision(has_key: bool, len: usize,
+    first_byte: u8) -> LookupName {
+    if has_key {
+        LookupName::Key
+    } else if len == 0 {
+        LookupName::Empty
+    } else if first_byte == b'\\' {
+        if len == 1 {
+            LookupName::BackslashOnly
+        } else {
+            LookupName::StripBackslash
+        }
+    } else {
+        LookupName::Tolower
+    }
+}
+pub fn lookup_unlinked_allowed(flags: u32, ce_flags: u32)
+    -> bool {
+    flags & 0x400 != 0
+        || flags & 0x800 != 0 && ce_flags & (1 << 20) != 0
+}
+pub fn lookup_ce_cache_store(ce_cache: u32,
+    in_compilation: bool, ce_flags: u32) -> bool {
+    ce_cache != 0
+        && (!in_compilation || ce_flags & (1 << 7) != 0)
+}
+pub fn lookup_no_autoload(flags: u32, compiling: bool)
+    -> bool {
+    flags & 0x80 != 0 || compiling
+}
+pub fn lookup_invalid_name_rejected(has_key: bool,
+    has_cache: bool, valid: bool) -> bool {
+    !has_key && !has_cache && !valid
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6024,5 +6088,37 @@ mod tests {
         assert_eq!(sd(false, false, 1, false), ES::Walk);
         assert_eq!(sd(false, true, 2, true), ES::Walk);
         assert!(ie(true) && !ie(false));
+    }
+
+    #[test]
+    fn class_lookup_vectors() {
+        use super::{class_name_char_valid as cv,
+            lookup_cache_usable as cu,
+            lookup_name_decision as nd, LookupName as LN,
+            lookup_unlinked_allowed as ua,
+            lookup_ce_cache_store as cs,
+            lookup_no_autoload as na,
+            lookup_invalid_name_rejected as ir};
+        assert!(cv(b'A') && cv(b'z') && cv(b'0'));
+        assert!(cv(b'_') && cv(b'\\') && cv(0x80));
+        assert!(!cv(b'-') && !cv(b' ') && !cv(0));
+        assert!(!cv(b'.') && !cv(b'/'));
+        assert!(cu(true, 9, 8, 2) && !cu(true, 17, 8, 2));
+        assert!(!cu(false, 9, 8, 2));
+        assert_eq!(nd(true, 0, 0), LN::Key);
+        assert_eq!(nd(false, 0, 0), LN::Empty);
+        assert_eq!(nd(false, 1, b'\\'), LN::BackslashOnly);
+        assert_eq!(nd(false, 3, b'\\'), LN::StripBackslash);
+        assert_eq!(nd(false, 3, b'A'), LN::Tolower);
+        assert!(ua(0x400, 0) && ua(0x800, 1 << 20));
+        assert!(!ua(0x800, 0) && !ua(0, 1 << 20));
+        assert!(cs(1, false, 0) && cs(1, true, 1 << 7));
+        assert!(!cs(0, false, 0) && !cs(1, true, 0));
+        assert!(na(0x80, false) && na(0, true));
+        assert!(!na(0, false));
+        assert!(ir(false, false, false));
+        assert!(!ir(true, false, false));
+        assert!(!ir(false, true, false));
+        assert!(!ir(false, false, true));
     }
 }
