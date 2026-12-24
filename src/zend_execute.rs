@@ -8221,7 +8221,7 @@ unsafe extern "C" fn slow_index_convert(
         crate::zend_type_core::null_offset_literal().as_ptr()
             as *const ::core::ffi::c_char,
     );
-    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
         && zend_gc_delref(&raw mut (*ht).gc) == 0
     {
         zend_array_destroy(ht);
@@ -8329,7 +8329,7 @@ unsafe extern "C" fn slow_index_convert_w(
         crate::zend_type_core::null_offset_literal().as_ptr()
             as *const ::core::ffi::c_char,
     );
-    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
         && zend_gc_delref(&raw mut (*ht).gc) != 1 as uint32_t
     {
         if zend_gc_refcount(&raw mut (*ht).gc) == 0 {
@@ -9610,7 +9610,7 @@ unsafe extern "C" fn zend_find_array_dim_slow(
     if zval_get_type(offset) as ::core::ffi::c_int == IS_DOUBLE {
         zend_gc_try_addref(&raw mut (*ht).gc);
         hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
-        if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+        if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
             && zend_gc_delref(&raw mut (*ht).gc) == 0
         {
             zend_array_destroy(ht);
@@ -9650,7 +9650,7 @@ unsafe extern "C" fn zend_find_array_dim_slow(
                     b"Using null as an array offset is deprecated, use an empty string instead\0"
                         as *const u8 as *const ::core::ffi::c_char,
                 );
-                if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                     && zend_gc_delref(&raw mut (*ht).gc) == 0
                 {
                     zend_array_destroy(ht);
@@ -9891,7 +9891,7 @@ unsafe extern "C" fn zend_array_key_exists_fast(
         5720623009719927633 => {
             zend_gc_try_addref(&raw mut (*ht).gc);
             hval = zend_dval_to_lval_safe((*key).value.dval) as zend_ulong;
-            if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+            if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                 && zend_gc_delref(&raw mut (*ht).gc) == 0
             {
                 zend_array_destroy(ht);
@@ -62268,7 +62268,7 @@ unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_TMPVAR_UNUSED_HANDLER(
     (*__z).value.lval = zend_hash_num_elements(ht) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     if (IS_TMP_VAR | IS_VAR) & (IS_TMP_VAR | IS_VAR) != 0
-        && zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+        && crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
         && zend_gc_delref(&raw mut (*ht).gc) == 0
     {
         (*execute_data).opline = opline as *const zend_op;
@@ -81353,14 +81353,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -81745,14 +81745,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -82138,14 +82138,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -82515,14 +82515,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -85457,7 +85457,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
                 15125582407903384992 => {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -91359,14 +91359,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -91746,14 +91746,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -92134,14 +92134,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -92506,14 +92506,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -93737,7 +93737,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
                 15125582407903384992 => {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -95575,14 +95575,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -95957,14 +95957,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -96340,14 +96340,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -96707,14 +96707,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -105130,14 +105130,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -105516,14 +105516,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -105903,14 +105903,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -106274,14 +106274,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -107661,7 +107661,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
                 15125582407903384992 => {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -140093,14 +140093,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -140482,14 +140482,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -140872,14 +140872,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -141246,14 +141246,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -143551,7 +143551,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
                 15125582407903384992 => {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -152318,14 +152318,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -152702,14 +152702,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -153087,14 +153087,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -153456,14 +153456,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -155094,7 +155094,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
                 15125582407903384992 => {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -157695,14 +157695,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -158074,14 +158074,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -158454,14 +158454,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -158818,14 +158818,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -161914,7 +161914,7 @@ unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_CV_UNUSED_HANDLER(
     (*__z).value.lval = zend_hash_num_elements(ht) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     if IS_CV & (IS_TMP_VAR | IS_VAR) != 0
-        && zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+        && crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
         && zend_gc_delref(&raw mut (*ht).gc) == 0
     {
         (*execute_data).opline = opline as *const zend_op;
@@ -168511,14 +168511,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -168894,14 +168894,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -169278,14 +169278,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -169646,14 +169646,14 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                         != 0
                 {
                     let mut ht: *mut HashTable = (*object_ptr).value.arr as *mut HashTable;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0 {
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
                         zend_gc_addref(&raw mut (*ht).gc);
                     }
                     value = zval_undefined_cv(
                         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                         execute_data,
                     );
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
@@ -171432,7 +171432,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
                 15125582407903384992 => {
                     zend_gc_try_addref(&raw mut (*ht).gc);
                     hval = zend_dval_to_lval_safe((*offset).value.dval) as zend_ulong;
-                    if zval_gc_flags((*ht).gc.u.type_info) & IS_ARRAY_IMMUTABLE as uint32_t == 0
+                    if crate::zend_type_core::array_gc_is_mutable(zval_gc_flags((*ht).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t)
                         && zend_gc_delref(&raw mut (*ht).gc) == 0
                     {
                         zend_array_destroy(ht);
