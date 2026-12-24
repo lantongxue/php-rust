@@ -2810,3 +2810,34 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   R598+；zend_execute 剩余判定、或 zend 类型层
   safe 化设计（单独成轮）。standard offset 下一片
   2560。
+
+## 第 58 轮（2026-12-25 05:12–07:10 CST）
+24 批 + 合并 + 台账，一批一验证一推送，只推 refactor/pure-rust。
+zend_execute：operand type 25 be2038f、C bool 字面量 887 eb0f3f8、
+ptr/properties 12 036fe9f、retval/key/scope 等 ptr 93 b79ebef、
+gc delref-zero 287 130fed2、多行 zval type 42 1bb4298、ptr 92
+a895de2、type-not 内核+1 接线 26cb856、ptr 30 6629193、
+gc nested-zero 0 处空提交 01bb350、refcount-one 27 f225639、
+field ptr 203 b9a865c、nested zval type 75 1088c0f、exception
+ptr 0 处空提交 33dbe0a、deep field ptr 162 a514911、剩余 ptr
+36 09497eb。转 zend_compile ptr 45 4080dd0、field ptr 62
+0cb7054、C bool 字面量 309 fbcf894；zend_hash ptr 29 0ba1d8f；
+zend_inheritance ptr 50 3dc9f1f、field ptr 36 9abe540；
+zend_ast ptr 29 c56ba06；zend_object_handlers ptr 47 165d1f4。
+zend-type-core 单测 230→235。约 07:05 双亲合并主线 R598+R599
+5e9ce2f（b31d796，push_merge 全 sha，零冲突，JIT 仍降级禁用），
+零落后、领先 585。构建 53–66 秒（b19 重验增量 7 秒）；等锁
+b2 1405 秒、b24 1412 秒，其余 0，未并发；sccache 不开，VPS
+剩 20G、target 1.1G。插曲：b3 field receiver 正则误匹配构建
+失败 171 错误回滚修复；b5 尾随 as uint32_t 构建失败 40 错误
+回滚修复；b10/b14 零处空提交如实记录；b19 验证中服务重启
+丢锁，树完好、重拿 HELD 后 finish-batch 重验。各批 standard
+offset2600–3560 步进 40 双边一致（b19 offset3320 Rust 独有
+1 为已知 crypt_blowfish 名单，首跑如实记录不替换），冒烟
+逐字节一致，php -m Rust 71 模块差仅 oracle 缺
+apcu/imagick/redis。度量：unsafe 102,378→102,717、extern "C"
+99,733→99,971、*mut 537,198→539,751（上升为合并 R598+R599
+JIT 带入，改造本身持平）；forbid crate 11 个，crate 总数 86。
+下一步：约 09:05 CST 检查点合并 R600+；zend_compile/hash/
+inheritance/ast/object_handlers 剩余判定、或 zend 类型层
+safe 化设计（单独成轮）。standard offset 下一片 3600。
