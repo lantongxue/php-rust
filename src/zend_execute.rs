@@ -2719,13 +2719,13 @@ pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int =
 #[inline(always)]
 unsafe extern "C" fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
     if crate::zend_type_core::ce_flags_bit_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
-        && !(*ce).mutable_data__ptr.is_null()
+        && crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
             *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
-        if !mutable_data.is_null() && !(*mutable_data).constants_table.is_null() {
+        if !mutable_data.is_null() && crate::zend_type_core::ptr_is_present((*mutable_data).constants_table.is_null()) {
             return (*mutable_data).constants_table;
         } else {
             return zend_separate_class_constants_table(ce);
@@ -4982,8 +4982,8 @@ pub unsafe extern "C" fn zend_verify_arg_error(
     );
     if crate::zend_type_core::verify_arg_caller_user(
         crate::zend_type_core::ptr_is_present(ptr.is_null()),
-        crate::zend_type_core::ptr_is_present(ptr.is_null()) && !(*ptr).func.is_null(),
-        if crate::zend_type_core::ptr_is_present(ptr.is_null()) && !(*ptr).func.is_null() {
+        crate::zend_type_core::ptr_is_present(ptr.is_null()) && crate::zend_type_core::ptr_is_present((*ptr).func.is_null()),
+        if crate::zend_type_core::ptr_is_present(ptr.is_null()) && crate::zend_type_core::ptr_is_present((*ptr).func.is_null()) {
             (*(*ptr).func).common.type_0 as ::core::ffi::c_int
         } else {
             1
@@ -5890,8 +5890,8 @@ pub unsafe extern "C" fn zend_missing_arg_error(mut execute_data: *const zend_ex
     let mut ptr: *const zend_execute_data = (*execute_data).prev_execute_data;
     if crate::zend_type_core::verify_arg_caller_user(
         crate::zend_type_core::ptr_is_present(ptr.is_null()),
-        crate::zend_type_core::ptr_is_present(ptr.is_null()) && !(*ptr).func.is_null(),
-        if crate::zend_type_core::ptr_is_present(ptr.is_null()) && !(*ptr).func.is_null() {
+        crate::zend_type_core::ptr_is_present(ptr.is_null()) && crate::zend_type_core::ptr_is_present((*ptr).func.is_null()),
+        if crate::zend_type_core::ptr_is_present(ptr.is_null()) && crate::zend_type_core::ptr_is_present((*ptr).func.is_null()) {
             (*(*ptr).func).common.type_0 as ::core::ffi::c_int
         } else {
             1
@@ -7210,7 +7210,7 @@ unsafe extern "C" fn zend_get_prop_not_accepting_double(
     let mut _end: *mut *mut zend_property_info = ::core::ptr::null_mut::<*mut zend_property_info>();
     let mut _list: *mut zend_property_info_list =
         ::core::ptr::null_mut::<zend_property_info_list>();
-    if !(*_source_list).ptr.is_null() {
+    if crate::zend_type_core::ptr_is_present((*_source_list).ptr.is_null()) {
         if crate::zend_type_core::source_list_is_list(
             (*_source_list).list,
         ) {
@@ -9944,7 +9944,7 @@ pub unsafe extern "C" fn zend_verify_ref_array_assignable(mut ref_0: *mut zend_r
     let mut _end: *mut *mut zend_property_info = ::core::ptr::null_mut::<*mut zend_property_info>();
     let mut _list: *mut zend_property_info_list =
         ::core::ptr::null_mut::<zend_property_info_list>();
-    if !(*_source_list).ptr.is_null() {
+    if crate::zend_type_core::ptr_is_present((*_source_list).ptr.is_null()) {
         if (*_source_list).list & 0x1 as ::core::ffi::c_int as uintptr_t != 0 {
             _list = ((*_source_list).list & !(0x1 as ::core::ffi::c_int) as uintptr_t)
                 as *mut zend_property_info_list;
@@ -10247,7 +10247,7 @@ unsafe extern "C" fn zend_fetch_property_address(
         } else if crate::zend_type_core::prop_offset_not_magic(
             prop_offset as intptr_t,
         ) {
-            if !(*zobj).properties.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 if crate::zend_type_core::prop_refcount_shared(
                     zend_gc_refcount(&raw mut (*(*zobj).properties).gc),
                 ) {
@@ -11040,7 +11040,7 @@ pub unsafe extern "C" fn zend_verify_ref_assignable_zval(
     let mut _end: *mut *mut zend_property_info = ::core::ptr::null_mut::<*mut zend_property_info>();
     let mut _list: *mut zend_property_info_list =
         ::core::ptr::null_mut::<zend_property_info_list>();
-    if !(*_source_list).ptr.is_null() {
+    if crate::zend_type_core::ptr_is_present((*_source_list).ptr.is_null()) {
         if (*_source_list).list & 0x1 as ::core::ffi::c_int as uintptr_t != 0 {
             _list = ((*_source_list).list & !(0x1 as ::core::ffi::c_int) as uintptr_t)
                 as *mut zend_property_info_list;
@@ -11414,7 +11414,7 @@ pub unsafe extern "C" fn zend_ref_add_type_source(
     mut prop: *mut zend_property_info,
 ) {
     let mut list: *mut zend_property_info_list = ::core::ptr::null_mut::<zend_property_info_list>();
-    if (*source_list).ptr.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*source_list).ptr.is_null()) {
         (*source_list).ptr = prop as *mut _zend_property_info;
         return;
     }
@@ -12040,7 +12040,7 @@ unsafe extern "C" fn i_init_code_execute_data(
     if crate::zend_type_core::code_attach_symtable((*op_array).last_var) {
         zend_attach_symbol_table(execute_data as *mut zend_execute_data);
     }
-    if (*op_array).run_time_cache__ptr.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*op_array).run_time_cache__ptr.is_null()) {
         let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
         ptr = if 0 != 0 {
             if (*op_array).cache_size <= 8 as ::core::ffi::c_int {
@@ -12321,7 +12321,7 @@ pub unsafe extern "C" fn zend_unfinished_calls_gc(
                 break;
             }
         }
-        if !(*call).prev_execute_data.is_null() {
+        if crate::zend_type_core::ptr_is_present((*call).prev_execute_data.is_null()) {
             level = 0 as ::core::ffi::c_int;
             do_exit = 0 as ::core::ffi::c_int;
             loop {
@@ -12422,7 +12422,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
     mut execute_data: *mut zend_execute_data,
     mut op_num: uint32_t,
 ) {
-    if !(*execute_data).call.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present((*execute_data).call.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         let mut call: *mut zend_execute_data = (*execute_data).call as *mut zend_execute_data;
         let mut opline: *mut zend_op = (*(*execute_data).func)
             .op_array
@@ -12493,7 +12493,7 @@ unsafe extern "C" fn cleanup_unfinished_calls(
                     break;
                 }
             }
-            if !(*call).prev_execute_data.is_null() {
+            if crate::zend_type_core::ptr_is_present((*call).prev_execute_data.is_null()) {
                 level = 0 as ::core::ffi::c_int;
                 do_exit = 0 as ::core::ffi::c_int;
                 loop {
@@ -12737,7 +12737,7 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut suspended_by_yield: bool,
 ) -> *mut HashTable {
-    if (*execute_data).func.is_null() {
+    if crate::zend_type_core::ptr_is_absent((*execute_data).func.is_null()) {
         return ::core::ptr::null_mut::<HashTable>();
     }
     if crate::zend_type_core::call_info_bit_set(
@@ -17201,7 +17201,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
         if crate::zend_type_core::call_info_bit_set(call_info, ZEND_CALL_NEEDS_REATTACH as uint32_t) {
             old_execute_data = (*execute_data).prev_execute_data as *mut zend_execute_data;
             while !old_execute_data.is_null() {
-                if !(*old_execute_data).func.is_null()
+                if crate::zend_type_core::ptr_is_present((*old_execute_data).func.is_null())
                     && (*old_execute_data).This.u1.type_info
                         & ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t
                         != 0
@@ -21034,7 +21034,7 @@ unsafe extern "C" fn zend_fe_fetch_object_helper_SPEC(
                     == 0 as ::core::ffi::c_int) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
-                    || (*p).key.is_null()
+                    || crate::zend_type_core::ptr_is_absent((*p).key.is_null())
                     || zend_check_property_access(
                         (*array).value.obj,
                         (*p).key as *mut zend_string,
@@ -21056,7 +21056,7 @@ unsafe extern "C" fn zend_fe_fetch_object_helper_SPEC(
                     .offset((*array).u2.fe_iter_idx as isize))
                 .pos = pos;
                 if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
-                    if (*p).key.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::ptr_is_absent((*p).key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                         let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                             .offset((*opline).result.var as ::core::ffi::c_int as isize)
                             as *mut zval;
@@ -21812,7 +21812,7 @@ unsafe extern "C" fn zend_dispatch_try_catch_finally_helper_SPEC(
         zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
         return ZEND_VM_ENTER_BIT as *const zend_op;
     } else {
-        if !(*execute_data).return_value.is_null() {
+        if crate::zend_type_core::ptr_is_present((*execute_data).return_value.is_null()) {
             (*(*execute_data).return_value).u1.type_info = IS_UNDEF as uint32_t;
         }
         return zend_leave_helper_SPEC(execute_data, opline);
@@ -22317,7 +22317,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
     }
     execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
     if crate::zend_type_core::ptr_is_absent(execute_data.is_null())
-        || (*execute_data).func.is_null()
+        || crate::zend_type_core::ptr_is_absent((*execute_data).func.is_null())
         || !((*(*execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
         || crate::zend_type_core::call_info_bit_set(call_info, ZEND_CALL_TOP as uint32_t)
     {
@@ -22565,7 +22565,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
     }
     execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
     if crate::zend_type_core::ptr_is_absent(execute_data.is_null())
-        || (*execute_data).func.is_null()
+        || crate::zend_type_core::ptr_is_absent((*execute_data).func.is_null())
         || !((*(*execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
         || crate::zend_type_core::call_info_bit_set(call_info, ZEND_CALL_TOP as uint32_t)
     {
@@ -28838,7 +28838,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
             if ce == zend_ce_generator {
                 let mut new_gen: *mut zend_generator = (*val).value.obj as *mut zend_generator;
                 zval_addref_p(val as *mut zval);
-                if (*new_gen).execute_data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                if crate::zend_type_core::ptr_is_absent((*new_gen).execute_data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     zend_throw_error(
@@ -31215,7 +31215,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -31244,7 +31244,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -31591,7 +31591,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -31620,7 +31620,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -32777,7 +32777,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
             }
             IS_CONST != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -38109,7 +38109,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -38136,7 +38136,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -38483,7 +38483,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -38510,7 +38510,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -39717,7 +39717,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                 );
             }
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -41731,7 +41731,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
             }
             IS_UNUSED != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -44334,7 +44334,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -44361,7 +44361,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -44704,7 +44704,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -44731,7 +44731,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -45903,7 +45903,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
             }
             IS_CV != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -53092,7 +53092,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
                         .offset((*opline).op1.var as ::core::ffi::c_int as isize)
                         as *mut zval,
                 );
-                if (*new_gen).execute_data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                if crate::zend_type_core::ptr_is_absent((*new_gen).execute_data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     zend_throw_error(
@@ -55063,7 +55063,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -55092,7 +55092,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -55442,7 +55442,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -55471,7 +55471,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -59078,7 +59078,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -59105,7 +59105,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -59455,7 +59455,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -59482,7 +59482,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -62772,7 +62772,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -62799,7 +62799,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -63145,7 +63145,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -63172,7 +63172,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -75033,7 +75033,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
         }
         (*array).u2.fe_pos = pos as uint32_t;
         if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
-            if (*p).key.is_null() {
+            if crate::zend_type_core::ptr_is_absent((*p).key.is_null()) {
                 let mut __z_0: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval;
@@ -75184,7 +75184,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                     ))
                     .pos = pos;
                     if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
-                        if (*p).key.is_null() {
+                        if crate::zend_type_core::ptr_is_absent((*p).key.is_null()) {
                             let mut __z_0: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                                 as *mut zval;
@@ -75511,7 +75511,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                             as ::core::ffi::c_int
                             as ::core::ffi::c_long
                             != 0
-                            || (*p).key.is_null()
+                            || crate::zend_type_core::ptr_is_absent((*p).key.is_null())
                             || zend_check_property_access(
                                 (*array).value.obj,
                                 (*p).key as *mut zend_string,
@@ -75537,7 +75537,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
                         ))
                         .pos = pos;
                         if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
-                            if (*p).key.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                            if crate::zend_type_core::ptr_is_absent((*p).key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                             {
                                 let mut __z_2: *mut zval = (execute_data
                                     as *mut ::core::ffi::c_char)
@@ -78122,12 +78122,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                         match current_block {
                             3987546579858704325 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -78163,7 +78163,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     5706756074976664429 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -78837,12 +78837,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                         match current_block {
                             17361824072236961576 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -78878,7 +78878,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     10039040677092069627 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -79560,12 +79560,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                         match current_block {
                             17547914175173039413 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -79601,7 +79601,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     7733190310342277386 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -80283,12 +80283,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                         match current_block {
                             7475855232511759433 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -80324,7 +80324,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     43504605087654633 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -82857,7 +82857,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
             }
             IS_CONST != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -88075,12 +88075,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         match current_block {
                             11201919655101921876 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -88116,7 +88116,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     3389376353282638026 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -88786,12 +88786,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         match current_block {
                             566196651944486349 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -88827,7 +88827,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     5224487792864838618 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -89505,12 +89505,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         match current_block {
                             1743723756402639239 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -89546,7 +89546,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     14807216851948096519 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -90224,12 +90224,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         match current_block {
                             10816161249515977565 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -90265,7 +90265,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     8586458486126453671 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -92690,7 +92690,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
                 );
             }
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -96705,7 +96705,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
             }
             IS_UNUSED != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -101765,12 +101765,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                         match current_block {
                             8869844985448092329 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -101806,7 +101806,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     3051118359556334663 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -102472,12 +102472,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                         match current_block {
                             767832370446304598 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -102513,7 +102513,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     5649744855441165893 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -103187,12 +103187,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                         match current_block {
                             2092992934395443421 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -103228,7 +103228,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     6441587744484162986 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -103902,12 +103902,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                         match current_block {
                             12228254039514853114 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -103943,7 +103943,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     2400207877537245647 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -106517,7 +106517,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
             }
             IS_CV != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -107821,7 +107821,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_USED_HANDLER(
             p = p.offset(1);
         }
         (*array).u2.fe_pos = pos as uint32_t;
-        if (*p).key.is_null() {
+        if crate::zend_type_core::ptr_is_absent((*p).key.is_null()) {
             let mut __z_0: *mut zval = (execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval;
@@ -108764,7 +108764,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -108793,7 +108793,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -109287,7 +109287,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -109316,7 +109316,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -109761,12 +109761,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                         match current_block {
                             9642877097079060721 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -109802,7 +109802,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     18027772792727332854 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -110472,12 +110472,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                         match current_block {
                             812546619788082718 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -110513,7 +110513,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     16297944237160268560 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -111191,12 +111191,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                         match current_block {
                             11070360554049472163 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -111232,7 +111232,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     14564683344744521634 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -111910,12 +111910,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                         match current_block {
                             3289912724129364545 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -111951,7 +111951,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     15226321247362825295 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -113371,7 +113371,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
             }
             IS_CONST != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -115514,7 +115514,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -115541,7 +115541,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -116035,7 +116035,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -116062,7 +116062,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -116506,12 +116506,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                         match current_block {
                             3172880222816903195 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -116547,7 +116547,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     885684841883064748 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -117213,12 +117213,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                         match current_block {
                             1677219088614232296 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -117254,7 +117254,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     14787648730389107147 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -117928,12 +117928,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                         match current_block {
                             8531595833207411047 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -117969,7 +117969,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     6771974861070613076 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -118643,12 +118643,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                         match current_block {
                             18180068205110710461 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -118684,7 +118684,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     890470364530770654 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -120158,7 +120158,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                 );
             }
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -121117,7 +121117,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
             }
             IS_UNUSED != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -122954,7 +122954,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -122981,7 +122981,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -123463,7 +123463,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -123490,7 +123490,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -123926,12 +123926,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                         match current_block {
                             4259460231940094743 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -123967,7 +123967,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     14879792004485976057 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -124629,12 +124629,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                         match current_block {
                             14176309374919977764 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -124670,7 +124670,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     13627895813325243120 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -125340,12 +125340,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                         match current_block {
                             7755119066623356211 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -125381,7 +125381,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     16060117088040293266 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -126051,12 +126051,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                         match current_block {
                             14544290862475145011 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -126092,7 +126092,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     5623637730695201635 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -127506,7 +127506,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
             }
             IS_CV != IS_CONST;
         } else {
-            if (*ce).constructor.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+            if crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot call constructor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -131861,7 +131861,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
             if ce == zend_ce_generator {
                 let mut new_gen: *mut zend_generator = (*val).value.obj as *mut zend_generator;
                 zval_addref_p(val as *mut zval);
-                if (*new_gen).execute_data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long
+                if crate::zend_type_core::ptr_is_absent((*new_gen).execute_data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long
                     != 0
                 {
                     zend_throw_error(
@@ -135408,7 +135408,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -135437,7 +135437,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -135931,7 +135931,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -135960,7 +135960,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -136405,12 +136405,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                         match current_block {
                             7442234060711739975 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -136446,7 +136446,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     438781388130864122 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -137117,12 +137117,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                         match current_block {
                             14283757505679943873 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -137158,7 +137158,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     6270916670822818569 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -137837,12 +137837,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                         match current_block {
                             18290555376948366429 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -137878,7 +137878,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     2241438892832871160 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -138557,12 +138557,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                         match current_block {
                             17743860081399353833 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -138598,7 +138598,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     10648867156674827383 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -143970,7 +143970,7 @@ unsafe extern "C" fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
                 .offset(idx as isize) as *mut Bucket;
             if ((*p).key == varname) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 || ((*p).h == (*varname).h) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-                    && !(*p).key.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0
+                    && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                     && zend_string_equal_content((*p).key, varname) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
@@ -147568,7 +147568,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -147595,7 +147595,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -148089,7 +148089,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -148116,7 +148116,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -148560,12 +148560,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         match current_block {
                             9694074438373391580 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -148601,7 +148601,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     8007263492134690966 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -149268,12 +149268,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         match current_block {
                             6255921110736361036 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -149309,7 +149309,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     13070577929318793675 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -149984,12 +149984,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         match current_block {
                             16578691271300603378 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -150025,7 +150025,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     14543967631423357910 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -150700,12 +150700,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         match current_block {
                             17411539670451030048 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -150741,7 +150741,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     3368184622625719082 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -163686,7 +163686,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                             }
                             current_block = 17688141731389699982;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -163713,7 +163713,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -164195,7 +164195,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                         } else {
                             current_block = 5684854171168229155;
                         }
-                    } else if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                    } else if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -164222,7 +164222,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                                     || ((*p).h == (*name).h) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
-                                        && !(*p).key.is_null() as ::core::ffi::c_int
+                                        && crate::zend_type_core::ptr_is_present((*p).key.is_null()) as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         && zend_string_equal_content((*p).key, name)
@@ -164658,12 +164658,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                         match current_block {
                             7429089577554408931 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -164699,7 +164699,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                 match current_block {
                                     6568629147061780757 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
@@ -165362,12 +165362,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                         match current_block {
                             4740941369322524169 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -165403,7 +165403,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                 match current_block {
                                     13735661713975453700 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
@@ -166074,12 +166074,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                         match current_block {
                             15502856228661322531 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -166115,7 +166115,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                 match current_block {
                                     8125751086800698503 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
@@ -166786,12 +166786,12 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                         match current_block {
                             16342885589859593929 => {}
                             _ => {
-                                if (*(*zobj).ce).__set.is_null()
+                                if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                     && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                 {
                                     rebuild_object_properties_internal(zobj);
                                 }
-                                if !(*zobj).properties.is_null() as ::core::ffi::c_int
+                                if crate::zend_type_core::ptr_is_present((*zobj).properties.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -166827,7 +166827,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                 match current_block {
                                     15266318417724179305 => {}
                                     _ => {
-                                        if (*(*zobj).ce).__set.is_null()
+                                        if crate::zend_type_core::ptr_is_absent((*(*zobj).ce).__set.is_null())
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
@@ -197199,7 +197199,7 @@ unsafe extern "C" fn zend_generator_get_current(
     if root.is_null() {
         root = zend_generator_update_root(generator);
     }
-    if !(*root).execute_data.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_present((*root).execute_data.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         return root;
     }
     return zend_generator_update_current(generator);
@@ -197397,7 +197397,7 @@ unsafe extern "C" fn smart_str_falloc(
     mut fallible: bool,
 ) -> size_t {
     let mut current_block_11: u64;
-    if (*str).s.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::ptr_is_absent((*str).s.is_null()) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
         current_block_11 = 343853674978013090;
     } else {
         len = len.wrapping_add((*(*str).s).len);
@@ -197439,7 +197439,7 @@ unsafe extern "C" fn smart_str_falloc(
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_free_ex(mut str: *mut smart_str, mut persistent: bool) {
-    if !(*str).s.is_null() {
+    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
         zend_string_release_ex((*str).s as *mut zend_string, persistent);
         (*str).s = ::core::ptr::null_mut::<zend_string>();
     }
@@ -197451,7 +197451,7 @@ unsafe extern "C" fn smart_str_free(mut str: *mut smart_str) {
 }
 #[inline(always)]
 unsafe extern "C" fn smart_str_0(mut str: *mut smart_str) {
-    if !(*str).s.is_null() {
+    if crate::zend_type_core::ptr_is_present((*str).s.is_null()) {
         *(&raw mut (*(*str).s).val as *mut ::core::ffi::c_char).offset((*(*str).s).len as isize) =
             '\0' as i32 as ::core::ffi::c_char;
     }
