@@ -10402,7 +10402,7 @@ unsafe extern "C" fn zend_fetch_property_address(
         } else {
             current_block = 1300457748618048239;
         }
-    } else if (zval_get_type(ptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+    } else if (crate::zend_type_core::zval_type_is_static(zval_get_type(ptr) as ::core::ffi::c_int))
         as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
@@ -76946,7 +76946,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -77467,7 +77467,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -77613,7 +77613,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -86891,7 +86891,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -87419,7 +87419,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -87568,7 +87568,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -100670,7 +100670,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -101188,7 +101188,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -101333,7 +101333,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -108400,7 +108400,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -108608,7 +108608,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -108750,7 +108750,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -115167,7 +115167,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -115378,7 +115378,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -115523,7 +115523,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -122644,7 +122644,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -122851,7 +122851,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -122992,7 +122992,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -134520,7 +134520,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -135031,7 +135031,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -135174,7 +135174,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CONST_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -146679,7 +146679,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -147197,7 +147197,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -147343,7 +147343,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -162882,7 +162882,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -163390,7 +163390,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
@@ -163532,7 +163532,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CV_HANDLER(
                         cache_slot,
                     ) as *mut zval;
                     if crate::zend_type_core::ptr_is_present(zptr.is_null()) {
-                        if (zval_get_type(zptr) as ::core::ffi::c_int == 15 as ::core::ffi::c_int)
+                        if (crate::zend_type_core::zval_type_is_static(zval_get_type(zptr) as ::core::ffi::c_int))
                             as ::core::ffi::c_int as ::core::ffi::c_long
                             != 0
                         {
