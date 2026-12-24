@@ -20098,3 +20098,118 @@ round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_ir_emit.rs,
 README, NOTES.
 
+
+Round 575 (2026-12-24): OPcache JIT stage 8b
+per-op emit chunk 6. Generated header
+ir_emit_x86.h:19739-21993 (2,255 lines C)
+hand-translated into
+src/ext_opcache_jit_ir_emit.rs (20,445 ->
+22,800 lines, 16 functions):
+ir_emit_cmp_int_common2, _ir_emit_setcc_int,
+_ir_emit_setcc_int_mem, ir_emit_cmp_int,
+ir_emit_test_int_common, ir_emit_testcc_int,
+ir_emit_setcc_int, ir_emit_cmp_fp_common,
+ir_emit_cmp_fp, ir_emit_jmp_true,
+ir_emit_jmp_false, ir_emit_jcc,
+ir_emit_cmp_and_branch_int,
+ir_emit_test_and_branch_int,
+ir_emit_cmp_and_branch_fp, ir_emit_if_int.
+IR_REG_RBX added to the ra import list
+(IR_REG_R3 in C is its alias). Emit module
+still unwired (remaining per-op emit and
+ir_emit_code not translated), JIT still
+degraded-disabled, no fake enable, gen-shim
+still 3 zend_jit_* stubs. Probe: 210 new
+perop6 scenarios (setcc op x after_op,
+setcc_mem op/form matrix, cmp_int op x type,
+const-0 specials ULT/UGE/ULE/UGT/EQ with
+def-spill stores, spill loads, cmp_common2,
+test_int_common type/op/const vals incl
+0xff00 high-byte regs and mem form,
+testcc/setcc wrappers, cmp_fp_common
+type x AVX/const/swap-refs/mem with return
+op printed, cmp_fp all 12 ops incl
+ORDERED/UNORDERED, jmp_true/false and jcc
+int/fp x next_block, cmp/test/cmp_fp branch
+forms incl const-0 and same_comparison,
+if_int reg/const/alloca/mem), real dasm
+link/encode machine bytes; C/Rust 38,691
+lines byte-identical (same md5), exit 0;
+baseline before scenarios reproduced round
+574's 38,472 identical. Incidents recorded:
+transpiler generic insn->opN subs mangled
+cmp_insn/prev_insn/binop_insn (repair rules
+added, as in round 572); probe scaffold
+swap-refs scenario segfaulted both sides
+until the spill slot was set up (scaffold
+only, no shipped code); local validate
+poller died in a runtime restart, remote
+validate (setsid) ran to completion and
+numbers were read from the VPS logs.
+VPS disk audit this round: free space had
+fallen to 8.7G/39G; /opt/workspace was only
+about 5.1G (main tree 2.3G incl target 1.9G,
+pure tree 1.4G incl target 1.1G, php-src
+738M, validate-main-r574 257M, main-assets
+44M) and the bulk was /tmp at 19G: nine
+2,150,000,000-byte /tmp/php* temp files, one
+leaked per full .phpt validation by a
+large-file test. Deleted under the shared
+lock after checking none was in use, plus
+old bench logs and speedtest.bin; disk back
+to 28G free, 27G after this round's
+validate. Both validate scripts now delete
+>100M /tmp/php* files at the end under the
+lock (BIG_TMP_FILES_DELETED=1 this round);
+targets untouched. Audit recorded in
+php-rust-remote/README.
+VPS validate-main full (label r575, lock wait
+0s): incremental build 104s, cdylib 1s,
+small targets 8s, scanner A build 121s,
+B 77s; local tests 1,204/1,206 first run
+(A 776/778 incl. new e2e round575_jit_
+stage8b_perop_chunk6, B 339/339, small
+89/89; 2 failures verified by name in the
+VPS local-tests log:
+end_to_end_cli_server_listen_failure_round58
+bad-address wording, round540_enchant_
+landing provider order — the two environment
+diffs, none per-op-related; the known R65
+head-size flake passed). .phpt 19 chunks
+1,263s, merge assertion 22,765/22,804
+(uncovered 39 com_dotnet only, explicitly
+not doing): oracle 20,237/295/2,233, rust
+20,234/298, rust-only 7 (same list as rounds
+567-574: 6 mysqli ghsa fake-server flake
+class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs previous
+merged in/out all empty (one test moved
+skip->pass on both sides).
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VPS disk after:
+27G free of 39G. VALIDATE_EXIT=1 solely
+from the local-tests diffs above.
+
+Next: JIT stage 8b per-op emit chunk 7
+(cond/cond_test_int/cond_cmp_int/
+cond_cmp_fp, return_void/int/fp, sext/zext/
+trunc, bitcast, int2fp/fp2int/fp2fp, copy,
+vaddr/vload/vstore, load/store, rload/
+rstore, alloca/afree, block_begin/end,
+frame_addr, va_start/va_copy/va_arg, switch,
+call/tailcall, ijmp, guard family, lea, tls,
+sse_sqrt/sse_round, exitcall, param_move/
+load_params and remaining emit sections),
+ir_emit_code/thunk/exitgroup, then wire
+ext_opcache_jit_ir_emit into lib.rs; then
+ir_gdb.c, zend_jit TU + vm_helpers ABI +
+tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable + 606
+jit .phpt execution parity; phpinfo Rust
+identifier + H11 right after JIT completion,
+then Xdebug and the event extension (user
+queue 2026-12-23). Main only;
+refactor/pure-rust not touched this round
+(shared VPS build lock only).
+Push scope: src/ext_opcache_jit_ir_emit.rs,
+README, NOTES.

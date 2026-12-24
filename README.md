@@ -10,55 +10,64 @@
 [NOTES.md](NOTES.md)，历史细节见 git 历史。此后每轮只更新这里的
 状态数字与下一步，不再追加轮次叙事。
 
-## 当前状态（2026-12-24，第 574 轮）
+## 当前状态（2026-12-24，第 575 轮）
 
-- 第 574 轮完成：**OPcache JIT 第 8b 阶段
-  per-op emit chunk 5**（JIT 本身仍降级禁用，
+- 第 575 轮完成：**OPcache JIT 第 8b 阶段
+  per-op emit chunk 6**（JIT 本身仍降级禁用，
   不假装启用）。生成头文件
-  ir_emit_x86.h:17488-19738 手写翻译进
-  `ext_opcache_jit_ir_emit.rs`（17,976 →
-  20,445 行）：ir_rodata、ir_emit_op_fp
-  （NEG/ABS，含 neg/abs 常量标签）、
-  ir_emit_binop_sse2、ir_emit_binop_avx
-  （ADD/SUB/MUL/DIV/MIN/MAX，reg/const 标签/
-  fused mem/spill 形态）、
-  ir_emit_cmp_int_common（reg/test 零/imm/
-  mem 四种形态），共 5 个函数。emit 模块仍
-  未接线（其余 per-op emit 与 ir_emit_code
-  未译），gen-shim 仍 3 个 zend_jit_* 降级
-  stub。单元探针新增 108 个 per-op 场景
-  （真实 dasm 编码机器字节），与 C 版逐字节
-  一致（38,472 行）。
+  ir_emit_x86.h:19739-21993 手写翻译进
+  `ext_opcache_jit_ir_emit.rs`（20,445 →
+  22,800 行）：ir_emit_cmp_int_common2、
+  _ir_emit_setcc_int、_ir_emit_setcc_int_mem、
+  ir_emit_cmp_int、ir_emit_test_int_common、
+  ir_emit_testcc_int、ir_emit_setcc_int、
+  ir_emit_cmp_fp_common、ir_emit_cmp_fp、
+  ir_emit_jmp_true/false、ir_emit_jcc、
+  ir_emit_cmp_and_branch_int、
+  ir_emit_test_and_branch_int、
+  ir_emit_cmp_and_branch_fp、ir_emit_if_int，
+  共 16 个函数。emit 模块仍未接线（其余
+  per-op emit 与 ir_emit_code 未译），
+  gen-shim 仍 3 个 zend_jit_* 降级 stub。
+  单元探针新增 210 个 per-op 场景（真实
+  dasm 编码机器字节），与 C 版逐字节一致
+  （38,691 行）。
 - **构建验证在香港 VPS**（本地只改代码与
   推送，与纯 Rust 线共享构建锁串行）：增量
-  四二进制构建 104 秒，本地测试 1,203/1,205
-  首跑（A 775/777 含新 e2e、B 339/339、
+  四二进制构建 104 秒，本地测试 1,204/1,206
+  首跑（A 776/778 含新 e2e、B 339/339、
   小目标 89/89；2 个失败为 cli-server 坏
   地址文案、enchant provider 顺序两个环境
-  差异，已知 R65 head-size 抖动本轮通过，
-  均与 per-op emit 无关）。VPS 盘剩 8.4G/39G，
-  已破 10G 清理阈值，旧 validate 产物清理
-  中。
+  差异，均与 per-op emit 无关）。VPS 磁盘
+  审计：盘剩一度 8.7G/39G，大头是 .phpt
+  大文件测试每轮漏一个 2.15G 的 /tmp 临时
+  文件（9 个共 19G），已清理并给 validate
+  脚本加结束清理，盘恢复剩 27G/39G。
 - .phpt 对比组 **22,765 / 22,804**，未覆盖
   **39**（只剩 com_dotnet，Windows-only，
   明确不做）。VPS 全量合并（19 分片
-  1,273 秒）：C 版 20,236 过 / 295 失败 /
-  2,234 跳过，Rust 版 20,233 / 298，
-  Rust 独有失败 **7**（与第 567-573 轮同一
+  1,263 秒）：C 版 20,237 过 / 295 失败 /
+  2,233 跳过，Rust 版 20,234 / 298，
+  Rust 独有失败 **7**（与第 567-574 轮同一
   名单：6 个 mysqli ghsa 假服务器已知抖动
   类 + 1 个 cli-server IPv4 错误文案环境
   差异），oracle 独有 4，双边同失败 291；
   与上一轮 merged 相比进出名单全空。
 - 下一步：JIT 第 8b per-op emit 后续分块
-  （cmp/setcc 家族其余、cond/return/sext/
-  zext/trunc 等），其后 ir_emit_code/thunk/
-  exitgroup、接线，再 ir_gdb、zend_jit TU
-  + vm_helpers ABI + tls/protect 生命周期，
-  仍在降级禁用之后；phpinfo Rust 标识与
-  H11 退出码在 JIT 完成后紧接着做，其后
-  Xdebug、event 扩展。框架路线 Composer →
-  Laravel → Symfony → WordPress 已走完，
-  WordPress 剩余组亦已收尾。
+  （cond/return/sext/zext/trunc/bitcast/
+  int2fp/fp2int/fp2fp/copy/vaddr/vload/
+  vstore/load/store/rload/rstore/alloca/
+  afree/block/frame_addr/va_*/switch/call/
+  tailcall/ijmp/guard/lea/tls/sse_sqrt/
+  sse_round/exitcall/param 等），其后
+  ir_emit_code/thunk/exitgroup、接线，再
+  ir_gdb、zend_jit TU + vm_helpers ABI +
+  tls/protect 生命周期，仍在降级禁用之后；
+  phpinfo Rust 标识与 H11 退出码在 JIT
+  完成后紧接着做，其后 Xdebug、event
+  扩展。框架路线 Composer → Laravel →
+  Symfony → WordPress 已走完，WordPress
+  剩余组亦已收尾。
 
 ## 已落地
 
