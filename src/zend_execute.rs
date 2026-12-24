@@ -13653,7 +13653,7 @@ unsafe extern "C" fn zend_get_arg_offset_by_name(
             as uint32_t;
     }
     let mut num_args: uint32_t = (*fbc).common.num_args;
-    if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
         || ((*fbc).common.fn_flags
@@ -22259,7 +22259,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
         _efree(fbc as *mut ::core::ffi::c_void);
     }
     fbc = (*call).func;
-    if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -22495,7 +22495,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
         _efree(fbc as *mut ::core::ffi::c_void);
     }
     fbc = (*call).func;
-    if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+    if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -41760,7 +41760,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
                 let ref mut fresh85 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh85 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -41802,7 +41802,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -42398,7 +42398,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_CONST_UNUSED_HANDLER(
             NULL_0,
         ) as *mut zend_execute_data;
     } else {
-        if ((*constructor).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+        if (crate::zend_type_core::func_type_is_user((*constructor).type_0 as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
             && (if (*constructor).op_array.run_time_cache__ptr as uintptr_t
@@ -43800,7 +43800,7 @@ unsafe extern "C" fn ZEND_INIT_PARENT_PROPERTY_HOOK_CALL_SPEC_CONST_UNUSED_HANDL
             (*opline).extended_value,
             (*execute_data).This.value.obj as *mut ::core::ffi::c_void,
         ) as *mut zend_execute_data;
-        if ((*hook).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*hook).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -45710,7 +45710,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -45943,7 +45943,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                 let ref mut fresh82 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh82 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -45985,7 +45985,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -46114,7 +46114,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CV_HANDLER(
             opline = (*execute_data).opline as *const zend_op;
             return opline;
         }
-        if ((*func).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*func).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*func).op_array.run_time_cache__ptr as uintptr_t
@@ -56449,7 +56449,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -60485,7 +60485,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -64161,7 +64161,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -82955,7 +82955,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
                 let ref mut fresh79 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh79 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -82997,7 +82997,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -92811,7 +92811,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
                 let ref mut fresh76 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh76 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -92859,7 +92859,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -96846,7 +96846,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
                 let ref mut fresh73 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh73 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -96888,7 +96888,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -99207,7 +99207,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_VAR_UNUSED_HANDLER(
             NULL_0,
         ) as *mut zend_execute_data;
     } else {
-        if ((*constructor).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+        if (crate::zend_type_core::func_type_is_user((*constructor).type_0 as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
             && (if (*constructor).op_array.run_time_cache__ptr as uintptr_t
@@ -106685,7 +106685,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
                 let ref mut fresh70 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh70 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -106727,7 +106727,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -113331,7 +113331,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -113564,7 +113564,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                 let ref mut fresh67 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh67 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -113606,7 +113606,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -120113,7 +120113,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -120369,7 +120369,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                 let ref mut fresh64 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh64 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -120417,7 +120417,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -121336,7 +121336,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
                 let ref mut fresh61 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh61 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -121378,7 +121378,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -121700,7 +121700,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_UNUSED_UNUSED_HANDLER(
             NULL_0,
         ) as *mut zend_execute_data;
     } else {
-        if ((*constructor).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+        if (crate::zend_type_core::func_type_is_user((*constructor).type_0 as ::core::ffi::c_int))
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
             && (if (*constructor).op_array.run_time_cache__ptr as uintptr_t
@@ -127515,7 +127515,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -127748,7 +127748,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                 let ref mut fresh58 = *slot.offset(1 as ::core::ffi::c_int as isize);
                 *fresh58 = fbc as *mut ::core::ffi::c_void;
             }
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -127790,7 +127790,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
                 return opline;
             }
             fbc = (*ce).constructor as *mut zend_function;
-            if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int)
+            if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int))
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
                 && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -141840,7 +141840,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -153908,7 +153908,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
@@ -170184,7 +170184,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
                 zend_objects_store_del(orig_obj);
             }
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
+        if (crate::zend_type_core::func_type_is_user((*fbc).type_0 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
             && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
