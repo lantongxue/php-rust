@@ -5074,6 +5074,55 @@ pub fn user_constant_deprecated(flags: u32) -> bool {
     flags >> 8 == 0x7fffff
 }
 
+
+/// zend_execute.c assign-string-offset decisions:
+/// in-place edit needs type flags and refcount 1;
+/// long dims (4) skip the offset check; offsets below
+/// -len are illegal, negative offsets wrap by len;
+/// non-string values (6) convert; assigned length 0
+/// errors, 1 is exact, more warns first-byte-only;
+/// offsets at or past len extend.
+pub fn string_offset_inplace(type_flags: i32,
+    refcount: u32) -> bool {
+    type_flags != 0 && refcount == 1
+}
+pub fn string_offset_dim_long(ztype: i32) -> bool {
+    ztype == 4
+}
+pub fn string_offset_illegal(offset: i64, len: usize)
+    -> bool {
+    offset < -(len as i64)
+}
+pub fn string_offset_normalize(offset: i64, len: usize)
+    -> i64 {
+    if offset < 0 {
+        offset + len as i64
+    } else {
+        offset
+    }
+}
+pub fn string_offset_value_convert(ztype: i32) -> bool {
+    ztype != 6
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum StringAssignLen {
+    Empty,
+    One,
+    Multi,
+}
+pub fn string_assign_len_kind(len: usize)
+    -> StringAssignLen {
+    match len {
+        0 => StringAssignLen::Empty,
+        1 => StringAssignLen::One,
+        _ => StringAssignLen::Multi,
+    }
+}
+pub fn string_offset_extends(offset: i64, len: usize)
+    -> bool {
+    offset as usize >= len
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7605,5 +7654,26 @@ mod tests {
         assert_eq!(dk(0), &b"Constant\0"[..]);
         assert!(uc(0x7fffff << 8));
         assert!(!uc(0));
+    }
+
+    #[test]
+    fn assign_string_offset_vectors() {
+        use super::{string_offset_inplace as ip,
+            string_offset_dim_long as dl,
+            string_offset_illegal as il,
+            string_offset_normalize as no,
+            string_offset_value_convert as vc,
+            string_assign_len_kind as lk, StringAssignLen,
+            string_offset_extends as ex};
+        assert!(ip(1, 1) && !ip(0, 1) && !ip(1, 2));
+        assert!(dl(4) && !dl(6));
+        assert!(il(-4, 3) && !il(-3, 3));
+        assert_eq!(no(-1, 3), 2);
+        assert_eq!(no(5, 3), 5);
+        assert!(vc(4) && !vc(6));
+        assert_eq!(lk(0), StringAssignLen::Empty);
+        assert_eq!(lk(1), StringAssignLen::One);
+        assert_eq!(lk(2), StringAssignLen::Multi);
+        assert!(ex(3, 3) && !ex(2, 3));
     }
 }

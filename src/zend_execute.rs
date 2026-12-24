@@ -6971,9 +6971,10 @@ unsafe extern "C" fn zend_assign_to_string_offset(
     let mut string_len: size_t = 0;
     let mut offset: zend_long = 0;
     let mut s: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if (*str).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
-        && zval_refcount_p(str) == 1 as uint32_t
-    {
+    if crate::zend_type_core::string_offset_inplace(
+        (*str).u1.v.type_flags as ::core::ffi::c_int,
+        zval_refcount_p(str),
+    ) {
         s = (*str).value.str_0 as *mut zend_string;
     } else {
         s = zend_string_init(
@@ -6982,7 +6983,9 @@ unsafe extern "C" fn zend_assign_to_string_offset(
             0 as ::core::ffi::c_int != 0,
         ) as *mut zend_string;
         (*s).h = (*(*str).value.str_0).h;
-        if (*str).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+        if crate::zend_type_core::assign_has_type_flags(
+            (*str).u1.v.type_flags as ::core::ffi::c_int,
+        ) {
             zend_gc_delref(&raw mut (*(*str).value.str_0).gc);
         }
         let mut __z: *mut zval = str;
@@ -6990,23 +6993,20 @@ unsafe extern "C" fn zend_assign_to_string_offset(
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    if (zval_get_type(dim) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::string_offset_dim_long(
+        zval_get_type(dim) as ::core::ffi::c_int,
+    ) {
         offset = (*dim).value.lval;
     } else {
         zend_gc_addref(&raw mut (*s).gc);
         offset = zend_check_string_offset(dim, BP_VAR_W, execute_data);
-        if (zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::object_release_destroy(
+            zend_gc_delref(&raw mut (*s).gc),
+        ) {
             zend_string_efree(s as *mut zend_string);
-            if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::result_type_used(
+                (*opline).result_type as ::core::ffi::c_int,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -7015,11 +7015,12 @@ unsafe extern "C" fn zend_assign_to_string_offset(
             }
             return;
         }
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+        if crate::zend_type_core::wrong_assign_exception_pending(
+            !executor_globals.exception.is_null(),
+        ) {
+            if crate::zend_type_core::result_type_used(
+                (*opline).result_type as ::core::ffi::c_int,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -7029,16 +7030,17 @@ unsafe extern "C" fn zend_assign_to_string_offset(
             return;
         }
     }
-    if (offset < -((*s).len as zend_long)) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+    if crate::zend_type_core::string_offset_illegal(
+        offset, (*s).len,
+    ) {
         zend_error(
             E_WARNING,
             b"Illegal string offset %ld\0" as *const u8 as *const ::core::ffi::c_char,
             offset,
         );
-        if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::result_type_used(
+            (*opline).result_type as ::core::ffi::c_int,
+        ) {
             (*((execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).result.var as ::core::ffi::c_int as isize)
                 as *mut zval))
@@ -7047,37 +7049,33 @@ unsafe extern "C" fn zend_assign_to_string_offset(
         }
         return;
     }
-    if offset < 0 as zend_long {
-        offset += (*s).len as zend_long;
-    }
-    if (zval_get_type(value) as ::core::ffi::c_int != 6 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-    {
+    offset = crate::zend_type_core::string_offset_normalize(
+        offset, (*s).len,
+    );
+    if crate::zend_type_core::string_offset_value_convert(
+        zval_get_type(value) as ::core::ffi::c_int,
+    ) {
         let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         zend_gc_addref(&raw mut (*s).gc);
-        if (zval_get_type(value) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::ztype_is_undef(
+            zval_get_type(value) as ::core::ffi::c_int,
+        ) {
             zval_undefined_cv(
                 (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
                 execute_data,
             );
         }
         tmp = zval_try_get_string_func(value as *mut zval);
-        if (zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::object_release_destroy(
+            zend_gc_delref(&raw mut (*s).gc),
+        ) {
             zend_string_efree(s as *mut zend_string);
             if !tmp.is_null() {
                 zend_string_release_ex(tmp as *mut zend_string, 0 as ::core::ffi::c_int != 0);
             }
-            if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::result_type_used(
+                (*opline).result_type as ::core::ffi::c_int,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -7087,10 +7085,9 @@ unsafe extern "C" fn zend_assign_to_string_offset(
             return;
         }
         if tmp.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::result_type_used(
+                (*opline).result_type as ::core::ffi::c_int,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -7108,17 +7105,22 @@ unsafe extern "C" fn zend_assign_to_string_offset(
         c = *(&raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize) as zend_uchar;
     }
-    if (string_len != 1 as size_t) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-        if string_len == 0 as size_t {
+    if crate::zend_type_core::string_assign_len_kind(
+        string_len,
+    ) != crate::zend_type_core::StringAssignLen::One
+    {
+        if crate::zend_type_core::string_assign_len_kind(
+            string_len,
+        ) == crate::zend_type_core::StringAssignLen::Empty
+        {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Cannot assign an empty string to a string offset\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::result_type_used(
+                (*opline).result_type as ::core::ffi::c_int,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -7133,15 +7135,13 @@ unsafe extern "C" fn zend_assign_to_string_offset(
             b"Only the first byte will be assigned to the string offset\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if (zend_gc_delref(&raw mut (*s).gc) == 0 as uint32_t) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-        {
+        if crate::zend_type_core::object_release_destroy(
+            zend_gc_delref(&raw mut (*s).gc),
+        ) {
             zend_string_efree(s as *mut zend_string);
-            if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::result_type_used(
+                (*opline).result_type as ::core::ffi::c_int,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -7150,11 +7150,12 @@ unsafe extern "C" fn zend_assign_to_string_offset(
             }
             return;
         }
-        if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
-            if ((*opline).result_type as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
-                as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-            {
+        if crate::zend_type_core::wrong_assign_exception_pending(
+            !executor_globals.exception.is_null(),
+        ) {
+            if crate::zend_type_core::result_type_used(
+                (*opline).result_type as ::core::ffi::c_int,
+            ) {
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
                     as *mut zval))
@@ -7164,7 +7165,9 @@ unsafe extern "C" fn zend_assign_to_string_offset(
             return;
         }
     }
-    if offset as size_t >= (*s).len {
+    if crate::zend_type_core::string_offset_extends(
+        offset, (*s).len,
+    ) {
         let mut old_len: zend_long = (*s).len as zend_long;
         let mut __z_0: *mut zval = str;
         let mut __s_0: *mut zend_string = zend_string_extend(
