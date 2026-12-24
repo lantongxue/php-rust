@@ -10511,7 +10511,7 @@ unsafe extern "C" fn zend_assign_to_property_reference(
         } else {
             zend_assign_to_variable_reference(variable_ptr, value_ptr, &raw mut garbage);
         }
-    } else if zval_get_type(variable_ptr) as ::core::ffi::c_int == _IS_ERROR {
+    } else if crate::zend_type_core::zval_type_is_error(zval_get_type(variable_ptr) as ::core::ffi::c_int) {
         variable_ptr = &raw mut executor_globals.uninitialized_zval;
     } else {
         zend_throw_error(
@@ -11115,7 +11115,7 @@ pub unsafe extern "C" fn zend_verify_ref_assignable_zval(
                 } else if first_prop.is_null() {
                     first_prop = prop;
                     current_block = 12800627514080957624;
-                } else if !(zval_get_type(&raw mut coerced_value) as ::core::ffi::c_int == IS_UNDEF)
+                } else if !(crate::zend_type_core::ztype_is_undef(zval_get_type(&raw mut coerced_value) as ::core::ffi::c_int))
                 {
                     current_block = 6981573980186005216;
                 } else {
@@ -11141,7 +11141,7 @@ pub unsafe extern "C" fn zend_verify_ref_assignable_zval(
             return 0 as ::core::ffi::c_int != 0;
         }
     }
-    if !(zval_get_type(&raw mut coerced_value) as ::core::ffi::c_int == IS_UNDEF) {
+    if !(crate::zend_type_core::ztype_is_undef(zval_get_type(&raw mut coerced_value) as ::core::ffi::c_int)) {
         zval_ptr_dtor(zv as *mut zval);
         let mut _z1_1: *mut zval = zv;
         let mut _z2_1: *const zval = &raw mut coerced_value;
@@ -14002,7 +14002,7 @@ pub unsafe extern "C" fn zend_handle_undef_args(mut call: *mut zend_execute_data
                     end_fake_frame(call, old_2);
                     return FAILURE;
                 }
-                if zval_get_type(&raw mut default_value_0) as ::core::ffi::c_int == IS_CONSTANT_AST
+                if crate::zend_type_core::zval_type_is_constant_ast(zval_get_type(&raw mut default_value_0) as ::core::ffi::c_int)
                 {
                     let mut old_3: *mut zend_execute_data =
                         start_fake_frame(call, ::core::ptr::null::<zend_op>());
@@ -33335,7 +33335,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
                             return opline;
                         }
                     }
-                    if zval_get_type(value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+                    if crate::zend_type_core::zval_type_is_constant_ast(zval_get_type(value) as ::core::ffi::c_int) {
                         if (zend_update_class_constant(c, constant_name, (*c).ce)
                             as ::core::ffi::c_int
                             != SUCCESS as ::core::ffi::c_int)
@@ -36886,7 +36886,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
                             return opline;
                         }
                     }
-                    if zval_get_type(value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+                    if crate::zend_type_core::zval_type_is_constant_ast(zval_get_type(value) as ::core::ffi::c_int) {
                         if (zend_update_class_constant(c, constant_name, (*c).ce)
                             as ::core::ffi::c_int
                             != SUCCESS as ::core::ffi::c_int)
@@ -84497,7 +84497,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
                             return opline;
                         }
                     }
-                    if zval_get_type(value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+                    if crate::zend_type_core::zval_type_is_constant_ast(zval_get_type(value) as ::core::ffi::c_int) {
                         if (zend_update_class_constant(c, constant_name, (*c).ce)
                             as ::core::ffi::c_int
                             != SUCCESS as ::core::ffi::c_int)
@@ -86594,7 +86594,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
                             return opline;
                         }
                     }
-                    if zval_get_type(value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+                    if crate::zend_type_core::zval_type_is_constant_ast(zval_get_type(value) as ::core::ffi::c_int) {
                         if (zend_update_class_constant(c, constant_name, (*c).ce)
                             as ::core::ffi::c_int
                             != SUCCESS as ::core::ffi::c_int)
@@ -113832,7 +113832,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
                             return opline;
                         }
                     }
-                    if zval_get_type(value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+                    if crate::zend_type_core::zval_type_is_constant_ast(zval_get_type(value) as ::core::ffi::c_int) {
                         if (zend_update_class_constant(c, constant_name, (*c).ce)
                             as ::core::ffi::c_int
                             != SUCCESS as ::core::ffi::c_int)
@@ -114789,7 +114789,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
                             return opline;
                         }
                     }
-                    if zval_get_type(value) as ::core::ffi::c_int == IS_CONSTANT_AST {
+                    if crate::zend_type_core::zval_type_is_constant_ast(zval_get_type(value) as ::core::ffi::c_int) {
                         if (zend_update_class_constant(c, constant_name, (*c).ce)
                             as ::core::ffi::c_int
                             != SUCCESS as ::core::ffi::c_int)

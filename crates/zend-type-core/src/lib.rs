@@ -6229,6 +6229,11 @@ pub fn zval_type_not_array(t: i32) -> bool { t != 7 }
 pub fn zval_type_not_long(t: i32) -> bool { t != 4 }
 /// Zval type is not IS_STRING (6).
 pub fn zval_type_not_string_i32(t: i32) -> bool { t != 6 }
+
+/// Zval type is IS_CONSTANT_AST (11).
+pub fn zval_type_is_constant_ast(t: i32) -> bool { t == 11 }
+/// Zval type is _IS_ERROR (15).
+pub fn zval_type_is_error(t: i32) -> bool { t == 15 }
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -9752,5 +9757,13 @@ mod tests {
         assert!(crate::zval_type_not_array(8));
         assert!(crate::zval_type_not_long(5));
         assert!(crate::zval_type_not_string_i32(4));
+    }
+
+    #[test]
+    fn zval_type_ast_error_cases() {
+        assert!(crate::zval_type_is_constant_ast(11));
+        assert!(!crate::zval_type_is_constant_ast(7));
+        assert!(crate::zval_type_is_error(15));
+        assert!(!crate::zval_type_is_error(0));
     }
 }
