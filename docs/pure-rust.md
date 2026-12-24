@@ -2638,3 +2638,60 @@ ImageMagick 等大库先收敛隔离层、逐个评估纯 Rust 替代或
   锁 HELD；validate 查 BUILD_EXIT=0；
   推送确认成功前不 reset；内核注意
   usize/u64 cast，勿全局替换 MAX。
+- 第 54 轮（2026-12-24 21:17–23:20 CST）：
+  18 批 + 合并 + 台账，每批一验证一推送，
+  只推 refactor/pure-rust。zend_execute
+  flag/类型判定整批入 forbid zend-type-core
+  （单测 183→199）：strict_types 5f6d153
+  （112 处）、dynamic properties 54a994c
+  （72 处）、isempty cd5b915（48 处）、
+  fetch class 963da91、static/private
+  661439b、packed hash 79a91ff、interned
+  962eb27、concat properties adeb774、
+  trait/enum/deprecated/symbol-table
+  72abc67、fetch-global 等 9cabef9、
+  returns a357a89、may-be f9f26dd、
+  type-info flags cdc854b+1cd6a69、
+  prop type mask 50e700b、call-info
+  fea7d9b、bp-var 0abe57e、extra-value/
+  user-class 174ca3c、zval type tag
+  9500e58（216 处）。standard offset
+  3120–3840 步进 40 双边一致；b6
+  offset3320 首跑 Rust 独有失败 1 为
+  crypt_blowfish（已知名单，复跑同败，
+  与本批无关，如实记录不替换）。
+  合并主线 R590+R591 双亲 f30e9a7
+  （本地 3f7e378，push_merge 全 sha，
+  零冲突，zend_jit_ir rename 落入
+  crates/opcache，README 纯 Rust 状态
+  更新 R591），零落后、领先 496 后
+  b18 至 497。合并验证构建 74 秒、
+  等锁 0、冒烟 5 行一致、offset3800
+  40（39/0/1 跳）。构建 54–74 秒；
+  等锁 b4 1672 秒、b11 1501 秒、
+  b13 重跑 67 秒，其余 0，未并发；
+  sccache 不开，VPS 剩 22G、target
+  1.1G。插曲：b6/b13/b17 反向引用
+  双反斜杠致构建失败，旧结果作废、
+  回滚重跑；b13 与 b14 推送竞态使
+  cdc854b 标题为 prop type mask 而
+  内容为 type-info flags（已验证），
+  随后 1cd6a69 同内容标题、50e700b
+  为 prop 本体，如实记录；b11 验证
+  等待中运行时重启丢锁，树完好，
+  重拿验证 HELD 后 finish-batch。
+  度量：unsafe 102,155→102,175、extern
+  "C" 99,701→99,708、*mut
+  536,341→536,433（上升为合并
+  R590–R591 JIT 带入，改造本身持平）；
+  forbid crate grep lib.rs 命中 12 个，
+  crate 总数 86。
+  下一步：约 01:05 CST 检查点合并 R592+
+  （双亲 push_merge 全 sha，新 src/ext_*
+  迁入已拆 crate）；zend_execute 剩余
+  handler 判定或 zend 类型层 safe 化设计
+  （单独成轮）。正则反向引用在 heredoc
+  中只写单反斜杠；词边界防子串碰撞；
+  新内核补 shim re-export；每批边界复核
+  锁 HELD；validate 查 BUILD_EXIT=0；
+  推送确认成功前不 reset。
