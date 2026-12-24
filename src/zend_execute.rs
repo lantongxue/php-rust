@@ -16561,8 +16561,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CONST_HANDLER(
             prop,
             value,
             IS_CONST as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
     }
@@ -16642,8 +16641,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_TMP_HANDLER(
             prop,
             value,
             IS_TMP_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
     }
@@ -16723,8 +16721,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_VAR_HANDLER(
             prop,
             value,
             IS_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
     }
@@ -16796,8 +16793,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CV_HANDLER(
             prop,
             value,
             IS_CV as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
     }
@@ -19907,8 +19903,7 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
             len = (*op2).value.lval;
         } else if zval_get_type(op2) as ::core::ffi::c_int == IS_NULL {
             len = count.wrapping_sub(skip) as zend_long;
-        } else if (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t
+        } else if crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags)
             || !zend_parse_arg_long_weak(op2, &raw mut len, 3 as uint32_t)
         {
             zend_type_error(
@@ -21260,8 +21255,7 @@ unsafe extern "C" fn zend_fe_fetch_object_helper_SPEC(
                     variable_ptr,
                     value,
                     IS_CV as uint8_t,
-                    (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                        != 0 as uint32_t,
+                    crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                 );
             } else {
                 let mut res: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -29068,8 +29062,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_CONST_HANDLER(
         {
             value = _zval_undefined_op1(execute_data);
         }
-        strict = (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t;
+        strict = crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags);
         let mut current_block_67: u64;
         if !strict as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -53424,8 +53417,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_TMPVAR_HANDLER(
         {
             value = _zval_undefined_op1(execute_data);
         }
-        strict = (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t;
+        strict = crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags);
         let mut current_block_68: u64;
         if !strict as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -75262,8 +75254,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
             variable_ptr,
             value,
             IS_CV as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
         opline = (*execute_data)
             .opline
@@ -78795,9 +78786,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -79521,9 +79510,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -80255,9 +80242,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -80989,9 +80974,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -81459,8 +81442,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                         variable_ptr,
                         value,
                         IS_CONST as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -81848,8 +81830,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                         variable_ptr,
                         value,
                         IS_TMP_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -82241,8 +82222,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                         variable_ptr,
                         value,
                         IS_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -82618,8 +82598,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                         variable_ptr,
                         value,
                         IS_CV as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -82701,8 +82680,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_CONST as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -82731,8 +82709,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_CONST as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     zval_ptr_dtor_nogc(
@@ -82762,8 +82739,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_CONST as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -82792,8 +82768,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_CONST as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     zval_ptr_dtor_nogc(
@@ -88821,9 +88796,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -89543,9 +89516,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -90273,9 +90244,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -91003,9 +90972,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -91463,8 +91430,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         variable_ptr,
                         value,
                         IS_CONST as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -91847,8 +91813,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         variable_ptr,
                         value,
                         IS_TMP_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -92235,8 +92200,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         variable_ptr,
                         value,
                         IS_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -92607,8 +92571,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         variable_ptr,
                         value,
                         IS_CV as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -94458,8 +94421,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_TMP_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -94488,8 +94450,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_TMP_VAR as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     zval_ptr_dtor_nogc(
@@ -94518,8 +94479,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_TMP_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -94548,8 +94508,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_TMP_VAR as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     zval_ptr_dtor_nogc(
@@ -94817,8 +94776,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -94847,8 +94805,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_VAR as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     zval_ptr_dtor_nogc(
@@ -94877,8 +94834,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -94907,8 +94863,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_VAR as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     zval_ptr_dtor_nogc(
@@ -95679,8 +95634,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
                         variable_ptr,
                         value,
                         IS_CONST as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -96058,8 +96012,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                         variable_ptr,
                         value,
                         IS_TMP_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -96441,8 +96394,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                         variable_ptr,
                         value,
                         IS_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -96808,8 +96760,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
                         variable_ptr,
                         value,
                         IS_CV as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -102606,9 +102557,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -103324,9 +103273,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -104050,9 +103997,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -104776,9 +104721,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -105236,8 +105179,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                         variable_ptr,
                         value,
                         IS_CONST as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -105619,8 +105561,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                         variable_ptr,
                         value,
                         IS_TMP_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -106006,8 +105947,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                         variable_ptr,
                         value,
                         IS_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -106377,8 +106317,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                         variable_ptr,
                         value,
                         IS_CV as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -106459,8 +106398,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_CV as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -106489,8 +106427,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_CV as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     zval_ptr_dtor_nogc(
@@ -106519,8 +106456,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_CV as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -106549,8 +106485,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_CV as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     zval_ptr_dtor_nogc(
@@ -108184,8 +108119,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
         variable_ptr,
         value,
         IS_CV as uint8_t,
-        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t,
+        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
     );
     opline = (*execute_data)
         .opline
@@ -108286,8 +108220,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_USED_HANDLER(
         variable_ptr,
         value,
         IS_CV as uint8_t,
-        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t,
+        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
     );
     opline = (*execute_data)
         .opline
@@ -110688,9 +110621,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -111410,9 +111341,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -112140,9 +112069,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -112870,9 +112797,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -117502,9 +117427,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -118220,9 +118143,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -118946,9 +118867,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -119672,9 +119591,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -124994,9 +124911,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -125708,9 +125623,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -126430,9 +126343,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -127152,9 +127063,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -132709,8 +132618,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_CV_HANDLER(
         {
             value = _zval_undefined_op1(execute_data);
         }
-        strict = (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-            != 0 as uint32_t;
+        strict = crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags);
         let mut current_block_67: u64;
         if !strict as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -137547,9 +137455,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -138270,9 +138176,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -139001,9 +138905,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -139732,9 +139634,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -140199,8 +140099,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                         variable_ptr,
                         value,
                         IS_CONST as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -140585,8 +140484,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                         variable_ptr,
                         value,
                         IS_TMP_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -140975,8 +140873,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                         variable_ptr,
                         value,
                         IS_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -141349,8 +141246,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                         variable_ptr,
                         value,
                         IS_CV as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -141429,8 +141325,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_CONST as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -141459,8 +141354,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_CONST as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     opline = (*execute_data)
@@ -141487,8 +141381,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_CONST as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -141517,8 +141410,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_CONST as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     opline = (*execute_data)
@@ -149792,9 +149684,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -150511,9 +150401,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -151238,9 +151126,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -151965,9 +151851,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -152422,8 +152306,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         variable_ptr,
                         value,
                         IS_CONST as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -152803,8 +152686,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         variable_ptr,
                         value,
                         IS_TMP_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -153188,8 +153070,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         variable_ptr,
                         value,
                         IS_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -153557,8 +153438,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         variable_ptr,
                         value,
                         IS_CV as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -156279,8 +156159,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_TMP_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -156309,8 +156188,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_TMP_VAR as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     opline = (*execute_data)
@@ -156336,8 +156214,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_TMP_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -156366,8 +156243,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_TMP_VAR as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     opline = (*execute_data)
@@ -156547,8 +156423,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -156577,8 +156452,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_VAR as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     opline = (*execute_data)
@@ -156604,8 +156478,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_VAR as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -156634,8 +156507,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_VAR as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     opline = (*execute_data)
@@ -157799,8 +157671,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
                         variable_ptr,
                         value,
                         IS_CONST as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -158175,8 +158046,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                         variable_ptr,
                         value,
                         IS_TMP_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -158555,8 +158425,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                         variable_ptr,
                         value,
                         IS_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -158919,8 +158788,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
                         variable_ptr,
                         value,
                         IS_CV as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -165999,9 +165867,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                         property_val,
                                         value,
                                         IS_CONST as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -166714,9 +166580,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                         property_val,
                                         value,
                                         IS_TMP_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -167437,9 +167301,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                         property_val,
                                         value,
                                         IS_VAR as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -168160,9 +168022,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                         property_val,
                                         value,
                                         IS_CV as zend_uchar,
-                                        (*(*execute_data).func).common.fn_flags
-                                            & ZEND_ACC_STRICT_TYPES as uint32_t
-                                            != 0 as uint32_t,
+                                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                                         &raw mut garbage,
                                     );
                                     if ((*opline).result_type as ::core::ffi::c_int
@@ -168617,8 +168477,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                         variable_ptr,
                         value,
                         IS_CONST as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -168997,8 +168856,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                         variable_ptr,
                         value,
                         IS_TMP_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -169381,8 +169239,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                         variable_ptr,
                         value,
                         IS_VAR as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -169749,8 +169606,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                         variable_ptr,
                         value,
                         IS_CV as zend_uchar,
-                        (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                            != 0 as uint32_t,
+                        crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
                         &raw mut garbage,
                     );
                     current_block = 9353995356876505083;
@@ -169828,8 +169684,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_CV as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (0 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -169858,8 +169713,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_UNUSED_HANDLER(
             variable_ptr,
             value,
             IS_CV as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     opline = (*execute_data)
@@ -169885,8 +169739,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_CV as zend_uchar,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
             &raw mut garbage,
         );
         if (1 as ::core::ffi::c_int != 0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -169915,8 +169768,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_USED_HANDLER(
             variable_ptr,
             value,
             IS_CV as uint8_t,
-            (*(*execute_data).func).common.fn_flags & ZEND_ACC_STRICT_TYPES as uint32_t
-                != 0 as uint32_t,
+            crate::zend_type_core::fn_strict_types((*(*execute_data).func).common.fn_flags),
         );
     }
     opline = (*execute_data)
