@@ -8976,4 +8976,11 @@ mod tests {
         assert!(!crate::type_info_has_flags(6));
         assert!(crate::type_info_has_flags(0x4006));
     }
+
+    #[test]
+    fn result_type_is_used_cases() {
+        assert!(!crate::result_type_is_used(0, 0));
+        assert!(crate::result_type_is_used(2, 0));
+        assert!(crate::result_type_is_used(4, 0));
+    }
 }
