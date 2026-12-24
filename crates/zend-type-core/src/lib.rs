@@ -4265,6 +4265,43 @@ pub fn timeout_unknown_literal() -> &'static [u8] {
     b"Unknown\0"
 }
 
+
+/// zend_execute_API.c zend_call_function head decisions:
+/// inactive executor fails; a nonzero delayed-OOM state
+/// is handled first; a pending exception short-circuits;
+/// the callable check runs when the cache or its handler
+/// is missing; static (1<<4) or object-less calls pass
+/// the called scope, others the object; deprecated
+/// functions carry 1<<11.
+pub fn call_inactive(active: bool) -> bool { !active }
+pub fn delayed_oom_pending(state: u32) -> bool {
+    state != 0
+}
+pub fn call_pending_exception(has_exception: bool)
+    -> bool {
+    has_exception
+}
+pub fn call_cache_missing(cache_is_null: bool,
+    handler_is_null: bool) -> bool {
+    cache_is_null || handler_is_null
+}
+pub fn invalid_callback_format() -> &'static [u8] {
+    b"Invalid callback %s, %s\0"
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum CallObject { CalledScope, Object }
+pub fn call_object_decision(fn_flags: u32,
+    object_is_null: bool) -> CallObject {
+    if fn_flags & (1 << 4) != 0 || object_is_null {
+        CallObject::CalledScope
+    } else {
+        CallObject::Object
+    }
+}
+pub fn call_deprecated(fn_flags: u32) -> bool {
+    fn_flags & (1 << 11) != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6362,5 +6399,26 @@ mod tests {
         assert_eq!(tp(1), b"\0");
         assert_eq!(tp(2), b"s\0");
         assert_eq!(tu(), b"Unknown\0");
+    }
+
+    #[test]
+    fn call_function_vectors() {
+        use super::{call_inactive as ci,
+            delayed_oom_pending as dp,
+            call_pending_exception as pe,
+            call_cache_missing as cm,
+            invalid_callback_format as ic,
+            call_object_decision as co, CallObject as CO,
+            call_deprecated as cd};
+        assert!(ci(false) && !ci(true));
+        assert!(dp(1) && !dp(0));
+        assert!(pe(true) && !pe(false));
+        assert!(cm(true, false) && cm(false, true));
+        assert!(!cm(false, false));
+        assert_eq!(ic(), b"Invalid callback %s, %s\0");
+        assert_eq!(co(1 << 4, false), CO::CalledScope);
+        assert_eq!(co(0, true), CO::CalledScope);
+        assert_eq!(co(0, false), CO::Object);
+        assert!(cd(1 << 11) && !cd(0));
     }
 }

@@ -4332,26 +4332,32 @@ pub unsafe extern "C" fn zend_call_function(
     let mut object_or_called_scope: *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<::core::ffi::c_void>();
     (*(*fci).retval).u1.type_info = IS_UNDEF as uint32_t;
-    if !executor_globals.active {
+    if crate::zend_type_core::call_inactive(
+        executor_globals.active,
+    ) {
         return FAILURE;
     }
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
-        != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
-        as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::delayed_oom_pending(
+        executor_globals.delayed_oom.state as ::core::ffi::c_uint,
+    ) {
         zend_handle_delayed_oom();
         if executor_globals.exception.is_null() {
             return FAILURE;
         }
     }
-    if !executor_globals.exception.is_null() {
+    if crate::zend_type_core::call_pending_exception(
+        !executor_globals.exception.is_null(),
+    ) {
         if !fci_cache.is_null() {
             zend_release_fcall_info_cache(fci_cache);
         }
         return SUCCESS;
     }
-    if fci_cache.is_null() || (*fci_cache).function_handler.is_null() {
+    if crate::zend_type_core::call_cache_missing(
+        fci_cache.is_null(),
+        fci_cache.is_null()
+            || (*fci_cache).function_handler.is_null(),
+    ) {
         let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
         if fci_cache.is_null() {
             fci_cache = &raw mut fci_cache_local;
@@ -4374,7 +4380,8 @@ pub unsafe extern "C" fn zend_call_function(
                 zend_get_callable_name_ex(&raw mut (*fci).function_name, (*fci).object);
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
-                b"Invalid callback %s, %s\0" as *const u8 as *const ::core::ffi::c_char,
+                crate::zend_type_core::invalid_callback_format()
+                    .as_ptr() as *const ::core::ffi::c_char,
                 &raw mut (*callable_name).val as *mut ::core::ffi::c_char,
                 error,
             );
@@ -4387,7 +4394,11 @@ pub unsafe extern "C" fn zend_call_function(
         }
     }
     func = (*fci_cache).function_handler;
-    if (*func).common.fn_flags & ZEND_ACC_STATIC as uint32_t != 0 || (*fci_cache).object.is_null() {
+    if crate::zend_type_core::call_object_decision(
+        (*func).common.fn_flags,
+        (*fci_cache).object.is_null(),
+    ) == crate::zend_type_core::CallObject::CalledScope
+    {
         object_or_called_scope = (*fci_cache).called_scope as *mut ::core::ffi::c_void;
         call_info = (ZEND_CALL_TOP_FUNCTION | ZEND_CALL_DYNAMIC) as uint32_t;
     } else {
@@ -4397,11 +4408,9 @@ pub unsafe extern "C" fn zend_call_function(
     call =
         zend_vm_stack_push_call_frame(call_info, func, (*fci).param_count, object_or_called_scope)
             as *mut zend_execute_data;
-    if ((*func).common.fn_flags
-        & ((1 as ::core::ffi::c_int) << 11 as ::core::ffi::c_int) as uint32_t
-        != 0) as ::core::ffi::c_int as ::core::ffi::c_long
-        != 0
-    {
+    if crate::zend_type_core::call_deprecated(
+        (*func).common.fn_flags,
+    ) {
         zend_deprecated_function(func);
         if !executor_globals.exception.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
             zend_vm_stack_free_call_frame(call as *mut zend_execute_data);
