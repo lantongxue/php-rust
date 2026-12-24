@@ -20883,7 +20883,7 @@ Round 582 (2026-12-24): OPcache JIT --
 zend_jit_ir chunk 2 (zend_jit_ir.c:916-1948,
 1,033 lines C) in
 src/ext_opcache_jit_zend_jit_ir.rs (now
-2,981 lines): jit_EMALLOC/EFREE (size
+2,984 lines): jit_EMALLOC/EFREE (size
 branches), jit_FP/STORE_FP/IP/STORE_IP/
 IP32/LOAD_IP_ADDR, last-valid-opline
 tracking (track/use/set/reset,

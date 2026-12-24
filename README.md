@@ -17,7 +17,7 @@
   禁用，不假装启用）。zend_jit_ir.c
   916-1948 行（1,033 行 C）忠实翻译进
   `ext_opcache_jit_zend_jit_ir.rs`
-  （现 2,981 行）：jit_EMALLOC/EFREE、
+  （现 2,984 行）：jit_EMALLOC/EFREE、
   FP/IP 读写与 IP 地址装载、last-valid
   opline 跟踪、reuse_ip、save_call_chain、
   set_ip、SET_EX_OPLINE、ZVAL_ADDR、
