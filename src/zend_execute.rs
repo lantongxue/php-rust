@@ -24570,7 +24570,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_CONST == IS_CONST {
-            if ((*return_value).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*return_value).u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -24788,7 +24788,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::op_is_const_i32((*opline).op1_type as ::core::ffi::c_int) {
-            if ((*return_value).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*return_value).u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -25829,7 +25829,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_CONST == IS_CONST {
-            if ((*generator).retval.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*generator).retval.u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -25988,7 +25988,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if crate::zend_type_core::op_is_const_i32((*opline).op1_type as ::core::ffi::c_int) {
-            if ((*generator).retval.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*generator).retval.u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -26643,7 +26643,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_CONST_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CONST == IS_CONST {
-                    if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*result).u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -28158,7 +28158,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CONST_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_CONST == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -28303,7 +28303,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_CONST == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -28724,7 +28724,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_CONST_HANDLER(
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
         if IS_CONST == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -42101,7 +42101,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_CONST_UNUSED_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_CONST == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+        if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -42178,7 +42178,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_CONST == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+        if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -42255,7 +42255,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_QUICK_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_CONST == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+        if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -56495,7 +56495,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_TMPVAR_CONST_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_TMP_VAR | IS_VAR == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+        if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -61696,7 +61696,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_TMPVAR_UNUSED_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_TMP_VAR | IS_VAR == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+        if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -64912,7 +64912,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_TMP_VAR == IS_CONST {
-            if ((*return_value).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*return_value).u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -65515,7 +65515,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_TMP_VAR == IS_CONST {
-            if ((*generator).retval.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*generator).retval.u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -65823,7 +65823,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_TMP_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_TMP_VAR == IS_CONST {
-                    if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*result).u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -66623,7 +66623,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_TMP_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_TMP_VAR == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -66771,7 +66771,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_TMP_VAR == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -67195,7 +67195,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_TMP_HANDLER(
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
         if IS_TMP_VAR == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -67710,7 +67710,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_CONST_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_TMP_VAR == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+        if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -70770,7 +70770,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_TMP_VAR == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+        if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -70851,7 +70851,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_QUICK_HANDLER(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     if IS_TMP_VAR == IS_CONST {
-        if ((*arg).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+        if crate::zend_type_core::type_info_has_flags((*arg).u1.type_info) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -73291,7 +73291,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_VAR == IS_CONST {
-            if ((*return_value).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*return_value).u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -73894,7 +73894,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_VAR == IS_CONST {
-            if ((*generator).retval.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*generator).retval.u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -74202,7 +74202,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_VAR_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_VAR == IS_CONST {
-                    if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*result).u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -75940,7 +75940,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_VAR_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_VAR == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -76087,7 +76087,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_VAR == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -76511,7 +76511,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_VAR_HANDLER(
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
         if IS_VAR == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -78193,8 +78193,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -78910,8 +78909,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -79635,8 +79633,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -80360,8 +80357,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -88157,8 +88153,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -88870,8 +88865,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -89591,8 +89585,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -90312,8 +90305,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -101859,8 +101851,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -102568,8 +102559,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -103285,8 +103275,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -104002,8 +103991,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -109864,8 +109852,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -110577,8 +110564,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -111298,8 +111284,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -112019,8 +112004,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -116618,8 +116602,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -117327,8 +117310,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -118044,8 +118026,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -118761,8 +118742,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -124047,8 +124027,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -124752,8 +124731,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -125465,8 +125443,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -126178,8 +126155,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -129085,7 +129061,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_CV == IS_CONST {
-            if ((*return_value).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*return_value).u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -129673,7 +129649,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_CV == IS_CONST {
-            if ((*generator).retval.u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+            if crate::zend_type_core::type_info_has_flags((*generator).retval.u1.type_info)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
             {
@@ -130211,7 +130187,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_CV_HANDLER(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 if IS_CV == IS_CONST {
-                    if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t)
+                    if crate::zend_type_core::type_info_has_flags((*result).u1.type_info)
                         as ::core::ffi::c_int as ::core::ffi::c_long
                         != 0
                     {
@@ -131326,7 +131302,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CV_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_CV == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -131468,7 +131444,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
         if IS_CV == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -131889,7 +131865,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_CV_HANDLER(
         (*_z1_2).value.counted = _gc_2;
         (*_z1_2).u1.type_info = _t_2;
         if IS_CV == IS_CONST {
-            if ((*result).u1.type_info & 0xff00 as uint32_t != 0 as uint32_t) as ::core::ffi::c_int
+            if crate::zend_type_core::type_info_has_flags((*result).u1.type_info) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
             {
@@ -136537,8 +136513,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -137251,8 +137226,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -137973,8 +137947,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -138695,8 +138668,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -148702,8 +148674,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -149412,8 +149383,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -150130,8 +150100,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -150848,8 +150817,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -164812,8 +164780,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CONST == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -165518,8 +165485,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_TMP_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -166232,8 +166198,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_VAR == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
@@ -166946,8 +166911,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                             && crate::zend_type_core::ce_allows_dynamic_properties((*(*zobj).ce).ce_flags)
                                         {
                                             if IS_CV == IS_CONST {
-                                                if ((*value).u1.type_info & 0xff00 as uint32_t
-                                                    != 0 as uint32_t)
+                                                if (crate::zend_type_core::type_info_has_flags((*value).u1.type_info))
                                                     as ::core::ffi::c_int
                                                     as ::core::ffi::c_long
                                                     != 0
