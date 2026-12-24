@@ -2408,7 +2408,7 @@ pub unsafe extern "C" fn zend_ast_create_1(
     let ref mut fresh2 =
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize);
     *fresh2 = child;
-    if !child.is_null() {
+    if crate::zend_type_core::ptr_is_present(child.is_null()) {
         lineno = zend_ast_get_lineno(child);
     } else {
         lineno = compiler_globals.zend_lineno as uint32_t;
@@ -2433,9 +2433,9 @@ pub unsafe extern "C" fn zend_ast_create_2(
     let ref mut fresh1 =
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize);
     *fresh1 = child2;
-    if !child1.is_null() {
+    if crate::zend_type_core::ptr_is_present(child1.is_null()) {
         lineno = zend_ast_get_lineno(child1);
-    } else if !child2.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(child2.is_null()) {
         lineno = zend_ast_get_lineno(child2);
     } else {
         lineno = compiler_globals.zend_lineno as uint32_t;
@@ -2464,11 +2464,11 @@ pub unsafe extern "C" fn zend_ast_create_3(
     let ref mut fresh5 =
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(2 as ::core::ffi::c_int as isize);
     *fresh5 = child3;
-    if !child1.is_null() {
+    if crate::zend_type_core::ptr_is_present(child1.is_null()) {
         lineno = zend_ast_get_lineno(child1);
-    } else if !child2.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(child2.is_null()) {
         lineno = zend_ast_get_lineno(child2);
-    } else if !child3.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(child3.is_null()) {
         lineno = zend_ast_get_lineno(child3);
     } else {
         lineno = compiler_globals.zend_lineno as uint32_t;
@@ -2501,11 +2501,11 @@ pub unsafe extern "C" fn zend_ast_create_4(
     let ref mut fresh9 =
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(3 as ::core::ffi::c_int as isize);
     *fresh9 = child4;
-    if !child1.is_null() {
+    if crate::zend_type_core::ptr_is_present(child1.is_null()) {
         lineno = zend_ast_get_lineno(child1);
-    } else if !child2.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(child2.is_null()) {
         lineno = zend_ast_get_lineno(child2);
-    } else if !child3.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(child3.is_null()) {
         lineno = zend_ast_get_lineno(child3);
     } else if !child4.is_null() {
         lineno = zend_ast_get_lineno(child4);
@@ -2544,11 +2544,11 @@ pub unsafe extern "C" fn zend_ast_create_5(
     let ref mut fresh14 =
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(4 as ::core::ffi::c_int as isize);
     *fresh14 = child5;
-    if !child1.is_null() {
+    if crate::zend_type_core::ptr_is_present(child1.is_null()) {
         lineno = zend_ast_get_lineno(child1);
-    } else if !child2.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(child2.is_null()) {
         lineno = zend_ast_get_lineno(child2);
-    } else if !child3.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(child3.is_null()) {
         lineno = zend_ast_get_lineno(child3);
     } else if !child4.is_null() {
         lineno = zend_ast_get_lineno(child4);
@@ -2641,7 +2641,7 @@ pub unsafe extern "C" fn zend_ast_create_list_1(
     let ref mut fresh16 =
         *(&raw mut (*list).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize);
     *fresh16 = child;
-    if !child.is_null() {
+    if crate::zend_type_core::ptr_is_present(child.is_null()) {
         lineno = zend_ast_get_lineno(child);
         if lineno > compiler_globals.zend_lineno as uint32_t {
             lineno = compiler_globals.zend_lineno as uint32_t;
@@ -2672,12 +2672,12 @@ pub unsafe extern "C" fn zend_ast_create_list_2(
     let ref mut fresh18 =
         *(&raw mut (*list).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize);
     *fresh18 = child2;
-    if !child1.is_null() {
+    if crate::zend_type_core::ptr_is_present(child1.is_null()) {
         lineno = zend_ast_get_lineno(child1);
         if lineno > compiler_globals.zend_lineno as uint32_t {
             lineno = compiler_globals.zend_lineno as uint32_t;
         }
-    } else if !child2.is_null() {
+    } else if crate::zend_type_core::ptr_is_present(child2.is_null()) {
         lineno = zend_ast_get_lineno(child2);
         if lineno > compiler_globals.zend_lineno as uint32_t {
             lineno = compiler_globals.zend_lineno as uint32_t;
@@ -2867,14 +2867,14 @@ pub unsafe extern "C" fn zend_ast_evaluate_ex(
 ) -> zend_result {
     let mut previous_filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut previous_lineno: zend_long = 0;
-    if !scope.is_null() {
+    if crate::zend_type_core::ptr_is_present(scope.is_null()) {
         previous_filename = executor_globals.filename_override;
         previous_lineno = executor_globals.lineno_override;
         executor_globals.filename_override = (*scope).info.user.filename;
         executor_globals.lineno_override = zend_ast_get_lineno(ast) as zend_long;
     }
     let mut r: zend_result = zend_ast_evaluate_inner(result, ast, scope, short_circuited_ptr, ctx);
-    if !scope.is_null() {
+    if crate::zend_type_core::ptr_is_present(scope.is_null()) {
         executor_globals.filename_override = previous_filename;
         executor_globals.lineno_override = previous_lineno;
     }
@@ -3057,7 +3057,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             }
         }
         2 => {
-            if !scope.is_null() {
+            if crate::zend_type_core::ptr_is_present(scope.is_null()) {
                 let mut __z: *mut zval = result;
                 let mut __s: *mut zend_string = (*scope).name;
                 (*__z).value.str_0 = __s as *mut zend_string;
@@ -3075,7 +3075,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             }
         }
         275 => {
-            if scope.is_null() {
+            if crate::zend_type_core::ptr_is_absent(scope.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Cannot use \"self\" when no class scope is active\0" as *const u8
@@ -3685,7 +3685,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
             let mut const_name: *mut zend_string = op2.value.str_0 as *mut zend_string;
             let mut previous_filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
             let mut previous_lineno: zend_long = 0;
-            if !scope.is_null() {
+            if crate::zend_type_core::ptr_is_present(scope.is_null()) {
                 previous_filename = executor_globals.filename_override;
                 previous_lineno = executor_globals.lineno_override;
                 executor_globals.filename_override = (*scope).info.user.filename;
@@ -3697,7 +3697,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                 scope,
                 (*ast).attr as uint32_t,
             );
-            if !scope.is_null() {
+            if crate::zend_type_core::ptr_is_present(scope.is_null()) {
                 executor_globals.filename_override = previous_filename;
                 executor_globals.lineno_override = previous_lineno;
             }
@@ -4088,7 +4088,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                     } else {
                         (*fcc_ast).fptr__ptr as *mut ::core::ffi::c_void
                     }) as *mut zend_function;
-                    if fptr.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(fptr.is_null()) {
                         let mut function_name: *mut zend_string = zend_ast_get_str(
                             *(&raw mut (*ast).child as *mut *mut zend_ast)
                                 .offset(0 as ::core::ffi::c_int as isize),
@@ -4097,7 +4097,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                         let mut function_name_lc: *mut zend_string =
                             zend_string_tolower(function_name);
                         fptr = zend_fetch_function(function_name_lc);
-                        if fptr.is_null()
+                        if crate::zend_type_core::ptr_is_absent(fptr.is_null())
                             && (**(&raw mut (*ast).child as *mut *mut zend_ast)
                                 .offset(0 as ::core::ffi::c_int as isize))
                             .attr as ::core::ffi::c_int
@@ -4126,7 +4126,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                             }
                         }
                         zend_string_release(function_name_lc as *mut zend_string);
-                        if fptr.is_null() {
+                        if crate::zend_type_core::ptr_is_absent(fptr.is_null()) {
                             zend_throw_error(
                                 ::core::ptr::null_mut::<zend_class_entry>(),
                                 b"Call to undefined function %s()\0" as *const u8
@@ -4172,7 +4172,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                     } else {
                         (*fcc_ast_0).fptr__ptr as *mut ::core::ffi::c_void
                     }) as *mut zend_function;
-                    if fptr.is_null() {
+                    if crate::zend_type_core::ptr_is_absent(fptr.is_null()) {
                         let mut method_name: *mut zend_string = zend_ast_get_str(
                             *(&raw mut (*ast).child as *mut *mut zend_ast)
                                 .offset(1 as ::core::ffi::c_int as isize),
@@ -4190,7 +4190,7 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
                                 &raw mut (*ce_1).function_table,
                                 method_name as *mut zend_string,
                             ) as *mut zend_function;
-                            if !fptr.is_null() {
+                            if crate::zend_type_core::ptr_is_present(fptr.is_null()) {
                                 if !zend_check_method_accessible(fptr, scope) {
                                     if !(*ce_1).__callstatic.is_null() {
                                         zend_throw_error(
@@ -4637,7 +4637,7 @@ pub unsafe extern "C" fn zend_ast_copy(mut ast: *mut zend_ast) -> *mut zend_ast_
 #[no_mangle]
 pub unsafe extern "C" fn zend_ast_destroy(mut ast: *mut zend_ast) {
     loop {
-        if ast.is_null() {
+        if crate::zend_type_core::ptr_is_absent(ast.is_null()) {
             return;
         }
         if ((*ast).kind as ::core::ffi::c_int >= ZEND_AST_VAR as ::core::ffi::c_int)
@@ -5121,7 +5121,7 @@ unsafe extern "C" fn zend_ast_export_stmt(
     mut ast: *mut zend_ast,
     mut indent: ::core::ffi::c_int,
 ) {
-    if ast.is_null() {
+    if crate::zend_type_core::ptr_is_absent(ast.is_null()) {
         return;
     }
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_STMT_LIST as ::core::ffi::c_int
@@ -5610,7 +5610,7 @@ unsafe extern "C" fn zend_ast_export_ex(
     let mut pr: ::core::ffi::c_int = 0;
     let mut op: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     loop {
-        if ast.is_null() {
+        if crate::zend_type_core::ptr_is_absent(ast.is_null()) {
             return;
         }
         match (*ast).kind as ::core::ffi::c_int {
