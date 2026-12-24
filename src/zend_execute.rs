@@ -12960,7 +12960,10 @@ unsafe extern "C" fn zend_init_dynamic_call_string(
             != 0
         {
             zend_non_static_method_call(fbc);
-            if (*fbc).common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
+            if crate::zend_type_core::fn_flag_bit_set(
+                (*fbc).common.fn_flags,
+                ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t,
+            ) {
                 zend_string_release_ex(
                     (*fbc).common.function_name as *mut zend_string,
                     0 as ::core::ffi::c_int != 0,
@@ -12976,10 +12979,9 @@ unsafe extern "C" fn zend_init_dynamic_call_string(
             }
             return ::core::ptr::null_mut::<zend_execute_data>();
         }
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
+        if crate::zend_type_core::fetch_cache_init_needed(
+            (*fbc).type_0 as i32,
+            (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
@@ -12989,9 +12991,8 @@ unsafe extern "C" fn zend_init_dynamic_call_string(
             } else {
                 (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache(&raw mut (*fbc).op_array);
         }
     } else {
@@ -13025,10 +13026,9 @@ unsafe extern "C" fn zend_init_dynamic_call_string(
         }
         zend_string_release_ex(lcname as *mut zend_string, 0 as ::core::ffi::c_int != 0);
         fbc = (*func).value.func as *mut zend_function;
-        if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-            as ::core::ffi::c_long
-            != 0
-            && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
+        if crate::zend_type_core::fetch_cache_init_needed(
+            (*fbc).type_0 as i32,
+            (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
@@ -13038,9 +13038,8 @@ unsafe extern "C" fn zend_init_dynamic_call_string(
             } else {
                 (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
             })
-            .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-                != 0
-        {
+            .is_null(),
+        ) {
             init_func_run_time_cache(&raw mut (*fbc).op_array);
         }
         called_scope = ::core::ptr::null_mut::<zend_class_entry>();
@@ -13113,10 +13112,9 @@ unsafe extern "C" fn zend_init_dynamic_call_object(
         );
         return ::core::ptr::null_mut::<zend_execute_data>();
     }
-    if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
+    if crate::zend_type_core::fetch_cache_init_needed(
+        (*fbc).type_0 as i32,
+        (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
@@ -13126,9 +13124,8 @@ unsafe extern "C" fn zend_init_dynamic_call_object(
         } else {
             (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
         })
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
+        .is_null(),
+    ) {
         init_func_run_time_cache(&raw mut (*fbc).op_array);
     }
     return zend_vm_stack_push_call_frame(call_info, fbc, num_args, object_or_called_scope)
@@ -13158,16 +13155,16 @@ unsafe extern "C" fn zend_init_dynamic_call_array(
             );
             return ::core::ptr::null_mut::<zend_execute_data>();
         }
-        if (zval_get_type(obj) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(obj) as i32)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             obj = &raw mut (*(*obj).value.ref_0).val as *mut zval;
         }
-        if (zval_get_type(obj) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
+        if crate::zend_type_core::zval_type_not_string(zval_get_type(obj) as i32)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
-            && (zval_get_type(obj) as ::core::ffi::c_int != 8 as ::core::ffi::c_int)
+            && crate::zend_type_core::zval_type_not_object(zval_get_type(obj) as i32)
                 as ::core::ffi::c_int as ::core::ffi::c_long
                 != 0
         {
@@ -13178,13 +13175,13 @@ unsafe extern "C" fn zend_init_dynamic_call_array(
             );
             return ::core::ptr::null_mut::<zend_execute_data>();
         }
-        if (zval_get_type(method) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
+        if crate::zend_type_core::zval_type_is_reference(zval_get_type(method) as i32)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             method = &raw mut (*(*method).value.ref_0).val as *mut zval;
         }
-        if (zval_get_type(method) as ::core::ffi::c_int != 6 as ::core::ffi::c_int)
+        if crate::zend_type_core::zval_type_not_string(zval_get_type(method) as i32)
             as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
@@ -13226,9 +13223,15 @@ unsafe extern "C" fn zend_init_dynamic_call_array(
                 }
                 return ::core::ptr::null_mut::<zend_execute_data>();
             }
-            if (*fbc).common.fn_flags & ZEND_ACC_STATIC as uint32_t == 0 {
+            if !crate::zend_type_core::fn_flag_bit_set(
+                (*fbc).common.fn_flags,
+                ZEND_ACC_STATIC as uint32_t,
+            ) {
                 zend_non_static_method_call(fbc);
-                if (*fbc).common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t != 0 {
+                if crate::zend_type_core::fn_flag_bit_set(
+                (*fbc).common.fn_flags,
+                ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t,
+            ) {
                     zend_string_release_ex(
                         (*fbc).common.function_name as *mut zend_string,
                         0 as ::core::ffi::c_int != 0,
@@ -13278,10 +13281,9 @@ unsafe extern "C" fn zend_init_dynamic_call_array(
         );
         return ::core::ptr::null_mut::<zend_execute_data>();
     }
-    if ((*fbc).type_0 as ::core::ffi::c_int == 2 as ::core::ffi::c_int) as ::core::ffi::c_int
-        as ::core::ffi::c_long
-        != 0
-        && (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
+    if crate::zend_type_core::fetch_cache_init_needed(
+        (*fbc).type_0 as i32,
+        (if (*fbc).op_array.run_time_cache__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
@@ -13291,9 +13293,8 @@ unsafe extern "C" fn zend_init_dynamic_call_array(
         } else {
             (*fbc).op_array.run_time_cache__ptr as *mut ::core::ffi::c_void
         })
-        .is_null() as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
-    {
+        .is_null(),
+    ) {
         init_func_run_time_cache(&raw mut (*fbc).op_array);
     }
     return zend_vm_stack_push_call_frame(call_info, fbc, num_args, object_or_called_scope)

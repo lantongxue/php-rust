@@ -5614,6 +5614,24 @@ pub fn func_type_is_internal(func_type: i32,
     func_type == internal
 }
 
+
+/// zend_execute.c dynamic-call decisions: callable
+/// array elements unwrap references (type 10) and
+/// must be string (6) / object (8) as appropriate;
+/// a leading backslash is stripped from names.
+pub fn zval_type_is_reference(zv_type: i32) -> bool {
+    zv_type == 10
+}
+pub fn zval_type_not_string(zv_type: i32) -> bool {
+    zv_type != 6
+}
+pub fn zval_type_not_object(zv_type: i32) -> bool {
+    zv_type != 8
+}
+pub fn name_has_leading_backslash(first: i32) -> bool {
+    first == 92
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -8433,5 +8451,17 @@ mod tests {
         assert!(!fr(1, 1, 12, 10, 11));
         assert!(he(149) && !he(148));
         assert!(fi(1, 1) && !fi(2, 1));
+    }
+
+    #[test]
+    fn dynamic_call_vectors() {
+        use super::{zval_type_is_reference as rf,
+            zval_type_not_string as ns,
+            zval_type_not_object as no,
+            name_has_leading_backslash as bs};
+        assert!(rf(10) && !rf(6));
+        assert!(ns(8) && !ns(6));
+        assert!(no(6) && !no(8));
+        assert!(bs(92) && !bs(97));
     }
 }
