@@ -3997,6 +3997,48 @@ pub fn arg_name_user_info(func_type: i32, fn_flags: u32)
     func_type == 2 || fn_flags & (1 << 26) != 0
 }
 
+
+/// zend_execute_API.c executed-location decisions: the
+/// frame walk skips null funcs and internal (1) frames;
+/// a lineno override applies unless it is -1; the
+/// pre-exception opline is used only with a pending
+/// exception on HANDLE_EXCEPTION (149) at lineno 0;
+/// scope returns at the first frame whose func is
+/// non-internal or carries a scope.
+pub fn executed_no_file_literal() -> &'static [u8] {
+    b"[no active file]\0"
+}
+pub fn executed_frame_skip(func_is_null: bool,
+    func_type: i32) -> bool {
+    func_is_null || func_type == 1
+}
+pub fn lineno_override_applies(lineno_override: i64)
+    -> bool {
+    lineno_override != -1
+}
+pub fn lineno_use_before_exception(has_exception: bool,
+    opcode: i32, lineno: u32, has_before: bool) -> bool {
+    has_exception && opcode == 149 && lineno == 0
+        && has_before
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ExecutedScope { Null, Return, Walk }
+pub fn executed_scope_decision(ex_is_null: bool,
+    func_is_null: bool, func_type: i32, has_scope: bool)
+    -> ExecutedScope {
+    if ex_is_null {
+        ExecutedScope::Null
+    } else if !func_is_null
+        && (func_type != 1 || has_scope) {
+        ExecutedScope::Return
+    } else {
+        ExecutedScope::Walk
+    }
+}
+pub fn is_executing_decision(has_current: bool) -> bool {
+    has_current
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -5956,5 +5998,31 @@ mod tests {
         assert!(ar(true, 1, 1) && ar(false, 0, 1));
         assert!(ar(false, 2, 1) && !ar(false, 1, 1));
         assert!(au(2, 0) && au(1, 1 << 26) && !au(1, 0));
+    }
+
+    #[test]
+    fn executed_location_vectors() {
+        use super::{executed_no_file_literal as nf,
+            executed_frame_skip as fs,
+            lineno_override_applies as lo,
+            lineno_use_before_exception as lb,
+            executed_scope_decision as sd,
+            ExecutedScope as ES,
+            is_executing_decision as ie};
+        assert_eq!(nf(), b"[no active file]\0");
+        assert!(fs(true, 2) && fs(false, 1));
+        assert!(!fs(false, 2) && !fs(false, 0));
+        assert!(lo(0) && lo(42) && !lo(-1));
+        assert!(lb(true, 149, 0, true));
+        assert!(!lb(false, 149, 0, true));
+        assert!(!lb(true, 148, 0, true));
+        assert!(!lb(true, 149, 1, true));
+        assert!(!lb(true, 149, 0, false));
+        assert_eq!(sd(true, false, 2, true), ES::Null);
+        assert_eq!(sd(false, false, 2, false), ES::Return);
+        assert_eq!(sd(false, false, 1, true), ES::Return);
+        assert_eq!(sd(false, false, 1, false), ES::Walk);
+        assert_eq!(sd(false, true, 2, true), ES::Walk);
+        assert!(ie(true) && !ie(false));
     }
 }

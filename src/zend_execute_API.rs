@@ -4057,7 +4057,8 @@ pub unsafe extern "C" fn zend_get_executed_filename() -> *const ::core::ffi::c_c
     return if !filename.is_null() {
         &raw mut (*filename).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_char
     } else {
-        b"[no active file]\0" as *const u8 as *const ::core::ffi::c_char
+        crate::zend_type_core::executed_no_file_literal().as_ptr()
+            as *const ::core::ffi::c_char
     };
 }
 #[no_mangle]
@@ -4069,8 +4070,14 @@ pub unsafe extern "C" fn zend_get_executed_filename_ex() -> *mut zend_string {
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     while !ex.is_null()
-        && ((*ex).func.is_null()
-            || !((*(*ex).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION))
+        && crate::zend_type_core::executed_frame_skip(
+            (*ex).func.is_null(),
+            if (*ex).func.is_null() {
+                0 as ::core::ffi::c_int
+            } else {
+                (*(*ex).func).type_0 as ::core::ffi::c_int
+            },
+        )
     {
         ex = (*ex).prev_execute_data as *mut zend_execute_data;
     }
@@ -4083,14 +4090,22 @@ pub unsafe extern "C" fn zend_get_executed_filename_ex() -> *mut zend_string {
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_executed_lineno() -> uint32_t {
     let mut lineno_override: zend_long = executor_globals.lineno_override;
-    if lineno_override != -(1 as ::core::ffi::c_int) as zend_long {
+    if crate::zend_type_core::lineno_override_applies(
+        lineno_override,
+    ) {
         return lineno_override as uint32_t;
     }
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     while !ex.is_null()
-        && ((*ex).func.is_null()
-            || !((*(*ex).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION))
+        && crate::zend_type_core::executed_frame_skip(
+            (*ex).func.is_null(),
+            if (*ex).func.is_null() {
+                0 as ::core::ffi::c_int
+            } else {
+                (*(*ex).func).type_0 as ::core::ffi::c_int
+            },
+        )
     {
         ex = (*ex).prev_execute_data as *mut zend_execute_data;
     }
@@ -4102,11 +4117,12 @@ pub unsafe extern "C" fn zend_get_executed_lineno() -> uint32_t {
                 .offset(0 as ::core::ffi::c_int as isize))
             .lineno;
         }
-        if !executor_globals.exception.is_null()
-            && (*(*ex).opline).opcode as ::core::ffi::c_int == ZEND_HANDLE_EXCEPTION
-            && (*(*ex).opline).lineno == 0 as uint32_t
-            && !executor_globals.opline_before_exception.is_null()
-        {
+        if crate::zend_type_core::lineno_use_before_exception(
+            !executor_globals.exception.is_null(),
+            (*(*ex).opline).opcode as ::core::ffi::c_int,
+            (*(*ex).opline).lineno,
+            !executor_globals.opline_before_exception.is_null(),
+        ) {
             return (*executor_globals.opline_before_exception).lineno;
         }
         return (*(*ex).opline).lineno;
@@ -4119,20 +4135,34 @@ pub unsafe extern "C" fn zend_get_executed_scope() -> *mut zend_class_entry {
     let mut ex: *mut zend_execute_data =
         executor_globals.current_execute_data as *mut zend_execute_data;
     loop {
-        if ex.is_null() {
-            return ::core::ptr::null_mut::<zend_class_entry>();
-        } else if !(*ex).func.is_null()
-            && ((*(*ex).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
-                || !(*(*ex).func).common.scope.is_null())
-        {
-            return (*(*ex).func).common.scope;
+        match crate::zend_type_core::executed_scope_decision(
+            ex.is_null(),
+            ex.is_null() || (*ex).func.is_null(),
+            if ex.is_null() || (*ex).func.is_null() {
+                0 as ::core::ffi::c_int
+            } else {
+                (*(*ex).func).type_0 as ::core::ffi::c_int
+            },
+            !ex.is_null()
+                && !(*ex).func.is_null()
+                && !(*(*ex).func).common.scope.is_null(),
+        ) {
+            crate::zend_type_core::ExecutedScope::Null => {
+                return ::core::ptr::null_mut::<zend_class_entry>();
+            }
+            crate::zend_type_core::ExecutedScope::Return => {
+                return (*(*ex).func).common.scope;
+            }
+            crate::zend_type_core::ExecutedScope::Walk => {}
         }
         ex = (*ex).prev_execute_data as *mut zend_execute_data;
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_is_executing() -> bool {
-    return !executor_globals.current_execute_data.is_null();
+    return crate::zend_type_core::is_executing_decision(
+        !executor_globals.current_execute_data.is_null(),
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn zval_update_constant_with_ctx(
