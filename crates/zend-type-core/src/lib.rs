@@ -4410,6 +4410,32 @@ pub fn method_string_type_info(gc_flags: u32) -> u32 {
     if gc_flags & (1 << 6) != 0 { 6 } else { 6 | (1 << 8) }
 }
 
+
+/// zend_execute_API.c executor shutdown decisions: fast
+/// shutdown needs the zend allocator and no full tables
+/// cleanup; values cleanup runs only when not fast, and
+/// full cleanup only when requested; resource shutdown
+/// sets EG flag 1<<2; persistent table entries end at
+/// the recorded count and compaction moves only when
+/// source and destination differ.
+pub fn fast_shutdown_decision(is_zend_mm: bool,
+    full_tables_cleanup: bool) -> bool {
+    is_zend_mm && !full_tables_cleanup
+}
+pub fn shutdown_values_applies(fast_shutdown: bool)
+    -> bool {
+    !fast_shutdown
+}
+pub fn eg_flags_resource_shutdown(flags: u8) -> u8 {
+    flags | (1 << 2)
+}
+pub fn persistent_boundary(idx: u32, count: u32) -> bool {
+    idx == count
+}
+pub fn table_compact_move(j: u32, i: u32) -> bool {
+    j != i
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6600,5 +6626,21 @@ mod tests {
         assert_eq!(mf(), 2);
         assert_eq!(mt(1 << 6), 6);
         assert_eq!(mt(0), 262);
+    }
+
+    #[test]
+    fn executor_shutdown_vectors() {
+        use super::{fast_shutdown_decision as fs,
+            shutdown_values_applies as sv,
+            eg_flags_resource_shutdown as eg,
+            persistent_boundary as pb,
+            table_compact_move as tm};
+        assert!(fs(true, false));
+        assert!(!fs(true, true) && !fs(false, false));
+        assert!(sv(false) && !sv(true));
+        assert_eq!(eg(0), 4);
+        assert_eq!(eg(1), 5);
+        assert!(pb(3, 3) && !pb(2, 3));
+        assert!(tm(2, 1) && !tm(1, 1));
     }
 }

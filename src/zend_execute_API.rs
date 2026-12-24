@@ -3101,10 +3101,14 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     executor_globals.flags =
-        (executor_globals.flags as ::core::ffi::c_int | EG_FLAGS_IN_RESOURCE_SHUTDOWN) as uint8_t;
+        crate::zend_type_core::eg_flags_resource_shutdown(
+            executor_globals.flags,
+        );
     zend_close_rsrc_list(&raw mut executor_globals.regular_list);
     executor_globals.active = 0 as ::core::ffi::c_int != 0;
-    if !fast_shutdown {
+    if crate::zend_type_core::shutdown_values_applies(
+        fast_shutdown,
+    ) {
         zend_hash_graceful_reverse_destroy(&raw mut executor_globals.symbol_table);
         if executor_globals.full_tables_cleanup {
             zend_hash_reverse_apply(
@@ -3135,7 +3139,10 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
                     key = (*_p).key as *mut zend_string;
                     zv = _z;
                     let mut c: *mut zend_constant = (*zv).value.ptr as *mut zend_constant;
-                    if _idx == executor_globals.persistent_constants_count {
+                    if crate::zend_type_core::persistent_boundary(
+                        _idx,
+                        executor_globals.persistent_constants_count,
+                    ) {
                         break;
                     }
                     zval_ptr_dtor_nogc(&raw mut (*c).value);
@@ -3164,7 +3171,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
                         .c2rust_unnamed
                         .arHash
                         .offset(nIndex as int32_t as isize);
-                    if (j != i) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::table_compact_move(j, i) {
                         let mut prev: *mut Bucket =
                             (*__ht).c2rust_unnamed.arData.offset(i as isize);
                         while (*prev).val.u2.next != j {
@@ -3557,7 +3564,10 @@ pub unsafe extern "C" fn shutdown_executor() {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut fast_shutdown: bool =
-        is_zend_mm() as ::core::ffi::c_int != 0 && !executor_globals.full_tables_cleanup;
+        crate::zend_type_core::fast_shutdown_decision(
+            is_zend_mm(),
+            executor_globals.full_tables_cleanup,
+        );
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
@@ -3648,7 +3658,10 @@ pub unsafe extern "C" fn shutdown_executor() {
                     key = (*_p).key as *mut zend_string;
                     zv = _z;
                     let mut func: *mut zend_function = (*zv).value.ptr as *mut zend_function;
-                    if _idx == executor_globals.persistent_functions_count {
+                    if crate::zend_type_core::persistent_boundary(
+                        _idx,
+                        executor_globals.persistent_functions_count,
+                    ) {
                         break;
                     }
                     destroy_op_array(&raw mut (*func).op_array);
@@ -3661,7 +3674,7 @@ pub unsafe extern "C" fn shutdown_executor() {
                         .c2rust_unnamed
                         .arHash
                         .offset(nIndex as int32_t as isize);
-                    if (j != i) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::table_compact_move(j, i) {
                         let mut prev: *mut Bucket =
                             (*__ht).c2rust_unnamed.arData.offset(i as isize);
                         while (*prev).val.u2.next != j {
@@ -3698,7 +3711,10 @@ pub unsafe extern "C" fn shutdown_executor() {
                 {
                     key = (*_p_0).key as *mut zend_string;
                     zv = _z_0;
-                    if _idx_0 == executor_globals.persistent_classes_count {
+                    if crate::zend_type_core::persistent_boundary(
+                        _idx_0,
+                        executor_globals.persistent_classes_count,
+                    ) {
                         break;
                     }
                     destroy_zend_class(zv);
@@ -3711,7 +3727,7 @@ pub unsafe extern "C" fn shutdown_executor() {
                         .c2rust_unnamed
                         .arHash
                         .offset(nIndex_0 as int32_t as isize);
-                    if (j_0 != i_0) as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
+                    if crate::zend_type_core::table_compact_move(j_0, i_0) {
                         let mut prev_0: *mut Bucket =
                             (*__ht_0).c2rust_unnamed.arData.offset(i_0 as isize);
                         while (*prev_0).val.u2.next != j_0 {
