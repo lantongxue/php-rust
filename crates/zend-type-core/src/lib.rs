@@ -5256,6 +5256,47 @@ pub fn null_offset_literal() -> &'static [u8] {
     b"Using null as an array offset is deprecated, use an empty string instead\0"
 }
 
+
+/// zend_execute.c fetch-dimension decisions: long
+/// dims (4) index directly, string dims (6) may be
+/// numeric, references (10) unwrap, the rest convert
+/// slowly; BP_VAR_W=1/RW=2 are write modes; packed
+/// hashes carry flag 1<<2 and index within nNumUsed.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum DimFetch {
+    Long,
+    Str,
+    Reference,
+    Slow,
+}
+pub fn dim_fetch_dispatch(ztype: i32) -> DimFetch {
+    match ztype {
+        4 => DimFetch::Long,
+        6 => DimFetch::Str,
+        10 => DimFetch::Reference,
+        _ => DimFetch::Slow,
+    }
+}
+pub fn bp_write_mode(bp_type: i32) -> bool {
+    bp_type == 1 || bp_type == 2
+}
+pub fn bp_not_write(bp_type: i32) -> bool {
+    bp_type != 1
+}
+pub fn hash_is_packed(flags: u32) -> bool {
+    flags & (1 << 2) != 0
+}
+pub fn packed_index_in_range(hval: u64, used: u32)
+    -> bool {
+    hval < used as u64
+}
+pub fn slow_index_is_string(t: u8) -> bool {
+    t == 6
+}
+pub fn slow_index_is_long(t: u8) -> bool {
+    t == 4
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -7874,5 +7915,24 @@ mod tests {
         assert_eq!(bv(false), 0);
         assert!(cs(6) && ou(0) && !ou(1));
         assert!(nl().starts_with(b"Using null"));
+    }
+
+    #[test]
+    fn dim_fetch_vectors() {
+        use super::{dim_fetch_dispatch as dd, DimFetch,
+            bp_write_mode as bw, bp_not_write as bn,
+            hash_is_packed as hp,
+            packed_index_in_range as pr,
+            slow_index_is_string as ss,
+            slow_index_is_long as sl};
+        assert_eq!(dd(4), DimFetch::Long);
+        assert_eq!(dd(6), DimFetch::Str);
+        assert_eq!(dd(10), DimFetch::Reference);
+        assert_eq!(dd(5), DimFetch::Slow);
+        assert!(bw(1) && bw(2) && !bw(0));
+        assert!(bn(0) && !bn(1));
+        assert!(hp(1 << 2) && !hp(0));
+        assert!(pr(2, 3) && !pr(3, 3));
+        assert!(ss(6) && sl(4));
     }
 }

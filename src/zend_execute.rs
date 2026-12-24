@@ -8358,16 +8358,16 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
     let mut offset_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut hval: zend_ulong = 0;
     loop {
-        if (zval_get_type(dim) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        if crate::zend_type_core::dim_fetch_dispatch(
+            zval_get_type(dim) as ::core::ffi::c_int,
+        ) == crate::zend_type_core::DimFetch::Long
         {
             hval = (*dim).value.lval as zend_ulong;
             current_block = 13811852000991817118;
             break;
-        } else if (zval_get_type(dim) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        } else if crate::zend_type_core::dim_fetch_dispatch(
+            zval_get_type(dim) as ::core::ffi::c_int,
+        ) == crate::zend_type_core::DimFetch::Str
         {
             offset_key = (*dim).value.str_0 as *mut zend_string;
             if if 0 != 0 {
@@ -8383,20 +8383,22 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
                 current_block = 8267382020222279234;
                 break;
             }
-        } else if (zval_get_type(dim) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
-            as ::core::ffi::c_int as ::core::ffi::c_long
-            != 0
+        } else if crate::zend_type_core::dim_fetch_dispatch(
+            zval_get_type(dim) as ::core::ffi::c_int,
+        ) == crate::zend_type_core::DimFetch::Reference
         {
             dim = &raw mut (*(*dim).value.ref_0).val;
         } else {
             val = _zend_value { lval: 0 };
             t = 0;
-            if type_0 != BP_VAR_W && type_0 != BP_VAR_RW {
+            if !crate::zend_type_core::bp_write_mode(
+                type_0,
+            ) {
                 t = slow_index_convert(ht, dim, &raw mut val, execute_data);
             } else {
                 t = slow_index_convert_w(ht, dim, &raw mut val, execute_data);
             }
-            if t as ::core::ffi::c_int == IS_STRING {
+            if crate::zend_type_core::slow_index_is_string(t) {
                 current_block = 7018308795614528254;
                 break;
             } else {
@@ -8407,11 +8409,13 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
     }
     match current_block {
         13281731871476506071 => {
-            if t as ::core::ffi::c_int == IS_LONG {
+            if crate::zend_type_core::slow_index_is_long(t) {
                 hval = val.lval as zend_ulong;
                 current_block = 13811852000991817118;
             } else {
-                retval = if type_0 == BP_VAR_W || type_0 == BP_VAR_RW {
+                retval = if crate::zend_type_core::bp_write_mode(
+                    type_0,
+                ) {
                     ::core::ptr::null_mut::<zval>()
                 } else {
                     &raw mut executor_globals.uninitialized_zval
@@ -8438,17 +8442,15 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
     }
     match current_block {
         13811852000991817118 => {
-            if type_0 != BP_VAR_W {
-                if ((*ht).u.flags
-                    & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-                    != 0 as uint32_t) as ::core::ffi::c_int
-                    as ::core::ffi::c_long
-                    != 0
-                {
-                    if (hval < (*ht).nNumUsed as zend_ulong) as ::core::ffi::c_int
-                        as ::core::ffi::c_long
-                        != 0
-                    {
+            if crate::zend_type_core::bp_not_write(
+                type_0,
+            ) {
+                if crate::zend_type_core::hash_is_packed(
+                    (*ht).u.flags,
+                ) {
+                    if crate::zend_type_core::packed_index_in_range(
+                        hval, (*ht).nNumUsed,
+                    ) {
                         retval = (*ht).c2rust_unnamed.arPacked.offset(hval as isize) as *mut zval
                             as *mut zval;
                         if (zval_get_type(retval) as ::core::ffi::c_int == 0 as ::core::ffi::c_int)
@@ -8500,16 +8502,12 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
                 }
             } else {
                 let mut current_block_10: u64;
-                if ((*ht).u.flags
-                    & ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as uint32_t
-                    != 0 as uint32_t) as ::core::ffi::c_int
-                    as ::core::ffi::c_long
-                    != 0
-                {
-                    if (hval < (*ht).nNumUsed as zend_ulong) as ::core::ffi::c_int
-                        as ::core::ffi::c_long
-                        != 0
-                    {
+                if crate::zend_type_core::hash_is_packed(
+                    (*ht).u.flags,
+                ) {
+                    if crate::zend_type_core::packed_index_in_range(
+                        hval, (*ht).nNumUsed,
+                    ) {
                         retval = (*ht).c2rust_unnamed.arPacked.offset(hval as isize) as *mut zval
                             as *mut zval;
                         if (zval_get_type(retval) as ::core::ffi::c_int != 0 as ::core::ffi::c_int)
@@ -8535,7 +8533,9 @@ unsafe extern "C" fn zend_fetch_dimension_address_inner(
             }
         }
         8267382020222279234 => {
-            if type_0 != BP_VAR_W {
+            if crate::zend_type_core::bp_not_write(
+                type_0,
+            ) {
                 retval = zend_hash_find_ex(
                     ht,
                     offset_key as *mut zend_string,
