@@ -22193,3 +22193,159 @@ only; refactor/pure-rust not touched this
 round (shared VPS build lock only).
 Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
 README, NOTES.
+
+Round 592 (2026-12-24): OPcache JIT
+zend_jit_ir chunk 12. Translated
+zend_jit_ir.c:13830-15237 (1,408 lines C)
+into src/ext_opcache_jit_zend_jit_ir.rs
+(now 29,285 lines):
+zend_jit_fe_reset, zend_jit_packed_guard,
+zend_jit_fe_fetch, zend_jit_load_this,
+zend_jit_fetch_this, zend_jit_class_guard,
+zend_jit_fetch_obj,
+zend_jit_fetch_obj_func_arg,
+zend_jit_assign_obj; plus
+zend_get_known_property_info
+(zend_jit.c:610-679) and
+zend_may_be_dynamic_property
+(zend_jit.c:680-711) pulled forward: both
+are static zend_jit.c functions called at
+JIT-compile time by fetch_obj/assign_obj,
+so an abort stub would make the
+known-property paths un-runnable (round
+591 pull-forward shape). New constants:
+ZEND_FETCH_OBJ_W, ZEND_ACC_READONLY,
+ZEND_ACC_PPP_SET_MASK, ZEND_FETCH_REF,
+ZEND_FETCH_DIM_WRITE, ZEND_FETCH_OBJ_FLAGS,
+ZEND_FIRST_PROPERTY_OFFSET, _IS_ERROR,
+IS_OBJECT_EX, IS_STR_INTERNED,
+MAY_BE_ARRAY_SHIFT,
+TRACE_FRAME_MASK_THIS_CHECKED,
+TRACE_FRAME_MASK_THIS_CLASS_CHECKED,
+SSA_VAR_INFO_INDIRECT_REFERENCE_BIT,
+ZEND_ACC_CHANGED, ZVAL_U2_FE_POS_OFFSET,
+BUCKET_H_OFFSET, PROP_INFO_FLAGS_OFFSET,
+CE_PROPERTIES_INFO_OFFSET,
+CE_PROPERTIES_INFO_TABLE_OFFSET,
+CE_CREATE_OBJECT_OFFSET; new views
+zend_type (16) and zend_property_info
+(72, offset/flags/ce/type/hooks);
+_ir_call_5 added to imports. Deferred
+loud abort stubs (helpers chunk; only
+their addresses are taken):
+zend_jit_invalid_property_read/write/
+assign, zend_jit_fetch_obj_r_slow(_ex),
+zend_jit_fetch_obj_is_slow,
+zend_jit_fetch_obj_r_dynamic(_ex),
+zend_jit_fetch_obj_is_dynamic(_ex),
+zend_jit_check_array_promotion,
+zend_jit_create_typed_ref,
+zend_jit_extract_helper,
+zend_jit_fetch_obj_w_slow,
+zend_jit_assign_to_typed_prop,
+zend_jit_assign_obj_helper. Real externs
+(address only):
+zend_asymmetric_property_has_set_access,
+zend_readonly_property_indirect_
+modification_error,
+zend_asymmetric_visibility_property_
+modification_error.
+zend_hash_find_ptr is static inline
+upstream (zend_hash.h:932), so the module
+carries a local copy over the real
+zend_hash_find (block_pass.rs shape).
+Preserved upstream quirks: fe_reset
+trace->stop compared with == (not >=);
+fe_fetch target_label unused upstream;
+fetch_obj known-property FETCH_DIM_WRITE
+arm compares prop_type_ref against
+ir_CONST_U32(IR_FALSE) = 0xFFFFFFFE (the
+ir_ref constant, not IS_FALSE), making
+the check_array_promotion call dead as
+written upstream, translated verbatim;
+asymmetric-visibility known-property arm
+has no _IS_ERROR store, unlike the
+readonly arm. Probe: 71 new jitir12
+scenarios (known/dynamic property
+matrices, fe_reset/fe_fetch hash/packed/
+both/exit shapes, load/fetch_this,
+fetch_obj unknown/known/readonly/PPP/
+typed/reg/on-this/trace-ce-with-guard,
+fetch_obj_func_arg, assign_obj unknown/
+known/typed/readonly/reg), C/Rust
+byte-identical 71,338 lines (same md5).
+Property lookup is a functional registry
+stub both sides (C: stubs.c zend_hash_find
+wired to the registry, empty outside
+jitir12 known-property scenarios so
+earlier chunks still see NULL; Rust:
+registry behind jitlib zend_hash_find).
+Probe incidents, recorded honestly:
+first probe run diverged because the C
+registry was not wired into stubs.c
+(known-property scenarios took the
+unknown path in C only); after wiring,
+only assign_obj unknown scenarios
+diverged on the if_same load order --
+measured gcc order at that site is
+cache-slot chain first, then ce (the
+fetch_obj site already matched), fixed
+in the translation. NOT run:
+zend_jit_packed_guard and
+zend_jit_class_guard entirely (trace
+exit points), hence fe_fetch with
+MAY_BE_PACKED_GUARD and trace_ce
+known-property without MAY_BE_CLASS_GUARD
+in op1_info (the with-guard shape is
+run); fetch_this hot trace unchecked;
+fetch_obj known property MAY_BE_GUARD +
+current_frame (guard_fetch_result_type
+exit points); hot-trace arms generally.
+VPS validation (validate-main r592,
+LOCK_WAIT_SECS=0): first run build-php
+link failure (undefined symbol
+zend_hash_find_ptr, 97s; see above),
+fixed and full rerun (r592b): incremental
+four-binary build 106s, cdylib 0s, local
+tests first run 1,220/1,223 (A 792/795
+incl. new e2e round592 failing on a
+missing status line in my expected
+output, B 339/339, small 89/89; the
+other 2 failures are the two known
+environment diffs, cli-server
+bad-address wording and enchant provider
+order); e2e expectation fixed, local
+tests segment only rerun (r592c, php
+binary unchanged, .phpt from the r592b
+full run): 1,220/1,223 with the third
+failure now the known R65 head-size
+flake and round592 passing. .phpt 19
+chunks 1,337s, merge assertion
+22,765/22,804 (uncovered 39 com_dotnet
+only, explicitly not doing): oracle
+20,237/295/2,233, rust 20,234/298,
+rust-only 7 first run (the rounds
+567-591 list: 6 mysqli ghsa fake-server
+flake class + cli-server IPv4 wording),
+oracle-only 4, both-fail 291; vs prev
+merged in/out all empty. VPS disk 20G
+free of 39G (target 1.9G);
+LEFTOVER_DAEMONS_KILLED=1,
+BIG_TMP_FILES_DELETED=1. VALIDATE_EXIT=1
+(environment diffs + flake only).
+
+Next: zend_jit_ir chunk 13 from line 15238
+(zend_jit_ir.c remaining ~2,970 lines),
+then zend_jit_trace.c 9,081, zend_jit.c
+4,139, zend_jit_vm_helpers.c 1,427,
+zend_jit_helpers.c 3,498 + vm_helpers ABI
++ tls/protect lifecycle, still behind the
+degrade; only then genuine JIT enable +
+606 jit .phpt execution parity; phpinfo
+Rust identifier + H11 right after JIT
+completion, then Xdebug and the event
+extension (user queue 2026-12-23). Main
+only; refactor/pure-rust not touched this
+round (shared VPS build lock only).
+Push scope: src/ext_opcache_jit_zend_jit_ir.rs,
+README, NOTES.
