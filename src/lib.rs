@@ -273,3 +273,5 @@ pub use php_c2rust_opcache::ext_opcache_jit_ir_dump; // pure-Rust line: crates/o
 pub use php_c2rust_opcache::ext_opcache_jit_ir_gcm; // pure-Rust line: crates/opcache
 pub use php_c2rust_opcache::ext_opcache_jit_ir_sccp; // pure-Rust line: crates/opcache
 pub use php_c2rust_opcache::ext_opcache_jit_ir_ra; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_dasm; // pure-Rust line: crates/opcache
+pub use php_c2rust_opcache::ext_opcache_jit_ir_emit; // pure-Rust line: crates/opcache

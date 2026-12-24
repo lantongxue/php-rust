@@ -27,6 +27,8 @@ pub mod ext_opcache_jit_ir_gcm;
 pub mod ext_opcache_jit_ir_patch;
 pub mod ext_opcache_jit_ir_sccp;
 pub mod ext_opcache_jit_ir_ra;
+pub mod ext_opcache_jit_ir_dasm;
+pub mod ext_opcache_jit_ir_emit;
 pub mod ext_opcache_jit_ir_perf;
 pub mod ext_opcache_jit_ir_save;
 pub mod ext_opcache_jit_ir_strtab;
