@@ -4177,11 +4177,15 @@ pub unsafe extern "C" fn zval_update_constant_with_ctx(
     mut scope: *mut zend_class_entry,
     mut ctx: *mut zend_ast_evaluate_ctx,
 ) -> zend_result {
-    if zval_get_type(p) as ::core::ffi::c_int == IS_CONSTANT_AST {
+    if crate::zend_type_core::constant_ast_applies(
+        zval_get_type(p) as ::core::ffi::c_int,
+    ) {
         let mut ast: *mut zend_ast = ((*p).value.ast as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<zend_ast_ref>() as usize as isize)
             as *mut zend_ast;
-        if (*ast).kind as ::core::ffi::c_int == ZEND_AST_CONSTANT as ::core::ffi::c_int {
+        if crate::zend_type_core::constant_ast_plain(
+            (*ast).kind as ::core::ffi::c_int,
+        ) {
             let mut name: *mut zend_string = zend_ast_get_constant_name(ast) as *mut zend_string;
             let mut zv: *mut zval = zend_get_constant_ex(name, scope, (*ast).attr as uint32_t);
             if zv.is_null() as ::core::ffi::c_int as ::core::ffi::c_long != 0 {
@@ -4194,19 +4198,34 @@ pub unsafe extern "C" fn zval_update_constant_with_ctx(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
-                if (zval_gc_flags((*_gc).gc.u.type_info)
-                    & ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as uint32_t
-                    == 0
-                    || zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int
-                        == 8 as ::core::ffi::c_int) as ::core::ffi::c_int
-                    as ::core::ffi::c_long
-                    != 0
-                {
-                    zend_gc_addref(&raw mut (*_gc).gc);
+            if crate::zend_type_core::constant_copy_addref(
+                _t,
+                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    zval_gc_flags((*_gc).gc.u.type_info)
                 } else {
-                    zval_copy_ctor_func(_z1 as *mut zval);
-                }
+                    0 as uint32_t
+                },
+                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                },
+            ) {
+                zend_gc_addref(&raw mut (*_gc).gc);
+            } else if crate::zend_type_core::constant_copy_ctor(
+                _t,
+                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    zval_gc_flags((*_gc).gc.u.type_info)
+                } else {
+                    0 as uint32_t
+                },
+                if _t & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    zval_gc_type((*_gc).gc.u.type_info) as ::core::ffi::c_int
+                } else {
+                    0 as ::core::ffi::c_int
+                },
+            ) {
+                zval_copy_ctor_func(_z1 as *mut zval);
             }
         } else {
             let mut tmp: zval = _zval_struct {
@@ -4217,7 +4236,9 @@ pub unsafe extern "C" fn zval_update_constant_with_ctx(
             let mut short_circuited: bool = false;
             let mut ast_ref: *mut zend_ast_ref = (*p).value.ast;
             let mut ast_is_refcounted: bool =
-                zval_gc_flags((*ast_ref).gc.u.type_info) & GC_IMMUTABLE as uint32_t == 0;
+                crate::zend_type_core::ast_refcounted(
+                    zval_gc_flags((*ast_ref).gc.u.type_info),
+                );
             if ast_is_refcounted {
                 zend_gc_addref(&raw mut (*ast_ref).gc);
             }
@@ -4235,10 +4256,9 @@ pub unsafe extern "C" fn zval_update_constant_with_ctx(
             {
                 rc_dtor_func(ast_ref as *mut zend_refcounted);
             }
-            if (result as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int) as ::core::ffi::c_int
-                as ::core::ffi::c_long
-                != 0
-            {
+            if crate::zend_type_core::constant_eval_failed(
+                result as ::core::ffi::c_int,
+            ) {
                 return FAILURE;
             }
             zval_ptr_dtor_nogc(p as *mut zval);

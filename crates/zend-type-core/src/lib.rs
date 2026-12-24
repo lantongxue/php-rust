@@ -4358,6 +4358,36 @@ pub fn shutdown_destructors_repeat(before: u32,
     before != after
 }
 
+
+/// zend_execute_API.c zval_update_constant decisions:
+/// only constant-AST zvals (11) update; a plain constant
+/// AST (65) resolves by name, anything else evaluates;
+/// refcounted results addref when not persistent-flagged
+/// (1<<7) or objects (gc type 8), else copy-ctor; an AST
+/// is refcounted unless immutable (1<<6).
+pub fn constant_ast_applies(zv_type: i32) -> bool {
+    zv_type == 11
+}
+pub fn constant_ast_plain(kind: i32) -> bool {
+    kind == 65
+}
+pub fn constant_copy_addref(type_info: u32,
+    gc_flags: u32, gc_type: i32) -> bool {
+    type_info & 0xff00 != 0
+        && (gc_flags & (1 << 7) == 0 || gc_type == 8)
+}
+pub fn constant_copy_ctor(type_info: u32,
+    gc_flags: u32, gc_type: i32) -> bool {
+    type_info & 0xff00 != 0
+        && !(gc_flags & (1 << 7) == 0 || gc_type == 8)
+}
+pub fn ast_refcounted(gc_flags: u32) -> bool {
+    gc_flags & (1 << 6) == 0
+}
+pub fn constant_eval_failed(result: i32) -> bool {
+    result != 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6512,5 +6542,25 @@ mod tests {
         assert!(tt(0x200) && !tt(0x100));
         assert_eq!(pf(), b"%s\0");
         assert!(sr(3, 2) && !sr(2, 2));
+    }
+
+    #[test]
+    fn constant_update_vectors() {
+        use super::{constant_ast_applies as ca,
+            constant_ast_plain as cp,
+            constant_copy_addref as ar,
+            constant_copy_ctor as cc,
+            ast_refcounted as rc,
+            constant_eval_failed as ef};
+        assert!(ca(11) && !ca(4));
+        assert!(cp(65) && !cp(2));
+        assert!(ar(0x100, 0, 7));
+        assert!(ar(0x100, 1 << 7, 8));
+        assert!(!ar(0x100, 1 << 7, 7));
+        assert!(!ar(4, 0, 8));
+        assert!(cc(0x100, 1 << 7, 7));
+        assert!(!cc(0x100, 0, 7));
+        assert!(rc(0) && !rc(1 << 6));
+        assert!(ef(-1) && !ef(0));
     }
 }
