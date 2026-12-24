@@ -17060,8 +17060,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
             .opline
             .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
         return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
-    } else if (call_info & ((1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int) as uint32_t
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    } else if (crate::zend_type_core::call_info_bit_clear(call_info, (1 as uint32_t) << 17)) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         if (*(*execute_data).func).op_array.last_var > 0 as ::core::ffi::c_int {
@@ -17167,8 +17166,7 @@ unsafe extern "C" fn zend_leave_helper_SPEC(
             .opline
             .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
         return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
-    } else if (call_info & ((1 as ::core::ffi::c_int) << 16 as ::core::ffi::c_int) as uint32_t
-        == 0 as uint32_t) as ::core::ffi::c_int as ::core::ffi::c_long
+    } else if (crate::zend_type_core::call_info_bit_clear(call_info, (1 as uint32_t) << 16)) as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         executor_globals.current_execute_data =
@@ -18600,8 +18598,8 @@ unsafe extern "C" fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
         (*gen_execute_data).opline = opline as *const zend_op;
         (*gen_execute_data).return_value = generator as *mut zval;
         call_info = (*execute_data).This.u1.type_info;
-        if call_info & Z_TYPE_MASK as uint32_t == IS_OBJECT as uint32_t
-            && (call_info & (ZEND_CALL_CLOSURE | ZEND_CALL_RELEASE_THIS) as uint32_t == 0
+        if crate::zend_type_core::call_info_type_is_object(call_info, Z_TYPE_MASK as uint32_t)
+            && (crate::zend_type_core::call_info_bit_clear(call_info, (ZEND_CALL_CLOSURE | ZEND_CALL_RELEASE_THIS) as uint32_t)
                 || (zend_execute_ex
                     != Some(execute_ex as unsafe extern "C" fn(*mut zend_execute_data) -> ()))
                     as ::core::ffi::c_int as ::core::ffi::c_long
@@ -18632,8 +18630,7 @@ unsafe extern "C" fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
                 .opline
                 .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
             return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
-        } else if (call_info & ((1 as ::core::ffi::c_int) << 17 as ::core::ffi::c_int) as uint32_t
-            == 0) as ::core::ffi::c_int as ::core::ffi::c_long
+        } else if (crate::zend_type_core::call_info_bit_clear(call_info, (1 as uint32_t) << 17)) as ::core::ffi::c_int as ::core::ffi::c_long
             != 0
         {
             let mut old_execute_data: *mut zend_execute_data = execute_data;
