@@ -19198,8 +19198,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                                 != 0
                             {
                                 _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                    != 0 as uint32_t
+                                if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                 {
                                     zval_addref_p(_z3 as *mut zval);
                                 }
@@ -25969,7 +25968,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_flags_nonzero((*retval).u1.type_info) {
             zval_addref_p(retval as *mut zval);
         }
     } else {
@@ -26128,7 +26127,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_flags_nonzero((*retval).u1.type_info) {
             zval_addref_p(retval as *mut zval);
         }
     } else {
@@ -28850,7 +28849,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if (*val).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::type_info_flags_nonzero((*val).u1.type_info) {
                 zval_addref_p(val as *mut zval);
             }
             (*generator).values.u2.fe_pos = 0 as uint32_t;
@@ -31381,8 +31380,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                 10495338552080511671 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -31391,8 +31389,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -31490,8 +31487,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                         14510850319513682338 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -31499,8 +31495,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -31765,8 +31760,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                                 14977510876855856201 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -31775,8 +31769,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -31874,8 +31867,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                         3429350209569931337 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -31883,8 +31875,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -33681,7 +33672,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -38291,8 +38282,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                 10951136236535687650 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -38301,8 +38291,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -38396,8 +38385,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                         13061880904911235388 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -38405,8 +38393,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -38673,8 +38660,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                                 1972300385568299522 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -38683,8 +38669,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -38778,8 +38763,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                         16305689914437898147 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -38787,8 +38771,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -40219,7 +40202,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -42683,7 +42666,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -43662,7 +43645,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
                     {
                         q = &raw mut (*(*q).value.ref_0).val as *mut zval;
                     }
-                    if (*q).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_flags_nonzero((*q).u1.type_info) {
                         zval_addref_p(q as *mut zval);
                     }
                     let mut _z1: *mut zval = __fill_val;
@@ -43702,7 +43685,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
                 {
                     q = &raw mut (*(*q).value.ref_0).val as *mut zval;
                 }
-                if (*q).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_flags_nonzero((*q).u1.type_info) {
                     zval_addref_p(q as *mut zval);
                 }
                 let mut _z1_0: *mut zval = __fill_val;
@@ -44538,8 +44521,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                 5255861795272183124 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -44548,8 +44530,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -44643,8 +44624,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                         5797937321927720206 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -44652,8 +44632,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -44916,8 +44895,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                                 7628910932691276825 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -44926,8 +44904,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -45021,8 +44998,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                         11034828306136068762 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -45030,8 +45006,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -46421,7 +46396,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -53154,7 +53129,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if (*val).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::type_info_flags_nonzero((*val).u1.type_info) {
                 zval_addref_p(val as *mut zval);
             }
             (*generator).values.u2.fe_pos = 0 as uint32_t;
@@ -55288,8 +55263,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                 12748207712182283896 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -55298,8 +55272,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -55397,8 +55370,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                         18094001839368604466 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -55406,8 +55378,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -55675,8 +55646,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                                 9615456329822485870 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -55685,8 +55655,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -55784,8 +55753,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                         7939931748165374406 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -55793,8 +55761,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -59316,8 +59283,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                 11865191013808336352 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -59326,8 +59292,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -59421,8 +59386,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                         16404616214885030835 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -59430,8 +59394,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -59701,8 +59664,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                                 16242782169606193206 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -59711,8 +59673,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -59806,8 +59767,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                         11520294047398463800 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -59815,8 +59775,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -63026,8 +62985,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                 1836857910542305874 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -63036,8 +62994,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -63131,8 +63088,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                         17615107270083654835 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -63140,8 +63096,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -63407,8 +63362,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                                 2038465578405663104 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -63417,8 +63371,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -63512,8 +63465,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                         3297440209578580710 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -63521,8 +63473,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -65751,7 +65702,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_flags_nonzero((*retval).u1.type_info) {
             zval_addref_p(retval as *mut zval);
         }
     } else {
@@ -68075,7 +68026,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -69698,7 +69649,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -71216,7 +71167,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -72301,7 +72252,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -74130,7 +74081,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_flags_nonzero((*retval).u1.type_info) {
             zval_addref_p(retval as *mut zval);
         }
     } else {
@@ -78665,8 +78616,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -79385,8 +79335,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -80113,8 +80062,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -80841,8 +80789,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -84975,7 +84922,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -88657,8 +88604,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -89373,8 +89319,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -90097,8 +90042,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -90821,8 +90765,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -93224,7 +93167,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -99547,7 +99490,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -102398,8 +102341,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -103110,8 +103052,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -103830,8 +103771,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -104550,8 +104490,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -107102,7 +107041,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -109175,8 +109114,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                                 11300327410725793347 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -109185,8 +109123,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -109284,8 +109221,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                         14223305699692491318 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -109293,8 +109229,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -109706,8 +109641,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                                 13881430688862496534 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -109716,8 +109650,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -109815,8 +109748,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                         10365963087602752487 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -109824,8 +109756,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -110444,8 +110375,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -111160,8 +111090,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -111884,8 +111813,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -112608,8 +112536,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -115965,8 +115892,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                                 14672008888546336767 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -115975,8 +115901,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -116070,8 +115995,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                         8076243756146991672 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -116079,8 +116003,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -116494,8 +116417,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                                 17845034463982713719 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -116504,8 +116426,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -116599,8 +116520,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                         13254620732700454693 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -116608,8 +116528,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -117231,8 +117150,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -117943,8 +117861,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -118663,8 +118580,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -119383,8 +119299,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -122479,7 +122394,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
                     {
                         q = &raw mut (*(*q).value.ref_0).val as *mut zval;
                     }
-                    if (*q).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                    if crate::zend_type_core::type_info_flags_nonzero((*q).u1.type_info) {
                         zval_addref_p(q as *mut zval);
                     }
                     let mut _z1: *mut zval = __fill_val;
@@ -122519,7 +122434,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
                 {
                     q = &raw mut (*(*q).value.ref_0).val as *mut zval;
                 }
-                if (*q).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+                if crate::zend_type_core::type_info_flags_nonzero((*q).u1.type_info) {
                     zval_addref_p(q as *mut zval);
                 }
                 let mut _z1_0: *mut zval = __fill_val;
@@ -123448,8 +123363,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                                 11987652728165368721 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -123458,8 +123372,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -123553,8 +123466,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                         10575601878740909942 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -123562,8 +123474,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -123965,8 +123876,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                                 11971236006217248256 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -123975,8 +123885,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -124070,8 +123979,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                         9436708453467503435 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -124079,8 +123987,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -124694,8 +124601,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -125402,8 +125308,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -126118,8 +126023,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -126834,8 +126738,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -130105,7 +130008,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
             } else {
                 _efree(ref_0 as *mut ::core::ffi::c_void);
             }
-        } else if (*retval).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+        } else if crate::zend_type_core::type_info_flags_nonzero((*retval).u1.type_info) {
             zval_addref_p(retval as *mut zval);
         }
     } else {
@@ -132243,7 +132146,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
             (*_z1).u1.type_info = _t;
-            if (*val).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t {
+            if crate::zend_type_core::type_info_flags_nonzero((*val).u1.type_info) {
                 zval_addref_p(val as *mut zval);
             }
             (*generator).values.u2.fe_pos = 0 as uint32_t;
@@ -135946,8 +135849,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                 3715700804926308696 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -135956,8 +135858,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -136055,8 +135956,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                         1723137814784550145 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -136064,8 +135964,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -136477,8 +136376,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                                 12199493482384023426 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -136487,8 +136385,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -136586,8 +136483,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                         152190176343872499 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -136595,8 +136491,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -137217,8 +137112,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -137934,8 +137828,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -138659,8 +138552,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -139384,8 +139276,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -142866,7 +142757,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -148155,8 +148046,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                 11586509620798362566 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -148165,8 +148055,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -148260,8 +148149,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                         16054779652476219538 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -148269,8 +148157,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -148684,8 +148571,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                                 7701717140517570424 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -148694,8 +148580,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -148789,8 +148674,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                         6279556841342338686 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -148798,8 +148682,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -149423,8 +149306,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -150136,8 +150018,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -150857,8 +150738,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -151578,8 +151458,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -154373,7 +154252,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -159993,7 +159872,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
@@ -164335,8 +164214,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                 4750356921190593649 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -164345,8 +164223,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -164440,8 +164317,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                         8813029267021712598 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -164449,8 +164325,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -164852,8 +164727,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                                 11591363371159975293 => {}
                                 _ => {
                                     let mut _z3: *mut zval = retval;
-                                    if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                     {
                                         if ((*_z3).u1.type_info & 0xff as uint32_t
                                             == 10 as uint32_t)
@@ -164862,8 +164736,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                                             != 0
                                         {
                                             _z3 = &raw mut (*(*_z3).value.ref_0).val as *mut zval;
-                                            if (*_z3).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                                != 0 as uint32_t
+                                            if crate::zend_type_core::type_info_flags_nonzero((*_z3).u1.type_info)
                                             {
                                                 zval_addref_p(_z3 as *mut zval);
                                             }
@@ -164957,8 +164830,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                         4294086228424396060 => {}
                         _ => {
                             let mut _z3_0: *mut zval = retval;
-                            if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                != 0 as uint32_t
+                            if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                             {
                                 if ((*_z3_0).u1.type_info & 0xff as uint32_t == 10 as uint32_t)
                                     as ::core::ffi::c_int
@@ -164966,8 +164838,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
                                     != 0
                                 {
                                     _z3_0 = &raw mut (*(*_z3_0).value.ref_0).val as *mut zval;
-                                    if (*_z3_0).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t
-                                        != 0 as uint32_t
+                                    if crate::zend_type_core::type_info_flags_nonzero((*_z3_0).u1.type_info)
                                     {
                                         zval_addref_p(_z3_0 as *mut zval);
                                     }
@@ -165583,8 +165454,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -166292,8 +166162,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -167009,8 +166878,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -167726,8 +167594,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
                                                 let mut _t_1: uint32_t = (*_z2_1).u1.type_info;
                                                 (*_z1_1).value.counted = _gc_1;
                                                 (*_z1_1).u1.type_info = _t_1;
-                                                if _t_1 & Z_TYPE_FLAGS_MASK as uint32_t
-                                                    != 0 as uint32_t
+                                                if crate::zend_type_core::type_info_flags_nonzero(_t_1)
                                                 {
                                                     zend_gc_addref(&raw mut (*_gc_1).gc);
                                                 }
@@ -170662,7 +170529,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
                     } else {
                         _efree(ref_0 as *mut ::core::ffi::c_void);
                     }
-                } else if (*expr_ptr).u1.type_info & Z_TYPE_FLAGS_MASK as uint32_t != 0 as uint32_t
+                } else if crate::zend_type_core::type_info_flags_nonzero((*expr_ptr).u1.type_info)
                 {
                     zval_addref_p(expr_ptr as *mut zval);
                 }
