@@ -4302,6 +4302,38 @@ pub fn call_deprecated(fn_flags: u32) -> bool {
     fn_flags & (1 << 11) != 0
 }
 
+
+/// zend_execute_API.c cleanup/dtor decisions: persistent
+/// constants (flag bit 0 in the low byte), internal
+/// functions and classes (type 1) survive the
+/// non-persistent sweep; observer fcall-end fires only
+/// for the observed frame; zval dtors run only for
+/// refcounted type flags reaching zero; rethrow swaps
+/// the opline unless already HANDLE_EXCEPTION (149).
+pub fn clean_constant_keep(constant_flags: u32) -> i32 {
+    if constant_flags & 0xff & 1 != 0 { 0 } else { 1 }
+}
+pub fn clean_function_keep(func_type: i32) -> i32 {
+    if func_type == 1 { 0 } else { 1 }
+}
+pub fn clean_class_keep(ce_type: i32) -> i32 {
+    if ce_type == 1 { 0 } else { 1 }
+}
+pub fn observer_fcall_end_applies(same_frame: bool)
+    -> bool {
+    same_frame
+}
+pub fn zval_dtor_candidate(type_flags: i32) -> bool {
+    type_flags != 0
+}
+pub fn zval_dtor_run(type_flags: i32, refcount: u32)
+    -> bool {
+    type_flags != 0 && refcount == 0
+}
+pub fn rethrow_swap_opline(opcode: i32) -> bool {
+    opcode != 149
+}
+
 #[cfg(test)]
 mod tests {
     use super::{copy_ctor_decision, add_ref_decision, add_ref_inner_needs_addref, internal_dtor_is_string, CopyCtorDecision, AddRefDecision, instanceof_mode, interface_scan_contains, parent_walk_step, InstanceofMode, ParentWalkStep, string_compare_decision, StringCompareDecision, compare_objects_decision, compare_symbol_tables_equal, CompareObjectsDecision, add_array_decision, scalar_to_array_nan_warning, AddArrayDecision, get_string_decision, get_string_array_is_null, get_string_object_is_null, GetStringDecision, object_do_operation_applies, binop_do_operation_decision, BinopDoOperation, bitwise_both_long, is_reference_type,long_operand_decision, LongOperandDecision,try_get_long_decision, try_get_long_trailing_copy, TryGetLongDecision,get_long_decision, get_double_decision, get_long_string_decision, get_number_cast_usable, GetNumberDecision, GetLongStringDecision,
@@ -6420,5 +6452,25 @@ mod tests {
         assert_eq!(co(0, true), CO::CalledScope);
         assert_eq!(co(0, false), CO::Object);
         assert!(cd(1 << 11) && !cd(0));
+    }
+
+    #[test]
+    fn cleanup_dtor_vectors() {
+        use super::{clean_constant_keep as ck,
+            clean_function_keep as fk, clean_class_keep as lk,
+            observer_fcall_end_applies as oe,
+            zval_dtor_candidate as dc, zval_dtor_run as dr,
+            rethrow_swap_opline as rs};
+        assert_eq!(ck(1), 0);
+        assert_eq!(ck(0x100), 1);
+        assert_eq!(ck(0), 1);
+        assert_eq!(fk(1), 0);
+        assert_eq!(fk(2), 1);
+        assert_eq!(lk(1), 0);
+        assert_eq!(lk(2), 1);
+        assert!(oe(true) && !oe(false));
+        assert!(dc(1) && !dc(0));
+        assert!(dr(1, 0) && !dr(1, 1) && !dr(0, 0));
+        assert!(rs(148) && !rs(149));
     }
 }

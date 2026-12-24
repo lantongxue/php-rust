@@ -2881,27 +2881,21 @@ unsafe extern "C" fn zend_extension_deactivator(mut extension: *mut zend_extensi
 }
 unsafe extern "C" fn clean_non_persistent_constant_full(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut c: *mut zend_constant = (*zv).value.ptr as *mut zend_constant;
-    return if (*c).value.u2.constant_flags & 0xff as uint32_t & CONST_PERSISTENT as uint32_t != 0 {
-        ZEND_HASH_APPLY_KEEP
-    } else {
-        ZEND_HASH_APPLY_REMOVE
-    };
+    return crate::zend_type_core::clean_constant_keep(
+        (*c).value.u2.constant_flags,
+    );
 }
 unsafe extern "C" fn clean_non_persistent_function_full(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut function: *mut zend_function = (*zv).value.ptr as *mut zend_function;
-    return if (*function).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_FUNCTION {
-        ZEND_HASH_APPLY_KEEP
-    } else {
-        ZEND_HASH_APPLY_REMOVE
-    };
+    return crate::zend_type_core::clean_function_keep(
+        (*function).type_0 as ::core::ffi::c_int,
+    );
 }
 unsafe extern "C" fn clean_non_persistent_class_full(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
-    return if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
-        ZEND_HASH_APPLY_KEEP
-    } else {
-        ZEND_HASH_APPLY_REMOVE
-    };
+    return crate::zend_type_core::clean_class_keep(
+        (*ce).type_0 as ::core::ffi::c_int,
+    );
 }
 #[no_mangle]
 pub unsafe extern "C" fn init_executor() {
@@ -6557,23 +6551,33 @@ unsafe extern "C" fn zend_observer_fcall_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if execute_data == executor_globals.current_observed_frame {
+    if crate::zend_type_core::observer_fcall_end_applies(
+        execute_data == executor_globals.current_observed_frame,
+    ) {
         zend_observer_fcall_end_prechecked(execute_data, return_value);
     }
 }
 #[inline(always)]
 unsafe extern "C" fn zval_ptr_dtor_nogc(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int
-        && zval_delref_p(zval_ptr) == 0
-    {
+    if crate::zend_type_core::zval_dtor_candidate(
+        (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int,
+    ) && crate::zend_type_core::zval_dtor_run(
+        (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int,
+        zval_delref_p(zval_ptr),
+    ) {
         rc_dtor_func((*zval_ptr).value.counted);
     }
 }
 #[inline(always)]
 unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
-    if (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
+    if crate::zend_type_core::zval_dtor_candidate(
+        (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int,
+    ) {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
-        if zend_gc_delref(&raw mut (*ref_0).gc) == 0 {
+        if crate::zend_type_core::zval_dtor_run(
+            (*zval_ptr).u1.v.type_flags as ::core::ffi::c_int,
+            zend_gc_delref(&raw mut (*ref_0).gc),
+        ) {
             rc_dtor_func(ref_0);
         } else {
             gc_check_possible_root(ref_0);
@@ -6583,7 +6587,9 @@ unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
 pub const SIGPROF: ::core::ffi::c_int = 27 as ::core::ffi::c_int;
 #[inline(always)]
 unsafe extern "C" fn zend_rethrow_exception(mut execute_data: *mut zend_execute_data) {
-    if (*(*execute_data).opline).opcode as ::core::ffi::c_int != ZEND_HANDLE_EXCEPTION {
+    if crate::zend_type_core::rethrow_swap_opline(
+        (*(*execute_data).opline).opcode as ::core::ffi::c_int,
+    ) {
         executor_globals.opline_before_exception = (*execute_data).opline;
         (*execute_data).opline = &raw mut executor_globals.exception_op as *mut zend_op;
     }
